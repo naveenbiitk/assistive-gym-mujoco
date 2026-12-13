@@ -298,7 +298,8 @@ def training_curve(run):
     ep = pd.concat([pd.read_csv(os.path.join(run, 'monitor', f), skiprows=1) for f in files])
     with open(os.path.join(run, 'config.yaml')) as f:
         cfg = yaml.safe_load(f)
-    per_update = int(cfg['algo_kwargs']['n_steps']) * int(cfg['n_envs'])
+    # SAC has no rollouts: its curve is drawn in blocks of the PPO pilot's 7,200 steps
+    per_update = int(cfg['algo_kwargs'].get('n_steps', 7200)) * int(cfg['n_envs'])
     steps = ep['l'].cumsum().to_numpy()
     update = (steps - 1) // per_update
     returns = ep['r'].to_numpy()
@@ -319,6 +320,14 @@ def cmd_report(a):
         s['training'] = {'steps': int(steps[-1]), 'first_updates_return_mean': float(ret[:k].mean()),
                          'last_updates_return_mean': float(ret[-k:].mean()), 'updates_averaged': k,
                          'last_updates_success_rate': float(succ[-k:].mean())}
+        stopped = os.path.join(run, 'stopped_early.json')
+        if os.path.exists(stopped):
+            with open(stopped) as f:
+                st = json.load(f)
+            s['training']['stopped_early'] = {'reason': st['reason'], 'updates': st['updates'], 'steps': st['steps'],
+                                              'planned_steps': st['planned_steps']}
+        with open(os.path.join(run, 'config.yaml')) as f:
+            s['algo'] = yaml.safe_load(f)['algo']
         s['model_sha256'] = sha256(os.path.join(run, 'model.zip'))
         s['vecnormalize_sha256'] = sha256(os.path.join(run, 'vecnormalize.pkl'))
         summary['runs'][run_name(pair, seed)] = s
@@ -359,7 +368,7 @@ def cmd_report(a):
     for ax, (pair, seed) in zip(axes.ravel(), runs):
         name = run_name(pair, seed)
         steps, ret, _ = training_curve(os.path.join(a.batch, 'runs', name))
-        ax.plot(steps / 1e3, ret, label='PPO, training episodes')
+        ax.plot(steps / 1e3, ret, label='%s, training episodes' % summary['runs'][name]['algo'].upper())
         for policy, style in (('zero', '--'), ('random', ':')):
             ax.axhline(summary['runs'][name][policy]['return_mean'], linestyle=style, color='0.4', linewidth=0.8,
                        label='%s action, held-out' % policy)
@@ -371,6 +380,44 @@ def cmd_report(a):
     axes[0][0].legend(loc='best', fontsize=5)
     fig.tight_layout()
     fig.savefig(os.path.join(a.batch, 'curves.png'))
+
+
+def cmd_compare(a):
+    """One table over several batches' summary.json files (the arms of an experiment): per run its steps, held-out
+    return, successes and forces, and per arm the mean over its runs. Written as <out>.md and <out>.json."""
+    table, lines = {}, ['| Arm | Run | Steps | Successes | Mean return (SD) | Gain over better baseline (95 % interval) | Mean / peak force |',
+                        '| --- | --- | ---: | ---: | ---: | ---: | ---: |']
+    for spec in a.arms:
+        arm, _, batch = spec.partition('=')
+        with open(os.path.join(batch, 'summary.json')) as f:
+            runs = json.load(f)['runs']
+        table[arm] = {'batch': os.path.abspath(batch), 'runs': {}}
+        for name, s in runs.items():
+            t, g = s['trained'], s['return_gain_over_better_baseline']
+            table[arm]['runs'][name] = {'steps': s['training']['steps'], 'successes': t['successes'], 'episodes': t['episodes'],
+                                        'return_mean': t['return_mean'], 'return_sd': t['return_sd'], 'gain': g,
+                                        'better_baseline': s['better_baseline'],
+                                        'baseline_return_mean': s[s['better_baseline']]['return_mean'],
+                                        'mean_force_mean': t['mean_force_mean'], 'peak_force_mean': t['peak_force_mean']}
+            lines.append('| %s | %s | %d | %d/%d | %.1f (%.1f) | %+.1f (%+.1f to %+.1f) | %.1f / %.1f |' % (
+                arm, name, s['training']['steps'], t['successes'], t['episodes'], t['return_mean'], t['return_sd'],
+                g['mean'], g['ci95_low'], g['ci95_high'], t['mean_force_mean'], t['peak_force_mean']))
+        means = [r['return_mean'] for r in table[arm]['runs'].values()]
+        table[arm]['return_mean_over_runs'] = float(np.mean(means))
+        table[arm]['return_min_over_runs'], table[arm]['return_max_over_runs'] = float(min(means)), float(max(means))
+        table[arm]['successes_total'] = int(sum(r['successes'] for r in table[arm]['runs'].values()))
+    ref = a.arms[0].partition('=')[0]
+    lines += ['', '| Arm | Mean held-out return over its runs (lowest to highest run) | Successes, all runs | Every run above every %s run |' % ref,
+              '| --- | ---: | ---: | --- |']
+    for arm, d in table.items():
+        d['every_run_above_every_%s_run' % ref] = None if arm == ref else bool(d['return_min_over_runs'] > table[ref]['return_max_over_runs'])
+        lines.append('| %s | %.1f (%.1f to %.1f) | %d | %s |' % (
+            arm, d['return_mean_over_runs'], d['return_min_over_runs'], d['return_max_over_runs'], d['successes_total'],
+            '' if arm == ref else 'yes' if d['every_run_above_every_%s_run' % ref] else 'no'))
+    for ext, text in (('.md', '\n'.join(lines) + '\n'), ('.json', json.dumps(table, indent=1, sort_keys=True) + '\n')):
+        with open(a.out + ext, 'w') as f:
+            f.write(text)
+    print('\n'.join(lines))
 
 
 def main(argv=None):
@@ -407,8 +454,13 @@ def main(argv=None):
     r = sub.add_parser('report')
     r.add_argument('--batch', required=True)
     r.set_defaults(fn=cmd_report)
+    c = sub.add_parser('compare', help='one table over several reported batches (the arms of an experiment)')
+    c.add_argument('--arms', nargs='+', required=True, help='NAME=BATCH, the reference arm first')
+    c.add_argument('--out', required=True, help='path without extension: .md and .json are written')
+    c.set_defaults(fn=cmd_compare)
     a = p.parse_args(argv)
-    a.batch = os.path.abspath(a.batch)   # the jobs run from the repo root
+    if hasattr(a, 'batch'):
+        a.batch = os.path.abspath(a.batch)   # the jobs run from the repo root
     if getattr(a, 'first_seed', FIRST_EVAL_SEED) < FIRST_EVAL_SEED:
         p.error('evaluation seeds start at %d: training seeds are below it' % FIRST_EVAL_SEED)
     a.fn(a)

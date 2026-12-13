@@ -510,50 +510,9 @@ def not_learning(updates, window_updates=10, patience=3, min_updates=20, min_gai
     return {'stop': stop, 'reason': reason, 'updates': checks[-1]['updates'] if checks else 0, 'checks': checks}
 
 
-def _callbacks():
-    """The trainer's small SB3 callbacks (SB3 is imported lazily elsewhere in this module)."""
+def _stop_rule_callback(settings, out_dir):
+    """The SB3 callback that applies not_learning during training (its own factory: SB3 is imported lazily)."""
     from stable_baselines3.common.callbacks import BaseCallback
-
-    class CheckpointAfterUpdate(BaseCallback):
-        """Save a checkpoint at the first rollout start (that is, right after an update) at or beyond each multiple of
-        `every` steps. Policy, optimiser and, when normalising, the statistics: at that moment they all belong to
-        exactly num_timesteps steps. SB3's CheckpointCallback saves in the last step of a rollout, before its update."""
-
-        def __init__(self, every, folder, name_prefix='ppo', save_stats=False):
-            super().__init__()
-            self.every, self.folder, self.prefix, self.save_stats = int(every), folder, name_prefix, save_stats
-            self.last = 0
-
-        def _on_training_start(self):
-            self.last = self.num_timesteps // self.every   # nothing is saved at the start of a part
-
-        def _on_rollout_start(self):
-            k = self.num_timesteps // self.every
-            if k <= self.last:
-                return
-            self.last = k
-            os.makedirs(self.folder, exist_ok=True)
-            if self.save_stats:  # statistics first: a zip with no statistics file is never offered for resuming
-                _atomic(os.path.join(self.folder, '%s_vecnormalize_%d_steps.pkl' % (self.prefix, self.num_timesteps)),
-                        self.model.get_vec_normalize_env().save)
-            _atomic(os.path.join(self.folder, '%s_%d_steps.zip' % (self.prefix, self.num_timesteps)), self.model.save)
-
-        def _on_step(self):
-            return True
-
-    class StopAfterUpdates(BaseCallback):
-        """Stop `n` complete updates after training starts (a trial of a resume): at the first step of the next rollout."""
-
-        def __init__(self, n):
-            super().__init__()
-            self.n, self.start = int(n), None
-
-        def _on_training_start(self):
-            self.start = self.num_timesteps
-
-        def _on_step(self):
-            rollout = self.model.n_steps * self.model.n_envs
-            return self.num_timesteps <= self.start + self.n * rollout
 
     class StopIfNotLearning(BaseCallback):
         """End the run when not_learning says so (config key stop_if_not_learning). Episodes are read from the Monitor
@@ -615,7 +574,55 @@ def _callbacks():
                     self.current[1].append(float(ep.get('task_success', info.get('task_success', 0.0)) or 0.0))
             return not self.stop
 
-    return CheckpointAfterUpdate, StopAfterUpdates, StopIfNotLearning
+    return StopIfNotLearning(settings, out_dir)
+
+
+def _callbacks():
+    """The trainer's two small SB3 callbacks (SB3 is imported lazily elsewhere in this module)."""
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class CheckpointAfterUpdate(BaseCallback):
+        """Save a checkpoint at the first rollout start (that is, right after an update) at or beyond each multiple of
+        `every` steps. Policy, optimiser and, when normalising, the statistics: at that moment they all belong to
+        exactly num_timesteps steps. SB3's CheckpointCallback saves in the last step of a rollout, before its update."""
+
+        def __init__(self, every, folder, name_prefix='ppo', save_stats=False):
+            super().__init__()
+            self.every, self.folder, self.prefix, self.save_stats = int(every), folder, name_prefix, save_stats
+            self.last = 0
+
+        def _on_training_start(self):
+            self.last = self.num_timesteps // self.every   # nothing is saved at the start of a part
+
+        def _on_rollout_start(self):
+            k = self.num_timesteps // self.every
+            if k <= self.last:
+                return
+            self.last = k
+            os.makedirs(self.folder, exist_ok=True)
+            if self.save_stats:  # statistics first: a zip with no statistics file is never offered for resuming
+                _atomic(os.path.join(self.folder, '%s_vecnormalize_%d_steps.pkl' % (self.prefix, self.num_timesteps)),
+                        self.model.get_vec_normalize_env().save)
+            _atomic(os.path.join(self.folder, '%s_%d_steps.zip' % (self.prefix, self.num_timesteps)), self.model.save)
+
+        def _on_step(self):
+            return True
+
+    class StopAfterUpdates(BaseCallback):
+        """Stop `n` complete updates after training starts (a trial of a resume): at the first step of the next rollout."""
+
+        def __init__(self, n):
+            super().__init__()
+            self.n, self.start = int(n), None
+
+        def _on_training_start(self):
+            self.start = self.num_timesteps
+
+        def _on_step(self):
+            rollout = self.model.n_steps * self.model.n_envs
+            return self.num_timesteps <= self.start + self.n * rollout
+
+    return CheckpointAfterUpdate, StopAfterUpdates
 
 
 def describe_resume(model, venv, checkpoint, stats_path, part, saved_steps, cfg):
@@ -735,20 +742,20 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
     model.set_logger(configure(out_dir, ['stdout', 'csv']))
 
     ckpt_every = int(cfg.get('checkpoint_every_steps', 0))
-    CheckpointAfterUpdate, StopAfterUpdates, StopIfNotLearning = _callbacks()
+    CheckpointAfterUpdate, StopAfterUpdates = _callbacks()
     callbacks = []
     if ckpt_every > 0:
         callbacks.append(CheckpointAfterUpdate(ckpt_every, os.path.join(out_dir, 'checkpoints'), algo,
                                                save_stats=bool(cfg.get('normalize'))))
     if stop_after_updates:
         callbacks.append(StopAfterUpdates(stop_after_updates))
-    if stop_rule:
-        callbacks.append(StopIfNotLearning(stop_rule, out_dir))
     steps = int(cfg['total_timesteps'])
     if continuing:  # learn() counts `steps` from the restored counter
         steps -= int(model.num_timesteps)
         if steps <= 0:
             sys.exit('The checkpoint is already at %d of %d steps.' % (model.num_timesteps, cfg['total_timesteps']))
+    if stop_rule:
+        callbacks.append(_stop_rule_callback(stop_rule, out_dir))
     t0 = time.time()
     model.learn(total_timesteps=steps, callback=callbacks or None, progress_bar=False,
                 reset_num_timesteps=not resume_from)
