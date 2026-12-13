@@ -46,6 +46,7 @@ BASE_CONFIG = os.path.join(ROOT, 'configs', 'pilot_ppo_other_tasks.yaml')
 ENV_PREFIX, ENV_SUFFIX = 'assistive_mujoco/', '-v0'
 FIRST_EVAL_SEED = 100000
 POLICIES = ('trained', 'zero', 'random')
+BASELINES = ('zero', 'random')
 EVAL_COLUMNS = ['seed', 'return', 'steps', 'task_success', 'task_progress', 'mean_force', 'peak_force', 'reset_retries',
                 'start_sha256']
 RESET_RETRIES = 10   # as the config's reset_retries: a held-out scene with no start pose is replaced by the stream's next
@@ -99,16 +100,44 @@ def run_pool(jobs, n_parallel):
     return done
 
 
+def baseline_jobs(batch, pair, seed, episodes, first_seed):
+    """Jobs for the pair's untrained baselines (zero and random actions) that are not on disk yet."""
+    jobs = []
+    for policy in BASELINES:
+        out = eval_path(batch, pair, seed, policy)
+        if not os.path.exists(out):
+            jobs.append(('%s.%s' % (run_name(pair, seed), policy),
+                         [sys.executable, os.path.abspath(__file__), 'eval-one', '--batch', batch, '--pair', pair,
+                          '--seed', str(seed), '--policy', policy, '--episodes', str(episodes),
+                          '--first-seed', str(first_seed), '--out', out],
+                         os.path.join(batch, 'logs', '%s.%s.eval.log' % (run_name(pair, seed), policy))))
+    return jobs
+
+
+def reference_return(batch, pair, seed):
+    """Mean held-out return of the better untrained baseline: the bar the stop rule's failing test uses."""
+    return max(float(read_eval(eval_path(batch, pair, seed, policy))['return'].mean()) for policy in BASELINES)
+
+
 def cmd_train(a):
     os.makedirs(os.path.join(a.batch, 'configs'), exist_ok=True)
+    for pair in a.pairs:
+        if os.path.exists(os.path.join(a.batch, 'runs', run_name(pair, a.seed))):
+            sys.exit('%s exists: a run is never overwritten.' % os.path.join(a.batch, 'runs', run_name(pair, a.seed)))
+    if a.stop_if_not_learning:   # the baselines first: their mean return is the rule's reference
+        os.makedirs(os.path.join(a.batch, 'eval'), exist_ok=True)
+        first = [j for pair in a.pairs for j in baseline_jobs(a.batch, pair, a.seed, a.episodes, a.first_seed)]
+        if any(code for code, _ in run_pool(first, a.jobs).values()):
+            sys.exit('A baseline evaluation failed; see logs/.')
     jobs = []
     for pair in a.pairs:
         cfg_path = os.path.join(a.batch, 'configs', pair + '.yaml')
         out = os.path.join(a.batch, 'runs', run_name(pair, a.seed))
-        if os.path.exists(out):
-            sys.exit('%s exists: a run is never overwritten.' % out)
+        cfg = pair_config(pair, a.config, a.timesteps)
+        if a.stop_if_not_learning:
+            cfg['stop_if_not_learning'] = {'reference_return': round(reference_return(a.batch, pair, a.seed), 3)}
         with open(cfg_path, 'w') as f:
-            yaml.safe_dump(pair_config(pair, a.config, a.timesteps), f, sort_keys=False)
+            yaml.safe_dump(cfg, f, sort_keys=False)
         jobs.append((run_name(pair, a.seed),
                      [sys.executable, '-m', 'assistive_mujoco.train_sb3', '--config', cfg_path, '--seed', str(a.seed), '--out', out],
                      os.path.join(a.batch, 'logs', run_name(pair, a.seed) + '.train.log')))
@@ -354,6 +383,11 @@ def main(argv=None):
     t.add_argument('--jobs', type=int, default=4)
     t.add_argument('--config', default=BASE_CONFIG)
     t.add_argument('--timesteps', type=int, default=None, help='for a trial; the batch uses the config\'s total')
+    t.add_argument('--stop-if-not-learning', action='store_true',
+                   help='train with the trainer\'s stop rule on; the pair\'s untrained baselines are evaluated first '
+                        'and the better one\'s mean return is the rule\'s reference_return')
+    t.add_argument('--episodes', type=int, default=100, help='baseline episodes (with --stop-if-not-learning)')
+    t.add_argument('--first-seed', type=int, default=FIRST_EVAL_SEED)
     t.set_defaults(fn=cmd_train)
     e = sub.add_parser('eval')
     e.add_argument('--batch', required=True)
