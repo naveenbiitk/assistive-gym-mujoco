@@ -149,6 +149,14 @@ def check_hashes(model_path, listing):
     return run
 
 
+def run_label(model_path):
+    """<run> for <run>/model.zip, <run>/<checkpoint> for <run>/checkpoints/<checkpoint>.zip."""
+    folder, name = os.path.split(os.path.abspath(model_path))
+    if os.path.basename(folder) == 'checkpoints':
+        return '%s/%s' % (os.path.basename(os.path.dirname(folder)), name[:-len('.zip')])
+    return os.path.basename(folder)
+
+
 def write_csv(path, header, rows):
     """Published whole or not at all, as ppo_compare_run's evaluation files."""
     if os.path.exists(path):
@@ -178,8 +186,7 @@ def cross_eval(args):
     cfg, trainer = ppo_compare_run.setup(args.config)
     if args.first_seed < FIRST_EVAL_SEED:
         sys.exit('Evaluation seeds must be >= %d.' % FIRST_EVAL_SEED)
-    run = check_hashes(args.model, args.sha256_list) if args.sha256_list else os.path.basename(
-        os.path.dirname(os.path.abspath(args.model)))
+    run = check_hashes(args.model, args.sha256_list) if args.sha256_list else run_label(args.model)
     env = make_env(cfg, trainer)
     model, normalize = load_policy(cfg, trainer, args.model)
     reader = StepReader(env, sim_of(cfg))
