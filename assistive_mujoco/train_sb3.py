@@ -396,7 +396,39 @@ def _callbacks():
             rollout = self.model.n_steps * self.model.n_envs
             return self.num_timesteps <= self.start + self.n * rollout
 
-    return CheckpointAfterUpdate, StopAfterUpdates
+    class EarlyStop(BaseCallback):
+        """Stop a run that is plainly not learning (config key ``early_stop``, card #189): a list of gates
+        ``{steps: S, min_return: R}``. At the end of the first rollout at or past S steps, if the mean training return
+        of the last 100 finished episodes (SB3's ``rollout/ep_rew_mean``, the raw environment reward) is below R, the
+        run stops there; the gate's verdict goes to ``early_stop.json`` in the run folder either way."""
+
+        def __init__(self, gates, out_dir):
+            super().__init__()
+            self.gates = sorted(({'steps': int(g['steps']), 'min_return': float(g['min_return'])} for g in gates),
+                                key=lambda g: g['steps'])
+            self.path = os.path.join(out_dir, 'early_stop.json')
+            self.log, self.stop = [], False
+
+        def _on_step(self):
+            return not self.stop
+
+        def _on_rollout_end(self):
+            while self.gates and self.num_timesteps >= self.gates[0]['steps']:
+                gate = self.gates.pop(0)
+                buf = [e['r'] for e in self.model.ep_info_buffer]
+                ret = float(sum(buf) / len(buf)) if buf else float('nan')
+                passed = bool(buf) and ret >= gate['min_return']
+                self.log.append(dict(gate, at_steps=int(self.num_timesteps), ep_rew_mean=ret, episodes=len(buf),
+                                     passed=passed))
+                with open(self.path, 'w') as f:
+                    json.dump(self.log, f, indent=1)
+                print('Early-stop gate at %d steps: training return %.1f, needs %.1f: %s' % (
+                    self.num_timesteps, ret, gate['min_return'], 'go on' if passed else 'STOP'), flush=True)
+                if not passed:
+                    self.stop = True
+                    self.gates = []
+
+    return CheckpointAfterUpdate, StopAfterUpdates, EarlyStop
 
 
 def describe_resume(model, venv, checkpoint, stats_path, part, saved_steps, cfg):
@@ -507,13 +539,15 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
     model.set_logger(configure(out_dir, ['stdout', 'csv']))
 
     ckpt_every = int(cfg.get('checkpoint_every_steps', 0))
-    CheckpointAfterUpdate, StopAfterUpdates = _callbacks()
+    CheckpointAfterUpdate, StopAfterUpdates, EarlyStop = _callbacks()
     callbacks = []
     if ckpt_every > 0:
         callbacks.append(CheckpointAfterUpdate(ckpt_every, os.path.join(out_dir, 'checkpoints'), algo,
                                                save_stats=bool(cfg.get('normalize'))))
     if stop_after_updates:
         callbacks.append(StopAfterUpdates(stop_after_updates))
+    if cfg.get('early_stop'):
+        callbacks.append(EarlyStop(cfg['early_stop'], out_dir))
     steps = int(cfg['total_timesteps'])
     if continuing:  # learn() counts `steps` from the restored counter
         steps -= int(model.num_timesteps)
