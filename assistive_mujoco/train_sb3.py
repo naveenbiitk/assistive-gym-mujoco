@@ -32,6 +32,9 @@ Optional config keys (card #73; all off by default):
     log_episode_starts: true   starts/<rank>.csv: one row per training episode with a hash of its start
                                observation, to check from the run itself that workers differ
     torch_threads: 1           torch.set_num_threads in the training process
+    reset_retries: N           a reset that raises InitialPoseError (the port found no start pose for the scene it drew)
+                               is repeated with the next draws of the env's random stream, at most N times; each failed
+                               reset is a line in reset_failures/<rank>.csv. Off (0), the error ends the run
     checkpoint_every_steps: N  a checkpoint (policy, optimiser, and the VecNormalize statistics when normalising) at the
                                first update boundary at or after every N-th step, written after that update and
                                atomically, as checkpoints/ppo_<steps>_steps.zip and ppo_vecnormalize_<steps>_steps.pkl
@@ -117,6 +120,55 @@ class TimeLimitIsTerminal(gym.Wrapper):
         return obs, reward, terminated or truncated, False, info
 
 
+class RetryFailedReset(gym.Wrapper):
+    """Repeat a reset that raises ``InitialPoseError`` (config key reset_retries).
+
+    The port's resets draw a scene and search a start pose for the robot; when none keeps clear of the person and the
+    furniture they raise instead of starting in contact. In a training run that is one episode in several hundred for
+    some pairs, and it would end the run. The repeat passes no seed, so it draws the next scene of the stream the
+    failed reset left (seeded by ``reset(seed=s)``: the scene after a failure is still a function of s alone).
+    ``info['reset_retries']`` is the number of failed resets before the one that returned; `log_path` gets a line each.
+    The error is matched by name, so the trainer still imports without the MuJoCo package."""
+
+    ERROR_NAME = 'InitialPoseError'
+
+    def __init__(self, env, retries, log_path=None):
+        super().__init__(env)
+        self.retries, self.log_path, self.resets, self.failures = int(retries), log_path, 0, 0
+        if log_path is not None:
+            with open(log_path, 'w') as f:
+                f.write('reset,attempt,seed,error\n')
+
+    def reset(self, *, seed=None, options=None):
+        self.resets += 1
+        for attempt in range(self.retries + 1):
+            try:
+                obs, info = self.env.reset(seed=seed if attempt == 0 else None, options=options)
+            except RuntimeError as e:
+                if type(e).__name__ != self.ERROR_NAME or attempt == self.retries:
+                    raise
+                self.failures += 1
+                self._let_checker_see_the_repeat()
+                if self.log_path is not None:
+                    with open(self.log_path, 'a') as f:
+                        f.write('%d,%d,%s,"%s"\n' % (self.resets, attempt, '' if seed is None else seed,
+                                                    str(e).replace('"', "'")))
+                continue
+            info = dict(info, reset_retries=attempt)
+            return obs, info
+
+    def _let_checker_see_the_repeat(self):
+        """gymnasium's PassiveEnvChecker (inside gym.make's env) marks its first reset as checked before it runs it and
+        keeps that reset's result for its first step: when the first reset raises, the first step fails on the missing
+        result. Unmark it, so that the repeat is the checked first reset. Later resets are not affected."""
+        env = self.env
+        while env is not None:
+            if type(env).__name__ == 'PassiveEnvChecker' and getattr(env, '_previous_data', 0) is None \
+                    and not getattr(env, 'checked_step', True):
+                env.checked_reset = False
+            env = getattr(env, 'env', None)
+
+
 class EpisodeStartLog(gym.Wrapper):
     """One CSV row per episode that is stepped: the SHA-256 and values of its start observation (config key
     log_episode_starts). A row is written at the first step, so a reset nothing follows (the factory's reset, which
@@ -150,7 +202,7 @@ class EpisodeStartLog(gym.Wrapper):
 
 
 def make_env(env_id, rank=0, seed=0, monitor_dir=None, env_module=None, terminal_time_limit=False, start_log_dir=None,
-             part=0):
+             part=0, reset_retries=0, reset_failure_dir=None):
     """Factory for one env, wrapped in Monitor so episode returns are logged.
     `seed` is the run seed; the worker's env seed is worker_seed(seed, rank, part).
     `env_module` is imported in the worker so `env_id` is registered there."""
@@ -159,6 +211,9 @@ def make_env(env_id, rank=0, seed=0, monitor_dir=None, env_module=None, terminal
     def _init():
         register_envs(env_module)
         env = gym.make(env_id)
+        if reset_retries:
+            env = RetryFailedReset(env, reset_retries, None if reset_failure_dir is None
+                                   else os.path.join(reset_failure_dir, '%d.csv' % rank))
         if terminal_time_limit:
             env = TimeLimitIsTerminal(env)
         if start_log_dir is not None:
@@ -478,8 +533,13 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
     if cfg.get('torch_threads'):
         import torch
         torch.set_num_threads(int(cfg['torch_threads']))
+    reset_retries, reset_failure_dir = int(cfg.get('reset_retries') or 0), None
+    if reset_retries:
+        reset_failure_dir = os.path.join(out_dir, 'reset_failures')
+        os.makedirs(reset_failure_dir)
     fns = [make_env(env_id, rank=i, seed=seed, monitor_dir=monitor_dir, env_module=env_module,
-                    terminal_time_limit=bool(cfg.get('time_limit_is_terminal')), start_log_dir=start_log_dir, part=part)
+                    terminal_time_limit=bool(cfg.get('time_limit_is_terminal')), start_log_dir=start_log_dir, part=part,
+                    reset_retries=reset_retries, reset_failure_dir=reset_failure_dir)
            for i in range(n_envs)]
     venv = SubprocVecEnv(fns, start_method='forkserver') if n_envs > 1 else DummyVecEnv(fns)
     venv = wrap_normalize(cfg, venv, stats_path)

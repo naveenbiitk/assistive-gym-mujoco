@@ -1,6 +1,6 @@
 # PPO pilot on task and robot pairs other than ScratchItchJaco (tools/task_pilot.py).
 # The settings are card #73's (configs/card73_ppo_scratchitch_jaco_mujoco.yaml: the paper's where it states them,
-# otherwise its training code), with three changes:
+# otherwise its training code), with four changes (the fourth is reset_retries, at the end):
 #   env_id            filled in per pair by tools/task_pilot.py
 #   total_timesteps   504,000 = 70 updates of 7,200 steps, about a tenth of card #73's 5,004,000
 #   n_envs, n_steps   1 x 7200 instead of 2 x 3600: the same 36 episodes per update, one process per run so that four
@@ -32,3 +32,6 @@ time_limit_is_terminal: true
 log_episode_starts: true
 torch_threads: 1
 checkpoint_every_steps: 252000   # one checkpoint half way (35 updates)
+# Added after the first DressingJaco run stopped at its 246th reset with InitialPoseError (no start pose for the scene
+# drawn): such a reset is repeated with the stream's next scene. A run that never meets the error is unchanged by it.
+reset_retries: 10

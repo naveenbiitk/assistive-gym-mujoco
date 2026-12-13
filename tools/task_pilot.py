@@ -19,6 +19,8 @@ Evaluation: the same held-out seeds (100000 upwards; training seeds are below 10
     trained   the run's final policy, mean action, with the run's own observation statistics frozen
     zero      the zero action at every step (the robot's servos hold their targets)
     random    uniform actions, drawn from a generator seeded with the episode seed
+A held-out scene for which the port finds no start pose (``InitialPoseError``) is replaced by the next scene of the same
+random stream, as in training with the config's ``reset_retries``; ``reset_retries`` counts those per episode.
 ``task_progress`` is the env's own success counter at the end of the episode (food pieces eaten, scratches, metres of
 sleeve, best arm distance): the quantity its success threshold is applied to.
 
@@ -44,7 +46,9 @@ BASE_CONFIG = os.path.join(ROOT, 'configs', 'pilot_ppo_other_tasks.yaml')
 ENV_PREFIX, ENV_SUFFIX = 'assistive_mujoco/', '-v0'
 FIRST_EVAL_SEED = 100000
 POLICIES = ('trained', 'zero', 'random')
-EVAL_COLUMNS = ['seed', 'return', 'steps', 'task_success', 'task_progress', 'mean_force', 'peak_force', 'start_sha256']
+EVAL_COLUMNS = ['seed', 'return', 'steps', 'task_success', 'task_progress', 'mean_force', 'peak_force', 'reset_retries',
+                'start_sha256']
+RESET_RETRIES = 10   # as the config's reset_retries: a held-out scene with no start pose is replaced by the stream's next
 BOOTSTRAP_DRAWS = 10000
 BOOTSTRAP_SEED = 20261213
 
@@ -120,7 +124,7 @@ def rollout(pair, policy, seeds, model_path=None, cfg=None):
     import gymnasium as gym
     from assistive_mujoco import train_sb3
     train_sb3.register_envs('assistive_mujoco')
-    env = gym.make(env_id(pair))
+    env = train_sb3.RetryFailedReset(gym.make(env_id(pair)), RESET_RETRIES)
     if policy == 'trained':
         model = train_sb3._algo_class(cfg['algo'].lower()).load(model_path, device='cpu')
         normalise = train_sb3.obs_normalizer(cfg, model_path)
@@ -128,6 +132,7 @@ def rollout(pair, policy, seeds, model_path=None, cfg=None):
     try:
         for seed in seeds:
             obs, info = env.reset(seed=seed)
+            retries = int(info['reset_retries'])
             start = hashlib.sha256(np.asarray(obs, dtype=np.float64).tobytes()).hexdigest()
             rng = np.random.default_rng(seed)
             low, high = env.action_space.low, env.action_space.high
@@ -145,7 +150,7 @@ def rollout(pair, policy, seeds, model_path=None, cfg=None):
                 forces.append(float(info['total_force_on_human']))
                 done = terminated or truncated
             rows.append([seed, '%.6f' % ret, steps, int(info['task_success']), '%.6f' % float(env.unwrapped.task_success),
-                         '%.6f' % float(np.mean(forces)), '%.6f' % float(np.max(forces)), start])
+                         '%.6f' % float(np.mean(forces)), '%.6f' % float(np.max(forces)), retries, start])
     finally:
         env.close()
     return rows
@@ -171,8 +176,8 @@ def read_eval(path):
     seeds = [int(r[0]) for r in body]
     if not body or seeds != list(range(seeds[0], seeds[0] + len(seeds))):
         raise ValueError('%s: seeds are not consecutive' % path)
-    out = {'seed': np.array(seeds), 'start_sha256': [r[7] for r in body]}
-    for i, name in enumerate(EVAL_COLUMNS[1:7], start=1):
+    out = {'seed': np.array(seeds), 'start_sha256': [r[-1] for r in body]}
+    for i, name in enumerate(EVAL_COLUMNS[1:-1], start=1):
         out[name] = np.array([float(r[i]) for r in body])
     return out
 
@@ -234,7 +239,8 @@ def describe(ev):
             'return_mean': float(ev['return'].mean()), 'return_sd': float(ev['return'].std(ddof=1)),
             'task_progress_mean': float(ev['task_progress'].mean()),
             'mean_force_mean': float(ev['mean_force'].mean()), 'peak_force_mean': float(ev['peak_force'].mean()),
-            'peak_force_max': float(ev['peak_force'].max())}
+            'peak_force_max': float(ev['peak_force'].max()),
+            'episodes_after_a_failed_reset': int((ev['reset_retries'] > 0).sum())}
 
 
 def summarise(evals):
