@@ -379,7 +379,13 @@ def rollout(args):
             else:
                 action = actions[k]
             action = np.asarray(action, dtype=np.float32)
-            obs, reward, terminated, truncated, info = env.step(action)
+            try:
+                obs, reward, terminated, truncated, info = env.step(action)
+            except Exception as exc:   # the port's SimulationUnstable: this stream ends here, the others still run
+                if type(exc).__name__ != 'SimulationUnstable':
+                    raise
+                notes.append('%s seed %d: simulation unstable at step %d, stream ends there' % (stream, seed, k + 1))
+                break
             rows.append(step_row(stream, seed, k + 1, action, reader.after_step(action, reward, info)))
             if terminated or truncated:
                 break
@@ -427,7 +433,7 @@ def first_difference(a_rows, b_rows):
                                   ('target', ('target_x', 'target_y', 'target_z'), THRESHOLDS['pos_m'])):
             pa, pb = np.array([f(ra, c) for c in cols]), np.array([f(rb, c) for c in cols])
             if np.linalg.norm(pa - pb) > limit:
-                return k, name, '%.4f' % 0.0, '%.4f' % np.linalg.norm(pa - pb)
+                return k, name, 'apart by', '%.4f m' % np.linalg.norm(pa - pb)
         qa = np.array([f(ra, 'q%d' % i) for i in range(N_JOINTS)])
         qb = np.array([f(rb, 'q%d' % i) for i in range(N_JOINTS)])
         dq = np.abs((qa - qb + np.pi) % (2 * np.pi) - np.pi)
