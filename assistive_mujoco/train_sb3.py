@@ -36,7 +36,7 @@ Optional config keys (card #73; all off by default):
                                is repeated with the next draws of the env's random stream, at most N times; each failed
                                reset is a line in reset_failures/<rank>.csv. Off (0), the error ends the run
     stop_if_not_learning: true, or {window_updates: 10, patience: 3, min_updates: 20, min_gain: 0.0, min_success: 0.02,
-                           patience_when_succeeding: null, reference_return: null}
+                           patience_when_succeeding: null, reference_return: null, steps_per_update: null}
                                end a run that is failing and has stopped improving (not_learning below). Training
                                episodes are grouped in windows of `window_updates` updates. A window improves when its
                                mean return or its success rate beats the best earlier window by more than two standard
@@ -45,8 +45,10 @@ Optional config keys (card #73; all off by default):
                                return of an untrained baseline, when given). After `patience` windows in a row without
                                an improvement, the last of them failing, and at least `min_updates` updates, the run
                                ends at the next update boundary and model.zip is saved as usual. A run that does succeed
-                               is only ended on a plateau when `patience_when_succeeding` is set. Each check is a line
-                               in learning_checks.csv; a stop writes stopped_early.json
+                               is only ended on a plateau when `patience_when_succeeding` is set. An update is one PPO
+                               rollout and its update; SAC has none, so there `steps_per_update` must say how many
+                               steps count as one. Each check is a line in learning_checks.csv; a stop writes
+                               stopped_early.json
     checkpoint_every_steps: N  a checkpoint (policy, optimiser, and the VecNormalize statistics when normalising) at the
                                first update boundary at or after every N-th step, written after that update and
                                atomically, as checkpoints/ppo_<steps>_steps.zip and ppo_vecnormalize_<steps>_steps.pkl
@@ -419,7 +421,7 @@ def _atomic(path, write):
 
 
 STOP_DEFAULTS = {'window_updates': 10, 'patience': 3, 'min_updates': 20, 'min_gain': 0.0, 'min_success': 0.02,
-                 'patience_when_succeeding': None, 'reference_return': None}
+                 'patience_when_succeeding': None, 'reference_return': None, 'steps_per_update': None}
 CHECK_COLUMNS = ['updates', 'episodes', 'return_mean', 'return_se', 'success_rate', 'best_return', 'best_success',
                  'improved', 'windows_without_gain', 'failing', 'stop']
 
@@ -437,17 +439,18 @@ def stop_settings(value):
         s[key] = int(s[key])
     for key in ('min_gain', 'min_success'):
         s[key] = float(s[key])
-    if s['patience_when_succeeding'] is not None:
-        s['patience_when_succeeding'] = int(s['patience_when_succeeding'])
+    for key in ('patience_when_succeeding', 'steps_per_update'):
+        if s[key] is not None:
+            s[key] = int(s[key])
     if s['reference_return'] is not None:
         s['reference_return'] = float(s['reference_return'])
-    if s['window_updates'] < 1 or s['patience'] < 1 or (s['patience_when_succeeding'] or 1) < 1:
-        raise ValueError('stop_if_not_learning: window_updates and the patience values must be at least 1')
+    if min(s['window_updates'], s['patience'], s['patience_when_succeeding'] or 1, s['steps_per_update'] or 1) < 1:
+        raise ValueError('stop_if_not_learning: window_updates, the patience values and steps_per_update must be at least 1')
     return s
 
 
 def not_learning(updates, window_updates=10, patience=3, min_updates=20, min_gain=0.0, min_success=0.02,
-                 patience_when_succeeding=None, reference_return=None):
+                 patience_when_succeeding=None, reference_return=None, steps_per_update=None):
     """Should this run be ended because it is not learning? `updates`: per finished update, oldest first, a pair
     (episode returns, episode successes) of the training episodes that ended in it. No simulator and no SB3: the
     trainer's callback and the replay of saved runs (tools/stop_rule_replay.py) both call this, so a replay says what
@@ -466,6 +469,7 @@ def not_learning(updates, window_updates=10, patience=3, min_updates=20, min_gai
     `patience` in a failing window, or `patience_when_succeeding` (None: never) in a window that is not failing. The
     two are apart on purpose: return that creeps up under a shaped reward while the task itself is never done is the
     failure this rule is for (card #73's port runs), and a run that does the task keeps gaining slowly for a long time.
+    `steps_per_update` is not used here: it tells the trainer's callback what an update is when the algorithm has none.
 
     Returns {'stop', 'reason', 'updates' (updates used), 'checks': one dict per window (CHECK_COLUMNS)}. `reason`:
     'no better than the untrained baseline', 'no task success and no further gain', or 'plateau'."""
@@ -555,17 +559,30 @@ def _callbacks():
         """End the run when not_learning says so (config key stop_if_not_learning). Episodes are read from the Monitor
         records in `infos` (raw, un-normalised returns, and task_success), grouped by the update they ended in, and
         judged at the rollout start after every `window_updates`-th update: the policy that is saved has had every
-        update whose data was collected. Counts from the start of this part: a continued run starts a fresh history."""
+        update whose data was collected. Counts from the start of this part: a continued run starts a fresh history.
+        An update is n_steps x n_envs steps for PPO, and the setting steps_per_update for an algorithm without rollouts
+        (SAC collects a step or a few at a time)."""
 
         def __init__(self, settings, out_dir):
             super().__init__()
             self.settings, self.out_dir = dict(settings), out_dir
-            self.updates, self.current, self.started, self.stop, self.written = [], ([], []), False, False, 0
+            self.updates, self.current, self.stop, self.written = [], ([], []), False, 0
+            self.per_update = self.origin = None
+
+        def _on_training_start(self):
+            self.origin = self.num_timesteps
+            from stable_baselines3.common.on_policy_algorithm import OnPolicyAlgorithm
+            if isinstance(self.model, OnPolicyAlgorithm):
+                self.per_update = self.model.n_steps * self.model.n_envs
+            else:
+                self.per_update = self.settings.get('steps_per_update')
+            if not self.per_update:
+                sys.exit('stop_if_not_learning needs steps_per_update for %s: it has no rollouts to count.'
+                         % type(self.model).__name__)
 
         def _on_rollout_start(self):
-            if not self.started:   # the first rollout: nothing collected yet
-                self.started = True
-                return
+            if (self.num_timesteps - self.origin) // self.per_update <= len(self.updates):
+                return   # the first rollout, or (SAC) still inside the current update
             self.updates.append(self.current)
             self.current = ([], [])
             if len(self.updates) % self.settings['window_updates']:

@@ -126,3 +126,22 @@ def test_replay_of_the_saved_run_agrees_with_the_trainer(stopped_run):
     r = stop_rule_replay.replay(updates, per_update, info['settings'])
     assert r['would_stop'] and r['stop_update'] == info['updates'] and r['reason'] == info['reason']
     assert r['checks'][-1]['return_mean'] == pytest.approx(info['last_check']['return_mean'], abs=1e-4)
+
+
+def test_sac_needs_and_uses_steps_per_update(tmp_path):
+    """SAC collects one step at a time: the rule counts updates in steps there, and says so when it was not told."""
+    pytest.importorskip('stable_baselines3')
+    with open(os.path.join(ROOT, 'configs', 'efficiency_sac_feeding.yaml')) as f:
+        cfg = yaml.safe_load(f)
+    cfg.update(env_id='assistive_mujoco/ScratchItchPanda-v0', total_timesteps=3000)
+    cfg['algo_kwargs'] = dict(cfg['algo_kwargs'], learning_starts=100, buffer_size=3000, batch_size=32)
+    cfg['policy_kwargs'] = {'net_arch': [32, 32]}
+    cfg['stop_if_not_learning'] = {'window_updates': 1, 'patience': 2, 'min_updates': 3, 'reference_return': 1e9}
+    with pytest.raises(SystemExit, match='steps_per_update'):
+        train_sb3.train(dict(cfg), 0, str(tmp_path / 'untold'))
+    cfg['stop_if_not_learning']['steps_per_update'] = 400
+    out = str(tmp_path / 'run')
+    train_sb3.train(cfg, 0, out)
+    with open(os.path.join(out, 'stopped_early.json')) as f:
+        info = json.load(f)
+    assert info['updates'] == 3 and info['steps'] == 1200 and os.path.isfile(os.path.join(out, 'model.zip'))

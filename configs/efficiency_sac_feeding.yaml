@@ -1,0 +1,27 @@
+# Efficiency experiment, arm "SAC" (docs/experiments/2026-12-13-task-pilot).
+# Stable-Baselines3's SAC at its default settings (256x256 networks, batch 256, one gradient step per environment
+# step, automatic entropy coefficient), with: a replay buffer that holds the whole budget, 5,000 random steps before
+# learning starts, observations normalised as in the PPO arms, rewards left as they are, and the step limit treated
+# as a time-out (SAC keeps bootstrapping there, which is SB3's own handling). No tuning.
+env_id: null
+env_module: assistive_mujoco
+algo: sac
+total_timesteps: 252000
+n_envs: 1
+device: cpu
+policy: MlpPolicy
+algo_kwargs:
+  learning_rate: 0.0003
+  buffer_size: 252000
+  learning_starts: 5000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+normalize: {obs: true, reward: false, clip_obs: 10.0}
+log_episode_starts: true
+torch_threads: 1
+checkpoint_every_steps: 0
+reset_retries: 10
