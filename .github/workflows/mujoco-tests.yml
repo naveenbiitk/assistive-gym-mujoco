@@ -22,6 +22,11 @@ jobs:
       matrix:
         python-version: ['3.10', '3.12']
     steps:
+      - name: Free disk space (a private repository's runner ran out of space installing torch's CUDA wheels, card #196)
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
