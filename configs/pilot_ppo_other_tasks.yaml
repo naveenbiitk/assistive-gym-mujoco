@@ -1,0 +1,34 @@
+# PPO pilot on task and robot pairs other than ScratchItchJaco (tools/task_pilot.py).
+# The settings are card #73's (configs/card73_ppo_scratchitch_jaco_mujoco.yaml: the paper's where it states them,
+# otherwise its training code), with three changes:
+#   env_id            filled in per pair by tools/task_pilot.py
+#   total_timesteps   504,000 = 70 updates of 7,200 steps, about a tenth of card #73's 5,004,000
+#   n_envs, n_steps   1 x 7200 instead of 2 x 3600: the same 36 episodes per update, one process per run so that four
+#                     runs fit the four cores of the cloud machine this pilot ran on
+# No per-task tuning: the point is a first reading of every pair under one fixed trainer.
+env_id: null
+env_module: assistive_mujoco
+algo: ppo
+total_timesteps: 504000
+n_envs: 1
+device: cpu
+policy: MlpPolicy
+policy_kwargs:
+  net_arch: {pi: [64, 64], vf: [64, 64]}
+algo_kwargs:
+  n_steps: 7200
+  batch_size: 225
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.25
+  max_grad_norm: 0.5
+  learning_rate: 0.0003
+lr_schedule: linear
+normalize: {obs: true, reward: true, clip_obs: 10.0, clip_reward: 10.0}
+time_limit_is_terminal: true
+log_episode_starts: true
+torch_threads: 1
+checkpoint_every_steps: 252000   # one checkpoint half way (35 updates)
