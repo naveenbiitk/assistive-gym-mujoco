@@ -96,6 +96,24 @@ def test_chain_restart_starts_from_the_previous_solution(jaco):
     assert not np.array_equal(rand[0][1], rand[1][1])
 
 
+def test_chain_restarts_continue_from_the_previous_solution(jaco):
+    """With too few steps to converge, a chained restart goes on from where the last one stopped, so the error keeps falling;
+    restarts that each began at the zero pose would repeat the first restart's result (null-space term off)."""
+    _, ik, _, _ = jaco
+    target_pos, target_quat = np.array([-0.58, 0.02, 0.81]), np.array([0.5, 0.5, 0.5, 0.5])
+    chain = list(ik.solutions(np.random.default_rng(0), target_pos, target_quat, max_restarts=4, max_iters=2, chain=True,
+                              null_gain=0.0))
+    errors = [c[3] for c in chain]
+    assert not chain[0][2], 'two steps should not reach this target'
+    assert all(b < a for a, b in zip(errors, errors[1:])), errors
+    # the same four restarts started from the zero pose each time (what a missing chain update would do) give one error
+    from_zero = []
+    for _ in range(2):
+        q, pos_err, rot_err = ik.solve(target_pos, target_quat, np.clip(np.zeros(len(ik.qadr)), ik.lower, ik.upper), max_iters=2)
+        from_zero.append(pos_err + rot_err)
+    assert from_zero[0] == from_zero[1] == errors[0]
+
+
 def test_chain_first_restart_starts_from_the_zero_pose_inside_the_limits(jaco):
     """The first chained restart is a function of the zero pose clipped to the joint limits (the reference's reset
     pose), not of the pose the model happens to hold."""
@@ -125,8 +143,9 @@ def test_null_space_term_moves_the_joints_not_the_hand(jaco):
 
 
 # ---------------------------------------------------------------- the env
-def test_default_option_is_random_and_reset_is_unchanged():
-    """``ik_start`` unset, ``None`` and ``'random'`` are the same reset: seeded rollouts equal byte for byte."""
+def test_default_option_is_random_and_its_spellings_give_the_same_reset():
+    """``ik_start`` unset, ``None`` and ``'random'`` are the same reset: seeded rollouts equal byte for byte. (That the default is
+    unchanged from main is shown by the frozen-solver test above and by the rollout digests in the hub record.)"""
     acts = np.random.default_rng(3).uniform(-1, 1, size=(12, 7)).astype(np.float32)
     envs = [ScratchItchJacoEnv(), ScratchItchJacoEnv(ik_start=None), ScratchItchJacoEnv(ik_start='random')]
     try:
@@ -141,7 +160,7 @@ def test_default_option_is_random_and_reset_is_unchanged():
             e.close()
 
 
-def test_default_reset_info_and_ik_calls_do_not_see_the_option(monkeypatch):
+def test_default_env_calls_the_robots_restarts_without_new_arguments(monkeypatch):
     """A default env calls the robot's restarts without the new arguments, as before the card."""
     seen = []
     from assistive_mujoco.envs.agents.robot import Robot
@@ -160,7 +179,8 @@ def test_default_reset_info_and_ik_calls_do_not_see_the_option(monkeypatch):
 
 def test_chain_reset_starts_in_the_original_codes_range_on_seeds_that_reach():
     """On three seeds whose first restart reaches the target: q0 and q5 where the original code's resets are
-    (q0 1.4-2.2, q5 1.13-1.37; its seeds 100000-100099), not spread over the circle as the default's."""
+    (q0 1.49-2.13, q5 1.13-1.37 on its seeds 100000-100099; the asserted bounds 1.2-2.4 and 1.13-1.4 are wider), not spread
+    over the circle as the default's."""
     e = ScratchItchJacoEnv(ik_start='chain')
     try:
         for seed in (100001, 100002, 100005):
