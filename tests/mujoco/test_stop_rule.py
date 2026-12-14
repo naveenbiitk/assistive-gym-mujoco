@@ -89,14 +89,19 @@ def test_settings():
         stop_settings({'patience': 0})
 
 
+# Settings no run can pass, whatever its two episodes per 400-step window return on this machine: the reference return
+# is out of reach (always failing) and so is the gain that would count as an improvement. The stop is at update 3.
+CANNOT_PASS = {'window_updates': 1, 'patience': 2, 'min_updates': 3, 'reference_return': 1e9, 'min_gain': 1e9}
+
+
 @pytest.fixture(scope='module')
 def stopped_run(tmp_path_factory):
-    """A real, very short PPO run on the port that the rule must end: its reference return is out of reach."""
+    """A real, very short PPO run on the port that the rule must end (CANNOT_PASS)."""
     pytest.importorskip('stable_baselines3')
     with open(os.path.join(ROOT, 'configs', 'pilot_ppo_other_tasks.yaml')) as f:
         cfg = yaml.safe_load(f)
     cfg.update(env_id='assistive_mujoco/ScratchItchPanda-v0', total_timesteps=8000, checkpoint_every_steps=0,
-               stop_if_not_learning={'window_updates': 1, 'patience': 2, 'min_updates': 3, 'reference_return': 1e9})
+               stop_if_not_learning=dict(CANNOT_PASS))
     cfg['algo_kwargs'] = dict(cfg['algo_kwargs'], n_steps=400, batch_size=100, n_epochs=2)
     out = str(tmp_path_factory.mktemp('stop') / 'run')
     train_sb3.train(cfg, 0, out)
@@ -107,7 +112,7 @@ def test_trainer_ends_a_failing_run_and_still_saves_the_model(stopped_run):
     with open(os.path.join(stopped_run, 'stopped_early.json')) as f:
         info = json.load(f)
     assert info['reason'] == 'no better than the untrained baseline'
-    assert info['planned_steps'] == 8000 and info['steps'] < 8000
+    assert info['planned_steps'] == 8000 and info['updates'] == 3
     assert info['steps'] == info['updates'] * 400   # decided right after that update; no further update is made
     for name in ('model.zip', 'vecnormalize.pkl', 'learning_checks.csv'):
         assert os.path.isfile(os.path.join(stopped_run, name))
@@ -136,7 +141,7 @@ def test_sac_needs_and_uses_steps_per_update(tmp_path):
     cfg.update(env_id='assistive_mujoco/ScratchItchPanda-v0', total_timesteps=3000)
     cfg['algo_kwargs'] = dict(cfg['algo_kwargs'], learning_starts=100, buffer_size=3000, batch_size=32)
     cfg['policy_kwargs'] = {'net_arch': [32, 32]}
-    cfg['stop_if_not_learning'] = {'window_updates': 1, 'patience': 2, 'min_updates': 3, 'reference_return': 1e9}
+    cfg['stop_if_not_learning'] = dict(CANNOT_PASS)
     with pytest.raises(SystemExit, match='steps_per_update'):
         train_sb3.train(dict(cfg), 0, str(tmp_path / 'untold'))
     cfg['stop_if_not_learning']['steps_per_update'] = 400
