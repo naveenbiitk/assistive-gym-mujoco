@@ -158,7 +158,7 @@ def rollout(pair, policy, seeds, model_path=None, cfg=None):
         import torch
         # as in training: several evaluations side by side must not each take every core (SAC's 256-wide networks do)
         torch.set_num_threads(int(cfg.get('torch_threads') or 1))
-        model = train_sb3._algo_class(cfg['algo'].lower()).load(model_path, device='cpu')
+        model = train_sb3.load_policy_for_eval(cfg, model_path, device='cpu')
         normalise = train_sb3.obs_normalizer(cfg, model_path)
     rows = []
     try:

@@ -339,6 +339,21 @@ def linear_schedule(initial, rollout_fraction):
     return schedule
 
 
+def load_policy_for_eval(cfg, model_path, device=None):
+    """Load trusted SB3 weights without restoring training-only LR callables.
+
+    Cloudpickle stores a Python function's bytecode, so a checkpoint made by
+    another Python minor version can crash when SB3 calls its old schedule.
+    Inference uses neither the schedule nor the optimizer's learning rate.
+    This deliberately does not change training/resume semantics.
+    """
+    algo = cfg['algo'].lower()
+    return _algo_class(algo).load(
+        model_path, device=device or cfg.get('device', 'auto'),
+        custom_objects={'learning_rate': 0., 'lr_schedule': None},
+    )
+
+
 def obs_normalizer(cfg, model_path):
     """Function applying the training run's saved observation statistics (frozen) to one observation."""
     norm = cfg.get('normalize')
@@ -805,11 +820,10 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
 
 def evaluate(cfg, model_path, n_episodes, seed, out_csv=None):
     """Roll out the deterministic policy; print and optionally save per-episode results."""
-    algo = cfg['algo'].lower()
     if seed < EVAL_SEED_OFFSET:
         sys.exit('Evaluation seed %d may replay training scenes (training uses seeds run_seed*%d+rank, below %d). Use --seed >= %d.'
                  % (seed, WORKER_SEED_STRIDE, EVAL_SEED_OFFSET, EVAL_SEED_OFFSET))
-    model = _algo_class(algo).load(model_path, device=cfg.get('device', 'auto'))
+    model = load_policy_for_eval(cfg, model_path)
     normalize = obs_normalizer(cfg, model_path)
     register_envs(cfg.get('env_module'))
     env = gym.make(cfg['env_id'])
