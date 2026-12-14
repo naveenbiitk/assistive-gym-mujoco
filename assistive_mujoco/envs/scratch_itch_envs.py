@@ -22,6 +22,8 @@ class ScratchItchSawyerEnv(ScratchItchEnv):
 
 class ScratchItchJacoEnv(ScratchItchEnv):
     robot_class = Jaco
+    # card #207: ``ik_start='chain'`` starts the Jaco's reset IK the way the original code's does (default 'random')
+    IK_STARTS = ('random', 'chain')
 
 
 class ScratchItchStretchEnv(ScratchItchEnv):

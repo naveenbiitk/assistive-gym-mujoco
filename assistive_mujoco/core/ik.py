@@ -17,6 +17,9 @@ from .transforms import quat_error
 
 
 ROT_WEIGHT = 0.5
+# PyBullet's IK pulls the joints towards the rest pose with this gain per step, inside the null space
+# of the Jacobian (``stayCloseToZeroGain`` in ``IKTrajectoryHelper::computeNullspaceVel``)
+CHAIN_NULL_GAIN = 0.001
 
 
 def quat_distance(q_target, q) -> float:
@@ -60,9 +63,16 @@ class SiteIK:
         mujoco.mj_kinematics(self.model, self.data)
         mujoco.mj_comPos(self.model, self.data)
 
-    def solve(self, target_pos, target_quat, q0, max_iters: int = 100, tol: float = 1e-4) -> Tuple[np.ndarray, float, float]:
+    def solve(self, target_pos, target_quat, q0, max_iters: int = 100, tol: float = 1e-4,
+              rest=None, null_gain: float = 0.0) -> Tuple[np.ndarray, float, float]:
         """Damped least squares from q0. Returns (q, position error, quat distance).
-        ``target_quat=None`` solves for position only (quat distance is then 0)."""
+        ``target_quat=None`` solves for position only (quat distance is then 0).
+
+        ``rest`` (a pose, one angle per joint) and ``null_gain`` add PyBullet's null-space term
+        (``IKTrajectoryHelper::computeNullspaceVel``): each step also moves ``null_gain * (rest - q)``
+        projected on the null space of the damped Jacobian, so the joints drift towards ``rest`` along
+        the arm's redundancy without moving the end effector. Without ``rest`` (the default) the step
+        is the plain damped step, as before."""
         q = np.clip(np.array(q0, dtype=np.float64), self.lower, self.upper)
         lam2 = self.damping ** 2
         rows = 3 if target_quat is None else 6
@@ -84,6 +94,10 @@ class SiteIK:
             for _ in range(len(q)):
                 Jf = J * free
                 dq = Jf.T @ np.linalg.solve(Jf @ Jf.T + lam2 * np.eye(rows), e)
+                if rest is not None:
+                    # null-space drift towards `rest` (PyBullet's IK), on the free joints only
+                    inv = Jf.T @ np.linalg.inv(Jf @ Jf.T + lam2 * np.eye(rows))
+                    dq = dq + (np.eye(len(q)) - inv @ Jf) @ (null_gain * (rest - q) * free)
                 blocked = free & (((q <= self.lower) & (dq < 0)) | ((q >= self.upper) & (dq > 0)))
                 if not blocked.any():
                     break
@@ -99,15 +113,32 @@ class SiteIK:
         return q, float(np.linalg.norm(target_pos - pos)), rot
 
     def solutions(self, rng: np.random.Generator, target_pos, target_quat, max_restarts: int = 100,
-                  success_threshold: float = 0.01, max_iters: int = 100):
+                  success_threshold: float = 0.01, max_iters: int = 100, chain: bool = False,
+                  null_gain: float = CHAIN_NULL_GAIN):
         """Solve from random starts, one per restart, and yield ``(restart number, q, reached,
         error)`` for each: ``reached`` is the reference's success test (position error and quat
         distance both below ``success_threshold``), ``error`` their sum. After each yield the
         model holds ``q`` (kinematics updated), so the caller can test the pose in the scene.
-        The caller picks the solution it prefers and puts it in ``qpos``."""
+        The caller picks the solution it prefers and puts it in ``qpos``.
+
+        ``chain=True`` starts the way the reference does (card #207): the first restart from the
+        arm's reset pose, all joints at zero held inside their limits (the pose the reference's
+        robot has when its reset calls the IK), and every later restart from the previous
+        restart's solution, not from a new random pose; the randomness is a rest pose drawn
+        uniformly inside the joint limits for each restart, which the solver's null-space term
+        (``null_gain``, PyBullet's 0.001 per step) pulls the joints towards. The IK then stays in
+        the arm configuration nearest the reset pose that reaches the target."""
+        n = len(self.qadr)
+        q_prev = np.clip(np.zeros(n), self.lower, self.upper)
         for r in range(max_restarts):
-            q0 = self.sample_lower + (self.sample_upper - self.sample_lower) * rng.random(len(self.qadr))
-            q, pos_err, rot_err = self.solve(target_pos, target_quat, q0, max_iters=max_iters)
+            if chain:
+                rest = self.lower + (self.upper - self.lower) * rng.random(n)
+                q, pos_err, rot_err = self.solve(target_pos, target_quat, q_prev, max_iters=max_iters,
+                                                 rest=rest, null_gain=null_gain)
+                q_prev = q.copy()
+            else:
+                q0 = self.sample_lower + (self.sample_upper - self.sample_lower) * rng.random(n)
+                q, pos_err, rot_err = self.solve(target_pos, target_quat, q0, max_iters=max_iters)
             yield r + 1, q, bool(pos_err < success_threshold and rot_err < success_threshold), pos_err + rot_err
 
     def random_restarts(self, rng: np.random.Generator, target_pos, target_quat, max_restarts: int = 100,

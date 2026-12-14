@@ -452,7 +452,8 @@ class Robot(Agent):
 
     # ------------------------------------------------------------------ start pose
     def ik_random_restarts(self, rng, ik, target_pos, target_quat, clearance_fn, clearance_goal: float,
-                           max_restarts: int, success_threshold: float):
+                           max_restarts: int, success_threshold: float, chain: bool = False,
+                           max_iters: Optional[int] = None):
         """Upstream's ``ik_random_restarts`` with the fork's clearance (card #85 review, finding 1).
 
         Every IK restart's solution that ``clearance_fn`` allows is ranked by, in order: no contact
@@ -468,12 +469,19 @@ class Robot(Agent):
         grid (card #85 run 3 probe). Those resets
         start closer, and ``info['human_clearance']`` reports the whole robot's clearance.
 
+        ``chain`` (default off, card #207) starts the restarts the reference's way instead (see
+        :meth:`core.ik.SiteIK.solutions`): from the arm's reset pose, each from the previous solution,
+        with ``max_iters`` steps each (None: the solver's 100). The ranking above is unchanged.
+
         Returns (reached, q or None, restarts used); the model holds q's kinematics (or the
         entry pose when q is None)."""
         q_entry = self.sim.data.qpos[self.qadr].copy()
         best_key, best_q, best_reached, used = None, None, False, 0
+        extra = {'chain': True} if chain else {}
+        if chain and max_iters is not None:
+            extra['max_iters'] = max_iters
         for used, q, reached, err in ik.solutions(rng, target_pos, target_quat, max_restarts=max_restarts,
-                                                  success_threshold=success_threshold):
+                                                  success_threshold=success_threshold, **extra):
             clearance = clearance_fn(q)
             if clearance is None:
                 continue

@@ -126,17 +126,28 @@ class AssistiveMujocoEnv(gym.Env):
     # the target is out of reach.
     ik_max_restarts = 100
     ik_success_threshold = 0.01
+    # How the reset's IK starts its restarts (card #207). 'random': each restart from a new random pose (the
+    # default and the only one most envs have). 'chain': the reference's way, from the arm's reset pose and
+    # each restart from the previous one's solution (core/ik.py ``SiteIK.solutions``); an env that has it lists it.
+    IK_STARTS = ('random',)
+    IK_START = 'random'
+    # IK steps per restart in 'chain' mode (the solver's 100, as 'random'; the reference's PyBullet IK takes up to 1000)
+    IK_CHAIN_ITERATIONS = 100
     # base searches (TOC) or random base draws before InitialPoseError: the fork's card #44
     # init_pose_max_samples (upstream: 3, then it keeps the last sample)
     init_pose_max_samples = 20
 
     def __init__(self, robot, task: str, obs_robot_len: int, time_step: Optional[float] = None,
                  n_substeps: Optional[int] = None, gravity: float = GRAVITY, render_mode: Optional[str] = None,
-                 width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT, servo_rule: Optional[str] = None):
+                 width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT, servo_rule: Optional[str] = None,
+                 ik_start: Optional[str] = None):
         super().__init__()
         self.servo_rule = self.SERVO_RULE if servo_rule is None else servo_rule
         if self.servo_rule not in self.SERVO_RULES:
             raise ValueError('servo_rule must be one of %s, got %r' % (self.SERVO_RULES, servo_rule))
+        self.ik_start = self.IK_START if ik_start is None else ik_start
+        if self.ik_start not in self.IK_STARTS:
+            raise ValueError('ik_start must be one of %s for %s, got %r' % (self.IK_STARTS, type(self).__name__, ik_start))
         self.robot = robot
         self.task = task
         self.time_step = float(self.TIME_STEP if time_step is None else time_step)
@@ -544,9 +555,12 @@ class AssistiveMujocoEnv(gym.Env):
     def _initial_pose(self, target_pos, target_quat):
         """The ranked IK restarts (:meth:`agents.robot.Robot.ik_random_restarts`) with this env's
         clearance test."""
+        extra = {}
+        if self.ik_start == 'chain':
+            extra = {'chain': True, 'max_iters': self.IK_CHAIN_ITERATIONS}
         return self.robot.ik_random_restarts(self.np_random, self.ik, target_pos, target_quat,
                                              self._initial_pose_clearance, self.human_clearance,
-                                             self.ik_max_restarts, self.ik_success_threshold)
+                                             self.ik_max_restarts, self.ik_success_threshold, **extra)
 
     def init_robot_pose(self, target_ee_pos, target_ee_quat, goals, n_start: int = 1, right_side: bool = True):
         """Upstream ``init_robot_pose``: put the robot at its start pose, by its ``placement``.

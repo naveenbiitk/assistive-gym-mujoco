@@ -498,6 +498,20 @@ rest are choices.
    The moving links and tool keep at least 8.4 cm. Reset time: mean 0.436 s, and 0.959 s on the
    resets within 5 cm, which use all 100 restarts (run 5, machine shared with card #81's
    unattended session; run 4: 0.439 and 0.965 s; run 3: 0.434 and 0.956 s).
+
+   **Where the start poses lie (card #207).** Upstream's IK restarts are a chain, not independent random
+   starts: PyBullet's IK iterates from the robot's current joints and upstream sets the joints to each restart's
+   solution before the next one, so the first restart starts from the pose the Jaco has at reset (every joint at
+   zero held inside its limits, `[0, 0.82, 0, 0.524, 0, 1.134, 0]` rad) and only the rest pose of the null-space
+   term is new each time (`0.001 * (rest - q)` per step, on the null space of the Jacobian). The Jaco's starts
+   therefore stay in the arm configuration nearest that pose (seeds 100000-100099: q0 1.73 ± 0.14, q1 1.67 ± 0.24,
+   q5 1.17 ± 0.06 rad). The port starts each restart from a new random pose and reaches both mirror configurations
+   (q0 0.52 ± 1.55, q1 0.35 ± 1.63, q5 -0.07 ± 1.16). `ik_start='chain'` (ScratchItch with the Jaco only, constructor
+   argument, default `'random'`: the reset is then unchanged bit for bit) starts the port's restarts the reference's
+   way: the first from the clipped zero pose, each next from the previous solution, with a random rest pose per restart
+   and the same null-space term in the damped-least-squares step (`SiteIK.solutions(chain=True)`, 100 steps per restart,
+   as the default). Everything after the IK solutions (the ranking, the clearances, the 100 restarts) is the default's.
+   Hub record: `experiments/2026-12-13-card207-jaco-start-range.md`.
 9. **Random draws after the IK** differ (the IK consumes different numbers), so for the
    same seed the target point on the arm differs. The parity tests replay upstream's human
    draws (`reset(options={'human_draws': ...})`).
