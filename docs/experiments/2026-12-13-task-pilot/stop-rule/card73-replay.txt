@@ -1,0 +1,6 @@
+mujoco-s0                stop at update 220 of 695 (  1584000 steps, 68.3 % of the run saved): no task success and no further gain; return -39.8, success 0.000 there; after it the run gained +15.5 return, +0.006 success
+mujoco-s1                stop at update 100 of 695 (   720000 steps, 85.6 % of the run saved): no task success and no further gain; return -61.1, success 0.000 there; after it the run gained +18.6 return, +0.000 success
+mujoco-s2                stop at update 120 of 695 (   864000 steps, 82.7 % of the run saved): no task success and no further gain; return -51.7, success 0.000 there; after it the run gained +18.9 return, +0.000 success
+upstream-s0              no stop in 695 updates; last window return 269.4, success 0.819
+upstream-s1              no stop in 695 updates; last window return 273.9, success 0.850
+upstream-s2              no stop in 695 updates; last window return 301.3, success 0.853

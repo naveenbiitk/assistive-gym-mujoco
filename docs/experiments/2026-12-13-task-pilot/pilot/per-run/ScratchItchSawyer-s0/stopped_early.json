@@ -1,0 +1,28 @@
+{
+ "reason": "no better than the untrained baseline",
+ "updates": 50,
+ "steps": 360000,
+ "planned_steps": 504000,
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -56.319
+ },
+ "last_check": {
+  "updates": 50,
+  "episodes": 360,
+  "return_mean": -98.88352810555554,
+  "return_se": 1.762113341598299,
+  "success_rate": 0.0,
+  "best_return": -103.4192723611111,
+  "best_success": 0.0,
+  "improved": false,
+  "windows_without_gain": 3,
+  "failing": true,
+  "stop": true
+ }
+}

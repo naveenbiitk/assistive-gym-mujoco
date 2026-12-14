@@ -1,0 +1,126 @@
+{
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -101.456,
+  "steps_per_update": null
+ },
+ "runs": {
+  "FeedingPR2-s0": {
+   "updates_in_run": 70,
+   "steps_in_run": 504000,
+   "would_stop": false,
+   "reason": null,
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -113.71555618611112,
+     "return_se": 1.399127094332437,
+     "success_rate": 0.0,
+     "best_return": -113.71555618611112,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -87.62143173333334,
+     "return_se": 1.408700470235731,
+     "success_rate": 0.005555555555555556,
+     "best_return": -87.62143173333334,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -71.18724645277779,
+     "return_se": 1.8558538499805908,
+     "success_rate": 0.022222222222222223,
+     "best_return": -71.18724645277779,
+     "best_success": 0.022222222222222223,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": false,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 360,
+     "return_mean": -46.85851192222222,
+     "return_se": 2.4622299179368135,
+     "success_rate": 0.06388888888888888,
+     "best_return": -46.85851192222222,
+     "best_success": 0.06388888888888888,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": false,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 360,
+     "return_mean": -27.593579133333332,
+     "return_se": 3.0079978891080414,
+     "success_rate": 0.13055555555555556,
+     "best_return": -27.593579133333332,
+     "best_success": 0.13055555555555556,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": false,
+     "stop": false
+    },
+    {
+     "updates": 60,
+     "episodes": 360,
+     "return_mean": 7.198086766666665,
+     "return_se": 3.883671607335647,
+     "success_rate": 0.2916666666666667,
+     "best_return": 7.198086766666665,
+     "best_success": 0.2916666666666667,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": false,
+     "stop": false
+    },
+    {
+     "updates": 70,
+     "episodes": 360,
+     "return_mean": 27.58096242777778,
+     "return_se": 4.026509747921296,
+     "success_rate": 0.4083333333333333,
+     "best_return": 27.58096242777778,
+     "best_success": 0.4083333333333333,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": false,
+     "stop": false
+    }
+   ],
+   "last_window": {
+    "return_mean": 27.58096242777778,
+    "success_rate": 0.4083333333333333,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": 27.58096242777778,
+    "success_rate": 0.4083333333333333,
+    "updates": 70
+   },
+   "folders": [
+    "/home/claude/runs/2026-12-13-task-pilot/runs/FeedingPR2-s0"
+   ]
+  }
+ }
+}

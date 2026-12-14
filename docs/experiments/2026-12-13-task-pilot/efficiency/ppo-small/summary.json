@@ -1,0 +1,117 @@
+{
+ "first_eval_seed": 100000,
+ "runs": {
+  "FeedingJaco-s0": {
+   "algo": "ppo",
+   "better_baseline": "zero",
+   "better_than_untrained": false,
+   "model_sha256": "017f1333d9de6fff20d013f07b9e87c2c04948f2fa4b49bc0fe56b13bb50117e",
+   "random": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 0.0006167,
+    "peak_force_max": 8.5751,
+    "peak_force_mean": 0.12334196,
+    "return_mean": -136.40539587,
+    "return_sd": 29.153094855023454,
+    "successes": 0,
+    "task_progress_mean": 0.0
+   },
+   "return_gain_over_better_baseline": {
+    "ci95_high": -4.141420630250003,
+    "ci95_low": -18.287076221,
+    "mean": -11.572763090000002
+   },
+   "successes_gained_lost_vs_better_baseline": [
+    1,
+    0
+   ],
+   "trained": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 1.6529751900000003,
+    "peak_force_max": 43.760578,
+    "peak_force_mean": 11.636899099999999,
+    "return_mean": -113.12842412999998,
+    "return_sd": 34.464842628886,
+    "successes": 1,
+    "task_progress_mean": 0.13
+   },
+   "training": {
+    "first_updates_return_mean": -146.81102686507938,
+    "last_updates_return_mean": -117.45511266666666,
+    "last_updates_success_rate": 0.007936507936507936,
+    "steps": 252000,
+    "updates_averaged": 14
+   },
+   "vecnormalize_sha256": "527db76ea874398701cf5b69dd0813b14de9f85ec5aee0f56cacbd656a22053f",
+   "zero": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 0.0,
+    "peak_force_max": 0.0,
+    "peak_force_mean": 0.0,
+    "return_mean": -101.55566103999999,
+    "return_sd": 7.396315395457709,
+    "successes": 0,
+    "task_progress_mean": 0.0
+   }
+  },
+  "FeedingJaco-s1": {
+   "algo": "ppo",
+   "better_baseline": "zero",
+   "better_than_untrained": false,
+   "model_sha256": "c628f233a1c370aead9019f55f9020f4a1d284f0e134ce3c40b075c29c79539c",
+   "random": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 0.0006167,
+    "peak_force_max": 8.5751,
+    "peak_force_mean": 0.12334196,
+    "return_mean": -136.40539587,
+    "return_sd": 29.153094855023454,
+    "successes": 0,
+    "task_progress_mean": 0.0
+   },
+   "return_gain_over_better_baseline": {
+    "ci95_high": -23.713896088250003,
+    "ci95_low": -36.9651630855,
+    "mean": -30.120003
+   },
+   "successes_gained_lost_vs_better_baseline": [
+    0,
+    0
+   ],
+   "trained": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 4.47144328,
+    "peak_force_max": 70.659233,
+    "peak_force_mean": 22.465976610000006,
+    "return_mean": -131.67566404,
+    "return_sd": 33.273645727448155,
+    "successes": 0,
+    "task_progress_mean": 0.02
+   },
+   "training": {
+    "first_updates_return_mean": -153.73916662698412,
+    "last_updates_return_mean": -131.22308112698414,
+    "last_updates_success_rate": 0.007936507936507936,
+    "steps": 252000,
+    "updates_averaged": 14
+   },
+   "vecnormalize_sha256": "c78e1f2fd8bdc87e793a2c1b16821e2ffcfaad53df97a8d328374cb21e06ac8b",
+   "zero": {
+    "episodes": 100,
+    "episodes_after_a_failed_reset": 0,
+    "mean_force_mean": 0.0,
+    "peak_force_max": 0.0,
+    "peak_force_mean": 0.0,
+    "return_mean": -101.55566103999999,
+    "return_sd": 7.396315395457709,
+    "successes": 0,
+    "task_progress_mean": 0.0
+   }
+  }
+ }
+}

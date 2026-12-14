@@ -1,0 +1,2 @@
+Stopping early after 50 updates (360000 of 504000 steps): no better than the untrained baseline
+Saved 2026-12-13-task-pilot/runs/ScratchItchSawyer-s0/model.zip after 1866.6 s

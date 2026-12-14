@@ -1,0 +1,4 @@
+Episodes in the second run's Monitor file (cut off at 489,600 steps): 2473
+Episodes in the third run's Monitor file (ended by the restart): 1041
+Return, length and success of the first 1041 episodes: identical in both files
+(columns r, l and task_success of monitor/0.monitor.csv; the third column is wall-clock time and differs)

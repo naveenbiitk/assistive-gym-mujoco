@@ -1,0 +1,393 @@
+{
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -101.556,
+  "steps_per_update": null
+ },
+ "runs": {
+  "ppo-paper-s0": {
+   "updates_in_run": 35,
+   "steps_in_run": 252000,
+   "would_stop": false,
+   "reason": null,
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -138.50074171666665,
+     "return_se": 1.7409815746058401,
+     "success_rate": 0.0,
+     "best_return": -138.50074171666665,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -114.95667927500001,
+     "return_se": 1.9170768756356698,
+     "success_rate": 0.013888888888888888,
+     "best_return": -114.95667927500001,
+     "best_success": 0.013888888888888888,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -112.008507775,
+     "return_se": 2.1635297472297936,
+     "success_rate": 0.027777777777777776,
+     "best_return": -114.95667927500001,
+     "best_success": 0.013888888888888888,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    }
+   ],
+   "last_window": {
+    "return_mean": -116.94690173333333,
+    "success_rate": 0.025,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": -112.008507775,
+    "success_rate": 0.027777777777777776,
+    "updates": 30
+   },
+   "folders": [
+    "ppo-paper/runs/FeedingJaco-s0"
+   ]
+  },
+  "ppo-paper-s1": {
+   "updates_in_run": 35,
+   "steps_in_run": 252000,
+   "would_stop": false,
+   "reason": null,
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -144.67822466666667,
+     "return_se": 2.032610651145349,
+     "success_rate": 0.0,
+     "best_return": -144.67822466666667,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -117.30222043888888,
+     "return_se": 2.5062817235653303,
+     "success_rate": 0.019444444444444445,
+     "best_return": -117.30222043888888,
+     "best_success": 0.019444444444444445,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -107.05347750833333,
+     "return_se": 2.3365264901098293,
+     "success_rate": 0.025,
+     "best_return": -107.05347750833333,
+     "best_success": 0.019444444444444445,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    }
+   ],
+   "last_window": {
+    "return_mean": -101.19601076111111,
+    "success_rate": 0.03888888888888889,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": -107.05347750833333,
+    "success_rate": 0.025,
+    "updates": 30
+   },
+   "folders": [
+    "ppo-paper/runs/FeedingJaco-s1"
+   ]
+  },
+  "ppo-small-s0": {
+   "updates_in_run": 140,
+   "steps_in_run": 252000,
+   "would_stop": true,
+   "reason": "no better than the untrained baseline",
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 90,
+     "return_mean": -149.24237912222222,
+     "return_se": 3.186755571085942,
+     "success_rate": 0.0,
+     "best_return": -149.24237912222222,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 90,
+     "return_mean": -140.14495196666667,
+     "return_se": 3.585841855525988,
+     "success_rate": 0.0,
+     "best_return": -149.24237912222222,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 90,
+     "return_mean": -138.93784565555558,
+     "return_se": 3.5827663928342965,
+     "success_rate": 0.0,
+     "best_return": -138.93784565555558,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 90,
+     "return_mean": -134.5631669,
+     "return_se": 4.792333795482017,
+     "success_rate": 0.022222222222222223,
+     "best_return": -138.93784565555558,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 90,
+     "return_mean": -129.45696074444444,
+     "return_se": 3.998527421553654,
+     "success_rate": 0.011111111111111112,
+     "best_return": -138.93784565555558,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 2,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 60,
+     "episodes": 90,
+     "return_mean": -126.46132966666666,
+     "return_se": 2.624741369618535,
+     "success_rate": 0.0,
+     "best_return": -126.46132966666666,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 70,
+     "episodes": 90,
+     "return_mean": -128.670085,
+     "return_se": 2.8790896448188397,
+     "success_rate": 0.0,
+     "best_return": -126.46132966666666,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 80,
+     "episodes": 90,
+     "return_mean": -125.99200733333333,
+     "return_se": 2.9864725909345395,
+     "success_rate": 0.0,
+     "best_return": -126.46132966666666,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 2,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 90,
+     "episodes": 90,
+     "return_mean": -132.5254513,
+     "return_se": 2.881418168535174,
+     "success_rate": 0.0,
+     "best_return": -126.46132966666666,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 3,
+     "failing": true,
+     "stop": true
+    }
+   ],
+   "last_window": {
+    "return_mean": -118.9974981888889,
+    "success_rate": 0.011111111111111112,
+    "episodes": 90
+   },
+   "best_window_by_success": {
+    "return_mean": -126.81948295555556,
+    "success_rate": 0.022222222222222223,
+    "updates": 100
+   },
+   "stop_update": 90,
+   "stop_steps": 162000,
+   "steps_saved": 90000,
+   "share_of_run_saved": 0.35714285714285715,
+   "at_stop": {
+    "return_mean": -132.5254513,
+    "success_rate": 0.0,
+    "episodes": 90
+   },
+   "return_gained_after_stop": 13.527953111111088,
+   "success_gained_after_stop": 0.011111111111111112,
+   "folders": [
+    "ppo-small/runs/FeedingJaco-s0"
+   ]
+  },
+  "ppo-small-s1": {
+   "updates_in_run": 140,
+   "steps_in_run": 252000,
+   "would_stop": true,
+   "reason": "no better than the untrained baseline",
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 90,
+     "return_mean": -156.4653809888889,
+     "return_se": 3.049263763938134,
+     "success_rate": 0.0,
+     "best_return": -156.4653809888889,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 90,
+     "return_mean": -147.13625322222222,
+     "return_se": 3.3017262839652264,
+     "success_rate": 0.0,
+     "best_return": -147.13625322222222,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 90,
+     "return_mean": -134.6809545111111,
+     "return_se": 3.2740909019622984,
+     "success_rate": 0.0,
+     "best_return": -134.6809545111111,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 90,
+     "return_mean": -144.66875513333332,
+     "return_se": 3.3134205160042325,
+     "success_rate": 0.0,
+     "best_return": -134.6809545111111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 90,
+     "return_mean": -147.88368933333334,
+     "return_se": 3.7509401003635987,
+     "success_rate": 0.0,
+     "best_return": -134.6809545111111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 2,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 60,
+     "episodes": 90,
+     "return_mean": -153.71792405555556,
+     "return_se": 3.9891178035940693,
+     "success_rate": 0.0,
+     "best_return": -134.6809545111111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 3,
+     "failing": true,
+     "stop": true
+    }
+   ],
+   "last_window": {
+    "return_mean": -135.16146596666667,
+    "success_rate": 0.0,
+    "episodes": 90
+   },
+   "best_window_by_success": {
+    "return_mean": -125.01133384444447,
+    "success_rate": 0.022222222222222223,
+    "updates": 130
+   },
+   "stop_update": 60,
+   "stop_steps": 108000,
+   "steps_saved": 144000,
+   "share_of_run_saved": 0.5714285714285714,
+   "at_stop": {
+    "return_mean": -153.71792405555556,
+    "success_rate": 0.0,
+    "episodes": 90
+   },
+   "return_gained_after_stop": 18.55645808888889,
+   "success_gained_after_stop": 0.0,
+   "folders": [
+    "ppo-small/runs/FeedingJaco-s1"
+   ]
+  }
+ }
+}

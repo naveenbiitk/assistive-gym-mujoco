@@ -128,3 +128,36 @@ def test_retry_on_a_real_failed_reset():
         seen.append((info['reset_retries'], obs.tobytes(), obs2.tobytes()))
         env.close()
     assert seen[0] == seen[1]
+
+
+def _part(folder, returns, resumed_from=None, resume_step=None):
+    """A run folder as the trainer leaves it, with one 200-step training episode per given return (4 per update)."""
+    import json
+    import yaml
+    os.makedirs(os.path.join(folder, 'monitor'))
+    os.makedirs(os.path.join(folder, 'checkpoints'))
+    cfg = {'algo': 'ppo', 'n_envs': 1, 'algo_kwargs': {'n_steps': 800}}
+    if resumed_from:
+        cfg['resumed_from_checkpoint'] = os.path.join(resumed_from, 'checkpoints', 'ppo_%d_steps.zip' % resume_step)
+        with open(os.path.join(folder, 'resume.json'), 'w') as f:
+            json.dump({'steps': resume_step}, f)
+    with open(os.path.join(folder, 'config.yaml'), 'w') as f:
+        yaml.safe_dump(cfg, f)
+    with open(os.path.join(folder, 'monitor', '0.monitor.csv'), 'w') as f:
+        f.write('#{}\nr,l,t,task_success\n' + ''.join('%s,200,0.0,0\n' % r for r in returns))
+
+
+def test_training_curve_follows_a_continued_run(tmp_path):
+    """A run cut off after its second update's checkpoint and continued: the curve has the first part up to the step
+    the second resumed at, then the second part; what the first part collected beyond that step is dropped."""
+    first, second = str(tmp_path / 'cut-off'), str(tmp_path / 'run')
+    _part(first, [1.0] * 4 + [2.0] * 4 + [99.0] * 4)             # three updates; the third was never continued from
+    _part(second, [3.0] * 4 + [4.0] * 4, resumed_from=first, resume_step=1600)
+    assert task_pilot.run_parts(second) == [first, second]
+    assert task_pilot.run_parts(first) == [first]
+    steps, returns, success = task_pilot.training_curve(second)
+    assert steps.tolist() == [800, 1600, 2400, 3200]
+    assert returns.tolist() == [1.0, 2.0, 3.0, 4.0]
+    assert success.tolist() == [0.0] * 4
+    steps, returns, _ = task_pilot.training_curve(first)          # a run in one part is read as before
+    assert steps.tolist() == [800, 1600, 2400] and returns.tolist() == [1.0, 2.0, 99.0]

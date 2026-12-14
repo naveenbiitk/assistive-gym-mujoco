@@ -1,0 +1,25 @@
+    return self.env.reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/gymnasium/wrappers/common.py", line 151, in reset
+    return super().reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/gymnasium/core.py", line 348, in reset
+    return self.env.reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/gymnasium/wrappers/common.py", line 431, in reset
+    return super().reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/gymnasium/core.py", line 348, in reset
+    return self.env.reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/gymnasium/wrappers/common.py", line 326, in reset
+    return self.env.reset(seed=seed, options=options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/assistive-gym-mujoco/assistive_mujoco/envs/dressing.py", line 167, in reset
+    self.init_robot_pose(target_ee_pos, start_quat, goals, right_side=False)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/assistive-gym-mujoco/assistive_mujoco/envs/env.py", line 567, in init_robot_pose
+    raise InitialPoseError('reset: no initial arm pose out of %d IK restarts keeps %.2f m from the '
+                           'person and clear of the wheelchair (target %s)'
+                           % (self.ik_max_restarts, self.human_clearance, np.round(target_ee_pos, 4)))
+assistive_mujoco.envs.agents.robot.InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear of the wheelchair (target [ 0.4373 -0.3105  0.951 ])

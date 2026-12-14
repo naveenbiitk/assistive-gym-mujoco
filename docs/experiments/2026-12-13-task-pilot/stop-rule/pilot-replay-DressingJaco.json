@@ -1,0 +1,127 @@
+{
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -24.257,
+  "steps_per_update": null
+ },
+ "runs": {
+  "DressingJaco-s0": {
+   "updates_in_run": 70,
+   "steps_in_run": 504000,
+   "would_stop": false,
+   "reason": null,
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -86.01747931666667,
+     "return_se": 1.548577463829015,
+     "success_rate": 0.013888888888888888,
+     "best_return": -86.01747931666667,
+     "best_success": 0.013888888888888888,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -69.44519840277778,
+     "return_se": 1.271302808297023,
+     "success_rate": 0.013888888888888888,
+     "best_return": -69.44519840277778,
+     "best_success": 0.013888888888888888,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -63.141469224999994,
+     "return_se": 1.4837086105625756,
+     "success_rate": 0.044444444444444446,
+     "best_return": -63.141469224999994,
+     "best_success": 0.044444444444444446,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 360,
+     "return_mean": -56.57813691388889,
+     "return_se": 1.378867103774431,
+     "success_rate": 0.05,
+     "best_return": -56.57813691388889,
+     "best_success": 0.044444444444444446,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 360,
+     "return_mean": -50.79469547222223,
+     "return_se": 1.5071237950656076,
+     "success_rate": 0.06944444444444445,
+     "best_return": -50.79469547222223,
+     "best_success": 0.044444444444444446,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 60,
+     "episodes": 360,
+     "return_mean": -45.49638283888889,
+     "return_se": 1.5906740819196734,
+     "success_rate": 0.06944444444444445,
+     "best_return": -45.49638283888889,
+     "best_success": 0.044444444444444446,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 70,
+     "episodes": 360,
+     "return_mean": -37.95279804722222,
+     "return_se": 1.6466881426577766,
+     "success_rate": 0.05555555555555555,
+     "best_return": -37.95279804722222,
+     "best_success": 0.044444444444444446,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    }
+   ],
+   "last_window": {
+    "return_mean": -37.95279804722222,
+    "success_rate": 0.05555555555555555,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": -45.49638283888889,
+    "success_rate": 0.06944444444444445,
+    "updates": 60
+   },
+   "folders": [
+    "/home/claude/runs/2026-12-13-task-pilot/failed/DressingJaco-s0-attempt2-cut-off",
+    "/home/claude/runs/2026-12-13-task-pilot/runs/DressingJaco-s0"
+   ]
+  }
+ }
+}
