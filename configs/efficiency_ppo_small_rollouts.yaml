@@ -1,0 +1,31 @@
+# Efficiency experiment, arm "PPO, small rollouts" (docs/experiments/2026-12-13-task-pilot).
+# configs/pilot_ppo_other_tasks.yaml with one change: an update every 1,800 steps (9 episodes) instead of every 7,200
+# (36 episodes), so the same step budget buys four times as many updates. batch_size, n_epochs and everything else
+# are the same; env_id and total_timesteps are filled in by tools/task_pilot.py.
+env_id: null
+env_module: assistive_mujoco
+algo: ppo
+total_timesteps: 252000
+n_envs: 1
+device: cpu
+policy: MlpPolicy
+policy_kwargs:
+  net_arch: {pi: [64, 64], vf: [64, 64]}
+algo_kwargs:
+  n_steps: 1800
+  batch_size: 225
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.25
+  max_grad_norm: 0.5
+  learning_rate: 0.0003
+lr_schedule: linear
+normalize: {obs: true, reward: true, clip_obs: 10.0, clip_reward: 10.0}
+time_limit_is_terminal: true
+log_episode_starts: true
+torch_threads: 1
+checkpoint_every_steps: 0
+reset_retries: 10

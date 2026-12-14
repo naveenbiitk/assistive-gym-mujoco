@@ -32,6 +32,23 @@ Optional config keys (card #73; all off by default):
     log_episode_starts: true   starts/<rank>.csv: one row per training episode with a hash of its start
                                observation, to check from the run itself that workers differ
     torch_threads: 1           torch.set_num_threads in the training process
+    reset_retries: N           a reset that raises InitialPoseError (the port found no start pose for the scene it drew)
+                               is repeated with the next draws of the env's random stream, at most N times; each failed
+                               reset is a line in reset_failures/<rank>.csv. Off (0), the error ends the run
+    stop_if_not_learning: true, or {window_updates: 10, patience: 3, min_updates: 20, min_gain: 0.0, min_success: 0.02,
+                           patience_when_succeeding: null, reference_return: null, steps_per_update: null}
+                               end a run that is failing and has stopped improving (not_learning below). Training
+                               episodes are grouped in windows of `window_updates` updates. A window improves when its
+                               mean return or its success rate beats the best earlier window by more than two standard
+                               errors (and by more than `min_gain` return). A window is failing when its success rate is
+                               at most `min_success`, or its mean return is not above `reference_return` (the mean
+                               return of an untrained baseline, when given). After `patience` windows in a row without
+                               an improvement, the last of them failing, and at least `min_updates` updates, the run
+                               ends at the next update boundary and model.zip is saved as usual. A run that does succeed
+                               is only ended on a plateau when `patience_when_succeeding` is set. An update is one PPO
+                               rollout and its update; SAC has none, so there `steps_per_update` must say how many
+                               steps count as one. Each check is a line in learning_checks.csv; a stop writes
+                               stopped_early.json
     checkpoint_every_steps: N  a checkpoint (policy, optimiser, and the VecNormalize statistics when normalising) at the
                                first update boundary at or after every N-th step, written after that update and
                                atomically, as checkpoints/ppo_<steps>_steps.zip and ppo_vecnormalize_<steps>_steps.pkl
@@ -117,6 +134,55 @@ class TimeLimitIsTerminal(gym.Wrapper):
         return obs, reward, terminated or truncated, False, info
 
 
+class RetryFailedReset(gym.Wrapper):
+    """Repeat a reset that raises ``InitialPoseError`` (config key reset_retries).
+
+    The port's resets draw a scene and search a start pose for the robot; when none keeps clear of the person and the
+    furniture they raise instead of starting in contact. In a training run that is one episode in several hundred for
+    some pairs, and it would end the run. The repeat passes no seed, so it draws the next scene of the stream the
+    failed reset left (seeded by ``reset(seed=s)``: the scene after a failure is still a function of s alone).
+    ``info['reset_retries']`` is the number of failed resets before the one that returned; `log_path` gets a line each.
+    The error is matched by name, so the trainer still imports without the MuJoCo package."""
+
+    ERROR_NAME = 'InitialPoseError'
+
+    def __init__(self, env, retries, log_path=None):
+        super().__init__(env)
+        self.retries, self.log_path, self.resets, self.failures = int(retries), log_path, 0, 0
+        if log_path is not None:
+            with open(log_path, 'w') as f:
+                f.write('reset,attempt,seed,error\n')
+
+    def reset(self, *, seed=None, options=None):
+        self.resets += 1
+        for attempt in range(self.retries + 1):
+            try:
+                obs, info = self.env.reset(seed=seed if attempt == 0 else None, options=options)
+            except RuntimeError as e:
+                if type(e).__name__ != self.ERROR_NAME or attempt == self.retries:
+                    raise
+                self.failures += 1
+                self._let_checker_see_the_repeat()
+                if self.log_path is not None:
+                    with open(self.log_path, 'a') as f:
+                        f.write('%d,%d,%s,"%s"\n' % (self.resets, attempt, '' if seed is None else seed,
+                                                    str(e).replace('"', "'")))
+                continue
+            info = dict(info, reset_retries=attempt)
+            return obs, info
+
+    def _let_checker_see_the_repeat(self):
+        """gymnasium's PassiveEnvChecker (inside gym.make's env) marks its first reset as checked before it runs it and
+        keeps that reset's result for its first step: when the first reset raises, the first step fails on the missing
+        result. Unmark it, so that the repeat is the checked first reset. Later resets are not affected."""
+        env = self.env
+        while env is not None:
+            if type(env).__name__ == 'PassiveEnvChecker' and getattr(env, '_previous_data', 0) is None \
+                    and not getattr(env, 'checked_step', True):
+                env.checked_reset = False
+            env = getattr(env, 'env', None)
+
+
 class EpisodeStartLog(gym.Wrapper):
     """One CSV row per episode that is stepped: the SHA-256 and values of its start observation (config key
     log_episode_starts). A row is written at the first step, so a reset nothing follows (the factory's reset, which
@@ -150,7 +216,7 @@ class EpisodeStartLog(gym.Wrapper):
 
 
 def make_env(env_id, rank=0, seed=0, monitor_dir=None, env_module=None, terminal_time_limit=False, start_log_dir=None,
-             part=0):
+             part=0, reset_retries=0, reset_failure_dir=None):
     """Factory for one env, wrapped in Monitor so episode returns are logged.
     `seed` is the run seed; the worker's env seed is worker_seed(seed, rank, part).
     `env_module` is imported in the worker so `env_id` is registered there."""
@@ -159,6 +225,9 @@ def make_env(env_id, rank=0, seed=0, monitor_dir=None, env_module=None, terminal
     def _init():
         register_envs(env_module)
         env = gym.make(env_id)
+        if reset_retries:
+            env = RetryFailedReset(env, reset_retries, None if reset_failure_dir is None
+                                   else os.path.join(reset_failure_dir, '%d.csv' % rank))
         if terminal_time_limit:
             env = TimeLimitIsTerminal(env)
         if start_log_dir is not None:
@@ -351,6 +420,163 @@ def _atomic(path, write):
         os.close(dir_fd)
 
 
+STOP_DEFAULTS = {'window_updates': 10, 'patience': 3, 'min_updates': 20, 'min_gain': 0.0, 'min_success': 0.02,
+                 'patience_when_succeeding': None, 'reference_return': None, 'steps_per_update': None}
+CHECK_COLUMNS = ['updates', 'episodes', 'return_mean', 'return_se', 'success_rate', 'best_return', 'best_success',
+                 'improved', 'windows_without_gain', 'failing', 'stop']
+
+
+def stop_settings(value):
+    """The stop_if_not_learning config value (true, or a mapping) as a full settings dict; None when it is off."""
+    if not value:
+        return None
+    given = {} if value is True else dict(value)
+    unknown = sorted(set(given) - set(STOP_DEFAULTS))
+    if unknown:
+        raise ValueError('stop_if_not_learning: unknown keys %s (known: %s)' % (unknown, sorted(STOP_DEFAULTS)))
+    s = dict(STOP_DEFAULTS, **given)
+    for key in ('window_updates', 'patience', 'min_updates'):
+        s[key] = int(s[key])
+    for key in ('min_gain', 'min_success'):
+        s[key] = float(s[key])
+    for key in ('patience_when_succeeding', 'steps_per_update'):
+        if s[key] is not None:
+            s[key] = int(s[key])
+    if s['reference_return'] is not None:
+        s['reference_return'] = float(s['reference_return'])
+    if min(s['window_updates'], s['patience'], s['patience_when_succeeding'] or 1, s['steps_per_update'] or 1) < 1:
+        raise ValueError('stop_if_not_learning: window_updates, the patience values and steps_per_update must be at least 1')
+    return s
+
+
+def not_learning(updates, window_updates=10, patience=3, min_updates=20, min_gain=0.0, min_success=0.02,
+                 patience_when_succeeding=None, reference_return=None, steps_per_update=None):
+    """Should this run be ended because it is not learning? `updates`: per finished update, oldest first, a pair
+    (episode returns, episode successes) of the training episodes that ended in it. No simulator and no SB3: the
+    trainer's callback and the replay of saved runs (tools/stop_rule_replay.py) both call this, so a replay says what
+    the trainer would have done.
+
+    The updates are cut into consecutive windows of `window_updates` (a last incomplete one is ignored). The first
+    window is the starting point. A later window improves when
+      * its mean return is above the best so far by more than max(min_gain, 2 standard errors of the difference), or
+      * its success rate is above the best so far by more than 2 standard errors of the difference (pooled rate).
+    An improvement makes that window's value the new best and clears the count; any other window adds one to it.
+    Because the bar is the best window and not the previous one, a slow steady climb passes as soon as it adds up to
+    more than the noise.
+
+    A window is failing when its success rate is at most `min_success`, or `reference_return` is given and its mean
+    return is not above it. The run should stop once at least `min_updates` updates are done and the count has reached
+    `patience` in a failing window, or `patience_when_succeeding` (None: never) in a window that is not failing. The
+    two are apart on purpose: return that creeps up under a shaped reward while the task itself is never done is the
+    failure this rule is for (card #73's port runs), and a run that does the task keeps gaining slowly for a long time.
+    `steps_per_update` is not used here: it tells the trainer's callback what an update is when the algorithm has none.
+
+    Returns {'stop', 'reason', 'updates' (updates used), 'checks': one dict per window (CHECK_COLUMNS)}. `reason`:
+    'no better than the untrained baseline', 'no task success and no further gain', or 'plateau'."""
+    checks, best_r, best_s, strikes, stop, below = [], None, None, 0, False, False
+    for w in range(len(updates) // window_updates):
+        group = updates[w * window_updates:(w + 1) * window_updates]
+        r = np.concatenate([np.asarray(u[0], dtype=float).ravel() for u in group])
+        k = np.concatenate([np.asarray(u[1], dtype=float).ravel() for u in group])
+        n = len(r)
+        if n == 0:   # no episode ended in the whole window: nothing to judge, and nothing against the run
+            continue
+        mean, se = float(r.mean()), float(r.std(ddof=1) / np.sqrt(n)) if n > 1 else float('inf')
+        rate = float(k.mean())
+        improved = False
+        if best_r is None:
+            best_r, best_s, improved = (mean, se), (rate, n), None
+        else:
+            if mean - best_r[0] > max(min_gain, 2.0 * float(np.hypot(se, best_r[1]))):
+                best_r, improved = (mean, se), True
+            pooled = (rate * n + best_s[0] * best_s[1]) / (n + best_s[1])
+            if rate > best_s[0] and rate - best_s[0] > 2.0 * float(np.sqrt(pooled * (1.0 - pooled) * (1.0 / n + 1.0 / best_s[1]))):
+                best_s, improved = (rate, n), True
+            strikes = 0 if improved else strikes + 1
+        below = reference_return is not None and mean <= reference_return
+        failing = bool(below or rate <= min_success)
+        limit = patience if failing else patience_when_succeeding
+        done = (w + 1) * window_updates
+        stop = bool(limit is not None and strikes >= limit and done >= min_updates)
+        checks.append({'updates': done, 'episodes': n, 'return_mean': mean, 'return_se': se, 'success_rate': rate,
+                       'best_return': best_r[0], 'best_success': best_s[0], 'improved': improved,
+                       'windows_without_gain': strikes, 'failing': failing, 'stop': stop})
+        if stop:
+            break
+    reason = None
+    if stop:
+        reason = ('no better than the untrained baseline' if below else
+                  'no task success and no further gain' if checks[-1]['failing'] else 'plateau')
+    return {'stop': stop, 'reason': reason, 'updates': checks[-1]['updates'] if checks else 0, 'checks': checks}
+
+
+def _stop_rule_callback(settings, out_dir):
+    """The SB3 callback that applies not_learning during training (its own factory: SB3 is imported lazily)."""
+    from stable_baselines3.common.callbacks import BaseCallback
+
+    class StopIfNotLearning(BaseCallback):
+        """End the run when not_learning says so (config key stop_if_not_learning). Episodes are read from the Monitor
+        records in `infos` (raw, un-normalised returns, and task_success), grouped by the update they ended in, and
+        judged at the rollout start after every `window_updates`-th update: the policy that is saved has had every
+        update whose data was collected. Counts from the start of this part: a continued run starts a fresh history.
+        An update is n_steps x n_envs steps for PPO, and the setting steps_per_update for an algorithm without rollouts
+        (SAC collects a step or a few at a time)."""
+
+        def __init__(self, settings, out_dir):
+            super().__init__()
+            self.settings, self.out_dir = dict(settings), out_dir
+            self.updates, self.current, self.stop, self.written = [], ([], []), False, 0
+            self.per_update = self.origin = None
+
+        def _on_training_start(self):
+            self.origin = self.num_timesteps
+            from stable_baselines3.common.on_policy_algorithm import OnPolicyAlgorithm
+            if isinstance(self.model, OnPolicyAlgorithm):
+                self.per_update = self.model.n_steps * self.model.n_envs
+            else:
+                self.per_update = self.settings.get('steps_per_update')
+            if not self.per_update:
+                sys.exit('stop_if_not_learning needs steps_per_update for %s: it has no rollouts to count.'
+                         % type(self.model).__name__)
+
+        def _on_rollout_start(self):
+            if (self.num_timesteps - self.origin) // self.per_update <= len(self.updates):
+                return   # the first rollout, or (SAC) still inside the current update
+            self.updates.append(self.current)
+            self.current = ([], [])
+            if len(self.updates) % self.settings['window_updates']:
+                return
+            decision = not_learning(self.updates, **self.settings)
+            path = os.path.join(self.out_dir, 'learning_checks.csv')
+            with open(path, 'a') as f:
+                if not self.written:
+                    f.write(','.join(CHECK_COLUMNS) + '\n')
+                for c in decision['checks'][self.written:]:
+                    f.write(','.join(str(c[k]) for k in CHECK_COLUMNS) + '\n')
+            self.written = len(decision['checks'])
+            if decision['stop']:
+                self.stop = True
+                info = {'reason': decision['reason'], 'updates': decision['updates'], 'steps': int(self.num_timesteps),
+                        'planned_steps': int(self.model._total_timesteps), 'settings': self.settings,
+                        'last_check': decision['checks'][-1]}
+                def write(tmp):
+                    with open(tmp, 'w') as f:
+                        f.write(json.dumps(info, indent=1) + '\n')
+                _atomic(os.path.join(self.out_dir, 'stopped_early.json'), write)
+                print('Stopping early after %d updates (%d of %d steps): %s' % (
+                    info['updates'], info['steps'], info['planned_steps'], info['reason']), flush=True)
+
+        def _on_step(self):
+            for info in self.locals.get('infos') or ():
+                ep = info.get('episode')
+                if ep is not None:
+                    self.current[0].append(float(ep['r']))
+                    self.current[1].append(float(ep.get('task_success', info.get('task_success', 0.0)) or 0.0))
+            return not self.stop
+
+    return StopIfNotLearning(settings, out_dir)
+
+
 def _callbacks():
     """The trainer's two small SB3 callbacks (SB3 is imported lazily elsewhere in this module)."""
     from stable_baselines3.common.callbacks import BaseCallback
@@ -473,6 +699,10 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
         sys.exit('Need n_envs <= %d and 0 <= seed < %d so training seeds stay disjoint and below the evaluation seeds.'
                  % (WORKER_SEED_STRIDE, EVAL_SEED_OFFSET // WORKER_SEED_STRIDE))
     continuing = bool(resume_from and part)
+    try:
+        stop_rule = stop_settings(cfg.get('stop_if_not_learning'))
+    except ValueError as e:
+        sys.exit(str(e))
     stats_path = None
     if continuing:
         if algo != 'ppo':
@@ -510,8 +740,13 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
     if cfg.get('torch_threads'):
         import torch
         torch.set_num_threads(int(cfg['torch_threads']))
+    reset_retries, reset_failure_dir = int(cfg.get('reset_retries') or 0), None
+    if reset_retries:
+        reset_failure_dir = os.path.join(out_dir, 'reset_failures')
+        os.makedirs(reset_failure_dir)
     fns = [make_env(env_id, rank=i, seed=seed, monitor_dir=monitor_dir, env_module=env_module,
-                    terminal_time_limit=bool(cfg.get('time_limit_is_terminal')), start_log_dir=start_log_dir, part=part)
+                    terminal_time_limit=bool(cfg.get('time_limit_is_terminal')), start_log_dir=start_log_dir, part=part,
+                    reset_retries=reset_retries, reset_failure_dir=reset_failure_dir)
            for i in range(n_envs)]
     venv = SubprocVecEnv(fns, start_method='forkserver') if n_envs > 1 else DummyVecEnv(fns)
     venv = wrap_normalize(cfg, venv, stats_path)
@@ -553,6 +788,8 @@ def train(cfg, seed, out_dir, resume_from=None, part=0, stop_after_updates=None)
         steps -= int(model.num_timesteps)
         if steps <= 0:
             sys.exit('The checkpoint is already at %d of %d steps.' % (model.num_timesteps, cfg['total_timesteps']))
+    if stop_rule:
+        callbacks.append(_stop_rule_callback(stop_rule, out_dir))
     t0 = time.time()
     model.learn(total_timesteps=steps, callback=callbacks or None, progress_bar=False,
                 reset_num_timesteps=not resume_from)

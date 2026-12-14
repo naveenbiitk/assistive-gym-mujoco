@@ -123,3 +123,5 @@ MUJOCO_LOG.TXT
 !tests/mujoco/reference/**/*.json
 # the index of a robot's visual meshes (card #192) is an input of assets/build.py
 !assistive_mujoco/envs/assets/*/visuals.json
+# experiment records under docs/experiments/ keep their JSON summaries (the *.json rule above is for run outputs)
+!docs/experiments/**/*.json

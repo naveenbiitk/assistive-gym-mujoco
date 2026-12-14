@@ -75,3 +75,54 @@ def test_normalized_run_saves_statistics_and_evaluates(tmp_path):
     with pytest.raises(SystemExit):
         train_sb3.obs_normalizer(cfg, model)
     assert train_sb3.obs_normalizer({'env_id': ENV_ID}, model)(obs) is obs  # no normalize key: unchanged
+
+
+class InitialPoseError(RuntimeError):
+    """Stands in for the port's error of the same name: the trainer matches it by name."""
+
+
+class _FailsSometimes(gym.Env):
+    """reset() draws a number from the env's stream and raises when it is below `p_fail`; the observation is the draw."""
+    observation_space = gym.spaces.Box(0, 1, (1,))
+    action_space = gym.spaces.Box(-1, 1, (1,))
+
+    def __init__(self, p_fail, error=InitialPoseError):
+        self.p_fail, self.error = p_fail, error
+
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        draw = self.np_random.random()
+        if draw < self.p_fail:
+            raise self.error('no start pose')
+        return np.array([draw], dtype=np.float32), {}
+
+    def step(self, action):
+        return np.zeros(1, dtype=np.float32), 0.0, False, True, {}
+
+
+def test_retry_failed_reset_draws_the_next_scene(tmp_path):
+    """Card-less pilot of the other tasks: a failed reset is repeated without a seed, so the episode that starts is the
+    first scene of the seeded stream that has a start pose, the same every time, and each failure is logged."""
+    log = str(tmp_path / '0.csv')
+    env = train_sb3.RetryFailedReset(_FailsSometimes(0.5), retries=50, log_path=log)
+    seeds = range(40)
+    first = [env.reset(seed=s) for s in seeds]
+    retries = [info['reset_retries'] for _, info in first]
+    assert 0 in retries and max(retries) > 0                      # both cases occur
+    for s, (obs, info) in zip(seeds, first):
+        rng = np.random.default_rng(s)                             # gymnasium's np_random for reset(seed=s)
+        draws = [rng.random() for _ in range(info['reset_retries'] + 1)]
+        assert all(d < 0.5 for d in draws[:-1]) and obs[0] == np.float32(draws[-1])
+    with open(log) as f:
+        assert len(f.readlines()) == 1 + sum(retries) == 1 + env.failures
+
+
+def test_retry_failed_reset_gives_up_and_passes_other_errors():
+    env = train_sb3.RetryFailedReset(_FailsSometimes(1.0), retries=3)
+    with pytest.raises(InitialPoseError):
+        env.reset(seed=0)
+    assert env.failures == 3                                       # three repeats, then the fourth failure is raised
+    env = train_sb3.RetryFailedReset(_FailsSometimes(1.0, error=RuntimeError), retries=3)
+    with pytest.raises(RuntimeError):
+        env.reset(seed=0)
+    assert env.failures == 0                                       # another error is not a failed start-pose search
