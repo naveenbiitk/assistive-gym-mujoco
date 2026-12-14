@@ -155,6 +155,9 @@ def rollout(pair, policy, seeds, model_path=None, cfg=None):
     train_sb3.register_envs('assistive_mujoco')
     env = train_sb3.RetryFailedReset(gym.make(env_id(pair)), RESET_RETRIES)
     if policy == 'trained':
+        import torch
+        # as in training: several evaluations side by side must not each take every core (SAC's 256-wide networks do)
+        torch.set_num_threads(int(cfg.get('torch_threads') or 1))
         model = train_sb3._algo_class(cfg['algo'].lower()).load(model_path, device='cpu')
         normalise = train_sb3.obs_normalizer(cfg, model_path)
     rows = []
@@ -291,9 +294,32 @@ def summarise(evals):
     return out
 
 
+def run_parts(run):
+    """The run's folders in the order they ran: `run` itself, preceded by the parts it was continued from. A continued
+    part's config.yaml names the checkpoint it started from (the trainer writes `resumed_from_checkpoint`), and that
+    checkpoint lies in the part before it."""
+    parts = [run]
+    while True:
+        with open(os.path.join(parts[0], 'config.yaml')) as f:
+            checkpoint = yaml.safe_load(f).get('resumed_from_checkpoint')
+        if not checkpoint:
+            return parts
+        parts.insert(0, os.path.dirname(os.path.dirname(checkpoint)))
+
+
 def training_curve(run):
-    """(steps, mean training episode return per update) from the run's Monitor file: 36 episodes of 200 steps per update."""
+    """(steps, mean training episode return per update, success rate per update) from the run's Monitor file: 36
+    episodes of 200 steps per update. A run that was continued from a checkpoint is read across its parts, each from
+    the step it resumed at (as the stop rule's replay does)."""
     import pandas as pd
+    parts = run_parts(run)
+    if len(parts) > 1:
+        sys.path.insert(0, TOOLS)
+        import stop_rule_replay
+        updates, per_update = stop_rule_replay.run_updates(parts)
+        xs = [u for u, (r, _) in enumerate(updates) if len(r)]
+        return (np.array([(u + 1) * per_update for u in xs]), np.array([np.mean(updates[u][0]) for u in xs]),
+                np.array([np.mean(updates[u][1]) for u in xs]))
     files = sorted(f for f in os.listdir(os.path.join(run, 'monitor')) if f.endswith('.monitor.csv'))
     ep = pd.concat([pd.read_csv(os.path.join(run, 'monitor', f), skiprows=1) for f in files])
     with open(os.path.join(run, 'config.yaml')) as f:
@@ -320,6 +346,12 @@ def cmd_report(a):
         s['training'] = {'steps': int(steps[-1]), 'first_updates_return_mean': float(ret[:k].mean()),
                          'last_updates_return_mean': float(ret[-k:].mean()), 'updates_averaged': k,
                          'last_updates_success_rate': float(succ[-k:].mean())}
+        parts = run_parts(run)
+        if len(parts) > 1:   # a run that was interrupted and continued: where each later part picked up
+            s['training']['continued_at_steps'] = []
+            for part in parts[1:]:
+                with open(os.path.join(part, 'resume.json')) as f:
+                    s['training']['continued_at_steps'].append(int(json.load(f)['steps']))
         stopped = os.path.join(run, 'stopped_early.json')
         if os.path.exists(stopped):
             with open(stopped) as f:

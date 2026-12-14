@@ -1,0 +1,4 @@
+ppo-paper-s0             no stop in  35 updates; last window return -116.9, success 0.025
+ppo-paper-s1             no stop in  35 updates; last window return -101.2, success 0.039
+ppo-small-s0             stop at update  90 of 140 (   162000 steps, 35.7 % of the run saved): no better than the untrained baseline; return -132.5, success 0.000 there; after it the run gained +13.5 return, +0.011 success
+ppo-small-s1             stop at update  60 of 140 (   108000 steps, 57.1 % of the run saved): no better than the untrained baseline; return -153.7, success 0.000 there; after it the run gained +18.6 return, +0.000 success

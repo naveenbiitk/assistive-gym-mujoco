@@ -1,0 +1,7 @@
+ArmManipulationJaco-s0   stop at update  40 of  70 (   288000 steps, 42.9 % of the run saved): no better than the untrained baseline; return -223.4, success 0.000 there; after it the run gained -4.0 return, +0.000 success
+DressingJaco-s0          no stop in  70 updates; last window return -38.0, success 0.056
+FeedingJaco-s0           no stop in  70 updates; last window return -78.3, success 0.050
+FeedingPR2-s0            no stop in  70 updates; last window return 27.6, success 0.408
+FeedingSawyer-s0         no stop in  70 updates; last window return -120.8, success 0.017
+ScratchItchPanda-s0      no stop in  70 updates; last window return -41.8, success 0.000
+ScratchItchSawyer-s0     stop at update  50 of  50 (   360000 steps,  0.0 % of the run saved): no better than the untrained baseline; return -98.9, success 0.000 there; after it the run gained +0.0 return, +0.000 success

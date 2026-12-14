@@ -1,0 +1,111 @@
+{
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -56.319,
+  "steps_per_update": null
+ },
+ "runs": {
+  "ScratchItchSawyer-s0": {
+   "updates_in_run": 50,
+   "steps_in_run": 360000,
+   "would_stop": true,
+   "reason": "no better than the untrained baseline",
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -117.607200925,
+     "return_se": 1.8201218129423737,
+     "success_rate": 0.0,
+     "best_return": -117.607200925,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -103.4192723611111,
+     "return_se": 1.7302819916742507,
+     "success_rate": 0.0,
+     "best_return": -103.4192723611111,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -104.8578116138889,
+     "return_se": 2.114569748397853,
+     "success_rate": 0.0,
+     "best_return": -103.4192723611111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 360,
+     "return_mean": -101.27199914999998,
+     "return_se": 1.9139684410024584,
+     "success_rate": 0.0,
+     "best_return": -103.4192723611111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 2,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 360,
+     "return_mean": -98.88352810555554,
+     "return_se": 1.762113341598299,
+     "success_rate": 0.0,
+     "best_return": -103.4192723611111,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 3,
+     "failing": true,
+     "stop": true
+    }
+   ],
+   "last_window": {
+    "return_mean": -98.88352810555554,
+    "success_rate": 0.0,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": -98.88352810555554,
+    "success_rate": 0.0,
+    "updates": 50
+   },
+   "stop_update": 50,
+   "stop_steps": 360000,
+   "steps_saved": 0,
+   "share_of_run_saved": 0.0,
+   "at_stop": {
+    "return_mean": -98.88352810555554,
+    "success_rate": 0.0,
+    "episodes": 360
+   },
+   "return_gained_after_stop": 0.0,
+   "success_gained_after_stop": 0.0,
+   "folders": [
+    "/home/claude/runs/2026-12-13-task-pilot/runs/ScratchItchSawyer-s0"
+   ]
+  }
+ }
+}

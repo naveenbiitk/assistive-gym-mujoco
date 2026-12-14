@@ -1,0 +1,126 @@
+{
+ "settings": {
+  "window_updates": 10,
+  "patience": 3,
+  "min_updates": 20,
+  "min_gain": 0.0,
+  "min_success": 0.02,
+  "patience_when_succeeding": null,
+  "reference_return": -56.511,
+  "steps_per_update": null
+ },
+ "runs": {
+  "ScratchItchPanda-s0": {
+   "updates_in_run": 70,
+   "steps_in_run": 504000,
+   "would_stop": false,
+   "reason": null,
+   "checks": [
+    {
+     "updates": 10,
+     "episodes": 360,
+     "return_mean": -74.03222375555556,
+     "return_se": 1.3067311202386802,
+     "success_rate": 0.0,
+     "best_return": -74.03222375555556,
+     "best_success": 0.0,
+     "improved": null,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 20,
+     "episodes": 360,
+     "return_mean": -59.992635022222224,
+     "return_se": 0.9665203770034141,
+     "success_rate": 0.0,
+     "best_return": -59.992635022222224,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 30,
+     "episodes": 360,
+     "return_mean": -54.98408860833333,
+     "return_se": 1.1457228919711004,
+     "success_rate": 0.0,
+     "best_return": -54.98408860833333,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 40,
+     "episodes": 360,
+     "return_mean": -51.361162588888895,
+     "return_se": 1.2581981647311973,
+     "success_rate": 0.0,
+     "best_return": -51.361162588888895,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 50,
+     "episodes": 360,
+     "return_mean": -46.66978442777777,
+     "return_se": 1.0127209477720305,
+     "success_rate": 0.0,
+     "best_return": -46.66978442777777,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 60,
+     "episodes": 360,
+     "return_mean": -43.485043141666665,
+     "return_se": 1.02846165936778,
+     "success_rate": 0.0,
+     "best_return": -43.485043141666665,
+     "best_success": 0.0,
+     "improved": true,
+     "windows_without_gain": 0,
+     "failing": true,
+     "stop": false
+    },
+    {
+     "updates": 70,
+     "episodes": 360,
+     "return_mean": -41.83901427777778,
+     "return_se": 1.00588675429452,
+     "success_rate": 0.0,
+     "best_return": -43.485043141666665,
+     "best_success": 0.0,
+     "improved": false,
+     "windows_without_gain": 1,
+     "failing": true,
+     "stop": false
+    }
+   ],
+   "last_window": {
+    "return_mean": -41.83901427777778,
+    "success_rate": 0.0,
+    "episodes": 360
+   },
+   "best_window_by_success": {
+    "return_mean": -41.83901427777778,
+    "success_rate": 0.0,
+    "updates": 70
+   },
+   "folders": [
+    "/home/claude/runs/2026-12-13-task-pilot/runs/ScratchItchPanda-s0"
+   ]
+  }
+ }
+}

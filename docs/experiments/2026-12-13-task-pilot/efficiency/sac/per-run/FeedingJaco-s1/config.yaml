@@ -1,0 +1,26 @@
+env_id: assistive_mujoco/FeedingJaco-v0
+env_module: assistive_mujoco
+algo: sac
+total_timesteps: 252000
+n_envs: 1
+device: cpu
+policy: MlpPolicy
+algo_kwargs:
+  learning_rate: 0.0003
+  buffer_size: 252000
+  learning_starts: 5000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 1
+  ent_coef: auto
+normalize:
+  obs: true
+  reward: false
+  clip_obs: 10.0
+log_episode_starts: true
+torch_threads: 1
+checkpoint_every_steps: 0
+reset_retries: 10
+seed: 1

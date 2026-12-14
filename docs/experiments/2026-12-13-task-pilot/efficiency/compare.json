@@ -1,0 +1,128 @@
+{
+ "ppo-paper": {
+  "batch": "/home/claude/runs/2026-12-13-feeding-efficiency/ppo-paper",
+  "every_run_above_every_ppo-paper_run": null,
+  "return_max_over_runs": -92.50578635,
+  "return_mean_over_runs": -103.60126683499999,
+  "return_min_over_runs": -114.69674732,
+  "runs": {
+   "FeedingJaco-s0": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": -4.685630853499999,
+     "ci95_low": -20.98428711075,
+     "mean": -13.14108628
+    },
+    "mean_force_mean": 1.24935772,
+    "peak_force_mean": 10.908242050000002,
+    "return_mean": -114.69674732,
+    "return_sd": 41.99599152568411,
+    "steps": 252000,
+    "successes": 3
+   },
+   "FeedingJaco-s1": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": 18.8617342025,
+     "ci95_low": -0.18473413200000208,
+     "mean": 9.049874689999998
+    },
+    "mean_force_mean": 1.4076742299999998,
+    "peak_force_mean": 9.93611654,
+    "return_mean": -92.50578635,
+    "return_sd": 47.50459463468692,
+    "steps": 252000,
+    "successes": 4
+   }
+  },
+  "successes_total": 7
+ },
+ "ppo-small": {
+  "batch": "/home/claude/runs/2026-12-13-feeding-efficiency/ppo-small",
+  "every_run_above_every_ppo-paper_run": false,
+  "return_max_over_runs": -113.12842412999998,
+  "return_mean_over_runs": -122.40204408499999,
+  "return_min_over_runs": -131.67566404,
+  "runs": {
+   "FeedingJaco-s0": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": -4.141420630250003,
+     "ci95_low": -18.287076221,
+     "mean": -11.572763090000002
+    },
+    "mean_force_mean": 1.6529751900000003,
+    "peak_force_mean": 11.636899099999999,
+    "return_mean": -113.12842412999998,
+    "return_sd": 34.464842628886,
+    "steps": 252000,
+    "successes": 1
+   },
+   "FeedingJaco-s1": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": -23.713896088250003,
+     "ci95_low": -36.9651630855,
+     "mean": -30.120003
+    },
+    "mean_force_mean": 4.47144328,
+    "peak_force_mean": 22.465976610000006,
+    "return_mean": -131.67566404,
+    "return_sd": 33.273645727448155,
+    "steps": 252000,
+    "successes": 0
+   }
+  },
+  "successes_total": 1
+ },
+ "sac": {
+  "batch": "/home/claude/runs/2026-12-13-feeding-efficiency/sac",
+  "every_run_above_every_ppo-paper_run": true,
+  "return_max_over_runs": -46.05005764000001,
+  "return_mean_over_runs": -61.398525465000006,
+  "return_min_over_runs": -76.74699329,
+  "runs": {
+   "FeedingJaco-s0": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": 35.954967730999996,
+     "ci95_low": 14.219582317250003,
+     "mean": 24.808667749999998
+    },
+    "mean_force_mean": 2.6743771400000007,
+    "peak_force_mean": 19.51438522,
+    "return_mean": -76.74699329,
+    "return_sd": 55.948641610086675,
+    "steps": 252000,
+    "successes": 4
+   },
+   "FeedingJaco-s1": {
+    "baseline_return_mean": -101.55566103999999,
+    "better_baseline": "zero",
+    "episodes": 100,
+    "gain": {
+     "ci95_high": 68.97302060125,
+     "ci95_low": 42.26872492299999,
+     "mean": 55.5056034
+    },
+    "mean_force_mean": 2.3250252700000003,
+    "peak_force_mean": 21.879879470000002,
+    "return_mean": -46.05005764000001,
+    "return_sd": 68.09751693340907,
+    "steps": 252000,
+    "successes": 9
+   }
+  },
+  "successes_total": 13
+ }
+}

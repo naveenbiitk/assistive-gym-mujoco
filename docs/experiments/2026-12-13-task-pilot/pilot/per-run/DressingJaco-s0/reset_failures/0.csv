@@ -1,0 +1,4 @@
+reset,attempt,seed,error
+282,0,,"reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear of the wheelchair (target [ 0.4271 -0.3225  0.9519])"
+461,0,,"reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear of the wheelchair (target [ 0.4144 -0.3139  0.9551])"
+495,0,,"reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear of the wheelchair (target [ 0.4113 -0.2859  0.9535])"
