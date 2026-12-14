@@ -75,3 +75,16 @@ on the same reset hashes.
 python tools/feeding_geometric.py --first 130000 --count 100 --out run/geometric.csv
 python tools/feeding_checkpoint_summary.py run/base.csv run/geometric.csv
 ```
+
+### Render the GIF
+
+From the repository root, on a headless machine with an EGL driver:
+
+~~~bash
+MUJOCO_GL=egl python -m tools.record_feeding_geometric --seed 130002 --out feeding-pr2.gif
+~~~
+
+The renderer replays the same policy and saves a full per-step CSV beside the
+GIF. The camera and text overlay do not change dynamics. The committed
+6.9-second GIF is an illustrative success selected from the primary test
+block, not a replacement for the full benchmark.
