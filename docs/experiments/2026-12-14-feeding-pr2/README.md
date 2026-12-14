@@ -55,3 +55,23 @@ The evaluator skips the saved Python learning-rate callable, which is not
 used by inference. Without this override, the supplied PPO archive's Python
 3.13 callable crashed inside SB3 policy initialization on Python 3.12.
 This does not change how the repository's standard resume path works.
+
+## Independently screened geometric control
+
+A second, nonlearning candidate uses the PR2 spoon-site Jacobian with
+damped least squares. It holds the starting spoon orientation, moves toward
+a fixed offset below the simulated mouth, and holds position after six
+pieces are delivered. It does not inspect particles, modify physics, or
+sample alternative futures. It does require simulator state (including
+the exact mouth target and success counter), so it is not an
+observation-matched RL comparison or a deployable controller.
+
+The direct and staged variants were explored on seeds 120000–120015.
+The direct variant was frozen before either fresh 100-episode block
+(130000–130099 and 131000–131099). Both are compared to the same frozen PPO
+on the same reset hashes.
+
+```bash
+python tools/feeding_geometric.py --first 130000 --count 100 --out run/geometric.csv
+python tools/feeding_checkpoint_summary.py run/base.csv run/geometric.csv
+```

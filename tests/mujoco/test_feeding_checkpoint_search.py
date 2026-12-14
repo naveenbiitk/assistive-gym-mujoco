@@ -49,3 +49,25 @@ def test_eval_checkpoint_ignores_training_schedule(tmp_path):
         saved = load_policy_for_eval({'algo': 'ppo', 'device': 'cpu'}, path)
         actual, _ = saved.predict(obs, deterministic=True)
         np.testing.assert_array_equal(actual, expected)
+
+
+def test_geometric_action_is_finite_directional_and_bounded():
+    from tools.feeding_geometric import damped_action
+
+    jpos = np.eye(3, 7)
+    jrot = np.pad(np.eye(3), ((0, 0), (3, 1)))
+    action = damped_action(jpos, jrot, np.array([.3, 0., 0.]), np.zeros(3), .10)
+    assert 0 < action[0] <= .82
+    np.testing.assert_array_equal(action[1:], np.zeros(6))
+    np.testing.assert_array_equal(
+        damped_action(0 * jpos, 0 * jrot, np.ones(3), np.zeros(3), .1), np.zeros(7))
+
+
+def test_geometric_controller_matches_seeded_rollout_and_real_task():
+    from tools.feeding_geometric import evaluate
+
+    a, = evaluate(120000, 1)
+    b, = evaluate(120000, 1)
+    assert a == b
+    assert a[1] == int(a[2] >= 6) and 0 <= a[2] <= 8
+    assert np.isfinite(a[3:-1]).all()
