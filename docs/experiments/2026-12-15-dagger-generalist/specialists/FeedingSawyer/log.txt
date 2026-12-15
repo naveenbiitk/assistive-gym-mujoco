@@ -1,0 +1,24 @@
+17:17:20 pairs FeedingSawyer obs 58 act 7
+17:17:38 round 0 teacher (clean episodes): FeedingSawyer 64/75
+17:17:38 student: 12678151 parameters, device cuda
+17:17:55     fit: 30000 samples, 450 steps, final loss 0.00071
+17:18:02 round 0 dev: mean 0.250 | FeedingSawyer 5/20
+17:18:28     fit: 46000 samples, 276 steps, final loss 0.00117
+17:18:34 round 1 dev: mean 0.100 | FeedingSawyer 2/20
+17:19:07     fit: 62000 samples, 372 steps, final loss 0.00059
+17:19:14 round 2 dev: mean 0.500 | FeedingSawyer 10/20
+17:19:53     fit: 78000 samples, 468 steps, final loss 0.00025
+17:20:00 round 3 dev: mean 0.550 | FeedingSawyer 11/20
+17:20:48     fit: 94000 samples, 552 steps, final loss 0.00012
+17:20:55 round 4 dev: mean 0.600 | FeedingSawyer 12/20
+17:21:47     fit: 110000 samples, 648 steps, final loss 0.00007
+17:21:54 round 5 dev: mean 0.650 | FeedingSawyer 13/20
+17:22:52     fit: 126000 samples, 744 steps, final loss 0.00004
+17:22:59 round 6 dev: mean 0.700 | FeedingSawyer 14/20
+17:23:59     fit: 142000 samples, 840 steps, final loss 0.00003
+17:24:07 round 7 dev: mean 0.750 | FeedingSawyer 15/20
+17:25:13     fit: 158000 samples, 936 steps, final loss 0.00002
+17:25:21 round 8 dev: mean 0.750 | FeedingSawyer 15/20
+17:25:21 best dev 0.750 at runs/distill/spec_FeedingSawyer/student_r7.pt
+17:25:38 TEST FeedingSawyer            teacher 64/75  student 36/50  peak 5.9 N
+17:25:38 TEST mean success 0.720 over 1 pairs, 498 s

@@ -1,0 +1,331 @@
+{
+ "args": {
+  "pairs": "ArmManipulationBaxter",
+  "out": "runs/distill/spec_ArmManipulationBaxter",
+  "rounds": 8,
+  "teacher_eps": 150,
+  "eps": 80,
+  "dev_eps": 20,
+  "test_eps": 50,
+  "noise": 0.15,
+  "beta0": 0.5,
+  "width": 1024,
+  "depth": 6,
+  "epochs": 30,
+  "epochs_later": 12,
+  "batch": 2048,
+  "lr": 0.001,
+  "workers": 6,
+  "train_threads": 4,
+  "seed": 0,
+  "device": "auto"
+ },
+ "device": "cuda",
+ "dims": {
+  "ArmManipulationBaxter": [
+   105,
+   14
+  ]
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "loss": 0.000903051026398316,
+   "samples": 30000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 6,
+     "success_rate": 0.3,
+     "mean_return": -184.66848227260908,
+     "mean_peak_n": 190.43123824557946,
+     "p95_peak_n": 505.03389603994776
+    }
+   },
+   "dev_mean": 0.3,
+   "elapsed_s": 72.77032589912415,
+   "collect": {
+    "beta": 0.5,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 41,
+      "success_rate": 0.5125,
+      "mean_return": -204.93384088054205,
+      "mean_peak_n": 339.8402640246037,
+      "p95_peak_n": 783.790122984571
+     }
+    }
+   }
+  },
+  {
+   "round": 1,
+   "loss": 0.0007545646198559553,
+   "samples": 46000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 5,
+     "success_rate": 0.25,
+     "mean_return": -191.9009272197165,
+     "mean_peak_n": 209.8897213786147,
+     "p95_peak_n": 513.373716291418
+    }
+   },
+   "dev_mean": 0.25,
+   "elapsed_s": 119.87198805809021,
+   "collect": {
+    "beta": 0.25,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 45,
+      "success_rate": 0.5625,
+      "mean_return": -190.64112578395333,
+      "mean_peak_n": 363.37160031330495,
+      "p95_peak_n": 1041.0150448901
+     }
+    }
+   }
+  },
+  {
+   "round": 2,
+   "loss": 0.0005417085345834494,
+   "samples": 62000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": -176.7551206790087,
+     "mean_peak_n": 262.6442821140769,
+     "p95_peak_n": 550.2727736760585
+    }
+   },
+   "dev_mean": 0.65,
+   "elapsed_s": 176.47827744483948,
+   "collect": {
+    "beta": 0.125,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 44,
+      "success_rate": 0.55,
+      "mean_return": -198.11781133245125,
+      "mean_peak_n": 317.8556508454648,
+      "p95_peak_n": 789.1591664754803
+     }
+    }
+   }
+  },
+  {
+   "round": 3,
+   "loss": 0.0003461567842168733,
+   "samples": 78000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 7,
+     "success_rate": 0.35,
+     "mean_return": -183.04224271627032,
+     "mean_peak_n": 267.704151599067,
+     "p95_peak_n": 641.9938494891477
+    }
+   },
+   "dev_mean": 0.35,
+   "elapsed_s": 241.40090107917786,
+   "collect": {
+    "beta": 0.0625,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 44,
+      "success_rate": 0.55,
+      "mean_return": -191.55864204323683,
+      "mean_peak_n": 319.1621656607242,
+      "p95_peak_n": 790.4873619197509
+     }
+    }
+   }
+  },
+  {
+   "round": 4,
+   "loss": 0.00020843024482019245,
+   "samples": 94000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": -188.10091042903989,
+     "mean_peak_n": 325.5620012253075,
+     "p95_peak_n": 684.9164902093378
+    }
+   },
+   "dev_mean": 0.6,
+   "elapsed_s": 314.4171359539032,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 38,
+      "success_rate": 0.475,
+      "mean_return": -199.71964090096066,
+      "mean_peak_n": 325.3275644511495,
+      "p95_peak_n": 727.1910172530595
+     }
+    }
+   }
+  },
+  {
+   "round": 5,
+   "loss": 0.00014219143049558624,
+   "samples": 110000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -177.33175399783818,
+     "mean_peak_n": 253.48024816262063,
+     "p95_peak_n": 568.9437006315134
+    }
+   },
+   "dev_mean": 0.5,
+   "elapsed_s": 396.1767632961273,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 37,
+      "success_rate": 0.4625,
+      "mean_return": -194.56821120432764,
+      "mean_peak_n": 297.3675931296374,
+      "p95_peak_n": 723.6698341270624
+     }
+    }
+   }
+  },
+  {
+   "round": 6,
+   "loss": 0.00010628553529386409,
+   "samples": 126000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": -200.64274389187864,
+     "mean_peak_n": 302.63159677517496,
+     "p95_peak_n": 707.3127472875556
+    }
+   },
+   "dev_mean": 0.45,
+   "elapsed_s": 486.57973861694336,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 40,
+      "success_rate": 0.5,
+      "mean_return": -197.4933546697269,
+      "mean_peak_n": 335.24397360247906,
+      "p95_peak_n": 990.6467392913127
+     }
+    }
+   }
+  },
+  {
+   "round": 7,
+   "loss": 9.164544724626466e-05,
+   "samples": 142000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 7,
+     "success_rate": 0.35,
+     "mean_return": -195.27677614032967,
+     "mean_peak_n": 330.3917811780538,
+     "p95_peak_n": 789.3642047937743
+    }
+   },
+   "dev_mean": 0.35,
+   "elapsed_s": 585.322164773941,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 44,
+      "success_rate": 0.55,
+      "mean_return": -207.83982984826713,
+      "mean_peak_n": 359.1326005780575,
+      "p95_peak_n": 782.9807632573379
+     }
+    }
+   }
+  },
+  {
+   "round": 8,
+   "loss": 7.974833097250667e-05,
+   "samples": 158000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": -198.4166095691617,
+     "mean_peak_n": 415.03750531203195,
+     "p95_peak_n": 955.0926845317994
+    }
+   },
+   "dev_mean": 0.45,
+   "elapsed_s": 696.3930232524872
+  }
+ ],
+ "teacher": {
+  "ArmManipulationBaxter": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 40,
+   "success_rate": 0.5333333333333333,
+   "mean_return": -194.36722423037318,
+   "mean_peak_n": 450.5079215182401,
+   "p95_peak_n": 1100.0469985357065
+  }
+ },
+ "n_params": 12733454,
+ "best_checkpoint": "student_r2.pt",
+ "test": {
+  "ArmManipulationBaxter": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 19,
+   "success_rate": 0.38,
+   "mean_return": -199.10191328619737,
+   "mean_peak_n": 273.04025656851525,
+   "p95_peak_n": 678.7281499784813
+  }
+ },
+ "wall_seconds": 717.5896394252777
+}

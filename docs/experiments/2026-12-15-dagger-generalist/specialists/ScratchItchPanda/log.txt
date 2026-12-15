@@ -1,0 +1,24 @@
+17:44:53 pairs ScratchItchPanda obs 68 act 7
+17:45:02 round 0 teacher (clean episodes): ScratchItchPanda 33/75
+17:45:02 student: 12688391 parameters, device cuda
+17:45:20     fit: 30000 samples, 450 steps, final loss 0.00240
+17:45:26 round 0 dev: mean 0.300 | ScratchItchPanda 6/20
+17:45:48     fit: 46000 samples, 276 steps, final loss 0.00316
+17:45:53 round 1 dev: mean 0.300 | ScratchItchPanda 6/20
+17:46:28     fit: 62000 samples, 372 steps, final loss 0.00268
+17:46:33 round 2 dev: mean 0.250 | ScratchItchPanda 5/20
+17:47:18     fit: 78000 samples, 468 steps, final loss 0.00234
+17:47:23 round 3 dev: mean 0.100 | ScratchItchPanda 2/20
+17:48:17     fit: 94000 samples, 552 steps, final loss 0.00162
+17:48:22 round 4 dev: mean 0.150 | ScratchItchPanda 3/20
+17:49:29     fit: 110000 samples, 648 steps, final loss 0.00115
+17:49:34 round 5 dev: mean 0.150 | ScratchItchPanda 3/20
+17:50:47     fit: 126000 samples, 744 steps, final loss 0.00103
+17:50:53 round 6 dev: mean 0.200 | ScratchItchPanda 4/20
+17:52:17     fit: 142000 samples, 840 steps, final loss 0.00095
+17:52:23 round 7 dev: mean 0.200 | ScratchItchPanda 4/20
+17:53:57     fit: 158000 samples, 936 steps, final loss 0.00092
+17:54:02 round 8 dev: mean 0.150 | ScratchItchPanda 3/20
+17:54:02 best dev 0.300 at runs/distill/spec_ScratchItchPanda/student_r0.pt
+17:54:14 TEST ScratchItchPanda         teacher 33/75  student 15/50  peak 20.3 N
+17:54:14 TEST mean success 0.300 over 1 pairs, 562 s
