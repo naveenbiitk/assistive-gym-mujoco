@@ -1,0 +1,331 @@
+{
+ "args": {
+  "pairs": "DressingPR2",
+  "out": "runs/distill/spec_DressingPR2",
+  "rounds": 8,
+  "teacher_eps": 150,
+  "eps": 80,
+  "dev_eps": 20,
+  "test_eps": 50,
+  "noise": 0.15,
+  "beta0": 0.5,
+  "width": 1024,
+  "depth": 6,
+  "epochs": 30,
+  "epochs_later": 12,
+  "batch": 2048,
+  "lr": 0.001,
+  "workers": 6,
+  "train_threads": 4,
+  "seed": 0,
+  "device": "auto"
+ },
+ "device": "cuda",
+ "dims": {
+  "DressingPR2": [
+   56,
+   7
+  ]
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "loss": 0.0017609769222326577,
+   "samples": 30000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 3.30376423647767,
+     "mean_peak_n": 5.624053295642803,
+     "p95_peak_n": 17.75298343322883
+    }
+   },
+   "dev_mean": 0.6,
+   "elapsed_s": 161.81313681602478,
+   "collect": {
+    "beta": 0.5,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 76,
+      "success_rate": 0.95,
+      "mean_return": 26.84082751749967,
+      "mean_peak_n": 5.474158974829474,
+      "p95_peak_n": 23.559918740205475
+     }
+    }
+   }
+  },
+  {
+   "round": 1,
+   "loss": 0.0022352668968960644,
+   "samples": 46000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -6.911193112323282,
+     "mean_peak_n": 7.804811049057477,
+     "p95_peak_n": 13.070871689504825
+    }
+   },
+   "dev_mean": 0.5,
+   "elapsed_s": 258.6098048686981,
+   "collect": {
+    "beta": 0.25,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 76,
+      "success_rate": 0.95,
+      "mean_return": 27.458255967271906,
+      "mean_peak_n": 3.8161592908152757,
+      "p95_peak_n": 24.578710665396788
+     }
+    }
+   }
+  },
+  {
+   "round": 2,
+   "loss": 0.0019351157499477268,
+   "samples": 62000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 22.96426090306069,
+     "mean_peak_n": 7.542034969528953,
+     "p95_peak_n": 41.18989708902732
+    }
+   },
+   "dev_mean": 0.85,
+   "elapsed_s": 367.5658657550812,
+   "collect": {
+    "beta": 0.125,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 77,
+      "success_rate": 0.9625,
+      "mean_return": 27.207341725783273,
+      "mean_peak_n": 4.491960319374513,
+      "p95_peak_n": 17.4751259988325
+     }
+    }
+   }
+  },
+  {
+   "round": 3,
+   "loss": 0.0014124306733720004,
+   "samples": 78000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 19.163295608062036,
+     "mean_peak_n": 5.443922251975833,
+     "p95_peak_n": 20.819572196934423
+    }
+   },
+   "dev_mean": 0.7,
+   "elapsed_s": 475.7254021167755,
+   "collect": {
+    "beta": 0.0625,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 20.402598924584893,
+      "mean_peak_n": 7.7409307499259,
+      "p95_peak_n": 23.50739807829371
+     }
+    }
+   }
+  },
+  {
+   "round": 4,
+   "loss": 0.0008007598656695336,
+   "samples": 94000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 13.506184897150698,
+     "mean_peak_n": 6.523306487538891,
+     "p95_peak_n": 27.559788577174565
+    }
+   },
+   "dev_mean": 0.7,
+   "elapsed_s": 593.4603652954102,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 62,
+      "success_rate": 0.775,
+      "mean_return": 17.708772316054517,
+      "mean_peak_n": 5.913045372214435,
+      "p95_peak_n": 20.14760630102449
+     }
+    }
+   }
+  },
+  {
+   "round": 5,
+   "loss": 0.0004476163978688419,
+   "samples": 110000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 23.18746267855081,
+     "mean_peak_n": 4.260282648078176,
+     "p95_peak_n": 12.182572751137243
+    }
+   },
+   "dev_mean": 0.85,
+   "elapsed_s": 715.6924521923065,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 67,
+      "success_rate": 0.8375,
+      "mean_return": 21.8579539842168,
+      "mean_peak_n": 4.461167496129807,
+      "p95_peak_n": 17.009280342982834
+     }
+    }
+   }
+  },
+  {
+   "round": 6,
+   "loss": 0.0006140033330302685,
+   "samples": 126000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 20.630891223725506,
+     "mean_peak_n": 8.30761317252637,
+     "p95_peak_n": 25.950463557544982
+    }
+   },
+   "dev_mean": 0.85,
+   "elapsed_s": 837.6621911525726,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 63,
+      "success_rate": 0.7875,
+      "mean_return": 20.180322350169583,
+      "mean_peak_n": 4.84065749177939,
+      "p95_peak_n": 14.03673870050773
+     }
+    }
+   }
+  },
+  {
+   "round": 7,
+   "loss": 0.00032444328360725194,
+   "samples": 142000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 21.47171846531273,
+     "mean_peak_n": 4.992016421709968,
+     "p95_peak_n": 19.66868019579306
+    }
+   },
+   "dev_mean": 0.85,
+   "elapsed_s": 966.0706281661987,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 22.322965341634948,
+      "mean_peak_n": 6.710219457516088,
+      "p95_peak_n": 29.569419729633907
+     }
+    }
+   }
+  },
+  {
+   "round": 8,
+   "loss": 0.0002527825711877085,
+   "samples": 158000,
+   "dev": {
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 18.96726109784965,
+     "mean_peak_n": 3.752068849461607,
+     "p95_peak_n": 11.76103831490942
+    }
+   },
+   "dev_mean": 0.75,
+   "elapsed_s": 1099.9986951351166
+  }
+ ],
+ "teacher": {
+  "DressingPR2": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 73,
+   "success_rate": 0.9733333333333334,
+   "mean_return": 27.00649916491756,
+   "mean_peak_n": 3.71067424373552,
+   "p95_peak_n": 21.278551101490955
+  }
+ },
+ "n_params": 12676103,
+ "best_checkpoint": "student_r2.pt",
+ "test": {
+  "DressingPR2": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 42,
+   "success_rate": 0.84,
+   "mean_return": 21.188771883568315,
+   "mean_peak_n": 4.151324883581181,
+   "p95_peak_n": 17.84373517398305
+  }
+ },
+ "wall_seconds": 1151.0228018760681
+}

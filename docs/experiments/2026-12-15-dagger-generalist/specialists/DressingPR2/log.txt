@@ -1,0 +1,24 @@
+17:25:40 pairs DressingPR2 obs 56 act 7
+17:27:44 round 0 teacher (clean episodes): DressingPR2 73/75
+17:27:44 student: 12676103 parameters, device cuda
+17:28:01     fit: 30000 samples, 450 steps, final loss 0.00176
+17:28:21 round 0 dev: mean 0.600 | DressingPR2 12/20
+17:29:34     fit: 46000 samples, 276 steps, final loss 0.00224
+17:29:58 round 1 dev: mean 0.500 | DressingPR2 10/20
+17:31:25     fit: 62000 samples, 372 steps, final loss 0.00194
+17:31:47 round 2 dev: mean 0.850 | DressingPR2 17/20
+17:33:16     fit: 78000 samples, 468 steps, final loss 0.00141
+17:33:35 round 3 dev: mean 0.700 | DressingPR2 14/20
+17:35:14     fit: 94000 samples, 552 steps, final loss 0.00080
+17:35:33 round 4 dev: mean 0.700 | DressingPR2 14/20
+17:37:17     fit: 110000 samples, 648 steps, final loss 0.00045
+17:37:35 round 5 dev: mean 0.850 | DressingPR2 17/20
+17:39:18     fit: 126000 samples, 744 steps, final loss 0.00061
+17:39:37 round 6 dev: mean 0.850 | DressingPR2 17/20
+17:41:26     fit: 142000 samples, 840 steps, final loss 0.00032
+17:41:46 round 7 dev: mean 0.850 | DressingPR2 17/20
+17:43:40     fit: 158000 samples, 936 steps, final loss 0.00025
+17:44:00 round 8 dev: mean 0.750 | DressingPR2 15/20
+17:44:00 best dev 0.850 at runs/distill/spec_DressingPR2/student_r2.pt
+17:44:51 TEST DressingPR2              teacher 73/75  student 42/50  peak 4.2 N
+17:44:51 TEST mean success 0.840 over 1 pairs, 1151 s

@@ -50,12 +50,28 @@ No episode ended in an error.
 Development success per round (mean over the 14 pairs, 20 seeds each): 0.37, 0.48, 0.49, 0.54, 0.55, 0.59,
 0.56, **0.61**, 0.57 (`summary.json`, `rounds`).
 
+## One network for all pairs against one per pair
+
+Four pairs, one per task family, retrained alone with the same per-pair budget and settings
+(`specialists/specialists.sh`, 6 workers; `specialists/<pair>/summary.json`). Same held-out seeds.
+
+| Pair | Multi-task (14 pairs) | Specialist (1 pair) |
+| --- | ---: | ---: |
+| FeedingSawyer | 35/50 | 36/50 |
+| DressingPR2 | 37/50 | 42/50 |
+| ScratchItchPanda | 12/50 | 15/50 |
+| ArmManipulationBaxter | 26/50 | 19/50 |
+| **Sum** | **110/200** | **112/200** |
+
+The single network costs nothing measurable against four specialists (one training seed each; differences of
+5 to 7 episodes in 50 are within seed noise at these rates). It is one file instead of fourteen.
+
 ## Reading
 
 - The gap was the imitation, not the task: with more data and on-policy labels the student succeeds in 70–90 %
   of held-out episodes on every Dressing and Feeding pair (teachers 69–97 % on training seeds), from 2–60 % before.
-- One network trained on 14 pairs at once works; whether it beats one network per pair is not shown yet
-  (specialists on the same budget are the next run).
+- One network trained on 14 pairs at once matches one network per pair on the four pairs compared (110 against
+  112 of 200).
 - ScratchItch stays low because its teacher is weak (25–44 %); the student cannot exceed the teacher by
   imitation. RL fine-tuning from this student, or a better teacher, is the way up there.
 - **Force.** ArmManipulationBaxter's peak force rose (207 → 351 N mean peak); the task pushes the arm and the
@@ -63,8 +79,26 @@ Development success per round (mean over the 14 pairs, 20 seeds each): 0.37, 0.4
 
 ## Not shown / not done
 
-- One seed of training (seed 0). No specialist comparison yet. No RL fine-tuning after DAgger.
+- One seed of training (seed 0). Specialists for 4 of the 14 pairs only. No RL fine-tuning after DAgger.
 - Pairs with no working teacher (BedBathing, Drinking, most Stretch and ArmManipulation pairs) are untouched;
   imitation cannot help them until a teacher succeeds.
 - The held-out seeds were also used by the batch to choose among its runs, so its "old best" is, if anything,
   optimistic.
+
+## A large pretrained robot model? (note, not tested)
+
+The 14-pair student is already a generalist in the narrow sense: one network, six task families' worth of
+observations (four of them here), five robots, a pair one-hot. Its inputs are the env's low-dimensional state
+vector, not images or language.
+
+Pretrained vision-language-action models (OpenVLA 7B, pi0 3.3B, SmolVLA 0.45B, Octo) take camera images and a
+text instruction and output end-effector or joint actions. Using one here would need: rendered camera images per
+step (the port can render offscreen), an instruction per task, an action mapping per robot, and demonstrations to
+fine-tune on, which the teachers above can now produce in quantity. Sizes, from a web search summary (the papers
+were not opened in this session): SmolVLA is meant to train on one GPU; pi0's LoRA fine-tuning is reported to
+need more than 22 GB; OpenVLA's about 72 GB or several GPUs. On this laptop's 8 GB RTX 3070 only SmolVLA is
+realistic. Whether such a model would generalise better than the state-based student is untested; it would first
+have to match it on these 14 pairs from pixels.
+
+Pointers (search results, not read): arXiv 2506.01844 (SmolVLA), arXiv 2512.11921 (LoRA fine-tuning of VLAs on
+consumer GPUs).

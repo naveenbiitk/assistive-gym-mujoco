@@ -1,0 +1,24 @@
+17:54:16 pairs ArmManipulationBaxter obs 105 act 14
+17:54:56 round 0 teacher (clean episodes): ArmManipulationBaxter 40/75
+17:54:56 student: 12733454 parameters, device cuda
+17:55:18     fit: 30000 samples, 450 steps, final loss 0.00090
+17:55:28 round 0 dev: mean 0.300 | ArmManipulationBaxter 6/20
+17:56:07     fit: 46000 samples, 276 steps, final loss 0.00075
+17:56:16 round 1 dev: mean 0.250 | ArmManipulationBaxter 5/20
+17:57:03     fit: 62000 samples, 372 steps, final loss 0.00054
+17:57:12 round 2 dev: mean 0.650 | ArmManipulationBaxter 13/20
+17:58:08     fit: 78000 samples, 468 steps, final loss 0.00035
+17:58:17 round 3 dev: mean 0.350 | ArmManipulationBaxter 7/20
+17:59:21     fit: 94000 samples, 552 steps, final loss 0.00021
+17:59:30 round 4 dev: mean 0.600 | ArmManipulationBaxter 12/20
+18:00:42     fit: 110000 samples, 648 steps, final loss 0.00014
+18:00:52 round 5 dev: mean 0.500 | ArmManipulationBaxter 10/20
+18:02:13     fit: 126000 samples, 744 steps, final loss 0.00011
+18:02:22 round 6 dev: mean 0.450 | ArmManipulationBaxter 9/20
+18:03:52     fit: 142000 samples, 840 steps, final loss 0.00009
+18:04:01 round 7 dev: mean 0.350 | ArmManipulationBaxter 7/20
+18:05:43     fit: 158000 samples, 936 steps, final loss 0.00008
+18:05:52 round 8 dev: mean 0.450 | ArmManipulationBaxter 9/20
+18:05:52 best dev 0.650 at runs/distill/spec_ArmManipulationBaxter/student_r2.pt
+18:06:13 TEST ArmManipulationBaxter    teacher 40/75  student 19/50  peak 273.0 N
+18:06:13 TEST mean success 0.380 over 1 pairs, 718 s
