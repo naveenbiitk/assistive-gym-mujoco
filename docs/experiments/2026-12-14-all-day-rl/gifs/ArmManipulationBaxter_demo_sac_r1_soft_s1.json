@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationBaxter",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "1/50 (2%)",
+  "seed": 130009,
+  "episode_success": true,
+  "first_success_step": 195,
+  "final_progress": -0.5474380272278974,
+  "return": -142.14551572581456,
+  "peak_force_n": 42.040539275083134,
+  "frames": 102,
+  "gif_bytes": 350716,
+  "model": "runs/all_day_rl/runs/ArmManipulationBaxter__demo_sac_r1_soft__s1/best"
+}

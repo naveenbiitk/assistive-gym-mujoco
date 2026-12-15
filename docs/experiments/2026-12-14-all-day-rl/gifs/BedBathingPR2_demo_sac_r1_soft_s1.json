@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingPR2",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130040,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 12.0,
+  "return": 38.58589872363301,
+  "peak_force_n": 14.315869032819084,
+  "frames": 101,
+  "gif_bytes": 261299,
+  "model": "runs/all_day_rl/runs/BedBathingPR2__demo_sac_r1_soft__s1/best"
+}

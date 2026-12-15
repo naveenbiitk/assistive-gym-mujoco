@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingStretch",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130000,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 4.0,
+  "return": -26.914233144271755,
+  "peak_force_n": 167.56859631073735,
+  "frames": 101,
+  "gif_bytes": 263686,
+  "model": "runs/all_day_rl/runs/BedBathingStretch__bc_ppo__s0/best"
+}

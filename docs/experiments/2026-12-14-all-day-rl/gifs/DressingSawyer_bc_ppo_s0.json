@@ -1,0 +1,14 @@
+{
+  "pair": "DressingSawyer",
+  "method": "bc_ppo",
+  "success_rate": "4/50 (8%)",
+  "seed": 130027,
+  "episode_success": true,
+  "first_success_step": 49,
+  "final_progress": 0.5829926969929162,
+  "return": 3.6155944807396168,
+  "peak_force_n": 23.08706817059075,
+  "frames": 102,
+  "gif_bytes": 548131,
+  "model": "runs/all_day_rl/runs/DressingSawyer__bc_ppo__s0/best"
+}

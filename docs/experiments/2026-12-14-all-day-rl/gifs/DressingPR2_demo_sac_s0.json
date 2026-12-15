@@ -1,0 +1,14 @@
+{
+  "pair": "DressingPR2",
+  "method": "demo_sac",
+  "success_rate": "13/50 (26%)",
+  "seed": 130002,
+  "episode_success": true,
+  "first_success_step": 141,
+  "final_progress": 0.6969054956515988,
+  "return": -26.929391976304245,
+  "peak_force_n": 23.781654182710625,
+  "frames": 102,
+  "gif_bytes": 640406,
+  "model": "runs/all_day_rl/runs/DressingPR2__demo_sac__s0/best"
+}

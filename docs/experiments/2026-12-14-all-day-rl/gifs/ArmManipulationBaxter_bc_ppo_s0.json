@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationBaxter",
+  "method": "bc_ppo",
+  "success_rate": "10/50 (20%)",
+  "seed": 130009,
+  "episode_success": true,
+  "first_success_step": 98,
+  "final_progress": -0.4881769860558546,
+  "return": -169.30602729897234,
+  "peak_force_n": 288.77397363044986,
+  "frames": 101,
+  "gif_bytes": 343863,
+  "model": "runs/all_day_rl/runs/ArmManipulationBaxter__bc_ppo__s0/best"
+}

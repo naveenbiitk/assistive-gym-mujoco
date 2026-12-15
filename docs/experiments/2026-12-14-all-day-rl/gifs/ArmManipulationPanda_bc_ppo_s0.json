@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationPanda",
+  "method": "bc_ppo",
+  "success_rate": "1/50 (2%)",
+  "seed": 130023,
+  "episode_success": true,
+  "first_success_step": 98,
+  "final_progress": -0.6882838285741775,
+  "return": -148.34419391202357,
+  "peak_force_n": 175.02466341421086,
+  "frames": 101,
+  "gif_bytes": 284587,
+  "model": "runs/all_day_rl/runs/ArmManipulationPanda__bc_ppo__s0/best"
+}

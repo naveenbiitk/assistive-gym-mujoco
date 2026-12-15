@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationPanda",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130007,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": -1.1123827142644418,
+  "return": -154.40296373832442,
+  "peak_force_n": 0.0,
+  "frames": 101,
+  "gif_bytes": 260867,
+  "model": "runs/all_day_rl/runs/ArmManipulationPanda__demo_sac_r1_soft__s1/best"
+}

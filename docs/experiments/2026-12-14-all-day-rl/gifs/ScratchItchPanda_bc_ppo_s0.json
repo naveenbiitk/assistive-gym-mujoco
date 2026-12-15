@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchPanda",
+  "method": "bc_ppo",
+  "success_rate": "1/50 (2%)",
+  "seed": 130003,
+  "episode_success": true,
+  "first_success_step": 199,
+  "final_progress": 25.0,
+  "return": 114.56179084606782,
+  "peak_force_n": 14.702458937778797,
+  "frames": 102,
+  "gif_bytes": 445403,
+  "model": "runs/all_day_rl/runs/ScratchItchPanda__bc_ppo__s0/best"
+}

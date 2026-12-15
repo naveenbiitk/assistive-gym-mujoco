@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingStretch",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130014,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -32.107174295343455,
+  "peak_force_n": 25.19583554405193,
+  "frames": 101,
+  "gif_bytes": 250443,
+  "model": "runs/all_day_rl/runs/BedBathingStretch__demo_sac_r1_soft__s1/best"
+}

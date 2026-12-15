@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchSawyer",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130023,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 11.0,
+  "return": 39.085628767688334,
+  "peak_force_n": 13.53895736692294,
+  "frames": 101,
+  "gif_bytes": 394858,
+  "model": "runs/all_day_rl/runs/ScratchItchSawyer__bc_ppo__s0/best"
+}

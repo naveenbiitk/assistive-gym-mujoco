@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingBaxter",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130039,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 4.0,
+  "return": 1.0579091081772374,
+  "peak_force_n": 6.781124519681793,
+  "frames": 101,
+  "gif_bytes": 272913,
+  "model": "runs/all_day_rl/runs/BedBathingBaxter__demo_sac_r1_soft__s1/best"
+}

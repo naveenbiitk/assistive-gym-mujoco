@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingPR2",
+  "method": "ppo_base",
+  "success_rate": "0/50 (0%)",
+  "seed": 130033,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 1.0,
+  "return": -12.76922178118926,
+  "peak_force_n": 9.209590584529362,
+  "frames": 101,
+  "gif_bytes": 283387,
+  "model": "runs/all_day_rl/runs/FeedingPR2__ppo_base__s0/best"
+}

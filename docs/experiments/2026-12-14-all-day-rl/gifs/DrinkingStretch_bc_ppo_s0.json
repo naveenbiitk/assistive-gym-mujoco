@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingStretch",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130033,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -83.08148489445948,
+  "peak_force_n": 2.476739268953464,
+  "frames": 101,
+  "gif_bytes": 451976,
+  "model": "runs/all_day_rl/runs/DrinkingStretch__bc_ppo__s0/best"
+}

@@ -1,0 +1,14 @@
+{
+  "pair": "DressingBaxter",
+  "method": "demo_sac",
+  "success_rate": "8/50 (16%)",
+  "seed": 130010,
+  "episode_success": true,
+  "first_success_step": 158,
+  "final_progress": 0.6517598288327476,
+  "return": -0.8564744517918108,
+  "peak_force_n": 50.38817233767934,
+  "frames": 101,
+  "gif_bytes": 585701,
+  "model": "runs/all_day_rl/runs/DressingBaxter__demo_sac__s0/best"
+}

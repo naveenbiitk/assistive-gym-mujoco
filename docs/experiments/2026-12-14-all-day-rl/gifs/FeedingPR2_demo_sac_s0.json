@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingPR2",
+  "method": "demo_sac",
+  "success_rate": "6/50 (12%)",
+  "seed": 130021,
+  "episode_success": true,
+  "first_success_step": 169,
+  "final_progress": 8.0,
+  "return": 126.88810894674687,
+  "peak_force_n": 4.897007343716757,
+  "frames": 102,
+  "gif_bytes": 260643,
+  "model": "runs/all_day_rl/runs/FeedingPR2__demo_sac__s0/best"
+}

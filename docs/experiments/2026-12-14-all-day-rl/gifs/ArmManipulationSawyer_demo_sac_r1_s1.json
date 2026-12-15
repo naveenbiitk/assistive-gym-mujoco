@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationSawyer",
+  "method": "demo_sac_r1",
+  "success_rate": "0/50 (0%)",
+  "seed": 130007,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": -1.112382714262084,
+  "return": -147.25710149424506,
+  "peak_force_n": 0.0,
+  "frames": 101,
+  "gif_bytes": 189457,
+  "model": "runs/all_day_rl/runs/ArmManipulationSawyer__demo_sac_r1__s1/best"
+}

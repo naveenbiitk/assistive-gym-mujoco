@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingStretch",
+  "method": "demo_sac",
+  "success_rate": "1/50 (2%)",
+  "seed": 130011,
+  "episode_success": true,
+  "first_success_step": 57,
+  "final_progress": 8.0,
+  "return": 133.59379067462328,
+  "peak_force_n": 9.699793893426147,
+  "frames": 102,
+  "gif_bytes": 284331,
+  "model": "runs/all_day_rl/runs/FeedingStretch__demo_sac__s0/best"
+}

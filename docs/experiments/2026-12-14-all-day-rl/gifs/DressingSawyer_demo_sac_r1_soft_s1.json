@@ -1,0 +1,14 @@
+{
+  "pair": "DressingSawyer",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "1/50 (2%)",
+  "seed": 130038,
+  "episode_success": true,
+  "first_success_step": 83,
+  "final_progress": 0.5609845829417142,
+  "return": -34.947490724313205,
+  "peak_force_n": 124.02107543572455,
+  "frames": 102,
+  "gif_bytes": 625657,
+  "model": "runs/all_day_rl/runs/DressingSawyer__demo_sac_r1_soft__s1/best"
+}

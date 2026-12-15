@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingSawyer",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130009,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -51.55413357771718,
+  "peak_force_n": 21.886498945676674,
+  "frames": 101,
+  "gif_bytes": 384742,
+  "model": "runs/all_day_rl/runs/DrinkingSawyer__bc_ppo__s0/best"
+}

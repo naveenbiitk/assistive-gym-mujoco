@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingPR2",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130033,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -71.03750854364857,
+  "peak_force_n": 14.23835074669249,
+  "frames": 101,
+  "gif_bytes": 397781,
+  "model": "runs/all_day_rl/runs/DrinkingPR2__demo_sac__s0/best"
+}

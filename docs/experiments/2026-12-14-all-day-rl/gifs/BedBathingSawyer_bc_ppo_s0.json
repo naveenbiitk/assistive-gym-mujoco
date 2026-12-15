@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingSawyer",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130008,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 19.0,
+  "return": 80.65867132668811,
+  "peak_force_n": 23.48153826599892,
+  "frames": 101,
+  "gif_bytes": 276211,
+  "model": "runs/all_day_rl/runs/BedBathingSawyer__bc_ppo__s0/best"
+}

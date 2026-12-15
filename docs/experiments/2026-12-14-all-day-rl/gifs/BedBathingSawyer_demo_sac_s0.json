@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingSawyer",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130010,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -8.824398672819372,
+  "peak_force_n": 0.0,
+  "frames": 101,
+  "gif_bytes": 222680,
+  "model": "runs/all_day_rl/runs/BedBathingSawyer__demo_sac__s0/best"
+}

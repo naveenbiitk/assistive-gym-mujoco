@@ -1,0 +1,14 @@
+{
+  "pair": "DressingPanda",
+  "method": "demo_sac",
+  "success_rate": "12/50 (24%)",
+  "seed": 130003,
+  "episode_success": true,
+  "first_success_step": 151,
+  "final_progress": 0.6775446948803882,
+  "return": -5.784487553455409,
+  "peak_force_n": 113.50737931130155,
+  "frames": 102,
+  "gif_bytes": 508714,
+  "model": "runs/all_day_rl/runs/DressingPanda__demo_sac__s0/best"
+}

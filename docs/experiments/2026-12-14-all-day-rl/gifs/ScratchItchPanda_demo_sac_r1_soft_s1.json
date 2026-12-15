@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchPanda",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130043,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 3.0,
+  "return": -2.5044931807154467,
+  "peak_force_n": 8.212398942135845,
+  "frames": 101,
+  "gif_bytes": 421041,
+  "model": "runs/all_day_rl/runs/ScratchItchPanda__demo_sac_r1_soft__s1/best"
+}

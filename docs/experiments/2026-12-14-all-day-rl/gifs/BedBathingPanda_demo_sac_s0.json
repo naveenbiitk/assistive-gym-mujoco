@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingPanda",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130049,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 9.0,
+  "return": 28.044962884028394,
+  "peak_force_n": 13.703556027952263,
+  "frames": 101,
+  "gif_bytes": 284844,
+  "model": "runs/all_day_rl/runs/BedBathingPanda__demo_sac__s0/best"
+}

@@ -1,0 +1,14 @@
+{
+  "pair": "DressingJaco",
+  "method": "bc_ppo",
+  "success_rate": "10/50 (20%)",
+  "seed": 130027,
+  "episode_success": true,
+  "first_success_step": 133,
+  "final_progress": 0.6966883906779404,
+  "return": 41.465326242946624,
+  "peak_force_n": 50.80485894292609,
+  "frames": 102,
+  "gif_bytes": 412573,
+  "model": "runs/all_day_rl/runs/DressingJaco__bc_ppo__s0/best"
+}

@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationSawyer",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130019,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": -0.8038267497546306,
+  "return": -176.77191045783167,
+  "peak_force_n": 81.46864162964735,
+  "frames": 101,
+  "gif_bytes": 242218,
+  "model": "runs/all_day_rl/runs/ArmManipulationSawyer__bc_ppo__s0/best"
+}
