@@ -1,0 +1,2606 @@
+{
+ "args": {
+  "pairs": "DressingBaxter,DressingJaco,DressingPR2,DressingPanda,DressingSawyer,FeedingBaxter,FeedingJaco,FeedingPR2,FeedingSawyer,ScratchItchBaxter,ScratchItchPR2,ScratchItchPanda,ScratchItchSawyer,ArmManipulationBaxter",
+  "out": "runs/distill/gen14_s0",
+  "rounds": 8,
+  "teacher_eps": 150,
+  "eps": 80,
+  "dev_eps": 20,
+  "test_eps": 50,
+  "noise": 0.15,
+  "beta0": 0.5,
+  "width": 1024,
+  "depth": 6,
+  "epochs": 30,
+  "epochs_later": 12,
+  "batch": 2048,
+  "lr": 0.001,
+  "workers": 10,
+  "train_threads": 4,
+  "seed": 0,
+  "device": "auto"
+ },
+ "device": "cuda",
+ "dims": {
+  "DressingBaxter": [
+   56,
+   7
+  ],
+  "DressingJaco": [
+   56,
+   7
+  ],
+  "DressingPR2": [
+   56,
+   7
+  ],
+  "DressingPanda": [
+   56,
+   7
+  ],
+  "DressingSawyer": [
+   56,
+   7
+  ],
+  "FeedingBaxter": [
+   58,
+   7
+  ],
+  "FeedingJaco": [
+   58,
+   7
+  ],
+  "FeedingPR2": [
+   58,
+   7
+  ],
+  "FeedingSawyer": [
+   58,
+   7
+  ],
+  "ScratchItchBaxter": [
+   68,
+   7
+  ],
+  "ScratchItchPR2": [
+   68,
+   7
+  ],
+  "ScratchItchPanda": [
+   68,
+   7
+  ],
+  "ScratchItchSawyer": [
+   68,
+   7
+  ],
+  "ArmManipulationBaxter": [
+   105,
+   14
+  ]
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "loss": 0.0003848738461965695,
+   "samples": 420000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": -195.6623142352196,
+     "mean_peak_n": 345.6936801181977,
+     "p95_peak_n": 789.8490563828642
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -2.0571031963032236,
+     "mean_peak_n": 5.960726313817891,
+     "p95_peak_n": 15.954287047320456
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 5,
+     "success_rate": 0.25,
+     "mean_return": 8.78100230936756,
+     "mean_peak_n": 17.91615508520882,
+     "p95_peak_n": 55.31328202421583
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 9.18686373949248,
+     "mean_peak_n": 9.027022887154894,
+     "p95_peak_n": 34.832634576872856
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 23.692411864682438,
+     "mean_peak_n": 17.58239618368311,
+     "p95_peak_n": 45.31714429109185
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 6,
+     "success_rate": 0.3,
+     "mean_return": -5.908697669473146,
+     "mean_peak_n": 14.960799377798207,
+     "p95_peak_n": 37.70555188759153
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 27.983253159762956,
+     "mean_peak_n": 5.481763538355083,
+     "p95_peak_n": 15.002521260960753
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 12.046847897351388,
+     "mean_peak_n": 4.542283975296157,
+     "p95_peak_n": 12.388957267187081
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 58.49739476631851,
+     "mean_peak_n": 8.217293097945,
+     "p95_peak_n": 19.354437579120948
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 14.42412753207007,
+     "mean_peak_n": 4.1165411090925605,
+     "p95_peak_n": 9.908460950924109
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 35.059731833841866,
+     "mean_peak_n": 11.630270224395591,
+     "p95_peak_n": 20.38483898793182
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 2,
+     "success_rate": 0.1,
+     "mean_return": 21.612882695856253,
+     "mean_peak_n": 11.618054514942012,
+     "p95_peak_n": 18.01338166176888
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 44.08956941756743,
+     "mean_peak_n": 16.38868495710272,
+     "p95_peak_n": 30.008552998417983
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 0,
+     "success_rate": 0.0,
+     "mean_return": -6.67028093126127,
+     "mean_peak_n": 11.961804622077898,
+     "p95_peak_n": 26.196551273395716
+    }
+   },
+   "dev_mean": 0.37142857142857144,
+   "elapsed_s": 3301.390725851059,
+   "collect": {
+    "beta": 0.5,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 44,
+      "success_rate": 0.55,
+      "mean_return": -200.3228312762663,
+      "mean_peak_n": 320.5911635593164,
+      "p95_peak_n": 713.7968727773502
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 21.34042758698933,
+      "mean_peak_n": 4.357666237828142,
+      "p95_peak_n": 14.817236049360375
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 74,
+      "success_rate": 0.925,
+      "mean_return": 25.934050072732855,
+      "mean_peak_n": 24.052102463542987,
+      "p95_peak_n": 63.55939058049832
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 73,
+      "success_rate": 0.9125,
+      "mean_return": 25.16606807301844,
+      "mean_peak_n": 5.221530319185969,
+      "p95_peak_n": 27.80981040085766
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 74,
+      "success_rate": 0.925,
+      "mean_return": 25.60761486792817,
+      "mean_peak_n": 11.676038344821198,
+      "p95_peak_n": 56.89667815264421
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 75,
+      "success_rate": 0.9375,
+      "mean_return": 22.277652225725426,
+      "mean_peak_n": 6.101768615356114,
+      "p95_peak_n": 26.98407115282834
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 60,
+      "success_rate": 0.75,
+      "mean_return": 85.43567239414645,
+      "mean_peak_n": 5.91711724496704,
+      "p95_peak_n": 12.21277842573905
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 97.79789967934485,
+      "mean_peak_n": 6.371492963989719,
+      "p95_peak_n": 12.286974816466874
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 85.8101067518009,
+      "mean_peak_n": 6.887031073182738,
+      "p95_peak_n": 15.474950369717552
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 86.9981485932304,
+      "mean_peak_n": 5.903591090240175,
+      "p95_peak_n": 14.490611812437578
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 28,
+      "success_rate": 0.35,
+      "mean_return": 69.45977169880987,
+      "mean_peak_n": 13.745110616356385,
+      "p95_peak_n": 25.14323315292201
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 15,
+      "success_rate": 0.1875,
+      "mean_return": 34.31043759300843,
+      "mean_peak_n": 13.896242660739025,
+      "p95_peak_n": 25.129691989227652
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 33,
+      "success_rate": 0.4125,
+      "mean_return": 82.6982159422563,
+      "mean_peak_n": 20.82677224184104,
+      "p95_peak_n": 45.665766448295834
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 10,
+      "success_rate": 0.125,
+      "mean_return": 34.18283607740324,
+      "mean_peak_n": 13.577936923710123,
+      "p95_peak_n": 26.041873549411616
+     }
+    }
+   }
+  },
+  {
+   "round": 1,
+   "loss": 0.0003009685262804851,
+   "samples": 644000,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -203.92191335854667,
+     "mean_peak_n": 282.3113545996802,
+     "p95_peak_n": 631.6627837260703
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 3.9233676909141826,
+     "mean_peak_n": 6.3612927000965325,
+     "p95_peak_n": 13.70647150183073
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 18.788302881028095,
+     "mean_peak_n": 28.313198539004304,
+     "p95_peak_n": 71.41922941896647
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 13.576512585214592,
+     "mean_peak_n": 3.6686581186910536,
+     "p95_peak_n": 11.447020549506828
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 11,
+     "success_rate": 0.55,
+     "mean_return": 14.180521664314004,
+     "mean_peak_n": 10.313689120700374,
+     "p95_peak_n": 42.53042128852142
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": -2.182515564550461,
+     "mean_peak_n": 11.888503023268498,
+     "p95_peak_n": 32.143213997485276
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 39.654503920742386,
+     "mean_peak_n": 5.36887626793788,
+     "p95_peak_n": 14.176610061999227
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 55.16038871451151,
+     "mean_peak_n": 7.3373322727954715,
+     "p95_peak_n": 18.42242939559691
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 78.01930388099396,
+     "mean_peak_n": 3.75873812199589,
+     "p95_peak_n": 8.868796366786471
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 69.89483903092375,
+     "mean_peak_n": 4.250598444015212,
+     "p95_peak_n": 8.984363878943174
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 59.210290013915014,
+     "mean_peak_n": 10.547611505503795,
+     "p95_peak_n": 18.337294192122492
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 15.913860597908982,
+     "mean_peak_n": 11.190038979065505,
+     "p95_peak_n": 17.478958305853542
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 83.06169173525915,
+     "mean_peak_n": 18.653959292843876,
+     "p95_peak_n": 37.464858950602625
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 1,
+     "success_rate": 0.05,
+     "mean_return": 11.569362317607126,
+     "mean_peak_n": 11.628034332469136,
+     "p95_peak_n": 19.541347903276556
+    }
+   },
+   "dev_mean": 0.47857142857142865,
+   "elapsed_s": 3899.430414199829,
+   "collect": {
+    "beta": 0.25,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 51,
+      "success_rate": 0.6375,
+      "mean_return": -183.54733325239496,
+      "mean_peak_n": 370.315209462889,
+      "p95_peak_n": 771.7442510614549
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 62,
+      "success_rate": 0.775,
+      "mean_return": 15.255384300771714,
+      "mean_peak_n": 5.046764826772235,
+      "p95_peak_n": 19.871016840187764
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 73,
+      "success_rate": 0.9125,
+      "mean_return": 26.19305599624746,
+      "mean_peak_n": 21.935957147601236,
+      "p95_peak_n": 58.64632188558861
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 74,
+      "success_rate": 0.925,
+      "mean_return": 26.475736573968742,
+      "mean_peak_n": 2.6676221529175126,
+      "p95_peak_n": 9.660153393941817
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 24.0940201244964,
+      "mean_peak_n": 9.7055983426938,
+      "p95_peak_n": 48.40401401441848
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 24.352901532217537,
+      "mean_peak_n": 7.071431956575111,
+      "p95_peak_n": 25.429950408167432
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 54,
+      "success_rate": 0.675,
+      "mean_return": 76.77932764022312,
+      "mean_peak_n": 5.539362978515845,
+      "p95_peak_n": 12.692208918297757
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 57,
+      "success_rate": 0.7125,
+      "mean_return": 83.05503635539662,
+      "mean_peak_n": 5.942296772310788,
+      "p95_peak_n": 13.152448088075818
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 64,
+      "success_rate": 0.8,
+      "mean_return": 92.49384107979704,
+      "mean_peak_n": 6.304054832017318,
+      "p95_peak_n": 15.972111750796696
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 87.72600165924243,
+      "mean_peak_n": 6.436442836919406,
+      "p95_peak_n": 14.088272625805661
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 1,
+      "successes": 25,
+      "success_rate": 0.3125,
+      "mean_return": 63.08520685365598,
+      "mean_peak_n": 13.652214900656947,
+      "p95_peak_n": 22.989597670185997
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 24,
+      "success_rate": 0.3,
+      "mean_return": 60.0057356707722,
+      "mean_peak_n": 12.312346564918673,
+      "p95_peak_n": 22.754150367235685
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 44,
+      "success_rate": 0.55,
+      "mean_return": 88.63518737562222,
+      "mean_peak_n": 20.460037880147908,
+      "p95_peak_n": 37.27188305409722
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 11,
+      "success_rate": 0.1375,
+      "mean_return": 41.56036548273795,
+      "mean_peak_n": 13.901752401881733,
+      "p95_peak_n": 26.754380517891228
+     }
+    }
+   }
+  },
+  {
+   "round": 2,
+   "loss": 0.00025471133296377956,
+   "samples": 867800,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": -197.96474745000594,
+     "mean_peak_n": 303.61503901041425,
+     "p95_peak_n": 562.636439820179
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 11,
+     "success_rate": 0.55,
+     "mean_return": 8.513050168671235,
+     "mean_peak_n": 4.404523417450615,
+     "p95_peak_n": 13.62981765269073
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 27.13293552512976,
+     "mean_peak_n": 17.559579106188316,
+     "p95_peak_n": 47.52411150167795
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 17.551105195265897,
+     "mean_peak_n": 4.529432004437151,
+     "p95_peak_n": 12.189007732684761
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 23.603660450624215,
+     "mean_peak_n": 14.653428178878656,
+     "p95_peak_n": 35.92934282993177
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 8,
+     "success_rate": 0.4,
+     "mean_return": -3.013100070413075,
+     "mean_peak_n": 17.312724217247858,
+     "p95_peak_n": 79.60655977054901
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 9,
+     "success_rate": 0.45,
+     "mean_return": 43.60212235595967,
+     "mean_peak_n": 6.314502091950672,
+     "p95_peak_n": 20.891707964479373
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 80.50582623920157,
+     "mean_peak_n": 4.959008130981512,
+     "p95_peak_n": 9.578760665039287
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 78.82398719107807,
+     "mean_peak_n": 4.88288465126926,
+     "p95_peak_n": 11.921535179739355
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 59.542245280021255,
+     "mean_peak_n": 5.160973953527564,
+     "p95_peak_n": 13.48714392428829
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 58.57017191859161,
+     "mean_peak_n": 12.4571235158846,
+     "p95_peak_n": 24.707421972298437
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 6,
+     "success_rate": 0.3,
+     "mean_return": 48.5980428306154,
+     "mean_peak_n": 11.979037584706296,
+     "p95_peak_n": 19.91450947035924
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 7,
+     "success_rate": 0.35,
+     "mean_return": 73.90043072744899,
+     "mean_peak_n": 18.7808622756079,
+     "p95_peak_n": 29.940791235974146
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 0,
+     "success_rate": 0.0,
+     "mean_return": 6.447184292145065,
+     "mean_peak_n": 13.356634504998118,
+     "p95_peak_n": 26.309765581025943
+    }
+   },
+   "dev_mean": 0.4928571428571428,
+   "elapsed_s": 4638.777233362198,
+   "collect": {
+    "beta": 0.125,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 43,
+      "success_rate": 0.5375,
+      "mean_return": -189.78808878714182,
+      "mean_peak_n": 404.77924208334116,
+      "p95_peak_n": 1035.4122821970739
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 67,
+      "success_rate": 0.8375,
+      "mean_return": 18.041555028909023,
+      "mean_peak_n": 7.386235050931992,
+      "p95_peak_n": 25.74807249635723
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 71,
+      "success_rate": 0.8875,
+      "mean_return": 24.782288799485023,
+      "mean_peak_n": 25.175476446580557,
+      "p95_peak_n": 66.64616673377574
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 75,
+      "success_rate": 0.9375,
+      "mean_return": 24.56175526238251,
+      "mean_peak_n": 3.112120735275446,
+      "p95_peak_n": 10.605609853424951
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 72,
+      "success_rate": 0.9,
+      "mean_return": 26.15100782997654,
+      "mean_peak_n": 9.714965316020377,
+      "p95_peak_n": 50.3693830298194
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 16.869595336097337,
+      "mean_peak_n": 8.392163719661378,
+      "p95_peak_n": 37.02426337685703
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 59,
+      "success_rate": 0.7375,
+      "mean_return": 85.70080651068557,
+      "mean_peak_n": 6.172244153332038,
+      "p95_peak_n": 14.276191451716723
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 62,
+      "success_rate": 0.775,
+      "mean_return": 92.51224842861735,
+      "mean_peak_n": 6.167430869493041,
+      "p95_peak_n": 13.039628756409199
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 60,
+      "success_rate": 0.75,
+      "mean_return": 82.45117377416105,
+      "mean_peak_n": 7.95505620310122,
+      "p95_peak_n": 18.260001554082486
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 54,
+      "success_rate": 0.675,
+      "mean_return": 76.49824757107612,
+      "mean_peak_n": 6.462021156005719,
+      "p95_peak_n": 15.493545335711532
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 23,
+      "success_rate": 0.2875,
+      "mean_return": 57.71929936414879,
+      "mean_peak_n": 13.95209665227309,
+      "p95_peak_n": 31.111600275721276
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 20,
+      "success_rate": 0.25,
+      "mean_return": 47.47720666371731,
+      "mean_peak_n": 14.32031228682907,
+      "p95_peak_n": 23.85289395779284
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 27,
+      "success_rate": 0.3375,
+      "mean_return": 68.30639065697487,
+      "mean_peak_n": 21.23760162786877,
+      "p95_peak_n": 40.36012854957051
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 10,
+      "success_rate": 0.125,
+      "mean_return": 25.57521833500325,
+      "mean_peak_n": 13.406685175870459,
+      "p95_peak_n": 23.8782288539019
+     }
+    }
+   }
+  },
+  {
+   "round": 3,
+   "loss": 0.00025620726286433636,
+   "samples": 1091800,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": -196.01428608823724,
+     "mean_peak_n": 353.45013045234657,
+     "p95_peak_n": 1277.328629766072
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 18.14012755482633,
+     "mean_peak_n": 5.869597863155429,
+     "p95_peak_n": 23.319517381891885
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 14.928955010463742,
+     "mean_peak_n": 28.75266789398433,
+     "p95_peak_n": 54.64753987674968
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 24.559632339065168,
+     "mean_peak_n": 8.258228852641405,
+     "p95_peak_n": 28.210555050376374
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 13.342926875829558,
+     "mean_peak_n": 16.77135308025154,
+     "p95_peak_n": 55.06379194874439
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 14.557524429651739,
+     "mean_peak_n": 17.381583003381753,
+     "p95_peak_n": 45.71692900837107
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 85.90763505963545,
+     "mean_peak_n": 4.385409475868633,
+     "p95_peak_n": 8.802502240978955
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 92.84612809772779,
+     "mean_peak_n": 5.1407098009171674,
+     "p95_peak_n": 11.803295698930535
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 49.14775044288284,
+     "mean_peak_n": 6.049120319188343,
+     "p95_peak_n": 14.821565397832908
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 66.51012523418466,
+     "mean_peak_n": 5.123600815331864,
+     "p95_peak_n": 14.60509413888386
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 5,
+     "success_rate": 0.25,
+     "mean_return": 50.635539058428435,
+     "mean_peak_n": 12.346948686908256,
+     "p95_peak_n": 24.059216712971693
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 46.29708195755582,
+     "mean_peak_n": 13.602892538020551,
+     "p95_peak_n": 25.948269429606782
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 7,
+     "success_rate": 0.35,
+     "mean_return": 73.99435368475142,
+     "mean_peak_n": 19.41595491486982,
+     "p95_peak_n": 31.755245433198404
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 1,
+     "success_rate": 0.05,
+     "mean_return": 24.624345245064426,
+     "mean_peak_n": 13.767587535626268,
+     "p95_peak_n": 23.033078771319882
+    }
+   },
+   "dev_mean": 0.5428571428571428,
+   "elapsed_s": 5489.52920293808,
+   "collect": {
+    "beta": 0.0625,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 47,
+      "success_rate": 0.5875,
+      "mean_return": -192.97788893421432,
+      "mean_peak_n": 335.28827191363314,
+      "p95_peak_n": 802.221642431873
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 71,
+      "success_rate": 0.8875,
+      "mean_return": 20.696246975741456,
+      "mean_peak_n": 6.430605315063661,
+      "p95_peak_n": 27.18880737020115
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 21.171416836522376,
+      "mean_peak_n": 27.14136302274132,
+      "p95_peak_n": 63.19446258672821
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 67,
+      "success_rate": 0.8375,
+      "mean_return": 19.56227656012439,
+      "mean_peak_n": 4.766437225540466,
+      "p95_peak_n": 16.04352650622615
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 75,
+      "success_rate": 0.9375,
+      "mean_return": 21.375523050413637,
+      "mean_peak_n": 10.446466413463943,
+      "p95_peak_n": 47.18692893378133
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 17.25310762347787,
+      "mean_peak_n": 8.459433582087284,
+      "p95_peak_n": 40.86445791671209
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 49,
+      "success_rate": 0.6125,
+      "mean_return": 61.76201825546193,
+      "mean_peak_n": 5.140024579044545,
+      "p95_peak_n": 12.745444625768974
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 92.70139643368614,
+      "mean_peak_n": 5.63162115925836,
+      "p95_peak_n": 12.60961857250261
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 84.49083986669989,
+      "mean_peak_n": 7.721552560165561,
+      "p95_peak_n": 18.24368677777876
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 64,
+      "success_rate": 0.8,
+      "mean_return": 93.48660299180327,
+      "mean_peak_n": 5.979340596406563,
+      "p95_peak_n": 12.461124845989197
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 20,
+      "success_rate": 0.25,
+      "mean_return": 51.441826140300726,
+      "mean_peak_n": 12.437371869132146,
+      "p95_peak_n": 22.83668011450122
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 21,
+      "success_rate": 0.2625,
+      "mean_return": 51.215694611002824,
+      "mean_peak_n": 12.670217113546688,
+      "p95_peak_n": 23.90018870101918
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 1,
+      "successes": 33,
+      "success_rate": 0.4125,
+      "mean_return": 83.78127183173426,
+      "mean_peak_n": 18.246418748447773,
+      "p95_peak_n": 32.02700801543466
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 11,
+      "success_rate": 0.1375,
+      "mean_return": 40.385868456721255,
+      "mean_peak_n": 12.532263987036979,
+      "p95_peak_n": 21.512331890330838
+     }
+    }
+   }
+  },
+  {
+   "round": 4,
+   "loss": 0.0002644772588973865,
+   "samples": 1315600,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -194.9300472264198,
+     "mean_peak_n": 353.9455869420875,
+     "p95_peak_n": 899.4167735425369
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 15.756236179227553,
+     "mean_peak_n": 6.638091584514785,
+     "p95_peak_n": 17.101394595116002
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 16.331654884159867,
+     "mean_peak_n": 18.893875575176168,
+     "p95_peak_n": 54.33234287945711
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 29.442284613299325,
+     "mean_peak_n": 7.574801405537367,
+     "p95_peak_n": 21.232326879647918
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 20.885784596594146,
+     "mean_peak_n": 14.611051139094627,
+     "p95_peak_n": 52.655364974355535
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 7.759216362224384,
+     "mean_peak_n": 14.833590715862169,
+     "p95_peak_n": 46.64004893074266
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 90.06388529518188,
+     "mean_peak_n": 5.5805647843587005,
+     "p95_peak_n": 14.402569652633487
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 96.62683876119351,
+     "mean_peak_n": 5.11338076173413,
+     "p95_peak_n": 9.460076786484981
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 61.66629064065843,
+     "mean_peak_n": 5.3182764013715484,
+     "p95_peak_n": 14.792345001405911
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 66.97406644417978,
+     "mean_peak_n": 4.958497919415505,
+     "p95_peak_n": 13.268583452396355
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 50.34409268277726,
+     "mean_peak_n": 13.42832055031189,
+     "p95_peak_n": 22.56304745000593
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 49.838322681083305,
+     "mean_peak_n": 14.688970375142798,
+     "p95_peak_n": 26.34198391490348
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 6,
+     "success_rate": 0.3,
+     "mean_return": 64.55692340020683,
+     "mean_peak_n": 21.888022640227113,
+     "p95_peak_n": 43.098047684443195
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 1,
+     "success_rate": 0.05,
+     "mean_return": 28.822346148689395,
+     "mean_peak_n": 13.353403590677075,
+     "p95_peak_n": 22.67915148240459
+    }
+   },
+   "dev_mean": 0.5464285714285715,
+   "elapsed_s": 6447.533580780029,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 39,
+      "success_rate": 0.4875,
+      "mean_return": -188.90278728299208,
+      "mean_peak_n": 266.1379050439583,
+      "p95_peak_n": 603.8792743908685
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 49,
+      "success_rate": 0.6125,
+      "mean_return": 5.97849929660331,
+      "mean_peak_n": 9.127837318051567,
+      "p95_peak_n": 36.08045659045433
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 47,
+      "success_rate": 0.5875,
+      "mean_return": 12.690044162295624,
+      "mean_peak_n": 30.57688354995098,
+      "p95_peak_n": 72.59224281132096
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 52,
+      "success_rate": 0.65,
+      "mean_return": 15.68294690291869,
+      "mean_peak_n": 6.628496500776732,
+      "p95_peak_n": 19.312998351177928
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 63,
+      "success_rate": 0.7875,
+      "mean_return": 23.153512210449172,
+      "mean_peak_n": 16.523212520075226,
+      "p95_peak_n": 69.38727782013179
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 47,
+      "success_rate": 0.5875,
+      "mean_return": 8.617035858521534,
+      "mean_peak_n": 8.118495982830382,
+      "p95_peak_n": 34.42076181652049
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 52,
+      "success_rate": 0.65,
+      "mean_return": 70.4746042096383,
+      "mean_peak_n": 5.297577300718018,
+      "p95_peak_n": 13.03635998922752
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 66,
+      "success_rate": 0.825,
+      "mean_return": 98.45555744214998,
+      "mean_peak_n": 5.176741102835013,
+      "p95_peak_n": 10.23390464420239
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 60,
+      "success_rate": 0.75,
+      "mean_return": 81.93941218721079,
+      "mean_peak_n": 6.153927483177176,
+      "p95_peak_n": 14.624314296597655
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 55,
+      "success_rate": 0.6875,
+      "mean_return": 74.33872810893305,
+      "mean_peak_n": 5.425084344046976,
+      "p95_peak_n": 13.044607297735743
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 16,
+      "success_rate": 0.2,
+      "mean_return": 48.94925358717396,
+      "mean_peak_n": 13.094900930653745,
+      "p95_peak_n": 25.109834800284155
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 18,
+      "success_rate": 0.225,
+      "mean_return": 43.05500057880838,
+      "mean_peak_n": 12.794841125245778,
+      "p95_peak_n": 22.870592246316964
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 21,
+      "success_rate": 0.2625,
+      "mean_return": 58.34976622645031,
+      "mean_peak_n": 19.595410442199775,
+      "p95_peak_n": 38.77719590488636
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 8,
+      "success_rate": 0.1,
+      "mean_return": 29.908435069956045,
+      "mean_peak_n": 12.285135753157752,
+      "p95_peak_n": 23.574772799484055
+     }
+    }
+   }
+  },
+  {
+   "round": 5,
+   "loss": 0.0002781757802586071,
+   "samples": 1539600,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 11,
+     "success_rate": 0.55,
+     "mean_return": -195.10446096836284,
+     "mean_peak_n": 370.20838153002285,
+     "p95_peak_n": 945.1577047020511
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 15.373956357904381,
+     "mean_peak_n": 7.624285464278442,
+     "p95_peak_n": 27.825134119406115
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 18.47373692706172,
+     "mean_peak_n": 23.661306344803414,
+     "p95_peak_n": 60.22853082222875
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 18,
+     "success_rate": 0.9,
+     "mean_return": 33.008621068809916,
+     "mean_peak_n": 6.750246842435911,
+     "p95_peak_n": 22.944384905499433
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 18.119244821409996,
+     "mean_peak_n": 16.778193825049218,
+     "p95_peak_n": 50.737465206522565
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 4.471824101745375,
+     "mean_peak_n": 11.910011099482734,
+     "p95_peak_n": 33.175871689703754
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 80.3733705569655,
+     "mean_peak_n": 5.209081965672687,
+     "p95_peak_n": 13.593552539122852
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 94.38663511292262,
+     "mean_peak_n": 5.57610561041551,
+     "p95_peak_n": 10.673154337293887
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 58.71450774404351,
+     "mean_peak_n": 5.808386966781105,
+     "p95_peak_n": 18.405026657050275
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 73.422758181715,
+     "mean_peak_n": 4.797464081141058,
+     "p95_peak_n": 10.472564149211523
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 58.13260046302349,
+     "mean_peak_n": 10.619531968810335,
+     "p95_peak_n": 22.151703438669646
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 5,
+     "success_rate": 0.25,
+     "mean_return": 54.35507379621815,
+     "mean_peak_n": 13.892940041589023,
+     "p95_peak_n": 21.598432009161368
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": 77.41666542658085,
+     "mean_peak_n": 20.45280788995758,
+     "p95_peak_n": 42.34093123209467
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 1,
+     "success_rate": 0.05,
+     "mean_return": 20.970317284991374,
+     "mean_peak_n": 16.249648120462325,
+     "p95_peak_n": 29.591409217918216
+    }
+   },
+   "dev_mean": 0.5857142857142857,
+   "elapsed_s": 7496.884271144867,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 38,
+      "success_rate": 0.475,
+      "mean_return": -190.4253531702781,
+      "mean_peak_n": 287.9408394556518,
+      "p95_peak_n": 754.9863045970881
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 50,
+      "success_rate": 0.625,
+      "mean_return": 8.467421249846252,
+      "mean_peak_n": 7.621637549219473,
+      "p95_peak_n": 29.207409462057967
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 18.352313392520905,
+      "mean_peak_n": 27.280587216718676,
+      "p95_peak_n": 55.89479168114351
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 59,
+      "success_rate": 0.7375,
+      "mean_return": 19.755574752174223,
+      "mean_peak_n": 6.441636758624776,
+      "p95_peak_n": 21.639685764521882
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 71,
+      "success_rate": 0.8875,
+      "mean_return": 26.51433244919151,
+      "mean_peak_n": 10.572108753188548,
+      "p95_peak_n": 52.42936741526528
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 48,
+      "success_rate": 0.6,
+      "mean_return": 8.264118822842091,
+      "mean_peak_n": 11.032524932523444,
+      "p95_peak_n": 40.16416764806881
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 54,
+      "success_rate": 0.675,
+      "mean_return": 77.2922655048418,
+      "mean_peak_n": 4.959902031311382,
+      "p95_peak_n": 14.076614611201993
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 68,
+      "success_rate": 0.85,
+      "mean_return": 104.75262806619189,
+      "mean_peak_n": 6.305751230700287,
+      "p95_peak_n": 14.347057490656706
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 50,
+      "success_rate": 0.625,
+      "mean_return": 59.15274363419487,
+      "mean_peak_n": 6.099889644593895,
+      "p95_peak_n": 17.094920393266296
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 55,
+      "success_rate": 0.6875,
+      "mean_return": 74.48693408141574,
+      "mean_peak_n": 5.759760646971486,
+      "p95_peak_n": 14.837492786452385
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 14,
+      "success_rate": 0.175,
+      "mean_return": 45.86471437753082,
+      "mean_peak_n": 12.477965229888344,
+      "p95_peak_n": 25.470906140493963
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 9,
+      "success_rate": 0.1125,
+      "mean_return": 43.70537050614795,
+      "mean_peak_n": 12.477738320346305,
+      "p95_peak_n": 22.408566853470916
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 1,
+      "successes": 21,
+      "success_rate": 0.2625,
+      "mean_return": 57.5101543303424,
+      "mean_peak_n": 18.663551621509427,
+      "p95_peak_n": 38.930153354271866
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 6,
+      "success_rate": 0.075,
+      "mean_return": 25.163245147775847,
+      "mean_peak_n": 11.779336102831445,
+      "p95_peak_n": 23.336223690058244
+     }
+    }
+   }
+  },
+  {
+   "round": 6,
+   "loss": 0.00031585103366523983,
+   "samples": 1763400,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 11,
+     "success_rate": 0.55,
+     "mean_return": -191.90029564979073,
+     "mean_peak_n": 291.689129441702,
+     "p95_peak_n": 596.1889416253471
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 19.893213122619184,
+     "mean_peak_n": 8.976721391668459,
+     "p95_peak_n": 37.44408898704982
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 9.957106324719522,
+     "mean_peak_n": 20.459918710685788,
+     "p95_peak_n": 59.131773323553354
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 28.91576883392647,
+     "mean_peak_n": 5.830457670393072,
+     "p95_peak_n": 18.75667636436804
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 22.602567273450177,
+     "mean_peak_n": 15.459574160436526,
+     "p95_peak_n": 49.37036968666443
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 12.741196399290187,
+     "mean_peak_n": 21.41526134284839,
+     "p95_peak_n": 106.20696838299578
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 81.94174427588631,
+     "mean_peak_n": 3.8681689342091126,
+     "p95_peak_n": 7.128207915652714
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 94.30873095216111,
+     "mean_peak_n": 6.012268263897779,
+     "p95_peak_n": 14.306031919329321
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 66.17160116229911,
+     "mean_peak_n": 5.5509951154409,
+     "p95_peak_n": 15.089388106976068
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 15,
+     "success_rate": 0.75,
+     "mean_return": 79.45621854459645,
+     "mean_peak_n": 3.5501553663826293,
+     "p95_peak_n": 8.99350524770814
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 51.844604022556176,
+     "mean_peak_n": 11.403043433709794,
+     "p95_peak_n": 17.583805259596097
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 50.14843360621433,
+     "mean_peak_n": 12.548681402152589,
+     "p95_peak_n": 18.743362179655335
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 59.77607585357771,
+     "mean_peak_n": 19.722875065982574,
+     "p95_peak_n": 41.05236317347502
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 0,
+     "success_rate": 0.0,
+     "mean_return": 20.611177354870378,
+     "mean_peak_n": 13.66521412350691,
+     "p95_peak_n": 25.53046619356382
+    }
+   },
+   "dev_mean": 0.5607142857142858,
+   "elapsed_s": 8658.341969013214,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 49,
+      "success_rate": 0.6125,
+      "mean_return": -194.99018336188152,
+      "mean_peak_n": 356.05803631647797,
+      "p95_peak_n": 769.9705425777871
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 53,
+      "success_rate": 0.6625,
+      "mean_return": 9.561873955998063,
+      "mean_peak_n": 7.000296634196471,
+      "p95_peak_n": 19.014842262377492
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 67,
+      "success_rate": 0.8375,
+      "mean_return": 22.684901572454226,
+      "mean_peak_n": 28.48392981020072,
+      "p95_peak_n": 70.11804229914107
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 69,
+      "success_rate": 0.8625,
+      "mean_return": 23.048548472558615,
+      "mean_peak_n": 5.938167775123925,
+      "p95_peak_n": 16.730383750439326
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 64,
+      "success_rate": 0.8,
+      "mean_return": 21.17271419739547,
+      "mean_peak_n": 9.912409570128329,
+      "p95_peak_n": 52.24676707140831
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 15.157959405670733,
+      "mean_peak_n": 9.562338397813555,
+      "p95_peak_n": 25.922504980187302
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 51,
+      "success_rate": 0.6375,
+      "mean_return": 66.13163761397043,
+      "mean_peak_n": 5.556455269691166,
+      "p95_peak_n": 13.604707563174246
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 65,
+      "success_rate": 0.8125,
+      "mean_return": 91.823705869678,
+      "mean_peak_n": 6.225169511038436,
+      "p95_peak_n": 15.01099353864699
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 55,
+      "success_rate": 0.6875,
+      "mean_return": 72.0865876131603,
+      "mean_peak_n": 6.654999017943268,
+      "p95_peak_n": 16.120741004185966
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 55,
+      "success_rate": 0.6875,
+      "mean_return": 73.2506030048591,
+      "mean_peak_n": 5.040773817251886,
+      "p95_peak_n": 13.300231018584123
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 20,
+      "success_rate": 0.25,
+      "mean_return": 59.97192460747476,
+      "mean_peak_n": 11.659977960038594,
+      "p95_peak_n": 23.11411932392755
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 11,
+      "success_rate": 0.1375,
+      "mean_return": 41.80821407431031,
+      "mean_peak_n": 12.641644239929558,
+      "p95_peak_n": 23.648432013064618
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 21,
+      "success_rate": 0.2625,
+      "mean_return": 61.22701245590633,
+      "mean_peak_n": 21.47988163300254,
+      "p95_peak_n": 42.56340323604111
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 5,
+      "success_rate": 0.0625,
+      "mean_return": 28.574402983283115,
+      "mean_peak_n": 14.16887076522315,
+      "p95_peak_n": 25.40913394199253
+     }
+    }
+   }
+  },
+  {
+   "round": 7,
+   "loss": 0.00030995600449386986,
+   "samples": 1987400,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -205.5993832809094,
+     "mean_peak_n": 360.3124378159713,
+     "p95_peak_n": 904.7890534123675
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 17.706178497826123,
+     "mean_peak_n": 5.368964308293633,
+     "p95_peak_n": 12.103691329843475
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 19,
+     "success_rate": 0.95,
+     "mean_return": 24.652473827359334,
+     "mean_peak_n": 15.314112718941942,
+     "p95_peak_n": 47.41958273351708
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 19,
+     "success_rate": 0.95,
+     "mean_return": 36.157466920763106,
+     "mean_peak_n": 3.567165061403819,
+     "p95_peak_n": 13.238427683624558
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 23.56406993024645,
+     "mean_peak_n": 16.8888950012669,
+     "p95_peak_n": 66.78243605572274
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 15.560554213980073,
+     "mean_peak_n": 13.738019882571702,
+     "p95_peak_n": 42.75757615442397
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 78.46537262963827,
+     "mean_peak_n": 4.897083238802127,
+     "p95_peak_n": 11.06447303625332
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 19,
+     "success_rate": 0.95,
+     "mean_return": 116.43640684091096,
+     "mean_peak_n": 6.3875992798322025,
+     "p95_peak_n": 11.79629584720045
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 64.1698026543208,
+     "mean_peak_n": 6.350664464052523,
+     "p95_peak_n": 13.436843177703334
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 70.43396614254462,
+     "mean_peak_n": 4.482254837637372,
+     "p95_peak_n": 11.285621608263803
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 2,
+     "success_rate": 0.1,
+     "mean_return": 46.01109829925426,
+     "mean_peak_n": 10.620916203675504,
+     "p95_peak_n": 22.256900052952503
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 3,
+     "success_rate": 0.15,
+     "mean_return": 42.198405360429646,
+     "mean_peak_n": 12.382377399714285,
+     "p95_peak_n": 19.051227889149317
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 6,
+     "success_rate": 0.3,
+     "mean_return": 63.79100277677871,
+     "mean_peak_n": 17.630324406181863,
+     "p95_peak_n": 31.17052999450224
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 0,
+     "success_rate": 0.0,
+     "mean_return": 20.90375781218385,
+     "mean_peak_n": 14.158484851669389,
+     "p95_peak_n": 25.18068040409364
+    }
+   },
+   "dev_mean": 0.6071428571428571,
+   "elapsed_s": 9888.08026766777,
+   "collect": {
+    "beta": 0.0,
+    "summary": {
+     "ArmManipulationBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 47,
+      "success_rate": 0.5875,
+      "mean_return": -199.44512326519998,
+      "mean_peak_n": 351.1589212845831,
+      "p95_peak_n": 1037.4802899092415
+     },
+     "DressingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 60,
+      "success_rate": 0.75,
+      "mean_return": 17.605808686820904,
+      "mean_peak_n": 8.042108922348824,
+      "p95_peak_n": 20.160934886968263
+     },
+     "DressingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 62,
+      "success_rate": 0.775,
+      "mean_return": 17.346152566046623,
+      "mean_peak_n": 23.000578199473154,
+      "p95_peak_n": 73.80293967388275
+     },
+     "DressingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 61,
+      "success_rate": 0.7625,
+      "mean_return": 20.565122349331666,
+      "mean_peak_n": 3.8744354948610606,
+      "p95_peak_n": 12.095904316634105
+     },
+     "DressingPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 60,
+      "success_rate": 0.75,
+      "mean_return": 17.181706118858116,
+      "mean_peak_n": 15.635730352726672,
+      "p95_peak_n": 55.938545017786176
+     },
+     "DressingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 46,
+      "success_rate": 0.575,
+      "mean_return": 6.493648865687762,
+      "mean_peak_n": 8.438405480004302,
+      "p95_peak_n": 23.393987114250663
+     },
+     "FeedingBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 59,
+      "success_rate": 0.7375,
+      "mean_return": 80.20014130273486,
+      "mean_peak_n": 5.779225052389165,
+      "p95_peak_n": 10.731614310697527
+     },
+     "FeedingJaco": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 62,
+      "success_rate": 0.775,
+      "mean_return": 89.19508107586196,
+      "mean_peak_n": 5.907246196520597,
+      "p95_peak_n": 14.591244202162475
+     },
+     "FeedingPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 63,
+      "success_rate": 0.7875,
+      "mean_return": 88.87105999891745,
+      "mean_peak_n": 6.8587158745926455,
+      "p95_peak_n": 15.786100122648266
+     },
+     "FeedingSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 63,
+      "success_rate": 0.7875,
+      "mean_return": 95.01136233047849,
+      "mean_peak_n": 6.07986236103452,
+      "p95_peak_n": 16.626761324673982
+     },
+     "ScratchItchBaxter": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 16,
+      "success_rate": 0.2,
+      "mean_return": 52.490273562857354,
+      "mean_peak_n": 12.284612051828411,
+      "p95_peak_n": 25.186274936976037
+     },
+     "ScratchItchPR2": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 16,
+      "success_rate": 0.2,
+      "mean_return": 41.8833299681355,
+      "mean_peak_n": 13.402896987285905,
+      "p95_peak_n": 24.455324563114342
+     },
+     "ScratchItchPanda": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 21,
+      "success_rate": 0.2625,
+      "mean_return": 64.20698132466384,
+      "mean_peak_n": 19.644008466076208,
+      "p95_peak_n": 37.18971430966239
+     },
+     "ScratchItchSawyer": {
+      "episodes": 80,
+      "errors": 0,
+      "successes": 6,
+      "success_rate": 0.075,
+      "mean_return": 36.9831972396005,
+      "mean_peak_n": 12.640843957766574,
+      "p95_peak_n": 22.45985689960077
+     }
+    }
+   }
+  },
+  {
+   "round": 8,
+   "loss": 0.0003107421941240318,
+   "samples": 2211400,
+   "dev": {
+    "ArmManipulationBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 10,
+     "success_rate": 0.5,
+     "mean_return": -186.45329196122185,
+     "mean_peak_n": 345.05164651768786,
+     "p95_peak_n": 809.4836934293899
+    },
+    "DressingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 14.48436185922446,
+     "mean_peak_n": 12.980499130057865,
+     "p95_peak_n": 56.8582582302413
+    },
+    "DressingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 16,
+     "success_rate": 0.8,
+     "mean_return": 23.114251071827045,
+     "mean_peak_n": 21.16448676823511,
+     "p95_peak_n": 57.23179963858028
+    },
+    "DressingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 19,
+     "success_rate": 0.95,
+     "mean_return": 32.884030286331175,
+     "mean_peak_n": 1.8953910240912535,
+     "p95_peak_n": 4.571193683544421
+    },
+    "DressingPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 17,
+     "success_rate": 0.85,
+     "mean_return": 28.26346549127398,
+     "mean_peak_n": 23.44522779845787,
+     "p95_peak_n": 64.83827325099891
+    },
+    "DressingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 17.41398535843367,
+     "mean_peak_n": 11.807692537006357,
+     "p95_peak_n": 38.169318387718
+    },
+    "FeedingBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 13,
+     "success_rate": 0.65,
+     "mean_return": 68.42376914589389,
+     "mean_peak_n": 5.512646302031884,
+     "p95_peak_n": 10.42498458303331
+    },
+    "FeedingJaco": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 18,
+     "success_rate": 0.9,
+     "mean_return": 106.62589297751012,
+     "mean_peak_n": 5.441520149013149,
+     "p95_peak_n": 9.256678143133307
+    },
+    "FeedingPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 14,
+     "success_rate": 0.7,
+     "mean_return": 74.31085557056007,
+     "mean_peak_n": 4.863324790787975,
+     "p95_peak_n": 13.903925986212455
+    },
+    "FeedingSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 12,
+     "success_rate": 0.6,
+     "mean_return": 66.95058129621734,
+     "mean_peak_n": 5.416598342351213,
+     "p95_peak_n": 11.11767679949307
+    },
+    "ScratchItchBaxter": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 51.05355206213794,
+     "mean_peak_n": 10.920649425496782,
+     "p95_peak_n": 17.53883291739762
+    },
+    "ScratchItchPR2": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 2,
+     "success_rate": 0.1,
+     "mean_return": 49.322723417910254,
+     "mean_peak_n": 13.111350682173128,
+     "p95_peak_n": 24.893136135955547
+    },
+    "ScratchItchPanda": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 4,
+     "success_rate": 0.2,
+     "mean_return": 51.422156310938206,
+     "mean_peak_n": 20.295851015916163,
+     "p95_peak_n": 40.32824562437369
+    },
+    "ScratchItchSawyer": {
+     "episodes": 20,
+     "errors": 0,
+     "successes": 1,
+     "success_rate": 0.05,
+     "mean_return": 20.39867140203436,
+     "mean_peak_n": 12.336967892560583,
+     "p95_peak_n": 23.01143911615653
+    }
+   },
+   "dev_mean": 0.5714285714285714,
+   "elapsed_s": 11252.98598575592
+  }
+ ],
+ "teacher": {
+  "ArmManipulationBaxter": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 40,
+   "success_rate": 0.5333333333333333,
+   "mean_return": -194.36722423037318,
+   "mean_peak_n": 450.5079215182401,
+   "p95_peak_n": 1100.0469985357065
+  },
+  "DressingBaxter": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 69,
+   "success_rate": 0.92,
+   "mean_return": 23.93816997698576,
+   "mean_peak_n": 4.200518652792303,
+   "p95_peak_n": 14.772448043727335
+  },
+  "DressingJaco": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 67,
+   "success_rate": 0.8933333333333333,
+   "mean_return": 24.871375469311644,
+   "mean_peak_n": 19.350485743247155,
+   "p95_peak_n": 62.652670255801006
+  },
+  "DressingPR2": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 73,
+   "success_rate": 0.9733333333333334,
+   "mean_return": 27.00649916491756,
+   "mean_peak_n": 3.710674243735519,
+   "p95_peak_n": 21.278551101490955
+  },
+  "DressingPanda": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 68,
+   "success_rate": 0.9066666666666666,
+   "mean_return": 24.45743243299914,
+   "mean_peak_n": 8.089250561909852,
+   "p95_peak_n": 41.78482525285485
+  },
+  "DressingSawyer": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 69,
+   "success_rate": 0.92,
+   "mean_return": 24.98347819470815,
+   "mean_peak_n": 2.819977529913773,
+   "p95_peak_n": 12.7967327138548
+  },
+  "FeedingBaxter": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 52,
+   "success_rate": 0.6933333333333334,
+   "mean_return": 73.27964078652202,
+   "mean_peak_n": 5.2549348267079985,
+   "p95_peak_n": 14.128154955363117
+  },
+  "FeedingJaco": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 61,
+   "success_rate": 0.8133333333333334,
+   "mean_return": 99.07898215003743,
+   "mean_peak_n": 5.613450222172147,
+   "p95_peak_n": 12.024713307531746
+  },
+  "FeedingPR2": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 59,
+   "success_rate": 0.7866666666666666,
+   "mean_return": 90.17600626667006,
+   "mean_peak_n": 6.162447060920086,
+   "p95_peak_n": 14.651116598720634
+  },
+  "FeedingSawyer": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 64,
+   "success_rate": 0.8533333333333334,
+   "mean_return": 105.83309631115408,
+   "mean_peak_n": 5.561033399777496,
+   "p95_peak_n": 12.289902838215571
+  },
+  "ScratchItchBaxter": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 23,
+   "success_rate": 0.30666666666666664,
+   "mean_return": 67.01901651276565,
+   "mean_peak_n": 14.02081114182823,
+   "p95_peak_n": 29.061707324443624
+  },
+  "ScratchItchPR2": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 23,
+   "success_rate": 0.30666666666666664,
+   "mean_return": 56.6062693227626,
+   "mean_peak_n": 12.492298885134687,
+   "p95_peak_n": 24.546657294593704
+  },
+  "ScratchItchPanda": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 33,
+   "success_rate": 0.44,
+   "mean_return": 79.71306766330774,
+   "mean_peak_n": 22.757169855099733,
+   "p95_peak_n": 44.967337342324896
+  },
+  "ScratchItchSawyer": {
+   "episodes": 75,
+   "errors": 0,
+   "successes": 19,
+   "success_rate": 0.25333333333333335,
+   "mean_return": 56.980700148756405,
+   "mean_peak_n": 14.389607357688247,
+   "p95_peak_n": 28.613081645653423
+  }
+ },
+ "n_params": 12746766,
+ "best_checkpoint": "student_r7.pt",
+ "test": {
+  "ArmManipulationBaxter": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 26,
+   "success_rate": 0.52,
+   "mean_return": -206.3885878815403,
+   "mean_peak_n": 350.5555803287774,
+   "p95_peak_n": 714.3943707076854
+  },
+  "DressingBaxter": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 40,
+   "success_rate": 0.8,
+   "mean_return": 22.318643052954464,
+   "mean_peak_n": 6.360625570874415,
+   "p95_peak_n": 23.197328577854613
+  },
+  "DressingJaco": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 40,
+   "success_rate": 0.8,
+   "mean_return": 21.084875449185883,
+   "mean_peak_n": 33.942369965013704,
+   "p95_peak_n": 73.20446457462968
+  },
+  "DressingPR2": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 37,
+   "success_rate": 0.74,
+   "mean_return": 24.83043071448227,
+   "mean_peak_n": 3.2986907528572558,
+   "p95_peak_n": 12.65853472465393
+  },
+  "DressingPanda": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 44,
+   "success_rate": 0.88,
+   "mean_return": 22.731785145226244,
+   "mean_peak_n": 15.067687638561745,
+   "p95_peak_n": 71.09346605393678
+  },
+  "DressingSawyer": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 41,
+   "success_rate": 0.82,
+   "mean_return": 19.80541196306614,
+   "mean_peak_n": 11.859721423162714,
+   "p95_peak_n": 43.34828420419533
+  },
+  "FeedingBaxter": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 38,
+   "success_rate": 0.76,
+   "mean_return": 85.36399688129524,
+   "mean_peak_n": 7.566852803465753,
+   "p95_peak_n": 15.831398822818448
+  },
+  "FeedingJaco": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 45,
+   "success_rate": 0.9,
+   "mean_return": 112.89595430531158,
+   "mean_peak_n": 7.083096783139146,
+   "p95_peak_n": 13.772288560979412
+  },
+  "FeedingPR2": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 41,
+   "success_rate": 0.82,
+   "mean_return": 94.46320506454884,
+   "mean_peak_n": 8.07483566948344,
+   "p95_peak_n": 20.199373132043966
+  },
+  "FeedingSawyer": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 35,
+   "success_rate": 0.7,
+   "mean_return": 73.65961151919053,
+   "mean_peak_n": 7.546657947041905,
+   "p95_peak_n": 17.079421035080063
+  },
+  "ScratchItchBaxter": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 7,
+   "success_rate": 0.14,
+   "mean_return": 39.54899665464788,
+   "mean_peak_n": 12.657541647409904,
+   "p95_peak_n": 22.40360716103402
+  },
+  "ScratchItchPR2": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 7,
+   "success_rate": 0.14,
+   "mean_return": 34.668584311298424,
+   "mean_peak_n": 13.041201173133448,
+   "p95_peak_n": 24.781487773319633
+  },
+  "ScratchItchPanda": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 12,
+   "success_rate": 0.24,
+   "mean_return": 59.28889258865356,
+   "mean_peak_n": 21.024957926000553,
+   "p95_peak_n": 38.767672663190275
+  },
+  "ScratchItchSawyer": {
+   "episodes": 50,
+   "errors": 0,
+   "successes": 7,
+   "success_rate": 0.14,
+   "mean_return": 39.501675331872214,
+   "mean_peak_n": 12.993827004872744,
+   "p95_peak_n": 24.120305753892595
+  }
+ },
+ "wall_seconds": 11489.051723480225
+}
