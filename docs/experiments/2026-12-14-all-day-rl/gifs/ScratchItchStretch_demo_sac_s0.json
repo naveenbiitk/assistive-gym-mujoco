@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchStretch",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130047,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -36.697616720052764,
+  "peak_force_n": 21.319301478006675,
+  "frames": 101,
+  "gif_bytes": 431396,
+  "model": "runs/all_day_rl/runs/ScratchItchStretch__demo_sac__s0/best"
+}

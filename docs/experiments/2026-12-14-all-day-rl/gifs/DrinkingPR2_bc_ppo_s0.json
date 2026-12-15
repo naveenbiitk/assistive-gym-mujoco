@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingPR2",
+  "method": "bc_ppo",
+  "success_rate": "1/50 (2%)",
+  "seed": 130022,
+  "episode_success": true,
+  "first_success_step": 149,
+  "final_progress": 62.0,
+  "return": 557.3261880476922,
+  "peak_force_n": 29.21891976202467,
+  "frames": 102,
+  "gif_bytes": 419393,
+  "model": "runs/all_day_rl/runs/DrinkingPR2__bc_ppo__s0/best"
+}

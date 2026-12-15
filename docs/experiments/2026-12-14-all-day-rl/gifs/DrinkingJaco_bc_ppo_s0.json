@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingJaco",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130007,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -58.803427006622556,
+  "peak_force_n": 17.98421221978075,
+  "frames": 101,
+  "gif_bytes": 320602,
+  "model": "runs/all_day_rl/runs/DrinkingJaco__bc_ppo__s0/best"
+}

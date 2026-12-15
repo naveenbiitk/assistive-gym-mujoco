@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingBaxter",
+  "method": "bc_ppo",
+  "success_rate": "3/50 (6%)",
+  "seed": 130049,
+  "episode_success": true,
+  "first_success_step": 52,
+  "final_progress": 8.0,
+  "return": 135.70048590683464,
+  "peak_force_n": 3.302804625264576,
+  "frames": 101,
+  "gif_bytes": 265959,
+  "model": "runs/all_day_rl/runs/FeedingBaxter__bc_ppo__s0/best"
+}

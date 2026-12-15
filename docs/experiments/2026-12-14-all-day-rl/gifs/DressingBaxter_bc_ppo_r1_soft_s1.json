@@ -1,0 +1,14 @@
+{
+  "pair": "DressingBaxter",
+  "method": "bc_ppo_r1_soft",
+  "success_rate": "10/50 (20%)",
+  "seed": 130025,
+  "episode_success": true,
+  "first_success_step": 154,
+  "final_progress": 0.6978576662571582,
+  "return": 34.35266004689706,
+  "peak_force_n": 13.945035296665216,
+  "frames": 101,
+  "gif_bytes": 551689,
+  "model": "runs/all_day_rl/runs/DressingBaxter__bc_ppo_r1_soft__s1/best"
+}

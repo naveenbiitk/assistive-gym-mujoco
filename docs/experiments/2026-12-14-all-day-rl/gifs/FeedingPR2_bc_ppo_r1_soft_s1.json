@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingPR2",
+  "method": "bc_ppo_r1_soft",
+  "success_rate": "27/50 (54%)",
+  "seed": 130046,
+  "episode_success": true,
+  "first_success_step": 67,
+  "final_progress": 8.0,
+  "return": 133.36538098140355,
+  "peak_force_n": 2.924802642144228,
+  "frames": 102,
+  "gif_bytes": 258372,
+  "model": "runs/all_day_rl/runs/FeedingPR2__bc_ppo_r1_soft__s1/best"
+}

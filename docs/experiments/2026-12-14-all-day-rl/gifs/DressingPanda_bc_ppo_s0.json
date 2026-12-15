@@ -1,0 +1,14 @@
+{
+  "pair": "DressingPanda",
+  "method": "bc_ppo",
+  "success_rate": "30/50 (60%)",
+  "seed": 130002,
+  "episode_success": true,
+  "first_success_step": 119,
+  "final_progress": 0.6595435672471047,
+  "return": 18.18148523037867,
+  "peak_force_n": 232.77520260131772,
+  "frames": 102,
+  "gif_bytes": 564569,
+  "model": "runs/all_day_rl/runs/DressingPanda__bc_ppo__s0/best"
+}

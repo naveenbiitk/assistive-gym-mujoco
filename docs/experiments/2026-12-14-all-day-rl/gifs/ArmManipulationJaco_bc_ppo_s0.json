@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationJaco",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130017,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": -0.7797187722604204,
+  "return": -155.40312714215617,
+  "peak_force_n": 187.66048482973773,
+  "frames": 101,
+  "gif_bytes": 185522,
+  "model": "runs/all_day_rl/runs/ArmManipulationJaco__bc_ppo__s0/best"
+}

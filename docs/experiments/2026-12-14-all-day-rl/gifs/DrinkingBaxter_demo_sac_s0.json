@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingBaxter",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130018,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -65.6277246599611,
+  "peak_force_n": 0.0,
+  "frames": 101,
+  "gif_bytes": 336925,
+  "model": "runs/all_day_rl/runs/DrinkingBaxter__demo_sac__s0/best"
+}

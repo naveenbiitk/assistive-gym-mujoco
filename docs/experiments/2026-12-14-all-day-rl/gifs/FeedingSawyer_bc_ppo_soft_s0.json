@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingSawyer",
+  "method": "bc_ppo_soft",
+  "success_rate": "3/50 (6%)",
+  "seed": 130024,
+  "episode_success": true,
+  "first_success_step": 57,
+  "final_progress": 8.0,
+  "return": 131.3112418725153,
+  "peak_force_n": 3.5077878273805108,
+  "frames": 102,
+  "gif_bytes": 312458,
+  "model": "runs/all_day_rl/runs/FeedingSawyer__bc_ppo_soft__s0/best"
+}

@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingJaco",
+  "method": "bc_ppo",
+  "success_rate": "1/50 (2%)",
+  "seed": 130024,
+  "episode_success": true,
+  "first_success_step": 48,
+  "final_progress": 8.0,
+  "return": 124.65207220737972,
+  "peak_force_n": 5.206481135793867,
+  "frames": 101,
+  "gif_bytes": 261817,
+  "model": "runs/all_day_rl/runs/FeedingJaco__bc_ppo__s0/best"
+}

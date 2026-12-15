@@ -1,0 +1,14 @@
+{
+  "pair": "ArmManipulationJaco",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130007,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": -1.1150746379519434,
+  "return": -152.85962404238973,
+  "peak_force_n": 0.0,
+  "frames": 101,
+  "gif_bytes": 169891,
+  "model": "runs/all_day_rl/runs/ArmManipulationJaco__demo_sac__s0/best"
+}

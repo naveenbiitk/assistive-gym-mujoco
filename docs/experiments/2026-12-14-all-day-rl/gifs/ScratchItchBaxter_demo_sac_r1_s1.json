@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchBaxter",
+  "method": "demo_sac_r1",
+  "success_rate": "0/50 (0%)",
+  "seed": 130038,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 3.0,
+  "return": 2.481479920443622,
+  "peak_force_n": 7.353030572771044,
+  "frames": 101,
+  "gif_bytes": 282014,
+  "model": "runs/all_day_rl/runs/ScratchItchBaxter__demo_sac_r1__s1/best"
+}

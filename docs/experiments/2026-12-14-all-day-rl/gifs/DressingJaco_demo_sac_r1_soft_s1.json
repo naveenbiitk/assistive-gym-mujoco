@@ -1,0 +1,14 @@
+{
+  "pair": "DressingJaco",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "5/50 (10%)",
+  "seed": 130018,
+  "episode_success": true,
+  "first_success_step": 152,
+  "final_progress": 0.49803503831320756,
+  "return": 30.481659213916554,
+  "peak_force_n": 72.05558485938496,
+  "frames": 101,
+  "gif_bytes": 370524,
+  "model": "runs/all_day_rl/runs/DressingJaco__demo_sac_r1_soft__s1/best"
+}

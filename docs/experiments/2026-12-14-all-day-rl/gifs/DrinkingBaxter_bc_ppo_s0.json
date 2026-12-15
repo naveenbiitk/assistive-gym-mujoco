@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingBaxter",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130049,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -55.098850565990425,
+  "peak_force_n": 10.500146024442584,
+  "frames": 101,
+  "gif_bytes": 417191,
+  "model": "runs/all_day_rl/runs/DrinkingBaxter__bc_ppo__s0/best"
+}

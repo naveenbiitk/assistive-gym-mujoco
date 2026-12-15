@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingSawyer",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130013,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -39.78565868814021,
+  "peak_force_n": 3.667059504428984,
+  "frames": 101,
+  "gif_bytes": 323785,
+  "model": "runs/all_day_rl/runs/FeedingSawyer__demo_sac__s0/best"
+}

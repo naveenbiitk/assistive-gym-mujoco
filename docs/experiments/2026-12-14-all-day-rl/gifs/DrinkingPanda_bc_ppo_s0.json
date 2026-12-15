@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingPanda",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130040,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 8.0,
+  "return": 31.874031508130884,
+  "peak_force_n": 23.317497697440317,
+  "frames": 101,
+  "gif_bytes": 459589,
+  "model": "runs/all_day_rl/runs/DrinkingPanda__bc_ppo__s0/best"
+}

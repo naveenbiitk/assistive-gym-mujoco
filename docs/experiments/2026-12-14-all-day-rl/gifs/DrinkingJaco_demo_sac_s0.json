@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingJaco",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130033,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -62.490512952862254,
+  "peak_force_n": 12.836442083437941,
+  "frames": 101,
+  "gif_bytes": 276129,
+  "model": "runs/all_day_rl/runs/DrinkingJaco__demo_sac__s0/best"
+}

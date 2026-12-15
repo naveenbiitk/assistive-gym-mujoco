@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchPR2",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130003,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 5.0,
+  "return": -4.297595065301273,
+  "peak_force_n": 13.63288365669107,
+  "frames": 101,
+  "gif_bytes": 335090,
+  "model": "runs/all_day_rl/runs/ScratchItchPR2__demo_sac_r1_soft__s1/best"
+}

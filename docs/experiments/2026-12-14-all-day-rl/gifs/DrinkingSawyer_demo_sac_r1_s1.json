@@ -1,0 +1,14 @@
+{
+  "pair": "DrinkingSawyer",
+  "method": "demo_sac_r1",
+  "success_rate": "0/50 (0%)",
+  "seed": 130046,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.0,
+  "return": -34.88875415416664,
+  "peak_force_n": 13.992456731854306,
+  "frames": 101,
+  "gif_bytes": 319084,
+  "model": "runs/all_day_rl/runs/DrinkingSawyer__demo_sac_r1__s1/best"
+}

@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingBaxter",
+  "method": "demo_sac_r1",
+  "success_rate": "8/50 (16%)",
+  "seed": 130028,
+  "episode_success": true,
+  "first_success_step": 126,
+  "final_progress": 8.0,
+  "return": 131.93697654823964,
+  "peak_force_n": 8.840782683190298,
+  "frames": 101,
+  "gif_bytes": 366055,
+  "model": "runs/all_day_rl/runs/FeedingBaxter__demo_sac_r1__s1/best"
+}

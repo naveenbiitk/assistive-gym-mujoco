@@ -1,0 +1,14 @@
+{
+  "pair": "DressingPR2",
+  "method": "bc_ppo_r1_soft",
+  "success_rate": "22/50 (44%)",
+  "seed": 130041,
+  "episode_success": true,
+  "first_success_step": 126,
+  "final_progress": 0.6838319693025592,
+  "return": 38.654596124327554,
+  "peak_force_n": 14.302651895325658,
+  "frames": 101,
+  "gif_bytes": 527343,
+  "model": "runs/all_day_rl/runs/DressingPR2__bc_ppo_r1_soft__s1/best"
+}

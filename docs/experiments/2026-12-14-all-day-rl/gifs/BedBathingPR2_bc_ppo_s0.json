@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingPR2",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130027,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 12.0,
+  "return": 44.777782305556755,
+  "peak_force_n": 43.656697049826306,
+  "frames": 101,
+  "gif_bytes": 281126,
+  "model": "runs/all_day_rl/runs/BedBathingPR2__bc_ppo__s0/best"
+}

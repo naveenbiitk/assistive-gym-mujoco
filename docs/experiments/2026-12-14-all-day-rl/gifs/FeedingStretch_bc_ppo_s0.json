@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingStretch",
+  "method": "bc_ppo",
+  "success_rate": "4/50 (8%)",
+  "seed": 130040,
+  "episode_success": true,
+  "first_success_step": 89,
+  "final_progress": 8.0,
+  "return": 128.66485261098165,
+  "peak_force_n": 0.0,
+  "frames": 102,
+  "gif_bytes": 331428,
+  "model": "runs/all_day_rl/runs/FeedingStretch__bc_ppo__s0/best"
+}

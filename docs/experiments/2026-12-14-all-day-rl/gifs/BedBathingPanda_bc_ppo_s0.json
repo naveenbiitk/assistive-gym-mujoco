@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingPanda",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130001,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 16.0,
+  "return": 68.64670319068577,
+  "peak_force_n": 28.344263452439883,
+  "frames": 101,
+  "gif_bytes": 290166,
+  "model": "runs/all_day_rl/runs/BedBathingPanda__bc_ppo__s0/best"
+}

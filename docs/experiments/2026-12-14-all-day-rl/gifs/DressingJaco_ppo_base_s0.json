@@ -1,0 +1,14 @@
+{
+  "pair": "DressingJaco",
+  "method": "ppo_base",
+  "success_rate": "0/50 (0%)",
+  "seed": 130002,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 0.25191074546141173,
+  "return": -32.7146139199534,
+  "peak_force_n": 67.79002599672194,
+  "frames": 101,
+  "gif_bytes": 432789,
+  "model": "runs/all_day_rl/runs/DressingJaco__ppo_base__s0/best"
+}

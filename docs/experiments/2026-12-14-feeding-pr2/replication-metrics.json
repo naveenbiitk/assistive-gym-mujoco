@@ -1,0 +1,54 @@
+{
+  "base": {
+    "n": 100,
+    "successes": 45,
+    "mean": {
+      "food": 3.8,
+      "return": 43.317017638004955,
+      "peak_newtons": 13.411023362918616,
+      "mean_newtons": 1.3501284829912337,
+      "over_5n_steps": 15.21
+    },
+    "p95_peak_n": 26.1748284588942,
+    "max_peak_n": 31.79950060915515,
+    "reset_retries": 0,
+    "success_delta_pp": 0.0,
+    "success_delta_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      0.0,
+      0.0
+    ],
+    "paired_wins": 0,
+    "paired_losses": 0,
+    "mcnemar_exact_unadjusted_p": 1.0
+  },
+  "jacobian": {
+    "n": 100,
+    "successes": 69,
+    "mean": {
+      "food": 5.55,
+      "return": 73.61967607296236,
+      "peak_newtons": 5.264369274540936,
+      "mean_newtons": 0.4158106876815232,
+      "over_5n_steps": 1.36
+    },
+    "p95_peak_n": 14.214480079101476,
+    "max_peak_n": 19.425487187100078,
+    "reset_retries": 0,
+    "success_delta_pp": 24.0,
+    "success_delta_ci95_pp": [
+      10.0,
+      38.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -9.902093594848267,
+      -6.359246721538099
+    ],
+    "paired_wins": 41,
+    "paired_losses": 17,
+    "mcnemar_exact_unadjusted_p": 0.0022325516199429235
+  }
+}

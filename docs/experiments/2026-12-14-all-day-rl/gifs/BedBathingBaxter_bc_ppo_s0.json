@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingBaxter",
+  "method": "bc_ppo",
+  "success_rate": "0/50 (0%)",
+  "seed": 130005,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 19.0,
+  "return": 80.1550519655017,
+  "peak_force_n": 33.45091467519965,
+  "frames": 101,
+  "gif_bytes": 293652,
+  "model": "runs/all_day_rl/runs/BedBathingBaxter__bc_ppo__s0/best"
+}

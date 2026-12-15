@@ -1,0 +1,14 @@
+{
+  "pair": "BedBathingJaco",
+  "method": "demo_sac",
+  "success_rate": "0/50 (0%)",
+  "seed": 130024,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 5.0,
+  "return": -6.037355549905003,
+  "peak_force_n": 10.500406427849153,
+  "frames": 101,
+  "gif_bytes": 202077,
+  "model": "runs/all_day_rl/runs/BedBathingJaco__demo_sac__s0/best"
+}

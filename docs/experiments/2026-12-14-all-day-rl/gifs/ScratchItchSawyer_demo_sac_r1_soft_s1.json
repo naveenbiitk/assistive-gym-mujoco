@@ -1,0 +1,14 @@
+{
+  "pair": "ScratchItchSawyer",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130010,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 1.0,
+  "return": -130.06807514072077,
+  "peak_force_n": 7.715482377757754,
+  "frames": 101,
+  "gif_bytes": 395816,
+  "model": "runs/all_day_rl/runs/ScratchItchSawyer__demo_sac_r1_soft__s1/best"
+}

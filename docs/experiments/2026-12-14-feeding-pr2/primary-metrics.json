@@ -1,0 +1,184 @@
+{
+  "base": {
+    "n": 100,
+    "successes": 34,
+    "mean": {
+      "food": 3.11,
+      "return": 29.766203746009634,
+      "peak_newtons": 14.000733005501665,
+      "mean_newtons": 1.2961425832678566,
+      "over_5n_steps": 15.09
+    },
+    "p95_peak_n": 31.27665451880182,
+    "max_peak_n": 58.08971483806167,
+    "reset_retries": 0,
+    "success_delta_pp": 0.0,
+    "success_delta_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      0.0,
+      0.0
+    ],
+    "paired_wins": 0,
+    "paired_losses": 0,
+    "mcnemar_exact_unadjusted_p": 1.0
+  },
+  "wrapper": {
+    "n": 100,
+    "successes": 34,
+    "mean": {
+      "food": 2.98,
+      "return": 28.057162441185515,
+      "peak_newtons": 13.326995922143738,
+      "mean_newtons": 1.117135246724496,
+      "over_5n_steps": 13.67
+    },
+    "p95_peak_n": 31.27665451880182,
+    "max_peak_n": 58.08971483806167,
+    "reset_retries": 0,
+    "success_delta_pp": 0.0,
+    "success_delta_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -1.2058875000285652,
+      -0.24411109465460368
+    ],
+    "paired_wins": 0,
+    "paired_losses": 0,
+    "mcnemar_exact_unadjusted_p": 1.0
+  },
+  "jacobian-final-code": {
+    "n": 100,
+    "successes": 77,
+    "mean": {
+      "food": 6.17,
+      "return": 87.9782882913921,
+      "peak_newtons": 4.933266921076837,
+      "mean_newtons": 0.4036380183115699,
+      "over_5n_steps": 1.56
+    },
+    "p95_peak_n": 14.78525352564524,
+    "max_peak_n": 20.28781491432443,
+    "reset_retries": 0,
+    "success_delta_pp": 43.0,
+    "success_delta_ci95_pp": [
+      31.0,
+      54.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -11.112732508653693,
+      -7.182847324124991
+    ],
+    "paired_wins": 48,
+    "paired_losses": 5,
+    "mcnemar_exact_unadjusted_p": 7.077378683106872e-10
+  },
+  "plain-723": {
+    "n": 100,
+    "successes": 34,
+    "mean": {
+      "food": 2.91,
+      "return": 25.2728811679267,
+      "peak_newtons": 13.14967883395083,
+      "mean_newtons": 1.3447863960566588,
+      "over_5n_steps": 20.19
+    },
+    "p95_peak_n": 26.243759137818927,
+    "max_peak_n": 39.56027279864155,
+    "reset_retries": 0,
+    "success_delta_pp": 0.0,
+    "success_delta_ci95_pp": [
+      -8.0,
+      8.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -2.947657916934273,
+      1.2106542720161142
+    ],
+    "paired_wins": 9,
+    "paired_losses": 9,
+    "mcnemar_exact_unadjusted_p": 1.0
+  },
+  "plain-724": {
+    "n": 100,
+    "successes": 43,
+    "mean": {
+      "food": 3.63,
+      "return": 39.683878558530814,
+      "peak_newtons": 13.763925393261703,
+      "mean_newtons": 1.3930863836085363,
+      "over_5n_steps": 19.38
+    },
+    "p95_peak_n": 27.934746633480813,
+    "max_peak_n": 46.90731832760899,
+    "reset_retries": 0,
+    "success_delta_pp": 9.0,
+    "success_delta_ci95_pp": [
+      1.0,
+      17.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -2.267076768308227,
+      1.7292475677333343
+    ],
+    "paired_wins": 13,
+    "paired_losses": 4,
+    "mcnemar_exact_unadjusted_p": 0.049041748046875
+  },
+  "cost-723": {
+    "n": 100,
+    "successes": 45,
+    "mean": {
+      "food": 3.73,
+      "return": 43.01481015497328,
+      "peak_newtons": 13.29908672566459,
+      "mean_newtons": 1.226990363919615,
+      "over_5n_steps": 13.41
+    },
+    "p95_peak_n": 28.328765156978697,
+    "max_peak_n": 33.196931720540384,
+    "reset_retries": 0,
+    "success_delta_pp": 11.0,
+    "success_delta_ci95_pp": [
+      1.0,
+      21.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -2.867428219592783,
+      1.3102057798509177
+    ],
+    "paired_wins": 19,
+    "paired_losses": 8,
+    "mcnemar_exact_unadjusted_p": 0.052238985896110535
+  },
+  "cost-724": {
+    "n": 100,
+    "successes": 45,
+    "mean": {
+      "food": 3.82,
+      "return": 44.12477673295199,
+      "peak_newtons": 12.831721402053207,
+      "mean_newtons": 1.2453801991484015,
+      "over_5n_steps": 17.09
+    },
+    "p95_peak_n": 24.44370415161725,
+    "max_peak_n": 33.9852401552785,
+    "reset_retries": 0,
+    "success_delta_pp": 11.0,
+    "success_delta_ci95_pp": [
+      1.0,
+      21.0
+    ],
+    "mean_peak_delta_ci95_n": [
+      -3.170675476857379,
+      0.7117432600881908
+    ],
+    "paired_wins": 19,
+    "paired_losses": 8,
+    "mcnemar_exact_unadjusted_p": 0.052238985896110535
+  }
+}

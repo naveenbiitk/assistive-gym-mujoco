@@ -1,0 +1,14 @@
+{
+  "pair": "FeedingJaco",
+  "method": "demo_sac_r1_soft",
+  "success_rate": "0/50 (0%)",
+  "seed": 130000,
+  "episode_success": false,
+  "first_success_step": null,
+  "final_progress": 1.0,
+  "return": -85.65497203543197,
+  "peak_force_n": 14.381336690452393,
+  "frames": 101,
+  "gif_bytes": 264160,
+  "model": "runs/all_day_rl/runs/FeedingJaco__demo_sac_r1_soft__s1/best"
+}
