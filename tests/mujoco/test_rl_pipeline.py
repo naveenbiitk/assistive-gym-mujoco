@@ -1,5 +1,8 @@
 """Focused tests for the cross-task RL teachers, evaluator, GIF recorder, and planner."""
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import gymnasium as gym
@@ -8,7 +11,6 @@ from PIL import Image
 
 import assistive_mujoco  # noqa: F401
 from assistive_mujoco.train_sb3 import RetryFailedReset
-from tools.record_rl_gif import record_gif
 from tools.rl_improve import evaluate_model
 from tools.rl_planner import build_initial_queue
 from tools.rl_teachers import make_teacher
@@ -62,11 +64,22 @@ def test_evaluate_zero_baseline(tmp_path):
 
 
 def test_record_gif_creates_valid_annotated_gif(tmp_path):
+    """Runs in a child process: MuJoCo fixes its OpenGL backend when first imported, and in a full test run an
+    earlier test has already imported it without MUJOCO_GL=egl (CI has no display)."""
     gif_path = tmp_path / 'test_feeding.gif'
-    meta = record_gif(
-        'FeedingPR2', gif_path, model_dir=None, method_label='Teacher Test',
-        success_rate_text='4/4 (100%)', seed=130002, stride=20, max_steps=40,
+    code = (
+        'import json, sys\n'
+        'from tools.record_rl_gif import record_gif\n'
+        'meta = record_gif("FeedingPR2", sys.argv[1], model_dir=None, method_label="Teacher Test",\n'
+        '                  success_rate_text="4/4 (100%)", seed=130002, stride=20, max_steps=40)\n'
+        'print(json.dumps({"frames": meta["frames"]}))\n'
     )
+    repo = Path(__file__).resolve().parents[2]
+    env = dict(os.environ, MUJOCO_GL='egl', PYOPENGL_PLATFORM='egl', PYTHONPATH=str(repo))
+    out = subprocess.run([sys.executable, '-c', code, str(gif_path)], cwd=repo, env=env,
+                         capture_output=True, text=True, timeout=600)
+    assert out.returncode == 0, out.stderr[-2000:]
+    meta = json.loads(out.stdout.strip().splitlines()[-1])
     assert gif_path.exists()
     assert gif_path.with_suffix('.csv').exists()
     assert gif_path.with_suffix('.json').exists()
