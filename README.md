@@ -6,8 +6,9 @@ feeding, drinking, dressing and moving a person's arm, with six robots. The task
 Gym's; the physics engine, the code in `assistive_mujoco/` and the trainer (Stable-Baselines3) are
 new. The PyBullet package it started from is kept in [`legacy/`](legacy/README.md).
 
-This is research code. No trained policies are shipped, and it has not been shown that PPO learns
-these tasks on this port.
+This is research code. No trained policies are shipped. Plain PPO does not learn ScratchItchJaco on
+this port (card #73); imitation of scripted teachers does learn 14 task and robot pairs (see
+[Learned policies](#learned-policies)).
 
 ![The six tasks, each with a different robot, as the port renders them after a reset](docs/images/tasks.jpg)
 
@@ -98,6 +99,26 @@ actions a controllable arm with a tremor can produce very large forces, here and
 Not ported: the `*Mesh` envs (SMPL-X people), the cooperative `*Human` envs of ScratchItch,
 BedBathing, ArmManipulation and Dressing, and camera observations. The cooperative envs that do
 exist have not been trained (the trainer is single-agent). There is no GPU physics backend.
+
+## Learned policies
+
+One network (12.7 M parameters) trained by DAgger from scripted teachers (`tools/rl_teachers.py`,
+`tools/distill_dagger.py`) on 14 task and robot pairs, tested on 50 held-out seeds per pair
+(130000–130049). Two training seeds:
+
+| Task | Robots | Success, seed 0 / seed 1 |
+| --- | --- | --- |
+| Dressing | Baxter, Jaco, PR2, Panda, Sawyer | 74–88 % / 78–88 % |
+| Feeding | Baxter, Jaco, PR2, Sawyer | 70–90 % / 70–90 % |
+| ScratchItch | Baxter, PR2, Panda, Sawyer | 14–24 % / 12–34 % |
+| ArmManipulation | Baxter | 52 % / 52 % |
+| **All 14** | | **60.0 % / 61.3 %** |
+
+Earlier RL runs on the same pairs and seeds (PPO and SAC seeded with demonstrations) reached 21.0 %.
+Pairs with no working teacher (BedBathing, Drinking, most Stretch and ArmManipulation pairs) are not
+covered. Force on the person is not part of the training objective; ArmManipulation's peak forces
+are high (about 300 N mean peak). Details:
+[docs/experiments/2026-12-15-dagger-generalist/RESULTS.md](docs/experiments/2026-12-15-dagger-generalist/RESULTS.md).
 
 ## Tests
 
