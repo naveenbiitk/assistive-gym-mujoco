@@ -1,0 +1,39 @@
+18:27:46 pairs DressingBaxter obs 56 act 7, DressingJaco obs 56 act 7, DressingPR2 obs 56 act 7, DressingPanda obs 56 act 7, DressingSawyer obs 56 act 7, FeedingBaxter obs 58 act 7, FeedingJaco obs 58 act 7, FeedingPR2 obs 58 act 7, FeedingSawyer obs 58 act 7, ScratchItchBaxter obs 68 act 7, ScratchItchPR2 obs 68 act 7, ScratchItchPanda obs 68 act 7, ScratchItchSawyer obs 68 act 7, ArmManipulationBaxter obs 105 act 14
+18:45:05   round 0 error: ScratchItchPanda seed 80066: SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0200
+18:45:05   round 0 error: ScratchItchPanda seed 80069: SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0400
+18:45:05 round 0 teacher (clean episodes): DressingBaxter 65/75, DressingJaco 66/75, DressingPR2 70/75, DressingPanda 64/75, DressingSawyer 70/75, FeedingBaxter 55/75, FeedingJaco 67/75, FeedingPR2 50/75, FeedingSawyer 67/75, ScratchItchBaxter 27/75, ScratchItchPR2 22/75, ScratchItchPanda 29/75, ScratchItchSawyer 17/75, ArmManipulationBaxter 43/75
+18:45:06 student: 12746766 parameters, device cuda
+18:56:41     fit: 419600 samples, 6150 steps, final loss 0.00038
+18:59:22 round 0 dev: mean 0.375 | DressingBaxter 6/20, DressingJaco 9/20, DressingPR2 8/20, DressingPanda 13/20, DressingSawyer 8/20, FeedingBaxter 12/20, FeedingJaco 6/20, FeedingPR2 13/20, FeedingSawyer 9/20, ScratchItchBaxter 2/20, ScratchItchPR2 3/20, ScratchItchPanda 7/20, ScratchItchSawyer 0/20, ArmManipulationBaxter 9/20
+19:11:56     fit: 643600 samples, 3780 steps, final loss 0.00030
+19:14:25 round 1 dev: mean 0.457 | DressingBaxter 12/20, DressingJaco 8/20, DressingPR2 11/20, DressingPanda 12/20, DressingSawyer 9/20, FeedingBaxter 15/20, FeedingJaco 11/20, FeedingPR2 12/20, FeedingSawyer 14/20, ScratchItchBaxter 6/20, ScratchItchPR2 3/20, ScratchItchPanda 6/20, ScratchItchSawyer 1/20, ArmManipulationBaxter 8/20
+19:30:27     fit: 867600 samples, 5088 steps, final loss 0.00026
+19:33:01 round 2 dev: mean 0.504 | DressingBaxter 15/20, DressingJaco 9/20, DressingPR2 10/20, DressingPanda 14/20, DressingSawyer 10/20, FeedingBaxter 12/20, FeedingJaco 17/20, FeedingPR2 14/20, FeedingSawyer 13/20, ScratchItchBaxter 7/20, ScratchItchPR2 4/20, ScratchItchPanda 7/20, ScratchItchSawyer 0/20, ArmManipulationBaxter 9/20
+19:49:35     fit: 1091600 samples, 6408 steps, final loss 0.00028
+19:51:54 round 3 dev: mean 0.525 | DressingBaxter 14/20, DressingJaco 11/20, DressingPR2 11/20, DressingPanda 15/20, DressingSawyer 10/20, FeedingBaxter 13/20, FeedingJaco 18/20, FeedingPR2 15/20, FeedingSawyer 14/20, ScratchItchBaxter 5/20, ScratchItchPR2 3/20, ScratchItchPanda 6/20, ScratchItchSawyer 1/20, ArmManipulationBaxter 11/20
+20:10:15     fit: 1315600 samples, 7716 steps, final loss 0.00027
+20:12:33 round 4 dev: mean 0.575 | DressingBaxter 15/20, DressingJaco 16/20, DressingPR2 15/20, DressingPanda 15/20, DressingSawyer 12/20, FeedingBaxter 13/20, FeedingJaco 19/20, FeedingPR2 16/20, FeedingSawyer 13/20, ScratchItchBaxter 6/20, ScratchItchPR2 4/20, ScratchItchPanda 5/20, ScratchItchSawyer 1/20, ArmManipulationBaxter 11/20
+20:33:23     fit: 1539600 samples, 9024 steps, final loss 0.00028
+20:35:58 round 5 dev: mean 0.611 | DressingBaxter 18/20, DressingJaco 14/20, DressingPR2 17/20, DressingPanda 16/20, DressingSawyer 14/20, FeedingBaxter 15/20, FeedingJaco 19/20, FeedingPR2 15/20, FeedingSawyer 12/20, ScratchItchBaxter 4/20, ScratchItchPR2 5/20, ScratchItchPanda 6/20, ScratchItchSawyer 2/20, ArmManipulationBaxter 14/20
+21:03:36     fit: 1763600 samples, 10344 steps, final loss 0.00031
+21:06:12 round 6 dev: mean 0.618 | DressingBaxter 16/20, DressingJaco 16/20, DressingPR2 19/20, DressingPanda 17/20, DressingSawyer 18/20, FeedingBaxter 14/20, FeedingJaco 18/20, FeedingPR2 15/20, FeedingSawyer 14/20, ScratchItchBaxter 5/20, ScratchItchPR2 3/20, ScratchItchPanda 5/20, ScratchItchSawyer 2/20, ArmManipulationBaxter 11/20
+21:34:49     fit: 1987600 samples, 11652 steps, final loss 0.00031
+21:37:17 round 7 dev: mean 0.582 | DressingBaxter 18/20, DressingJaco 14/20, DressingPR2 13/20, DressingPanda 17/20, DressingSawyer 18/20, FeedingBaxter 14/20, FeedingJaco 17/20, FeedingPR2 16/20, FeedingSawyer 14/20, ScratchItchBaxter 5/20, ScratchItchPR2 3/20, ScratchItchPanda 4/20, ScratchItchSawyer 0/20, ArmManipulationBaxter 10/20
+22:07:07     fit: 2211600 samples, 12960 steps, final loss 0.00031
+22:09:28 round 8 dev: mean 0.604 | DressingBaxter 18/20, DressingJaco 17/20, DressingPR2 15/20, DressingPanda 18/20, DressingSawyer 15/20, FeedingBaxter 14/20, FeedingJaco 18/20, FeedingPR2 14/20, FeedingSawyer 14/20, ScratchItchBaxter 7/20, ScratchItchPR2 3/20, ScratchItchPanda 4/20, ScratchItchSawyer 0/20, ArmManipulationBaxter 12/20
+22:09:28 best dev 0.618 at /home/naveenb/research/data/card215/gen14_s1/student_r6.pt
+22:15:45 TEST DressingBaxter           teacher 65/75  student 39/50  peak 5.1 N
+22:15:45 TEST DressingJaco             teacher 66/75  student 43/50  peak 35.8 N
+22:15:45 TEST DressingPR2              teacher 70/75  student 40/50  peak 3.6 N
+22:15:45 TEST DressingPanda            teacher 64/75  student 44/50  peak 15.9 N
+22:15:45 TEST DressingSawyer           teacher 70/75  student 40/50  peak 9.8 N
+22:15:45 TEST FeedingBaxter            teacher 55/75  student 36/50  peak 7.1 N
+22:15:45 TEST FeedingJaco              teacher 67/75  student 45/50  peak 6.0 N
+22:15:45 TEST FeedingPR2               teacher 50/75  student 40/50  peak 7.8 N
+22:15:45 TEST FeedingSawyer            teacher 67/75  student 35/50  peak 5.8 N
+22:15:45 TEST ScratchItchBaxter        teacher 27/75  student  9/50  peak 13.5 N
+22:15:45 TEST ScratchItchPR2           teacher 22/75  student  9/50  peak 12.6 N
+22:15:45 TEST ScratchItchPanda         teacher 29/75  student 17/50  peak 18.7 N
+22:15:45 TEST ScratchItchSawyer        teacher 17/75  student  6/50  peak 13.2 N
+22:15:45 TEST ArmManipulationBaxter    teacher 43/75  student 26/50  peak 301.3 N
+22:15:45 TEST mean success 0.613 over 14 pairs, 13679 s
