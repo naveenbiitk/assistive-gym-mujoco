@@ -100,6 +100,18 @@ Not ported: the `*Mesh` envs (SMPL-X people), the cooperative `*Human` envs of S
 BedBathing, ArmManipulation and Dressing, and camera observations. The cooperative envs that do
 exist have not been trained (the trainer is single-agent). There is no GPU physics backend.
 
+## Handover poses
+
+`python tools/optimize_handover.py --object cup` searches for a comfortable arm pose in which a person
+in bed can take a pill, cup or cane from a Stretch, with the port's human or with SMPL bodies (bring your own
+SMPL files): [docs/handover.md](docs/handover.md).
+
+![The arm moves to the pose found and the Stretch brings a cane, a cup and a pill](docs/images/handover.gif)
+
+The search gives the first and the last pose. The motion between them is drawn in: it is not planned, not
+simulated and not checked for collisions. Made with
+`MUJOCO_GL=egl python tools/optimize_handover.py --object all --gif`.
+
 ## Learned policies
 
 One network (12.7 M parameters) trained by DAgger from scripted teachers (`tools/rl_teachers.py`,
@@ -138,7 +150,7 @@ GitHub Actions runs `tests/mujoco` on Python 3.10 (with PyBullet, and `legacy/te
 | --- | --- |
 | `assistive_mujoco/` | the package, laid out like the original: [docs/mujoco-structure.md](docs/mujoco-structure.md) |
 | `tests/mujoco/`, `tools/`, `configs/` | tests, check and report scripts, training configs |
-| `docs/` | [what differs and why](docs/mujoco-migration.md), [contact](docs/mujoco-contact.md), [human model](docs/mujoco-human.md), [rendering](docs/mujoco-rendering.md) |
+| `docs/` | [what differs and why](docs/mujoco-migration.md), [contact](docs/mujoco-contact.md), [human model](docs/mujoco-human.md), [rendering](docs/mujoco-rendering.md), [handover poses](docs/handover.md) |
 | `legacy/` | the PyBullet package, its tests and examples, and upstream's README |
 
 The port still reads a few files from `legacy/assistive_gym` (the arm-limit model; the URDFs and
