@@ -173,8 +173,13 @@ def test_observation_layout(envs, first_base):
 
 def test_check_env(first_base):
     env = gym.make('assistive_mujoco/DressingJaco-v0')
-    check_env(env.unwrapped, skip_render_check=True)
-    env.close()
+    try:
+        # Gymnasium's first passive reset is unseeded. Give it a reproducible RNG stream;
+        # the checker still performs its own seeded and unseeded resets without retries.
+        env.reset(seed=0)
+        check_env(env.unwrapped, skip_render_check=True)
+    finally:
+        env.close()
 
 
 @pytest.mark.parametrize('robot', ['Jaco', 'PR2'])
