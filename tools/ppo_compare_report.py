@@ -12,6 +12,8 @@ Venv ~/venvs/assistive-mj.
 import argparse
 import csv
 import glob
+import io
+import math
 import json
 import os
 import sys
@@ -49,8 +51,11 @@ def start_step(folder):
     """Global step at which a part began: 0, or the step counter restored from its checkpoint (resume.json)."""
     path = os.path.join(folder, 'resume.json')
     if os.path.isfile(path):
-        with open(path) as f:
-            return int(json.load(f)['steps'])
+        try:
+            with open(path) as f:
+                return int(json.load(f)['steps'])
+        except (OSError, ValueError, TypeError, KeyError, OverflowError) as exc:
+            raise IncompletePart('resume.json unreadable') from exc
     return 0
 
 
@@ -58,7 +63,34 @@ class IncompletePart(Exception):
     """A training folder that stopped before it had written what the report reads (the reason is the message)."""
 
 
-def load_part(folder):
+def read_run_csv(path, skiprows, required, interrupted, notes, label):
+    """Validate before parsing. A missing final newline is a torn write, even for a valid-looking number."""
+    with open(path, encoding='utf-8', newline='') as f:
+        lines = f.readlines()
+    if len(lines) <= skiprows:
+        raise pd.errors.EmptyDataError()
+    header = next(csv.reader([lines[skiprows]]))
+    if any(c not in header for c in required):
+        raise IncompletePart('%s missing required columns' % label)
+    wanted = [header.index(c) for c in required]
+    for offset in range(skiprows + 1, len(lines)):
+        line = lines[offset]
+        try:
+            fields = next(csv.reader([line], strict=True))
+            valid = line.endswith('\n') and len(fields) == len(header) and all(
+                math.isfinite(float(fields[i])) for i in wanted)
+        except (csv.Error, ValueError):
+            valid = False
+        if not valid:
+            if interrupted and offset == len(lines) - 1:
+                notes.append('%s: dropped final incomplete row' % label)
+                lines.pop()
+                break
+            raise IncompletePart('%s: damaged row %d' % (label, offset + 1))
+    return pd.read_csv(io.StringIO(''.join(lines)), skiprows=skiprows)
+
+
+def load_part(folder, interrupted=False):
     """One part's episodes with the global env step at which each ended, and its progress rows. Raises IncompletePart
     when the folder lacks its config, a worker's log, or any progress row: a restart cut off early leaves such a folder."""
     path = os.path.join(folder, 'config.yaml')
@@ -74,22 +106,30 @@ def load_part(folder):
     paths = sorted(glob.glob(os.path.join(folder, 'monitor', '*.monitor.csv')))
     if len(paths) != n_envs:
         raise IncompletePart('%d of %d worker logs' % (len(paths), n_envs))
-    frames = []
+    frames, notes = [], []
     for path in paths:
         try:
-            d = pd.read_csv(path, skiprows=1)
+            d = read_run_csv(path, 1, ('r', 'l', 't', 'task_success'), interrupted, notes,
+                             'monitor/' + os.path.basename(path))
         except pd.errors.EmptyDataError:
             raise IncompletePart('a worker log without a header')
+        except (OSError, UnicodeError, pd.errors.ParserError) as exc:
+            raise IncompletePart('unreadable worker log: ' + os.path.basename(path)) from exc
         d['step'] = start + d['l'].cumsum() * n_envs  # the workers step together
         frames.append(d)
     try:
-        progress = pd.read_csv(os.path.join(folder, 'progress.csv'))
+        progress = read_run_csv(os.path.join(folder, 'progress.csv'), 0,
+                                ('time/total_timesteps', 'time/time_elapsed'),
+                                interrupted, notes, 'progress.csv')
     except (OSError, pd.errors.EmptyDataError):
         raise IncompletePart('no progress.csv')
+    except (UnicodeError, pd.errors.ParserError) as exc:
+        raise IncompletePart('progress.csv unreadable') from exc
     if progress.empty or any(f.empty for f in frames):
-        raise IncompletePart('no policy update finished' if progress.empty else 'a worker log without an episode')
+        reason = 'no policy update finished' if progress.empty else 'a worker log without an episode'
+        raise IncompletePart('; '.join([reason, *notes]))
     return {'cfg': cfg, 'start': start, 'rollout': n_envs * int(cfg['algo_kwargs']['n_steps']),
-            'episodes': pd.concat(frames, ignore_index=True), 'progress': progress}
+            'episodes': pd.concat(frames, ignore_index=True), 'progress': progress, 'notes': notes}
 
 
 def load_run(run):
@@ -99,11 +139,13 @@ def load_run(run):
     An interrupted part (<run>.part<k>) that is incomplete (see load_part) trained nothing the later parts did not
     redo from the same checkpoint, so it is left out of the curves and listed in the result's `incomplete`; the folder
     that finished (<run>) must be whole, and the first part used must start at step 0."""
-    parts, incomplete = [], []
+    parts, incomplete, recovered = [], [], []
     folders = segments(run)
     for folder in folders:
         try:
-            parts.append(load_part(folder))
+            part = load_part(folder, interrupted=folder != run)
+            parts.append(part)
+            recovered.extend('%s (%s)' % (os.path.basename(folder), note) for note in part['notes'])
         except IncompletePart as e:
             if folder == run:
                 sys.exit('%s: finished run but incomplete (%s)' % (folder, e))
@@ -130,7 +172,7 @@ def load_run(run):
     last = parts[-1]['progress'].iloc[-1]
     steps = int(last['time/total_timesteps'])
     return {'episodes': pd.concat(kept, ignore_index=True), 'rollout': parts[-1]['rollout'], 'steps': steps,
-            'seconds': seconds, 'starts': [q['start'] for q in parts], 'consistency': consistency, 'incomplete': incomplete,
+            'seconds': seconds, 'starts': [q['start'] for q in parts], 'consistency': consistency, 'incomplete': incomplete, 'recovered': recovered,
             'steps_per_s_note': 'continued run: seconds are summed over the parts' if len(parts) > 1 else ''}
 
 
@@ -305,6 +347,9 @@ def main(argv=None):
         lines += ['', 'Resumed from a checkpoint at step: ' + '; '.join(
             '%s seed %d: %s' % (sim, seed, ', '.join('{:,}'.format(x) for x in v)) for (sim, seed), v in sorted(resumed.items())) + '.']
     skipped = ['%s-s%d: %s' % (sim, seed, x) for (sim, seed), r in sorted(runs.items()) for x in r['incomplete']]
+    recovered = ['%s-s%d: %s' % (sim, seed, x) for (sim, seed), r in sorted(runs.items()) for x in r['recovered']]
+    if recovered:
+        lines += ['', 'Recovered interrupted files: ' + '; '.join(recovered) + '.']
     if skipped:  # attempts cut off before they had a policy update; kept on disk, nothing in the curves comes from them
         lines += ['', 'Incomplete attempts, left out of the curves (their folders are kept): ' + '; '.join(skipped) + '.']
     lines += ['', 'Missing: ' + ('; '.join(missing) if missing else 'nothing') + '.']
