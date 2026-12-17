@@ -15,6 +15,7 @@ Exits 1 on any repeat.
 import argparse
 import csv
 import glob
+import json
 import os
 import re
 import sys
@@ -55,6 +56,14 @@ def main(argv=None):
         # files or an empty log are listed as NOTE lines and not as failures. A folder that is not a part must be whole.
         part = PART.search(os.path.normpath(run)) is not None
         problem = 'FAIL' if not part else 'NOTE'
+        resume = os.path.join(run, 'resume.json')
+        if os.path.isfile(resume):
+            try:
+                with open(resume) as f:
+                    int(json.load(f)['steps'])
+            except (OSError, ValueError, TypeError, KeyError, OverflowError):
+                lines.append('%s %s: resume.json unreadable' % (problem, run))
+                ok = ok and part
         config = os.path.join(run, 'config.yaml')
         try:
             with open(config) as f:

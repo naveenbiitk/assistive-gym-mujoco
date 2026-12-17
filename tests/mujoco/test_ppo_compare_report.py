@@ -182,3 +182,50 @@ def test_first_usable_part_must_start_at_zero(runs):
     shutil.rmtree(runs / 'upstream-s0.part0')                       # leaves only the part that resumed at step 100
     with pytest.raises(SystemExit, match='starts at step 100, not 0'):
         ppo_compare_report.load_run(str(runs / 'upstream-s0'))
+
+def test_bad_resume_is_skipped(runs):
+    part = runs / 'upstream-s0.part1'
+    _make_part(str(part), 100, 10, 9.0, 1, 0.1)
+    (part / 'resume.json').write_text('{"steps": 12')
+    r = ppo_compare_report.load_run(str(runs / 'upstream-s0'))
+    assert 'resume.json unreadable' in str(r['incomplete'])
+    assert r['starts'] == [0, 100]
+
+
+@pytest.mark.parametrize('name, tail', [
+    ('progress.csv', '240,12'),  # a half-written number can still parse
+    ('progress.csv', '240\n'),
+    ('monitor/0.monitor.csv', '2.0,5,0.0,12'),
+    ('monitor/0.monitor.csv', '2.0,5\n'),
+])
+def test_broken_csv_tail(runs, tmp_path, name, tail):
+    finished = runs / 'upstream-s0'
+    part = runs / 'upstream-s0.part0'
+    with (part / name).open('a') as f:
+        f.write(tail)
+    out = tmp_path / 'out'
+    ppo_compare_report.main(['--runs', str(runs), '--paper-csv',
+                             str(tmp_path / 'paper.csv'), '--out', str(out)])
+    assert 'dropped' in (out / 'table.md').read_text()
+    with (finished / name).open('a') as f:
+        f.write(tail)
+    with pytest.raises(SystemExit, match='finished run but incomplete'):
+        ppo_compare_report.load_run(str(finished))
+
+
+def test_finished_resume_corruption(runs):
+    finished = runs / 'upstream-s0'
+    (finished / 'resume.json').write_text('{"steps":')
+    with pytest.raises(SystemExit, match='finished run but incomplete.*resume.json'):
+        ppo_compare_report.load_run(str(finished))
+
+
+def test_seedcheck_notes_corrupt_resume(runs, tmp_path, capsys):
+    import ppo_compare_seedcheck
+    part = runs / 'upstream-s0.part0'
+    (part / 'resume.json').write_text('{"steps":')
+    with pytest.raises(SystemExit) as e:
+        ppo_compare_seedcheck.main([str(part), '--out', str(tmp_path / 'seeds')])
+    assert e.value.code == 0
+    assert 'NOTE' in capsys.readouterr().out
+    assert 'resume.json unreadable' in (tmp_path / 'seeds').read_text()
