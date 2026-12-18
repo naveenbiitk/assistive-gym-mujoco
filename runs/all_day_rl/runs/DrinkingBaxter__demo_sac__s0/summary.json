@@ -1,0 +1,53 @@
+{
+  "pair": "DrinkingBaxter",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 5691.387062205991,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 1,
+    "demo_mean_return": -69.44473269752976,
+    "demo_mean_progress": 3.5714285714285716
+  },
+  "bc_final_mse": 0.0015656716328352517,
+  "bc_dev_eval": {
+    "pair": "DrinkingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -141.32718889924843,
+    "std_return": 50.175834995305046,
+    "mean_peak_n": 5.034749510428891,
+    "p95_peak_n": 27.112277686325903,
+    "mean_force_n": 0.1947348617244463,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "DrinkingBaxter",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -114.44600236453621,
+    "std_return": 30.33520451149138,
+    "mean_peak_n": 5.818371490487124,
+    "p95_peak_n": 22.80656159337114,
+    "mean_force_n": 0.7647311093165534
+  }
+}

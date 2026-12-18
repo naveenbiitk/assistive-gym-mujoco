@@ -1,0 +1,9 @@
+[ScratchItchSawyer demo_sac] collected 35 demos (14/35 succ, mean_ret=95.3)
+  [ScratchItchSawyer] step=0 dev_succ=0/16 dev_ret=-126.4 peak=3.0N
+[ScratchItchSawyer demo_sac] DAgger-BC mse=0.00207 dev: 0/16 ret=-126.4
+  [ScratchItchSawyer] step=54000 dev_succ=0/16 dev_ret=-108.2 peak=0.8N
+  [ScratchItchSawyer] step=108000 dev_succ=0/16 dev_ret=-47.5 peak=5.4N
+  [ScratchItchSawyer] step=162000 dev_succ=0/16 dev_ret=-64.5 peak=3.5N
+  [ScratchItchSawyer] step=216000 dev_succ=0/16 dev_ret=-59.8 peak=3.7N
+  [ScratchItchSawyer] step=216000 dev_succ=0/16 dev_ret=-60.5 peak=3.0N
+[ScratchItchSawyer demo_sac] DONE in 989.8s -> best: 0/50 (0.0%) ret=-66.2 peak=2.3N

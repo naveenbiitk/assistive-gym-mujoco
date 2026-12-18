@@ -1,0 +1,9 @@
+[ArmManipulationBaxter bc_ppo] collected 35 demos (35/35 succ, mean_ret=-193.0)
+  [ArmManipulationBaxter] step=0 dev_succ=6/16 dev_ret=-190.3 peak=163.9N
+[ArmManipulationBaxter bc_ppo] DAgger-BC mse=0.00039 dev: 6/16 ret=-190.3
+  [ArmManipulationBaxter] step=18000 dev_succ=8/16 dev_ret=-187.7 peak=189.0N
+  [ArmManipulationBaxter] step=36000 dev_succ=8/16 dev_ret=-183.4 peak=386.6N
+  [ArmManipulationBaxter] step=54000 dev_succ=9/16 dev_ret=-185.9 peak=204.2N
+  [ArmManipulationBaxter] step=72000 dev_succ=6/16 dev_ret=-210.4 peak=205.6N
+  [ArmManipulationBaxter] step=72000 dev_succ=7/16 dev_ret=-216.0 peak=190.1N
+[ArmManipulationBaxter bc_ppo] DONE in 818.9s -> best: 10/50 (20.0%) ret=-191.0 peak=207.0N

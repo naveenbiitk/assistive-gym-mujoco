@@ -1,0 +1,53 @@
+{
+  "pair": "ArmManipulationPanda",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 610.6307023630361,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": -189.45246040535773,
+    "demo_mean_progress": -1.074943068588997
+  },
+  "bc_final_mse": 0.000523704567079454,
+  "bc_dev_eval": {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2296209868119572,
+    "mean_return": -184.2706163750227,
+    "std_return": 14.697414297398272,
+    "mean_peak_n": 169.6839640447069,
+    "p95_peak_n": 614.3536900886495,
+    "mean_force_n": 5.351988982361442,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 1,
+    "success_rate": 0.02,
+    "success_ci95": [
+      0.0,
+      0.06
+    ],
+    "mean_progress": -1.1612587130120706,
+    "mean_return": -183.28947915613315,
+    "std_return": 21.23327368660942,
+    "mean_peak_n": 170.72381879630132,
+    "p95_peak_n": 400.63889706273017,
+    "mean_force_n": 12.538683290158561
+  }
+}

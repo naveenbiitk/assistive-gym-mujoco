@@ -1,0 +1,53 @@
+{
+  "pair": "FeedingStretch",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 1,
+  "steps": 216000,
+  "penalty": 0.5,
+  "wall_seconds": 1429.1188124879263,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 2,
+    "demo_mean_return": -35.02200983645506,
+    "demo_mean_progress": 0.45714285714285713
+  },
+  "bc_final_mse": 0.000171855360328431,
+  "bc_dev_eval": {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 1.0,
+    "mean_return": -43.17652733624202,
+    "std_return": 61.579907881767824,
+    "mean_peak_n": 11.088057154340913,
+    "p95_peak_n": 27.8213493982421,
+    "mean_force_n": 3.444636334598274,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "FeedingStretch",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 5,
+    "success_rate": 0.1,
+    "success_ci95": [
+      0.02,
+      0.18
+    ],
+    "mean_progress": 0.76,
+    "mean_return": -55.473376287160555,
+    "std_return": 57.514278953706125,
+    "mean_peak_n": 19.135214963861753,
+    "p95_peak_n": 36.863453739280494,
+    "mean_force_n": 2.0819551257217936
+  }
+}

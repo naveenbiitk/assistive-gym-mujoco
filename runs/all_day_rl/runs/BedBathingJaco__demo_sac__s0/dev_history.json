@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.5,
+    "mean_return": -55.018089860680504,
+    "std_return": 34.69058647181809,
+    "mean_peak_n": 3.0071006079415348,
+    "p95_peak_n": 17.0020622235063,
+    "mean_force_n": 0.13116796270848846,
+    "timesteps": 0
+  },
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -61.5461209683162,
+    "std_return": 33.612984384773476,
+    "mean_peak_n": 0.3432198711917406,
+    "p95_peak_n": 1.3728794847669623,
+    "mean_force_n": 0.008616049466238413,
+    "timesteps": 18000
+  },
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -79.48823114688247,
+    "std_return": 50.3124926847245,
+    "mean_peak_n": 1.1631355607011051,
+    "p95_peak_n": 9.200639713760838,
+    "mean_force_n": 0.05025935350507449,
+    "timesteps": 36000
+  },
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -61.41326080382772,
+    "std_return": 25.90152492867162,
+    "mean_peak_n": 0.3588587625131885,
+    "p95_peak_n": 1.435435050052754,
+    "mean_force_n": 0.013971219096128853,
+    "timesteps": 54000
+  },
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -64.1050444768463,
+    "std_return": 37.57240382866013,
+    "mean_peak_n": 1.7766450556018012,
+    "p95_peak_n": 12.334415162365453,
+    "mean_force_n": 0.1628851515007844,
+    "timesteps": 72000
+  },
+  {
+    "pair": "BedBathingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -64.63552664628645,
+    "std_return": 40.23449285984154,
+    "mean_peak_n": 1.3839693248104226,
+    "p95_peak_n": 10.169730609901551,
+    "mean_force_n": 0.14974164038232268,
+    "timesteps": 72000
+  }
+]

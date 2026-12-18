@@ -1,0 +1,9 @@
+[BedBathingSawyer bc_ppo] collected 35 demos (0/35 succ, mean_ret=89.8)
+  [BedBathingSawyer] step=0 dev_succ=0/16 dev_ret=-43.1 peak=12.1N
+[BedBathingSawyer bc_ppo] DAgger-BC mse=0.00299 dev: 0/16 ret=-43.1
+  [BedBathingSawyer] step=18000 dev_succ=0/16 dev_ret=-50.4 peak=10.2N
+  [BedBathingSawyer] step=36000 dev_succ=0/16 dev_ret=-40.6 peak=11.5N
+  [BedBathingSawyer] step=54000 dev_succ=0/16 dev_ret=-44.9 peak=10.6N
+  [BedBathingSawyer] step=72000 dev_succ=0/16 dev_ret=-32.7 peak=15.8N
+  [BedBathingSawyer] step=72000 dev_succ=0/16 dev_ret=-41.4 peak=10.2N
+[BedBathingSawyer bc_ppo] DONE in 492.9s -> best: 0/50 (0.0%) ret=-33.8 peak=17.0N

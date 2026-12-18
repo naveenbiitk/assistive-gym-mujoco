@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 1.875,
+    "mean_return": -14.030923222311912,
+    "std_return": 18.663964184997432,
+    "mean_peak_n": 10.29535677116186,
+    "p95_peak_n": 26.806910504152064,
+    "mean_force_n": 0.6069395112202476,
+    "timesteps": 0
+  },
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 3.5,
+    "mean_return": -5.011675197857297,
+    "std_return": 29.622851640162658,
+    "mean_peak_n": 12.234429121738204,
+    "p95_peak_n": 34.27774761697245,
+    "mean_force_n": 0.3756309758592286,
+    "timesteps": 18000
+  },
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 4.5625,
+    "mean_return": 1.6656986833485545,
+    "std_return": 35.38213649607039,
+    "mean_peak_n": 12.454261124203299,
+    "p95_peak_n": 27.25448715931809,
+    "mean_force_n": 0.5319381302242376,
+    "timesteps": 36000
+  },
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 2.9375,
+    "mean_return": -7.099909205322712,
+    "std_return": 21.457084245060855,
+    "mean_peak_n": 14.267817281411283,
+    "p95_peak_n": 37.851886645977366,
+    "mean_force_n": 0.7193472505167006,
+    "timesteps": 54000
+  },
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 2.4375,
+    "mean_return": -8.011634794424962,
+    "std_return": 19.423111880461256,
+    "mean_peak_n": 10.154983321595966,
+    "p95_peak_n": 21.377940796954675,
+    "mean_force_n": 0.4134153771319795,
+    "timesteps": 72000
+  },
+  {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 3.8125,
+    "mean_return": -2.009058709267961,
+    "std_return": 27.423249552371974,
+    "mean_peak_n": 23.51759790913085,
+    "p95_peak_n": 69.5197385363557,
+    "mean_force_n": 0.5798657196167892,
+    "timesteps": 72000
+  }
+]

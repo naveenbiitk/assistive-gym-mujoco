@@ -1,0 +1,9 @@
+[ScratchItchPanda demo_sac] collected 35 demos (27/35 succ, mean_ret=142.0)
+  [ScratchItchPanda] step=0 dev_succ=0/16 dev_ret=-73.1 peak=18.1N
+[ScratchItchPanda demo_sac] DAgger-BC mse=0.01167 dev: 0/16 ret=-73.1
+  [ScratchItchPanda] step=54000 dev_succ=0/16 dev_ret=-91.9 peak=4.0N
+  [ScratchItchPanda] step=108000 dev_succ=0/16 dev_ret=-70.0 peak=4.9N
+  [ScratchItchPanda] step=162000 dev_succ=0/16 dev_ret=-49.7 peak=4.1N
+  [ScratchItchPanda] step=216000 dev_succ=0/16 dev_ret=-30.8 peak=9.5N
+  [ScratchItchPanda] step=216000 dev_succ=0/16 dev_ret=-31.1 peak=10.5N
+[ScratchItchPanda demo_sac] DONE in 639.9s -> best: 0/50 (0.0%) ret=-30.6 peak=8.8N

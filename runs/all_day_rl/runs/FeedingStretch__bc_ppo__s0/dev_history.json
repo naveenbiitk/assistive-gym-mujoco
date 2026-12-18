@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.375,
+    "mean_return": -46.83170219262591,
+    "std_return": 32.692203179111196,
+    "mean_peak_n": 21.94372519297196,
+    "p95_peak_n": 36.733145937617905,
+    "mean_force_n": 5.937695050815861,
+    "timesteps": 0
+  },
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.1875,
+    "mean_return": -51.00596635245125,
+    "std_return": 19.998366326710027,
+    "mean_peak_n": 21.445295344289544,
+    "p95_peak_n": 36.993857202652244,
+    "mean_force_n": 5.819767640896731,
+    "timesteps": 18000
+  },
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.25,
+    "mean_return": -49.63908282308189,
+    "std_return": 23.876177831400078,
+    "mean_peak_n": 21.39120995715144,
+    "p95_peak_n": 33.66064204898997,
+    "mean_force_n": 5.489636950088873,
+    "timesteps": 36000
+  },
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.75,
+    "mean_return": -38.14233423603245,
+    "std_return": 51.10781396337208,
+    "mean_peak_n": 18.59663026699368,
+    "p95_peak_n": 33.23830927492699,
+    "mean_force_n": 5.450048864982378,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 1.3125,
+    "mean_return": -27.82077022178913,
+    "std_return": 65.77353493085899,
+    "mean_peak_n": 16.478604419457866,
+    "p95_peak_n": 24.405294391613317,
+    "mean_force_n": 5.396394471892849,
+    "timesteps": 72000
+  },
+  {
+    "pair": "FeedingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 1.3125,
+    "mean_return": -27.845826229282082,
+    "std_return": 65.61409666610724,
+    "mean_peak_n": 16.176894908595273,
+    "p95_peak_n": 24.44093855640216,
+    "mean_force_n": 5.264299910687617,
+    "timesteps": 72000
+  }
+]

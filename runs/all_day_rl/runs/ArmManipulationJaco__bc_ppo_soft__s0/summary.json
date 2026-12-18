@@ -1,0 +1,53 @@
+{
+  "pair": "ArmManipulationJaco",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.25,
+  "wall_seconds": 659.9189869060065,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 1,
+    "demo_mean_return": -191.0426719755046,
+    "demo_mean_progress": -1.106761850231265
+  },
+  "bc_final_mse": 0.0004343542488302689,
+  "bc_dev_eval": {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": -1.1949429294690876,
+    "mean_return": -171.41401969686092,
+    "std_return": 21.98221658309633,
+    "mean_peak_n": 105.0641800926228,
+    "p95_peak_n": 272.28055333812955,
+    "mean_force_n": 6.0670383018566625,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 1,
+    "success_rate": 0.02,
+    "success_ci95": [
+      0.0,
+      0.06
+    ],
+    "mean_progress": -1.1979350290056427,
+    "mean_return": -173.61689007777636,
+    "std_return": 16.464830446456087,
+    "mean_peak_n": 86.21327096632662,
+    "p95_peak_n": 297.0591894112675,
+    "mean_force_n": 6.1818186347612425
+  }
+}

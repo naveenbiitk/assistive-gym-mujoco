@@ -1,0 +1,9 @@
+[DressingSawyer demo_sac] collected 35 demos (35/35 succ, mean_ret=32.4)
+  [DressingSawyer] step=0 dev_succ=0/16 dev_ret=-78.9 peak=30.0N
+[DressingSawyer demo_sac] DAgger-BC mse=0.00143 dev: 0/16 ret=-78.9
+  [DressingSawyer] step=54000 dev_succ=0/16 dev_ret=-189.5 peak=0.2N
+  [DressingSawyer] step=108000 dev_succ=0/16 dev_ret=-96.2 peak=3.2N
+  [DressingSawyer] step=162000 dev_succ=0/16 dev_ret=-115.2 peak=3.2N
+  [DressingSawyer] step=216000 dev_succ=0/16 dev_ret=-126.8 peak=0.5N
+  [DressingSawyer] step=216000 dev_succ=0/16 dev_ret=-131.5 peak=0.6N
+[DressingSawyer demo_sac] DONE in 2992.7s -> best: 1/50 (2.0%) ret=-82.7 peak=19.1N

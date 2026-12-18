@@ -1,0 +1,92 @@
+[
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.03796036559126711,
+    "mean_return": -54.90073839817764,
+    "std_return": 23.941687056856203,
+    "mean_peak_n": 50.0735037444783,
+    "p95_peak_n": 112.31470823383242,
+    "mean_force_n": 13.045702479163056,
+    "timesteps": 18000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 0.10010047520631947,
+    "mean_return": -65.07262638819377,
+    "std_return": 34.25717305348842,
+    "mean_peak_n": 149.19200634485424,
+    "p95_peak_n": 356.00238851655047,
+    "mean_force_n": 40.90775612552454,
+    "timesteps": 36000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.05340502477457021,
+    "mean_return": -75.90606571815252,
+    "std_return": 35.18326095007238,
+    "mean_peak_n": 111.10475680932686,
+    "p95_peak_n": 261.01396148594176,
+    "mean_force_n": 33.06303383371654,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.03118266838839979,
+    "mean_return": -69.47325858328914,
+    "std_return": 23.416046975787285,
+    "mean_peak_n": 117.57186953629932,
+    "p95_peak_n": 248.64694511025507,
+    "mean_force_n": 29.899360783703045,
+    "timesteps": 72000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.037521962117417956,
+    "mean_return": -69.92580940722578,
+    "std_return": 20.38667584074173,
+    "mean_peak_n": 117.09115208889939,
+    "p95_peak_n": 233.1794469005303,
+    "mean_force_n": 30.939276174266144,
+    "timesteps": 72000
+  }
+]

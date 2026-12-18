@@ -1,0 +1,9 @@
+[DrinkingJaco demo_sac] collected 35 demos (0/35 succ, mean_ret=-120.4)
+  [DrinkingJaco] step=0 dev_succ=0/16 dev_ret=-116.7 peak=2.9N
+[DrinkingJaco demo_sac] DAgger-BC mse=0.00165 dev: 0/16 ret=-116.7
+  [DrinkingJaco] step=54000 dev_succ=0/16 dev_ret=-113.7 peak=2.2N
+  [DrinkingJaco] step=108000 dev_succ=0/16 dev_ret=-113.1 peak=9.3N
+  [DrinkingJaco] step=162000 dev_succ=0/16 dev_ret=-95.4 peak=12.1N
+  [DrinkingJaco] step=216000 dev_succ=0/16 dev_ret=-84.9 peak=12.5N
+  [DrinkingJaco] step=216000 dev_succ=0/16 dev_ret=-85.4 peak=14.3N
+[DrinkingJaco demo_sac] DONE in 10626.0s -> best: 0/50 (0.0%) ret=-97.9 peak=15.4N

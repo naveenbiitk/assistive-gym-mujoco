@@ -1,0 +1,53 @@
+{
+  "pair": "DrinkingPR2",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 5651.543523203989,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": -116.36805708423955,
+    "demo_mean_progress": 0.5428571428571428
+  },
+  "bc_final_mse": 0.00046732616228414267,
+  "bc_dev_eval": {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -114.68732176301774,
+    "std_return": 31.28877362178085,
+    "mean_peak_n": 21.696382194034157,
+    "p95_peak_n": 40.344441900265494,
+    "mean_force_n": 3.3819784772866943,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "DrinkingPR2",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 1,
+    "success_rate": 0.02,
+    "success_ci95": [
+      0.0,
+      0.06
+    ],
+    "mean_progress": 2.36,
+    "mean_return": -101.33215611768712,
+    "std_return": 117.2362145625433,
+    "mean_peak_n": 19.555614551196303,
+    "p95_peak_n": 44.451984594793295,
+    "mean_force_n": 3.622668888556161
+  }
+}

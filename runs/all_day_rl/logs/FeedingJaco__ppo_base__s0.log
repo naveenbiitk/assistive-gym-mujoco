@@ -1,0 +1,6 @@
+  [FeedingJaco] step=18000 dev_succ=0/16 dev_ret=-104.7 peak=0.0N
+  [FeedingJaco] step=36000 dev_succ=1/16 dev_ret=-75.0 peak=3.0N
+  [FeedingJaco] step=54000 dev_succ=0/16 dev_ret=-91.4 peak=2.9N
+  [FeedingJaco] step=72000 dev_succ=0/16 dev_ret=-64.3 peak=4.7N
+  [FeedingJaco] step=72000 dev_succ=0/16 dev_ret=-59.5 peak=3.8N
+[FeedingJaco ppo] DONE in 372.5s -> best: 0/50 (0.0%) ret=-98.5 peak=2.4N

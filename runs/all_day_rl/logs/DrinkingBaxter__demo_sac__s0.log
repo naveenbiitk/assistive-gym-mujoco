@@ -1,0 +1,9 @@
+[DrinkingBaxter demo_sac] collected 35 demos (1/35 succ, mean_ret=-69.4)
+  [DrinkingBaxter] step=0 dev_succ=0/16 dev_ret=-141.3 peak=5.0N
+[DrinkingBaxter demo_sac] DAgger-BC mse=0.00157 dev: 0/16 ret=-141.3
+  [DrinkingBaxter] step=18000 dev_succ=0/16 dev_ret=-193.5 peak=0.0N
+  [DrinkingBaxter] step=36000 dev_succ=0/16 dev_ret=-152.6 peak=4.9N
+  [DrinkingBaxter] step=54000 dev_succ=0/16 dev_ret=-119.8 peak=4.8N
+  [DrinkingBaxter] step=72000 dev_succ=0/16 dev_ret=-117.7 peak=6.0N
+  [DrinkingBaxter] step=72000 dev_succ=0/16 dev_ret=-117.8 peak=6.2N
+[DrinkingBaxter demo_sac] DONE in 5691.4s -> best: 0/50 (0.0%) ret=-114.4 peak=5.8N

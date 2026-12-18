@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.25,
+    "mean_return": -49.156345026724395,
+    "std_return": 31.626220678358983,
+    "mean_peak_n": 13.662901933156549,
+    "p95_peak_n": 24.52720206371974,
+    "mean_force_n": 1.8332834460113696,
+    "timesteps": 0
+  },
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -77.62448053299367,
+    "std_return": 32.31889514975369,
+    "mean_peak_n": 8.225861518863326,
+    "p95_peak_n": 31.978568420766674,
+    "mean_force_n": 1.6442689985975378,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -78.32787156330433,
+    "std_return": 34.33863388166771,
+    "mean_peak_n": 5.783842305194717,
+    "p95_peak_n": 19.73742529084094,
+    "mean_force_n": 1.1131101521852294,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -132.54502329101237,
+    "std_return": 43.721095765182866,
+    "mean_peak_n": 3.9400403058038753,
+    "p95_peak_n": 22.383266908910702,
+    "mean_force_n": 1.4239172190052116,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -70.86668346446278,
+    "std_return": 33.23640950331634,
+    "mean_peak_n": 10.222257399217428,
+    "p95_peak_n": 19.13654453856083,
+    "mean_force_n": 1.6266731002481123,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ScratchItchPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -70.08156889453815,
+    "std_return": 33.520083992699064,
+    "mean_peak_n": 9.924127236093565,
+    "p95_peak_n": 20.79406998325895,
+    "mean_force_n": 1.6225070492401263,
+    "timesteps": 72000
+  }
+]

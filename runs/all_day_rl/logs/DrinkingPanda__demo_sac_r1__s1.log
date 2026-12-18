@@ -1,0 +1,9 @@
+[DrinkingPanda demo_sac] collected 35 demos (0/35 succ, mean_ret=-49.2)
+  [DrinkingPanda] step=0 dev_succ=0/16 dev_ret=-108.7 peak=7.6N
+[DrinkingPanda demo_sac] DAgger-BC mse=0.00074 dev: 0/16 ret=-108.7
+  [DrinkingPanda] step=54000 dev_succ=0/16 dev_ret=-134.4 peak=3.3N
+  [DrinkingPanda] step=108000 dev_succ=0/16 dev_ret=-116.9 peak=12.6N
+  [DrinkingPanda] step=162000 dev_succ=0/16 dev_ret=-68.7 peak=12.0N
+  [DrinkingPanda] step=216000 dev_succ=0/16 dev_ret=-66.8 peak=18.3N
+  [DrinkingPanda] step=216000 dev_succ=0/16 dev_ret=-66.8 peak=21.9N
+[DrinkingPanda demo_sac] DONE in 11115.3s -> best: 0/50 (0.0%) ret=-69.2 peak=21.1N

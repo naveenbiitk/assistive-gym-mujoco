@@ -1,0 +1,9 @@
+[ArmManipulationSawyer demo_sac] collected 35 demos (0/35 succ, mean_ret=-185.4)
+  [ArmManipulationSawyer] step=0 dev_succ=0/16 dev_ret=-188.0 peak=61.6N
+[ArmManipulationSawyer demo_sac] DAgger-BC mse=0.00163 dev: 0/16 ret=-188.0
+  [ArmManipulationSawyer] step=54000 dev_succ=0/16 dev_ret=-170.4 peak=10.6N
+  [ArmManipulationSawyer] step=108000 dev_succ=0/16 dev_ret=-164.9 peak=9.3N
+  [ArmManipulationSawyer] step=162000 dev_succ=0/16 dev_ret=-160.3 peak=0.0N
+  [ArmManipulationSawyer] step=216000 dev_succ=0/16 dev_ret=-162.9 peak=0.0N
+  [ArmManipulationSawyer] step=216000 dev_succ=0/16 dev_ret=-163.3 peak=0.0N
+[ArmManipulationSawyer demo_sac] DONE in 1070.5s -> best: 0/50 (0.0%) ret=-162.0 peak=0.6N

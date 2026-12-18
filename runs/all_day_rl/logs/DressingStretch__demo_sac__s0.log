@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 713, in <module>
+    main()
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 709, in main
+    run_experiment(a)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 571, in run_experiment
+    demos, demo_stats = collect_demos(
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 195, in collect_demos
+    act = np.clip(teacher.action(), -1.0, 1.0).astype(np.float32)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_teachers.py", line 256, in action
+    return self.stretch.action_toward(goal)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_teachers.py", line 51, in action_toward
+    err_base = rot_base.inv().apply(err_world)
+  File "_rotation.pyx", line 2573, in scipy.spatial.transform._rotation.Rotation.apply
+ValueError: Expected input of shape (3,) or (P, 3), got (1, 111, 3).

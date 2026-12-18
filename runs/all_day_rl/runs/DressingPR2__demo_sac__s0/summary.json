@@ -1,0 +1,53 @@
+{
+  "pair": "DressingPR2",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 1787.4430771409534,
+  "demo_stats": {
+    "attempts": 40,
+    "kept": 35,
+    "demo_successes": 35,
+    "demo_mean_return": 29.95522922511709,
+    "demo_mean_progress": 0.5157550402738841
+  },
+  "bc_final_mse": 0.0013398119833233745,
+  "bc_dev_eval": {
+    "pair": "DressingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 6,
+    "success_rate": 0.375,
+    "success_ci95": [
+      0.125,
+      0.625
+    ],
+    "mean_progress": 0.26812959724218527,
+    "mean_return": -44.92211925001608,
+    "std_return": 31.11300241859494,
+    "mean_peak_n": 32.243609978150985,
+    "p95_peak_n": 100.40511675265445,
+    "mean_force_n": 3.666885904675282,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "DressingPR2",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 13,
+    "success_rate": 0.26,
+    "success_ci95": [
+      0.14,
+      0.38
+    ],
+    "mean_progress": 0.21508086130064555,
+    "mean_return": -50.0424093749951,
+    "std_return": 33.637992873576245,
+    "mean_peak_n": 36.829835395963336,
+    "p95_peak_n": 96.43240195374919,
+    "mean_force_n": 2.8006361994663695
+  }
+}

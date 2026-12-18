@@ -1,0 +1,9 @@
+[ArmManipulationJaco demo_sac] collected 35 demos (1/35 succ, mean_ret=-191.0)
+  [ArmManipulationJaco] step=0 dev_succ=0/16 dev_ret=-183.1 peak=76.5N
+[ArmManipulationJaco demo_sac] DAgger-BC mse=0.00158 dev: 0/16 ret=-183.1
+  [ArmManipulationJaco] step=18000 dev_succ=0/16 dev_ret=-178.6 peak=21.9N
+  [ArmManipulationJaco] step=36000 dev_succ=0/16 dev_ret=-171.6 peak=0.0N
+  [ArmManipulationJaco] step=54000 dev_succ=0/16 dev_ret=-171.1 peak=0.0N
+  [ArmManipulationJaco] step=72000 dev_succ=0/16 dev_ret=-167.9 peak=0.0N
+  [ArmManipulationJaco] step=72000 dev_succ=0/16 dev_ret=-167.9 peak=0.0N
+[ArmManipulationJaco demo_sac] DONE in 704.6s -> best: 0/50 (0.0%) ret=-168.3 peak=1.9N

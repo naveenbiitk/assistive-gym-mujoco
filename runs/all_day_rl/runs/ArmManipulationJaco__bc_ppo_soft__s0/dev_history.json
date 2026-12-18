@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": -1.1949429294690876,
+    "mean_return": -171.41401969686092,
+    "std_return": 21.98221658309633,
+    "mean_peak_n": 105.0641800926228,
+    "p95_peak_n": 272.28055333812955,
+    "mean_force_n": 6.0670383018566625,
+    "timesteps": 0
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": -1.2009987182803004,
+    "mean_return": -169.466354429531,
+    "std_return": 19.911716403718387,
+    "mean_peak_n": 69.72152213228338,
+    "p95_peak_n": 185.57050739873011,
+    "mean_force_n": 4.792037000275339,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2216340572090392,
+    "mean_return": -169.31276311108326,
+    "std_return": 17.56912685836611,
+    "mean_peak_n": 65.42698881766223,
+    "p95_peak_n": 207.1384246067326,
+    "mean_force_n": 3.3984244655275555,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2281311957907697,
+    "mean_return": -171.43348796271255,
+    "std_return": 20.208421599317575,
+    "mean_peak_n": 70.31461543115807,
+    "p95_peak_n": 242.57213849983737,
+    "mean_force_n": 5.200786622853549,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.224885751357185,
+    "mean_return": -169.24165841048526,
+    "std_return": 20.42474757248157,
+    "mean_peak_n": 67.32642610293686,
+    "p95_peak_n": 162.99537828724755,
+    "mean_force_n": 3.8052462569228345,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2138541170014974,
+    "mean_return": -170.68663565061155,
+    "std_return": 18.701621147034004,
+    "mean_peak_n": 74.00860728400846,
+    "p95_peak_n": 215.78705255137513,
+    "mean_force_n": 3.541940332721075,
+    "timesteps": 72000
+  }
+]

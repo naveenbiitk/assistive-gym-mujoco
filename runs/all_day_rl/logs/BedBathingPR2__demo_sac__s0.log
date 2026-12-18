@@ -1,0 +1,9 @@
+[BedBathingPR2 demo_sac] collected 35 demos (0/35 succ, mean_ret=72.3)
+  [BedBathingPR2] step=0 dev_succ=0/16 dev_ret=-17.2 peak=7.9N
+[BedBathingPR2 demo_sac] DAgger-BC mse=0.01124 dev: 0/16 ret=-17.2
+  [BedBathingPR2] step=18000 dev_succ=0/16 dev_ret=-49.1 peak=0.3N
+  [BedBathingPR2] step=36000 dev_succ=0/16 dev_ret=-58.1 peak=0.0N
+  [BedBathingPR2] step=54000 dev_succ=0/16 dev_ret=-64.1 peak=0.7N
+  [BedBathingPR2] step=72000 dev_succ=0/16 dev_ret=-78.5 peak=0.0N
+  [BedBathingPR2] step=72000 dev_succ=0/16 dev_ret=-78.6 peak=0.0N
+[BedBathingPR2 demo_sac] DONE in 779.6s -> best: 0/50 (0.0%) ret=-21.6 peak=8.8N

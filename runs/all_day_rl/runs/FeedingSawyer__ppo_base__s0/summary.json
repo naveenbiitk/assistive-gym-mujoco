@@ -1,0 +1,30 @@
+{
+  "pair": "FeedingSawyer",
+  "method": "ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 556.4161259140237,
+  "demo_stats": null,
+  "bc_final_mse": null,
+  "bc_dev_eval": null,
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "FeedingSawyer",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 1,
+    "success_rate": 0.02,
+    "success_ci95": [
+      0.0,
+      0.06
+    ],
+    "mean_progress": 0.2,
+    "mean_return": -114.17421681477852,
+    "std_return": 65.17875425057734,
+    "mean_peak_n": 4.211995132041216,
+    "p95_peak_n": 15.610828338073574,
+    "mean_force_n": 0.40406381855692286
+  }
+}

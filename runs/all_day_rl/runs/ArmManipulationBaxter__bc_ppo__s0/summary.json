@@ -1,0 +1,53 @@
+{
+  "pair": "ArmManipulationBaxter",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 818.9278562539839,
+  "demo_stats": {
+    "attempts": 63,
+    "kept": 35,
+    "demo_successes": 35,
+    "demo_mean_return": -193.00034023648428,
+    "demo_mean_progress": -0.5683589365337761
+  },
+  "bc_final_mse": 0.0003909854787580539,
+  "bc_dev_eval": {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 6,
+    "success_rate": 0.375,
+    "success_ci95": [
+      0.125,
+      0.625
+    ],
+    "mean_progress": -0.8967269582157743,
+    "mean_return": -190.31233716683607,
+    "std_return": 28.365038610972075,
+    "mean_peak_n": 163.8650420762313,
+    "p95_peak_n": 349.5600166827666,
+    "mean_force_n": 42.956951352044776,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 10,
+    "success_rate": 0.2,
+    "success_ci95": [
+      0.1,
+      0.32
+    ],
+    "mean_progress": -0.9995236371002132,
+    "mean_return": -191.01780558502819,
+    "std_return": 29.912270262721865,
+    "mean_peak_n": 206.97781328653448,
+    "p95_peak_n": 512.9817394538326,
+    "mean_force_n": 46.752707543282014
+  }
+}

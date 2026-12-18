@@ -1,0 +1,9 @@
+[FeedingPR2 bc_ppo] collected 35 demos (35/35 succ, mean_ret=125.6)
+  [FeedingPR2] step=0 dev_succ=10/16 dev_ret=52.6 peak=9.7N
+[FeedingPR2 bc_ppo] DAgger-BC mse=0.00003 dev: 10/16 ret=52.6
+  [FeedingPR2] step=18000 dev_succ=10/16 dev_ret=58.0 peak=9.8N
+  [FeedingPR2] step=36000 dev_succ=10/16 dev_ret=60.9 peak=8.1N
+  [FeedingPR2] step=54000 dev_succ=9/16 dev_ret=55.2 peak=8.9N
+  [FeedingPR2] step=72000 dev_succ=9/16 dev_ret=62.2 peak=8.4N
+  [FeedingPR2] step=72000 dev_succ=10/16 dev_ret=63.2 peak=9.7N
+[FeedingPR2 bc_ppo] DONE in 811.4s -> best: 29/50 (58.0%) ret=58.3 peak=6.9N

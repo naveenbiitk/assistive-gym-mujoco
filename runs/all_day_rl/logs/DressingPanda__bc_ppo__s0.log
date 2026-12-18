@@ -1,0 +1,9 @@
+[DressingPanda bc_ppo] collected 35 demos (35/35 succ, mean_ret=33.5)
+  [DressingPanda] step=0 dev_succ=12/16 dev_ret=3.3 peak=39.9N
+[DressingPanda bc_ppo] DAgger-BC mse=0.00069 dev: 12/16 ret=3.3
+  [DressingPanda] step=18000 dev_succ=13/16 dev_ret=5.9 peak=50.1N
+  [DressingPanda] step=36000 dev_succ=13/16 dev_ret=0.4 peak=39.7N
+  [DressingPanda] step=54000 dev_succ=9/16 dev_ret=-4.1 peak=47.3N
+  [DressingPanda] step=72000 dev_succ=12/16 dev_ret=3.4 peak=41.8N
+  [DressingPanda] step=72000 dev_succ=12/16 dev_ret=1.6 peak=41.0N
+[DressingPanda bc_ppo] DONE in 2112.2s -> best: 30/50 (60.0%) ret=6.5 peak=46.9N

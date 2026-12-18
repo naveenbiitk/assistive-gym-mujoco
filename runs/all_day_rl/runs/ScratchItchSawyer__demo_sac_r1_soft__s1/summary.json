@@ -1,0 +1,53 @@
+{
+  "pair": "ScratchItchSawyer",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 1,
+  "steps": 216000,
+  "penalty": 0.25,
+  "wall_seconds": 989.8128802030114,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 14,
+    "demo_mean_return": 95.3047788954028,
+    "demo_mean_progress": 22.02857142857143
+  },
+  "bc_final_mse": 0.002074788342132558,
+  "bc_dev_eval": {
+    "pair": "ScratchItchSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -126.37020308757528,
+    "std_return": 72.81274553306385,
+    "mean_peak_n": 2.95794403511647,
+    "p95_peak_n": 13.223107952918907,
+    "mean_force_n": 0.3258444224264651,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ScratchItchSawyer",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.02,
+    "mean_return": -66.176351873017,
+    "std_return": 47.21887021185285,
+    "mean_peak_n": 2.347277283401595,
+    "p95_peak_n": 9.84661435627285,
+    "mean_force_n": 0.2775959557303309
+  }
+}

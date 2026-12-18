@@ -1,0 +1,9 @@
+[DrinkingPR2 demo_sac] collected 35 demos (0/35 succ, mean_ret=-116.4)
+  [DrinkingPR2] step=0 dev_succ=0/16 dev_ret=-105.7 peak=11.9N
+[DrinkingPR2 demo_sac] DAgger-BC mse=0.00115 dev: 0/16 ret=-105.7
+  [DrinkingPR2] step=18000 dev_succ=0/16 dev_ret=-155.9 peak=2.7N
+  [DrinkingPR2] step=36000 dev_succ=0/16 dev_ret=-140.9 peak=5.4N
+  [DrinkingPR2] step=54000 dev_succ=0/16 dev_ret=-114.8 peak=4.1N
+  [DrinkingPR2] step=72000 dev_succ=0/16 dev_ret=-103.5 peak=9.1N
+  [DrinkingPR2] step=72000 dev_succ=0/16 dev_ret=-103.4 peak=9.3N
+[DrinkingPR2 demo_sac] DONE in 6006.6s -> best: 0/50 (0.0%) ret=-99.9 peak=5.8N

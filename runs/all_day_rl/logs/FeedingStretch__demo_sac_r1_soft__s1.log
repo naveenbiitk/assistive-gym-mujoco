@@ -1,0 +1,9 @@
+[FeedingStretch demo_sac] collected 35 demos (2/35 succ, mean_ret=-35.0)
+  [FeedingStretch] step=0 dev_succ=2/16 dev_ret=-43.2 peak=11.1N
+[FeedingStretch demo_sac] DAgger-BC mse=0.00017 dev: 2/16 ret=-43.2
+  [FeedingStretch] step=54000 dev_succ=0/16 dev_ret=-140.2 peak=0.0N
+  [FeedingStretch] step=108000 dev_succ=3/16 dev_ret=-51.6 peak=22.7N
+  [FeedingStretch] step=162000 dev_succ=2/16 dev_ret=-45.1 peak=28.8N
+  [FeedingStretch] step=216000 dev_succ=1/16 dev_ret=-43.0 peak=2.4N
+  [FeedingStretch] step=216000 dev_succ=1/16 dev_ret=-43.1 peak=1.4N
+[FeedingStretch demo_sac] DONE in 1429.1s -> best: 5/50 (10.0%) ret=-55.5 peak=19.1N

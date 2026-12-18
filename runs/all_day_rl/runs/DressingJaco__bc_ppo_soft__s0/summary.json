@@ -1,0 +1,53 @@
+{
+  "pair": "DressingJaco",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.25,
+  "wall_seconds": 1842.7274060469936,
+  "demo_stats": {
+    "attempts": 42,
+    "kept": 35,
+    "demo_successes": 35,
+    "demo_mean_return": 28.4858426864861,
+    "demo_mean_progress": 0.5127891811190587
+  },
+  "bc_final_mse": 0.0005588528925558379,
+  "bc_dev_eval": {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 4,
+    "success_rate": 0.25,
+    "success_ci95": [
+      0.0625,
+      0.5
+    ],
+    "mean_progress": 0.26967384322314136,
+    "mean_return": -23.32320820804422,
+    "std_return": 45.811814021607674,
+    "mean_peak_n": 71.88721223399217,
+    "p95_peak_n": 173.3243573373806,
+    "mean_force_n": 13.988943477843105,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "DressingJaco",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 7,
+    "success_rate": 0.14,
+    "success_ci95": [
+      0.06,
+      0.24
+    ],
+    "mean_progress": 0.22241188800037504,
+    "mean_return": -14.600367678170413,
+    "std_return": 28.237869845648532,
+    "mean_peak_n": 68.62340756010428,
+    "p95_peak_n": 150.28787131310565,
+    "mean_force_n": 13.500896749917
+  }
+}

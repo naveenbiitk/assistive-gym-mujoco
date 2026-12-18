@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -105.6891851753762,
+    "std_return": 43.33862481302857,
+    "mean_peak_n": 11.941437771883635,
+    "p95_peak_n": 27.977772857941645,
+    "mean_force_n": 1.6828227915145497,
+    "timesteps": 0
+  },
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -155.91307467964148,
+    "std_return": 28.148218493736312,
+    "mean_peak_n": 2.74802845042708,
+    "p95_peak_n": 11.90917297779336,
+    "mean_force_n": 0.5230633762640882,
+    "timesteps": 18000
+  },
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -140.93079712405955,
+    "std_return": 9.265445177352568,
+    "mean_peak_n": 5.376936944452704,
+    "p95_peak_n": 14.834468264362597,
+    "mean_force_n": 1.0701083254317894,
+    "timesteps": 36000
+  },
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -114.75688972082921,
+    "std_return": 22.44373755276386,
+    "mean_peak_n": 4.142307404809742,
+    "p95_peak_n": 12.733523285035655,
+    "mean_force_n": 0.6196004086499537,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -103.5451945362039,
+    "std_return": 19.956111772325553,
+    "mean_peak_n": 9.149075997217974,
+    "p95_peak_n": 25.36045976766252,
+    "mean_force_n": 1.792483912395464,
+    "timesteps": 72000
+  },
+  {
+    "pair": "DrinkingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -103.38344328431882,
+    "std_return": 19.929529876591666,
+    "mean_peak_n": 9.346158513856842,
+    "p95_peak_n": 25.695804918679542,
+    "mean_force_n": 1.7526242367432574,
+    "timesteps": 72000
+  }
+]

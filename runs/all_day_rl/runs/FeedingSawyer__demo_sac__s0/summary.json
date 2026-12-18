@@ -1,0 +1,53 @@
+{
+  "pair": "FeedingSawyer",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 818.087117551011,
+  "demo_stats": {
+    "attempts": 40,
+    "kept": 35,
+    "demo_successes": 35,
+    "demo_mean_return": 129.59745803263925,
+    "demo_mean_progress": 7.828571428571428
+  },
+  "bc_final_mse": 0.00017573900414538722,
+  "bc_dev_eval": {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.125,
+    "mean_return": -114.3179522286713,
+    "std_return": 59.055455750732456,
+    "mean_peak_n": 2.0269681320671054,
+    "p95_peak_n": 9.55117085738738,
+    "mean_force_n": 0.12604331951937803,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "FeedingSawyer",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -106.55783198769477,
+    "std_return": 31.868723497558413,
+    "mean_peak_n": 3.2400094367749155,
+    "p95_peak_n": 7.916290427185267,
+    "mean_force_n": 0.30390401553258145
+  }
+}

@@ -1,0 +1,9 @@
+[DressingPR2 bc_ppo] collected 35 demos (35/35 succ, mean_ret=30.0)
+  [DressingPR2] step=0 dev_succ=7/16 dev_ret=-16.5 peak=11.1N
+[DressingPR2 bc_ppo] DAgger-BC mse=0.00056 dev: 7/16 ret=-16.5
+  [DressingPR2] step=18000 dev_succ=10/16 dev_ret=-5.0 peak=13.3N
+  [DressingPR2] step=36000 dev_succ=8/16 dev_ret=-8.8 peak=11.3N
+  [DressingPR2] step=54000 dev_succ=8/16 dev_ret=-5.4 peak=10.2N
+  [DressingPR2] step=72000 dev_succ=9/16 dev_ret=-5.1 peak=11.2N
+  [DressingPR2] step=72000 dev_succ=9/16 dev_ret=-5.9 peak=11.4N
+[DressingPR2 bc_ppo] DONE in 2480.1s -> best: 24/50 (48.0%) ret=-3.8 peak=14.0N

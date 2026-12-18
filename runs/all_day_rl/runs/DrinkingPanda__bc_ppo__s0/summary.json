@@ -1,0 +1,53 @@
+{
+  "pair": "DrinkingPanda",
+  "method": "bc_ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 4659.725704149983,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": -46.15900469015891,
+    "demo_mean_progress": 0.14285714285714285
+  },
+  "bc_final_mse": 0.0003812777926383248,
+  "bc_dev_eval": {
+    "pair": "DrinkingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -128.40476061222574,
+    "std_return": 57.972730063065704,
+    "mean_peak_n": 10.901058183654925,
+    "p95_peak_n": 32.3195761291474,
+    "mean_force_n": 3.076251616171393,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "DrinkingPanda",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.18,
+    "mean_return": -110.19301604100069,
+    "std_return": 56.71419068523367,
+    "mean_peak_n": 13.466194068610685,
+    "p95_peak_n": 34.91858868240161,
+    "mean_force_n": 3.098958091275954
+  }
+}

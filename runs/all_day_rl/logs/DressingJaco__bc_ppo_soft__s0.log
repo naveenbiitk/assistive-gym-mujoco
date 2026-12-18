@@ -1,0 +1,9 @@
+[DressingJaco bc_ppo] collected 35 demos (35/35 succ, mean_ret=28.5)
+  [DressingJaco] step=0 dev_succ=4/16 dev_ret=-23.3 peak=71.9N
+[DressingJaco bc_ppo] DAgger-BC mse=0.00056 dev: 4/16 ret=-23.3
+  [DressingJaco] step=18000 dev_succ=5/16 dev_ret=-17.5 peak=70.8N
+  [DressingJaco] step=36000 dev_succ=5/16 dev_ret=-14.5 peak=54.8N
+  [DressingJaco] step=54000 dev_succ=3/16 dev_ret=-19.5 peak=63.8N
+  [DressingJaco] step=72000 dev_succ=7/16 dev_ret=-18.6 peak=68.8N
+  [DressingJaco] step=72000 dev_succ=6/16 dev_ret=-20.5 peak=66.5N
+[DressingJaco bc_ppo] DONE in 1842.7s -> best: 7/50 (14.0%) ret=-14.6 peak=68.6N

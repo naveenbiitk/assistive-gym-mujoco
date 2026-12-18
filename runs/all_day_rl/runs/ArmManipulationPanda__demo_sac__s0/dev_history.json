@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2170258044842535,
+    "mean_return": -187.91927325692953,
+    "std_return": 34.58456023464995,
+    "mean_peak_n": 100.56711011142676,
+    "p95_peak_n": 501.8161644969132,
+    "mean_force_n": 13.407814664610495,
+    "timesteps": 0
+  },
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2465800100684201,
+    "mean_return": -174.71092416887734,
+    "std_return": 18.87414241500651,
+    "mean_peak_n": 30.246529889198413,
+    "p95_peak_n": 162.48524960564865,
+    "mean_force_n": 3.342353482203506,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.246835162621174,
+    "mean_return": -173.300898362438,
+    "std_return": 19.210099520778176,
+    "mean_peak_n": 14.442667551663131,
+    "p95_peak_n": 100.98397761179989,
+    "mean_force_n": 1.4395504673700226,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2502842364290347,
+    "mean_return": -164.0138402477545,
+    "std_return": 11.502621340409851,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.250284236429035,
+    "mean_return": -163.39421674282875,
+    "std_return": 10.102186966643913,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ArmManipulationPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.250284236429035,
+    "mean_return": -164.17109377182084,
+    "std_return": 9.448496660895698,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 72000
+  }
+]

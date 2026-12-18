@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0625,
+    "mean_return": -94.79910537992369,
+    "std_return": 49.39983993150665,
+    "mean_peak_n": 2.3296239980771283,
+    "p95_peak_n": 7.958671070386229,
+    "mean_force_n": 0.26270001883571403,
+    "timesteps": 0
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.4375,
+    "mean_return": -76.22850607429841,
+    "std_return": 49.065424557708994,
+    "mean_peak_n": 4.537185689622994,
+    "p95_peak_n": 10.639921418874597,
+    "mean_force_n": 0.3394586193023438,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 1.0,
+    "mean_return": -43.60295240986211,
+    "std_return": 67.28273216875763,
+    "mean_peak_n": 10.758292225478142,
+    "p95_peak_n": 22.44995406968839,
+    "mean_force_n": 0.9787801273508332,
+    "timesteps": 108000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 3,
+    "success_rate": 0.1875,
+    "success_ci95": [
+      0.0,
+      0.375
+    ],
+    "mean_progress": 1.4375,
+    "mean_return": -46.514288881442056,
+    "std_return": 83.49387610373716,
+    "mean_peak_n": 16.85703901516642,
+    "p95_peak_n": 43.669512696422686,
+    "mean_force_n": 1.8899271326881228,
+    "timesteps": 162000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 4,
+    "success_rate": 0.25,
+    "success_ci95": [
+      0.0625,
+      0.4390624999999915
+    ],
+    "mean_progress": 2.1875,
+    "mean_return": -36.92113636757095,
+    "std_return": 92.5614587888764,
+    "mean_peak_n": 17.541364995561754,
+    "p95_peak_n": 45.55546948683047,
+    "mean_force_n": 1.5272223647168843,
+    "timesteps": 216000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 5,
+    "success_rate": 0.3125,
+    "success_ci95": [
+      0.125,
+      0.5625
+    ],
+    "mean_progress": 2.625,
+    "mean_return": -27.809849627993664,
+    "std_return": 97.14946364375963,
+    "mean_peak_n": 16.93733349156023,
+    "p95_peak_n": 44.87895248334029,
+    "mean_force_n": 1.4512780214989887,
+    "timesteps": 216000
+  }
+]

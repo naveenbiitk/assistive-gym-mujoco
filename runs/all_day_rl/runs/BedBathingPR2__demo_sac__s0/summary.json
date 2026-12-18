@@ -1,0 +1,53 @@
+{
+  "pair": "BedBathingPR2",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 779.6181367669487,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": 72.34242967063639,
+    "demo_mean_progress": 17.285714285714285
+  },
+  "bc_final_mse": 0.011241204072829596,
+  "bc_dev_eval": {
+    "pair": "BedBathingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 1.5625,
+    "mean_return": -17.189585909698508,
+    "std_return": 21.335102881235905,
+    "mean_peak_n": 7.881601820545393,
+    "p95_peak_n": 18.00832979555159,
+    "mean_force_n": 0.7712843150992257,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "BedBathingPR2",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 2.1,
+    "mean_return": -21.577905327116596,
+    "std_return": 32.41306414989863,
+    "mean_peak_n": 8.848043957772182,
+    "p95_peak_n": 26.163931283861736,
+    "mean_force_n": 0.7929240370369303
+  }
+}

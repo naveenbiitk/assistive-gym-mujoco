@@ -1,0 +1,30 @@
+{
+  "pair": "FeedingJaco",
+  "method": "ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 372.4513904550113,
+  "demo_stats": null,
+  "bc_final_mse": null,
+  "bc_dev_eval": null,
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "FeedingJaco",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -98.49022581700034,
+    "std_return": 32.64538032993981,
+    "mean_peak_n": 2.3502665102712688,
+    "p95_peak_n": 10.260098459428814,
+    "mean_force_n": 0.2871834747792027
+  }
+}

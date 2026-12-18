@@ -1,0 +1,9 @@
+[DressingBaxter bc_ppo] collected 35 demos (35/35 succ, mean_ret=29.1)
+  [DressingBaxter] step=0 dev_succ=7/16 dev_ret=-15.8 peak=7.3N
+[DressingBaxter bc_ppo] DAgger-BC mse=0.00043 dev: 7/16 ret=-15.8
+  [DressingBaxter] step=18000 dev_succ=6/16 dev_ret=-22.7 peak=9.9N
+  [DressingBaxter] step=36000 dev_succ=6/16 dev_ret=-21.6 peak=8.3N
+  [DressingBaxter] step=54000 dev_succ=6/16 dev_ret=-21.3 peak=9.6N
+  [DressingBaxter] step=72000 dev_succ=5/16 dev_ret=-25.7 peak=10.3N
+  [DressingBaxter] step=72000 dev_succ=4/16 dev_ret=-24.1 peak=12.0N
+[DressingBaxter bc_ppo] DONE in 2515.1s -> best: 13/50 (26.0%) ret=-27.7 peak=15.2N

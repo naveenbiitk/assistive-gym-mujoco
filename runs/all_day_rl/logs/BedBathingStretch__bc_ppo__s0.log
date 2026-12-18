@@ -1,0 +1,9 @@
+[BedBathingStretch bc_ppo] collected 35 demos (0/35 succ, mean_ret=-38.4)
+  [BedBathingStretch] step=0 dev_succ=0/16 dev_ret=-125.6 peak=331.6N
+[BedBathingStretch bc_ppo] DAgger-BC mse=0.00590 dev: 0/16 ret=-125.6
+  [BedBathingStretch] step=18000 dev_succ=0/16 dev_ret=-126.1 peak=356.8N
+  [BedBathingStretch] step=36000 dev_succ=0/16 dev_ret=-126.8 peak=319.7N
+  [BedBathingStretch] step=54000 dev_succ=0/16 dev_ret=-128.0 peak=346.9N
+  [BedBathingStretch] step=72000 dev_succ=0/16 dev_ret=-100.3 peak=263.5N
+  [BedBathingStretch] step=72000 dev_succ=0/16 dev_ret=-105.8 peak=286.8N
+[BedBathingStretch bc_ppo] DONE in 341.0s -> best: 0/50 (0.0%) ret=-75.6 peak=200.8N

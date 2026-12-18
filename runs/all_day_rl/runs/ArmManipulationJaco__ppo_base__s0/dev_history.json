@@ -1,0 +1,92 @@
+[
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2529816653871841,
+    "mean_return": -180.09957765321218,
+    "std_return": 17.690788708575173,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2515848132490657,
+    "mean_return": -183.85506293674771,
+    "std_return": 16.362439966318686,
+    "mean_peak_n": 8.287619046582844,
+    "p95_peak_n": 33.150476186331375,
+    "mean_force_n": 0.5465974088056366,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2364934929965754,
+    "mean_return": -189.18191458740353,
+    "std_return": 28.921119649778596,
+    "mean_peak_n": 4.7104850756797045,
+    "p95_peak_n": 18.841940302718818,
+    "mean_force_n": 0.5480373608327089,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.242834409898109,
+    "mean_return": -197.75198817044406,
+    "std_return": 39.091542196800575,
+    "mean_peak_n": 69.45795028249991,
+    "p95_peak_n": 296.65158601229695,
+    "mean_force_n": 24.66072056313837,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2457238917107012,
+    "mean_return": -194.96098825184072,
+    "std_return": 29.01602295215506,
+    "mean_peak_n": 64.88391417093713,
+    "p95_peak_n": 280.06639843523135,
+    "mean_force_n": 12.398092825235556,
+    "timesteps": 72000
+  }
+]
