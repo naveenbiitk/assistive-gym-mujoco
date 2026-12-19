@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from assistive_mujoco.handover.costs import OBJECTS  # noqa: E402
 from assistive_mujoco.handover.optimize import Case, build_scene, run_batch, run_case, run_safely, save  # noqa: E402
-from assistive_mujoco.handover.robot import StretchPlacer  # noqa: E402
+from assistive_mujoco.handover.robot import OVERLAP_TOLERANCE, StretchPlacer  # noqa: E402
 from assistive_mujoco.handover.scene import SIDE_SIGN  # noqa: E402
 
 
@@ -45,6 +45,8 @@ def parse(argv=None):
     p.add_argument('--image', action='store_true', help='also save a picture (runs the cases one by one)')
     p.add_argument('--gif', action='store_true', help='also save an animation from start to handover (one by one), and with '
                                                                      '--object all one of the three side by side')
+    p.add_argument('--audit-path', action='store_true',
+                   help='report robot/person and robot/bed overlap at sampled GIF poses; no rendering needed')
     p.add_argument('--out', default='runs/handover')
     return p.parse_args(argv)
 
@@ -66,32 +68,82 @@ HELD = {'pill': (mujoco.mjtGeom.mjGEOM_ELLIPSOID, [0.016, 0.009, 0.009], 0.0, [0
         'cane': (mujoco.mjtGeom.mjGEOM_CAPSULE, [0.011, 0.38, 0.0], -0.36, [0.45, 0.25, 0.1, 1.0])}
 
 
-def animation(scene, qpos_start, result) -> list:
-    """Frames: the arm goes to the pose found, the robot drives in from the side, then reaches out."""
-    from PIL import Image, ImageDraw
-    m, d, robot = scene.model, scene.data, result.evaluation.robot
-    placer = StretchPlacer(scene, result.robot_side)
+def motion_samples():
+    """One initial pose and the 90 moving frames used by the visualisation."""
+    move = int(1.5 * FPS)
+    yield 'start pose', 0.0, 0.0, 0.0
+    for stage in range(3):
+        for i in range(1, move + 1):
+            f = 0.5 - 0.5 * np.cos(np.pi * i / move)
+            yield (
+                ('arm to the pose found', 'robot comes to its place', 'gripper reaches out')[stage],
+                f if stage == 0 else 1.0,
+                0.0 if stage == 0 else f if stage == 1 else 1.0,
+                f if stage == 2 else 0.0,
+            )
+
+
+def motion_poses(scene, qpos_start, result, placer, samples):
+    """Apply each sampled pose using the same interpolation for rendering and auditing."""
+    d, robot = scene.data, result.evaluation.robot
     qadr = [scene.qadr(j) for j in result.joints]
     q0, q1 = qpos_start[qadr], np.array(list(result.joints.values()))
     away = np.array([0.7 * SIDE_SIGN[result.robot_side], 0.0, 0.0])
+    for stage, arm, drive, reach in samples:
+        d.qpos[qadr] = q0 + arm * (q1 - q0)
+        joints = {k: v * reach if k.startswith('joint_arm') else v for k, v in robot.joints.items()}
+        placer.apply(dataclasses.replace(robot, base_pos=robot.base_pos + (1.0 - drive) * away, joints=joints))
+        yield stage
+
+
+def audit_path(scene, qpos_start, result):
+    """Sample the drawn motion; this is not a motion plan or a safety check."""
+    saved = scene.data.qpos.copy()
+    worst = {'person': 0.0, 'bed': 0.0}
+    first = None
+    violations = 0
+    samples = list(motion_samples())
+    try:
+        placer = StretchPlacer(scene, result.robot_side)
+        for i, stage in enumerate(motion_poses(scene, qpos_start, result, placer, samples)):
+            depth = {
+                name: float(max((p for _, _, p in scene.penetrations(placer.geoms, geoms)), default=0.0))
+                for name, geoms in (('person', scene.human_geoms), ('bed', scene.bed_geoms))
+            }
+            for name, value in depth.items():
+                worst[name] = max(worst[name], value)
+            if max(depth.values()) > OVERLAP_TOLERANCE:
+                violations += 1
+                if first is None:
+                    first = {'sample': i, 'stage': stage, 'depth_m': depth}
+    finally:
+        scene.data.qpos[:] = saved
+        mujoco.mj_forward(scene.model, scene.data)
+    return {
+        'samples': len(samples), 'overlap_tolerance_m': OVERLAP_TOLERANCE,
+        'endpoint_feasible': bool(result.feasible), 'samples_over_tolerance': violations,
+        'first_violation': first, 'max_penetration_m': worst,
+        'no_sampled_overlap_over_tolerance': violations == 0,
+        'passes_geometry_screen': bool(result.feasible) and violations == 0,
+    }
+
+
+def animation(scene, qpos_start, result) -> list:
+    """Frames: the arm goes to the pose found, the robot drives in from the side, then reaches out."""
+    from PIL import Image, ImageDraw
+    m, d = scene.model, scene.data
+    placer = StretchPlacer(scene, result.robot_side)
     camera = mujoco.MjvCamera()
     camera.lookat[:] = [0.45 * SIDE_SIGN[result.robot_side], -0.05, 0.7]
     camera.distance, camera.elevation = 2.9, -38.0
     camera.azimuth = 90.0 + 35.0 * SIDE_SIGN[result.robot_side]
     kind, size, below, rgba = HELD[result.object]
-    hold, move = FPS // 2, int(1.5 * FPS)
-    ease = lambda i, n: 0.5 - 0.5 * np.cos(np.pi * (i + 1) / n)
-    steps = ([('start pose', 0.0, 0.0, 0.0)] * hold
-             + [('arm to the pose found', ease(i, move), 0.0, 0.0) for i in range(move)]
-             + [('robot comes to its place', 1.0, ease(i, move), 0.0) for i in range(move)]
-             + [('gripper reaches out', 1.0, 1.0, ease(i, move)) for i in range(move)]
-             + [('handover pose', 1.0, 1.0, 1.0)] * (3 * hold))
+    hold = FPS // 2
+    samples = list(motion_samples())
+    steps = [samples[0]] * hold + samples[1:] + [('handover pose', 1.0, 1.0, 1.0)] * (3 * hold)
     frames = []
     with mujoco.Renderer(m, 480, 480) as r:
-        for text, arm, drive, reach in steps:
-            d.qpos[qadr] = q0 + arm * (q1 - q0)
-            joints = {k: v * reach if k.startswith('joint_arm') else v for k, v in robot.joints.items()}
-            placer.apply(dataclasses.replace(robot, base_pos=robot.base_pos + (1.0 - drive) * away, joints=joints))
+        for text in motion_poses(scene, qpos_start, result, placer, steps):
             r.update_scene(d, camera)
             geom = r.scene.geoms[r.scene.ngeom]
             mujoco.mjv_initGeom(geom, kind, np.array(size), d.site_xpos[placer.ee] + [0.0, 0.0, below], np.eye(3).ravel(),
@@ -129,15 +181,23 @@ def main(argv=None) -> int:
                   not a.no_robot, a.visibility, a.reba, a.generations, a.seed, a.settle_seed) for name, pose in people for obj in objects]
     if a.gif and a.no_robot:
         sys.exit('--gif shows the robot: leave out --no-robot')
-    if a.image or a.gif:
-        from PIL import Image
+    if a.audit_path and a.no_robot:
+        sys.exit('--audit-path checks the robot: leave out --no-robot')
+    if a.audit_path and a.workers != 1:
+        sys.exit('--audit-path runs one case at a time: use --workers 1')
+    if a.image or a.gif or a.audit_path:
+        if a.image:
+            from PIL import Image
         os.makedirs(a.out, exist_ok=True)
         clips = []
+        audits = {}
 
         def run(case):
             scene = build_scene(case)
             qpos, before = scene.data.qpos.copy(), picture(scene) if a.image else None
             result = run_case(case, scene)
+            if a.audit_path:
+                audits[case.name] = audit_path(scene, qpos, result)
             if a.image:
                 Image.fromarray(np.hstack([before, picture(scene)])).save(os.path.join(a.out, case.name + '.png'))
             if a.gif:
@@ -154,6 +214,8 @@ def main(argv=None) -> int:
     ok = True
     for r in results:                   # each is saved as soon as it is there
         ok = ok and r['feasible']
+        if a.audit_path and 'error' not in r:
+            r['path_audit'] = audits.pop(r['case'])
         save(r, os.path.join(a.out, r['case'] + '.json'))
         if 'error' in r:
             print('%-32s error: %s' % (r['case'], r['error']))
