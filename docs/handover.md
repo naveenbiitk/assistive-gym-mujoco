@@ -21,7 +21,14 @@ Each person and object gives one JSON file in `runs/handover/`: the arm's joint 
 base pose and joints, the hand, gripper and base poses relative to the person's root, and every
 measure before and after. `--image` also saves a picture of both, and `--gif` an animation
 from the one to the other; both run the cases one at a time. The GIF's motion is only drawn in between the two
-poses, not planned or checked for collisions.
+poses and is not a motion plan.
+
+Use `--audit-path` (with or without `--gif`) to add a `path_audit` object to the JSON. It checks
+robot overlap with the person and bed at the 91 sampled GIF poses, using the endpoint's 2 mm
+tolerance. It reports the first violating sample and stage, worst depth by group, and whether the
+endpoint itself was feasible. It does not change the optimiser or exit code. It does not check the
+held object, human self-contact along the path, motion between samples, forces, or hardware safety.
+Run the audit with one worker.
 `--visibility 10` and `--reba 1` switch on two optional terms.
 The exit code is 1 if any case has no feasible pose.
 
