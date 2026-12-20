@@ -1,5 +1,9 @@
 # Blanket assistance: paper-inspired MuJoCo prototypes
 
+![MuJoCo simulation showing the Jaco pulling a blanket to uncover a person’s right forearm](blanket-scene-readme.gif)
+
+Actual offscreen MuJoCo render of the fixed scripted controller on development seed 103, sped up for viewing. This is not real footage or a safety claim.
+
 Two experimental CPU entry points share one Jaco bed scene. Neither is a drop-in copy of the papers, and neither is registered as a released Gym environment.
 
 - **Targeted uncovering**, inspired by [Bodies Uncovered](https://arxiv.org/abs/2109.04930): choose the left or right forearm and hand. Expose the target without exposing the rest of the initially covered body or covering the head. Compare fixed grasp/release candidates, a fixed script and a no-op. Search here is a small predeclared grid, not the paper's PPO or self-supervised model. The head is represented by sparse samples.
