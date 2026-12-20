@@ -19,7 +19,7 @@ from tools.generalization import variants  # noqa: E402
 from tools.generalization.run_split import CONDITIONS  # noqa: E402
 from tools.rl_teachers import make_teacher  # noqa: E402
 
-CAMERA = dict(lookat=(-0.15, -0.15, 0.95), distance=1.9, azimuth=120.0, elevation=-22.0)
+CAMERA = dict(lookat=(0.25, -0.1, 0.95), distance=1.3, azimuth=60.0, elevation=-15.0)
 
 
 def label(frame, text, size=18):
@@ -71,7 +71,7 @@ def main():
     ap.add_argument('--every', type=int, default=2)
     a = ap.parse_args()
     held = {c[0]: c for c in CONDITIONS['heldout']}
-    runs = [Run(a.pair, held['nominal'], a.seed, 480, 400), Run(a.pair, held[a.variant], a.seed, 480, 400)]
+    runs = [Run(a.pair, held['nominal'], a.seed, 400, 340), Run(a.pair, held[a.variant], a.seed, 400, 340)]
     frames = []
     for step in range(201):
         if step % a.every == 0 or step == 200:
