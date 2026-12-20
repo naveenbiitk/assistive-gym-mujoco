@@ -9,9 +9,9 @@ Plan, seeds and pass bar: `SMOLVLA_PLAN.md`, committed in ff60f55 before any dem
 - Fine-tuned the pretrained SmolVLA base (LeRobot 0.4.4, 450M parameters, 100M trained) for 3000 steps on this laptop's GPU.
 - Ran it closed-loop on 20 held-out scenes it had never seen, beside the two scripts, from identical resets.
 
-**What happened.** The model learned to imitate on its training data: the loss fell from 0.37 to 0.13, which passes the frozen learning check. On new scenes it does not do the task well enough.
+**What happened.** The training loss fell from 0.37 (first 200 steps) to 0.13 (last 200 steps). That passes the learning check if the plan's "200 logged steps" means 200 training steps. Measured over the first and last 50 log lines (1000 steps each), it falls only to 0.56 of its start and misses the "at most half" bar. So whether it learned depends on a wording the plan left open (Codex review, PR 26). On new scenes it clearly does not do the task well enough, under either reading.
 
-| method (20 held-out scenes) | target exposed | unintended exposed | target ≥ 80 % | completions | force > 1 N | grasp toggles |
+| method (20 held-out scenes) | target exposed | unintended exposed | target ≥ 80 % | completions | force > 1 N | grasp-ons per episode |
 |---|---|---|---|---|---|---|
 | SmolVLA (fine-tuned) | 50 % | 18.3 % | 6/20 | 0/20 | 9 scenes (max 20 N) | 14.3 |
 | fixed two-pull (teacher) | 84 % | 22.3 % | 16/20 | 2/20 | 5 scenes (max 6.9 N) | 2.0 |
@@ -26,7 +26,7 @@ Plan, seeds and pass bar: `SMOLVLA_PLAN.md`, committed in ff60f55 before any dem
 
 **Why, as far as the numbers show.**
 - **Outcomes are all or nothing.** Six scenes got 0 % target exposure and four got 100 %. The policy sometimes carries out the pull and often does not.
-- **The grasp flickers.** It switches the grasp on and off about 14 times an episode against the script's 2, so it often drops the blanket mid-pull.
+- **The grasp flickers.** It switches the grasp on about 14 times an episode against the script's 2, so it often drops the blanket mid-pull.
 - **It presses on the person.** It pushed the arm into the person on more scenes and harder (up to 20 N) than the script. The script follows exact positions; the copy drifts.
 - **Lower unintended exposure is not a win.** It mostly comes from moving less cloth overall.
 
