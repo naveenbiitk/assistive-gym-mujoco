@@ -1,0 +1,80 @@
+[
+  {
+    "seed": 171053,
+    "reset_elbow_m": [
+      -0.3826719564953072,
+      0.059390099996782186,
+      0.7842230711336489
+    ],
+    "reset_wrist_m": [
+      -0.4441736032383005,
+      -0.22400951704793653,
+      0.7827383129692075
+    ],
+    "selected_reset_vertex": 62,
+    "note": "Tool tip at first attached sample projected onto reset-time forearm, not exact cloth vertex at attachment.",
+    "records": [
+      {
+        "mode": "parked",
+        "step": 48,
+        "tip_m": [
+          -0.4078,
+          0.0534,
+          0.8695
+        ],
+        "along_forearm_fraction": 0.03856234377009694,
+        "cross_forearm_m": 0.023286087587641408
+      },
+      {
+        "mode": "mobile",
+        "step": 48,
+        "tip_m": [
+          -0.4078,
+          0.0534,
+          0.8695
+        ],
+        "along_forearm_fraction": 0.03856234377009694,
+        "cross_forearm_m": 0.023286087587641408
+      }
+    ]
+  },
+  {
+    "seed": 171054,
+    "reset_elbow_m": [
+      -0.37178089985446683,
+      0.08567622552356513,
+      0.7821997549262362
+    ],
+    "reset_wrist_m": [
+      -0.428956783032618,
+      -0.19854599205010431,
+      0.7752248412849123
+    ],
+    "selected_reset_vertex": 62,
+    "note": "Tool tip at first attached sample projected onto reset-time forearm, not exact cloth vertex at attachment.",
+    "records": [
+      {
+        "mode": "parked",
+        "step": 51,
+        "tip_m": [
+          -0.3994,
+          0.0531,
+          0.8607
+        ],
+        "along_forearm_fraction": 0.12894538192599175,
+        "cross_forearm_m": 0.020652137733966167
+      },
+      {
+        "mode": "mobile",
+        "step": 51,
+        "tip_m": [
+          -0.3994,
+          0.0531,
+          0.8607
+        ],
+        "along_forearm_fraction": 0.12894538192599175,
+        "cross_forearm_m": 0.020652137733966167
+      }
+    ]
+  }
+]
