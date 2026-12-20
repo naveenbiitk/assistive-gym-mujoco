@@ -1,0 +1,104 @@
+{
+  "passed": 1,
+  "scenes": 4,
+  "advance": false,
+  "results": [
+    {
+      "execution": "complete",
+      "trace_sha256": "e84ecfcbb6dbd78abed3cc75ba9925bc497f9475c67bddf3d870c997eb6640ed",
+      "seed": 171040,
+      "robot": "Stretch",
+      "parking_shift_toward_bed_m": 0.12,
+      "extra_carry_m": 0.1,
+      "reach_errors_m": {
+        "0.1": 2.4048009591034283e-06
+      },
+      "steps": 260,
+      "grasped": true,
+      "released": false,
+      "release_height_m": null,
+      "first_lateral_z_m": 1.0020672710177128,
+      "lift_gate_z_m": 1.0012294998214226,
+      "max_attached_motion_m": 0.3018581270887239,
+      "max_sampled_contact_n": 0.0,
+      "target_exposed": 0.8333333333333334,
+      "unintended_exposed": 0.0851063829787234,
+      "max_head_coverage": 0.0,
+      "abort": null,
+      "coverage_gate": false
+    },
+    {
+      "execution": "complete",
+      "trace_sha256": "fc2bfca1ef744a721f4bd1d5a6156f1ffef73d2bf448789ea16bfc1e277f1167",
+      "seed": 171041,
+      "robot": "Stretch",
+      "parking_shift_toward_bed_m": 0.12,
+      "extra_carry_m": 0.1,
+      "reach_errors_m": {
+        "0.1": 0.0009839476180465287
+      },
+      "steps": 260,
+      "grasped": false,
+      "released": false,
+      "release_height_m": null,
+      "first_lateral_z_m": null,
+      "lift_gate_z_m": 1.0307912057384947,
+      "max_attached_motion_m": 0.0,
+      "max_sampled_contact_n": 0.0,
+      "target_exposed": 0.0,
+      "unintended_exposed": 0.11538461538461539,
+      "max_head_coverage": 0.0,
+      "abort": null,
+      "coverage_gate": false
+    },
+    {
+      "execution": "complete",
+      "trace_sha256": "186d7dec7fb1e3cdb572efa40bedd8425ca0f15ff13aeb57eb2ae929ac74e389",
+      "seed": 171042,
+      "robot": "Stretch",
+      "parking_shift_toward_bed_m": 0.12,
+      "extra_carry_m": 0.1,
+      "reach_errors_m": {
+        "0.1": 0.00012814491294132685
+      },
+      "steps": 260,
+      "grasped": true,
+      "released": true,
+      "release_height_m": 1.044998740216683,
+      "first_lateral_z_m": 1.0358298330509694,
+      "lift_gate_z_m": 1.0344234864041286,
+      "max_attached_motion_m": 0.31062236217328726,
+      "max_sampled_contact_n": 0.0,
+      "target_exposed": 1.0,
+      "unintended_exposed": 0.06521739130434782,
+      "max_head_coverage": 0.0,
+      "abort": null,
+      "coverage_gate": true
+    },
+    {
+      "execution": "complete",
+      "trace_sha256": "0452c45a491a09efab7f2807bf3ad1e6968dc21d47891db567390d65cd9754d5",
+      "seed": 171043,
+      "robot": "Stretch",
+      "parking_shift_toward_bed_m": 0.12,
+      "extra_carry_m": 0.05,
+      "reach_errors_m": {
+        "0.1": 0.01850757377100263,
+        "0.05": 8.61071072954913e-05
+      },
+      "steps": 80,
+      "grasped": false,
+      "released": false,
+      "release_height_m": null,
+      "first_lateral_z_m": null,
+      "lift_gate_z_m": 0.9689708629350027,
+      "max_attached_motion_m": 0.0,
+      "max_sampled_contact_n": 6.239321042651407,
+      "target_exposed": 0.0,
+      "unintended_exposed": 0.0425531914893617,
+      "max_head_coverage": 0.0,
+      "abort": "contact_above_1N_phase_1",
+      "coverage_gate": false
+    }
+  ]
+}
