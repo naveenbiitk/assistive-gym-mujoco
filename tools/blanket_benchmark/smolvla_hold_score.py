@@ -56,7 +56,9 @@ def effect(v, base):
 def fresh(d, scripts, out):
     d = Path(d)
     sc = load(scripts)
-    runs = {k: load(d / f'{k}.json') for k in ('unfiltered_a', 'unfiltered_b', 'hold', 'dist', 'both')}
+    # dist and both are optional: the owner dropped the 5 cm rule from the fresh runs on 2026-12-20 (SMOLVLA_HOLD_PLAN.md, amendment)
+    names = ('unfiltered_a', 'unfiltered_b', 'hold') + tuple(k for k in ('dist', 'both') if (d / f'{k}.json').exists())
+    runs = {k: load(d / f'{k}.json') for k in names}
     shas = {}
     for name, rs in list(runs.items()) + [('scripts', sc)]:
         for r in rs:
@@ -67,16 +69,18 @@ def fresh(d, scripts, out):
     S.update({k: summary(v) for k, v in runs.items()})
     teacher, base = S['fixed_two_pull'], [S['unfiltered_a'], S['unfiltered_b']]
     verdict = {}
-    for k in ('unfiltered_a', 'unfiltered_b', 'hold', 'dist', 'both'):
+    for k in names:
         g = gate(S[k], teacher)
         verdict[k] = dict(gate='PASS' if all(g.values()) else 'FAIL', checks=g, effect=effect(S[k], base) if k not in ('unfiltered_a', 'unfiltered_b') else None)
-    verdict['both']['against_hold'] = effect(S['both'], [S['hold']])
-    verdict['both']['against_dist'] = effect(S['both'], [S['dist']])
+    if 'both' in names and 'dist' in names:
+        verdict['both']['against_hold'] = effect(S['both'], [S['hold']])
+        verdict['both']['against_dist'] = effect(S['both'], [S['dist']])
     for k, v in S.items():
         print('%-14s n %2d target>=80 %2d  head/force %2d  unintended %.3f  completions %d  toggles %4.1f  %s %s'
               % (k, v['n'], v['target_ge_80'], v['head_or_force'], v['mean_unintended'], v['completions'], v['mean_toggles'],
                  verdict.get(k, {}).get('gate', ''), verdict.get(k, {}).get('effect') or ''))
-    print('both against hold alone:', verdict['both']['against_hold'], '; against dist alone:', verdict['both']['against_dist'])
+    if 'against_hold' in verdict.get('both', {}):
+        print('both against hold alone:', verdict['both']['against_hold'], '; against dist alone:', verdict['both']['against_dist'])
     Path(out).write_text(json.dumps(dict(summary=S, verdict=verdict, seeds=sorted(shas)), indent=1) + '\n')
 
 

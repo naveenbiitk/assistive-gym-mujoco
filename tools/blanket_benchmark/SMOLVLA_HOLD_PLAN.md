@@ -47,3 +47,19 @@ Outputs in `~/research/data/blanket-smolvla/hold/`; only summaries and code go t
 not a fix of the policy; 20 fresh scenes of one family; no hardware.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Amendment, 2026-12-20 18:58, before any fresh SmolVLA run finished
+
+Asked by the owner on the call (Duet's suggestion, the owner agreed): the fresh scenes test **the 1 s hold alone**. The two runs with
+the 5 cm regrasp rule (distance only, and both together) are **dropped**. Fresh GPU runs are now: unfiltered, hold 1 s, unfiltered again.
+Gate and decision rule are unchanged.
+
+What had happened: the first fresh run (unfiltered) had been going for 5 minutes, 3 of 20 scenes logged; it was stopped and restarted
+from the start with the shorter queue. No fresh SmolVLA result had been scored or read. Its partial log is kept as
+`fresh/unfiltered_a.stopped-1857.partial.log`.
+
+What this costs: that the 5 cm rule hurts then rests on **one development run** (5 of 20 scenes at target ≥ 80 %, against 6, 9 and 8
+unfiltered), with no check on fresh scenes and no repeat. The GPU is not bit-exact, so one run of 20 scenes is weak evidence; the
+claim is reported as such.
+
+Signed: Claude (Anthropic), on Naveen's laptop

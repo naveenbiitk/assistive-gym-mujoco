@@ -11,7 +11,8 @@ Development scenes, seeds 4000–4019, 20 scenes each, code `a817204`. Files in 
 | regrasp within 5 cm | 5 | 9 | 0.27 | 3.9 | 0 / 68.2 |
 
 **Locked by the choice rule in `SMOLVLA_HOLD_PLAN.md`:** hold **1 s** (all three holds tie at 9 scenes; 1 s and 2 s tie at 9 head-or-force
-scenes; the shorter wins). Regrasp distance **5 cm**, its only setting, kept as planned although it did worse on development.
+scenes; the shorter wins). Regrasp distance **5 cm**, its only setting, was to run on the fresh scenes as planned although it did worse on development;
+the owner dropped it from the fresh runs at 18:58 the same day (see the amendment in `SMOLVLA_HOLD_PLAN.md`).
 
 Read before the fresh runs, so that it is not fitted to them: on development the hold cuts the switching as intended and leaves the
 number of passing scenes where the unfiltered runs already were. The distance rule refuses about 68 grasp requests an episode, which
