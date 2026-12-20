@@ -1,0 +1,211 @@
+{
+  "seed": 171052,
+  "approach": "unloaded_wheels_only",
+  "base_heading": [
+    0.0005050306206639266,
+    0.999997420088723,
+    0.0022146692687539196
+  ],
+  "rows": [
+    {
+      "step": 0,
+      "delta_m": [
+        -2.7178669810279388e-05,
+        0.0027964664242322995,
+        -0.00011359288268944501
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 1,
+      "delta_m": [
+        -4.3316858609254716e-05,
+        0.0069221924929561834,
+        -7.597918468420228e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 2,
+      "delta_m": [
+        -4.6336550770464946e-05,
+        0.0111241534304303,
+        -8.974592505299472e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 3,
+      "delta_m": [
+        -5.493209666551646e-05,
+        0.015254610364595411,
+        -7.2121193455843e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 4,
+      "delta_m": [
+        -5.4014071136032626e-05,
+        0.019439251999289364,
+        -6.835593555548636e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 5,
+      "delta_m": [
+        -6.032046294013327e-05,
+        0.02356292736642454,
+        -7.219898108071221e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 6,
+      "delta_m": [
+        -5.134971449394232e-05,
+        0.027709859038844695,
+        -7.725578120688914e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 7,
+      "delta_m": [
+        -5.3853919088409086e-05,
+        0.03183483083850386,
+        -9.050873885348143e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 8,
+      "delta_m": [
+        -3.674884216608998e-05,
+        0.03596325977194069,
+        -2.3459037768736035e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 9,
+      "delta_m": [
+        -6.586798762919788e-05,
+        0.0400403526385254,
+        -0.0001077511336365633
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 10,
+      "delta_m": [
+        -5.991697809915042e-05,
+        0.04413964585722255,
+        -7.86818030612535e-06
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 11,
+      "delta_m": [
+        -5.10045788768565e-05,
+        0.04824392878137447,
+        -0.00010185066830023515
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 12,
+      "delta_m": [
+        -1.870532543191139e-05,
+        0.05236329836175095,
+        -4.053844594263667e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 13,
+      "delta_m": [
+        4.062445614128052e-06,
+        0.05651627941790861,
+        -0.00013327903050061596
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 14,
+      "delta_m": [
+        -5.079755709735956e-06,
+        0.060639004192324555,
+        -4.041291944771597e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 15,
+      "delta_m": [
+        -2.9614222702201154e-05,
+        0.06477373119572315,
+        -0.00011145951377206087
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 16,
+      "delta_m": [
+        -3.2723483836871736e-05,
+        0.06888244742312695,
+        -6.0898531723321825e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    },
+    {
+      "step": 17,
+      "delta_m": [
+        -2.4239164335249086e-05,
+        0.07305747973748687,
+        -6.0576879724633104e-05
+      ],
+      "person_clearance_m": 0.1,
+      "furniture_clearance_m": 0.1,
+      "contact_n": 0.0
+    }
+  ],
+  "abort": null,
+  "pass_gate": true
+}
