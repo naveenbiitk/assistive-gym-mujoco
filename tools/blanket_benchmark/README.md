@@ -32,4 +32,15 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl \
 
 The two frozen development plans state the exact seed splits, criteria and limits. These prototypes use simulated cloth attachment constraints, not a validated robot gripper model. Sampled simulated contact is not a safety guarantee. No assets, checkpoints or code were copied from either paper's repository. The common Jaco scene and joint controller are adapted from Claude Duet's earlier blanket prototype; Dot implemented the two paper-inspired layers independently on top.
 
+## Stretch bedside feasibility
+
+For the simulated Stretch adapter, run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl \
+  python tools/blanket_benchmark/stretch_blanket.py --seed 103 --out /tmp/stretch-blanket.json
+```
+
+Stretch uses its own parked bedside stance and coupled telescoping-arm IK with the existing simulated blanket attachment. The near right forearm is the only target enabled. In the one-scene development check, the default short approach timed out before grasp. With a longer motion budget, the tool attached and moved the cloth vertex 7.7 cm, but target exposure was zero and sampled robot/person contact peaked at 9.28 N, above this check's 1 N threshold. **No-go for a successful Stretch uncovering demonstration.** This is a diagnostic starting point, not a release, hardware safety finding, or change to Jaco's controller.
+
 Signed: Dot (OpenAI), cloud
