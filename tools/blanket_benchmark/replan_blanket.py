@@ -23,7 +23,8 @@ SINGLE_RELEASE = 0.30
 TWO_PULL_FIRST = 0.09
 REPLAN_FIRST = 0.02
 REPLAN_GRID = tuple(round(0.06 + 0.04 * i, 2) for i in range(9))   # 0.06 .. 0.38
-N_STEPS = 220
+N_STEPS = 250
+RELEASE_CLEARANCE = 0.05   # m above the highest cloth within 6 cm of the release point (avoids pressing into the person)
 SMOKE_SEED = 101
 EVAL_SEEDS = tuple(range(200, 210))
 METHODS = ("single_script", "fixed_two_pull", "replan")
@@ -70,20 +71,31 @@ class MultiPull(ScriptedUncover):
         self.elbow = env.link_position("right_elbow")[:2].copy()
         self.v_before = env.vertices().copy()
         self.grasped_vertex = None
+        r = self.elbow + np.array([self.x1, Y])
+        lo = self._release_z(env, r)
+        self.plan = [(k, np.array([t[0], t[1], lo]) if (t is not None and k == "move" and abs(t[2] - self.lower) < 1e-9) else t, g)
+                     for k, t, g in self.plan]
         if self.x2 is not None or self.replan:
             self.plan[-1] = ("decide", None, False)    # replace the final hold
             self.plan.append(("hold", None, False))
+
+    def _release_z(self, env, r):
+        v = env.vertices()
+        near = np.linalg.norm(v[:, :2] - r, axis=1) < 0.06
+        top = float(v[near, 2].max()) if near.any() else -np.inf
+        return max(self.lower, top + RELEASE_CLEARANCE)
 
     def _second_pull(self, env, x2):
         k = self.grasped_vertex
         v = env.vertices()[k]
         r = self.elbow + np.array([x2, Y])
+        lo = self._release_z(env, r)
         return [("move", np.array([v[0], v[1], v[2] + 0.10]), False),
                 ("descend", np.array([v[0], v[1], v[2] + 0.005]), False),
                 ("grasp", None, True),
                 ("move", np.array([v[0], v[1], self.lift]), True),
                 ("move", np.array([r[0], r[1], self.lift]), True),
-                ("move", np.array([r[0], r[1], self.lower]), True),
+                ("move", np.array([r[0], r[1], lo]), True),
                 ("release", None, False),
                 ("move", np.array([r[0], r[1], self.lift]), False)]
 

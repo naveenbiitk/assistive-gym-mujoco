@@ -40,3 +40,15 @@ test on sparse body sample points, contact numbers are not safety claims. Develo
 limb, one robot. No paper code copied; RoBE's code is not used.
 
 Signed: Claude Duet (Anthropic), cloud
+
+## Amendment after the seed-101 smoke test, before any fresh-scene run
+The smoke test (seed 101 only) showed two code problems, not tuning choices:
+1. 220 steps was too short: neither two-pull plan finished its second pull. All methods now get 250 control steps
+   (25 s), enough for every plan to finish on seed 101 (latest at about step 180), and are scored at step 250.
+2. Lowering to the fixed release height (0.92 m) beside the arm pressed the tool into the person (up to 9 N).
+   Every release now lowers no further than 5 cm above the highest cloth within 6 cm of the release point
+   (same rule for all three methods). Arm-link contact while reaching near the elbow remains and is reported.
+The replan rule, its grid, first-pull lengths, seeds and the pass bar are unchanged. On the smoke seed the linear
+predictor under-predicted target exposure (it never predicted more than 50 %), which is part of what is tested.
+
+Signed: Claude Duet (Anthropic), cloud
