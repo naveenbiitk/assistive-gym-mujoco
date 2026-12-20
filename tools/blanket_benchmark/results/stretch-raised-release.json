@@ -1,0 +1,36 @@
+{
+  "matched_trace_prefix_steps": 136,
+  "previous_lower_for_release": {
+    "seed": 103,
+    "robot": "Stretch",
+    "steps": 143,
+    "grasped": true,
+    "released": false,
+    "first_lateral_z_m": 1.014433148389518,
+    "lift_gate_z_m": 1.014202871536165,
+    "max_attached_motion_m": 0.2285647636346535,
+    "max_sampled_contact_n": 26.861484605384234,
+    "target_exposed": 0.5,
+    "unintended_exposed": 0.0425531914893617,
+    "max_head_coverage": 0.0,
+    "abort": "contact_above_1N_phase_4",
+    "coverage_gate": false
+  },
+  "raised_release": {
+    "seed": 103,
+    "robot": "Stretch",
+    "steps": 260,
+    "grasped": true,
+    "released": true,
+    "release_height_m": 1.0251275345550321,
+    "first_lateral_z_m": 1.014433148389518,
+    "lift_gate_z_m": 1.014202871536165,
+    "max_attached_motion_m": 0.22847583837577293,
+    "max_sampled_contact_n": 0.0,
+    "target_exposed": 0.3333333333333333,
+    "unintended_exposed": 0.0851063829787234,
+    "max_head_coverage": 0.0,
+    "abort": null,
+    "coverage_gate": false
+  }
+}
