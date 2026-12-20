@@ -34,6 +34,10 @@ The two frozen development plans state the exact seed splits, criteria and limit
 
 ## Stretch bedside feasibility
 
+![Actual MuJoCo Stretch render: the robot pulls and releases the blanket to expose the simulated person's right forearm](stretch-blanket-readme.gif)
+
+**Stretch demonstration:** One tuned development scene (seed 103) passed after parking 12 cm closer and carrying 10 cm farther before a raised release: **83% forearm exposure**, **6.4% unintended exposure**, and no sampled robot-person contact. See [the first passing Stretch result](results/stretch-closer-stance.json). This is a single simulated scene, not proof of reliability or real-world safety.
+
 For the simulated Stretch adapter, run:
 
 ```sh
