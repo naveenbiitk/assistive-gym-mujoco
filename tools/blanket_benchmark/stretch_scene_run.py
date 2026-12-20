@@ -89,7 +89,7 @@ class CloserParkedStretch(TargetedBlanketStretchEnv):
         self.init_human_clearance=self.sim.min_distance(self.robot_geoms+self.tool_geoms,self.human_geoms,1.)
 
 
-def main():
+def main(policy_class=FartherRelease):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument("--seed",type=int,required=True)
@@ -97,7 +97,7 @@ def main():
     e=CloserParkedStretch()
     try:
         e.reset(seed=a.seed)
-        policy=FartherRelease()
+        policy=policy_class()
         policy.reset(e)
         rows=[]
         print('reachable extra carry:',policy.extra_m,policy.path_error_m,flush=True)
@@ -135,6 +135,11 @@ def main():
                     max_attached_motion_m=vertex_motion,max_sampled_contact_n=contact,
                     target_exposed=final['target_exposed'],unintended_exposed=final['unintended_exposed'],
                     max_head_coverage=max(r['head_covered'] for r in rows),abort=abort)
+        if policy_class is not FartherRelease:
+            result['controller'] = policy_class.__name__
+            result['grasp_offset_m'] = policy.grasp_offset
+            result['release_reason'] = policy.release_reason or (
+                'reached_carry_waypoint' if release else None)
         result['coverage_gate']=(abort is None and release and len(rows)==260 and result['target_exposed']>=.80
               and result['unintended_exposed']<=.10 and result['max_head_coverage']==0 and contact<=1.)
         with a.out.open('x') as f:
