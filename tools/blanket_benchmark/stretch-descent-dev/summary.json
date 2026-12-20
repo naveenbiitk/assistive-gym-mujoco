@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "seed": 171055,
+      "grasped": false,
+      "released": false,
+      "selection": {
+        "original_vertex": 17,
+        "chosen_vertex": 17,
+        "along": 0.5599929640936742,
+        "offset_m": 0.031,
+        "initial_live_gap_m": 0.12115270341571266
+      },
+      "target_exposed": 0.0,
+      "other_exposed": 0.24528301886792453,
+      "max_sampled_contact_n": 0.0,
+      "max_head_coverage": 0.0,
+      "abort": null,
+      "steps": 260,
+      "coverage_gate": false
+    },
+    {
+      "seed": 171056,
+      "grasped": true,
+      "released": false,
+      "selection": {
+        "original_vertex": 39,
+        "chosen_vertex": 61,
+        "along": 0.30818549873651024,
+        "offset_m": 0.031,
+        "initial_live_gap_m": 0.08397822780601555
+      },
+      "target_exposed": 0.0,
+      "other_exposed": 0.0,
+      "max_sampled_contact_n": 11.763194260995036,
+      "max_head_coverage": 0.0,
+      "abort": "contact_above_1N_phase_3",
+      "steps": 101,
+      "coverage_gate": false
+    }
+  ]
+}
