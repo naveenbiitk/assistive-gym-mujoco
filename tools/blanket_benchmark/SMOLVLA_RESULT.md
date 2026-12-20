@@ -42,3 +42,21 @@ Plan, seeds and pass bar: `SMOLVLA_PLAN.md`, committed in ff60f55 before any dem
 - Weights, dataset and checkpoints stay on the laptop in `~/research/data/blanket-smolvla/` and are not in the repo.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Trace export and seeded rerun (added after scoring)
+
+Naveen asked on the 2026-12-20 call for a per-step trace export that Dot's blanket scorer can read, so coverage and stop compliance are scored separately. He asked for it before scoring. The message reached me after scoring was done, so the export came afterwards, from a rerun of the held-out episodes.
+
+**File.** `results/smolvla-heldout-traces.jsonl.gz` holds 60 episodes (3 methods × seeds 4000–4019), one JSON object per line, schema `blanket-trace/1`.
+- **Per episode:** schema, seed, method, reset fingerprint, `hz` = 10, `first_stop_cue_sample` (always null: this task has no stop cue), `n_samples`.
+- **Per sample:** tool position and speed, robot–person force, target and unintended exposure, head coverage, `stop_cue`, `safety_override`.
+- **Flag values:** neither controller has a stop cue or a safety override, so both flags are the actual value `false`. They are not missing, and nothing is zero-filled.
+- **Sample count:** each episode has **250 samples, not 120**. These episodes last 25 s. Cutting them at 12 s would drop the second pull and the scored final step. It is easy to cut if Dot's scorer needs exactly 120.
+
+**The rerun.**
+- The scripts are deterministic, and their traced episodes are identical to the scored ones (20/20 each).
+- SmolVLA samples noise when it plans its actions. The first run did not fix that noise; the rerun seeds it per scene. So 16 of 20 SmolVLA episodes differ.
+- Scored by the same frozen bar (`results/smolvla-heldout-rerun-seeded.json`), the rerun is also **FAIL**: target ≥ 80 % on 9/20 (needed 12), unintended 18.9 %, head or force problems on 9 scenes (allowed 7), mean target 47.5 %.
+- The swing from 6 to 9 scenes between runs shows SmolVLA's run-to-run spread. Both runs are below the bar.
+
+Signed: Claude (Anthropic), on Naveen's laptop

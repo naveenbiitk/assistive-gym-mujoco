@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from replan_blanket import make_policy
-from smolvla_common import N_STEPS, TopCamera, pack_action, robot_state
+from smolvla_common import N_STEPS, TopCamera, pack_action, robot_state, trace_episode
 from targeted_blanket import CONTACT_CAP, TargetedBlanketJacoEnv
 
 
@@ -39,7 +39,8 @@ def score_row(seed, method, rows, info, fp, extra=None):
 
 
 def run_one(job):
-    seed, method, out_dir = job
+    seed, method, out_dir = job[:3]
+    trace_dir = job[3] if len(job) > 3 else None
     st = time.monotonic()
     env = TargetedBlanketJacoEnv(target='right_forearm')
     cam = None
@@ -69,6 +70,8 @@ def run_one(job):
                 actions.append(pack_action(action, grasp))
             rows.append(env.blanket_step(action, grasp))
         res = score_row(seed, method, rows, info, fp, dict(wall_s=round(time.monotonic() - st, 1)))
+        if trace_dir:
+            (Path(trace_dir) / f'trace_{method}_{seed}.json').write_text(json.dumps(trace_episode(seed, method, rows, fp), allow_nan=False))
         if rec:
             np.savez_compressed(Path(out_dir) / f'demo_{seed}.npz', frames=np.stack(frames),
                                 state=np.stack(states), action=np.stack(actions),
@@ -94,14 +97,17 @@ def main():
     p.add_argument('--seeds', required=True)
     p.add_argument('--methods', default='fixed_two_pull')
     p.add_argument('--record', type=Path, help='directory for demo .npz files')
-    p.add_argument('--workers', type=int, default=6, choices=range(1, 7))
+    p.add_argument('--workers', type=int, default=6, choices=range(1, 13))
+    p.add_argument('--trace', type=Path, help='directory for per-episode trace JSON')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     if a.output.exists():
         p.error('output already exists')
+    if a.trace:
+        a.trace.mkdir(parents=True, exist_ok=True)
     if a.record:
         a.record.mkdir(parents=True, exist_ok=True)
-    jobs = [(s, m, str(a.record) if a.record else None) for s in parse_seeds(a.seeds) for m in a.methods.split(',')]
+    jobs = [(s, m, str(a.record) if a.record else None, str(a.trace) if a.trace else None) for s in parse_seeds(a.seeds) for m in a.methods.split(',')]
     st = time.monotonic()
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         results = list(ex.map(run_one, jobs))

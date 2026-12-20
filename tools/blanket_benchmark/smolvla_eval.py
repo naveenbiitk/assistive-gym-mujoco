@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from smolvla_common import N_STEPS, TASK, TopCamera, robot_state, unpack_action
+from smolvla_common import N_STEPS, TASK, TopCamera, robot_state, trace_episode, unpack_action
 from smolvla_record import fingerprint, parse_seeds, score_row
 
 N_ACTION_STEPS = 10           # re-plan the action chunk every 1 s (frozen in SMOLVLA_PLAN.md)
@@ -33,7 +33,10 @@ def _load(ckpt):
 
 
 def run_one(job):
-    seed, ckpt, gif_dir = job
+    seed, ckpt, gif_dir = job[:3]
+    trace_dir = job[3] if len(job) > 3 else None
+    import torch
+    torch.manual_seed(seed)          # SmolVLA samples noise when it plans; seed it per scene
     from lerobot.utils.control_utils import predict_action
     from targeted_blanket import TargetedBlanketJacoEnv
     if 'policy' not in _W:
@@ -65,6 +68,8 @@ def run_one(job):
             joint, grasp = unpack_action(act.squeeze(0).float().cpu().numpy())
             rows.append(env.blanket_step(joint, grasp))
         res = score_row(seed, 'smolvla', rows, info, fp, dict(wall_s=round(time.monotonic() - st, 1)))
+        if trace_dir:
+            (Path(trace_dir) / f'trace_smolvla_{seed}.json').write_text(json.dumps(trace_episode(seed, 'smolvla', rows, fp), allow_nan=False))
         if gif_dir:
             np.savez_compressed(Path(gif_dir) / f'frames_{seed}.npz', frames=np.stack(frames))
         print(json.dumps(res), flush=True)
@@ -81,8 +86,11 @@ def main():
     p.add_argument('--seeds', required=True)
     p.add_argument('--workers', type=int, default=3, choices=(1, 2, 3))
     p.add_argument('--frames', type=Path, help='save camera frames per scene (for a GIF)')
+    p.add_argument('--trace', type=Path, help='directory for per-episode trace JSON')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
+    if a.trace:
+        a.trace.mkdir(parents=True, exist_ok=True)
     if a.output.exists():
         p.error('output already exists')
     if a.frames:
@@ -91,7 +99,7 @@ def main():
     st = time.monotonic()
     import multiprocessing as mp
     with ProcessPoolExecutor(max_workers=a.workers, mp_context=mp.get_context('spawn')) as ex:
-        results = list(ex.map(run_one, [(s, a.ckpt, str(a.frames) if a.frames else None)
+        results = list(ex.map(run_one, [(s, a.ckpt, str(a.frames) if a.frames else None, str(a.trace) if a.trace else None)
                                         for s in parse_seeds(a.seeds)]))
     with a.output.open('x') as f:
         json.dump(dict(ckpt=a.ckpt, n_action_steps=N_ACTION_STEPS, n_steps=N_STEPS, results=results,

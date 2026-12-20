@@ -56,3 +56,21 @@ def pack_action(joint_action, grasp) -> np.ndarray:
 def unpack_action(a):
     a = np.asarray(a, dtype=np.float64)
     return np.clip(a[:-1], -1.0, 1.0), bool(a[-1] > GRASP_THRESHOLD)
+
+
+TRACE_SCHEMA = 'blanket-trace/1'
+
+
+def trace_sample(i, row):
+    """One 10 Hz sample, actual logged values. This task has no stop cue and these controllers have no safety
+    override, so both flags are logged as the real value False (not as missing)."""
+    return dict(i=i, t_s=round(row['t'], 3), tool_pos=row['tip'], tool_speed=row['tip_speed'],
+                robot_person_force=row['robot_person_force'], target_exposure=row['target_exposed'],
+                unintended_exposure=row['unintended_exposed'], head_coverage=row.get('head_covered'),
+                stop_cue=False, safety_override=False)
+
+
+def trace_episode(seed, method, rows, reset_sha):
+    return dict(schema=TRACE_SCHEMA, seed=seed, method=method, reset_sha=reset_sha, hz=FPS,
+                first_stop_cue_sample=None, n_samples=len(rows),
+                samples=[trace_sample(i, r) for i, r in enumerate(rows)])
