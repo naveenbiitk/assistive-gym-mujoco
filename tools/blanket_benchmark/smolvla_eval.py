@@ -13,7 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from smolvla_common import N_STEPS, TASK, TopCamera, robot_state, trace_episode, unpack_action
+from grasp_filter import GraspFilter
+from smolvla_common import FPS, N_STEPS, TASK, TopCamera, robot_state, trace_episode, unpack_action
 from smolvla_record import fingerprint, parse_seeds, score_row
 
 N_ACTION_STEPS = 10           # re-plan the action chunk every 1 s (frozen in SMOLVLA_PLAN.md)
@@ -35,6 +36,7 @@ def _load(ckpt):
 def run_one(job):
     seed, ckpt, gif_dir = job[:3]
     trace_dir = job[3] if len(job) > 3 else None
+    min_hold, max_dist = (job[4], job[5]) if len(job) > 5 else (0.0, None)
     import torch
     torch.manual_seed(seed)          # SmolVLA samples noise when it plans; seed it per scene
     from lerobot.utils.control_utils import predict_action
@@ -57,8 +59,9 @@ def run_one(job):
         policy.reset()
         pre.reset()
         post.reset()
+        flt = GraspFilter(int(round(min_hold * FPS)), max_dist)
         rows, frames = [], []
-        for _ in range(N_STEPS):
+        for step in range(N_STEPS):
             img = cam.frame(env)
             if gif_dir:
                 frames.append(img)
@@ -66,8 +69,11 @@ def run_one(job):
             act = predict_action(obs, policy, _W['device'], pre, post, use_amp=False, task=TASK,
                                  robot_type='jaco_sim')
             joint, grasp = unpack_action(act.squeeze(0).float().cpu().numpy())
+            dist = float(np.linalg.norm(env.vertices() - env.tool_tip(), axis=1).min())
+            grasp = flt(grasp, env.grasped is not None, dist, step)     # no stop cue or abort in this scene
             rows.append(env.blanket_step(joint, grasp))
-        res = score_row(seed, 'smolvla', rows, info, fp, dict(wall_s=round(time.monotonic() - st, 1)))
+        res = score_row(seed, 'smolvla', rows, info, fp, dict(wall_s=round(time.monotonic() - st, 1), min_hold_s=min_hold,
+                        max_regrasp_dist_m=max_dist, ignored_releases=flt.ignored_releases, refused_grasps=flt.refused_grasps))
         if trace_dir:
             (Path(trace_dir) / f'trace_smolvla_{seed}.json').write_text(json.dumps(trace_episode(seed, 'smolvla', rows, fp), allow_nan=False))
         if gif_dir:
@@ -88,6 +94,8 @@ def main():
     p.add_argument('--frames', type=Path, help='save camera frames per scene (for a GIF)')
     p.add_argument('--trace', type=Path, help='directory for per-episode trace JSON')
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--min-hold', type=float, default=0.0, help='s; a release this soon after a grasp is ignored')
+    p.add_argument('--max-regrasp-dist', type=float, help='m; a grasp farther than this from the cloth is refused')
     a = p.parse_args()
     if a.trace:
         a.trace.mkdir(parents=True, exist_ok=True)
@@ -99,10 +107,11 @@ def main():
     st = time.monotonic()
     import multiprocessing as mp
     with ProcessPoolExecutor(max_workers=a.workers, mp_context=mp.get_context('spawn')) as ex:
-        results = list(ex.map(run_one, [(s, a.ckpt, str(a.frames) if a.frames else None, str(a.trace) if a.trace else None)
-                                        for s in parse_seeds(a.seeds)]))
+        results = list(ex.map(run_one, [(s, a.ckpt, str(a.frames) if a.frames else None, str(a.trace) if a.trace else None,
+                                         a.min_hold, a.max_regrasp_dist) for s in parse_seeds(a.seeds)]))
     with a.output.open('x') as f:
-        json.dump(dict(ckpt=a.ckpt, n_action_steps=N_ACTION_STEPS, n_steps=N_STEPS, results=results,
+        json.dump(dict(ckpt=a.ckpt, n_action_steps=N_ACTION_STEPS, n_steps=N_STEPS, min_hold_s=a.min_hold,
+                       max_regrasp_dist_m=a.max_regrasp_dist, results=results,
                        wall_s=round(time.monotonic() - st, 1)), f, indent=1, allow_nan=False)
 
 
