@@ -151,16 +151,24 @@ def main():
     ap.add_argument('--split', choices=['dev', 'heldout'])
     ap.add_argument('--models', default='/mnt/project-files/assistive-rl/2026-12-13-task-pilot/models')
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--resume', action='store_true', help='append the episodes missing from the CSV')
     args = ap.parse_args()
     os.makedirs(RESULTS, exist_ok=True)
     if args.split == 'heldout' and not os.path.exists(os.path.join(RESULTS, 'limits.json')):
         sys.exit('results/limits.json is missing: run and commit the dev split first')
     todo = jobs(args.split, args.models)
     path = os.path.join(RESULTS, '%s_episodes.csv' % args.split)
+    if args.resume and os.path.exists(path):
+        done = {(r['condition'], r['policy'], r['pair'], int(r['seed'])) for r in read(path)}
+        todo = [j for j in todo if (j[1][0], j[2], j[3], j[4]) not in done]
+        print('resuming: %d episodes done, %d to run' % (len(done), len(todo)), flush=True)
     t0 = time.time()
-    with open(path, 'w', newline='') as f, Pool(args.workers, maxtasksperchild=400) as pool:
+    # a worker caches one compiled model per variant; restart workers often so memory stays bounded
+    with open(path, 'a' if args.resume else 'w', newline='') as f, \
+            Pool(args.workers, maxtasksperchild=60) as pool:
         w = csv.DictWriter(f, FIELDS)
-        w.writeheader()
+        if not args.resume:
+            w.writeheader()
         for i, row in enumerate(pool.imap(episode, todo, chunksize=10)):
             w.writerow(row)
             if (i + 1) % 250 == 0:

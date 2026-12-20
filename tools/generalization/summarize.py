@@ -32,7 +32,7 @@ def main():
     def stats(rs, lim):
         n = len(rs)
         s = sum(int(r['task_success']) for r in rs)
-        over = sum(1 for r in rs if r['error'] or float(r['peak_newtons']) > lim)
+        over = sum(1 for r in rs if not r['error'] and float(r['peak_newtons']) > lim)
         errs = sum(1 for r in rs if r['error'])
         prog = [float(r['task_progress']) for r in rs if not r['error']]
         return dict(n=n, successes=s, success_rate=s / n, over_limit=over, over_rate=over / n, errors=errs,
@@ -53,8 +53,8 @@ def main():
             h.update(drop_points=drop, over_limit_rise_points=over_up, fisher_p=p, clear=bool(p < 0.05),
                      verdict=verdict)
             entry['heldout'][c] = h
-            cols.append('%d/%d (%+.0f%s), %d' % (h['successes'], h['n'], -drop, '*' if p < 0.05 else '',
-                                                 h['over_limit']))
+            cols.append('%d/%d (%+.0f%s), %d%s' % (h['successes'], h['n'], -drop, '*' if p < 0.05 else '',
+                                                   h['over_limit'], ', %d no start' % h['errors'] if h['errors'] else ''))
         summary.append(entry)
         lines.append('| %s | %s | %g | %d/%d | %d | %s |' % (policy, pair, lim, dev['successes'], dev['n'],
                                                              dev['over_limit'], ' | '.join(cols)))
