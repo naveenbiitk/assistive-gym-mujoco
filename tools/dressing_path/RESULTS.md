@@ -25,7 +25,7 @@ Plan: [PLAN.md](PLAN.md), amended after the first development sweep and before a
 
 - **Still fails at 112 degrees**: 21 of 250 dressed, 158 over the limit. The path was tuned for 105.
 - **Contact is lower but not gone.** At 105 degrees 36 of 250 episodes still go over the robot's limit (92 before).
-- **"Unbent" is not always unbent.** In 7 of the 200 unbent scenes, 6 of them on the Jaco, the two paths gave different numbers. In all 7 the elbow passed 92 degrees during the pull (93 to 99, measured afterwards by rerunning the old path). One more person was dressed; in five of the other six the peak force was higher, by 0.03 to 16 N.
+- **"Unbent" is not always unbent.** In 7 of the 200 unbent scenes, 6 of them on the Jaco, the two paths gave different numbers. In all 7 the elbow passed 92 degrees during the pull (93 to 99, measured afterwards by rerunning the old path). One more person was dressed; in the other six the peak force was higher, by 0.03 to 16 N.
 
 ## Limits
 
