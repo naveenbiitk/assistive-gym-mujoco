@@ -100,6 +100,17 @@ def choose(path):
     print('wide slow' if n['wide slow'] > n['wide'] else 'wide')
 
 
+def gate(path):
+    """STUDENT_PLAN.md's start condition, bar 1 of PLAN.md: exit 0 if the new path passes it."""
+    with open(path) as f:
+        rows = [r for r in csv.DictReader(f) if r['cond'] == 'posture-']
+    c = lambda p: {(r['robot'], r['seed']): int(int(r['success']) and float(r['peak_n']) <= float(r['limit_n']))      # noqa: E731
+                   for r in rows if (r['path'] == 'old') == (p == 'old')}
+    new, old = c('new'), c('old')
+    d = [new[k] - old[k] for k in new]
+    raise SystemExit(0 if sum(new.values()) >= 150 and sign_test(d.count(1), d.count(-1)) < 0.01 and d.count(1) > d.count(-1) else 1)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--first', type=int)
@@ -111,9 +122,12 @@ def main():
     a.add_argument('--out')
     a.add_argument('--summarize')
     a.add_argument('--choose')
+    a.add_argument('--gate')
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
+    if a.gate:
+        return gate(a.gate)
     if a.choose:
         return choose(a.choose)
     t = time.time()
