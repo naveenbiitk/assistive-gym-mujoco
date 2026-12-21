@@ -54,12 +54,11 @@ Per robot, student, held-out (drop against development in points; * clear at Fis
   degrades on small FeedingJaco (45 → 38) and on large FeedingPR2 (over-limit 2 → 9); under posture + the teacher also degrades
   on FeedingPR2 by contact (2 → 11) and the student holds there. The student's FeedingPR2 starts from 16 of 50 over the limit on
   development (teacher 2), so "holds" there means no worse than an already high rate.
-- **ScratchItch Panda drops on the nominal held-out seeds already** (student 20 → 9 of 50, teacher 30 → 18), so its drops
-  against development are mostly the seeds. That does not show the body has no further effect. Against the nominal episode on
-  the same held-out seeds (table added after review, in `results/STUDENT_TABLE.md`), the student goes 9 → 3 under posture −
-  (7 scenes lose success, 1 gains; exact sign test p = 0.07) and 9 → 5 on the large body (6 lose, 2 gain). With nine successes
-  to start from, a further posture effect is possible and not established. PR2 holds at a low level (10 of 50), except under
-  posture +, where its over-limit episodes rise from 2 to 11.
+- **ScratchItch Panda.** The student's success fell from 20 of 50 on development to 9 of 50 on the nominal held-out seeds
+  (teacher 30 → 18), and then to 3 of 50 under posture − on those same held-out seeds: 7 scenes lose success and 1 gains it
+  (exact sign test p = 0.0703). On the large body it is 5 of 50 (6 lose, 2 gain). The same-seed comparison was added after
+  review and is exploratory (`results/STUDENT_TABLE.md`); it neither establishes nor rules out an effect of the body.
+- **ScratchItch PR2** holds at a low level (10 of 50), except under posture +, where its over-limit episodes rise from 2 to 11.
 
 ## Verdicts by the rule of `PLAN.md` (13 cells a condition)
 
@@ -107,8 +106,9 @@ No episode was rerun and no count of successes changed. What changed:
 2. Points 2 and 3 and the Feeding line above now follow the full rule, contact included: the teacher's DressingPanda degrades
    under posture + by contact, the student degrades on all five Dressing robots on the large body, and the Feeding teacher
    degrades in two size cells where the student holds.
-3. ScratchItch Panda: the claim that its body conditions "say nothing beyond the seeds" is withdrawn; the same-seed comparison
-   is reported instead.
-4. The harness check now cites committed episodes (650 of 650).
+3. ScratchItch Panda: the claim that its body conditions "say nothing beyond the seeds" is withdrawn; the observed counts
+   and the same-seed comparison are stated instead, with no attribution to the seeds (round 2).
+4. The harness check now cites committed episodes (650 of 650). Round 2: `run_student.py --check` stops with an error if the
+   reference file is missing or has no eligible episode, instead of passing with 0 of 0.
 
 Signed: Claude (Anthropic), on Naveen's laptop

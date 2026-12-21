@@ -77,6 +77,8 @@ def check_jobs(fresh_dir, ckpt, n):
     fresh_dir is either a folder of <pair>__fresh.csv (the fresh-seed test, local files) or one CSV with a pair
     column, such as the committed docs/experiments/2026-12-15-dagger-generalist/seed1/test_episodes.csv."""
     jobs, want = [], {}
+    if not os.path.exists(fresh_dir):
+        sys.exit('harness check: no reference episodes at %s' % fresh_dir)
     every = rs.read(fresh_dir) if os.path.isfile(fresh_dir) else None
     for pair in rs.TEACHER_PAIRS:
         if pair in rs.BLOCKED:
@@ -90,6 +92,8 @@ def check_jobs(fresh_dir, ckpt, n):
         for r in rows:
             jobs.append(('check', ('nominal', 1.0, 1.0, {}), pair, int(r['seed']), ckpt))
             want[(pair, int(r['seed']))] = r
+    if not jobs:  # an empty check must not pass (Codex review of card #241, round 2)
+        sys.exit('harness check: no eligible reference episodes in %s' % fresh_dir)
     return jobs, want
 
 
