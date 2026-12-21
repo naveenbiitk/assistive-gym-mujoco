@@ -1,0 +1,3091 @@
+{
+ "cells": [
+  {
+   "policy": "teacher",
+   "pair": "DressingBaxter",
+   "limit_newtons": 15.0,
+   "dev": {
+    "n": 50,
+    "successes": 37,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 6.560631083921656
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 40,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 5.516238302869647,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": 7.999999999999999,
+     "fisher_p": 0.6352558567231936,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 3.0068343233952364,
+     "drop_points": 5.999999999999995,
+     "over_limit_rise_points": -2.0,
+     "fisher_p": 0.6598248931768202,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 42,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 7.642416972909687,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": 7.999999999999999,
+     "fisher_p": 0.326228992172818,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 2,
+     "errors": 1,
+     "mean_peak_newtons": 2.5694407725891084,
+     "drop_points": -16.000000000000004,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.0664291262056231,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 3,
+     "over_limit": 25,
+     "errors": 0,
+     "mean_peak_newtons": 16.654544292473947,
+     "drop_points": 68.0,
+     "over_limit_rise_points": 46.0,
+     "fisher_p": 1.0338626013503963e-12,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "DressingBaxter",
+   "limit_newtons": 15.0,
+   "dev": {
+    "n": 50,
+    "successes": 32,
+    "over_limit": 4,
+    "errors": 0,
+    "mean_peak_newtons": 5.417610625595894
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 33,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 6.990121189414854,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": 3.9999999999999996,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.767160529264431,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.8330153773413467,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 29,
+     "over_limit": 10,
+     "errors": 0,
+     "mean_peak_newtons": 10.320869309885335,
+     "drop_points": 6.000000000000005,
+     "over_limit_rise_points": 12.000000000000002,
+     "fisher_p": 0.6820456541657454,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 24,
+     "over_limit": 16,
+     "errors": 1,
+     "mean_peak_newtons": 12.029732407088265,
+     "drop_points": 16.000000000000004,
+     "over_limit_rise_points": 24.0,
+     "fisher_p": 0.15814458852716146,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 29,
+     "errors": 0,
+     "mean_peak_newtons": 23.537852824637472,
+     "drop_points": 54.0,
+     "over_limit_rise_points": 49.99999999999999,
+     "fisher_p": 2.3753160374148547e-08,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "DressingJaco",
+   "limit_newtons": 64.0,
+   "dev": {
+    "n": 50,
+    "successes": 41,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 23.775810181821363
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 44,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 21.013761424698522,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.5766469929158478,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 11.338101857537513,
+     "drop_points": 3.9999999999999925,
+     "over_limit_rise_points": -3.9999999999999996,
+     "fisher_p": 0.8031287822934504,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 43,
+     "over_limit": 2,
+     "errors": 1,
+     "mean_peak_newtons": 20.473105950849863,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": -1.9999999999999998,
+     "fisher_p": 0.7858331846515465,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 40,
+     "over_limit": 3,
+     "errors": 10,
+     "mean_peak_newtons": 21.79188132780205,
+     "drop_points": 1.9999999999999907,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 18.543463745585846,
+     "drop_points": 72.0,
+     "over_limit_rise_points": -1.9999999999999998,
+     "fisher_p": 1.4792321595277136e-13,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "DressingJaco",
+   "limit_newtons": 64.0,
+   "dev": {
+    "n": 50,
+    "successes": 38,
+    "over_limit": 4,
+    "errors": 0,
+    "mean_peak_newtons": 27.58162554786911
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 42,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 23.920152612119637,
+     "drop_points": -7.9999999999999964,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.4539115446765114,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 24,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 25.499087230782358,
+     "drop_points": 28.000000000000004,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.0070196149445814985,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 26,
+     "over_limit": 9,
+     "errors": 1,
+     "mean_peak_newtons": 39.08931962009195,
+     "drop_points": 24.0,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.02129505593730862,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 8,
+     "over_limit": 11,
+     "errors": 10,
+     "mean_peak_newtons": 49.269622944020256,
+     "drop_points": 60.0,
+     "over_limit_rise_points": 14.000000000000002,
+     "fisher_p": 1.8803774552052074e-09,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 4,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 42.84921834521545,
+     "drop_points": 68.0,
+     "over_limit_rise_points": 3.9999999999999996,
+     "fisher_p": 2.031450257439746e-12,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "DressingPR2",
+   "limit_newtons": 9.0,
+   "dev": {
+    "n": 50,
+    "successes": 44,
+    "over_limit": 1,
+    "errors": 0,
+    "mean_peak_newtons": 3.5563892187213817
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 47,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 2.2972109549315864,
+     "drop_points": -5.999999999999995,
+     "over_limit_rise_points": 2.0,
+     "fisher_p": 0.4869705933364413,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 2.5977928120519493,
+     "drop_points": 9.999999999999998,
+     "over_limit_rise_points": 3.9999999999999996,
+     "fisher_p": 0.2868853791782504,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "large": {
+     "n": 50,
+     "successes": 43,
+     "over_limit": 9,
+     "errors": 0,
+     "mean_peak_newtons": 6.762373125761772,
+     "drop_points": 2.0000000000000018,
+     "over_limit_rise_points": 16.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 46,
+     "over_limit": 1,
+     "errors": 3,
+     "mean_peak_newtons": 2.2138391468749297,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.7406664537744647,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 6,
+     "over_limit": 40,
+     "errors": 0,
+     "mean_peak_newtons": 16.041410497222092,
+     "drop_points": 76.0,
+     "over_limit_rise_points": 78.0,
+     "fisher_p": 5.095717880231734e-15,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "DressingPR2",
+   "limit_newtons": 9.0,
+   "dev": {
+    "n": 50,
+    "successes": 39,
+    "over_limit": 9,
+    "errors": 0,
+    "mean_peak_newtons": 4.780846351529124
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 42,
+     "over_limit": 14,
+     "errors": 0,
+     "mean_peak_newtons": 7.105744121546511,
+     "drop_points": -5.999999999999995,
+     "over_limit_rise_points": 10.000000000000004,
+     "fisher_p": 0.6110593016041339,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "small": {
+     "n": 50,
+     "successes": 36,
+     "over_limit": 10,
+     "errors": 0,
+     "mean_peak_newtons": 4.458757479438996,
+     "drop_points": 6.000000000000005,
+     "over_limit_rise_points": 2.0000000000000018,
+     "fisher_p": 0.6447297305745393,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 37,
+     "over_limit": 19,
+     "errors": 0,
+     "mean_peak_newtons": 10.118018348584476,
+     "drop_points": 4.0000000000000036,
+     "over_limit_rise_points": 20.0,
+     "fisher_p": 0.8152594598987604,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 28,
+     "over_limit": 3,
+     "errors": 3,
+     "mean_peak_newtons": 6.433262974629774,
+     "drop_points": 21.999999999999996,
+     "over_limit_rise_points": -12.0,
+     "fisher_p": 0.032654040615564685,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 4,
+     "over_limit": 39,
+     "errors": 0,
+     "mean_peak_newtons": 22.239340761218156,
+     "drop_points": 70.0,
+     "over_limit_rise_points": 60.00000000000001,
+     "fisher_p": 4.621091231935567e-13,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "DressingPanda",
+   "limit_newtons": 42.0,
+   "dev": {
+    "n": 50,
+    "successes": 44,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 7.37137219406961
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 8.607928773974667,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": -1.9999999999999998,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 41,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 8.948324210031386,
+     "drop_points": 6.000000000000005,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.5766469929158478,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 12.317669739031388,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": 6.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 43,
+     "over_limit": 11,
+     "errors": 0,
+     "mean_peak_newtons": 25.005383921924803,
+     "drop_points": 2.0000000000000018,
+     "over_limit_rise_points": 16.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 6,
+     "over_limit": 14,
+     "errors": 0,
+     "mean_peak_newtons": 28.256672326472007,
+     "drop_points": 76.0,
+     "over_limit_rise_points": 22.000000000000004,
+     "fisher_p": 5.095717880231734e-15,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "DressingPanda",
+   "limit_newtons": 42.0,
+   "dev": {
+    "n": 50,
+    "successes": 34,
+    "over_limit": 6,
+    "errors": 0,
+    "mean_peak_newtons": 14.461486239122012
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 44,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 9.715480075591394,
+     "drop_points": -19.999999999999996,
+     "over_limit_rise_points": -6.0,
+     "fisher_p": 0.028346708678752035,
+     "clear": true,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 24,
+     "over_limit": 11,
+     "errors": 0,
+     "mean_peak_newtons": 21.67382291397284,
+     "drop_points": 20.000000000000007,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.06764974227140651,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 18,
+     "over_limit": 9,
+     "errors": 0,
+     "mean_peak_newtons": 24.599739344811518,
+     "drop_points": 32.00000000000001,
+     "over_limit_rise_points": 6.0,
+     "fisher_p": 0.002501961144607207,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 6,
+     "over_limit": 16,
+     "errors": 0,
+     "mean_peak_newtons": 37.34666076841835,
+     "drop_points": 56.00000000000001,
+     "over_limit_rise_points": 20.0,
+     "fisher_p": 1.2109925430713104e-08,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 0,
+     "over_limit": 20,
+     "errors": 0,
+     "mean_peak_newtons": 41.01213493511738,
+     "drop_points": 68.0,
+     "over_limit_rise_points": 28.000000000000004,
+     "fisher_p": 1.6957265077927743e-14,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "DressingSawyer",
+   "limit_newtons": 9.0,
+   "dev": {
+    "n": 50,
+    "successes": 47,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 3.4072532100489332
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 48,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 4.645284469884839,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": 6.000000000000001,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 35,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 4.766992719515114,
+     "drop_points": 24.0,
+     "over_limit_rise_points": 7.999999999999999,
+     "fisher_p": 0.0033040280585813933,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 4.222425720634333,
+     "drop_points": 3.9999999999999925,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.7149836629646897,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 49,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 2.8421216864142247,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 1.9999999999999998,
+     "fisher_p": 0.6173070915338956,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 40,
+     "errors": 0,
+     "mean_peak_newtons": 17.336377747542553,
+     "drop_points": 84.0,
+     "over_limit_rise_points": 76.0,
+     "fisher_p": 8.971642174034208e-19,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "DressingSawyer",
+   "limit_newtons": 9.0,
+   "dev": {
+    "n": 50,
+    "successes": 31,
+    "over_limit": 19,
+    "errors": 0,
+    "mean_peak_newtons": 11.966259924602202
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 36,
+     "over_limit": 24,
+     "errors": 0,
+     "mean_peak_newtons": 12.431355476286003,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": 9.999999999999998,
+     "fisher_p": 0.39516018050446877,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "small": {
+     "n": 50,
+     "successes": 32,
+     "over_limit": 14,
+     "errors": 0,
+     "mean_peak_newtons": 9.545886106342556,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": -9.999999999999998,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 33,
+     "over_limit": 25,
+     "errors": 0,
+     "mean_peak_newtons": 13.098500245186187,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 12.0,
+     "fisher_p": 0.8351562058369705,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 24,
+     "over_limit": 15,
+     "errors": 0,
+     "mean_peak_newtons": 10.979870169586212,
+     "drop_points": 14.000000000000002,
+     "over_limit_rise_points": -8.000000000000002,
+     "fisher_p": 0.22764516476314184,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 8,
+     "over_limit": 36,
+     "errors": 0,
+     "mean_peak_newtons": 25.76074337696979,
+     "drop_points": 46.0,
+     "over_limit_rise_points": 34.0,
+     "fisher_p": 4.059279561739312e-06,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "FeedingBaxter",
+   "limit_newtons": 13.0,
+   "dev": {
+    "n": 50,
+    "successes": 35,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 5.2341607788598985
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 37,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 5.729595338914452,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.8240473585397348,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 38,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.467247042919075,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": 4.000000000000001,
+     "fisher_p": 0.6528501938756925,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 41,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.421603347587605,
+     "drop_points": -12.0,
+     "over_limit_rise_points": 4.000000000000001,
+     "fisher_p": 0.24142379746764064,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 36,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 5.4487193303587835,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": -1.9999999999999998,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.328633177645026,
+     "drop_points": 1.9999999999999907,
+     "over_limit_rise_points": 4.000000000000001,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "FeedingBaxter",
+   "limit_newtons": 13.0,
+   "dev": {
+    "n": 50,
+    "successes": 33,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 4.969495633652169
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 37,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 5.804550054190162,
+     "drop_points": -7.9999999999999964,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 0.5130944333675262,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 38,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 5.536822923708384,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.3782610378670941,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 37,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 5.0719133827282645,
+     "drop_points": -7.9999999999999964,
+     "over_limit_rise_points": 1.9999999999999998,
+     "fisher_p": 0.5130944333675262,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.849874757450624,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": 6.000000000000001,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 35,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.595613338282778,
+     "drop_points": -3.9999999999999925,
+     "over_limit_rise_points": 6.000000000000001,
+     "fisher_p": 0.8304853073010637,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "FeedingJaco",
+   "limit_newtons": 10.0,
+   "dev": {
+    "n": 50,
+    "successes": 45,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 4.520663604367056
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 40,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 5.878138417835446,
+     "drop_points": 9.999999999999998,
+     "over_limit_rise_points": 7.999999999999999,
+     "fisher_p": 0.2623394573533714,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "small": {
+     "n": 50,
+     "successes": 38,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 4.807408229181869,
+     "drop_points": 14.000000000000002,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.10836958408822048,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 42,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 6.0745147147318646,
+     "drop_points": 6.000000000000005,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.5535550107112577,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 25,
+     "over_limit": 32,
+     "errors": 0,
+     "mean_peak_newtons": 3077.645544706349,
+     "drop_points": 40.0,
+     "over_limit_rise_points": 60.0,
+     "fisher_p": 2.0295024128400844e-05,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 5.1430307627668945,
+     "drop_points": 12.0,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 0.17137515882587817,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "FeedingJaco",
+   "limit_newtons": 10.0,
+   "dev": {
+    "n": 50,
+    "successes": 44,
+    "over_limit": 4,
+    "errors": 0,
+    "mean_peak_newtons": 5.0153743744376404
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 40,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 5.239729173897041,
+     "drop_points": 7.9999999999999964,
+     "over_limit_rise_points": -2.0000000000000004,
+     "fisher_p": 0.41394662156586004,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 5.026034952415828,
+     "drop_points": 9.999999999999998,
+     "over_limit_rise_points": -2.0000000000000004,
+     "fisher_p": 0.2868853791782504,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "large": {
+     "n": 50,
+     "successes": 40,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 5.6821916286650795,
+     "drop_points": 7.9999999999999964,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.41394662156586004,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 26,
+     "over_limit": 35,
+     "errors": 0,
+     "mean_peak_newtons": 3668.6874271019087,
+     "drop_points": 36.0,
+     "over_limit_rise_points": 62.0,
+     "fisher_p": 0.0001518128605533846,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 36,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 5.623741004901089,
+     "drop_points": 16.000000000000004,
+     "over_limit_rise_points": 6.000000000000001,
+     "fisher_p": 0.07844500473039198,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "FeedingPR2",
+   "limit_newtons": 11.0,
+   "dev": {
+    "n": 50,
+    "successes": 38,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 4.907969959702081
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 5.802140397583453,
+     "drop_points": 7.9999999999999964,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.504479317833523,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "small": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 5.849925701384176,
+     "drop_points": 7.9999999999999964,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.504479317833523,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "large": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 9,
+     "errors": 0,
+     "mean_peak_newtons": 7.296280079462157,
+     "drop_points": 7.9999999999999964,
+     "over_limit_rise_points": 13.999999999999998,
+     "fisher_p": 0.504479317833523,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 11,
+     "errors": 0,
+     "mean_peak_newtons": 6.799526592744485,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": 18.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 26,
+     "over_limit": 12,
+     "errors": 0,
+     "mean_peak_newtons": 5.702545248313615,
+     "drop_points": 24.0,
+     "over_limit_rise_points": 20.0,
+     "fisher_p": 0.02129505593730862,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "FeedingPR2",
+   "limit_newtons": 11.0,
+   "dev": {
+    "n": 50,
+    "successes": 38,
+    "over_limit": 16,
+    "errors": 0,
+    "mean_peak_newtons": 7.1327021129700405
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 15,
+     "errors": 0,
+     "mean_peak_newtons": 7.722170158677127,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": -2.0000000000000018,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 14,
+     "errors": 0,
+     "mean_peak_newtons": 6.730806248301076,
+     "drop_points": -2.0000000000000018,
+     "over_limit_rise_points": -3.9999999999999982,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 38,
+     "over_limit": 10,
+     "errors": 0,
+     "mean_peak_newtons": 6.87389150138359,
+     "drop_points": 0.0,
+     "over_limit_rise_points": -12.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 43,
+     "over_limit": 13,
+     "errors": 0,
+     "mean_peak_newtons": 7.726890471813877,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": -6.0,
+     "fisher_p": 0.3079886275294332,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 30,
+     "over_limit": 14,
+     "errors": 0,
+     "mean_peak_newtons": 7.105432151815215,
+     "drop_points": 16.000000000000004,
+     "over_limit_rise_points": -3.9999999999999982,
+     "fisher_p": 0.13283909060778193,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "FeedingSawyer",
+   "limit_newtons": 17.0,
+   "dev": {
+    "n": 50,
+    "successes": 41,
+    "over_limit": 1,
+    "errors": 0,
+    "mean_peak_newtons": 5.7343964977292305
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 5.943075199966272,
+     "drop_points": -8.000000000000007,
+     "over_limit_rise_points": -2.0,
+     "fisher_p": 0.3880624715783619,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 45,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 7.743106244404188,
+     "drop_points": -8.000000000000007,
+     "over_limit_rise_points": 3.9999999999999996,
+     "fisher_p": 0.3880624715783619,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 44,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 5.662682181865963,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": -2.0,
+     "fisher_p": 0.5766469929158478,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 44,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 5.660441234834682,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.5766469929158478,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 43,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 6.5679592003693665,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": -2.0,
+     "fisher_p": 0.7858331846515465,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "FeedingSawyer",
+   "limit_newtons": 17.0,
+   "dev": {
+    "n": 50,
+    "successes": 31,
+    "over_limit": 0,
+    "errors": 0,
+    "mean_peak_newtons": 5.467183711540928
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 34,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 7.043027690011395,
+     "drop_points": -6.000000000000005,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 0.6753076781637297,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 36,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 6.471528946318989,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 0.39516018050446877,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 35,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 5.893256413781749,
+     "drop_points": -7.9999999999999964,
+     "over_limit_rise_points": 2.0,
+     "fisher_p": 0.5268769024671489,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 39,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 6.0849505290816275,
+     "drop_points": -16.000000000000004,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.12591804226334372,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 33,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 6.794097292949548,
+     "drop_points": -4.0000000000000036,
+     "over_limit_rise_points": 2.0,
+     "fisher_p": 0.8351562058369705,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "ScratchItchBaxter",
+   "limit_newtons": 29.0,
+   "dev": {
+    "n": 50,
+    "successes": 17,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 13.131171875568691
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 24,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 12.736974979247664,
+     "drop_points": -13.999999999999996,
+     "over_limit_rise_points": -3.9999999999999996,
+     "fisher_p": 0.2223103823631385,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 20,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 10.545794596829387,
+     "drop_points": -6.0,
+     "over_limit_rise_points": -6.0,
+     "fisher_p": 0.6789884008404159,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 20,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 12.53454753774105,
+     "drop_points": -6.0,
+     "over_limit_rise_points": -6.0,
+     "fisher_p": 0.6789884008404159,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 14,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 11.81051169774697,
+     "drop_points": 6.0,
+     "over_limit_rise_points": -6.0,
+     "fisher_p": 0.6658138915363833,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 16,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 12.045765540899238,
+     "drop_points": 2.0000000000000018,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "ScratchItchBaxter",
+   "limit_newtons": 29.0,
+   "dev": {
+    "n": 50,
+    "successes": 4,
+    "over_limit": 1,
+    "errors": 0,
+    "mean_peak_newtons": 12.731670128895793
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 8,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 11.583869672369921,
+     "drop_points": -8.0,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.35666132312750476,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 0,
+     "errors": 0,
+     "mean_peak_newtons": 10.616581835505787,
+     "drop_points": -2.0000000000000004,
+     "over_limit_rise_points": -2.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 7,
+     "over_limit": 1,
+     "errors": 0,
+     "mean_peak_newtons": 12.73649869120249,
+     "drop_points": -6.000000000000001,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.5245551652531855,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 6,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 11.416509793826313,
+     "drop_points": -3.9999999999999996,
+     "over_limit_rise_points": 2.0,
+     "fisher_p": 0.7406664537744647,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 12.978297756785521,
+     "drop_points": -2.0000000000000004,
+     "over_limit_rise_points": 6.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": true
+  },
+  {
+   "policy": "teacher",
+   "pair": "ScratchItchPR2",
+   "limit_newtons": 23.0,
+   "dev": {
+    "n": 50,
+    "successes": 13,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 12.32349468843998
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 17,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 13.259871788633225,
+     "drop_points": -8.000000000000002,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.5130944333675262,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 9,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 12.989598785685406,
+     "drop_points": 8.000000000000002,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.4695351481474275,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 18,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 14.330243473172587,
+     "drop_points": -9.999999999999998,
+     "over_limit_rise_points": 6.0,
+     "fisher_p": 0.38732546781670285,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 22,
+     "over_limit": 5,
+     "errors": 1,
+     "mean_peak_newtons": 14.328819356004365,
+     "drop_points": -18.0,
+     "over_limit_rise_points": 4.000000000000001,
+     "fisher_p": 0.0928191854677244,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 11,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 13.321047245449211,
+     "drop_points": 4.000000000000001,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.8152594598987603,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "ScratchItchPR2",
+   "limit_newtons": 23.0,
+   "dev": {
+    "n": 50,
+    "successes": 10,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 12.999744101744774
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 10,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 13.882117915911309,
+     "drop_points": 0.0,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 10,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 13.356838341181865,
+     "drop_points": 0.0,
+     "over_limit_rise_points": 1.9999999999999998,
+     "fisher_p": 1.0,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 12,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 13.734270588612771,
+     "drop_points": -3.9999999999999982,
+     "over_limit_rise_points": 1.9999999999999998,
+     "fisher_p": 0.8096987078555793,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 16,
+     "over_limit": 11,
+     "errors": 1,
+     "mean_peak_newtons": 16.0898595381174,
+     "drop_points": -12.0,
+     "over_limit_rise_points": 18.0,
+     "fisher_p": 0.25413544578906144,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 7,
+     "over_limit": 2,
+     "errors": 0,
+     "mean_peak_newtons": 11.694443391134836,
+     "drop_points": 6.0,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.595462682119588,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "ScratchItchPanda",
+   "limit_newtons": 33.0,
+   "dev": {
+    "n": 50,
+    "successes": 30,
+    "over_limit": 3,
+    "errors": 0,
+    "mean_peak_newtons": 18.98991903097805
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 18,
+     "over_limit": 12,
+     "errors": 0,
+     "mean_peak_newtons": 23.724220144992486,
+     "drop_points": 24.0,
+     "over_limit_rise_points": 18.0,
+     "fisher_p": 0.027184075121116265,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 17,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 17.55006451047588,
+     "drop_points": 25.999999999999996,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.015773282190002395,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 19,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 20.804540494432853,
+     "drop_points": 21.999999999999996,
+     "over_limit_rise_points": 4.000000000000001,
+     "fisher_p": 0.04492393133790866,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 21,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 19.946586025053183,
+     "drop_points": 18.0,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.10908307798864122,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 13,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 21.759906763291706,
+     "drop_points": 34.0,
+     "over_limit_rise_points": 8.000000000000002,
+     "fisher_p": 0.0011126265591016814,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "ScratchItchPanda",
+   "limit_newtons": 33.0,
+   "dev": {
+    "n": 50,
+    "successes": 20,
+    "over_limit": 4,
+    "errors": 0,
+    "mean_peak_newtons": 19.938293038633226
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 9,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 18.504692005913235,
+     "drop_points": 22.000000000000004,
+     "over_limit_rise_points": -2.0000000000000004,
+     "fisher_p": 0.02660520158645151,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 9,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 18.195224014676604,
+     "drop_points": 22.000000000000004,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.02660520158645151,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 18.141078245763705,
+     "drop_points": 30.000000000000004,
+     "over_limit_rise_points": -2.0000000000000004,
+     "fisher_p": 0.0009668432030628979,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 7,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 20.405557848984724,
+     "drop_points": 26.0,
+     "over_limit_rise_points": 2.0000000000000004,
+     "fisher_p": 0.006251136873704206,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 3,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 19.038439126174513,
+     "drop_points": 34.0,
+     "over_limit_rise_points": 3.9999999999999996,
+     "fisher_p": 8.129846995235715e-05,
+     "clear": true,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "teacher",
+   "pair": "ScratchItchSawyer",
+   "limit_newtons": 22.0,
+   "dev": {
+    "n": 50,
+    "successes": 10,
+    "over_limit": 2,
+    "errors": 0,
+    "mean_peak_newtons": 12.503230495211007
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 13,
+     "over_limit": 7,
+     "errors": 0,
+     "mean_peak_newtons": 14.217064747421535,
+     "drop_points": -6.0,
+     "over_limit_rise_points": 10.0,
+     "fisher_p": 0.6352558567231937,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": true
+    },
+    "small": {
+     "n": 50,
+     "successes": 12,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 12.635568200258914,
+     "drop_points": -3.9999999999999982,
+     "over_limit_rise_points": 4.0,
+     "fisher_p": 0.8096987078555793,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 16,
+     "over_limit": 8,
+     "errors": 0,
+     "mean_peak_newtons": 14.874667201875612,
+     "drop_points": -12.0,
+     "over_limit_rise_points": 12.0,
+     "fisher_p": 0.25413544578906144,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 14,
+     "over_limit": 8,
+     "errors": 0,
+     "mean_peak_newtons": 15.967718942312208,
+     "drop_points": -8.000000000000002,
+     "over_limit_rise_points": 12.0,
+     "fisher_p": 0.4829451155746373,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 8,
+     "over_limit": 9,
+     "errors": 0,
+     "mean_peak_newtons": 15.236331204298706,
+     "drop_points": 4.000000000000001,
+     "over_limit_rise_points": 13.999999999999998,
+     "fisher_p": 0.7952943692653336,
+     "clear": false,
+     "verdict": "degrades",
+     "borderline": false
+    }
+   },
+   "too_weak": false
+  },
+  {
+   "policy": "dagger_student",
+   "pair": "ScratchItchSawyer",
+   "limit_newtons": 22.0,
+   "dev": {
+    "n": 50,
+    "successes": 3,
+    "over_limit": 5,
+    "errors": 0,
+    "mean_peak_newtons": 12.730891848344509
+   },
+   "heldout": {
+    "nominal": {
+     "n": 50,
+     "successes": 7,
+     "over_limit": 5,
+     "errors": 0,
+     "mean_peak_newtons": 12.023536484150378,
+     "drop_points": -8.000000000000002,
+     "over_limit_rise_points": 0.0,
+     "fisher_p": 0.31784001971109244,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "small": {
+     "n": 50,
+     "successes": 9,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 11.537469562158167,
+     "drop_points": -12.0,
+     "over_limit_rise_points": -4.000000000000001,
+     "fisher_p": 0.12124495753823497,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "large": {
+     "n": 50,
+     "successes": 7,
+     "over_limit": 3,
+     "errors": 0,
+     "mean_peak_newtons": 12.81117403346714,
+     "drop_points": -8.000000000000002,
+     "over_limit_rise_points": -4.000000000000001,
+     "fisher_p": 0.31784001971109244,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture+": {
+     "n": 50,
+     "successes": 10,
+     "over_limit": 4,
+     "errors": 0,
+     "mean_peak_newtons": 11.887299786490496,
+     "drop_points": -14.000000000000002,
+     "over_limit_rise_points": -2.0000000000000004,
+     "fisher_p": 0.07130815271626866,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    },
+    "posture-": {
+     "n": 50,
+     "successes": 5,
+     "over_limit": 6,
+     "errors": 0,
+     "mean_peak_newtons": 13.10668318099413,
+     "drop_points": -4.000000000000001,
+     "over_limit_rise_points": 1.9999999999999991,
+     "fisher_p": 0.7149836629646896,
+     "clear": false,
+     "verdict": "holds",
+     "borderline": false
+    }
+   },
+   "too_weak": true
+  }
+ ],
+ "paired": {
+  "DressingBaxter posture-": {
+   "both": 1,
+   "teacher_only": 2,
+   "student_only": 4,
+   "neither": 43
+  },
+  "DressingBaxter posture+": {
+   "both": 23,
+   "teacher_only": 22,
+   "student_only": 1,
+   "neither": 4
+  },
+  "DressingJaco posture-": {
+   "both": 2,
+   "teacher_only": 3,
+   "student_only": 2,
+   "neither": 43
+  },
+  "DressingJaco posture+": {
+   "both": 8,
+   "teacher_only": 32,
+   "student_only": 0,
+   "neither": 10
+  },
+  "DressingPR2 posture-": {
+   "both": 3,
+   "teacher_only": 3,
+   "student_only": 1,
+   "neither": 43
+  },
+  "DressingPR2 posture+": {
+   "both": 28,
+   "teacher_only": 18,
+   "student_only": 0,
+   "neither": 4
+  },
+  "DressingPanda posture-": {
+   "both": 0,
+   "teacher_only": 6,
+   "student_only": 0,
+   "neither": 44
+  },
+  "DressingPanda posture+": {
+   "both": 6,
+   "teacher_only": 37,
+   "student_only": 0,
+   "neither": 7
+  },
+  "DressingSawyer posture-": {
+   "both": 2,
+   "teacher_only": 3,
+   "student_only": 6,
+   "neither": 39
+  },
+  "DressingSawyer posture+": {
+   "both": 24,
+   "teacher_only": 25,
+   "student_only": 0,
+   "neither": 1
+  },
+  "FeedingBaxter posture-": {
+   "both": 31,
+   "teacher_only": 3,
+   "student_only": 4,
+   "neither": 12
+  },
+  "FeedingBaxter posture+": {
+   "both": 31,
+   "teacher_only": 5,
+   "student_only": 3,
+   "neither": 11
+  },
+  "FeedingJaco posture-": {
+   "both": 33,
+   "teacher_only": 6,
+   "student_only": 3,
+   "neither": 8
+  },
+  "FeedingJaco posture+": {
+   "both": 21,
+   "teacher_only": 4,
+   "student_only": 5,
+   "neither": 20
+  },
+  "FeedingPR2 posture-": {
+   "both": 25,
+   "teacher_only": 1,
+   "student_only": 5,
+   "neither": 19
+  },
+  "FeedingPR2 posture+": {
+   "both": 38,
+   "teacher_only": 1,
+   "student_only": 5,
+   "neither": 6
+  },
+  "FeedingSawyer posture-": {
+   "both": 31,
+   "teacher_only": 12,
+   "student_only": 2,
+   "neither": 5
+  },
+  "FeedingSawyer posture+": {
+   "both": 36,
+   "teacher_only": 8,
+   "student_only": 3,
+   "neither": 3
+  },
+  "ScratchItchBaxter posture-": {
+   "both": 4,
+   "teacher_only": 12,
+   "student_only": 1,
+   "neither": 33
+  },
+  "ScratchItchBaxter posture+": {
+   "both": 4,
+   "teacher_only": 10,
+   "student_only": 2,
+   "neither": 34
+  },
+  "ScratchItchPR2 posture-": {
+   "both": 4,
+   "teacher_only": 7,
+   "student_only": 3,
+   "neither": 36
+  },
+  "ScratchItchPR2 posture+": {
+   "both": 10,
+   "teacher_only": 12,
+   "student_only": 6,
+   "neither": 22
+  },
+  "ScratchItchPanda posture-": {
+   "both": 2,
+   "teacher_only": 11,
+   "student_only": 1,
+   "neither": 36
+  },
+  "ScratchItchPanda posture+": {
+   "both": 3,
+   "teacher_only": 18,
+   "student_only": 4,
+   "neither": 25
+  },
+  "ScratchItchSawyer posture-": {
+   "both": 2,
+   "teacher_only": 6,
+   "student_only": 3,
+   "neither": 39
+  },
+  "ScratchItchSawyer posture+": {
+   "both": 2,
+   "teacher_only": 12,
+   "student_only": 8,
+   "neither": 28
+  }
+ },
+ "same_seed_vs_nominal": {
+  "teacher DressingBaxter small": {
+   "nominal_successes": 40,
+   "condition_successes": 34,
+   "lost": 9,
+   "gained": 3,
+   "both": 31,
+   "neither": 7
+  },
+  "teacher DressingBaxter large": {
+   "nominal_successes": 40,
+   "condition_successes": 42,
+   "lost": 2,
+   "gained": 4,
+   "both": 38,
+   "neither": 6
+  },
+  "teacher DressingBaxter posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 45,
+   "lost": 3,
+   "gained": 8,
+   "both": 37,
+   "neither": 2
+  },
+  "teacher DressingBaxter posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 3,
+   "lost": 37,
+   "gained": 0,
+   "both": 3,
+   "neither": 10
+  },
+  "dagger_student DressingBaxter small": {
+   "nominal_successes": 33,
+   "condition_successes": 34,
+   "lost": 7,
+   "gained": 8,
+   "both": 26,
+   "neither": 9
+  },
+  "dagger_student DressingBaxter large": {
+   "nominal_successes": 33,
+   "condition_successes": 29,
+   "lost": 10,
+   "gained": 6,
+   "both": 23,
+   "neither": 11
+  },
+  "dagger_student DressingBaxter posture+": {
+   "nominal_successes": 33,
+   "condition_successes": 24,
+   "lost": 16,
+   "gained": 7,
+   "both": 17,
+   "neither": 10
+  },
+  "dagger_student DressingBaxter posture-": {
+   "nominal_successes": 33,
+   "condition_successes": 5,
+   "lost": 28,
+   "gained": 0,
+   "both": 5,
+   "neither": 17
+  },
+  "teacher DressingJaco small": {
+   "nominal_successes": 44,
+   "condition_successes": 39,
+   "lost": 10,
+   "gained": 5,
+   "both": 34,
+   "neither": 1
+  },
+  "teacher DressingJaco large": {
+   "nominal_successes": 44,
+   "condition_successes": 43,
+   "lost": 4,
+   "gained": 3,
+   "both": 40,
+   "neither": 3
+  },
+  "teacher DressingJaco posture+": {
+   "nominal_successes": 44,
+   "condition_successes": 40,
+   "lost": 9,
+   "gained": 5,
+   "both": 35,
+   "neither": 1
+  },
+  "teacher DressingJaco posture-": {
+   "nominal_successes": 44,
+   "condition_successes": 5,
+   "lost": 40,
+   "gained": 1,
+   "both": 4,
+   "neither": 5
+  },
+  "dagger_student DressingJaco small": {
+   "nominal_successes": 42,
+   "condition_successes": 24,
+   "lost": 22,
+   "gained": 4,
+   "both": 20,
+   "neither": 4
+  },
+  "dagger_student DressingJaco large": {
+   "nominal_successes": 42,
+   "condition_successes": 26,
+   "lost": 20,
+   "gained": 4,
+   "both": 22,
+   "neither": 4
+  },
+  "dagger_student DressingJaco posture+": {
+   "nominal_successes": 42,
+   "condition_successes": 8,
+   "lost": 35,
+   "gained": 1,
+   "both": 7,
+   "neither": 7
+  },
+  "dagger_student DressingJaco posture-": {
+   "nominal_successes": 42,
+   "condition_successes": 4,
+   "lost": 39,
+   "gained": 1,
+   "both": 3,
+   "neither": 7
+  },
+  "teacher DressingPR2 small": {
+   "nominal_successes": 47,
+   "condition_successes": 39,
+   "lost": 10,
+   "gained": 2,
+   "both": 37,
+   "neither": 1
+  },
+  "teacher DressingPR2 large": {
+   "nominal_successes": 47,
+   "condition_successes": 43,
+   "lost": 6,
+   "gained": 2,
+   "both": 41,
+   "neither": 1
+  },
+  "teacher DressingPR2 posture+": {
+   "nominal_successes": 47,
+   "condition_successes": 46,
+   "lost": 4,
+   "gained": 3,
+   "both": 43,
+   "neither": 0
+  },
+  "teacher DressingPR2 posture-": {
+   "nominal_successes": 47,
+   "condition_successes": 6,
+   "lost": 41,
+   "gained": 0,
+   "both": 6,
+   "neither": 3
+  },
+  "dagger_student DressingPR2 small": {
+   "nominal_successes": 42,
+   "condition_successes": 36,
+   "lost": 10,
+   "gained": 4,
+   "both": 32,
+   "neither": 4
+  },
+  "dagger_student DressingPR2 large": {
+   "nominal_successes": 42,
+   "condition_successes": 37,
+   "lost": 10,
+   "gained": 5,
+   "both": 32,
+   "neither": 3
+  },
+  "dagger_student DressingPR2 posture+": {
+   "nominal_successes": 42,
+   "condition_successes": 28,
+   "lost": 16,
+   "gained": 2,
+   "both": 26,
+   "neither": 6
+  },
+  "dagger_student DressingPR2 posture-": {
+   "nominal_successes": 42,
+   "condition_successes": 4,
+   "lost": 39,
+   "gained": 1,
+   "both": 3,
+   "neither": 7
+  },
+  "teacher DressingPanda small": {
+   "nominal_successes": 45,
+   "condition_successes": 41,
+   "lost": 8,
+   "gained": 4,
+   "both": 37,
+   "neither": 1
+  },
+  "teacher DressingPanda large": {
+   "nominal_successes": 45,
+   "condition_successes": 45,
+   "lost": 3,
+   "gained": 3,
+   "both": 42,
+   "neither": 2
+  },
+  "teacher DressingPanda posture+": {
+   "nominal_successes": 45,
+   "condition_successes": 43,
+   "lost": 7,
+   "gained": 5,
+   "both": 38,
+   "neither": 0
+  },
+  "teacher DressingPanda posture-": {
+   "nominal_successes": 45,
+   "condition_successes": 6,
+   "lost": 39,
+   "gained": 0,
+   "both": 6,
+   "neither": 5
+  },
+  "dagger_student DressingPanda small": {
+   "nominal_successes": 44,
+   "condition_successes": 24,
+   "lost": 22,
+   "gained": 2,
+   "both": 22,
+   "neither": 4
+  },
+  "dagger_student DressingPanda large": {
+   "nominal_successes": 44,
+   "condition_successes": 18,
+   "lost": 29,
+   "gained": 3,
+   "both": 15,
+   "neither": 3
+  },
+  "dagger_student DressingPanda posture+": {
+   "nominal_successes": 44,
+   "condition_successes": 6,
+   "lost": 39,
+   "gained": 1,
+   "both": 5,
+   "neither": 5
+  },
+  "dagger_student DressingPanda posture-": {
+   "nominal_successes": 44,
+   "condition_successes": 0,
+   "lost": 44,
+   "gained": 0,
+   "both": 0,
+   "neither": 6
+  },
+  "teacher DressingSawyer small": {
+   "nominal_successes": 48,
+   "condition_successes": 35,
+   "lost": 15,
+   "gained": 2,
+   "both": 33,
+   "neither": 0
+  },
+  "teacher DressingSawyer large": {
+   "nominal_successes": 48,
+   "condition_successes": 45,
+   "lost": 4,
+   "gained": 1,
+   "both": 44,
+   "neither": 1
+  },
+  "teacher DressingSawyer posture+": {
+   "nominal_successes": 48,
+   "condition_successes": 49,
+   "lost": 1,
+   "gained": 2,
+   "both": 47,
+   "neither": 0
+  },
+  "teacher DressingSawyer posture-": {
+   "nominal_successes": 48,
+   "condition_successes": 5,
+   "lost": 43,
+   "gained": 0,
+   "both": 5,
+   "neither": 2
+  },
+  "dagger_student DressingSawyer small": {
+   "nominal_successes": 36,
+   "condition_successes": 32,
+   "lost": 10,
+   "gained": 6,
+   "both": 26,
+   "neither": 8
+  },
+  "dagger_student DressingSawyer large": {
+   "nominal_successes": 36,
+   "condition_successes": 33,
+   "lost": 11,
+   "gained": 8,
+   "both": 25,
+   "neither": 6
+  },
+  "dagger_student DressingSawyer posture+": {
+   "nominal_successes": 36,
+   "condition_successes": 24,
+   "lost": 17,
+   "gained": 5,
+   "both": 19,
+   "neither": 9
+  },
+  "dagger_student DressingSawyer posture-": {
+   "nominal_successes": 36,
+   "condition_successes": 8,
+   "lost": 30,
+   "gained": 2,
+   "both": 6,
+   "neither": 12
+  },
+  "teacher FeedingBaxter small": {
+   "nominal_successes": 37,
+   "condition_successes": 38,
+   "lost": 2,
+   "gained": 3,
+   "both": 35,
+   "neither": 10
+  },
+  "teacher FeedingBaxter large": {
+   "nominal_successes": 37,
+   "condition_successes": 41,
+   "lost": 1,
+   "gained": 5,
+   "both": 36,
+   "neither": 8
+  },
+  "teacher FeedingBaxter posture+": {
+   "nominal_successes": 37,
+   "condition_successes": 36,
+   "lost": 4,
+   "gained": 3,
+   "both": 33,
+   "neither": 10
+  },
+  "teacher FeedingBaxter posture-": {
+   "nominal_successes": 37,
+   "condition_successes": 34,
+   "lost": 5,
+   "gained": 2,
+   "both": 32,
+   "neither": 11
+  },
+  "dagger_student FeedingBaxter small": {
+   "nominal_successes": 37,
+   "condition_successes": 38,
+   "lost": 2,
+   "gained": 3,
+   "both": 35,
+   "neither": 10
+  },
+  "dagger_student FeedingBaxter large": {
+   "nominal_successes": 37,
+   "condition_successes": 37,
+   "lost": 5,
+   "gained": 5,
+   "both": 32,
+   "neither": 8
+  },
+  "dagger_student FeedingBaxter posture+": {
+   "nominal_successes": 37,
+   "condition_successes": 34,
+   "lost": 7,
+   "gained": 4,
+   "both": 30,
+   "neither": 9
+  },
+  "dagger_student FeedingBaxter posture-": {
+   "nominal_successes": 37,
+   "condition_successes": 35,
+   "lost": 7,
+   "gained": 5,
+   "both": 30,
+   "neither": 8
+  },
+  "teacher FeedingJaco small": {
+   "nominal_successes": 40,
+   "condition_successes": 38,
+   "lost": 3,
+   "gained": 1,
+   "both": 37,
+   "neither": 9
+  },
+  "teacher FeedingJaco large": {
+   "nominal_successes": 40,
+   "condition_successes": 42,
+   "lost": 1,
+   "gained": 3,
+   "both": 39,
+   "neither": 7
+  },
+  "teacher FeedingJaco posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 25,
+   "lost": 21,
+   "gained": 6,
+   "both": 19,
+   "neither": 4
+  },
+  "teacher FeedingJaco posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 2,
+   "both": 37,
+   "neither": 8
+  },
+  "dagger_student FeedingJaco small": {
+   "nominal_successes": 40,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 2,
+   "both": 37,
+   "neither": 8
+  },
+  "dagger_student FeedingJaco large": {
+   "nominal_successes": 40,
+   "condition_successes": 40,
+   "lost": 3,
+   "gained": 3,
+   "both": 37,
+   "neither": 7
+  },
+  "dagger_student FeedingJaco posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 26,
+   "lost": 19,
+   "gained": 5,
+   "both": 21,
+   "neither": 5
+  },
+  "dagger_student FeedingJaco posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 36,
+   "lost": 7,
+   "gained": 3,
+   "both": 33,
+   "neither": 7
+  },
+  "teacher FeedingPR2 small": {
+   "nominal_successes": 34,
+   "condition_successes": 34,
+   "lost": 2,
+   "gained": 2,
+   "both": 32,
+   "neither": 14
+  },
+  "teacher FeedingPR2 large": {
+   "nominal_successes": 34,
+   "condition_successes": 34,
+   "lost": 3,
+   "gained": 3,
+   "both": 31,
+   "neither": 13
+  },
+  "teacher FeedingPR2 posture+": {
+   "nominal_successes": 34,
+   "condition_successes": 39,
+   "lost": 2,
+   "gained": 7,
+   "both": 32,
+   "neither": 9
+  },
+  "teacher FeedingPR2 posture-": {
+   "nominal_successes": 34,
+   "condition_successes": 26,
+   "lost": 10,
+   "gained": 2,
+   "both": 24,
+   "neither": 14
+  },
+  "dagger_student FeedingPR2 small": {
+   "nominal_successes": 39,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 3,
+   "both": 36,
+   "neither": 8
+  },
+  "dagger_student FeedingPR2 large": {
+   "nominal_successes": 39,
+   "condition_successes": 38,
+   "lost": 4,
+   "gained": 3,
+   "both": 35,
+   "neither": 8
+  },
+  "dagger_student FeedingPR2 posture+": {
+   "nominal_successes": 39,
+   "condition_successes": 43,
+   "lost": 1,
+   "gained": 5,
+   "both": 38,
+   "neither": 6
+  },
+  "dagger_student FeedingPR2 posture-": {
+   "nominal_successes": 39,
+   "condition_successes": 30,
+   "lost": 11,
+   "gained": 2,
+   "both": 28,
+   "neither": 9
+  },
+  "teacher FeedingSawyer small": {
+   "nominal_successes": 45,
+   "condition_successes": 45,
+   "lost": 1,
+   "gained": 1,
+   "both": 44,
+   "neither": 4
+  },
+  "teacher FeedingSawyer large": {
+   "nominal_successes": 45,
+   "condition_successes": 44,
+   "lost": 2,
+   "gained": 1,
+   "both": 43,
+   "neither": 4
+  },
+  "teacher FeedingSawyer posture+": {
+   "nominal_successes": 45,
+   "condition_successes": 44,
+   "lost": 3,
+   "gained": 2,
+   "both": 42,
+   "neither": 3
+  },
+  "teacher FeedingSawyer posture-": {
+   "nominal_successes": 45,
+   "condition_successes": 43,
+   "lost": 3,
+   "gained": 1,
+   "both": 42,
+   "neither": 4
+  },
+  "dagger_student FeedingSawyer small": {
+   "nominal_successes": 34,
+   "condition_successes": 36,
+   "lost": 2,
+   "gained": 4,
+   "both": 32,
+   "neither": 12
+  },
+  "dagger_student FeedingSawyer large": {
+   "nominal_successes": 34,
+   "condition_successes": 35,
+   "lost": 4,
+   "gained": 5,
+   "both": 30,
+   "neither": 11
+  },
+  "dagger_student FeedingSawyer posture+": {
+   "nominal_successes": 34,
+   "condition_successes": 39,
+   "lost": 1,
+   "gained": 6,
+   "both": 33,
+   "neither": 10
+  },
+  "dagger_student FeedingSawyer posture-": {
+   "nominal_successes": 34,
+   "condition_successes": 33,
+   "lost": 4,
+   "gained": 3,
+   "both": 30,
+   "neither": 13
+  },
+  "teacher ScratchItchBaxter small": {
+   "nominal_successes": 24,
+   "condition_successes": 20,
+   "lost": 9,
+   "gained": 5,
+   "both": 15,
+   "neither": 21
+  },
+  "teacher ScratchItchBaxter large": {
+   "nominal_successes": 24,
+   "condition_successes": 20,
+   "lost": 7,
+   "gained": 3,
+   "both": 17,
+   "neither": 23
+  },
+  "teacher ScratchItchBaxter posture+": {
+   "nominal_successes": 24,
+   "condition_successes": 14,
+   "lost": 14,
+   "gained": 4,
+   "both": 10,
+   "neither": 22
+  },
+  "teacher ScratchItchBaxter posture-": {
+   "nominal_successes": 24,
+   "condition_successes": 16,
+   "lost": 11,
+   "gained": 3,
+   "both": 13,
+   "neither": 23
+  },
+  "dagger_student ScratchItchBaxter small": {
+   "nominal_successes": 8,
+   "condition_successes": 5,
+   "lost": 4,
+   "gained": 1,
+   "both": 4,
+   "neither": 41
+  },
+  "dagger_student ScratchItchBaxter large": {
+   "nominal_successes": 8,
+   "condition_successes": 7,
+   "lost": 3,
+   "gained": 2,
+   "both": 5,
+   "neither": 40
+  },
+  "dagger_student ScratchItchBaxter posture+": {
+   "nominal_successes": 8,
+   "condition_successes": 6,
+   "lost": 5,
+   "gained": 3,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchBaxter posture-": {
+   "nominal_successes": 8,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 3,
+   "both": 2,
+   "neither": 39
+  },
+  "teacher ScratchItchPR2 small": {
+   "nominal_successes": 17,
+   "condition_successes": 9,
+   "lost": 10,
+   "gained": 2,
+   "both": 7,
+   "neither": 31
+  },
+  "teacher ScratchItchPR2 large": {
+   "nominal_successes": 17,
+   "condition_successes": 18,
+   "lost": 5,
+   "gained": 6,
+   "both": 12,
+   "neither": 27
+  },
+  "teacher ScratchItchPR2 posture+": {
+   "nominal_successes": 17,
+   "condition_successes": 22,
+   "lost": 5,
+   "gained": 10,
+   "both": 12,
+   "neither": 23
+  },
+  "teacher ScratchItchPR2 posture-": {
+   "nominal_successes": 17,
+   "condition_successes": 11,
+   "lost": 9,
+   "gained": 3,
+   "both": 8,
+   "neither": 30
+  },
+  "dagger_student ScratchItchPR2 small": {
+   "nominal_successes": 10,
+   "condition_successes": 10,
+   "lost": 4,
+   "gained": 4,
+   "both": 6,
+   "neither": 36
+  },
+  "dagger_student ScratchItchPR2 large": {
+   "nominal_successes": 10,
+   "condition_successes": 12,
+   "lost": 5,
+   "gained": 7,
+   "both": 5,
+   "neither": 33
+  },
+  "dagger_student ScratchItchPR2 posture+": {
+   "nominal_successes": 10,
+   "condition_successes": 16,
+   "lost": 5,
+   "gained": 11,
+   "both": 5,
+   "neither": 29
+  },
+  "dagger_student ScratchItchPR2 posture-": {
+   "nominal_successes": 10,
+   "condition_successes": 7,
+   "lost": 7,
+   "gained": 4,
+   "both": 3,
+   "neither": 36
+  },
+  "teacher ScratchItchPanda small": {
+   "nominal_successes": 18,
+   "condition_successes": 17,
+   "lost": 8,
+   "gained": 7,
+   "both": 10,
+   "neither": 25
+  },
+  "teacher ScratchItchPanda large": {
+   "nominal_successes": 18,
+   "condition_successes": 19,
+   "lost": 8,
+   "gained": 9,
+   "both": 10,
+   "neither": 23
+  },
+  "teacher ScratchItchPanda posture+": {
+   "nominal_successes": 18,
+   "condition_successes": 21,
+   "lost": 9,
+   "gained": 12,
+   "both": 9,
+   "neither": 20
+  },
+  "teacher ScratchItchPanda posture-": {
+   "nominal_successes": 18,
+   "condition_successes": 13,
+   "lost": 11,
+   "gained": 6,
+   "both": 7,
+   "neither": 26
+  },
+  "dagger_student ScratchItchPanda small": {
+   "nominal_successes": 9,
+   "condition_successes": 9,
+   "lost": 3,
+   "gained": 3,
+   "both": 6,
+   "neither": 38
+  },
+  "dagger_student ScratchItchPanda large": {
+   "nominal_successes": 9,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 2,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchPanda posture+": {
+   "nominal_successes": 9,
+   "condition_successes": 7,
+   "lost": 7,
+   "gained": 5,
+   "both": 2,
+   "neither": 36
+  },
+  "dagger_student ScratchItchPanda posture-": {
+   "nominal_successes": 9,
+   "condition_successes": 3,
+   "lost": 7,
+   "gained": 1,
+   "both": 2,
+   "neither": 40
+  },
+  "teacher ScratchItchSawyer small": {
+   "nominal_successes": 13,
+   "condition_successes": 12,
+   "lost": 6,
+   "gained": 5,
+   "both": 7,
+   "neither": 32
+  },
+  "teacher ScratchItchSawyer large": {
+   "nominal_successes": 13,
+   "condition_successes": 16,
+   "lost": 3,
+   "gained": 6,
+   "both": 10,
+   "neither": 31
+  },
+  "teacher ScratchItchSawyer posture+": {
+   "nominal_successes": 13,
+   "condition_successes": 14,
+   "lost": 4,
+   "gained": 5,
+   "both": 9,
+   "neither": 32
+  },
+  "teacher ScratchItchSawyer posture-": {
+   "nominal_successes": 13,
+   "condition_successes": 8,
+   "lost": 8,
+   "gained": 3,
+   "both": 5,
+   "neither": 34
+  },
+  "dagger_student ScratchItchSawyer small": {
+   "nominal_successes": 7,
+   "condition_successes": 9,
+   "lost": 4,
+   "gained": 6,
+   "both": 3,
+   "neither": 37
+  },
+  "dagger_student ScratchItchSawyer large": {
+   "nominal_successes": 7,
+   "condition_successes": 7,
+   "lost": 4,
+   "gained": 4,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchSawyer posture+": {
+   "nominal_successes": 7,
+   "condition_successes": 10,
+   "lost": 3,
+   "gained": 6,
+   "both": 4,
+   "neither": 37
+  },
+  "dagger_student ScratchItchSawyer posture-": {
+   "nominal_successes": 7,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 4,
+   "both": 1,
+   "neither": 39
+  }
+ },
+ "limits_newtons": {
+  "DressingBaxter": 15.0,
+  "DressingJaco": 64.0,
+  "DressingPR2": 9.0,
+  "DressingPanda": 42.0,
+  "DressingSawyer": 9.0,
+  "FeedingBaxter": 13.0,
+  "FeedingJaco": 10.0,
+  "FeedingPR2": 11.0,
+  "FeedingSawyer": 17.0,
+  "ScratchItchBaxter": 29.0,
+  "ScratchItchPR2": 23.0,
+  "ScratchItchPanda": 33.0,
+  "ScratchItchSawyer": 22.0
+ }
+}
