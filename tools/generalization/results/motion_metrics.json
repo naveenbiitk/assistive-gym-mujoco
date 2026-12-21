@@ -1,0 +1,427 @@
+{
+ "card": "MP1",
+ "seeds": "174000-174049",
+ "cells": {
+  "teacher/DressingBaxter": {
+   "still": 39,
+   "harness_pr27": 40,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 41,
+    "over": 0,
+    "verdict": "holds",
+    "sign_p": 0.6875
+   },
+   "move-": {
+    "success": 20,
+    "over": 41,
+    "verdict": "breaks",
+    "sign_p": 2.09808349609375e-05
+   },
+   "fidget-": {
+    "success": 36,
+    "over": 29,
+    "verdict": "degrades",
+    "sign_p": 0.5810546875
+   }
+  },
+  "ppo_pilot_s0/DressingJaco": {
+   "still": 2,
+   "harness_pr27": 0,
+   "harness_p": 0.494949494949495,
+   "move+": {
+    "success": 1,
+    "over": 42,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 3,
+    "over": 41,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 2,
+    "over": 45,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/DressingJaco": {
+   "still": 41,
+   "harness_pr27": 44,
+   "harness_p": 0.5766469929158479,
+   "move+": {
+    "success": 45,
+    "over": 1,
+    "verdict": "holds",
+    "sign_p": 0.21875
+   },
+   "move-": {
+    "success": 19,
+    "over": 1,
+    "verdict": "breaks",
+    "sign_p": 2.9802322387695312e-06
+   },
+   "fidget-": {
+    "success": 37,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 0.454498291015625
+   }
+  },
+  "teacher/DressingPR2": {
+   "still": 42,
+   "harness_pr27": 47,
+   "harness_p": 0.19971707940132494,
+   "move+": {
+    "success": 46,
+    "over": 8,
+    "verdict": "holds",
+    "sign_p": 0.2890625
+   },
+   "move-": {
+    "success": 21,
+    "over": 44,
+    "verdict": "breaks",
+    "sign_p": 5.7220458984375e-06
+   },
+   "fidget-": {
+    "success": 39,
+    "over": 35,
+    "verdict": "degrades",
+    "sign_p": 0.60723876953125
+   }
+  },
+  "teacher/DressingPanda": {
+   "still": 42,
+   "harness_pr27": 45,
+   "harness_p": 0.5535550107112578,
+   "move+": {
+    "success": 39,
+    "over": 8,
+    "verdict": "holds",
+    "sign_p": 0.629058837890625
+   },
+   "move-": {
+    "success": 21,
+    "over": 18,
+    "verdict": "breaks",
+    "sign_p": 5.7220458984375e-06
+   },
+   "fidget-": {
+    "success": 32,
+    "over": 16,
+    "verdict": "degrades",
+    "sign_p": 0.06391465663909912
+   }
+  },
+  "teacher/DressingSawyer": {
+   "still": 41,
+   "harness_pr27": 48,
+   "harness_p": 0.05112093374568652,
+   "move+": {
+    "success": 45,
+    "over": 4,
+    "verdict": "holds",
+    "sign_p": 0.2890625
+   },
+   "move-": {
+    "success": 21,
+    "over": 42,
+    "verdict": "breaks",
+    "sign_p": 1.0967254638671875e-05
+   },
+   "fidget-": {
+    "success": 41,
+    "over": 34,
+    "verdict": "degrades",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/FeedingBaxter": {
+   "still": 36,
+   "harness_pr27": 37,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 39,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 0.25
+   },
+   "move-": {
+    "success": 36,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 37,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "ppo_pilot_s0/FeedingJaco": {
+   "still": 7,
+   "harness_pr27": 3,
+   "harness_p": 0.3178400197110925,
+   "move+": {
+    "success": 6,
+    "over": 32,
+    "verdict": "degrades",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 9,
+    "over": 22,
+    "verdict": "holds",
+    "sign_p": 0.5
+   },
+   "fidget-": {
+    "success": 8,
+    "over": 26,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "sac_s1/FeedingJaco": {
+   "still": 7,
+   "harness_pr27": 9,
+   "harness_p": 0.7858331846515466,
+   "move+": {
+    "success": 7,
+    "over": 34,
+    "verdict": "degrades",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 6,
+    "over": 25,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 7,
+    "over": 28,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/FeedingJaco": {
+   "still": 45,
+   "harness_pr27": 40,
+   "harness_p": 0.2623394573533714,
+   "move+": {
+    "success": 43,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 0.625
+   },
+   "move-": {
+    "success": 46,
+    "over": 4,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 46,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "ppo_pilot_s0/FeedingPR2": {
+   "still": 23,
+   "harness_pr27": 24,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 23,
+    "over": 17,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 25,
+    "over": 14,
+    "verdict": "holds",
+    "sign_p": 0.6875
+   },
+   "fidget-": {
+    "success": 26,
+    "over": 19,
+    "verdict": "holds",
+    "sign_p": 0.375
+   }
+  },
+  "teacher/FeedingPR2": {
+   "still": 43,
+   "harness_pr27": 34,
+   "harness_p": 0.05586473599519202,
+   "move+": {
+    "success": 43,
+    "over": 8,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 39,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 0.125
+   },
+   "fidget-": {
+    "success": 42,
+    "over": 10,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/FeedingSawyer": {
+   "still": 44,
+   "harness_pr27": 45,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 45,
+    "over": 0,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 44,
+    "over": 0,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 44,
+    "over": 0,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/ScratchItchBaxter": {
+   "still": 13,
+   "harness_pr27": 24,
+   "harness_p": 0.03765634484683488,
+   "move+": {
+    "success": 14,
+    "over": 1,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 10,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 0.375
+   },
+   "fidget-": {
+    "success": 14,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/ScratchItchPR2": {
+   "still": 12,
+   "harness_pr27": 17,
+   "harness_p": 0.37826103786709403,
+   "move+": {
+    "success": 11,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 8,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 0.21875
+   },
+   "fidget-": {
+    "success": 10,
+    "over": 6,
+    "verdict": "holds",
+    "sign_p": 0.7265625
+   }
+  },
+  "ppo_pilot_s0/ScratchItchPanda": {
+   "still": 0,
+   "harness_pr27": 0,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 0,
+    "over": 7,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 0,
+    "over": 4,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 0,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 1.0
+   }
+  },
+  "teacher/ScratchItchPanda": {
+   "still": 22,
+   "harness_pr27": 18,
+   "harness_p": 0.5405671396259133,
+   "move+": {
+    "success": 21,
+    "over": 4,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "move-": {
+    "success": 21,
+    "over": 2,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 24,
+    "over": 3,
+    "verdict": "holds",
+    "sign_p": 0.6875
+   }
+  },
+  "teacher/ScratchItchSawyer": {
+   "still": 14,
+   "harness_pr27": 13,
+   "harness_p": 1.0,
+   "move+": {
+    "success": 12,
+    "over": 4,
+    "verdict": "holds",
+    "sign_p": 0.625
+   },
+   "move-": {
+    "success": 13,
+    "over": 5,
+    "verdict": "holds",
+    "sign_p": 1.0
+   },
+   "fidget-": {
+    "success": 11,
+    "over": 5,
+    "verdict": "holds",
+    "sign_p": 0.25
+   }
+  }
+ },
+ "dressing_teacher_move_minus_breaks": 5,
+ "dressing_teacher_move_plus_holds": 5,
+ "feeding_scratch_teacher_cells_holding_all": 8,
+ "harness_cells_differing": [
+  "ScratchItchBaxter"
+ ],
+ "card_outcome": "fail"
+}

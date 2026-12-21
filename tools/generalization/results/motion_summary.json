@@ -1,0 +1,758 @@
+[
+ {
+  "pair": "DressingBaxter",
+  "policy": "teacher",
+  "still": 39,
+  "n": 50,
+  "still_over": 1,
+  "harness_pr27": 40,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 41,
+    "drop_points": -4.0,
+    "sign_p": 0.6875,
+    "over": 0,
+    "over_up_points": -2.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.99991028854395,
+    "errors": 0
+   },
+   "move-": {
+    "success": 20,
+    "drop_points": 38.0,
+    "sign_p": 2.09808349609375e-05,
+    "over": 41,
+    "over_up_points": 80.0,
+    "verdict": "breaks",
+    "median_moved_deg": 14.999935516773,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 36,
+    "drop_points": 6.0,
+    "sign_p": 0.5810546875,
+    "over": 29,
+    "over_up_points": 56.0,
+    "verdict": "degrades",
+    "median_moved_deg": 6.541343692291102,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "DressingJaco",
+  "policy": "ppo_pilot_s0",
+  "still": 2,
+  "n": 50,
+  "still_over": 43,
+  "harness_pr27": 0,
+  "harness_p": 0.494949494949495,
+  "errors": 1,
+  "schedules": {
+   "move+": {
+    "success": 1,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 42,
+    "over_up_points": -2.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.9999028148148,
+    "errors": 1
+   },
+   "move-": {
+    "success": 3,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 41,
+    "over_up_points": -4.0,
+    "verdict": "holds",
+    "median_moved_deg": 15.000080507599797,
+    "errors": 1
+   },
+   "fidget-": {
+    "success": 2,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 45,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.48579007205028,
+    "errors": 1
+   }
+  }
+ },
+ {
+  "pair": "DressingJaco",
+  "policy": "teacher",
+  "still": 41,
+  "n": 50,
+  "still_over": 1,
+  "harness_pr27": 44,
+  "harness_p": 0.5766469929158479,
+  "errors": 1,
+  "schedules": {
+   "move+": {
+    "success": 45,
+    "drop_points": -8.0,
+    "sign_p": 0.21875,
+    "over": 1,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.999910359668798,
+    "errors": 1
+   },
+   "move-": {
+    "success": 19,
+    "drop_points": 44.0,
+    "sign_p": 2.9802322387695312e-06,
+    "over": 1,
+    "over_up_points": 0.0,
+    "verdict": "breaks",
+    "median_moved_deg": 14.999983218245571,
+    "errors": 1
+   },
+   "fidget-": {
+    "success": 37,
+    "drop_points": 8.0,
+    "sign_p": 0.454498291015625,
+    "over": 3,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.541445042567,
+    "errors": 1
+   }
+  }
+ },
+ {
+  "pair": "DressingPR2",
+  "policy": "teacher",
+  "still": 42,
+  "n": 50,
+  "still_over": 5,
+  "harness_pr27": 47,
+  "harness_p": 0.19971707940132494,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 46,
+    "drop_points": -8.0,
+    "sign_p": 0.2890625,
+    "over": 8,
+    "over_up_points": 6.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.999909347551771,
+    "errors": 0
+   },
+   "move-": {
+    "success": 21,
+    "drop_points": 42.0,
+    "sign_p": 5.7220458984375e-06,
+    "over": 44,
+    "over_up_points": 78.0,
+    "verdict": "breaks",
+    "median_moved_deg": 14.999956992362925,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 39,
+    "drop_points": 6.0,
+    "sign_p": 0.60723876953125,
+    "over": 35,
+    "over_up_points": 60.0,
+    "verdict": "degrades",
+    "median_moved_deg": 6.5413231200180615,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "DressingPanda",
+  "policy": "teacher",
+  "still": 42,
+  "n": 50,
+  "still_over": 4,
+  "harness_pr27": 45,
+  "harness_p": 0.5535550107112578,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 39,
+    "drop_points": 6.0,
+    "sign_p": 0.629058837890625,
+    "over": 8,
+    "over_up_points": 8.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.99990954365375,
+    "errors": 0
+   },
+   "move-": {
+    "success": 21,
+    "drop_points": 42.0,
+    "sign_p": 5.7220458984375e-06,
+    "over": 18,
+    "over_up_points": 28.0,
+    "verdict": "breaks",
+    "median_moved_deg": 14.999994789231557,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 32,
+    "drop_points": 20.0,
+    "sign_p": 0.06391465663909912,
+    "over": 16,
+    "over_up_points": 24.0,
+    "verdict": "degrades",
+    "median_moved_deg": 6.541338301812704,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "DressingSawyer",
+  "policy": "teacher",
+  "still": 41,
+  "n": 50,
+  "still_over": 5,
+  "harness_pr27": 48,
+  "harness_p": 0.05112093374568652,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 45,
+    "drop_points": -8.0,
+    "sign_p": 0.2890625,
+    "over": 4,
+    "over_up_points": -2.0,
+    "verdict": "holds",
+    "median_moved_deg": 14.999909510510735,
+    "errors": 0
+   },
+   "move-": {
+    "success": 21,
+    "drop_points": 40.0,
+    "sign_p": 1.0967254638671875e-05,
+    "over": 42,
+    "over_up_points": 74.0,
+    "verdict": "breaks",
+    "median_moved_deg": 14.999951802326176,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 41,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 34,
+    "over_up_points": 58.0,
+    "verdict": "degrades",
+    "median_moved_deg": 6.541318894142654,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingBaxter",
+  "policy": "teacher",
+  "still": 36,
+  "n": 50,
+  "still_over": 6,
+  "harness_pr27": 37,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 39,
+    "drop_points": -6.0,
+    "sign_p": 0.25,
+    "over": 6,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557461194698508,
+    "errors": 0
+   },
+   "move-": {
+    "success": 36,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 6,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557979323354129,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 37,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 6,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.615560761003863,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingJaco",
+  "policy": "ppo_pilot_s0",
+  "still": 7,
+  "n": 50,
+  "still_over": 26,
+  "harness_pr27": 3,
+  "harness_p": 0.3178400197110925,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 6,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 32,
+    "over_up_points": 12.0,
+    "verdict": "degrades",
+    "median_moved_deg": 8.557241553054618,
+    "errors": 0
+   },
+   "move-": {
+    "success": 9,
+    "drop_points": -4.0,
+    "sign_p": 0.5,
+    "over": 22,
+    "over_up_points": -8.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557465251130658,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 8,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 26,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.6144192754990145,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingJaco",
+  "policy": "sac_s1",
+  "still": 7,
+  "n": 50,
+  "still_over": 27,
+  "harness_pr27": 9,
+  "harness_p": 0.7858331846515466,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 7,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 34,
+    "over_up_points": 14.0,
+    "verdict": "degrades",
+    "median_moved_deg": 8.557180740547276,
+    "errors": 0
+   },
+   "move-": {
+    "success": 6,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 25,
+    "over_up_points": -4.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557381327494262,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 7,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 28,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.6145318381691185,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingJaco",
+  "policy": "teacher",
+  "still": 45,
+  "n": 50,
+  "still_over": 5,
+  "harness_pr27": 40,
+  "harness_p": 0.2623394573533714,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 43,
+    "drop_points": 4.0,
+    "sign_p": 0.625,
+    "over": 6,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557819651948709,
+    "errors": 0
+   },
+   "move-": {
+    "success": 46,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 4,
+    "over_up_points": -2.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.558847982888471,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 46,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 6,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.616167489267186,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingPR2",
+  "policy": "ppo_pilot_s0",
+  "still": 23,
+  "n": 50,
+  "still_over": 18,
+  "harness_pr27": 24,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 23,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 17,
+    "over_up_points": -2.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557897433438441,
+    "errors": 0
+   },
+   "move-": {
+    "success": 25,
+    "drop_points": -4.0,
+    "sign_p": 0.6875,
+    "over": 14,
+    "over_up_points": -8.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557991503849383,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 26,
+    "drop_points": -6.0,
+    "sign_p": 0.375,
+    "over": 19,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.615138827274216,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingPR2",
+  "policy": "teacher",
+  "still": 43,
+  "n": 50,
+  "still_over": 8,
+  "harness_pr27": 34,
+  "harness_p": 0.05586473599519202,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 43,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 8,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557334540546506,
+    "errors": 0
+   },
+   "move-": {
+    "success": 39,
+    "drop_points": 8.0,
+    "sign_p": 0.125,
+    "over": 6,
+    "over_up_points": -4.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.558013670602902,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 42,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 10,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.6156062011194345,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "FeedingSawyer",
+  "policy": "teacher",
+  "still": 44,
+  "n": 50,
+  "still_over": 0,
+  "harness_pr27": 45,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 45,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 0,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.557429045280783,
+    "errors": 0
+   },
+   "move-": {
+    "success": 44,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 0,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 8.55866883284113,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 44,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 0,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 6.616057348604703,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "ScratchItchBaxter",
+  "policy": "teacher",
+  "still": 13,
+  "n": 50,
+  "still_over": 1,
+  "harness_pr27": 24,
+  "harness_p": 0.03765634484683488,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 14,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 1,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 13.203453619406925,
+    "errors": 0
+   },
+   "move-": {
+    "success": 10,
+    "drop_points": 6.0,
+    "sign_p": 0.375,
+    "over": 3,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.846989976949601,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 14,
+    "drop_points": -2.0,
+    "sign_p": 1.0,
+    "over": 3,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 9.928598548646367,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "ScratchItchPR2",
+  "policy": "teacher",
+  "still": 12,
+  "n": 50,
+  "still_over": 3,
+  "harness_pr27": 17,
+  "harness_p": 0.37826103786709403,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 11,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 6,
+    "over_up_points": 6.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.940200711325042,
+    "errors": 0
+   },
+   "move-": {
+    "success": 8,
+    "drop_points": 8.0,
+    "sign_p": 0.21875,
+    "over": 3,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.882887196644218,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 10,
+    "drop_points": 4.0,
+    "sign_p": 0.7265625,
+    "over": 6,
+    "over_up_points": 6.0,
+    "verdict": "holds",
+    "median_moved_deg": 9.928604056883604,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "ScratchItchPanda",
+  "policy": "ppo_pilot_s0",
+  "still": 0,
+  "n": 50,
+  "still_over": 3,
+  "harness_pr27": 0,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 0,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 7,
+    "over_up_points": 8.0,
+    "verdict": "holds",
+    "median_moved_deg": 13.046342791117505,
+    "errors": 0
+   },
+   "move-": {
+    "success": 0,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 4,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.845775970900029,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 0,
+    "drop_points": 0.0,
+    "sign_p": 1.0,
+    "over": 3,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 9.91447630448218,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "ScratchItchPanda",
+  "policy": "teacher",
+  "still": 22,
+  "n": 50,
+  "still_over": 2,
+  "harness_pr27": 18,
+  "harness_p": 0.5405671396259133,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 21,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 4,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 13.2775254200387,
+    "errors": 0
+   },
+   "move-": {
+    "success": 21,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 2,
+    "over_up_points": 0.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.854678633314403,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 24,
+    "drop_points": -4.0,
+    "sign_p": 0.6875,
+    "over": 3,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 9.934289286771296,
+    "errors": 0
+   }
+  }
+ },
+ {
+  "pair": "ScratchItchSawyer",
+  "policy": "teacher",
+  "still": 14,
+  "n": 50,
+  "still_over": 3,
+  "harness_pr27": 13,
+  "harness_p": 1.0,
+  "errors": 0,
+  "schedules": {
+   "move+": {
+    "success": 12,
+    "drop_points": 4.0,
+    "sign_p": 0.625,
+    "over": 4,
+    "over_up_points": 2.0,
+    "verdict": "holds",
+    "median_moved_deg": 13.051739214707213,
+    "errors": 0
+   },
+   "move-": {
+    "success": 13,
+    "drop_points": 2.0,
+    "sign_p": 1.0,
+    "over": 5,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 12.85254634617145,
+    "errors": 0
+   },
+   "fidget-": {
+    "success": 11,
+    "drop_points": 6.0,
+    "sign_p": 0.25,
+    "over": 5,
+    "over_up_points": 4.0,
+    "verdict": "holds",
+    "median_moved_deg": 9.928597647819224,
+    "errors": 0
+   }
+  }
+ }
+]
