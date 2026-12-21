@@ -18,6 +18,9 @@ from tools.generalization.run_split import CONDITIONS, RESULTS
 ROBOTS = ('Baxter', 'Jaco', 'PR2', 'Panda', 'Sawyer')
 CONDS = {c[0]: c for c in CONDITIONS['heldout']}
 CONDS['elbow bends mid-pull'] = None              # PR 30's moving person, schedule move-
+SIX = tuple(CONDS)
+for _name, _k in (('bent half as much', 0.5), ('bent 1.5 times as much', 1.5)):       # never used in development
+    CONDS[_name] = (_name, 1.0, 1.0, {j: _k * v for j, v in CONDS['posture-'][3].items()})
 FIELDS = ('robot', 'cond', 'path', 'seed', 'success', 'progress', 'peak_n', 'limit_n', 'steps', 'error')
 with open(os.path.join(RESULTS, 'limits.json')) as f:
     LIMITS = json.load(f)['limits_newtons']        # per robot, from the original script (PR 27)
@@ -92,12 +95,12 @@ def summarize(path):
 
 
 def choose(path):
-    """PLAN.md's rule: most scenes dressed within the limit over all conditions; a tie goes to 'wide'."""
+    """PLAN.md's amended rule: 'adaptive' unless 'wide slow' dresses more than 3 scenes more within the limit."""
     with open(path) as f:
         rows = list(csv.DictReader(f))
     n = {p: sum(int(r['success']) and float(r['peak_n']) <= float(r['limit_n']) for r in rows if r['path'] == p)
-         for p in ('wide', 'wide slow')}
-    print('wide slow' if n['wide slow'] > n['wide'] else 'wide')
+         for p in ('adaptive', 'wide slow')}
+    print('wide slow' if n['wide slow'] > n['adaptive'] + 3 else 'adaptive')
 
 
 def gate(path):

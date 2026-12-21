@@ -18,12 +18,20 @@ PATHS = {
     'wide slow':  dict(past=0.16, lift=0.06, reach=0.5, steps=(0, 35, 105, 180, 200)),
     'mid':        dict(past=0.10, lift=0.06, reach=0.7, steps=(0, 60, 110, 167, 200)),
     'mid slow':   dict(past=0.10, lift=0.06, reach=0.7, steps=(0, 35, 105, 180, 200)),
+    # 'old' while the elbow is bent 90 degrees or less (the usual posture), 'wide slow' from 102 degrees on
+    'adaptive':   dict(ramp=(92.0, 102.0)),
 }
 
 
+def bend(shoulder, elbow, wrist):
+    """Angle in degrees between the forearm and the upper arm's directions: 0 is a straight arm."""
+    return float(np.degrees(np.arccos(np.clip(_unit(elbow - wrist) @ _unit(shoulder - elbow), -1, 1))))
+
+
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, **kw):
         super().__init__(env, **kw)
+        self.ramp = ramp
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
@@ -38,12 +46,17 @@ class PathTeacher(DressingTeacher):
             self.offset = ee - centre
         along = _unit(wrist - elbow)
         hand = wrist + (2.0 * human_params(b.gender).hand_radius + self.lead) * along
-        corner = elbow - self.past * along + self.lift
+        past, lift, reach = self.past, self.lift, self.reach
         phase = float(np.interp(b.iteration, self.steps, [0, 0, 1, 2, 2]))
+        if self.ramp:
+            s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
+            past, lift, reach = s * w['past'], np.array([0, 0, s * w['lift']]), 0.9 + s * (w['reach'] - 0.9)
+            phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
+        corner = elbow - past * along + lift
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
         else:
-            target = corner + (shoulder + self.lift - corner) * (phase - 1.0) * self.reach
+            target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
         goal = target + self.offset
         if self.mobile:
             return self.stretch.action_toward(goal)

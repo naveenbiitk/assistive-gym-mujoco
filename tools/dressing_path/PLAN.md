@@ -19,4 +19,18 @@ Written 2026-12-21 before the development sweep and the test. Simulation only.
 
 Nothing is tuned after the test is opened.
 
+## Amended 2026-12-21, 16:40, after the development sweep and before any test scene
+
+**Development sweep** (`results/dev.csv`, 30 episodes per cell, dressed / within the limit): bent posture `old` 0 / 0, `wide` 30 / 26, `wide slow` 30 / 26. Elbow bends mid-pull 7 / 0, 20 / 16, 20 / 20. Usual, small and large body: no clear difference. **Posture +: 24 / 22, 22 / 19, 20 / 18**, so the wide path may cost something on a straighter arm, and bar 3 would be at risk. By the first rule `wide slow` would have gone on.
+
+**Change.** The elbow is bent 90 degrees in the usual posture, 75 in posture + and 105 in the two failing conditions. New path `adaptive`: `old` up to 92 degrees, `wide slow` from 102 on, a straight ramp between, from the arm as it is at each step. In the four unbent conditions it is `old`, step for step.
+
+**Second development look.** Seeds 185010-185015, bent posture and elbow bending mid-pull, `old`, `wide slow`, `adaptive`. `adaptive` goes on unless `wide slow` dresses more than 3 of 60 more within the limit.
+
+**Test, replaces the one above.** The chosen path against `old`:
+- seeds 186000-186049: bent posture, elbow bends mid-pull, and two bends no path was ever tried on, half and 1.5 times as far as `posture-` (about 97 and 112 degrees);
+- seeds 186000-186009: usual, small, large, posture +.
+
+Bars 1 and 2 as above. Bar 3, no harm, on the 50 scenes of each unbent condition: at most 1 below `old`. New bar 4: in each of the two new bends, at least as many dressed within the limit as `old`, and better than `old` over both together (p < 0.01).
+
 Signed: Claude (Anthropic), on Naveen's laptop

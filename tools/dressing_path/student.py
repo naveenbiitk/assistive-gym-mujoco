@@ -136,7 +136,7 @@ def train(a):
 
 
 def test(a):
-    jobs = [dict(pair=p, body=c, seed=186000 + i, policy=a.ckpt, beta=0.0) for p in PAIRS for c in R.CONDS for i in range(a.count)]
+    jobs = [dict(pair=p, body=c, seed=186000 + i, policy=a.ckpt, beta=0.0) for p in PAIRS for c in R.SIX for i in range(a.count)]
     new = not os.path.exists(a.out)
     with mp.get_context('spawn').Pool(a.workers) as pool, open(a.out, 'a', newline='') as f:
         w = csv.writer(f)
