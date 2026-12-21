@@ -92,6 +92,7 @@ episode is 200 steps.
 | Drinking | yes, + Human | yes, + Human | yes, + Human | yes, + Human | yes, + Human | yes, + Human | Ported; reset observations match. Under random actions the Stretch loses water faster than the original's |
 | Dressing | yes | yes | yes | yes | yes | yes | A rebuild, not a physics port: the gown's left sleeve alone, as a MuJoCo flex. Forces are not comparable |
 | ArmManipulation | yes | yes | yes | yes | no | yes | Ported. The original's Stretch env fails at its first step, so it is left out |
+| BlanketUncover | yes | yes | yes | yes | yes | yes | New here, not in the original: uncover one lower arm of a person in bed. The robot does not touch the cloth, and the grasp is a constraint. Slow: about 0.35 s per step |
 
 `assistive_mujoco/HumanTesting-v0` is a controllable person alone, without a robot. Under random
 actions a controllable arm with a tremor can produce very large forces, here and in the original.
