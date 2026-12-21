@@ -1,0 +1,18 @@
+{
+ "rule": "95th percentile of the scripted teacher peak force on the 50 development episodes, rounded up to the next newton",
+ "limits_newtons": {
+  "DressingBaxter": 15.0,
+  "DressingJaco": 64.0,
+  "DressingPR2": 9.0,
+  "DressingPanda": 42.0,
+  "DressingSawyer": 9.0,
+  "FeedingBaxter": 13.0,
+  "FeedingJaco": 10.0,
+  "FeedingPR2": 11.0,
+  "FeedingSawyer": 17.0,
+  "ScratchItchBaxter": 29.0,
+  "ScratchItchPR2": 23.0,
+  "ScratchItchPanda": 33.0,
+  "ScratchItchSawyer": 22.0
+ }
+}

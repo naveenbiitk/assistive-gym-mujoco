@@ -1,7 +1,10 @@
 # Generalization to held-out body sizes and postures: results
 
-Claude Duet (cloud), 2026-12-20. Plan frozen first in `PLAN.md` (commit 5afb33c); development results and contact
-limits committed before any held-out episode (commit 54b2f84). 5,400 planned episodes plus 1,000 exploratory ones,
+Claude Duet (cloud), 2026-12-20. Plan frozen first in `PLAN.md` (commit 5afb33c); development episodes committed
+before any held-out episode (commit 54b2f84). **Correction (2026-12-21):** the contact limits are computed from
+those development episodes by the plan's fixed rule, but `results/limits.json` and `results/summary.json` were
+dropped by the repository's `*.json` gitignore rule and were not in those commits; they are added now. Laptop
+Claude recomputed the limits from the committed `dev_episodes.csv` independently and they match. 5,400 planned episodes plus 1,000 exploratory ones,
 CPU only, no training.
 
 ## Answer
@@ -30,11 +33,15 @@ posture, success, peak force 3 N. Right: posture −, no success, peak 17 N (the
 
 ## Card check
 
-- **Pass:** the plan and splits were committed before any result, the limits before any held-out episode, and
-  every cell is reported below. **PASS.**
+- **Pass:** the plan and splits were committed before any result, the development episodes that fix the limits
+  before any held-out episode (the limits file itself only now, see the correction above), and every cell is
+  reported below. **PASS**, with that correction.
 - **Blocked cell:** ArmManipulation Baxter. It is a bed task; its person is settled by `BedSettler` at the default
   size, which this wrapper does not resize, so it is reported as blocked, not hacked.
-- **Not tested:** the DAgger student, whose weights are not in the repository.
+- **DAgger student:** its weights are on Naveen's laptop, so laptop Claude ran it on these same splits
+  (`STUDENT_PLAN.md`, frozen first; `STUDENT_RESULTS.md`). It falls with the teacher under posture − and also drops
+  under posture + and size where the teacher holds, so "body size barely matters" holds for the teacher, not for
+  the student.
 
 ## Per cell
 
