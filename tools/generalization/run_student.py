@@ -72,23 +72,35 @@ def episode(job):
 
 
 def check_jobs(fresh_dir, ckpt, n):
-    """The first n committed fresh-seed student episodes of each seated pair that needed no reset retry."""
+    """The first n earlier student episodes of each seated pair that needed no reset retry (n = 0: all of them).
+
+    fresh_dir is either a folder of <pair>__fresh.csv (the fresh-seed test, local files) or one CSV with a pair
+    column, such as the committed docs/experiments/2026-12-15-dagger-generalist/seed1/test_episodes.csv."""
     jobs, want = [], {}
+    if not os.path.exists(fresh_dir):
+        sys.exit('harness check: no reference episodes at %s' % fresh_dir)
+    every = rs.read(fresh_dir) if os.path.isfile(fresh_dir) else None
     for pair in rs.TEACHER_PAIRS:
         if pair in rs.BLOCKED:
             continue
-        rows = [r for p in sorted(glob.glob(os.path.join(fresh_dir, pair + '__fresh.csv'))) for r in rs.read(p)]
-        rows = [r for r in rows if r['reset_retries'] == '0' and not r['error']][:n]
+        if every is not None:
+            rows = [r for r in every if r['pair'] == pair]
+        else:
+            rows = [r for p in sorted(glob.glob(os.path.join(fresh_dir, pair + '__fresh.csv'))) for r in rs.read(p)]
+        rows = [r for r in rows if r['reset_retries'] == '0' and not r['error']]
+        rows = rows[:n] if n else rows
         for r in rows:
             jobs.append(('check', ('nominal', 1.0, 1.0, {}), pair, int(r['seed']), ckpt))
             want[(pair, int(r['seed']))] = r
+    if not jobs:  # an empty check must not pass (Codex review of card #241, round 2)
+        sys.exit('harness check: no eligible reference episodes in %s' % fresh_dir)
     return jobs, want
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--split', choices=['dev', 'heldout'])
-    ap.add_argument('--check', help='folder of the committed fresh-seed student episodes (<pair>__fresh.csv)')
+    ap.add_argument('--check', help='earlier student episodes to reproduce: a folder of <pair>__fresh.csv, or one CSV')
     ap.add_argument('--check-n', type=int, default=5)
     ap.add_argument('--ckpt', required=True)
     ap.add_argument('--out', required=True)
@@ -128,7 +140,7 @@ def main():
             if not same:
                 print('DIFFERS', r['pair'], r['seed'], c['task_success'], r['task_success'], c['return'], r['return'],
                       r['error'])
-        print('harness check: %d of %d episodes identical to the committed ones' % (len(rows) - bad, len(rows)))
+        print('harness check: %d of %d episodes identical to the earlier ones' % (len(rows) - bad, len(rows)))
         sys.exit(1 if bad else 0)
 
 

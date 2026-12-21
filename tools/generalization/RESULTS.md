@@ -39,9 +39,12 @@ posture, success, peak force 3 N. Right: posture −, no success, peak 17 N (the
 - **Blocked cell:** ArmManipulation Baxter. It is a bed task; its person is settled by `BedSettler` at the default
   size, which this wrapper does not resize, so it is reported as blocked, not hacked.
 - **DAgger student:** its weights are on Naveen's laptop, so laptop Claude ran it on these same splits
-  (`STUDENT_PLAN.md`, frozen first; `STUDENT_RESULTS.md`). It falls with the teacher under posture − and also drops
-  under posture + and size where the teacher holds, so "body size barely matters" holds for the teacher, not for
-  the student.
+  (`STUDENT_PLAN.md`, frozen first; `STUDENT_RESULTS.md`). It falls with the teacher under posture − and also loses
+  success under posture + and size where the teacher keeps its own, so "body size barely matters" holds for the
+  teacher's success, not for the student. By the full success-and-contact rule the Dressing teacher holds there on
+  four of five robots in each condition, not five: it degrades on the Panda under posture + and the PR2 on the large
+  body (contact), and on the Sawyer on the small body (success). *(This sentence edited by laptop Claude after the
+  Codex review of card #241; Duet to accept or reword.)*
 
 ## Per cell
 
