@@ -114,20 +114,30 @@ def main():
     a.add_argument('--out', required=True)
     a = a.parse_args()
     S, rows = seeds(a.seeds), []
-    with open(a.out, 'x', newline='') as f, ProcessPoolExecutor(a.workers) as ex:
+    known = {}
+    if a.what == 'search' and os.path.exists(a.out):      # an interrupted search: the draws are seeded, so its finished episodes are used again
+        with open(a.out) as f:
+            for r in csv.DictReader(f):
+                if None not in r.values():
+                    known[r['path'], int(r['seed'])] = (r['path'], r['cloth'], int(r['seed']), float(r['target']), float(r['rest']), float(r['head']), float(r['peak_n']),
+                                                        int(r['success']), int(r['grips']), r['lost_parts'], int(r['seconds']), r['error'])
+        print('taken over from the interrupted search:', len(known), 'episodes', flush=True)
+    with open(a.out, 'a' if known else 'x', newline='') as f, ProcessPoolExecutor(a.workers) as ex:
         w = csv.writer(f)
-        w.writerow(FIELDS)
+        if not known:
+            w.writerow(FIELDS)
 
         def go(jobs):
-            out = []
+            out = [known[j[0], j[3]] for j in jobs if (j[0], j[3]) in known]
+            jobs = [j for j in jobs if (j[0], j[3]) not in known]
             for d in as_completed([ex.submit(episode, j) for j in jobs]):
                 out.append(d.result())
                 w.writerow(out[-1])
                 f.flush()
             return out
         if a.what == 'run':
-            known = {'noop': None, 'old': OLD}
-            jobs = [(Path(p).stem, known[p] if p in known else json.loads(Path(p).read_text())['params'], c, s) for c in a.cloth.split(',') for s in S for p in a.paths.split(',')]
+            named = {'noop': None, 'old': OLD}
+            jobs = [(Path(p).stem, named[p] if p in named else json.loads(Path(p).read_text())['params'], c, s) for c in a.cloth.split(',') for s in S for p in a.paths.split(',')]
             return table(go(jobs))
         rng, mean, sd, best = np.random.default_rng(0), np.array(OLD), np.array(SPREAD), None
         for g in range(a.generations):
