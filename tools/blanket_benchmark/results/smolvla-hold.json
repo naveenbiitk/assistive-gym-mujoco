@@ -3474,6 +3474,7 @@
 "mean_unintended": 0.27187855269765443,
 "completions": 2,
 "mean_toggles": 2.0,
+"no_grasp": 0,
 "ignored_releases": 0.0,
 "refused_grasps": 0.0
 },
@@ -3485,6 +3486,7 @@
 "mean_unintended": 0.26340397315920205,
 "completions": 6,
 "mean_toggles": 1.0,
+"no_grasp": 0,
 "ignored_releases": 0.0,
 "refused_grasps": 0.0
 },
@@ -3496,6 +3498,7 @@
 "mean_unintended": 0.18923864168688936,
 "completions": 0,
 "mean_toggles": 16.15,
+"no_grasp": 0,
 "ignored_releases": 0.0,
 "refused_grasps": 0.0
 },
@@ -3507,6 +3510,7 @@
 "mean_unintended": 0.18923864168688936,
 "completions": 0,
 "mean_toggles": 16.15,
+"no_grasp": 0,
 "ignored_releases": 0.0,
 "refused_grasps": 0.0
 },
@@ -3518,6 +3522,7 @@
 "mean_unintended": 0.18719490533628919,
 "completions": 1,
 "mean_toggles": 8.2,
+"no_grasp": 0,
 "ignored_releases": 34.45,
 "refused_grasps": 0.0
 }

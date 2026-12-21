@@ -2,7 +2,7 @@
 
 Development scenes, seeds 4000–4019, 20 scenes each, code `a817204`. Files in `~/research/data/blanket-smolvla/hold/dev/` (laptop only).
 
-| setting | target ≥ 80 % | head or force scenes | mean target | grasp switches | releases ignored / grasps refused per episode |
+| setting | target ≥ 80 % | head or force scenes | mean target | grasp starts per episode | releases ignored / grasps refused per episode |
 | --- | --- | --- | --- | --- | --- |
 | unfiltered, three earlier runs | 6, 9, 8 | 9, 9 (two runs scored) | 0.50, 0.48 | about 14 | none |
 | hold 1 s | 9 | 9 | 0.49 | 7.5 | 28.9 / 0 |
@@ -14,7 +14,7 @@ Development scenes, seeds 4000–4019, 20 scenes each, code `a817204`. Files in 
 scenes; the shorter wins). Regrasp distance **5 cm**, its only setting, was to run on the fresh scenes as planned although it did worse on development;
 the owner dropped it from the fresh runs at 18:58 the same day (see the amendment in `SMOLVLA_HOLD_PLAN.md`).
 
-Read before the fresh runs, so that it is not fitted to them: on development the hold cuts the switching as intended and leaves the
+Read before the fresh runs, so that it is not fitted to them: on development the hold cuts the grasp starts as intended and leaves the
 number of passing scenes where the unfiltered runs already were. The distance rule refuses about 68 grasp requests an episode, which
 says the policy asks to grasp from too far most of the time, and stopping it leaves it without the cloth.
 
