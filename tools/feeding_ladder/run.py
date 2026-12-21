@@ -16,10 +16,10 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import gymnasium as gym
 import numpy as np
 
-from tools.feeding_ladder.controller import BASELINE, FOOD_OFFSET, LADDER, Controller, outward
+from tools.feeding_ladder.controller import BASELINE, FOOD_OFFSET, LADDER, LADDER2, Controller, outward
 
 ROBOTS = ('Jaco', 'PR2', 'Baxter', 'Sawyer', 'Panda')
-ARMS = {'baseline': BASELINE, 'ladder': LADDER}
+ARMS = {'baseline': BASELINE, 'ladder': LADDER, 'ladder2': LADDER2}
 FREE_SPEED, SUCCESS = 0.25, 6
 FIELDS = ('arm', 'robot', 'seed', 'success', 'eaten', 'on_spoon', 'peak_n', 'peak_robot_body_n',
           'peak_substep_n', 'min_gap_m', 'reset_retries', 'impairment', 'error')

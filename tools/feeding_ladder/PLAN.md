@@ -21,3 +21,13 @@ Success is the env's rule: at least 6 of 8 pieces eaten. A simulator failure cou
 **Limits known in advance.** The env counts a piece as eaten within 3 cm of the mouth point, so a spoon that stops 2.5 cm out can succeed without entering the mouth. The controllers read exact simulator state. The person does not move, except for head tremor. Simulation only.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Round 2, frozen after round 1's result and before its own test scenes
+
+Round 1 (seeds 161000-161059) passed step 1. Step 2 passed on Baxter and Sawyer and failed on Jaco, PR2 and Panda. Most misses had 5 pieces eaten and 3 still on a spoon parked exactly at its stopping point: 2.5 cm out left some food outside the 3 cm rule. I had checked 2.5 cm only on PR2 and Baxter before freezing it.
+
+`ladder2` = `ladder`, and after arriving the spoon eases in by 1 mm per step, to at most 1 cm outside the mouth. It backs out when it feels more than 1 N, and returns to 2.5 cm once the env has counted 6 pieces eaten (the older scripts read that count too). It was chosen on seeds 161000-161017, which are therefore development scenes from here on.
+
+Test: new seeds 162000-162059, arms `free`, `baseline` and `ladder2`, the same pass bars and the same paired test. Expected from development: Jaco may miss the force bar (2 of 18 scenes over 10 N), and Panda loses a few scenes to simulator failures. There will be no round 3 on this card.
+
+Signed: Claude (Anthropic), on Naveen's laptop

@@ -1,6 +1,7 @@
 """Scripted feeding: move the spoon to a point just outside the mouth and hold it there. No learning.
 
-Reads simulator state (joints, spoon pose, mouth and head pose), never food positions. ``standoff`` comes from
+Reads simulator state (joints, spoon pose, mouth and head pose, contact force), never food positions;
+``LADDER2`` also reads the env's count of pieces eaten. ``standoff`` comes from
 the robot-free test (``spoon_only.py``).
 """
 from dataclasses import dataclass
@@ -11,17 +12,23 @@ from scipy.spatial.transform import Rotation
 
 FOOD_OFFSET = np.array([.001, .006, .017])     # the food's centre above the spoon's frame, as the older scripts
 
+ARRIVED, TOUCH = .005, 1.0                     # m from the stopping point; N on the person
+CREEP_IN, CREEP_OUT = .001, .003              # m per 0.1 s step
+FED = 6                                        # pieces, the env's success count
+
 
 @dataclass(frozen=True)
 class Options:
     standoff: float = 0.0          # m outside the mouth along the face's normal
     free_yaw: bool = False         # keep the spoon level only; let it turn about the vertical
     limits: bool = False           # leave a joint out of the solve when it would pass its limit
-    speed: float = .82             # norm bound of the action
+    creep_to: float = -1.0         # once there, ease in to this standoff, backing out on contact (-1: stay)
+    stop_when_fed: bool = False    # back to the standoff once the env has counted 6 pieces eaten
 
 
 BASELINE = Options()
 LADDER = Options(standoff=.025, free_yaw=True, limits=True)
+LADDER2 = Options(standoff=.025, free_yaw=True, limits=True, creep_to=.01, stop_when_fed=True)
 
 
 def limit_norm(v, bound):
@@ -34,12 +41,13 @@ def outward(sim, head_id):
 
 
 class Controller:
-    ROT_WEIGHT, DAMPING = .24, .004
+    ROT_WEIGHT, DAMPING, SPEED = .24, .004, .82
 
     def __init__(self, env, options=BASELINE):
         self.env, self.o = env, options
         self.site = env.tool_tip_site
         self.start_rotation = self.rotation()
+        self.stand, self.arrived = options.standoff, False
         self.jp = np.zeros((3, env.sim.model.nv))
         self.jr = np.zeros_like(self.jp)
 
@@ -48,10 +56,18 @@ class Controller:
 
     def goal(self):
         e = self.env
-        return e.target_pos - FOOD_OFFSET + self.o.standoff * outward(e.sim, e.head_id)
+        return e.target_pos - FOOD_OFFSET + self.stand * outward(e.sim, e.head_id)
 
     def action(self):
         e, d, o = self.env, self.env.sim.data, self.o
+        if o.creep_to >= 0:
+            self.arrived |= np.linalg.norm(self.goal() - d.site_xpos[self.site]) < ARRIVED
+            if o.stop_when_fed and e.task_success >= FED:
+                self.stand = o.standoff
+            elif e.get_total_force()[1] > TOUCH:
+                self.stand = min(self.stand + CREEP_OUT, o.standoff)
+            elif self.arrived:
+                self.stand = max(self.stand - CREEP_IN, o.creep_to)
         perr = limit_norm(2.5 * (self.goal() - d.site_xpos[self.site]), .09)
         rerr = limit_norm((self.start_rotation * self.rotation().inv()).as_rotvec(), .4)
         mujoco.mj_jacSite(e.sim.model, d, self.jp, self.jr, self.site)
@@ -68,10 +84,10 @@ class Controller:
             j = jac * use
             inv = j.T @ np.linalg.inv(j @ j.T + self.DAMPING * np.eye(len(err)))
             dq = inv @ err
-            cmd = limit_norm(dq / scale, o.speed) * scale
+            cmd = limit_norm(dq / scale, self.SPEED) * scale
             out = use & ((q + cmd < lo) | (q + cmd > hi))
             if not o.limits or not out.any():
                 break
             use &= ~out
             dq = dq * use
-        return limit_norm(dq / scale, o.speed)
+        return limit_norm(dq / scale, self.SPEED)
