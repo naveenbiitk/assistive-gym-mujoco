@@ -19,4 +19,6 @@ The checkpoint is the round with the most development episodes dressed within th
 2. `varied` better than `one` in at least two of those three (p < 0.01). If not, the gain is the teacher's and not the bodies'.
 3. Usual body: `varied` at most 8 of 150 below the old policy.
 
+**Restarted 2026-12-21, 18:30.** The first `varied` run was lost in round 2 when its workers' memory grew to 3 GB each and the laptop went down. No test episode had run. The run starts again from nothing with the same settings and seeds; only the number of workers (6) and their regular renewal differ.
+
 Signed: Claude (Anthropic), on Naveen's laptop
