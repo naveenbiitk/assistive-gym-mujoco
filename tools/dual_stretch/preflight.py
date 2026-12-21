@@ -10,12 +10,13 @@ import numpy as np
 from assistive_mujoco.core import contact, scene
 from assistive_mujoco.core.transforms import quat_from_euler
 from assistive_mujoco.envs.agents.furniture import Wheelchair
+from assistive_mujoco.envs.agents.sleeve import Sleeve
 from assistive_mujoco.envs.agents.stretch import Stretch
 from assistive_mujoco.envs.dressing import DressingEnv
 from assistive_mujoco.envs.human_creation import PREFIX as HUMAN_PREFIX
 
 
-def build():
+def build(sleeve_class=Sleeve, base_positions=((0.8, -0.45, 0.09), (-0.55, -0.87, 0.09))):
     spec = scene.new_world(DressingEnv.TIME_STEP, (0, 0, DressingEnv.GRAVITY),
                            name="dual_stretch_sleeve_preflight")
     scene.add_floor(spec)
@@ -25,7 +26,7 @@ def build():
     robots = (Stretch(prefix="guide/", mobile=False, gravcomp=True),
               Stretch(prefix="support/", mobile=False, gravcomp=True))
     for robot, pos, yaw, own, other in zip(
-        robots, ((0.8, -0.45, 0.09), (-0.55, -0.87, 0.09)),
+        robots, base_positions,
         (-np.pi / 2, np.pi / 2), (2, 8), (8, 2),
     ):
         robot.add_to_scene(spec, "dressing", pos, quat_from_euler([0, 0, yaw]))
@@ -33,7 +34,8 @@ def build():
             if geom.parent.name.startswith(robot.prefix) and geom.contype:
                 geom.contype = own
                 geom.conaffinity = 1 | other
-    DressingEnv.add_task_objects(spec)
+    colliders = [b.name for b in spec.bodies if b.name.startswith((HUMAN_PREFIX, Wheelchair.prefix))]
+    sleeve_class().add_to_scene(spec, colliders)
     model = spec.compile()
     for robot in robots:
         robot.finalize(model)
