@@ -1,6 +1,7 @@
 # A 1 s minimum hold on the SmolVLA grasp flag: no clear effect on fresh scenes
 
-Hub card #236. Plan `SMOLVLA_HOLD_PLAN.md` (frozen, with one amendment at the owner's request before any fresh result), settings
+Hub card #236. Plan `SMOLVLA_HOLD_PLAN.md` (frozen, with one amendment at the owner's request, made after the two scripted baselines had finished and three unfiltered
+episodes were logged, and before any fresh SmolVLA run had finished), settings
 locked in `SMOLVLA_HOLD_LOCK.md`, code `grasp_filter.py` and `smolvla_eval.py --min-hold`. Simulation only. Every row of every run:
 `results/smolvla-hold.json`; source files on the laptop in `~/research/data/blanket-smolvla/hold/`.
 
