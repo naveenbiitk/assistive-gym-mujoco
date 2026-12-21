@@ -1,7 +1,8 @@
 """Blanket uncovering (new task, not in upstream): uncover one lower arm of a person in bed, and nothing else.
 
 The scene, the grasp and the coverage test come from the prototype in tools/blanket_benchmark (PR 23, PR 72's
-Card 2), unchanged. New here is the Gymnasium interface, so that the repository's trainers can use the task:
+Card 2). The blanket has the same size but fewer points, and 12 s to come to rest instead of 2: results are not
+comparable with the prototype's. New here is the Gymnasium interface, so that the repository's trainers can use the task:
 
 * action: the arm's joint actions, then one number: above 0 grips the blanket at the tool's tip, else lets go;
 * observation, in the robot's base frame: tool position and orientation (3 + 4), joint angles, the target arm's
@@ -21,15 +22,15 @@ from ..core.transforms import to_frame, wxyz_to_xyzw
 from .bed_bathing import BedBathingEnv
 
 # blanket: 16 x 22 vertices, 6 cm apart, from the chest (y = +0.25) to past the feet, across the bed
-COUNT = (16, 22)
-SPACING = 0.06
+COUNT, SPACING = (16, 22), 0.06
+COARSE = (11, 15), 0.09                    # the same 0.9 x 1.26 m, about three times faster
 CENTER = (-0.15, -0.38, 1.05)
 BLANKET_XML = '''<mujoco><worldbody>
 <flexcomp name="blanket" type="grid" count="%d %d 1" spacing="%g %g %g" pos="%g %g %g" radius="0.008"
  dim="2" mass="0.8" rgba="0.55 0.65 0.85 1">
  <edge equality="true" damping="0.02"/>
  <contact condim="3" solref="0.01 1" selfcollide="none" contype="2" conaffinity="1" friction="0.8"/>
-</flexcomp></worldbody></mujoco>''' % (COUNT[0], COUNT[1], SPACING, SPACING, SPACING, *CENTER)
+</flexcomp></worldbody></mujoco>'''
 PREFIX = 'blanket/'
 TOOL_BODY = 'tool/wiper'
 
@@ -43,6 +44,7 @@ COVER_TOL = 0.03                                   # m: cloth this far below a p
 
 
 class BlanketScene(BedBathingEnv):
+    CLOTH, DRAPE = (COUNT, SPACING), DRAPE_SECONDS         # the prototype's
     task_name = 'bed_bathing'        # reuse BedBathing's robot placement and tool offsets
 
     def __init__(self, **kwargs):
@@ -56,10 +58,10 @@ class BlanketScene(BedBathingEnv):
     @classmethod
     def add_targets(cls, spec, gender):
         super().add_targets(spec, gender)
-        child = mujoco.MjSpec.from_string(BLANKET_XML)
+        child = mujoco.MjSpec.from_string(BLANKET_XML % (*cls.CLOTH[0], *(cls.CLOTH[1],) * 3, *CENTER))
         spec.attach(child, frame=spec.worldbody.add_frame(), prefix=PREFIX)
         # one inactive connect per vertex; reset/grasp switch one on
-        n = COUNT[0] * COUNT[1]
+        n = cls.CLOTH[0][0] * cls.CLOTH[0][1]
         for i in range(n):
             spec.add_equality(type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY,
                               name1=TOOL_BODY, name2='%sblanket_%d' % (PREFIX, i), active=False,
@@ -89,7 +91,7 @@ class BlanketScene(BedBathingEnv):
         m.flex_contype[self.flex_id] = 2
         m.flex_conaffinity[self.flex_id] = 1
         # triangles of the grid, for the coverage test
-        nx, ny = COUNT
+        nx, ny = self.CLOTH[0]
         idx = np.arange(nx * ny).reshape(nx, ny)
         tris = []
         for i in range(nx - 1):
@@ -185,7 +187,7 @@ class BlanketScene(BedBathingEnv):
         self.grasped = None
         # drape: the robot holds its pose (zero action), the blanket falls
         hold = np.zeros(self.action_robot_len)
-        for _ in range(int(round(DRAPE_SECONDS / self.control_dt))):
+        for _ in range(int(round(self.DRAPE / self.control_dt))):
             self.take_step(hold)
         self.initially_covered = self.covered()
         self.sim_time0 = float(d.time)
@@ -225,6 +227,9 @@ CONFIG = 'blanket_uncover'
 class BlanketUncoverEnv(BlanketScene):
     """The task; ``envs/blanket_uncover_envs.py`` has one class per robot."""
     EPISODE_STEPS = 250
+    # With the prototype's cloth and 2 s drape the blanket still slides: untouched, it uncovers more than 10 % of the rest
+    # within the episode in 8 of 20 scenes, which no robot can undo. After 10 s more this cloth does so in 0 of 12.
+    CLOTH, DRAPE = COARSE, 12.0
 
     def __init__(self, target: str = 'right_forearm', **kwargs):
         self.target, self.target_initial = target, None
@@ -272,8 +277,9 @@ class BlanketUncoverEnv(BlanketScene):
         joints = (self.sim.data.qpos[self.robot_obs_qadr] + np.pi) % (2 * np.pi) - np.pi
         side = self.target.split('_')[0]
         arm = [real(self.link_position('%s_%s' % (side, j)))[0] for j in ('elbow', 'wrist')]
-        nx, ny = COUNT
-        grid = np.arange(nx * ny).reshape(nx, ny)[np.ix_((1, 5, 10, 14), (1, 7, 14, 20))].ravel()
+        nx, ny = self.CLOTH[0]
+        rows, cols = (np.round(np.array(f) * (n - 1)).astype(int) for f, n in (((1 / 15, 1 / 3, 2 / 3, 14 / 15), nx), ((1 / 21, 1 / 3, 2 / 3, 20 / 21), ny)))
+        grid = np.arange(nx * ny).reshape(nx, ny)[np.ix_(rows, cols)].ravel()      # the same places on either cloth
         cloth = [real(p)[0] for p in self.vertices()[grid]]
         return np.concatenate([pos, wxyz_to_xyzw(ori), joints, *arm, [float(self.grasped is not None)], *cloth, self.exposed,
                                [self.head_covered, getattr(self, 'force', 0.0)]]).astype(np.float32)
