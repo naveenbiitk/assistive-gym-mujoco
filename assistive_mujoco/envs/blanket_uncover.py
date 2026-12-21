@@ -228,7 +228,8 @@ class BlanketUncoverEnv(BlanketScene):
     """The task; ``envs/blanket_uncover_envs.py`` has one class per robot."""
     EPISODE_STEPS = 250
     # With the prototype's cloth and 2 s drape the blanket still slides: untouched, it uncovers more than 10 % of the rest
-    # within the episode in 8 of 20 scenes, which no robot can undo. After 10 s more this cloth does so in 0 of 12.
+    # within the episode in 8 of 20 scenes, which no robot can undo. After 10 s more this cloth does so in 0 of 12
+    # development scenes but in 7 of 30 new ones, mostly at its upper edge on the chest: better, not solved.
     CLOTH, DRAPE = COARSE, 12.0
 
     def __init__(self, target: str = 'right_forearm', **kwargs):
