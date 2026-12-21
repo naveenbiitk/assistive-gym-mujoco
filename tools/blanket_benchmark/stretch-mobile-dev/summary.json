@@ -1,0 +1,93 @@
+{
+  "advance": false,
+  "pairs": [
+    [
+      {
+        "trace_sha256": "e2c6f36871c49f6c74c825dff78237ae7e49710a89e6a2e38898afe2f743b5ce",
+        "seed": 171053,
+        "mode": "parked",
+        "steps": 260,
+        "reset_sha256": "e410e8cb87d3cd0006150b4e3af827efa20b78fd1c0d857af2a03505230c2125",
+        "released": true,
+        "grasped": true,
+        "abort": null,
+        "roll_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roll_complete": false,
+        "target_exposed": 0.8333333333333334,
+        "unintended_exposed": 0.06521739130434782,
+        "max_head_coverage": 0.0,
+        "max_sampled_contact_n": 0.0,
+        "coverage_gate": true
+      },
+      {
+        "trace_sha256": "0f516f763a1693569c027974c68880d46e90de180ac917f9167667293cbaa81c",
+        "seed": 171053,
+        "mode": "mobile",
+        "steps": 260,
+        "reset_sha256": "e410e8cb87d3cd0006150b4e3af827efa20b78fd1c0d857af2a03505230c2125",
+        "released": true,
+        "grasped": true,
+        "abort": null,
+        "roll_delta_m": [
+          -0.0002786241372572107,
+          0.07401187311109471,
+          -6.65763364171984e-05
+        ],
+        "roll_complete": true,
+        "target_exposed": 0.6666666666666666,
+        "unintended_exposed": 0.06521739130434782,
+        "max_head_coverage": 0.0,
+        "max_sampled_contact_n": 0.0,
+        "coverage_gate": false
+      }
+    ],
+    [
+      {
+        "trace_sha256": "733d98c1c93bda149b3df7995f71e83341c7be915ed10d9b16f907320f41b39a",
+        "seed": 171054,
+        "mode": "parked",
+        "steps": 260,
+        "reset_sha256": "70008dc3db928bc31f1278348808e55769e3d96f9234414bac17cde35e36278c",
+        "released": true,
+        "grasped": true,
+        "abort": null,
+        "roll_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roll_complete": false,
+        "target_exposed": 0.8333333333333334,
+        "unintended_exposed": 0.0851063829787234,
+        "max_head_coverage": 0.0,
+        "max_sampled_contact_n": 0.0,
+        "coverage_gate": true
+      },
+      {
+        "trace_sha256": "cddf1e8f9d28fbd9d9f28eb9ea96b73f06f4ded8b85f696026f59cedd4da51bc",
+        "seed": 171054,
+        "mode": "mobile",
+        "steps": 260,
+        "reset_sha256": "70008dc3db928bc31f1278348808e55769e3d96f9234414bac17cde35e36278c",
+        "released": true,
+        "grasped": true,
+        "abort": null,
+        "roll_delta_m": [
+          -0.0004145436795355284,
+          0.07037813375510606,
+          -7.603443594143833e-05
+        ],
+        "roll_complete": true,
+        "target_exposed": 0.3333333333333333,
+        "unintended_exposed": 0.0425531914893617,
+        "max_head_coverage": 0.0,
+        "max_sampled_contact_n": 0.0,
+        "coverage_gate": false
+      }
+    ]
+  ]
+}

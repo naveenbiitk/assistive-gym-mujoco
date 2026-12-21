@@ -1,0 +1,159 @@
+{
+  "training_transitions": 24,
+  "validation_scene_count": 3,
+  "unique_validation_rollouts": 6,
+  "matched_reset": true,
+  "measured_utility_gain": -0.13060350595477052,
+  "static_minus_model_rmse_m": 0.07326114931391552,
+  "comparative_gate": false,
+  "records": [
+    {
+      "seed": 404,
+      "baseline": {
+        "action": 0,
+        "target": 1.0,
+        "unintended": 0.16981132075471697,
+        "utility": 0.6603773584905661,
+        "sampled_robot_person_peak_n": 0.0,
+        "threshold_pass": false,
+        "rmse_model_m": 0.051414400152674775,
+        "rmse_static_m": 0.12867695581409802
+      },
+      "planner": {
+        "action": 2,
+        "target": 1.0,
+        "unintended": 0.3018867924528302,
+        "utility": 0.39622641509433965,
+        "sampled_robot_person_peak_n": 0.0,
+        "threshold_pass": false,
+        "rmse_model_m": 0.06763087735355626,
+        "rmse_static_m": 0.15430796344195513
+      },
+      "candidate_predicted_exposure": [
+        [
+          1.0,
+          0.20754716981132076
+        ],
+        [
+          1.0,
+          0.2641509433962264
+        ],
+        [
+          1.0,
+          0.18867924528301888
+        ],
+        [
+          1.0,
+          0.18867924528301888
+        ],
+        [
+          1.0,
+          0.2830188679245283
+        ],
+        [
+          1.0,
+          0.22641509433962265
+        ]
+      ]
+    },
+    {
+      "seed": 405,
+      "baseline": {
+        "action": 0,
+        "target": 1.0,
+        "unintended": 0.06382978723404255,
+        "utility": 0.8723404255319149,
+        "sampled_robot_person_peak_n": 0.0,
+        "threshold_pass": true,
+        "rmse_model_m": 0.04541792826042689,
+        "rmse_static_m": 0.10474884819824752
+      },
+      "planner": {
+        "action": 5,
+        "target": 1.0,
+        "unintended": 0.06382978723404255,
+        "utility": 0.8723404255319149,
+        "sampled_robot_person_peak_n": 2.958563228607139,
+        "threshold_pass": true,
+        "rmse_model_m": 0.039158340218094424,
+        "rmse_static_m": 0.08635828788324815
+      },
+      "candidate_predicted_exposure": [
+        [
+          1.0,
+          0.1702127659574468
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.1276595744680851
+        ],
+        [
+          1.0,
+          0.1702127659574468
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.06382978723404255
+        ]
+      ]
+    },
+    {
+      "seed": 406,
+      "baseline": {
+        "action": 0,
+        "target": 1.0,
+        "unintended": 0.1702127659574468,
+        "utility": 0.6595744680851063,
+        "sampled_robot_person_peak_n": 0.0,
+        "threshold_pass": false,
+        "rmse_model_m": 0.06879577503094832,
+        "rmse_static_m": 0.12993773063951178
+      },
+      "planner": {
+        "action": 2,
+        "target": 1.0,
+        "unintended": 0.23404255319148937,
+        "utility": 0.5319148936170213,
+        "sampled_robot_person_peak_n": 0.0,
+        "threshold_pass": false,
+        "rmse_model_m": 0.07003577908133156,
+        "rmse_static_m": 0.1559421932695255
+      },
+      "candidate_predicted_exposure": [
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.1702127659574468
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ],
+        [
+          1.0,
+          0.19148936170212766
+        ]
+      ]
+    }
+  ]
+}
+

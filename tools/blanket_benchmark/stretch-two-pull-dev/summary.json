@@ -1,0 +1,245 @@
+{
+  "pairs": [
+    [
+      {
+        "trace_sha256": "4b273c55d66660c46bdb6621c36efeef9b25428a80bbdfe4798105f737ad2464",
+        "seed": 171048,
+        "controller": "one_long",
+        "reset_sha256": "f6d56fecd7ff943e759ef238ab933dc5eb0fce10ffbad686c62201bac31a530d",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          }
+        ],
+        "releases": [
+          {
+            "step": 156,
+            "pull": 1,
+            "target": 1.0,
+            "other": 0.17307692307692307
+          }
+        ],
+        "abort": null,
+        "target_exposed": 1.0,
+        "unintended_exposed": 0.17307692307692307,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      },
+      {
+        "trace_sha256": "be2890a6502b9545f0b83172dd6936728884c76796def9a7d7ab3371de52380e",
+        "seed": 171048,
+        "controller": "two_shorter",
+        "reset_sha256": "f6d56fecd7ff943e759ef238ab933dc5eb0fce10ffbad686c62201bac31a530d",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          },
+          {
+            "step": 153,
+            "pull": 2,
+            "reachable": false
+          }
+        ],
+        "releases": [
+          {
+            "step": 142,
+            "pull": 1,
+            "target": 0.8333333333333334,
+            "other": 0.17307692307692307
+          }
+        ],
+        "abort": null,
+        "target_exposed": 0.6666666666666666,
+        "unintended_exposed": 0.2692307692307692,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      }
+    ],
+    [
+      {
+        "trace_sha256": "30da57b706f3c41b05842d7858202622625f36ac046a85f2332f2c437063aff9",
+        "seed": 171049,
+        "controller": "one_long",
+        "reset_sha256": "ca12fa2810bfca7387b7a264b994dc528ad09f21206b0b8771c9727fece086d2",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          }
+        ],
+        "releases": [],
+        "abort": null,
+        "target_exposed": 0.0,
+        "unintended_exposed": 0.02127659574468085,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      },
+      {
+        "trace_sha256": "9c286596fb1574281853aa21402cf8b38e36354920dcfc94ff8ff0ba344c2ac3",
+        "seed": 171049,
+        "controller": "two_shorter",
+        "reset_sha256": "ca12fa2810bfca7387b7a264b994dc528ad09f21206b0b8771c9727fece086d2",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          }
+        ],
+        "releases": [],
+        "abort": null,
+        "target_exposed": 0.0,
+        "unintended_exposed": 0.02127659574468085,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      }
+    ],
+    [
+      {
+        "trace_sha256": "f806806ed6910f5fb0bcfcc4a048b72ac08dcbdb9a2338af23edb6862f46704e",
+        "seed": 171050,
+        "controller": "one_long",
+        "reset_sha256": "84325f6d9707864d10337a688131010ab37e53ca7690c313b2c363bf6f79a44c",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          }
+        ],
+        "releases": [
+          {
+            "step": 157,
+            "pull": 1,
+            "target": 0.8333333333333334,
+            "other": 0.23214285714285715
+          }
+        ],
+        "abort": null,
+        "target_exposed": 0.3333333333333333,
+        "unintended_exposed": 0.3392857142857143,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      },
+      {
+        "trace_sha256": "a652e6ad77233a3d6b55c603b3b55e73e8557c67fc6a5d7dcfc1b0b2bb72f569",
+        "seed": 171050,
+        "controller": "two_shorter",
+        "reset_sha256": "84325f6d9707864d10337a688131010ab37e53ca7690c313b2c363bf6f79a44c",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          },
+          {
+            "step": 153,
+            "pull": 2,
+            "reachable": true
+          }
+        ],
+        "releases": [
+          {
+            "step": 142,
+            "pull": 1,
+            "target": 0.16666666666666666,
+            "other": 0.21428571428571427
+          }
+        ],
+        "abort": null,
+        "target_exposed": 0.0,
+        "unintended_exposed": 0.3392857142857143,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      }
+    ],
+    [
+      {
+        "trace_sha256": "c04c620462c617da2a604632479100e1d4232fbb36e502046730ad3b3a86fe5e",
+        "seed": 171051,
+        "controller": "one_long",
+        "reset_sha256": "d6c2ac936c1edd72d87a77feabed501f1edbf9ea2b915e0273dec635fb1bebd5",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          }
+        ],
+        "releases": [
+          {
+            "step": 154,
+            "pull": 1,
+            "target": 0.3333333333333333,
+            "other": 0.27450980392156865
+          }
+        ],
+        "abort": null,
+        "target_exposed": 0.16666666666666666,
+        "unintended_exposed": 0.27450980392156865,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      },
+      {
+        "trace_sha256": "774739f99373317e0c710a97a2b4bd26c501925c2ea69a8618c328f99070013f",
+        "seed": 171051,
+        "controller": "two_shorter",
+        "reset_sha256": "d6c2ac936c1edd72d87a77feabed501f1edbf9ea2b915e0273dec635fb1bebd5",
+        "steps": 360,
+        "starts": [
+          {
+            "step": 0,
+            "pull": 1,
+            "reachable": true
+          },
+          {
+            "step": 151,
+            "pull": 2,
+            "reachable": true
+          }
+        ],
+        "releases": [
+          {
+            "step": 140,
+            "pull": 1,
+            "target": 0.3333333333333333,
+            "other": 0.1568627450980392
+          }
+        ],
+        "abort": null,
+        "target_exposed": 0.16666666666666666,
+        "unintended_exposed": 0.1568627450980392,
+        "max_sampled_contact_n": 0.0,
+        "max_head_coverage": 0.0,
+        "coverage_gate": false
+      }
+    ]
+  ],
+  "matched_resets": true,
+  "passed": [
+    0,
+    0
+  ],
+  "target_gain": -0.16666666666666669,
+  "other_gain": -0.005373303167420823,
+  "advance": false
+}

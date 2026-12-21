@@ -1,0 +1,29 @@
+{
+  "first": {
+    "seed": 103,
+    "robot": "Stretch",
+    "reachable_candidate": true,
+    "actually_grasped": false,
+    "max_attached_vertex_motion_m": 0.0,
+    "target_exposed": 0.0,
+    "unintended_exposed": 0.02127659574468085,
+    "max_head_coverage": 0.0,
+    "max_sampled_robot_person_force_n": 0.0,
+    "pull_demonstrated": false,
+    "coverage_gate": false
+  },
+  "longer_phase_budget": {
+    "seed": 103,
+    "robot": "Stretch",
+    "reachable_candidate": true,
+    "actually_grasped": true,
+    "max_attached_vertex_motion_m": 0.0771902247274922,
+    "target_exposed": 0.0,
+    "unintended_exposed": 0.0425531914893617,
+    "max_head_coverage": 0.0,
+    "max_sampled_robot_person_force_n": 9.281350463017134,
+    "pull_demonstrated": true,
+    "coverage_gate": false
+  },
+  "seed_type": "same one development scene; engineering follow-up, not an independent sample"
+}
