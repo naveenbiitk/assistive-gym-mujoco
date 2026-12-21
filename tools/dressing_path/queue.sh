@@ -4,11 +4,11 @@ D=$HOME/research/data/dressing-path; PY=$HOME/miniconda3/envs/assistive-mj/bin/p
 exec >> "$D/queue.log" 2>&1
 [ -n "$(git status --porcelain tools/dressing_path)" ] && { echo "not committed"; touch $D/failed; exit 1; }
 echo "$(date '+%H:%M:%S') queued at $(git rev-parse --short HEAD)"
-free=0      # free: nobody runs two or more busy processes, three looks in a row, 20 s apart
-while [ $free -lt 3 ]; do
+free=0      # free: others run at most three busy processes, two looks in a row, 10 s apart. The end of a big batch counts, so that the next one does not slip in first
+while [ $free -lt 2 ]; do
   busy=$(top -bn2 -d 2 -w 200 | awk '/^top/{n++} n==2 && $9+0>50 && $1+0>0' | wc -l)
-  [ "$busy" -lt 2 ] && free=$((free+1)) || free=0
-  sleep 20
+  [ "$busy" -le 3 ] && free=$((free+1)) || free=0
+  sleep 10
 done
 echo "$(date '+%H:%M:%S') laptop free, starting"
 C="nominal,small,large,posture+,posture-,elbow bends mid-pull"; ok=1
