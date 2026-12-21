@@ -17,13 +17,13 @@
 | Jaco | 55/60 | 60/60 | 6 → 1 | yes |
 | PR2 | 49/60 | 60/60 | 15 → 2 | yes |
 | Sawyer | 50/60 | 55/60 | 6 → 0 | yes |
-| Panda | 35/60 | 53/60 | 10 → 1 | **no** (88 %) |
+| Panda | 35/60 | 53/60 | 10 → 1 | **no** (88 % fed; force known and at most 10 N in 52/60) |
 
-Paired over the 300 robot scenes: 67 wins and 5 losses, exact McNemar p = 6e-15.
+Paired over the 300 robot episodes: 67 wins and 5 losses, exact McNemar p = 6e-15. The five robots share scenes, so these pairs are not independent. By scene, the new script is better in 44 of 60, worse in 1 and equal in 15 (sign test p = 3e-12).
 
 ## What was wrong
 
-In 72 of the old script's 74 misses here, food was still on the spoon because the arm stopped short. It held the spoon's exact starting direction, which drove joints into their limits. Only 2 misses were spills. The old script also aimed at the mouth's centre, so it pushed against the face until the episode ended.
+In 70 of the old script's 74 misses here, enough food was still within reach of the spoon to succeed, but it did not get to the mouth. In 4, too much food was lost on the way. In the development scenes I traced, the arm stopped short while holding the spoon's exact starting direction. Leaving joints at their limits out of the solve and letting the spoon turn removed those misses. That makes joint limits the likely cause, but I did not test it separately on the final scenes. The old script also aimed at the mouth's centre, so it kept pushing against the face.
 
 The new script keeps the spoon level but lets it turn, leaves a joint at its limit out of the solve, stops 2.5 cm outside the mouth, and eases in until it feels a light touch.
 
@@ -33,12 +33,16 @@ The first frozen version (seeds 161000-161059) scored 264/300 against 225/300, a
 
 ## Limits
 
-- **"Eaten" is generous.** The env counts a piece within 3 cm of the mouth point. The spoon never enters the mouth.
-- **The Panda's 7 misses are all simulator failures.** The arm's speed jumps to an impossible value within the first second, during slow motion. This never happened with the old script (0 of 120 scenes; 11 of 120 with the new ones), so the new motion sets it off. The cause is not known.
+- **"Eaten" is generous.** The env counts a piece within 3 cm of the mouth point. The spoon's stopping point is 1 to 2.5 cm outside the mouth, so this does not show food being put into a mouth.
+- **The Panda's 7 misses are all simulator failures.** MuJoCo reports unstable accelerations within the first second. In the one scene I traced, a slowly moving joint jumped to 2,700 rad/s. This never happened with the old script (0 of 120 scenes; 11 of 120 with the new ones), so it is linked to the new motion. The cause is not known. These scenes count against both bars, because their force is unknown.
 - **Sawyer's 5 misses** are scenes where the arm still does not reach the mouth.
-- The scripts read exact simulator state and the env's count of pieces eaten. The old script here does not stop after 6 pieces, as one older version did, so its forces are a little higher than that version's.
+- The scripts read exact simulator state and the env's count of pieces eaten. The old script here does not stop after 6 pieces, as the older per-robot benchmarks did, so its forces should not be compared with theirs.
 - The 10 N level is my choice, not a safety standard. Forces are sampled every 0.1 s.
 - The Stretch was not tested. Simulation only, and the person does not move except for head tremor.
+
+## Review
+
+Codex (gpt-6.3-astra, read-only) checked the code and numbers: "HOLDS WITH CAVEATS". Its points on the miss breakdown, shared scenes, crash scoring and wording are applied above. The verdict for each robot did not change.
 
 ## Reproduce
 

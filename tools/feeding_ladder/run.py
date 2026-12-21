@@ -108,14 +108,14 @@ def main():
 
 
 def summary(rows):
-    lines = ['| arm | robot | success | never reached | spilled | peak N median | 95th pct | max | over 10 N |',
+    lines = ['| arm | robot | success | misses by lost food | other misses | peak N median | 95th pct | max | over 10 N |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for arm, robot in sorted({(r[0], r[1]) for r in rows}):
         r = [x for x in rows if x[:2] == (arm, robot)]
         fails, peak = [x for x in r if not x[3]], np.array([x[6] for x in r])
-        far = sum(x[5] >= 3 for x in fails)
+        lost = sum(8 - x[4] - x[5] > 2 for x in fails)   # too many pieces gone (over 10 cm away) to reach 6
         lines.append('| %s | %s | %d/%d | %d | %d | %.1f | %.1f | %.1f | %d |' % (
-            arm, robot, len(r) - len(fails), len(r), far, len(fails) - far, np.median(peak), np.quantile(peak, .95),
+            arm, robot, len(r) - len(fails), len(r), lost, len(fails) - lost, np.median(peak), np.quantile(peak, .95),
             peak.max(), (peak > 10).sum()))
     return '\n'.join(lines)
 
