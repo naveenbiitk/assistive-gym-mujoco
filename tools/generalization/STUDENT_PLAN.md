@@ -26,6 +26,10 @@ Order: Dressing first, posture before size.
 reset without a start pose is an error row and a failure, as for the teacher. Check done before this plan: the nominal variant
 reproduced 39 of 39 committed student episodes (3 per pair, seeds 140000+) exactly in success, return and peak force
 (`~/research/data/card241/harness_check.csv`).
+*Correction after the Codex review (2026-12-20, after the run):* those 39 reference episodes are local files of the fresh-seed
+test (`~/research/data/dagger-fresh-seeds/out/`), not committed ones. The check was repeated against the committed
+`docs/experiments/2026-12-15-dagger-generalist/seed1/test_episodes.csv`: 650 of 650 identical
+(`results/student_harness_check_committed.csv`).
 
 **Measures and verdicts: those of `PLAN.md`, unchanged.** Success at the last step; peak force; the contact limit of each cell is
 the teacher's (95th percentile of the teacher's development peak force, rounded up; recomputed from `results/dev_episodes.csv`

@@ -35,6 +35,16 @@ def stats(rs, lim):
                 mean_peak_newtons=float(np.mean(peaks)) if peaks else float('nan'))
 
 
+def holds(dev, h):
+    """PLAN.md: holds if the success drop is at most 10 points and over-limit episodes rise by at most 10 points.
+
+    Compared on the counts, so a rise of exactly 10 points (9/50 to 14/50) holds; in floating point it came out as
+    10.000000000000004 and was called a degradation (Codex review of card #241, finding 1)."""
+    d, n = dev['n'], h['n']
+    return (100 * (dev['successes'] * n - h['successes'] * d) <= 10 * d * n
+            and 100 * (h['over_limit'] * d - dev['over_limit'] * n) <= 10 * d * n)
+
+
 def main():
     lim = limits()
     srows = read('student_dev_episodes.csv') + read('student_heldout_episodes.csv')
@@ -60,7 +70,7 @@ def main():
                 p = fisher_exact([[dev['successes'], dev['n'] - dev['successes']],
                                   [h['successes'], h['n'] - h['successes']]])[1]
                 h.update(drop_points=drop, over_limit_rise_points=over_up, fisher_p=p, clear=bool(p < 0.05),
-                         verdict='holds' if drop <= 10 and over_up <= 10 else 'degrades')
+                         verdict='holds' if holds(dev, h) else 'degrades')
                 entry['heldout'][c] = h
                 cols.append('%d/%d (%+.0f%s), %d%s' % (h['successes'], h['n'], -drop, '*' if p < 0.05 else '',
                                                        h['over_limit'], ', %d no start' % h['errors'] if h['errors'] else ''))
@@ -77,7 +87,28 @@ def main():
             k = Counter((t[x], s[x]) for x in sorted(set(t) & set(s)))
             paired['%s %s' % (pair, c)] = dict(both=k[(1, 1)], teacher_only=k[(1, 0)], student_only=k[(0, 1)], neither=k[(0, 0)])
             lines.append('| %s | %s | %d | %d | %d | %d |' % (pair, c, k[(1, 1)], k[(1, 0)], k[(0, 1)], k[(0, 0)]))
-    json.dump(dict(cells=summary, paired=paired, limits_newtons=lim), open(os.path.join(RESULTS, 'student_summary.json'), 'w'), indent=1)
+    # Added after the Codex review (finding 3), not in STUDENT_PLAN.md: each body condition against the nominal
+    # held-out episode of the same seed, so a change of body is not confused with the change of seeds.
+    lines += ['', 'Each body condition against the nominal held-out episode of the same seed: successes lost / gained '
+              '(added after review, not in the plan).', '',
+              '| Pair | Policy | Nominal held-out | ' + ' | '.join(c for c in CONDS if c != 'nominal') + ' |',
+              '| --- | --- | ---: |' + ' ---: |' * (len(CONDS) - 1)]
+    same_seed = {}
+    for pair in pairs:
+        for policy in ('teacher', 'dagger_student'):
+            nom = {int(r['seed']): int(r['task_success']) for r in g[(policy, pair, 'heldout', 'nominal')]}
+            cols = []
+            for c in CONDS:
+                if c == 'nominal':
+                    continue
+                v = {int(r['seed']): int(r['task_success']) for r in g[(policy, pair, 'heldout', c)]}
+                k = Counter((nom[x], v[x]) for x in sorted(set(nom) & set(v)))
+                same_seed['%s %s %s' % (policy, pair, c)] = dict(
+                    nominal_successes=sum(nom.values()), condition_successes=sum(v.values()),
+                    lost=k[(1, 0)], gained=k[(0, 1)], both=k[(1, 1)], neither=k[(0, 0)])
+                cols.append('%d: −%d / +%d' % (sum(v.values()), k[(1, 0)], k[(0, 1)]))
+            lines.append('| %s | %s | %d/%d | %s |' % (pair, policy, sum(nom.values()), len(nom), ' | '.join(cols)))
+    json.dump(dict(cells=summary, paired=paired, same_seed_vs_nominal=same_seed, limits_newtons=lim), open(os.path.join(RESULTS, 'student_summary.json'), 'w'), indent=1)
     open(os.path.join(RESULTS, 'STUDENT_TABLE.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 

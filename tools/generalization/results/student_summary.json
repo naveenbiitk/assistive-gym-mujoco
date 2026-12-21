@@ -397,7 +397,7 @@
      "over_limit_rise_points": 10.000000000000004,
      "fisher_p": 0.6110593016041339,
      "clear": false,
-     "verdict": "degrades"
+     "verdict": "holds"
     },
     "small": {
      "n": 50,
@@ -2107,6 +2107,840 @@
    "teacher_only": 12,
    "student_only": 8,
    "neither": 28
+  }
+ },
+ "same_seed_vs_nominal": {
+  "teacher DressingBaxter small": {
+   "nominal_successes": 40,
+   "condition_successes": 34,
+   "lost": 9,
+   "gained": 3,
+   "both": 31,
+   "neither": 7
+  },
+  "teacher DressingBaxter large": {
+   "nominal_successes": 40,
+   "condition_successes": 42,
+   "lost": 2,
+   "gained": 4,
+   "both": 38,
+   "neither": 6
+  },
+  "teacher DressingBaxter posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 45,
+   "lost": 3,
+   "gained": 8,
+   "both": 37,
+   "neither": 2
+  },
+  "teacher DressingBaxter posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 3,
+   "lost": 37,
+   "gained": 0,
+   "both": 3,
+   "neither": 10
+  },
+  "dagger_student DressingBaxter small": {
+   "nominal_successes": 33,
+   "condition_successes": 34,
+   "lost": 7,
+   "gained": 8,
+   "both": 26,
+   "neither": 9
+  },
+  "dagger_student DressingBaxter large": {
+   "nominal_successes": 33,
+   "condition_successes": 29,
+   "lost": 10,
+   "gained": 6,
+   "both": 23,
+   "neither": 11
+  },
+  "dagger_student DressingBaxter posture+": {
+   "nominal_successes": 33,
+   "condition_successes": 24,
+   "lost": 16,
+   "gained": 7,
+   "both": 17,
+   "neither": 10
+  },
+  "dagger_student DressingBaxter posture-": {
+   "nominal_successes": 33,
+   "condition_successes": 5,
+   "lost": 28,
+   "gained": 0,
+   "both": 5,
+   "neither": 17
+  },
+  "teacher DressingJaco small": {
+   "nominal_successes": 44,
+   "condition_successes": 39,
+   "lost": 10,
+   "gained": 5,
+   "both": 34,
+   "neither": 1
+  },
+  "teacher DressingJaco large": {
+   "nominal_successes": 44,
+   "condition_successes": 43,
+   "lost": 4,
+   "gained": 3,
+   "both": 40,
+   "neither": 3
+  },
+  "teacher DressingJaco posture+": {
+   "nominal_successes": 44,
+   "condition_successes": 40,
+   "lost": 9,
+   "gained": 5,
+   "both": 35,
+   "neither": 1
+  },
+  "teacher DressingJaco posture-": {
+   "nominal_successes": 44,
+   "condition_successes": 5,
+   "lost": 40,
+   "gained": 1,
+   "both": 4,
+   "neither": 5
+  },
+  "dagger_student DressingJaco small": {
+   "nominal_successes": 42,
+   "condition_successes": 24,
+   "lost": 22,
+   "gained": 4,
+   "both": 20,
+   "neither": 4
+  },
+  "dagger_student DressingJaco large": {
+   "nominal_successes": 42,
+   "condition_successes": 26,
+   "lost": 20,
+   "gained": 4,
+   "both": 22,
+   "neither": 4
+  },
+  "dagger_student DressingJaco posture+": {
+   "nominal_successes": 42,
+   "condition_successes": 8,
+   "lost": 35,
+   "gained": 1,
+   "both": 7,
+   "neither": 7
+  },
+  "dagger_student DressingJaco posture-": {
+   "nominal_successes": 42,
+   "condition_successes": 4,
+   "lost": 39,
+   "gained": 1,
+   "both": 3,
+   "neither": 7
+  },
+  "teacher DressingPR2 small": {
+   "nominal_successes": 47,
+   "condition_successes": 39,
+   "lost": 10,
+   "gained": 2,
+   "both": 37,
+   "neither": 1
+  },
+  "teacher DressingPR2 large": {
+   "nominal_successes": 47,
+   "condition_successes": 43,
+   "lost": 6,
+   "gained": 2,
+   "both": 41,
+   "neither": 1
+  },
+  "teacher DressingPR2 posture+": {
+   "nominal_successes": 47,
+   "condition_successes": 46,
+   "lost": 4,
+   "gained": 3,
+   "both": 43,
+   "neither": 0
+  },
+  "teacher DressingPR2 posture-": {
+   "nominal_successes": 47,
+   "condition_successes": 6,
+   "lost": 41,
+   "gained": 0,
+   "both": 6,
+   "neither": 3
+  },
+  "dagger_student DressingPR2 small": {
+   "nominal_successes": 42,
+   "condition_successes": 36,
+   "lost": 10,
+   "gained": 4,
+   "both": 32,
+   "neither": 4
+  },
+  "dagger_student DressingPR2 large": {
+   "nominal_successes": 42,
+   "condition_successes": 37,
+   "lost": 10,
+   "gained": 5,
+   "both": 32,
+   "neither": 3
+  },
+  "dagger_student DressingPR2 posture+": {
+   "nominal_successes": 42,
+   "condition_successes": 28,
+   "lost": 16,
+   "gained": 2,
+   "both": 26,
+   "neither": 6
+  },
+  "dagger_student DressingPR2 posture-": {
+   "nominal_successes": 42,
+   "condition_successes": 4,
+   "lost": 39,
+   "gained": 1,
+   "both": 3,
+   "neither": 7
+  },
+  "teacher DressingPanda small": {
+   "nominal_successes": 45,
+   "condition_successes": 41,
+   "lost": 8,
+   "gained": 4,
+   "both": 37,
+   "neither": 1
+  },
+  "teacher DressingPanda large": {
+   "nominal_successes": 45,
+   "condition_successes": 45,
+   "lost": 3,
+   "gained": 3,
+   "both": 42,
+   "neither": 2
+  },
+  "teacher DressingPanda posture+": {
+   "nominal_successes": 45,
+   "condition_successes": 43,
+   "lost": 7,
+   "gained": 5,
+   "both": 38,
+   "neither": 0
+  },
+  "teacher DressingPanda posture-": {
+   "nominal_successes": 45,
+   "condition_successes": 6,
+   "lost": 39,
+   "gained": 0,
+   "both": 6,
+   "neither": 5
+  },
+  "dagger_student DressingPanda small": {
+   "nominal_successes": 44,
+   "condition_successes": 24,
+   "lost": 22,
+   "gained": 2,
+   "both": 22,
+   "neither": 4
+  },
+  "dagger_student DressingPanda large": {
+   "nominal_successes": 44,
+   "condition_successes": 18,
+   "lost": 29,
+   "gained": 3,
+   "both": 15,
+   "neither": 3
+  },
+  "dagger_student DressingPanda posture+": {
+   "nominal_successes": 44,
+   "condition_successes": 6,
+   "lost": 39,
+   "gained": 1,
+   "both": 5,
+   "neither": 5
+  },
+  "dagger_student DressingPanda posture-": {
+   "nominal_successes": 44,
+   "condition_successes": 0,
+   "lost": 44,
+   "gained": 0,
+   "both": 0,
+   "neither": 6
+  },
+  "teacher DressingSawyer small": {
+   "nominal_successes": 48,
+   "condition_successes": 35,
+   "lost": 15,
+   "gained": 2,
+   "both": 33,
+   "neither": 0
+  },
+  "teacher DressingSawyer large": {
+   "nominal_successes": 48,
+   "condition_successes": 45,
+   "lost": 4,
+   "gained": 1,
+   "both": 44,
+   "neither": 1
+  },
+  "teacher DressingSawyer posture+": {
+   "nominal_successes": 48,
+   "condition_successes": 49,
+   "lost": 1,
+   "gained": 2,
+   "both": 47,
+   "neither": 0
+  },
+  "teacher DressingSawyer posture-": {
+   "nominal_successes": 48,
+   "condition_successes": 5,
+   "lost": 43,
+   "gained": 0,
+   "both": 5,
+   "neither": 2
+  },
+  "dagger_student DressingSawyer small": {
+   "nominal_successes": 36,
+   "condition_successes": 32,
+   "lost": 10,
+   "gained": 6,
+   "both": 26,
+   "neither": 8
+  },
+  "dagger_student DressingSawyer large": {
+   "nominal_successes": 36,
+   "condition_successes": 33,
+   "lost": 11,
+   "gained": 8,
+   "both": 25,
+   "neither": 6
+  },
+  "dagger_student DressingSawyer posture+": {
+   "nominal_successes": 36,
+   "condition_successes": 24,
+   "lost": 17,
+   "gained": 5,
+   "both": 19,
+   "neither": 9
+  },
+  "dagger_student DressingSawyer posture-": {
+   "nominal_successes": 36,
+   "condition_successes": 8,
+   "lost": 30,
+   "gained": 2,
+   "both": 6,
+   "neither": 12
+  },
+  "teacher FeedingBaxter small": {
+   "nominal_successes": 37,
+   "condition_successes": 38,
+   "lost": 2,
+   "gained": 3,
+   "both": 35,
+   "neither": 10
+  },
+  "teacher FeedingBaxter large": {
+   "nominal_successes": 37,
+   "condition_successes": 41,
+   "lost": 1,
+   "gained": 5,
+   "both": 36,
+   "neither": 8
+  },
+  "teacher FeedingBaxter posture+": {
+   "nominal_successes": 37,
+   "condition_successes": 36,
+   "lost": 4,
+   "gained": 3,
+   "both": 33,
+   "neither": 10
+  },
+  "teacher FeedingBaxter posture-": {
+   "nominal_successes": 37,
+   "condition_successes": 34,
+   "lost": 5,
+   "gained": 2,
+   "both": 32,
+   "neither": 11
+  },
+  "dagger_student FeedingBaxter small": {
+   "nominal_successes": 37,
+   "condition_successes": 38,
+   "lost": 2,
+   "gained": 3,
+   "both": 35,
+   "neither": 10
+  },
+  "dagger_student FeedingBaxter large": {
+   "nominal_successes": 37,
+   "condition_successes": 37,
+   "lost": 5,
+   "gained": 5,
+   "both": 32,
+   "neither": 8
+  },
+  "dagger_student FeedingBaxter posture+": {
+   "nominal_successes": 37,
+   "condition_successes": 34,
+   "lost": 7,
+   "gained": 4,
+   "both": 30,
+   "neither": 9
+  },
+  "dagger_student FeedingBaxter posture-": {
+   "nominal_successes": 37,
+   "condition_successes": 35,
+   "lost": 7,
+   "gained": 5,
+   "both": 30,
+   "neither": 8
+  },
+  "teacher FeedingJaco small": {
+   "nominal_successes": 40,
+   "condition_successes": 38,
+   "lost": 3,
+   "gained": 1,
+   "both": 37,
+   "neither": 9
+  },
+  "teacher FeedingJaco large": {
+   "nominal_successes": 40,
+   "condition_successes": 42,
+   "lost": 1,
+   "gained": 3,
+   "both": 39,
+   "neither": 7
+  },
+  "teacher FeedingJaco posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 25,
+   "lost": 21,
+   "gained": 6,
+   "both": 19,
+   "neither": 4
+  },
+  "teacher FeedingJaco posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 2,
+   "both": 37,
+   "neither": 8
+  },
+  "dagger_student FeedingJaco small": {
+   "nominal_successes": 40,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 2,
+   "both": 37,
+   "neither": 8
+  },
+  "dagger_student FeedingJaco large": {
+   "nominal_successes": 40,
+   "condition_successes": 40,
+   "lost": 3,
+   "gained": 3,
+   "both": 37,
+   "neither": 7
+  },
+  "dagger_student FeedingJaco posture+": {
+   "nominal_successes": 40,
+   "condition_successes": 26,
+   "lost": 19,
+   "gained": 5,
+   "both": 21,
+   "neither": 5
+  },
+  "dagger_student FeedingJaco posture-": {
+   "nominal_successes": 40,
+   "condition_successes": 36,
+   "lost": 7,
+   "gained": 3,
+   "both": 33,
+   "neither": 7
+  },
+  "teacher FeedingPR2 small": {
+   "nominal_successes": 34,
+   "condition_successes": 34,
+   "lost": 2,
+   "gained": 2,
+   "both": 32,
+   "neither": 14
+  },
+  "teacher FeedingPR2 large": {
+   "nominal_successes": 34,
+   "condition_successes": 34,
+   "lost": 3,
+   "gained": 3,
+   "both": 31,
+   "neither": 13
+  },
+  "teacher FeedingPR2 posture+": {
+   "nominal_successes": 34,
+   "condition_successes": 39,
+   "lost": 2,
+   "gained": 7,
+   "both": 32,
+   "neither": 9
+  },
+  "teacher FeedingPR2 posture-": {
+   "nominal_successes": 34,
+   "condition_successes": 26,
+   "lost": 10,
+   "gained": 2,
+   "both": 24,
+   "neither": 14
+  },
+  "dagger_student FeedingPR2 small": {
+   "nominal_successes": 39,
+   "condition_successes": 39,
+   "lost": 3,
+   "gained": 3,
+   "both": 36,
+   "neither": 8
+  },
+  "dagger_student FeedingPR2 large": {
+   "nominal_successes": 39,
+   "condition_successes": 38,
+   "lost": 4,
+   "gained": 3,
+   "both": 35,
+   "neither": 8
+  },
+  "dagger_student FeedingPR2 posture+": {
+   "nominal_successes": 39,
+   "condition_successes": 43,
+   "lost": 1,
+   "gained": 5,
+   "both": 38,
+   "neither": 6
+  },
+  "dagger_student FeedingPR2 posture-": {
+   "nominal_successes": 39,
+   "condition_successes": 30,
+   "lost": 11,
+   "gained": 2,
+   "both": 28,
+   "neither": 9
+  },
+  "teacher FeedingSawyer small": {
+   "nominal_successes": 45,
+   "condition_successes": 45,
+   "lost": 1,
+   "gained": 1,
+   "both": 44,
+   "neither": 4
+  },
+  "teacher FeedingSawyer large": {
+   "nominal_successes": 45,
+   "condition_successes": 44,
+   "lost": 2,
+   "gained": 1,
+   "both": 43,
+   "neither": 4
+  },
+  "teacher FeedingSawyer posture+": {
+   "nominal_successes": 45,
+   "condition_successes": 44,
+   "lost": 3,
+   "gained": 2,
+   "both": 42,
+   "neither": 3
+  },
+  "teacher FeedingSawyer posture-": {
+   "nominal_successes": 45,
+   "condition_successes": 43,
+   "lost": 3,
+   "gained": 1,
+   "both": 42,
+   "neither": 4
+  },
+  "dagger_student FeedingSawyer small": {
+   "nominal_successes": 34,
+   "condition_successes": 36,
+   "lost": 2,
+   "gained": 4,
+   "both": 32,
+   "neither": 12
+  },
+  "dagger_student FeedingSawyer large": {
+   "nominal_successes": 34,
+   "condition_successes": 35,
+   "lost": 4,
+   "gained": 5,
+   "both": 30,
+   "neither": 11
+  },
+  "dagger_student FeedingSawyer posture+": {
+   "nominal_successes": 34,
+   "condition_successes": 39,
+   "lost": 1,
+   "gained": 6,
+   "both": 33,
+   "neither": 10
+  },
+  "dagger_student FeedingSawyer posture-": {
+   "nominal_successes": 34,
+   "condition_successes": 33,
+   "lost": 4,
+   "gained": 3,
+   "both": 30,
+   "neither": 13
+  },
+  "teacher ScratchItchBaxter small": {
+   "nominal_successes": 24,
+   "condition_successes": 20,
+   "lost": 9,
+   "gained": 5,
+   "both": 15,
+   "neither": 21
+  },
+  "teacher ScratchItchBaxter large": {
+   "nominal_successes": 24,
+   "condition_successes": 20,
+   "lost": 7,
+   "gained": 3,
+   "both": 17,
+   "neither": 23
+  },
+  "teacher ScratchItchBaxter posture+": {
+   "nominal_successes": 24,
+   "condition_successes": 14,
+   "lost": 14,
+   "gained": 4,
+   "both": 10,
+   "neither": 22
+  },
+  "teacher ScratchItchBaxter posture-": {
+   "nominal_successes": 24,
+   "condition_successes": 16,
+   "lost": 11,
+   "gained": 3,
+   "both": 13,
+   "neither": 23
+  },
+  "dagger_student ScratchItchBaxter small": {
+   "nominal_successes": 8,
+   "condition_successes": 5,
+   "lost": 4,
+   "gained": 1,
+   "both": 4,
+   "neither": 41
+  },
+  "dagger_student ScratchItchBaxter large": {
+   "nominal_successes": 8,
+   "condition_successes": 7,
+   "lost": 3,
+   "gained": 2,
+   "both": 5,
+   "neither": 40
+  },
+  "dagger_student ScratchItchBaxter posture+": {
+   "nominal_successes": 8,
+   "condition_successes": 6,
+   "lost": 5,
+   "gained": 3,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchBaxter posture-": {
+   "nominal_successes": 8,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 3,
+   "both": 2,
+   "neither": 39
+  },
+  "teacher ScratchItchPR2 small": {
+   "nominal_successes": 17,
+   "condition_successes": 9,
+   "lost": 10,
+   "gained": 2,
+   "both": 7,
+   "neither": 31
+  },
+  "teacher ScratchItchPR2 large": {
+   "nominal_successes": 17,
+   "condition_successes": 18,
+   "lost": 5,
+   "gained": 6,
+   "both": 12,
+   "neither": 27
+  },
+  "teacher ScratchItchPR2 posture+": {
+   "nominal_successes": 17,
+   "condition_successes": 22,
+   "lost": 5,
+   "gained": 10,
+   "both": 12,
+   "neither": 23
+  },
+  "teacher ScratchItchPR2 posture-": {
+   "nominal_successes": 17,
+   "condition_successes": 11,
+   "lost": 9,
+   "gained": 3,
+   "both": 8,
+   "neither": 30
+  },
+  "dagger_student ScratchItchPR2 small": {
+   "nominal_successes": 10,
+   "condition_successes": 10,
+   "lost": 4,
+   "gained": 4,
+   "both": 6,
+   "neither": 36
+  },
+  "dagger_student ScratchItchPR2 large": {
+   "nominal_successes": 10,
+   "condition_successes": 12,
+   "lost": 5,
+   "gained": 7,
+   "both": 5,
+   "neither": 33
+  },
+  "dagger_student ScratchItchPR2 posture+": {
+   "nominal_successes": 10,
+   "condition_successes": 16,
+   "lost": 5,
+   "gained": 11,
+   "both": 5,
+   "neither": 29
+  },
+  "dagger_student ScratchItchPR2 posture-": {
+   "nominal_successes": 10,
+   "condition_successes": 7,
+   "lost": 7,
+   "gained": 4,
+   "both": 3,
+   "neither": 36
+  },
+  "teacher ScratchItchPanda small": {
+   "nominal_successes": 18,
+   "condition_successes": 17,
+   "lost": 8,
+   "gained": 7,
+   "both": 10,
+   "neither": 25
+  },
+  "teacher ScratchItchPanda large": {
+   "nominal_successes": 18,
+   "condition_successes": 19,
+   "lost": 8,
+   "gained": 9,
+   "both": 10,
+   "neither": 23
+  },
+  "teacher ScratchItchPanda posture+": {
+   "nominal_successes": 18,
+   "condition_successes": 21,
+   "lost": 9,
+   "gained": 12,
+   "both": 9,
+   "neither": 20
+  },
+  "teacher ScratchItchPanda posture-": {
+   "nominal_successes": 18,
+   "condition_successes": 13,
+   "lost": 11,
+   "gained": 6,
+   "both": 7,
+   "neither": 26
+  },
+  "dagger_student ScratchItchPanda small": {
+   "nominal_successes": 9,
+   "condition_successes": 9,
+   "lost": 3,
+   "gained": 3,
+   "both": 6,
+   "neither": 38
+  },
+  "dagger_student ScratchItchPanda large": {
+   "nominal_successes": 9,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 2,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchPanda posture+": {
+   "nominal_successes": 9,
+   "condition_successes": 7,
+   "lost": 7,
+   "gained": 5,
+   "both": 2,
+   "neither": 36
+  },
+  "dagger_student ScratchItchPanda posture-": {
+   "nominal_successes": 9,
+   "condition_successes": 3,
+   "lost": 7,
+   "gained": 1,
+   "both": 2,
+   "neither": 40
+  },
+  "teacher ScratchItchSawyer small": {
+   "nominal_successes": 13,
+   "condition_successes": 12,
+   "lost": 6,
+   "gained": 5,
+   "both": 7,
+   "neither": 32
+  },
+  "teacher ScratchItchSawyer large": {
+   "nominal_successes": 13,
+   "condition_successes": 16,
+   "lost": 3,
+   "gained": 6,
+   "both": 10,
+   "neither": 31
+  },
+  "teacher ScratchItchSawyer posture+": {
+   "nominal_successes": 13,
+   "condition_successes": 14,
+   "lost": 4,
+   "gained": 5,
+   "both": 9,
+   "neither": 32
+  },
+  "teacher ScratchItchSawyer posture-": {
+   "nominal_successes": 13,
+   "condition_successes": 8,
+   "lost": 8,
+   "gained": 3,
+   "both": 5,
+   "neither": 34
+  },
+  "dagger_student ScratchItchSawyer small": {
+   "nominal_successes": 7,
+   "condition_successes": 9,
+   "lost": 4,
+   "gained": 6,
+   "both": 3,
+   "neither": 37
+  },
+  "dagger_student ScratchItchSawyer large": {
+   "nominal_successes": 7,
+   "condition_successes": 7,
+   "lost": 4,
+   "gained": 4,
+   "both": 3,
+   "neither": 39
+  },
+  "dagger_student ScratchItchSawyer posture+": {
+   "nominal_successes": 7,
+   "condition_successes": 10,
+   "lost": 3,
+   "gained": 6,
+   "both": 4,
+   "neither": 37
+  },
+  "dagger_student ScratchItchSawyer posture-": {
+   "nominal_successes": 7,
+   "condition_successes": 5,
+   "lost": 6,
+   "gained": 4,
+   "both": 1,
+   "neither": 39
   }
  },
  "limits_newtons": {

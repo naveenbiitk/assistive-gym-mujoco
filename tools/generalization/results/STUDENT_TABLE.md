@@ -55,3 +55,34 @@
 | ScratchItchPanda | posture+ | 3 | 18 | 4 | 25 |
 | ScratchItchSawyer | posture- | 2 | 6 | 3 | 39 |
 | ScratchItchSawyer | posture+ | 2 | 12 | 8 | 28 |
+
+Each body condition against the nominal held-out episode of the same seed: successes lost / gained (added after review, not in the plan).
+
+| Pair | Policy | Nominal held-out | small | large | posture+ | posture- |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| DressingBaxter | teacher | 40/50 | 34: −9 / +3 | 42: −2 / +4 | 45: −3 / +8 | 3: −37 / +0 |
+| DressingBaxter | dagger_student | 33/50 | 34: −7 / +8 | 29: −10 / +6 | 24: −16 / +7 | 5: −28 / +0 |
+| DressingJaco | teacher | 44/50 | 39: −10 / +5 | 43: −4 / +3 | 40: −9 / +5 | 5: −40 / +1 |
+| DressingJaco | dagger_student | 42/50 | 24: −22 / +4 | 26: −20 / +4 | 8: −35 / +1 | 4: −39 / +1 |
+| DressingPR2 | teacher | 47/50 | 39: −10 / +2 | 43: −6 / +2 | 46: −4 / +3 | 6: −41 / +0 |
+| DressingPR2 | dagger_student | 42/50 | 36: −10 / +4 | 37: −10 / +5 | 28: −16 / +2 | 4: −39 / +1 |
+| DressingPanda | teacher | 45/50 | 41: −8 / +4 | 45: −3 / +3 | 43: −7 / +5 | 6: −39 / +0 |
+| DressingPanda | dagger_student | 44/50 | 24: −22 / +2 | 18: −29 / +3 | 6: −39 / +1 | 0: −44 / +0 |
+| DressingSawyer | teacher | 48/50 | 35: −15 / +2 | 45: −4 / +1 | 49: −1 / +2 | 5: −43 / +0 |
+| DressingSawyer | dagger_student | 36/50 | 32: −10 / +6 | 33: −11 / +8 | 24: −17 / +5 | 8: −30 / +2 |
+| FeedingBaxter | teacher | 37/50 | 38: −2 / +3 | 41: −1 / +5 | 36: −4 / +3 | 34: −5 / +2 |
+| FeedingBaxter | dagger_student | 37/50 | 38: −2 / +3 | 37: −5 / +5 | 34: −7 / +4 | 35: −7 / +5 |
+| FeedingJaco | teacher | 40/50 | 38: −3 / +1 | 42: −1 / +3 | 25: −21 / +6 | 39: −3 / +2 |
+| FeedingJaco | dagger_student | 40/50 | 39: −3 / +2 | 40: −3 / +3 | 26: −19 / +5 | 36: −7 / +3 |
+| FeedingPR2 | teacher | 34/50 | 34: −2 / +2 | 34: −3 / +3 | 39: −2 / +7 | 26: −10 / +2 |
+| FeedingPR2 | dagger_student | 39/50 | 39: −3 / +3 | 38: −4 / +3 | 43: −1 / +5 | 30: −11 / +2 |
+| FeedingSawyer | teacher | 45/50 | 45: −1 / +1 | 44: −2 / +1 | 44: −3 / +2 | 43: −3 / +1 |
+| FeedingSawyer | dagger_student | 34/50 | 36: −2 / +4 | 35: −4 / +5 | 39: −1 / +6 | 33: −4 / +3 |
+| ScratchItchBaxter | teacher | 24/50 | 20: −9 / +5 | 20: −7 / +3 | 14: −14 / +4 | 16: −11 / +3 |
+| ScratchItchBaxter | dagger_student | 8/50 | 5: −4 / +1 | 7: −3 / +2 | 6: −5 / +3 | 5: −6 / +3 |
+| ScratchItchPR2 | teacher | 17/50 | 9: −10 / +2 | 18: −5 / +6 | 22: −5 / +10 | 11: −9 / +3 |
+| ScratchItchPR2 | dagger_student | 10/50 | 10: −4 / +4 | 12: −5 / +7 | 16: −5 / +11 | 7: −7 / +4 |
+| ScratchItchPanda | teacher | 18/50 | 17: −8 / +7 | 19: −8 / +9 | 21: −9 / +12 | 13: −11 / +6 |
+| ScratchItchPanda | dagger_student | 9/50 | 9: −3 / +3 | 5: −6 / +2 | 7: −7 / +5 | 3: −7 / +1 |
+| ScratchItchSawyer | teacher | 13/50 | 12: −6 / +5 | 16: −3 / +6 | 14: −4 / +5 | 8: −8 / +3 |
+| ScratchItchSawyer | dagger_student | 7/50 | 9: −4 / +6 | 7: −4 / +4 | 10: −3 / +6 | 5: −6 / +4 |
