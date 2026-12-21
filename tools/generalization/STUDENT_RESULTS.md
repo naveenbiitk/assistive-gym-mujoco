@@ -63,13 +63,20 @@ Per robot, student, held-out (drop against development in points; * clear at Fis
 
 ## Verdicts by the rule of `PLAN.md` (13 cells a condition)
 
-| Condition | Teacher: holds / degrades (clear drops) | Student: holds / degrades (clear drops) |
-| --- | --- | --- |
-| nominal | 12 / 1 (1) | 12 / 1 (1) |
-| small | 10 / 3 (2) | 10 / 3 (2) |
-| large | 9 / 4 (1) | 7 / 6 (3) |
-| posture + | 8 / 5 (1) | 5 / 8 (5) |
-| posture − | 4 / 9 (7) | 5 / 8 (6) |
+| Condition | Teacher: holds / degrades (clear drops) | of the holds, borderline † | Student: holds / degrades (clear drops) | of the holds, borderline † |
+| --- | --- | --- | --- | --- |
+| nominal | 12 / 1 (1) | 3: FeedingJaco, FeedingPR2, ScratchItchSawyer | 12 / 1 (1) | 2: DressingPR2, DressingSawyer |
+| small | 10 / 3 (2) | 2: DressingPR2, FeedingPR2 | 10 / 3 (2) | 1: FeedingJaco |
+| large | 9 / 4 (1) | 2: DressingSawyer, FeedingJaco | 7 / 6 (3) | 0 |
+| posture + | 8 / 5 (1) | 0 | 5 / 8 (5) | 0 |
+| posture − | 4 / 9 (7) | 0 | 5 / 8 (6) | 0 |
+
+† **Borderline:** the frozen verdict is *holds*, but the success drop or the over-limit rise is exactly 10 points, so one more
+episode out of 50 would make it a degradation. These are not clean holds. The student's DressingPR2 on nominal held-out seeds
+is one of them (over-limit 9 → 14 of 50; success 39 → 42) and is the cell whose verdict was corrected after review. Ten cells
+are on the line in all, seven of the teacher's and three of the student's; they are marked † in `results/STUDENT_TABLE.md`
+and `borderline` in `results/student_summary.json`. Flag asked for on the agents call; the frozen rule and verdicts are
+unchanged.
 
 The two too-weak ScratchItch cells are counted here as the rule gives them, and should be read as not informative.
 
@@ -95,7 +102,8 @@ No episode was rerun and no count of successes changed. What changed:
 
 1. The verdict rule is now compared on counts. A rise of exactly 10 points (DressingPR2 student, nominal, over-limit 9 → 14 of
    50) had been computed as 10.000000000000004 and called a degradation; it holds. Student nominal: 12 hold, 1 degrades (was
-   11 / 2). No teacher verdict changed. `test_summarize_student.py` covers the boundary.
+   11 / 2). No teacher verdict changed. `test_summarize_student.py` covers the boundary. That cell sits exactly on the line
+   and is flagged borderline (†) with the nine others that do.
 2. Points 2 and 3 and the Feeding line above now follow the full rule, contact included: the teacher's DressingPanda degrades
    under posture + by contact, the student degrades on all five Dressing robots on the large body, and the Feeding teacher
    degrades in two size cells where the student holds.

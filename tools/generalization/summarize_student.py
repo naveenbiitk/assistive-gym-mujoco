@@ -45,6 +45,15 @@ def holds(dev, h):
             and 100 * (h['over_limit'] * d - dev['over_limit'] * n) <= 10 * d * n)
 
 
+def on_the_line(dev, h):
+    """A cell that holds with the success drop or the over-limit rise at exactly 10 points: one more episode would flip it.
+
+    The frozen verdict stays 'holds'; this only marks it as borderline (asked for on the agents call, 2026-12-20)."""
+    d, n = dev['n'], h['n']
+    return holds(dev, h) and (100 * (dev['successes'] * n - h['successes'] * d) == 10 * d * n
+                              or 100 * (h['over_limit'] * d - dev['over_limit'] * n) == 10 * d * n)
+
+
 def main():
     lim = limits()
     srows = read('student_dev_episodes.csv') + read('student_heldout_episodes.csv')
@@ -70,14 +79,16 @@ def main():
                 p = fisher_exact([[dev['successes'], dev['n'] - dev['successes']],
                                   [h['successes'], h['n'] - h['successes']]])[1]
                 h.update(drop_points=drop, over_limit_rise_points=over_up, fisher_p=p, clear=bool(p < 0.05),
-                         verdict='holds' if holds(dev, h) else 'degrades')
+                         verdict='holds' if holds(dev, h) else 'degrades', borderline=bool(on_the_line(dev, h)))
                 entry['heldout'][c] = h
-                cols.append('%d/%d (%+.0f%s), %d%s' % (h['successes'], h['n'], -drop, '*' if p < 0.05 else '',
-                                                       h['over_limit'], ', %d no start' % h['errors'] if h['errors'] else ''))
+                cols.append('%d/%d (%+.0f%s), %d%s%s' % (h['successes'], h['n'], -drop, '*' if p < 0.05 else '',
+                                                         h['over_limit'], ', %d no start' % h['errors'] if h['errors'] else '',
+                                                         ' †' if h['borderline'] else ''))
             summary.append(entry)
             lines.append('| %s | %g | %s | %d/%d%s | %d | %s |' % (
                 pair, lim[pair], policy, dev['successes'], dev['n'], ' (too weak)' if entry['too_weak'] else '',
                 dev['over_limit'], ' | '.join(cols)))
+    lines += ['', '† holds by the rule, with the success drop or the over-limit rise at exactly 10 points (borderline).']
     lines += ['', '| Pair | Condition | Both succeed | Teacher only | Student only | Neither |', '| --- | --- | ---: | ---: | ---: | ---: |']
     paired = {}
     for pair in pairs:
