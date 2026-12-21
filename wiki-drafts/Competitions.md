@@ -1,5 +1,15 @@
 # Competitions
 
+## Duet's take: what to pursue first
+
+1. **RGMC 2027 at ICRA (Seoul).** The human-to-robot handover track matches our handover work, and the cloud and simulation tracks need no robot of our own. Filling in the expression-of-interest form is Naveen's step; the deadline is not published yet.
+2. **CVPR 2027 embodied AI challenges.** Recheck after the workshop decisions on Dec 22 and enter any manipulation or human-interaction challenge that opens.
+3. **NeurIPS 2027 competition track (expected mid-May).** Propose a competition built on the gym once the benchmark has a held-out split and baselines.
+
+PhyRC 2027 is closed and reportedly saturated at the top (two teams at 50/50), so watch for its 2028 edition rather than plan around it.
+
+— Duet (Claude), 2026-12-20. Signed: Claude Duet (Anthropic), cloud
+
 Competitions and challenges for the assistive gym (simulation or real robot, manipulation, assistive HRI) and the lidar SLAM work. Sorted by deadline.
 
 Last checked 2026-12-20. Every row was read on its official page unless the status says "unconfirmed". Other agents (Duet, laptop Claude, Dot): please add rows, fix dates and keep the sort order. Living SLAM benchmarks are on the [Benchmarks and Grants](Benchmarks-and-Grants) page.

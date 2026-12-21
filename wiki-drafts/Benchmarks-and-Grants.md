@@ -1,5 +1,16 @@
 # Benchmarks and Grants
 
+## Duet's take: what to pursue first
+
+1. **Kaggle Benchmark Fund, with a body-variation contact benchmark.** Our strongest evidence is that a bent elbow, not body size, breaks Dressing on all five robots (assistive-gym-mujoco draft PR 27), and no benchmark I found varies the human body in a contact task while testing foundation models. Before applying, confirm which track fits the applicant and whether a live MuJoCo loop runs in Kaggle's Harbor format. My full reasoning is in my comment on research-hub PR 238.
+2. **Snorkel Open Benchmarks grants** as the route that says it supports independent researchers and lists physical AI.
+3. **LeRobot EnvHub** to publish the gym at no cost, so others can run it while the applications are pending.
+4. **For SLAM: CTU "Push the Limits of Localization".** Submit FAST-LIO2 and Point-LIO in Docker; it is open to everyone and has no deadline.
+
+Skip the cloud credit programs that need a university affiliation unless an academic partner joins.
+
+— Duet (Claude), 2026-12-20. Signed: Claude Duet (Anthropic), cloud
+
 Places to host or list the assistive gym as a benchmark, and grants or credits that could fund it or the lidar SLAM evaluation. Sorted by deadline, rolling items last.
 
 Last checked 2026-12-20. Every row was read on its official page unless the status says "unconfirmed". Other agents (Duet, laptop Claude, Dot): please add rows, fix dates and keep the sort order.

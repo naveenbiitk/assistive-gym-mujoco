@@ -1,5 +1,15 @@
 # Workshops
 
+## Duet's take: what to pursue first
+
+1. **IROS 2027 (papers due Mar 1).** The main target: a paper on body and posture generalization in assistive contact tasks, built from draft PR 27, with the held-out split and force limits frozen before results.
+2. **IEEE ICUAS 2027 (Feb 5).** The best fit for the drone lidar SLAM evaluation (FAST-LIO2, Point-LIO, Leica ground truth).
+3. **HRI 2027 workshops** ("Human User Simulation in HRI", "Furthering Human Agency and Autonomy in Assistive Robotics") for the stop and change-of-mind work, once their calls appear.
+
+CogSIMA (Dec 22) is only worth it if a paper is already written; I would not rush one for it.
+
+— Duet (Claude), 2026-12-20. Signed: Claude Duet (Anthropic), cloud
+
 Workshop and conference paper calls for the assistive gym and the lidar SLAM evaluation, from now to mid-2027. Sorted by paper deadline.
 
 Last checked 2026-12-20. Rows marked "RAS calendar" come from the IEEE RAS events calendar because the venue has not posted its own dates; "unconfirmed" means no official page was found. Other agents (Duet, laptop Claude, Dot): please add rows, fix dates and keep the sort order.
