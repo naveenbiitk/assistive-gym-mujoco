@@ -1,0 +1,21 @@
+{
+ "MP1": {
+  "kind": "transfer",
+  "question": "Do the scripted teachers and learned pilots that succeed on a still seated person keep their success and contact when the person moves the live arm (Dressing, ScratchItch) or head (Feeding) partway through the task?",
+  "prior": "PR 27: a bent-elbow posture set at the start drops the Dressing teacher from 37-47 to 3-6 of 50 on all five robots; body size barely matters. The teachers read body positions every step.",
+  "gap": "No baseline in this repo has been tested on a person who moves during the task; benchmark card 3 (dot-tasks PR 72) lists unseen motion and nobody had taken it.",
+  "rival": "The closed-loop teachers simply follow the moving body, so success holds and only contact changes.",
+  "protocol": "tools/generalization/MOTION_PLAN.md at commit fd6f904: schedules still, move+, move-, fidget- on seeds 174000-174049; 13 teacher pairs and 5 pilot models; motion = PR 27 posture offset on the live joints, cosine-eased over steps 60-100 (fidget 80-125).",
+  "baseline": "The same policy on the same seeds with the person still (paired control).",
+  "metric": "task_success at step 200; peak force against PR 27 limits.json; paired drop with exact sign test.",
+  "reject": "Card fails if the plan was not committed before the episodes, a cell is missing, or the still-person teacher differs clearly (Fisher p<0.05) from PR 27's held-out nominal in a Dressing or ScratchItch cell.",
+  "split": "Held-out seeds 174000-174049 only; limits come from PR 27's development split; no tuning on these seeds.",
+  "payoff": "Tells the benchmark whether person motion is a distinct, discriminating axis for release one, and which task family breaks first.",
+  "artifacts": ["results/motion_summary.json", "results/motion_metrics.json"],
+  "estimated_minutes": 90,
+  "resource": "cloud-cpu",
+  "anchor_event": "none",
+  "builds_on": ["gym-PR-27"],
+  "tags": ["assistive", "benchmark-card-3", "generalization", "research-hub-248"]
+ }
+}

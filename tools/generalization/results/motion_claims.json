@@ -1,0 +1,32 @@
+[
+ {
+  "claim": "Dressing teacher breaks under mid-task elbow bend on robots",
+  "value": "5",
+  "source": "results/motion_metrics.json#dressing_teacher_move_minus_breaks"
+ },
+ {
+  "claim": "Dressing teacher holds under move+ on robots",
+  "value": "5",
+  "source": "results/motion_metrics.json#dressing_teacher_move_plus_holds"
+ },
+ {
+  "claim": "Feeding and ScratchItch teacher cells holding under all three motions",
+  "value": "8",
+  "source": "results/motion_metrics.json#feeding_scratch_teacher_cells_holding_all"
+ },
+ {
+  "claim": "DressingSawyer teacher still successes",
+  "value": "41",
+  "source": "results/motion_metrics.json#cells.teacher/DressingSawyer.still"
+ },
+ {
+  "claim": "DressingSawyer teacher move- successes",
+  "value": "21",
+  "source": "results/motion_metrics.json#cells.teacher/DressingSawyer.move-.success"
+ },
+ {
+  "claim": "card outcome",
+  "value": "fail",
+  "source": "results/motion_metrics.json#card_outcome"
+ }
+]
