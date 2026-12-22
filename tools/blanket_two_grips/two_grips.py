@@ -48,6 +48,17 @@ ENDINGS = {
     'wrist_first3': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 30), ((0,), 0))),  # the wrist grip 3 s before the elbow grip
     'slow': dict(extra=0.0, glide=0.0, lower=0.03, release=(((0, 1), 0),)),                  # lower at 3 cm/s instead of 15
 }
+# Card 290: the way down. down='below': each grip goes down to `clear` m above the blanket straight below its own end point
+# (the highest start position of the blanket within 4.5 cm, or if none so near, the mean of the nearest three weighted by
+# 1/distance), not above the highest blanket within 10 cm. arc (m): the edge also moves this far inward while it sinks, on a
+# quarter ellipse (first mostly down, at the bottom mostly inward), in ARC_STEPS pieces; no piece goes below `clear` above the
+# blanket under it.
+ARC_STEPS = 6
+ENDINGS.update({
+    'low3': dict(ENDINGS['two'], down='below', clear=0.03),                 # (a)
+    'low15': dict(ENDINGS['two'], down='below', clear=0.015),               # (b)
+    'arc6': dict(ENDINGS['two'], down='below', clear=0.03, arc=0.06),       # (c) 6 cm inward while sinking
+})
 
 
 def make_env(scene='task'):
@@ -150,7 +161,34 @@ class Fold:
         over = up + carry - glide
         low = over + glide - drop
         self.way, self.wait, self.lower = [up, over, low], PAUSE, e['lower']
+        if e.get('down') == 'below':
+            self.way = [up, over] + self.way_down(v, over, n, e)
         self.release = [list(r) for r in e['release']]
+
+    @staticmethod
+    def floor(v, xy):
+        """Height of the blanket (start position) straight below the point xy."""
+        d = np.linalg.norm(v[:, :2] - xy, axis=1)
+        if (d < 0.045).any():
+            return float(v[d < 0.045, 2].max())
+        i = np.argsort(d)[:3]
+        w = 1 / np.maximum(d[i], 1e-3)
+        return float((v[i, 2] * w).sum() / w.sum())
+
+    def way_down(self, v, over, n, e):
+        clr, arc = e.get('clear', CLEAR), e.get('arc', 0.0)
+        K = ARC_STEPS if arc else 1
+        end = over + np.r_[arc * n, 0.0]
+        z_end = np.array([self.floor(v, p[:2]) + clr for p in end])
+        way = []
+        for j in range(1, K + 1):
+            th = 0.5 * np.pi * j / K
+            p = over + np.r_[arc * (1 - np.cos(th)) * n, 0.0] if arc else over.copy()
+            frac = np.sin(th) if arc else 1.0
+            p[:, 2] = over[:, 2] - frac * (over[:, 2] - z_end)
+            p[:, 2] = np.maximum(p[:, 2], [self.floor(v, q[:2]) + clr for q in p])
+            way.append(p)
+        return way
 
     def act(self, env):
         if env.goal is None or not np.allclose(env.sim.data.mocap_pos[env.grip_mocap], env.goal, atol=1e-4):
