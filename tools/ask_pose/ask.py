@@ -21,10 +21,12 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
 # when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or not dressed when the clock passes `late`)
-# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path after it; tries: pauses at most (after the first one only 'back')
+# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path after it; tries: pauses at most. After the first pause the
+# robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {
     'never': dict(when=''),
     'start': dict(when='start', what='ask'),
+    'start back 85': dict(when='start', what='ask', to=85, tries=4),
     'ask hold': dict(when='trouble', what='ask', to=200, tries=3),
     'ask 85': dict(when='trouble', what='ask', to=85, tries=3),
     'ask 60': dict(when='trouble', what='ask', to=60, tries=3),
@@ -95,7 +97,8 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=150, to=200, path='a
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            why_now = 'start' if when == 'start' and n == 0 else 'force' if when == 'trouble' and force > at * limit else 'late' if when == 'trouble' and t >= late else ''
+            watch = when == 'trouble' or when == 'start' and pauses
+            why_now = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= late else ''
             if why_now:
                 pauses += 1
                 do = what if pauses == 1 else 'back'
@@ -105,7 +108,7 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=150, to=200, path='a
                     arm.ask(GOAL)
                 if pauses == 1:
                     asked, why, before = n, why_now, round(peak, 3)
-                if when != 'start':
+                if why_now != 'start':
                     offset, script = script.offset, PathTeacher(see, **PATHS[path])
                     script.offset = offset
         if n > until:
