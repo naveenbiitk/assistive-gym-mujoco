@@ -47,6 +47,8 @@ LIFE = {'old robot': ('adaptive up far', 0.0, 0.0, 1.0), 'old robot, averages': 
 NEW, OLD, SILENT = 'realistic robot', 'old robot, averages', 'realistic robot, never asks'
 REALISTIC = {**{k: LIFE[k] for k in ('old robot', OLD, 'asks, no sight', 'asks, perfect sight')}, NEW: LIFE['asks, camera, stop 0.7'], SILENT: ('ML up fit 0.7', 0.0, 0.0, 1.0, 6.0, _K)}      # the test of REALISTIC_PLAN.md
 
+JOINTS = {h + ', joints apart': (*REALISTIC[h], *(None,) * (6 - len(REALISTIC[h])), True) for h in (OLD, NEW, 'asks, no sight')}      # card 312
+
 
 class Eyes(Clock):
     """The environment with the sleeve as the robot sees it. How far the sleeve is up the arm comes from the seen middle of the sleeve and the told arm."""
@@ -81,7 +83,7 @@ class Eyes(Clock):
     @property
     def sleeve_state(self):
         d = self.env.sim.data
-        elbow, shoulder = (d.xpos[i] + self.told.wrong for i in (self.env.elbow_id, self.env.shoulder_id)) if self.told.mean is None else (self.told.mean[1], self.told.mean[0])
+        elbow, shoulder = (d.xpos[i] + w for i, w in zip((self.env.elbow_id, self.env.shoulder_id), np.broadcast_to(self.told.wrong, (3, 3))[[1, 0]])) if self.told.mean is None else (self.told.mean[1], self.told.mean[0])
         length = np.linalg.norm(shoulder - elbow)
         along = float((self.seen - elbow) @ (shoulder - elbow) / length)
         aside = np.linalg.norm(self.seen - elbow - along * (shoulder - elbow) / length)
@@ -89,13 +91,16 @@ class Eyes(Clock):
         return dict(self.env.sleeve_state, upperarm_in_sleeve=on, distance_along_upperarm=along, upperarm_length=length)
 
 
-def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
+def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None, joints=False):
     env.reset(seed=p)
     u, r = env.unwrapped, np.random.default_rng([p, 304])
     u.EPISODE_STEPS = PLAN + WAIT + 2
     off, v = r.normal(0, READ), r.normal(size=3)               # the same errors for every way
     see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
-    script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
+    r3 = np.random.default_rng([p, 312])
+    if joints:                                                 # shoulder, elbow and wrist each with an error of their own (card 312)
+        v = r3.normal(size=(3, 3))
+    script.env, script.wrong = see, WRONG * v / np.linalg.norm(v, axis=-1, keepdims=True)
     if sight is not None:
         see = script.env = Eyes(u, p, **sight)
         see.told = script
@@ -103,7 +108,7 @@ def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
             script.feedback = 0.0
     script.smooth = mean
     shift, r2, keep = script.wrong, np.random.default_rng([p, 307]), np.exp(-0.1)
-    w = r2.normal(size=3)
+    w = r3.normal(size=(3, 3)) if joints else r2.normal(size=3)
     raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
     asked = waiting = raised + off < below
     if asked:
@@ -114,7 +119,7 @@ def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
         if sink:
             arm.by = max(0.0, by - min(sink, by) * see.iteration / PLAN)
         if wander:
-            script.wrong, w = shift + 0.01 * wander * w, keep * w + np.sqrt(1 - keep ** 2) * r2.normal(size=3)
+            script.wrong, w = shift + 0.01 * wander * w, keep * w + np.sqrt(1 - keep ** 2) * (r3 if joints else r2).normal(size=w.shape)
         arm.step()
         if sight is not None:
             see.look()
@@ -139,7 +144,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE, **REALISTIC}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE, **REALISTIC, **JOINTS}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -238,7 +243,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE, 'realistic': REALISTIC}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE, 'realistic': REALISTIC, 'joints': JOINTS}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)

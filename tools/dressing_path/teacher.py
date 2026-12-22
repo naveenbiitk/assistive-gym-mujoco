@@ -77,7 +77,7 @@ class PathTeacher(DressingTeacher):
         if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
         if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
             self.mean = np.array(arm) if self.mean is None else self.mean + max(1 / (self.count + 1), 0.1 / self.smooth) * (np.array(arm) - self.mean)
             self.count, arm = self.count + 1, list(self.mean)
