@@ -64,11 +64,23 @@ class Reach(Arm):
 
 
 class OneRobot(TwoRobots):
+    pull_to = None                            # share of the upper arm at which an arm stops; None: the benchmark's threshold
     own_trunk = False                         # 'lower': forearms and hands can press on the robot's own trunk
 
     def __init__(self, bent=0.0, person=None, places=BASES, starts=48):
         self.places = places
         super().__init__('baxter', 'baxter', bent, person, bases=dict.fromkeys(SIDES, places[0]), starts=starts)
+
+    def held(self, s):
+        return super().held(s) if self.pull_to is None else self.far[s] >= self.pull_to
+
+    def step(self, path):
+        done = super().step(path)
+        if self.pull_to is not None:
+            from tools.two_robot_sleeves.end import look
+            now = look(self)
+            self.far = {s: max(self.far[s], now[s][2]) for s in SIDES}
+        return done
 
     def env_id(self):
         return 'one_robot/Baxter-v0'
@@ -156,14 +168,17 @@ class OneRobot(TwoRobots):
         return None
 
     def _take_hold(self):
+        self.far = dict.fromkeys(SIDES, 0.0)
         super()._take_hold()
         self.bits(trunk=self.own_trunk)
-        self.trunk_steps = 0
+        self.trunk_steps, self.peak_every = 0, 0.0
 
     def _feel(self):
-        """Also: in how many physics steps an arm presses on its own trunk."""
+        """Also: in how many physics steps an arm presses on its own trunk, and the cloth's peak force on the person over every
+        physics step (``peak`` reads it once every 0.1 s)."""
         super()._feel()
-        d = self.env.sim.data
+        d, e = self.env.sim.data, self.env
+        self.peak_every = max(self.peak_every, sum(float(np.linalg.norm(c[2])) for k in self.flexes for c in e.sim.flex_contacts(k, e.human_geoms)))
         g = d.contact.geom[:d.ncon]
         k = np.where(g >= 0, self.kinds[g], 0)
         self.trunk_steps += bool(((k.max(axis=1, initial=0) == 5) & np.isin(k.min(axis=1, initial=9), (3, 4)) & (d.contact.efc_address[:d.ncon] >= 0)).any())
