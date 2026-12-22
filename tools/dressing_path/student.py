@@ -28,6 +28,11 @@ PAIRS = ['Dressing' + r for r in R.ROBOTS]
 BODIES = {'one': [(1.0, 0.0)],
           'varied': [(1.0, 0.0), (0.88, 0.0), (0.94, 0.0), (1.06, 0.0), (1.12, 0.0), (1.0, -1.1), (1.0, -0.55),
                      (1.0, 0.55), (1.0, 1.1), (0.94, -0.55), (0.94, 0.55), (1.06, -0.55), (1.06, 0.55)]}
+# 'free' (card 283): elbow 68 to 114 degrees, upper arm raised 25 to 65 and size 0.88 to 1.12, each in 26 even steps in an
+# order of its own (seed chosen for the least correlation, below 0.02); in 'varied' a high arm only came with a straighter elbow
+_r = np.random.default_rng(2091)
+_u = [(_r.permutation(26) + 0.5) / 26 for _ in range(3)]
+BODIES['free'] = [(round(float(0.88 + 0.24 * x), 3), round(float(68 + 46 * y), 1), round(float(25 + 40 * z), 1)) for x, y, z in zip(*_u)]
 TRAIN, DEV = 190000, 187000
 _E = {}
 
@@ -44,6 +49,8 @@ def env_of(pair, body):
         if isinstance(body, str):               # a test condition of run.py
             c = R.CONDS[body]
             e = motion.make(name, 'move-') if c is None else variants.make(name, *c[1:])
+        elif len(body) == 3:                    # size, elbow, raised: as in tools/arm_pose/robots.py
+            e = variants.make(name, body[0], body[0], {'j_left_elbow': -np.radians(body[1] - 90.0), 'j_left_shoulder_x': -np.radians(body[2] - 45.0)})
         else:
             e = variants.make(name, body[0], body[0], {j: v * body[1] for j, v in POSTURE.items()})
         _E[pair, body] = HistoryObsWrapper(e)
