@@ -22,7 +22,7 @@ import two_grips as T
 
 LATER = (2, 5, 10, 30)            # control steps of 0.1 s: 0.2, 0.5, 1 and 3 s
 FIELDS = ('method seed success target rest cloth_n held_steps t_held r_held t_0.2 r_0.2 t_0.5 r_0.5 t_1 r_1 t_3 r_3 t_end r_end '
-          'first_cover_s grip_rows cover_rows cover_cols cover_back_cm cover_back_max_cm_s cover_drop_cm flap_rows_under').split()
+          'first_cover_s grip_rows cover_rows cover_cols cover_back_cm cover_back_max_cm_s cover_drop_cm flap_rows_under arm_n grip_n lost_parts error').split()
 
 
 def run(job):
@@ -53,6 +53,7 @@ def run(job):
     for name, k in (('held', 0), *zip(('0.2', '0.5', '1', '3'), LATER)):
         out['t_' + name], out['r_' + name] = np.round(at(k), 3)
     out['t_end'], out['r_end'] = np.round(ex[-1], 3)
+    out.update({k: row[k] for k in ('arm_n', 'grip_n', 'lost_parts', 'error')})
     out['grip_rows'] = ' '.join('%d,%d' % divmod(k, ny) for k in frame.grips)
     # the first step after letting go at which a target point uncovered while held is covered again
     bare = ~C[n - 1]
