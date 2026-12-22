@@ -120,28 +120,37 @@ class Gown:
                     k = 'j_%s_%s' % (s, j)
                     delta[k] = delta.get(k, 0.0) + float(np.radians(rng.uniform(-7, 7)))
                 self.start_shift[s] = rng.uniform(-0.05, 0.05, 3)
-        self.gym_env = variants.make('two_arm/Gown%d-v0' % panel, size, size, delta)
-        self.env, self.panel = self.gym_env.unwrapped, panel
+        self.panel = panel
+        self.gym_env = variants.make(self.env_id(), size, size, delta)
+        self.env = self.gym_env.unwrapped
         self.lag, self.pull, self.gain, self.second = dict(left=0, right=lag), pull, gain, second
         self.yield_at, self.slow = yield_at, slow
+
+    def env_id(self):
+        return 'two_arm/Gown%d-v0' % self.panel
+
+    def start_hands(self, start=0.10):
+        """The arms' body ids and where the hands start."""
+        m = self.env.sim.model
+        self.ids = {s: [m.body(body_name('%s_%s' % (s, j))).id for j in ('shoulder', 'elbow', 'wrist')] for s in SIDES}
+        self.hands, self.goals = {}, {}
+        r = human_params(self.env.gender).hand_radius
+        for s in SIDES:
+            a = self.arm(s)
+            tip = a.wrist + 2 * r * a.along
+            centre = tip + (start + Sleeve.LENGTH / 2) * a.along + self.start_shift[s]
+            self.hands[s] = centre + [0, -a.along[1] * 0 - Sleeve.HOLD_OFFSET[1] + Sleeve.LENGTH / 2, Sleeve.BASE_RADIUS - Sleeve.HOLD_OFFSET[2]]
 
     def reset(self, seed, start=0.10):
         """Hands ``start`` m in front of the person's, sleeves hanging from them for 1.5 s."""
         e = self.env
         e.reset(seed=seed)
         m, d = e.sim.model, e.sim.data
-        for g in e.robot_geoms:
-            m.geom_contype[g] = m.geom_conaffinity[g] = 0
-        self.ids = {s: [m.body(body_name('%s_%s' % (s, j))).id for j in ('shoulder', 'elbow', 'wrist')] for s in SIDES}
         self.sleeves = dict(left=e.sleeve, right=RightSleeve())
         self.sleeves['right'].bind(e.sim)
-        self.hands, self.goals = {}, {}
-        r = human_params(e.gender).hand_radius
+        self.start_hands(start)
+        self._take_hold()
         for s in SIDES:
-            a = self.arm(s)
-            tip = a.wrist + 2 * r * a.along
-            centre = tip + (start + Sleeve.LENGTH / 2) * a.along + self.start_shift[s]
-            self.hands[s] = centre + [0, -a.along[1] * 0 - Sleeve.HOLD_OFFSET[1] + Sleeve.LENGTH / 2, Sleeve.BASE_RADIUS - Sleeve.HOLD_OFFSET[2]]
             self.sleeves[s].place(self.hands[s])
         if self.panel:
             for q in range(m.neq):         # sewn point on point, whatever the compiled model's distances
@@ -169,6 +178,15 @@ class Gown:
         self.now = 0.0
         self.best, self.peak, self.step_n = dict.fromkeys(SIDES, -9.0), 0.0, 0
         self.forces = dict.fromkeys(('sleeves', 'panel'), 0.0)
+
+    def _take_hold(self):
+        """Who holds the sleeves: ideal hands, so the env's own robot is parked and touches nothing."""
+        e = self.env
+        for g in e.robot_geoms:
+            e.sim.model.geom_contype[g] = e.sim.model.geom_conaffinity[g] = 0
+
+    def _command(self):
+        """Before each control step, with ``goals`` set: nothing to do for ideal hands (tools/two_robot_sleeves has robots)."""
 
     def _move(self):
         e = self.env
@@ -207,6 +225,7 @@ class Gown:
             self.lag['right'] = self.step_n
         for s in SIDES:
             self.goals[s] = self.hands[s].copy() if done[s] else self.goal(s, (self.step_n - self.lag[s]) / self.slow, path)
+        self._command()
         e.sim.step()
         self.step_n += 1
         r = human_params(e.gender).hand_radius
