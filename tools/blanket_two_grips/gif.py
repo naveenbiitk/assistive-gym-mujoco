@@ -35,6 +35,8 @@ def film(method, params, seed, title):
         im = Image.fromarray(r.render())
         ImageDraw.Draw(im).text((6, 4), '%s  %.0f s\nforearm uncovered %.0f %%, rest %.0f %%' % (title, env.iteration / 10, 100 * env.exposed[0], 100 * env.exposed[1]), fill=(255, 255, 0))
         out.append(im)
+        if env.iteration + EVERY <= env.EPISODE_STEPS:
+            return
         r.enable_segmentation_rendering()
         r.update_scene(env.sim.data, camera())
         s = r.render()
@@ -49,12 +51,12 @@ def film(method, params, seed, title):
 
 seed, path = int(sys.argv[1]), Path(sys.argv[2])
 two = json.loads(Path(__file__).with_name('path.json').read_text())['paths']['two']['params']
-pairs = zip(film('script', None, seed, 'one-arm script'), film('two', two, seed, 'two ideal grips'))
-frames = []
-for a, b in pairs:
-    im = Image.new('RGB', (2 * SIZE[0] + 4, SIZE[1]))
-    im.paste(a, (0, 0))
-    im.paste(b, (SIZE[0] + 4, 0))
-    frames.append(im.quantize(96))
+both = []
+for method, params, title in (('script', None, 'one-arm script'), ('two', two, 'two ideal grips')):
+    kept = path.with_suffix('.%s.npy' % method)            # each half is kept, so that a stopped run goes on
+    if not kept.exists():
+        np.save(kept, np.stack([np.asarray(im) for im in film(method, params, seed, title)]))
+    both.append(np.load(kept))
+frames = [Image.fromarray(np.concatenate((a, np.zeros((SIZE[1], 4, 3), np.uint8), b), axis=1)).quantize(96) for a, b in zip(*both)]
 frames[0].save(path, save_all=True, append_images=frames[1:], duration=[130] * (len(frames) - 1) + [1500], loop=0, optimize=True)
 print(path, path.stat().st_size, 'bytes')
