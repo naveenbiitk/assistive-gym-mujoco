@@ -26,6 +26,7 @@ from tools.blanket_cover.scene import Base, raster
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
 CLOTH_BIT = 4
+HEADREST, BACKREST = 0.15, 1.07          # beside the headrest (m from the chair's middle) and above the backrest (height, m) a clip is clear of them
 REACH = 1.115                              # the highest a Stretch holds its hand, m
 
 # name: (lean forward, lean to the person's left, head nods down) in degrees
@@ -55,6 +56,7 @@ class Way:
     apart: Optional[float] = None          # the hands' distance from the neck's middle over the shoulders, m; None: as they start
     clear: Optional[float] = None          # while they pass the head they stay at least this far beside it, m
     close: Optional[float] = None          # behind it they come together to this distance from the neck's middle, m
+    chair: bool = False                    # the clips keep clear of the wheelchair: beside its headrest and above its backrest
     lower: Optional[float] = None          # they let go this far above the shoulders; None: at 1.105 m
     speed: float = 0.10
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
@@ -286,6 +288,8 @@ class Bib:
             goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.apart
         if w.clear is not None:
             goal[:, 0] = min(goal[0, 0], v.head_x[0] - w.clear), max(goal[1, 0], v.head_x[1] + w.clear)
+        beside = lambda x: np.array([min(x[0], -HEADREST), max(x[1], HEADREST)]) if w.chair else x       # noqa: E731
+        goal[:, 0] = beside(goal[:, 0])
         goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, reach)
         if w.rod is not None:                                           # the hand itself, further out and lower, also has to pass over the arm
             hand = np.array([max(v.top(x + o) for o in (-0.04, 0.0, 0.04)) for x in (goal - self.rod)[:, 0]])
@@ -300,12 +304,14 @@ class Bib:
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
         if w.close is not None:
-            goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.close
+            goal[:, 0] = beside(v.neck[0] + np.array([-1, 1]) * w.close)
             for _ in range(30):
                 step('close', drive=False)
                 if np.abs(self.clips() - goal)[:, 0].max() < 0.01:
                     break
         goal[:, 2] = 1.105 if w.lower is None else np.minimum(v.shoulders + w.lower, reach)
+        if w.chair:
+            goal[:, 2] = np.maximum(goal[:, 2], BACKREST)
         for i in range(40):
             step('lower', drive=False)
             if i >= 14 and np.abs(self.clips() - goal)[:, 2].max() < 0.01:
