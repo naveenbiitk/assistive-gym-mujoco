@@ -30,7 +30,7 @@ MuJoCo simulation, one sleeve on the left arm, five robot models. Hub card #310.
 **What this does not show**
 - **The camera's worth.** 215 with it, 200 without looking at all (34 better, 19 worse, p = 0.053). By the benchmark's rule there is no clear difference (235 v 237, p = 0.83). No mark was set for it.
 - **That the camera is as good as exact sight.** 215 v 220 is no clear difference (p = 0.5), which is not proof that they are equal. In practice it was 216 v 231.
-- **Which part does how much.** The comparison is between whole robots. The old robot follows another path, sees the sleeve exactly, stops at the benchmark's rule and never asks. The realistic robot has the new path, sees the sleeve badly, stops at an estimated 70 %, asks, and has up to 6 s more before it starts because it waits for the arm. Only the asking was tested on its own (mark 3).
+- **Which part does how much.** The comparison is between whole robots. The old robot follows another path, sees the sleeve exactly, stops at exactly 65 % and never asks. The realistic robot has the new path, sees the sleeve badly, stops at an estimated 70 %, asks, and has up to 6 s more before it starts because it waits for the arm. Only the asking was tested on its own (mark 3).
 
 **Limits**
 - Simulation. One sleeve model, one garment size, one error direction per person, and errors made up by us, not measured on a real camera.
