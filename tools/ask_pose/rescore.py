@@ -55,7 +55,7 @@ def summarize(path):
     print('| Way | People | Success, benchmark measure | Success, corrected | the same by place on the arm | Too hard | on, but not seen by the benchmark | seen by the benchmark, but not on |\n|---|---:|---:|---:|---:|---:|---:|---:|')
     for w in ways:
         v = G[w].values()
-        print('| %s | %d | %s | %s | %s | %s | %d | %d |' % (w, len(v), pc(G[w], old), pc(G[w], new), pc(G[w], cross), pc(G[w], lambda r: int(not r['error'] and not ok(r))), sum(float(r['up_ring']) > 0 and float(r['up_end']) == 0 for r in v), sum(float(r['up_ring']) == 0 and float(r['up_end']) > 0 for r in v)))
+        print('| %s | %d | %s | %s | %s | %s | %d | %d |' % (w, len(v), pc(G[w], old), pc(G[w], new), pc(G[w], cross), pc(G[w], lambda r: int(not r['error'] and not ok(r))), sum(not r['error'] and float(r['up_ring']) > 0 and float(r['up_end']) == 0 for r in v), sum(not r['error'] and float(r['up_ring']) == 0 and float(r['up_end']) > 0 for r in v)))
     for i, a in enumerate(ways):
         for b in ways[i + 1:]:
             for n, f in (('benchmark', old), ('corrected', new)):
