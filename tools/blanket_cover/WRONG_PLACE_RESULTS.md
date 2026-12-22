@@ -15,7 +15,7 @@
 
 **What to change.** The robots should find the chin with the camera while they pull, and stop at what they see instead of at a place computed beforehand. For the bib: stop on touch at a few newtons.
 
-**Not checked.** Errors in the person's size or pose, errors in where the cloth is, a person who moves. Cloth as in the first tests (friction 0.9 to 1.0, blanket 0.6 kg/m²), not the real values of card 328. No marks were set beforehand: this measures a limit, it is not a claim. p values: sign test over the people whose result changed.
+**Not checked.** Errors in the person's size or pose, errors in where the cloth is, a person who moves. Cloth as in the first tests (blanket 0.68 kg/m² with friction 0.8; bib friction 0.9), not the real values of card 328. No marks were set beforehand: this measures a limit, it is not a claim. p values: sign test over the people whose result changed.
 
 MuJoCo **3.17.0**, laptop, code f1017c1. Repeat: `python tools/blanket_cover/wrong_place.py`; runs in `results/wrong_place_blanket.csv` and `results/wrong_place_bib.csv`.
 
