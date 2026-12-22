@@ -37,7 +37,7 @@ def env_of(pair, body):
     from tools.generalization import motion, variants
     from tools.rl_wrappers import HistoryObsWrapper
     if (pair, body) not in _E:
-        if len(_E) >= 14:                       # about 50 MB each
+        if len(_E) >= 14:                       # about 50 MB each; not all of it comes back, so the pool renews its workers
             _E.clear()
             port._MODEL_CACHE.clear()
         name = 'assistive_mujoco/%s-v0' % pair
@@ -101,7 +101,7 @@ def train(a):
     def log(m):
         print('%s %s' % (time.strftime('%H:%M:%S'), m), flush=True)
 
-    with mp.get_context('spawn').Pool(a.workers) as pool:
+    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=12) as pool:
         def go(n, first, **kw):         # grouped by robot and body, so that a worker reuses its models
             jobs = [dict(pair=p, body=bodies[i % len(bodies)], seed=first + i, **kw) for p in PAIRS for i in range(n)]
             for i, j in enumerate(jobs):
@@ -138,7 +138,7 @@ def train(a):
 def test(a):
     jobs = [dict(pair=p, body=c, seed=186000 + i, policy=a.ckpt, beta=0.0) for p in PAIRS for c in R.SIX for i in range(a.count)]
     new = not os.path.exists(a.out)
-    with mp.get_context('spawn').Pool(a.workers) as pool, open(a.out, 'a', newline='') as f:
+    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=12) as pool, open(a.out, 'a', newline='') as f:
         w = csv.writer(f)
         if new:
             w.writerow(R.FIELDS)
@@ -159,7 +159,7 @@ def main():
     p.add_argument('--eps', type=int, default=78)
     p.add_argument('--dev-eps', type=int, default=26)
     p.add_argument('--seed', type=int, default=0)
-    p.add_argument('--workers', type=int, default=8)
+    p.add_argument('--workers', type=int, default=6)
     p.add_argument('--ckpt')
     p.add_argument('--name')
     p.add_argument('--count', type=int, default=30)
