@@ -6,7 +6,7 @@ MuJoCo simulation, one sleeve on the left arm, five robot models. Hub cards #312
 
 **What changed.** Shoulder, elbow and wrist each have an error of their own (2 cm off, wandering by 1 cm). Each person gets one of eight sleeves, and the robot does not know which.
 
-**Goal:** at the end the sleeve is at least 60 % up the upper arm, and the force was never above the robot's contact limit.
+**Goal:** at the end the sleeve is at least 60 % up the upper arm, and the force was never above the robot's contact limit (measured after every control step, ten a second).
 
 | Of 480 people | Success (goal) | Pressed too hard | Median peak force |
 |---|---:|---:|---:|
@@ -38,14 +38,18 @@ MuJoCo simulation, one sleeve on the left arm, five robot models. Hub cards #312
 - **40 % of all people do not reach the goal.** For 76 the sleeve never gets onto the upper arm, for 79 the force goes over the limit, for 30 it slips off again, for 7 it stops too low, and for one the robot finds no starting pose.
 - The heavy sleeve has the most runs over the limit, 19 of 60.
 
-**No marks, for the next question:** with eight sleeves the camera seems to help, 60 % v 54 % (62 better, 35 worse, p = 0.008). With the usual sleeve only it was worth nothing in practice (`JOINTS_RESULTS.md`), and not clearly in the test of #310 (p = 0.05). Nobody planned this comparison, so it needs a test of its own.
+**No marks, for the next question:** the robot with the camera beats the one that never looks, 60 % v 54 % (62 better, 35 worse, p = 0.008). The two differ in more than sight: the one with the camera pulls further and stops at an estimated 70 %, the other pulls to 75 % without checking. So what the camera itself adds is not known. With the usual sleeve only there was no clear benefit in practice (`JOINTS_RESULTS.md`) nor in the test of #310 (p = 0.05). Nobody planned this comparison, so it needs a test of its own.
 
 **Limits**
 - Simulation. The sleeves are changes of one simple tube, one property at a time, not real garments. The errors are made up, not measured on a camera.
-- How the sleeve hangs from the grip is known exactly at the start. Everyone who is asked can raise the arm.
-- Whole robots are compared: the old one has another path, sees the sleeve exactly and never asks.
+- Still exact for every robot: its own gripper's position and movement, the usual hand size for the person's sex, and how the sleeve hangs from the grip at the start, also for the robot that never looks. Everyone who is asked can raise the arm.
+- Whole robots are compared. The old one has another path, sees the sleeve exactly, stops at exactly 65 % and does not ask for a raised arm, except for one person (307325) whose arm was read as below 0 degrees. The realistic one asked 149 people. That one person fails with both.
 - One person (307371, Jaco) has no starting pose in any of the three ways; it counts as not reached for all three.
 - The job was filed as failed: after all runs were written its closing summary crashed, because it expected every sleeve on every person. The summary is repaired; no run was repeated.
+
+**By robot** (success, of 96 each, old / realistic): Baxter 41 / 61 %, Jaco 49 / 66 %, PR2 29 / 60 %, Panda 33 / 47 %, Sawyer 30 / 65 %.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbers and marks recomputed; its corrections are in this text.
 
 Rows: `results/sleeves_test.csv`. Score: `python -m tools.ask_pose.whole --summarize tools/ask_pose/results/sleeves_test.csv --marks sleeves`.
 
