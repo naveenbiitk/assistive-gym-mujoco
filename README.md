@@ -33,6 +33,31 @@ All three pictures come from `MUJOCO_GL=egl python tools/render_readme_images.py
 closer than the one `env.render()` uses, which is the original's GUI camera
 ([docs/mujoco-rendering.md](docs/mujoco-rendering.md)).
 
+## Cloth tasks
+
+Sleeves, a hospital gown and a blanket, all simulated as cloth. Each picture shows one run that worked; the
+success rates are next to it. The controllers are scripted, not learned, and read the simulator's state. Nothing here
+has been tried on a real robot or a real person.
+
+![One Baxter behind a wheelchair pulls a sleeve onto each arm of a seated person, front and side view](docs/images/cloth/baxter-both-sleeves.gif)
+
+**One robot, both sleeves.** A Baxter stands behind the wheelchair and uses one arm per sleeve. First practice runs: both
+sleeves on at the end for 53 % (16 of 30 people). Not tested on new people yet
+([branch](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-318-baxter-two-sleeves/tools/one_robot_sleeves)).
+
+| | |
+| --- | --- |
+| ![Old robot stuck on a low arm, new robot asks for a higher arm and dresses it](docs/images/cloth/asks-for-arm-pose.gif) | ![A Jaco and a Sawyer pull one sleeve each](docs/images/cloth/two-robots-both-sleeves.gif) |
+| **Asking for a better arm pose.** The new robot (right) asks a person whose arm hangs low to raise it, then dresses. Sleeve well up the arm without pressing too hard: 60 % of 480 new people and eight kinds of sleeve, old robot 36 % ([PR 53](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/53)). | **Two robots, two sleeves.** A Jaco and a Sawyer dress both arms at once. Both sleeves on at the end for 67 % (20 of 30 new people), the same as ideal hands ([PR 35](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/35)). |
+| ![Old and new sleeve path on a bent arm](docs/images/cloth/bent-arm-old-vs-new.gif) | ![Two floating hands put both arms into a hospital gown](docs/images/cloth/hospital-gown.gif) |
+| **A bent arm.** A sleeve path that goes wider round the elbow: 88 % dressed (220 of 250 runs) instead of 3 % (8), at any force ([results](tools/dressing_path/RESULTS.md)). | **Hospital gown.** Two sleeves joined by a front panel, held by two ideal hands; no robot yet. Still hard: both arms in for 30 % (9 of 30 people) ([first look](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-263-two-robot-sleeves/tools/two_arm_gown)). |
+| ![A Jaco pulls the blanket, beside two ideal grips that fold it](docs/images/cloth/blanket-one-arm-vs-two-grips.gif) | ![A Stretch pulls the blanket off the right forearm](tools/blanket_benchmark/stretch-blanket-readme.gif) |
+| **Blanket: uncover only the forearm.** Left one robot arm, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is 83 % uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
+
+"On" and "dressed" are the benchmark's own rule: the sleeve has passed the elbow. In the two-sleeve runs it ends about half way
+up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
+on, so the rates are being scored again with a corrected one.
+
 ## Install
 
 Python 3.10 or newer, Linux.
