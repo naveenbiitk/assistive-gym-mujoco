@@ -64,6 +64,8 @@ class Reach(Arm):
 
 
 class OneRobot(TwoRobots):
+    own_trunk = False                         # 'lower': forearms and hands can press on the robot's own trunk
+
     def __init__(self, bent=0.0, person=None, places=BASES, starts=48):
         self.places = places
         super().__init__('baxter', 'baxter', bent, person, bases=dict.fromkeys(SIDES, places[0]), starts=starts)
@@ -86,16 +88,20 @@ class OneRobot(TwoRobots):
         self.bits(trunk=True)
 
     def bits(self, trunk):
-        """Which parts can touch: arm and arm, person, chair; ``trunk``: also the arms and their own trunk (preview only)."""
+        """Which parts can touch: arm and arm, person, chair; ``trunk``: also the arms and their own trunk ('lower': without the upper arm)."""
         m, t = self.env.sim.model, 32 if trunk else 0
-        for gs, con, aff in ((self.arms['left'].geoms, 2, 1 | 8 | t), (self.arms['right'].geoms, 8, 1 | 2 | t), (self.trunk, 32, 1 | (10 if trunk else 0))):
+        for gs, con, aff in ((self.arms['left'].geoms, 2, 1 | 8 | t), (self.arms['right'].geoms, 8, 1 | 2 | t), (self.trunk, 32, 1)):
             for g in gs:
                 if g in self.solid:
-                    m.geom_contype[g], m.geom_conaffinity[g] = con, aff
+                    m.geom_contype[g], m.geom_conaffinity[g] = con, aff & ~32 if trunk == 'lower' and self.upper(g) else aff
         for b in range(m.nbody):             # MuJoCo filters pairs of bodies first, with bits summed when it compiled the model
             on = np.flatnonzero(m.geom_bodyid == b)
             m.body_contype[b] = np.bitwise_or.reduce(m.geom_contype[on]) if len(on) else 0
             m.body_conaffinity[b] = np.bitwise_or.reduce(m.geom_conaffinity[on]) if len(on) else 0
+
+    def upper(self, g):
+        m = self.env.sim.model
+        return m.body(m.geom_bodyid[g]).name.split('/')[-1].partition('_')[2] in UPPER
 
     def nearest(self, arm, other=None):
         """(person, chair, own trunk without the upper arm, other arm), m, up to SEE."""
@@ -111,7 +117,7 @@ class OneRobot(TwoRobots):
             k = self.kinds[g]
             for a, b in ((0, 1), (1, 0)):
                 i = {1: 0, 2: 1, 5: 2, 7 - mine: 3}.get(k[b]) if k[a] == mine else None
-                if i is None or (i == 2 and m.body(m.geom_bodyid[g[a]]).name.split('/')[-1].split('_', 1)[1] in UPPER):
+                if i is None or (i == 2 and self.upper(g[a])):
                     continue
                 out[i] = min(out[i], x)
         return out
@@ -151,4 +157,13 @@ class OneRobot(TwoRobots):
 
     def _take_hold(self):
         super()._take_hold()
-        self.bits(trunk=False)
+        self.bits(trunk=self.own_trunk)
+        self.trunk_steps = 0
+
+    def _feel(self):
+        """Also: in how many physics steps an arm presses on its own trunk."""
+        super()._feel()
+        d = self.env.sim.data
+        g = d.contact.geom[:d.ncon]
+        k = np.where(g >= 0, self.kinds[g], 0)
+        self.trunk_steps += bool(((k.max(axis=1, initial=0) == 5) & np.isin(k.min(axis=1, initial=9), (3, 4)) & (d.contact.efc_address[:d.ncon] >= 0)).any())
