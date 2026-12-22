@@ -2,6 +2,24 @@
 
 MuJoCo simulation, one sleeve on the left arm, five robot models. Hub cards #312 and #308. Plan and marks: `SLEEVES_PLAN.md`, committed before the test (63ece4f). 480 new people (307000-307479), 60 for each of eight sleeves, each person dressed once in every way, 1,440 runs on `onboard`.
 
+## Scored again (22 December, card #317): all three marks still pass
+
+Two faults in the scoring, found by Dot and by me: the benchmark's check sometimes misses a sleeve that is on, because it looks at two triangles of the sleeve's ring; and the force was read only every 0.1 s. The same 1,440 runs were made again (1,425 rows identical, the rest differ a little by machine) with the whole ring and the force at every physics step.
+
+| Of 480 people | Success, published | **Success, corrected** | Too hard, published | **Too hard, corrected** |
+|---|---:|---:|---:|---:|
+| old robot, averages the arm | 36 % (175) | **41 % (199)** | 40 % (193) | **43 % (207)** |
+| **realistic robot, asks** | 60 % (287) | **65 % (312)** | 16 % (79) | **20 % (98)** |
+| asks, never looks at the sleeve | 54 % (260) | **62 % (298)** | 15 % (73) | **18 % (86)** |
+
+- Marks: 1 better for 135, worse for 22 people, p = 5e-21; 2 fewer too hard, 121 against 12, p = 8e-24; 3 more people with every sleeve (closest: heavy 55 v 42 %, long 45 v 32 %).
+- **The camera is not shown to help:** against the robot that asks but never looks, 34 better and 20 worse, p = 0.08. Published was p = 0.008. The gain comes from asking for a better arm pose and from the new path.
+- Not good: 1 in 5 people is still pressed too hard for a moment, 1 in 3 does not reach the goal.
+
+`python tools/ask_pose/score_again.py tools/ask_pose/results/sleeves_test_ring.csv tools/ask_pose/results/sleeves_test_force.csv` prints this and every sleeve. **The numbers below are the published ones, with the old scoring.**
+
+## As published
+
 **Problem before.** In the test of card #310 the realistic robot was told the arm's exact angles, and there was only one sleeve.
 
 **What changed.** Shoulder, elbow and wrist each have an error of their own (2 cm off, wandering by 1 cm). Each person gets one of eight sleeves, and the robot does not know which.
