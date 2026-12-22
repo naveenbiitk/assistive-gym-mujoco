@@ -1,4 +1,4 @@
-"""A dressing robot that notices trouble, pauses, and asks the person to raise the arm. Script `adaptive`, five robots.
+"""A dressing robot that notices trouble, pauses, and asks the person to raise the arm. Script `ML` of card 286, five robots.
 
     python -m tools.ask_pose.ask --people 276000-276059 --how 'never;start;...' --out dev.csv --workers 8
     python -m tools.ask_pose.ask --summarize dev.csv
@@ -20,23 +20,15 @@ import numpy as np
 from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
-MID = {'adaptive': 85, 'wide slow': 70}               # clock when the sleeve is halfway up the forearm: the robot backs off to here
-LATE = {'adaptive': 160, 'wide slow': 130}            # clock when a person who goes well is dressed
+MID = {'adaptive': 85, 'ML': 75}               # clock when the sleeve is halfway up the forearm: the robot backs off to here
+LATE = {'adaptive': 160, 'ML': 150}            # clock when a person who goes well is dressed
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
 # what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most. After the first pause the robot only
 # backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
-W = 'wide slow'
-HOW = {'never': dict(), 'start': dict(when='start', what='ask'), 'never wide': dict(first=W), 'start wide': dict(when='start', what='ask', first=W, then=W)}
+HOW = {'adaptive': dict(first='adaptive'), 'never': dict(), 'start': dict(when='start', what='ask')}
 for _at in (0.1, 0.25, 0.5):
     for _what in ('ask', 'back'):
-        _k = dict(when='trouble', what=_what, at=_at, tries=3)
-        HOW['%s same %g' % (_what, _at)] = _k                              # adaptive, and again adaptive
-        HOW['%s wide %g' % (_what, _at)] = dict(_k, then=W)                # adaptive, then wide round the elbow
-        HOW['wide %s %g' % (_what, _at)] = dict(_k, first=W, then=W)       # wide from the first step
-FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
-          'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
-
-
+        HOW['%s %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, tries=3)
 # how the person answers: steps until the arm moves, share of the way it goes
 ANSWERS = {'full': dict(), 'late': dict(late=50), 'part': dict(share=0.5), 'none': dict(share=0.0)}
 
@@ -50,10 +42,10 @@ class Clock:
         return getattr(self.env, k)
 
 
-def person(p, low=2 / 3):
-    r = np.random.default_rng([p, 276])
-    size, elbow = r.uniform(0.92, 1.08), r.uniform(75, 105)
-    raised = r.uniform(25, 38) if r.uniform() < low else r.uniform(42, 50)
+def person(p, elbow='75-105', arm='25-38', low=2 / 3):
+    r, f = np.random.default_rng([p, 276]), lambda x: map(float, x.split('-'))
+    size, elbow = r.uniform(0.92, 1.08), r.uniform(*f(elbow))
+    raised = r.uniform(*f(arm)) if r.uniform() < low else r.uniform(42, 50)
     return ROBOTS[p % 5], float(size), float(elbow), float(raised)
 
 
@@ -87,7 +79,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='back', at=0.25, first='adaptive', then='adaptive', tries=1, wait=60, low=90.0, answer='full', trace=None):
+def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
@@ -130,10 +122,10 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='adaptive', then=
 
 
 def scene(job):
-    p, how, trace = job
+    p, how, trace, kind = job
     import assistive_mujoco  # noqa: F401
     from tools.generalization import variants
-    robot, size, elbow, raised = person(p)
+    robot, size, elbow, raised = person(p, *kind)
     name, out = 'Dressing' + robot, []
     env = variants.make('assistive_mujoco/%s-v0' % name, size, size, {'j_left_elbow': -np.radians(elbow - 90), 'j_left_shoulder_x': -np.radians(raised - 45)})
     for w in how:
@@ -174,6 +166,9 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
     a.add_argument('--how', default=';'.join(HOW))
+    a.add_argument('--elbow', default='75-105')
+    a.add_argument('--arm', default='25-38', help='how far a low arm is raised')
+    a.add_argument('--low', type=float, default=2 / 3, help='share of people with a low arm, the others 42 to 50 degrees')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--trace', help='folder for one file per episode: step, clock, force, progress, arm, forearm in, upper arm in')
@@ -183,7 +178,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize, a.base)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, a.how.split(';'), a.trace) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, a.how.split(';'), a.trace, (a.elbow, a.arm, a.low)) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
