@@ -20,18 +20,19 @@ import numpy as np
 from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
-# when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or not dressed when the clock passes `late`)
-# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path once it is there; tries: pauses at most. After the first pause the
-# robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
-HOW = {'never': dict(when=''), 'start': dict(when='start', what='ask'),
-       'never wide': dict(when='', path0='wide slow'), 'start wide': dict(when='start', what='ask', path0='wide slow')}      # the wide path from the first step
+MID = {'adaptive': 85, 'wide slow': 70}               # clock when the sleeve is halfway up the forearm: the robot backs off to here
+LATE = {'adaptive': 160, 'wide slow': 130}            # clock when a person who goes well is dressed
+# when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
+# what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most. After the first pause the robot only
+# backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
+W = 'wide slow'
+HOW = {'never': dict(), 'start': dict(when='start', what='ask'), 'never wide': dict(first=W), 'start wide': dict(when='start', what='ask', first=W, then=W)}
 for _at in (0.1, 0.25, 0.5):
-    HOW['start back %g' % _at] = dict(when='start', what='ask', at=_at, to=85, tries=4, path='wide slow')
     for _what in ('ask', 'back'):
-        for _to in (85, 60):
-            HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
-        HOW['%s wide %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, to=85, tries=3, path='wide slow')
-    HOW['swerve %g' % _at] = dict(when='trouble', what='back', at=_at, to=PLAN, tries=1, path='wide slow')      # no way back, at once wide round the elbow
+        _k = dict(when='trouble', what=_what, at=_at, tries=3)
+        HOW['%s same %g' % (_what, _at)] = _k                              # adaptive, and again adaptive
+        HOW['%s wide %g' % (_what, _at)] = dict(_k, then=W)                # adaptive, then wide round the elbow
+        HOW['wide %s %g' % (_what, _at)] = dict(_k, first=W, then=W)       # wide from the first step
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 
@@ -86,38 +87,35 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='adaptive', path='adaptive', tries=1, wait=60, low=90.0, answer='full', trace=None):
+def run(env, seed, limit, when='', what='back', at=0.25, first='adaptive', then='adaptive', tries=1, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
     u.EPISODE_STEPS = STEPS + 1
-    see, arm = Clock(u), Arm(u, **ANSWERS[answer])
-    first = arm.angle()
-    script = PathTeacher(see, **PATHS[path0])
-    peak, force, pauses, until, left, asked, why, before, new, wants, asks = 0.0, 0.0, 0, -1, 0.0, '', '', '', False, False, 0
+    see, arm, path = Clock(u), Arm(u, **ANSWERS[answer]), first
+    raised, script = arm.angle(), PathTeacher(see, **PATHS[path])
+    peak, force, pauses, asks, until, left, wants, paused, why, before = 0.0, 0.0, 0, 0, -1, 0.0, False, '', '', ''
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            watch = t > min(to, 85) + 5 and (when == 'trouble' or when == 'start' and pauses)         # before that the sleeve is not at the elbow yet
-            why_now = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= late else ''
-            if why_now:
+            watch = when == 'trouble' and t > MID[path] + 5
+            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= LATE[path] else ''
+            if w:
                 pauses += 1
-                do = what if pauses == 1 and arm.angle() < low else 'back'
-                left = max(t - to, 0)
-                until = n + max(wait if do == 'ask' else 0, int(left / BACK))
-                if do == 'ask':
+                left = max(t - MID[path], 0)
+                until = n + int(left / BACK)
+                if what == 'ask' and pauses == 1 and arm.angle() < low:
                     arm.ask(GOAL)
-                    wants, asks = True, 1
+                    wants, asks, until = True, 1, n + wait
                 if pauses == 1:
-                    asked, why, before = n, why_now, round(peak, 3)
-                new = path != 'adaptive' and why_now != 'start'
+                    paused, why, before = n, w, round(peak, 3)
         if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
             until, wants = min(until, n), False
-        if new and left <= 0:
-            offset, script, new = script.offset, PathTeacher(see, **PATHS[path]), False
+        if pauses and left <= 0 and path != then:
+            offset, script, path, see.iteration = script.offset, PathTeacher(see, **PATHS[then]), then, float(MID[then])
             script.offset = offset
         if n > until:
-            see.iteration = min(t + 1, PLAN)
+            see.iteration = min(see.iteration + 1, PLAN)
         elif left > 0:
             see.iteration, left = max(t - BACK, 0), left - BACK
         arm.step()
@@ -128,7 +126,7 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='a
             trace.append((n, see.iteration, round(force, 2), round(float(u.task_success), 3), round(arm.angle(), 1), int(info['forearm_in_sleeve']), int(info['upperarm_in_sleeve'])))
         if info['task_success']:
             break
-    return [int(info['task_success']), round(peak, 3), limit, n + 1, pauses, asks, asked, why, before, round(first, 1), round(arm.angle(), 1), round(float(u.task_success), 3), u.gender, u.impairment]
+    return [int(info['task_success']), round(peak, 3), limit, n + 1, pauses, asks, paused, why, before, round(raised, 1), round(arm.angle(), 1), round(float(u.task_success), 3), u.gender, u.impairment]
 
 
 def scene(job):
