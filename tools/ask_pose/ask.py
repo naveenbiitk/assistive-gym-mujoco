@@ -19,12 +19,19 @@ import numpy as np
 
 from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
-GOAL, STEPS, PLAN = 45.0, 400, 200          # degrees to ask for; steps of 0.1 s at most; end of the script's plan
-# when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or the plan is over and the person is not dressed)
-# what: 'ask' or 'back'; back: how far the clock runs back; path: the path after it; tries: pauses at most (after the first one only 'back')
+GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
+# when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or not dressed when the clock passes `late`)
+# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path after it; tries: pauses at most (after the first one only 'back')
 HOW = {
     'never': dict(when=''),
     'start': dict(when='start', what='ask'),
+    'ask hold': dict(when='trouble', what='ask', to=200, tries=3),
+    'ask 85': dict(when='trouble', what='ask', to=85, tries=3),
+    'ask 60': dict(when='trouble', what='ask', to=60, tries=3),
+    'back 85': dict(when='trouble', what='back', to=85, tries=3),
+    'back 60': dict(when='trouble', what='back', to=60, tries=3),
+    'back 85 wide': dict(when='trouble', what='back', to=85, tries=3, path='wide slow'),
+    'back 60 wide': dict(when='trouble', what='back', to=60, tries=3, path='wide slow'),
 }
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asked_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
@@ -76,7 +83,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='ask', at=0.5, back=0, path='adaptive', tries=1, wait=40, trace=None):
+def run(env, seed, limit, when='', what='ask', at=0.5, late=150, to=200, path='adaptive', tries=1, wait=40, trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
@@ -88,12 +95,12 @@ def run(env, seed, limit, when='', what='ask', at=0.5, back=0, path='adaptive', 
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            why_now = 'start' if when == 'start' and n == 0 else 'force' if when == 'trouble' and force > at * limit else 'late' if when == 'trouble' and t >= PLAN else ''
+            why_now = 'start' if when == 'start' and n == 0 else 'force' if when == 'trouble' and force > at * limit else 'late' if when == 'trouble' and t >= late else ''
             if why_now:
                 pauses += 1
                 do = what if pauses == 1 else 'back'
-                left = min(back, t)
-                until = n + max(wait if do == 'ask' else 0, int(left))
+                left = max(t - to, 0)
+                until = n + max(wait if do == 'ask' else 0, int(left / BACK))
                 if do == 'ask':
                     arm.ask(GOAL)
                 if pauses == 1:
@@ -104,7 +111,7 @@ def run(env, seed, limit, when='', what='ask', at=0.5, back=0, path='adaptive', 
         if n > until:
             see.iteration = min(t + 1, PLAN)
         elif left > 0:
-            see.iteration, left = max(t - 1, 0), left - 1
+            see.iteration, left = max(t - BACK, 0), left - BACK
         arm.step()
         _, _, _, _, info = u.step(np.clip(script.action(), -1, 1))
         force = float(info['total_force_on_human_newtons'])
