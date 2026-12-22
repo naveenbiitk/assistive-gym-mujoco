@@ -14,7 +14,7 @@ MuJoCo simulation. Hub card #312. 300 practice people (305000-305299), 900 runs,
 
 - **The gain holds:** 200 v 128, 100 people better and 28 worse, p = 1e-10.
 - The realistic robot loses a little (33 better, 49 worse, p = 0.10, no clear difference).
-- **The camera is worth nothing here:** 200 with it, 202 without (27 / 29, p = 0.9).
+- **No clear benefit from the camera here:** 200 with it, 202 without (27 / 29, p = 0.9). The two robots also stop differently.
 
 Rows: `results/joints_dev.csv`, shared error in `results/sight_dev3.csv`.
 
