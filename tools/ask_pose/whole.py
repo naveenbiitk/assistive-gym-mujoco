@@ -19,11 +19,12 @@ from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
 
 BELOW, WAIT, WRONG, READ = 30.0, 60, 0.02, 5.0       # ask below this arm height; steps to wait at most; m the told arm is off; degrees (sd) the arm height is read wrong
 KIND = ('55-110', '18-50', 1)                       # elbow, arm, as in the test of card 276
-HOW = {'%s, %s' % (n, a): (p, a == 'asks') for a in ('never asks', 'asks') for n, p in (('old path', 'adaptive up far'), ('new path', 'ML up fit'), ('blind path', 'blind 0.75'))}
+HOW = {'%s, %s' % (n, a): (p, BELOW if a == 'asks' else 0.0) for a in ('never asks', 'asks') for n, p in (('old path', 'adaptive up far'), ('new path', 'ML up fit'), ('blind path', 'blind 0.75'))}
+TRY = {'%s, below %d' % (p, b): (p, float(b)) for p, b in (('blind 0.6', 30), ('blind 0.65', 30), ('blind 0.7', 30), ('blind 0.75', 30), ('blind 0.75', 35), ('ML up fit', 35))}      # practice: how far to pull, whom to ask
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'asked', 'waited', 'raised_real', 'raised_read', 'raised_end', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 
 
-def run(env, p, limit, path, asks):
+def run(env, p, limit, path, below):
     env.reset(seed=p)
     u, r = env.unwrapped, np.random.default_rng([p, 304])
     u.EPISODE_STEPS = PLAN + WAIT + 2
@@ -31,7 +32,7 @@ def run(env, p, limit, path, asks):
     see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
     script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
     raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
-    asked = waiting = asks and raised + off < BELOW
+    asked = waiting = raised + off < below
     if asked:
         arm.ask(GOAL)
     n = 0
@@ -58,7 +59,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *HOW[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -105,7 +106,7 @@ def summarize(path):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
-    a.add_argument('--how', default=';'.join(HOW))
+    a.add_argument('--how', default=';'.join(HOW), help='names of HOW or TRY, or "try" for all of TRY')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -113,7 +114,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, a.how.split(';')) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list(TRY) if a.how == 'try' else a.how.split(';')) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
