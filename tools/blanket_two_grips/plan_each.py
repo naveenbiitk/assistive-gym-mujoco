@@ -60,8 +60,8 @@ def main():
             if not open_:
                 break
         best = {s: max(seen[s], key=lambda x: (x[1], x[0]))[2] for s in S}
-        full = go([('best', best[s], s, 250) for s in S] + [('script', SCRIPT, s, 250) for s in S])
-    for m in ('script', 'best'):
+        full = go([('best', best[s], s, 250) for s in S] + [('two', SCRIPT, s, 250) for s in S])
+    for m in ('two', 'best'):                    # 'script' is the name of the one-arm robot's script in two_grips.episode
         v = [r for r, _ in full if r['method'] == m]
         print('%-6s over the full time: %d of %d scenes | cloth on the person, peak N, median %.1f, most %.1f | errors %d' % (
             m, sum(r['success'] for r in v), len(v), np.median([r['cloth_n'] for r in v]), max(r['cloth_n'] for r in v), sum(bool(r['error']) for r in v)))
