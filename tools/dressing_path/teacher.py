@@ -44,6 +44,8 @@ PATHS = {
     'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
 PATHS.update({'ML up fit 0.7, starts %g cm out' % c: dict(PATHS['ML up fit 0.7'], lead=0.01 * c) for c in (4.5, 7, 10)})      # card 308: the usual start is 1.5 cm
+PATHS.update({'ML up fit 0.7, corner %+d cm' % c: dict(PATHS['ML up fit 0.7'], shift=0.01 * c) for c in (-6, -3, 3, 6)})      # card 308: turn earlier or later at the elbow
+PATHS['ML up fit 0.7, corner 4 cm higher'] = dict(PATHS['ML up fit 0.7'], higher=0.04)
 
 
 def bend(shoulder, elbow, wrist):
@@ -62,8 +64,9 @@ def up_the_arm(state):
 
 
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, blind=False, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, blind=False, shift=0.0, higher=0.0, **kw):
         super().__init__(env, **kw)
+        self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
         self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
         if blind:
             self.feedback = 0.0
@@ -105,7 +108,7 @@ class PathTeacher(DressingTeacher):
             phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
-        corner = elbow - past * along + lift
+        corner = elbow - (past + self.shift) * along + lift + np.array([0, 0, self.higher])
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
         else:
