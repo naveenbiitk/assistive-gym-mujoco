@@ -17,6 +17,8 @@ FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'pose', 'cover_end', 'c
 _A = dict(width=1.1, length=1.6, inset=0.1, taut=0.08, lay=0.10, spread=0.03, leave='out', edge=0.05, back=True, smooth=True, above_body=0.15, speed=0.1)
 WAYS = {'dot': {}, 'gap': _A, 'soft': dict(_A, length=1.8, ridge=0.0, lay_ridge=0.2, centre=True)}
 WAYS['ours'] = dict(WAYS['soft'], smooth=False, lay=0.2, taut=0.04)
+WAYS['real'] = dict(WAYS['ours'], density=0.32, friction=0.45)                                        # real cloth values (card 328)
+WAYS['wide'] = dict(WAYS['real'], width=1.3, inset=0.2)                                 # both sides hang down and hold it (card 337)
 
 
 def way_of(name):
