@@ -20,19 +20,18 @@ import numpy as np
 from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
-FAR = dict(past=0.22, lift=0.10, reach=0.5, steps=(0, 35, 105, 180, 200), margin=0.02)      # another way for the robot's own second try: 6 cm further, 4 cm higher
-AWAY = dict(ramp=(92.0, 102.0), margin=0.04, low=(32.0, 42.0))                              # and one more: ML at 4 cm from the arm instead of 2, to the end
-MID = {'adaptive': 85, 'ML': 75, 'far': 70, 'away': 75}    # clock when the sleeve is halfway up the forearm: the robot backs off to here
-LATE = {'adaptive': 160, 'ML': 145, 'far': 135, 'away': 145}            # clock when a person who goes well is dressed
+AWAY = dict(ramp=(92.0, 102.0), margin=0.04, low=(32.0, 42.0))      # ML at 4 cm from the arm instead of 2
+MID, LATE = 75, 145            # clock when the sleeve is halfway up the forearm (the robot backs off to here), and when a person who goes well is dressed
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
 # what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most. After the first pause the robot only
 # backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
-HOW = {'adaptive': dict(first='adaptive'), 'never': dict(), 'start': dict(when='start', what='ask')}
-for _at in (0.1, 0.25, 0.5):
-    for _what in ('ask', 'back'):
-        HOW['%s %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, tries=3)
-    HOW['back far %g' % _at] = dict(HOW['back %g' % _at], then='far')
-    HOW['back away %g' % _at] = dict(HOW['back %g' % _at], then='away')
+HOW = {}
+for _path, _name in (('ML', ''), ('away', ' away')):
+    HOW['never' + _name] = dict(first=_path)
+    HOW['start' + _name] = dict(when='start', what='ask', first=_path, then=_path)
+    for _at in (0.1, 0.25, 0.5):
+        for _what in ('ask', 'back'):
+            HOW['%s%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 # how the person answers: steps until the arm moves, share of the way it goes
@@ -87,7 +86,7 @@ class Arm:
 
 def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
-    paths = dict(PATHS, far=FAR, away=AWAY)
+    paths = dict(PATHS, away=AWAY)
     env.reset(seed=seed)
     u = env.unwrapped
     u.EPISODE_STEPS = STEPS + 1
@@ -97,11 +96,11 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            watch = when == 'trouble' and t > MID[path] + 5
-            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= LATE[path] else ''
+            watch = when == 'trouble' and t > MID + 5
+            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= LATE else ''
             if w:
                 pauses += 1
-                left = max(t - MID[path], 0)
+                left = max(t - MID, 0)
                 until = n + int(left / BACK)
                 if what == 'ask' and pauses == 1 and arm.angle() < low:
                     arm.ask(GOAL)
@@ -111,7 +110,7 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
             until, wants = min(until, n), False
         if pauses and left <= 0 and path != then:
-            offset, script, path, see.iteration = script.offset, PathTeacher(see, **paths[then]), then, float(MID[then])
+            offset, script, path, see.iteration = script.offset, PathTeacher(see, **paths[then]), then, float(MID)
             script.offset = offset
         if n > until:
             see.iteration = min(see.iteration + 1, PLAN)
