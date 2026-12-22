@@ -30,6 +30,8 @@ PATHS = {
     'ML up far':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9),
     # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
+    'ML up fit 0.7': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.7, pull=0.9, fit=True),
+    'ML up fit 0.75': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.75, pull=0.9, fit=True),
     # as 'ML up fit' without seeing the sleeve; the path ends at that share of the upper arm (card 300)
     'blind 0.6': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.6, fit=True, blind=True),
     'blind 0.65': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.65, fit=True, blind=True),
@@ -41,6 +43,7 @@ PATHS = {
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
     'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
+PATHS.update({'ML up fit 0.7, starts %g cm out' % c: dict(PATHS['ML up fit 0.7'], lead=0.01 * c) for c in (4.5, 7, 10)})      # card 308: the usual start is 1.5 cm
 
 
 def bend(shoulder, elbow, wrist):
@@ -66,6 +69,7 @@ class PathTeacher(DressingTeacher):
             self.feedback = 0.0
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
+        self.smooth, self.mean, self.count = 0.0, None, 0           # s: average the arm it is told over this long
         self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
@@ -75,6 +79,9 @@ class PathTeacher(DressingTeacher):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
+            self.mean = np.array(arm) if self.mean is None else self.mean + max(1 / (self.count + 1), 0.1 / self.smooth) * (np.array(arm) - self.mean)
+            self.count, arm = self.count + 1, list(self.mean)
         away = 1.0
         if self.fit:
             away -= float(np.interp(bend(*arm), self.ramp, (0, 1))) * float(np.interp(raised(*arm[:2]), self.low, (0, 1)))
