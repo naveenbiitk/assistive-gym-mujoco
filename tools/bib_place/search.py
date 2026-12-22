@@ -16,9 +16,11 @@ from tools.bib_place.run import episode, good, people_of                        
 
 def draw(rng):
     pick = lambda *a: a[int(rng.integers(len(a)))]                                                       # noqa: E731
-    w = dict(width=pick(0.4, 0.5, 0.6, 0.7), panel=pick(0.35, 0.4, 0.45), straps=pick(0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55), neck=pick(0.075, 0.1, 0.125, 0.15), mass=None, weights=pick(0.0, 0.05, 0.1, 0.15, 0.2),
-             inner=pick(0, 0, 1, 2), above=round(rng.uniform(0.02, 0.1), 3), behind=round(rng.uniform(0.15, 0.45), 3), apart=round(rng.uniform(0.15, 0.4), 3), lower=round(rng.uniform(-0.2, 0.03), 3),
-             collar=pick(None, 0.0, 0.03, 0.06), speed=pick(0.1, 0.15))
+    w = dict(width=pick(0.3, 0.4, 0.5), panel=pick(0.4, 0.45), straps=pick(0.3, 0.35, 0.4, 0.45, 0.5, 0.55), neck=pick(0.075, 0.1), mass=None, weights=pick(0.06, 0.1, 0.15, 0.2, 0.3), inner=pick(0, 1),
+             above=round(rng.uniform(0.03, 0.1), 3), behind=round(rng.uniform(0.15, 0.42), 3), apart=round(rng.uniform(0.09, 0.18), 3), lower=round(rng.uniform(-0.15, 0.05), 3), collar=pick(None, 0.0, 0.03, 0.06),
+             speed=pick(0.1, 0.15), rod=pick((0.2, 0.13), (0.2, 0.18)))
+    if w['neck'] + 0.05 * (1 + w['inner']) > w['width'] / 2 + 0.01:
+        return draw(rng)
     return w
 
 

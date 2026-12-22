@@ -55,6 +55,7 @@ class Way:
     apart: Optional[float] = None          # the hands' distance from the neck's middle over the shoulders, m; None: as they start
     lower: Optional[float] = None          # they let go this far above the shoulders; None: at 1.105 m
     speed: float = 0.10
+    rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
 
 
 @dataclass(frozen=True)
@@ -170,6 +171,10 @@ class Bib:
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
         for robot, sign in zip(self.robots, (1, -1)):
             robot.add_to_scene(s, 'dressing', np.array([-0.95 * sign, -0.45 - 0.085 * sign, 0.09]), quat_from_euler([0, 0, sign * math.pi / 2]))
+        self.rod = np.zeros((2, 3)) if w.rod is None else np.array([[w.rod[0], 0, w.rod[1]], [-w.rod[0], 0, w.rod[1]]])
+        if w.rod is not None:
+            for robot in self.robots:
+                s.body(robot.n(robot.end_effector_body)).add_geom(name=robot.n('rod'), type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[0.006, math.hypot(*w.rod) / 2 - 0.01, 0], mass=0, contype=2, conaffinity=1, rgba=[0.25, 0.25, 0.28, 1])
         for b in s.bodies:                                              # the robots touch each other, the person and the chair, not the bib
             if b.name.startswith(('robot/', 'robot2/')):
                 own, other = (2, 8) if b.name.startswith('robot/') else (8, 2)
@@ -202,21 +207,33 @@ class Bib:
         self.human.sit(p)
         for robot in self.robots:
             robot.bind(sim)
-            for j, v in ((robot.lift_joint, 1.1), *((a, 0.1) for a in ARM_SEGMENTS), ('joint_wrist_yaw', 0)):
+            for j, v in ((robot.lift_joint, 1.1), *((a, float(np.clip((0.6 - abs(self.flat[self.held[0], 0]) - abs(self.rod[0, 0])) / 4, 0, 0.13))) for a in ARM_SEGMENTS), ('joint_wrist_yaw', 0)):
                 sim.data.qpos[m.jnt_qposadr[m.joint(robot.n(j)).id]] = v
             robot.set_floor_friction(0.8)
         sim.forward()
+        if w.rod is not None:
+            for robot, r in zip(self.robots, self.rod):
+                b, g, way = m.body(robot.n(robot.end_effector_body)).id, m.geom(robot.n('rod')).id, np.zeros(4)
+                R = sim.data.xmat[b].reshape(3, 3)
+                m.geom_pos[g] = R.T @ (sim.data.site_xpos[robot.ee_site] + r / 2 - sim.data.xpos[b])
+                mujoco.mju_quatZ2Vec(way, R.T @ (r / np.linalg.norm(r)))
+                m.geom_quat[g] = way
+            sim.forward()
         self.bases = [Base(sim, robot, sign) for robot, sign in zip(self.robots, (1, -1))]
         self.grips = [m.equality('grip%d' % i).id for i in range(2)]
-        self.robot_geoms = [list(r.geoms) for r in self.robots]
+        self.robot_geoms = [sorted({*r.geoms, *([m.geom(r.n('rod')).id] if w.rod is not None else [])}) for r in self.robots]
         name = lambda g: m.body(int(m.geom_bodyid[g])).name                                             # noqa: E731
         self.neck_geoms = [g for g in self.human.geoms if name(g) in ('human/head', 'human/neck')]
         self.chair_geoms = [g for g in range(m.ngeom) if m.geom(g).name.startswith('furniture/wheelchair_collision')]
 
+    def clips(self):
+        """Where the straps are held."""
+        return np.array([b.tip() for b in self.bases]) + self.rod
+
     def _stage(self):
         """Before the first step: the straps lie level in front of the grippers, the closed part hangs down."""
         m, d = self.sim.model, self.sim.data
-        tips, old = np.array([b.tip() for b in self.bases]), d.flexvert_xpos.copy()
+        tips, old = self.clips(), d.flexvert_xpos.copy()
         top, level = self.flat[:, 2].max(), self.way.straps + 0.02
         for k, (x, _, z) in enumerate(self.flat):
             far = top - z
@@ -248,10 +265,11 @@ class Bib:
     def run(self, watch=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
         w, v = self.way, self.view
-        goal, seen = np.array([b.tip() for b in self.bases]), []
+        goal, seen = self.clips(), []                                   # goals are of the clips
+        reach = REACH + self.rod[0, 2]
 
         def step(phase, along=0.0, drive=True):
-            for b, g in zip(self.bases, goal):
+            for b, g in zip(self.bases, goal - self.rod):
                 b.command(g, along, drive)
             self.sim.step()
             seen.append((phase, *v.look()))
@@ -264,7 +282,7 @@ class Bib:
             step('hold', drive=False)
         if w.apart is not None:
             goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.apart
-        goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, REACH)
+        goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, reach)
         end = 0.25 if w.behind is None else v.neck[1] + w.behind
         for _ in range(300):
             goal[:, 1] = np.minimum(goal[:, 1] + w.speed * DT * SUBSTEPS, end)
@@ -274,20 +292,21 @@ class Bib:
                 break
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
-        goal[:, 2] = 1.105 if w.lower is None else np.minimum(v.shoulders + w.lower, REACH)
+        goal[:, 2] = 1.105 if w.lower is None else np.minimum(v.shoulders + w.lower, reach)
         for i in range(40):
             step('lower', drive=False)
-            if i >= 14 and max(np.abs(b.tip() - g)[2] for b, g in zip(self.bases, goal)) < 0.01:
+            if i >= 14 and np.abs(self.clips() - goal)[:, 2].max() < 0.01:
                 break
         self.sim.data.eq_active[self.grips] = False
-        goal[:, 0] += np.array([-1, 1]) * 0.12
-        goal[:, 2] += 0.015
-        for _ in range(40):
+        goal[:, 2] = np.minimum(goal[:, 2] + (0.015 if w.rod is None else 0.15), reach)
+        for i in range(40):
+            if i == (0 if w.rod is None else 8):                        # a rod goes up first, then out
+                goal[:, 0] += np.array([-1, 1]) * 0.12
             step('let go', drive=False)
         after = [s for s in seen if s[0] == 'let go']
         if not np.isfinite(self.sim.data.qpos).all():
             raise FloatingPointError('nonfinite')
-        return dict(cover_end=after[-1][1], cover_min=min(s[1] for s in after), face_max=max(s[2] for s in seen), cloth_n=self.peak['cloth'], cloth_rest_n=self.now, neck_n=self.peak['neck'],
+        return dict(cover_end=after[-1][1], cover_min=min(s[1] for s in after), face_max=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now, neck_n=self.peak['neck'],
                     robot_person_n=self.peak['robot_person'], robot_chair_n=self.peak['robot_chair'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], collar_end=self.collar(),
                     seconds_task=len(seen) * DT * SUBSTEPS, lean_left=self.human.left)
 
