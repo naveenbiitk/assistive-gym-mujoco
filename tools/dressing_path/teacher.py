@@ -34,6 +34,8 @@ PATHS = {
     # most that many steps until the sleeve's middle has passed the elbow
     **{'low ' + n: dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True, **k) for n, k in {
         'past10': dict(round=dict(past=0.10)), 'past22': dict(round=dict(past=0.22)), 'lift0': dict(round=dict(lift=0.0)), 'lift12': dict(round=dict(lift=0.12)),
+        # only when the sleeve is not past the elbow at the corner: hold the clock and reach further, that many m per step
+        'grow': dict(wait=20, grow=0.005), 'grow fast': dict(wait=20, grow=0.01), 'grow late': dict(wait=30, grow=0.005),
         'past28': dict(round=dict(past=0.28)), 'down4': dict(round=dict(lift=-0.04)), 'past22 lift0': dict(round=dict(past=0.22, lift=0.0)),
         'away4': dict(round=dict(margin=0.04)), 'wait': dict(round=dict(steps=(0, 25, 90, 165, 200)), wait=30)}.items()},
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
@@ -59,11 +61,12 @@ def up_the_arm(state):
 
 
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, round=None, wait=0, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, round=None, wait=0, grow=0.0, **kw):
         super().__init__(env, **kw)
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
         self.round, self.wait, self.waited = round or {}, wait, 0
+        self.grow = grow
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
@@ -105,6 +108,7 @@ class PathTeacher(DressingTeacher):
                 z = b.sleeve_state
                 if not z['upperarm_in_sleeve'] and z['distance_along_forearm'] < 1.05 * z['forearm_length']:
                     self.waited += 1
+            past += self.grow * self.waited
             phase += s * (float(np.interp(clock, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
