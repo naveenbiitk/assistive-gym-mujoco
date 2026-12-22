@@ -25,9 +25,9 @@ ROUND = dict(past=0.16, lift=0.06, reach=0.5, steps=(0, 35, 105, 180, 200), marg
 MID = 75                                        # clock when the sleeve is halfway up the forearm: the robot backs off to here
 LATE = (32, 42), (145, 165)                     # clock when a person who goes well is dressed: ML goes round a low arm sooner than round a raised one
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
-# what: 'ask' or 'back'; low: a person whose arm is raised further than this is not asked in trouble, the robot backs off; first, then: the path before and after a pause; tries: pauses at most; to: the clock the robot backs off to, 0 is
-# 16 cm in front of the hand, the sleeve is off again. After the first pause the robot only
-# backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
+# what: 'ask' or 'back'; low: in trouble only a person whose arm is lower than this is asked; first, then: the path before and after a pause
+# tries: pauses at most; to: the clock the robot backs off to, 0 is 16 cm in front of the hand, the sleeve is off again
+# After the first pause the robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {}
 for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
     HOW['never' + _name] = dict(first=_path)
@@ -36,9 +36,11 @@ for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
         for _what in ('ask', 'back'):
             HOW['%s%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, low=GOAL - 5)
             HOW['%s off%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, low=GOAL - 5, to=0)
+for _answer in ('late', 'part', 'none'):
+    HOW['ask %s' % _answer] = dict(HOW['ask round 0.25'], answer=_answer)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'up_max', 'up_end', 'gender', 'impairment', 'error')
-# how the person answers: steps until the arm moves, share of the way it goes
+# how the person answers: steps until the arm moves, share of the way it goes. The robot waits until the arm is up, at most 6 s
 ANSWERS = {'full': dict(), 'late': dict(late=50), 'part': dict(share=0.5), 'none': dict(share=0.0)}
 
 
