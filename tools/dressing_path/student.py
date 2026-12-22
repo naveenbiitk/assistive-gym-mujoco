@@ -34,6 +34,7 @@ _r = np.random.default_rng(2091)
 _u = [(_r.permutation(26) + 0.5) / 26 for _ in range(3)]
 BODIES['free'] = [(round(float(0.88 + 0.24 * x), 3), round(float(68 + 46 * y), 1), round(float(25 + 40 * z), 1)) for x, y, z in zip(*_u)]
 TRAIN, DEV = 190000, 187000
+UP = 0.6             # the stricter goal of card 288: this share of the upper arm is in the sleeve at the end, within the limit
 _E = {}
 
 
@@ -60,10 +61,10 @@ def env_of(pair, body):
 def rollout(job):
     """As distill_dagger.rollout: the teacher labels every state; it acts with probability beta."""
     pair, body, seed = job['pair'], job['body'], job['seed']
-    out = dict(pair=pair, body=str(body), seed=seed, success=0, clean=0, peak=float('nan'), error='')
+    out = dict(pair=pair, body=str(body), seed=seed, success=0, clean=0, up=0, peak=float('nan'), error='')
     try:
         import assistive_mujoco  # noqa: F401
-        from tools.dressing_path.teacher import PATHS, PathTeacher
+        from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
         env, student, rng = env_of(pair, body), dd._policy(job.get('policy')), np.random.default_rng(seed + 7919)
         obs, _ = env.reset(seed=seed)
         teacher = PathTeacher(env.unwrapped, **PATHS[job['path']]) if job.get('path') else None
@@ -84,7 +85,8 @@ def rollout(job):
             if term or trunc:
                 break
         ok = int(info['task_success'])
-        out.update(success=ok, clean=int(ok and peak <= R.LIMITS[pair]), peak=round(peak, 3))
+        out.update(success=ok, clean=int(ok and peak <= R.LIMITS[pair]),
+                   up=int(up_the_arm(env.unwrapped.sleeve_state) >= UP and peak <= R.LIMITS[pair]), peak=round(peak, 3))
         if teacher:
             out.update(X=np.array(X), Y=np.array(Y))
     except Exception as e:
@@ -104,6 +106,8 @@ def train(a):
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     out, t0, bodies = Path(a.out), time.time(), BODIES[a.bodies]
     out.mkdir(parents=True)
+    from tools.dressing_path.teacher import PATHS
+    goal = 'up' if PATHS[a.path].get('up') else 'clean'
 
     def log(m):
         print('%s %s' % (time.strftime('%H:%M:%S'), m), flush=True)
@@ -112,7 +116,7 @@ def train(a):
         def go(n, first, **kw):         # grouped by robot and body, so that a worker reuses its models
             jobs = [dict(pair=p, body=bodies[i % len(bodies)], seed=first + i, **kw) for p in PAIRS for i in range(n)]
             for i, j in enumerate(jobs):
-                j['noise'] = 0.15 if kw.get('policy') is None and i % 2 else 0.0
+                j['noise'] = 0.15 if kw.get('policy') is None and (i % len(bodies) + i // len(bodies)) % 2 else 0.0
             jobs.sort(key=lambda j: (j['pair'], j['body']))
             return list(pool.imap_unordered(rollout, jobs, chunksize=2))
         rows = go(a.teacher_eps, TRAIN, path=a.path, beta=1.0)
@@ -126,9 +130,9 @@ def train(a):
             ck = str(out / ('r%d.pt' % k))
             torch.save(student.checkpoint(), ck)
             d = go(a.dev_eps, DEV, policy=ck, beta=0.0)
-            score = sum(r['clean'] for r in d)
-            hist.append(dict(round=k, loss=loss, dev_clean=score, dev_dressed=sum(r['success'] for r in d), n=len(d)))
-            log('round %d dev: dressed %d, within limit %d of %d %s' % (k, hist[-1]['dev_dressed'], score, len(d), rate(d, 'success')))
+            score = sum(r[goal] for r in d)                          # the best round is chosen by the goal the teacher pulls for
+            hist.append(dict(round=k, loss=loss, dev_clean=sum(r['clean'] for r in d), dev_up=sum(r['up'] for r in d), dev_dressed=sum(r['success'] for r in d), n=len(d)))
+            log('round %d dev: dressed %d, within limit %d of %d %s; sleeve up within limit %d' % (k, hist[-1]['dev_dressed'], hist[-1]['dev_clean'], len(d), rate(d, 'success'), hist[-1]['dev_up']))
             if score > best:
                 best = score
                 shutil.copy(ck, out / 'best.pt')
@@ -139,7 +143,7 @@ def train(a):
                         for i, q in enumerate('XY'):
                             data[r['pair']][i] = np.concatenate([data[r['pair']][i], r[q]])
             (out / 'summary.json').write_text(json.dumps(dict(args=vars(a), bodies=bodies, rounds=hist, seconds=time.time() - t0), indent=1))
-    log('done, best dev within limit %d, %.0f s' % (best, time.time() - t0))
+    log('done, best dev %s %d, %.0f s' % (goal, best, time.time() - t0))
 
 
 def test(a):
