@@ -326,6 +326,23 @@ class Cover:
                     **self.area.bare())
 
 
+def raster(T, xs, ys, only=None):
+    """Triangles (n x 3 corners x 3) drawn on the grid xs, ys: the largest third coordinate over each cell, -9 where there is none."""
+    z = np.full((len(xs), len(ys)), -9.0)
+    lo, hi = T.min(axis=1), T.max(axis=1)
+    x, y = (xs, ys) if only is None else (xs[only.any(axis=1)], ys[only.any(axis=0)])
+    for (a, b, c), l, h in zip(T[k := (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])], lo[k], hi[k]):
+        i0, i1, j0, j1 = np.searchsorted(xs, l[0]), np.searchsorted(xs, h[0]), np.searchsorted(ys, l[1]), np.searchsorted(ys, h[1])
+        det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+        if i0 == i1 or j0 == j1 or abs(det) < 1e-12:
+            continue
+        X, Y = xs[i0:i1, None] - a[0], ys[None, j0:j1] - a[1]
+        u, v = (X * (c[1] - a[1]) - Y * (c[0] - a[0])) / det, (Y * (b[0] - a[0]) - X * (b[1] - a[1])) / det
+        h_ = np.where((u >= 0) & (v >= 0) & (u + v <= 1), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]), -9.0)
+        z[i0:i1, j0:j1] = np.maximum(z[i0:i1, j0:j1], h_)
+    return z
+
+
 class Area:
     """The body seen from straight above on a 1 cm grid, and which part of it has blanket over it."""
     PARTS = dict(bare_chest=('chest', 'pecs'), bare_arms=('upperarm', 'forearm', 'hand'), bare_middle=('waist', 'hips', 'thigh'), bare_shins=('shin',), bare_feet=('foot',))
@@ -362,20 +379,7 @@ class Area:
 
     def sheet(self, only=None):
         """Height of the blanket over each cell, -9 where there is none; ``only``: just around these cells."""
-        V, z = self.cover.sim.data.flexvert_xpos, np.full(self.top.shape, -9.0)
-        T = V[self.cover.triangles]
-        lo, hi = T.min(axis=1), T.max(axis=1)
-        x, y = (self.x, self.y) if only is None else (self.x[only.any(axis=1)], self.y[only.any(axis=0)])
-        for (a, b, c), l, h in zip(T[k := (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])], lo[k], hi[k]):
-            i0, i1, j0, j1 = np.searchsorted(self.x, l[0]), np.searchsorted(self.x, h[0]), np.searchsorted(self.y, l[1]), np.searchsorted(self.y, h[1])
-            det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
-            if i0 == i1 or j0 == j1 or abs(det) < 1e-12:
-                continue
-            X, Y = self.x[i0:i1, None] - a[0], self.y[None, j0:j1] - a[1]
-            u, v = (X * (c[1] - a[1]) - Y * (c[0] - a[0])) / det, (Y * (b[0] - a[0]) - X * (b[1] - a[1])) / det
-            h_ = np.where((u >= 0) & (v >= 0) & (u + v <= 1), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]), -9.0)
-            z[i0:i1, j0:j1] = np.maximum(z[i0:i1, j0:j1], h_)
-        return z
+        return raster(self.cover.sim.data.flexvert_xpos[self.cover.triangles], self.x, self.y, only)
 
     def look(self, head_only=False):
         """(share of the body without head and neck that is covered, share of the head that is covered)."""
