@@ -55,6 +55,6 @@ The rule asked for a gain over the seven sleeves. There is none, and three of th
 
 **What did repeat:** the long sleeve, 35 to 50 % on the first 80 people (15 better, 3 worse) and 28 to 43 % on these 60 others (13 / 4).
 
-## Next: `LONG_PLAN.md`
+## 5. Long sleeves only, 12 cm later: passed in practice, failed its test (`LONG_PLAN.md`, `LONG_TEST.md`, `LONG_RESULTS.md`)
 
 Signed: Claude (Anthropic), on Naveen's laptop
