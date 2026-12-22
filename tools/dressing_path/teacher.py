@@ -11,6 +11,7 @@ import numpy as np
 from assistive_mujoco.envs.human_params import human_params
 from tools.rl_teachers import DressingTeacher, _damped_pos_ik, _limit_norm, _unit
 
+FOREARM = {'male': 0.2900, 'female': 0.2610}                 # m, elbow to wrist of the usual body, for 'scale'
 PATHS = {
     #              past elbow m, lift m, share of the upper arm, phase schedule (steps for 0, 0, 1, 2, 2)
     'old':        dict(past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200)),
@@ -32,6 +33,8 @@ PATHS = {
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
     # the same path as 'ML up fit' with another margin (cm), for the size of the camera's error
     **{'fit %d' % c: dict(ramp=(92.0, 102.0), margin=0.01 * c, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True) for c in (0, 1, 2, 3, 4)},
+    # as 'ML up fit', the way round the hand and the elbow in proportion to the forearm's length
+    'fit scale':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True, scale=True),
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
     'ML up over': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=1.1),
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
@@ -55,10 +58,10 @@ def up_the_arm(state):
 
 
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, scale=False, **kw):
         super().__init__(env, **kw)
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
-        self.up, self.pull, self.fit = up, pull, fit
+        self.up, self.pull, self.fit, self.scale = up, pull, fit, scale
         self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
@@ -77,7 +80,8 @@ class PathTeacher(DressingTeacher):
         if self.offset is None:
             self.offset = ee - centre
         along = _unit(wrist - elbow)
-        hand = wrist + (2.0 * human_params(b.gender).hand_radius + self.lead) * along
+        k = np.linalg.norm(wrist - elbow) / FOREARM[b.gender] if self.scale else 1.0       # the distances grow and shrink with the arm
+        hand = wrist + k * (2.0 * human_params(b.gender).hand_radius + self.lead) * along
         past, lift, reach = self.past, self.lift, self.reach
         phase = float(np.interp(b.iteration, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
@@ -91,6 +95,7 @@ class PathTeacher(DressingTeacher):
             phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
+        past, lift = k * past, k * lift
         corner = elbow - past * along + lift
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
