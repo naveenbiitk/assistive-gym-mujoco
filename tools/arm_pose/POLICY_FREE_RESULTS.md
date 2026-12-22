@@ -37,7 +37,7 @@ Every robot gains, of 210 runs: Baxter 77 to 138, Jaco 121 to 138, PR2 85 to 152
 
 ## Limits
 - One training run. Two more seeds must follow before the claim goes into a paper.
-- Two changes at once. A second training (the old 13 bodies with the new script) runs on the same 30 people and tells them apart; this was written on the card before the test opened.
+- Two changes at once; the second training below tells them apart.
 - The new training has 26 bodies, the old one 13, with the same number of episodes.
 - Both policies see the exact arm and the script also the exact sleeve.
 - "Dressed" is the benchmark's rule: the sleeve once got 0.4 m along the arm, which is roughly a third up the upper arm and depends on the body. Counting only runs where it is still so at the end: 624 against 426, the script 795.
@@ -46,10 +46,27 @@ Every robot gains, of 210 runs: Baxter 77 to 138, Jaco 121 to 138, PR2 85 to 152
 
 - The two policies were run one after the other and joined into one file; the recorded starts match in every run. Median forces leave out the runs without a start pose.
 
-**Why the standard pose got worse is open.** Two guesses, from Codex's review: only one of the 26 training people is within 5 degrees of the standard pose, or the script's extra 2 cm of distance is harder to copy there. The second training tells them partly apart.
+## Which of the two changes helped? Both (added after the second training)
+
+A second policy learned from the **old** 13 people with the **new** script and ran on the same 30 people (`results/policy_free_test_second.csv`; announced on the card before the test opened, no part of the marks, not in Codex's review). Good runs:
+
+| elbow / raised | old people, old script | old people, new script | new people, new script |
+|---|---:|---:|---:|
+| 75 / 30 | 17 | 49 | **79** |
+| 90 / 30 | 51 | **97** | 89 |
+| 90 / 45 (standard) | 121 | **129** | 107 |
+| 90 / 60 | 37 | 56 | **100** |
+| 105 / 30 | 76 | 103 | **109** |
+| 105 / 45 | 104 | 95 | **109** |
+| 112 / 30 | 62 | 77 | **103** |
+| all, of 1,050 | 468 | 606 | **696** |
+
+- The better script alone brings +138 runs (23 people better, 2 worse, p = 2e-5), the independent people another +90 (24 better, 5 worse, p = 6e-4). One training run each.
+- The standard pose stays good with the new script and the old people. So the extra distance is not what hurt it. More likely it is seen too rarely: only one of the 26 new people is within 5 degrees of it, against five of the 13 old ones. For this one pose the difference is not certain (7 people better, 17 worse, p = 0.06).
+- Next: a mix, some of the 26 people in the standard pose.
 
 **Review.** Codex (gpt-6.3-astra), once: "holds with caveats"; it recomputed the table and all marks.
 
-**Files.** `results/policy_free_test.csv` (3,150 rows), `policy_free.py` (scoring). Weights stay on the laptop, not in the repository.
+**Files.** `results/policy_free_test.csv` (3,150 rows), `results/policy_free_test_second.csv` (1,050 rows), `policy_free.py` (scoring). Weights stay on the laptop, not in the repository.
 
 Signed: Claude (Anthropic), on Naveen's laptop
