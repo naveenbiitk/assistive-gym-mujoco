@@ -17,7 +17,7 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 POSES = '90/30,75/30,90/45,90/60,105/30,105/45'
 WHO = 'old,adaptive,policy'
-FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'size', 'end_on', 'peak_until_on', 'error')
+FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'size', 'end_on', 'peak_until_on', 'up_max', 'up_end', 'error')
 
 
 def episode(job):
@@ -25,7 +25,7 @@ def episode(job):
     robot, elbow, shoulder, who, person, sway, ckpt, fixed = job
     import assistive_mujoco  # noqa: F401
     from assistive_mujoco.envs.dressing import dressing_reward
-    from tools.dressing_path.teacher import PATHS, PathTeacher, bend
+    from tools.dressing_path.teacher import PATHS, PathTeacher, bend, up_the_arm
     from tools.generalization import variants
     from tools.rl_wrappers import HistoryObsWrapper
     pair, out = 'Dressing' + robot, []
@@ -49,17 +49,18 @@ def episode(job):
             else:
                 teacher = PathTeacher(u, **PATHS[w])
                 act = lambda o: np.clip(teacher.action(), -1, 1)                                  # noqa: E731
-            peak, n, until = 0.0, 0, None                 # until: the peak up to the moment the sleeve is on
+            top, peak, n, until = 0.0, 0.0, 0, None                 # until: the peak up to the moment the sleeve is on
             while True:
                 obs, _, term, trunc, info = env.step(act(obs))
                 peak, n = max(peak, float(info['total_force_on_human_newtons'])), n + 1
+                top = max(top, up_the_arm(u.sleeve_state))
                 until = peak if until is None and info['task_success'] else until
                 if term or trunc:
                     break
             out.append(row + [int(info['task_success']), round(peak, 3), LIMITS[pair], n, round(real[0], 1), round(real[1], 1), u.gender, u.impairment, round(size, 3),
-                              int(dressing_reward(u.sleeve_state) >= u.config('task_success_threshold')), '' if until is None else round(until, 3), ''])
+                              int(dressing_reward(u.sleeve_state) >= u.config('task_success_threshold')), '' if until is None else round(until, 3), round(top, 3), round(up_the_arm(u.sleeve_state), 3), ''])
         except Exception as x:
-            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', round(size, 3), '', '', '%s: %s' % (type(x).__name__, str(x)[:70])])
+            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', round(size, 3), '', '', '', '', '%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
     return out
 
