@@ -304,8 +304,7 @@ class TwoRobots(Gown):
 
     def _command(self):
         for s in SIDES:
-            held = self.best[s] >= self.env.config('task_success_threshold')        # dressed: the robot stays where it is
-            self.arms[s].command(None if held else self.goals[s])
+            self.arms[s].command(None if self.held(s) else self.goals[s])        # dressed: the robot stays where it is
 
     def _feel(self):
         """Peak forces of the robots on each other, the person and the chair, over every physics step."""

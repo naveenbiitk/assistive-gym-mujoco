@@ -106,6 +106,8 @@ class Gown:
     ``second``: the right hand waits at the start until the left arm is dressed.
     ``panel``: points across the front. ``lag``: steps the right hand starts after the left."""
 
+    reach = None                             # share of the upper arm the path goes on a bent arm; None: as in the path
+
     def __init__(self, bent=0.0, panel=8, lag=0, person=None, pull=0.05, gain=0.35, second=False, yield_at=None, slow=1.0):
         from tools.generalization import variants
         from tools.generalization.run_split import POSTURE
@@ -209,7 +211,7 @@ class Gown:
         past, lift, reach, phase = 0.0, 0.0, 0.9, float(np.interp(step, (0, 60, 110, 167, 200), (0, 0, 1, 2, 2)))
         if 'ramp' in p:
             k, w = float(np.interp(bend(a.shoulder, a.elbow, a.wrist), p['ramp'], (0, 1))), PATHS['wide slow']
-            past, lift, reach = k * w['past'], k * w['lift'], 0.9 + k * (w['reach'] - 0.9)
+            past, lift, reach = k * w['past'], k * w['lift'], 0.9 + k * ((self.reach or w['reach']) - 0.9)
             phase += k * (float(np.interp(step, w['steps'], (0, 0, 1, 2, 2))) - phase)
         hand = a.wrist + (2 * human_params(self.env.gender).hand_radius + lead) * a.along
         up = np.array([0, 0, lift])
@@ -218,9 +220,13 @@ class Gown:
         gap = (self.hands[s] - self.centre(s)) - self.offset[s]
         return target + self.offset[s] + self.gain * (min(1.0, self.yield_at / max(self.now, 1e-9)) if self.yield_at else 1.0) * gap * min(1.0, self.pull / max(np.linalg.norm(gap), 1e-9))
 
+    def held(self, s):
+        """This arm has gone far enough: it stays where it is."""
+        return self.best[s] >= self.env.config('task_success_threshold')
+
     def step(self, path):
         e = self.env
-        done = {s: self.best[s] >= e.config('task_success_threshold') for s in SIDES}
+        done = {s: self.held(s) for s in SIDES}
         if self.second and not done['left']:
             self.lag['right'] = self.step_n
         for s in SIDES:

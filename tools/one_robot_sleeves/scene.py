@@ -64,11 +64,23 @@ class Reach(Arm):
 
 
 class OneRobot(TwoRobots):
+    pull_to = None                            # share of the upper arm at which an arm stops; None: the benchmark's threshold
     own_trunk = False                         # 'lower': forearms and hands can press on the robot's own trunk
 
     def __init__(self, bent=0.0, person=None, places=BASES, starts=48):
         self.places = places
         super().__init__('baxter', 'baxter', bent, person, bases=dict.fromkeys(SIDES, places[0]), starts=starts)
+
+    def held(self, s):
+        return super().held(s) if self.pull_to is None else self.far[s] >= self.pull_to
+
+    def step(self, path):
+        done = super().step(path)
+        if self.pull_to is not None:
+            from tools.two_robot_sleeves.end import look
+            now = look(self)
+            self.far = {s: max(self.far[s], now[s][2]) for s in SIDES}
+        return done
 
     def env_id(self):
         return 'one_robot/Baxter-v0'
@@ -156,6 +168,7 @@ class OneRobot(TwoRobots):
         return None
 
     def _take_hold(self):
+        self.far = dict.fromkeys(SIDES, 0.0)
         super()._take_hold()
         self.bits(trunk=self.own_trunk)
         self.trunk_steps = 0

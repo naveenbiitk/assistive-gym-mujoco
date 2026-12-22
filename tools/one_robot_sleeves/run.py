@@ -20,6 +20,8 @@ FIELDS = ('person', 'bend', 'best_left', 'best_right', 'end_left', 'end_right', 
 def episode(job, watch=None):
     from tools.one_robot_sleeves.scene import OneRobot
     p, bend = job
+    OneRobot.pull_to = float(os.environ['PULL_TO']) if os.environ.get('PULL_TO') else None                # card on pulling further
+    OneRobot.reach = 0.9 if OneRobot.pull_to else None
     OneRobot.own_trunk = 'lower' if os.environ.get('OWN_TRUNK') else False                          # after the test, for the review: PLAN.md's runs are without
     t = time.time()
     try:
