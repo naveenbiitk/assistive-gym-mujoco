@@ -2,7 +2,7 @@
 
 **Before.** For uncovering a forearm, one fixed two-hand path worked in 50 % (6 of 12) of the practice scenes; the best of many paths, picked with hindsight, in 92 % (11) (card 327, MuJoCo 3.17.0).
 **Changed.** The robot tries 16 paths in three simulations of its own and takes the best one. Its simulations are slightly wrong, as they would be in reality: friction 0.6 to 1.4 times, weight 0.7 to 1.3 times, the blanket about 2 cm elsewhere, the arm 2 cm elsewhere.
-**Result: no.** Stopped after 9 of 20 practice scenes; the mark (at least 4 scenes more than the fixed path) was out of reach.
+**Result: no.** Stopped after 10 of 20 practice scenes; the mark (at least 4 scenes more than the fixed path) was out of reach.
 
 ```
 10 whole scenes, errors 0 | any of the paths works in 22 % of the tries
@@ -20,7 +20,7 @@ best of all, hindsight     good  60 % (6 of 10) | against the script: better 1, 
 
 **What follows.** No learned model of the cloth for this task now: it would be less exact than this simulation. Better: watch the blanket while pulling and correct, as the covering script does.
 
-**Not checked.** The other 11 scenes; more than three own simulations; smaller errors.
+**Not checked.** The other 10 scenes; more than three own simulations; smaller errors.
 
 MuJoCo **4.2.0**, laptop, code 4edff6d. The run took 15 minutes. Do not compare with card 327 (3.17.0, other scenes).
 
