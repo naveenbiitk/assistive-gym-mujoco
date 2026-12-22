@@ -20,6 +20,12 @@ PATHS = {
     'mid slow':   dict(past=0.10, lift=0.06, reach=0.7, steps=(0, 35, 105, 180, 200)),
     # 'old' while the elbow is bent 90 degrees or less (the usual posture), 'wide slow' from 102 degrees on
     'adaptive':   dict(ramp=(92.0, 102.0)),
+    # additions to 'adaptive': M aims further out and back, L goes wide also round a low arm, F wider still when bent far
+    'M':          dict(ramp=(92.0, 102.0), margin=0.02),
+    'L':          dict(ramp=(92.0, 102.0), low=(32.0, 42.0)),
+    'F':          dict(ramp=(92.0, 102.0), far=(102.0, 112.0)),
+    'ML':         dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0)),
+    'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
 
 
@@ -28,10 +34,15 @@ def bend(shoulder, elbow, wrist):
     return float(np.degrees(np.arccos(np.clip(_unit(elbow - wrist) @ _unit(shoulder - elbow), -1, 1))))
 
 
+def raised(shoulder, elbow):
+    """Angle in degrees between the upper arm and straight down: 0 is a hanging arm."""
+    return float(np.degrees(np.arccos(np.clip(_unit(shoulder - elbow)[2], -1, 1))))
+
+
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, **kw):
         super().__init__(env, **kw)
-        self.ramp = ramp
+        self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
@@ -39,7 +50,7 @@ class PathTeacher(DressingTeacher):
         if b.task_success >= b.config('task_success_threshold'):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        shoulder, elbow, wrist = (d.xpos[i].copy() for i in (b.shoulder_id, b.elbow_id, b.wrist_id))
+        shoulder, elbow, wrist = (d.xpos[i] + self.margin for i in (b.shoulder_id, b.elbow_id, b.wrist_id))
         centre = np.concatenate(b.sleeve.triangle_points()).mean(axis=0)
         ee = d.site_xpos[b.ee_site].copy()
         if self.offset is None:
@@ -50,7 +61,12 @@ class PathTeacher(DressingTeacher):
         phase = float(np.interp(b.iteration, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
             s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
+            if self.low:
+                s = max(s, float(np.interp(raised(shoulder, elbow), self.low, (1, 0))))
             past, lift, reach = s * w['past'], np.array([0, 0, s * w['lift']]), 0.9 + s * (w['reach'] - 0.9)
+            if self.far:                                         # 6 cm further past the elbow and 4 cm higher
+                f = float(np.interp(bend(shoulder, elbow, wrist), self.far, (0, 1)))
+                past, lift = past + 0.06 * f, lift + np.array([0, 0, 0.04 * f])
             phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
         corner = elbow - past * along + lift
         if phase <= 1.0:
