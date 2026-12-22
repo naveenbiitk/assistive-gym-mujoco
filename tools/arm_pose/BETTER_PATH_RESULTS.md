@@ -30,6 +30,16 @@ Every robot gains: Baxter 107 to 155, Jaco 132 to 150, PR2 120 to 162, Panda 135
 
 **What got worse.** Elbow 105 / raised 45 fell from 134 to 117. In 18 of the 23 lost runs the force stayed low and the sleeve did not get far enough. The total of mark 3 hides this. Over the three poses that worked before, 11 people improved and 12 got worse. A possible reason, not shown: with the already wide path the 2 cm put the sleeve too far away.
 
+**Which of the two changes does it?** Run afterwards on the same 30 people, without marks, all four scripts on the Nano (its forces differ a little from the other machines, so 613 and 785 here stand for 614 and 791 above):
+
+| | adaptive | only 2 cm of distance (`M`) | only the wide path for low arms (`L`) | both (`ML`) |
+|---|---:|---:|---:|---:|
+| Dressed within the limit, of 1,050 | 613 | 688 | 675 | **785** |
+| Runs above the limit | 243 | 177 | 227 | **88** |
+| People better / worse than adaptive | | 17 / 5 | 25 / 1 | 25 / 2 |
+
+Both are needed: together they bring 172 runs, alone 75 and 62. Both together are better than only `M` (23 people better, 2 worse, p = 2e-5) and than only `L` (22 / 7, p = 0.008). The loss at elbow 105 / raised 45 comes from the distance: 116 and 115 with it, 134 and 135 without.
+
 **Limits**
 - **"Dressed" is the benchmark's rule:** a progress of 0.4 m. For the male body the forearm part alone counts 0.419 m, so the sleeve only has to enter the upper arm; the script then stops at about a third of the upper arm. Card #288 measures and pulls further.
 - Success counts the best moment. Within the limit and still on at the end: 567 against 758.
@@ -39,9 +49,8 @@ Every robot gains: Baxter 107 to 155, Jaco 132 to 150, PR2 120 to 162, Panda 135
 - More successful *runs*, not more people: with either script every one of the 30 people was dressed within the limit at least once.
 - Median forces leave out the runs without a start pose.
 - 30 people, two body shapes at different sizes. In 32 of 1,050 runs the robot found no start pose; both methods fail there.
-- Each addition alone on these people runs later (`M`, `L`); on four practice people both together were better than either alone.
 - Reviewed once by Codex (gpt-6.3-astra): "holds with caveats"; it recomputed all four marks, and its caveats are in this text.
 
-**Files.** `results/better_path_test.csv` (2,100 rows), `results/better_path_dev.csv`, `better_path.py` (scoring), `robots.py` (runs), path `ML` in `tools/dressing_path/teacher.py`.
+**Files.** `results/better_path_test.csv` (2,100 rows), `results/better_path_dev.csv`, `results/better_path_ablation.csv` (4,200 rows), `better_path.py` (scoring), `robots.py` (runs), path `ML` in `tools/dressing_path/teacher.py`.
 
 Signed: Claude (Anthropic), on Naveen's laptop
