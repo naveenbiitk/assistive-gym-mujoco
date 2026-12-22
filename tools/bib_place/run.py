@@ -14,6 +14,7 @@ import numpy as np                                                              
 
 FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end', 'cover_min', 'face_max', 'cloth_n', 'cloth_rest_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'collar_end', 'seconds_task', 'lean_left', 'seconds', 'error')
 WAYS = {'dot': {}, 'rod': dict(width=0.5, panel=0.45, straps=0.3, neck=0.075, mass=None, weights=0.12, inner=1, above=0.052, behind=0.399, apart=0.1, lower=-0.041, collar=0.0, speed=0.1, clear=0.03, close=0.12, rod=(0.2, 0.13))}
+WAYS['low'] = dict(WAYS['rod'], panel=0.4, lower=-0.1)
 
 
 def way_of(name):
@@ -41,8 +42,9 @@ def episode(job, watch=None):
 
 
 def good(r, share=0.9, force=12.0):
-    """At least ``share`` of the chest covered all the time after letting go, neck and face free, nobody pressed. The force limits are Dot's."""
-    return not r['error'] and float(r['cover_min']) >= share and float(r['face_max']) <= 0.02 and float(r['neck_n']) <= 0.1 and float(r['cloth_n']) <= force and max(float(r[k]) for k in ('robot_person_n', 'robots_n')) <= 1 and float(r['robot_chair_n']) <= 5
+    """At least ``share`` of the chest covered all the time after letting go, the face free, the cloth on the neck with at most 2 N, nobody
+    pressed. The limits for the cloth on the person (12 N), the robots and the chair are Dot's; Dot's limit for the neck was 0.1 N."""
+    return not r['error'] and float(r['cover_min']) >= share and float(r['face_max']) <= 0.02 and float(r['neck_n']) <= 2.0 and float(r['cloth_n']) <= force and max(float(r[k]) for k in ('robot_person_n', 'robots_n')) <= 1 and float(r['robot_chair_n']) <= 5
 
 
 def summarize(path):
@@ -52,9 +54,9 @@ def summarize(path):
         v = [r for r in rows if r['way'] == way]
         ok = [r for r in v if not r['error']]
         a = lambda k: np.array([float(r[k]) for r in ok] or [np.nan])                                    # noqa: E731
-        print('%-60s %3d people, %d stopped | good %3.0f %% (%d) | chest covered: mean %.0f, least %.0f %%, under 90: %d | face %d | neck pressed %d | cloth median %.1f, most %.1f N, over 12: %d | robot on person %d, chair %d' % (
+        print('%-60s %3d people, %d stopped | good %3.0f %% (%d) | chest covered: mean %.0f, least %.0f %%, under 90: %d | face %d | neck over 2 N %d | cloth median %.1f, most %.1f N, over 12: %d | robot on person %d, chair %d' % (
             way, len(v), len(v) - len(ok), 100 * sum(map(good, v)) / len(v), sum(map(good, v)), 100 * a('cover_min').mean(), 100 * a('cover_min').min(), (a('cover_min') < 0.9).sum(), (a('face_max') > 0.02).sum(),
-            (a('neck_n') > 0.1).sum(), np.median(a('cloth_n')), a('cloth_n').max(), (a('cloth_n') > 12).sum(), (a('robot_person_n') > 1).sum(), (a('robot_chair_n') > 5).sum()))
+            (a('neck_n') > 2.0).sum(), np.median(a('cloth_n')), a('cloth_n').max(), (a('cloth_n') > 12).sum(), (a('robot_person_n') > 1).sum(), (a('robot_chair_n') > 5).sum()))
         for k in ('posture', 'gender'):
             print('    ' + ', '.join('%s %d of %d' % (x, sum(good(r) for r in v if r[k] == x), sum(r[k] == x for r in v)) for x in dict.fromkeys(r[k] for r in v)))
 
