@@ -21,6 +21,7 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
 AWAY = dict(ramp=(92.0, 102.0), margin=0.04, low=(32.0, 42.0))      # ML at 4 cm from the arm instead of 2
+ROUND = dict(past=0.16, lift=0.06, reach=0.5, steps=(0, 35, 105, 180, 200), margin=0.04)      # the same, wide round the elbow however high the arm is
 MID = 75                                        # clock when the sleeve is halfway up the forearm: the robot backs off to here
 LATE = (32, 42), (145, 165)                     # clock when a person who goes well is dressed: ML goes round a low arm sooner than round a raised one
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
@@ -28,7 +29,7 @@ LATE = (32, 42), (145, 165)                     # clock when a person who goes w
 # 16 cm in front of the hand, the sleeve is off again. After the first pause the robot only
 # backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {}
-for _path, _name in (('ML', ''), ('away', ' away')):
+for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
     HOW['never' + _name] = dict(first=_path)
     HOW['start' + _name] = dict(when='start', what='ask', first=_path, then=_path)
     for _at in (0.1, 0.25, 0.5):
@@ -89,7 +90,7 @@ class Arm:
 
 def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, to=MID, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
-    paths = dict(PATHS, away=AWAY)
+    paths = dict(PATHS, away=AWAY, round=ROUND)
     env.reset(seed=seed)
     u = env.unwrapped
     u.EPISODE_STEPS = STEPS + 1
@@ -100,7 +101,7 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         t = see.iteration
         if n > until and pauses < tries:
             watch = when == 'trouble' and t > MID + 5
-            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= np.interp(arm.angle(), *LATE) else ''
+            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= (145 if path == 'round' else np.interp(arm.angle(), *LATE)) else ''
             if w:
                 pauses += 1
                 left = max(t - to, 0)
