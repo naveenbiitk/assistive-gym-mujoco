@@ -15,3 +15,18 @@ Written 2026-12-21 before any of these runs. Simulation only.
 If one of the six fails, the gain is reported as depending on the seed for that condition.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Added 2026-12-21, 23:40, before any result of seed 1 was seen
+
+At this time the first training run (seed 1, 13 bodies) had finished only its first round. No test file existed.
+
+**More runs.** Seeds 3 and 4, for `varied` and for `one`, on the mini PC `onboard`. With seed 0 that makes five seeds of each kind, the usual number for a learned policy.
+
+**Difference.** `onboard` has no graphics card, so the network is trained on its processor. Code, versions of MuJoCo, people and test are the same. If seeds 3 and 4 differ from 1 and 2 in one direction, the machine is named as a possible cause.
+
+**Bars.** Bars 1 and 2 above stay as they are and are decided by seeds 1 and 2 alone. New:
+
+3. Over all five seeds, `varied` beats `one` of the same seed in posture +, large and posture - in at least 4 of 5 seeds each (more people within the limit).
+4. Reported for every condition: all five values, their median, lowest and highest. No seed is left out, also not a failed one.
+
+Signed: Claude (Anthropic), on Naveen's laptop
