@@ -25,6 +25,14 @@ PATHS = {
     'L':          dict(ramp=(92.0, 102.0), low=(32.0, 42.0)),
     'F':          dict(ramp=(92.0, 102.0), far=(102.0, 112.0)),
     'ML':         dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0)),
+    # goes on until the sleeve's middle is 'up' of the way from the elbow to the shoulder (the task's own "dressed" is at about a third)
+    'ML up':      dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65),
+    'ML up far':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9),
+    # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
+    'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
+    'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
+    'ML up over': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=1.1),
+    'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
     'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
 
@@ -39,18 +47,28 @@ def raised(shoulder, elbow):
     return float(np.degrees(np.arccos(np.clip(_unit(shoulder - elbow)[2], -1, 1))))
 
 
+def up_the_arm(state):
+    """Share of the upper arm, from the elbow on, that the sleeve's middle has passed; 0 when the upper arm is not in it."""
+    return state['distance_along_upperarm'] / state['upperarm_length'] if state['upperarm_in_sleeve'] else 0.0
+
+
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, **kw):
         super().__init__(env, **kw)
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
+        self.up, self.pull, self.fit = up, pull, fit
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
         b = self.env
-        if b.task_success >= b.config('task_success_threshold'):
+        if (up_the_arm(b.sleeve_state) >= self.up) if self.up else (b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        shoulder, elbow, wrist = (d.xpos[i] + self.margin for i in (b.shoulder_id, b.elbow_id, b.wrist_id))
+        arm = [d.xpos[i].copy() for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        away = 1.0
+        if self.fit:
+            away -= float(np.interp(bend(*arm), self.ramp, (0, 1))) * float(np.interp(raised(*arm[:2]), self.low, (0, 1)))
+        shoulder, elbow, wrist = (x + away * self.margin for x in arm)
         centre = np.concatenate(b.sleeve.triangle_points()).mean(axis=0)
         ee = d.site_xpos[b.ee_site].copy()
         if self.offset is None:
@@ -68,6 +86,8 @@ class PathTeacher(DressingTeacher):
                 f = float(np.interp(bend(shoulder, elbow, wrist), self.far, (0, 1)))
                 past, lift = past + 0.06 * f, lift + np.array([0, 0, 0.04 * f])
             phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
+        if self.pull:                                            # share of the way from the corner to the shoulder
+            reach = self.pull
         corner = elbow - past * along + lift
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
