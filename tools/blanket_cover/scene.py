@@ -104,6 +104,45 @@ class SizedLyingHuman(LyingHuman):
         super().bind(sim, gender)
 
 
+class Forces:
+    """The contact forces after a physics step, read all at once. Same numbers as ``Simulator.contacts`` and ``flex_contacts``, to rounding."""
+    def __init__(self, sim, **groups):
+        self.sim, n = sim, sim.model.ngeom
+        self.is_in = {k: np.isin(np.arange(n + 1), list(g)) for k, g in groups.items()}      # the last entry stands for "no geom" (-1)
+
+    def read(self):
+        m, d = self.sim.model, self.sim.data
+        c, n = d.contact, d.ncon
+        self.geom, self.flex, start, dim = c.geom[:n], c.flex[:n].max(axis=1) >= 0, c.efc_address[:n], c.dim[:n]
+        self.normal, self.size = np.zeros(n), np.zeros(n)
+        k = np.flatnonzero((start >= 0) & (dim == 3)) if m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL else np.zeros(0, int)
+        if len(k):
+            e, mu = d.efc_force[start[k, None] + np.arange(4)], c.friction[k]
+            self.normal[k] = e.sum(axis=1)
+            self.size[k] = np.sqrt(self.normal[k] ** 2 + ((e[:, 0] - e[:, 1]) * mu[:, 0]) ** 2 + ((e[:, 2] - e[:, 3]) * mu[:, 1]) ** 2)
+        for i in np.flatnonzero(start >= 0) if len(k) < (start >= 0).sum() else ():            # contacts of another kind, one by one
+            if dim[i] == 3 and len(k):
+                continue
+            f = np.zeros(6)
+            mujoco.mj_contactForce(m, d, i, f)
+            self.normal[i], self.size[i] = f[0], np.linalg.norm(f[:3])
+
+    def cloth(self, group):
+        """Sum of the cloth's forces on these geoms, friction included, N."""
+        return float(self.size[self.flex & self.is_in[group][self.geom.max(axis=1, initial=-1)]].sum())
+
+    def between(self, a, b):
+        """Sum of the normal forces between two groups of geoms, N."""
+        g, A, B = self.geom, self.is_in[a], self.is_in[b]
+        return float(self.normal[(A[g[:, 0]] & B[g[:, 1]]) | (A[g[:, 1]] & B[g[:, 0]])].sum())
+
+    def grip(self, equalities):
+        """The largest force of these equality constraints, N."""
+        d = self.sim.data
+        kind, who, f = d.efc_type[:d.ne], d.efc_id[:d.ne], d.efc_force[:d.ne]
+        return float(max(np.linalg.norm(f[(kind == 0) & (who == e)]) for e in equalities))
+
+
 def resized(p, way):
     """The same person with the way's height and thickness, if it sets them."""
     return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
@@ -185,7 +224,7 @@ class Cover:
         self.off = shift(seed, way.wrong)                                # where the robots take the person to be, minus where the person is
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
         self.now = self.pull = 0.0
-        self.sim.on_substep = self._feel
+        self.forces, self.sim.on_substep = None, self._feel
 
     def _build(self):
         w, p = self.way, self.person
@@ -265,12 +304,12 @@ class Cover:
 
     def _feel(self):
         """Forces after every physics step: sums of the contacts' sizes, N."""
-        sim, d = self.sim, self.sim.data
-        both, f = self.robot_geoms[0] + self.robot_geoms[1], lambda a, b: sum(c[3] for c in sim.contacts(a, b))
-        self.now = float(sum(np.linalg.norm(c[2]) for c in sim.flex_contacts(0, self.human.geoms)))
-        self.pull = float(max(np.linalg.norm(d.efc_force[(d.efc_type == 0) & (d.efc_id == e)]) for e in self.grips))
-        for k, v in dict(cloth=self.now, robot_person=f(both, list(self.human.geoms)), robot_bed=f(both, self.bed_geoms), robots=f(*self.robot_geoms),
-                         grip=self.pull).items():
+        if self.forces is None:
+            self.forces = Forces(self.sim, both=self.robot_geoms[0] + self.robot_geoms[1], one=self.robot_geoms[0], two=self.robot_geoms[1], person=self.human.geoms, bed=self.bed_geoms)
+        f = self.forces
+        f.read()
+        self.now, self.pull = f.cloth('person'), f.grip(self.grips)
+        for k, v in dict(cloth=self.now, robot_person=f.between('both', 'person'), robot_bed=f.between('both', 'bed'), robots=f.between('one', 'two'), grip=self.pull).items():
             self.peak[k] = max(self.peak[k], float(v))
 
     def gap(self):
@@ -349,11 +388,12 @@ def raster(T, xs, ys, only=None):
     z = np.full((len(xs), len(ys)), -9.0)
     lo, hi = T.min(axis=1), T.max(axis=1)
     x, y = (xs, ys) if only is None else (xs[only.any(axis=1)], ys[only.any(axis=0)])
-    for (a, b, c), l, h in zip(T[k := (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])], lo[k], hi[k]):
-        i0, i1, j0, j1 = np.searchsorted(xs, l[0]), np.searchsorted(xs, h[0]), np.searchsorted(ys, l[1]), np.searchsorted(ys, h[1])
-        det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
-        if i0 == i1 or j0 == j1 or abs(det) < 1e-12:
-            continue
+    k = (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])
+    cells = np.stack([np.searchsorted(xs, lo[:, 0]), np.searchsorted(xs, hi[:, 0]), np.searchsorted(ys, lo[:, 1]), np.searchsorted(ys, hi[:, 1])], axis=1)
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    D = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1])
+    k &= (cells[:, 0] < cells[:, 1]) & (cells[:, 2] < cells[:, 3]) & (np.abs(D) >= 1e-12)
+    for (a, b, c), (i0, i1, j0, j1), det in zip(T[k].tolist(), cells[k].tolist(), D[k].tolist()):
         X, Y = xs[i0:i1, None] - a[0], ys[None, j0:j1] - a[1]
         u, v = (X * (c[1] - a[1]) - Y * (c[0] - a[0])) / det, (Y * (b[0] - a[0]) - X * (b[1] - a[1])) / det
         h_ = np.where((u >= 0) & (v >= 0) & (u + v <= 1), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]), -9.0)

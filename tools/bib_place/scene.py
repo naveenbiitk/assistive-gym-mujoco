@@ -21,7 +21,7 @@ from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
 from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, raster, resized, shift
+from tools.blanket_cover.scene import Base, Forces, raster, resized, shift
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -143,7 +143,7 @@ class Bib:
         self.view, self.off = View(self), shift(seed, way.wrong)
         self._stage()
         self.peak = dict.fromkeys(('cloth', 'neck', 'robot_person', 'robot_chair', 'robots', 'grip'), 0.0)
-        self.sim.on_substep = self._feel
+        self.forces, self.sim.on_substep = None, self._feel
 
     def _shape(self):
         """The flat bib: x across, z up from the lower edge; the opening is cut out of the upper part."""
@@ -260,12 +260,14 @@ class Bib:
 
     def _feel(self):
         """Forces after every physics step: sums of the contacts' sizes, N."""
-        sim, d = self.sim, self.sim.data
-        both, f = self.robot_geoms[0] + self.robot_geoms[1], lambda a, b: sum(c[3] for c in sim.contacts(a, b))
-        g = lambda a: float(sum(np.linalg.norm(c[2]) for c in sim.flex_contacts(0, a)))                 # noqa: E731
-        self.now = g(self.human.geoms)
-        for k, v in dict(cloth=self.now, neck=g(self.neck_geoms), robot_person=f(both, list(self.human.geoms)), robot_chair=f(both, self.chair_geoms), robots=f(*self.robot_geoms),
-                         grip=max(np.linalg.norm(d.efc_force[(d.efc_type == 0) & (d.efc_id == e)]) for e in self.grips)).items():
+        if self.forces is None:
+            self.forces = Forces(self.sim, both=self.robot_geoms[0] + self.robot_geoms[1], one=self.robot_geoms[0], two=self.robot_geoms[1], person=self.human.geoms,
+                                 neck=self.neck_geoms, chair=self.chair_geoms)
+        f = self.forces
+        f.read()
+        self.now = f.cloth('person')
+        for k, v in dict(cloth=self.now, neck=f.cloth('neck'), robot_person=f.between('both', 'person'), robot_chair=f.between('both', 'chair'), robots=f.between('one', 'two'),
+                         grip=f.grip(self.grips)).items():
             self.peak[k] = max(self.peak[k], float(v))
 
     def collar(self):
