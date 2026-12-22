@@ -24,9 +24,9 @@ GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps
 # what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path once it is there; tries: pauses at most. After the first pause the
 # robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {'never': dict(when=''), 'start': dict(when='start', what='ask'),
-       'never, wide': dict(when='', path0='wide slow'), 'start, wide': dict(when='start', what='ask', path0='wide slow')}      # the wide path from the first step
+       'never wide': dict(when='', path0='wide slow'), 'start wide': dict(when='start', what='ask', path0='wide slow')}      # the wide path from the first step
 for _at in (0.1, 0.25, 0.5):
-    HOW['start, back %g' % _at] = dict(when='start', what='ask', at=_at, to=85, tries=4, path='wide slow')
+    HOW['start back %g' % _at] = dict(when='start', what='ask', at=_at, to=85, tries=4, path='wide slow')
     for _what in ('ask', 'back'):
         for _to in (85, 60):
             HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
