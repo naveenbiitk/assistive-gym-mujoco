@@ -31,6 +31,9 @@ MEAN['sinks back, wanders 2 cm, mean over 3 s'] = ('blind 0.75', BELOW, np.inf, 
 _S = lambda **k: ('ML up fit', BELOW, 0.0, 0.0, 0.0, dict(k))                                          # noqa: E731
 SIGHT = {'perfect sight': ('ML up fit', BELOW), 'seen by geometry': _S(), 'sight 2 cm off': _S(off=2), 'sight 4 cm off': _S(off=4), 'sight wanders 1 cm': _S(wander=1), 'sight wanders 2 cm': _S(wander=2),
          'looks once a second': _S(every=10), '2 cm off, wanders 1 cm, twice a second': _S(off=2, wander=1, every=5), 'sight only to stop': _S(use='stop'), 'sight only to correct': _S(use='correct'), 'no sight': ('blind 0.75', BELOW)}
+# other sleeves, one property changed at a time (assistive_mujoco/envs/agents/sleeve.py has the usual one)
+SLEEVES = {'usual': {}, 'narrow': dict(BASE_RADIUS=0.0935, CUFF_RADIUS=0.06375), 'wide': dict(BASE_RADIUS=0.1265, CUFF_RADIUS=0.08625), 'long': dict(LENGTH=0.33),
+           'slippery': dict(FRICTION=0.195), 'rough': dict(FRICTION=0.585), 'stiff': dict(BEND_STIFFNESS=1.5), 'heavy': dict(AREA_DENSITY=2 * 0.16 / 1.099)}
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'asked', 'waited', 'raised_real', 'raised_read', 'raised_end', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 
 # a camera: 2 cm off, wanders by 1 cm, looks twice a second. known: how the sleeve hangs at the start is known from the grip, so the first look shows how far off the camera is; avg: s to average over
@@ -46,6 +49,10 @@ LIFE = {'old robot': ('adaptive up far', 0.0, 0.0, 1.0), 'old robot, averages': 
 
 NEW, OLD, SILENT = 'realistic robot', 'old robot, averages', 'realistic robot, never asks'
 REALISTIC = {**{k: LIFE[k] for k in ('old robot', OLD, 'asks, no sight', 'asks, perfect sight')}, NEW: LIFE['asks, camera, stop 0.7'], SILENT: ('ML up fit 0.7', 0.0, 0.0, 1.0, 6.0, _K)}      # the test of REALISTIC_PLAN.md
+
+# the sleeve's middle starts so many cm beyond the fingertips (1.5 before): with a longer sleeve the opening else starts far over the hand (card 308)
+START = {NEW: REALISTIC[NEW], **{'%s, starts %g cm out' % (NEW, c): ('ML up fit 0.7, starts %g cm out' % c, *REALISTIC[NEW][1:]) for c in (4.5, 7, 10)}}
+JOINTS = {h + ', joints apart': (*REALISTIC[h], *(None,) * (6 - len(REALISTIC[h])), True) for h in (OLD, NEW, 'asks, no sight')}      # card 312
 
 
 class Eyes(Clock):
@@ -81,7 +88,7 @@ class Eyes(Clock):
     @property
     def sleeve_state(self):
         d = self.env.sim.data
-        elbow, shoulder = (d.xpos[i] + self.told.wrong for i in (self.env.elbow_id, self.env.shoulder_id)) if self.told.mean is None else (self.told.mean[1], self.told.mean[0])
+        elbow, shoulder = (d.xpos[i] + w for i, w in zip((self.env.elbow_id, self.env.shoulder_id), np.broadcast_to(self.told.wrong, (3, 3))[[1, 0]])) if self.told.mean is None else (self.told.mean[1], self.told.mean[0])
         length = np.linalg.norm(shoulder - elbow)
         along = float((self.seen - elbow) @ (shoulder - elbow) / length)
         aside = np.linalg.norm(self.seen - elbow - along * (shoulder - elbow) / length)
@@ -89,13 +96,16 @@ class Eyes(Clock):
         return dict(self.env.sleeve_state, upperarm_in_sleeve=on, distance_along_upperarm=along, upperarm_length=length)
 
 
-def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
+def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None, joints=False):
     env.reset(seed=p)
     u, r = env.unwrapped, np.random.default_rng([p, 304])
     u.EPISODE_STEPS = PLAN + WAIT + 2
     off, v = r.normal(0, READ), r.normal(size=3)               # the same errors for every way
     see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
-    script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
+    r3 = np.random.default_rng([p, 312])
+    if joints:                                                 # shoulder, elbow and wrist each with an error of their own (card 312)
+        v = r3.normal(size=(3, 3))
+    script.env, script.wrong = see, WRONG * v / np.linalg.norm(v, axis=-1, keepdims=True)
     if sight is not None:
         see = script.env = Eyes(u, p, **sight)
         see.told = script
@@ -103,7 +113,7 @@ def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
             script.feedback = 0.0
     script.smooth = mean
     shift, r2, keep = script.wrong, np.random.default_rng([p, 307]), np.exp(-0.1)
-    w = r2.normal(size=3)
+    w = r3.normal(size=(3, 3)) if joints else r2.normal(size=3)
     raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
     asked = waiting = raised + off < below
     if asked:
@@ -114,7 +124,7 @@ def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
         if sink:
             arm.by = max(0.0, by - min(sink, by) * see.iteration / PLAN)
         if wander:
-            script.wrong, w = shift + 0.01 * wander * w, keep * w + np.sqrt(1 - keep ** 2) * r2.normal(size=3)
+            script.wrong, w = shift + 0.01 * wander * w, keep * w + np.sqrt(1 - keep ** 2) * (r3 if joints else r2).normal(size=w.shape)
         arm.step()
         if sight is not None:
             see.look()
@@ -130,19 +140,27 @@ def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0, sight=None):
 
 
 def scene(job):
-    p, how = job
+    p, how, sleeve = job
     import assistive_mujoco  # noqa: F401
+    from assistive_mujoco.envs.agents.sleeve import Sleeve
     from tools.generalization import variants
+    usual = {k: getattr(Sleeve, k) for k in SLEEVES[sleeve]}
+    for k, v in SLEEVES[sleeve].items():
+        assert k in Sleeve.__dict__
+        setattr(Sleeve, k, v)
     robot, size, elbow, raised = person(p, *KIND)
     name, out = 'Dressing' + robot, []
-    env = variants.make('assistive_mujoco/%s-v0' % name, size, size, {'j_left_elbow': -np.radians(elbow - 90), 'j_left_shoulder_x': -np.radians(raised - 45)})
+    cls = variants.variant_class('assistive_mujoco/%s-v0' % name, size, size, {'j_left_elbow': -np.radians(elbow - 90), 'j_left_shoulder_x': -np.radians(raised - 45)})
+    env = type('%s_%s' % (cls.__name__, sleeve), (cls,), {})()         # its own class: compiled models are kept per class, a changed sleeve would be ignored
     for w in how:
-        row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
+        row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w if sleeve == 'usual' else '%s | %s' % (w, sleeve)]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE, **REALISTIC}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE, **REALISTIC, **START, **JOINTS}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
+    for k, v in usual.items():
+        setattr(Sleeve, k, v)
     return out
 
 
@@ -150,9 +168,13 @@ gentle = lambda r: not r['error'] and float(r['peak_n']) <= float(r['limit_n']) 
 RULES = {'up': lambda r: int(gentle(r) and float(r['up_end']) >= 0.6), 'dressed': lambda r: int(gentle(r) and int(r['dressed'])), 'hard': lambda r: int(not r['error'] and not gentle(r))}
 
 
-def load(path):
+def load(path, together=False):
+    """rows by way and person; together: a way with different sleeves counts as one way"""
     with open(path) as f:
         rows = list(csv.DictReader(f))
+    for r in rows:
+        r['way'], _, r['sleeve'] = r['how'].partition(' | ')
+        r['how'] = r['way'] if together else r['how']
     W = {}
     for r in rows:
         assert r['person'] not in W.setdefault(r['how'], {})
@@ -169,8 +191,8 @@ def compare(W, a, b, rule):
     return x, y, up, down, sign_test(up, down)
 
 
-def summarize(path):
-    W = load(path)
+def summarize(path, together=False):
+    W = load(path, together)
     print('| How | Sleeve up | Dressed | Over the limit | Median peak N | Asked | low arm, up | other, up |\n|---|' + '---:|' * 7)
     low = {p for p, r in next(iter(W.values())).items() if float(r['raised']) < BELOW}
     for h, v in W.items():
@@ -220,15 +242,42 @@ def realistic_marks(path):
         print(k, {x: tuple(sum(RULES['up'](W[h][p]) for p in W[h] if W[OLD][p][k] == x) for h in (OLD, NEW)) + (sum(r[k] == x for r in W[OLD].values()),) for x in sorted({r[k] for r in W[OLD].values()})})
 
 
+def sleeves_marks(path):
+    """SLEEVES_PLAN.md"""
+    W, old, new = load(path, together=True), OLD + ', joints apart', NEW + ', joints apart'
+    more = lambda a, b, rule: (lambda c: c[2] > c[3] and c[4] < 0.01)(compare(W, a, b, rule))       # noqa: E731
+    print('mark 1, the goal, against the old robot that averages')
+    print('  ' + ('pass' if more(new, old, 'up') else 'MISSED'))
+    print('mark 2, fewer people over the limit than with it')
+    print('  ' + ('pass' if more(old, new, 'hard') else 'MISSED'))
+    by = lambda k: {x: (sum(r[k] == x for r in W[old].values()), *(sum(RULES['up'](r) for r in W[h].values() if r[k] == x) for h in W)) for x in sorted({r[k] for r in W[old].values()})}       # noqa: E731
+    print('mark 3, the goal, more people than with the old robot with each of the eight sleeves')
+    for x, (n, *c) in by('sleeve').items():
+        print('  %-9s of %d: ' % (x or 'usual', n) + ', '.join('%s %d' % z for z in zip(W, c)))
+    i, j = list(W).index(old), list(W).index(new)
+    print('  ' + ('pass' if len(by('sleeve')) == 8 and all(c[1 + j] > c[1 + i] for c in by('sleeve').values()) else 'MISSED'))
+    print('no marks')
+    for b in W:
+        for rule in ('up', 'dressed', 'hard'):
+            if b != new:
+                compare(W, new, b, rule)
+    for k in ('robot', 'gender', 'impairment'):
+        print(k, list(W), by(k))
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
     a.add_argument('--how', default=';'.join(HOW), help='names of HOW, TRY or REAL, or "try" or "real" for all of one')
+    a.add_argument('--sleeves', default='usual', help='names of SLEEVES, "all", or "each": one sleeve per person, in turn')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
     a.add_argument('--marks', help='with --summarize: the way that WHOLE_PLAN.md tests')
     a = a.parse_args()
+    if a.marks == 'sleeves':
+        summarize(a.summarize, True)
+        return sleeves_marks(a.summarize)
     if a.marks == 'realistic':
         summarize(a.summarize)
         return realistic_marks(a.summarize)
@@ -238,7 +287,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE, 'realistic': REALISTIC}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE, 'realistic': REALISTIC, 'start': START, 'joints': JOINTS}.get(a.how, a.how.split(';'))), z) for p in range(int(lo), int(hi or lo) + 1) for z in (SLEEVES if a.sleeves == 'all' else [list(SLEEVES)[p // 5 % len(SLEEVES)]] if a.sleeves == 'each' else a.sleeves.split(','))], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
@@ -246,7 +295,7 @@ def main():
             w.writerows(rows)
             f.flush()
     print('%d people, %.0f s' % (len(jobs), time.time() - t))
-    summarize(a.out)
+    summarize(a.out, a.sleeves == 'each')
 
 
 if __name__ == '__main__':

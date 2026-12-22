@@ -43,6 +43,7 @@ PATHS = {
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
     'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
+PATHS.update({'ML up fit 0.7, starts %g cm out' % c: dict(PATHS['ML up fit 0.7'], lead=0.01 * c) for c in (4.5, 7, 10)})      # card 308: the usual start is 1.5 cm
 
 
 def bend(shoulder, elbow, wrist):
@@ -77,7 +78,7 @@ class PathTeacher(DressingTeacher):
         if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
         if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
             self.mean = np.array(arm) if self.mean is None else self.mean + max(1 / (self.count + 1), 0.1 / self.smooth) * (np.array(arm) - self.mean)
             self.count, arm = self.count + 1, list(self.mean)
