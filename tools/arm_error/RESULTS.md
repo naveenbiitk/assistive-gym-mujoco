@@ -67,7 +67,7 @@ For each elbow alone (30 people per point):
 - All three points move together in a shift. Points that are wrong in different ways, or a missing wrist, were not tried.
 - The size of 2 cm comes from papers about depth cameras without a robot or a sleeve in the way ([PLAN.md](PLAN.md)). In real dressing the arm is partly hidden.
 - The margin was not tested with the exact arm. On development people it changed the script from 49 to 57 of 60 within the limit and the policy from 44 to 41. So part of its gain for the script may have nothing to do with the shift.
-- Five robots of a seed share the start, sex and impairment. Body size, arm angles and the direction of the shift differ for all 300.
+- Five robots of a seed share the start, sex and impairment. Body size and arm angles differ for all 300. The direction of the shift is the same for the two elbow bends of a seed and robot, so there are 150 directions (found by Codex in its review: holds with caveats).
 - One policy from one training run. The bend goes to about 108 degrees; size from 0.92 to 1.08.
 
 ## Reproduce
