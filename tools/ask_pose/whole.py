@@ -191,8 +191,8 @@ def compare(W, a, b, rule):
     return x, y, up, down, sign_test(up, down)
 
 
-def summarize(path):
-    W = load(path)
+def summarize(path, together=False):
+    W = load(path, together)
     print('| How | Sleeve up | Dressed | Over the limit | Median peak N | Asked | low arm, up | other, up |\n|---|' + '---:|' * 7)
     low = {p for p, r in next(iter(W.values())).items() if float(r['raised']) < BELOW}
     for h, v in W.items():
@@ -276,6 +276,7 @@ def main():
     a.add_argument('--marks', help='with --summarize: the way that WHOLE_PLAN.md tests')
     a = a.parse_args()
     if a.marks == 'sleeves':
+        summarize(a.summarize, True)
         return sleeves_marks(a.summarize)
     if a.marks == 'realistic':
         summarize(a.summarize)
@@ -294,7 +295,7 @@ def main():
             w.writerows(rows)
             f.flush()
     print('%d people, %.0f s' % (len(jobs), time.time() - t))
-    summarize(a.out)
+    summarize(a.out, a.sleeves == 'each')
 
 
 if __name__ == '__main__':
