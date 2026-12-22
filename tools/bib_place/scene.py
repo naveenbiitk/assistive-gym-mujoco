@@ -53,6 +53,8 @@ class Way:
     behind: Optional[float] = None         # and stop this far behind the neck's middle; None: at y = 0.25 m
     collar: Optional[float] = None         # instead: go on until the lowest point of the opening is this far below the neck
     apart: Optional[float] = None          # the hands' distance from the neck's middle over the shoulders, m; None: as they start
+    clear: Optional[float] = None          # while they pass the head they stay at least this far beside it, m
+    close: Optional[float] = None          # behind it they come together to this distance from the neck's middle, m
     lower: Optional[float] = None          # they let go this far above the shoulders; None: at 1.105 m
     speed: float = 0.10
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
@@ -217,7 +219,7 @@ class Bib:
                 R = sim.data.xmat[b].reshape(3, 3)
                 m.geom_pos[g] = R.T @ (sim.data.site_xpos[robot.ee_site] + r / 2 - sim.data.xpos[b])
                 mujoco.mju_quatZ2Vec(way, R.T @ (r / np.linalg.norm(r)))
-                m.geom_quat[g] = way
+                m.geom_quat[g], m.geom_sameframe[g] = way, 0                # else MuJoCo leaves it at the body's own frame
             sim.forward()
         self.bases = [Base(sim, robot, sign) for robot, sign in zip(self.robots, (1, -1))]
         self.grips = [m.equality('grip%d' % i).id for i in range(2)]
@@ -282,7 +284,12 @@ class Bib:
             step('hold', drive=False)
         if w.apart is not None:
             goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.apart
+        if w.clear is not None:
+            goal[:, 0] = min(goal[0, 0], v.head_x[0] - w.clear), max(goal[1, 0], v.head_x[1] + w.clear)
         goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, reach)
+        if w.rod is not None:                                           # the hand itself, further out and lower, also has to pass over the arm
+            hand = np.array([max(v.top(x + o) for o in (-0.04, 0.0, 0.04)) for x in (goal - self.rod)[:, 0]])
+            goal[:, 2] = np.minimum(np.maximum(goal[:, 2], hand + 0.07 + self.rod[:, 2]), reach)
         end = 0.25 if w.behind is None else v.neck[1] + w.behind
         for _ in range(300):
             goal[:, 1] = np.minimum(goal[:, 1] + w.speed * DT * SUBSTEPS, end)
@@ -292,6 +299,12 @@ class Bib:
                 break
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
+        if w.close is not None:
+            goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.close
+            for _ in range(30):
+                step('close', drive=False)
+                if np.abs(self.clips() - goal)[:, 0].max() < 0.01:
+                    break
         goal[:, 2] = 1.105 if w.lower is None else np.minimum(v.shoulders + w.lower, reach)
         for i in range(40):
             step('lower', drive=False)
@@ -343,6 +356,8 @@ class View:
         middle = np.interp(Z, sorted((self.waist[2], self.neck[2])), (self.waist[0], self.neck[0]))     # the body's middle line, also when it leans
         self.chest = np.isin(part, ['chest', 'right_pecs', 'left_pecs', 'waist']) & (abs(X - middle) <= half) & (Z > self.waist[2]) & (Z < self.neck[2] - 0.04)
         self.face = part == 'head'
+        low = (self.face & (self.z < self.neck[2] + 0.2)).any(axis=1)                                      # the head up to the height of the clips
+        self.head_x = float(self.x[low].min()), float(self.x[low].max())
         self.shoulders = np.array([self.top(self.neck[0] + s * 0.13) for s in (-1, 1)])                 # height of the shoulders at the person's right and left
 
     def top(self, x):

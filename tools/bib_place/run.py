@@ -13,7 +13,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np                                                                                       # noqa: E402
 
 FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end', 'cover_min', 'face_max', 'cloth_n', 'cloth_rest_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'collar_end', 'seconds_task', 'lean_left', 'seconds', 'error')
-WAYS = {'dot': {}}
+WAYS = {'dot': {}, 'rod': dict(width=0.5, panel=0.45, straps=0.3, neck=0.075, mass=None, weights=0.12, inner=1, above=0.052, behind=0.399, apart=0.1, lower=-0.041, collar=0.0, speed=0.1, clear=0.03, close=0.12, rod=(0.2, 0.13))}
 
 
 def way_of(name):
