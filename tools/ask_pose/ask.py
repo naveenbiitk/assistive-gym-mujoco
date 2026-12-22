@@ -1,4 +1,4 @@
-"""A dressing robot that notices trouble, pauses, and asks the person to raise the arm. Script `ML` of card 286, five robots.
+"""A dressing robot that asks the person to raise the arm: before the start, or when it notices trouble. Script `ML` of card 286, five robots.
 
     python -m tools.ask_pose.ask --people 276000-276059 --how 'never;start;...' --out dev.csv --workers 8
     python -m tools.ask_pose.ask --summarize dev.csv
@@ -25,7 +25,7 @@ ROUND = dict(past=0.16, lift=0.06, reach=0.5, steps=(0, 35, 105, 180, 200), marg
 MID = 75                                        # clock when the sleeve is halfway up the forearm: the robot backs off to here
 LATE = (32, 42), (145, 165)                     # clock when a person who goes well is dressed: ML goes round a low arm sooner than round a raised one
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
-# what: 'ask' or 'back'; low: in trouble only a person whose arm is lower than this is asked; first, then: the path before and after a pause
+# what: 'ask' or 'back'; low: only a person whose upper arm is raised less than this (degrees from hanging down) is asked; first, then: the path before and after a pause
 # tries: pauses at most; to: the clock the robot backs off to, 0 is 16 cm in front of the hand, the sleeve is off again
 # nth: the pause in which it asks; in the others the robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {}
@@ -38,7 +38,9 @@ for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
             HOW['%s off%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, low=GOAL - 5, to=0)
 for _at in (0.1, 0.25):
     HOW['ask second %g' % _at] = dict(HOW['ask round %g' % _at], nth=2)           # the first time the robot tries alone
+HOW['rule'] = dict(HOW['start'], low=30.0)                                       # the rule of PLAN.md: ask before the start if the upper arm hangs lower than this
 for _answer in ('late', 'part', 'none'):
+    HOW['rule %s' % _answer] = dict(HOW['rule'], answer=_answer)
     HOW['ask %s' % _answer] = dict(HOW['ask round 0.25'], answer=_answer)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'up_max', 'up_end', 'gender', 'impairment', 'error')
@@ -105,7 +107,7 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         t = see.iteration
         if n > until and pauses < tries:
             watch = when == 'trouble' and t > MID + 5
-            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= (145 if path == 'round' else np.interp(arm.angle(), *LATE)) else ''
+            w = 'start' if when == 'start' and n == 0 and arm.angle() < low else 'force' if watch and force > at * limit else 'late' if watch and t >= (145 if path == 'round' else np.interp(arm.angle(), *LATE)) else ''
             if w:
                 pauses += 1
                 left = max(t - to, 0)

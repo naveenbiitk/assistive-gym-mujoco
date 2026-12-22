@@ -1,6 +1,6 @@
 """Compare the ways of ask.py on the same people.
 
-    python -m tools.ask_pose.score dev.csv --pairs "ask round 0.25>back round 0.25,start round>never away"
+    python -m tools.ask_pose.score dev.csv --pairs "ask round 0.1>back round 0.25,start>never"
     python -m tools.ask_pose.score tools/ask_pose/results/test.csv --marks        # the marks of PLAN.md
 """
 import argparse
@@ -11,7 +11,7 @@ import numpy as np
 from tools.ask_pose.ask import within
 from tools.dressing_path.run import ROBOTS, sign_test
 
-ASK, BACK, ALWAYS, NEVER = 'ask round 0.25', 'back round 0.25', 'start round', ('never', 'never away')
+RULE, ALWAYS, NEVER, BACK = 'rule', 'start', 'never', 'back round 0.25'
 
 
 def over(r):
@@ -41,20 +41,20 @@ def asked(r):
     return int(r['asks'] or 0)
 
 
-def needless(c, how, best=BACK):
-    """People who were asked although the robot does them alone: the same case with `best`, which does not ask."""
-    return {p: int(asked(r) and within(c[best][p])) for p, r in c[how].items()}
+def needless(c, how):
+    """Who was asked although the same person is dressed within the limit without a request."""
+    return {p: int(asked(r) and within(c[NEVER][p])) for p, r in c[how].items() if p in c[NEVER]}
 
 
 def table(c):
-    print('| How | Within | Dressed | Over the limit | Asked | Needless | Median peak N | 90 % | Median s | Sleeve up, median |\n|---|' + '---:|' * 9)
+    print('| How | Within | Dressed | Over the limit | Asked | Needless | Median peak N | 90 % | Median s | Sleeve up, median | Arm held up, s per person |\n|---|' + '---:|' * 10)
     for h, v in c.items():
         v = v.values()
         ok = [r for r in v if not r['error']]
-        print('| %s | %d of %d | %d | %d | %d | %s | %.1f | %.1f | %.1f | %.2f |' % (
-            h, sum(map(within, v)), len(v), sum(int(r['dressed']) for r in v), sum(map(over, v)), sum(map(asked, v)), sum(needless(c, h).values()) if BACK in c else '',
+        print('| %s | %d of %d | %d | %d | %d | %s | %.1f | %.1f | %.1f | %.2f | %.1f |' % (
+            h, sum(map(within, v)), len(v), sum(int(r['dressed']) for r in v), sum(map(over, v)), sum(map(asked, v)), sum(needless(c, h).values()) if NEVER in c else '',
             np.median([float(r['peak_n']) for r in ok]), np.percentile([float(r['peak_n']) for r in ok], 90), np.median([int(r['steps']) for r in ok]) / 10,
-            np.median([float(r['up_max']) for r in ok])))
+            np.median([float(r['up_max']) for r in ok]), sum(int(r['steps']) - int(r['paused_at']) for r in v if asked(r)) / 10 / len(v)))
 
 
 def strata(c, ways):
@@ -69,20 +69,32 @@ def strata(c, ways):
 
 
 def marks(c):
-    for n in NEVER + (BACK,):
-        say('1 within the limit, %s against %s' % (ASK, n), pair(c, ASK, n))
-    a, b = needless(c, ASK), needless(c, ALWAYS)
-    d = [a[p] - b[p] for p in a]
-    print('2 needless requests: %d of %d in trouble, %d of %d always; fewer for %d, more for %d, p = %.2g' % (
-        sum(a.values()), sum(map(asked, c[ASK].values())), sum(b.values()), sum(map(asked, c[ALWAYS].values())), d.count(-1), d.count(1), sign_test(d.count(1), d.count(-1))))
-    x = [(float(r['peak_before']) / float(r['limit_n']), r) for r in c[ASK].values() if asked(r)]
-    print('3 highest force before the request, share of the limit: median %.2f, 90 %% %.2f, highest %.2f; over the limit already %d of %d' % (
-        np.median([v for v, _ in x]), np.percentile([v for v, _ in x], 90), max(v for v, _ in x), sum(v > 1 for v, _ in x), len(x)))
-    say('4 over the limit, %s against %s' % (ASK, BACK), pair(c, ASK, BACK, over))
-    for w in ('ask late', 'ask part', 'ask none'):
+    n, good = len(c[RULE]), lambda x: x[3] > x[4] and x[5] < 0.01
+    x, y = pair(c, RULE, NEVER), pair(c, RULE, BACK)
+    say('1 within the limit, rule against never asking', x)
+    say('  rule against backing off alone', y)
+    print('  ->', 'pass' if good(x) and good(y) else 'MISSED')
+    a, b, z = needless(c, RULE), needless(c, ALWAYS), pair(c, RULE, ALWAYS)
+    fewer, more = sum(a[p] < b[p] for p in a), sum(a[p] > b[p] for p in a)
+    print('2 needless requests: rule %d of %d, asking everybody %d of %d, fewer for %d people, more for %d, p = %.2g' % (
+        sum(a.values()), sum(map(asked, c[RULE].values())), sum(b.values()), sum(map(asked, c[ALWAYS].values())), fewer, more, sign_test(fewer, more)))
+    say('  within the limit, rule against asking everybody', z)
+    print('  ->', 'pass' if fewer > more and sign_test(fewer, more) < 0.01 and z[1] - z[0] <= 0.03 * n else 'MISSED')
+    x = pair(c, RULE, NEVER, over)
+    say('3 over the limit, rule against never asking', x)
+    print('  ->', 'pass' if x[4] > x[3] and x[5] < 0.01 else 'MISSED')
+    print('\nNo marks:')
+    for w in ('rule late', 'rule part', 'rule none', 'ask round 0.1'):
         if w in c:
-            say('5 %s against %s' % (w, BACK), pair(c, w, BACK))
-            say('  %s against %s' % (w, ASK), pair(c, w, ASK))
+            say('%s against never' % w, pair(c, w, NEVER))
+            say('%s against rule' % w, pair(c, w, RULE))
+    same = sum(c[RULE][p]['peak_n'] == c[ALWAYS if asked(c[RULE][p]) else NEVER][p]['peak_n'] for p in c[RULE])
+    print('the rule\'s run is the same as asking everybody (asked) or never asking (not asked) for %d of %d' % (same, n))
+    rng = np.random.default_rng(276)
+    for e in (2, 5, 10):                    # the arm height read wrongly: only the decision changes, so the runs are there already
+        k = [[(c[ALWAYS] if float(c[NEVER][p]['raised_real'] or 90) + d < 30 else c[NEVER])[p] for p, d in zip(c[NEVER], rng.normal(0, e, n))] for _ in range(200)]
+        print('arm height read with an error of %d degrees (standard deviation, 200 draws): %.0f of %d within the limit, %.0f asked' % (
+            e, np.mean([sum(map(within, v)) for v in k]), n, np.mean([sum(map(asked, v)) for v in k])))
 
 
 def main():
