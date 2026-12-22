@@ -26,6 +26,7 @@ from tools.blanket_cover.scene import Base, Forces, raster, resized, shift
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
 CLOTH_BIT = 4
+TAB, CATCH, HOLD = 0.006, 0.008, 6.0        # tabs: radius (m); their magnets catch below this gap (m) and hold up to this force (N, Dot's value)
 HEADREST, BACKREST = 0.15, 1.07          # beside the headrest (m from the chair's middle) and above the backrest (height, m) a clip is clear of them
 REACH = 1.115                              # the highest a Stretch holds its hand, m
 
@@ -63,7 +64,12 @@ class Way:
     speed: float = 0.10
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
-    friction: float = 0.9                  # of the bib on everything; dry skin on a hospital fabric about 0.42
+    tabs: Optional[float] = None           # a stiff tab with a magnet in the hem of each strap reaches this far inwards from the clip (m); they catch each other behind the neck
+    pass_by: float = 0.03                  # with tabs: their tips pass the head this far beside it, m
+    corridor: float = 0.4                  # and meet behind the neck, at this share of the room in front of the headrest
+    high: float = 0.09                     # and this far above the base of the neck, m (the hands stay above the shoulders where they can reach)
+    down: float = 0.0                      # and are lowered by this much before the hands let go, m
+    friction: float = 0.9                  # of the bib on everything on everything; dry skin on a hospital fabric about 0.42
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
 
@@ -168,6 +174,7 @@ class Bib:
         self.mass = w.density * area if w.mass is None else w.mass
         self.held = [at[w.inner, nz - 1], at[nx - 1 - w.inner, nz - 1]]
         self.ends = [k for (i, j), k in at.items() if j >= nz - 2]
+        self.sewn = [at[w.inner + 2, nz - 1], at[nx - 3 - w.inner, nz - 1]]                             # where a tab's other end is sewn to the hem
         self.rim = [k for (i, j), k in at.items() if j == nz - rows - 1 and abs(x[i]) < w.neck - 0.03]     # the lowest edge of the opening
 
     def _build(self):
@@ -199,9 +206,23 @@ class Bib:
                '<contact condim="3" solref=".01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
                % (' '.join(map(str, self.flat.ravel())), ' '.join(map(str, self.triangles.ravel())), self.mass, CLOTH_BIT, w.friction))
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='cloth/')
-        for i, (robot, v) in enumerate(zip(self.robots, self.held)):
-            e = s.add_equality(name='grip%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=robot.n(robot.end_effector_body), name2='cloth/bib_%d' % v, active=False)
+        def tie(name, one, two):
+            e = s.add_equality(name=name, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=one, name2=two, active=False)
             e.solref, e.solimp = [0.015, 1], [0.9, 0.95, 0.001, 0.5, 2]
+        for i, (robot, v) in enumerate(zip(self.robots, self.held)):
+            hand = robot.n(robot.end_effector_body)
+            if w.tabs is None:
+                tie('grip%d' % i, hand, 'cloth/bib_%d' % v)
+                continue
+            b = s.worldbody.add_body(name='tab%d' % i)                  # its outer end is held by the gripper at two points 3 cm apart
+            b.add_freejoint()
+            b.add_geom(name='tab%d' % i, type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[0, 0, 0, (1 - 2 * i) * w.tabs, 0, 0], size=[TAB, 0, 0], mass=0.012, contype=0, conaffinity=CLOTH_BIT, friction=[w.friction, 0.005, 0.0001], rgba=[0.95, 0.35, 0.2, 1])
+            tie('grip%d' % i, hand, 'tab%d' % i)
+            tie('pinch%d' % i, hand, 'tab%d' % i)
+            tie('hem%d' % i, 'tab%d' % i, 'cloth/bib_%d' % v)
+            tie('sewn%d' % i, 'tab%d' % i, 'cloth/bib_%d' % self.sewn[i])
+        if w.tabs is not None:
+            tie('magnet', 'tab0', 'tab1')
         m = s.compile()
         for robot in self.robots:
             robot.finalize(m)
@@ -231,6 +252,10 @@ class Bib:
             sim.forward()
         self.bases = [Base(sim, robot, sign) for robot, sign in zip(self.robots, (1, -1))]
         self.grips = [m.equality('grip%d' % i).id for i in range(2)]
+        self.tab_geoms, self.caught, self.magnet_n = [], False, 0.0
+        if w.tabs is not None:
+            self.grips += [m.equality('pinch%d' % i).id for i in range(2)]
+            self.tab_geoms, self.magnet = [m.geom('tab%d' % i).id for i in range(2)], m.equality('magnet').id
         self.robot_geoms = [sorted({*r.geoms, *([m.geom(r.n('rod')).id] if w.rod is not None else [])}) for r in self.robots]
         name = lambda g: m.body(int(m.geom_bodyid[g])).name                                             # noqa: E731
         self.neck_geoms = [g for g in self.human.geoms if name(g) in ('human/head', 'human/neck')]
@@ -251,22 +276,60 @@ class Bib:
                             tips[:, 1].mean() - min(far, level), tips[:, 2].mean() - max(0.0, far - level)])
             a = m.jnt_qposadr[m.body_jntadr[int(m.flex_vertbodyid[k])]]
             d.qpos[a:a + 3] += new - old[k]
+        if self.tab_geoms:
+            for i, v in enumerate(self.held):
+                a = m.jnt_qposadr[m.body_jntadr[m.body('tab%d' % i).id]]
+                d.qpos[a:a + 7] = [*(d.qpos[a:a + 3] * 0 + tips[i]), 1, 0, 0, 0]
         self.sim.forward()
-        for robot, e, v in zip(self.robots, self.grips, self.held):
-            b = m.body(robot.n(robot.end_effector_body)).id
-            m.eq_data[e, :3], m.eq_data[e, 3:6] = d.xmat[b].reshape(3, 3).T @ (d.flexvert_xpos[v] - d.xpos[b]), 0.0
-            d.eq_active[e] = True
+        for i, (robot, v) in enumerate(zip(self.robots, self.held)):
+            b, at = m.body(robot.n(robot.end_effector_body)).id, d.flexvert_xpos[v].copy()
+            if not self.tab_geoms:
+                self.fasten(self.grips[i], b, m.flex_vertbodyid[v], at)
+                continue
+            t, inwards = m.body('tab%d' % i).id, np.array([0.03 * (1 - 2 * i), 0, 0])
+            self.fasten(self.grips[i], b, t, d.xpos[t])
+            self.fasten(self.grips[i + 2], b, t, d.xpos[t] + inwards)
+            self.fasten(m.equality('hem%d' % i).id, t, m.flex_vertbodyid[v], at)
+            self.fasten(m.equality('sewn%d' % i).id, t, m.flex_vertbodyid[self.sewn[i]], d.flexvert_xpos[self.sewn[i]])
         self.sim.forward()
+
+    def fasten(self, e, one, two, at):
+        """Tie two bodies together at this point, where they are now."""
+        m, d = self.sim.model, self.sim.data
+        for k, b in ((0, one), (3, two)):
+            m.eq_data[e, k:k + 3] = d.xmat[int(b)].reshape(3, 3).T @ (at - d.xpos[int(b)])
+        d.eq_active[e] = True
+
+    def tab_tips(self):
+        d, L = self.sim.data, self.way.tabs
+        return np.array([d.xpos[self.sim.model.body('tab%d' % i).id] + d.xmat[self.sim.model.body('tab%d' % i).id].reshape(3, 3) @ [(1 - 2 * i) * L, 0, 0] for i in range(2)])
+
+    def _magnet(self):
+        """The magnets catch when the tips of the tabs come close, and give way above their holding force."""
+        d = self.sim.data
+        if not self.caught:
+            tips = self.tab_tips()
+            if tips[0, 1] > self.view.neck[1] and np.linalg.norm(tips[1] - tips[0]) - 2 * TAB < CATCH:
+                self.fasten(self.magnet, self.sim.model.body('tab0').id, self.sim.model.body('tab1').id, tips.mean(axis=0))
+                self.caught = True
+        elif d.eq_active[self.magnet]:
+            n = self.forces.grip([self.magnet])
+            self.magnet_n = max(self.magnet_n, n)
+            if n > HOLD:
+                d.eq_active[self.magnet] = False
 
     def _feel(self):
         """Forces after every physics step: sums of the contacts' sizes, N."""
         if self.forces is None:
             self.forces = Forces(self.sim, both=self.robot_geoms[0] + self.robot_geoms[1], one=self.robot_geoms[0], two=self.robot_geoms[1], person=self.human.geoms,
-                                 neck=self.neck_geoms, chair=self.chair_geoms)
+                                 neck=self.neck_geoms, chair=self.chair_geoms, tabs=self.tab_geoms)
         f = self.forces
         f.read()
-        self.now = f.cloth('person')
-        for k, v in dict(cloth=self.now, neck=f.cloth('neck'), robot_person=f.between('both', 'person'), robot_chair=f.between('both', 'chair'), robots=f.between('one', 'two'),
+        self.now, neck = f.cloth('person'), f.cloth('neck')
+        if self.tab_geoms:                                              # the tabs belong to the bib
+            self.now, neck = self.now + f.between('tabs', 'person'), neck + f.between('tabs', 'neck')
+            self._magnet()
+        for k, v in dict(cloth=self.now, neck=neck, robot_person=f.between('both', 'person'), robot_chair=f.between('both', 'chair'), robots=f.between('one', 'two'),
                          grip=f.grip(self.grips)).items():
             self.peak[k] = max(self.peak[k], float(v))
 
@@ -296,6 +359,8 @@ class Bib:
             goal[:, 0] = v.neck[0] + np.array([-1, 1]) * w.apart
         if w.clear is not None:
             goal[:, 0] = min(goal[0, 0], v.head_x[0] - w.clear), max(goal[1, 0], v.head_x[1] + w.clear)
+        if w.tabs is not None:
+            return self._close(step, goal, v, seen, reach)
         beside = lambda x: np.array([min(x[0], -HEADREST), max(x[1], HEADREST)]) if w.chair else x       # noqa: E731
         goal[:, 0] = beside(goal[:, 0])
         goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, reach)
@@ -325,6 +390,35 @@ class Bib:
             step('lower', drive=False)
             if i >= 14 and np.abs(self.clips() - goal)[:, 2].max() < 0.01:
                 break
+        return self._let_go(step, goal, seen, reach)
+
+    def _close(self, step, goal, v, seen, reach):
+        """With tabs: past the head with the tips beside it, together behind the neck until the magnets catch, a little down."""
+        w, V = self.way, DT * SUBSTEPS
+        wide = np.array([min(goal[0, 0], v.head_x[0] - w.pass_by - w.tabs), max(goal[1, 0], v.head_x[1] + w.pass_by + w.tabs)])
+        z = min(reach, max(v.neck[2] + w.high, max(v.top(x) for x in v.neck[0] + np.array([-1, 1]) * w.tabs) + 0.03))
+        back, front = self.view.room(z - self.off[2])
+        end = self.off[1] + back + TAB + w.corridor * (front - back - 2 * TAB)
+        goal[:, 0], goal[:, 2] = wide, min(reach, max(z, max(v.top(x) for x in wide) + 0.05))
+        for _ in range(300):
+            goal[:, 1] = np.minimum(goal[:, 1] + w.speed * V, end)
+            step('carry', w.speed if goal[0, 1] < end else 0.0)
+            if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
+                break
+        goal[:, 2] = z
+        for _ in range(80):
+            goal[:, 0] += np.clip(v.neck[0] + np.array([-1, 1]) * (w.tabs - 0.01) - goal[:, 0], -0.06 * V, 0.06 * V)
+            step('close', drive=False)
+            if self.caught:
+                break
+        goal[:] = self.clips()
+        for _ in range(round(w.down / 0.05 / V)):
+            goal[:, 2] -= 0.05 * V
+            step('lower', drive=False)
+        return self._let_go(step, goal, seen, reach)
+
+    def _let_go(self, step, goal, seen, reach):
+        w = self.way
         self.sim.data.eq_active[self.grips] = False
         goal[:, 2] = np.minimum(goal[:, 2] + (0.015 if w.rod is None else 0.15), reach)
         for i in range(40):
@@ -336,6 +430,7 @@ class Bib:
             raise FloatingPointError('nonfinite')
         return dict(cover_end=after[-1][1], cover_min=min(s[1] for s in after), face_max=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now, neck_n=self.peak['neck'],
                     robot_person_n=self.peak['robot_person'], robot_chair_n=self.peak['robot_chair'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], collar_end=self.collar(),
+                    magnet=float('nan') if w.tabs is None else self.caught + bool(self.caught and self.sim.data.eq_active[self.magnet]), magnet_n=self.magnet_n,       # 0 never caught, 1 gave way, 2 holds
                     seconds_task=len(seen) * DT * SUBSTEPS, lean_left=self.human.left)
 
 
@@ -397,6 +492,21 @@ class View:
                 if t >= 0:
                     best = max(best, 2.5 - t)
         return best
+
+    def room(self, z):
+        """Between the back of the neck and head and what is behind them, at this height: (y, y)."""
+        m, d = self.bib.sim.model, self.bib.sim.data
+        back, front = -9.0, 9.0
+        for x in self.neck[0] + np.arange(-0.12, 0.121, 0.03):
+            for h in z + np.array([-0.02, 0.0, 0.02]):
+                for g in self.bib.neck_geoms:
+                    t = self.ray(g, np.array([x, 1.0, h]), np.array([0, -1.0, 0]))
+                    back = max(back, 1.0 - t) if t >= 0 else back
+                for g in self.bib.chair_geoms:
+                    t = self.ray(g, np.array([x, self.neck[1], h]), np.array([0, 1.0, 0]))
+                    front = min(front, self.neck[1] + t) if t >= 0 else front
+        back = max(back, self.neck[1])
+        return back, min(front, back + 0.3)
 
     def look(self):
         """(share of the chest with the bib before it, share of the face)."""
