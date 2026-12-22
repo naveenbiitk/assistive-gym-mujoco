@@ -25,6 +25,21 @@ Card 263. Plan and bars: [PLAN.md](PLAN.md), committed before the test people we
 | 4 a robot touches the person in at most 2 of 60, at most 20 N | pass, 0 |
 | 5 at most 1 cm behind on average, never more than 3 cm | pass, 0.2 cm for the worst person, 1.0 cm at most |
 
+## Correction, 22 December: at the best moment, or at the end?
+
+Dot found in review that "both arms" above counts each arm at its own best moment, even if one sleeve has moved back before the other is on. The same 120 runs again on the Nano (all 120 gave the published left and right), looked at after every step (`end.py`, `results/end.csv`):
+
+| Elbows | Hands | Each arm at its best (above) | Both at the same moment | Both at the end | Both at the end, whole ring |
+|---|---|---:|---:|---:|---:|
+| about 90 | ideal | 77 % (23) | 73 % (22) | 67 % (20) | 77 % (23) |
+| about 90 | **Jaco + Sawyer** | 73 % (22) | 70 % (21) | **67 % (20)** | **73 % (22)** |
+| about 105 | ideal | 57 % (17) | 53 % (16) | 50 % (15) | 60 % (18) |
+| about 105 | **Jaco + Sawyer** | 53 % (16) | 53 % (16) | **50 % (15)** | **53 % (16)** |
+
+- **Whole ring** is the corrected test of card #317: the benchmark's own test can miss a sleeve that is on.
+- **The conclusion stays:** two robots do about as well as ideal hands. The number to beat for one robot with two arms is 67 % (20 of 30) at the end by the benchmark's test, 73 % (22) with the whole ring.
+- **Not shown:** a sleeve pulled far up. At the end the sleeves are about half way up the upper arm (median 0.50 and 0.49 at 90 degrees), and in no run are both past 60 %, because the script stops at the benchmark's threshold.
+
 - Paired sign test against ideal hands, both arms: more in 1 person, fewer in 2, p = 1, at each bend. With 30 people this rules out a large loss, not a small one.
 - All 30 people gave a different outcome in each row. No errors.
 - When it fails, the sleeve mostly stops on the forearm or at the elbow. The ideal hands fail too for 6 of the robots' 8 failures at 90 degrees and 12 of 14 at 105. So the path and the sleeve limit this more than the robots do.
