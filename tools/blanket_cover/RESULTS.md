@@ -29,9 +29,9 @@ By pose: on the back, arms apart, knees bent and one knee bent 10 of 10 each, le
 **The 8 that failed**
 - 4 people on their side: the blanket pressed with 20.3 to 22.1 N, just above the limit of 20 N. All four were at least 97 % covered.
 - 3 people curled up: 82 and 86 % covered in two, 23.8 N in the third. In the first of them (person 1014) the blanket also caught: 54 N on the person, a robot pushed the bed with 56 N.
-- 1 person on the right side (person 1005): the blanket got stuck and the run stopped at 42 N.
+- 1 person on the right side (person 1005): the blanket got stuck. The run stopped because a robot pressed the bed with 68 N; the blanket was at 42 N. The stored row has no other forces, so this run was repeated: no robot touched the person.
 
-So two of 70 runs (3 %) ended with a clearly too high force. A real robot needs a stop for that; here only the simulation stops, at 60 N.
+So two of 70 runs (3 %) ended with a clearly too high force. A real robot needs a stop for that; here only the simulation stops, when the blanket or a robot on the bed passes 60 N.
 
 **Is it only the larger blanket? No.** Asked after the test, on the same 70 people (`results/swapped_blankets.csv`), so this explains and proves nothing new:
 
@@ -40,9 +40,11 @@ So two of 70 runs (3 %) ended with a clearly too high force. A real robot needs 
 | First version's path | 9 % (6) | 1 % (1), 39 runs stuck |
 | Our path | 36 % (25) | **89 % (62)** |
 
-**Not shown.** The blanket starts ready in the grippers and the grip cannot slip. It passes through the robots. The person does not move. The robots know the body's shape and see the blanket's edge exactly. The comparison uses the first version with the port's normal motors; its author ran it with five times the force and speed.
+**Not shown.** The blanket starts ready in the grippers and the grip cannot slip. It passes through the robots. The person does not move. The robots know the body's shape and see the blanket's edge exactly. The blanket's mesh is coarse (10 cm) and its layers pass through each other. The covered area and the head are read ten times a second, forces at every physics step. The comparison uses the first version with the port's normal motors; its author ran it with five times the force and speed.
 
 **Film** (`docs/media/blanket_cover.gif`): person 1001, the first of the test who lies on the back. Made with `python -m tools.blanket_cover.film_runs 1001` and `tools/film.py`.
+
+**Review.** Codex recomputed the numbers from the rows and read the code (22 December 2026): holds with caveats. The caveats are in the text above.
 
 Task, staging and first version: Dot (OpenAI), dot-tasks PR 85.
 

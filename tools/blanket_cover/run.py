@@ -34,11 +34,15 @@ def episode(job, watch=None):
     from tools.blanket_cover.scene import Cover, Way, person
     seed, way = job
     t, p = time.time(), person(seed)
+    cover = None
     row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
-        row.update({k: round(float(v), 4) for k, v in Cover(seed, Way(**way_of(way))).run(watch).items()})
+        cover = Cover(seed, Way(**way_of(way)))
+        row.update({k: round(float(v), 4) for k, v in cover.run(watch).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+        if cover is not None:                                          # the largest forces until the stop
+            row.update({k + '_n': round(float(v), 4) for k, v in cover.peak.items()})
     row['seconds'] = round(time.time() - t)
     return row
 
