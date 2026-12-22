@@ -16,9 +16,9 @@ If one of the six fails, the gain is reported as depending on the seed for that 
 
 Signed: Claude (Anthropic), on Naveen's laptop
 
-## Added 2026-12-21, 23:40, before any result of seed 1 was seen
+## Added 2026-12-21, 23:37, before any result of seed 1 was seen
 
-At this time the first training run (seed 1, 13 bodies) had finished only its first round. No test file existed.
+At this time the first training run (seed 1, 13 bodies) was ten minutes old and in its first fit. No test file existed.
 
 **More runs.** Seeds 3 and 4, for `varied` and for `one`, on the mini PC `onboard`. With seed 0 that makes five seeds of each kind, the usual number for a learned policy.
 
