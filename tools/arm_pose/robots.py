@@ -17,12 +17,12 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 POSES = '90/30,75/30,90/45,90/60,105/30,105/45'
 WHO = 'old,adaptive,policy'
-FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'error')
+FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'size', 'error')
 
 
 def episode(job):
     """One person, one pose, one robot; every controller starts from the same reset."""
-    robot, elbow, shoulder, who, person, sway, ckpt = job
+    robot, elbow, shoulder, who, person, sway, ckpt, fixed = job
     import assistive_mujoco  # noqa: F401
     from tools.dressing_path.teacher import PATHS, PathTeacher, bend
     from tools.generalization import variants
@@ -30,6 +30,7 @@ def episode(job):
     pair, out = 'Dressing' + robot, []
     rng = np.random.default_rng([person, 31])                   # size and sway as in hand.py
     size = float(rng.uniform(0.92, 1.08))
+    size = fixed or size
     rng.uniform(-0.05, 0.05, 3)
     e, s = np.array([elbow, shoulder]) + rng.uniform(-sway, sway, 2)
     env = HistoryObsWrapper(variants.make('assistive_mujoco/%s-v0' % pair, size, size, {'j_left_elbow': -np.radians(e - 90.0), 'j_left_shoulder_x': -np.radians(s - 45.0)}))
@@ -53,9 +54,9 @@ def episode(job):
                 peak, n = max(peak, float(info['total_force_on_human_newtons'])), n + 1
                 if term or trunc:
                     break
-            out.append(row + [int(info['task_success']), round(peak, 3), LIMITS[pair], n, round(real[0], 1), round(real[1], 1), u.gender, u.impairment, ''])
+            out.append(row + [int(info['task_success']), round(peak, 3), LIMITS[pair], n, round(real[0], 1), round(real[1], 1), u.gender, u.impairment, round(size, 3), ''])
         except Exception as x:
-            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', '%s: %s' % (type(x).__name__, str(x)[:70])])
+            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', round(size, 3), '%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
     return out
 
@@ -92,12 +93,27 @@ def better(c, a, b, g):
     return d.count(1), d.count(-1), sign_test(d.count(1), d.count(-1))
 
 
+def test(path):
+    """The bars of ROBOTS_PLAN.md: dressed within the limit; also on the totals per person, as five robots share a person."""
+    c = cells(path)
+    for k, who, a, b in ((1, 'adaptive', '90/45', '75/30'), (2, 'adaptive', '105/45', '90/30'), (3, 'policy', '90/45', '90/30'), (3, 'policy', '90/45', '75/30'),
+                         (4, 'old', '105/45', '105/30')):
+        w, l, p = better(c, (a, who), (b, who), within)
+        tot = lambda q: {s: sum(within(r) for (_, z), r in c[q, who].items() if z == s) for s in {z for _, z in c[q, who]}}         # noqa: E731
+        x, y = tot(a), tot(b)
+        up, down = sum(x[s] > y[s] for s in x), sum(x[s] < y[s] for s in x)
+        print('bar %d, %s: %s %d against %s %d of %d; better %d, worse %d, p = %.2g; people better %d, worse %d, p = %.2g; %s' % (
+            k, who, a, sum(x.values()), b, sum(y.values()), len(c[a, who]), w, l, p, up, down, sign_test(up, down), 'pass' if p < 0.01 and w > l else 'MISSED'))
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people', default='5200-5205')
     a.add_argument('--poses', default=POSES)
     a.add_argument('--who', default=WHO)
     a.add_argument('--sway', type=float, default=5.0)
+    a.add_argument('--sizes', help='body sizes instead of a random one per person')
+    a.add_argument('--test', help='score ROBOTS_PLAN.md from this file')
     a.add_argument('--ckpt')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -105,8 +121,10 @@ def main():
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
+    if a.test:
+        return test(a.test)
     lo, _, hi = a.people.partition('-')
-    jobs = [(r, *map(int, p.split('/')), a.who, s, a.sway, a.ckpt) for s in range(int(lo), int(hi or lo) + 1) for p in a.poses.split(',') for r in ROBOTS]
+    jobs = [(r, *map(int, p.split('/')), a.who, s, a.sway, a.ckpt, z) for z in ([float(x) for x in a.sizes.split(',')] if a.sizes else [None]) for s in range(int(lo), int(hi or lo) + 1) for p in a.poses.split(',') for r in ROBOTS]
     t = time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
