@@ -171,12 +171,14 @@ class OneRobot(TwoRobots):
         self.far = dict.fromkeys(SIDES, 0.0)
         super()._take_hold()
         self.bits(trunk=self.own_trunk)
-        self.trunk_steps = 0
+        self.trunk_steps, self.peak_every = 0, 0.0
 
     def _feel(self):
-        """Also: in how many physics steps an arm presses on its own trunk."""
+        """Also: in how many physics steps an arm presses on its own trunk, and the cloth's peak force on the person over every
+        physics step (``peak`` reads it once every 0.1 s)."""
         super()._feel()
-        d = self.env.sim.data
+        d, e = self.env.sim.data, self.env
+        self.peak_every = max(self.peak_every, sum(float(np.linalg.norm(c[2])) for k in self.flexes for c in e.sim.flex_contacts(k, e.human_geoms)))
         g = d.contact.geom[:d.ncon]
         k = np.where(g >= 0, self.kinds[g], 0)
         self.trunk_steps += bool(((k.max(axis=1, initial=0) == 5) & np.isin(k.min(axis=1, initial=9), (3, 4)) & (d.contact.efc_address[:d.ncon] >= 0)).any())
