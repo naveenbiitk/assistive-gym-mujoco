@@ -75,6 +75,9 @@ def one(job):
 
 
 def seeds(s):
+    """'9000-9029', or several of these joined by commas."""
+    if ',' in s:
+        return [k for part in s.split(',') for k in seeds(part)]
     a, _, b = s.partition('-')
     return list(range(int(a), int(b or a) + 1))
 

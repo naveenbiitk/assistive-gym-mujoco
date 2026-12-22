@@ -1,0 +1,11 @@
+method,seed,gender,impairment,target,rest,head,robot_n,success,cloth_n,cloth_n_rest,arm_n,arm_n_rest,grip_n,lost_parts,scene,seconds,error
+elbow_first,9006,male,limits,1.0,0.061,0.0,0.0,1,9.48,7.33,0.22,0.13,2.8,right_upperarm:3,db643cf654,19,
+slow,9006,male,limits,1.0,0.082,0.0,0.0,1,10.81,7.33,0.22,0.13,2.8,right_upperarm:4,db643cf654,19,
+elbow_first,9004,female,none,1.0,0.082,0.0,0.0,1,9.35,8.46,0.27,0.27,2.14,right_upperarm:4,c5475aa442,19,
+slow,9004,female,none,1.0,0.082,0.0,0.0,1,9.35,8.46,0.27,0.27,2.14,right_upperarm:4,c5475aa442,20,
+slow,9018,male,none,0.833,0.062,0.0,0.0,1,9.69,8.13,1.31,0.48,2.38,right_upperarm:3,04d67c73f4,18,
+elbow_first,9013,female,tremor,1.0,0.042,0.0,0.0,1,10.09,8.83,0.25,0.0,1.9,right_upperarm:2,d0b08eb4f4,21,
+slow,9013,female,tremor,1.0,0.042,0.0,0.0,1,10.44,8.83,0.25,0.0,1.9,right_upperarm:2,d0b08eb4f4,21,
+elbow_first,9018,male,none,1.0,0.062,0.0,0.0,1,9.53,8.13,1.31,0.48,2.38,right_upperarm:3,04d67c73f4,21,
+elbow_first,9019,female,limits,0.667,0.021,0.0,0.0,0,9.01,8.38,0.71,0.06,2.63,right_upperarm:1,61aa30d313,21,
+slow,9019,female,limits,1.0,0.083,0.0,0.0,1,9.01,8.38,0.71,0.06,2.63,left_upperarm:1 right_upperarm:3,61aa30d313,21,

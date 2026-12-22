@@ -36,6 +36,18 @@ SPREAD = (0.05, 0.05, 0.04, 0.07, 0.06, 0.06)
 LOW, HIGH = (-0.25, -0.15, -0.03, 0.15, -0.15, 0.10), (0.12, 0.18, 0.18, 0.55, 0.40, 0.40)
 FIELDS = ('method seed gender impairment target rest head robot_n success cloth_n cloth_n_rest arm_n arm_n_rest grip_n lost_parts scene seconds error').split()
 _E = {}
+# How the fold ends (card 287). Each: extra carry across before lowering (m), extra carry across while lowering (m),
+# lowering speed (m/s, None = SPEED), the order of letting go (grip 0 at the elbow, 1 at the wrist) with the control steps held
+# after each. 'two' is the ending of card 264.
+ENDINGS = {
+    'two': dict(extra=0.0, glide=0.0, lower=None, release=(((0, 1), 0),)),
+    'far8': dict(extra=0.08, glide=0.0, lower=None, release=(((0, 1), 0),)),                 # carry 8 cm further
+    'glide8': dict(extra=0.0, glide=0.08, lower=None, release=(((0, 1), 0),)),               # 8 cm further while lowering
+    'wrist_first': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 15), ((0,), 0))),   # the wrist grip 1.5 s before the elbow grip
+    'elbow_first': dict(extra=0.0, glide=0.0, lower=None, release=(((0,), 15), ((1,), 0))),   # the elbow grip 1.5 s before the wrist grip
+    'wrist_first3': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 30), ((0,), 0))),  # the wrist grip 3 s before the elbow grip
+    'slow': dict(extra=0.0, glide=0.0, lower=0.03, release=(((0, 1), 0),)),                  # lower at 3 cm/s instead of 15
+}
 
 
 def make_env(scene='task'):
@@ -68,7 +80,7 @@ def make_env(scene='task'):
         def reset(self, **kw):
             out = super().reset(**kw)
             self.sim.data.eq_active[self.grip_eq] = 0
-            self.goal, self.peak = None, np.zeros(3)
+            self.goal, self.peak, self.speed = None, np.zeros(3), SPEED
             self.sim.substep_hooks.append(self.after_substep)
             return out
 
@@ -81,9 +93,11 @@ def make_env(scene='task'):
                 d.eq_active[eq] = 1
             self.goal = d.mocap_pos[self.grip_mocap].copy()
 
-        def let_go(self):
-            self.sim.data.eq_active[self.grip_eq] = 0
-            self.goal = None
+        def let_go(self, grips=(0, 1)):
+            for i in grips:
+                self.sim.data.eq_active[self.grip_eq[i]] = 0
+            if not self.sim.data.eq_active[self.grip_eq].any():
+                self.goal = None
 
         def after_substep(self):
             d = self.sim.data
@@ -94,7 +108,7 @@ def make_env(scene='task'):
                 grip = float(np.linalg.norm(f.reshape(-1, 3), axis=1).max()) if len(f) else 0.0
                 step = self.goal - d.mocap_pos[self.grip_mocap]          # both have the same step to go, so they move together
                 far = np.linalg.norm(step, axis=1).max()
-                d.mocap_pos[self.grip_mocap] += step * min(1.0, SPEED * self.sim.model.opt.timestep / max(far, 1e-9))
+                d.mocap_pos[self.grip_mocap] += step * min(1.0, self.speed * self.sim.model.opt.timestep / max(far, 1e-9))
             self.peak = np.maximum(self.peak, [*self.cloth_force(), grip])
 
         def cloth_force(self):
@@ -113,17 +127,18 @@ def make_env(scene='task'):
 
 
 class Fold:
-    """Hold two blanket points, lift, carry across, lower, let go."""
+    """Hold two blanket points, lift, carry across, lower, let go (in the order of the ending)."""
 
-    def __init__(self, env, params):
-        p = dict(zip(NAMES, params))
+    def __init__(self, env, params, ending='two'):
+        p, e = dict(zip(NAMES, params)), ENDINGS[ending]
         elbow, wrist = env.link_position('right_elbow'), env.link_position('right_wrist')
         u = (wrist - elbow)[:2] / np.linalg.norm((wrist - elbow)[:2])
         n = np.array([-u[1], u[0]])                                      # the arm points down the bed (-y): n points to +x, the body's middle
         v = env.vertices()
         spots = [elbow[:2] + p['a'] * u - p['side'] * n, wrist[:2] + p['b'] * u - p['side'] * n]
         self.k = [int(np.argmin(np.linalg.norm(v[:, :2] - s, axis=1))) for s in spots]
-        carry = np.r_[p['across'] * n + p['along'] * u, 0.0]
+        carry = np.r_[(p['across'] + e['extra'] + e['glide']) * n + p['along'] * u, 0.0]      # to the end of the carry
+        glide = np.r_[e['glide'] * n, 0.0]                               # the part of it made while lowering
         env.hold(self.k)
         at = env.goal.copy()
         # a point has no body: without this it would push the blanket into the person's side. Highest blanket near the end points:
@@ -132,23 +147,28 @@ class Fold:
         lift = np.array([0, 0, max(elbow[2] + p['height'], clear) - at[:, 2].min()])        # the same for both
         drop = np.array([0, 0, max(elbow[2] + p['height'], clear) - clear])
         up = at + lift
-        over = up + carry
-        low = over - drop
-        self.way, self.wait = [up, over, low], PAUSE
+        over = up + carry - glide
+        low = over + glide - drop
+        self.way, self.wait, self.lower = [up, over, low], PAUSE, e['lower']
+        self.release = [list(r) for r in e['release']]
 
     def act(self, env):
         if env.goal is None or not np.allclose(env.sim.data.mocap_pos[env.grip_mocap], env.goal, atol=1e-4):
             return
         if self.way:
             env.goal = self.way.pop(0)
+            if not self.way and self.lower:
+                env.speed = self.lower
         elif self.wait:
             self.wait -= 1
-        else:
-            env.let_go()
+        elif self.release:
+            grips, self.wait = self.release.pop(0)
+            env.let_go(grips)
 
 
 def episode(job, frame=None):
-    method, params, seed, steps = job
+    method, params, seed, steps = job[:4]
+    ending = job[4] if len(job) > 4 else 'two'
     t0 = time.time()
     try:
         if 'env' not in _E:
@@ -164,7 +184,7 @@ def episode(job, frame=None):
             from one_arm_path import OLD, policy
             script = policy(env, OLD)
         elif params is not None:
-            fold = Fold(env, params)
+            fold = Fold(env, params, ending)
         while True:
             a = still
             if script:
@@ -235,7 +255,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('what', choices=('run', 'search'))
     a.add_argument('--seeds', required=True)
-    a.add_argument('--methods', default='none,script,two', help='none, script, two, or names of paths in --path')
+    a.add_argument('--methods', default='none,script,two', help='none, script, two, names of paths in --path or endings in ENDINGS')
     a.add_argument('--path', default=str(Path(__file__).with_name('path.json')), help='JSON file with "paths": name -> {"params": [...]}')
     a.add_argument('--rounds', type=int, default=4)
     a.add_argument('--population', type=int, default=12)
@@ -258,7 +278,9 @@ def main():
             return search(go, S, a.rounds, a.population, a.out)
         M = a.methods.split(',')
         paths = json.loads(Path(a.path).read_text())['paths'] if set(M) - {'none', 'script'} else {}
-        rows = go([(m, tuple(paths[m]['params']) if m in paths else None, s, 250) for s in S for m in M])
+        # a method is a path in --path (ended as 'two'), an ending of ENDINGS (on the path 'two'), or none / script
+        job = lambda m, s: (m, tuple(paths[m if m in paths else 'two']['params']), s, 250, m if m in ENDINGS else 'two') if m in paths or m in ENDINGS else (m, None, s, 250)  # noqa: E731
+        rows = go([job(m, s) for s in S for m in M])
         table(sorted(rows, key=lambda r: M.index(r['method'])))
 
 
