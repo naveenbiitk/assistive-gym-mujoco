@@ -1,0 +1,52 @@
+"""Is the arm really in the sleeve? The benchmark asks two triangles of the sleeve's middle ring and says no when the arm passes
+between them, for example when the ring is squashed. Here the whole middle ring counts: the arm's line, shoulder to finger tips, goes
+through it or it does not (card 317).
+
+    python -m tools.dressing_path.ring          # checks itself
+"""
+import numpy as np
+
+from assistive_mujoco.envs.human_params import human_params
+
+
+def through(loop, line):
+    """(net crossings, [(piece, place on it 0-1)]) of a line of points through the surface that spans the loop from its middle."""
+    centre, net, at = loop.mean(axis=0), 0, []
+    for k, (a, b) in enumerate(zip(line[:-1], line[1:])):
+        for p, q in zip(loop, np.roll(loop, -1, axis=0)):
+            M = np.array([a - b, p - centre, q - centre]).T
+            det = np.linalg.det(M)
+            if abs(det) < 1e-15:
+                continue
+            t, u, v = np.linalg.solve(M, a - centre)
+            if 0 <= t < 1 and u >= 0 and v > 0 and u + v <= 1:
+                net += int(np.sign(det))
+                at.append((k, float(t)))
+    return net, at
+
+
+def ring_up(u):
+    """(share of the upper arm that the sleeve's middle has passed, share by the place where the arm crosses the ring); 0, 0 when the arm does not go through the ring or does so below the elbow."""
+    d, s = u.sim.data, u.sleeve
+    shoulder, elbow, wrist = (d.xpos[i] for i in (u.shoulder_id, u.elbow_id, u.wrist_id))
+    tip = wrist + (wrist - elbow) / np.linalg.norm(wrist - elbow) * 2 * human_params(u.gender).hand_radius
+    ring = s.positions().reshape(-1, 3)[s.RING * s.N_AROUND:(s.RING + 1) * s.N_AROUND]
+    net, at = through(ring, np.array([shoulder, elbow, wrist, tip]))
+    upper = [t for k, t in at if k == 0]
+    if not net or not upper:
+        return 0.0, 0.0
+    state = u.sleeve_state                                     # the benchmark's own distance, only without its yes or no
+    return float(state['distance_along_upperarm'] / state['upperarm_length']), 1 - float(np.mean(upper))
+
+
+if __name__ == '__main__':
+    w = np.linspace(0, 2 * np.pi, 12, endpoint=False)
+    ring = np.array([np.cos(w), 0 * w, np.sin(w)]).T
+    line = np.array([[0.1, 2.0, 0.1], [0.1, -2.0, 0.1], [0.1, -4.0, 0.1]])
+    assert abs(through(ring, line)[0]) == 1 and through(ring, line)[1] == [(0, 0.5)]
+    assert through(ring, line + [1.5, 0, 0])[0] == 0           # beside the ring
+    flat = ring * [1, 1, 0.12]
+    assert abs(through(flat, line - [0, 0, 0.05])[0]) == 1     # a squashed ring still has the arm in it
+    back = np.array([[0.1, 2.0, 0.1], [0.1, -2.0, 0.1], [0.3, 2.0, 0.1]])
+    assert through(ring, back)[0] == 0                         # in and out again
+    print('ok')
