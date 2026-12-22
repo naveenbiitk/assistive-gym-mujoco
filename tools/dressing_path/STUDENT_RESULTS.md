@@ -23,17 +23,21 @@ Plan: [STUDENT_PLAN.md](STUDENT_PLAN.md), committed before any training run. Sim
 | 2 13 bodies better than one body in at least two of those | pass, all three: 78 and 3, 40 and 16 (p = 0.002), 77 and 2 |
 | 3 usual body: at most 8 of 150 below the old policy | pass, 6 above |
 
-- **The bodies make most of the difference in the changed postures.** With the same teacher and the same amount of data, one body gives 48, 17 and 42 of 150 in the last three rows, 13 bodies 130, 112 and 108.
+- **In the changed postures the run on 13 bodies is far ahead of the control.** With the same teacher and the same episode budget (618,000 against 623,400 training samples in the end; a few episodes had no start pose), one body gives 48, 17 and 42 of 150 in the last three rows, 13 bodies 130, 112 and 108. Each run chose its own best round (4 and 6) on its own bodies, and there is one seed of each, so this shows two runs, not the size of the effect.
 - **On size, part of the gain is there without them**: one body already goes from 70 to 93 and from 77 to 100. The new teacher, five tasks instead of 14, or chance in training could each explain that; this run does not separate them.
 - **No clear change on the usual body** (p = 0.4).
 
 ## Limits
 
 - **It still presses too hard on bent elbows**: over the contact limit in 44 of 150 (the old policy 75). On the same people the teacher dresses 131 and is within the limit in 115; the policy 112 and 86.
-- The test bodies were not trained on, but they lie inside the trained range. Nothing is known outside it.
+- The four changed bodies of the test were not trained on, but they lie inside the trained range. The usual body was trained on, with other seeds. Nothing is known outside it.
 - One training seed per run, so the size of the gain may move with another.
 - The policy reads exact joint positions, as the script does. No camera.
 - 24 of the 2,700 episodes had no start pose for the robot, 8 for each policy on the same people. They count as not dressed.
+
+## Review
+
+Codex (gpt-6.3-astra, read-only): "HOLDS WITH CAVEATS". It reproduced all 18 cells and the three bars. Its two points, on the wording about the cause and about which bodies were held out, are applied above.
 
 ## Files
 
