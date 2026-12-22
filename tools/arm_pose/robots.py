@@ -17,12 +17,14 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 POSES = '90/30,75/30,90/45,90/60,105/30,105/45'
 WHO = 'old,adaptive,policy'
-FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'size', 'end_on', 'peak_until_on', 'up_max', 'up_end', 'error')
+FIELDS = ('robot', 'elbow', 'shoulder', 'who', 'person', 'dressed', 'peak_n', 'limit_n', 'steps', 'elbow_real', 'shoulder_real', 'gender', 'impairment', 'size', 'end_on', 'peak_until_on', 'up_max', 'up_end', 'wrong_cm', 'error')
 
 
 def episode(job):
     """One person, one pose, one robot; every controller starts from the same reset."""
-    robot, elbow, shoulder, who, person, sway, ckpt, fixed = job
+    robot, elbow, shoulder, who, person, sway, ckpt, fixed, *wrong = job
+    wrong = wrong[0] if wrong else 0.0
+    v = np.random.default_rng([person, 291, ROBOTS.index(robot), elbow, shoulder]).normal(size=3)      # the direction of the error, the same for all sizes
     import assistive_mujoco  # noqa: F401
     from assistive_mujoco.envs.dressing import dressing_reward
     from tools.dressing_path.teacher import PATHS, PathTeacher, bend, up_the_arm
@@ -48,6 +50,7 @@ def episode(job):
                 act = lambda o: student.act(pair, o)                                              # noqa: E731
             else:
                 teacher = PathTeacher(u, **PATHS[w])
+                teacher.wrong = 0.01 * wrong * v / np.linalg.norm(v)
                 act = lambda o: np.clip(teacher.action(), -1, 1)                                  # noqa: E731
             top, peak, n, until = 0.0, 0.0, 0, None                 # until: the peak up to the moment the sleeve is on
             while True:
@@ -58,9 +61,9 @@ def episode(job):
                 if term or trunc:
                     break
             out.append(row + [int(info['task_success']), round(peak, 3), LIMITS[pair], n, round(real[0], 1), round(real[1], 1), u.gender, u.impairment, round(size, 3),
-                              int(dressing_reward(u.sleeve_state) >= u.config('task_success_threshold')), '' if until is None else round(until, 3), round(top, 3), round(up_the_arm(u.sleeve_state), 3), ''])
+                              int(dressing_reward(u.sleeve_state) >= u.config('task_success_threshold')), '' if until is None else round(until, 3), round(top, 3), round(up_the_arm(u.sleeve_state), 3), wrong, ''])
         except Exception as x:
-            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', round(size, 3), '', '', '', '', '%s: %s' % (type(x).__name__, str(x)[:70])])
+            out.append(row + [0, '', LIMITS[pair], 0, '', '', '', '', round(size, 3), '', '', '', '', wrong, '%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
     return out
 
@@ -118,6 +121,7 @@ def main():
     a.add_argument('--sway', type=float, default=5.0)
     a.add_argument('--sizes', help='body sizes instead of a random one per person')
     a.add_argument('--test', help='score ROBOTS_PLAN.md from this file')
+    a.add_argument('--wrong', default='0', help='cm that the arm told to the script is off, for example 0,2,4')
     a.add_argument('--ckpt')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -128,7 +132,7 @@ def main():
     if a.test:
         return test(a.test)
     lo, _, hi = a.people.partition('-')
-    jobs = [(r, *map(int, p.split('/')), a.who, s, a.sway, a.ckpt, z) for z in ([float(x) for x in a.sizes.split(',')] if a.sizes else [None]) for s in range(int(lo), int(hi or lo) + 1) for p in a.poses.split(',') for r in ROBOTS]
+    jobs = [(r, *map(int, p.split('/')), a.who, s, a.sway, a.ckpt, z, float(c)) for z in ([float(x) for x in a.sizes.split(',')] if a.sizes else [None]) for s in range(int(lo), int(hi or lo) + 1) for p in a.poses.split(',') for r in ROBOTS for c in a.wrong.split(',')]
     t = time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
