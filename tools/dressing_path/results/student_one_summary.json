@@ -1,0 +1,75 @@
+{
+ "args": {
+  "what": "train",
+  "bodies": "one",
+  "path": "adaptive",
+  "out": "/home/naveenb/research/data/dressing-path/student_one",
+  "rounds": 6,
+  "teacher_eps": 156,
+  "eps": 78,
+  "dev_eps": 26,
+  "seed": 0,
+  "workers": 6,
+  "ckpt": null,
+  "name": null,
+  "count": 30
+ },
+ "bodies": [
+  [
+   1.0,
+   0.0
+  ]
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "loss": 0.0006797367881517857,
+   "dev_clean": 68,
+   "dev_dressed": 75,
+   "n": 130
+  },
+  {
+   "round": 1,
+   "loss": 0.00046792532957624645,
+   "dev_clean": 82,
+   "dev_dressed": 89,
+   "n": 130
+  },
+  {
+   "round": 2,
+   "loss": 0.00029262680793181063,
+   "dev_clean": 91,
+   "dev_dressed": 100,
+   "n": 130
+  },
+  {
+   "round": 3,
+   "loss": 0.00022280262899585068,
+   "dev_clean": 88,
+   "dev_dressed": 98,
+   "n": 130
+  },
+  {
+   "round": 4,
+   "loss": 0.00018659435241715982,
+   "dev_clean": 100,
+   "dev_dressed": 110,
+   "n": 130
+  },
+  {
+   "round": 5,
+   "loss": 0.00016580358817009256,
+   "dev_clean": 100,
+   "dev_dressed": 110,
+   "n": 130
+  },
+  {
+   "round": 6,
+   "loss": 0.00015738087240606545,
+   "dev_clean": 99,
+   "dev_dressed": 113,
+   "n": 130
+  }
+ ],
+ "seconds": 3088.8359427452087
+}
