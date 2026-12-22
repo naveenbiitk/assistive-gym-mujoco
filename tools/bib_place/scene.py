@@ -56,6 +56,7 @@ class Way:
     apart: Optional[float] = None          # the hands' distance from the neck's middle over the shoulders, m; None: as they start
     clear: Optional[float] = None          # while they pass the head they stay at least this far beside it, m
     close: Optional[float] = None          # behind it they come together to this distance from the neck's middle, m
+    ahead: float = 0.0                     # a neck this far ahead of the chair's middle (m, times this number) moves ``collar`` back: leaning forward
     chair: bool = False                    # the clips keep clear of the wheelchair: beside its headrest and above its backrest
     lower: Optional[float] = None          # they let go this far above the shoulders; None: at 1.105 m
     speed: float = 0.10
@@ -295,10 +296,11 @@ class Bib:
             hand = np.array([max(v.top(x + o) for o in (-0.04, 0.0, 0.04)) for x in (goal - self.rod)[:, 0]])
             goal[:, 2] = np.minimum(np.maximum(goal[:, 2], hand + 0.07 + self.rod[:, 2]), reach)
         end = 0.25 if w.behind is None else v.neck[1] + w.behind
+        collar = None if w.collar is None else w.collar - w.ahead * max(0.0, -float(v.neck[1]))
         for _ in range(300):
             goal[:, 1] = np.minimum(goal[:, 1] + w.speed * DT * SUBSTEPS, end)
             step('carry', w.speed if goal[0, 1] < end else 0.0)
-            if w.collar is not None and goal[0, 1] > v.neck[1] and self.collar() <= w.collar:
+            if collar is not None and goal[0, 1] > v.neck[1] and self.collar() <= collar:
                 goal[:, 1] = [b.tip()[1] for b in self.bases]
                 break
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
