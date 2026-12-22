@@ -9,7 +9,7 @@ blanket lies ready on a tray at the foot end, its front corners in the grippers)
 person does not move and the robots know the body's shape.
 """
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional
 
 import mujoco
@@ -66,6 +66,8 @@ class Way:
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
     density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
     friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
+    thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
+    tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
 
 
 @dataclass(frozen=True)
@@ -100,6 +102,11 @@ class SizedLyingHuman(LyingHuman):
     def bind(self, sim, gender):
         self._posers[gender] = SeatedPoser(gender, sim.model, self.live_joints, pose=self.pose, size=self.size)
         super().bind(sim, gender)
+
+
+def resized(p, way):
+    """The same person with the way's height and thickness, if it sets them."""
+    return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
 
 
 def shift(seed, far):
@@ -170,7 +177,7 @@ class Base:
 
 class Cover:
     def __init__(self, seed: int, way: Way = Way()):
-        self.way, self.person = way, person(seed)
+        self.way, self.person = way, resized(person(seed), way)
         self.nx, self.ny = round(way.width / 0.1) + 1, round(way.length / 0.1) + 1
         self._build()
         self._stage()

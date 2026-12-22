@@ -21,7 +21,7 @@ from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
 from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, raster, shift
+from tools.blanket_cover.scene import Base, raster, resized, shift
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -64,6 +64,8 @@ class Way:
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
     friction: float = 0.9                  # of the bib on everything; dry skin on a hospital fabric about 0.42
+    thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
+    tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
 
 
 @dataclass(frozen=True)
@@ -135,7 +137,7 @@ class Seated(Human):
 
 class Bib:
     def __init__(self, seed: int, way: Way = Way()):
-        self.way, self.person = way, person(seed)
+        self.way, self.person = way, resized(person(seed), way)
         self._shape()
         self._build()
         self.view, self.off = View(self), shift(seed, way.wrong)
