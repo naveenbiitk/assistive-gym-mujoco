@@ -1,6 +1,6 @@
 # One Baxter puts on both sleeves about as well as two robots
 
-Card 318. Plan and marks: [PLAN.md](PLAN.md), committed before the test (`e9939b7`). Simulation only. Rows: `results/test.csv`, `results/practice2.csv` (Nano), `results/practice1.csv` (laptop, first version).
+Card 318. Plan and marks: [PLAN.md](PLAN.md), committed before the test (`e9939b7`). Simulation only. Rows: `results/test.csv`, `results/trunk.csv`, `results/practice2.csv` (Nano), `results/practice1.csv` (laptop, first version).
 
 **Problem before.** Dressing both arms at once needed two robots, one at each side (card 263).
 
@@ -29,7 +29,8 @@ Card 318. Plan and marks: [PLAN.md](PLAN.md), committed before the test (`e9939b
 
 ## Limits
 - The grip is ideal: it cannot slip, and no force of the cloth acts back on the robot's hand.
-- Baxter's arms can pass through its own trunk in the physics. The start poses are chosen so that the forearms and hands do not; the upper arms rest against the trunk's shape in some.
+- **Start:** Baxter gets more freedom than the two robots: a hand may start 3 cm from the sleeve (they: 1 cm), up to 48 poses per arm are tried (8), and the base has three possible places (1).
+- **Its own trunk:** in the test the arms could pass through it. Codex's review named this as the main doubt. The same 30 people, run again with collisions between forearms, hands and trunk: all 58 runs are identical, the trunk is never pressed (`results/trunk.csv`, made with `OWN_TRUNK=1`). Upper arm against trunk is still not simulated.
 - The robot knows the person's exact arm. There is little room behind the chair: Baxter's base is about 1 cm from it.
 - The test people are those of card 263. They were new for Baxter, not for the path.
 
@@ -38,5 +39,7 @@ Card 318. Plan and marks: [PLAN.md](PLAN.md), committed before the test (`e9939b
 ![One Baxter, both sleeves](results/baxter_success.gif)
 
 Practice person 3000.
+
+Reviewed by Codex (gpt-6.3-astra, medium), read-only: holds with caveats. The caveats are in the limits above.
 
 Signed: Claude (Anthropic), on Naveen's laptop
