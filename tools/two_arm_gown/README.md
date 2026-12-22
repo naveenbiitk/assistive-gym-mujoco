@@ -20,7 +20,7 @@ Exploratory, 2026-12-21. No bars were set, nothing here is a test. Simulation on
 - **Starting one arm 6 s later did not help** in this form.
 - A first run of 30 seeds gave 30 of 30 for the gown. Those seeds were 3 to 10 different cases, because only sex and impairment changed (`results/fresh.csv`). It should not be quoted.
 
-**Not known.** Whether two robots can reach these paths without meeting; how the panel should be led when the elbows are bent; anything about the back, ties or neck.
+**Not known.** Whether two robots can reach these paths without meeting (answered for two separate sleeves in `tools/two_robot_sleeves`: yes); how the panel should be led when the elbows are bent; anything about the back, ties or neck.
 
 ## Second look: how the hands handle the front's pull (same evening, exploratory)
 
