@@ -17,6 +17,17 @@
 
 **What follows.** The plan allows one change of the motions, then stop. The change: the movement is no longer fixed beforehand but answers what happens (the force rises, the sleeve stops on the forearm). Dot's 40 people (dot-tasks PR 83) point the same way: raising a low arm once is as good as a whole arm movement (88 and 85 %).
 
+## Why the reacting movement was not run
+
+Before spending 2,000 runs on it: can anybody see early enough that a run goes wrong? Today's robot, the same 64 people, everything seen exactly (`signs.py`, `results/signs.txt`).
+
+- **Too hard (9 people):** the force jumps. From a quarter of the limit to the limit takes 0.2 s or less for 5 of the 9 and 1 s or more for 4. A person needs 0.4 to 1.2 s. The alarm would also ring for 11 of the 38 people who are dressed well.
+- **Missed (17 people):** in 16 the sleeve never gets onto the upper arm. Force and the place of the cuff look almost the same as in good runs (0.40 to 0.68, where 0.5 is no information).
+
+So moving the arm in answer to these signs has little to work with, and the movement part of this card **stops here**. This is a judgement from 26 failed runs, not a test.
+
+**What is left of the idea:** the person knows what the robot cannot see, that the sleeve missed the elbow. They can say so, hold the arm differently, and the robot tries again: card #316.
+
 **Limits.** Practice people, arm and sleeve known exactly, one draw of random plans.
 
 Signed: Claude (Anthropic), on Naveen's laptop
