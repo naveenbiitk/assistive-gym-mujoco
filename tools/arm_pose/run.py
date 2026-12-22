@@ -17,9 +17,10 @@ FIELDS = ('elbow', 'shoulder', 'turned', 'person', 'dressed', 'step', 'peak_n', 
 
 def episode(job):
     from tools.arm_pose.hand import PoseHand
-    elbow, shoulder, turned, person = job
+    elbow, shoulder, turned, person, sway = job
+    job = job[:4]
     try:
-        h = PoseHand(elbow, shoulder, bool(turned), person)
+        h = PoseHand(elbow, shoulder, bool(turned), person, sway)
         d, at, peak, task = h.run()
         return (*job, d, at, round(peak, 3), task, round(h.best, 3), *(round(x, 1) for x in h.angles), round(h.gap['chair'], 3), round(h.gap['body'], 3),
                 h.env.gender, h.env.impairment, '')
@@ -55,21 +56,47 @@ def summarize(path):
           'different outcomes', len({(r['peak_n'], r['step'], r['elbow'], r['shoulder'], r['turned']) for r in rows}))
 
 
+def test(path):
+    """The bars of PLAN.md."""
+    from tools.dressing_path.run import sign_test
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    c = {}
+    for r in rows:
+        c.setdefault(('%s/%s' % (r['elbow'], r['shoulder']), r['turned']), {})[r['person']] = gentle(r)
+    n = lambda pose, t='1': sum(c[pose, t].values())                                                   # noqa: E731
+
+    def better(a, b):
+        d = [c[a, '1'][k] - c[b, '1'][k] for k in c[a, '1']]
+        return '%d better, %d worse, p = %.2g' % (d.count(1), d.count(-1), sign_test(d.count(1), d.count(-1))), sign_test(d.count(1), d.count(-1)) < 0.01 and d.count(1) > d.count(-1)
+    print('bar 1, gently dressed of 50:', {p: n(p) for p in ('90/45', '90/60', '30/60')}, 'pass' if min(n(p) for p in ('90/45', '90/60', '30/60')) >= 45 else 'MISSED')
+    for k, a, b in ((2, '90/45', '75/30'), (3, '105/45', '90/30')):
+        t, good = better(a, b)
+        print('bar %d, raise (%s, %d) against straighten (%s, %d): %s' % (k, a, n(a), b, n(b), t), 'pass' if good else 'MISSED')
+    print('bar 4, 30/60 with a sleeve that keeps its direction:', n('30/60', '0'), 'pass' if n('30/60', '0') <= 10 else 'MISSED')
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--elbows', default='15,30,45,60,75,90,105,120')
     a.add_argument('--shoulders', default='15,30,45,60,75,90')
     a.add_argument('--turned', default='1,0')
     a.add_argument('--people', default='5000-5019')
+    a.add_argument('--poses', help='pairs such as 90/30,75/30 instead of the grid')
+    a.add_argument('--sway', type=float, default=0.0, help='degrees each person is off the pose, at most')
+    a.add_argument('--test', help='score PLAN.md from this file')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
+    if a.test:
+        return test(a.test)
     lo, _, hi = a.people.partition('-')
     ints = lambda x: [int(v) for v in x.split(',')]                         # noqa: E731
-    jobs = [(e, s, t, p) for p in range(int(lo), int(hi or lo) + 1) for e in ints(a.elbows) for s in ints(a.shoulders) for t in ints(a.turned)]
+    pose = [tuple(ints(x.replace('/', ','))) for x in a.poses.split(',')] if a.poses else [(e, s) for e in ints(a.elbows) for s in ints(a.shoulders)]
+    jobs = [(e, s, t, p, a.sway) for p in range(int(lo), int(hi or lo) + 1) for e, s in pose for t in ints(a.turned)]
     t0 = time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=10) as pool:
         w = csv.writer(f)

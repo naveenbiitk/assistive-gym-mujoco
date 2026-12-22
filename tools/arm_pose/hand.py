@@ -38,11 +38,12 @@ if 'arm_pose/Bare-v0' not in registry:
 
 
 class PoseHand:
-    def __init__(self, elbow, shoulder, turn, person):
+    def __init__(self, elbow, shoulder, turn, person, sway=0.0):
         from tools.generalization import variants
         rng = np.random.default_rng([person, 31])
         size = float(rng.uniform(0.92, 1.08))
         self.shift, self.turn, self.person = rng.uniform(-0.05, 0.05, 3), turn, person
+        elbow, shoulder = np.array([elbow, shoulder]) + rng.uniform(-sway, sway, 2)      # nobody holds a pose exactly
         self.env = variants.make('arm_pose/Bare-v0', size, size, {'j_left_elbow': -np.radians(elbow - 90.0),
                                                                   'j_left_shoulder_x': -np.radians(shoulder - 45.0)}).unwrapped
 
