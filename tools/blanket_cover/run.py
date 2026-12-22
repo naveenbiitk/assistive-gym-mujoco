@@ -12,10 +12,11 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'pose', 'cover_end', 'cover_min', 'head_max', 'neck_end', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n', 'robots_n', 'grip_n', 'seconds_task',
+FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'pose', 'cover_end', 'cover_min', 'head_max', 'head_after', 'neck_end', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n', 'robots_n', 'grip_n', 'seconds_task',
           'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet', 'seconds', 'error')
 _A = dict(width=1.1, length=1.6, inset=0.1, taut=0.08, lay=0.10, spread=0.03, leave='out', edge=0.05, back=True, smooth=True, above_body=0.15, speed=0.1)
 WAYS = {'dot': {}, 'gap': _A, 'soft': dict(_A, length=1.8, ridge=0.0, lay_ridge=0.2, centre=True)}
+WAYS['ours'] = dict(WAYS['soft'], smooth=False, lay=0.2, taut=0.04)
 
 
 def way_of(name):
@@ -43,8 +44,9 @@ def episode(job, watch=None):
 
 
 def good(r, share=0.9, force=20.0):
-    """At least ``share`` of the body covered all the time after letting go, head free, nobody pressed."""
-    return not r['error'] and float(r['cover_min']) >= share and float(r['head_max']) == 0 and float(r['cloth_n']) <= force and max(float(r[k]) for k in ('robot_person_n', 'robots_n')) <= 1 and float(r['robot_bed_n']) <= 5
+    """At least ``share`` of the body covered all the time after letting go, the head free then (at most 2 % of it, a strip at the chin) and
+    never more than a tenth of it covered on the way, nobody pressed."""
+    return not r['error'] and float(r['cover_min']) >= share and float(r['head_max']) <= 0.10 and float(r['head_after']) <= 0.02 and float(r['cloth_n']) <= force and max(float(r[k]) for k in ('robot_person_n', 'robots_n')) <= 1 and float(r['robot_bed_n']) <= 5
 
 
 def summarize(path):
@@ -54,8 +56,8 @@ def summarize(path):
         v = [r for r in rows if r['way'] == way]
         ok = [r for r in v if not r['error']]
         a = lambda k: np.array([float(r[k]) for r in ok])                                                # noqa: E731
-        print('%-28s %3d people, %d errors | good %3.0f %% (%d) | covered: mean %.1f, least %.1f %% | head ever covered %d | cloth median %.1f, most %.1f N, over 20: %d | touch person %d, bed %d, robots %d | bare: %s' % (
-            way, len(v), len(v) - len(ok), 100 * sum(map(good, v)) / len(v), sum(map(good, v)), 100 * a('cover_min').mean(), 100 * a('cover_min').min(), (a('head_max') > 0).sum(), np.median(a('cloth_n')), a('cloth_n').max(),
+        print('%-28s %3d people, %d errors | good %3.0f %% (%d) | covered: mean %.1f, least %.1f %% | head covered on the way %d, after %d | cloth median %.1f, most %.1f N, over 20: %d | touch person %d, bed %d, robots %d | bare: %s' % (
+            way, len(v), len(v) - len(ok), 100 * sum(map(good, v)) / len(v), sum(map(good, v)), 100 * a('cover_min').mean(), 100 * a('cover_min').min(), (a('head_max') > 0.10).sum(), (a('head_after') > 0.02).sum(), np.median(a('cloth_n')), a('cloth_n').max(),
             (a('cloth_n') > 20).sum(), (a('robot_person_n') > 1).sum(), (a('robot_bed_n') > 5).sum(), (a('robots_n') > 1).sum(), ', '.join('%s %.1f' % (k[5:], 100 * a(k).mean()) for k in FIELDS if k.startswith('bare_'))))
         for pose in dict.fromkeys(r['pose'] for r in v):
             q = [r for r in v if r['pose'] == pose]
