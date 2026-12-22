@@ -17,11 +17,11 @@ FIELDS = ('elbow', 'shoulder', 'turned', 'person', 'dressed', 'step', 'peak_n', 
 
 def episode(job):
     from tools.arm_pose.hand import PoseHand
-    elbow, shoulder, turned, person, sway = job
+    elbow, shoulder, turned, person, sway, path = job
     job = job[:4]
     try:
         h = PoseHand(elbow, shoulder, bool(turned), person, sway)
-        d, at, peak, task = h.run()
+        d, at, peak, task = h.run(path)
         return (*job, d, at, round(peak, 3), task, round(h.best, 3), *(round(x, 1) for x in h.angles), round(h.gap['chair'], 3), round(h.gap['body'], 3),
                 h.env.gender, h.env.impairment, '')
     except Exception as e:
@@ -84,6 +84,7 @@ def main():
     a.add_argument('--people', default='5000-5019')
     a.add_argument('--poses', help='pairs such as 90/30,75/30 instead of the grid')
     a.add_argument('--sway', type=float, default=0.0, help='degrees each person is off the pose, at most')
+    a.add_argument('--path', default='adaptive', help='old: the same motion at every elbow bend')
     a.add_argument('--test', help='score PLAN.md from this file')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -96,7 +97,7 @@ def main():
     lo, _, hi = a.people.partition('-')
     ints = lambda x: [int(v) for v in x.split(',')]                         # noqa: E731
     pose = [tuple(ints(x.replace('/', ','))) for x in a.poses.split(',')] if a.poses else [(e, s) for e in ints(a.elbows) for s in ints(a.shoulders)]
-    jobs = [(e, s, t, p, a.sway) for p in range(int(lo), int(hi or lo) + 1) for e, s in pose for t in ints(a.turned)]
+    jobs = [(e, s, t, p, a.sway, a.path) for p in range(int(lo), int(hi or lo) + 1) for e, s in pose for t in ints(a.turned)]
     t0 = time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=10) as pool:
         w = csv.writer(f)
