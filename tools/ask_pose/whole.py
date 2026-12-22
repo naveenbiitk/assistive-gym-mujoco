@@ -1,0 +1,154 @@
+"""The whole robot (card 304): asks for the arm only when it looks low, is told a wrong arm position, never looks at the sleeve.
+
+    python -m tools.ask_pose.whole --people 304000-304079 --out dev.csv --workers 12
+    python -m tools.ask_pose.whole --summarize dev.csv
+"""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np
+
+from tools.ask_pose.ask import GOAL, PLAN, Arm, Clock, person
+from tools.dressing_path.run import LIMITS, sign_test
+from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
+
+BELOW, WAIT, WRONG, READ = 30.0, 60, 0.02, 5.0       # ask below this arm height; steps to wait at most; m the told arm is off; degrees (sd) the arm height is read wrong
+KIND = ('55-110', '18-50', 1)                       # elbow, arm, as in the test of card 276
+HOW = {'%s, %s' % (n, a): (p, BELOW if a == 'asks' else 0.0) for a in ('never asks', 'asks') for n, p in (('old path', 'adaptive up far'), ('new path', 'ML up fit'), ('blind path', 'blind 0.75'))}
+TRY = {'%s, below %d' % (p, b): (p, float(b)) for p, b in (('blind 0.6', 30), ('blind 0.65', 30), ('blind 0.7', 30), ('blind 0.75', 30), ('blind 0.75', 35), ('ML up fit', 35))}      # practice: how far to pull, whom to ask
+FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'asked', 'waited', 'raised_real', 'raised_read', 'raised_end', 'up_max', 'up_end', 'gender', 'impairment', 'error')
+
+
+def run(env, p, limit, path, below):
+    env.reset(seed=p)
+    u, r = env.unwrapped, np.random.default_rng([p, 304])
+    u.EPISODE_STEPS = PLAN + WAIT + 2
+    off, v = r.normal(0, READ), r.normal(size=3)               # the same errors for every way
+    see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
+    script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
+    raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
+    asked = waiting = raised + off < below
+    if asked:
+        arm.ask(GOAL)
+    n = 0
+    while see.iteration < PLAN:
+        arm.step()
+        _, _, term, trunc, info = u.step(np.clip(script.action(), -1, 1))
+        assert not (term or trunc)
+        n, peak, top = n + 1, max(peak, float(info['total_force_on_human_newtons'])), max(top, up_the_arm(u.sleeve_state))
+        if waiting:                                            # the script's clock stands still until the arm looks up, or the time is over
+            waited += 1
+            waiting = waited < WAIT and arm.angle() + off <= GOAL - 5
+        else:
+            see.iteration += 1
+    return [int(info['task_success']), round(peak, 3), limit, n, int(asked), waited, round(raised, 1), round(raised + off, 1), round(arm.angle(), 1), round(top, 3), round(up_the_arm(u.sleeve_state), 3), u.gender, u.impairment]
+
+
+def scene(job):
+    p, how = job
+    import assistive_mujoco  # noqa: F401
+    from tools.generalization import variants
+    robot, size, elbow, raised = person(p, *KIND)
+    name, out = 'Dressing' + robot, []
+    env = variants.make('assistive_mujoco/%s-v0' % name, size, size, {'j_left_elbow': -np.radians(elbow - 90), 'j_left_shoulder_x': -np.radians(raised - 45)})
+    for w in how:
+        row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
+        try:
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY}[w]) + [''])
+        except Exception as x:
+            out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
+    env.close()
+    return out
+
+
+gentle = lambda r: not r['error'] and float(r['peak_n']) <= float(r['limit_n'])                 # noqa: E731
+RULES = {'up': lambda r: int(gentle(r) and float(r['up_end']) >= 0.6), 'dressed': lambda r: int(gentle(r) and int(r['dressed'])), 'hard': lambda r: int(not r['error'] and not gentle(r))}
+
+
+def load(path):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    W = {}
+    for r in rows:
+        assert r['person'] not in W.setdefault(r['how'], {})
+        W[r['how']][r['person']] = r
+    assert len({frozenset(v) for v in W.values()}) == 1
+    return W
+
+
+def compare(W, a, b, rule):
+    d = [RULES[rule](W[a][p]) - RULES[rule](W[b][p]) for p in W[a]]
+    up, down = d.count(1), d.count(-1)
+    x, y = (sum(RULES[rule](r) for r in W[k].values()) for k in (a, b))
+    print('  %s: %s %d, %s %d; more %d, fewer %d, p = %.2g' % (rule, a, x, b, y, up, down, sign_test(up, down)))
+    return x, y, up, down, sign_test(up, down)
+
+
+def summarize(path):
+    W = load(path)
+    print('| How | Sleeve up | Dressed | Over the limit | Median peak N | Asked | low arm, up | other, up |\n|---|' + '---:|' * 7)
+    low = {p for p, r in next(iter(W.values())).items() if float(r['raised']) < BELOW}
+    for h, v in W.items():
+        fine, s = [r for r in v.values() if not r['error']], lambda k, q=None: sum(RULES[k](r) for p, r in v.items() if q is None or p in q)      # noqa: B023
+        print('| %s | %d of %d | %d | %d | %.1f | %d | %d of %d | %d of %d |' % (h, s('up'), len(v), s('dressed'), s('hard'), np.median([float(r['peak_n']) for r in fine]), sum(int(r['asked']) for r in fine), s('up', low), len(low), s('up', set(v) - low), len(v) - len(low)))
+    print('errors', sum(bool(r['error']) for v in W.values() for r in v.values()), {r['error'] for v in W.values() for r in v.values() if r['error']})
+    if set(HOW) <= set(W):
+        for b in ('old path, never asks', 'blind path, never asks', 'old path, asks', 'new path, asks'):
+            for rule in ('up', 'dressed'):
+                compare(W, 'blind path, asks', b, rule)
+
+
+def marks(path, whole):
+    """WHOLE_PLAN.md"""
+    W = load(path)
+    old = 'old path, never asks'
+    more = lambda a, b, rule: (lambda c: c[2] > c[3] and c[4] < 0.01)(compare(W, a, b, rule))       # noqa: E731
+    print('mark 1, against the old robot')
+    print('  ' + ('pass' if more(whole, old, 'up') else 'MISSED'))
+    print('mark 2, against each part alone')
+    print('  ' + ('pass' if all([more(whole, b, 'up') for b in ('blind path, never asks', 'old path, asks')]) else 'MISSED'))
+    print('mark 3, fewer people over the limit')
+    print('  ' + ('pass' if more(old, whole, 'hard') else 'MISSED'))
+    print('no marks')
+    for b in W:
+        for rule in ('up', 'dressed', 'hard'):
+            if b != whole:
+                compare(W, whole, b, rule)
+    for k in ('robot', 'gender', 'impairment'):
+        v = sorted({r[k] for r in W[old].values()})
+        print(k, {x: tuple('%d' % sum(RULES['up'](W[h][p]) for p in W[h] if W[old][p][k] == x) for h in (old, whole)) + (sum(r[k] == x for r in W[old].values()),) for x in v})
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--people')
+    a.add_argument('--how', default=';'.join(HOW), help='names of HOW or TRY, or "try" for all of TRY')
+    a.add_argument('--workers', type=int, default=1)
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a.add_argument('--marks', help='with --summarize: the way that WHOLE_PLAN.md tests')
+    a = a.parse_args()
+    if a.marks:
+        summarize(a.summarize)
+        return marks(a.summarize, a.marks)
+    if a.summarize:
+        return summarize(a.summarize)
+    lo, _, hi = a.people.partition('-')
+    jobs, t = [(p, list(TRY) if a.how == 'try' else a.how.split(';')) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
+        w = csv.writer(f)
+        w.writerow(FIELDS)
+        for rows in pool.imap_unordered(scene, jobs):
+            w.writerows(rows)
+            f.flush()
+    print('%d people, %.0f s' % (len(jobs), time.time() - t))
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()

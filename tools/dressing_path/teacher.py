@@ -31,6 +31,9 @@ PATHS = {
     # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
     # as 'ML up fit' without seeing the sleeve; the path ends at that share of the upper arm (card 300)
+    'blind 0.6': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.6, fit=True, blind=True),
+    'blind 0.65': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.65, fit=True, blind=True),
+    'blind 0.7': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.7, fit=True, blind=True),
     'blind 0.75': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.75, fit=True, blind=True),
     'blind 0.9':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.9, fit=True, blind=True),
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
