@@ -29,6 +29,8 @@ HOW = {'adaptive': dict(first='adaptive'), 'never': dict(), 'start': dict(when='
 for _at in (0.1, 0.25, 0.5):
     for _what in ('ask', 'back'):
         HOW['%s %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, tries=3)
+FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
+          'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 # how the person answers: steps until the arm moves, share of the way it goes
 ANSWERS = {'full': dict(), 'late': dict(late=50), 'part': dict(share=0.5), 'none': dict(share=0.0)}
 
