@@ -103,6 +103,27 @@ def summarize(path):
                 compare(W, 'blind path, asks', b, rule)
 
 
+def marks(path, whole):
+    """WHOLE_PLAN.md"""
+    W = load(path)
+    old = 'old path, never asks'
+    more = lambda a, b, rule: (lambda c: c[2] > c[3] and c[4] < 0.01)(compare(W, a, b, rule))       # noqa: E731
+    print('mark 1, against the old robot')
+    print('  ' + ('pass' if more(whole, old, 'up') else 'MISSED'))
+    print('mark 2, against each part alone')
+    print('  ' + ('pass' if all([more(whole, b, 'up') for b in ('blind path, never asks', 'old path, asks')]) else 'MISSED'))
+    print('mark 3, fewer people over the limit')
+    print('  ' + ('pass' if more(old, whole, 'hard') else 'MISSED'))
+    print('no marks')
+    for b in W:
+        for rule in ('up', 'dressed', 'hard'):
+            if b != whole:
+                compare(W, whole, b, rule)
+    for k in ('robot', 'gender', 'impairment'):
+        v = sorted({r[k] for r in W[old].values()})
+        print(k, {x: tuple('%d' % sum(RULES['up'](W[h][p]) for p in W[h] if W[old][p][k] == x) for h in (old, whole)) + (sum(r[k] == x for r in W[old].values()),) for x in v})
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
@@ -110,7 +131,11 @@ def main():
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
+    a.add_argument('--marks', help='with --summarize: the way that WHOLE_PLAN.md tests')
     a = a.parse_args()
+    if a.marks:
+        summarize(a.summarize)
+        return marks(a.summarize, a.marks)
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
