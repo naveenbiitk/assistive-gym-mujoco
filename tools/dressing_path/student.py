@@ -33,6 +33,9 @@ BODIES = {'one': [(1.0, 0.0)],
 _r = np.random.default_rng(2091)
 _u = [(_r.permutation(26) + 0.5) / 26 for _ in range(3)]
 BODIES['free'] = [(round(float(0.88 + 0.24 * x), 3), round(float(68 + 46 * y), 1), round(float(25 + 40 * z), 1)) for x, y, z in zip(*_u)]
+# 'mix' (card 299): 'free', but every third person by size (8 of 26) has the usual arm pose 90/45, which 'free' has only once
+_third = sorted(BODIES['free'])[1::3]
+BODIES['mix'] = [(b[0], 90.0, 45.0) if b in _third else b for b in BODIES['free']]
 TRAIN, DEV = 190000, 187000
 UP = 0.6             # the stricter goal of card 288: this share of the upper arm is in the sleeve at the end, within the limit
 _E = {}
