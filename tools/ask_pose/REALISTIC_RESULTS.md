@@ -2,6 +2,26 @@
 
 MuJoCo simulation, one sleeve on the left arm, five robot models. Hub card #310. Plan and marks: `REALISTIC_PLAN.md`, committed before the test (b31c8b2). 300 new people (306000-306299), each dressed once in every way, 1,800 runs, no errors.
 
+## Scored again (22 December, card #317): all three marks still pass
+
+The benchmark's check sometimes misses a sleeve that is on, and the force was read only every 0.1 s. The same 1,800 runs again, with the whole ring of the sleeve and the force at every physics step (the paths are identical):
+
+| Of 300 people | Goal, published | **Goal, corrected** | Over the limit, published | **Over the limit, corrected** |
+|---|---:|---:|---:|---:|
+| old robot | 38 % (115) | 40 % (121) | 46 % (139) | 50 % (151) |
+| old robot, averages the arm | 37 % (112) | **44 % (132)** | 40 % (120) | **42 % (126)** |
+| **realistic robot** | 72 % (215) | **75 % (225)** | 14 % (42) | **16 % (48)** |
+| the same robot, never asks | 60 % (181) | 62 % (185) | 23 % (70) | 25 % (76) |
+| asks, never looks at the sleeve | 67 % (200) | **73 % (220)** | 12 % (37) | 17 % (50) |
+| asks, sees the sleeve exactly | 73 % (220) | 76 % (229) | 13 % (40) | 16 % (47) |
+
+- Marks: 1 better for 104, worse for 11 people, p = 4e-20; 2 fewer over the limit, 86 against 8, p = 1e-17; 3 against never asking 43 and 3, p = 5e-10.
+- **The camera is not shown to help:** 17 better, 12 worse than without looking, p = 0.46. Asking for a better arm pose is what adds people (mark 3).
+
+`python tools/ask_pose/score_again.py tools/ask_pose/results/realistic_test_ring.csv tools/ask_pose/results/realistic_test_force.csv` prints this. **The numbers below are the published ones.**
+
+## As published
+
 **Problem before.** The best robot of card #304 saw the sleeve exactly. The robot that never looks was not better than its parts. The arm position that wanders, the raised arm that sinks and the camera that is off had been tried on practice people only, and not together.
 
 **What changed.** Every way is told an arm position that is 2 cm off and wanders by 1 cm. The error is the same for shoulder, elbow and wrist at any moment, so the arm's position is wrong but its angles and lengths are exact (before averaging). A person who raised the arm takes the asked movement back evenly until it is gone at the end of the script. The realistic robot sees the sleeve with a camera that is 2 cm off, wanders by 1 cm and looks twice a second. It averages the arm over 6 s and the sleeve over 3 s, and uses the known grip to find out how far off the camera is.
