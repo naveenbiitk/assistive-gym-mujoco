@@ -163,6 +163,9 @@ LEVELS = {
     # margins outwards and backwards, the two directions that did less harm in the first sweep; same people
     'fix': [(w, k, s, m) for m in ('1,1,0', '2,2,0', '2,0,0') for k, s in (('offset', 2), ('none', 0)) for w in BOTH],
     'test': [(w, *v) for v in (('none', 0, ''), ('offset', 2, ''), ('offset', 2, '2,2,0')) for w in BOTH],        # PLAN.md
+    # CURVE_PLAN.md: every size on new people, the margin also with the exact arm; shaking without the margin
+    'curve': [(w, 'offset' if s else 'none', s, m) for s in (0, 1, 2, 3, 4, 6) for w, m in (('script', ''), ('script', '2,2,0'), ('policy', ''))]
+             + [(w, 'shake', s, '') for s in (1, 2, 4) for w in BOTH],
 }
 
 
