@@ -23,7 +23,8 @@ GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps
 AWAY = dict(ramp=(92.0, 102.0), margin=0.04, low=(32.0, 42.0))      # ML at 4 cm from the arm instead of 2
 MID, LATE = 75, 145            # clock when the sleeve is halfway up the forearm (the robot backs off to here), and when a person who goes well is dressed
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
-# what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most. After the first pause the robot only
+# what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most; to: the clock the robot backs off to, 0 is
+# 16 cm in front of the hand, the sleeve is off again. After the first pause the robot only
 # backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {}
 for _path, _name in (('ML', ''), ('away', ' away')):
@@ -32,6 +33,7 @@ for _path, _name in (('ML', ''), ('away', ' away')):
     for _at in (0.1, 0.25, 0.5):
         for _what in ('ask', 'back'):
             HOW['%s%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3)
+            HOW['%s off%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, to=0)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 # how the person answers: steps until the arm moves, share of the way it goes
@@ -84,7 +86,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, wait=60, low=90.0, answer='full', trace=None):
+def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, to=MID, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     paths = dict(PATHS, away=AWAY)
     env.reset(seed=seed)
@@ -100,8 +102,8 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
             w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= LATE else ''
             if w:
                 pauses += 1
-                left = max(t - MID, 0)
-                until = n + int(left / BACK)
+                left = max(t - to, 0)
+                until = n + int(np.ceil(left / BACK))
                 if what == 'ask' and pauses == 1 and arm.angle() < low:
                     arm.ask(GOAL)
                     wants, asks, until = True, 1, n + wait
@@ -110,12 +112,14 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
             until, wants = min(until, n), False
         if pauses and left <= 0 and path != then:
-            offset, script, path, see.iteration = script.offset, PathTeacher(see, **paths[then]), then, float(MID)
+            offset, script, path, see.iteration = script.offset, PathTeacher(see, **paths[then]), then, float(to)
             script.offset = offset
         if n > until:
             see.iteration = min(see.iteration + 1, PLAN)
         elif left > 0:
             see.iteration, left = max(t - BACK, 0), left - BACK
+        if pauses and to < 35:
+            script.lead = 0.015 + 0.15 * max(0.0, 1 - see.iteration / 35)
         arm.step()
         _, _, _, _, info = u.step(np.clip(script.action(), -1, 1))
         force = float(info['total_force_on_human_newtons'])
