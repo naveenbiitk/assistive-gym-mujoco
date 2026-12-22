@@ -51,7 +51,7 @@ The rule allowed at most 3 fewer with the heavy sleeve; 6 cm later has 11 fewer.
 | Heavy | 57 % (34) | 50 % (30) | 4 / 8 |
 | **Seven without heavy** | 65 % (272 of 420) | 63 % (266) | people: 16 gain, 21 lose, p = 0.5 |
 
-The rule asked for a gain over the seven sleeves. There is none, and four of them lose 4 to 7 people. **Dropped.** The gain with the usual sleeve in part 3 was luck of picking the best of six.
+The rule asked for a gain over the seven sleeves. There is none, and three of them (wide, rough, stiff) lose 4 to 7 people. **Dropped.** The gain with the usual sleeve in part 3 was luck of picking the best of six.
 
 **What did repeat:** the long sleeve, 35 to 50 % on the first 80 people (15 better, 3 worse) and 28 to 43 % on these 60 others (13 / 4).
 
