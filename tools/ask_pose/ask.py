@@ -29,7 +29,7 @@ for _at in (0.1, 0.25, 0.5):
     for _what in ('ask', 'back'):
         for _to in (85, 60):
             HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
-    HOW['back wide %g' % _at] = dict(when='trouble', what='back', at=_at, to=85, tries=3, path='wide slow')
+        HOW['%s wide %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, to=85, tries=3, path='wide slow')
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asked_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 
@@ -80,7 +80,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=200, path='adaptive', tries=1, wait=40, trace=None):
+def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path='adaptive', tries=1, wait=40, trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
@@ -92,7 +92,7 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=200, path='a
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            watch = when == 'trouble' or when == 'start' and pauses
+            watch = t > to + 5 and (when == 'trouble' or when == 'start' and pauses)         # before that the sleeve is not at the elbow yet
             why_now = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= late else ''
             if why_now:
                 pauses += 1
