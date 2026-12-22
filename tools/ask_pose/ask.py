@@ -20,8 +20,9 @@ import numpy as np
 from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
-MID = {'adaptive': 85, 'ML': 75}               # clock when the sleeve is halfway up the forearm: the robot backs off to here
-LATE = {'adaptive': 160, 'ML': 150}            # clock when a person who goes well is dressed
+FAR = dict(past=0.22, lift=0.10, reach=0.5, steps=(0, 35, 105, 180, 200), margin=0.02)      # another way for the robot's own second try: 6 cm further, 4 cm higher
+MID = {'adaptive': 85, 'ML': 75, 'far': 70}    # clock when the sleeve is halfway up the forearm: the robot backs off to here
+LATE = {'adaptive': 160, 'ML': 145, 'far': 135}            # clock when a person who goes well is dressed
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
 # what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most. After the first pause the robot only
 # backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
@@ -29,6 +30,7 @@ HOW = {'adaptive': dict(first='adaptive'), 'never': dict(), 'start': dict(when='
 for _at in (0.1, 0.25, 0.5):
     for _what in ('ask', 'back'):
         HOW['%s %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, tries=3)
+    HOW['back far %g' % _at] = dict(HOW['back %g' % _at], then='far')
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 # how the person answers: steps until the arm moves, share of the way it goes
@@ -83,11 +85,12 @@ class Arm:
 
 def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
+    paths = dict(PATHS, far=FAR)
     env.reset(seed=seed)
     u = env.unwrapped
     u.EPISODE_STEPS = STEPS + 1
     see, arm, path = Clock(u), Arm(u, **ANSWERS[answer]), first
-    raised, script = arm.angle(), PathTeacher(see, **PATHS[path])
+    raised, script = arm.angle(), PathTeacher(see, **paths[path])
     peak, force, pauses, asks, until, left, wants, paused, why, before = 0.0, 0.0, 0, 0, -1, 0.0, False, '', '', ''
     for n in range(STEPS):
         t = see.iteration
@@ -106,7 +109,7 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
             until, wants = min(until, n), False
         if pauses and left <= 0 and path != then:
-            offset, script, path, see.iteration = script.offset, PathTeacher(see, **PATHS[then]), then, float(MID[then])
+            offset, script, path, see.iteration = script.offset, PathTeacher(see, **paths[then]), then, float(MID[then])
             script.offset = offset
         if n > until:
             see.iteration = min(see.iteration + 1, PLAN)
@@ -179,8 +182,8 @@ def main():
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize, a.base)
-    lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, a.how.split(';'), a.trace, (a.elbow, a.arm, a.low)) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    people = [p for x in a.people.split(',') for p in range(int(x.split('-')[0]), int(x.split('-')[-1]) + 1)]
+    jobs, t = [(p, a.how.split(';'), a.trace, (a.elbow, a.arm, a.low)) for p in people], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
