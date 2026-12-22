@@ -37,6 +37,24 @@ The rule asked for 16 more people with the long sleeve; the best is 10 more. **D
 
 The rule allowed at most 3 fewer with the heavy sleeve; 6 cm later has 11 fewer. **Not taken as one path for every sleeve.** The heavy sleeve slips off or stays too low more often (13 instead of 4).
 
-## Next: `LATER_PLAN.md`
+## 4. The later turn with all eight sleeves: dropped as a general path (60 other people, Nano, `LATER_PLAN.md`)
+
+| Sleeve | As now | 6 cm later | better / worse |
+|---|---:|---:|---:|
+| Usual | 72 % (43) | 68 % (41) | 6 / 8 |
+| Narrow | 68 % (41) | 77 % (46) | 7 / 2 |
+| Wide | 72 % (43) | 60 % (36) | 2 / 9 |
+| **Long** | 28 % (17) | **43 % (26)** | 13 / 4 |
+| Slippery | 63 % (38) | 60 % (36) | 7 / 9 |
+| Rough | 75 % (45) | 68 % (41) | 2 / 6 |
+| Stiff | 75 % (45) | 67 % (40) | 3 / 8 |
+| Heavy | 57 % (34) | 50 % (30) | 4 / 8 |
+| **Seven without heavy** | 65 % (272 of 420) | 63 % (266) | people: 16 gain, 21 lose, p = 0.5 |
+
+The rule asked for a gain over the seven sleeves. There is none, and four of them lose 4 to 7 people. **Dropped.** The gain with the usual sleeve in part 3 was luck of picking the best of six.
+
+**What did repeat:** the long sleeve, 35 to 50 % on the first 80 people (15 better, 3 worse) and 28 to 43 % on these 60 others (13 / 4).
+
+## Next: `LONG_PLAN.md`
 
 Signed: Claude (Anthropic), on Naveen's laptop

@@ -44,7 +44,7 @@ PATHS = {
     'MLF':        dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), far=(102.0, 112.0)),
 }
 PATHS.update({'ML up fit 0.7, starts %g cm out' % c: dict(PATHS['ML up fit 0.7'], lead=0.01 * c) for c in (4.5, 7, 10)})      # card 308: the usual start is 1.5 cm
-PATHS.update({'ML up fit 0.7, corner %+d cm' % c: dict(PATHS['ML up fit 0.7'], shift=0.01 * c) for c in (-6, -3, 3, 6)})      # card 308: turn earlier or later at the elbow
+PATHS.update({'ML up fit 0.7, corner %+d cm' % c: dict(PATHS['ML up fit 0.7'], shift=0.01 * c) for c in (-6, -3, 3, 6, 9, 12)})      # card 308: turn earlier or later at the elbow
 PATHS['ML up fit 0.7, corner 4 cm higher'] = dict(PATHS['ML up fit 0.7'], higher=0.04)
 
 
