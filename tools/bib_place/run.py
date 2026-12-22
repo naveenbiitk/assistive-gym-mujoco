@@ -34,11 +34,15 @@ def episode(job, watch=None):
     from tools.bib_place.scene import Bib, Way, person
     seed, way = job
     t, p = time.time(), person(seed)
+    bib = None
     row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), posture=p.posture, error='')
     try:
-        row.update({k: round(float(v), 4) for k, v in Bib(seed, Way(**way_of(way))).run(watch).items()})
+        bib = Bib(seed, Way(**way_of(way)))
+        row.update({k: round(float(v), 4) for k, v in bib.run(watch).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+        if bib is not None:                                            # the largest forces until the stop
+            row.update({k + '_n': round(float(v), 4) for k, v in bib.peak.items() if k + '_n' in FIELDS})
     row['seconds'] = round(time.time() - t)
     return row
 

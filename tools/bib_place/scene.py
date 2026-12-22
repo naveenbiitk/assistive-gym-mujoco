@@ -21,7 +21,7 @@ from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
 from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, raster
+from tools.blanket_cover.scene import Base, raster, shift
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -62,6 +62,7 @@ class Way:
     lower: Optional[float] = None          # they let go this far above the shoulders; None: at 1.105 m
     speed: float = 0.10
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
+    wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
 
 
 @dataclass(frozen=True)
@@ -136,7 +137,7 @@ class Bib:
         self.way, self.person = way, person(seed)
         self._shape()
         self._build()
-        self.view = View(self)
+        self.view, self.off = View(self), shift(seed, way.wrong)
         self._stage()
         self.peak = dict.fromkeys(('cloth', 'neck', 'robot_person', 'robot_chair', 'robots', 'grip'), 0.0)
         self.sim.on_substep = self._feel
@@ -266,11 +267,11 @@ class Bib:
 
     def collar(self):
         """How far (m) the lowest point of the opening hangs below the base of the neck."""
-        return float(self.view.neck[2] - self.sim.data.flexvert_xpos[self.rim, 2].min())
+        return float(self.view.neck[2] + self.off[2] - self.sim.data.flexvert_xpos[self.rim, 2].min())
 
     def run(self, watch=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
-        w, v = self.way, self.view
+        w, v = self.way, Seen(self.view, self.off)
         goal, seen = self.clips(), []                                   # goals are of the clips
         reach = REACH + self.rod[0, 2]
 
@@ -331,6 +332,16 @@ class Bib:
         return dict(cover_end=after[-1][1], cover_min=min(s[1] for s in after), face_max=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now, neck_n=self.peak['neck'],
                     robot_person_n=self.peak['robot_person'], robot_chair_n=self.peak['robot_chair'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], collar_end=self.collar(),
                     seconds_task=len(seen) * DT * SUBSTEPS, lean_left=self.human.left)
+
+
+class Seen:
+    """The person as the robots take them to be: ``off`` away from where they are."""
+
+    def __init__(self, view, off):
+        self.neck, self.shoulders = view.neck + off, view.shoulders + off[2]
+        self.head_x = tuple(x + off[0] for x in view.head_x)
+        self.top = lambda x: view.top(x - off[0]) + off[2]
+        self.look = view.look                                           # what is covered is measured where the person is
 
 
 class View:

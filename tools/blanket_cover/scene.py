@@ -63,6 +63,7 @@ class Way:
     feel: Optional[float] = None           # stop lowering as soon as one hand feels more pull than this, N
     ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
     lay_ridge: Optional[float] = None      # the same as lay, for such a body
+    wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,12 @@ class SizedLyingHuman(LyingHuman):
     def bind(self, sim, gender):
         self._posers[gender] = SeatedPoser(gender, sim.model, self.live_joints, pose=self.pose, size=self.size)
         super().bind(sim, gender)
+
+
+def shift(seed, far):
+    """A step of ``far`` metres in a random direction, the same direction for the same person."""
+    e = np.random.default_rng(770000 + seed).normal(size=3)
+    return far * e / np.linalg.norm(e)
 
 
 def settle(p: Person, size: BodySize):
@@ -166,6 +173,7 @@ class Cover:
         self._build()
         self._stage()
         self.area = Area(self)
+        self.off = shift(seed, way.wrong)                                # where the robots take the person to be, minus where the person is
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
         self.now = self.pull = 0.0
         self.sim.on_substep = self._feel
@@ -260,7 +268,7 @@ class Cover:
         """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
         V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
         k = np.argsort(V[:, 0])
-        return float((self.area.chin - np.interp(self.area.chin_x, V[k, 0], V[k, 1])).min())
+        return float((self.area.chin + self.off[1] - np.interp(self.area.chin_x + self.off[0], V[k, 0], V[k, 1])).min())
 
     def run(self, watch=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
@@ -277,14 +285,15 @@ class Cover:
             if self.peak['cloth'] > 60 or self.peak['robot_bed'] > 60:
                 raise RuntimeError('stopped: stuck, cloth %.0f N, robot on the bed %.0f N' % (self.peak['cloth'], self.peak['robot_bed']))
 
-        end = self.area.head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else self.area.head_y - w.below_head
-        high = 1.075 if w.above_body is None else float(np.clip(self.area.highest(min(end, self.area.head_y)) + w.above_body, 0.95, 1.115))
+        head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
+        end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
+        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95, 1.115))
         goal[:, 2] = high
-        ridge = self.area.highest(self.area.head_y) > high - 0.03
+        ridge = highest(head_y) > high - 0.03
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
-            goal[:, 0] += float(np.clip(self.area.middle - goal[:, 0].mean(), -0.12, 0.12))
+            goal[:, 0] += float(np.clip(self.area.middle + self.off[0] - goal[:, 0].mean(), -0.12, 0.12))
         for _ in range(10):
             step('lift', drive=False)
         for _ in range(400):
@@ -296,7 +305,7 @@ class Cover:
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
         if w.back:
-            line = min(self.area.head_y - w.edge, goal[0, 1])
+            line = min(head_y - w.edge, goal[0, 1])
             for _ in range(60):
                 goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                 step('back')
