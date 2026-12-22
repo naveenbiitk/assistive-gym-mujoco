@@ -57,6 +57,7 @@ class PathTeacher(DressingTeacher):
         super().__init__(env, **kw)
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
+        self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
@@ -64,7 +65,7 @@ class PathTeacher(DressingTeacher):
         if (up_the_arm(b.sleeve_state) >= self.up) if self.up else (b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        arm = [d.xpos[i].copy() for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
         away = 1.0
         if self.fit:
             away -= float(np.interp(bend(*arm), self.ramp, (0, 1))) * float(np.interp(raised(*arm[:2]), self.low, (0, 1)))
