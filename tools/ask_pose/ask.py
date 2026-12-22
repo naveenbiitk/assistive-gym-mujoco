@@ -21,7 +21,7 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
 # when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or not dressed when the clock passes `late`)
-# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path after it; tries: pauses at most. After the first pause the
+# what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path once it is there; tries: pauses at most. After the first pause the
 # robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {'never': dict(when=''), 'start': dict(when='start', what='ask')}
 for _at in (0.1, 0.25, 0.5):
@@ -30,6 +30,7 @@ for _at in (0.1, 0.25, 0.5):
         for _to in (85, 60):
             HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
         HOW['%s wide %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, to=85, tries=3, path='wide slow')
+    HOW['swerve %g' % _at] = dict(when='trouble', what='back', at=_at, to=PLAN, tries=1, path='wide slow')      # no way back, at once wide round the elbow
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asked_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 
@@ -88,11 +89,11 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path='ad
     see, arm = Clock(u), Arm(u)
     first = arm.angle()
     script = PathTeacher(see, **PATHS['adaptive'])
-    peak, force, pauses, until, left, asked, why, before = 0.0, 0.0, 0, -1, 0.0, '', '', ''
+    peak, force, pauses, until, left, asked, why, before, new = 0.0, 0.0, 0, -1, 0.0, '', '', '', False
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
-            watch = t > to + 5 and (when == 'trouble' or when == 'start' and pauses)         # before that the sleeve is not at the elbow yet
+            watch = t > min(to, 85) + 5 and (when == 'trouble' or when == 'start' and pauses)         # before that the sleeve is not at the elbow yet
             why_now = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= late else ''
             if why_now:
                 pauses += 1
@@ -103,9 +104,10 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path='ad
                     arm.ask(GOAL)
                 if pauses == 1:
                     asked, why, before = n, why_now, round(peak, 3)
-                if why_now != 'start':
-                    offset, script = script.offset, PathTeacher(see, **PATHS[path])
-                    script.offset = offset
+                new = path != 'adaptive' and why_now != 'start'
+        if new and left <= 0:
+            offset, script, new = script.offset, PathTeacher(see, **PATHS[path]), False
+            script.offset = offset
         if n > until:
             see.iteration = min(t + 1, PLAN)
         elif left > 0:
