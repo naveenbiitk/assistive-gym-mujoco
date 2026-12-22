@@ -21,22 +21,32 @@ BELOW, WAIT, WRONG, READ = 30.0, 60, 0.02, 5.0       # ask below this arm height
 KIND = ('55-110', '18-50', 1)                       # elbow, arm, as in the test of card 276
 HOW = {'%s, %s' % (n, a): (p, BELOW if a == 'asks' else 0.0) for a in ('never asks', 'asks') for n, p in (('old path', 'adaptive up far'), ('new path', 'ML up fit'), ('blind path', 'blind 0.75'))}
 TRY = {'%s, below %d' % (p, b): (p, float(b)) for p, b in (('blind 0.6', 30), ('blind 0.65', 30), ('blind 0.7', 30), ('blind 0.75', 30), ('blind 0.75', 35), ('ML up fit', 35))}      # practice: how far to pull, whom to ask
+# card 307: the raised arm sinks again by so many degrees until the end of the script (inf: all the way back); the told arm also wanders by so many cm (sd in each direction, about 1 s long)
+REAL = {'arm stays': ('blind 0.75', BELOW), 'sinks 10': ('blind 0.75', BELOW, 10.0), 'sinks 20': ('blind 0.75', BELOW, 20.0), 'sinks back': ('blind 0.75', BELOW, np.inf),
+        'wanders 1 cm': ('blind 0.75', BELOW, 0.0, 1.0), 'wanders 2 cm': ('blind 0.75', BELOW, 0.0, 2.0), 'never asks': ('blind 0.75', 0.0), 'never asks, wanders 2 cm': ('blind 0.75', 0.0, 0.0, 2.0)}
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'asked', 'waited', 'raised_real', 'raised_read', 'raised_end', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 
 
-def run(env, p, limit, path, below):
+def run(env, p, limit, path, below, sink=0.0, wander=0.0):
     env.reset(seed=p)
     u, r = env.unwrapped, np.random.default_rng([p, 304])
     u.EPISODE_STEPS = PLAN + WAIT + 2
     off, v = r.normal(0, READ), r.normal(size=3)               # the same errors for every way
     see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
     script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
+    shift, r2, keep = script.wrong, np.random.default_rng([p, 307]), np.exp(-0.1)
+    w = r2.normal(size=3)
     raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
     asked = waiting = raised + off < below
     if asked:
         arm.ask(GOAL)
+    by = arm.by
     n = 0
     while see.iteration < PLAN:
+        if sink:
+            arm.by = max(0.0, by - min(sink, by) * see.iteration / PLAN)
+        if wander:
+            script.wrong, w = shift + 0.01 * wander * w, keep * w + np.sqrt(1 - keep ** 2) * r2.normal(size=3)
         arm.step()
         _, _, term, trunc, info = u.step(np.clip(script.action(), -1, 1))
         assert not (term or trunc)
@@ -59,7 +69,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -127,7 +137,7 @@ def marks(path, whole):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
-    a.add_argument('--how', default=';'.join(HOW), help='names of HOW or TRY, or "try" for all of TRY')
+    a.add_argument('--how', default=';'.join(HOW), help='names of HOW, TRY or REAL, or "try" or "real" for all of one')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -139,7 +149,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list(TRY) if a.how == 'try' else a.how.split(';')) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
