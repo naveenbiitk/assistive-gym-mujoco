@@ -32,8 +32,12 @@ for _at in (0.1, 0.25, 0.5):
             HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
         HOW['%s wide %g' % (_what, _at)] = dict(when='trouble', what=_what, at=_at, to=85, tries=3, path='wide slow')
     HOW['swerve %g' % _at] = dict(when='trouble', what='back', at=_at, to=PLAN, tries=1, path='wide slow')      # no way back, at once wide round the elbow
-FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asked_at', 'why', 'peak_before',
+FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
+
+
+# how the person answers: steps until the arm moves, share of the way it goes
+ANSWERS = {'full': dict(), 'late': dict(late=50), 'part': dict(share=0.5), 'none': dict(share=0.0)}
 
 
 class Clock:
@@ -82,15 +86,15 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='adaptive', path='adaptive', tries=1, wait=40, trace=None):
+def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='adaptive', path='adaptive', tries=1, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
     u.EPISODE_STEPS = STEPS + 1
-    see, arm = Clock(u), Arm(u)
+    see, arm = Clock(u), Arm(u, **ANSWERS[answer])
     first = arm.angle()
     script = PathTeacher(see, **PATHS[path0])
-    peak, force, pauses, until, left, asked, why, before, new = 0.0, 0.0, 0, -1, 0.0, '', '', '', False
+    peak, force, pauses, until, left, asked, why, before, new, wants, asks = 0.0, 0.0, 0, -1, 0.0, '', '', '', False, False, 0
     for n in range(STEPS):
         t = see.iteration
         if n > until and pauses < tries:
@@ -98,14 +102,17 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='a
             why_now = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= late else ''
             if why_now:
                 pauses += 1
-                do = what if pauses == 1 else 'back'
+                do = what if pauses == 1 and arm.angle() < low else 'back'
                 left = max(t - to, 0)
                 until = n + max(wait if do == 'ask' else 0, int(left / BACK))
                 if do == 'ask':
                     arm.ask(GOAL)
+                    wants, asks = True, 1
                 if pauses == 1:
                     asked, why, before = n, why_now, round(peak, 3)
                 new = path != 'adaptive' and why_now != 'start'
+        if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
+            until, wants = min(until, n), False
         if new and left <= 0:
             offset, script, new = script.offset, PathTeacher(see, **PATHS[path]), False
             script.offset = offset
@@ -121,7 +128,7 @@ def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=85, path0='a
             trace.append((n, see.iteration, round(force, 2), round(float(u.task_success), 3), round(arm.angle(), 1), int(info['forearm_in_sleeve']), int(info['upperarm_in_sleeve'])))
         if info['task_success']:
             break
-    return [int(info['task_success']), round(peak, 3), limit, n + 1, pauses, asked, why, before, round(first, 1), round(arm.angle(), 1), round(float(u.task_success), 3), u.gender, u.impairment]
+    return [int(info['task_success']), round(peak, 3), limit, n + 1, pauses, asks, asked, why, before, round(first, 1), round(arm.angle(), 1), round(float(u.task_success), 3), u.gender, u.impairment]
 
 
 def scene(job):
@@ -136,7 +143,7 @@ def scene(job):
         try:
             out.append(row + run(env, p, LIMITS[name], trace=tr, **HOW[w]) + [''])
         except Exception as x:
-            out.append(row + [0, '', LIMITS[name], 0] + [''] * 9 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
+            out.append(row + [0, '', LIMITS[name], 0] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
         if trace:
             with open('%s/%d_%s.json' % (trace, p, w.replace(' ', '_')), 'w') as f:
                 json.dump(tr, f)
@@ -154,14 +161,14 @@ def summarize(path, base='never'):
     c = {}
     for r in rows:
         c.setdefault(r['how'], {})[r['person']] = r
-    print('| How | People | Dressed | Within the limit | low arm | good arm | Median peak N | Median steps | Paused | against %s |\n|---|' % base + '---:|' * 9)
+    print('| How | People | Dressed | Within the limit | low arm | good arm | Median peak N | Median steps | Paused | Asked | against %s |\n|---|' % base + '---:|' * 10)
     for h, v in c.items():
         d = [within(r) - within(c[base][k]) for k, r in v.items() if k in c.get(base, {})]
         part = lambda lo: '%d/%d' % (sum(within(r) for r in v.values() if (float(r['raised']) < 40) == lo), sum((float(r['raised']) < 40) == lo for r in v.values()))  # noqa: E731
         fine = [r for r in v.values() if not r['error']]
-        print('| %s | %d | %d | %d | %s | %s | %.1f | %d | %d | +%d -%d, p = %.2g |' % (
+        print('| %s | %d | %d | %d | %s | %s | %.1f | %d | %d | %d | +%d -%d, p = %.2g |' % (
             h, len(v), sum(int(r['dressed']) for r in v.values()), sum(map(within, v.values())), part(True), part(False), np.median([float(r['peak_n']) for r in fine]),
-            np.median([int(r['steps']) for r in fine]), sum(int(r['pauses']) > 0 for r in fine), d.count(1), d.count(-1), sign_test(d.count(1), d.count(-1))))
+            np.median([int(r['steps']) for r in fine]), sum(int(r['pauses']) > 0 for r in fine), sum(int(r.get('asks') or 0) for r in fine), d.count(1), d.count(-1), sign_test(d.count(1), d.count(-1))))
     print('errors', sum(bool(r['error']) for r in rows), sorted({r['error'][:60] for r in rows if r['error']})[:3])
 
 
