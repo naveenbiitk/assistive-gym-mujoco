@@ -2,6 +2,7 @@
     python -m tools.blanket_cover.run --summarize rows.csv
 """
 import argparse
+import ast
 import csv
 import multiprocessing as mp
 import os
@@ -14,7 +15,18 @@ import numpy as np                                                              
 FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'pose', 'cover_end', 'cover_min', 'head_max', 'neck_end', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n', 'robots_n', 'grip_n', 'seconds_task',
           'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet', 'seconds', 'error')
 _A = dict(width=1.1, length=1.6, inset=0.1, taut=0.08, lay=0.10, spread=0.03, leave='out', edge=0.05, back=True, smooth=True, above_body=0.15, speed=0.1)
-WAYS = {'dot': {}, 'gap': _A, 'gap, fast': dict(_A, speed=0.2), 'gap, hands straight': dict(_A, spread=0.0), 'gap, low': dict(_A, lay=0.04)}
+WAYS = {'dot': {}, 'gap': _A, 'soft': dict(_A, length=1.8, ridge=0.0, lay_ridge=0.2, centre=True)}
+
+
+def way_of(name):
+    """'gap' or a change of it: 'gap|taut=0|length=1.8'."""
+    base, *more = name.split('|')
+    return dict(WAYS[base], **{k: ast.literal_eval(v) for k, v in (m.split('=') for m in more)})
+
+
+def people_of(text):
+    """'0-20' or '3,4,30-34'."""
+    return [p for part in text.split(',') for lo, hi in [(part.split('-') * 2)[:2]] for p in range(int(lo), int(hi) + 1)]
 
 
 def episode(job, watch=None):
@@ -23,7 +35,7 @@ def episode(job, watch=None):
     t, p = time.time(), person(seed)
     row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
-        row.update({k: round(float(v), 4) for k, v in Cover(seed, Way(**(WAYS[way] if isinstance(way, str) else way))).run(watch).items()})
+        row.update({k: round(float(v), 4) for k, v in Cover(seed, Way(**way_of(way))).run(watch).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     row['seconds'] = round(time.time() - t)
@@ -61,8 +73,7 @@ def main():
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
-    lo, hi = (a.people.split('-') * 2)[:2]
-    jobs = [(p, w) for p in range(int(lo), int(hi) + 1) for w in a.ways.split(';')]
+    jobs = [(p, w) for p in people_of(a.people) for w in a.ways.split(';')]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()

@@ -59,6 +59,10 @@ class Way:
     back: bool = False                     # while they go down the hands move back to the line where the edge should lie: it straightens then
     smooth: bool = False                   # a smooth tray (friction 0.2 instead of 0.8): less pull in the blanket
     taut: float = 0.0                      # and pull this far (m, each) outwards
+    centre: bool = False                   # the hands' middle goes to the middle of the body (it is off the bed's middle line on the side)
+    feel: Optional[float] = None           # stop lowering as soon as one hand feels more pull than this, N
+    ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
+    lay_ridge: Optional[float] = None      # the same as lay, for such a body
 
 
 @dataclass(frozen=True)
@@ -163,7 +167,7 @@ class Cover:
         self._stage()
         self.area = Area(self)
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
-        self.now = 0.0
+        self.now = self.pull = 0.0
         self.sim.on_substep = self._feel
 
     def _build(self):
@@ -247,8 +251,9 @@ class Cover:
         sim, d = self.sim, self.sim.data
         both, f = self.robot_geoms[0] + self.robot_geoms[1], lambda a, b: sum(c[3] for c in sim.contacts(a, b))
         self.now = float(sum(np.linalg.norm(c[2]) for c in sim.flex_contacts(0, self.human.geoms)))
+        self.pull = float(max(np.linalg.norm(d.efc_force[(d.efc_type == 0) & (d.efc_id == e)]) for e in self.grips))
         for k, v in dict(cloth=self.now, robot_person=f(both, list(self.human.geoms)), robot_bed=f(both, self.bed_geoms), robots=f(*self.robot_geoms),
-                         grip=max(np.linalg.norm(d.efc_force[(d.efc_type == 0) & (d.efc_id == e)]) for e in self.grips)).items():
+                         grip=self.pull).items():
             self.peak[k] = max(self.peak[k], float(v))
 
     def gap(self):
@@ -275,7 +280,11 @@ class Cover:
         end = self.area.head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else self.area.head_y - w.below_head
         high = 1.075 if w.above_body is None else float(np.clip(self.area.highest(min(end, self.area.head_y)) + w.above_body, 0.95, 1.115))
         goal[:, 2] = high
-        goal[:, 0] += np.array([-1, 1]) * w.taut
+        ridge = self.area.highest(self.area.head_y) > high - 0.03
+        lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
+        goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
+        if w.centre:
+            goal[:, 0] += float(np.clip(self.area.middle - goal[:, 0].mean(), -0.12, 0.12))
         for _ in range(10):
             step('lift', drive=False)
         for _ in range(400):
@@ -293,10 +302,12 @@ class Cover:
                 step('back')
                 if max(b.tip()[1] for b in self.bases) < line + 0.02:
                     break
-        goal[:, 2] = 0.99 if w.lay is None else MATTRESS + w.lay
+        goal[:, 2] = 0.99 if lay is None else MATTRESS + lay
         goal[:, 0] += np.array([-1, 1]) * w.spread
         for i in range(60):
             step('lay down')
+            if w.feel is not None and self.pull > w.feel:
+                goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
             if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015:
                 break
         self.sim.data.eq_active[self.grips] = False
@@ -341,6 +352,8 @@ class Area:
         self.head_y = float(self.y[self.head.any(axis=0)].min())
         wide = self.head.any(axis=1)
         self.chin_x, self.chin = self.x[wide], np.array([self.y[c].min() for c in self.head[wide]])      # the head's lower outline
+        across = self.x[self.body.any(axis=1)]
+        self.middle = float(across[0] + across[-1]) / 2
         self.last = None
 
     def highest(self, before):
