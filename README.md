@@ -39,15 +39,25 @@ Sleeves, a hospital gown and a blanket, all simulated as cloth. Each picture inc
 success rates are next to it. The controllers are scripted, not learned, and read the simulator's state. Nothing here
 has been tried on a real robot or a real person.
 
+![Two Stretch robots pull a blanket over a person lying in bed](docs/images/cloth/cover-in-bed.gif)
+
+**Covering a person in bed.** Two Stretch robots pull a blanket up to the chin and stop there, in seven sleeping poses. At least 90 % of
+the body covered, the head free and no hard pressing: 89 % (62 of 70 new people), the first version of the script 9 % (6). With the weight of
+a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 % (11)
+([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
+[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)).
+
 ![One Baxter behind a wheelchair pulls a sleeve onto each arm of a seated person, front and side view](docs/images/cloth/baxter-both-sleeves.gif)
 
 **One robot, both sleeves.** A Baxter stands behind the wheelchair and uses one arm per sleeve (front and side view). Both sleeves
 on at the end for 60 % (18 of 30 new people); two separate robots reach 67 % (20)
-([results](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-318-baxter-two-sleeves/tools/one_robot_sleeves)).
+([results](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-318-baxter-two-sleeves/tools/one_robot_sleeves)). When it
+pulls on, both sleeves end at least 60 % up the upper arm, with at most 15 N, for 68 % (41 of 60 other people); with elbows bent to about
+105 degrees for 23 % (14) ([PR 58](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/58)).
 
 ![Old robot stuck on a low arm, new robot asks for a higher arm and dresses it](docs/images/cloth/asks-for-arm-pose.gif)
 
-**Asking for a better arm pose.** The new robot (right) asks a person whose arm hangs low to raise it, then dresses. Sleeve well up the arm without pressing too hard: 60 % of 480 new people and eight kinds of sleeve, old robot 36 % ([PR 53](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/53)).
+**Asking for a better arm pose.** The new robot (right) asks a person whose arm hangs low to raise it, then dresses. Sleeve well up the arm without pressing too hard: 65 % (312) of 480 new people and eight kinds of sleeve, old robot 41 % (199) ([PR 53](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/53)).
 
 ![Old and new sleeve path on a bent arm](docs/images/cloth/bent-arm-old-vs-new.gif)
 
@@ -62,7 +72,8 @@ on at the end for 60 % (18 of 30 new people); two separate robots reach 67 % (20
 
 "On" and "dressed" are the benchmark's own rule: the sleeve has passed the elbow. In the two-sleeve runs it ends about half way
 up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
-on, so the rates are being scored again with a corrected one.
+on, so the rates are being scored again with a corrected one. The rates for asking robots, for the Baxter that pulls on and for the blanket
+already use the corrected check or do not need it.
 
 ## Install
 
