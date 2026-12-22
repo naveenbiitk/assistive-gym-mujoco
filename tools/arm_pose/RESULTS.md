@@ -28,18 +28,24 @@ Card #268, proposed by Duet. Plan and bars: [PLAN.md](PLAN.md), committed after 
 | 3 from 105/30, raising 15 beats straightening 15 | pass, 42 better, 0 worse |
 | 4 a sleeve that keeps its direction fails on a nearly straight arm (at most 10 of 50) | pass, 1 |
 
-- **The request to make: "lift your elbow away from your body".** From about 40 degrees on, every pose with the elbow at a right angle or straighter was gentle in the map. The edge is sharp: 35 degrees is not enough (`results/edge.csv`).
-- **"Straighten your elbow" alone did not help** a low arm, and pressed no less. It does matter beyond a right angle: at 120 degrees even a raised arm mostly fails.
-- **A straight arm needs a gripper that turns.** The dressing task's grippers keep the sleeve's direction. Then a nearly straight, raised arm goes from 50 of 50 to 1 of 50.
-- **Probable reason, not proven:** at the worst moment the sleeve is at the elbow and, in low poses only, also touches the wheelchair. It seems to get caught between the arm and the chair (`why.py`, 12 people per pose).
+- **It is not the path.** That path changes with the elbow's bend. With the old path, the same motion at every bend, the same 50 people give (afterwards, not planned): 90/45 50, 75/30 1; 105/45 **49**, 90/30 3, 105/30 10 gently dressed. Raising wins 49 to 0 and 46 to 0 (`results/test_old_path.csv`).
+- **So the "bent elbow" of the earlier studies was mostly a low arm.** `posture-` turns the elbow to 105 and lowers the arm to 30. With the arm at 45, an elbow at 105 is no problem even for the old path (49 of 50, median 0.9 N).
+- **The request to make: "lift your elbow away from your body".** From about 40 degrees on, every pose with the elbow at a right angle or straighter was gentle in the map, with the sleeve turned along the forearm. The edge is sharp: 35 degrees is not enough (`results/edge.csv`).
+- **"Straighten your elbow" by 15 degrees did not help** a low arm, and pressed no less. (Nearly straight, at 15 to 30 degrees, the map does show gentle dressing with the arm at 30, but the arm then touches the chair.) It does matter beyond a right angle: at 120 degrees even a raised arm mostly fails.
+- **On a straight arm the sleeve has to follow the arm's direction.** The dressing task's grippers keep the sleeve's direction. Then a nearly straight, raised arm goes from 50 of 50 to 1 of 50.
+- **Probable reason, not proven:** at the worst moment the sleeve is at the elbow, and in low poses the cloth also touches the wheelchair at some time in the episode. It may get caught between the arm and the chair (`why.py`, 12 people per pose).
 
 ## Limits
 
 - No robot. Whether a robot reaches these poses is open, above all with a turned sleeve.
-- One wheelchair, with armrests. If the chair is the cause, another seat could move the edge.
-- The path was tuned at 45 degrees raised, elbow at 90 and 105. Another path could do better on low arms.
-- The arm was raised to the side only, not forwards. Whether people can or want to lift it was not looked at. People with limited joints in the simulation bend less than asked.
-- Dressed here means 8 cm above the elbow, stricter than the task's own rule. 9 N is the strictest robot limit used so far, not a safety limit.
+- One path family, one kind of sleeve, one wheelchair. If the chair is the cause, another seat could move the edge.
+- Another path could do better on low arms.
+- The arm was raised to the side only, not forwards. Whether people can or want to lift it was not looked at. People with limited joints in the simulation bend less than asked: at 120 degrees, 8 of 50.
+- Dressed here means the sleeve's middle has once been 8 cm from the elbow with the upper arm inside; the hand then stops. 9 N is the strictest robot limit used so far, not a safety limit.
+
+## Review
+
+Codex (gpt-6.3-astra, read-only): "HOLDS WITH CAVEATS". It reproduced the table and the four bars and found the plan fixed before the test. Its main point, that the path could favour raised arms, is answered by the control above. The other wording points are applied.
 
 ## Reproduce
 
