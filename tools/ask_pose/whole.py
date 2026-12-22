@@ -24,16 +24,20 @@ TRY = {'%s, below %d' % (p, b): (p, float(b)) for p, b in (('blind 0.6', 30), ('
 # card 307: the raised arm sinks again by so many degrees until the end of the script (inf: all the way back); the told arm also wanders by so many cm (sd in each direction, about 1 s long)
 REAL = {'arm stays': ('blind 0.75', BELOW), 'sinks 10': ('blind 0.75', BELOW, 10.0), 'sinks 20': ('blind 0.75', BELOW, 20.0), 'sinks back': ('blind 0.75', BELOW, np.inf),
         'wanders 1 cm': ('blind 0.75', BELOW, 0.0, 1.0), 'wanders 2 cm': ('blind 0.75', BELOW, 0.0, 2.0), 'never asks': ('blind 0.75', 0.0), 'never asks, wanders 2 cm': ('blind 0.75', 0.0, 0.0, 2.0)}
+# the same, with the told arm averaged over so many seconds
+MEAN = {'%s, mean over %g s' % (n, t): ('blind 0.75', BELOW, sink, w, t) for t in (1.0, 3.0, 6.0) for n, sink, w in (('constant error', 0.0, 0.0), ('wanders 2 cm', 0.0, 2.0))}
+MEAN['sinks back, wanders 2 cm, mean over 3 s'] = ('blind 0.75', BELOW, np.inf, 2.0, 3.0)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'asked', 'waited', 'raised_real', 'raised_read', 'raised_end', 'up_max', 'up_end', 'gender', 'impairment', 'error')
 
 
-def run(env, p, limit, path, below, sink=0.0, wander=0.0):
+def run(env, p, limit, path, below, sink=0.0, wander=0.0, mean=0.0):
     env.reset(seed=p)
     u, r = env.unwrapped, np.random.default_rng([p, 304])
     u.EPISODE_STEPS = PLAN + WAIT + 2
     off, v = r.normal(0, READ), r.normal(size=3)               # the same errors for every way
     see, arm, script = Clock(u), Arm(u), PathTeacher(Clock(u), **PATHS[path])
     script.env, script.wrong = see, WRONG * v / np.linalg.norm(v)
+    script.smooth = mean
     shift, r2, keep = script.wrong, np.random.default_rng([p, 307]), np.exp(-0.1)
     w = r2.normal(size=3)
     raised, waited, peak, top = arm.angle(), 0, 0.0, 0.0
@@ -69,7 +73,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -149,7 +153,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list({'try': TRY, 'real': REAL}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)

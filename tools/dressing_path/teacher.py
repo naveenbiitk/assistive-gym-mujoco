@@ -66,6 +66,7 @@ class PathTeacher(DressingTeacher):
             self.feedback = 0.0
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
+        self.smooth, self.mean, self.count = 0.0, None, 0           # s: average the arm it is told over this long
         self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
@@ -75,6 +76,9 @@ class PathTeacher(DressingTeacher):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+        if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
+            self.mean = np.array(arm) if self.mean is None else self.mean + max(1 / (self.count + 1), 0.1 / self.smooth) * (np.array(arm) - self.mean)
+            self.count, arm = self.count + 1, list(self.mean)
         away = 1.0
         if self.fit:
             away -= float(np.interp(bend(*arm), self.ramp, (0, 1))) * float(np.interp(raised(*arm[:2]), self.low, (0, 1)))
