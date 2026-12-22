@@ -58,6 +58,7 @@ ENDINGS.update({
     'low3': dict(ENDINGS['two'], down='below', clear=0.03),                 # (a)
     'low15': dict(ENDINGS['two'], down='below', clear=0.015),               # (b)
     'arc6': dict(ENDINGS['two'], down='below', clear=0.03, arc=0.06),       # (c) 6 cm inward while sinking
+    'arc6_a5': dict(ENDINGS['two'], down='below', clear=0.03, arc=0.06, da=0.05),  # as arc6, elbow grip 5 cm further toward the hand
 })
 
 
@@ -142,6 +143,7 @@ class Fold:
 
     def __init__(self, env, params, ending='two'):
         p, e = dict(zip(NAMES, params)), ENDINGS[ending]
+        p['a'] += e.get('da', 0.0)                                       # card 290: where the elbow-side grip takes hold
         elbow, wrist = env.link_position('right_elbow'), env.link_position('right_wrist')
         u = (wrist - elbow)[:2] / np.linalg.norm((wrist - elbow)[:2])
         n = np.array([-u[1], u[0]])                                      # the arm points down the bed (-y): n points to +x, the body's middle
