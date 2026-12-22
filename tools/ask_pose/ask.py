@@ -27,7 +27,7 @@ LATE = (32, 42), (145, 165)                     # clock when a person who goes w
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
 # what: 'ask' or 'back'; low: in trouble only a person whose arm is lower than this is asked; first, then: the path before and after a pause
 # tries: pauses at most; to: the clock the robot backs off to, 0 is 16 cm in front of the hand, the sleeve is off again
-# After the first pause the robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
+# nth: the pause in which it asks; in the others the robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
 HOW = {}
 for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
     HOW['never' + _name] = dict(first=_path)
@@ -36,6 +36,8 @@ for _path, _name in (('ML', ''), ('away', ' away'), ('round', ' round')):
         for _what in ('ask', 'back'):
             HOW['%s%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, low=GOAL - 5)
             HOW['%s off%s %g' % (_what, _name, _at)] = dict(when='trouble', what=_what, at=_at, then=_path, tries=3, low=GOAL - 5, to=0)
+for _at in (0.1, 0.25):
+    HOW['ask second %g' % _at] = dict(HOW['ask round %g' % _at], nth=2)           # the first time the robot tries alone
 for _answer in ('late', 'part', 'none'):
     HOW['ask %s' % _answer] = dict(HOW['ask round 0.25'], answer=_answer)
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asks', 'paused_at', 'why', 'peak_before',
@@ -90,7 +92,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, to=MID, wait=60, low=90.0, answer='full', trace=None):
+def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', tries=1, nth=1, to=MID, wait=60, low=90.0, answer='full', trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     paths = dict(PATHS, away=AWAY, round=ROUND)
     env.reset(seed=seed)
@@ -108,10 +110,10 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
                 pauses += 1
                 left = max(t - to, 0)
                 until = n + int(np.ceil(left / BACK))
-                if what == 'ask' and pauses == 1 and arm.angle() < low:
+                if what == 'ask' and pauses == nth and arm.angle() < low:
                     arm.ask(GOAL)
                     wants, asks, until = True, 1, n + wait
-                if pauses == 1:
+                if pauses == nth or not paused:
                     paused, why, before = n, w, round(peak, 3)
         if wants and left <= 0 and arm.angle() > GOAL - 5:         # the arm is up: go on; without an answer after `wait` steps
             until, wants = min(until, n), False

@@ -9,7 +9,9 @@ MuJoCo simulation, one sleeve on the left arm, five robot models. Development pe
 **Development run, written before it (01:30, 22 December).** 80 new people, all with a low arm (18 to 32 degrees), elbow 55 to 110.
 - never ask, with `ML` and with `ML` at 4 cm (`away`);
 - ask everybody before the start: `ML`, `away`, and `round` (4 cm, and wide round the elbow however high the arm is);
-- trouble (contact over 0.1 or 0.25 of the robot's limit once the sleeve is halfway up the forearm, or not dressed after 14.5 s): back off to the middle of the forearm, then either try again up to three times, or ask first and then the same. With `ML` and with `round`. Up to the trouble both runs are the same. For arms this low `round` and `away` are the same path as long as the arm is not raised.
+- trouble (contact over 0.1 or 0.25 of the robot's limit once the sleeve is halfway up the forearm, or not dressed after 14.5 s): back off to the middle of the forearm, then either try again up to three times, or ask first and then the same. With `ML` and with `round`. Also: try alone the first time and ask only when it goes wrong again (`ask second`). Up to the trouble both runs are the same. For arms this low `round` and `away` are the same path as long as the arm is not raised.
+
+A second small run looks at people with all arm heights (18 to 50 degrees), 60 more, and at answers that are late, only half, or missing.
 
 **Stop rule.** Asking in the middle goes on to a test only if its best way has at least 8 of 80 more people within the limit than the best way without asking. Otherwise it ends here as negative.
 
