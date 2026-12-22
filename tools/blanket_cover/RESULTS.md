@@ -40,6 +40,8 @@ So two of 70 runs (3 %) ended with a clearly too high force. A real robot needs 
 | First version's path | 9 % (6) | 1 % (1), 39 runs stuck |
 | Our path | 36 % (25) | **89 % (62)** |
 
+Speed is not the reason either: the first version at our speed (0.1 instead of 0.2 m/s) stays at 9 % (6) (`results/first_version_slower.csv`).
+
 **Not shown.** The blanket starts ready in the grippers and the grip cannot slip. It passes through the robots. The person does not move. The robots know the body's shape and see the blanket's edge exactly. The blanket's mesh is coarse (10 cm) and its layers pass through each other. The covered area and the head are read ten times a second, forces at every physics step. The comparison uses the first version with the port's normal motors; its author ran it with five times the force and speed.
 
 **Film** (`docs/media/blanket_cover.gif`): person 1001, the first of the test who lies on the back. Made with `python -m tools.blanket_cover.film_runs 1001` and `tools/film.py`.
