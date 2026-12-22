@@ -45,6 +45,7 @@ ENDINGS = {
     'glide8': dict(extra=0.0, glide=0.08, lower=None, release=(((0, 1), 0),)),               # 8 cm further while lowering
     'wrist_first': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 15), ((0,), 0))),   # the wrist grip 1.5 s before the elbow grip
     'elbow_first': dict(extra=0.0, glide=0.0, lower=None, release=(((0,), 15), ((1,), 0))),   # the elbow grip 1.5 s before the wrist grip
+    'wrist_first3': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 30), ((0,), 0))),  # the wrist grip 3 s before the elbow grip
     'slow': dict(extra=0.0, glide=0.0, lower=0.03, release=(((0, 1), 0),)),                  # lower at 3 cm/s instead of 15
 }
 
