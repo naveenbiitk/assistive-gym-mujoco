@@ -30,6 +30,12 @@ PATHS = {
     'ML up far':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9),
     # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
+    # tries for a low arm (card 292): 'round' replaces values of 'wide slow' when the arm is low; 'wait' holds the corner for at
+    # most that many steps until the sleeve's middle has passed the elbow
+    **{'low ' + n: dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True, **k) for n, k in {
+        'past10': dict(round=dict(past=0.10)), 'past22': dict(round=dict(past=0.22)), 'lift0': dict(round=dict(lift=0.0)), 'lift12': dict(round=dict(lift=0.12)),
+        'past28': dict(round=dict(past=0.28)), 'down4': dict(round=dict(lift=-0.04)), 'past22 lift0': dict(round=dict(past=0.22, lift=0.0)),
+        'away4': dict(round=dict(margin=0.04)), 'wait': dict(round=dict(steps=(0, 25, 90, 165, 200)), wait=30)}.items()},
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
     'ML up over': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=1.1),
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
@@ -53,10 +59,11 @@ def up_the_arm(state):
 
 
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, round=None, wait=0, **kw):
         super().__init__(env, **kw)
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
+        self.round, self.wait, self.waited = round or {}, wait, 0
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
     def action(self):
@@ -68,7 +75,11 @@ class PathTeacher(DressingTeacher):
         away = 1.0
         if self.fit:
             away -= float(np.interp(bend(*arm), self.ramp, (0, 1))) * float(np.interp(raised(*arm[:2]), self.low, (0, 1)))
-        shoulder, elbow, wrist = (x + away * self.margin for x in arm)
+        low = float(np.interp(raised(*arm[:2]), self.low, (1, 0))) if self.low else 0.0
+        margin = self.margin
+        if 'margin' in self.round:
+            margin = margin + low * (np.array([1.0, 1.0, 0.0]) * self.round['margin'] - margin)
+        shoulder, elbow, wrist = (x + away * margin for x in arm)
         centre = np.concatenate(b.sleeve.triangle_points()).mean(axis=0)
         ee = d.site_xpos[b.ee_site].copy()
         if self.offset is None:
@@ -78,14 +89,23 @@ class PathTeacher(DressingTeacher):
         past, lift, reach = self.past, self.lift, self.reach
         phase = float(np.interp(b.iteration, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
-            s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
+            s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), dict(PATHS['wide slow'])
+            if low > 0 and self.round:
+                for k in ('past', 'lift'):
+                    w[k] += low * (self.round.get(k, w[k]) - w[k])
+                w['steps'] = self.round.get('steps', w['steps'])
             if self.low:
                 s = max(s, float(np.interp(raised(shoulder, elbow), self.low, (1, 0))))
             past, lift, reach = s * w['past'], np.array([0, 0, s * w['lift']]), 0.9 + s * (w['reach'] - 0.9)
             if self.far:                                         # 6 cm further past the elbow and 4 cm higher
                 f = float(np.interp(bend(shoulder, elbow, wrist), self.far, (0, 1)))
                 past, lift = past + 0.06 * f, lift + np.array([0, 0, 0.04 * f])
-            phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
+            clock = b.iteration - self.waited
+            if self.wait and low > 0 and self.waited < self.wait and np.interp(clock, w['steps'], [0, 0, 1, 2, 2]) >= 1.0:
+                z = b.sleeve_state
+                if not z['upperarm_in_sleeve'] and z['distance_along_forearm'] < 1.05 * z['forearm_length']:
+                    self.waited += 1
+            phase += s * (float(np.interp(clock, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
         corner = elbow - past * along + lift
