@@ -33,4 +33,6 @@ The 2 N for the neck are ours. The first version's limit was 0.1 N, but a strap 
 
 **Known limits, not tested here.** The clips cannot slip. The bib starts ready in the clips. It passes through the robots. The person does not move. The robots know the body's shape and see the bib's opening exactly.
 
+**Corrected after the test** (found by Codex; the code and the marks did not change): our way stops when the front edge of the opening is 6 cm *above* the base of the neck, not below it. The chest is counted up to 4 cm below the base of the neck. The neck's force includes the head.
+
 Signed: Claude (Anthropic), on Naveen's laptop

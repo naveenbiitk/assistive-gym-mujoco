@@ -53,7 +53,7 @@ class Way:
     inner: int = 0                         # the hands hold the straps this many mesh columns inside their outer edge
     above: Optional[float] = None          # the hands pass this far above the shoulders, at most as high as they reach; None: at 1.123 m
     behind: Optional[float] = None         # and stop this far behind the neck's middle; None: at y = 0.25 m
-    collar: Optional[float] = None         # instead: go on until the lowest point of the opening is this far below the neck
+    collar: Optional[float] = None         # instead: go on until the lowest point of the opening is this far below the neck's base; negative: above it
     apart: Optional[float] = None          # the hands' distance from the neck's middle over the shoulders, m; None: as they start
     clear: Optional[float] = None          # while they pass the head they stay at least this far beside it, m
     close: Optional[float] = None          # behind it they come together to this distance from the neck's middle, m

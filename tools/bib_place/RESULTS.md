@@ -5,7 +5,7 @@ Simulation only. Plan and marks: `PLAN.md`, committed as 4b31b7c before the test
 
 **Problem before.** Dot's first version (dot-tasks PR 87) was made for one woman who sits upright. With other people the bib slides off, because a Stretch cannot lift the straps over tall shoulders, and the path does not follow the body. In 10 of 72 runs (14 %) a robot pressed on the person with 21 to 42 N.
 
-**What changed.** Each robot holds the strap with a clip on a short rod that reaches 20 cm inwards and 13 cm up. So the straps lie close to the neck, where the shoulder is flat. The robots stop when the bib's opening is 6 cm below the neck, and stay clear of the head and of the chair. The bib is wider, and its cloth lighter (0.35 instead of 0.64 kg per square metre).
+**What changed.** Each robot holds the strap with a clip on a short rod that reaches 20 cm inwards and 13 cm up. So the straps lie close to the neck, where the shoulder is flat. The robots pull until the front edge of the bib's opening is 6 cm above the base of the neck, and stay clear of the head and of the chair. The bib is wider, and its cloth lighter (0.35 instead of 0.64 kg per square metre).
 
 **How it works now: positive.** All four marks pass.
 
@@ -40,7 +40,9 @@ By posture: upright, leaning back and leaning left 12 of 12 each, head down 11, 
 | First version's path | 28 % (20) | 0 % (0) |
 | Our path | 53 % (38) | **90 % (65)** |
 
-**Not shown.** The bib starts ready in the clips and the clips cannot slip. It passes through the robots and through itself, and its mesh is coarse (5 cm). The person does not move. The robots know the body's shape and see the bib's opening exactly. The rod with the clip does not exist yet. The covered area is read ten times a second, forces at every physics step. The comparison uses the first version with the port's normal motors; its author ran it with five times the force and speed. Its second version, with a magnet behind the neck, is not in this test.
+**Review.** Codex recomputed the numbers from the rows and read the code (22 December 2026): holds with caveats. It found that the plan and the first text of this page described the stopping rule the wrong way round ("below the neck"). The code and the numbers did not change. The caveats are in the text below.
+
+**Not shown.** The bib starts ready in the clips and the clips cannot slip. It passes through the robots and through itself, and its mesh is coarse (5 cm). The person does not move. The robots know the body's shape and see the bib's opening exactly. The rod with the clip does not exist yet. The covered area is read ten times a second, forces at every physics step. The chest is counted up to 4 cm below the base of the neck. The neck's force includes the head. Force and time medians leave out runs that stopped. The comparison uses the first version with the port's normal motors; its author ran it with five times the force and speed. Its second version, with a magnet behind the neck, is not in this test.
 
 **Film** (`docs/media/bib_place.gif`): person 1002, the first of the test who sits upright. Made with `python -m tools.bib_place.film_runs 1002` and `tools/film.py`.
 
