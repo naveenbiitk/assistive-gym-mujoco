@@ -36,6 +36,16 @@ MuJoCo simulation, one sleeve, five robot models, one test on 30 new people with
 
 **Where it loses.** Not by pulling less far: where the sleeve stays on, it ends higher than with sight (0.80 against 0.70 of the upper arm). It loses the sleeve: most often with the elbow at 105 and the arm at 45 degrees (22 runs) and in the standard pose (20). The two scripts differ in two things, sight and how far they pull, so this test does not say which of the two makes it slip.
 
+**With other errors in the arm's position** (eight practice people, 280 runs each, all on the Nano, no marks; sleeve 60 % up at the end / dressed by the benchmark's rule, both within the limit):
+
+| Arm told | old path, sees the sleeve | new path, sees it | new path, never looks |
+|---:|---:|---:|---:|
+| exact | 155 / 176 | 225 / 229 | 189 / 221 |
+| 2 cm off | 134 / 148 | 205 / 214 | 180 / 206 |
+| 4 cm off | 93 / 103 | 138 / 146 | 110 / 143 |
+
+The order stays the same at every error. 4 cm is too much for all three.
+
 ## Limits
 - "Never looks" is about the sleeve only. The script is told the arm's position at every step, 2 cm off in one constant direction per run. A real error changes from moment to moment.
 - It knows once, at the start, how the sleeve hangs from the gripper. A constant error in that measurement acts like the same shift of the arm, so the 2 cm stand for both together. A sleeve that hangs or folds differently on the way does not, and was not tried.
@@ -47,6 +57,6 @@ MuJoCo simulation, one sleeve, five robot models, one test on 30 new people with
 
 **Review.** Codex (gpt-6.3-astra), once: "holds with caveats". It recomputed all tables and marks, and found that the benchmark's rule hides the slipping; the text was changed for that.
 
-**Files.** `results/blind_test.csv` (3,150 rows), practice `blind_dev.csv`, `blind_dev_wrong.csv`, scoring `blind.py`.
+**Files.** `results/blind_test.csv` (3,150 rows), practice `blind_dev.csv`, `blind_dev_wrong.csv`, `blind_dev_error.csv`, scoring `blind.py`.
 
 Signed: Claude (Anthropic), on Naveen's laptop
