@@ -16,7 +16,7 @@ FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end',
 WAYS = {'dot': {}, 'rod': dict(width=0.5, panel=0.45, straps=0.3, neck=0.075, mass=None, weights=0.12, inner=1, above=0.052, behind=0.399, apart=0.1, lower=-0.041, collar=0.0, speed=0.1, clear=0.03, close=0.12, rod=(0.2, 0.13))}
 WAYS['low'] = dict(WAYS['rod'], panel=0.4, lower=-0.1)
 WAYS['wide'] = dict(WAYS['rod'], width=0.6, inner=0, collar=-0.02, speed=0.13)
-WAYS['ours'] = dict(WAYS['wide'], inner=2, chair=True, ahead=0.7, speed=0.08)
+WAYS['ours'] = dict(WAYS['wide'], inner=2, chair=True, density=0.35, collar=-0.06, speed=0.1)
 
 
 def way_of(name):
