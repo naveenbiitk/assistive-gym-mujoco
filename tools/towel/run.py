@@ -17,7 +17,9 @@ from tools.blanket_cover.run import people_of                                   
 FIELDS = ('person', 'target', 'way', 'gender', 'height', 'radius', 'pose', 'target_end', 'target_min', 'rest_covered', 'head_max', 'head_after', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n',
           'robots_n', 'grip_n', 'seconds_task', 'seconds', 'error')
 SAME = {k: v for k, v in BLANKET_WAYS['ours'].items() if k not in ('width', 'length', 'inset', 'edge')}      # how the hands move: the blanket's script, unchanged
-WAYS = {'plain': SAME, 'even': dict(SAME, evenly=True)}
+WAYS = {'first': dict(SAME, chin=None), 'plain': SAME, 'even': dict(SAME, evenly=True)}
+# Both free ends equally long, pulled straighter, the edge 7 cm below the chin; over a body on its side the hands let go 30 cm above the mattress instead of pressing the towel down.
+WAYS['ours'] = dict(WAYS['even'], chin=0.07, taut=0.08, ridge=0.06, lay_ridge=0.3, lengths={'middle': 0.9})      # the middle is up to 0.78 m long and needs a longer towel
 
 
 def way_of(name):
@@ -33,7 +35,9 @@ def episode(job, watch=None):
     t, p, lay = time.time(), person(seed), None
     row = dict(person=seed, target=target, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
-        lay = Lay(seed, target, Way(**way_of(way)))
+        w = way_of(way)
+        w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))
+        lay = Lay(seed, target, Way(**w))
         r = lay.run(watch)
         r = dict(r, target_end=r['cover_end'], target_min=r['cover_min'])
         row.update({k: round(float(v), 4) for k, v in r.items() if k in FIELDS})
