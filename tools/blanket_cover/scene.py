@@ -64,6 +64,8 @@ class Way:
     ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
     lay_ridge: Optional[float] = None      # the same as lay, for such a body
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
+    density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
+    friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
 
 
 @dataclass(frozen=True)
@@ -201,8 +203,8 @@ class Cover:
                     if g.contype or g.conaffinity:
                         g.contype |= CLOTH_BIT
         xml = ('<mujoco><worldbody><flexcomp name="sheet" type="grid" count="%d %d 1" spacing="0.1 0.1 0.1" pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
-               '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="0.8"/></flexcomp></worldbody></mujoco>'
-               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, DENSITY * w.width * w.length, CLOTH_BIT))
+               '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
+               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, w.density * w.width * w.length, CLOTH_BIT, w.friction))
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='blanket/')
         tray = s.worldbody.add_body(name='tray', pos=[CENTRE, START_Y - 0.05 - w.length / 2, 0.70])
         tray.add_geom(name='tray', type=mujoco.mjtGeom.mjGEOM_BOX, size=[w.width / 2 + 0.02, w.length / 2 - 0.01, 0.035], rgba=[0.45, 0.48, 0.5, 1], contype=1 | CLOTH_BIT, conaffinity=1)

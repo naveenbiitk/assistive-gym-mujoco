@@ -63,6 +63,7 @@ class Way:
     speed: float = 0.10
     rod: Optional[tuple] = None            # the strap is held by a clip on a rod that reaches this far (inwards, up; m) from the hand
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
+    friction: float = 0.9                  # of the bib on everything; dry skin on a hospital fabric about 0.42
 
 
 @dataclass(frozen=True)
@@ -193,8 +194,8 @@ class Bib:
                     if g.contype or g.conaffinity:
                         g.contype |= CLOTH_BIT
         xml = ('<mujoco><worldbody><flexcomp name="bib" type="direct" dim="2" point="%s" element="%s" pos="0 -.7 .45" radius=".004" mass="%g" rgba=".17 .60 .81 1"><edge equality="true" damping=".02"/>'
-               '<contact condim="3" solref=".01 1" selfcollide="none" contype="0" conaffinity="%d" friction=".9"/></flexcomp></worldbody></mujoco>'
-               % (' '.join(map(str, self.flat.ravel())), ' '.join(map(str, self.triangles.ravel())), self.mass, CLOTH_BIT))
+               '<contact condim="3" solref=".01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
+               % (' '.join(map(str, self.flat.ravel())), ' '.join(map(str, self.triangles.ravel())), self.mass, CLOTH_BIT, w.friction))
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='cloth/')
         for i, (robot, v) in enumerate(zip(self.robots, self.held)):
             e = s.add_equality(name='grip%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=robot.n(robot.end_effector_body), name2='cloth/bib_%d' % v, active=False)
