@@ -44,6 +44,9 @@ _N = lambda path, sight=None: (path, BELOW, np.inf, 1.0, 6.0, sight)            
 LIFE = {'old robot': ('adaptive up far', 0.0, 0.0, 1.0), 'old robot, averages': ('adaptive up far', 0.0, 0.0, 1.0, 6.0), 'asks, no sight': _N('blind 0.75'), 'asks, perfect sight': _N('ML up fit'),
         'asks, camera, stop 0.65': _N('ML up fit', _K), 'asks, camera, stop 0.7': _N('ML up fit 0.7', _K), 'asks, camera, stop 0.75': _N('ML up fit 0.75', _K)}
 
+NEW, OLD, SILENT = 'realistic robot', 'old robot, averages', 'realistic robot, never asks'
+REALISTIC = {**{k: LIFE[k] for k in ('old robot', OLD, 'asks, no sight', 'asks, perfect sight')}, NEW: LIFE['asks, camera, stop 0.7'], SILENT: ('ML up fit 0.7', 0.0, 0.0, 1.0, 6.0, _K)}      # the test of REALISTIC_PLAN.md
+
 
 class Eyes(Clock):
     """The environment with the sleeve as the robot sees it. How far the sleeve is up the arm comes from the seen middle of the sleeve and the told arm."""
@@ -136,7 +139,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE, **REALISTIC}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -201,6 +204,22 @@ def marks(path, whole):
         print(k, {x: tuple('%d' % sum(RULES['up'](W[h][p]) for p in W[h] if W[old][p][k] == x) for h in (old, whole)) + (sum(r[k] == x for r in W[old].values()),) for x in v})
 
 
+def realistic_marks(path):
+    """REALISTIC_PLAN.md"""
+    W = load(path)
+    more = lambda a, b, rule: (lambda c: c[2] > c[3] and c[4] < 0.01)(compare(W, a, b, rule))       # noqa: E731
+    for n, text, a, b, rule in ((1, 'the goal, against the old robot that averages', NEW, OLD, 'up'), (2, 'fewer people over the limit than with it', OLD, NEW, 'hard'), (3, 'the goal, against the same robot that never asks', NEW, SILENT, 'up')):
+        print('mark %d, %s' % (n, text))
+        print('  ' + ('pass' if more(a, b, rule) else 'MISSED'))
+    print('no marks')
+    for b in W:
+        for rule in ('up', 'dressed', 'hard'):
+            if b != NEW:
+                compare(W, NEW, b, rule)
+    for k in ('robot', 'gender', 'impairment'):
+        print(k, {x: tuple(sum(RULES['up'](W[h][p]) for p in W[h] if W[OLD][p][k] == x) for h in (OLD, NEW)) + (sum(r[k] == x for r in W[OLD].values()),) for x in sorted({r[k] for r in W[OLD].values()})})
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
@@ -210,13 +229,16 @@ def main():
     a.add_argument('--summarize')
     a.add_argument('--marks', help='with --summarize: the way that WHOLE_PLAN.md tests')
     a = a.parse_args()
+    if a.marks == 'realistic':
+        summarize(a.summarize)
+        return realistic_marks(a.summarize)
     if a.marks:
         summarize(a.summarize)
         return marks(a.summarize, a.marks)
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE, 'realistic': REALISTIC}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
