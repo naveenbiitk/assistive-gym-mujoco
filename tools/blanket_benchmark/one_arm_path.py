@@ -29,7 +29,7 @@ def env_of(cloth):
     from assistive_mujoco.envs import blanket_uncover as B
     from assistive_mujoco.envs.blanket_uncover_envs import BlanketUncoverJacoEnv
     if cloth not in _E:
-        old = {'CLOTH': (B.COUNT, B.SPACING), 'DRAPE': B.DRAPE_SECONDS, '__module__': __name__}        # the prototype's
+        old = {'CLOTH': (B.COUNT, B.SPACING), 'DRAPE': B.DRAPE_SECONDS, 'PLACE': B.CENTER, '__module__': __name__}        # the prototype's
         cls = BlanketUncoverJacoEnv if cloth == 'task' else type('PrototypeBlanketJaco', (BlanketUncoverJacoEnv,), old)
         _E[cloth] = cls()
     return _E[cloth]

@@ -1,8 +1,8 @@
 """Blanket uncovering (new task, not in upstream): uncover one lower arm of a person in bed, and nothing else.
 
 The scene, the grasp and the coverage test come from the prototype in tools/blanket_benchmark (PR 23, PR 72's
-Card 2). The blanket has the same size but fewer points, and 12 s to come to rest instead of 2: results are not
-comparable with the prototype's. New here is the Gymnasium interface, so that the repository's trainers can use the task:
+Card 2). The blanket has the same size but fewer points, 12 s to come to rest instead of 2, and since 2026-12-21 lies 6 cm
+further up the chest (card 264): results are not comparable with the prototype's or with earlier ones. New here is the Gymnasium interface, so that the repository's trainers can use the task:
 
 * action: the arm's joint actions, then one number: above 0 grips the blanket at the tool's tip, else lets go;
 * observation, in the robot's base frame: tool position and orientation (3 + 4), joint angles, the target arm's
@@ -27,10 +27,11 @@ COARSE = (11, 15), 0.09                    # the same 0.9 x 1.26 m, about three 
 CENTER = (-0.15, -0.38, 1.05)
 BLANKET_XML = '''<mujoco><worldbody>
 <flexcomp name="blanket" type="grid" count="%d %d 1" spacing="%g %g %g" pos="%g %g %g" radius="0.008"
- dim="2" mass="0.8" rgba="0.55 0.65 0.85 1">
+ dim="2" mass="%.4g" rgba="0.55 0.65 0.85 1">
  <edge equality="true" damping="0.02"/>
  <contact condim="3" solref="0.01 1" selfcollide="none" contype="2" conaffinity="1" friction="0.8"/>
 </flexcomp></worldbody></mujoco>'''
+KG_PER_M2 = 0.8 / (0.9 * 1.26)
 PREFIX = 'blanket/'
 TOOL_BODY = 'tool/wiper'
 
@@ -44,7 +45,7 @@ COVER_TOL = 0.03                                   # m: cloth this far below a p
 
 
 class BlanketScene(BedBathingEnv):
-    CLOTH, DRAPE = (COUNT, SPACING), DRAPE_SECONDS         # the prototype's
+    CLOTH, DRAPE, PLACE = (COUNT, SPACING), DRAPE_SECONDS, CENTER          # the prototype's
     task_name = 'bed_bathing'        # reuse BedBathing's robot placement and tool offsets
 
     def __init__(self, **kwargs):
@@ -58,7 +59,9 @@ class BlanketScene(BedBathingEnv):
     @classmethod
     def add_targets(cls, spec, gender):
         super().add_targets(spec, gender)
-        child = mujoco.MjSpec.from_string(BLANKET_XML % (*cls.CLOTH[0], *(cls.CLOTH[1],) * 3, *CENTER))
+        (nx, ny), gap = cls.CLOTH
+        mass = KG_PER_M2 * (nx - 1) * (ny - 1) * gap ** 2
+        child = mujoco.MjSpec.from_string(BLANKET_XML % (nx, ny, gap, gap, gap, *cls.PLACE, mass))
         spec.attach(child, frame=spec.worldbody.add_frame(), prefix=PREFIX)
         # one inactive connect per vertex; reset/grasp switch one on
         n = cls.CLOTH[0][0] * cls.CLOTH[0][1]
@@ -227,10 +230,11 @@ CONFIG = 'blanket_uncover'
 class BlanketUncoverEnv(BlanketScene):
     """The task; ``envs/blanket_uncover_envs.py`` has one class per robot."""
     EPISODE_STEPS = 250
-    # With the prototype's cloth and 2 s drape the blanket still slides: untouched, it uncovers more than 10 % of the rest
-    # within the episode in 8 of 20 scenes, which no robot can undo. After 10 s more this cloth does so in 0 of 12
-    # development scenes but in 7 of 30 new ones, mostly at its upper edge on the chest: better, not solved.
-    CLOTH, DRAPE = COARSE, 12.0
+    # Untouched, the prototype's blanket uncovers more than 10 % of the rest within the episode in 8 of 20 scenes, which no
+    # robot can undo. 10 s more to come to rest brought that to 7 of 30. What was left: the blanket's upper edge lay only 2 cm
+    # above the chest's five test points, which lie in one row across the bed and so are lost together (card 264). The
+    # blanket now lies 6 cm further up. Its lower edge then lies above the feet, which are bare from the start in most scenes.
+    CLOTH, DRAPE, PLACE = COARSE, 12.0, (-0.15, -0.32, 1.05)
 
     def __init__(self, target: str = 'right_forearm', **kwargs):
         self.target, self.target_initial = target, None
