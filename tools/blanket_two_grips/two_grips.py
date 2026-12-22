@@ -41,6 +41,11 @@ _E = {}
 # after each. 'two' is the ending of card 264.
 ENDINGS = {
     'two': dict(extra=0.0, glide=0.0, lower=None, release=(((0, 1), 0),)),
+    'far8': dict(extra=0.08, glide=0.0, lower=None, release=(((0, 1), 0),)),                 # carry 8 cm further
+    'glide8': dict(extra=0.0, glide=0.08, lower=None, release=(((0, 1), 0),)),               # 8 cm further while lowering
+    'wrist_first': dict(extra=0.0, glide=0.0, lower=None, release=(((1,), 15), ((0,), 0))),   # the wrist grip 1.5 s before the elbow grip
+    'elbow_first': dict(extra=0.0, glide=0.0, lower=None, release=(((0,), 15), ((1,), 0))),   # the elbow grip 1.5 s before the wrist grip
+    'slow': dict(extra=0.0, glide=0.0, lower=0.03, release=(((0, 1), 0),)),                  # lower at 3 cm/s instead of 15
 }
 
 
