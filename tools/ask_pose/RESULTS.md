@@ -8,7 +8,7 @@
 
 **What changed.** Before it starts, the robot looks at the height of the upper arm. Below 30 degrees it asks for 45, waits until the arm is above 40, at most 6 seconds, and then dresses as before. It asks nobody else.
 
-**How it works now.** The same 300 people for every way. "Needless" means that the same person is also dressed within the limit without a request.
+**How it works now.** The same 300 people for every way. "Dressed" is the benchmark's own rule, an easy one: at the end the sleeve is typically only a third of the way up the upper arm (median 0.32). "Needless" means that the same person is also dressed within the limit without a request.
 
 | Way | Dressed within the limit | Over the limit | Asked | Needless | Median highest force | Median time |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,17 +36,35 @@ By arm height, within the limit:
 | 35 to 42 | 68 | 61 | 60 | 61 | 61 |
 | over 42 | 72 | 67 | 67 | 67 | 67 |
 
+(One person with 30.0 degrees after rounding was just below 30 and was asked: 99 people in the first two rows, 100 requests.)
+
+By robot and by elbow angle, within the limit:
+
+| | People | Never | Back off alone | Rule | Ask everybody |
+|---|---:|---:|---:|---:|---:|
+| Baxter | 60 | 45 | 51 | 53 | 54 |
+| Jaco | 60 | 48 | 49 | 54 | 53 |
+| PR2 | 60 | 42 | 48 | 53 | 55 |
+| Panda | 60 | 41 | 46 | 50 | 54 |
+| Sawyer | 60 | 45 | 47 | 53 | 54 |
+| Elbow 55 to 75 | 97 | 74 | 82 | 87 | 89 |
+| Elbow 75 to 92 | 100 | 73 | 77 | 87 | 90 |
+| Elbow 92 to 111 | 103 | 74 | 82 | 89 | 91 |
+
 **Reported without a mark**
 
-- Late answer, after 5 seconds instead of 1: 263, the same people. The robot waits for the arm, so it only costs time. An answer after the 6 seconds was not tried.
+- Late answer, after 5 seconds instead of 1: 263, the same people, with slightly other forces. The robot waits for the arm, so it only costs time. An answer after the 6 seconds was not tried.
 - The arm goes only half the way: 250. Still better than never asking (p = 1e-6), worse than a full answer (p = 0.002).
 - No answer: 216, no better than never asking, and 50 people over the limit. The robot then goes on as if nothing had happened. That is a weak spot. Backing off after a missing answer was not tried.
-- Asking in the middle against the rule: 252 against 263, p = 0.08. The test does not show a clear difference in success, but it needs 150 requests instead of 100. Half of these requests come with the force already above 0.23 of the robot's limit, and in 11 of 150 it is already over the limit.
+- Asking in the middle against the rule: 252 against 263, p = 0.08. The test does not show a clear difference in success, but it needs 150 requests instead of 100. Before 72 of the 150 requests the force had already been above 0.23 of the robot's limit, and before 11 over the limit.
 - Arm height read wrongly by 2, 5 or 10 degrees (standard deviation): 264, 261 and 255 within the limit. Put together from the rows of `never` and `start`, not run again.
 
 **Limits**
 
-- About half of the requests (47 of 100) were needless.
+- About half of the requests (47 of 100) were needless. A robot that backs off by itself would have managed 64 of these 100 people.
+- "At most 9 fewer than asking everybody" is what was seen on these 300 people (7 fewer). It is no statistical proof that the two are equally good.
+- Dressed by the easy rule only. Pulling the sleeve further up after a request was not tried here; card #304 does that.
+- The force is read once per control step, short peaks in between can be missed.
 - The 30 degrees were chosen on 140 development people. Between 30 and 35 degrees asking would still help (47 to 54 of 61), so the best angle may be a little higher. This was seen in the test and is not tested.
 - 19 people still get a force over the limit with the rule, and 23 of 300 are not dressed.
 - 19 of the 100 people asked had the arm at 40 degrees or lower at the end.
@@ -59,6 +77,6 @@ By arm height, within the limit:
 python -m tools.ask_pose.score tools/ask_pose/results/test.csv --marks
 ```
 
-Not reviewed yet by a second agent.
+**Review.** Codex (gpt-6.3-astra), once: "holds with caveats". It recomputed the table and all marks and found every person and start the same for all ways. Its corrections are in this text. One is in the plan, which stays as it was: in the second development run 36 people were asked in the middle, not 35. The numbers were also recomputed by Claude from the raw rows with separate code.
 
-Signed: subagent of Claude (Anthropic), on Naveen's laptop
+Signed: subagent of Claude (Anthropic), on Naveen's laptop; review corrections by Claude (Anthropic), on Naveen's laptop
