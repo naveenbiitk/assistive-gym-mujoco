@@ -14,7 +14,7 @@ from assistive_mujoco.envs.env import AssistiveMujocoEnv
 from tools.two_arm_gown.gown import SIDES, GownSawyerEnv
 from tools.two_robot_sleeves.scene import SEE, Arm, TwoRobots
 
-BASE = (0.0, 0.80, 0.925, -np.pi / 2)         # behind the chair, facing the person's back; the port's height for Baxter
+BASES = [(x, 0.80, 0.925, -np.pi / 2) for x in (0.0, 0.1, -0.1)]     # behind the chair, facing the person's back; the port's height for Baxter. Tried in this order
 HANDS = ('right', 'left')                     # the order of the port's arm='both'
 UPPER = ('upper_shoulder', 'lower_shoulder', 'upper_elbow', 'upper_elbow_visual')
 
@@ -55,9 +55,18 @@ class Half:
         self.set_base_pos_orient = robot.set_base_pos_orient
 
 
+class Reach(Arm):
+    """Starts where the hand comes within 3 cm of the usual point (the same as allowed on the path): the tallest people's is just out of reach."""
+
+    def start(self, rng, pos):
+        q, err, _ = self.ik.solve(pos, None, self.ik.sample_lower + (self.ik.sample_upper - self.ik.sample_lower) * rng.random(len(self.dofs)))
+        return q if err < 0.03 else None
+
+
 class OneRobot(TwoRobots):
-    def __init__(self, bent=0.0, person=None, base=BASE, starts=12):
-        super().__init__('baxter', 'baxter', bent, person, bases=dict.fromkeys(SIDES, base), starts=starts)
+    def __init__(self, bent=0.0, person=None, places=BASES, starts=48):
+        self.places = places
+        super().__init__('baxter', 'baxter', bent, person, bases=dict.fromkeys(SIDES, places[0]), starts=starts)
 
     def env_id(self):
         return 'one_robot/Baxter-v0'
@@ -65,7 +74,7 @@ class OneRobot(TwoRobots):
     def classify(self):
         m, e = self.env.sim.model, self.env
         halves = {HANDS[h]: Half(e.robot, h, m) for h in (0, 1)}
-        self.arms = {s: Arm(e, halves[s], s) for s in SIDES}               # from behind, left takes left
+        self.arms = {s: Reach(e, halves[s], s) for s in SIDES}               # from behind, left takes left
         arms = set(halves['left'].geoms) | set(halves['right'].geoms)
         self.trunk = np.array([g for g in e.robot.geoms if g not in arms])
         self.kind, self.kinds = dict(left=3, right=4), np.zeros(m.ngeom, dtype=int)
@@ -118,19 +127,28 @@ class OneRobot(TwoRobots):
         finally:
             del self.nearest
 
-    def tries(self, s, rng, n):
+    def tries(self, s, rng, n, enough=3):
+        """Starts whose whole path stays within 3 cm and touches nothing; it looks for up to ``enough`` in ``n`` random arm poses."""
         a, out, goals = self.arms[s], [], self.planned(s)
         for _ in range(n):
             q0 = a.start(rng, self.hands[s])
             if q0 is not None:
                 err, near, qs = self.follow(s, goals, q0)
-                if qs is not None:
-                    out.append((int(err < 0.03) + int((near[:3] > 0).all()) + min(near[:2].min(), 0.05) - min(err, 0.5), err, near, qs))
+                if qs is not None and err < 0.03 and (near[:3] > 0).all():
+                    out.append((min(near[:2].min(), 0.05) - err, err, near, qs))
+                    if len(out) == enough:
+                        break
         return sorted(out, key=lambda t: -t[0])
+
+    def choose(self, rng, keep=3):
+        """The first place where both arms have a clean start and stay 2 cm apart. Without one the robot does not start."""
+        for place in self.places:
+            self.bases = dict.fromkeys(SIDES, place)
+            found = super().choose(rng, keep)
+            if found is not None and found['gap'] > 0.02:
+                return found
+        return None
 
     def _take_hold(self):
         super()._take_hold()
         self.bits(trunk=False)
-
-    def _feel(self):
-        super()._feel()
