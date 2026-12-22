@@ -30,6 +30,9 @@ PATHS = {
     'ML up far':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9),
     # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
+    # as 'ML up fit' without seeing the sleeve; the path ends at that share of the upper arm (card 300)
+    'blind 0.75': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.75, fit=True, blind=True),
+    'blind 0.9':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), pull=0.9, fit=True, blind=True),
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
     'ML up over': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=1.1),
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
@@ -53,8 +56,11 @@ def up_the_arm(state):
 
 
 class PathTeacher(DressingTeacher):
-    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, **kw):
+    def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, blind=False, **kw):
         super().__init__(env, **kw)
+        self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
+        if blind:
+            self.feedback = 0.0
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
         self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
@@ -62,7 +68,7 @@ class PathTeacher(DressingTeacher):
 
     def action(self):
         b = self.env
-        if (up_the_arm(b.sleeve_state) >= self.up) if self.up else (b.task_success >= b.config('task_success_threshold')):
+        if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
