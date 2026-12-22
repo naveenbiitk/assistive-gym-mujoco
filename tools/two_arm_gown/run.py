@@ -12,21 +12,26 @@ import numpy as np
 
 FIELDS = ('front', 'lag', 'bend', 'path', 'seed', 'left', 'right', 'left_at', 'right_at', 'peak_sleeves', 'peak_front', 'peak', 'seconds', 'error')
 _G = {}
+# how the hands lead the gown: 'adaptive+firm' is the path 'adaptive' with these settings
+HANDS = {'usual': {}, 'firm': dict(pull=0.12, gain=1.0), 'half firm': dict(pull=0.12, gain=0.6), 'second': dict(second=True),
+         'second firm': dict(second=True, pull=0.12, gain=1.0), 'yield 5': dict(pull=0.12, gain=1.0, yield_at=5.0),
+         'slow firm': dict(pull=0.12, gain=1.0, slow=2.0), 'slow yield 5': dict(pull=0.12, gain=1.0, yield_at=5.0, slow=2.0)}
 
 
 def episode(job):
     front, lag, bend, path, seed = job
     alike = seed < 1000                # seeds from 1000 on: everyone has their own size, arms and start
-    key = (front, lag, bend, None if alike else seed)
+    key = (front, lag, bend, None if alike else seed, job[3])
     from tools.two_arm_gown.gown import SIDES, Gown
+    path, how = path.split('+')[0], HANDS[path.split('+')[1] if '+' in path else 'usual']
     t, at = time.time(), dict.fromkeys(SIDES, -1)
     try:
         if key not in _G:
             _G.clear()
-            _G[key] = Gown(bend, front, lag, key[3])
+            _G[key] = Gown(bend, front, lag, key[3], **how)
         g = _G[key]
         g.reset(seed)
-        for i in range(200 + lag):
+        for i in range(400 if how.get('second') else int(200 * how.get('slow', 1)) + lag):
             done = g.step(path)
             for s in SIDES:
                 if done[s] and at[s] < 0:
@@ -42,13 +47,14 @@ def episode(job):
 def summarize(path):
     with open(path) as f:
         rows = list(csv.DictReader(f))
-    print('| Front | Right hand starts | Elbows | Path | Both arms | Left | Right | Median peak N | Highest |\n|---|---|---|---|---:|---:|---:|---:|---:|')
+    print('| Front | Right hand starts | Elbows | Path | Both arms | Left | Right | Median peak N | Highest | Both arms, at most 20 N |\n|---|---|---|---|---:|---:|---:|---:|---:|---:|')
     for k in dict.fromkeys((r['front'], r['lag'], r['bend'], r['path']) for r in sorted(rows, key=lambda r: (int(r['front']), int(r['lag']), float(r['bend']), r['path']))):
         v = [r for r in rows if (r['front'], r['lag'], r['bend'], r['path']) == k]
         p = [float(r['peak']) for r in v if r['peak'] != ''] or [float('nan')]
         l, rr = [int(r['left']) for r in v], [int(r['right']) for r in v]
-        print('| %s | %s | %d deg | %s | %d/%d | %d | %d | %.1f | %.1f |' % ('none' if k[0] == '0' else '%.2f m' % ((int(k[0]) - 1) * .055), 'together' if k[1] == '0' else '%.0f s later' % (int(k[1]) / 10),
-              90 + 15 * float(k[2]), k[3], sum(a and b for a, b in zip(l, rr)), len(v), sum(l), sum(rr), np.median(p), max(p)))
+        print('| %s | %s | %d deg | %s | %d/%d | %d | %d | %.1f | %.1f | %d |' % ('none' if k[0] == '0' else '%.2f m' % ((int(k[0]) - 1) * .055), 'together' if k[1] == '0' else '%.0f s later' % (int(k[1]) / 10),
+              90 + 15 * float(k[2]), k[3], sum(a and b for a, b in zip(l, rr)), len(v), sum(l), sum(rr), np.median(p), max(p),
+              sum(r['left'] == r['right'] == '1' and float(r['peak']) <= 20 for r in v)))
     print('errors', [r['error'] for r in rows if r['error']][:3], sum(bool(r['error']) for r in rows))
 
 

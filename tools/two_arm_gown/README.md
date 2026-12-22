@@ -22,7 +22,24 @@ Exploratory, 2026-12-21. No bars were set, nothing here is a test. Simulation on
 
 **Not known.** Whether two robots can reach these paths without meeting; how the panel should be led when the elbows are bent; anything about the back, ties or neck.
 
-**Next.** Let each hand allow for the pull of the front (the sleeve's lag is corrected by at most 5 cm now), dress one arm fully before the other, then put two robots on it with Dot's two-Stretch scene.
+## Second look: how the hands handle the front's pull (same evening, exploratory)
+
+18 people with their own size, arms and start (seeds 2000-2017), 0.49 m front, both hands together. A sleeve that hangs back is made up for by at most 5 cm at 0.35 of the gap (`usual`), or 12 cm at the full gap (`firm`). `results/dev2.csv`, `dev3.csv`.
+
+| Hands | Both arms, 90 degrees | Median peak, N | At most 20 N | Both arms, 105 degrees | Median peak, N | At most 20 N |
+|---|---:|---:|---:|---:|---:|---:|
+| Usual | 9/18 | 4 | 9 | 2/18 | 24 | 1 |
+| **Firm** | **17/18** | 20 | 9 | **15/18** | 70 | 1 |
+| Firm, twice as slow | 17/18 | 20 | 9 | 16/18 | 73 | 5 |
+| Firm, gives way above 5 N | 12/18 | 17 | 10 | 7/18 | 29 | 3 |
+| Right arm after the left | 9/18 | 2 | 9 | 1/18 | 13 | 0 |
+
+- **Firm hands get both arms in**, also with bent elbows.
+- **They do it by force.** Peaks reach 164 N at 90 degrees and 193 N at 105 (394 N in one slow episode). With a limit of 20 N, no way of leading the hands dresses more than 10 of 18.
+- 20 N is a round number chosen for this table, not a safety limit. The force is all cloth on the person added up.
+- Everything here was looked at while choosing, so none of it is a test.
+
+**Next.** The front has to stop pulling: hold it with a third grip or bring it over the chest first. More tuning of the two hands is not the way. Two robots can be tried on separate sleeves now, with Dot's two-Stretch scene.
 
 ```bash
 python -m tools.two_arm_gown.run --seeds 1000-1029 --fronts 0,10 --bends 0,1 --out varied.csv        # 4 minutes on 6 workers

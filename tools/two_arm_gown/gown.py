@@ -100,9 +100,13 @@ class Gown:
     """The scene with two hands. ``bent``: how far the elbows are bent beyond the usual 90 degrees, in units of PR 27's 15.
     ``person``: a seed that gives this person their own size (0.92 to 1.08) and, for each arm apart, up to 7 degrees more or less
     at the shoulder and the elbow, and moves each hand's start by up to 5 cm; None is the one usual body.
+    ``pull``, ``gain``: how far (m) and how strongly a hand makes up for a sleeve that hangs back.
+    ``yield_at``: above this force of the cloth on the person (N) a hand makes up for less, in proportion.
+    ``slow``: how many times longer the path takes.
+    ``second``: the right hand waits at the start until the left arm is dressed.
     ``panel``: points across the front. ``lag``: steps the right hand starts after the left."""
 
-    def __init__(self, bent=0.0, panel=8, lag=0, person=None):
+    def __init__(self, bent=0.0, panel=8, lag=0, person=None, pull=0.05, gain=0.35, second=False, yield_at=None, slow=1.0):
         from tools.generalization import variants
         from tools.generalization.run_split import POSTURE
         delta = {j: -bent * v for j, v in POSTURE.items() if 'left' in j}
@@ -118,7 +122,8 @@ class Gown:
                 self.start_shift[s] = rng.uniform(-0.05, 0.05, 3)
         self.gym_env = variants.make('two_arm/Gown%d-v0' % panel, size, size, delta)
         self.env, self.panel = self.gym_env.unwrapped, panel
-        self.lag = dict(left=0, right=lag)
+        self.lag, self.pull, self.gain, self.second = dict(left=0, right=lag), pull, gain, second
+        self.yield_at, self.slow = yield_at, slow
 
     def reset(self, seed, start=0.10):
         """Hands ``start`` m in front of the person's, sleeves hanging from them for 1.5 s."""
@@ -159,6 +164,9 @@ class Gown:
         for _ in range(15):
             e.sim.step()
         self.offset = {s: self.hands[s] - self.centre(s) for s in SIDES}
+        if self.second:
+            self.lag['right'] = 0
+        self.now = 0.0
         self.best, self.peak, self.step_n = dict.fromkeys(SIDES, -9.0), 0.0, 0
         self.forces = dict.fromkeys(('sleeves', 'panel'), 0.0)
 
@@ -177,7 +185,7 @@ class Gown:
     def centre(self, s):
         return np.concatenate(self.sleeves[s].triangle_points()).mean(axis=0)
 
-    def goal(self, s, step, path, lead=0.015, feedback=0.35):
+    def goal(self, s, step, path, lead=0.015):
         """tools/dressing_path's goal for one arm. The usual script waits 60 steps at the hand; here the wait is 20."""
         a, p = self.arm(s), PATHS[path]
         past, lift, reach, phase = 0.0, 0.0, 0.9, float(np.interp(step, (0, 60, 110, 167, 200), (0, 0, 1, 2, 2)))
@@ -190,13 +198,15 @@ class Gown:
         corner = a.elbow - past * a.along + up
         target = hand + (corner - hand) * phase if phase <= 1 else corner + (a.shoulder + up - corner) * (phase - 1) * reach
         gap = (self.hands[s] - self.centre(s)) - self.offset[s]
-        return target + self.offset[s] + feedback * gap * min(1.0, 0.05 / max(np.linalg.norm(gap), 1e-9))
+        return target + self.offset[s] + self.gain * (min(1.0, self.yield_at / max(self.now, 1e-9)) if self.yield_at else 1.0) * gap * min(1.0, self.pull / max(np.linalg.norm(gap), 1e-9))
 
     def step(self, path):
         e = self.env
         done = {s: self.best[s] >= e.config('task_success_threshold') for s in SIDES}
+        if self.second and not done['left']:
+            self.lag['right'] = self.step_n
         for s in SIDES:
-            self.goals[s] = self.hands[s].copy() if done[s] else self.goal(s, self.step_n - self.lag[s], path)
+            self.goals[s] = self.hands[s].copy() if done[s] else self.goal(s, (self.step_n - self.lag[s]) / self.slow, path)
         e.sim.step()
         self.step_n += 1
         r = human_params(e.gender).hand_radius
@@ -205,5 +215,6 @@ class Gown:
             self.best[s] = max(self.best[s], dressing_reward(sleeve_on_arm(*self.sleeves[s].triangle_points(), a.shoulder, a.elbow, a.wrist, r, r, r)))
         f = [sum(float(np.linalg.norm(c[2])) for c in e.sim.flex_contacts(k, e.human_geoms)) for k in self.flexes]
         self.forces = dict(sleeves=max(self.forces['sleeves'], f[0] + f[1]), panel=max(self.forces['panel'], sum(f[2:])))
-        self.peak = max(self.peak, sum(f))
+        self.now = sum(f)
+        self.peak = max(self.peak, self.now)
         return done
