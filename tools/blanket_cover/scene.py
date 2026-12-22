@@ -321,7 +321,7 @@ class Cover:
         if not np.isfinite(self.sim.data.qpos).all():
             raise FloatingPointError('nonfinite')
         over = self.area.last
-        return dict(neck_end=float(over[self.area.neck].mean()) if self.area.neck.any() else 0.0, cover_end=after[-1][1], cover_min=min(s[1] for s in after), head_max=max(s[2] for s in seen), cloth_n=self.peak['cloth'], cloth_rest_n=self.now,
+        return dict(neck_end=float(over[self.area.neck].mean()) if self.area.neck.any() else 0.0, cover_end=after[-1][1], cover_min=min(s[1] for s in after), head_max=max(s[2] for s in seen), head_after=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now,
                     robot_person_n=self.peak['robot_person'], robot_bed_n=self.peak['robot_bed'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], seconds_task=len(seen) * DT * SUBSTEPS,
                     **self.area.bare())
 
