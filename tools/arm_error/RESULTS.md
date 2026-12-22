@@ -29,7 +29,7 @@ Counted by seed instead of by person, bar 3 still holds (21 seeds better, 3 wors
 
 - **The script mostly pays in contact force, not in dressing.** Over the limit: 34 of 300 with the exact arm, 63 with the shift, 21 with the margin.
 - **Use the margin for the script only.**
-- Seen after the test, so not proven: the shift cost the policy people only on the Jaco and the Panda (94 dressed of 120, then 73, then 50 with the margin). On the other three it was 135, 137 and 129 of 180. The Jaco and the Panda stand at a fixed place, so in training their arm points moved by a few centimetres at most; for the other three they moved by 11 to 29 cm sideways. Training with shifted arm points may therefore help. It was not tried.
+- Seen after the test, so not proven: the shift cost the policy people only on the Jaco and the Panda (94 dressed of 120, then 73, then 50 with the margin). On the other three it was 135, 137 and 129 of 180. The Jaco and the Panda stand at a fixed place, so in training their arm points varied little (standard deviation 0.4 to 6 cm in the horizontal plane); for the other three it was 11 to 29 cm. Training with shifted arm points may therefore help. It was not tried.
 
 ## How large may the error be? (development people)
 
