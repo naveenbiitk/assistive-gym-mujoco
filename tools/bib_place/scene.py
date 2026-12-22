@@ -47,7 +47,8 @@ class Way:
     panel: float = 0.40                    # length of the closed part, m
     straps: float = 0.25                   # length of the open part: the two shoulder straps, m
     neck: float = 0.125                    # half the width of the opening, m
-    mass: Optional[float] = 0.14            # kg; None: 0.64 kg per square metre, as Dot's
+    mass: Optional[float] = 0.14            # kg; None: ``density`` times the area
+    density: float = 0.64                  # kg per square metre, as Dot's
     weights: float = 0.10                  # extra weight in the ends of the straps, kg together
     inner: int = 0                         # the hands hold the straps this many mesh columns inside their outer edge
     above: Optional[float] = None          # the hands pass this far above the shoulders, at most as high as they reach; None: at 1.123 m
@@ -160,7 +161,7 @@ class Bib:
                     tri += [(a, b, e), (a, e, c)]
         self.flat, self.triangles = np.array(self.flat), np.array(tri)
         area = sum(np.linalg.norm(np.cross(self.flat[b] - self.flat[a], self.flat[c] - self.flat[a])) / 2 for a, b, c in tri)
-        self.mass = 0.64 * area if w.mass is None else w.mass
+        self.mass = w.density * area if w.mass is None else w.mass
         self.held = [at[w.inner, nz - 1], at[nx - 1 - w.inner, nz - 1]]
         self.ends = [k for (i, j), k in at.items() if j >= nz - 2]
         self.rim = [k for (i, j), k in at.items() if j == nz - rows - 1 and abs(x[i]) < w.neck - 0.03]     # the lowest edge of the opening
