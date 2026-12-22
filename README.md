@@ -35,7 +35,7 @@ closer than the one `env.render()` uses, which is the original's GUI camera
 
 ## Cloth tasks
 
-Sleeves, a hospital gown and a blanket, all simulated as cloth. Each picture includes a run that worked; the
+Sleeves, a hospital gown, a blanket and a bib, all simulated as cloth. Each picture includes a run that worked; the
 success rates are next to it. The controllers are scripted, not learned, and read the simulator's state. Nothing here
 has been tried on a real robot or a real person.
 
@@ -46,6 +46,13 @@ the body covered, the head free and no hard pressing: 89 % (62 of 70 new people)
 a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 % (11)
 ([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
 [real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)).
+
+![Two Stretch robots lay a bib on a seated person and close it behind the neck](docs/images/cloth/bib-closed-behind-neck.gif)
+
+**Putting on a bib.** Two Stretch robots lay a bib on a person in a wheelchair and close its straps behind the neck with small magnets. At
+least 90 % of the chest covered, the face free and little pressure on the neck: 100 % (72 of 72 new people), without the closure 67 %
+(48). When the robots are 4 cm wrong about where the person is: 90 % (65). It does not yet fit very thick necks
+([PR 62](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/62)).
 
 ![One Baxter behind a wheelchair pulls a sleeve onto each arm of a seated person, front and side view](docs/images/cloth/baxter-both-sleeves.gif)
 
