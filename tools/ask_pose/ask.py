@@ -21,7 +21,8 @@ from tools.dressing_path.run import LIMITS, ROBOTS, sign_test
 
 GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps of 0.1 s at most; end of the script's plan; its speed backwards
 AWAY = dict(ramp=(92.0, 102.0), margin=0.04, low=(32.0, 42.0))      # ML at 4 cm from the arm instead of 2
-MID, LATE = 75, 145            # clock when the sleeve is halfway up the forearm (the robot backs off to here), and when a person who goes well is dressed
+MID = 75                                        # clock when the sleeve is halfway up the forearm: the robot backs off to here
+LATE = (32, 42), (145, 165)                     # clock when a person who goes well is dressed: ML goes round a low arm sooner than round a raised one
 # when: '' never, 'start', 'trouble' (from MID on: force over `at` times the robot's limit, or not dressed at LATE)
 # what: 'ask' or 'back'; first, then: the path before and after a pause; tries: pauses at most; to: the clock the robot backs off to, 0 is
 # 16 cm in front of the hand, the sleeve is off again. After the first pause the robot only
@@ -99,7 +100,7 @@ def run(env, seed, limit, when='', what='back', at=0.25, first='ML', then='ML', 
         t = see.iteration
         if n > until and pauses < tries:
             watch = when == 'trouble' and t > MID + 5
-            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= LATE else ''
+            w = 'start' if when == 'start' and n == 0 else 'force' if watch and force > at * limit else 'late' if watch and t >= np.interp(arm.angle(), *LATE) else ''
             if w:
                 pauses += 1
                 left = max(t - to, 0)
