@@ -30,6 +30,8 @@ PATHS = {
     'ML up far':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9),
     # as 'ML up far', but without the margin when the arm is bent and high (there the wide path alone keeps away)
     'ML up fit':  dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True),
+    # the same path as 'ML up fit' with another margin (cm), for the size of the camera's error
+    **{'fit %d' % c: dict(ramp=(92.0, 102.0), margin=0.01 * c, low=(32.0, 42.0), up=0.65, pull=0.9, fit=True) for c in (0, 1, 2, 3, 4)},
     'ML up 1cm':  dict(ramp=(92.0, 102.0), margin=0.01, low=(32.0, 42.0), up=0.65, pull=0.9),
     'ML up over': dict(ramp=(92.0, 102.0), margin=0.02, low=(32.0, 42.0), up=0.65, pull=1.1),
     'adaptive up far': dict(ramp=(92.0, 102.0), up=0.65, pull=0.9),            # the old path, going on in the same way
