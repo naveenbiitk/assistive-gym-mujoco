@@ -97,9 +97,9 @@ All four still pass. On these 119 the adaptive script does 111 at 90/45 and 98 a
 
 Codex (gpt-6.3-astra, read-only, once): "HOLDS WITH CAVEATS". It reproduced the counts and the four marks, and says marks 1 to 3 also pass by person. Its points are applied above:
 
-- The reason behind mark 4 is not supported, and one of its 4 people never had a bent elbow.
+- The reason behind mark 4 is not supported, and one of its 4 people never reached the bent pose (67.5 degrees instead of 105).
 - The ideal hand and the robots differ in sleeve direction and in what the force counts, so neither can be called better.
-- Straightening is not clearly worse by person, and the drop at 60 is not clear where a start pose exists.
+- For the adaptive script straightening is not clearly worse by person, and the drop at 60 is not clear where a start pose exists.
 - A missing start pose means that the search failed, not that the pose is impossible.
 - The earlier 121 of 150 cannot prove that the pair of angles is the cause.
 
