@@ -38,6 +38,12 @@ _C = lambda **k: _S(every=5, **{**dict(off=2, wander=1), **k})                  
 CAMERA = {'camera': _C(), 'camera, known grip': _C(known=True), 'camera, known grip, mean over 1 s': _C(known=True, avg=1.0), 'camera, known grip, mean over 3 s': _C(known=True, avg=3.0),
           'bad camera (4, 2 cm), known grip, mean over 3 s': _C(off=4, wander=2, known=True, avg=3.0)}
 
+# everything imperfect at once: the told arm is 2 cm off and wanders by 1 cm, a raised arm sinks all the way back; the new robots average the arm over 6 s
+_K = dict(off=2, wander=1, every=5, known=True, avg=3.0)
+_N = lambda path, sight=None: (path, BELOW, np.inf, 1.0, 6.0, sight)                              # noqa: E731
+LIFE = {'old robot': ('adaptive up far', 0.0, 0.0, 1.0), 'old robot, averages': ('adaptive up far', 0.0, 0.0, 1.0, 6.0), 'asks, no sight': _N('blind 0.75'), 'asks, perfect sight': _N('ML up fit'),
+        'asks, camera, stop 0.65': _N('ML up fit', _K), 'asks, camera, stop 0.7': _N('ML up fit 0.7', _K), 'asks, camera, stop 0.75': _N('ML up fit 0.75', _K)}
+
 
 class Eyes(Clock):
     """The environment with the sleeve as the robot sees it. How far the sleeve is up the arm comes from the seen middle of the sleeve and the told arm."""
@@ -130,7 +136,7 @@ def scene(job):
     for w in how:
         row = [p, robot, round(elbow, 1), round(raised, 1), round(size, 3), w]
         try:
-            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA}[w]) + [''])
+            out.append(row + run(env, p, LIMITS[name], *{**HOW, **TRY, **REAL, **MEAN, **SIGHT, **CAMERA, **LIFE}[w]) + [''])
         except Exception as x:
             out.append(row + [0, '', LIMITS[name]] + [''] * 10 + ['%s: %s' % (type(x).__name__, str(x)[:70])])
     env.close()
@@ -210,7 +216,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, list({'try': TRY, 'real': REAL, 'mean': MEAN, 'sight': SIGHT, 'camera': CAMERA, 'life': LIFE}.get(a.how, a.how.split(';')))) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
