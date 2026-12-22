@@ -1,0 +1,83 @@
+"""    python -m tools.bib_place.run --people 0-34 --ways 'dot' --workers 6 --out rows.csv
+    python -m tools.bib_place.run --summarize rows.csv
+"""
+import argparse
+import ast
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np                                                                                       # noqa: E402
+
+FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end', 'cover_min', 'face_max', 'cloth_n', 'cloth_rest_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'collar_end', 'seconds_task', 'lean_left', 'seconds', 'error')
+WAYS = {'dot': {}}
+
+
+def way_of(name):
+    """'gap' or a change of it: 'gap|taut=0|length=1.8'."""
+    base, *more = name.split('|')
+    return dict(WAYS[base], **{k: ast.literal_eval(v) for k, v in (m.split('=') for m in more)})
+
+
+def people_of(text):
+    """'0-20' or '3,4,30-34'."""
+    return [p for part in text.split(',') for lo, hi in [(part.split('-') * 2)[:2]] for p in range(int(lo), int(hi) + 1)]
+
+
+def episode(job, watch=None):
+    from tools.bib_place.scene import Bib, Way, person
+    seed, way = job
+    t, p = time.time(), person(seed)
+    row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), posture=p.posture, error='')
+    try:
+        row.update({k: round(float(v), 4) for k, v in Bib(seed, Way(**way_of(way))).run(watch).items()})
+    except Exception as x:                                                                               # noqa: BLE001
+        row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+    row['seconds'] = round(time.time() - t)
+    return row
+
+
+def good(r, share=0.9, force=12.0):
+    """At least ``share`` of the chest covered all the time after letting go, neck and face free, nobody pressed. The force limits are Dot's."""
+    return not r['error'] and float(r['cover_min']) >= share and float(r['face_max']) <= 0.02 and float(r['neck_n']) <= 0.1 and float(r['cloth_n']) <= force and max(float(r[k]) for k in ('robot_person_n', 'robots_n')) <= 1 and float(r['robot_chair_n']) <= 5
+
+
+def summarize(path):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    for way in dict.fromkeys(r['way'] for r in rows):
+        v = [r for r in rows if r['way'] == way]
+        ok = [r for r in v if not r['error']]
+        a = lambda k: np.array([float(r[k]) for r in ok] or [np.nan])                                    # noqa: E731
+        print('%-60s %3d people, %d stopped | good %3.0f %% (%d) | chest covered: mean %.0f, least %.0f %%, under 90: %d | face %d | neck pressed %d | cloth median %.1f, most %.1f N, over 12: %d | robot on person %d, chair %d' % (
+            way, len(v), len(v) - len(ok), 100 * sum(map(good, v)) / len(v), sum(map(good, v)), 100 * a('cover_min').mean(), 100 * a('cover_min').min(), (a('cover_min') < 0.9).sum(), (a('face_max') > 0.02).sum(),
+            (a('neck_n') > 0.1).sum(), np.median(a('cloth_n')), a('cloth_n').max(), (a('cloth_n') > 12).sum(), (a('robot_person_n') > 1).sum(), (a('robot_chair_n') > 5).sum()))
+        for k in ('posture', 'gender'):
+            print('    ' + ', '.join('%s %d of %d' % (x, sum(good(r) for r in v if r[k] == x), sum(r[k] == x for r in v)) for x in dict.fromkeys(r[k] for r in v)))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--people')
+    a.add_argument('--ways', default='dot')
+    a.add_argument('--workers', type=int, default=1)
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a = a.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    jobs = [(p, w) for p in people_of(a.people) for w in a.ways.split(';')]
+    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        for r in pool.imap_unordered(episode, jobs):
+            w.writerow(r)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()
