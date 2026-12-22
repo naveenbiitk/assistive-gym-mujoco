@@ -2,13 +2,15 @@
 
     python -m tools.ask_pose.rescore --rows tools/ask_pose/results/sleeves_test.csv --workers 8 --out rescored.csv
     python -m tools.ask_pose.rescore --summarize rescored.csv
+
+Rows of tools/ask_pose/where.py work too; their way is the path.
 """
 import argparse
 import csv
 import multiprocessing as mp
 import time
 
-from tools.ask_pose import whole
+from tools.ask_pose import where, whole
 from tools.dressing_path.ring import ring_up
 from tools.dressing_path.run import sign_test
 
@@ -25,15 +27,16 @@ def one(job):
         found[-1] = ring_up(env.unwrapped)
         return out
     whole.run = spy
+    fields, key = (where.FIELDS, 'path') if 'path' in rows[0] else (whole.FIELDS, 'how')
     try:
-        new = whole.scene((p, [r['how'].split(' | ')[0] for r in rows], sleeve))
+        new = [where.one((p, sleeve, r['path'], float(r['bend']))) for r in rows] if key == 'path' else whole.scene((p, [r['how'].split(' | ')[0] for r in rows], sleeve))
     finally:
         whole.run = real
     out = []
     for r, x, (a, b) in zip(rows, new, found):
-        n = dict(zip(whole.FIELDS, map(str, x)))
-        assert n['how'] == r['how'] and n['person'] == r['person']
-        out.append([n[k] for k in whole.FIELDS] + [round(a, 3), round(b, 3), int(all(n[k] == r[k] for k in ('peak_n', 'up_end', 'steps', 'raised_end', 'error')))])
+        n = dict(zip(fields, map(str, x)))
+        assert n[key] == r[key] and n['person'] == r['person']
+        out.append([n[k] for k in fields] + [round(a, 3), round(b, 3), int(all(n[k] == r[k] for k in ('peak_n', 'up_end', 'steps', 'error')))])
     return out
 
 
@@ -42,7 +45,9 @@ def summarize(path):
         rows = list(csv.DictReader(f))
     G = {}
     for r in rows:
-        G.setdefault(r['how'].split(' | ')[0], {})[r['person']] = r
+        if 'path' in r:
+            r['how'] = '%s | %s' % (r['path'], r['sleeve'])
+        G.setdefault(r['how'].split(' | ')[0], {})[r['person'], r.get('sleeve')] = r
     ways, ok = list(G), lambda r: not r['error'] and float(r['peak_n']) <= float(r['limit_n'])             # noqa: E731
     old, new, cross = (lambda r, k=k: int(ok(r) and float(r[k]) >= 0.6) for k in ('up_end', 'up_ring', 'up_cross'))
     print(len(rows), 'rows,', sum(bool(r['error']) for r in rows), 'errors, the same as stored:', sum(r['same'] == '1' for r in rows))
@@ -75,12 +80,14 @@ def main():
     jobs, t = {}, time.time()
     lo, hi = map(int, a.people.split('-')) if a.people else (0, 10 ** 9)
     with open(a.rows) as f:
-        for r in csv.DictReader(f):
+        stored = csv.DictReader(f)
+        fields = where.FIELDS if 'path' in stored.fieldnames else whole.FIELDS
+        for r in stored:
             if lo <= int(r['person']) <= hi:
-                jobs.setdefault((int(r['person']), r['how'].partition(' | ')[2] or 'usual'), []).append(r)
+                jobs.setdefault((int(r['person']), r['sleeve'] if 'path' in r else r['how'].partition(' | ')[2] or 'usual'), []).append(r)
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
-        w.writerow(whole.FIELDS + MORE)
+        w.writerow(fields + MORE)
         for rows in pool.imap_unordered(one, [(p, z, r) for (p, z), r in sorted(jobs.items())]):
             w.writerows(rows)
             f.flush()
