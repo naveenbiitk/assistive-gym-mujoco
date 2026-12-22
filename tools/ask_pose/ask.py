@@ -1,6 +1,6 @@
 """A dressing robot that notices trouble, pauses, and asks the person to raise the arm. Script `adaptive`, five robots.
 
-    python -m tools.ask_pose.ask --people 276000-276059 --how never,start,... --out dev.csv --workers 8
+    python -m tools.ask_pose.ask --people 276000-276059 --how 'never;start;...' --out dev.csv --workers 8
     python -m tools.ask_pose.ask --summarize dev.csv
 
 Every person is another case: own robot, size, elbow, arm height, start, sex and impairment. All ways of `HOW` start from the same reset.
@@ -23,18 +23,13 @@ GOAL, STEPS, PLAN, BACK = 45.0, 400, 200, 2          # degrees to ask for; steps
 # when: '' never, 'start', 'trouble' (force over `at` times the robot's limit, or not dressed when the clock passes `late`)
 # what: 'ask' or 'back'; to: the clock value the robot backs off to; path: the path after it; tries: pauses at most. After the first pause the
 # robot only backs off, so 'ask' and 'back' differ in nothing but the first answer to the same trouble.
-HOW = {
-    'never': dict(when=''),
-    'start': dict(when='start', what='ask'),
-    'start back 85': dict(when='start', what='ask', to=85, tries=4),
-    'ask hold': dict(when='trouble', what='ask', to=200, tries=3),
-    'ask 85': dict(when='trouble', what='ask', to=85, tries=3),
-    'ask 60': dict(when='trouble', what='ask', to=60, tries=3),
-    'back 85': dict(when='trouble', what='back', to=85, tries=3),
-    'back 60': dict(when='trouble', what='back', to=60, tries=3),
-    'back 85 wide': dict(when='trouble', what='back', to=85, tries=3, path='wide slow'),
-    'back 60 wide': dict(when='trouble', what='back', to=60, tries=3, path='wide slow'),
-}
+HOW = {'never': dict(when=''), 'start': dict(when='start', what='ask')}
+for _at in (0.1, 0.25, 0.5):
+    HOW['start, back %g' % _at] = dict(when='start', what='ask', at=_at, to=85, tries=4)
+    for _what in ('ask', 'back'):
+        for _to in (85, 60):
+            HOW['%s %d %g' % (_what, _to, _at)] = dict(when='trouble', what=_what, at=_at, to=_to, tries=3)
+    HOW['back wide %g' % _at] = dict(when='trouble', what='back', at=_at, to=85, tries=3, path='wide slow')
 FIELDS = ('person', 'robot', 'elbow', 'raised', 'size', 'how', 'dressed', 'peak_n', 'limit_n', 'steps', 'pauses', 'asked_at', 'why', 'peak_before',
           'raised_real', 'raised_end', 'best_m', 'gender', 'impairment', 'error')
 
@@ -85,7 +80,7 @@ class Arm:
             self.u.sim.data.ctrl[self.h.actuators] = q
 
 
-def run(env, seed, limit, when='', what='ask', at=0.5, late=150, to=200, path='adaptive', tries=1, wait=40, trace=None):
+def run(env, seed, limit, when='', what='ask', at=0.5, late=160, to=200, path='adaptive', tries=1, wait=40, trace=None):
     from tools.dressing_path.teacher import PATHS, PathTeacher
     env.reset(seed=seed)
     u = env.unwrapped
@@ -170,7 +165,7 @@ def summarize(path, base='never'):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--people')
-    a.add_argument('--how', default=','.join(HOW))
+    a.add_argument('--how', default=';'.join(HOW))
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--trace', help='folder for one file per episode: step, clock, force, progress, arm, forearm in, upper arm in')
@@ -180,7 +175,7 @@ def main():
     if a.summarize:
         return summarize(a.summarize, a.base)
     lo, _, hi = a.people.partition('-')
-    jobs, t = [(p, a.how.split(','), a.trace) for p in range(int(lo), int(hi or lo) + 1)], time.time()
+    jobs, t = [(p, a.how.split(';'), a.trace) for p in range(int(lo), int(hi or lo) + 1)], time.time()
     with open(a.out, 'x', newline='') as f, mp.Pool(a.workers, maxtasksperchild=8) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
