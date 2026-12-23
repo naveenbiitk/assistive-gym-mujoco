@@ -1,0 +1,237 @@
+"""Two ideal hands put the gown on: the script, without a robot (card 359).
+
+What it knows, as in the sleeve cards: where the person's arms are, all wrong by the same 2 cm, and where the gown is.
+"""
+import mujoco
+import numpy as np
+
+from assistive_mujoco.envs.human_creation import body_name
+from tools.generalization import variants
+from tools.gown.people import person_of
+from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, up_the_arm
+
+WAY = dict(hold='seam', pose='forward', lead='ring', together=0.05, start=0.10, v=0.10, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.03, over=0.02, back=0.09, high2=0.10, vover=0.10,
+           calm=1e9, stop=1e9, neck=0, stages=3, limit=20.0, after=4.0, wrong=0.02)
+TURN = 1.0                                              # rad/s, the most a hand turns
+
+
+def scene_of(number, way):
+    """The scene with this person's body and arms; models are not kept, every person has their own."""
+    left, right, tall, thick = person_of(number, way['pose'])
+
+    def make_human(cls):
+        from assistive_mujoco.envs.dressing import LEFT_ARM_JOINTS
+        from assistive_mujoco.envs.human_params import RIGHT_ARM_JOINTS
+        from tools.gown.scene import both_arms
+        return variants._GenderSizedHuman(LEFT_ARM_JOINTS + RIGHT_ARM_JOINTS, both_arms(left, right), tall, thick, {})
+    name = 'Gown_%d_%s_%s' % (number, way['pose'], way['hold'])
+    return type(name, (GownEnv,), dict(make_human=classmethod(make_human), GOWN=way['hold'], __module__=__name__, __qualname__=name))
+
+
+def capped(v, most):
+    return v * min(1.0, most / max(float(np.linalg.norm(v)), 1e-9))
+
+
+def turning(a, b):
+    """The shortest rotation (matrix) from direction ``a`` to ``b``."""
+    v, c = np.cross(a, b), float(a @ b)
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + c) if c > -0.999 else np.diag([-1.0, -1.0, 1.0])
+
+
+class Dresser:
+    def __init__(self, number, take=None, **way):
+        self.way = w = dict(WAY, **way)
+        from assistive_mujoco.envs.env import _MODEL_CACHE
+        _MODEL_CACHE.clear()
+        e = self.env = scene_of(number, w)()
+        e.reset(seed=number)
+        self.g, self.d, self.take = e.gown, e.sim.data, take
+        n = np.random.default_rng([341, number]).normal(size=3)
+        self.wrong = w['wrong'] * n / np.linalg.norm(n)
+        self.t, self.now, self.peak, self.phase, self.log = 0, 0.0, 0.0, 'hang', []
+        self.peaks, self.closed = {}, False
+        self.hand, self.goal, self.width, self.look = {}, {}, {}, {}
+        self.hang()
+
+    # ---------------------------------------------------------------- what it sees
+    def arm(self, s):
+        a = Arm(self.env, s)
+        for k in ('shoulder', 'elbow', 'wrist', 'tip'):
+            setattr(a, k, getattr(a, k) + self.wrong)
+        return a
+
+    def opening(self, s):
+        return self.g.ring(s, self.way['lead']).mean(axis=0)
+
+    # ---------------------------------------------------------------- the hands
+    def hang(self):
+        """The gown hangs from both hands in front of the finger tips, not touching the person, for 1.5 s."""
+        g, w = self.g, self.way
+        arms = {s: self.arm(s) for s in SIDES}
+        front = np.mean([arms[s].tip + w['start'] * arms[s].along for s in SIDES], axis=0)
+        front[1] = min([arms[s].tip[1] for s in SIDES] + [-0.72]) - w['start']           # and in front of the feet
+        off = front - np.mean([g.ring(s, 'armhole', g.vertices).mean(axis=0) for s in SIDES], axis=0)
+        g.place(g.vertices + off)
+        for s in SIDES:
+            self.hand[s] = g.hold[s][1] + off
+            self.goal[s] = self.hand[s].copy()
+            self.width[s] = self.look[s] = g.hold[s][2].copy()                 # the direction of the clamp's width, now and wanted
+        self.long = {s: float((g.vertices[g.corner(s)] - g.hold[s][1]) @ g.hold[s][2]) for s in SIDES}       # m from the hand to the corner it carries
+        self.put()
+        self.env.sim.substep_hooks[:] = [self.move]
+        self.env.sim.forward()
+        for _ in range(15):
+            self.step()
+        self.rest = {s: self.hand[s] - self.opening(s) for s in SIDES}
+
+    def put(self):
+        for s in SIDES:
+            i = self.g.mocap[s]
+            self.d.mocap_pos[i] = self.hand[s]
+            mujoco.mju_mat2Quat(self.d.mocap_quat[i], turning(self.g.hold[s][2], self.width[s]).ravel())
+
+    def move(self):
+        for s in SIDES:
+            self.hand[s] = self.hand[s] + capped(self.goal[s] - self.hand[s], SPEED * self.env.sim.timestep)
+            w = self.width[s] + capped(self.look[s] - self.width[s], TURN * self.env.sim.timestep)
+            self.width[s] = w / np.linalg.norm(w)
+        self.put()
+
+    def step(self):
+        e, self.caps = self.env, self.capsules()
+        e.update_human_targets()
+        e.sim.step()
+        self.t += 1
+        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms)))
+        self.peak = max(self.peak, self.now)
+        self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), self.now)
+        if self.take is not None and self.t % 2 == 0:
+            self.film()
+
+    def film(self):
+        focus = [[x, y, z] for x in (-0.45, 0.45) for y, z in ((0.25, 1.45), (-0.75, 0.45))]
+        self.take.add(self.env.sim.model, self.d, focus, 'Hospital gown, two ideal hands', 'plain', '%.0f s   %.1f N   %s' % (self.t / 10, self.now, self.phase))
+
+    def pace(self):
+        """1 while the cloth presses less than ``calm`` (N), down to 0 at ``stop``."""
+        c, s = self.way['calm'], self.way['stop']
+        return float(np.clip((s - self.now) / max(s - c, 1e-9), 0, 1)) if s < 1e8 else 1.0
+
+    def capsules(self):
+        """The parts of the person the hands keep away from: (one end, other end, radius), as the hands take them to be."""
+        m, out = self.env.sim.model, []
+        for g in self.env.human_geoms:
+            part = m.body(m.geom_bodyid[g]).name.split('/')[-1]
+            if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_CAPSULE and part.endswith(('upperarm', 'forearm', 'pecs', 'neck', 'chest')):
+                x, along = self.d.geom_xpos[g] + self.wrong, self.d.geom_xmat[g].reshape(3, 3)[:, 2] * m.geom_size[g][1]
+                out.append((x - along, x + along, m.geom_size[g][0]))
+            elif part == 'head' and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_CAPSULE:
+                x = self.d.geom_xpos[g] + self.wrong
+                out.append((x, x, float(np.linalg.norm(m.geom_size[g][:2]))))
+        return out
+
+    def keep_clear(self, goal, width, long):
+        """``goal`` moved so far that no part of the clamp comes closer to the person than ``clear`` (m)."""
+        for _ in range(3):
+            push = np.zeros(3)
+            for a, b, r in self.caps:
+                for x in (0.0, 0.5, 1.0):
+                    p, ab = goal + x * long * width, b - a
+                    q = a + np.clip((p - a) @ ab / max(ab @ ab, 1e-12), 0, 1) * ab
+                    d = float(np.linalg.norm(p - q))
+                    if d < r + self.way['clear'] and (r + self.way['clear'] - d) > np.linalg.norm(push):
+                        push = (r + self.way['clear'] - d) * (p - q) / max(d, 1e-9)
+            if not push.any():
+                break
+            goal = goal + push
+        return goal
+
+    # ---------------------------------------------------------------- the script
+    def dress(self):
+        """The openings go in front of the finger tips, over the hands, along the forearms and up the upper arms, both sides together."""
+        w, at, done = self.way, {s: 0.0 for s in SIDES}, {}
+        self.phase = 'opening to the hands'
+        ready, left_over = {s: False for s in SIDES}, {s: 0.0 for s in SIDES}
+        for _ in range(int(w['limit'] * 10)):
+            for s in SIDES:
+                a = self.arm(s)
+                way = np.array([a.tip + w['thread'] * a.along, a.tip, a.elbow, a.elbow + w['reach'] * (a.shoulder - a.elbow)])
+                way[2:, 2] += w['lift']
+                far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
+                target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
+                miss = target - self.opening(s)
+                if not ready[s]:
+                    ready[s] = np.linalg.norm(miss) < 0.03 or self.t > 60
+                if not all(ready.values()):
+                    left_over[s] = far[-1]
+                else:
+                    self.phase = 'up the arms'
+                    lag = min(1.0, max(0.0, 1.5 - np.linalg.norm(miss) / 0.08))
+                    other = left_over['right' if s == 'left' else 'left']
+                    lead = max(0.0, other - (far[-1] - at[s])) / w['together']                       # how far this side is ahead of the other
+                    at[s] = min(at[s] + w['v'] * 0.1 * self.pace() * lag * max(0.0, 1.0 - lead), far[-1])
+                    left_over[s] = far[-1] - at[s]
+                    if at[s] >= far[-1]:
+                        done.setdefault(s, self.t)
+                self.goal[s] = target + self.rest[s] + w['gain'] * capped((self.hand[s] - self.opening(s)) - self.rest[s], w['pull'])
+                self.goal[s] = self.keep_clear(self.goal[s], self.look[s], self.long[s])
+            self.step()
+            if len(done) == 2 and self.t > max(done.values()) + 8:
+                break
+        self.held = [up_the_arm(self.env, s) for s in SIDES]
+
+    def neck_at(self):
+        return self.d.xpos[self.env.sim.model.body(body_name('neck')).id] + self.wrong
+
+    def shoulder_radius(self):
+        m = self.env.sim.model
+        return float(max(m.geom_size[g][0] for g in self.env.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('_pecs')))
+
+    def over(self):
+        """The hands go up over the shoulders and to the back of the neck; there the gown's two corners snap together, if it has a closure."""
+        w, self.phase = self.way, 'over the shoulders'
+        long, at = self.long, 0.0
+        begin = {s: (self.hand[s].copy(), self.hand[s] + long[s] * self.width[s]) for s in SIDES}
+        thick = self.shoulder_radius()
+        for _ in range(100):
+            for s in SIDES:
+                a, n, out = self.arm(s), self.neck_at(), 1 if s == 'left' else -1
+                top = a.shoulder + [0, 0, thick + w['above']]
+                hand = [begin[s][0], top + [0, 0, 0.02], top]
+                tip = [begin[s][1], top + [-0.05 * out, 0.02, 0.10], n + [out * w['over'], w['back'], w['high2']]]
+                far = float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
+                b, c = (np.array([np.interp(at, (0, 0.5, 1), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
+                self.look[s] = (c - b) / np.linalg.norm(c - b)
+                self.goal[s] = c - long[s] * self.look[s]
+            self.step()
+            behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) for s in SIDES)
+            if at >= 1 and behind < 0.01:
+                break
+            if behind < 0.04:
+                at = min(1.0, at + w['vover'] * 0.1 / far * self.pace())
+            self.closed = self.closed or bool(w['neck']) and at > 0.8 and self.g.close_neck(w['neck'])
+            if self.closed:
+                break
+        if self.closed:
+            for _ in range(5):
+                self.step()
+
+    def let_go(self):
+        self.phase = 'let go'
+        for s in SIDES:
+            self.g.let_go(s)
+            self.goal[s] = self.hand[s] + [0, 0.05, 0.15]
+        for _ in range(int(self.way['after'] * 10)):
+            self.step()
+        self.after = [up_the_arm(self.env, s) for s in SIDES]
+
+    def run(self):
+        self.dress()
+        self.over_up, self.after = self.held, [0.0, 0.0]
+        if self.way['stages'] < 2:
+            return self
+        self.over()
+        self.over_up = [up_the_arm(self.env, s) for s in SIDES]
+        self.let_go()
+        return self

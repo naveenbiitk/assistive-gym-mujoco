@@ -1,0 +1,80 @@
+"""python -m tools.gown.run --people 500000-500015 --ways "hold=shoulder;hold=corner,over=0.08" --out rows.csv [--workers 4]
+python -m tools.gown.run --summarize rows.csv
+
+A way is a list of settings of tools/gown/hands.py, "" the script as it stands."""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np                                                                                       # noqa: E402
+
+FIELDS = ('way', 'person', 'sex', 'impairment', 'held_l', 'held_r', 'over_l', 'over_r', 'after_l', 'after_r', 'peak', 'peak_on', 'peak_over', 'peak_after', 'closed', 'seconds', 'wall', 'error')
+UP, FORCE = 0.6, 10.0
+
+
+def settings(way):
+    out = {}
+    for kv in filter(None, way.split(',')):
+        k, v = kv.split('=')
+        try:
+            out[k] = float(v)
+        except ValueError:
+            out[k] = v
+    return out
+
+
+def episode(job):
+    from tools.gown.hands import Dresser
+    way, person = job
+    t = time.time()
+    try:
+        r = Dresser(person, **settings(way)).run()
+        p = r.peaks
+        return (way, person, r.env.gender, r.env.impairment, *np.round(r.held + r.over_up + r.after, 2), round(r.peak, 1), round(p.get('up the arms', 0), 1),
+                round(p.get('over the shoulders', 0), 1), round(p.get('let go', 0), 1), int(r.closed), r.t / 10, round(time.time() - t, 1), '')
+    except Exception as e:                                                                               # noqa: BLE001
+        return (way, person, '', '') + (0,) * 6 + (999, 999, 999, 999, 0, 0, round(time.time() - t, 1), '%s: %s' % (type(e).__name__, str(e)[:90]))
+
+
+def summarize(path):
+    with open(path) as f:
+        R = list(csv.DictReader(f))
+    ways = list(dict.fromkeys(r['way'] for r in R))
+    x = lambda r, *k: [float(r[j]) for j in k]                                                            # noqa: E731
+    print('%-52s %4s %5s %5s %6s %6s %6s | %s' % ('way', 'n', 'held', 'after', '<=10N', 'good', 'medN', 'median peak on/over/after, middle sleeve held/after'))
+    for w in ways:
+        v = [r for r in R if r['way'] == w]
+        held, after = [min(x(r, 'held_l', 'held_r')) >= UP for r in v], [min(x(r, 'after_l', 'after_r')) >= UP for r in v]
+        soft = [float(r['peak']) <= FORCE for r in v]
+        med = lambda *k: np.median([x(r, *k) for r in v])                                                 # noqa: E731
+        print('%-52s %4d %5d %5d %6d %6d %6.1f | %.1f %.1f %.1f  %.2f %.2f %s' % (w or 'as it stands', len(v), sum(held), sum(after), sum(soft), sum(a and s for a, s in zip(after, soft)), med('peak'),
+              med('peak_on'), med('peak_over'), med('peak_after'), med('held_l', 'held_r'), med('after_l', 'after_r'), 'errors %d' % sum(bool(r['error']) for r in v) if any(r['error'] for r in v) else ''))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--people')
+    p.add_argument('--ways', default='')
+    p.add_argument('--out')
+    p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--summarize')
+    a = p.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    lo, _, hi = a.people.partition('-')
+    jobs = [(w, k) for k in range(int(lo), int(hi or lo) + 1) for w in a.ways.split(';')]
+    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
+        out = csv.writer(f)
+        out.writerow(FIELDS)
+        for r in pool.imap_unordered(episode, jobs):
+            out.writerow(r)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()
