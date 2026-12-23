@@ -112,6 +112,9 @@ knock on the spoon while it leaves (half of these people for 5 ms or less, middl
 - **The camera part took the shoulder for the chin** in 4 of 100 practice people, so it never saw their mouth open. Repaired before the test.
 - A stiff arm fed 0 of the first 4 practice people: the lips pushed the food off the spoon. The springs in the holder solved it.
 
+After the test one thing in the code changed: `make_mouths.py` loads a package that only the making of `mouths.npz` needs later, so that the automatic checks run without it.
+16 practice rows, told and by sight, are exactly the same before and after.
+
 ## Weak spots and what is not tested
 
 - One spoon of food, eight balls of 5 mm, no soft or sticky food, no swallowing, no chewing, no saliva.

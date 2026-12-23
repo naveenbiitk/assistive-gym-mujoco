@@ -6,14 +6,11 @@ pieces of skin, lips, palate, tongue, cheeks and teeth can be touched. Card 364'
 """
 import sys
 
-import fast_simplification
 import numpy as np
-from matplotlib.path import Path
 from scipy.cluster.vq import kmeans2
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
-from tools.sight.make_faces import INNER_LIPS, LANDMARKS, load
 
 OUTER_LIPS = [5708, 5695, 2081, 0, 4275, 6200, 6213, 6346, 6461, 5518, 5957, 5841]          # Multi-PIE 49 to 60
 MOVES = ('jawOpen', 'mouthPucker', 'mouthSmile_L', 'mouthSmile_R', 'eyeBlink_L', 'eyeBlink_R')
@@ -45,6 +42,9 @@ def hinge(points, moved):
 
 
 def main(clone, out):
+    import fast_simplification                                  # only needed to make the file, not to use it
+    from matplotlib.path import Path
+    from tools.sight.make_faces import INNER_LIPS, LANDMARKS, load
     folder = clone + '/FaceXModel/'
     mean, polygons = load(folder + 'generic_neutral_mesh.obj')
     opened = load(folder + 'jawOpen.obj')[0] - mean
