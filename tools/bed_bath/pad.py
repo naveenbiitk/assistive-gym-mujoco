@@ -38,7 +38,7 @@ def sponge(p, name, at, n, rub):
 class Pad(hands.Hug):
     lying = False
     speed = 0.12
-    more = 0.0
+    more, presses = 0.0, 0.0
 
     def add_washer(self, s):
         self.shape = None
@@ -84,7 +84,7 @@ class Pad(hands.Hug):
         if want > 1e-6:                                                # pressed on through the soft mount; a force sensor in it tells how hard, and the carrier slowly corrects
             n = p / want
             f = -GENTLE * self.d.qpos[self.mount[:3]]
-            felt = math.copysign(np.linalg.norm(f), f @ n)             # all of it, also what the sponge drags and what pushes along the arm
+            self.presses = felt = math.copysign(np.linalg.norm(f), f @ n)                                                               # all of it, also what the sponge drags and what pushes along the arm
             self.more = min(FAR, max(-FAR, self.more + (want - felt) / GENTLE * dt / CORRECT))
             p = p / GENTLE + self.more * n
         else:

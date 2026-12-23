@@ -88,7 +88,8 @@ class Robot:
         d.qpos[self.adr] = q
         self.q0 = self.q1 = np.array(q)
 
-    near, stuck, waits = None, False, 0                                          # how much room a posture has; how often it had to stand still for want of room
+    strong = False
+    near, stuck, waits = None, 0, 0                                              # how much room a posture has; how often it had to stand still for want of room
     halt, shown, rate = False, 0.0, 1.0                                # it waits where it is on its way; and how fast it goes, compared with the plan
 
     def lead(self, d, x, R, dt):
@@ -101,14 +102,18 @@ class Robot:
                 self.clock += TICK * dt * self.rate
                 self.shown = self.shown if self.halt else self.clock
                 rest = np.array([np.interp(self.shown, self.plan[0], self.plan[1][:, i]) for i in range(7)])
-                now, most, self.stuck = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt, False
-                for share in (0.3, 0.0):                               # its spare joint keeps to the posture that it thought of, unless a link would come too near; then only the tool goes on
-                    self.q1, self.off, _ = self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=share, pull=1.0)
+                now, most = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt
+                ways = [lambda: self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=0.3, pull=1.0)[:2],                      # its spare joint keeps to the posture that it thought of;
+                        lambda: self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=0.0)[:2],                                # if a link would come too near, only the tool goes on;
+                        lambda: (self.q0 + 0.5 * (rest - self.q0) * min(1.0, float(np.min(most / np.maximum(np.abs(rest - self.q0), 1e-9)))), self.off)]    # or it goes back to that posture, if the sponge does not press hard already
+                for go in ways[:2] if self.strong else ways:
+                    self.q1, self.off = go()
                     room = self.near(self.q1)
-                    if room > NEAREST or room >= now:
+                    if room > NEAREST or room >= now + 1e-5:
+                        self.stuck = 0
                         break
                 else:                                                  # and if that is too near as well, it stops where it is
-                    self.q1, self.stuck = self.q0, True
+                    self.q1, self.stuck = self.q0, self.stuck + 1
                     self.waits += 1
             self.last = np.array(x)
         self.drive(d, dt)
@@ -140,6 +145,7 @@ OPTIONS += [(side, lean, where) for side in (0.0, 0.2, 0.3, 0.4, 0.6, -0.2, -0.4
 FIRST, MOST = 5, 14                                                              # it always thinks through the first ones, and then those that reach most of the skin, so many in all
 LOSS, UNSURE = 30.0, 4.0                                               # what a metre that the hook does not reach costs, all six lines together; and it does not start with a plan worse than this
 GIVES = 1 / hands.GENTLE + 0.0035                                      # m/N: where it presses, the soft mount gives way, and the sponge
+PATIENCE = 12                                                          # hundredths of a second that it waits for room, as a trembling arm may give it a moment later
 NEAREST = 0.005                                                        # m: it makes no move that brings a link nearer than this to the person, the bed or the other robot
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
 TOUCH = 0.005                                                          # m: nearer than this counts as a contact
@@ -295,7 +301,7 @@ class TwoRobots:
         self.twin.how = self.how
         return self.twin.ends_of(*a)
 
-    swung = None
+    swung, was, begun = None, '', 0.0
 
     def seen(self):
         return super().seen() if self.swung is None else self.swung
@@ -310,7 +316,10 @@ class TwoRobots:
         self.wash_goal = x, R
 
     def control(self, u):
+        more = self.more
         super().control(u)
+        if self.washes.stuck or self.washes.off > 0.004:               # while the robot is not where it should be, too little force is no reason to press harder
+            self.more = min(self.more, more)
         d, dt = self.d, self.m.opt.timestep
         for r, flange, joints, k in ((self.holds, self.flange_h, self.cuffs, hands.STIFF), (self.washes, self.flange_w, self.mount[:3], hands.GENTLE)):
             r.load[:3] += (-k * d.xmat[flange].reshape(3, 3) @ d.qpos[joints] - r.load[:3]) * dt / 0.05
@@ -323,10 +332,14 @@ class TwoRobots:
         elif self.wash_goal is None:
             self.washes.lead_joints(d, self.washes.q1, dt)
         else:
-            if self.washes.stuck and self.heading and not self.held:   # the arm is never quite where it thought it would be: here the sponge goes no further that way
+            if self.stage != self.was:
+                self.was, self.begun = self.stage, self.along[1] if self.along else 0.0
+            if self.washes.stuck >= PATIENCE and self.heading and not self.held:                                                      # the arm is never quite where it thought: the sponge goes no further that way
                 key, s = self.along
                 lo, hi = self.stops.get(key, (-9.0, 9.0))
-                self.stops[key] = (lo, s) if self.heading > 0 else (s, hi)
+                if min(s - lo, hi - s, abs(s - self.begun)) > 0.05:    # but where it has just begun, or comes back, it only waits
+                    self.stops[key] = (lo, s) if self.heading > 0 else (s, hi)
+            self.washes.strong = self.presses > 1.2 * self.push
             self.washes.halt = bool(self.heading and self.held)
             self.washes.lead(d, *self.wash_goal, dt)
 

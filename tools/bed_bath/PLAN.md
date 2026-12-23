@@ -39,6 +39,8 @@ usual thickness. Practice used numbers below 1000. The test uses 710000 and up, 
 | `robots:wrong=0.02`, `0.04` | robots are told shoulder, elbow and wrist wrong by 2 and 4 cm, each in its own direction | the first 40 |
 | `robots:rub=0.2`, `0.9` | very slippery and very sticky wet skin (0.4 otherwise) | the first 40 |
 
+`reach.py` (first 40 people) only looks at geometry: how much of the lifted arm the washing robot could reach with a flat sponge at its wrist instead of the hook.
+
 ## Pass marks
 
 1. **Robots:** at least 90 of 100 people good, and at least 16 of 20 in every group.
@@ -47,5 +49,10 @@ usual thickness. Practice used numbers below 1000. The test uses 710000 and up, 
 4. **Slippery and sticky:** at least 32 of 40 good for each.
 
 `hands`, `gripper`, `sponge` and the other errors have no mark; they show what the robots cost and whether a simpler or a cleverer tool would do.
+
+## What I expect
+
+In practice 36 of 39 people were good. All three misses had an elbow that stays bent beyond 65 degrees, and about a third of that group is like that. So mark 1 may be missed in the group
+`elbow stays bent`. The marks stay as they are.
 
 Not in the test: how the cuff is closed round the hand, soft skin, water and soap, a person who moves on purpose, a camera that finds the arm.
