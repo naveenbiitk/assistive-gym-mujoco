@@ -1,7 +1,10 @@
-"""A robot takes one sleeve off a sitting person (card 339). The sleeve is first put on by our own script; the robot keeps its hold on
-the sleeve's shoulder end and pulls it down the arm, or lets go and pulls at the cuff.
+"""A robot takes one sleeve off a sitting person (card 339).
 
-    python -m tools.sleeve_off.run --people 185100-185139 --arms same,bent --ways back --workers 4 --out rows.csv
+Before: our own script puts the sleeve on, the robot lets go and goes back to where it started, the person moves the arm. The shoulder end
+stays where it is on the upper arm, as if the rest of the garment held it; a loose sleeve would slide down to the elbow. Then the task
+begins: the robot takes an edge of the sleeve, pulls the sleeve off and is judged by whether the arm is out and by the force meanwhile.
+
+    python -m tools.sleeve_off.run --people 185100-185139 --arms same,low --ways 'top;cuff' --workers 4 --out rows.csv
     python -m tools.sleeve_off.run --summarize rows.csv
 """
 import argparse
@@ -20,11 +23,8 @@ from tools.dressing_path.run import CONDS, ROBOTS                               
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'seconds', 'error')
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
-    'back': dict(),                                                     # the hand goes back the way it came
-    'back slow': dict(speed=0.6),
-    'along': dict(own=True),                                            # a path of its own along the arm, round the outside of the elbow
-    'cuff': dict(cuff=True),                                            # let go, take the cuff's edge and pull it along the forearm and off the hand
-    'cuff slow': dict(cuff=True, speed=0.6),
+    'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
+    'cuff': dict(edge='cuff'),                                          # take the cuff's edge and pull it along the forearm and off the hand
 }
 ARMS = {                                                                # what the person does with the arm between putting on and taking off, degrees
     'same': {},
@@ -32,11 +32,11 @@ ARMS = {                                                                # what t
     'low': dict(shoulder_x=25),
     'bent and low': dict(elbow=-30, shoulder_x=25),
 }
-STEPS, BEYOND = 240, 0.30                                               # most steps for taking off (0.1 s each); how far past the finger tips the hand goes, m
+STEPS = 240                                                             # most steps for pulling, 0.1 s each
 
 
 def way_of(name):
-    """'back' or a change of it: 'back|speed=0.8'."""
+    """'cuff' or a change of it: 'cuff|speed=0.8'."""
     import ast
     base, *more = name.split('|')
     return dict(WAYS[base], **{k: ast.literal_eval(v) for k, v in (m.split('=') for m in more)})
@@ -90,58 +90,64 @@ def toward(u, t, goal):
     return _damped_pos_ik(t.jpos[:, u.robot_dofadr], 2.5 * (goal - d.site_xpos[u.ee_site]), u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()).astype(np.float32)
 
 
-def take_cuff(u, t, go, side=(0, 0, 1), ahead=0.08, above=0.07, rise=0.08):
-    """The hand lets go of the shoulder end, rises, goes over the cuff, down to it and takes hold; returns where it is then."""
-    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
-    u.sleeve.release()
-    goal = ee() + [0, 0, rise]
-    for _ in range(12):
-        go(toward(u, t, goal))
-    points = u.sleeve.cuff_points(side)
-    _, e, w, _ = arm_line(u)
-    away = ahead * (w - e) / np.linalg.norm(w - e) + [0, 0, above]     # the hand is over the forearm, on the side of the person's hand, not over the elbow
-    for high, steps in ((0.06, 60), (0.0, 25)):
-        for _ in range(steps):
-            goal = u.sleeve.positions()[points[1]] + away + [0, 0, high]
-            go(toward(u, t, goal))
-            if np.linalg.norm(goal - ee()) < 0.015:
-                break
-    u.sleeve.hold_cuff(points, ee())
-    return [ee()]
-
-
-class Off:
+class Walk:
     """Moves the hand along a list of points, a given distance per step."""
 
-    def __init__(self, u, teacher, trail, own=False, speed=1.0, step=0.012, past=0.0, lift=0.0, up=0.0, cuff_line=False):
-        self.u, self.t = u, teacher
-        s, e, w, tip = arm_line(u)
-        along = (tip - e) / np.linalg.norm(tip - e)
-        if cuff_line:                                                   # the cuff's middle goes along the arm: round the elbow if it is above it, then along the forearm
-            c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
-            above = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
-            pts = [trail[-1]] + ([e - past * along + [0, 0, lift] + trail[-1] - c] if above else []) + [tip + trail[-1] - c + [0, 0, up]]
-        elif own:                                                         # the dressing script's own line for the arm as it is now, backwards
-            pts = [trail[-1]] + [line_of(teacher, (s, e, w), g, past, lift, u) + teacher.offset + [0, 0, up] for g in np.linspace(1.6, 0, 33)]
-        else:
-            pts = trail[::-1]
-        pts = np.array(list(pts) + [np.asarray(pts[-1]) + BEYOND * along])
+    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None):
+        self.u, self.t, self.miss = u, teacher, 1.0
+        pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         keep = np.concatenate([[True], np.diff(far) > 1e-9])
-        self.pts, self.far, self.at, self.step = pts[keep], far[keep], 0.0, step * speed
+        self.pts, self.far, self.at, self.step, self.feel = pts[keep], far[keep], 0.0, step * speed, feel
 
     def action(self):
-        u, t = self.u, self.t
-        ee = u.sim.data.site_xpos[u.ee_site].copy()
         goal = np.array([np.interp(self.at, self.far, self.pts[:, k]) for k in range(3)])
-        self.miss = float(np.linalg.norm(goal - ee))
+        self.miss = float(np.linalg.norm(goal - self.u.sim.data.site_xpos[self.u.ee_site]))
         if self.miss < 0.06:                                            # it waits when the arm cannot follow
-            self.at = min(self.at + self.step, self.far[-1])
-        return toward(u, t, goal)
+            slower = 1.0 if self.feel is None else float(np.clip(2 - 2 * self.u.sleeve.pull() / self.feel, 0.1, 1))      # from half of ``feel`` N on slower, at ``feel`` a tenth
+            self.at = min(self.at + self.step * slower, self.far[-1])
+        return toward(self.u, self.t, goal)
 
     @property
     def done(self):
         return self.at >= self.far[-1] and self.miss < 0.03
+
+
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None):
+    """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
+    path, goes down to the edge, takes it, and pulls; past the finger tips it turns towards the robot (``turn``), where it can reach further.
+    Returns how far it was behind its goal at the end."""
+    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
+    s, e, w, tip = arm_line(u)
+    along = (tip - e) / np.linalg.norm(tip - e)
+    points = u.sleeve.points(edge, side)
+    away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
+    line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
+    goal = u.sleeve.positions()[points[1]] + away
+    near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
+    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
+    for _ in range(150):
+        go(walk.action())
+        if walk.done:
+            break
+    u.sleeve.release()                                                  # the garment lets go of the shoulder end
+    u.sleeve.hold(points, ee())
+    base = u.robot_base_frame()[0] - tip
+    out = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
+    out = out / np.linalg.norm(out) * beyond + [0, 0, up]
+    if edge == 'top':
+        pts = np.array([*line[near::-4], line[0]]) + ee() - line[near]      # the edge it holds goes back along the line
+    else:                                                               # the cuff's middle goes round the elbow if it is still above it, then along the forearm
+        c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
+        above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
+        pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + [tip + ee() - c]
+    walk, clear = Walk(u, t, [*pts, pts[-1] + out], speed, feel=feel), 0
+    for k in range(STEPS):
+        go(walk.action())
+        clear = clear + 1 if rings(u) == 0 else 0                       # it sees that the arm is out of the sleeve, and goes on for a second
+        if walk.done or clear > 10:
+            break
+    return walk.miss
 
 
 _SCENES = {}
@@ -177,18 +183,22 @@ def episode(job, watch=None):
             if up_the_arm(u.sleeve_state) >= teacher.up:
                 break
         row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
-        place = lambda: (lambda s, e, *_: e + 0.65 * (s - e))(*arm_line(u))                              # noqa: E731
-        start, there, peak = u.sim.data.site_xpos[u.ee_site].copy(), place(), 0.0
-        for k in range(50 if ARMS[arm] else 0):                         # 3 s to move, 2 s to rest; the hand goes along with the upper arm
-            move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * min(1, (k + 1) / 30)))
-            _, _, _, _, info = u.step(np.clip(toward(u, teacher, start + place() - there), -1, 1))
+        u.sleeve.held_by_garment(lambda: (lambda s, e, *_: e + 0.65 * (s - e))(*arm_line(u)))
+        home, peak = Walk(u, teacher, trail[::-1]), 0.0
+        for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
+            walked = home.done and k > 20
+            if not walked:
+                begin = k + 1
+            move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
+            _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
             peak = max(peak, info['total_force_on_human_newtons'])
             if watch:
                 watch(u)
-        trail.append(u.sim.data.site_xpos[u.ee_site].copy())
+            if walked and k - begin >= 50:
+                break
         s, e, w, _ = arm_line(u)
         row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
-        most, least, steps, w = np.zeros(3), 9, 0, way_of(way)
+        most, least, steps = np.zeros(3), 9, 0
 
         def go(action):
             nonlocal most, least, steps
@@ -196,18 +206,10 @@ def episode(job, watch=None):
             most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
             if watch:
                 watch(u)
-            if steps % 5 == 0:
-                least = min(least, rings(u))
+            least = min(least, rings(u))
 
-        if w.pop('cuff', False):
-            trail = take_cuff(u, teacher, go, **{k: w.pop(k) for k in ('side', 'ahead', 'above', 'rise') if k in w})
-            w['cuff_line'] = True
-        off = Off(u, teacher, trail, **w)
-        for k in range(STEPS):
-            go(off.action())
-            if off.done:
-                break
-        row.update(rings_left=rings(u), least_left=least, off_n=round(most[0], 2), off_cloth_n=round(most[1], 2), off_robot_n=round(most[2], 2), off_steps=steps, miss=round(off.miss, 3))
+        miss = undress(u, teacher, go, **way_of(way))
+        row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     row['seconds'] = round(time.time() - t0)
@@ -245,7 +247,7 @@ def main():
     a.add_argument('--robots', default=','.join(ROBOTS))
     a.add_argument('--conds', default='nominal')
     a.add_argument('--arms', default=','.join(ARMS))
-    a.add_argument('--ways', default='back')
+    a.add_argument('--ways', default='top;cuff')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
