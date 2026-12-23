@@ -1,0 +1,10 @@
+{
+ "way": "ideal-round",
+ "first": 600188,
+ "n": 40,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "8a699ff504f78cc41ca84673cdcbd89323703aa8",
+ "changed_files": "",
+ "minutes": 0.6
+}
