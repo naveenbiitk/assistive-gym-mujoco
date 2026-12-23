@@ -55,6 +55,7 @@ class Way:
     spread: float = 0.0                    # the hands go this far apart (m, each) while they go down
     leave: str = 'up'                      # after letting go: 'up' through the blanket, or 'out' to the side and then up
     speed: float = 0.20                    # m/s along the bed
+    near: float = 0.0                      # slower (a quarter of the speed) for the last piece of the way of this length, m: it stops more exactly
     inset: float = 0.0                     # the hands hold the front edge this far inside its corners: a shorter span sags less
     back: bool = False                     # while they go down the hands move back to the line where the edge should lie: it straightens then
     smooth: bool = False                   # a smooth tray (friction 0.2 instead of 0.8): less pull in the blanket
@@ -360,9 +361,10 @@ class Cover:
         for _ in range(10):
             step('lift', drive=False)
         for _ in range(400):
+            v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
             go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
-            goal[go, 1] = np.minimum(goal[go, 1] + w.speed * DT * SUBSTEPS, end)
-            step('carry', w.speed if goal[0, 1] < end else 0.0)
+            goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
+            step('carry', v if goal[0, 1] < end else 0.0)
             if w.edge is not None and self.gap() <= w.edge:
                 goal[:, 1] = [b.tip()[1] for b in self.bases]
                 break
