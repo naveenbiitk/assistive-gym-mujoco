@@ -73,6 +73,8 @@ def score(row, sim, eater, near, force, positions, spoon_pos, deepest, at_end):
     row.update(kind=eater.way['kind'], eaten=int(inside.sum()), on_spoon=int((held & ~inside).sum()), lost=int((~held & ~inside).sum()), gym_rule=int(near.sum()),
                force=round(peak, 2), plain=round(max(force.plain), 2), over_ms=round(1000 * sim.timestep * sum(f > MOST_N for f in force.plain)), robot_force=round(force.robot, 2), deep_mm=round(1000 * deepest, 1), out_mm=round(-1000 * at_end, 1),
                **{'n_' + p: round(float(f), 2) for p, f in zip(Force.PARTS, force.parts)})
+    z = np.array([eater.local(q)[2] for q in positions]) - eater.mouth.mouth[2]
+    row['lowest_mm'] = round(1000 * float(z[inside].min()), 1) if inside.any() else ''          # of the food in the mouth: below the chin would be about -40
     row['good'] = int(row['eaten'] >= FED and at_end <= -OUT and peak <= MOST_N and deepest <= MOST_DEEP)
     return row
 

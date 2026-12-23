@@ -41,17 +41,17 @@ def paired(a, b):
 def main(folder):
     d = load(folder)
     ways = [w for w in WAYS if w in d]
-    print('| Way | Fed well | 6 of 8 pieces in the mouth | Never above 10 N | Not too deep | By the gym\'s rule | Food in the mouth |\n|---|---|---|---|---|---|---|')
+    print('| Way | Fed well | 6 of 8 pieces in the mouth | Spoon out again | Never above 10 N | Not too deep | By the gym\'s rule | Food in the mouth |\n|---|---|---|---|---|---|---|---|')
     for w in ways:
         r = [x for x in d[w].values()]
         n = len(r)
         ok = [x for x in r if x.get('eaten') not in (None, '')]
         count = lambda f: sum(f(x) for x in ok)
         pct = lambda k: '%d of %d (%.0f %%)' % (k, n, 100 * k / n)
-        print('| %s | %s | %s | %s | %s | %s | %.0f %% |' % (w, share(count(lambda x: x['good'] == '1'), n), pct(count(lambda x: int(x['eaten']) >= 6)), pct(count(lambda x: float(x['force']) <= 10)),
+        print('| %s | %s | %s | %s | %s | %s | %s | %.0f %% |' % (w, share(count(lambda x: x['good'] == '1'), n), pct(count(lambda x: int(x['eaten']) >= 6)), pct(count(lambda x: float(x['out_mm']) >= 10)), pct(count(lambda x: float(x['force']) <= 10)),
               pct(count(lambda x: float(x['deep_mm']) <= 55)), pct(count(lambda x: int(x['gym_rule']) >= 6)), 100 * sum(int(x['eaten']) for x in ok) / (8 * n)))
         if len(ok) < n:
-            print('| | %d with an error, counted as not fed | | | | | |' % (n - len(ok)))
+            print('| | %d with an error, counted as not fed | | | | | | |' % (n - len(ok)))
     kinds = ['usual', 'opens little', 'opens late', 'closes early', 'weak lips']
     print('\nFed well, by how the person eats and by what makes it hard:\n\n| Way | %s |\n|---|%s' % (' | '.join(kinds), '---|' * len(kinds)))
     for w in ways:
@@ -78,11 +78,13 @@ def main(folder):
         if a in d and b in d:
             t = paired(d[a], d[b])
             print('* %s %d, %s %d of %d: %+.0f points, only %s %d, only %s %d, p = %.2g' % (a, t['a'], b, t['b'], t['n'], t['points'], a, t['only_a'], b, t['only_b'], t['p']))
+    low = [float(x['lowest_mm']) for w in ways for x in d[w].values() if x.get('lowest_mm')]
+    print('\nLowest piece that counts as in the mouth, mm above the lips: %.0f' % min(low) if low else '')
     misses = {}
     for w in ('told', 'sight'):
         for x in d.get(w, {}).values():
             if x['good'] != '1':
-                why = 'error' if x.get('eaten') in (None, '') else 'above 10 N' if float(x['force']) > 10 else 'too deep' if float(x['deep_mm']) > 55 else 'never went in' if "'in'" not in x['log'] else 'food lost' if int(x['lost']) > int(x['on_spoon']) else 'food came back out on the spoon'
+                why = 'error' if x.get('eaten') in (None, '') else 'above 10 N' if float(x['force']) > 10 else 'too deep' if float(x['deep_mm']) > 55 else 'not sure of the face, did not move' if x.get('unsure') == '1' else 'never went in' if "'in'" not in x['log'] else 'spoon stayed in' if float(x['out_mm']) < 10 else 'food lost' if int(x['lost']) > int(x['on_spoon']) else 'food came back out on the spoon'
                 misses.setdefault(w, {}).setdefault(why, []).append(int(x['seed']))
     print('\nMisses: %s' % json.dumps(misses))
 

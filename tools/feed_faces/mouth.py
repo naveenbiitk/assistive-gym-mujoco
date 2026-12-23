@@ -287,4 +287,4 @@ class Eater:
     def inside(self, positions):
         """Which of these points (world) are in the mouth, behind the lips."""
         p = np.array([self.local(q) for q in positions]).reshape(-1, 3) - self.mouth.mouth
-        return (p[:, 1] > 0.003) & (p[:, 1] < 0.105) & (np.abs(p[:, 0]) < 0.036) & (p[:, 2] > -0.065) & (p[:, 2] < 0.032)
+        return (p[:, 1] > 0.003) & (p[:, 1] < 0.105) & (np.abs(p[:, 0]) < 0.036) & (p[:, 2] > -0.045) & (p[:, 2] < 0.032)
