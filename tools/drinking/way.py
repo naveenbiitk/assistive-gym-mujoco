@@ -70,11 +70,25 @@ class Sips:
         self.tilt += d
         return abs(towards - self.tilt) < 1e-6
 
+    def watch(self):
+        """Look at the face. The way uses the mean of the last second: a head that shakes is met in the middle."""
+        self.seen = (self.seen + [np.concatenate(face(self.env))])[-int(round(self.look / self.dt)):]
+
+    def stations(self):
+        """Where the cup will be: in front of the mouth, at the lips, half and fully tilted (lip, heading, rad)."""
+        mouth, normal, up = face(self.env)
+        heading = -flat(normal)
+        lip = mouth + self.out * normal - self.low * up
+        return [(lip - self.reach * heading, heading, np.radians(self.wait))] + [
+            (lip, heading, np.radians(t)) for t in (self.ready, 0.5 * (self.ready + self.end), self.end)]
+
+    def arrived(self, lip, heading, tilt):
+        """A robot has brought the cup in front of the mouth by its own way."""
+        self.lip, self.heading, self.tilt, self.stage = np.array(lip), flat(heading), float(tilt), 'touch'
+
     def next(self):
         """(place of the pouring lip, heading, tilt in rad) for the next control step."""
-        seen = np.concatenate(face(self.env))
-        # the mean of what was seen in the last second: a head that shakes is met in the middle of its movement
-        self.seen = (self.seen + [seen])[-int(round(self.look / self.dt)):]
+        self.watch()
         mouth, normal, up = np.mean(self.seen, axis=0).reshape(3, 3)
         normal, up = normal / np.linalg.norm(normal), up / np.linalg.norm(up)
         heading = -flat(normal)

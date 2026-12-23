@@ -22,6 +22,11 @@ def env_class(robot, cup='slanted'):
     return base if cup == 'round' else type('Drinking%sSlantedCupEnv' % robot, (base,), {'tool_class': SlantedCup})
 
 
+def turned_for(lip, heading, tilt):
+    """How the robot's cup is turned there: on the robots the lip is at the cup's -z."""
+    return Rotation.from_quat(cup_pose(lip, heading, tilt)[1], scalar_first=True) * HALF_TURN
+
+
 class Arm:
     """Actions that make the robot's cup follow the way. The lip is on the cup's -z side, away from where the
     hand would have to pass the face: the hand stays at the person's right and the cup turns about the hand's own
@@ -40,12 +45,97 @@ class Arm:
         self.per_action = (1 - np.exp(-rate * env.control_dt)) * env.ACTION_REPEAT * env.ACTION_SCALE * env.action_scale()
         lower, upper = env.robot_lower, env.robot_upper
         self.free = ~(np.isfinite(lower) & np.isfinite(upper)) | (upper - lower > 7)      # turns without end
-        self.rest = np.where(self.free, 0.0, 0.5 * (np.nan_to_num(lower) + np.nan_to_num(upper)))
-        self.half = np.where(self.free, 1.0, 0.5 * (np.nan_to_num(upper) - np.nan_to_num(lower)))
+
+        m, moving = env.sim.model, set(env.robot_geoms) - set(env.tool_geoms)
+        around = list(env.furniture_geoms) + list(env.human_geoms)
+        self.own, self.around = np.array(sorted(moving), dtype=int), np.array(around, dtype=int)
+        self.reach_sum = m.geom_rbound[self.own][:, None] + m.geom_rbound[self.around][None]
+        self.segment = np.zeros(6)
+        self.plan = self.look_ahead()
+
+    # ------------------------------------------------------------------ choose the arm's posture before moving
+    SEEDS, CLEAR = 24, 0.05
+
+    def clearance(self, d):
+        """The smallest distance (m, at most CLEAR) of the arm's links from the person and the wheelchair."""
+        m = self.env.sim.model
+        gap = np.linalg.norm(d.geom_xpos[self.own][:, None] - d.geom_xpos[self.around][None], axis=2) - self.reach_sum
+        least = self.CLEAR
+        order = np.argwhere(gap < least)
+        for i, j in order[np.argsort(gap[tuple(order.T)])]:
+            if gap[i, j] < least:
+                least = min(least, mujoco.mj_geomDistance(m, d, int(self.own[i]), int(self.around[j]), least, self.segment))
+        return least
+
+    def solve(self, d, q, lip, turned, steps=60):
+        """Joint angles near ``q`` that put the cup there (only on the copy ``d``); None if it does not get there."""
+        env, m = self.env, self.env.sim.model
+        q = q.copy()
+        for _ in range(steps):
+            d.qpos[env.robot_qadr] = q
+            mujoco.mj_kinematics(m, d)
+            mujoco.mj_comPos(m, d)
+            e, J = self.error(d, lip, turned)
+            if np.abs(e).max() < 0.002:
+                return q
+            q = q + np.clip(J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), e), -0.3, 0.3)
+            q = np.where(self.free, q, np.clip(q, env.robot_lower + 0.05, env.robot_upper - 0.05))
+        return None
+
+    def look_ahead(self):
+        """Try many postures of the arm for the cup at the lips; keep the one whose whole way is clear of person and
+        wheelchair and closest to where the arm is. Returns (posture before the lips, posture at the end) or None."""
+        env, way = self.env, self.way
+        d = mujoco.MjData(env.sim.model)
+        d.qpos[:] = env.sim.data.qpos
+        d.mocap_pos[:], d.mocap_quat[:] = env.sim.data.mocap_pos, env.sim.data.mocap_quat
+        q0, rng = env.robot_joint_angles().copy(), np.random.default_rng(0)
+        places = [(lip, turned_for(lip, heading, tilt)) for lip, heading, tilt in way.stations()]
+        best = None
+        for k in range(self.SEEDS):
+            q = q0.copy()
+            if k:
+                q += rng.uniform(-1, 1, len(q)) * (0.6 if k < 8 else 1.5)
+                q = np.where(self.free, q, np.clip(q, env.robot_lower + 0.05, env.robot_upper - 0.05))
+            postures, least = [], self.CLEAR
+            for lip, turned in places:
+                q = self.solve(d, q, lip, turned)
+                if q is None:
+                    break
+                least = min(least, self.clearance(d))
+                postures.append(q)
+            if q is None:
+                continue
+            first = np.where(self.free, q0 + (postures[0] - q0 + np.pi) % (2 * np.pi) - np.pi, postures[0])
+            postures = [p + first - postures[0] for p in postures]
+            for t in np.linspace(0.15, 0.9, 6):                      # the way there, joint by joint
+                d.qpos[env.robot_qadr] = q0 + t * (first - q0)
+                mujoco.mj_kinematics(env.sim.model, d)
+                least = min(least, self.clearance(d))
+                R = d.site_xmat[env.tool_tip_site].reshape(3, 3)
+                if np.degrees(np.arccos(np.clip(R[2, 1], -1, 1))) > 80 or R[2, 2] < -0.35:
+                    least = min(least, -0.05)                        # that would spill
+            swing = max(np.abs(a - b).max() for a, b in zip(postures, postures[1:]))
+            score = least - 0.01 * np.abs(first - q0).max() - (0.05 if swing > 1.0 else 0.0)
+            if best is None or score > best[0]:
+                best = (score, least, first, postures[-1])
+        return best
 
     def cup(self):
         d, site = self.env.sim.data, self.env.tool_tip_site
         return d.site_xpos[site].copy(), d.site_xmat[site].reshape(3, 3).copy()
+
+    def error(self, d, lip, turned, W=0.12):
+        """(what is missing to the wanted pose, its Jacobian) for the pouring lip and the turn of the cup; ``W`` m
+        per rad weighs a turn against a shift."""
+        env, dofs = self.env, self.env.robot_dofadr
+        pos, R = d.site_xpos[env.tool_tip_site], d.site_xmat[env.tool_tip_site].reshape(3, 3)
+        arm = RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2]
+        mujoco.mj_jacSite(env.sim.model, d, self.jp, self.jr, env.tool_tip_site)
+        jr = self.jr[:, dofs]
+        J = np.vstack([self.jp[:, dofs] + np.cross(jr.T, arm).T, W * jr])
+        turn = (turned * Rotation.from_matrix(R).inv()).as_rotvec()
+        return np.r_[_limit(lip - pos - arm, 0.03), W * _limit(turn, 0.25)], J
 
     def __call__(self):
         env, d = self.env, self.env.sim.data
@@ -53,28 +143,24 @@ class Arm:
         lip = pos + RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2]
         tilt = np.degrees(np.arccos(np.clip(R[2, 1], -1, 1)))
         self.way.real_tilt = tilt
+        q = env.robot_joint_angles()
+        if self.way.stage == 'bring' and self.plan is not None:
+            self.way.watch()
+            left = self.plan[2] - q
+            if np.abs(left).max() > 0.03:
+                a = left / self.per_action
+                return (a / max(1.0, np.abs(a).max())).astype(np.float32)
+            self.way.arrived(lip, -R[:, 2], tilt)
+            self.goal = (lip.copy(), self.way.heading.copy(), np.radians(tilt))
         behind = np.linalg.norm(self.goal[0] - lip) > self.LAG_PLACE or abs(np.degrees(self.goal[2]) - tilt) > self.LAG_TILT
         if not behind:
             self.goal = tuple(np.copy(x) for x in self.way.next())
-        _, quat = cup_pose(*self.goal)
-        want = Rotation.from_quat(quat, scalar_first=True) * HALF_TURN     # the robots' cup has its lip at -z
-        turn = (want * Rotation.from_matrix(R).inv()).as_rotvec()
-        mujoco.mj_jacSite(env.sim.model, d, self.jp, self.jr, env.tool_tip_site)
-        # position is held at the lip, the point that must not move while the cup turns
-        dofs = env.robot_dofadr
-        arm = lip - pos
-        jr = self.jr[:, dofs]
-        jlip = self.jp[:, dofs] + np.cross(jr.T, arm).T
-        move = self.goal[0] - lip
-        W = 0.12                                            # m per rad: a turn against a shift
-        J = np.vstack([jlip, W * jr])
-        e = np.r_[_limit(move, 0.03), W * _limit(turn, 0.25)]
+        e, J = self.error(d, self.goal[0], turned_for(*self.goal))
         A = J @ J.T + 1e-4 * np.eye(6)
         dq = J.T @ np.linalg.solve(A, e)
-        q = env.robot_joint_angles()
-        pull = np.where(self.free, 0.0, (self.rest - q) / self.half)
-        near = np.clip((np.abs(pull) - 0.7) / 0.3, 0, 1) * np.sign(pull)
-        dq += (np.eye(len(dofs)) - J.T @ np.linalg.solve(A, J)) @ (0.05 * near)
+        if self.plan is not None:
+            aim = np.clip(self.plan[3] - q, -0.1, 0.1)
+            dq += (np.eye(len(q)) - J.T @ np.linalg.solve(A, J)) @ (0.2 * aim)
         a = dq / self.per_action
         return (a / max(1.0, np.abs(a).max())).astype(np.float32)
 
