@@ -6,6 +6,8 @@ Hub card #355. Plan and marks: `SLEEVES_STARTS_PLAN.md`, committed in `f7f6223` 
 
 **What changed.** Before it starts, the robot looks along its path from up to 13 starting postures and takes the one with the most room between its arm and the person, estimated at points along the path (more than 15 cm counts as 15). Nothing else.
 
+**Correction (found in card #357).** The robot judges the room along an approximate path that is often incomplete: the look ahead moved the joints by the whole asked step at once, while the servos make about 0.3 of it. The measured results stay as they are.
+
 **How it works now.** 320 new people, Panda and Jaco in turn, 40 people for each kind of sleeve, the same person with and without. Good: the sleeve's middle at least 60 % up the upper arm, by the whole ring, and never above 10 N on the person.
 
 | | People | Before | Now | Better / worse |
