@@ -143,7 +143,9 @@ def other_arm(u, person, more):
 
 def other_mount(u, more):
     """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m).
-    'ahead': the place where the sleeve hangs before the start, this much further in front of the person's hand (m, card 358)."""
+    'ahead': the place where the sleeve hangs before the start, this much further in front of the person's hand (m, card 358).
+    'climb': where all attempts for a starting posture are rejected, the sleeve hangs this much (m) higher and the robot tries again, up to five times (card 368).
+    The checks stay the same. The other postures of 'look' are searched this way as well, so a person who has a start without it can get another one."""
     if u.robot.placement != 'wheelchair':
         return
     move, usual = np.array([more.get('out', 0.0), -more.get('front', 0.0), -more.get('down', 0.0)]), type(u)._simulator
@@ -155,7 +157,16 @@ def other_mount(u, more):
         return sim
     u._simulator = moved
     ahead = np.array([0.0, -more.get('ahead', 0.0), 0.0])
-    u._initial_pose = lambda place, quat: type(u)._initial_pose(u, place + ahead, quat)
+    step = more.get('climb', 0.0)
+
+    def search(place, quat):
+        for k in range(6 if step else 1):
+            out = type(u)._initial_pose(u, place + ahead + np.array([0.0, 0.0, k * step]), quat)
+            if out[1] is not None:
+                break
+        u.climbed = k * step
+        return out
+    u._initial_pose = search
 
 
 class Seen(Exception):
