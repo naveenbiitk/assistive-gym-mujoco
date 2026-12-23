@@ -100,29 +100,33 @@ class RobotTurn(Turn):
     def gently(self, yes):
         self.rod.soft = 0.25 if yes else 1.0
 
-    def fly(self, name, n, x, R, watch=None, guess=None):
-        """The empty bar or fork goes somewhere else: all joints of the arm at once, each evenly, until the tool is at ``x``, ``R``."""
+    def fly(self, name, n, x, R, watch=None, guess=None, over=False):
+        """The empty bar or fork goes somewhere else: all joints of the arm at once, each evenly, until the tool is at ``x``, ``R``. ``over``: high over the person on the way."""
         which = 'rod' if n == 'bar' else 'fork'
         a, d = getattr(self, which), self.d
-        q0 = d.qpos[a.q].copy()
-        r, q1, miss = np.random.default_rng(0), None, 1.0
-        for k in range(12):                                            # the first try starts at the guess, the others near it
-            q1, miss = self.own[which].solve(GUESS[guess] + (0.3 * r.normal(size=6) if k else 0), x, R, tries=200)
-            if miss < 2e-3 and np.abs(q1 - GUESS[guess]).max() < 1.8:
-                break
-        else:
-            self.why = 'the %s arm cannot reach this' % which
-            return False
-        T, t0 = float(np.max(np.abs(q1 - q0))) / 1.2 * 1.5, d.time
+        q = [d.qpos[a.q].copy()]
+        for y, S in ([(np.array([0.0, x[1], 1.30]), R)] if over else []) + [(x, R)]:
+            r, g = np.random.default_rng(0), GUESS[guess or which]
+            for k in range(12):                                        # the first try starts at the guess, the others near it
+                q1, miss = self.own[which].solve(g + (0.3 * r.normal(size=6) if k else 0), y, S, tries=200)
+                if miss < 2e-3 and np.abs(q1 - g).max() < 1.8:
+                    break
+            else:
+                self.why = 'the %s arm cannot reach this' % which
+                return False
+            q.append(q1)
+        for q0, q1 in zip(q, q[1:]):
+            T, t0 = float(np.max(np.abs(q1 - q0))) / 1.2 * 1.5, d.time
 
-        def each():
-            u = min(1.0, (d.time + DT - t0) / T)
-            a.hold = q0 + u * u * (3 - 2 * u) * (q1 - q0)
-        ok = self.until(name, lambda: d.time - t0 >= T, T + 1, each, watch)
+            def each():
+                u = min(1.0, (d.time + DT - t0) / T)
+                a.hold = q0 + u * u * (3 - 2 * u) * (q1 - q0)
+            if not self.until(name, lambda: d.time - t0 >= T, T + 1, each, watch):
+                return False
         a.hold = None
         setattr(self, n + '_at', np.asarray(x, float))
         setattr(self, n + '_R', R)
-        return ok
+        return True
 
     ASIDE = 'bar'
 
@@ -164,9 +168,7 @@ class RobotTurn(Turn):
         self.lean = LEAN[0] + (LEAN[1] - LEAN[0]) * u
         if self.held:
             self.bar_at, self.bar_R = self.rod_at, self.clip_R(self.rod_R)
-        elif self.sheet is not None and self.sheet.tied:
-            self.rod_sticks()
-        else:
+        elif self.sheet is None or not self.sheet.tied:
             self.rod_lies()
         self.rod.act(m, d, self.bar_at, self.bar_R)
         self.fork.act(m, d, self.fork_at, self.fork_R, 1.5 * 9.81 if d.eq_active[self.carry] else 0.0)
@@ -195,7 +197,7 @@ class RobotTurn(Turn):
     def take(self, watch=None):
         """The clips go over the rod and down onto it; their mouths are 5 cm wide, so they close when both are nearer than 2.5 cm."""
         rod = self.rod_place()
-        if not self.fly('the arm takes the rod', 'bar', rod + [0, 0, 0.12], self.clip_R(), watch, 'rod'):
+        if not self.fly('the arm takes the rod', 'bar', rod + [0, 0, 0.12], self.clip_R(), watch, 'rod', over=len(self.arms) > 1):
             return False
         rod = self.rod_place()                                         # it looks again: the person may have pushed it
         if not self.glide('the arm takes the rod', 'bar', rod + [0, 0, 0.003], None, 0.10, watch):

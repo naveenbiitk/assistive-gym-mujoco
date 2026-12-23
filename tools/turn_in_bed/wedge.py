@@ -14,6 +14,7 @@ SLOPE = DEEP / math.cos(ANGLE)
 HIGH = DEEP * math.tan(ANGLE)
 ROUND = 0.03
 FIRM, GRIP, COVER = 220e3, 0.6, 0.35                                   # Pa/m; friction on the bed (rubber dots), friction of its cover against sheet and skin
+TAIL = 0.15                                                            # m, a strip of cloth with hook tape behind the wedge; the wedge's back has hook tape too
 PRONG, APART, THIN, UP = 0.17, 0.09, 0.013, 0.045                      # length, half distance and radius of the prongs, their height over the wedge's underside, m
 
 
@@ -27,6 +28,7 @@ def add_wedge(s, pos):
     v = [(x, y, z) for y in (-HALF, HALF) for x, z in ((0, 0), (-DEEP, 0), (-DEEP, HIGH), (0, 0.004))]
     s.add_mesh(name='wedge', uservert=np.ravel(v).tolist())
     w.add_geom(name='wedge', type=G.mjGEOM_MESH, meshname='wedge', contype=0, conaffinity=0, rgba=[0.35, 0.60, 0.45, 1])
+    w.add_geom(name='tail', type=G.mjGEOM_BOX, size=[TAIL / 2, HALF, 0.002], pos=[-DEEP - TAIL / 2, 0, 0.004], contype=0, conaffinity=0, rgba=[0.25, 0.45, 0.33, 1])
     q = np.zeros(4)
     R = np.column_stack([[-math.cos(ANGLE), 0, math.sin(ANGLE)], [0, -1, 0], [math.sin(ANGLE), 0, math.cos(ANGLE)]])
     mujoco.mju_mat2Quat(q, R.ravel())

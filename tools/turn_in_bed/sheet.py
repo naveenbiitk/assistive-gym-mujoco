@@ -4,7 +4,7 @@ Nurses turn people with a sheet that stays under them from shoulders to buttocks
 10 cm wide. A strip has no weight and hardly stretches. It is held under the person, where their weight presses it into the bed, comes out at the side, lies against whatever
 it is pulled around (back, side, arm) and runs straight to the rod. So its tension presses on the skin where it bends round the body, and draws at the place where it is held. If it
 is pulled harder than the weight can hold, it slides out from under the person. Neighbouring strips are one cloth: a strip that is stretched more than its neighbours is helped by
-them (``SHARE``). Not modelled: friction along the skin outside the pressed part, folds, and the cloth's pull along the person. ``check_cloth.py`` compares it with MuJoCo's own cloth.
+them (``SHARE``). Not modelled: friction along the skin outside the pressed part, folds, and the cloth's pull along the person. ``check.py`` compares its pull with a sum that can be done by hand, and with what carers need.
 """
 import math
 
@@ -17,7 +17,6 @@ STRETCH = 1500.0                                                       # N/m per
 DRAG = 15.0                                                            # Ns/m per strip
 SHARE = 2.0                                                            # how strongly neighbours share: stiffness against shearing over stiffness against stretching, a guess for cotton
 EVERY = 5                                                              # steps: how often it is worked out what a strip lies against
-TIGHT = 30.0                                                           # N: how tight the sheet is drawn over the wedge
 MOST = 40                                                              # the most places at which a strip bends
 
 
@@ -155,20 +154,25 @@ class Sheet:
         self.mix = np.ascontiguousarray(np.linalg.inv(np.eye(n) + SHARE * D.T @ D))
         self.k, self.tied = 0, False
 
-    def tie(self, d, press, body, crest, room):
-        """The sheet is drawn over the wedge's upper edge (``crest``, two ends of it in the frame of ``body``) and its rod pressed into the hook tape on the wedge's back, as far down as the
-        sheet reaches: ``room`` = (least, most) metres below that edge. The person's weight holds the other end, so the wedge cannot slide away from them. Returns how far down it is."""
-        self.rod, self.tied = body, True
-        self.at = np.linspace(crest[0], crest[1], self.n)
-        E = self.ends(d)
-        self.find(press, E)
-        spare = self.free - self.long(E) + TIGHT / self.n / STRETCH      # what is left over, drawn tight
-        down = float(np.clip(np.mean(spare), *room))
-        self.free = self.free - down
-        return down, float(np.mean(spare)) - down
+    def over(self, d, press, body, crest):
+        """From now on the sheet runs over the wedge's upper edge (``crest``: two ends of it in the frame of ``body``) before it comes to the rod, and slides on it without friction. So a pull at
+        the rod draws the wedge towards the person and down. The person's weight holds the sheet's other end."""
+        self.mid, self.tied = body, True
+        self.crest = np.linspace(crest[0], crest[1], self.n)
+        self.find(press, self.ends(d))
+
+    def points(self, d, body, at):
+        return d.xpos[body] + at @ d.xmat[body].reshape(3, 3).T
 
     def ends(self, d):
-        return d.xpos[self.rod] + self.at @ d.xmat[self.rod].reshape(3, 3).T
+        """Where the strips' free part ends: at the rod, or at the edge they run over."""
+        return self.points(d, self.mid, self.crest) if self.tied else self.points(d, self.rod, self.at)
+
+    def spare(self, d):
+        """m: how much longer the strips are than they need to be."""
+        E = self.ends(d)
+        r = np.linalg.norm(self.points(d, self.rod, self.at) - E, axis=1) if self.tied else 0.0
+        return self.free - self.long(E) - r
 
     def find(self, press, E):
         _find(self.skin.x, self.skin.area, press, self.use, self.y, self.width, self.side, E, self.path, self.count, self.load, 1 if self.tied else MOST)
@@ -191,10 +195,21 @@ class Sheet:
             new = self.long(E)
             self.free += np.where((old > 0) & (self.count > 0), new - old, 0)
         self.k += 1
-        r, cv = self.rod, d.cvel[self.rod]
+        r = self.mid if self.tied else self.rod
+        cv, more = d.cvel[r], 0.0
+        if self.tied:
+            G = self.points(d, self.rod, self.at) - E
+            more = np.linalg.norm(G, axis=1)
+            self.free -= more
         VE = cv[3:] + np.cross(cv[:3], E - d.subtree_com[self.m.body_rootid[r]])
         _pull(self.skin.x, self.skin.area, self.skin.body, self.width, E, VE, d.cvel, d.subtree_com[self.skin.root], d.xipos, d.xfrc_applied, r, self.path, self.count, self.load,
               self.mu, self.free, self.slid, self.T, self.wrap, self.mix, self.total)
+        if self.tied:                                                  # the part from the edge to the rod
+            self.free += more
+            F = self.T[:, None] * G / np.maximum(more, 1e-6)[:, None]
+            for b, x, f in ((r, E, F), (self.rod, E + G, -F)):
+                d.xfrc_applied[b, :3] += f.sum(axis=0)
+                d.xfrc_applied[b, 3:] += np.cross(x - d.xipos[b], f).sum(axis=0)
         return self.total
 
     def hardest(self):

@@ -19,12 +19,12 @@ FIELDS = ['person', 'group', 'who', 'way', 'errors', 'settings', 'kg', 'cm', 'ge
 
 def told(number, share=1.0):
     """What the robot is told and senses wrongly, for this person: where chest and hips are and the joints of the
-    lower arm are (up to 2 cm each way), how big the trunk is (6 %), where the rod lies (5 mm), the tilt sensor
-    (3 degrees, and it trembles by 0.5), the force sensors in the wrists (5 N)."""
+    lower arm are (up to 2 cm each way), how big the trunk is (6 %), where the rod lies (5 mm), the tilt sensors
+    on chest and hips (3 degrees, and they tremble by 0.5), the force sensors in the wrists (5 N)."""
     r, u = np.random.default_rng([3790, number]), share
     out = dict(chest=r.uniform(-0.02, 0.02, 2) * u, hips=r.uniform(-0.02, 0.02, 2) * u, size=r.uniform(-0.06, 0.06) * u, rod=np.r_[r.uniform(-0.005, 0.005, 2), 0] * u,
                 tilt=r.uniform(-3, 3) * u, noise=0.5 * u, force=tuple(r.uniform(-5, 5, 2) * u))
-    return {**out, **{k: r.uniform(-0.02, 0.02, 2) * u for k in ('shoulder', 'elbow', 'wrist')}}
+    return {**out, **{k: r.uniform(-0.02, 0.02, 2) * u for k in ('shoulder', 'elbow', 'wrist')}, 'tilt2': r.uniform(-3, 3) * u}
 
 
 def one(job):

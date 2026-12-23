@@ -2,6 +2,7 @@
 
 The person lies on the back, head towards +y, right side towards -x, where the robots are. ``tilt``: 0 on the back, 90 degrees on the left side."""
 import math
+import os
 
 import mujoco
 import numpy as np
@@ -13,7 +14,7 @@ from person import PREFIX
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
 BED, WIDE, LONG, THICK = 0.70, 0.45, 1.05, 0.15                        # height of the mattress, half width, half length, thickness of the foam, m
-DT = 0.002
+DT = float(os.environ.get('TURN_DT', 0.002))                          # s; the checks halve it
 STIR = dict(hip=6.0, waist=6.0, knee=4.0, shoulder=2.5, elbow=1.5, pecs=2.0)  # Nm: a person who stirs, one standard deviation
 SACRUM = 0.055                                                         # m: the sacrum's skin is within this of the middle line, at the height of the buttocks
 
@@ -125,7 +126,7 @@ class Bed:
         self.steps += 1
         most = max(self.stir, self.who['restless'])
         if most > 0:                                                   # every half second another way, changing over smoothly
-            if self.steps % 250 == 1:
+            if self.steps % round(0.5 / DT) == 1:
                 self.wish = self.moves.normal(size=len(self.names)) * self.big
             self.shove[self.dofs] += (most * self.wish - self.shove[self.dofs]) * DT / 0.1
         elif self.shove.any():
