@@ -2,6 +2,7 @@
 
     python -m tools.dressing_path.no_start look --people 443000-443199 --workers 4 --out FOLDER      # people.csv and attempts.csv
     python -m tools.dressing_path.no_start show --out FOLDER
+    python -m tools.dressing_path.no_start gap --people 443000-443199 --out ROWS.csv                      # room to the person at the check and when the pull begins
     python -m tools.dressing_path.no_start marks --out ROWS.csv [ROWS2.csv]                              # NO_START_PLAN.md
 
 For every person the set-up of ``|thick=1`` (card 358), and the scene's own search for a posture, attempt by attempt. Nothing is changed.
@@ -20,6 +21,7 @@ import numpy as np                                                              
 from tools.tuned_script import run as script                                                             # noqa: E402
 
 PEOPLE = ('robot', 'cond', 'setup', 'person', 'gender', 'found', 'attempts', 'others', 'grip_mm', 'grip_link', 'grip_on', 'hand_top', 'x', 'y', 'z')
+GAP = ('robot', 'cond', 'person', 'gender', 'climbed', 'check_mm', 'check_link', 'check_on', 'pull_mm', 'pull_link', 'pull_on', 'hand_moved_mm', 'hand_up_mm', 'gripper_moved_mm')
 TRIES = ('robot', 'cond', 'setup', 'person', 'gender', 'attempt', 'reached', 'why', 'mm', 'link', 'on', 'arm_mm', 'arm_link', 'arm_on')
 SETUPS = {'before': '', 'rule': '|thick=1'}
 
@@ -103,6 +105,33 @@ def look(job):
     return row, [] if found else [(robot, cond, setup, person, u.gender, k + 1, *t) for k, t in enumerate(tries[:seen['first']])]
 
 
+def gap(robot, cond, person):
+    """The closest moving link to the person at the check of the posture and after the second in which the sleeve settles, and how far hand and gripper moved in it."""
+    env = script.env_of(robot, cond)
+    u, seen = env.unwrapped, {}
+    script.see_person(env, person)
+    more = dict((k, float(v)) for k, v in (m.split('=') for m in (script.for_thickness(u) + '|climb=0.04').strip('|').split('|')))
+    script.other_mount(u, more)
+    m, d, hold = u.sim.model, u.sim.data, u.hold_initial_pose
+    hand = next(g for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('left_hand'))
+
+    def now():
+        return nearest(u, list(u.robot_moving_geoms) + list(u.tool_geoms), u.human_geoms), d.geom_xpos[hand].copy(), d.site_xpos[u.ee_site].copy()
+
+    def at_check():
+        u.sim.kinematics()
+        seen['check'] = now()
+        hold()
+    u.hold_initial_pose = at_check
+    try:
+        env.reset(seed=person)
+    finally:
+        del u.hold_initial_pose
+    (a, h, g), (b, h2, g2) = seen['check'], now()
+    mm = lambda x: round(1000 * float(x), 1)                                                             # noqa: E731
+    return robot, cond, person, u.gender, u.climbed, mm(a[0]), *a[1:], mm(b[0]), *b[1:], mm(np.linalg.norm(h2 - h)), mm(h2[2] - h[2]), mm(np.linalg.norm(g2 - g))
+
+
 def script_errors():
     from assistive_mujoco.envs.agents.robot import InitialPoseError
     return InitialPoseError
@@ -164,7 +193,7 @@ def marks(paths):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('what', choices=('look', 'show', 'marks'))
+    a.add_argument('what', choices=('look', 'show', 'gap', 'marks'))
     a.add_argument('--people')
     a.add_argument('--conds', default='1.6 times thicker')
     a.add_argument('--workers', type=int, default=4)
@@ -173,6 +202,20 @@ def main():
     if a.what == 'marks':
         return marks(a.out)
     a.out = a.out[0]
+    if a.what == 'gap':
+        lo, hi = map(int, a.people.split('-'))
+        with open(a.out, 'x', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(GAP)
+            for p in range(lo, hi + 1):
+                w.writerow(gap(('Panda', 'Jaco')[p % 2], a.conds, p))
+        R = list(csv.DictReader(open(a.out)))
+        for b in ('Panda', 'Jaco'):
+            for name, q in (('start as before', [r for r in R if r['robot'] == b and float(r['climbed']) == 0]), ('higher start', [r for r in R if r['robot'] == b and float(r['climbed']) > 0])):
+                if q:
+                    x = {k: np.array([float(r[k]) for r in q]) for k in ('check_mm', 'pull_mm', 'hand_up_mm', 'gripper_moved_mm')}
+                    print('%-5s %-15s %3d people | %s | under 1 cm when the pull begins %d' % (b, name, len(q), ', '.join('%s middle %.0f, %.0f to %.0f' % (k, np.median(v), v.min(), v.max()) for k, v in x.items()), (x['pull_mm'] < 10).sum()))
+        return
     if a.what == 'look':
         lo, hi = map(int, a.people.split('-'))
         conds = a.conds.split('/')
