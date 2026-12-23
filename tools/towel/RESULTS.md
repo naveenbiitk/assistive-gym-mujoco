@@ -24,7 +24,7 @@ The blanket script never works on the chest because it does not look at the chin
 
 **Robots wrong about the person's place** (no mark): 2 cm 93 % (196), 4 cm 87 % (182). Only the chest suffers: 87, 83, 66 %. The same remedy as for the blanket should help there: a camera that sees the edge and the chin (card 340).
 
-**What is left.** The chest: in 7 of 9 misses the edge ends 1 to 3 cm over the chin. The room between "chest bare" and "over the chin" is about 4 cm. Stopping more exactly did not help in practice, because the towel's edge is not straight.
+**What is left.** The chest: in 7 of 9 misses the edge ends over the chin and covers 3 to 7 % of the head (once 21 %). One person's lower legs were only half covered. The room between "chest bare" and "over the chin" is about 4 cm. Stopping more exactly did not help in practice, because the towel's edge is not straight.
 
 **Not real:** ideal grip, the person lies still, the robots know the body's shape, the towel passes through the robots. Folding it back and taking it off are not done yet.
 
