@@ -1,6 +1,6 @@
 """Two Sawyer arms put the gown on in place of the ideal hands (card 359).
 
-Each arm stands beside the chair and carries one wide clamp: two flat fingers, 16 to 17 cm long, that hold the gown along its shoulder seam, on a 20 cm
+Each arm stands beside the chair and carries one wide clamp: two flat fingers, 16 to 17 cm long, that hold the gown along its shoulder seam, on a 32 cm
 stem that keeps the thick wrist away from the shoulder and the head. The arm follows the same script as the ideal hands (hands.py): the script says
 where the clamp should be and which way its width should point (five numbers); the arm has seven joints, and uses the two left over to keep its links
 away from the person and the chair. The roll of the clamp about its own width is free.
