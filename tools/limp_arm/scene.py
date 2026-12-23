@@ -82,7 +82,7 @@ class Scene:
     def __init__(self, who=None, cloth=True):
         self.who, self.cloth = {**USUAL, **(who or {})}, cloth
         self.build()
-        self.peak = dict(cloth=0.0, robot=0.0, all=0.0, hold=0.0, traction=0.0, raised=0.0)
+        self.peak = dict(cloth=0.0, robot=0.0, all=0.0, hold=0.0, edge=0.0, traction=0.0, raised=0.0)
         self.stage, self.why, self.log = '', '', {}
 
     # ------------------------------------------------------------- hooks
@@ -166,6 +166,7 @@ class Scene:
         self.sensor = int(m.sensor('shoulder').adr[0])
         self.lengths = (float(np.linalg.norm(m.body_pos[self.E])), float(np.linalg.norm(m.body_pos[self.W])))
         self.radius = {k: float(m.geom_size[g][0]) for k, g in (('upper', self.gu), ('fore', self.gf), ('hand', self.gh), ('wrist', self.gw))}
+        self.wrist_long = 1.2 * self.radius['fore']               # so far up the forearm goes the piece called wrist
         mujoco.mj_forward(m, d)
         self.bind_tools()
         mujoco.mj_forward(m, d)
@@ -207,8 +208,10 @@ class Scene:
             A, F = a[i], d.efc_force
             f = np.sqrt(F[A] ** 2 + F[A + 1] ** 2 + F[A + 2] ** 2)
         G, cloth = g[i], (fl[i] >= 0).any(axis=1)
-        tool, grip = self.is_tool[G].any(axis=1), self.is_grip[G].any(axis=1) & self.is_hand[G].any(axis=1)
-        out = self.now = dict(cloth=float(f[cloth].sum()), robot=float(f[tool & ~grip].sum()), hold=float(f[tool & grip].sum()))
+        W, u = d.xpos[self.W], d.xpos[self.E] - d.xpos[self.W]    # where the grip touches the wrist's end of the forearm, it still holds the wrist: there the two shapes overlap
+        edge = (G == self.gf).any(axis=1) & ((d.contact.pos[i] - W) @ u / np.linalg.norm(u) < self.wrist_long)
+        tool, grip = self.is_tool[G].any(axis=1), self.is_grip[G].any(axis=1) & (self.is_hand[G].any(axis=1) | edge)
+        out = self.now = dict(cloth=float(f[cloth].sum()), robot=float(f[tool & ~grip].sum()), hold=float(f[tool & grip].sum()), edge=float(f[tool & grip & edge].sum()))
         out['all'] = out['cloth'] + out['robot']
         x = d.sensordata[self.sensor:self.sensor + 3]             # what the trunk does to the arm at the shoulder, in the upper arm's frame: +z is a pull out of the joint
         out['traction'] = float(x[2])
