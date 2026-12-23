@@ -6,6 +6,8 @@ Hub card #351. Plan and marks: `ARMS_STARTS_PLAN.md`, committed before the test 
 
 **What changed.** The robot starts with the posture that keeps the most room along the path (#350), for these people too.
 
+**Correction (found in card #357).** The robot judges the room along an approximate path that is often incomplete: the look ahead moved the joints by the whole asked step at once, while the servos make about 0.3 of it. The measured results stay as they are.
+
 **How it works now.** 240 new people, Panda and Jaco in turn, six arms, each person four times: limited movement and strong tremor (twice the usual), each with and without the choice. Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N.
 
 | | First posture that fits | Chosen posture | Better / worse |
