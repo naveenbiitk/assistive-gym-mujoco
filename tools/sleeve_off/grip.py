@@ -51,19 +51,20 @@ class TwoGripSleeve(Sleeve):
             self.sim.data.mocap_quat[self.anchor_mocap] = self.quat_then
         self.from_hand = self.garment = None
 
-    def points(self, edge, direction):
-        """The point of the edge ('top': shoulder end, 'cuff') furthest in ``direction`` and its two neighbours."""
+    def points(self, edge, direction, pinch=False):
+        """The point of the edge ('top': shoulder end, 'cuff') furthest in ``direction`` and its two neighbours, 6 to 8 cm of the edge; with
+        ``pinch`` only that point, as between two finger tips."""
         first, n = 0 if edge == 'top' else len(self.vertices) - self.N_AROUND, self.N_AROUND
         j = int(np.argmax(self.positions()[first:first + n] @ np.asarray(direction)))
-        return [first + (j + i) % n for i in (-1, 0, 1)]
+        return [first + (j + i) % n for i in ((0,) if pinch else (-1, 0, 1))]
 
     def hold(self, points, gripper):
         d, m, p = self.sim.data, self.sim.model, self.positions()
         self._weigh(points, self.held[0])
-        self.from_hand = p[points[1]] - gripper
-        d.mocap_pos[self.hand2] = p[points[1]]
+        self.from_hand = p[points[len(points) // 2]] - gripper
+        d.mocap_pos[self.hand2] = p[points[len(points) // 2]]
         for k in points:
-            m.eq_data[self.grab_eq[k], :3], m.eq_data[self.grab_eq[k], 3:6] = 0.0, p[k] - p[points[1]]
+            m.eq_data[self.grab_eq[k], :3], m.eq_data[self.grab_eq[k], 3:6] = 0.0, p[k] - p[points[len(points) // 2]]
             d.eq_active[self.grab_eq[k]] = True
 
     def held_by_garment(self, place):
