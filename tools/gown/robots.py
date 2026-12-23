@@ -14,13 +14,13 @@ from assistive_mujoco.envs.agents.sawyer import Sawyer
 from tools.gown.hands import Dresser, scene_of
 from tools.gown.scene import SIDES, Gown
 
-ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, radius=0.07, stem_clear=(0.08, 0.04), rate=1, feel=1, noise=0.2, times=2.7)
+ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, radius=0.07, rate=1, feel=1, noise=0.2, times=2.7)
 JOINTS = ['right_j%d' % i for i in range(7)]
 LINKS = ['right_l0', 'right_l1', 'right_l2', 'right_l3', 'right_l4', 'right_l5', 'right_l6', 'right_hand']
-TORQUE = [80.0, 80.0, 40.0, 40.0, 9.0, 9.0, 9.0]        # N m, the real arm's
+TORQUE = [18.0, 18.0, 10.0, 12.0, 3.0, 3.0, 2.0]          # N m, the most a joint may push: a third more than the script ever needs, a fifth to a third of what the real arm can
 SPEED = np.array([1.74, 1.33, 1.96, 1.96, 3.49, 3.49, 4.55]) * 0.6           # rad/s, 60 percent of the real arm's
-WAY = dict(clear=0.045, round=1, reach=0.78)                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
-STIFF, DAMP = [3000.0, 3000.0, 1500.0, 1500.0, 400.0, 400.0, 300.0], [200.0, 200.0, 90.0, 90.0, 16.0, 16.0, 10.0]
+WAY = dict(clear=0.045, round=1, reach=0.78, round_neck=0.09, away=(0.15, 0.0, 0.08))                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
+STIFF, DAMP = [600.0, 600.0, 300.0, 300.0, 80.0, 80.0, 60.0], [70.0, 70.0, 32.0, 32.0, 6.0, 6.0, 4.0]                   # N m/rad and N m s/rad: soft, so that a touch stays light
 N = 'robot_%s/'
 
 
@@ -50,7 +50,7 @@ class Model:
     def __init__(self, way, long):
         s = arm_spec(way, long)
         self.m = m = s.compile()
-        self.d, self.way = mujoco.MjData(m), way
+        self.d, self.way, self.long = mujoco.MjData(m), way, long
         self.clamp, self.links = m.body('a/clamp').id, [m.body('a/' + k).id for k in LINKS]
         self.lo, self.hi = m.jnt_range.T
         self.jp, self.jr, self.jk = np.zeros((3, 7)), np.zeros((3, 7)), np.zeros((3, 7))
@@ -76,24 +76,36 @@ class Model:
         n = max(2, int((self.way['stem'] - 0.08) / 0.04) + 1)
         return x + np.linspace(0.02, self.way['stem'] - 0.08, n)[:, None] * z, [self.links[-1]] * n
 
-    def nearest(self, people, chair, points, radius):
-        """(distance to the nearest part of the person or the chair, the point of the arm, its link, the way out), all in the arm's own frame."""
-        p, of = points
-        a, b, r = people[:3]
-        ab = b - a
-        t = np.clip(((p[:, None] - a) * ab).sum(2) / np.maximum((ab * ab).sum(1), 1e-12), 0, 1)
-        v = p[:, None] - (a + t[..., None] * ab)
-        n = np.linalg.norm(v, axis=2)
-        k, h = np.unravel_index(np.argmin(n - r), n.shape)
-        best = n[k, h] - r[h], v[k, h] / max(n[k, h], 1e-9)
-        f, i = chair.query(p)
-        j = int(np.argmin(f))
-        if f[j] < best[0]:
-            k, best = j, (f[j], (p[j] - chair.data[i[j]]) / max(f[j], 1e-9))
-        return best[0] - radius, p[k], of[k], best[1]
+    def rooms(self, around):
+        """For each link, the stem and the clamp: how near it is to the person's body, head and the chair. Rows of (room beyond the least allowed (m), point, body, the way out),
+        and the least room of the links."""
+        a, b, r, head, chair = around
+        x, X = self.d.xpos[self.clamp], self.d.xmat[self.clamp].reshape(3, 3)[:, 2]
+        out, links = [], (9.0, None)
+        for (p, of), radius, (to_body, to_head, to_chair) in ((self.body_points(), self.way['radius'], (0.02, 0.02, 0.0)), (self.stem_points(), 0.018, (0.01, 0.03, 0.01)),
+                                                              ((x + np.linspace(0, self.long, 5)[:, None] * X, [self.clamp] * 5), 0.011, (0.025, 0.025, 0.01))):
+            of = np.array(of)
+            t = np.clip(((p[:, None] - a) * (b - a)).sum(2) / np.maximum(((b - a) ** 2).sum(1), 1e-12), 0, 1)
+            v = p[:, None] - (a + t[..., None] * (b - a))
+            n = np.linalg.norm(v, axis=2)
+            h, i = np.argmin(n - r, axis=1), np.arange(len(p))
+            found = [(n[i, h] - r[h], v[i, h] / np.maximum(n[i, h], 1e-9)[:, None], to_body)]
+            for tree, least in ((head, to_head), (chair, to_chair)):
+                f, j = tree.query(p)
+                found.append((f, (p - tree.data[j]) / np.maximum(f, 1e-9)[:, None], least))
+            for d, away, least in found:
+                for link in np.unique(of):
+                    k = np.flatnonzero(of == link)
+                    k = k[np.argmin(d[k])]
+                    if d[k] - radius < 0.15:
+                        out.append((d[k] - radius - least, p[k], link, away[k]))
+                    if radius == self.way['radius'] and d[k] - radius < links[0]:
+                        links = (d[k] - radius, (p[k], link, away[k]))
+        return out, links
 
-    def turn(self, q, p, w, people, chair, most):
-        """One step of the joints towards clamp place ``p`` and width ``w``. Returns the step, both errors and the distance to the person."""
+    def turn(self, q, p, w, around, most, share=0.2):
+        """One step of the joints towards clamp place ``p`` and width ``w`` that keeps the arm, its stem and its clamp off the person and the chair; the clamp gives way, not the
+        room. Of the room left, at most ``share`` is used up in a step. Returns the joints, both errors and the links' room."""
         x, X = self.at(q)
         ep, ew = p - x, np.cross(X[:, 2], w)
         if X[:, 2] @ w < 0:
@@ -102,21 +114,28 @@ class Model:
         J = np.vstack([self.jp, 0.3 * (np.eye(3) - np.outer(w, w)) @ self.jr])
         e = np.concatenate([ep, 0.3 * ew])
         e = e * min(1.0, 0.15 / max(np.linalg.norm(e), 1e-9))
-        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2
-        room = []
-        head, stem = people[3], self.stem_points()
-        for points, radius, clear, whom in ((self.body_points(), self.way['radius'], self.way['clear'], slice(None)), (stem, 0.02, self.way['stem_clear'][0], head), (stem, 0.02, self.way['stem_clear'][1], ~head)):
-            near, at, link, out = self.nearest([x[whom] for x in people[:3]], chair, points, radius)
-            room.append(near)
-            if near < clear:
-                mujoco.mj_jac(self.m, self.d, self.jk, None, at, link)
-                g = g + 7.5 * (clear - near) * self.jk.T @ out
-        near = min(room[0], room[1] + 0.07)                                     # the stem is always near the neck at the end, whatever the posture
-        z = self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]                      # the stem comes from above
+        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2                 # what the spare joints would like: the middle of their range,
+        rows, (near, worst) = self.rooms(around)
+        if near < self.way['clear']:                                                          # the links far from the person,
+            mujoco.mj_jac(self.m, self.d, self.jk, None, worst[0], worst[1])
+            g = g + 7.5 * (self.way['clear'] - near) * self.jk.T @ worst[2]
+        z = self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]                                   # and the stem from above
         if z[2] > -0.3:
             g = g - 0.3 * (z[2] + 0.3) * np.cross(self.jr.T, z)[:, 2]
-        Ji = J.T @ np.linalg.inv(J @ J.T + 1e-4 * np.eye(6))
-        dq = Ji @ e + (np.eye(7) - Ji @ J) @ g
+        H = np.linalg.inv(J.T @ J + 3e-3 * np.eye(7))
+        dq = H @ (J.T @ e + 3e-3 * g)
+        if rows:
+            A = np.empty((len(rows), 7))
+            for i, (_, at, link, away) in enumerate(rows):
+                mujoco.mj_jac(self.m, self.d, self.jk, None, at, link)
+                A[i] = away @ self.jk
+            c = np.array([min(-share * room, 0.004) for room, *_ in rows]) - A @ dq
+            if (c > 0).any():                                                                 # least change of the step that keeps the room: a small quadratic program, by its dual
+                G, m = A @ H @ A.T + 1e-6 * np.eye(len(rows)), np.zeros(len(rows))
+                for _ in range(25):
+                    for i in range(len(rows)):
+                        m[i] = max(0.0, m[i] + (c[i] - G[i] @ m) / G[i, i])
+                dq = dq + H @ A.T @ m
         dq = dq * min(1.0, float(np.min(most / np.maximum(np.abs(dq), 1e-9))))
         return np.clip(q + dq, self.lo + 0.02, self.hi - 0.02), float(np.linalg.norm(ep)), float(np.arccos(np.clip(X[:, 2] @ w, -1, 1))), near
 
@@ -160,7 +179,7 @@ def place(s, arm):
     return np.array([x * out, y, z]), np.array([np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)])
 
 
-def plan(M, P, W, people, chair, good=0.06):
+def plan(M, P, W, around, good=0.06):
     """(joints to start in, largest miss (m), largest turn missed (rad), nearest to the person or chair (m)): of several postures, the one from which
     the arm follows the whole expected path and keeps furthest away. All in the arm's frame."""
     best, rng = None, np.random.default_rng(359)
@@ -170,7 +189,7 @@ def plan(M, P, W, people, chair, good=0.06):
         miss, bend, near, first = 0.0, 0.0, 9.0, None
         for i, (p, w) in enumerate(zip(P, W)):
             for n in range(4 if i else 80):
-                q, e, t, c = M.turn(q, p, w, people, chair, np.full(7, 0.15))
+                q, e, t, c = M.turn(q, p, w, around, np.full(7, 0.15), 0.6)
                 if i == 0 and n > 10 and e < 0.002 and t < 0.02 and c > 0.1:
                     break
             first = q.copy() if i == 0 else first
@@ -220,31 +239,39 @@ class ArmDresser(Dresser):
             self.robot[s] = dict(model=Model(self.armway, self.long[s]), p=p, R=R.reshape(3, 3), clamp=m.body(N % s + 'a/clamp').id,
                                  q=np.array([m.joint(k).qposadr[0] for k in name]), u=np.array([m.actuator(k).id for k in name]),
                                  geoms=[g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith(N % s) and m.geom_contype[g]])
+        self.meshes = {}
         self.chair = self.chair_points()
-        self.ticks = 0
+        self.ticks = self.off = 0
 
     def chair_points(self):
-        m, d, out = self.env.sim.model, self.d, []
-        for g in self.env.furniture_geoms:
-            k = m.geom_dataid[g]
-            if k >= 0:
-                v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
-                f = m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]
-                out.append(d.geom_xpos[g] + np.vstack([v, v[f].mean(axis=1)]) @ d.geom_xmat[g].reshape(3, 3).T)
-        out = np.vstack(out)
-        return out[np.unique(np.round(out / 0.03).astype(int), axis=0, return_index=True)[1]]
+        m, d = self.env.sim.model, self.d
+        return np.vstack([d.geom_xpos[g] + self.mesh_points(g, 0.03) @ d.geom_xmat[g].reshape(3, 3).T for g in self.env.furniture_geoms if m.geom_dataid[g] >= 0])
 
     def person(self):
-        """The person as capsules, as wrong as the arms are taken to be: ends, radii, and which are head or neck."""
-        m, d, a, b, r = self.env.sim.model, self.d, [], [], []
-        head = np.array([m.body(m.geom_bodyid[g]).name.endswith(('head', 'neck')) for g in self.env.human_geoms])
+        """The person as capsules (ends, radii) and the points of the head, as wrong as the arms are taken to be."""
+        m, d, a, b, r, head = self.env.sim.model, self.d, [], [], [], []
         for g in self.env.human_geoms:
-            x, t = d.geom_xpos[g] + self.wrong, m.geom_type[g]
-            h = m.geom_size[g][1] if t == mujoco.mjtGeom.mjGEOM_CAPSULE else 0.0
-            along = d.geom_xmat[g].reshape(3, 3)[:, 2] * h
-            a.append(x - along), b.append(x + along)
-            r.append(m.geom_size[g][0] if t in (mujoco.mjtGeom.mjGEOM_CAPSULE, mujoco.mjtGeom.mjGEOM_SPHERE) else m.geom_rbound[g])
-        return np.array(a), np.array(b), np.array(r), head
+            x, X, t = d.geom_xpos[g] + self.wrong, d.geom_xmat[g].reshape(3, 3), m.geom_type[g]
+            if t == mujoco.mjtGeom.mjGEOM_MESH:
+                head.append(x + self.mesh_points(g) @ X.T)
+            else:
+                along = X[:, 2] * (m.geom_size[g][1] if t == mujoco.mjtGeom.mjGEOM_CAPSULE else 0.0)
+                a.append(x - along), b.append(x + along), r.append(m.geom_size[g][0])
+        return np.array(a), np.array(b), np.array(r), np.vstack(head)
+
+    def mesh_points(self, g, apart=0.015):
+        """Points over a mesh geom's surface, about ``apart`` (m) from each other, in its own frame."""
+        m, k = self.env.sim.model, self.env.sim.model.geom_dataid[g]
+        if (g, apart) not in self.meshes:
+            v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+            t = v[m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]]
+            fine = [v]
+            for i in range(9):
+                for j in range(9 - i):
+                    fine.append((i * t[:, 0] + j * t[:, 1] + (8 - i - j) * t[:, 2]) / 8)
+            v = np.vstack(fine)
+            self.meshes[g, apart] = v[np.unique(np.round(v / apart).astype(int), axis=0, return_index=True)[1]]
+        return self.meshes[g, apart]
 
     def hands_on_person(self):
         """What the arms press on the person (N); how they press on each other is kept too."""
@@ -272,6 +299,11 @@ class ArmDresser(Dresser):
             out[s] = f.reshape(-1, 3).sum(axis=0) + self.rng.normal(size=3) * self.armway['noise'] if len(f) else np.zeros(3)
         return out
 
+    def stuck(self):
+        """Has a clamp been over 10 cm off its place for 1.5 s?"""
+        self.off = self.off + 1 if max(self.robot[s].get('miss', 0.0) for s in SIDES) > 0.10 else 0
+        return self.off > 15
+
     def feel(self):
         """With ``feel`` the arms go only by the pull in their own wrists, less half the gown's weight each, times ``times``, over the last half second."""
         if not self.armway['feel']:
@@ -283,7 +315,7 @@ class ArmDresser(Dresser):
 
     def seen_from(self, s, people):
         r = self.robot[s]
-        return (people[0] - r['p']) @ r['R'], (people[1] - r['p']) @ r['R'], people[2], people[3]
+        return (people[0] - r['p']) @ r['R'], (people[1] - r['p']) @ r['R'], people[2], cKDTree((people[3] - r['p']) @ r['R']), r['tree']
 
     def expected(self, s):
         """The clamp's path as the script will ask for it if nothing pulls: places and widths, every 5 cm or 10 degrees."""
@@ -308,7 +340,7 @@ class ArmDresser(Dresser):
         r = self.robot[s]
         P, W = self.expected(s)
         r['tree'] = cKDTree((self.chair - r['p']) @ r['R'])
-        self.start[s] = plan(r['model'], (P - r['p']) @ r['R'], W @ r['R'], self.seen_from(s, people), r['tree'])
+        self.start[s] = plan(r['model'], (P - r['p']) @ r['R'], W @ r['R'], self.seen_from(s, people))
         return self.start[s][0]
 
     def put(self):
@@ -327,16 +359,17 @@ class ArmDresser(Dresser):
                 for q in self.g.grips[s]:
                     m.eq_obj2id[q] = c
                     m.eq_data[q, 3:6] = d.xmat[c].reshape(3, 3).T @ (d.xpos[m.eq_obj1id[q]] - d.xpos[c])
-            self.seen = people
+            self.seen = {s: self.seen_from(s, people) for s in SIDES}
             return
         self.ticks += 1
         if self.ticks % self.armway['rate']:
             return
         dt = self.armway['rate'] * self.env.sim.timestep
         if self.ticks % (self.armway['rate'] * 5) == 0:
-            self.seen = self.person()
+            people = self.person()
+            self.seen = {s: self.seen_from(s, people) for s in SIDES}
         for s in SIDES:
             r = self.robot[s]
             p, w = (self.hand[s] - r['p']) @ r['R'], self.width[s] @ r['R']
-            r['now'], r['miss'], r['bend'], r['near'] = r['model'].turn(r['now'], p, w, self.seen_from(s, self.seen), r['tree'], SPEED * dt)
+            r['now'], r['miss'], r['bend'], r['near'] = r['model'].turn(r['now'], p, w, self.seen[s], SPEED * dt)
             self.d.ctrl[r['u']] = r['now']

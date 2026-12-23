@@ -11,7 +11,7 @@ from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
 WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0)
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0, round_neck=0.0, away=(0.0, 0.05, 0.15))
 ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
@@ -136,6 +136,10 @@ class Dresser:
         """What the hands themselves press on the person (N); ideal hands have no body."""
         return 0.0
 
+    def stuck(self):
+        """Can the hands not get where the script wants them? Ideal hands always can."""
+        return False
+
     def feel(self):
         """The press on the person that the script goes by (N): here the true one, as a sensing sleeve on the person would give it."""
         return self.now
@@ -195,7 +199,7 @@ class Dresser:
                 missed = not self.in_sleeve(s) and (past > 0.04 or at[s] - w['thread'] - past > 0.12)
                 beside[s] = beside[s] + 1 if missed else 0
                 if at[s] > w['thread'] + 0.08 and at[s] < far[2] and beside[s] > 5:
-                    if self.tries[s] == w['tries']:                                  # that was the last one: up and away
+                    if self.tries[s] == w['tries']:                                  # that was the last one
                         self.failed = True
                         break
                     back[s], ready[s] = True, False                                 # the arm is beside the sleeve: back the way it came, and once more a little aside
@@ -226,17 +230,21 @@ class Dresser:
                 wanted = self.goal[s]
                 self.goal[s] = self.keep_clear(wanted, self.look[s], self.long[s])
                 self.say[s] = (at[s], far[-1], miss, self.goal[s] - wanted, self.hand[s] - self.opening(s) - self.rest[s])
+            self.failed = self.failed or self.stuck()
             if self.failed:
                 break
             self.step()
             if len(done) == 2 and self.t > max(done.values()) + 8:
                 break
-        if self.failed:
-            for _ in range(20):
-                for s in SIDES:
-                    self.goal[s] = self.hand[s] + 0.03 * self.arm(s).along + [0, 0, 0.02]
-                self.step()
+        else:                                                                       # out of time: not over the shoulders with a sleeve that is not on
+            self.failed = len(done) < 2
         self.held = [up_the_arm(self.env, s) for s in SIDES]
+        if self.failed:                                                             # give up gently: open the clamps, and away upwards
+            for s in SIDES:
+                self.g.let_go(s)
+                self.goal[s] = self.hand[s] + [0, 0, 0.15]
+            for _ in range(20):
+                self.step()
 
     def in_sleeve(self, s):
         """Does the arm go through the sleeve's middle or its cuff? Seen, not felt."""
@@ -266,9 +274,11 @@ class Dresser:
         """The hand's place and the clamp's direction ``at`` (0 to 1) of the way over the shoulder, from the hand and the clamp's tip at its start; and the way's length."""
         w, a, n, out = self.way, self.arm(s), self.neck_at(), 1 if s == 'left' else -1
         top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
-        hand = [hand0, top + [0, 0, 0.02], top]
-        tip = [tip0, a.shoulder + [-0.03 * out, w['mid'], self.shoulder_radius() + 0.12], n + [out * w['over'], w['back'], w['high2']]]
-        b, c = (np.array([np.interp(at, (0, 0.5, 1), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
+        hand = [hand0, top + [0, 0, 0.02], top, top]
+        tip = [tip0, a.shoulder + [-0.03 * out, w['mid'], self.shoulder_radius() + 0.12], n + [out * w['round_neck'], w['back'], w['high2'] + 0.02], n + [out * w['over'], w['back'], w['high2']]]
+        if not w['round_neck']:
+            del hand[2], tip[2]
+        b, c = (np.array([np.interp(at, np.linspace(0, 1, len(x)), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
         look = (c - b) / np.linalg.norm(c - b)
         return c - self.long[s] * look, look, float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
 
@@ -293,7 +303,7 @@ class Dresser:
             ends = at >= 1 and behind < 0.01 or self.t > last + 20 and self.behind_neck()             # there, or no nearer for 2 s
             if w['neck'] and self.behind_neck() and (gap <= w['snug'] or self.felt > w['enough'] or ends) and self.g.close_neck(w['neck']):
                 self.closed = True
-            if self.closed or ends and gap <= w['neck']:
+            if self.closed or ends and gap <= w['neck'] or self.stuck():
                 break
         self.gap = self.g.neck_gap()
         if self.closed:
@@ -301,10 +311,10 @@ class Dresser:
                 self.step()
 
     def let_go(self):
-        self.phase = 'let go'
+        self.phase, w = 'let go', self.way
         for s in SIDES:
             self.g.let_go(s)
-            self.goal[s] = self.hand[s] + [0, 0.05, 0.15]
+            self.goal[s] = self.hand[s] + np.array(w['away']) * [1 if s == 'left' else -1, 1, 1]
         self.lowest = [1.0, 1.0]
         for _ in range(int(self.way['after'] * 10)):
             self.step()
