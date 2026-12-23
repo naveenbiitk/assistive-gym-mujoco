@@ -398,7 +398,7 @@ def put_on(s, more, watch=None):
     if not go('open', P, 1.5, turn=Q):
         return False
     P, Q = ends(0, gap)
-    firm = more.get('firm', 5.0)
+    firm = more.get('firm', 3.5)
     if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
         return False
     lower = P[:, 2].mean() - here()[:, 2].mean()
@@ -433,7 +433,7 @@ def put_on(s, more, watch=None):
         p, t, n = line.at(i, far, out)
         p[2] += back * np.clip((far - land) / (half - k['rear'] * 0.6 - land), 0, 1)
         return finger(i, p, np.c_[t, np.cross(n, t), n])
-    snug = more.get('snug', 0.5)
+    snug = more.get('snug', 0.8)
 
     def tighten(moves, limit):
         """Like ``path``, but each gripper stops for itself where it feels ``limit`` N."""
@@ -460,12 +460,15 @@ def put_on(s, more, watch=None):
     s.land = [land, land]
     for i in range(2):
         name = ('right', 'left')[i]
-        if not go('round %s' % name, path({i + 2: lambda u: tab_at(i, half - k['rear'] * 0.6 + (land - half + k['rear'] * 0.6) * u, off)}), 3.0):
+        far = half - k['rear'] * 0.6
+        f = tighten({i + 2: lambda u: tab_at(i, far + (land - far) * u, off)}, 1.5 * snug)
+        if not go('round %s' % name, f, 3.0):
             return False
-        f = tighten({i + 2: lambda u: tab_at(i, land - 0.06 * u, off)}, snug)
+        a0 = far + (land - far) * f.went[i + 2]
+        f = tighten({i + 2: lambda u: tab_at(i, a0 - 0.06 * u, off)}, snug)
         if not go('snug %s' % name, f, 2.0):
             return False
-        at = s.land[i] = land - 0.06 * f.went[i + 2]
+        at = s.land[i] = a0 - 0.06 * f.went[i + 2]
         s.landing = i
         on = lambda: s.closed(i) >= more.get('patches', 5)                                               # noqa: E731
         ok = go('press %s' % name, path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)}), 3.0, until=on)
@@ -480,12 +483,16 @@ def put_on(s, more, watch=None):
         P0[i + 2] -= 0.08 * n
         if not go('let go %s' % name, P0, 0.8):
             return False
+    worn = np.array([d.xpos[s.tab[0]][2], d.xpos[s.tab[1]][2], d.flexvert_xpos[int(np.argmin(np.linalg.norm(s.flat, axis=1)))][2]])
     s.let_go([0, 1])
     if not go('let go of the front', here() + np.array([[0, 0, 0.0]] * 4) + np.array([[-0.0, -0.10, 0.06], [0.0, -0.10, 0.06], [0, 0, 0], [0, 0, 0]]), 1.0):
         return False
-    began = d.time
+    began, mid = d.time, int(np.argmin(np.linalg.norm(s.flat, axis=1)))
+    height = lambda: np.array([d.xpos[s.tab[0]][2], d.xpos[s.tab[1]][2], d.flexvert_xpos[mid][2]])       # noqa: E731
     ok = go('stay on', here(), 4.0)
-    s.kept_s = d.time - began
+    s.kept_s, s.slid = d.time - began, float((worn - height()).max())    # how far it came down since the front was let go
+    if ok and s.slid > 0.03:
+        s.why, ok = 'slid down', False
     if ok and min(s.closed(0), s.closed(1)) < 3:
         s.why, ok = 'a tab came off (%d and %d of 6)' % (s.closed(0), s.closed(1)), False
     return ok

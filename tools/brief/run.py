@@ -17,7 +17,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'gender', 'height', 'thickness', 'lift', 'apart', 'way', 'size', 'good', 'stage', 'why', 'closed', 'kept_s', 'cloth_n', 'tab_n', 'tool_n', 'floor_n', 'lifted_mm', 'centre_z', 'hips_z', 'time', 'seconds', 'error')
+FIELDS = ('person', 'gender', 'height', 'thickness', 'lift', 'apart', 'way', 'size', 'good', 'stage', 'why', 'closed', 'kept_s', 'cloth_n', 'tab_n', 'tool_n', 'floor_n', 'lifted_mm', 'centre_z', 'hips_z', 'slid_mm', 'time', 'seconds', 'error')
 HIPS = dict(z=0.850, r=None, half=None)                                 # Dot's person, filled in by ``usual``
 SIZES = (0.84, 0.92, 1.0, 1.08, 1.16, 1.24, 1.32)                       # the sizes the brief comes in, times the usual width
 
@@ -146,7 +146,8 @@ def episode(job, watch=None):
 
 
 def taped(row, who, more, watch, t0):
-    """The brief of ``taped.py``: real cut, elastic, tape tabs. Good: on and still on 4 s after the last hand let go, at least 3 of 6 patches at each side, never above 10 N."""
+    """The brief of ``taped.py``: real cut, elastic, tape tabs. Good: on and still on 4 s after the last hand let go, at least 3 of 6 patches at each side, not more than 3 cm lower than when it was let go,
+    never above 10 N."""
     from tools.brief.taped import Outline, Taped, put_on as put_taped, size_for
     try:
         still, more = 'still' in more, dict((k, float(v)) for k, v in (x.split('=') for x in more if '=' in x))
@@ -159,7 +160,7 @@ def taped(row, who, more, watch, t0):
         s.kept_s = 0.0
         ok = put_taped(s, more, watch)
         mid = int(np.argmin(np.linalg.norm(s.flat, axis=1)))
-        row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
+        row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), slid_mm=round(1000 * getattr(s, 'slid', 0)), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
                    centre_z=round(float(s.d.flexvert_xpos[mid][2]), 3), time=round(float(s.d.time), 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
