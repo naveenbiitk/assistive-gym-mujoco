@@ -46,8 +46,8 @@ class Sips:
     What it needs to know: the mouth's place and which way the face looks, the cup's place in the hand, and how much
     water is left in the cup (a hand can weigh that).
     """
-    KEYS = dict(out=0.01, low=0.01, reach=0.05, wait=75.0, ready=92.0, rate=6.0, end=107.0, sip=5, back=12.0,
-                swallow=1.8, under=4.0, hold=3.0, speed=0.15, near=0.03, look=1.0, stiff=2000.0, rest=6)
+    KEYS = dict(out=0.01, low=0.01, reach=0.05, wait=75.0, ready=92.0, rate=6.0, rate_full=5.0, end=107.0, sip=5, back=12.0,
+                swallow=1.8, under=4.0, hold=3.0, speed=0.15, near=0.03, look=1.0, stiff=2000.0, rest=6, error=0.0)
 
     def __init__(self, env, lip, heading, **kw):
         self.__dict__.update(self.KEYS)
@@ -58,6 +58,10 @@ class Sips:
         self.real_tilt = None         # a robot writes the cup's real tilt (degrees) here; the ideal hand need not
         self.before_sip = env.PARTICLE_COUNT
         self.seen = []
+        self.wrong = np.zeros(3)      # m: how far the mouth is from where the robot is told it is
+        if self.error:
+            v = np.random.default_rng([360, env.sim_seed]).normal(size=3)
+            self.wrong = self.error * v / np.linalg.norm(v)
         self.yaw = 0.0                # degrees: the cup comes this much from the side of where the face looks
         self.give = np.zeros(3)       # m: how far the cup has given way to a push
 
@@ -74,7 +78,8 @@ class Sips:
 
     def watch(self):
         """Look at the face. The way uses the mean of the last second: a head that shakes is met in the middle."""
-        self.seen = (self.seen + [np.concatenate(face(self.env))])[-int(round(self.look / self.dt)):]
+        mouth, normal, up = face(self.env)
+        self.seen = (self.seen + [np.concatenate([mouth + self.wrong, normal, up])])[-int(round(self.look / self.dt)):]
 
     def come_from(self, normal):
         return Rotation.from_euler('z', self.yaw, degrees=True).apply(-flat(normal))
@@ -87,6 +92,7 @@ class Sips:
     def stations(self):
         """Where the cup will be: in front of the mouth, at the lips, half and fully tilted (lip, heading, rad)."""
         mouth, normal, up = face(self.env)
+        mouth = mouth + self.wrong
         heading = self.come_from(normal)
         lip = mouth + self.out * normal - self.low * up
         return [(lip - self.reach * heading, heading, np.radians(self.wait))] + [
@@ -118,7 +124,7 @@ class Sips:
             if self.turn(self.ready, 40.0) and there:
                 self.stage, self.before_sip = 'tilt', self.in_cup()
         elif self.stage == 'tilt':
-            full = self.turn(self.end, self.rate)
+            full = self.turn(self.end, self.rate if self.before_sip < 48 else self.rate_full)
             self.timer = self.timer + self.dt if full else 0.0
             left = self.in_cup()
             if left <= self.rest or self.timer > self.hold:

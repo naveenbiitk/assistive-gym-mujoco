@@ -15,6 +15,11 @@ def make_env(robot, **kwargs):
     return getattr(module, 'Drinking%sEnv' % robot)(**kwargs)
 
 
+# person 1, cup 2, robot 3, wheelchair 4: which contacts are read (person with cup or robot, those with the wheelchair)
+PAIRS = np.zeros((5, 5), dtype=bool)
+PAIRS[1, 2] = PAIRS[1, 3] = PAIRS[2, 4] = PAIRS[3, 4] = True
+
+
 class Watch:
     """The true normal force of cup and robot on the person after every physics step."""
 
@@ -24,29 +29,34 @@ class Watch:
         kind[list(env.human_geoms)] = 1
         kind[list(env.tool_geoms)] = 2
         kind[list(env.robot_geoms)] = 3
+        kind[list(env.furniture_geoms)] = 4
         self.kind, self.buffer = kind, np.zeros(6)
-        self.cup, self.robot = [], []
+        self.cup, self.robot, self.chair = [], [], []
         env.sim.on_substep = self
 
     def __call__(self):
         n = self.d.ncon
-        cup = robot = 0.0
+        cup = robot = chair = 0.0
         if n:
             pair = np.sort(self.kind[self.d.contact.geom[:n]], axis=1)
-            for i in np.nonzero((pair[:, 0] == 1) & (pair[:, 1] >= 2))[0]:
+            for i in np.nonzero(PAIRS[pair[:, 0], pair[:, 1]])[0]:
                 if self.d.contact.efc_address[i] < 0:
                     continue
                 mujoco.mj_contactForce(self.m, self.d, int(i), self.buffer)
-                if pair[i, 1] == 2:
+                if pair[i, 1] == 4:
+                    chair += self.buffer[0]
+                elif pair[i, 1] == 2:
                     cup += self.buffer[0]
                 else:
                     robot += self.buffer[0]
         self.cup.append(cup)
         self.robot.append(robot)
+        self.chair.append(chair)
 
 
 def run(env, seed, make_controller, steps=None, options=None, on_step=None):
     env.reset(seed=seed, options=options)
+    env.sim_seed = seed
     watch = Watch(env)
     controller = make_controller(env)
     drunk_at, speeds, hits = [], [], [0]
@@ -91,7 +101,8 @@ def run(env, seed, make_controller, steps=None, options=None, on_step=None):
         over10=round(float((both > 10).sum()) * env.TIME_STEP, 2),
         first=drunk_at[0] if drunk_at else -1, last=drunk_at[-1] if drunk_at else -1,
         speed=round(float(np.mean(speeds)), 3) if speeds else -1.0,
-        gulp=most_within(drunk_at, 20))
+        gulp=most_within(drunk_at, 20), chair_peak=round(float(max(watch.chair)), 2),
+        **(controller.report() if hasattr(controller, 'report') else {}))
 
 
 def most_within(times, window):

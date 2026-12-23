@@ -43,6 +43,7 @@ class Arm:
         n = env.sim.model.nv
         self.hand = mujoco.mj_name2id(env.sim.model, mujoco.mjtObj.mjOBJ_BODY, env.robot.n(env.robot.tool_body))
         self.look_at_cup()
+        self.held_first = self.held
         self.jp, self.jr = np.zeros((3, n)), np.zeros((3, n))
         pos, R = self.cup()
         self.way = ways(env, pos + RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2], -R[:, 2], **kw)
@@ -63,7 +64,8 @@ class Arm:
         self.plan = self.look_ahead()
 
     # ------------------------------------------------------------------ choose the arm's posture before moving
-    SEEDS, CLEAR, ENOUGH = 16, 0.05, 0.025
+    SEEDS, CLEAR, ENOUGH = 24, 0.05, 0.015
+    FAR = 1.3                             # rad: the largest joint move that is not worth looking for a shorter one
     YAWS = (0, 20, -20, 40, -40)          # degrees the cup may come from the side when the straight way is not clear
 
     def clearance(self, d):
@@ -92,6 +94,14 @@ class Arm:
             q = np.where(self.free, q, np.clip(q, env.robot_lower + 0.05, env.robot_upper - 0.05))
         return None
 
+    def unwind(self, q, near):
+        """The same posture with whole turns added so that it is closest to ``near`` and inside the joints' limits
+        (the Jaco's turning joints stop at +-360 degrees in the gym)."""
+        turns = 2 * np.pi * np.arange(-2, 3)[:, None]
+        options = q + turns
+        cost = np.abs(options - near) + 100.0 * ((options < self.env.robot_lower + 0.1) | (options > self.env.robot_upper - 0.1))
+        return np.where(self.free, options[np.argmin(cost, axis=0), np.arange(len(q))], q)
+
     def look_ahead(self):
         """Try many postures of the arm for the cup at the lips; keep the one whose whole way is clear of person and
         wheelchair and closest to where the arm is. Returns (posture before the lips, posture at the end) or None."""
@@ -105,7 +115,7 @@ class Arm:
             found = self.best_posture(d, q0, [(lip, turned_for(lip, h, t)) for lip, h, t in way.stations()])
             if found is not None and (best is None or found[0] - 0.0002 * abs(yaw) > best[0]):
                 best = (found[0] - 0.0002 * abs(yaw),) + found[1:] + (yaw,)
-            if best is not None and best[1] >= self.ENOUGH:
+            if best is not None and best[1] >= self.ENOUGH and np.abs(best[2] - q0).max() < self.FAR:
                 break
         way.yaw = best[4] if best is not None else 0
         return best
@@ -126,8 +136,10 @@ class Arm:
                 postures.append(q)
             if q is None:
                 continue
-            first = np.where(self.free, q0 + (postures[0] - q0 + np.pi) % (2 * np.pi) - np.pi, postures[0])
+            first = self.unwind(postures[0], q0)
             postures = [p + first - postures[0] for p in postures]
+            if (first < env.robot_lower).any() or (first > env.robot_upper).any():
+                continue
             for t in np.linspace(0.15, 0.9, 6):                      # the way there, joint by joint
                 d.qpos[env.robot_qadr] = q0 + t * (first - q0)
                 mujoco.mj_kinematics(env.sim.model, d)
@@ -136,10 +148,18 @@ class Arm:
                 if np.degrees(np.arccos(np.clip(R[2, 1], -1, 1))) > 80 or R[2, 2] < -0.35:
                     least = min(least, -0.05)                        # that would spill
             swing = max(np.abs(a - b).max() for a, b in zip(postures, postures[1:]))
-            score = min(least, self.ENOUGH) - 0.01 * np.abs(first - q0).max() - (0.05 if swing > 1.0 else 0.0)
+            move = np.abs(first - q0).max()
+            score = min(least, self.ENOUGH) - 0.015 * move - (0.05 if swing > 1.0 else 0.0)
             if best is None or score > best[0]:
                 best = (score, least, first, postures[-1])
         return best
+
+    def report(self):
+        """How well the hand held the cup, and what the arm planned."""
+        turn = Rotation.from_matrix(self.held[1] @ self.held_first[1].T).magnitude()
+        gone = float(np.linalg.norm(self.held[0] - self.held_first[0]))
+        return dict(slip_mm=round(1000 * gone, 1), slip_deg=round(float(np.degrees(turn)), 1), dropped=int(gone > 0.03),
+                    planned_clear=None if self.plan is None else round(float(self.plan[1]), 3), yaw=self.way.yaw)
 
     def look_at_cup(self):
         """How the cup sits in the hand now (it can shift a little when the fingers hold it)."""
