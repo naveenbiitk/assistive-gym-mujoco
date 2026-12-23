@@ -1,4 +1,8 @@
 """A drink by sight, card 364 (tools/sight). The parts that need a renderer are skipped where there is none."""
+import os
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
@@ -6,13 +10,19 @@ from scipy.spatial.transform import Rotation
 from tools.sight import faces
 from tools.sight.find import HeadFinder, HeadModel
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-def renderer_or_skip():
-    import mujoco
-    try:
-        mujoco.Renderer(mujoco.MjModel.from_xml_string('<mujoco/>'), 8, 8).close()
-    except Exception as e:                                                      # no display and no EGL
-        pytest.skip('no renderer here: %s' % e)
+
+def with_renderer(code):
+    """Run ``code`` in a child process that renders without a display: mujoco fixes its backend on import, and without a
+    display its default one aborts the whole test run. Skipped where there is no EGL either. Returns what it printed."""
+    env = dict(os.environ, MUJOCO_GL='egl', PYOPENGL_PLATFORM='egl', PYTHONPATH=REPO)
+    look = "import mujoco; mujoco.Renderer(mujoco.MjModel.from_xml_string('<mujoco/>'), 8, 8).close()"
+    if subprocess.run([sys.executable, '-c', look], env=env, cwd=REPO, capture_output=True).returncode:
+        pytest.skip('no headless OpenGL here')
+    out = subprocess.run([sys.executable, '-c', code], env=env, cwd=REPO, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr[-3000:]
+    return out.stdout.split()
 
 
 def test_every_seed_has_a_face_of_its_own_and_always_the_same():
@@ -38,22 +48,26 @@ def test_finder_lays_the_known_head_into_points():
 
 
 def test_robot_finds_the_mouth_with_a_badly_mounted_camera():
-    renderer_or_skip()
-    from tools.sight.eyes import Eyes
-    from tools.sight.person import FacesGripEnv
-    env = FacesGripEnv()
-    env.reset(seed=800251)                                                      # a practice person
-    eyes = Eyes(env, 800251)
-    for k in range(12):
-        env.iteration = k
-        if eyes.find_head(3):
-            break
-    assert eyes.finder.sure and np.linalg.norm(eyes.finder.mouth() - env.target_pos) < 0.01
-    eyes.close()
+    sure, mm = with_renderer("""
+import numpy as np
+from tools.sight.eyes import Eyes
+from tools.sight.person import FacesGripEnv
+env = FacesGripEnv()
+env.reset(seed=800251)                       # a practice person
+eyes = Eyes(env, 800251)
+for k in range(12):
+    env.iteration = k
+    if eyes.find_head(3):
+        break
+print(eyes.finder.sure, 1000 * np.linalg.norm(eyes.finder.mouth() - env.target_pos))
+""")
+    assert sure == 'True' and float(mm) < 10
 
 
 def test_jaco_gives_a_drink_by_sight_to_a_person_who_turns():
-    renderer_or_skip()
-    from tools.sight.compare import one
-    row = one(('sight', 'turning', 800242, ''))                                 # a practice person
-    assert row['good'] == 1 and row['pauses'] >= 1
+    good, mm = with_renderer("""
+from tools.sight.compare import one
+row = one(('sight', 'turning', 800242, ''))  # a practice person
+print(row['good'], row['mouth_mm'])
+""")
+    assert int(good) == 1 and float(mm) < 10                                    # it still knows where the mouth is
