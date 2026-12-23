@@ -11,7 +11,7 @@ import numpy as np
 
 from assistive_mujoco.envs.human_creation import PREFIX
 from tools.limp_arm import slim
-from tools.limp_arm.scene import CUSHION, STEP, Scene, frame, quat, rotation
+from tools.limp_arm.scene import CUSHION, STEP, TOOL_BIT, Scene, frame, quat, rotation
 
 WAY = dict(straight=0.88, below=5.0, out=20.0,           # where the hand is held: distance from the shoulder (share of the arm's length), degrees below level, degrees to the side
            lift=0.10, draw=0.08, carry=0.25,             # m/s: lifting the arm, drawing the sleeve over it, moving without load
@@ -143,6 +143,8 @@ class Reach(Scene):
         h = spec.worldbody.add_body(name='slim', pos=[0, -2, 1])
         h.add_freejoint(name='slim')                                 # not a mocap body: MuJoCo sees no contact between those and the still parts of the person
         slim.add(spec, h, self.cup, self.who['tube'], self.who['long'])
+        r = 0.085 + 0.02 * (self.who['thickness'] > 1.2)                                       # and the sleeve that hangs on the tube
+        h.add_geom(name='slim_sleeve', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[0, -BEHIND - r, 0, 0, -BEHIND - 0.22, 0], size=[r, 0, 0], mass=0.1, contype=TOOL_BIT, conaffinity=0)
         for g in spec.geoms:
             if g.name.startswith('slim_'):
                 g.margin = 0.04
@@ -233,9 +235,8 @@ class Hands(Hold):
         self.guess_weight()
         self.high = self.way['high'] + self.sleeve.BASE_RADIUS - 0.11
         self.settle()
-        q = d.qpos[self.adr] + self.off()
         self.home = self.arm()[3]
-        self.R, self.jaws.want, self.room = Reach({**self.who, 'tube': self.way['tube'], 'long': self.way['long']}, cloth=False).best(q)
+        self.R, self.jaws.want, self.room = Reach({**self.who, 'tube': self.way['tube'], 'long': self.way['long']}, cloth=False).best(d.qpos[self.adr])
         self.at = self.seen()[3] - 0.12 * ahead(self.R, self.jaws.want)
         self.last, self.smooth = self.at.copy(), np.zeros(3)
         self.cx, self.cR = self.beside(self.root(self.at, self.R, self.jaws.want), self.R)
@@ -255,7 +256,11 @@ class Hands(Hold):
     def beside(self, at, R):
         """The clamp while the sleeve still hangs on the slim hand: above its root, wherever that turns."""
         F = frame(R[:, 1])
-        return at + F @ np.array([0, -BEHIND, self.high]), F
+        return at + F @ np.array([0, -self.behind(), self.high]), F
+
+    def behind(self):
+        """How far the sleeve waits behind the slim hand's wrist joint: further when that is bent up, since then the person's hand is right above it."""
+        return BEHIND + 0.05 * abs(np.sin(self.jaws.bent if self.jaws.bent else self.jaws.want))
 
     def root(self, at, R, bent):
         """The slim hand's wrist joint, when the middle of its cup is at ``at``."""
@@ -434,7 +439,7 @@ class Hands(Hold):
         x, X = self.tube_at()
         a, b = (E - W) / np.linalg.norm(E - W), (S - E) / np.linalg.norm(S - E)
         E = E + self.past[self.again] * r['upper'] * np.linalg.norm(np.cross(a, b)) * a             # round a bent elbow it goes on along the forearm first, until the whole ring is past the elbow
-        P = np.array([x - BEHIND * X[:, 1], H, W, E, S])
+        P = np.array([x - self.behind() * X[:, 1], H, W, E, S])
         up = np.array([self.high, max(self.high, self.cup + 0.012 + w['over']), max(self.high, r['fore'] + w['over']), max(self.high, r['upper'] + w['over']), 0.106 * self.who['thickness'] + w['over']])
         return P, up
 
@@ -572,7 +577,8 @@ class Hands(Hold):
         self.jaws.closing = False
         self.take(False)
         S, E, *_ = self.seen()
-        ok = self.go('let go', 1.0)
+        x = self.at.copy()
+        ok = self.go('let go', 1.0, lambda u: (x + [0, 0, 0.02 * u], self.R))                                          # rising a little, so that the jaws do not open into the cushion
         x, R, back = self.at.copy(), self.R.copy(), self.slim_at()[1][:, 1]
         back[2] = min(back[2], -0.2)                                                    # back, and up from the cushion
         return ok and self.go('leave', 1.5, lambda u: (x - 0.30 * u * back, R)) and self.go('rest', 1.0)
