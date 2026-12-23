@@ -24,7 +24,7 @@ FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
-    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03, pinch=True),      # shoulder end down to the elbow, then the cuff, held as between two finger tips (the shoulder end not: one point does not bring the whole edge down); the arm's links keep away from the person
+    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03, pinch='tremor'),      # shoulder end down to the elbow, then the cuff: with the whole hand, or as between two finger tips when the arm trembles; the arm's links keep away from the person
     'cuff': dict(edge='cuff'),                                          # take the cuff's edge and pull it along the forearm and off the hand
 }
 ARMS = {                                                                # what the person does with the arm between putting on and taking off, degrees
@@ -34,6 +34,7 @@ ARMS = {                                                                # what t
     'bent and low': dict(elbow=-30, shoulder_x=25),
 }
 STEPS = 240                                                             # most steps for pulling, 0.1 s each
+TREMBLES = 0.01                                                         # m: an arm trembles when the wrist moves by more than this within 1.5 s; here 17 to 48 mm with tremor, 0 without
 
 
 def way_of(name):
@@ -160,14 +161,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
         go(walk.action())
 
 
-def neighbours(sleeve, point):
-    """The points beside ``point`` on the same edge."""
-    n = sleeve.N_AROUND
-    first = point // n * n
-    return [first + (point - first + i) % n for i in (-1, 1)]
-
-
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, open_up=0.0):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
@@ -177,28 +171,23 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both')
-    points = u.sleeve.points(edge, side, pinch)
+    points = u.sleeve.points(edge, side, pinch is True)
     away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
     goal = u.sleeve.positions()[points[len(points) // 2]] + away
     near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
     walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
+    seen = []
     for _ in range(150):
         go(walk.action())
+        seen.append(arm_line(u)[2])
         if walk.done:
             break
     rest(walk, go)
+    if pinch == 'tremor' and np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:      # it sees the wrist move: only one point, as between two finger tips
+        points = points[1:2]
     u.sleeve.release()                                                  # the garment lets go of the shoulder end
     u.sleeve.hold(points, ee())
-    if open_up:                                                         # the finger tips lift the edge off the arm, then the whole hand takes it
-        walk = Walk(u, t, [ee() + [0, 0, open_up]])
-        for _ in range(12):
-            go(walk.action())
-            if walk.done:
-                break
-        u.sleeve.release()
-        points = [points[0], *neighbours(u.sleeve, points[0])]
-        u.sleeve.hold(points, ee())
     held_at = ee()
     for _ in range(wait):                                               # the loose shoulder end slides down by itself
         go(toward(u, t, held_at))
