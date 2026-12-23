@@ -72,9 +72,7 @@ class PathTeacher(DressingTeacher):
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
         self.whole = 0.0                                         # sees how far the sleeve is by the whole ring (ring.py), not by the benchmark's two triangles, and stops by that (card 357)
         self.go_on = 0.0                                         # at the end of the path it goes on by this share of the upper arm per step until the sleeve is up, at most 0.3 further (card 357)
-        self.on = 0.0
-        self.keep = 0.0                                          # after the opening is over the hand, the path starts from there and does not go back in front of the finger tips (card 357)
-        self.kept = None
+        self.on = 0.0                                            # how far it has gone on
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -135,8 +133,6 @@ class PathTeacher(DressingTeacher):
         else:
             target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
         goal = target + self.offset
-        if self.keep and self.kept is not None and phase <= 1.0:
-            goal = self.kept + (corner + self.offset - self.kept) * phase
         if self.mobile:
             return self.stretch.action_toward(goal)
         err = goal - ee + self.feedback * _limit_norm((ee - centre) - self.offset, 0.05)
@@ -172,7 +168,7 @@ class PathTeacher(DressingTeacher):
         goal = np.array([np.interp(self.at_in, self.far_in, self.way_in[:, k]) for k in range(3)])
         miss = float(np.linalg.norm(goal + self.hang - ee))
         if (self.at_in >= self.far_in[-1] and miss < 0.03) or self.env.iteration - self.first_in > 80:
-            self.thread, self.kept = None, ee.copy()             # done; the path starts now if it is later than planned
+            self.thread = None                                   # done; the path starts now if it is later than planned
             start = PATHS['wide slow']['steps'][1] if self.ramp else self.steps[1]
             self.late = max(0, self.env.iteration - start)
             return None

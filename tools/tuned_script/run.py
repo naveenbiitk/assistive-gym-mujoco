@@ -84,7 +84,7 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
-    t.whole, t.go_on, t.keep = (more.get(k, 0.0) for k in ('whole', 'go_on', 'keep'))
+    t.whole, t.go_on = more.get('whole', 0.0), more.get('go_on', 0.0)
     if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
         e = np.random.default_rng([343, person]).normal(size=3)
         t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
@@ -137,7 +137,7 @@ def episode(job):
     robot, cond, way, person, x = job
     most = np.zeros(2)
     try:
-        env, path, look = env_of(robot, cond), way, [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
+        env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         arm = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None
         other_mount(env.unwrapped, more)
@@ -148,14 +148,14 @@ def episode(job):
                 other_mount(env.unwrapped, dict(front=0.05))
         if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
             from tools.dressing_path.starts import best_start
-            path = best_start(env, person, way, x, look[0], arm)[1]
+            best_start(env, person, way, x, look[0], arm)
         elif 'start' in more:                                           # already chosen by the caller
             env.reset(seed=person, options=arm)
         else:
             env.unwrapped.__dict__.pop('init_robot_pose', None)
             env.reset(seed=person, options=arm)
         u, peak, steps = env.unwrapped, 0.0, 0
-        t, wrist, moved = teacher_with(u, x, path, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0
+        t, wrist, moved = teacher_with(u, x, way, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
