@@ -22,7 +22,7 @@ ROTOR = 0.05                                                           # kg m2
 CAREFUL = 0.8                                                          # of the joints' top speeds
 PAYLOAD = 1.2                                                          # kg: the gripper's motor, force sensor and mount; and the cuff's
 WASH = dict(base=(-0.953, 0.462, 1.008), long=0.053, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
-            start=(-1.34, 1.55, -2.319, 1.51, -0.36, -1.726, -1.058), home=(-0.612, -1.994, 2.225, -1.013, -1.04, 0.956, -1.905))
+            start=(-1.34, 1.55, -2.319, 1.51, -0.36, -1.726, -1.058), home=(0.72, -1.7, -2.1, 1.05, -0.45, -1.8, -1.1))
 HOLD = dict(base=(-0.724, 0.741, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
             home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))
 UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the gripper on the flange: its y (towards the limb) is the flange's z
@@ -103,8 +103,10 @@ class Robot:
                 self.shown = self.shown if self.halt else self.clock
                 rest = np.array([np.interp(self.shown, self.plan[0], self.plan[1][:, i]) for i in range(7)])
                 now, most = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt
-                ways = [lambda: self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=0.3, pull=1.0)[:2],                      # its spare joint keeps to the posture that it thought of;
-                        lambda: self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=0.0)[:2],                                # if a link would come too near, only the tool goes on;
+                if self.spin:                                          # a round cuff may point where the thought-out posture points it
+                    R = self.B @ self.k.fk(rest)[1]
+                ways = [lambda: self.k.move(self.q0, *self.inside(x, R), rest, self.spin, most=most, share=0.3, pull=1.0)[:2],           # its spare joint keeps to the posture that it thought of;
+                        lambda: self.k.move(self.q0, *self.inside(x, R), rest, self.spin, most=most, share=0.0)[:2],                                # if a link would come too near, only the tool goes on;
                         lambda: (self.q0 + 0.5 * (rest - self.q0) * min(1.0, float(np.min(most / np.maximum(np.abs(rest - self.q0), 1e-9)))), self.off)]    # or it goes back to that posture, if the sponge does not press hard already
                 for go in ways[:2] if self.strong else ways:
                     self.q1, self.off = go()
@@ -220,8 +222,9 @@ def gap_bed(P):
 def rooms(robot, P, body, rods, other):
     """How far each of the robot's balls, at ``P``, is from the person and the bed, and from the other robot (``other``: places and sizes of its balls)."""
     rad = robot.k.m.geom_size[:, 0]
-    ends = robot.spin & (robot.k.m.geom_bodyid > 5)                    # the last links of the holding arm are at the hand anyway
-    room = np.minimum(np.minimum(gaps(P, body), gap_bed(P)), np.where(ends, 9.0, gaps(P, rods))) - rad
+    if robot.spin:                                                     # the holding arm is at the hand anyway
+        rods = tuple(x[:2] for x in rods)
+    room = np.minimum(np.minimum(gaps(P, body), gap_bed(P)), gaps(P, rods)) - rad
     return room, 9.0 if other is None else float(((np.linalg.norm(P[:, None] - other[0][None], axis=2) - other[1]).min(1) - rad)[1:].min())
 
 
@@ -297,16 +300,26 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
     return best or ((enough if enough < 9e9 else 999.0) * (fail if fail < 3 else 2.0 + min(off, 1.0)), None, None, None, None, None)
 
 
+DOWNS = [HOLD['down']] + [(x, y, -1.0) for x, y in ((0.0, -0.6), (-0.3, -0.5), (0.3, -0.5), (0.0, -0.2), (0.4, -0.1), (-0.5, -0.2), (0.0, -1.6), (0.0, 0.3), (0.7, 0.7), (1.0, 0.0), (0.3, 0.6))]       # so the holding arm can point at the hand
+SPARES = [HOLD['rest']] + [(0, 0.20, turn, -1.5, 0, 0.7, 0) for turn in (0.8, -0.8, 1.6, -1.6)]
+ASIDE = (0.0, 0.4, 0.8)                                                # and so far aside the hand can go on its way
+HAPPY = 0.3                                                            # it takes the first way that breaks the rules so little
+
+
+def pointing(z):
+    z = np.array(z) / np.linalg.norm(z)
+    x = np.cross([0, 1.0, 0], z)
+    x /= np.linalg.norm(x)
+    return np.column_stack([x, np.cross(z, x), z])
+
+
 class TwoRobots:
     """The whole washing by the two arms. To be mixed with the class of an ideal hand that carries the same tool."""
     speed, slow, enter = 0.08, 5.0, 0.40
 
     def carrier(self, s, name, pos, size):
         if name == 'holder':
-            z = np.array(HOLD['down']) / np.linalg.norm(HOLD['down'])
-            x = np.cross([0, 1.0, 0], z)
-            x /= np.linalg.norm(x)
-            self.down = np.column_stack([x, np.cross(z, x), z])
+            self.down = pointing(HOLD['down'])
             self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
         else:
             self.washes = r = Robot('washer', WASH['base'], WASH['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
@@ -319,6 +332,7 @@ class TwoRobots:
         self.flange_h = self.m.body('holder_flange').id
 
     def bind_carrier(self):
+        self.thoughts = []
         self.washes.bind(self.m)
         self.washes.put(self.d, np.array(WASH['home']))
         self.flange_w = self.m.body('washer_flange').id
@@ -388,6 +402,63 @@ class TwoRobots:
             self.bump, self.clash = max(self.bump, float(f[skin].sum())), max(self.clash, float(f[~skin].sum()))
             self.peak = max(self.peak, self.now + float(f[skin].sum()))
 
+    # ------------------------------------------------------------- the holding arm thinks ahead too
+    def hangs(self, H):
+        """Where the arm is, roughly, while its hand is held at ``H``: the elbow hangs down, or lies on the bed."""
+        S, E, W = self.seen()
+        a, b, c = np.linalg.norm(E - S), np.linalg.norm(W - E), np.linalg.norm(self.d.geom_xpos[self.gh] - W)
+        u, z = H - S, np.array([0, 0, 1.0])
+        n = np.linalg.norm(u)
+        u, n = u / n, min(n, a + b + c - 1e-3)
+        along = (a * a - (b + c) ** 2 + n * n) / (2 * n)
+        high = math.sqrt(max(0.0, a * a - along * along))
+        v = (z @ u) * u - z
+        v /= np.linalg.norm(v)
+        s = cross(u, v)
+        s = -s if s[0] > 0 else s                                      # away from the trunk
+        q = float(np.clip((BED + self.ru - S[2] - along * u[2]) / min(-1e-6, high * v[2]), -1, 1))
+        E = S + along * u + high * (q * v + math.sqrt(1 - q * q) * s if S[2] + along * u[2] + high * v[2] < BED + self.ru else v)
+        W = E + (H - E) * b / (b + c)
+        return np.array([S, E, W]), np.array([E, W, H]), np.array([self.ru, 0.5 * (self.ru + self.rf), self.rh])
+
+    def think_hold(self, parts, every=0.2):
+        """``parts``: (seconds, where the hand is held or the empty cuff goes, whether it holds the hand). Finds from which side to hold it, and a posture for every moment."""
+        r, body, best = self.holds, person(self), None
+        self.washes.k.fk(self.d.qpos[self.washes.adr])
+        other = self.washes.k.d.geom_xpos @ self.washes.B.T + self.washes.base, self.washes.k.m.geom_size[:, 0]
+        lies, now = limb(self), r.q1.copy()
+        first = r.B @ r.k.fk(now)[1]
+        x0 = r.B @ r.k.fk(now)[0] + r.base
+        tries = [(aside, down, spare) for aside in ASIDE for down in DOWNS for spare in SPARES]
+        for n, (aside, down, spare) in enumerate(tries):
+            if n % (len(DOWNS) * len(SPARES)) == 0:
+                self.aside, rods, arm_is = aside, [], lies
+                points = [(seconds / n, where((i + 1) / n), holds) for seconds, where, holds in parts for n in [max(2, round(seconds / every))] for i in range(n)]
+                for _, x, holds in points:
+                    arm_is = self.hangs(x) if holds else arm_is        # where the hand is let go, the arm stays
+                    rods.append(arm_is)
+            R = pointing(down)
+            way = [(points[0][0], x0, first, False, lies)] + [(dt, x, R, True, arm_rods) for (dt, x, _), arm_rods in zip(points, rods)]
+            r.rest = np.array(spare)
+            o = think(r, way, body, lies, other, starts=[now], enough=best[0] if best else 9e9)
+            if o[1] is not None and (best is None or o[0] < best[0]):
+                best, times, self.pointed = o, np.cumsum([w[0] for w in way]) - way[0][0], (aside, down, spare[2])
+                if best[0] < HAPPY:
+                    break
+        r.rest = np.array(HOLD['rest'])
+        self.thoughts.append(round(float(best[0]), 2) if best else -1.0)
+        if best is None:
+            return False
+        self.aside = self.pointed[0]
+        r.plan, r.clock, r.shown = (times, best[2]), 0.0, 0.0
+
+        def near(q):
+            r.k.fk(q)
+            room, far = rooms(r, r.k.d.geom_xpos @ r.B.T + r.base, body, limb(self), other)
+            return min(float(room[1:].min()), far)
+        r.near = near
+        return True
+
     # ------------------------------------------------------------- the parts of the work that an ideal hand does not have
     def grip(self, x, watch):
         """It comes from above, and takes the hand. (How the cuff is closed round the hand is not simulated: once there, it holds.)"""
@@ -396,8 +467,12 @@ class TwoRobots:
         def hand():                                                    # it keeps looking at the hand, which may still move
             seen[0] = seen[0] + 0.02 * (self.d.geom_xpos[self.gh] - seen[0])
             return seen[0]
+        comes, path = max(2.0, np.linalg.norm(x + up - a) / 0.25), self.round_shoulder(x, self.lift_goal())
+        if not self.think_hold([(comes, lambda u: a + (x + up - a) * ease(u), False), (1.5, lambda u: x + up * (1 - ease(u)), False), (0.5, lambda u: x, False), (4.0, lambda u: path(ease(u)), True)]):
+            self.why = 'the robot finds no way to the hand'
+            return False
         self.at = lambda u: a + (hand() + up - a) * u
-        if not self.run('the robot comes to the hand', max(2.0, np.linalg.norm(x + up - a) / 0.25), watch):
+        if not self.run('the robot comes to the hand', comes, watch):
             return False
         self.at = lambda u: hand() + up * (1 - u)
         if not self.run('it takes the hand', 1.5, watch):
@@ -408,6 +483,10 @@ class TwoRobots:
         self.d.eq_active[self.hold] = True
         return True
 
+    def before_lowering(self, way):
+        up = np.array([0, 0, 0.20])
+        self.think_hold([(self.lays, lambda u: way(ease(u)), True), (2.0, lambda u: way(1.0) + up * ease(u), False)])
+
     def let_go(self, watch):
         self.d.eq_active[self.hold] = False
         a = self.hold_goal
@@ -417,6 +496,7 @@ class TwoRobots:
     def ready(self, x, R, watch):
         """Think first: from which side, where to stop, where to come to the arm; then go to the start."""
         body, rods, r = person(self), limb(self), self.washes
+        self.holds.plan, self.down = None, self.holds.B @ self.holds.k.fk(self.holds.q1)[1]                                             # the other one just holds still now
         self.holds.k.fk(self.d.qpos[self.holds.adr])
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
         self.turns, self.passes = WASH['turns'], 1
@@ -517,7 +597,7 @@ class TwoRobots:
         return dict(ok=bool(ok and done), why=self.why, **self.score())
 
     def score(self):
-        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in self.how or () for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), stops=len(self.stops), waits=self.washes.waits,
+        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in self.how or () for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), holds=self.thoughts, stops=len(self.stops), waits=self.washes.waits,
                     motor=round(100 * float(max(self.holds.tried.max(), self.washes.tried.max()))))
 
 

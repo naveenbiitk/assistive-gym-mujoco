@@ -5,7 +5,7 @@ import mujoco
 import numpy as np
 
 import hug
-from scene import BED, EDGE, PREFIX, SETTLE, Bath, frame, quat
+from scene import BED, EDGE, PREFIX, SETTLE, Bath, cross, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
 LIFT = dict(up=math.radians(55), out=math.radians(95), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
@@ -16,8 +16,11 @@ DAMP, TWIST, DAMP_TWIST = 25.0, 10.0, 0.3                              # Ns/m, N
 TICK = 5                                                               # physics steps
 TAUT = 0.01                                                            # m: on the way down the hand pulls the arm this far beyond its length, against its own spring
 SUPPORT = 3.0                                                          # how late (3: in the last third) the hand stops carrying the weight on the way down
+SIDE = 10.0                                                            # N: sideways it leads a bent arm no harder than this on the way down
+LAYS, TURNS = (5.0, 7.0), 0.55                                         # s, to lay down an arm, and a bent one; the share of it before the forearm turns down
 EASY = 40.0                                                            # N
 FOLDED = math.radians(35)                                              # an elbow that is still so bent when the arm hangs from the hand stays bent
+LIGHT = 0.010                                                          # m: on the way up the soft cuff is never pushed further than this towards the shoulder
 STIFF = 1000.0                                                         # N/m: the soft cuff round the person's hand
 LOOSE = 0.2                                                            # rad
 ROUNDS = 2                                                             # from the wrist to the armpit and back, each way round
@@ -121,6 +124,12 @@ class Lifted(Bath):
         u, o = LIFT['up'], LIFT['out']
         return S + LIFT['far'] * L * np.array([-math.sin(o) * math.cos(u), -math.cos(o) * math.cos(u), math.sin(u)])
 
+    aside = 0.0                                                        # the hand can go up and down further towards the person's feet, where a robot needs that
+
+    def sideways(self, e, u):
+        e = e + self.aside * math.sin(math.pi * u) * np.array([0.3, -1.0, 0.0])
+        return e / np.linalg.norm(e)
+
     def round_shoulder(self, a, b):
         """From ``a`` to ``b`` round the shoulder; the hand first comes a little nearer to it, as the elbow hangs down, so nothing pulls on the arm."""
         S = self.seen()[0]
@@ -130,7 +139,7 @@ class Lifted(Bath):
         near = min(ra, rb, NEARER * self.long)
 
         def at(u):
-            e = (math.sin((1 - u) * w) * p + math.sin(u * w) * q) / math.sin(w)
+            e = self.sideways((math.sin((1 - u) * w) * p + math.sin(u * w) * q) / math.sin(w), u)
             return S + e * (ra + (near - ra) * ease(np.clip((u - RISE) / 0.25, 0, 1)) + (rb - near) * ease(max(0, 4 * u - 3)))
         return at
 
@@ -139,9 +148,21 @@ class Lifted(Bath):
         if not self.grip(a, watch):
             return False
         self.laid = a = self.d.geom_xpos[self.gh].copy()
-        self.at = self.path = self.round_shoulder(a, b)
-        if not (self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 0.5, watch)):
+        self.path, self.lay = self.round_shoulder(a, b), self.seen()
+        given = [0.0]
+
+        def lightly(x):                                                # an elbow that will not bend this way is not pushed: then the hand goes round the shoulder further out
+            S = self.seen()[0]
+            v = (x - S) / np.linalg.norm(x - S)
+            given[0] += 0.05 * max(0.0, (self.d.geom_xpos[self.gh] - x) @ v - given[0] - LIGHT)
+            return x + given[0] * v
+        self.at = lambda u: lightly(self.path(u))
+        if not self.run('the arm is lifted', 4.0, watch):
             return False
+        self.at = lambda _: lightly(b)
+        if not self.run('the arm comes to rest', 0.5, watch):
+            return False
+        b = lightly(b)
         u = b - self.seen()[0]
         u, done, k0 = u / np.linalg.norm(u), [0.0, False], self.m.opt.timestep
 
@@ -172,19 +193,48 @@ class Lifted(Bath):
 
         def down(u):                                                   # nearly straight, with a little pull, so that the elbow does not reach the bed long before the hand
             pull = TAUT * ease(min(1, 5 * u)) * ease(min(1, 5 * (1 - u)))
-            e = (math.sin(u * w) * p + math.sin((1 - u) * w) * q) / math.sin(w)
+            e = self.sideways((math.sin(u * w) * p + math.sin((1 - u) * w) * q) / math.sin(w), u)
             return S + e * (rb + (ra - rb) * ease(min(1, 4 * u)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
 
         easy = min(EASY, 1.2 * self.weighs + 4)
 
-        def back(u):                                                   # an elbow that stays bent: just the way it came
-            q = ease(min(1, 5 * u))
-            x = self.path(1 - u) * q + b * (1 - q) + [0, 0, weight / STIFF * q * ease(min(1, SUPPORT * (1 - u)))]
-            e = x - self.d.geom_xpos[self.gh]                          # and never with much more than the arm weighs, or shoulder and wrist are twisted: the forearm sinks down by itself
-            return x - e * max(0.0, 1 - easy / STIFF / max(1e-9, np.linalg.norm(e)))
-        self.at = back if self.bend() > FOLDED else down
-        ok = self.run('the arm is laid down', 5.0, watch)
+        # An elbow that stays bent: the upper arm first comes down to where it lay, with the forearm upright, and then the forearm turns down about it. Straight back down the elbow
+        # would touch the bed in a wrong place, stay there, and the shoulder be twisted.
+        (S0, E0, W0), H0 = self.lay, self.laid + [0, 0, 0.004]
+        axis = (E0 - S0) / np.linalg.norm(E0 - S0)
+        o = E0 + ((H0 - E0) @ axis) * axis
+        side, high = H0 - o, np.array([0, 0, 1.0]) - axis[2] * axis
+        turn = math.atan2(cross(side, high) @ axis, side @ high)       # so far the forearm turns, from upright to lying
+        over = o + about(axis, turn) @ side - S0
+        rh, t = np.linalg.norm(over), b - S0
+        rt = np.linalg.norm(t)
+        v = math.acos(np.clip(over @ t / rh / rt, -1, 1))
+
+        def back(u):
+            q = ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))
+            if u < TURNS:
+                k = u / TURNS
+                e = self.sideways((math.sin((1 - k) * v) * t / rt + math.sin(k * v) * over / rh) / math.sin(v), k)
+                x = S0 + e * (rt + (rh - rt) * k)
+            else:
+                x = o + about(axis, turn * (1 - (u - TURNS) / (1 - TURNS))) @ side
+            return x + [0, 0, weight / STIFF * q]
+
+        def gently(u):                                                 # and never with much more than the arm weighs, or shoulder and wrist are twisted: the forearm sinks down by itself
+            H = self.d.geom_xpos[self.gh]
+            e = back(u) - H
+            e *= min(1.0, easy / STIFF / max(1e-9, np.linalg.norm(e)))
+            side = np.linalg.norm(e[:2])
+            return H + np.append(e[:2] * min(1.0, SIDE / STIFF / max(1e-9, side)), max(e[2], -SIDE / STIFF))
+        folded = self.bend() > FOLDED
+        self.lays = LAYS[folded]
+        self.before_lowering(back if folded else down)
+        self.at = gently if folded else down
+        ok = self.run('the arm is laid down', self.lays, watch)
         return ok and self.let_go(watch)
+
+    def before_lowering(self, way):
+        pass
 
     at = None                                                          # where the hand wants to be
     hold_now = 0.0                                                     # N, the force at the person's hand
