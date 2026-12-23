@@ -35,11 +35,23 @@ Hub card #339, plan and marks: `PLAN.md`, committed before the test (0ec21ff, th
 - Of the 34 misses, 30 press with more than 10 N (24 of them do get the sleeve off) and 10 leave part of the sleeve on. More often the cloth than the robot's arm is over the limit (25 against 9).
 - It takes about 26 s of simulated time, the simple ways 12 to 15 s.
 
+**Is the comparison fair?** Afterwards both simple ways were run once more on the same people, as slowly as the new script and with the robot's arm kept away (Nano, no marks, `results/fair.csv`; 234 people count there):
+
+| Arm after dressing | Shoulder end back, slow, arm away | Cuff only, slow, arm away | New script (test) |
+|---|---:|---:|---:|
+| as it was | 90 % (54 of 60) | 42 % (25) | 93 % (56) |
+| more bent | 50 % (29 of 58) | 3 % (2) | 88 % (51) |
+| lower | 4 % (2 of 56) | 46 % (26) | 89 % (51 of 57) |
+| both | 2 % (1 of 60) | 10 % (6) | 72 % (43) |
+| **All** | 37 % (86) | 25 % (59) | **86 % (201)** |
+
+So most of the gain comes from the order, the shoulder end down to the elbow first and then the cuff, not from the speed.
+
 **Limits**
 - Simulation. The robot is told exactly where the arm and the sleeve are.
 - The force counts from the moment the robot goes for the sleeve. While the person moves the arm before that, the force is stored apart (`moved_n`); in one good run it reached 124 N. With that counted it is 200 of 235.
 - "Off" is judged by geometry: no ring of the sleeve goes round the line of the arm at the end.
-- The two simple ways run at full speed and without keeping the robot's arm away, so this test shows what the whole script gains, not what each part gains.
+- In the test the two simple ways run at full speed and without keeping the robot's arm away. See the check below.
 - The sleeve is one simple tube. Between putting on and taking off, a stand-in for the rest of the garment holds its shoulder end; a grip is a tie between hand and cloth, no finger friction.
 - The person moves the arm only between putting on and taking off.
 - The sleeve was put on by our own script first. Force while putting on is not part of this measure.
