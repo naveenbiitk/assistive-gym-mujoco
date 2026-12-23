@@ -14,7 +14,7 @@ from tools.brief.taped import Outline, Taped, put_on, size_for
 W, H = 400, 470
 SAY = {'settle': 'the open brief lies on a table', 'take': 'the hands take front corners and tabs', 'lift': 'lift', 'carry': 'carry it to the person', 'lower beside the foot': 'lower it beside the foot',
        'leg up': 'the person lifts one foot', 'under the foot': 'slide it under the foot', 'past the foot': 'gather it and lift it past the foot', 'up between the legs': 'up between the legs',
-       'up to the waist': 'up to the waist', 'leg down': 'the foot goes down', 'open': 'open it at the waist', 'up': 'lift until it feels snug', 'front on': 'front on', 'front snug': 'pull the front snug',
+       'up to the waist': 'up to the waist', 'up early': 'pull it up while the thighs are apart', 'leg down': 'the foot goes down', 'open': 'open it at the waist', 'up': 'lift until it feels snug', 'front on': 'front on', 'front snug': 'pull the front snug',
        'round right': 'right wing round the hip', 'snug right': 'pull until snug', 'press right': 'press the right tab on', 'let go right': 'let go', 'round left': 'left wing round the hip',
        'snug left': 'pull until snug', 'press left': 'press the left tab on', 'let go left': 'let go', 'let go of the front': 'let go of the front', 'stay on': 'it stays on by itself'}
 

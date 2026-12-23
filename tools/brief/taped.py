@@ -109,7 +109,8 @@ def way_round(s, z, band=0.035, n=720):
 class Taped(Scene):
     """Grippers 0 and 1: the front corners, right and left of the person; 2 and 3: the tabs, right and left."""
 
-    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0, long=1.6):
+    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0, long=1.6, every=1):
+        self.every = every                                              # the elastic at the legs is sewn to every so many-th point, so that the cloth between can wrinkle and the edge gets shorter (card 377)
         self.shape = dict(SHAPE, **(shape or {}))
         for k in ('front', 'rear'):
             self.shape[k] *= size
@@ -154,6 +155,8 @@ class Taped(Scene):
         for i in range(len(P)):                                         # the core weighs 90 g, the rest 40 g
             s.body('brief_%d' % i).mass = 0.090 / len(core) + 0.040 / len(P) if i in core else 0.040 / len(P)
         for n, (chain, short, stiff) in enumerate(((right, 0.80, LEG), (left, 0.80, LEG), (waist, 0.88, WAIST), (belly, 0.88, WAIST))):      # elastic, sewn on stretched
+            if n < 2 and self.every > 1:
+                chain = [chain[i] for i in sorted({*range(0, len(chain), self.every), len(chain) - 1})]
             if self.elastic:
                 t = s.add_tendon(name='elastic%d' % n, stiffness=[stiff * self.elastic, 0, 0], damping=[0.2, 0, 0], width=0.002, rgba=[0.3, 0.55, 0.85, 1])
                 long = sum(np.linalg.norm(P[a] - P[b]) for a, b in zip(chain, chain[1:]))
@@ -477,10 +480,16 @@ def put_on(s, more, watch=None):
     P, Q = ends(-more.get('loose', 0.03), gap, fold)                    # a little low, so that the strip is loose when the thighs come together
     if not go('up to the waist', P, 3.0, turn=Q):
         return False
+    if 'early' in more:                                                 # already pulled up while the thighs are apart, until the grips carry this many N together (card 377)
+        P, Q = ends(0, gap, fold)
+        if not go('up early', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > more['early']):
+            return False
     s.sag = [s.under()]
     if not go('leg down', here(), 1.5, leg=(1, 0)):                     # only now: while the leg is up the thighs are apart, with it down a flat strip jams at the knees
         return False
     P, Q = ends(-more.get('loose', 0.03), gap)
+    if 'early' in more:                                                 # opened at the height it has
+        P[:, 2] = np.maximum(P[:, 2], here()[:, 2])
     if not go('open', P, 1.5, turn=Q):
         return False
     P, Q = ends(0, gap)

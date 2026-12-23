@@ -171,7 +171,7 @@ def taped(row, who, more, watch, t0):
                 raise StopIteration
             s.wrong = wrong
         size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
-        s = Taped(who, size, leg=not still, long=more.get('long', 1.6), shape=dict(length=more['strip'], straight=0.12 * more['strip'] / 0.72) if 'strip' in more else None)
+        s = Taped(who, size, leg=not still, long=more.get('long', 1.6), every=int(more.get('every', 1)), shape=dict(length=more['strip'], straight=0.12 * more['strip'] / 0.72) if 'strip' in more else None)
         s.reach = more.get('reach', s.reach)
         s.wrong = wrong
         row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
