@@ -2,7 +2,8 @@
 
 Ways: lying (sponge, ideal hand, arm stays on the bed), sponge (sponge led all round the lifted arm by an ideal hand), gripper (the hugging gripper in ideal hands),
 hands (the hook in ideal hands), robots (the hook and the cuff carried by two KUKA arms). After a colon one thing can be changed: wrong=0.02 (shoulder, elbow and wrist are
-told wrong by this much, each in its own random direction, m), rub=0.9 (friction between wet sponge and skin). Lines that are already there are not run again.
+told wrong by this much, each in its own random direction, m), rub=0.9 (friction between wet sponge and skin), body=tubes (the gym's
+original body instead of the one with real legs, feet and buttocks). Lines that are already there are not run again.
 """
 import json
 import os
@@ -36,6 +37,7 @@ def one(job):
     who = scene.draw(person)
     if 'rub' in change:
         who['rub'] = float(change['rub'])
+    who['body'] = change.get('body', who['body'])
     b = cls(who)
     if 'wrong' in change:
         v = np.random.default_rng([363, person]).normal(size=(3, 3))
@@ -45,7 +47,7 @@ def one(job):
     t = time.time()
     out = b.go()
     q, (lo, hi) = b.d.qpos[b.adr], b.range
-    out.update(person=person, group=who['group'], gender=who['gender'], height=round(who['height'], 3), thickness=round(who['thickness'], 3), wall=round(time.time() - t),
+    out.update(person=person, group=who['group'], body=who['body'], gender=who['gender'], height=round(who['height'], 3), thickness=round(who['thickness'], 3), wall=round(time.time() - t),
                limits=round(float(np.degrees(max(0.0, b.beyond))), 2), left=round(float(np.linalg.norm(b.d.geom_xpos[b.gh] - b.laid)), 3) if hasattr(b, 'laid') else 0.0)
     return out
 

@@ -14,7 +14,7 @@ import arm
 import hands
 import hook
 from hands import TICK, ease
-from scene import BED, EDGE, SETTLE, cross
+from scene import BED, EDGE, ROUND, SETTLE, cross
 
 STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad: the joints' position control
 INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, roughly what each joint moves
@@ -156,11 +156,44 @@ def person(b):
     """The person as the planner sees them: round-ended rods, without the arm that is washed."""
     m, d, out = b.m, b.d, []
     for g in range(m.ngeom):
-        if b.is_human[g] and not b.is_arm[g] and g not in (b.gh, b.gw) and m.geom_type[g] in (int(mujoco.mjtGeom.mjGEOM_SPHERE), int(mujoco.mjtGeom.mjGEOM_CAPSULE)):
-            h = m.geom_size[g][1] if m.geom_type[g] == int(mujoco.mjtGeom.mjGEOM_CAPSULE) else 0.0
-            v = d.geom_xmat[g].reshape(3, 3)[:, 2] * h
-            out.append((d.geom_xpos[g] - v, d.geom_xpos[g] + v, m.geom_size[g][0]))
+        if b.is_human[g] and not b.is_arm[g] and g not in (b.gh, b.gw):
+            R = d.geom_xmat[g].reshape(3, 3)
+            out += [(d.geom_xpos[g] + R @ u, d.geom_xpos[g] + R @ v, r) for u, v, r in cover(m, g)]
     return tuple(np.array(x) for x in zip(*out))
+
+
+def cover(m, g, most=0.12):
+    """Round-ended rods (end, end, radius, in the geom's own frame) that hold a part of the body: one for balls and capsules, one for every 12 cm of a leg, a foot or a piece of the
+    head, which have no radius."""
+    kind, size, z = m.geom_type[g], m.geom_size[g], np.array([0, 0, 1.0])
+    if kind in ROUND:
+        h = size[1] if kind == ROUND[1] else 0.0
+        return [(-h * z, h * z, size[0])]
+    if kind == int(mujoco.mjtGeom.mjGEOM_ELLIPSOID):
+        i, r = int(np.argmax(size)), float(np.sort(size)[1])
+        return [(-(size[i] - r) * np.eye(3)[i], (size[i] - r) * np.eye(3)[i], r)]
+    k = m.geom_dataid[g]
+    a, n = m.mesh_vertadr[k], m.mesh_vertnum[k]
+    f = m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]
+    V = m.mesh_vert[a:a + n].astype(float)
+    P = np.vstack([V[f[:, i]] + (V[f[:, j]] - V[f[:, i]]) * t for i, j in ((0, 1), (1, 2), (2, 0)) for t in np.linspace(0, 1, 7)])                       # points all over its surface
+    w = np.linalg.svd(P - P.mean(0), full_matrices=False)[2][0]        # its long direction
+    t, out = P @ w, []
+    edges = np.linspace(t.min(), t.max(), max(1, round((t.max() - t.min()) / most)) + 1)
+    for lo, hi in zip(edges, edges[1:]):
+        Q = P[(t >= lo - 1e-9) & (t <= hi + 1e-9)]
+        s, side = Q @ w, Q - (Q @ w)[:, None] * w
+        c = (side.max(0) + side.min(0)) / 2
+        c -= (c @ w) * w
+        off = np.linalg.norm(side - c, axis=1)
+        r = float(off.max()) + 1e-4
+        free = np.sqrt(r * r - off ** 2)
+        p, q = float((s + free).min()), float((s - free).max())        # so far the rod can end before the end of the part, as it is round there
+        if p > q:
+            p = q = (p + q) / 2
+            r = float(np.sqrt(off ** 2 + (s - p) ** 2).max())
+        out.append((c + p * w, c + q * w, r))
+    return out
 
 
 def limb(b):

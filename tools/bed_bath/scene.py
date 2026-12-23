@@ -24,19 +24,21 @@ MUSCLE = 0.14                                                          # the for
 STEP = 0.015                                                           # distance of the patches, m
 SETTLE = 4.0                                                           # s: the arm first comes to rest on the bed
 LOOK = 5                                                               # the wiping is read every so many physics steps (10 ms); the forces at every one
+ROUND = int(mujoco.mjtGeom.mjGEOM_SPHERE), int(mujoco.mjtGeom.mjGEOM_CAPSULE)
 GROUPS = ('usual', 'very broad', 'elbow stays bent', 'arm shakes', 'stiff shoulder')
-USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None, rub=0.4)
+USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None, rub=0.4, body='real')
 
 
 def draw(person):
     """Person number ``person``; the five groups take turns. ``bent``: the elbow cannot be straightened further than this (rad). ``shake``: Nm at shoulder and elbow.
-    ``reach``: share of the usual range of the arm's joints. ``rub``: friction between wet cloth and skin."""
+    ``reach``: share of the usual range of the arm's joints. ``rub``: friction between wet cloth and skin. ``body``: the gym's body with real legs, feet and buttocks (card #375),
+    or 'tubes', the original one."""
     r, group = np.random.default_rng([362, person]), GROUPS[person % 5]
     return dict(group=group, gender=str(r.choice(['male', 'female'])), height=float(r.uniform(0.9, 1.1)),
                 thickness=float(r.uniform(1.25, 1.5) if group == 'very broad' else r.uniform(0.85, 1.2)),
                 bent=float(np.radians(r.uniform(40, 75))) if group == 'elbow stays bent' else 0.0,
                 shake=float(r.uniform(0.5, 1.5)) if group == 'arm shakes' else 0.0, hz=float(r.uniform(4, 6)),
-                reach=float(r.uniform(0.45, 0.6)) if group == 'stiff shoulder' else 1.0, rub=0.4, noise=r.uniform(-0.1, 0.1, 41))
+                reach=float(r.uniform(0.45, 0.6)) if group == 'stiff shoulder' else 1.0, rub=0.4, body='real', noise=r.uniform(-0.1, 0.1, 41))
 
 
 def cross(a, b):
@@ -77,7 +79,7 @@ class Bath:
 
     def build(self, timestep):
         w = self.who
-        size = BodySize(DEFAULT_MASS[w['gender']] * w['thickness'] ** 1.5 * w['height'], w['thickness'], w['height'])
+        size = BodySize(DEFAULT_MASS[w['gender']] * w['thickness'] ** 1.5 * w['height'], w['thickness'], w['height'], shape=w['body'])
         b = BedSettler(w['gender'], size, timestep=0.002)
         lie = b.settle(np.zeros(41) if w['noise'] is None else w['noise'], steps=800)
         pose = dict(zip(b.hinge_names, lie.q))
@@ -152,7 +154,7 @@ class Bath:
         q.update({'j_right_shoulder_x': 0.7, 'j_right_shoulder_y': -1.0, 'j_right_elbow': -0.7})
         k.qpos[self.adr] = [q[j] for j in self.joints]
         mujoco.mj_kinematics(m, k)
-        body = [g for g in range(m.ngeom) if self.is_human[g] and not self.is_arm[g] and g not in (self.gh, self.gw) and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH]
+        body = [g for g in range(m.ngeom) if self.is_human[g] and not self.is_arm[g] and g not in (self.gh, self.gw) and m.geom_type[g] in ROUND]                                                 # chest, shoulders and neck are
         P, part = [], []
         for n, g in enumerate((self.gu, self.gf)):
             r, h = m.geom_size[g][:2]
