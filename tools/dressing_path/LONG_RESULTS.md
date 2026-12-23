@@ -32,8 +32,10 @@ Hub card #349. Plan and marks: `LONG_PLAN.md`, committed in `98e5f3f` before the
 **Limits**
 - One other length only, 33 cm. The rule "half of the extra length" comes from three traced people and was not tuned further.
 - The robot has to know the sleeve's length.
-- The two people who got worse are both the Panda, whose arm now goes farther along the forearm before it turns.
+- The two people who got worse are both with the Panda, both because its own arm presses. The later turn may be the reason; we did not trace them.
 - The rate before (60 %) is higher than in #345 (48 % of 40), with the same script: other people.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, all numbers and marks recomputed; its corrections are in this text. The plan first described "good" with a wrong word (the sleeve's end instead of its middle); the measure in the code never changed.
 
 Rows: `results/long_practice.csv`, `results/long_test.csv`, `results/long_test_usual.csv`. Table: `python -m tools.tuned_script.run --summarize FILE`.
 
