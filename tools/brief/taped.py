@@ -46,19 +46,27 @@ def outline(k):
     return np.array(out), np.array(leg)
 
 
+def inside(edge, p):
+    """Which points ``p`` are inside the closed outline ``edge``: a line to the right crosses it an odd number of times."""
+    a, b = edge, np.roll(edge, -1, axis=0)
+    x, y = p[:, None, 0], p[:, None, 1]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        at = a[:, 0] + (y - a[:, 1]) / (b[:, 1] - a[:, 1]) * (b[:, 0] - a[:, 0])
+    return (((a[:, 1] > y) != (b[:, 1] > y)) & (x < at)).sum(axis=1) % 2 == 1
+
+
 def garment(k):
     """Points (n x 2), triangles, and the chains of points along each leg opening and along the rear and front waist."""
-    from matplotlib.path import Path
     from scipy.spatial import Delaunay
     half, leg = outline(k)
     left = half[1:-1][::-1] * [-1, 1]
     edge = np.vstack([half, left])
-    inside, y = Path(edge), np.arange(-k['length'] / 2 + GRID * 0.8, k['length'] / 2 - GRID * 0.5, GRID * 0.87)
+    y = np.arange(-k['length'] / 2 + GRID * 0.8, k['length'] / 2 - GRID * 0.5, GRID * 0.87)
     fill = np.array([(x + (GRID / 2 if j % 2 else 0), b) for j, b in enumerate(y) for x in np.arange(-14, 15) * GRID])
-    fill = np.array([p for p in fill if inside.contains_point(p) and np.linalg.norm(edge - p, axis=1).min() > 0.6 * GRID])
+    fill = np.array([p for p in fill[inside(edge, fill)] if np.linalg.norm(edge - p, axis=1).min() > 0.6 * GRID])
     P = np.vstack([edge, fill])
     T = Delaunay(P).simplices
-    T = T[inside.contains_points(P[T].mean(axis=1))]
+    T = T[inside(edge, P[T].mean(axis=1))]
     a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
     turn = (b - a)[:, 0] * (c - a)[:, 1] - (b - a)[:, 1] * (c - a)[:, 0]
     T = T[abs(turn) > 1e-6]
