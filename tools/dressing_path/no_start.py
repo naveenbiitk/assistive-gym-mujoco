@@ -2,6 +2,7 @@
 
     python -m tools.dressing_path.no_start look --people 443000-443199 --workers 4 --out FOLDER      # people.csv and attempts.csv
     python -m tools.dressing_path.no_start show --out FOLDER
+    python -m tools.dressing_path.no_start marks --out ROWS.csv [ROWS2.csv]                              # NO_START_PLAN.md
 
 For every person the set-up of ``|thick=1`` (card 358), and the scene's own search for a posture, attempt by attempt. Nothing is changed.
 """
@@ -128,14 +129,50 @@ def show(folder):
                     print('  %-8s hand of the robot to person at the start place: middle %.0f mm, %.0f to %.0f; start height over the top of the hand: middle %.0f mm' % (name, np.median(g), g.min(), g.max(), 1000 * np.median([float(r['z']) - float(r['hand_top']) for r in z])))
 
 
+def marks(paths):
+    """The people of stored runs with and without '|climb=0.04', and the marks of NO_START_PLAN.md."""
+    from tools.dressing_path.run import sign_test
+    from tools.dressing_path.thick import cause, ok
+    P = {}
+    for path in paths:
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                v = P.setdefault(r['person'], {})
+                new = r['way'].endswith('|climb=0.04')
+                assert new not in v, 'twice: %s' % r['person']
+                v[new] = r
+    assert all(len(v) == 2 for v in P.values()), 'a person without a partner run'
+    P, none = [(v[False], v[True]) for v in P.values()], lambda r: r['error'].startswith('InitialPoseError')
+    same = lambda a, b: all(a[k] == b[k] for k in a if k != 'way')                                       # noqa: E731
+    print('| | People | Before | With a higher start | Better / worse | No start before / now | Of these good now | The others run the same |\n|---|---:|---:|---:|---:|---:|---:|---:|')
+    for name, q in [('All', P)] + [(b, [p for p in P if p[0]['robot'] == b]) for b in ('Panda', 'Jaco')] + ([] if len({p[0]['cond'] for p in P}) == 1 else [(c, [p for p in P if p[0]['cond'] == c]) for c in dict.fromkeys(p[0]['cond'] for p in P)]):
+        a, b, had = sum(ok(x) for x, _ in q), sum(ok(y) for _, y in q), [p for p in q if none(p[0])]
+        rest = [p for p in q if not none(p[0])]
+        print('| %s | %d | %.0f %% (%d) | %.0f %% (%d) | %d / %d | %d / %d | %d | %d of %d |' % (name, len(q), 100 * a / len(q), a, 100 * b / len(q), b, sum(ok(y) and not ok(x) for x, y in q), sum(ok(x) and not ok(y) for x, y in q),
+                                                                                        len(had), sum(none(y) for _, y in q), sum(ok(y) for _, y in had), sum(same(*p) for p in rest), len(rest)))
+    for b in ('Panda', 'Jaco'):
+        print('  %-5s before %s\n        now    %s' % (b, *(dict(Counter(cause(p[k]) for p in P if p[0]['robot'] == b).most_common()) for k in (0, 1))))
+    n, had = len(P), [p for p in P if none(p[0])]
+    a, b, w, l = sum(ok(x) for x, _ in P), sum(ok(y) for _, y in P), sum(ok(y) and not ok(x) for x, y in P), sum(ok(x) and not ok(y) for x, y in P)
+    left, now, p = sum(none(y) for _, y in P), sum(ok(y) for _, y in had), sign_test(w, l)
+    say = lambda x: 'pass' if x else 'MISSED'                                                            # noqa: E731
+    print('mark 1: no start for %d of %d: %s' % (left, n, say(left <= 3)))
+    print('mark 2: %d of the %d without a start good now, %.0f %%: %s' % (now, len(had), 100 * now / max(len(had), 1), say(now >= 0.6 * len(had))))
+    print('mark 3: %+.1f points, p = %.2g, %d worse: %s' % (100 * (b - a) / n, p, l, say(100 * (b - a) >= 4 * n and p < 0.01 and l == 0)))
+    print('mark 4: %.1f %% good: %s' % (100 * b / n, say(100 * b >= 80 * n)))
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('what', choices=('look', 'show'))
+    a.add_argument('what', choices=('look', 'show', 'marks'))
     a.add_argument('--people')
     a.add_argument('--conds', default='1.6 times thicker')
     a.add_argument('--workers', type=int, default=4)
-    a.add_argument('--out', required=True)
+    a.add_argument('--out', required=True, nargs='+')
     a = a.parse_args()
+    if a.what == 'marks':
+        return marks(a.out)
+    a.out = a.out[0]
     if a.what == 'look':
         lo, hi = map(int, a.people.split('-'))
         conds = a.conds.split('/')
