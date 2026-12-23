@@ -111,6 +111,16 @@ class Taped(Scene):
         self.reach = 0.006                                             # a patch sticks when the middle of the cloth is this near: the cloth itself is 3 mm thick to each side. Until card 377: 0.012
         super().__init__(who, None, leg)
 
+    def under(self):
+        """How far, in m, the middle of the strip is under the lowest point of the trunk, in the person's middle plane."""
+        x, low = self.d.geom_xpos[self.m.geom(PREFIX + 'hips').id][0], []
+        for name in ('hips', 'right_buttock', 'left_buttock'):
+            g = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, PREFIX + name)
+            if g >= 0:
+                q = surface(self.m, self.d, g)
+                low += list(q[abs(q[:, 0] - x) < 0.02][:, 2])
+        return float(min(low) - self.d.flexvert_xpos[int(np.argmin(np.linalg.norm(self.flat, axis=1)))][2])
+
     # ---------------------------------------------------------------- the scene
     def cloth(self):
         k = self.shape
@@ -459,6 +469,7 @@ def put_on(s, more, watch=None):
     P, Q = ends(-more.get('loose', 0.03), gap, fold)                    # a little low, so that the strip is loose when the thighs come together
     if not go('up to the waist', P, 3.0, turn=Q):
         return False
+    s.sag = [s.under()]
     if not go('leg down', here(), 1.5, leg=(1, 0)):                     # only now: while the leg is up the thighs are apart, with it down a flat strip jams at the knees
         return False
     P, Q = ends(-more.get('loose', 0.03), gap)
@@ -468,6 +479,7 @@ def put_on(s, more, watch=None):
     firm = more.get('firm', 1e9 if 'blind' in more else 3.5)
     if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
         return False
+    s.sag.append(s.under())
     lower = P[:, 2].mean() - here()[:, 2].mean()
     z, top = z - lower, top - lower
     line = Outline(s, z)
@@ -580,6 +592,7 @@ def put_on(s, more, watch=None):
     began, mid = d.time, int(np.argmin(np.linalg.norm(s.flat, axis=1)))
     height = lambda: np.array([d.xpos[s.tab[0]][2], d.xpos[s.tab[1]][2], d.flexvert_xpos[mid][2]])       # noqa: E731
     ok = go('stay on', here(), 4.0)
+    s.sag.append(s.under())
     s.kept_s, s.slid = d.time - began, float((worn - height()).max())    # how far it came down since the front was let go
     if ok and s.slid > 0.03:
         s.why, ok = 'slid down', False

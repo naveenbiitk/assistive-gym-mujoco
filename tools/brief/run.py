@@ -17,7 +17,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'gender', 'height', 'thickness', 'lift', 'apart', 'way', 'size', 'good', 'stage', 'why', 'closed', 'kept_s', 'cloth_n', 'tab_n', 'tool_n', 'floor_n', 'lifted_mm', 'centre_z', 'hips_z', 'slid_mm', 'time', 'seconds', 'error')
+FIELDS = ('person', 'gender', 'height', 'thickness', 'lift', 'apart', 'way', 'size', 'good', 'stage', 'why', 'closed', 'kept_s', 'cloth_n', 'tab_n', 'tool_n', 'floor_n', 'lifted_mm', 'centre_z', 'hips_z', 'slid_mm', 'under_mm', 'time', 'seconds', 'error')
 HIPS = dict(z=0.850, r=None, half=None)                                 # Dot's person, filled in by ``usual``
 SIZES = (0.84, 0.92, 1.0, 1.08, 1.16, 1.24, 1.32)                       # the sizes the brief comes in, times the usual width
 
@@ -171,14 +171,14 @@ def taped(row, who, more, watch, t0):
                 raise StopIteration
             s.wrong = wrong
         size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
-        s = Taped(who, size, leg=not still, long=more.get('long', 1.6))
+        s = Taped(who, size, leg=not still, long=more.get('long', 1.6), shape=dict(length=more['strip'], straight=0.12 * more['strip'] / 0.72) if 'strip' in more else None)
         s.reach = more.get('reach', s.reach)
         s.wrong = wrong
         row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
         s.kept_s = 0.0
         ok = put_taped(s, more, watch)
         mid = int(np.argmin(np.linalg.norm(s.flat, axis=1)))
-        row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), slid_mm=round(1000 * getattr(s, 'slid', 0)), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
+        row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), slid_mm=round(1000 * getattr(s, 'slid', 0)), under_mm=' '.join('%.0f' % (1000 * x) for x in getattr(s, 'sag', [])), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
                    centre_z=round(float(s.d.flexvert_xpos[mid][2]), 3), time=round(float(s.d.time) + felt, 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
     except StopIteration:
         pass
