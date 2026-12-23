@@ -1,0 +1,202 @@
+"""The sleeve script with its settings found by a search, CMA-ES (card 341).
+
+    python -m tools.tuned_script.run --search --out folder --workers 8          # goes on where it stopped
+    python -m tools.tuned_script.run --people 401000-401049 --ways hand,folder/best.txt --out rows.csv --workers 8
+    python -m tools.tuned_script.run --summarize rows.csv
+
+Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring (tools/dressing_path/ring.py), and never more than 10 N.
+The script is told where the arm's joints are, all wrong by the same 2 cm in a random direction, and sees the sleeve.
+"""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np                                                                                       # noqa: E402
+
+from tools.dressing_path.run import CONDS, ROBOTS, SIX, sign_test                                        # noqa: E402
+
+#           name        low    high   hand-made value (ML up fit)
+NUMBERS = (('margin',   0.0,   0.05,  0.02),        # m, further out and back, away from the body
+           ('lead',     0.0,   0.08,  0.015),       # m, in front of the finger tips at the start
+           ('shift',   -0.06,  0.10,  0.0),         # m, the turn at the elbow later along the arm
+           ('higher',  -0.03,  0.06,  0.0),         # m, the turn at the elbow higher
+           ('past',     0.05,  0.25,  0.16),        # m, the wide path: this far past a bent elbow
+           ('lift',     0.0,   0.12,  0.06),        # m, and this much higher
+           ('up',       0.60,  0.80,  0.65),        # stops when the sleeve's middle is this far up the upper arm
+           ('pull',     0.5,   1.1,   0.9),         # the path ends this far from the elbow to the shoulder
+           ('feedback', 0.0,   0.8,   0.35),        # how strongly it corrects for a sleeve that stays behind
+           ('start',    5.0,   70.0,  60.0),        # steps of 0.1 s: leaves the hand's end; straight arm
+           ('turn',     70.0,  140.0, 110.0),       # at the elbow
+           ('end',      130.0, 195.0, 167.0),       # at the shoulder
+           ('start_b',  5.0,   70.0,  35.0),        # the same for a bent or low arm
+           ('turn_b',   70.0,  140.0, 105.0),
+           ('end_b',    130.0, 195.0, 180.0))
+LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
+FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
+WRONG, FORCE, UP = 0.02, 10.0, 0.6
+ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
+_ENVS = {}
+
+
+def env_of(robot, cond):
+    from tools.generalization import motion, variants
+    if (robot, cond) not in _ENVS:
+        _ENVS.clear()                                                   # one scene in memory per worker
+        name = 'assistive_mujoco/Dressing%s-v0' % robot
+        _ENVS[robot, cond] = motion.make(name, 'move-') if CONDS[cond] is None else variants.make(name, *CONDS[cond][1:])
+    return _ENVS[robot, cond]
+
+
+def teacher_of(u, x):
+    from tools.dressing_path import teacher
+    v = dict(zip([n[0] for n in NUMBERS], map(float, x)))
+    teacher.PATHS['wide slow'] = dict(past=v['past'], lift=v['lift'], reach=0.5, steps=(0, v['start_b'], v['turn_b'], v['end_b'], 200))
+    t = teacher.PathTeacher(u, ramp=(92.0, 102.0), low=(32.0, 42.0), fit=True, margin=v['margin'], up=v['up'], pull=v['pull'], shift=v['shift'], higher=v['higher'],
+                            steps=(0, v['start'], v['turn'], v['end'], 200), lead=v['lead'], feedback=v['feedback'])
+    return t
+
+
+def episode(job):
+    from tools.dressing_path.ring import ring_up
+    robot, cond, way, person, x = job
+    most = np.zeros(2)
+    try:
+        env = env_of(robot, cond)
+        env.reset(seed=person)
+        u, peak, steps = env.unwrapped, 0.0, 0
+        t = teacher_of(u, x)
+        e = np.random.default_rng([341, person]).normal(size=3)
+        more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+        t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
+        t.room, t.thread = more.get('room', ROOM) or None, more.get('thread')
+        if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
+            e = np.random.default_rng([343, person]).normal(size=3)
+            t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
+        while True:
+            _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
+            peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
+            most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
+            if term or trunc:
+                break
+        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2)
+    except Exception as err:                                                                             # noqa: BLE001
+        _ENVS.pop((robot, cond), None)
+        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2)
+
+
+def batch(jobs):
+    return [episode(j) for j in jobs]
+
+
+def in_batches(jobs, size=14):
+    """The runs of one robot and condition together, in pieces that take about half a minute."""
+    G = {}
+    for j in jobs:
+        G.setdefault((j[0], j[1]), []).append(j)
+    return [g[i:i + size] for g in G.values() for i in range(0, len(g), size)]
+
+
+def good(up, n):
+    return up >= UP and n <= FORCE
+
+
+def score(up, n):
+    """What the search raises: 1 for a good run; else up to 0.6 for a sleeve that is part of the way up, less for force over the limit."""
+    return 1.0 if good(up, n) else 0.6 * min(up / UP, 1) - 0.4 * min(max(n - FORCE, 0) / 20, 1)
+
+
+def search(folder, workers, rounds=30, candidates=16, scenes=48, sigma=0.2):
+    import pickle
+
+    from assistive_mujoco.handover.cmaes import CMAES
+    os.makedirs(folder, exist_ok=True)
+    state, log = os.path.join(folder, 'state.pkl'), os.path.join(folder, 'rounds.csv')
+    if os.path.exists(state):
+        with open(state, 'rb') as f:
+            es, done = pickle.load(f)
+    else:
+        es, done = CMAES((HAND - LOW) / (HIGH - LOW), sigma, np.random.default_rng(341), candidates), 0
+        with open(log, 'w') as f:
+            f.write('round,seconds,hand_good,mean_score,best_score,mean_good,best_good,sigma,%s\n' % ','.join(n[0] for n in NUMBERS))
+    with mp.get_context('spawn').Pool(workers, maxtasksperchild=20) as pool:
+        for r in range(done, rounds):
+            t = time.time()
+            x, inside = es.ask()
+            S = [(ROBOTS[(r + k) % 5], SIX[k % 6], 400000 + r * scenes + k) for k in range(scenes)]       # new people each round, the same for all candidates; the hand-made script runs along
+            cand = [LOW + (HIGH - LOW) * p for p in inside] + [HAND]
+            jobs = [(b, c, i, p, tuple(v)) for i, v in enumerate(cand) for b, c, p in S]
+            got = {i: [] for i in range(len(cand))}
+            for some in pool.imap_unordered(batch, in_batches(jobs)):
+                for o in some:
+                    got[o[2]].append((o[4], o[5]))
+            sc = np.array([np.mean([score(*g) for g in got[i]]) for i in range(len(cand))])
+            gd = np.array([np.mean([good(*g) for g in got[i]]) for i in range(len(cand))])
+            es.tell(x, 1 - sc[:-1])
+            m = LOW + (HIGH - LOW) * np.clip(es.mean, 0, 1)
+            with open(log, 'a') as f:
+                f.write(','.join(['%d' % r, '%.0f' % (time.time() - t)] + ['%.4g' % v for v in (gd[-1], sc[:-1].mean(), sc[:-1].max(), gd[:-1].mean(), gd[:-1].max(), es.sigma, *m)]) + '\n')
+            np.savetxt(os.path.join(folder, 'best.txt'), m)
+            with open(state + '.new', 'wb') as f:
+                pickle.dump((es, r + 1), f)
+            os.replace(state + '.new', state)
+            print('%s round %d: good %.0f %% of the runs (best %.0f), hand-made %.0f %%, score %.3f, hand-made %.3f, sigma %.3f, %.0f s' % (
+                time.strftime('%H:%M:%S'), r, 100 * gd[:-1].mean(), 100 * gd[:-1].max(), 100 * gd[-1], sc[:-1].mean(), sc[-1], es.sigma, time.time() - t), flush=True)
+
+
+def summarize(path):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    ok = lambda r: good(float(r['up']), float(r['peak_n']))                                              # noqa: E731
+    G = {}
+    for r in rows:
+        G.setdefault(r['way'], {})[r['robot'], r['cond'], r['person']] = r
+    print('| Way | Good | Not up | Too hard | Middle force N | %s | %s |\n%s' % (' | '.join(SIX), ' | '.join(ROBOTS), '|---' * (5 + 6 + 5) + '|'))
+    for w, g in G.items():
+        v = list(g.values())
+        part = lambda k, z: (lambda q: '%.0f %%' % (100 * np.mean([ok(r) for r in q])) if q else '')([r for r in v if r[k] == z])      # noqa: E731
+        print('| %s | %.0f %% (%d of %d) | %d | %d | %.1f | %s | %s |' % (w, 100 * np.mean([ok(r) for r in v]), sum(map(ok, v)), len(v), sum(float(r['up']) < UP for r in v), sum(float(r['peak_n']) > FORCE for r in v),
+                                                                            np.median([float(r['peak_n']) for r in v]), ' | '.join(part('cond', c) for c in SIX), ' | '.join(part('robot', b) for b in ROBOTS)))
+    ways = list(G)
+    for i, a in enumerate(ways):
+        for b in ways[i + 1:]:
+            K = [k for k in G[a] if k in G[b]]
+            x, y = sum(ok(G[b][k]) and not ok(G[a][k]) for k in K), sum(ok(G[a][k]) and not ok(G[b][k]) for k in K)
+            print('%s against %s: %d better, %d worse, sign test p = %.2g' % (b, a, x, y, sign_test(x, y)))
+    print('errors:', sum(bool(r['error']) for r in rows))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--search', action='store_true')
+    a.add_argument('--rounds', type=int, default=30)
+    a.add_argument('--people')
+    a.add_argument('--ways', default='hand')
+    a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
+    a.add_argument('--workers', type=int, default=8)
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a = a.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    if a.search:
+        return search(a.out, a.workers, a.rounds)
+    lo, hi = map(int, a.people.split('-'))
+    X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
+    people = range(lo, hi + 1)
+    scenes = [(ROBOTS[p % 5], SIX[p % 6], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in SIX]
+    jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
+    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+        w = csv.writer(f)
+        w.writerow(FIELDS)
+        for some in pool.imap_unordered(batch, in_batches(jobs)):
+            w.writerows(some)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()
