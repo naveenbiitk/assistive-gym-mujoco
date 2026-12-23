@@ -22,6 +22,7 @@ TOP = 1.115                                # the highest the lift brings the gri
 BESIDE = np.array([[0, 0, 0], [0, 0.01, 0.015]])                                                         # the tip on the point of the edge itself, or a little above and beside it: the edge is still between the finger tips
 SMALL = np.array([-0.01, 0, 0.01])
 BED_END = -1.20                            # the mattress ends here at the feet, y in m
+SIDES = (-0.60, 0.40)                      # and here at the person's right and left, x in m
 OUT = 0.60                                 # the hands go at most this far from the bed's middle line, m
 
 
@@ -76,6 +77,7 @@ class Cycle(Lay):
         self.mended = 0
         self.dice = np.random.default_rng(seed)
         self.inside, self.touch = 0.0, 0                                               # deepest a robot was inside the person or the bed, m; physics steps with a robot on the person
+        self.late, self.on_mattress, self.on_table = float('nan'), float('nan'), float('nan')         # only measured, asked for by the review: see step() and run()
         self.seen, self.phase, self.grips_at, self.by_phase, self.near, self.low, self.on_bed = [], '', [], {}, 0.1, 9.0, 1.0
         self.ghost = mujoco.MjData(m)                                   # to ask where a gripper would fit
         self.ghost.geom_xpos[:], self.ghost.geom_xmat[:] = self.sim.data.geom_xpos, self.sim.data.geom_xmat
@@ -167,6 +169,9 @@ class Cycle(Lay):
         self.low = min(self.low, float(V[:, :, 2].min()))
         if self.phase == 'bare':
             self.on_bed = min(self.on_bed, float((V[:, :, 1] > BED_END).mean()))
+            self.on_mattress = np.fmin(self.on_mattress, float(((V[:, :, 1] > BED_END) & (V[:, :, 0] > SIDES[0]) & (V[:, :, 0] < SIDES[1])).mean()))
+        if self.phase == 'covered' or self.phase == 'take 3' and not self.sim.data.eq_active[self.grips].any():      # laid again, until a hand really holds it once more
+            self.late = np.fmin(self.late, float((self.area.sheet() > self.area.top - 0.01)[self.area.goal].mean()))
         self.seen.append((self.phase, *self.area.look(head_only=self.phase not in ('bare', 'covered', 'off') and not self.watch)))
         if self.watch:
             self.watch(self, self.phase)
@@ -448,7 +453,7 @@ class Cycle(Lay):
             except Cannot:
                 pass
             self.seen = [('before mending', *s[1:]) if s[0] == 'bare' else s for s in self.seen]             # what counts is how it lies when the robots are done
-            self.mended, self.on_bed = self.mended + 1, 1.0
+            self.mended, self.on_bed, self.on_mattress = self.mended + 1, 1.0, float('nan')
             self.release('bare')
 
     # the whole
@@ -512,6 +517,11 @@ class Cycle(Lay):
         cov = {k: [s[1] for s in self.seen if s[0] == k] for k in ('bare', 'covered', 'off')}
         nan = float('nan')
         over = A.sheet() > -1
+        if out['done'] == 'taken off':
+            V, tray = self.towel(), self.sim.model.geom('tray')
+            by, size = abs(V[:, :, :2] - self.sim.data.geom_xpos[tray.id][:2]), tray.size
+            self.on_table = float(((by[:, :, 0] < size[0]) & (by[:, :, 1] < size[1]) & (V[:, :, 2] > self.sim.data.geom_xpos[tray.id][2])).mean())
+        out.update(late_min=self.late, on_mattress=self.on_mattress, on_table=self.on_table)
         out.update(bare_min=1 - max(cov['bare']) if cov['bare'] else nan, again_min=min(cov['covered']) if cov['covered'] else nan,
                    left_on=float(over[A.body | A.head | A.neck].mean()) if out['done'] == 'taken off' else nan,
                    face_max=max([s[2] for s in self.seen], default=nan), low_z=self.low, on_bed=self.on_bed if cov['bare'] else nan, near_mm=1000 * self.near,
