@@ -36,7 +36,7 @@ NUMBERS = (('margin',   0.0,   0.05,  0.02),        # m, further out and back, a
            ('turn_b',   70.0,  140.0, 105.0),
            ('end_b',    130.0, 195.0, 180.0))
 LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
-FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
+FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'moved_mm')     # cloth and robot: the largest force of each; how far the wrist ever got from where it was
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
 ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
 # other bodies (card 329): height and thickness of trunk and limbs, times the usual; the arm as usual
@@ -76,17 +76,29 @@ def teacher_of(u, x):
     return t
 
 
+ARMS = ('healthy', 'weak', 'limits', 'tremor')
+
+
+def other_arm(u, person, more):
+    """The same person with another arm (card 347): 'healthy=1'; 'weak=0.25' holds its pose with a quarter of the strength; 'limits=0.5' has half the range in every joint;
+    'tremor=1' has the usual tremor (every joint up to 10 degrees either way, drawn per person), 'tremor=2' twice that."""
+    n, wide = u.human_tremor_spec()
+    kind = 'tremor' if 'tremor' in more else 'weakness' if 'weak' in more else 'limits' if 'limits' in more else 'none'
+    return dict(human_draws=dict(impairment=kind, strength=more.get('weak', 1.0), limit_scale=more.get('limits', 1.0),
+                                 tremors=more.get('tremor', 0.0) * np.random.default_rng([347, person]).uniform(-wide, wide, size=n)))
+
+
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
     most = np.zeros(2)
     try:
         env = env_of(robot, cond)
-        env.reset(seed=person)
-        u, peak, steps = env.unwrapped, 0.0, 0
-        t = teacher_of(u, x)
-        e = np.random.default_rng([341, person]).normal(size=3)
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+        env.reset(seed=person, options=other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None)
+        u, peak, steps = env.unwrapped, 0.0, 0
+        t, wrist, moved = teacher_of(u, x), u.sim.data.xpos[u.wrist_id].copy(), 0.0
+        e = np.random.default_rng([341, person]).normal(size=3)
         t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
         t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
         if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
@@ -96,12 +108,13 @@ def episode(job):
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
             most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
+            moved = max(moved, 1000 * float(np.linalg.norm(u.sim.data.xpos[u.wrist_id] - wrist)))
             if term or trunc:
                 break
-        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2)
+        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2), round(moved, 1)
     except Exception as err:                                                                             # noqa: BLE001
         _ENVS.pop((robot, cond), None)
-        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2)
+        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2), ''
 
 
 def batch(jobs):
@@ -184,6 +197,10 @@ def summarize(path):
             K = [k for k in G[a] if k in G[b]]
             x, y = sum(ok(G[b][k]) and not ok(G[a][k]) for k in K), sum(ok(G[a][k]) and not ok(G[b][k]) for k in K)
             print('%s against %s: %d better, %d worse, sign test p = %.2g' % (b, a, x, y, sign_test(x, y)))
+    if rows and rows[0].get('moved_mm') is not None:
+        for w, g in G.items():
+            m = np.array([float(r['moved_mm']) for r in g.values() if r['moved_mm']])
+            print('%s: the wrist got %.0f mm away at most in the middle case, over 50 mm in %.0f %% (%d of %d)' % (w, np.median(m), 100 * np.mean(m > 50), (m > 50).sum(), len(m)))
     print('errors:', sum(bool(r['error']) for r in rows))
 
 
