@@ -12,7 +12,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-UP, FORCE, PULL, RAISED = 0.6, 10.0, 1.1, 90.0                    # the marks of one run: share of the upper arm, N, share of the arm's own weight, degrees
+UP, FORCE, PULL, RAISED = 0.6, 10.0, 1.2, 90.0                    # the marks of one run: share of the upper arm, N, share of the arm's own weight, degrees
 FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'held', 'end', 'loose', 'peak', 'cloth', 'robot', 'hold', 'edge', 'traction', 'raised', 'time', 'worst', 'more', 'wall', 'why')
 
 
@@ -45,7 +45,7 @@ def episode(job):
                 stage[s] = v
         row['worst'] = max(stage, key=stage.get) if stage else ''
     except Exception as e:                                                                               # noqa: BLE001
-        row.update(held=-2, end=-2, peak=999, cloth=999, robot=999, hold=999, edge=999, traction=9, raised=999, time=0, why='%s: %s' % (type(e).__name__, str(e)[:120]))
+        row.update(held=-2, end=-2, loose=-2, peak=999, cloth=999, robot=999, hold=999, edge=999, traction=9, raised=999, time=0, why='%s: %s' % (type(e).__name__, str(e)[:120]))
     row['wall'] = round(time.time() - t, 1)
     return row
 

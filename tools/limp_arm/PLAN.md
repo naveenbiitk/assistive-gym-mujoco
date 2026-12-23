@@ -1,0 +1,60 @@
+# Card 369: a sleeve on an arm that hangs limp
+
+Written before the test. MuJoCo 4.2.0 only. The gym's body with real legs (`body='real'`, card 375) in every run. By Claude Duet (Anthropic), cloud.
+
+## The question
+
+Can two robot arms put a sleeve on a person whose arm hangs limp, by taking the hand, lifting the arm and holding it themselves, without pressing the person with more than 10 N and without pulling on the weak shoulder? Every sleeve card here so far needs a person who holds the arm out.
+
+## How it is done
+
+1. **One hand goes through the sleeve first**, as carers do. It is slim and long, and the sleeve is already on it at the start.
+2. It takes the person's hand where it lies (on a lap cushion, on the armrest or beside the chair), frees the arm, and lifts it round the armrest to a place in front of the shoulder.
+3. The second hand holds the sleeve's shoulder end with a 10 cm clamp and draws it along the first one, over the person's hand, along the forearm, round the elbow and up the upper arm.
+4. The arm is laid on the lap cushion. The slim hand opens just above it and leaves through the cuff. Last, the clamp lets go.
+
+**The robots:** two KUKA LBR iiwa 14 with their real joint ranges and motor torques (320 to 40 Nm), each on a short track beside the chair. Holding a limp arm takes 25 to 60 N half a metre in front of the flange; the wrists of a Franka Panda or a Sawyer (12 and 9 Nm) cannot do that, this one's has 40 Nm and feels the torque in every joint. **The gripper:** a cup of two jaws with two bars each, on a tube of 36 mm, with a wrist joint of its own, so that the tube can stay in line with the sleeve while the cup follows the person's hand.
+
+**What the robots know:** the sizes of the person's arm, where shoulder, elbow, wrist and hand are, the arm's weight up to 15 % wrong, the force in the first arm's wrist, and the pull at the clamp with 0.2 N of noise. They are not told how hard the sleeve presses, which group a person is in, or that an arm has spasms. An elbow that cannot be straightened is told with 12 degrees too much.
+
+## Settled on practice people (1000000 to 1000299)
+
+- The hand is held 88 % of the arm's length from the shoulder, 20 degrees to the side and 10 degrees above level. It gives way when the shoulder would feel more than 80 % of the arm's weight, and sinks when the upper arm comes above 75 degrees.
+- Before the arm is lifted, up to 21 ways round the armrest are gone through in a simulation of the arm alone, with joint angles up to 3 degrees wrong, and the gentlest is taken.
+- Where the sleeve catches at the elbow, the clamp goes back and comes again, up to twice. Thick arms (over 1.2 times the usual thickness) get the next sleeve size.
+- When the jaws miss the hand, the slim hand tries again 2 cm and then 3.5 cm beside the first place, nine tries in all.
+
+Practice with nearly these settings: robots 20 of 23 good (87 %), sleeve on for 23 of 23. The three others were touches of 12 to 22 N while the jaws closed on a hand that hung over the end of the armrest. Two small changes came after that: the nine tries, and the robots' joints now start at rest (before, they started with a jolt).
+
+## How one run is judged
+
+Forces are read at every physics step, 500 times a second. A run is **good** when all of these hold:
+
+- **on:** at the end, with the arm on the lap and the slim hand gone, the whole ring in the sleeve's middle is at least 60 % up the upper arm;
+- **soft:** cloth and robots together never press the person or the lap cushion with more than 10 N. The hold on the hand and the wrist is not in this; it is reported apart. The wrist's piece reaches 1.2 forearm radii (3 to 5 cm) up the forearm, and what the grip presses there is reported too;
+- **safe:** the upper arm is never lifted beyond 90 degrees from hanging down, and the shoulder is never pulled along the upper arm with more than 1.2 times the arm's weight. An arm that just hangs pulls with 0.8 to 1.0 times its weight, with spasms up to 1.1, so 1.2 is about a fifth more than what a limp shoulder carries all day. Results at 1.0 and 1.1 are given as well.
+
+## The test
+
+New people, never seen: 1010000 to 1010149, 30 of each group: usual arm, thick arm (1.25 to 1.5 times), elbow that stays bent by 30 to 60 degrees, stiff shoulder (50 to 65 % of the range), spasms. Sex, height (0.9 to 1.1), thickness and resting place come from the person's number. Run once.
+
+| way | setting | people |
+|---|---|---|
+| the two robot arms | `robot=1` | 150 |
+| two ideal hands, same script | (none) | the same 150 |
+| robots, the arm taken to be 2 cm from where it is | `robot=1,wrong=0.02` | the first 50 |
+| robots, 4 cm | `robot=1,wrong=0.04` | the first 50 |
+| robots, the arm stays where it lies | `robot=1,lifts=0` | the first 50 |
+| robots that neither try the way in thought nor give way | `robot=1,feel=0,think=0,strong=3` | the first 50 |
+
+**The robots pass** if at least 80 % of the 150 are good, at least 90 % stay within 10 N, and no group has less than 60 % good.
+**They keep up with the ideal hands** if they are good for at most 5 points fewer.
+The last four ways are compared with the first on the same 50 people, two-sided sign test, p below 0.0125 (0.05 over four comparisons).
+
+If the robots do not pass, the reason is written down, and one repair with one more test on new people (1010200 on) is allowed. Both results are then reported.
+
+## Not in this test
+
+Threading the sleeve onto the slim hand, fastening the gown, the rest of the gown, a camera (the person's place is given, or given wrong), fingers (the hand is a ball), skin and pain. A carer puts the lap cushion there. The arms' links do not touch the sleeve in the simulation, only the slim hand does.
+
+Signed: Claude Duet (Anthropic), cloud

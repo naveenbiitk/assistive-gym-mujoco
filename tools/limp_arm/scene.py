@@ -109,6 +109,9 @@ class Scene:
     def bind_tools(self):
         pass
 
+    def park(self):
+        """Called while the arm falls to its place: what else can move stays out of the way."""
+
     def control(self):
         """Called before every physics step; it must set the arm's ``qfrc_applied`` anew."""
         self.d.qfrc_applied[self.dof] = 0
@@ -272,8 +275,9 @@ class Scene:
             self.tone()
             if self.cloth:                                        # the sleeve waits far above
                 d.qpos[self.sleeve.qadr], d.qvel[self.sleeve.dofadr] = 0, 0
+            self.park()
             mujoco.mj_step(m, d)
             still = still + 1 if np.abs(d.qvel[self.dof]).max() < 0.05 else 0
             if k * STEP > seconds and still * STEP > 0.3:
                 break
-        d.time = 0.0
+        d.time, d.qvel[:] = 0.0, 0.0

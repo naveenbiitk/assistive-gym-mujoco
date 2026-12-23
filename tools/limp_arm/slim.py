@@ -63,7 +63,7 @@ class Jaws:
         self.act = [m.actuator('%s_jaw%d' % (name, k)).id for k in (0, 1)]
         self.wact, self.wadr, self.bent, self.want = m.actuator(name + '_wrist').id, int(m.joint(name + '_wrist').qposadr[0]), 0.0, 0.0      # its wrist: commanded now, and wanted
         self.adr = [int(m.joint('%s_jaw%d' % (name, k)).qposadr[0]) for k in (0, 1)]
-        self.wide, self.goal, self.closing, self.locked, self.felt, self.mark = opened(c), opened(c), False, False, 0.0, 9.0
+        self.wide, self.goal, self.closing, self.locked, self.felt, self.mark, self.hard = opened(c), opened(c), False, False, 0.0, 9.0, SQUEEZE[1]
 
     def put(self, d):
         d.qpos[self.adr] = self.goal
@@ -74,7 +74,7 @@ class Jaws:
         self.bent += min(1.5 * dt, max(-1.5 * dt, min(WRIST - 0.03, max(0.03 - WRIST, self.want)) - self.bent))
         d.ctrl[self.wact] = self.bent
         if self.closing:                                              # it closes until it comes no further on either side of the hand, and again whenever that gives; it never gives way
-            if max(abs(float(d.actuator_force[a])) for a in self.act) < SQUEEZE[int(self.locked)] and self.goal > -0.5:
+            if max(abs(float(d.actuator_force[a])) for a in self.act) < (self.hard if self.locked else SQUEEZE[0]) and self.goal > -0.5:
                 self.goal -= (0.2 if self.locked else 1.0) * SPEED * dt
             self.mark, self.felt = (self.goal, 0.0) if self.goal < self.mark - 0.015 else (self.mark, self.felt + dt)
             self.locked = self.locked or self.felt > 0.4

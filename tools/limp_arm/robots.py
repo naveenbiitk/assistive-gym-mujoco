@@ -219,6 +219,10 @@ class Arms(Hands):
         super().bind_tools()
         self.is_tool |= self.a.links | self.b.links
 
+    def park(self):
+        for r in (self.a, self.b):                                     # upright, beside the chair
+            self.d.qpos[r.adr], self.d.qvel[r.dof] = 0, 0
+
     def start(self):
         """The arms jump to where the script starts."""
         self.jaws.put(self.d)
