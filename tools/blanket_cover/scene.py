@@ -67,6 +67,8 @@ class Way:
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
     density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
     friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
+    mattress: Optional[float] = None       # friction of the blanket on the mattress; None: the bed's own 2.5, which upstream gives it to hold the person. Woven cloth on woven cloth: 0.6 to 0.96
+    give: Optional[float] = None           # a robot that feels more pull than this, N, does not go further until the pull is smaller; the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
 
@@ -249,6 +251,11 @@ class Cover:
                 for g in b.geoms:
                     if g.contype or g.conaffinity:
                         g.contype |= CLOTH_BIT
+        if w.mattress is not None:                                      # the bed's shape a second time, only for the blanket; the person lies on the first, as before
+            for b in s.bodies:
+                for g in [g for g in b.geoms if g.name.startswith('furniture/bed_collision')]:
+                    g.contype &= ~CLOTH_BIT
+                    b.add_geom(name=g.name.replace('bed_collision', 'cloth_bed'), type=g.type, meshname=g.meshname, pos=g.pos, quat=g.quat, group=3, contype=CLOTH_BIT, conaffinity=0, density=0)
         xml = ('<mujoco><worldbody><flexcomp name="sheet" type="grid" count="%d %d 1" spacing="0.1 0.1 0.1" pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
                '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
                % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, w.density * w.width * w.length, CLOTH_BIT, w.friction))
@@ -265,6 +272,8 @@ class Cover:
             robot.finalize(m)
         contact.apply(m)
         Bed.set_friction(m)
+        for g in [g for g in range(m.ngeom) if m.geom(g).name.startswith('furniture/cloth_bed')]:
+            m.geom_condim[g], m.geom_friction[g], m.geom_priority[g] = 4, w.mattress, 1      # all but the number as Bed.set_friction
         for robot in self.robots:
             robot.contact_settings(m)
         if w.smooth:
@@ -313,6 +322,10 @@ class Cover:
         for k, v in dict(cloth=self.now, robot_person=f.between('both', 'person'), robot_bed=f.between('both', 'bed'), robots=f.between('one', 'two'), grip=self.pull).items():
             self.peak[k] = max(self.peak[k], float(v))
 
+    def pulls(self):
+        """The force on each robot's hand from the blanket, N."""
+        return np.array([self.forces.grip([e]) for e in self.grips])
+
     def gap(self):
         """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
         V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
@@ -347,7 +360,8 @@ class Cover:
             step('lift', drive=False)
         for _ in range(400):
             v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
-            goal[:, 1] = np.minimum(goal[:, 1] + v * DT * SUBSTEPS, end)
+            go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
+            goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
             step('carry', v if goal[0, 1] < end else 0.0)
             if w.edge is not None and self.gap() <= w.edge:
                 goal[:, 1] = [b.tip()[1] for b in self.bases]
