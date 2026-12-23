@@ -10,10 +10,11 @@ import numpy as np
 from scipy.optimize import least_squares
 
 import person as PP
+import shape
 import ur30
 from assistive_mujoco.envs.human_creation import PREFIX
 from place import DT, EVERY, POINT, WIDTH, mat, quat, turn
-from ur30 import FAST, HOOK, RATED, TOP, Arm, between
+from ur30 import FAST, HOOK, RATED, TOP, Arm, between, nearest
 from wrap import ABOVE, BEHIND, BOOM_UP, REACH
 
 BASE = np.array([0.86, -0.45, 0.49])                                   # the left arm's foot; the right one's x is the other way round
@@ -24,6 +25,7 @@ AIM = np.array([0, -0.012, 0.045])                                     # where o
 CLOSE = 0.008                                                          # m, how near the bar has to be for the hook to snap shut
 MOST = RATED * 9.81 - 9.81                                             # N: rated load less the hook's own weight
 OVER = np.array([[1.4, -2.35, -2.5, 1.15, 0.15, 0.0], [-1.4, -0.8, 2.5, 1.95, -0.1, 0.0]])      # elbows up: where the search for the lifting postures starts, right and left arm, rad
+NEAR, KEEP = 0.06, 1500.0                                               # m: closer than this the arm moves its elbow and wrist away from the person; N/m
 KP, KD = 400.0, 40.0                                                   # 1/s2, 1/s
 STURDY = np.diag([0, 0, 0, 1.5, 1.5, 1.5])                              # kg m2: the light wrist is held as firmly as if it were heavier
 FRAME_KG = 120.0
@@ -31,17 +33,8 @@ FRAME_KG = 120.0
 
 def rods(m, d, names=None):
     """The person's parts (or the parts named) as capsules: points a, b, radii."""
-    a, b, r = [], [], []
-    for g in range(m.ngeom):
-        n, t = m.geom(g).name, int(m.geom_type[g])
-        if not (n.startswith(PREFIX) and m.geom_contype[g] and 'sole' not in n if names is None else n in names):
-            continue
-        z = d.geom_xmat[g].reshape(3, 3)[:, 2]
-        h = m.geom_size[g][1] if t == int(mujoco.mjtGeom.mjGEOM_CAPSULE) else 0.0
-        a.append(d.geom_xpos[g] - h * z)
-        b.append(d.geom_xpos[g] + h * z)
-        r.append(m.geom_size[g][0] if t in (int(mujoco.mjtGeom.mjGEOM_CAPSULE), int(mujoco.mjtGeom.mjGEOM_SPHERE)) else 0.8 * m.geom_rbound[g])
-    return np.array(a), np.array(b), np.array(r)
+    want = (lambda n, g: n.startswith(PREFIX) and m.geom_contype[g] and 'sole' not in n) if names is None else lambda n, g: n in names
+    return shape.rods(m, d, [g for g in range(m.ngeom) if want(m.geom(g).name, g)])
 
 
 def chair_rods(seat):
@@ -88,6 +81,7 @@ class Robot:
     # ------------------------------------------------------------- before it starts
     def imagine(self):
         from scene import Scene
+        PP.body.ARMS.update(PP.CROSSED)
         seen = {k: self.plan.seen[k] for k in ('gender', 'height', 'thickness', 'seat', 'tuck', 'forward')}
         for lean, quick in ((0.65, 1.1), (0.55, 1.3), (0.75, 1.3), (0.65, 1.6)):
             s = Scene(dict(seen, lean=lean, quick=quick, wait=0.0, strength=(1.5, 1.5), patience=9.0, grip=0.45))
@@ -100,6 +94,7 @@ class Robot:
             s.step(5.5, None, watch)
             if min(share[-20:]) > 0.9:                                 # the imagined person really stands
                 break
+        PP.body.ARMS.update(PP.RAISED)
         share, end = np.array(share), len(share) - 1
         k = [0] + [int(np.argmax(share >= x)) or end for x in (0.15, 0.4, 0.65, 0.9)] + [end]
         chair = chair_rods(seen['seat'])
@@ -286,6 +281,22 @@ class Robot:
         s.d.qpos[self.q[0]], s.d.qpos[self.q[1]] = q0, self.park
         self.want, self.next, self.track = [q0.copy(), self.park.copy()], [q0.copy(), self.park.copy()], None
         self.kg = float(sum(m.body_mass[s.grip_bodies]))
+        self.watch_person()
+
+    def watch_person(self):
+        m = self.s.m
+        self.person = shape.Person(m, [g for g in range(m.ngeom) if m.geom(g).name.startswith(PREFIX) and m.geom_contype[g] and not m.geom(g).name.endswith(('sole', 'foot', 'shin'))])
+        self.careful, self.shy, self.seen, self.off = True, np.zeros((2, 6)), [], np.array([self.plan.off[k] for k in 'xyz'])
+
+    def away(self, a):
+        """Joint torques that move the arm away from where the camera sees the person, 0.1 s late and up to 1 cm wrong on each axis."""
+        x, y, r = self.seen[max(len(self.seen) - 11, 0)]
+        gap, at, to = nearest(a.capsules(), (x + self.off, y + self.off, r))
+        tau, J = np.zeros(6), np.zeros((3, 6))
+        for i in np.flatnonzero((gap < NEAR) & (a.margin > 0.05)):
+            mujoco.mj_jac(a.m, a.d, J, None, at[i], a.m.geom_bodyid[a.rods[i]])
+            tau += J.T @ to[i] * min(KEEP * (NEAR - gap[i]), 80.0)
+        return tau
 
     def parked(self, k):
         """Out of the way of the gripper: the hook half a metre beside the handle."""
@@ -314,6 +325,8 @@ class Robot:
     def act(self, s):
         """Joint torques of both arms."""
         d, tick = s.d, s.k % EVERY == 0
+        if tick:
+            self.seen = self.seen[-11:] + [self.person(d)]
         for k in range(2):
             a, q, v = self.arms[k], d.qpos[self.q[k]], d.qvel[self.v[k]]
             if tick:
@@ -353,7 +366,9 @@ class Robot:
                 up = np.clip(x[2] - self.hands[k][0, 2], 0, self.heights[k][-1])
                 want = np.array([np.interp(up, self.heights[k], self.lift[k][:, j]) for j in range(6)]) + self.turns[k]
                 N = np.eye(6) - J.T @ (L @ J @ Mi)
-                tau = tau + J.T @ f + np.clip(N @ (M @ (50 * np.clip(want - q, -0.3, 0.3) - 14 * v)), -0.3 * TOP, 0.3 * TOP)
+                if tick:
+                    self.shy[k] = self.away(a) if self.careful else np.zeros(6)
+                tau = tau + J.T @ f + np.clip(N @ (M @ (50 * np.clip(want - q, -0.3, 0.3) - 14 * v) + self.shy[k]), -0.3 * TOP, 0.3 * TOP)
             tau -= 60 * np.sign(v) * np.maximum(np.abs(v) - 0.9 * FAST, 0)
             tau = np.clip(tau, -TOP, TOP)
             self.most[k] = np.maximum(self.most[k], np.abs(tau) / TOP)

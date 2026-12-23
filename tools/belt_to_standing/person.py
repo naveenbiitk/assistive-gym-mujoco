@@ -5,6 +5,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(1, os.path.join(HERE, '..', 'stand_up'))
+os.environ.setdefault('ASSISTIVE_BODY', 'real')                        # the gym's body with real legs, feet and buttocks (card 375); 'tubes': the old one
 
 import mujoco                                                                                            # noqa: E402
 import numpy as np                                                                                       # noqa: E402
@@ -13,12 +14,16 @@ from scipy.spatial import ConvexHull                                            
 import body                                                                                              # noqa: E402
 from assistive_mujoco.envs.human_creation import PREFIX                                                  # noqa: E402
 from people import GROUPS, draw as draw_person                                                           # noqa: E402,F401
+from shape import narrowest, slices                                                                          # noqa: E402
 from wrap import SKIN, WIDTH                                                                             # noqa: E402
 
+CROSSED, RAISED = dict(body.ARMS), {}
 for side, sign in (('right', 1), ('left', -1)):                       # hands at the chest, elbows up and out
-    body.ARMS.update({'j_%s_shoulder_x' % side: sign * 1.1, 'j_%s_shoulder_y' % side: -0.75, 'j_%s_shoulder_z' % side: sign * 0.5, 'j_%s_elbow' % side: -2.2})
+    RAISED.update({'j_%s_shoulder_x' % side: sign * 1.1, 'j_%s_shoulder_y' % side: -0.75, 'j_%s_shoulder_z' % side: sign * 0.5, 'j_%s_elbow' % side: -2.2})
+body.ARMS.update(RAISED)
 UPRIGHT, FORWARD = 0.05, 0.25                                          # how far the back leans when the person just sits, and while the belt goes on, rad
 TRUNK = [PREFIX + k for k in ('chest', 'waist', 'hips')]
+BODY = os.environ['ASSISTIVE_BODY']
 
 
 def draw(person):
@@ -30,38 +35,56 @@ def draw(person):
     return who
 
 
+def trunk(m):
+    """The trunk's parts: chest, waist, hips, and the buttocks where the body has them."""
+    return [m.geom(n).id for n in TRUNK] + [g for g in range(m.ngeom) if m.geom(g).name.endswith('_buttock')]
+
+
 class Waist:
     """Where the waist is, in the chest's own frame: the narrowest place between hips and ribs, square to the back."""
 
     def __init__(self, m, d):
         root = m.body(PREFIX + 'chest').id
         O, R = d.xpos[root], d.xmat[root].reshape(3, 3)
-        self.parts = []
-        for n in TRUNK:
-            g = m.geom(n).id
-            self.parts.append((R.T @ (d.geom_xpos[g] - O), R.T @ d.geom_xmat[g].reshape(3, 3)[:, 2], *m.geom_size[g][:2]))
-        z = self.parts[1][0][2] + np.linspace(-0.04, 0.03, 29)
+        self.m, self.parts = m, [(g, R.T @ (d.geom_xpos[g] - O), R.T @ d.geom_xmat[g].reshape(3, 3)) for g in trunk(m)]
+        z = self.parts[1][1][2] + np.linspace(-0.04, 0.03, 29)
         around = [self.round_at(h)[1] for h in z]
-        self.at = float(z[int(np.argmin(around))])
+        self.at = narrowest(z, around, len(self.parts) > 3)
         self.outline, self.girth = self.round_at(self.at)
-        self.ribs = float(self.parts[0][0][2])                         # their widest place
+        self.ribs = float(self.parts[0][1][2])                         # their widest place
         self.back = float(self.outline[:, 1].max())
 
     def round_at(self, z):
-        out, a = [], np.linspace(0, 2 * np.pi, 49)[:-1]
-        for h in np.linspace(z - WIDTH / 2, z + WIDTH / 2, 7):
-            for c, u, r, half in self.parts:
-                for t in np.linspace(-half, half, 9):
-                    p = c + t * u
-                    if abs(h - p[2]) < r:
-                        q = np.sqrt(r * r - (h - p[2]) ** 2)
-                        out.append(np.c_[p[0] + q * np.cos(a), p[1] + q * np.sin(a)])
-        p = np.vstack(out)
+        p = np.vstack([slices(self.m, g, c, R, h) for h in np.linspace(z - WIDTH / 2, z + WIDTH / 2, 7) for g, c, R in self.parts])
         hull = ConvexHull(p)
         return p[hull.vertices], hull.area
 
     def in_world(self, pos, mat, p):
         return pos + mat @ p
+
+
+class Arms:
+    """The person's arms are stiff in these simulations. When the belt is on, the person crosses them on the chest, as in card 367: raised elbows would come down in the robot's way when they lean
+    forward. The arms' parts turn from one posture to the other, in the scene and in the person's picture of themselves."""
+
+    def __init__(self, who, *models):
+        now, self.models, self.way = dict(body.ARMS), models, []
+        P = []
+        for pose in (RAISED, CROSSED):
+            body.ARMS.update(pose)
+            P.append(simple(who, UPRIGHT)[0])
+        body.ARMS.update(now)
+        for b in range(P[0].nbody):
+            n = P[0].body(b).name
+            if n.startswith(PREFIX) and np.abs(P[0].body_quat[b] - P[1].body_quat[b]).max() + np.abs(P[0].body_pos[b] - P[1].body_pos[b]).max() > 1e-6:
+                self.way.append(([m.body(n).id for m in models], [(p.body_pos[b].copy(), p.body_quat[b].copy()) for p in P]))
+
+    def cross(self, u):
+        """``u`` 0: raised, 1: crossed."""
+        for ids, ((p0, q0), (p1, q1)) in self.way:
+            q = q0 + (q1 * (1 if q0 @ q1 >= 0 else -1) - q0) * u
+            for m, b in zip(self.models, ids):
+                m.body_pos[b], m.body_quat[b] = p0 + (p1 - p0) * u, q / np.linalg.norm(q)
 
 
 def simple(who, lean):

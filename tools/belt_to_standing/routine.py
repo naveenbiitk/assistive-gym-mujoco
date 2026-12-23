@@ -16,6 +16,10 @@ LET = {8: 6.0, 6: 6.0, 4: 10.0, 2: 12.0}                               # N in th
 SOFT = 0.8                                                             # N m, the hinges while the strap is pulled tight
 
 
+LIFTS = (0.62, 0.72)                                                   # the most the two arms lift, share of the weight: first try, second try (card 367: 0.50); no hand ever more than its rated load
+GIVES_WAY = ('behind the back', 'round the waist', 'buckle', 'let go', 'leave')
+
+
 def smooth(u):
     u = min(max(u, 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -103,6 +107,7 @@ class Routine:
         self.s, self.plan, self.watch, self.checks, self.more = s, plan, watch, checks, more
         self.eyes = eyes or Eyes(s, plan)
         self.why, self.log, self.done, self.after = '', {}, [], None
+        self.felt, self.give, self.rng = np.zeros(3), np.zeros(3), np.random.default_rng(s.who.get('person', 0) + 11)
 
     # ------------------------------------------------------------- moving the gripper
     def go(self, name, seconds, to=None, until=None, curl=True):
@@ -116,12 +121,26 @@ class Routine:
                 self.aim = to(smooth((k + 1) / n))
             p, q, c = self.aim
             s.want = list(self.eyes.moved(p, q))
+            if self.checks and name in GIVES_WAY:
+                self.yield_()
+            elif name != 'tighten':
+                self.give = self.give * 0.98
+            s.want[0] = s.want[0] + self.give
             if curl:
                 s.curl = np.asarray(c, float)
             s.step(0.01, watch=self.watch)
             if until is not None and until():
                 return True
         return until is None
+
+    def yield_(self):
+        """The gripper touches the person: a force sensor in its coupling feels it (error 1 N), and it moves away from the touch until that is gone."""
+        self.felt += 0.2 * (self.s.touch + self.rng.normal(size=3) - self.felt)      # over about 0.05 s
+        f = np.linalg.norm(self.felt)
+        if f > 2.0:
+            self.give = self.give + self.felt / f * min(0.04 * (f - 2.0), 0.10) * 0.01
+            self.give *= min(1.0, 0.03 / np.linalg.norm(self.give))
+        self.log['gave_way'] = max(self.log.get('gave_way', 0.0), float(np.linalg.norm(self.give)))
 
     def line(self, b, a=None):
         """From here to there in a straight line, turning evenly."""
@@ -282,8 +301,12 @@ class Routine:
     def take_handles(self):
         """Both hands to the side handles."""
         s = self.s
+        s.wish.lean, s.stage = PP.UPRIGHT, 'cross the arms'
+        arms = PP.Arms(s.who, s.m, s.will.m)
+        for u in np.linspace(0, 1, 151):
+            arms.cross(smooth(u))
+            s.step(0.01, watch=self.watch)
         s.stage = 'take the handles'
-        s.wish.lean = PP.UPRIGHT
         if s.robot is None:
             s.step(1.0, watch=self.watch)
             return True
@@ -419,7 +442,7 @@ class Routine:
         for n in range(1 + (int(self.more.get('again', 1)) if self.checks else 0)):
             self.tries += 1
             feet = s.d.geom_xpos[soles].copy()
-            ok = self.stand(name='stand up %d' % (n + 1), help=ways[self.more.get('way', 'ours')], again=n, **self.more.get('lift', {}))
+            ok = self.stand(name='stand up %d' % (n + 1), help=ways[self.more.get('way', 'ours')], again=n, **{'top': LIFTS[min(n, 1)], **self.more.get('lift', {}), **(self.more.get('lift2', {}) if n else {})})
             slip = np.linalg.norm((s.d.geom_xpos[soles] - feet)[:, :2], axis=1).reshape(2, 4)
             L = self.log['stand up %d' % (n + 1)]
             L['slip'], self.last = float(np.median(slip, axis=1).max()), L
@@ -443,7 +466,7 @@ class Routine:
         r['good'] = int(not r['why'])
         mm = lambda x: round(1000 * x)                                                                   # noqa: E731
         for k, name, f in (('magnets', 'magnets', int), ('picks', 'picks', int), ('presses', 'presses', int), ('on', 'on', int), ('press', 'press_n', lambda x: round(x, 1)), ('touch', 'robot_n', lambda x: round(x, 1)), ('chair', 'chair_n', lambda x: round(x, 1)), ('snug', 'snug_n', round),
-                           ('loose', 'loose_n', round), ('tight', 'tight_n', round), ('tighter', 'tighter', int), ('gave', 'gave_mm', mm), ('hook_tries', 'hook_tries', int)):
+                           ('loose', 'loose_n', round), ('tight', 'tight_n', round), ('tighter', 'tighter', int), ('gave', 'gave_mm', mm), ('gave_way', 'gave_way_mm', mm), ('hook_tries', 'hook_tries', int)):
             if k in L:
                 r[name] = f(L[k])
         if 'look' in L:

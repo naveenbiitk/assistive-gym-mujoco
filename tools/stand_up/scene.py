@@ -13,6 +13,7 @@ from assistive_mujoco.envs.human_creation import PREFIX
 
 from body import Will, Wish, add_chair, add_person, sit, soft_seat
 from people import fit_strength
+from shape import narrowest, slices
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
@@ -52,6 +53,7 @@ class Scene:
             will.look(d)
             fit_strength(who, Wish(will, who, 9e9).able())
         self.trunk_names = [PREFIX + k for k in ('chest', 'waist', 'hips')]
+        self.trunk_names += [n for n in (plain.geom(g).name for g in range(plain.ngeom)) if n.endswith('_buttock')]      # the gym's body with real legs has them
         self.measure(plain, d)
         self.sew(s, plain, d)
         if robot is not None:
@@ -83,16 +85,7 @@ class Scene:
 
     # ------------------------------------------------------------- building
     def section(self, m, d, z):
-        out, a = [], np.linspace(0, 2 * np.pi, 49)[:-1]
-        for n in self.trunk_names:
-            g = m.geom(n).id
-            r, half = m.geom_size[g][:2]
-            for t in np.linspace(-half, half, 9):
-                c = d.geom_xpos[g] + t * d.geom_xmat[g].reshape(3, 3)[:, 2]
-                if abs(z - c[2]) < r:
-                    q = math.sqrt(r * r - (z - c[2]) ** 2)
-                    out.append(np.c_[c[0] + q * np.cos(a), c[1] + q * np.sin(a)])
-        return np.vstack(out)
+        return np.vstack([slices(m, g, d.geom_xpos[g], d.geom_xmat[g].reshape(3, 3), z) for g in (m.geom(n).id for n in self.trunk_names)])
 
     def round_at(self, m, d, z):
         p = np.vstack([self.section(m, d, h) for h in np.linspace(z - WIDTH / 2, z + WIDTH / 2, 7)])
@@ -103,7 +96,7 @@ class Scene:
         """The waist: the narrowest place between hips and ribs."""
         g = m.geom(PREFIX + 'waist').id
         z = d.geom_xpos[g][2] + np.linspace(-0.04, 0.03, 29)
-        self.waist_z = float(z[int(np.argmin([self.round_at(m, d, h)[1] for h in z]))])
+        self.waist_z = narrowest(z, [self.round_at(m, d, h)[1] for h in z], len(self.trunk_names) > 3)
         self.outline, self.waist = self.round_at(m, d, self.waist_z)
         root = m.body(PREFIX + 'chest').id                             # both in the chest's own frame, along the spine
         up = d.xmat[root].reshape(3, 3)[:, 2]

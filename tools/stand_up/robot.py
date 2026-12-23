@@ -17,6 +17,7 @@ from scipy.optimize import least_squares
 from assistive_mujoco.envs.human_creation import PREFIX
 
 from scene import EVERY, POINT
+from shape import rods
 
 ARM = os.environ.get('STAND_UP_ARM', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mujoco_menagerie', 'kuka_iiwa_14'))
 TOP = np.array([320, 320, 176, 176, 110, 40, 40.])                     # N m, maker's data
@@ -134,25 +135,10 @@ def plan(way, bodies, pull, tries=24, seed=0, base=BASE):
 
 def capsules(m, d, flip):
     """The person's parts as capsules, mirrored when it is for the other side."""
-    a, b, r = [], [], []
-    for g in range(m.ngeom):
-        n = m.geom(g).name
-        if not n.startswith(PREFIX) or not m.geom_contype[g] or 'sole' in n:
-            continue
-        c, z = d.geom_xpos[g], d.geom_xmat[g].reshape(3, 3)[:, 2]
-        if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_CAPSULE:
-            h, k = m.geom_size[g][1], m.geom_size[g][0]
-        elif m.geom_type[g] == mujoco.mjtGeom.mjGEOM_SPHERE:
-            h, k = 0.0, m.geom_size[g][0]
-        else:
-            h, k = 0.0, m.geom_rbound[g] * 0.8
-        a.append(c - h * z)
-        b.append(c + h * z)
-        r.append(k)
-    a, b = np.array(a), np.array(b)
+    a, b, r = rods(m, d, [g for g in range(m.ngeom) if m.geom(g).name.startswith(PREFIX) and m.geom_contype[g] and 'sole' not in m.geom(g).name])
     if flip:
         a[:, 0], b[:, 0] = -a[:, 0], -b[:, 0]
-    return a, b, np.array(r)
+    return a, b, r
 
 
 # ----------------------------------------------------------------- in the scene

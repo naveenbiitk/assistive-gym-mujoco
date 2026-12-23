@@ -12,6 +12,7 @@ import quadprog
 
 from assistive_mujoco.envs.human_creation import DEFAULT_MASS, PREFIX, BodySize, add_human, params_for
 
+from shape import lowest, under
 from strength import most
 
 SIDES = ('right', 'left')
@@ -33,7 +34,21 @@ def weight_of(gender, height, thickness):
                 if g.collide and g.kind in ('capsule', 'sphere'):
                     v += math.pi * g.radius ** 2 * g.length + 4 / 3 * math.pi * g.radius ** 3
         return v
-    return DEFAULT_MASS[gender] * room(params_for(gender, BodySize(None, thickness, height))) / room(params_for(gender, BodySize()))
+    return DEFAULT_MASS[gender] * room(params_for(gender, BodySize(None, thickness, height, 'tubes'))) / room(params_for(gender, BodySize(shape='tubes')))      # the same weight in both of the gym's bodies
+
+
+def standing_points(foot):
+    """Four points under a foot, in its own frame: a little in from heel and toes, and from the edges."""
+    if foot.kind == 'capsule':
+        half, r, y, z = foot.length / 2, foot.radius, foot.pos[1], foot.pos[2] - foot.radius
+        return (-0.8 * r, y + half + 0.6 * r, z), (0.8 * r, y + half + 0.6 * r, z), (-0.9 * r, y - half - 0.4 * r, z), (0.9 * r, y - half - 0.4 * r, z)
+    p = np.array(foot.points)
+    out, z = [], p[:, 2].min()
+    for y, share in ((p[:, 1].max() - 0.02, 0.8), (p[:, 1].min() + 0.03, 0.9)):
+        x = p[np.abs(p[:, 1] - y) < 0.012][:, 0]
+        c, w = (x.max() + x.min()) / 2, (x.max() - x.min()) / 2
+        out += [(c - share * w, y, z), (c + share * w, y, z)]
+    return out
 
 
 def add_person(s, who):
@@ -50,9 +65,8 @@ def add_person(s, who):
         b = s.body(PREFIX + side + '_foot')
         for g in b.geoms:
             g.contype = g.conaffinity = 0
-        half, r = f.length / 2, f.radius
-        for n, (x, y) in enumerate(((-0.8 * r, half + 0.6 * r), (0.8 * r, half + 0.6 * r), (-0.9 * r, -half - 0.4 * r), (0.9 * r, -half - 0.4 * r))):      # heel, heel, toe, toe
-            b.add_geom(name='%s%s_sole%d' % (PREFIX, side, n), type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[SOLE, 0, 0], pos=[x, f.pos[1] + y, f.pos[2] - r + SOLE],
+        for n, (x, y, z) in enumerate(standing_points(f)):             # heel, heel, toe, toe
+            b.add_geom(name='%s%s_sole%d' % (PREFIX, side, n), type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[SOLE, 0, 0], pos=[x, y, z + SOLE],
                        mass=0, contype=2, conaffinity=2, friction=[SHOE, 0.02, 0.001], priority=2, solref=[0.01, 1], rgba=[0.2, 0.2, 0.2, 1])
     for g in s.geoms:
         if g.name.startswith(PREFIX) and 'sole' not in g.name:
@@ -462,19 +476,23 @@ def sit(will, who):
     sole = min(d.geom_xpos[g][2] for g in will.sole.ravel()) - SOLE
     l1, l2, high = hip[2] - knee[2], knee[2] - ankle[2], ankle[2] - sole
     will.up = float(d.xpos[will.hips][2] - sole)                       # hips' height when standing
-    r = m.geom_size[m.geom(PREFIX + 'hips').id][0]
+    lean = who.get('lean0', 0.05)
+    R = np.zeros(9)
+    mujoco.mju_quat2Mat(R, rot((1, 0, 0), lean))                       # the hips lean with the chest; how far down from the hips' joints does the seat begin?
+    R = R.reshape(3, 3)
+    own = [g for g in range(m.ngeom) if m.geom_bodyid[g] == will.hips and m.geom_contype[g]]
+    r = -min(lowest(m, g, R @ (d.geom_xpos[g] - [0, *hip[1:]]), R @ d.geom_xmat[g].reshape(3, 3)) for g in own)
     root, hips = d.xpos[will.root].copy(), hip[2]
     beta = math.asin(np.clip(who['tuck'] / l2, -0.9, 0.9))             # shin: the ankle behind the knee
-    K_z, thick = high + l2 * math.cos(beta) - 0.001, m.geom_size[m.geom(PREFIX + 'right_thigh').id][0]
+    K_z, thigh = high + l2 * math.cos(beta) - 0.001, m.geom(PREFIX + 'right_thigh').id
     H = np.array([0.03, who['seat'] + r - 0.004])                      # people sit so far to the front that the seat's edge does not press the thigh more than 2 cm in
     while H[0] > -0.11:
         a = math.asin(np.clip((H[1] - K_z) / l1, -0.6, 0.9))
-        if a <= 0 or H[1] - (H[0] + 0.21) * math.tan(a) - thick / math.cos(a) >= who['seat'] - 0.02:
+        if a <= 0 or H[1] - (H[0] + 0.21) * math.tan(a) - under(m, thigh, (H[0] + 0.21) / math.cos(a)) / math.cos(a) >= who['seat'] - 0.02:
             break
         H[0] -= 0.01
     H[0] -= who['forward']
     alpha = math.asin(np.clip((H[1] - K_z) / l1, -0.6, 0.9))           # thigh below the horizontal
-    lean = who.get('lean0', 0.05)
     # chest leans about the hips' joint; the hips lean with it
     v = root - np.array([hip[0], hip[1], hips])
     d.qpos[will.sq[:3]] = [0, H[0] + v[1] * math.cos(lean) - v[2] * math.sin(lean), H[1] + v[1] * math.sin(lean) + v[2] * math.cos(lean)]

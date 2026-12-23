@@ -239,7 +239,7 @@ class Place:
         self.load, self.belt_kg = 0.0, float(m.body_mass[np.r_[self.belt_bodies, self.handle]].sum())      # share of the belt's weight that hangs on the gripper
         self.pull = np.zeros((4, 3))                                   # N on every handle now
         self.now = dict.fromkeys(('belt', 'grip', 'arm', 'chair', 'stand', 'floor'), 0.0)
-        self.peak, self.stage = {}, ''
+        self.peak, self.stage, self.touch = {}, '', np.zeros(3)
         self.before = None
         self.watchers = []
         pos, q = self.p0 + self.R0 @ [0, 0.15, 0], quat(self.R0)       # the gripper starts above the belt
@@ -307,6 +307,7 @@ class Place:
         cloth = (d.contact.flex[:n] >= 0).any(axis=1) | self.is_handle[g].any(axis=1)
         grip, arm = self.is_grip[g].any(axis=1), self.is_arm[g].any(axis=1)
         human, chair, stand, low = (x[g].any(axis=1) for x in (self.human, self.chair, self.stand, self.low))
+        touch = np.zeros(3)                                            # N on the gripper by the person
         out = dict.fromkeys(('belt', 'grip', 'arm', 'chair', 'stand', 'floor', 'chest'), 0.0)
         for i in np.flatnonzero((cloth | grip | arm) & (human | chair | stand | low)):
             mujoco.mj_contactForce(m, d, i, f)
@@ -314,7 +315,9 @@ class Place:
             out['belt' if human[i] and cloth[i] else 'grip' if human[i] and grip[i] else 'arm' if human[i] else 'chair' if chair[i] else 'stand' if stand[i] else 'floor'] += x
             if human[i] and self.trunk[0] in g[i]:
                 out['chest'] += abs(f[0])
-        self.now = out
+            if grip[i] and human[i]:
+                touch += d.contact.frame[i].reshape(3, 3).T @ f[:3] * (1 if self.is_grip[g[i][1]] else -1)
+        self.now, self.touch = out, touch
         P = self.peak.setdefault(self.stage, {})
         for k, v in out.items():
             P[k] = max(P.get(k, 0.0), v)

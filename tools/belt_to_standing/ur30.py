@@ -117,6 +117,30 @@ class Arm:
         return (self.d.qfrc_bias + J.T @ f) / TOP
 
 
+def nearest(P, Q):
+    """For every capsule of ``P`` the nearest one of ``Q``: gap, the place on P's middle line, and the direction away from Q."""
+    a, b, r = P
+    c, e, s = Q
+    u, v = (b - a)[:, None], (e - c)[None]
+    w = a[:, None] - c[None]
+    A, B, C, D, E = (u * u).sum(-1) + 1e-12, (u * v).sum(-1), (v * v).sum(-1) + 1e-12, (u * w).sum(-1), (v * w).sum(-1)
+    t0, i, best = np.clip(np.where(A * C - B * B > 1e-9, (B * E - C * D) / np.maximum(A * C - B * B, 1e-9), 0), 0, 1), np.arange(len(a)), None
+    for x in (t0, np.zeros_like(t0), np.ones_like(t0)):
+        y = np.clip((B * x + E) / C, 0, 1)
+        x = np.clip((B * y - D) / A, 0, 1)
+        to = w + x[..., None] * u - y[..., None] * v
+        size = np.linalg.norm(to, axis=-1)
+        j = (size - s[None]).argmin(axis=1)
+        now = size[i, j] - r - s[j], a + x[i, j][:, None] * (b - a), to[i, j] / np.maximum(size[i, j], 1e-9)[:, None]
+        if best is None:
+            best = [n.copy() for n in now]
+        else:
+            k = now[0] < best[0]
+            for o, n in zip(best, now):
+                o[k] = n[k]
+    return best
+
+
 def between(P, Q):
     """Least distance between two sets of capsules (a, b, r)."""
     a, b, r = P

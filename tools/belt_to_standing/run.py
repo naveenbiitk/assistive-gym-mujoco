@@ -23,7 +23,7 @@ warnings.filterwarnings('ignore')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'way', 'group', 'good', 'link', 'why', 'on', 'stands', 'fell', 'tries', 'gender', 'height', 'thickness', 'kg', 'seat_m', 'can', 'uneven', 'lazy', 'grip', 'waist', 'size', 'room_mm', 'magnets', 'picks', 'presses', 'press_n', 'robot_n', 'chair_n',
+FIELDS = ('person', 'way', 'body', 'group', 'good', 'link', 'why', 'on', 'stands', 'fell', 'tries', 'gender', 'height', 'thickness', 'kg', 'seat_m', 'can', 'uneven', 'lazy', 'grip', 'waist', 'size', 'room_mm', 'magnets', 'picks', 'presses', 'gave_way_mm', 'press_n', 'robot_n', 'chair_n',
           'at_mm', 'around', 'upright', 'snug_n', 'loose_n', 'tight_n', 'tighter', 'gave_mm', 'hook_tries', 'path_mm', 'first_end', 'first_high', 'time_up', 'pull', 'hook_n', 'robot_work', 'belt_mm', 'ribs_mm', 'slip_mm', 'drop', 'bump', 'chest_n', 'arm', 'joint_speed',
           'steady_mm', 'time', 'seconds', 'error')
 LOW, HIGH, ROBOT_N = 0.06, 0.04, 10.0                                  # the belt may sit this far below or above the waist, m; what may press on the person while it goes on, N
@@ -44,7 +44,7 @@ def episode(job, watch=None, more_watch=None):
     person, name = job
     t0, (who_does, way, *more) = time.time(), name.split('|')
     more = {k: float(v) for k, v in (x.split('=') for x in more)}
-    row = dict(person=person, way=name, good=0, on=0, stands=0, fell=0, error='')
+    row = dict(person=person, way=name, body=PP.BODY, good=0, on=0, stands=0, fell=0, error='')
     try:
         who = PP.draw(person)
         for k in [k for k in more if k.startswith('who.')]:

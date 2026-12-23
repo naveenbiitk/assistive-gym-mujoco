@@ -6,6 +6,8 @@ back instead of level. The chair is one of boxes and bars. The coupling for the 
 
 The gripper's own frame: the middle joint at 0, x to the left finger's tip (the person's left), y backwards, z up. A place of the gripper is seven numbers: the directions of the four links
 (0: sideways, pi/2: forwards; the right finger is the left one's mirror image), its tilt (what is in front goes down), and the middle joint's y and z."""
+import os
+
 import mujoco
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -13,14 +15,18 @@ from scipy.interpolate import PchipInterpolator
 from assistive_mujoco.envs.human_creation import PREFIX
 
 NX, NY = 25, 3                                                         # points of the belt along and across
-STATIONS = (0, 3, 7, 10, 14, 17, 21, 24)                               # where a prong holds it, at both edges
-HANDLES = (6, 9, 14, 17)                                               # each is sewn on between this row of points and the next: right side, right back, left back, left side
+STATIONS = (0, 3, 6, 10, 14, 18, 21, 24)                               # where a prong holds it, at both edges
+HANDLES = (7, 9, 14, 16)                                               # each is sewn on between this row of points and the next: right side, right back, left back, left side. The side ones sit
+#   further back than on a belt that is made to measure (6 and 17): these belts are 12 to 22 cm longer than the waist, and what is too long is all in front. With the handles in front of the hips
+#   the lift tips people back on the seat: in card 367's scene 7 of 14 instead of 14 of 14 stood up.
+if os.environ.get('CHAIN_SIDE_HANDLES') == 'front':                    # for comparison: where they were on the belt made to measure
+    STATIONS, HANDLES = (0, 3, 7, 10, 14, 17, 21, 24), (6, 9, 14, 17)
 WIDTH, STRAP, MASS, SKIN = 0.10, 0.05, 0.40, 0.003                     # wide at the back and the sides, a narrow strap in front; kg; half its thickness, m
 SIZES = (0.80, 0.90, 1.00, 1.10, 1.20)                                 # the belts there are, m; the strap is pulled in by what is too long
 SPARE = 0.10                                                           # the belt is at least this much longer than the waist while it goes on, m
 
 COLS = ((12, 9), (9, 6), (6, 3), (3, 0))                               # belt points spanned by each link of the right finger
-CLIP = (10.4, 7.4, 3.5, 0.5)                                           # where on the link its prong goes down to the belt's lower edge, clear of the handles
+CLIP = (10.4, 6.4 if HANDLES[0] == 7 else 7.4, 3.5, 0.5)               # where on the link its prong goes down to the belt's lower edge, clear of the handles
 BAR, PRONG, BOOM = 0.008, 0.004, 0.012                                 # radii, m
 ABOVE, BEHIND, BOOM_UP, REACH = 0.012, 0.012, 0.028, 0.66              # links run this far above the belt's edge and behind it; the boom above them; from the middle joint to the coupling
 BELL = 0.045                                                           # radius of the coupling, m
@@ -105,6 +111,7 @@ class Room:
     """How far points are from the person and from the chair."""
 
     def __init__(self, m, d, chair=('back', 'post0', 'post1', 'seat')):
+        import shape                                                   # ../stand_up; person.py puts it on the path
         self.caps, self.bars, self.boxes = [], [], []
         for g in range(m.ngeom):
             n, t = m.geom(g).name, m.geom_type[g]
@@ -112,7 +119,7 @@ class Room:
             if n in chair:
                 (self.boxes if t == mujoco.mjtGeom.mjGEOM_BOX else self.bars).append((c, R, size.copy()) if t == mujoco.mjtGeom.mjGEOM_BOX else (c, R[:, 2], size[0], size[1]))
             elif n.startswith(PREFIX) and m.geom_contype[g] and 'sole' not in n:
-                self.caps.append((c, R[:, 2], *((size[0], size[1]) if t == mujoco.mjtGeom.mjGEOM_CAPSULE else (size[0], 0.0) if t == mujoco.mjtGeom.mjGEOM_SPHERE else (0.8 * m.geom_rbound[g], 0.0))))
+                self.caps += [(c + R @ a, R @ u, r, h) for a, u, r, h in shape.tubes(m, g, 1 if 'foot' in n else 2)]
 
     def __call__(self, p):
         """(points): least distance to the person and to the chair, each at most 0.2 m."""
