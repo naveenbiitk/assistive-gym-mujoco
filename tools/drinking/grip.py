@@ -1,7 +1,8 @@
 """The Jaco holds the cup with its own three fingers (card 360).
 
 In the gym the cup is welded to the hand and the fingers are fixed. Here the fingers are driven and the cup is a
-free body: it is held by friction alone, has the weight of a plastic cup and can slip, turn or fall.
+free body: nothing but the fingers and the palm holds it, it has the weight of a plastic cup and can slip, turn or
+fall. Hand and cup have the gym's own low friction (0.25 for everything in its scene).
 """
 from dataclasses import dataclass
 
@@ -16,7 +17,6 @@ from tools.drinking.cups import SlantedCup
 TIPS = ['j2s7s300_joint_finger_tip_%d' % i for i in (1, 2, 3)]
 CUP_KG = 0.12                 # a plastic cup of this size; the gym's weighs 1 kg and has its weight taken away
 FINGER_NM, TIP_NM = 0.8, 0.4  # N m at the base and at the tip joint of every finger
-RUBBER = 0.8                  # friction of the fingers' rubber on plastic
 
 
 class GrippingJaco(Jaco):
@@ -63,22 +63,33 @@ class HeldCup(SlantedCup):
         for finger in ('finger_1', 'finger_2', 'finger_3', 'finger_tip_1', 'finger_tip_2', 'finger_tip_3'):
             for g in spec.body(robot.n('j2s7s300_link_' + finger)).geoms:
                 if g.contype:
-                    g.friction = [RUBBER, 0.01, 0.001]
                     g.condim, g.priority = 4, 1
         for g in spec.body(robot.n('j2s7s300_link_7')).geoms:         # the palm, which the fingers pull the cup against
             if g.contype:
-                g.friction, g.condim, g.priority = [RUBBER, 0.01, 0.001], 4, 1
+                g.condim, g.priority = 4, 1
 
 
 class GripEnv(DrinkingJacoEnv):
     """Drinking with the Jaco and the slanted cup, the cup held by the fingers."""
     robot_class = GrippingJaco
     tool_class = HeldCup
+    FRICTION = None               # between hand and cup, to try another one; None: the gym's 0.25
+    KG = None                     # another weight of the cup; None: CUP_KG
 
     @classmethod
     def finalize_task_model(cls, model):
         super().finalize_task_model(model)
         model.opt.impratio = 10.0                 # friction as stiff as the push, so that a held thing does not creep
+        body = lambda n: mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, n)
+        if cls.FRICTION is not None:
+            n = cls.robot_class.prefix + 'j2s7s300_link_'
+            hand = [body(n + part) for part in ('7', 'finger_1', 'finger_2', 'finger_3', 'finger_tip_1', 'finger_tip_2', 'finger_tip_3')]
+            model.geom_friction[np.isin(model.geom_bodyid, hand), 0] = cls.FRICTION
+        if cls.KG is not None:
+            cup = body(HeldCup.BODY)
+            model.body_inertia[cup] *= cls.KG / model.body_mass[cup]
+            model.body_mass[cup] = cls.KG
+            mujoco.mj_setConst(model, mujoco.MjData(model))
 
     def place_task_objects(self, draws):
         """Close the fingers round the cup while something else still holds it; then let go of it for good."""

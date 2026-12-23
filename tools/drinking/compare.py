@@ -15,7 +15,7 @@ from assistive_mujoco.envs import mouth_task
 from tools.drinking.episode import in_parallel, run
 
 # name: (kind, robot, cup, settings of the way); ``mouth``: a drop counts within this many metres of the mouth
-# (the gym: 0.03); ``fine``: physics steps of half the length
+# (the gym: 0.03); ``env``: another value of a setting of the env's class
 WAYS = {
     'old': ('teacher', 'Jaco', 'round', {}),
     'ideal-round': ('ideal', None, 'round', {}),
@@ -27,7 +27,11 @@ WAYS = {
     'jaco-fingers-2cm': ('arm', 'Jaco', 'fingers', {'error': 0.02}),
     'jaco-fingers-3cm': ('arm', 'Jaco', 'fingers', {'error': 0.03}),
     'jaco-fingers-mouth2cm': ('arm', 'Jaco', 'fingers', {'mouth': 0.02}),
-    'jaco-fingers-fine': ('arm', 'Jaco', 'fingers', {'fine': True}),
+    'jaco-fingers-fine': ('arm', 'Jaco', 'fingers', {'env': {'TIME_STEP': 0.0025, 'N_SUBSTEPS': 40}}),
+    'jaco-fingers-onepull': ('arm', 'Jaco', 'fingers', {'sip': 0}),
+    'jaco-fingers-friction0.1': ('arm', 'Jaco', 'fingers', {'env': {'FRICTION': 0.1}}),
+    'jaco-fingers-friction0.8': ('arm', 'Jaco', 'fingers', {'env': {'FRICTION': 0.8}}),
+    'jaco-fingers-300g': ('arm', 'Jaco', 'fingers', {'env': {'KG': 0.3}}),
     'sawyer-slanted': ('arm', 'Sawyer', 'slanted', {}),
     'panda-slanted': ('arm', 'Panda', 'slanted', {}),
     'pr2-slanted': ('arm', 'PR2', 'slanted', {}),
@@ -42,7 +46,7 @@ def one(job):
     kind, robot, cup, settings = WAYS[name]
     settings = dict(settings)
     mouth_task.MOUTH_RADIUS = settings.pop('mouth', GYM_MOUTH)
-    fine = settings.pop('fine', False)
+    other = settings.pop('env', None)
     if kind == 'ideal':
         from tools.drinking.ideal import Hand, IdealHandEnv, IdealHandSlantedCupEnv
         make = {'round': IdealHandEnv, 'slanted': IdealHandSlantedCupEnv}[cup]
@@ -50,8 +54,8 @@ def one(job):
     else:
         from tools.drinking.robot import Arm, env_class
         make = env_class(robot, cup)
-        if fine:
-            make = type(make.__name__ + 'Fine', (make,), dict(TIME_STEP=make.TIME_STEP / 2, N_SUBSTEPS=2 * make.N_SUBSTEPS))
+        if other:
+            make = type(make.__name__ + name, (make,), other)
         if kind == 'teacher':
             from tools.rl_teachers import DrinkingTeacher
             controller = lambda e: DrinkingTeacher(e).action
