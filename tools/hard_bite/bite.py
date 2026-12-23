@@ -14,7 +14,9 @@ from tools.feed_faces import bite as before
 class Way(before.Way):
     pull: float = 0.0              # N that it pulls at most on the way out; 0: card 374's way
     along: float = 400.0           # N/m: how stiff an ideal hand is along the handle, and the spring of a robot's holder
+    insist: float = 0.0            # m/s that it goes on in, gently, when the mouth closed before the spoon was all the way in
     motor: float = 1.0             # times the gym's 1 N m that every joint of the arm can do
+    grip: float = 0.0              # friction between teeth and spoon; 0: the gym's 0.25
     holds: float = 0.5             # s without moving until it takes it that the teeth hold the spoon
     pause: float = 1.0             # s that it then waits without pulling
 
@@ -23,6 +25,8 @@ class Bite(before.Bite):
     waits_until, mark = 0.0, None
 
     def _goal(self, now):
+        if self.state == 'rests' and self.w.insist and self.line is not None:
+            self.line = min(self.w.deep, self.line + self.w.insist * (now - self.last))
         if self.state == 'out' and self.w.pull:
             start, R0 = self.line
             came = max(0.0, float((self.spoon_at() - start) @ R0[:, 2]))          # m that the spoon has come out

@@ -68,6 +68,14 @@ def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None,
         def robot_servo_settings(self):                       # the gym's motors, or as strong as ``way.motor`` says
             rate, force = super().robot_servo_settings()
             return rate, force * way.motor
+
+        @classmethod
+        def finalize_task_model(cls, model):
+            super().finalize_task_model(model)
+            if way.grip:                                      # a check: teeth that hold the spoon better than the gym's 0.25
+                for g in range(model.ngeom):
+                    if 'mouth_teeth' in model.geom(g).name:
+                        model.geom_friction[g, 0] = way.grip
     env = Env()
     env.WAY, env.BITE, env.EATER = person(seed, group, change), way, Biter
     eyes, off = [], wrong(seed, off)
