@@ -1,0 +1,10 @@
+{
+ "way": "script-gym",
+ "body": "real",
+ "first": 1210000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 1.0,
+ "commit": "747af4e96c85a831cb7893debd5178e8638ccbc4",
+ "changed": ""
+}

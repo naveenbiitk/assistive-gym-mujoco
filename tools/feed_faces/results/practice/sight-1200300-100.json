@@ -1,0 +1,10 @@
+{
+ "way": "sight",
+ "body": "real",
+ "first": 1200300,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 5.6,
+ "commit": "70b2fcdc72ed1867b4aded38f22b4ecd949176f7",
+ "changed": "M tools/feed_faces/run.py"
+}

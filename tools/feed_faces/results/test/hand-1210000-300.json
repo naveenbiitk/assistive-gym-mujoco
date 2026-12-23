@@ -1,0 +1,10 @@
+{
+ "way": "hand",
+ "body": "real",
+ "first": 1210000,
+ "n": 300,
+ "mujoco": "4.2.0",
+ "minutes": 8.5,
+ "commit": "fc03c016667a88f1e882cda2a86c00e977333ccf",
+ "changed": ""
+}
