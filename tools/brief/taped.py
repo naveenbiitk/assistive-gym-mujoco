@@ -20,7 +20,7 @@ TAB, FINGER, GRIP = (0.030, 0.018, 0.0015), 0.007, 0.018                # half s
 LEG, WAIST = 4.0, 15.0                                                  # N/m of the elastic at the legs and at the waist, front and rear: up to about 0.7 and 1 N when drawn out
 THICK = 0.006                                                           # of the cloth, m
 PATCHES = [(x, y) for x in (0.008, 0.024) for y in (-0.013, 0.0, 0.013)]      # on the tab's inner side, m from its middle
-PEEL, SLIDE, PRESS = 1.0, 4.0, 0.3                                      # N per patch, per patch, and what the tab must press on the cloth to stick
+PEEL, SLIDE, PRESS = 0.5, 4.0, 0.3                                      # N per patch, per patch, and what the tab must press on the cloth to stick
 
 
 def outline(k):
@@ -398,7 +398,7 @@ def put_on(s, more, watch=None):
     if not go('open', P, 1.5, turn=Q):
         return False
     P, Q = ends(0, gap)
-    firm = more.get('firm', 3.5)
+    firm = more.get('firm', 1e9 if 'blind' in more else 3.5)
     if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
         return False
     lower = P[:, 2].mean() - here()[:, 2].mean()
@@ -422,7 +422,7 @@ def put_on(s, more, watch=None):
                 Q[i] = b / np.linalg.norm(b)
             return P, Q
         return at
-    slack, off = more.get('slack', 0.012), more.get('off', 0.045)
+    slack, off, blind = more.get('slack', 0.012), more.get('off', 0.045), 'blind' in more      # blind: the same places, reckoned from the person's measures, without stopping by feel
     land = half - (k['rear'] + 0.005) + slack                          # where the tab should land, from the front's middle
 
     def corner_at(i, far, out):
@@ -444,7 +444,7 @@ def put_on(s, more, watch=None):
             for i in moves:
                 a, b = f(went[i])
                 back = f(went[i] + 0.3)[0][i] - a[i]                  # the way it goes, level: the cloth pulls against it
-                if -s.pull[i] @ back / np.linalg.norm(back) < limit:
+                if blind or -s.pull[i] @ back / np.linalg.norm(back) < limit:
                     went[i] += u - last[0]
                     a, b = f(went[i])
                 P[i], Q[i] = a[i], b[i]
@@ -455,7 +455,7 @@ def put_on(s, more, watch=None):
     front = k['front'] - slack
     if not go('front on', path({i: (lambda u, i=i: corner_at(i, front, 0.05 - 0.038 * u)) for i in range(2)}), 2.0):
         return False
-    if not go('front snug', tighten({i: (lambda u, i=i: corner_at(i, front + 0.06 * u, 0.012)) for i in range(2)}, snug), 2.0):
+    if not go('front snug', tighten({i: (lambda u, i=i: corner_at(i, front + (0 if blind else 0.06) * u, 0.012)) for i in range(2)}, snug), 2.0):
         return False
     s.land = [land, land]
     for i in range(2):
@@ -465,10 +465,10 @@ def put_on(s, more, watch=None):
         if not go('round %s' % name, f, 3.0):
             return False
         a0 = far + (land - far) * f.went[i + 2]
-        f = tighten({i + 2: lambda u: tab_at(i, a0 - 0.06 * u, off)}, snug)
+        f = tighten({i + 2: lambda u: tab_at(i, a0 - (0 if blind else 0.06) * u, off)}, snug)
         if not go('snug %s' % name, f, 2.0):
             return False
-        at = s.land[i] = a0 - 0.06 * f.went[i + 2]
+        at = s.land[i] = a0 - (0 if blind else 0.06) * f.went[i + 2]
         s.landing = i
         on = lambda: s.closed(i) >= more.get('patches', 5)                                               # noqa: E731
         ok = go('press %s' % name, path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)}), 3.0, until=on)
