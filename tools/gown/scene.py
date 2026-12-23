@@ -105,8 +105,14 @@ class Gown(Agent):
         for k, n in enumerate(names):
             spec.body(n).add_site(name=self.n('s%d' % k), group=4)
         t = spec.add_tendon(name=self.n('neck'), width=0.004, rgba=[0.2, 0.3, 0.5, 0], limited=1, range=[0, 9.0], solref_limit=list(Sleeve.EDGE_SOLREF), solimp_limit=list(Sleeve.EDGE_SOLIMP))
-        for s in SIDES:                                              # the strap behind the neck, open (9 m long) until ``close_neck``
-            t.wrap_site(self.n('s%d' % self.corner(s)))
+        neck = spec.body(body_name('neck'))                          # the strap behind the neck, open (9 m long) until ``close_neck``; it goes round the neck, not through it
+        shape = next(g for g in neck.geoms if g.type == mujoco.mjtGeom.mjGEOM_CAPSULE)
+        w = neck.add_geom(name=self.n('round_neck'), type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[shape.size[0] + 0.004, shape.size[1] + 0.05, 0], group=4, contype=0, conaffinity=0, mass=0, rgba=[0, 0, 0, 0])
+        w.pos, w.quat = shape.pos, shape.quat
+        neck.add_site(name=self.n('behind_neck'), pos=list(np.array(shape.pos) + [0, shape.size[0] + 0.05, 0]), group=4)
+        t.wrap_site(self.n('s%d' % self.corner('left')))
+        t.wrap_geom(self.n('round_neck'), self.n('behind_neck'))
+        t.wrap_site(self.n('s%d' % self.corner('right')))
         if self.BEND_STIFFNESS:
             for q, (a, b) in enumerate(self.bending_pairs()):
                 rest = float(np.linalg.norm(self.vertices[a] - self.vertices[b]))
@@ -141,12 +147,19 @@ class Gown(Agent):
         return float(np.linalg.norm(p[self.corner('left')] - p[self.corner('right')]))
 
     def close_neck(self, strap):
-        """The strap behind the neck snaps shut if the two corners are no further apart than it is long (m). True if it did."""
-        if self.neck_gap() > strap:
+        """The strap behind the neck closes if the two corners are no further apart than it is long (m), at the length they are apart. True if it did."""
+        gap = float(self.sim.data.ten_length[self.neck])             # the way round the neck
+        if gap > strap:
             return False
         m = self.sim.model
-        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3] = [0, strap], 1
+        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3] = [0, gap], 1
         return True
+
+    def strap_on_neck(self):
+        """The most the closed strap can press on the neck (N): twice its tension."""
+        d = self.sim.data
+        k = np.where((d.efc_type == int(mujoco.mjtConstraint.mjCNSTR_LIMIT_TENDON)) & (d.efc_id == self.neck))[0]
+        return 2 * float(np.abs(d.efc_force[k]).sum())
 
     def let_go(self, side):
         self.sim.data.eq_active[self.grips[side]] = 0

@@ -10,8 +10,8 @@ from tools.generalization import variants
 from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
-WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.03, base=0.35, mid=0.06, over=0.04, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.10, stages=3, limit=45.0, after=4.0, wrong=0.02)
+WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.06, base=0.35, mid=0.06, over=0.03, back=0.09, high2=0.10, vover=0.10,
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.16, give=0.4, stages=3, limit=45.0, after=10.0, wrong=0.02)
 TURN = 1.0                                              # rad/s, the most a hand turns
 
 
@@ -103,7 +103,7 @@ class Dresser:
         e.update_human_targets()
         e.sim.step()
         self.t += 1
-        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms)))
+        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms))) + self.g.strap_on_neck()
         self.peak = max(self.peak, self.now)
         self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), self.now)
         if self.take is not None and self.t % 2 == 0:
@@ -153,14 +153,15 @@ class Dresser:
         w, at, done = self.way, {s: 0.0 for s in SIDES}, {}
         self.phase = 'opening to the hands'
         ready, left_over = {s: False for s in SIDES}, {s: 0.0 for s in SIDES}
-        self.tries, since = {s: 1 for s in SIDES}, {s: self.t for s in SIDES}
+        self.tries, since, beside = {s: 1 for s in SIDES}, {s: self.t for s in SIDES}, {s: 0 for s in SIDES}
         for _ in range(int(w['limit'] * 10)):
             for s in SIDES:
                 a = self.arm(s)
                 way = np.array([a.tip + w['thread'] * a.along, a.tip, a.elbow, a.elbow + w['reach'] * (a.shoulder - a.elbow)])
                 way[2:, 2] += w['lift']
                 far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
-                if at[s] > w['thread'] + 0.08 and at[s] < far[2] and self.tries[s] < w['tries'] and not self.in_sleeve(s):
+                beside[s] = 0 if self.in_sleeve(s) else beside[s] + 1
+                if at[s] > w['thread'] + 0.08 and at[s] < far[2] and self.tries[s] < w['tries'] and beside[s] > 5:
                     at[s], ready[s], since[s] = 0.0, False, self.t                  # the hand is beside the sleeve: back, and once more a little higher or lower
                     self.tries[s] += 1
                 target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
@@ -194,6 +195,10 @@ class Dresser:
     def neck_at(self):
         return self.d.xpos[self.env.sim.model.body(body_name('neck')).id] + self.wrong
 
+    def behind_neck(self):
+        p, n = self.g.positions(), self.neck_at()
+        return all(p[self.g.corner(s)][1] > n[1] + 0.05 for s in SIDES)
+
     def shoulder_radius(self):
         m = self.env.sim.model
         return float(max(m.geom_size[g][0] for g in self.env.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('_pecs')))
@@ -201,13 +206,13 @@ class Dresser:
     def over(self):
         """The hands go up over the shoulders and to the back of the neck; there the gown's two corners snap together, if it has a closure."""
         w, self.phase = self.way, 'over the shoulders'
-        long, at = self.long, 0.0
+        long, at, give = self.long, 0.0, 0.0
         begin = {s: (self.hand[s].copy(), self.hand[s] + long[s] * self.width[s]) for s in SIDES}
         thick = self.shoulder_radius()
         for _ in range(100):
             for s in SIDES:
                 a, n, out = self.arm(s), self.neck_at(), 1 if s == 'left' else -1
-                top = a.shoulder + w['base'] * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, thick + w['above']]
+                top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
                 hand = [begin[s][0], top + [0, 0, 0.02], top]
                 tip = [begin[s][1], a.shoulder + [-0.03 * out, w['mid'], thick + 0.12], n + [out * w['over'], w['back'], w['high2']]]
                 far = float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
@@ -215,15 +220,16 @@ class Dresser:
                 self.look[s] = (c - b) / np.linalg.norm(c - b)
                 self.goal[s] = self.keep_clear(c - long[s] * self.look[s], self.look[s], long[s])
             self.step()
+            give = float(np.clip(give + (0.02 if self.now > 0.5 * (w['calm'] + w['stop']) else -0.005), 0, w['give']))     # a tight gown: back down the arm
             behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) + long[s] * np.linalg.norm(self.look[s] - self.width[s]) for s in SIDES)
             if at >= 1 and behind < 0.01:
                 break
             if behind < 0.04:
                 at = min(1.0, at + w['vover'] * 0.1 / far * self.pace())
-            self.closed = self.closed or bool(w['neck']) and at > 0.8 and self.g.close_neck(w['neck'])
+            self.closed = self.closed or bool(w['neck']) and self.behind_neck() and self.g.close_neck(w['neck'])
             if self.closed:
                 break
-        self.gap = self.g.neck_gap()
+        self.gap = float(self.d.ten_length[self.g.neck])
         if self.closed:
             for _ in range(5):
                 self.step()
@@ -233,9 +239,11 @@ class Dresser:
         for s in SIDES:
             self.g.let_go(s)
             self.goal[s] = self.hand[s] + [0, 0.05, 0.15]
+        self.lowest = [1.0, 1.0]
         for _ in range(int(self.way['after'] * 10)):
             self.step()
-        self.after = [up_the_arm(self.env, s) for s in SIDES]
+            self.after = [up_the_arm(self.env, s) for s in SIDES]
+            self.lowest = [min(a, b) for a, b in zip(self.lowest, self.after)]
 
     def run(self):
         self.dress()
