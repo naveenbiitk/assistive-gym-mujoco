@@ -119,6 +119,17 @@ class Walk:
         return self.at >= self.far[-1] and self.miss < 0.03
 
 
+def rest(walk, go, steps=8):
+    """The hand comes to rest before it closes, or it presses the fabric it takes onto the arm."""
+    before = None
+    for _ in range(steps):
+        go(walk.action())
+        now = walk.u.sim.data.site_xpos[walk.u.ee_site].copy()
+        if before is not None and np.linalg.norm(now - before) < 0.001:
+            break
+        before = now
+
+
 def push_down(u, t, go, over, above, speed, out=1.0, until=0.15):
     """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
@@ -133,6 +144,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15):
         go(walk.action())
         if walk.done:
             break
+    rest(walk, go)
     u.sleeve.release()
     u.sleeve.hold(points, ee())
     top = u.sleeve.positions()[points[1]]
@@ -168,6 +180,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         go(walk.action())
         if walk.done:
             break
+    rest(walk, go)
     u.sleeve.release()                                                  # the garment lets go of the shoulder end
     u.sleeve.hold(points, ee())
     held_at = ee()
