@@ -100,12 +100,22 @@ class Runs:
                 rows = {(r['method'], r['cond_asked'], int(r['person'])): r for r in csv.DictReader(f) if r['phase'] == phase and int(r['round']) == rnd}
         todo = [[j for j in some if (j[-2], s[1], s[2]) not in rows] for s, some in zip(S, jobs(self.task, S, ways))]
         todo, new = [j for j in todo if j], not self.path.exists()
+        todo, going = [j[i:i + 5] for j in todo for i in range(0, len(j), 5)], []
         with open(self.path, 'a', newline='') as f:
             w = csv.DictWriter(f, (*FIELDS, 'cond_asked'), restval='')
             if new:
                 w.writeheader()
-            for some in pool.imap_unordered(asked, todo):
-                for cond, r in some:
+            while todo or going:
+                while todo and len(going) < self.a.workers and time.time() < self.a.until:
+                    going.append(pool.apply_async(asked, (todo.pop(0),)))
+                ready = [g for g in going if g.ready()]
+                if not going:
+                    print('%s: time is up, %d pieces of %s %d are left; the same command goes on' % (time.strftime('%H:%M:%S'), len(todo), phase, rnd), flush=True)
+                    raise SystemExit(3)
+                if not ready:
+                    time.sleep(0.2)
+                going = [g for g in going if g not in ready]
+                for cond, r in [x for g in ready for x in g.get()]:
                     r = {'start': '', **{k: v for k, v in r.items() if k in FIELDS}, 'phase': phase, 'round': rnd, 'candidate': ways.index(r['method']), 'cond_asked': cond}
                     r['score'] = round(score(self.task, r), 4)
                     w.writerow(r)
@@ -199,7 +209,9 @@ def main():
     a.add_argument('--task', choices=list(TASKS))
     a.add_argument('--out', required=True)
     a.add_argument('--workers', type=int, default=4)
+    a.add_argument('--seconds', type=float, default=1e9, help='start no new runs after this time; the same command then goes on where it stopped')
     a = a.parse_args()
+    a.until = time.time() + a.seconds
     tell(a) if a.what == 'tell' else run(a)
 
 
