@@ -71,3 +71,19 @@ def rollout(env, seed, actions):
         out.append(obs)
         rewards.append(r)
     return np.array(out), np.array(rewards)
+
+
+# With ASSISTIVE_BODY=real (card #375) every task runs on the body with real legs, feet and buttocks. These tests compare
+# with the reference's own body, its weights, or poses recorded with it, so they say nothing about the other one.
+REFERENCE_BODY_ONLY = (
+    'test_default_size_built_in_code_is_the_committed_asset', 'test_sizes_match_upstream_create_human', 'test_body_size_defaults_and_keys',
+    'test_real_masses', 'test_masses_match_reference', 'test_bed_settle_close_to_upstream', 'test_placed_particles_count_as_upstream',
+    'test_arm_poses_step_reward_distance_and_success_match_upstream', 'test_arm_falling_onto_the_robot_rises_no_higher_than_upstream',
+    'test_stretch_seed_5_keeps_dragging_the_sleeve_across_the_thighs')
+
+
+def pytest_collection_modifyitems(items):
+    if os.environ.get('ASSISTIVE_BODY', 'tubes') != 'tubes':
+        for item in items:
+            if getattr(item, 'originalname', item.name) in REFERENCE_BODY_ONLY:
+                item.add_marker(pytest.mark.skip(reason="compares with the reference's own body"))

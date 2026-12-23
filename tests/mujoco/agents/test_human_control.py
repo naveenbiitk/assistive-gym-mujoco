@@ -73,8 +73,12 @@ def test_human_testing_pose_and_gravity(testing_env):
     assert q[names.index('j_left_shoulder_x')] == pytest.approx(np.deg2rad(-5), abs=1e-6)
     lowest = np.inf
     for g in env.human_geoms:
-        if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
-            continue   # the head
+        if m.geom_type[g] in (mujoco.mjtGeom.mjGEOM_MESH, mujoco.mjtGeom.mjGEOM_ELLIPSOID):    # the head; also legs and hips of the body with real shapes
+            k = m.geom_dataid[g]
+            R = d.geom_xmat[g].reshape(3, 3)
+            lowest = min(lowest, d.geom_xpos[g, 2] - np.linalg.norm(R[2] * m.geom_size[g]) if k < 0 else
+                         (d.geom_xpos[g] + m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]] @ R.T)[:, 2].min())
+            continue
         half = m.geom_size[g, 1] * abs(d.geom_xmat[g, 8]) if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_CAPSULE else 0.0
         lowest = min(lowest, d.geom_xpos[g, 2] - half - m.geom_size[g, 0])
     assert lowest == pytest.approx(0.0, abs=1e-6)   # the lowest point on the floor (Agent.get_heights)
