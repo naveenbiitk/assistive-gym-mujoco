@@ -30,13 +30,14 @@ class Moves:
     """How the towel is folded back, laid again and taken off."""
     hands: str = 'robots'                  # or 'ideal': two points without a body that hold the towel anywhere and move as told
     grip: str = 'free'                     # 'free': only where a finger gets under the edge; 'same': the points that were let go; 'backwards': these too, but only if a finger gets under them
+    apart: float = 0.02                    # 10 cm more between the hands along the edge is worth as much as this much more room, m
     room: float = 0.03                     # so much free room (m) around the point of the edge that is taken
     past: float = 0.03                     # the towel is folded back until this much beside the target is bare too, m
     above: float = 0.04                    # the grippers keep this distance to the body while they carry, m; half of it where the body is too high
     high: float = 1.09                     # and carry at least this high, m
     lift: float = 1.05                     # the first hand lifts the edge to this height for the second, m
     spare: float = 0.010                   # and this one on the way to the edge, by plan, m
-    chin: float = 0.01                     # and it stays this much farther from the chin than the first time, m
+    chin: float = 0.0                      # and it stays this much farther from the chin than the first time, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
     settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
@@ -49,6 +50,7 @@ class Moves:
     closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
     wrong: float = 0.0                     # the robots believe the edge this far (m) from where it is, in another direction for every hand and every try
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
+    again: int = 2                         # so often the robots look and draw the towel on if the target is not bare
     alone: bool = True                     # one hand does it if the other finds no place
     wash: float = 3.0                      # seconds between two moves
 
@@ -66,6 +68,7 @@ class Cycle(Lay):
         self.solid = self.bed_geoms + list(self.human.geoms)
         self.probe, self.probe_at = m.geom('probe').id, m.body('probe').mocapid[0]
         self.hand = [m.body('hand%d' % i).id for i in range(2)]
+        self.mended = 0
         self.dice = np.random.default_rng(seed)
         self.inside, self.touch = 0.0, 0                                               # deepest a robot was inside the person or the bed, m; physics steps with a robot on the person
         self.seen, self.phase, self.grips_at, self.by_phase, self.near, self.low, self.on_bed = [], '', [], {}, 0.1, 9.0, 1.0
@@ -212,7 +215,7 @@ class Cycle(Lay):
             if sign * near < sign * p[0] < sign * far and p[2] < TOP - 0.015 and (held is None or abs(u - held) >= 2.5 and np.linalg.norm(p - self.tips()[1 - i]) > 0.2):
                 r = min(self.room(p), self.under(p, round(u), row))
                 if r >= self.moves.room:
-                    can.append((min(r, 0.05) + 0.01 * abs(u - (self.nx - 1) / 2 if held is None else u - held), r, u, p))
+                    can.append((min(r, 0.05) + self.moves.apart * abs(u - (self.nx - 1) / 2 if held is None else u - held), r, u, p))
         for most, r, u, p in sorted(can, key=lambda c: -c[0]):
             if best['score'] >= most or best['room'] >= enough:
                 break
@@ -255,10 +258,11 @@ class Cycle(Lay):
             return False
         self.grips_at.append((name, i, float(best['u']), row, round(100 * best['room'], 1), round(100 * float(np.linalg.norm(self.tips()[i] - at)), 1)))
         self.hold(i, row, best['u'])
+        up = max(self.moves.lift, at[2] + 0.03)
         for stop in best['way'][2:0:-1]:                                # back the way it came, with the edge
-            goal[i] = np.minimum(stop, [9, 9, self.moves.lift])
+            goal[i] = np.minimum(stop, [9, 9, up])
             self.go(goal, name, near=0.02, most=3.0)
-        goal[i, 2] = self.moves.lift
+        goal[i, 2] = min(up, TOP)
         self.go(goal, name, near=0.02, most=3.0)
         return True
 
@@ -373,25 +377,48 @@ class Cycle(Lay):
         V = self.towel()
         return abs(float(np.median(V[:, -1, 1]) - np.median(V[:, 0, 1]))) >= self.moves.flat * self.way.length
 
+    def margins(self, row):
+        """How far (m) the edge ``row`` is past the target's end where it belongs, and the other edge past the other end: the least over the target's width. Below 0: a strip is bare."""
+        A, V = self.area, self.towel()
+
+        def y(k):
+            e = V[np.argsort(V[:, k, 0]), k]
+            return np.interp(A.chin_x + self.off[0], e[:, 0], e[:, 1]) - self.off[1]
+        head, foot = (row, self.ny - 1 - row)[::-1 if self.target == 'lower legs' else 1]
+        head, foot = float((y(head) - A.top_end).min()), float((A.low - y(foot)).min())
+        return (foot, head) if self.target == 'lower legs' else (head, foot)
+
+    def at_chin(self, row):
+        """The edge ``row`` may not go farther towards the head."""
+        A, e = self.area, self.towel()[:, row]
+        e = e[np.argsort(e[:, 0])]
+        return float((A.face[1] - np.interp(A.face[0] + self.off[0], e[:, 0], e[:, 1]) + self.off[1]).min()) <= self.way.chin + self.moves.chin
+
     def laid(self, row):
         """The edge ``row`` that leads is where it belongs: past the target's end; or it may not go farther, because the chin is there or because the other edge would come off the target."""
-        A, V = self.area, self.towel()
-        def y(k, x):
-            e = V[np.argsort(V[:, k, 0]), k]
-            return np.interp(x + self.off[0], e[:, 0], e[:, 1]) - self.off[1]
+        now, legs = self.area.look()[0], self.target == 'lower legs'
+        self.best = max(self.best, now)
         if not self.between:                                            # one hand: the edge comes slanting, only the covered share counts
-            now = A.look()[0]
-            self.best = max(self.best, now)
             return now >= 0.98 or self.best > 0.5 and now < self.best - 0.02
-        rest = self.ny - 1 - row
-        if self.target == 'lower legs':
-            past, left, end = float((A.low - y(row, A.chin_x)).min()), float((y(rest, A.chin_x) - A.top_end).min()), min(0.25, A.low - BED_END)
-        else:
-            past, left, end = float((y(row, A.chin_x) - A.top_end).min()), float((A.low - y(rest, A.chin_x)).min()), 9.0
-            if float((A.face[1] - y(row, A.face[0])).min()) <= self.way.chin + self.moves.chin:
-                return True
+        if self.best > 0.6 and now < self.best - 0.04 or not legs and self.at_chin(row):                  # from here on it only gets worse
+            return True
+        past, left = self.margins(row)
         self.lay_free = max(self.lay_free, left)                        # so far the other edge lay outside the target; less now: it comes along
-        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or left <= past + self.moves.settle and (past >= 0 or left < self.lay_free - 0.03)
+        return past >= (min(0.25, self.area.low - BED_END) if legs else 9.0) or past >= self.moves.over and now >= 0.97 or left <= past + self.moves.settle and (past >= 0 or left < self.lay_free - 0.03)
+
+    def mend(self, row, to, y, stop):
+        """Folded back, look: if the target is not bare, take the edge ``row`` once more and draw it on ``to`` there (at most to ``y``, until ``stop()``), at most ``again`` times."""
+        for _ in range(self.moves.again):
+            if self.area.look()[0] <= 0.05:
+                return
+            try:
+                self.take('mend', to, [(row, to)], alone=True)
+                self.carry(y, 'mend', stop=stop)
+            except Cannot:
+                pass
+            self.seen = [('before mending', *s[1:]) if s[0] == 'bare' else s for s in self.seen]             # what counts is how it lies when the robots are done
+            self.mended, self.on_bed = self.mended + 1, 1.0
+            self.release('bare')
 
     # the whole
     def run(self, watch=None):
@@ -425,10 +452,12 @@ class Cycle(Lay):
             lead = self.take('take 1', away, [(ahead, away), (other, -away)], alone=w.alone)
             tail = other if lead == ahead else ahead
             far = lambda: (lead == ahead or self.straight()) and self.bared() and max(self.pick(i, tail, -away, enough=w.spare + 0.01)['room'] for i in range(2)) >= w.spare + 0.01  # noqa: E731
-            self.carry(float(A.face[1].min()) - 0.12 if legs else -1.9, 'fold back', stop=far, rest=BED_END + w.foot)
+            fold_to = float(A.face[1].min()) - 0.12 if legs else -1.9
+            self.carry(fold_to, 'fold back', stop=far, rest=BED_END + w.foot)
             out['drawn'], out['rest_y'] = int(lead == ahead), float(np.median(self.towel()[:, tail, 1]))
             self.log = 'fold stopped %s: led edge y %.2f, resting edge y %.2f' % (self.stopped, np.median(self.towel()[:, lead, 1]), np.median(self.towel()[:, tail, 1]))
             self.release('bare')
+            self.mend(lead, away, fold_to, far)
             out['done'] = 'folded'
             self.take('take 2', -away, [(tail, -away)], alone=w.alone)
             self.best, self.lay_free = 0.0, -9.0
@@ -453,5 +482,5 @@ class Cycle(Lay):
                    left_on=float(over[A.body | A.head | A.neck].mean()) if out['done'] == 'taken off' else nan,
                    face_max=max([s[2] for s in self.seen], default=nan), low_z=self.low, on_bed=self.on_bed if cov['bare'] else nan, near_mm=1000 * self.near,
                    cloth_n=self.peak['cloth'], robot_person_n=self.peak['robot_person'], robot_bed_n=self.peak['robot_bed'], robots_n=self.peak['robots'], grip_n=self.peak['grip'],
-                   inside_mm=1000 * self.inside, touch_steps=self.touch, seconds_task=first['seconds_task'] + len(self.seen) * STEP)
+                   inside_mm=1000 * self.inside, mended=self.mended, touch_steps=self.touch, seconds_task=first['seconds_task'] + len(self.seen) * STEP)
         return out

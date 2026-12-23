@@ -19,7 +19,8 @@ from tools.towel.run import people_of                                           
 from tools.towel.run import way_of as lay_way                                                            # noqa: E402
 
 FIELDS = ('person', 'target', 'way', 'good', 'gender', 'height', 'radius', 'pose', 'cover_min', 'lay_cloth_n', 'bare_min', 'on_bed', 'rest_y', 'drawn', 'again_min', 'left_on', 'face_max', 'cloth_n', 'grip_n',
-          'robot_person_n', 'touch_steps', 'near_mm', 'robot_bed_n', 'inside_mm', 'robots_n', 'low_z', 'seconds_task', 'done', 'fail', 'peaks', 'grips', 'seconds', 'error')
+          'robot_person_n', 'touch_steps', 'mended', 'near_mm', 'robot_bed_n', 'inside_mm', 'robots_n', 'low_z', 'seconds_task', 'done', 'fail', 'peaks', 'grips', 'seconds', 'error')
+LENGTH = {'middle': 0.8}                    # the towel's length, m; the rest 0.7. In card 338 the middle had 0.9: folded back, that slid off the foot end more often
 WAYS = {'ours': {}, 'backwards': dict(grip='backwards'), 'ideal hands': dict(hands='ideal', grip='same', tight=1.0)}
 
 
@@ -41,7 +42,8 @@ def episode(job, watch=None):
     try:
         moves, lay = way_of(name)
         w = lay_way('ours')
-        w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))
+        w.pop('lengths')
+        w['length'] = LENGTH.get(target, Way.length)
         c = Cycle(seed, target, Way(**dict(w, **lay)), Moves(**moves))
         r = c.run(watch)
         row.update({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items() if k in FIELDS})
