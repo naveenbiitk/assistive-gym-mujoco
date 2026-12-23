@@ -67,7 +67,7 @@ class Way:
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
     density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
     friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
-    mattress: Optional[float] = None       # friction of the blanket on the mattress; None: the bed's own 2.5, which upstream gives it to hold the person. Woven cloth on woven cloth: 0.55 to 0.97
+    mattress: Optional[float] = 1.0        # friction of the cloth on the mattress (Naveen's choice, 23 December 2026, card 384); woven cloth on woven cloth: 0.55 to 0.97. None: as before that day, the bed's own 2.5, which holds the person
     give: Optional[float] = None           # the target of a hand that feels more pull than this, N, stops until the pull is smaller; the hand still creeps up to 9 cm further, the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
