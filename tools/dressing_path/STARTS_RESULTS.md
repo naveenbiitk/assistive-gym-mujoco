@@ -39,9 +39,12 @@ Hub card #350. Plan and marks: `STARTS_PLAN.md`, committed in `d6bbf09` before t
 - 7 times the cloth presses, 5 of these with the arm lower. 3 times the sleeve does not get up. Once arm and cloth together are over 10 N.
 
 **Limits**
+- The 13 postures themselves come from the scene, which only offers ones at least 5 cm from the person's true place. Both scripts start from this list, but the choice draws from it 13 times. Only the ranking works with the 2 cm error.
 - The choice uses the robot's exact model and the person's shape, 2 cm off its true place. A wrong shape or size is not tested.
 - The sleeve is taken as a stiff piece hanging from the hand. The look ahead does not know that the sleeve can be lost.
 - Before the test the choice was made with the person's exact place first, then with the 2 cm error; both gave 90 % in practice.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, all numbers and marks recomputed; its corrections are in this text.
 
 Rows: `results/starts_ceiling.csv`, `results/starts_practice.csv`, `results/starts_test.csv`, `results/starts_test_others.csv`. Table: `python -m tools.tuned_script.run --summarize FILE`; its columns "Not up" and "Too hard" also count people without a start pose.
 
