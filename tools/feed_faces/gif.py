@@ -90,7 +90,7 @@ if __name__ == '__main__':
     p.add_argument('--seeds', required=True); p.add_argument('--out', required=True); p.add_argument('--stills'); p.add_argument('--knows', default='sight')
     p.add_argument('--every', type=int, default=2); p.add_argument('--across', type=int, default=3); p.add_argument('--size', type=int, default=260)
     p.add_argument('--wide', type=int, default=0, help='1: also one wide picture of the first person')
-    p.add_argument('--azimuth', type=float, default=-55); p.add_argument('--distance', type=float, default=0.33); p.add_argument('--elevation', type=float, default=-4)
+    p.add_argument('--wide-azimuth', type=float, default=35); p.add_argument('--azimuth', type=float, default=55); p.add_argument('--distance', type=float, default=0.33); p.add_argument('--elevation', type=float, default=-4)
     p.add_argument('--start', type=float, default=0.0)
     a = p.parse_args()
     seeds = [int(s) for s in a.seeds.split(',')]
@@ -98,7 +98,7 @@ if __name__ == '__main__':
     jobs = [(s, (a.size, a.size), [near], a.every, a.knows) for s in seeds]
     if a.wide:
         rows = -(-len(seeds) // a.across)
-        jobs.append((seeds[0], (a.size * rows, a.size * rows), [dict(azimuth=-62, distance=1.25, elevation=-14, up=-0.1, back=-0.12)], a.every, a.knows))
+        jobs.append((seeds[0], (a.size * rows, a.size * rows), [dict(azimuth=a.wide_azimuth, distance=1.15, elevation=-10, up=-0.09, back=-0.10)], a.every, a.knows))
     with ProcessPoolExecutor(4) as pool:
         done = list(pool.map(one, jobs))
     for row, _ in done[:len(seeds)]:

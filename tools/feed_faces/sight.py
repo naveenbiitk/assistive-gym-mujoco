@@ -77,6 +77,8 @@ class Look:
     BEFORE, EVERY = 12, 0.2                    # pictures before it takes the spoon to the start; s between pictures afterwards
     ANGLES = np.radians(np.arange(-3, 41, 1.5))
     OPEN_ENOUGH, BACK = np.radians(5), np.radians(4)
+    SURE = 1.0                                 # how well the head has to fit before anything moves (card 364: 0.85, but there it kept looking)
+    JUMP = 0.002                               # m: how much better an angle has to fit that is 10 degrees or more from the last one
     LONG = 1.5                                 # s that the mouth has been open: then it has finished opening, however much the reading trembles
 
     def __init__(self, env, seed):
@@ -99,7 +101,8 @@ class Look:
                 self.eyes.look(learn=True)
                 if k >= self.eyes.SETTLED + 2:
                     self.waiting.append(self.eyes.points)
-            if f.R is not None and f.merit >= f.SURE:
+            self.merit = -1.0 if f.R is None else float(f.merit)
+            if self.merit >= self.SURE:
                 break
             f.forget()
         else:
@@ -133,15 +136,19 @@ class Look:
         x, i, far = x[np.isfinite(far)], m.skin[i[np.isfinite(far)]], far[np.isfinite(far)]
         out = ((x - f.v[i]) * f.n[i]).sum(1)
         aside = np.sqrt(np.maximum(far ** 2 - out ** 2, 0))          # neck and shoulder lie beside or below it, not on it
-        low = (m.with_jaw[i] > 0.7) & (x[:, 2] < f.lips_at[2] - 0.006) & (aside < 0.006) & (np.abs(out) < 0.010)
+        towards = (self.eyes.views[0][1] - f.t) @ f.R - x
+        facing = (towards * f.n[i]).sum(1) > 0.25 * np.linalg.norm(towards, axis=1)          # what looks away cannot have been seen
+        low = (m.with_jaw[i] > 0.7) & (x[:, 2] < f.lips_at[2] - 0.006) & (aside < 0.006) & (np.abs(out) < 0.010) & facing
         x, i = x[low], i[low]
         cell, back, n = np.unique((x / 0.003).round().astype(int), axis=0, return_inverse=True, return_counts=True)
         mean = lambda y: np.stack([np.bincount(back.ravel(), c) for c in y.T], 1) / n[:, None]
         some = n >= 3
         normal, x = mean(f.n[i]), mean(x)
-        near = coo_array(cKDTree(x[some]).sparse_distance_matrix(cKDTree(x[some]), 0.0065))          # and it is one piece
+        near = coo_array(cKDTree(x[some]).sparse_distance_matrix(cKDTree(x[some]), 0.0065))          # and it is one piece, next to the lower lip
         piece = connected_components(near)[1]
-        some[np.flatnonzero(some)[piece != np.bincount(piece).argmax()]] = False
+        size, away = np.bincount(piece), np.linalg.norm(x[some] - f.lips_at, axis=1)
+        nearest = [away[piece == k].min() if n >= min(20, size.max()) else np.inf for k, n in enumerate(size)]
+        some[np.flatnonzero(some)[piece != int(np.argmin(nearest))]] = False
         return x[some], (normal / np.linalg.norm(normal, axis=1)[:, None])[some], mean(m.with_jaw[i][:, None])[some, 0]
 
     def jaw(self):
@@ -165,6 +172,8 @@ class Look:
         self.costs, self.chin_seen = costs, int(np.isfinite(costs).sum())
         if self.chin_seen < 5:
             return None
+        if self.angles:                                            # of two angles that fit it takes the one nearer to the last
+            costs = costs + self.JUMP * np.minimum(1, ((self.ANGLES - self.closed_angle - self.angles[-1][1]) / np.radians(10)) ** 2)
         i = int(np.nanargmin(costs))
         q = self.ANGLES[i]
         if 0 < i < len(costs) - 1 and np.isfinite(costs[[i - 1, i + 1]]).all():
@@ -183,8 +192,9 @@ class Look:
             self.angles.append((now, q))
             self.q = float(np.median([a for _, a in self.angles[-2:]]))
             before = self.env.arm.bite.state in ('comes', 'waits')               # nothing to close on yet
-            self.most = self.q if before else max(self.most, float(np.median([a for _, a in self.angles[-3:]])))
-            if not before and not self.closing and self.most > self.OPEN_ENOUGH and self.q < min(0.75 * self.most, self.most - self.BACK) and q < self.most - self.BACK:
+            lately = float(np.median([a for _, a in self.angles[-3:]]))
+            self.most = lately if before else max(self.most, lately)
+            if not before and not self.closing and self.most > self.OPEN_ENOUGH and lately < min(0.65 * self.most, self.most - self.BACK):
                 self.closing, self.least, self.least_at = True, self.q, now
             if self.closing:
                 if self.q < self.least - np.radians(1.5):
@@ -221,7 +231,7 @@ class Look:
         e = np.array(self.errors) if self.errors else np.full((1, 8), np.nan)
         mm = lambda x: round(1000 * float(np.median(x)), 1)
         return dict(sees_mm=mm(np.linalg.norm(e[:, 1:4], axis=1)), sees_mm_90=round(1000 * float(np.percentile(np.linalg.norm(e[:, 1:4], axis=1), 90)), 1),
-                    side_mm=mm(e[:, 1]), front_mm=mm(e[:, 2]), up_mm=mm(e[:, 3]), jaw_deg=round(float(np.degrees(np.median(np.abs(e[:, 4] - e[:, 5])))), 1), blind=self.blind)
+                    side_mm=mm(e[:, 1]), front_mm=mm(e[:, 2]), up_mm=mm(e[:, 3]), jaw_deg=round(float(np.degrees(np.median(np.abs(e[:, 4] - e[:, 5])))), 1), blind=self.blind, merit=round(self.merit, 2))
 
     def close(self):
         self.eyes.close()

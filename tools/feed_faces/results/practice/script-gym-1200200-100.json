@@ -1,0 +1,9 @@
+{
+ "way": "script-gym",
+ "first": 1200200,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 1.4,
+ "commit": "8b07d5565b713fa7857f570230921da91b9712cc",
+ "changed": "M tools/feed_faces/gif.py"
+}
