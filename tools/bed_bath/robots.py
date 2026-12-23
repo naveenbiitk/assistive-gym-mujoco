@@ -14,7 +14,7 @@ import arm
 import hands
 import hug
 from hands import TICK, ease
-from scene import EDGE, PREFIX, Bath
+from scene import BED, EDGE
 
 STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad: the joints' position control
 INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, roughly what each joint moves
@@ -74,9 +74,9 @@ class Robot:
     def inside(self, x, R):
         return self.B.T @ (x - self.base), self.B.T @ R
 
-    def step(self, q, x, R, dt, n=1):
+    def step(self, q, x, R, dt, n=1, limit=arm.LIMIT):
         for _ in range(n):
-            q, e, w = self.k.move(q, *self.inside(x, R), self.rest, self.spin, most=arm.FASTEST * CAREFUL * dt / n)
+            q, e, w = self.k.move(q, *self.inside(x, R), self.rest, self.spin, most=arm.FASTEST * CAREFUL * dt / n, limit=limit)
         return q, e, w
 
     def put(self, d, q):
@@ -107,15 +107,220 @@ class Robot:
         self.tick += 1
 
 
+# ------------------------------------------------------------- thinking the way through before moving
+SEEDS = [np.array([a, b, 0, c, 0, d, 0.0]) for a in (0, 1.2, -1.2) for b, c, d in ((0.8, -1.6, 0.8), (0.3, -1.9, 1.0), (-0.6, 1.6, -0.8))]
+ROOM = 0.015                                                           # m: so far every link stays from the person, the bed and the other robot
+
+
+def person(b):
+    """The person as the planner sees them: round-ended rods, without the arm that is washed."""
+    m, d, out = b.m, b.d, []
+    for g in range(m.ngeom):
+        if b.is_human[g] and not b.is_arm[g] and g not in (b.gh, b.gw) and m.geom_type[g] in (int(mujoco.mjtGeom.mjGEOM_SPHERE), int(mujoco.mjtGeom.mjGEOM_CAPSULE)):
+            h = m.geom_size[g][1] if m.geom_type[g] == int(mujoco.mjtGeom.mjGEOM_CAPSULE) else 0.0
+            v = d.geom_xmat[g].reshape(3, 3)[:, 2] * h
+            out.append((d.geom_xpos[g] - v, d.geom_xpos[g] + v, m.geom_size[g][0]))
+    return tuple(np.array(x) for x in zip(*out))
+
+
+def limb(b):
+    S, E, W = b.seen()
+    H = b.d.geom_xpos[b.gh]
+    return np.array([S, E, W]), np.array([E, W, H]), np.array([b.ru, 0.5 * (b.ru + b.rf), b.rh])
+
+
+def gaps(P, rods):
+    """Distance of every point of ``P`` from the nearest rod's surface."""
+    a, c, r = rods
+    u = c - a
+    t = np.clip(np.einsum('ijk,jk->ij', P[:, None] - a[None], u) / np.maximum((u * u).sum(1), 1e-9), 0, 1)
+    return (np.linalg.norm(P[:, None] - a[None] - t[:, :, None] * u[None], axis=2) - r).min(1)
+
+
+def gap_bed(P):
+    lo, hi = np.array([EDGE, -1.24, 0.0]), np.array([-EDGE - 0.2, 1.24, BED])
+    q = np.maximum(np.maximum(lo - P, P - hi), 0)
+    out = np.linalg.norm(q, axis=1)
+    return np.where(out > 0, out, -np.minimum(P - lo, hi - P).min(1))
+
+
+def samples(parts, every=0.15):
+    """(seconds, place, turn, close to the skin) along the washing."""
+    out = []
+    for name, seconds, where, *_ in parts:
+        n = max(2, int(round(seconds / every)))
+        if name == 'it closes' or name == 'it opens':
+            n = 1
+        out += [(seconds / n, *where((i + 1) / n), 'stroke' in name) for i in range(n)]
+    return out
+
+
+def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enough=9e9):
+    """Follow ``way`` in thought from every posture that reaches its start. Gives the best: how much it breaks the rules (0: nothing), its first posture, details."""
+    k, lim, best, seen, firsts = robot.k, arm.LIMIT if limit is None else limit, None, [], []
+    rad, inner = k.m.geom_size[:, 0], k.m.geom_bodyid <= 5
+    x, R = way[0][1:3]
+    free = np.append(lim[:6], 50.0)
+    for q in (SEEDS if starts is None else starts):
+        for i in range(60):
+            q, e, n = k.move(q, *robot.inside(x, R), robot.rest, robot.spin, most=np.full(7, 0.3), damp=0.05 if i < 40 else 0.02, limit=free)
+        if e + 0.3 * n > 0.03 or any(np.abs(q - p)[:6].max() < 0.2 for p in seen):
+            continue
+        seen.append(q)
+        firsts += [np.append(q[:6], (q[6] + math.pi) % (2 * math.pi) - math.pi + 2 * math.pi * j) for j in (0, -1, 1)]
+    for q in firsts:
+        if abs(q[6]) > lim[6] - 0.02:
+            continue
+        q0, cost, Q, worst = q, 0.0, [], [0.0, 0.0, 9.0, 9.0]
+        for dt, x, R, near, *more in way:
+            rods = more[0] if more else arm_rods
+            q, e, n = robot.step(q, x, R, dt, max(2, round(dt / 0.12)), lim)
+            k.fk(q)
+            P = k.d.geom_xpos @ robot.B.T + robot.base
+            room = np.minimum(gaps(P, body), gap_bed(P)) - rad
+            room[inner] = np.minimum(room[inner], gaps(P[inner], rods) - rad[inner])
+            if other is not None:
+                room = np.minimum(room, (np.linalg.norm(P[:, None] - other[0][None], axis=2) - other[1]).min(1) - rad)
+            c, j = float(room[1:].min()), float((lim - np.abs(q)).min())
+            w = 1.0 if near else 0.3
+            cost += min(3.0, w * max(0.0, e - 0.008) / 0.02 + w * max(0.0, n - 0.06) / 0.1 + max(0.0, ROOM - c) / 0.02 + 0.1 * max(0.0, 0.05 - j) / 0.05)
+            worst = [max(worst[0], e * w), max(worst[1], n * w), min(worst[2], c), min(worst[3], j)]
+            Q.append(q)
+            if cost > min(enough, best[0] if best else 9e9):
+                break
+        else:
+            best = (cost, q0, np.array(Q), worst)
+            if cost < 1e-6:
+                break
+    return best or (enough if enough < 9e9 else 999.0, None, None, None)
+
+
 class Robots(hands.Hug):
     """The whole washing by the two arms."""
+    speed, slow = 0.08, 3.0
+    CHOICES = (0.0, 0.17, 0.35)                                        # rad: how far the gripper leans away from the shoulder; the less, the more skin it reaches
 
     def carrier(self, s, name, pos, size):
-        if not hasattr(self, 'robot'):
-            self.robot = {}
-        if name == 'washer':
-            r = Robot('washer', WASH['base'], WASH['long'], UPRIGHT, WASH['rest'])
+        if name == 'holder':
+            z = np.array(HOLD['down']) / np.linalg.norm(HOLD['down'])
+            x = np.cross([0, 1.0, 0], z)
+            x /= np.linalg.norm(x)
+            self.down = np.column_stack([x, np.cross(z, x), z])
+            self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
         else:
-            r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
-        self.robot[name] = r
+            self.washes = r = Robot('washer', WASH['base'], WASH['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
+            self.approach = WASH['approach']
         return r.build(s)
+
+    def bind_holder(self):
+        self.holds.bind(self.m)
+        self.holds.put(self.d, np.array(HOLD['home']))
+        self.cuffs = [self.m.joint('cuff_%d' % i).qposadr[0] for i in range(3)]
+        self.flange_h = self.m.body('holder_flange').id
+
+    def bind_carrier(self):
+        self.washes.bind(self.m)
+        self.washes.put(self.d, np.array(WASH['home']))
+        self.flange_w = self.m.body('washer_flange').id
+        self.is_robot = np.zeros(self.m.ngeom + 1, bool)
+        self.is_robot[self.holds.links + self.washes.links] = True
+        self.twin = hands.Hug(self.who)                                # the planner's picture of the person, with the bare gripper
+        self.twin.approach = self.approach
+        self.bump, self.clash = 0.0, 0.0
+
+    def ends(self):
+        self.twin.d.qpos[self.twin.adr] = self.d.qpos[self.adr]
+        mujoco.mj_forward(self.twin.m, self.twin.d)
+        self.twin.lean = self.lean
+        return self.twin.ends()
+
+    # ------------------------------------------------------------- every physics step
+    hold_goal, wash_goal, joint_goal = None, None, None
+
+    def hold_to(self, x):
+        self.hold_goal = x
+
+    def carry(self, x, R):
+        self.wash_goal = x, R
+
+    def control(self, u):
+        super().control(u)
+        d, dt = self.d, self.m.opt.timestep
+        for r, flange, joints, k in ((self.holds, self.flange_h, self.cuffs, hands.STIFF), (self.washes, self.flange_w, self.mount[:3], hands.GENTLE)):
+            r.load[:3] += (-k * d.xmat[flange].reshape(3, 3) @ d.qpos[joints] - r.load[:3]) * dt / 0.05
+        if self.hold_goal is None:
+            self.holds.lead_joints(d, self.holds.q1, dt)
+        else:
+            self.holds.lead(d, self.hold_goal, self.down, dt)
+        if self.joint_goal is not None:
+            self.washes.lead_joints(d, self.joint_goal(u), dt)
+        elif self.wash_goal is None:
+            self.washes.lead_joints(d, self.washes.q1, dt)
+        else:
+            self.washes.lead(d, *self.wash_goal, dt)
+
+    def read(self, k):
+        """The robots' links count like the washing tool when they touch the person; touching each other or the bed is counted by itself."""
+        super().read(k)
+        d, n = self.d, self.d.ncon
+        g, adr = d.contact.geom[:n], d.contact.efc_address[:n]
+        on = self.is_robot[g].any(axis=1) & (adr >= 0)
+        if on.any():
+            f = np.array([np.linalg.norm(d.efc_force[a:a + 3]) for a in adr[on]])
+            skin = self.is_human[g[on]].any(axis=1)
+            self.bump, self.clash = max(self.bump, float(f[skin].sum())), max(self.clash, float(f[~skin].sum()))
+            self.peak = max(self.peak, self.now + float(f[skin].sum()))
+
+    # ------------------------------------------------------------- the parts of the work that an ideal hand does not have
+    def grip(self, x, watch):
+        """It comes from above, and takes the hand. (How the cuff is closed round the hand is not simulated: once there, it holds.)"""
+        a, up = self.d.xpos[self.flange_h].copy(), x + [0, 0, 0.15]
+        self.at = lambda u: a + (up - a) * u
+        if not self.run('the robot comes to the hand', max(2.0, np.linalg.norm(up - a) / 0.25), watch):
+            return False
+        self.at = lambda u: up + (x - up) * u
+        if not (self.run('it takes the hand', 1.5, watch) and self.run('it takes the hand', 0.3, watch)):
+            return False
+        self.d.eq_active[self.hold] = True
+        return True
+
+    def let_go(self, watch):
+        self.d.eq_active[self.hold] = False
+        a = self.hold_goal
+        self.at = lambda u: a + np.array([0, 0, 0.20]) * u
+        return self.run('the robot leaves the hand', 2.0, watch)
+
+    def ready(self, x, R, watch):
+        """Think first: which posture, which way round, how much lean; then go there."""
+        body, rods, r = person(self), limb(self), self.washes
+        self.holds.k.fk(self.d.qpos[self.holds.adr])
+        other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
+        best = None
+        for self.lean in self.CHOICES:
+            for self.turns in (WASH['turns'], -WASH['turns']):
+                o = think(r, samples(self.segments(), 0.4), body, rods, other)
+                if best is None or o[0] < best[0] - 1.0:
+                    best = (o[0], o, self.lean, self.turns)
+            if best[0] < 1.0:
+                break
+        self.thought, o, self.lean, self.turns = best
+        self.worst = o[3]
+        if o[1] is None:
+            self.why = 'the robot finds no way'
+            return False
+        a, b = self.washes.q1.copy(), o[1]
+        self.joint_goal = lambda u: a + (b - a) * ease(u)
+        ok = self.run('the other robot comes', max(1.5, 1.6 * np.max(np.abs(b - a) / (arm.FASTEST * CAREFUL))), watch)
+        self.carry(*self.segments()[0][2](0.0))
+        self.joint_goal, self.old, self.new = None, None, None
+        return ok
+
+    def leave(self, watch):
+        self.where, self.wash_goal = None, None
+        a, b = self.washes.q1.copy(), np.array(WASH['home'])
+        self.joint_goal = lambda u: a + (b - a) * ease(u)
+        return self.run('it goes away', max(1.5, 1.6 * np.max(np.abs(b - a) / (arm.FASTEST * CAREFUL))), watch)
+
+    def score(self):
+        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), lean=self.lean, thought=round(getattr(self, 'thought', -1), 2),
+                    motor=round(100 * float(max(self.holds.tried.max(), self.washes.tried.max()))))

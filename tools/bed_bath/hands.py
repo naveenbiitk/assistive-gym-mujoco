@@ -265,7 +265,7 @@ class Hug(Lifted):
     def place(self, along, back=0.0, roll=0.0, flip=False):
         """The palm so that the point ``along`` the arm is in its grasp, ``back`` metres before that, turned about the limb by ``roll``; ``flip``: the other way round, its
         finger on the other side."""
-        self.back = back
+        self.back, roll = back, roll + self.approach
         s, P, T, r = self.line(*self.seen())
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         self.radius = float(np.interp(along, s, r))
@@ -391,6 +391,7 @@ class Hug(Lifted):
     def jump(self, d, x, R):
         d.qpos[self.free:self.free + 3], d.qpos[self.free + 3:self.free + 7] = x, quat(R)
 
+    approach = 0.0                                                     # rad: the gripper comes from a side turned this far about the limb
     lean = 0.0                                                         # near the armpit the gripper can lean away from the shoulder, to give a robot's wrist room there
     speed, slow = SPEED, 2.0                                           # m/s along the skin; s to turn the gripper round
 
