@@ -71,9 +71,13 @@ def through(loop, line):
     return net, at
 
 
+class WideSleeve(Sleeve):
+    """The next size up, a fifth wider, for thick arms (gowns come in sizes)."""
+    BASE_RADIUS, CUFF_RADIUS = 0.13, 0.09
+
+
 class Scene:
     """The chair, the person and the sleeve. Subclasses add what holds the hand and what holds the sleeve (``tools``) and move them (``control``)."""
-    SLEEVE = Sleeve
 
     def __init__(self, who=None, cloth=True):
         self.who, self.cloth = {**USUAL, **(who or {})}, cloth
@@ -132,7 +136,7 @@ class Scene:
         s.body(PREFIX + 'left_upperarm').add_site(name='shoulder', group=4)
         s.add_sensor(name='shoulder', type=mujoco.mjtSensor.mjSENS_FORCE, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='shoulder')
         if self.cloth:
-            self.sleeve = self.SLEEVE()
+            self.sleeve = WideSleeve() if w['thickness'] > 1.2 else Sleeve()
             self.sleeve.add_to_scene(s, [b.name for b in s.bodies if b.name.startswith((PREFIX, 'furniture/'))])
         self.tools(s)
         m = self.m = self.model = s.compile()
