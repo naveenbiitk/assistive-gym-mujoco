@@ -38,6 +38,7 @@ NUMBERS = (('margin',   0.0,   0.05,  0.02),        # m, further out and back, a
 LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
 FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
+ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
 _ENVS = {}
 
 
@@ -69,8 +70,12 @@ def episode(job):
         u, peak, steps = env.unwrapped, 0.0, 0
         t = teacher_of(u, x)
         e = np.random.default_rng([341, person]).normal(size=3)
-        t.wrong = WRONG * e / np.linalg.norm(e)
-        t.room = float(way.split('room=')[1]) if 'room=' in str(way) else None
+        more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+        t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
+        t.room = more.get('room', ROOM) or None
+        if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
+            e = np.random.default_rng([343, person]).normal(size=3)
+            t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
