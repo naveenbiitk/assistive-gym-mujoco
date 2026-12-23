@@ -51,10 +51,13 @@ class Arm:
         self.own, self.around = np.array(sorted(moving), dtype=int), np.array(around, dtype=int)
         self.reach_sum = m.geom_rbound[self.own][:, None] + m.geom_rbound[self.around][None]
         self.segment = np.zeros(6)
+        self.cup_geoms, self.person_geoms = np.zeros(m.ngeom, bool), np.zeros(m.ngeom, bool)
+        self.cup_geoms[list(env.tool_geoms)] = self.person_geoms[list(env.human_geoms)] = True
         self.plan = self.look_ahead()
 
     # ------------------------------------------------------------------ choose the arm's posture before moving
-    SEEDS, CLEAR = 24, 0.05
+    SEEDS, CLEAR, ENOUGH = 16, 0.05, 0.025
+    YAWS = (0, 20, -20, 40, -40)          # degrees the cup may come from the side when the straight way is not clear
 
     def clearance(self, d):
         """The smallest distance (m, at most CLEAR) of the arm's links from the person and the wheelchair."""
@@ -89,9 +92,19 @@ class Arm:
         d = mujoco.MjData(env.sim.model)
         d.qpos[:] = env.sim.data.qpos
         d.mocap_pos[:], d.mocap_quat[:] = env.sim.data.mocap_pos, env.sim.data.mocap_quat
-        q0, rng = env.robot_joint_angles().copy(), np.random.default_rng(0)
-        places = [(lip, turned_for(lip, heading, tilt)) for lip, heading, tilt in way.stations()]
-        best = None
+        q0, best = env.robot_joint_angles().copy(), None
+        for yaw in self.YAWS:
+            way.yaw = yaw
+            found = self.best_posture(d, q0, [(lip, turned_for(lip, h, t)) for lip, h, t in way.stations()])
+            if found is not None and (best is None or found[0] - 0.0002 * abs(yaw) > best[0]):
+                best = (found[0] - 0.0002 * abs(yaw),) + found[1:] + (yaw,)
+            if best is not None and best[1] >= self.ENOUGH:
+                break
+        way.yaw = best[4] if best is not None else 0
+        return best
+
+    def best_posture(self, d, q0, places):
+        env, rng, best = self.env, np.random.default_rng(0), None
         for k in range(self.SEEDS):
             q = q0.copy()
             if k:
@@ -116,7 +129,7 @@ class Arm:
                 if np.degrees(np.arccos(np.clip(R[2, 1], -1, 1))) > 80 or R[2, 2] < -0.35:
                     least = min(least, -0.05)                        # that would spill
             swing = max(np.abs(a - b).max() for a, b in zip(postures, postures[1:]))
-            score = least - 0.01 * np.abs(first - q0).max() - (0.05 if swing > 1.0 else 0.0)
+            score = min(least, self.ENOUGH) - 0.01 * np.abs(first - q0).max() - (0.05 if swing > 1.0 else 0.0)
             if best is None or score > best[0]:
                 best = (score, least, first, postures[-1])
         return best
@@ -137,6 +150,18 @@ class Arm:
         turn = (turned * Rotation.from_matrix(R).inv()).as_rotvec()
         return np.r_[_limit(lip - pos - arm, 0.03), W * _limit(turn, 0.25)], J
 
+    def push(self):
+        """The person's push on the cup (N, world): what a force sensor in the wrist reads."""
+        m, d, total, f = self.env.sim.model, self.env.sim.data, np.zeros(3), np.zeros(6)
+        tool, human = self.cup_geoms, self.person_geoms
+        for i in range(d.ncon):
+            a, b = d.contact.geom[i]
+            if (tool[a] and human[b]) or (tool[b] and human[a]):
+                mujoco.mj_contactForce(m, d, i, f)
+                force = d.contact.frame[i].reshape(3, 3).T @ f[:3]     # on the second geom
+                total += force if tool[b] else -force
+        return total
+
     def __call__(self):
         env, d = self.env, self.env.sim.data
         pos, R = self.cup()
@@ -155,6 +180,7 @@ class Arm:
         behind = np.linalg.norm(self.goal[0] - lip) > self.LAG_PLACE or abs(np.degrees(self.goal[2]) - tilt) > self.LAG_TILT
         if not behind:
             self.goal = tuple(np.copy(x) for x in self.way.next())
+        self.way.feel(self.push())
         e, J = self.error(d, self.goal[0], turned_for(*self.goal))
         A = J @ J.T + 1e-4 * np.eye(6)
         dq = J.T @ np.linalg.solve(A, e)
