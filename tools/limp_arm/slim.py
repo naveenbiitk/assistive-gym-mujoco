@@ -11,7 +11,7 @@ from tools.limp_arm.scene import TOOL_BIT
 
 BAR, SPREAD, FROM, TO = 0.006, np.radians(34), np.radians(-62), np.radians(28)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
 PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, 0.9, 8.0                               # m; rad/s; Nm: closing stops at this torque (about 12 N at the bars); Nm: what the closed drive holds
-FRICTION = [0.6, 0.01, 0.0001]
+FRICTION = [0.9, 0.01, 0.0001]                                                     # rubber on skin
 
 
 def cup(r):
@@ -29,7 +29,7 @@ def add(spec, body, c, tube, long, touch=True, name='slim'):
     """Give ``body`` the slim hand with a cup of radius ``c`` at the end of a tube."""
     look = dict(contype=(TOOL_BIT | CLOTH_CONTACT_BIT) if touch else 0, conaffinity=0, friction=FRICTION, condim=4, solref=[0.01, 1], rgba=[0.20, 0.45, 0.80, 1])
     root = -(c + 0.022)
-    body.add_geom(name=name + '_tube', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[0, root - 0.010, 0, 0, root - long, 0], size=[tube, 0, 0], mass=0.45, **look)
+    body.add_geom(name=name + '_tube', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[0, root - 0.010, 0, 0, root - long, 0], size=[tube, 0, 0], mass=0.45, **{**look, 'friction': [0.3, 0.005, 0.0001]})          # polished: the sleeve slides on it
     for side in (-1, 1):
         j = body.add_body(name='%s_jaw%d' % (name, side > 0), pos=[side * PIVOT, root, 0], gravcomp=1.0)
         q = j.add_joint(name='%s_jaw%d' % (name, side > 0), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, -side], range=[-0.6, 0.9])

@@ -127,7 +127,7 @@ class Scene:
         s.add_exclude(bodyname1=PREFIX + 'chest', bodyname2=PREFIX + 'left_upperarm')           # thick bodies overlap here from the start
         g, t = s.geom(PREFIX + 'left_thigh'), s.body(PREFIX + 'left_thigh')                    # a flat cushion on the lap, as carers put it under a weak arm
         half = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos)))
-        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.19, CUSHION, 0.17], pos=[-half, -(g.size[0] + CUSHION), g.pos[2] - 0.02], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
+        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.19, CUSHION, 0.21], pos=[-half, -(g.size[0] + CUSHION), g.pos[2] - 0.06], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
                    friction=[0.6, 0.005, 0.0001], solref=[0.03, 1], conaffinity=1 | TOOL_BIT)
         s.body(PREFIX + 'left_upperarm').add_site(name='shoulder', group=4)
         s.add_sensor(name='shoulder', type=mujoco.mjtSensor.mjSENS_FORCE, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='shoulder')
