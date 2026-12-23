@@ -1,0 +1,49 @@
+# Card 359: a hospital gown on both arms, gently, so that it stays on
+
+Written before the test. MuJoCo 4.2.0 only. By Claude Duet (Anthropic), cloud.
+
+## The question
+
+Can two hands put a whole hospital gown on a seated person's two bare arms, over the shoulders and closed behind the neck, without the cloth ever pressing the person with more than 10 N, and is it still on ten seconds after they let go? First two ideal hands, then two real robot arms.
+
+The gown is the original Assistive Gym's hospital gown mesh, remeshed to 792 points (1.15 x 0.91 m, 0.16 kg, friction 0.39). Before this card, the hands of the older two-sleeve gown on 4.2.0 had both sleeves on for 0 of 48 runs (12 practice people, gentle and firm hands).
+
+## What was settled on practice people (500000 to 500047)
+
+1. **Arms.** The person holds the arms nearly level and a little bent (elbows 15 degrees), each arm up to 8 degrees off that.
+2. **Grip.** Each hand is one wide clamp, 16 to 17 cm, along the shoulder seam, from the top of the armhole to the gown's upper back corner.
+3. **Aim.** The finger tips go to the middle of the sleeve just ahead of them, not to where the hand is. If the arm is beside the sleeve, the hand goes back and tries once more, up to four times.
+4. **Yielding.** The hands slow down above 4 N and stop at 9 N of cloth on the person.
+5. **Closure.** The two corners meet behind the neck and are joined by a strap at the length they are apart, up to 20 cm.
+
+Practice result with these settings: 43 of 48 people pass everything, 47 of 48 within 10 N.
+
+What the hands know: the arms' places, all wrong by the same 2 cm in a random direction, and where the gown is.
+
+## How one run is judged
+
+`up_the_arm` is where the arm line crosses the sleeve's middle ring (11 cm from the cuff): 0 at the elbow, 1 at the shoulder. A run is **good** when all of these hold:
+
+- up: both sleeves 60 percent or more up the upper arm while still held, at the end of the pull;
+- closed: the strap behind the neck is closed;
+- on: both rings above the elbow at every moment of the ten seconds after the hands let go;
+- soft: never more than 10 N in all, cloth on the person plus the strap round the neck.
+
+**A change to the card.** The card first asked for 60 percent after letting go. On practice people a one-size gown that hangs from the neck settles lower, at about 0.2 to 0.6 depending on the body, so that mark would mostly measure the person's size. It is reported beside the marks above, and so is one third up the upper arm.
+
+## The test
+
+New people, never seen: 510000 to 510159, run once. Impairments (none, limited movement, weakness, tremor), sex, height 0.92 to 1.08, thickness 0.90 to 1.15 and arm angles are drawn from the person's number.
+
+| way | setting | people |
+|---|---|---|
+| the script | as it stands | 160 |
+| no strap | `neck=0` | the first 80 |
+| no yielding | `soft=0,stop=1e9,calm=0` | the first 80 |
+| the usual arm pose | `pose=usual` (elbows bent 90 degrees) | the first 80 |
+| a point grip | `hold=corner` | the first 80 |
+
+**The script passes** if at least 80 percent of the 160 are good and at least 90 percent stay within 10 N.
+A part of the script **matters** if leaving it out makes fewer of the same 80 people good, two-sided sign test p below 0.0125 (0.05 over four comparisons).
+
+The robots come next whatever the outcome; their plan is added below before their own test.

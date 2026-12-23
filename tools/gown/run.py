@@ -69,8 +69,8 @@ def main():
     a = p.parse_args()
     if a.summarize:
         return summarize(a.summarize)
-    lo, _, hi = a.people.partition('-')
-    jobs = [(w, k) for k in range(int(lo), int(hi or lo) + 1) for w in a.ways.split(';')]
+    who = [k for part in a.people.split(',') for lo, _, hi in [part.partition('-')] for k in range(int(lo), int(hi or lo) + 1)]
+    jobs = [(w, k) for k in who for w in a.ways.split(';')]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
         out = csv.writer(f)
         out.writerow(FIELDS)

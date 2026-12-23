@@ -10,8 +10,8 @@ from tools.generalization import variants
 from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
-WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.06, base=0.35, mid=0.06, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.16, give=0.4, stages=3, limit=45.0, after=10.0, wrong=0.02)
+WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.20, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=45.0, after=10.0, wrong=0.02)
 TURN = 1.0                                              # rad/s, the most a hand turns
 
 
@@ -166,6 +166,8 @@ class Dresser:
                     self.tries[s] += 1
                 target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
                 target[2] += w['shift'] * (0, 1, -1, 0.5)[(self.tries[s] - 1) % 4] * float(np.clip(1.5 - at[s] / far[1], 0, 1))
+                if w['centre'] and at[s] < far[1] + 0.14:
+                    target = target - self.aside(s, a)                              # the finger tips to the middle of the sleeve just ahead of them
                 miss = target - self.opening(s)
                 if not ready[s]:
                     ready[s] = np.linalg.norm(miss) < 0.03 or self.t > since[s] + 40
@@ -192,6 +194,14 @@ class Dresser:
         """Does the arm go through the sleeve's middle? Seen, not felt."""
         return through(self.g.ring(s), Arm(self.env, s).line)[0] != 0
 
+    def aside(self, s, a):
+        """How far the sleeve's middle line, just ahead of the finger tips, lies beside its ring (m, across the arm). Seen."""
+        c = np.array([self.g.ring(s, 'armhole').mean(axis=0), self.g.ring(s).mean(axis=0), self.g.cuff(s).mean(axis=0)])
+        x = (c - a.tip) @ a.along
+        i = np.argsort(x)
+        p = np.array([np.interp(self.way['centre'], x[i], c[i, k]) for k in range(3)]) - c[1]
+        return capped(p - (p @ a.along) * a.along, 0.06)
+
     def neck_at(self):
         return self.d.xpos[self.env.sim.model.body(body_name('neck')).id] + self.wrong
 
@@ -208,8 +218,8 @@ class Dresser:
         w, self.phase = self.way, 'over the shoulders'
         long, at, give = self.long, 0.0, 0.0
         begin = {s: (self.hand[s].copy(), self.hand[s] + long[s] * self.width[s]) for s in SIDES}
-        thick = self.shoulder_radius()
-        for _ in range(100):
+        thick, best, last = self.shoulder_radius(), 1.0, self.t
+        for _ in range(int(w['tie'] * 10)):
             for s in SIDES:
                 a, n, out = self.arm(s), self.neck_at(), 1 if s == 'left' else -1
                 top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
@@ -222,14 +232,17 @@ class Dresser:
             self.step()
             give = float(np.clip(give + (0.02 if self.now > 0.5 * (w['calm'] + w['stop']) else -0.005), 0, w['give']))     # a tight gown: back down the arm
             behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) + long[s] * np.linalg.norm(self.look[s] - self.width[s]) for s in SIDES)
-            if at >= 1 and behind < 0.01:
-                break
             if behind < 0.04:
                 at = min(1.0, at + w['vover'] * 0.1 / far * self.pace())
-            self.closed = self.closed or bool(w['neck']) and self.behind_neck() and self.g.close_neck(w['neck'])
-            if self.closed:
+            gap = self.g.neck_gap()
+            if gap < best - 0.005:
+                best, last = gap, self.t
+            ends = at >= 1 and behind < 0.01 or self.t > last + 20 and self.behind_neck()             # there, or no nearer for 2 s
+            if w['neck'] and self.behind_neck() and (gap <= w['snug'] or self.now > w['enough'] or ends) and self.g.close_neck(w['neck']):
+                self.closed = True
+            if self.closed or ends and gap <= w['neck']:
                 break
-        self.gap = float(self.d.ten_length[self.g.neck])
+        self.gap = self.g.neck_gap()
         if self.closed:
             for _ in range(5):
                 self.step()

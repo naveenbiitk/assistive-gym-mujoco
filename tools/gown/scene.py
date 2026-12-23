@@ -177,6 +177,9 @@ class Gown(Agent):
         a, b, w = r[:, 0].astype(int), r[:, 1].astype(int), r[:, 2:]
         return p[a] * (1 - w) + p[b] * w
 
+    def cuff(self, side):
+        return self.positions()[self.data['cuff_' + side].astype(int)]
+
 
 class GownEnv(DressingSawyerEnv):
     """The dressing scene with both arms live and the whole gown. The gown is held by two hands without a body; the scene's robot stands aside, unused."""
