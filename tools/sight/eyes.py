@@ -89,6 +89,7 @@ class Eyes:
         mujoco.mju_quat2Mat(q, m.site_quat[self.site])
         self.site_axes = q.reshape(3, 3).copy()
         self.held = None                       # (place, axes) of the cup in the hand
+        self.robot_seen = env.sim.model.geom_rgba[list(env.robot_geoms)[0], 3] > 0     # an ideal hand has no robot
         self.cloud = []                        # points of the person
         self.pictures = 0
 
@@ -101,7 +102,7 @@ class Eyes:
         mujoco.mj_kinematics(env.sim.model, d)
         if self.held is None:
             self.held = self.in_hand(env.sim.data)
-        if self.cup_q is not None:
+        if self.cup_q is not None and self.robot_seen:
             pos, R = self.cup(d)
             body = R @ self.site_axes.T
             d.qpos[self.cup_q:self.cup_q + 3] = pos - body @ self.site_pos
@@ -133,6 +134,7 @@ class Eyes:
             clouds.append(eye.camera.points(z, person) @ axes.T + place)
             views.append((z, place, axes, FOCAL))
         self.points = np.vstack(clouds)
+        self.views = views
         self.found = self.finder.see(self.points, views, learn=learn)
         return self.found
 
@@ -145,7 +147,7 @@ class Eyes:
         r = ((K - P) * n).sum(1)
         pos, R = self.cup(self.d)
         c = (K @ axes.T + place - pos) @ R
-        cup = (np.hypot(c[:, 0], c[:, 2]) < 0.0505) & (c[:, 1] > -0.005) & (c[:, 1] < 0.13) if self.cup_q is not None else np.zeros(len(r), bool)
+        cup = (np.hypot(c[:, 0], c[:, 2]) < 0.0505) & (c[:, 1] > -0.005) & (c[:, 1] < 0.13) if self.robot_seen else np.zeros(len(r), bool)
         if eye.calibrate:
             some = ~cup & (-K[:, 2] < 1.4)
             d = eye.own.update(np.column_stack([cross_rows(P[some], n[some]), n[some]]), r[some])

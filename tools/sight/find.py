@@ -9,7 +9,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
-from tools.sight.faces import data, normals
+from tools.sight.faces import data, normals, scalp
 
 WAYS = 25                    # ways in which heads differ that the robot knows
 
@@ -42,18 +42,24 @@ class HeadModel:
 class HeadFinder:
     """Follows one head. ``see(points)``: points of the person in the robot's frame (m)."""
     SIGMA = 0.004            # m: how far a measured point lies from the known head, all causes together
-    GOOD = 0.45              # an agreement below this: search again with more turns
+    GOOD, SURE = 1.0, 0.85   # merit below which it searches again with more turns; below which it does not trust itself
     LIPS = 3.0               # extra weight of the skin around the mouth
     SHARE = 0.04             # neighbouring points err together: this share of them counts as independent
 
     def __init__(self, model=None, start_box=None):
         self.model = model or HeadModel()
-        self.R, self.score = None, -1.0
+        self.forget()
+
+    def forget(self):
+        self.R, self.score, self.trust, self.merit, self.cost = None, -1.0, -1.0, -1.0, 1.0
         self.b = self.model.prior_mean.copy()
         self.info = np.diag(1 / self.model.prior_sd ** 2)
         self.seen = 0
         near = np.linalg.norm(self.model.mean - self.model.mean[self.model.lips].mean(0), axis=1)
         self.weight = 1 + self.LIPS * np.exp(-(near / 0.035) ** 2)
+        hair = scalp(self.model.mean)
+        self.weight *= 1 - 0.95 * hair                     # there may be hair: that part of the head says little
+        self.bare = self.model.skin[hair[self.model.skin] < 0.3]
         self.build()
 
     def build(self):
@@ -100,9 +106,11 @@ class HeadFinder:
         """How well the whole known head fits the picture, not only the measured points: the share of its visible skin
         that lies on the measured surface, minus the skin that sticks out where the camera saw through."""
         if isinstance(view, list):
-            return float(np.mean([self.agrees(R, t, v) for v in view]))
+            each = [(self.agrees(R, t, v), self.trust) for v in view]
+            self.trust = float(np.mean([x[1] for x in each]))
+            return float(np.mean([x[0] for x in each]))
         picture, place, axes, focal = view
-        v, n = self.v[self.model.skin] @ R.T + t, self.n[self.model.skin] @ R.T
+        v, n = self.v[self.bare] @ R.T + t, self.n[self.bare] @ R.T
         c = (v - place) @ axes
         towards = ((place - v) * n).sum(1) > 0.25 * np.linalg.norm(place - v, axis=1)
         z = -c[:, 2]
@@ -113,7 +121,15 @@ class HeadFinder:
             return -1.0
         seen = picture[row[ok], col[ok]]
         gap = np.where(seen > 0, seen, np.nan) - z[ok]
-        return float((np.sum(np.abs(gap) < 0.008) - 1.5 * np.sum(gap > 0.012)) / ok.sum())
+        fits, sticks_out = np.sum(np.abs(gap) < 0.008), np.sum(gap > 0.012)
+        self.trust = float((fits - sticks_out) / max(fits + sticks_out, 60))   # of the skin that nothing hides
+        return float((fits - 1.5 * sticks_out) / ok.sum())
+
+    def judge(self, view):
+        """One number for how well the head fits: skin on the surface, nothing sticking out, small distances."""
+        self.score = self.agrees(self.R, self.t, view)
+        self.merit = self.score + self.trust - 200 * min(self.cost, 0.01)
+        return self.merit
 
     def first(self, p, view):
         """Find the head without knowing anything: it is the top of the person. Many turns are tried roughly, the
@@ -126,15 +142,15 @@ class HeadFinder:
         few = near[np.linspace(0, len(near) - 1, min(len(near), 250)).astype(int)]
         towards = np.mean([v[1] for v in view], axis=0) - near.mean(0)
         towards = towards / np.linalg.norm(towards)
-        best = self.search(near, few, towards, view, (-60, -40, -20, 0, 20, 40, 60), (-25, 0, 25), (-20, 0, 20))
+        best = self.search(near, few, towards, view, (-60, -40, -20, 0, 20, 40, 60), (-25, 0, 25), (-20, 0, 20), 6)
         if best is None or best[0] < self.GOOD:
-            more = self.search(near, few, towards, view, range(-60, 61, 15), (-35, -12, 12, 35), (-35, -12, 12, 35))
+            more = self.search(near, few, towards, view, range(-60, 61, 15), (-35, -12, 12, 35), (-35, -12, 12, 35), 14)
             best = max((x for x in (best, more) if x is not None), key=lambda x: x[0], default=None)
         if best is None:
             self.R, self.b = None, self.model.prior_mean.copy()
             self.build()
             return False
-        self.score, self.R, self.t, self.b = best
+        self.merit, self.R, self.t, self.b = best
         self.build()
         return True
 
@@ -150,7 +166,7 @@ class HeadFinder:
         """A seated person looks roughly to the front and holds the head roughly upright."""
         return R[1, 1] > 0.35 and R[2, 2] > 0.35
 
-    def search(self, near, few, towards, view, yaws, nods, leans):
+    def search(self, near, few, towards, view, yaws, nods, leans, most):
         self.b = self.model.prior_mean.copy()
         self.build()
         tries = []
@@ -158,13 +174,15 @@ class HeadFinder:
             for nod in nods:
                 for lean in leans:
                     R = Rotation.from_euler('ZXY', [yaw, nod, lean], degrees=True).as_matrix()
-                    t = self.rough_place(R, near, towards)
-                    for k in range(8):
-                        R, t, _, cost, share, _ = self.step(few, R, t, 0.03 if k < 4 else 0.015, False)
-                        if not np.isfinite(cost):
-                            break
-                    if np.isfinite(cost) and self.possible(R):
-                        tries.append((self.agrees(R, t, view), R, t))
+                    first = R
+                    for hair in (0.0, 0.025):                 # how far hair may lift the top
+                        R, t = first, self.rough_place(first, near, towards) - [0, 0, hair]
+                        for k in range(8):
+                            R, t, _, cost, share, _ = self.step(few, R, t, 0.03 if k < 4 else 0.015, False)
+                            if not np.isfinite(cost):
+                                break
+                        if np.isfinite(cost) and self.possible(R):
+                            tries.append((self.agrees(R, t, view), R, t))
         tries.sort(key=lambda x: -x[0])
         kept, best = [], None
         for _, R, t in tries:
@@ -173,10 +191,10 @@ class HeadFinder:
                 self.R, self.t, self.b = R, t, self.model.prior_mean.copy()
                 self.build()
                 self.fit(near, (0.015,) * 5 + (0.01,) * 8)
-                score = self.agrees(self.R, self.t, view)
-                if self.possible(self.R) and (best is None or score > best[0]):
-                    best = score, self.R, self.t, self.b
-            if len(kept) == 6:
+                merit = self.judge(view)
+                if self.possible(self.R) and (best is None or merit > best[0]):
+                    best = merit, self.R, self.t, self.b
+            if len(kept) == most:
                 break
         return best
 
@@ -209,7 +227,7 @@ class HeadFinder:
         if len(full) > 6:
             self.learn(full)
         self.seen += 1
-        self.score = self.agrees(self.R, self.t, view)
+        self.judge(view)
         return True
 
     def learn(self, full):

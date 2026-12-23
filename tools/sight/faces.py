@@ -40,6 +40,12 @@ def normals(v, triangles):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
 
 
+def scalp(v):
+    """1 where hair grows on the average head, 0 on the face, for vertices ``v`` in the head frame."""
+    line = np.interp(v[:, 1], [-0.06, 0.04], [0.165, -0.01])                 # height of the hairline from front to back
+    return 1 / (1 + np.exp(-(v[:, 2] - line) / 0.006)) * (np.abs(v[:, 0]) < 0.079)
+
+
 class Face:
     """One person's head in the gym's head frame (m)."""
     WARP_MM, WARP_CM = 1.0, 3.0            # the change the face model does not know: its size and how smooth it is
@@ -61,6 +67,16 @@ class Face:
         phase, size = rng.uniform(0, 2 * np.pi, 64), rng.normal(size=(64, 3)) * np.sqrt(2 / 64) * 0.001 * self.WARP_MM
         self.vertices = v + np.cos(z['mean'] @ k.T + phase) @ size
         self.triangles = z['triangles']
+        self.hair = None
+        if rng.random() < 0.75:                # hair of up to 4 cm, longer in some places than in others
+            thick = rng.uniform(0.003, 0.035) * (1 + 0.35 * np.cos(z['mean'] @ k[:8].T + phase[:8]).sum(1) / 2)
+            grown = self.vertices + (scalp(z['mean']) * np.clip(thick, 0.002, 0.045))[:, None] * normals(self.vertices, self.triangles)
+            on = (scalp(z['mean'])[self.triangles] > 0.5).all(1)
+            used = np.unique(self.triangles[on])
+            number = np.full(len(grown), -1)
+            number[used] = np.arange(len(used))
+            self.hair = grown[used], number[self.triangles[on]]
+            self.hair_colour = [(0.12, 0.09, 0.07), (0.3, 0.2, 0.12), (0.55, 0.5, 0.45), (0.05, 0.05, 0.06), (0.6, 0.45, 0.25)][rng.integers(5)]
         self.mouth = self.vertices[z['inner_lips']].mean(0)
         lips = z['landmarks']
         self.gap = float(np.linalg.norm(self.vertices[lips['upper_lip']] - self.vertices[lips['lower_lip']]))
@@ -117,4 +133,9 @@ def put_on(spec, face, prefix='human/', head='head'):
                   inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
     body.add_geom(name=prefix + 'head_visual', type=mujoco.mjtGeom.mjGEOM_MESH, meshname='face_skin', contype=0,
                   conaffinity=0, group=1, rgba=proto.rgba)
+    if face.hair is not None:                  # seen by the camera, too soft to be felt
+        v, t = face.hair
+        spec.add_mesh(name='face_hair', uservert=v.ravel(), userface=t.ravel().astype(np.int32), inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
+        body.add_geom(name=prefix + 'head_hair', type=mujoco.mjtGeom.mjGEOM_MESH, meshname='face_hair', contype=0, conaffinity=0,
+                      group=1, rgba=[*face.hair_colour, 1])
     body.mass, body.ipos, body.inertia, body.iquat, body.explicitinertial = mass

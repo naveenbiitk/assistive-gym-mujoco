@@ -21,6 +21,8 @@ def with_faces(base):
             out = super().reset(seed=seed, options=options)
             m = self.sim.model                    # the gym's green ball in the mouth: a camera must not see it
             m.geom_rgba[m.body_mocapid[m.geom_bodyid] == self.target_mocap, 3] = 0.0
+            if self.face.hair is not None:        # the gym has painted it like skin
+                m.geom_rgba[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'human/head_hair'), :3] = self.face.hair_colour
             return out
 
         def model_variant(self, draws):
@@ -85,8 +87,10 @@ def head_turn(seed, angles):
     return float(rng.uniform(7, 12)), float(rng.uniform(0.7, 1.5)), by
 
 
+def turning(base):
+    """``base`` with new heads, and a person who turns the head once in the middle of the drink."""
+    return type('Turning' + base.__name__, (with_faces(base),), {'TURNS_HEAD': True})
+
+
 FacesGripEnv = with_faces(GripEnv)
-
-
-class TurningGripEnv(FacesGripEnv):
-    TURNS_HEAD = True
+TurningGripEnv = turning(GripEnv)

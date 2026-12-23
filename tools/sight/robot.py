@@ -9,6 +9,9 @@ from tools.sight.eyes import Eyes
 from tools.sight.way import PatientSips
 
 
+AVERAGE_MOUTH = (0.0, -0.08, 1.19)            # m, mean of the practice people
+
+
 class PatientArm(Arm):
     """Told everything, as in card 360, but with a person who may move: the reference for the seeing arm."""
 
@@ -26,22 +29,39 @@ class PatientArm(Arm):
 
     def __call__(self):
         self.replan_if_moved()
-        return super().__call__()
+        before = self.way.stage
+        action = super().__call__()
+        if before == 'follow' and self.way.stage == 'touch' and self.plan is not None:
+            # the head is somewhere else now: which posture near this one keeps the arm clear at the end?
+            new = self.look_ahead()
+            if new is not None and np.abs(new[3] - self.env.robot_joint_angles()).max() < 0.8:
+                self.plan = new
+        return action
 
     def report(self):
         out = super().report()
         return dict(out, pauses=self.way.pauses, stage=self.way.stage)
 
 
+class AverageArm(PatientArm):
+    """Never looks at the face: it gives the drink where an average person's mouth would be, looking straight ahead."""
+    NORMAL, UP = np.array([0, -1.0, 0]), np.array([0, 0, 1.0])
+
+    def __init__(self, env, **kw):
+        super().__init__(env, source=lambda: (np.array(AVERAGE_MOUTH), self.NORMAL, self.UP), **kw)
+
+
 class SeeingArm(PatientArm):
     """Told nothing about the person. ``places``: its cameras; ``blind_after``: s after which it no longer looks."""
     FIRST = 6                 # pictures before it plans
+    EVERY = 2                 # afterwards it looks at every second control step, five times a second
     SKIN = 0.008              # m: how far the skin may be from the nearest measured point
 
     def __init__(self, env, places=('chair',), calibrate=True, watch_cup=True, blind_after=None, perfect=False, **kw):
         self.eyes = Eyes(env, env.sim_seed, places=places, calibrate=calibrate, watch_cup=watch_cup, perfect=perfect)
         self.blind_after, self.ready, self.cloud = blind_after, False, None
-        self.errors, self.lost = [], 0
+        self.errors, self.lost, self.waited = [], 0, -1.0
+        self.merit = -1.0
         super().__init__(env, source=self.eyes.face, **kw)
         self.prepare_links()
 
@@ -54,17 +74,20 @@ class SeeingArm(PatientArm):
 
     def __call__(self):
         eyes, now = self.eyes, self.env.iteration * self.env.control_dt
-        if self.blind_after is None or now < self.blind_after or not self.ready:
+        if not self.ready or ((self.blind_after is None or now < self.blind_after) and self.env.iteration % self.EVERY == 0):
             eyes.look(learn=self.cup_is_far())
             self.lost += not eyes.found
         self.note()
         if not self.ready:
-            if eyes.finder.R is not None and eyes.finder.seen >= self.FIRST:
+            if eyes.finder.R is not None and eyes.finder.merit < eyes.finder.SURE:
+                eyes.finder.forget()                             # not sure that this is the face: look again from the start
+            elif eyes.finder.seen >= self.FIRST:
                 self.remember()
                 for _ in range(3):
                     self.way.watch()
                 self.ready = True
                 self.plan, self.planned_for = self.look_ahead(), self.way.told()[0]
+                self.waited, self.merit = now, eyes.finder.merit
             return np.zeros(self.env.action_robot_len, dtype=np.float32)
         return super().__call__()
 
@@ -89,9 +112,12 @@ class SeeingArm(PatientArm):
             self.hulls.append(np.unique(ConvexHull(v).equations.round(5), axis=0))
 
     def remember(self):
-        """The person as points: what the camera saw, and the whole known head where it was found."""
+        """The person as points: what the camera saw, the whole known head where it was found, and the other side of the
+        body, which the camera hardly sees, as the mirror image of the side it sees (the wheelchair's middle is x = 0)."""
         f = self.eyes.finder
-        p = np.vstack([self.eyes.points, f.v[f.model.skin] @ f.R.T + f.t])
+        head = f.v[f.model.skin] @ f.R.T + f.t
+        body = self.eyes.points[cKDTree(head).query(self.eyes.points)[0] > 0.04]
+        p = np.vstack([self.eyes.points, head, body * [-1, 1, 1]])
         cell = np.unique((p / 0.015).round().astype(int), axis=0, return_index=True)[1]
         self.cloud = p[cell]
         # single stray points are no person
@@ -119,7 +145,7 @@ class SeeingArm(PatientArm):
         true = lip(d.site_xpos[s], d.site_xmat[s].reshape(3, 3))
         cup = lip(*eyes.cup(d)) - true
         mouth = eyes.finder.mouth() - env.target_pos
-        self.errors.append((env.iteration, np.linalg.norm(mouth), np.linalg.norm(mouth - cup), eyes.finder.score, np.linalg.norm(true - env.target_pos)))
+        self.errors.append((env.iteration, np.linalg.norm(mouth), np.linalg.norm(mouth - cup), eyes.finder.trust, np.linalg.norm(true - env.target_pos)))
 
     def report(self):
         env, d = self.env, self.env.sim.data
@@ -132,7 +158,7 @@ class SeeingArm(PatientArm):
                     planned_clear=None if self.plan is None else round(float(self.plan[1]), 3), yaw=self.way.yaw,
                     pauses=self.way.pauses, stage=self.way.stage, mouth_mm_start=mm(e[5:10, 1]), mouth_mm=mm(close[:, 1]),
                     mouth_to_cup_mm=mm(close[:, 2]), mouth_to_cup_mm_90=round(1000 * float(np.percentile(close[:, 2], 90)), 1) if len(close) else -1.0,
-                    score_start=round(float(e[min(7, len(e) - 1), 3]), 2), score_least=round(float(e[:, 3].min()), 2), blind=self.lost)
+                    merit=round(float(self.merit), 2), trust_least=round(float(e[:, 3].min()), 2), blind=self.lost, waited=round(self.waited, 1))
 
     def close(self):
         self.eyes.close()
