@@ -42,7 +42,7 @@ ROOM = 0.06                                                             # m: the
 # other bodies (card 329): height and thickness of trunk and limbs, times the usual; the arm as usual
 BODIES = {'1.3 times thicker': (1.0, 1.3), '1.6 times thicker': (1.0, 1.6), '1.11 times taller': (1.11, 1.0), '0.89 times as tall': (0.89, 1.0)}
 CONDS.update({k: (k, *v, {}) for k, v in BODIES.items()})
-CONDS.update({'%g times thicker' % k: ('%g times thicker' % k, 1.0, k, {}) for k in (1.1, 1.2, 1.4, 1.5)})      # card 358
+CONDS.update({'%g times thicker' % k: ('%g times thicker' % k, 1.0, k, {}) for k in (1.1, 1.2, 1.4, 1.5, 1.8, 2.0)})      # card 358
 # other sleeves (card 345), usual body and arm: one property changed at a time, as in card 312
 SLEEVES = {'%s sleeve' % k: k for k in ('usual', 'narrow', 'wide', 'long', 'slippery', 'rough', 'stiff', 'heavy')}
 _ENVS = {}
@@ -178,7 +178,7 @@ def see_person(env, person, options=None):
 def for_thickness(u, times=1.0):
     """What a thicker arm asks for (card 358), as text for the way: one number, how much its largest radius is over a usual man's 4.3 cm, sets three distances.
     The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times."""
-    more = times * max(0.0, arm_radius(u) - USUAL)
+    more = times * max(0.0, arm_radius(u) - USUAL - 1e-6)
     return '|out=%.4f|ahead=%.4f|shift=%.4f' % (4 * more, 3 * more, 1.5 * more) if more else ''
 
 
