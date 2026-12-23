@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont                                     
 import run                                                                                               # noqa: E402
 
 FPS, SIZE = 12, (int(os.environ.get('WIDE', 460)), int(os.environ.get('HIGH', 520)))
-LOOK = dict(lookat=[0.0, -0.22, 0.78], distance=2.25, azimuth=float(os.environ.get('AZ', 58)), elevation=-10)
+LOOK = dict(lookat=[0.0, -0.25, 0.93], distance=float(os.environ.get('FAR', 2.6)), azimuth=float(os.environ.get('AZ', 42)), elevation=-9)
 
 
 def font(size):
@@ -37,7 +37,7 @@ def film(text):
             return
         if not r:
             m = s.m
-            m.vis.headlight.ambient[:], m.vis.headlight.diffuse[:] = 0.42, 0.42
+            m.vis.headlight.ambient[:], m.vis.headlight.diffuse[:] = 0.5, 0.45
             m.vis.quality.shadowsize = 4096
             r['r'], r['c'], r['o'] = mujoco.Renderer(m, SIZE[1], SIZE[0]), mujoco.MjvCamera(), mujoco.MjvOption()
             c = r['c']
