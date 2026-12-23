@@ -118,6 +118,9 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    t.ring = bool(more.get('ring', 0))                                  # stops by the whole ring (card 382)
+    t.sway, t.period, t.drop = more.get('sway', 0.0), more.get('period', 10), more.get('drop', 0.0)      # the hand sways, and goes lower, on the upper arm (card 382)
+    t.on, t.hold = more.get('on', 0.0), more.get('hold')                # goes on pulling while the sleeve is not up; stands still above this many N (card 382)
     if more.get('hand'):                                                # it knows how thick this person's hand is, not only a usual one's (card 358)
         t.size = next(float(u.sim.model.geom_size[g][0]) for g in u.human_geoms if u.sim.model.body(u.sim.model.geom_bodyid[g]).name.endswith('left_hand'))
     if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
@@ -270,6 +273,11 @@ def episode(job):
             env.unwrapped.__dict__.pop('init_robot_pose', None)
             env.reset(seed=person, options=arm)
         u, peak, steps = env.unwrapped, 0.0, 0
+        u.EPISODE_STEPS, e = type(u).EPISODE_STEPS + int(more.get('longer', 0)), env      # so many steps of 0.1 s more than the benchmark's 200
+        while e is not u:
+            if hasattr(e, '_max_episode_steps'):
+                e._max_episode_steps = u.EPISODE_STEPS
+            e = e.env
         t, wrist, moved, at = teacher_with(u, x, way, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0, 0
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))

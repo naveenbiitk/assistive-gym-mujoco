@@ -70,6 +70,12 @@ class PathTeacher(DressingTeacher):
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
         self.size = None                                         # m: the radius of this person's hand; None: a usual hand's (card 358)
+        self.on, self.extra = 0.0, 0.0                           # m: at the end of the path the hand goes on this far at most while the sleeve is not yet up (card 382)
+        self.hold = None                                         # N: no further along the path while the cloth presses harder than this (card 382)
+        self.ring = False                                        # stops when the whole middle ring is far enough up, also when the benchmark's two triangles miss the arm (card 382)
+        self.held = 0                                            # steps it stood still for that
+        self.sway, self.period = 0.0, 10                         # m, steps: on the upper arm the hand sways this far to both sides; cloth that slides around the arm holds less against sliding along it (card 382)
+        self.drop = 0.0                                          # m: on the upper arm the hand goes this much lower, so that the sleeve's under side is not pulled up against the arm (card 382)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -86,6 +92,10 @@ class PathTeacher(DressingTeacher):
         b = self.env
         if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
+        if self.ring and b.iteration > self.steps[1] and hasattr(b.sleeve, 'RING'):      # not in the look ahead, where the sleeve is a stiff piece
+            from tools.dressing_path.ring import ring_up
+            if ring_up(b)[0] >= self.up:
+                return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
         if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
@@ -107,7 +117,9 @@ class PathTeacher(DressingTeacher):
             goal = self._onto_the_hand(ee, wrist + 2.0 * palm * along, along)
             if goal is not None:
                 return self._move(goal - ee, d)
-        now = b.iteration - self.late
+        if self.hold and b.cloth_force_newtons > self.hold:      # stands still, and from 1 N more goes back along its path as fast as it came
+            self.held += 1 + (b.cloth_force_newtons > self.hold + 1)
+        now = b.iteration - self.late - self.held
         phase = float(np.interp(now, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
             s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
@@ -126,6 +138,15 @@ class PathTeacher(DressingTeacher):
             target = hand + (corner - hand) * phase
         else:
             target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
+            if self.on and phase >= 2.0:                         # the sleeve hangs behind the hand: go on along the upper arm, 4 mm a step
+                step = 0 if self.hold and b.cloth_force_newtons > self.hold else 0.004
+                self.extra = min(self.on, self.extra + step)
+                target = target + self.extra * _unit(shoulder - elbow)
+        if phase > 1.0 and (self.sway or self.drop):
+            upper = _unit(shoulder - elbow)
+            side = np.cross(upper, [0, 0, 1.0])
+            side = side / max(np.linalg.norm(side), 0.3)         # a hanging arm has no clear side: less of it
+            target = target + min(1.0, 5 * (phase - 1.0)) * (self.sway * np.sin(2 * np.pi * b.iteration / self.period) * side - np.array([0, 0, self.drop]))
         goal = target + self.offset
         if self.mobile:
             return self.stretch.action_toward(goal)
