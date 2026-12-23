@@ -54,21 +54,24 @@ def film(text):
         P.append((r['r'].render().copy(), abs(s.pull[:, 2].sum()) / s.will.weight))
     row = run.episode((int(person), '|'.join(way)), watch=shot)
     print(text, {k: row[k] for k in ('good', 'why', 'stands', 'fell', 'group', 'robot_work', 'time_up', 'error')}, flush=True)
-    return title, P
+    end = 'falls: the hips are below the seat, stopped here' if row['fell'] else 'stands' if row['stands'] else 'sits again, safe' if row['seat'] and way[0] == 'robot' else ''
+    return title, P, end
 
 
 def main():
     out, S = sys.argv[1], [film(t) for t in sys.argv[2:]]
-    n, F = min(max(len(p) for _, p in S) + FPS, int(float(os.environ.get('LAST', 99)) * FPS)), []
+    n, F = min(max(len(p) for _, p, _ in S) + FPS, int(float(os.environ.get('LAST', 99)) * FPS)), []
     for k in range(n):
         row = []
-        for title, p in S:
+        for title, p, end in S:
             im, pull = p[min(k, len(p) - 1)]
             im = Image.fromarray(im)
             d = ImageDraw.Draw(im)
             d.rectangle([0, 0, SIZE[0], 30], fill=(255, 255, 255))
             d.text((10, 7), title, fill=(20, 30, 45), font=font(15))
             d.text((10, SIZE[1] - 24), 'the robot carries %d %% of the weight' % round(100 * pull), fill=(200, 85, 5), font=font(13))
+            if end and k >= len(p) - FPS:
+                d.text((10, 38), end, fill=(170, 30, 30) if end.startswith('falls') else (20, 110, 60), font=font(15))
             row.append(np.asarray(im))
         F.append(np.hstack(row))
     pal = Image.fromarray(np.vstack(F[:: max(len(F) // 6, 1)][:6])).quantize(200, method=Image.Quantize.MEDIANCUT)
