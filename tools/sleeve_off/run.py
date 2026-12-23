@@ -113,13 +113,44 @@ class Walk:
         return self.at >= self.far[-1] and self.miss < 0.03
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None):
+def push_down(u, t, go, over, above, speed, out=1.0, until=0.15):
+    """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
+    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
+    s, e, w, tip = arm_line(u)
+    line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
+    base = u.robot_base_frame()[0] - s
+    points = u.sleeve.points('top', (*(out * base[:2] / np.linalg.norm(base[:2])), 1))      # the top, more on the robot's side than on the body's
+    goal = u.sleeve.positions()[points[1]] + [0, 0, above]
+    near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
+    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
+    for _ in range(150):
+        go(walk.action())
+        if walk.done:
+            break
+    u.sleeve.release()
+    u.sleeve.hold(points, ee())
+    top = u.sleeve.positions()[points[1]]
+    down = max(0.0, float((top - e) @ (s - e)) / float((s - e) @ (s - e)) - until) * (e - s)
+    walk = Walk(u, t, [ee() + down], speed)
+    for _ in range(80):
+        go(walk.action())
+        if walk.done:
+            break
+    u.sleeve.let_go()
+    walk = Walk(u, t, [ee() + [0, 0, over]])
+    for _ in range(15):
+        go(walk.action())
+
+
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = arm_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
+    if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
+        push_down(u, t, go, over, above, speed, out, until)
     points = u.sleeve.points(edge, side)
     away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
@@ -132,16 +163,19 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
             break
     u.sleeve.release()                                                  # the garment lets go of the shoulder end
     u.sleeve.hold(points, ee())
+    held_at = ee()
+    for _ in range(wait):                                               # the loose shoulder end slides down by itself
+        go(toward(u, t, held_at))
     base = u.robot_base_frame()[0] - tip
-    out = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
-    out = out / np.linalg.norm(out) * beyond + [0, 0, up]
+    away = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
+    away = away / np.linalg.norm(away) * beyond + [0, 0, up]
     if edge == 'top':
         pts = np.array([*line[near::-4], line[0]]) + ee() - line[near]      # the edge it holds goes back along the line
     else:                                                               # the cuff's middle goes round the elbow if it is still above it, then along the forearm
         c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
         above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
         pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + [tip + ee() - c]
-    walk, clear = Walk(u, t, [*pts, pts[-1] + out], speed, feel=feel), 0
+    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel), 0
     for k in range(STEPS):
         go(walk.action())
         clear = clear + 1 if rings(u) == 0 else 0                       # it sees that the arm is out of the sleeve, and goes on for a second

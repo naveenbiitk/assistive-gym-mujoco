@@ -68,6 +68,11 @@ class TwoGripSleeve(Sleeve):
         """From now on the shoulder end goes with ``place()``, a point of the upper arm, as if the rest of the garment held it there."""
         self.garment, self.from_garment = place, self.sim.data.mocap_pos[self.anchor_mocap] - place()
 
+    def let_go(self):
+        self.sim.data.eq_active[list(self.grab_eq.values())] = False
+        self._weigh(self.grab_eq, self.N_AROUND * self.RING)
+        self.from_hand = None
+
     def move_anchor(self, gripper):
         if self.garment is None:
             super().move_anchor(gripper)
