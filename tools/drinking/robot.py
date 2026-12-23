@@ -18,6 +18,11 @@ ARMS = ('Jaco', 'Sawyer', 'Panda', 'PR2', 'Baxter')
 
 
 def env_class(robot, cup='slanted'):
+    """The gym's drinking env with this robot. ``cup``: 'round' (the gym's), 'slanted', or 'fingers' (the slanted cup
+    held by the Jaco's own fingers, ``grip.py``)."""
+    if cup == 'fingers':
+        from tools.drinking.grip import GripEnv
+        return GripEnv
     base = getattr(importlib.import_module('assistive_mujoco.envs.drinking_envs'), 'Drinking%sEnv' % robot)
     return base if cup == 'round' else type('Drinking%sSlantedCupEnv' % robot, (base,), {'tool_class': SlantedCup})
 
@@ -36,6 +41,8 @@ class Arm:
     def __init__(self, env, ways=Sips, **kw):
         self.env = env
         n = env.sim.model.nv
+        self.hand = mujoco.mj_name2id(env.sim.model, mujoco.mjtObj.mjOBJ_BODY, env.robot.n(env.robot.tool_body))
+        self.look_at_cup()
         self.jp, self.jr = np.zeros((3, n)), np.zeros((3, n))
         pos, R = self.cup()
         self.way = ways(env, pos + RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2], -R[:, 2], **kw)
@@ -125,7 +132,7 @@ class Arm:
                 d.qpos[env.robot_qadr] = q0 + t * (first - q0)
                 mujoco.mj_kinematics(env.sim.model, d)
                 least = min(least, self.clearance(d))
-                R = d.site_xmat[env.tool_tip_site].reshape(3, 3)
+                R = self.cup(d)[1]
                 if np.degrees(np.arccos(np.clip(R[2, 1], -1, 1))) > 80 or R[2, 2] < -0.35:
                     least = min(least, -0.05)                        # that would spill
             swing = max(np.abs(a - b).max() for a, b in zip(postures, postures[1:]))
@@ -134,21 +141,28 @@ class Arm:
                 best = (score, least, first, postures[-1])
         return best
 
-    def cup(self):
+    def look_at_cup(self):
+        """How the cup sits in the hand now (it can shift a little when the fingers hold it)."""
         d, site = self.env.sim.data, self.env.tool_tip_site
-        return d.site_xpos[site].copy(), d.site_xmat[site].reshape(3, 3).copy()
+        H = d.xmat[self.hand].reshape(3, 3)
+        self.held = H.T @ (d.site_xpos[site] - d.xpos[self.hand]), H.T @ d.site_xmat[site].reshape(3, 3)
+
+    def cup(self, d=None):
+        """(place, axes) of the cup from the hand's pose and how the cup sits in it."""
+        d = self.env.sim.data if d is None else d
+        H = d.xmat[self.hand].reshape(3, 3)
+        return d.xpos[self.hand] + H @ self.held[0], H @ self.held[1]
 
     def error(self, d, lip, turned, W=0.12):
         """(what is missing to the wanted pose, its Jacobian) for the pouring lip and the turn of the cup; ``W`` m
         per rad weighs a turn against a shift."""
         env, dofs = self.env, self.env.robot_dofadr
-        pos, R = d.site_xpos[env.tool_tip_site], d.site_xmat[env.tool_tip_site].reshape(3, 3)
-        arm = RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2]
-        mujoco.mj_jacSite(env.sim.model, d, self.jp, self.jr, env.tool_tip_site)
-        jr = self.jr[:, dofs]
-        J = np.vstack([self.jp[:, dofs] + np.cross(jr.T, arm).T, W * jr])
+        pos, R = self.cup(d)
+        now = pos + RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2]
+        mujoco.mj_jac(env.sim.model, d, self.jp, self.jr, now, self.hand)
+        J = np.vstack([self.jp[:, dofs], W * self.jr[:, dofs]])
         turn = (turned * Rotation.from_matrix(R).inv()).as_rotvec()
-        return np.r_[_limit(lip - pos - arm, 0.03), W * _limit(turn, 0.25)], J
+        return np.r_[_limit(lip - now, 0.03), W * _limit(turn, 0.25)], J
 
     def push(self):
         """The person's push on the cup (N, world): what a force sensor in the wrist reads."""
@@ -163,7 +177,8 @@ class Arm:
         return total
 
     def __call__(self):
-        env, d = self.env, self.env.sim.data
+        env = self.env
+        self.look_at_cup()
         pos, R = self.cup()
         lip = pos + RIM_HEIGHT * R[:, 1] - RIM_RADIUS * R[:, 2]
         tilt = np.degrees(np.arccos(np.clip(R[2, 1], -1, 1)))
@@ -181,7 +196,7 @@ class Arm:
         if not behind:
             self.goal = tuple(np.copy(x) for x in self.way.next())
         self.way.feel(self.push())
-        e, J = self.error(d, self.goal[0], turned_for(*self.goal))
+        e, J = self.error(env.sim.data, self.goal[0], turned_for(*self.goal))
         A = J @ J.T + 1e-4 * np.eye(6)
         dq = J.T @ np.linalg.solve(A, e)
         if self.plan is not None:
