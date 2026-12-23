@@ -10,13 +10,15 @@ class Lift(before.Ours):
 
     def start(self):
         super().start()
-        self.ref = 0.0
+        self.ref, self.most_lift = 0.0, 0.0
 
     def want(self, t, p, v, dt):
         if self.lift < 0.10 * self.weight and self.back is None and t < 3.0:
             self.ref = min(self.ref, p[:, 2].mean() - self.p0[:, 2].mean())
         self.more['off'] = self.ref - 0.035
-        return super().want(t, p, v, dt)
+        f = super().want(t, p, v, dt)
+        self.most_lift = max(self.most_lift, self.lift / self.weight)
+        return f
 
 
 WAYS = dict(before.WAYS, ours=Lift, before=before.Ours)

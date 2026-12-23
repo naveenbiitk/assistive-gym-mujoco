@@ -236,6 +236,7 @@ class Place:
         self.catching = self.closing = False
         self.shut, self.short, self.tension, self.belt0 = False, 0.0, 0.0, 0.0
         self.pulled = np.zeros(len(STATIONS))
+        self.load, self.belt_kg = 0.0, float(m.body_mass[np.r_[self.belt_bodies, self.handle]].sum())      # share of the belt's weight that hangs on the gripper
         self.pull = np.zeros((4, 3))                                   # N on every handle now
         self.now = dict.fromkeys(('belt', 'grip', 'arm', 'chair', 'stand', 'floor'), 0.0)
         self.peak, self.stage = {}, ''
@@ -372,6 +373,7 @@ class Place:
 
     def let_go(self, i=None):
         self.d.eq_active[self.grips.ravel() if i is None else self.grips[i].ravel()] = False
+        self.load = min(self.load, self.held() / len(self.hold))
 
     def latch(self):
         """The stand's catch closes on the gripper, and whoever carried it lets go."""

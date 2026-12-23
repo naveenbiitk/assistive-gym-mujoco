@@ -58,6 +58,10 @@ class Plan:
         c = np.r_[a[0], np.diff(a)]
         return np.array([x, y, z]), turn(tilt), np.r_[c, c]
 
+    def over_there(self, stand):
+        """Between the stand and the person's side, behind the chair."""
+        return np.array([-self.far + 0.08, stand[1] - 0.31, max(self.at(0)[0][2], stand[2]) + 0.10])
+
     def shut(self):
         """The hinges' angles that press the two ends together: bent a little further than where they meet."""
         a = self.P[-1][:4]
@@ -161,7 +165,12 @@ class Routine:
                 s.let_go()
                 self.go('pick up', 0.8, self.line(self.over(0.03, dx, dz)))
         self.log.update(magnets=s.held(), picks=self.tries)
-        self.go('pick up', 1.5, self.line(self.over(0.20)))
+        up, high = self.line(self.over(0.20)), self.over(0.20)[0][2] - self.aim[0][2]
+
+        def lift(u):
+            s.load = s.held() / len(s.hold) * min(u * high / 0.02, 1.0)      # the belt's weight comes on to the hand: its force sensor shows it
+            return up(u)
+        self.go('pick up', 2.0, lift)
         return s.held() >= 12 or self.fail('the belt was not picked up')
 
     def bring(self):
@@ -169,7 +178,7 @@ class Routine:
         s, pl = self.s, self.plan
         s.wish.lean = PP.FORWARD
         a = pl.at(0, -pl.far)
-        high = (np.array([a[0][0], s.p0[1] - 0.15, max(a[0][2], s.p0[2] + 0.2)]), a[1], a[2])
+        high = (pl.over_there(s.p0), turn(np.pi / 4), a[2])
         self.go('bring', 2.5, self.line(high))
         self.go('bring', 2.5, self.line(a))
         return True
@@ -257,7 +266,7 @@ class Routine:
         self.go('leave', 3.0, lambda u: pl.at(0, -pl.far * u))
         s.wish.lean = PP.UPRIGHT
         a = self.aim
-        high = (np.array([a[0][0], s.p0[1] - 0.15, max(a[0][2], s.p0[2] + 0.2)]), a[1], a[2])
+        high = (pl.over_there(s.p0), turn(np.pi / 4), a[2])
         self.go('put away', 2.5, self.line(high))
         self.go('put away', 2.5, self.line(self.over(0.10)))
         self.go('put away', 1.5, self.line(self.over(0.004)))
@@ -280,13 +289,13 @@ class Routine:
         return s.robot.take_handles(self) or self.fail('the hooks did not reach the handles')
 
     def tug(self, force=150.0, name='test pull'):
-        """Pulls on both handles, up and a little forward, before anybody is lifted: how far does the belt give way? The robot sees that from its own joints."""
+        """Pulls on both handles, up and a little forward, before anybody is lifted: how far does the belt give way, m? The robot sees that from its own joints."""
         s = self.s
         s.stage = name
         at = lambda: s.robot.tips()[0] if s.robot is not None else np.array([s.point(0), s.point(3)])     # noqa: E731
         way = np.array([0, -math.sin(0.3), math.cos(0.3)])
         p = None
-        for f, seconds in ((0.1, 0.3), (1.0, 1.0), (1.0, 0.7)):
+        for f, seconds in ((0.1, 0.3), (1.0, 0.8), (1.0, 0.5)):
             f0 = np.linalg.norm(s.pull[0])
             for u in np.linspace(0, 1, int(seconds / 0.01)):
                 s.pull[[0, 3]] = way * (f0 + (f * force / 2 - f0) * smooth(u))
@@ -294,10 +303,32 @@ class Routine:
             if p is None:
                 p = at()
         gave = at() - p
-        for u in np.linspace(1, 0.05, 40):
+        for u in np.linspace(1, 0.05, 30):
             s.pull[[0, 3]] = way * force / 2 * u
             s.step(0.01, watch=self.watch)
-        return float(gave[:, 2].max()), float(gave[:, 2].min())
+        return float(gave[:, 2].max())
+
+    def test(self):
+        """Does it hold? The strap has loosened since the person sat up: the buckle's motor feels that and winds in again. Then a pull on both handles; the belt gives way too much: tighter, once more."""
+        s, g = self.s, self.more.get
+        s.stage = 'tighten again'
+        self.log['loose'], self.log['tighter'] = s.tension, 0
+        want = g('snug', 50.0)
+        for n in range(4):
+            if not s.shut:
+                return self.fail('the buckle is open')
+            force = s.tension
+            while force < want and s.short < 0.40:
+                s.tighten(0.0003)
+                s.step(0.01, watch=self.watch)
+                force += 0.1 * (s.tension - force)
+            s.step(0.2, watch=self.watch)
+            self.log['gave'] = self.tug()
+            if self.log['gave'] < g('gives', 0.04):
+                break
+            s.stage, want, self.log['tighter'] = 'tighten again', want + 20.0, n + 1
+        self.log['tight'] = s.tension
+        return True
 
     def stand(self, **more):
         """Card 367's way: a light pull forward, then a lift that grows only while the person does not come up. Ends when they have stood for 4 s, sit again, or fall."""
@@ -308,7 +339,7 @@ class Routine:
         s.wish = P = Wish(w, s.who, s.d.time + s.who.get('wait', 0.3))
         s.t0 = float(s.d.time)
         hands = WAYS[more.pop('help', 'ours')](s, **more)
-        mem = dict(since=None, low=9.0, high=0.0, up_at=None, drop=0.0, bump=0.0, z=w.d.xpos[w.hips][2], work=0.0, belt=-9.0, pull=0.0, hook=0.0, quiet=0.0)
+        mem = dict(since=None, low=9.0, high=0.0, up_at=None, drop=0.0, bump=0.0, z=w.d.xpos[w.hips][2], work=0.0, belt=-9.0, pull=0.0, hook=0.0, quiet=0.0, steady=9.0)
         up0 = float(w.d.subtree_com[w.root][2])
 
         def look(s):
@@ -320,6 +351,8 @@ class Routine:
                 mem['belt'] = max(mem['belt'], s.belt()[0])
                 f = np.linalg.norm(s.robot.pulling() if s.robot is not None else s.pull[[0, 3]], axis=1)
                 mem['pull'], mem['hook'] = max(mem['pull'], f.sum()), max(mem['hook'], f.max())
+                if s.robot is not None:
+                    mem['steady'] = min(mem['steady'], s.robot.steady())
                 if mem['high'] > 0.2 and share < 0.1:
                     mem['bump'] = max(mem['bump'], -vz)
                 ok = share > 0.9 and abs(s.lean()) < 0.35
@@ -337,5 +370,81 @@ class Routine:
         end = 'stands' if stands else 'falls' if fell else 'sits again' if abs(P.share()) < 0.12 else 'half way'
         self.hands = hands
         self.log[name] = dict(end=end, time=mem['up_at'], work=mem['work'] / gain if stands else None, belt=mem['belt'], pull=mem['pull'] / w.weight, hook=mem['hook'], drop=mem['drop'], bump=mem['bump'], high=mem['high'],
-                              lift=float(hands.lift) if hasattr(hands, 'lift') else None)
+                              lift=float(hands.most_lift) if hasattr(hands, 'most_lift') else None, steady=mem['steady'] if s.robot is not None else None)
         return stands
+
+    # ------------------------------------------------------------- all of it
+    def links(self):
+        yield 'pick up', self.pick
+        yield 'put on', lambda: self.bring() and self.round()
+        yield 'fasten', lambda: self.fasten() and self.leave()
+        yield 'handles', self.take_handles
+        if self.checks:
+            yield 'test', self.test
+        yield 'stand', self.get_up
+
+    def run(self):
+        """One link after the other; stops at the first that breaks."""
+        s, self.link = self.s, ''
+        for name, link in self.links():
+            self.link = name
+            ok = link()
+            if name == 'fasten' and ok:
+                look, P = s.looks(), s.peak
+                self.log.update(look=look, press=max([v['together'] for k, v in P.items() if k in ('bring', 'behind the back', 'round the waist', 'buckle')] + [0.0]), touch=max(v['grip'] + v['arm'] for v in P.values()), chair=max(v['chair'] for v in P.values()), loose=s.tension)
+                from run import HIGH, LOW, ROBOT_N
+                why = ('presses over 10 N while it goes on' if self.log['press'] > ROBOT_N or self.log['touch'] > ROBOT_N else 'not all round' if look['around'] < 0.95 else 'twisted' if look['upright'] < 0.5 else
+                       'not at the waist' if not -LOW <= look['at'] <= HIGH else '')
+                if why:
+                    self.bad = why                                     # it goes on, but the try does not count as good
+                self.log['on'] = int(not why)
+            if not ok:
+                return False
+        self.link = ''
+        return True
+
+    def get_up(self):
+        s = self.s
+        s.t_up = float(s.d.time)
+        ways = dict(ours='ours', nochecks='ours', joined='before')
+        w = s.will
+        soles = [s.m.geom(w.m.geom(g).name).id for g in w.sole.ravel()]
+        self.tries = 0
+        for n in range(1 + (int(self.more.get('again', 1)) if self.checks else 0)):
+            self.tries += 1
+            feet = s.d.geom_xpos[soles].copy()
+            ok = self.stand(name='stand up %d' % (n + 1), help=ways[self.more.get('way', 'ours')], again=n)
+            slip = np.linalg.norm((s.d.geom_xpos[soles] - feet)[:, :2], axis=1).reshape(2, 4)
+            L = self.log['stand up %d' % (n + 1)]
+            L['slip'], self.last = float(np.median(slip, axis=1).max()), L
+            if ok or L['end'] != 'sits again':
+                break
+            if self.checks and n < self.more.get('again', 1):
+                s.stage = 'rest'
+                s.wish = PP.Sit(w, PP.UPRIGHT)
+                s.pull[[0, 3]] = [0, 0, 5.0]
+                s.step(2.0, watch=self.watch)
+        ribs = s.belt()[2]
+        why = ('falls' if L['end'] == 'falls' else 'sits again' if L['end'] == 'sits again' else 'does not get up' if not ok else 'the belt slides up to the ribs' if L['belt'] > ribs - 0.02 else 'the feet slide' if L['slip'] > 0.05 else
+               'drops on the way' if L['drop'] > 0.25 else 'the robot presses on the person' if max(v['arm'] + v['grip'] for k, v in s.peak.items() if k.startswith(('stand up', 'test', 'take'))) > 10 else '')
+        return not why or self.fail(why)
+
+    def row(self):
+        """What came out, for the table."""
+        L, r = self.log, dict(link=self.link, why=self.why)
+        if self.why == '' and getattr(self, 'bad', ''):
+            r.update(link='put on', why=self.bad)
+        r['good'] = int(not r['why'])
+        mm = lambda x: round(1000 * x)                                                                   # noqa: E731
+        for k, name, f in (('magnets', 'magnets', int), ('picks', 'picks', int), ('presses', 'presses', int), ('on', 'on', int), ('press', 'press_n', lambda x: round(x, 1)), ('touch', 'robot_n', lambda x: round(x, 1)), ('chair', 'chair_n', lambda x: round(x, 1)), ('snug', 'snug_n', round),
+                           ('loose', 'loose_n', round), ('tight', 'tight_n', round), ('tighter', 'tighter', int), ('gave', 'gave_mm', mm), ('hook_tries', 'hook_tries', int)):
+            if k in L:
+                r[name] = f(L[k])
+        if 'look' in L:
+            r.update(at_mm=mm(L['look']['at']), around=round(L['look']['around'], 2), upright=round(L['look']['upright'], 2))
+        if hasattr(self, 'last'):
+            s, U = self.s, self.last
+            r.update(stands=int(U['end'] == 'stands'), fell=int(U['end'] == 'falls'), tries=self.tries, first_end=L['stand up 1']['end'], first_high=round(L['stand up 1']['high'], 2), time_up='' if U['time'] is None else round(U['time'], 2), pull=round(U['pull'], 3),
+                     hook_n=round(U['hook']), robot_work='' if U['work'] is None else round(U['work'], 3), belt_mm=mm(U['belt']), ribs_mm=mm(s.belt()[2]), slip_mm=mm(U['slip']), drop=round(U['drop'], 2), bump=round(max(L['stand up %d' % (i + 1)]['bump'] for i in range(self.tries)), 2),
+                     chest_n=round(max(v['chest'] for k, v in s.peak.items() if k.startswith('stand up'))), steady_mm='' if U.get('steady') is None else mm(U['steady']))
+        return r
