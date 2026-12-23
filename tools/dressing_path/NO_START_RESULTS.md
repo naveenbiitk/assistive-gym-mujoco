@@ -13,6 +13,7 @@ For some people with thick arms the scene draws 100 postures for the robot and r
 200 practice people, every attempt written down. 16 had no start, all men: 14 of 100 with the Jaco, 2 of 100 with the Panda.
 
 - With the Jaco, 1,399 of the 1,400 rejected attempts have the robot's own hand closer than 5 cm to the person, 1,397 times a finger beside the person's hand. The place and direction of the robot's hand are fixed at the start, so its fingers are at the same spot in every attempt, 20 to 50 mm from the thick hand. No other posture of the arm can repair that.
+- The hand is the main cause, not the only thing in every rejection. The count takes the hand first. In 511 of the 1,600 rejected attempts another link of the arm was closer than 5 cm as well (395 of 1,400 with the Jaco, mostly its third link beside the forearm, and 116 of 200 with the Panda). Every one of the 16 people also has attempts, at least 18 of 100, that only the hand rejects.
 - With the Panda it is the same in 160 of 200 attempts. In 36 a moving link of the arm is too close, in 4 the robot touches itself.
 - The wheelchair was never the reason.
 
@@ -47,16 +48,18 @@ It said that a person who has a start is treated exactly as before. 279 of the 2
 
 ## The 5 cm hold only at the check
 
-Seen after the plan was committed, on the 200 practice people (laptop, `results/no_start_gap.csv`). Between the check and the pull the sleeve hangs still for one second, and in this second the person's hand rises by about 5 cm (36 to 64 mm), for everybody, with and without this change. The robot's hand moves less than 2 mm. We did not look for the cause.
+Seen after the plan was committed, set-up only, no pull. Between the check and the pull the sleeve hangs still for one second, and in this second the person's hand rises by about 5 cm (35 to 64 mm), for all of these thick people, with and without this change. The robot's hand moves less than 2 mm. The cause was found afterwards in card 370: with arms and body 1.6 times thicker the upper arm starts 13 to 15 mm inside the chest and is pushed out. Usual arms do not rise.
 
-| Closest moving part of the robot to the person | People | At the check | When the pull begins | Under 1 cm then |
+| Closest moving part of the robot to the person, the 300 people of the test | People | At the check | When the pull begins | Under 1 cm then |
 |---|---:|---:|---:|---:|
-| Jaco, start as before | 86 | middle 90 mm, at least 50 | middle 51 mm, one already touches | 6 |
-| Jaco, higher start | 14 | middle 77 mm, at least 59 | middle 28 mm, at least 7 | 3 |
-| Panda, start as before | 98 | middle 113 mm, at least 53 | middle 66 mm, at least 2 | 3 |
-| Panda, higher start | 2 | 83 and 85 mm | 31 mm for both | 0 |
+| Jaco, start as before | 134 | middle 97 mm, at least 50 | middle 54 mm, one touches | 9 |
+| Jaco, higher start | 16 | middle 69 mm, at least 55 | middle 23 mm, at least 1 | 4 |
+| Panda, start as before | 146 | middle 112 mm, at least 50 | middle 66 mm, one touches | 10 |
+| Panda, higher start | 4 | middle 131 mm, at least 80 | middle 131 mm, at least 35 | 0 |
 
-So the people with a higher start pass the check, but begin with less room than most others. Of the two in the test who are still missed, one has its greatest force, 23 N from the robot, in the very first reading. If 5 cm are meant for the whole start, the check has to look at the arm after this second.
+These are measured on the Nano with the full set-up of the runs, with the fitted mount and the posture chosen by the look ahead (`results/no_start_gap_test.csv`). The first version of this text had 28 and 51 mm for the Jaco, from the 200 practice people and without these two steps. Measured again with both, the practice people give the same 28 and 51 mm (`results/no_start_gap.csv`), because the closest part is nearly always the robot's hand, whose place is fixed.
+
+So the people with a higher start pass the check, but with the Jaco they begin with less room than most others. Of the two in the test who are still missed, one has its greatest force, 23 N from the robot, in the very first reading. If 5 cm are meant for the whole start, the check has to look at the arm after this second.
 
 ## Limits
 
@@ -69,8 +72,8 @@ So the people with a higher start pass the check, but begin with less room than 
 
 `python -m tools.dressing_path.no_start marks --out tools/dressing_path/results/no_start_test_a.csv tools/dressing_path/results/no_start_test_b.csv`
 
-Rows: `results/no_start_people.csv`, `no_start_attempts.csv` (the look), `no_start_practice.csv`, `no_start_usual.csv`, `no_start_test_a.csv`, `no_start_test_b.csv`, `no_start_gap.csv`. Nano jobs 79, 80, 82, 84 and 86, 74 minutes together.
+Rows: `results/no_start_people.csv`, `no_start_attempts.csv` (the look), `no_start_practice.csv`, `no_start_usual.csv`, `no_start_test_a.csv`, `no_start_test_b.csv`, `no_start_gap.csv`, `no_start_gap_test.csv`. Nano jobs 79, 80, 82, 84 and 86, 74 minutes together, and 89 for the gap, 13 minutes.
 
-Not reviewed yet.
+Reviewed once by Codex: holds with caveats. The count of the other links and the gap with the full set-up are its corrections.
 
 Signed: Claude (Anthropic), on Naveen's laptop
