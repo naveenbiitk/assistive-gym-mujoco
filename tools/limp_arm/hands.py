@@ -82,7 +82,8 @@ class Hold(Scene):
             self.pulls = float(u @ (self.felt_pull - [0, 0, self.guess]))             # what the shoulder must feel along the upper arm, from the hand's own force and the arm's weight
             over = self.pulls / self.guess - w['most']
             self.give = min(0.2, max(0.0, self.give + STEP * (min(w['yields'], 1.0 * over) if over > 0 else -w['back'] if over < -0.1 else 0.0)))
-        return self.at + self.give * (S - H) / np.linalg.norm(S - H)
+        self.sag += STEP / 0.5 * (0.8 * max(0.0, float(self.felt_pull[2])) / w['spring'] * self.level - self.sag)       # above the lap, higher by most of what the spring sinks under the arm's weight
+        return self.at + self.give * (S - H) / np.linalg.norm(S - H) + [0, 0, self.sag]
 
     def feel(self, f):
         self.felt_pull += STEP / 0.05 * (f - self.felt_pull)
@@ -100,7 +101,7 @@ class Hold(Scene):
             d.qfrc_applied[self.dof] = q[self.dof]
 
     def take(self, yes=True):
-        self.holds, self.give, self.felt_pull, self.turned, self.level, self.still, self.toward = yes, 0.0, np.zeros(3), None, False, False, None
+        self.holds, self.give, self.felt_pull, self.turned, self.level, self.still, self.toward, self.sag = yes, 0.0, np.zeros(3), None, False, False, None, 0.0
 
     def seen(self):
         return self.arm()
@@ -459,12 +460,14 @@ class Hands(Hold):
         return x + np.interp(s, far, up) * (0.5 * R[:, 2] + 0.5 * np.array([0, 0, 1.0])), R
 
     def clear(self, x, gap=0.042):
-        """The clamp's place ``x``, moved out of the forearm and the upper arm where it is too near to their skin; at a bent elbow, to the inner side."""
+        """The clamp's place ``x``, moved away from the forearm, the upper arm and the shoulder where it is too near to their skin; at a bent elbow, to the inner side."""
         S, E, W, H = self.seen()
         a, b = (E - W) / np.linalg.norm(E - W), (S - E) / np.linalg.norm(S - E)
         inner = b - a + np.array([0, 0, 0.3])
-        for _ in range(2):
-            for p, q, r in ((W, E, self.radius['fore']), (E, S, self.radius['upper'])):
+        g = self.m.geom(PREFIX + 'left_shoulders').id
+        c, z = self.d.geom_xpos[g] + self.wrong, self.d.geom_xmat[g].reshape(3, 3)[:, 2] * self.m.geom_size[g][1]
+        for _ in range(3):
+            for p, q, r in ((W, E, self.radius['fore']), (E, S, self.radius['upper']), (c - z, c + z, float(self.m.geom_size[g][0]))):
                 u = q - p
                 k = p + u * float(np.clip((x - p) @ u / (u @ u), 0, 1))
                 d = x - k

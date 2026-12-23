@@ -143,6 +143,27 @@ class Robot:
         d.qpos[self.adr] = np.clip(d.qpos[self.adr] + dq, -LIMIT + 0.03, LIMIT - 0.03)
         return float(np.linalg.norm(e[:3])), float(np.linalg.norm(e[3:]))
 
+    def settle(self, m, d, x, R, tries=14):
+        """The posture to start in: of several, one that reaches the tool's place, far from the joints' ends and from everything else, and near the usual posture."""
+        rng, best = np.random.default_rng(369), None
+        for k in range(tries):
+            d.qpos[self.adr] = np.clip(self.rest + (rng.normal(0, 0.5, 7) if k else 0), -0.9 * LIMIT, 0.9 * LIMIT)
+            for i in range(120):
+                mujoco.mj_kinematics(m, d)
+                mujoco.mj_comPos(m, d)
+                e = self.follow(m, d, x, R, np.zeros(7), 0.2, 0.3)
+                if i > 40 and e[0] < 1e-4 and e[1] < 1e-3:
+                    break
+            q = d.qpos[self.adr].copy()
+            mujoco.mj_kinematics(m, d)
+            mujoco.mj_collision(m, d)
+            mujoco.mj_comPos(m, d)
+            self.clear(m, d, 0.0)
+            bad = 20 * e[0] + 4 * e[1] + 10 * max(0.0, 0.03 - self.room) + 2 * max(0.0, 0.15 - float(np.min(1 - np.abs(q) / LIMIT))) + 0.1 * float(np.linalg.norm(q - self.rest))
+            if best is None or bad < best[0]:
+                best = bad, q
+        return best[1]
+
     def push(self, m, d, wrench, at, away, w):
         """The joints' torques that push with ``wrench`` (N and Nm) at the tool's point ``at``, keep the links clear and the spare joint calm."""
         J, q, v = self.jacobian(m, d, at), d.qpos[self.adr], d.qvel[self.dof]
@@ -204,13 +225,8 @@ class Arms(Hands):
         at = self.root(self.at, self.R, self.jaws.want)
         for r, x in zip((self.a, self.b), self.wrists(at, self.R)):
             self.d.qpos[r.cadr] = self.d.ctrl[r.cact] = r.stand(x)
-        for r, x, R in ((self.a, self.root(self.at, self.R, self.jaws.want), self.R), (self.b, self.cx, self.cR)):
-            self.d.qpos[r.adr] = r.rest
-            for k in range(150):
-                mujoco.mj_kinematics(self.m, self.d)
-                mujoco.mj_comPos(self.m, self.d)
-                if r.follow(self.m, self.d, x, R, np.zeros(7), 0.05)[0] < 1e-4 and k > 60:
-                    break
+        for r, x, R in ((self.a, at, self.R), (self.b, self.cx, self.cR)):
+            self.d.qpos[r.adr] = r.settle(self.m, self.d, x, R)
         self.away, self.ticks, self.off_a, self.off_b, self.cv, self.last_c = [np.zeros(7), np.zeros(7)], 0, 0.0, 0.0, np.zeros(3), self.cx.copy()
 
     def wrists(self, at, R):
