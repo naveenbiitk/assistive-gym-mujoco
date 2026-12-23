@@ -64,6 +64,7 @@ class Way:
     ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
     lay_ridge: Optional[float] = None      # the same as lay, for such a body
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
+    sees: Optional[float] = None           # a camera sees the blanket's edge and the chin in one picture, wrong by this much (m); None: the stop relies on `wrong`
     density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
     friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
@@ -222,6 +223,7 @@ class Cover:
         self._stage()
         self.area = Area(self)
         self.off = shift(seed, way.wrong)                                # where the robots take the person to be, minus where the person is
+        self.eye = self.off if way.sees is None else shift(seed + 10 ** 6, way.sees)      # the same for the place where the edge has to stop
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
         self.now = self.pull = 0.0
         self.forces, self.sim.on_substep = None, self._feel
@@ -316,7 +318,7 @@ class Cover:
         """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
         V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
         k = np.argsort(V[:, 0])
-        return float((self.area.chin + self.off[1] - np.interp(self.area.chin_x + self.off[0], V[k, 0], V[k, 1])).min())
+        return float((self.area.chin + self.eye[1] - np.interp(self.area.chin_x + self.eye[0], V[k, 0], V[k, 1])).min())
 
     def run(self, watch=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
