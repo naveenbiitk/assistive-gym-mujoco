@@ -2,7 +2,7 @@
 
 Plan and marks: `CYCLE_PLAN.md`, pushed before the test. 70 new people (6000 to 6069) in seven poses, three body parts each, MuJoCo 4.2.0, laptop, one run. Runs: `results/cycle_test.csv`; numbers: `python -m tools.towel.cycle_check tools/towel/results/cycle_test.csv`.
 
-**Before.** Two Stretch robots could lay a towel over one body part (`RESULTS.md`), but that was all. A towel that lies there has to be taken again, and its edge lies on the skin or on the bed. Driving the laying path backwards works in 1 % of the runs: in 195 of 210 there is no place for both fingers under the edge where the robots let go.
+**Before.** Two Stretch robots could lay a towel over one body part (`RESULTS.md`), but that was all. A towel that lies there has to be taken again, and its edge lies on the skin or on the bed. Driving the laying path backwards works in 1 % of the runs: in 195 of 210 the robots do not get both hands on the edge where they let go (in 61 of them there is no place for a hand at all).
 
 **Changed.**
 - The robots look for a place where the edge hangs free, like a tent between body and mattress, and take it only there. The first hand lifts the edge, then the second hand gets under the lifted edge.
@@ -10,7 +10,7 @@ Plan and marks: `CYCLE_PLAN.md`, pushed before the test. 70 new people (6000 to 
 - The robots look while they move: they stop when the part is bare or covered, and correct the edge before they let go.
 - The set-up: the robots stand 10 cm closer to the bed, so that both reach its middle. The table at the foot end touches the mattress.
 
-**Result: positive against the simple way, but one of the five marks is missed.** All steps are good in **72 % (151 of 210)**. The towel presses with more than 10 N a little too often.
+**Result: positive against the simple way, but one of the five marks is missed.** By our marks **72 % (151 of 210)** are good. The towel presses with more than 10 N a little too often.
 
 | Good in all steps | Backwards | **Ours** | Same moves, ideal hands | Ours, edge 1 cm wrong | Ours, edge 2 cm wrong |
 |---|---:|---:|---:|---:|---:|
@@ -29,16 +29,18 @@ Plan and marks: `CYCLE_PLAN.md`, pushed before the test. 70 new people (6000 to 
 
 **How mark 4 was counted.** 16 runs (7.6 %) went over 10 N while the towel was folded back, laid again or taken off. Two more, both with person 6023, stopped in the first laying with 43 and 40 N on the person. My runner calls them "error" and first did not count them. The plan says "all the time", so they count.
 
+**A stricter count after the review.** Codex counted all 1,050 rows again and found every number right, but three gaps in what "good" asks. The 210 runs were done once more with three more measures; all other numbers came out the same (`results/cycle_strict.csv`). Asked now as well: the first laying is good by its own marks, the part stays covered until a hand really holds the towel again, at least half of the folded towel lies over the mattress and not beside the bed, at least half of the towel ends over the table. **150 of the 151 good runs pass this too (71 %).** The one that does not covered only 86 % at the first laying.
+
 **How it works now.** The towel presses with 6 N (median). The whole task takes about 2.5 minutes of simulated time, without the washing. 94 % of the takes are done with two hands (580 of 614). People on their back: 82 % (98 of 120). On the side or curled up: 59 % (53 of 90). Worst is the left side, 43 % (13 of 30). In 150 of the 151 good runs the first laying was good too, by the marks of `TOWEL_PLAN.md`.
 
 **What goes wrong** (59 runs, some for more than one reason)
 - 30 times less than 90 % of the part is covered the second time; in 18 of them it is still 80 to 90 %.
 - 16 times over 10 N, up to 49 N: 8 times while the towel is laid again, 4 times while it is taken off, 3 times while it is folded back, once while it is taken.
-- 8 times the towel slides to the floor, 7 times the edge ends on the face (4 to 45 % of the head).
+- 8 times the towel slides to the floor, 7 times the towel covers more than 2 % of the head at some moment, seen from above (4 to 45 %).
 - 5 times a robot touches the person, with 12 to 38 N. Two of these are in the first laying, by the fingers: in the one case that was looked at, in practice, the cause is that the robots stand closer.
-- **Real hands cost something.** The same moves with ideal hands are better in 24 people and worse in 9 (p = 0.014). In practice there was no difference. Ideal hands also fail in 20 %, so that part is the towel and the path, not the grip.
+- **Real hands cost something.** The same moves with ideal hands are better in 24 people and worse in 9 (p = 0.014). In practice there was no difference. Ideal hands also fail in 20 %, so the grip alone does not explain the misses. They also reach farther and choose their places differently, so the difference is not the cost of real fingers alone.
 
-**Touching was checked twice**, by contact at every physics step (all robot parts, the first laying included) and by distance at every control step (gripper and wrist, after the first laying). In all 151 good runs no robot part touched the person, after the first laying none touched the bed either, and the grippers stayed at least 3 mm away from both.
+**Touching was checked twice**, by contact at every physics step (all robot parts, the first laying included) and by distance at every control step (gripper and wrist, after the first laying). In all 151 good runs no robot part touched the person, after the first laying no force on the bed was recorded, and the grippers stayed at least 3 mm away from both.
 
 **The robots have to see the edge.** 1 cm wrong costs little (69 %). 2 cm wrong costs clearly (60 %; p = 0.006), and a robot then touches the person in 7 % of the runs (15 of 210).
 
@@ -53,7 +55,7 @@ Plan and marks: `CYCLE_PLAN.md`, pushed before the test. 70 new people (6000 to 
 | Three times as many extra friction steps | 78 % (94) |
 | More slippery towel (friction 0.3, not 0.45) | 71 % (85) |
 
-**The towel has to lie still, or nothing works.** With MuJoCo's usual friction a towel that nobody touches creeps 2 to 21 cm in 20 seconds (six cases) and is soon on the floor. That is why the row above says 3 %. A real towel does not creep, so we switch on ten extra friction steps (`noslip_iterations`), for all versions. More steps change nothing, and a more slippery towel costs little. The earlier towel test (`RESULTS.md`) ran without these steps; whether its 95 % changes with them was not checked.
+**The towel has to lie still, or nothing works.** With MuJoCo's usual friction a towel that nobody touches creeps 2 to 21 cm in 20 seconds (six cases) and is soon on the floor. That is why the row above says 3 %. A real towel on a bed hardly creeps, so we switch on ten extra friction steps (`noslip_iterations`), for all versions. With three times as many the rate is nearly the same (76 and 78 %), but 29 of the 120 single runs end differently. **The extra steps also act on the robots' motors**, because our simulator models a motor as joint friction (found after the test, card #381); how much of the gain comes from there is being checked. The earlier towel test (`RESULTS.md`) keeps its rate with these steps: 96 % (101) without, 95 % (100) with them, the same 105 runs (card #381).
 
 **Tried in practice and dropped:** leading the other edge (1 good of 16); a towel of 70 or 90 cm for the middle (45 and 57 %; 80 cm: 68 %); letting the folded towel come back farther from the foot end (45 to 48 %); slower hands (chest 45 against 60 %); a line near the chin that the hands may not cross (chest 60 against 78 %); an edge 2 or 4 cm closer to the chin (52 and 5 %); taking the edge once more after the second laying; carrying higher; folding back farther.
 
