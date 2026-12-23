@@ -11,7 +11,7 @@ class PatientSips(Sips):
     until the head has been still for ``still`` s and only then goes on. The same when ``certain()`` says that the face is
     not in sight. It waits longer after a big sip, and when the cup presses with more than
     ``press`` N it stays up to ``retreat`` m further away from then on."""
-    KEYS = dict(Sips.KEYS, out=0.018, low=0.012, away=0.015, still=0.5, press=2.0, retreat=0.01, source=None, certain=None)
+    KEYS = dict(Sips.KEYS, out=0.018, low=0.012, sip=3, rate=7.0, away=0.015, still=0.5, press=2.0, retreat=0.01, source=None, certain=None)
 
     def __init__(self, env, lip, heading, **kw):
         super().__init__(env, lip, heading, **kw)
