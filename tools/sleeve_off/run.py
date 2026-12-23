@@ -153,7 +153,7 @@ def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
         go(walk.action())
 
 
-def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
+def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, moment=False):
     """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = arm_line(u)
@@ -162,12 +162,15 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
     points = u.sleeve.points('top', (*(out * base[:2] / np.linalg.norm(base[:2])), 1), pinch)      # the top, more on the robot's side than on the body's
     goal = u.sleeve.positions()[points[len(points) // 2]] + [0, 0, above]
     near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
-    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
+    walk, seen = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal]), []
     for _ in range(150):
         go(walk.action())
+        seen.append(np.concatenate(arm_line(u)[1:3]))
         if walk.done:
             break
     rest(walk, go)
+    if moment and np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:      # this grip too closes at the right moment of the swing (card 354)
+        wait_for_the_arm(u, go, walk, points[len(points) // 2])
     u.sleeve.release()
     u.sleeve.hold(points, ee())
     top = u.sleeve.positions()[points[len(points) // 2]]
@@ -192,7 +195,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     s, e, w, tip = arm_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
-        push_down(u, t, go, over, above, speed, out, until, pinch == 'both')
+        push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
     points = u.sleeve.points(edge, side, pinch is True)
     away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
