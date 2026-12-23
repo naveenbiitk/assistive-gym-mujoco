@@ -1,10 +1,14 @@
-"""The washing gripper: two hooked fingers, each with a strip of washcloth, that hug a limb (card #362).
+"""The washing gripper: two hooked fingers, each with a watchband of washcloth, that hug a limb (card #362).
 
-Frame of the palm: z along the limb, y from the palm to the limb, x to the side. The left finger's strip starts on the RIGHT of the palm, runs round the limb's left side
-and ends at the left finger's tip; the right one is its mirror image, a little further along the limb. So when the fingers close behind the limb the two strips cross in
-front and behind, and together they touch the limb all the way round. Each finger has one hinge and one small motor; the motor's torque sets how tight the strip is.
+Frame of the palm: z along the limb, y from the palm to the limb, x to the side. The left finger's band starts on the RIGHT of the palm, runs round the limb's left side
+and ends at the left finger's tip; the right one is its mirror image, a little further along the limb. So when the fingers close behind the limb the two bands cross in
+front and behind, and together they touch the limb all the way round. Each finger has one hinge and one small motor; the motor's torque sets how tight the band is.
 
-One gripper fits limbs from 3.0 to 4.4 cm radius; like the cuffs for blood pressure it comes in sizes (``size`` scales it, the strips' width stays).
+A band is made like the metal band of a watch: short stiff plates joined by pins, in a sleeve of washcloth. It bends round the limb but not sideways along it, so it does not
+trail behind when it is drawn along the skin. (Plain strips of cloth were tried first: they trailed up to 25 mm, tightened and let go again two or three times a second, and
+the force went up and down with that.)
+
+One gripper fits limbs from 3.0 to 4.4 cm radius; like the cuffs for blood pressure it comes in sizes (``size`` scales it, the bands' width stays).
 """
 import math
 
@@ -13,14 +17,17 @@ import numpy as np
 
 SIZES = (0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.55)
 FITS = 0.0435                                                          # m, the thickest limb (radius) for size 1
-WIDE = 0.030                                                           # width of a strip of washcloth, m; for thick arms (sizes above 1) 2.4 cm, as the force limit is on the whole arm
-NW = 4                                                                 # its points across; along: one every 8 mm or so
-KILO = 0.6                                                             # kg per square metre: a wet terry washcloth (assumed)
-SKIN = 0.002                                                           # half the cloth's thickness in the simulation
+WIDE = 0.030                                                           # width of a band, m; for thick arms (sizes above 1) 2.4 cm, as the force limit is on the whole arm
+PITCH = 0.011                                                          # length of a plate, m
+NW = 3                                                                 # points of the cloth across a plate
+SKIN = 0.0035                                                          # half the thickness of the band with its cloth, m
 MU = 0.4                                                               # friction of the wet cloth on skin (assumed)
-OFFSET = 0.0185                                                        # the strips' middles are this far up and down the limb
-BACK = 0.05                                                            # Nm: bending stiffness of the thin springy band the cloth is sewn on; it keeps the strip from trailing
-ARMATURE = 0.004                                                       # kg: inertia without weight for every point of the cloth, so that it does not press through skin
+OFFSET = 0.0185                                                        # the bands' middles are this far up and down the limb
+PLATE = 0.0012                                                         # kg, a plate of 2 mm plastic with its wet cloth
+SPRING = 0.002                                                         # Nm/rad at every pin, towards the shape round a thin limb, so that the open band does not dangle
+PIN = 2e-4                                                             # Nm s/rad, damping at every pin
+SOFT = 0.025                                                           # s, time constant of the contact between cloth and skin
+ARM = 0.0075                                                           # m, the hooks of the fingers are this far from the middle, so the bands are the outermost part up and down the limb
 GAP = 0.008                                                            # the limb's skin is this far in front of the palm
 
 
@@ -32,7 +39,7 @@ class Shape:
         self.reach = 0.120 * size
         self.start = np.array([0.020 * size, 0.004])
         self.long = 0.220 * size
-        self.nl = int(round(self.long / 0.0085)) + 1
+        self.nl = int(round(self.long / PITCH)) + 1
         self.hook = np.array([(0, 0), (-0.012, 0.020), (-0.014, 0.060), (0.010, 0.095), (0.050, 0.108), (0.088, 0.095), (0.106, 0.056)]) * size          # the left finger, drawn closed round the thickest limb
         self.drawn = math.atan2(self.hook[-1][1], self.hook[-1][0])
         self.open, self.shut = math.radians(110), math.radians(-60)
@@ -101,76 +108,65 @@ def arc(p, q, length, n, side):
     return c + r * (np.cos(a)[:, None] * nrm + np.sin(a)[:, None] * e)
 
 
-def add(spec, palm, shape, at=(0.0, 0.0, 0.0), torque=1.0, prefix='hug/'):
-    """Adds the fingers and strips to the body ``palm``, which is drawn at ``at``, not turned. The points of the cloth are bodies of the world (much faster than as children of the
-    palm); :func:`carry` puts them where the palm is. Everything is drawn closed round a limb, which gives the bands their bent shape."""
-    k = shape.size
+def add(spec, palm, shape, torque=1.0, prefix='hug/'):
+    """Adds the fingers and bands to the body ``palm``. Everything is drawn closed round a limb of radius ``shape.bent``: there every joint is at 0."""
     hit = dict(contype=2, conaffinity=1, rgba=[0.55, 0.58, 0.62, 1], friction=[0.3, 0.005, 0.0001])
-    C = mujoco.mjtGeom.mjGEOM_CAPSULE
+    C, limited = mujoco.mjtGeom.mjGEOM_CAPSULE, mujoco.mjtLimited.mjLIMITED_TRUE
     x, y = shape.hinge
-    palm.add_geom(name=prefix + 'palm', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.012, 0], size=[-x + 0.006, 0.008, 0.032], mass=0.2, **hit)
+    palm.add_geom(name=prefix + 'plate', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.007, 0], size=[abs(shape.start[0]) + 0.004, 0.003, OFFSET + shape.wide / 2 - 0.002], mass=0.02, **hit)
+    palm.add_geom(name=prefix + 'palm', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.012, 0], size=[-x + 0.006, 0.008, 0.014], mass=0.2, **hit)
+    line = shape.ring(shape.rest, shape.bent, shape.nl)
     for name, side in (('left', 1), ('right', -1)):
-        z = OFFSET * side
-        palm.add_geom(name='%s%s_post' % (prefix, name), type=C, fromto=[x * side, -0.010, z, x * side, y, z], size=[0.005, 0, 0], mass=0.02, **hit)
+        z, zh = OFFSET * side, ARM * side
+        palm.add_geom(name='%s%s_post' % (prefix, name), type=C, fromto=[x * side, -0.010, zh, x * side, y, zh], size=[0.005, 0, 0], mass=0.02, **hit)
         half = side * (shape.rest - shape.drawn) / 2
-        f = palm.add_body(name=prefix + name, pos=[x * side, y, z], quat=[math.cos(half), 0, 0, math.sin(half)])
-        f.add_joint(name=prefix + name, type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=sorted((side * (shape.shut - shape.rest), side * (shape.open - shape.rest))), limited=mujoco.mjtLimited.mjLIMITED_TRUE,
+        f = palm.add_body(name=prefix + name, pos=[x * side, y, zh], quat=[math.cos(half), 0, 0, math.sin(half)])
+        f.add_joint(name=prefix + name, type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=sorted((side * (shape.shut - shape.rest), side * (shape.open - shape.rest))), limited=limited,
                     damping=[0.02, 0, 0], armature=0.0005)
         pts = [np.array([a * side, b, 0.0]) for a, b in shape.hook]
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             f.add_geom(name='%s%s%d' % (prefix, name, i), type=C, fromto=[*a, *b], size=[0.004, 0, 0], mass=0.01, **hit)
-        f.add_geom(name='%s%s_bar' % (prefix, name), type=C, fromto=[*(pts[-1] - [0, 0, shape.wide / 2]), *(pts[-1] + [0, 0, shape.wide / 2])], size=[0.003, 0, 0], mass=0.005, **hit)
+        f.add_geom(name='%s%s_bar' % (prefix, name), type=C, fromto=[*pts[-1], *(pts[-1] + [0, 0, z - zh + side * shape.wide / 2])], size=[0.003, 0, 0], mass=0.005, **hit)
         a = spec.add_actuator(name=prefix + name, target=prefix + name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
         a.set_to_motor()
-        a.ctrllimited, a.ctrlrange = mujoco.mjtLimited.mjLIMITED_TRUE, [-torque, torque]
-        # the strip
-        nl = shape.nl
-        line = shape.ring(shape.rest, shape.bent, nl)
-        line[:, 0] *= side
-        names, verts = [], []
-        each = KILO * shape.wide * shape.long / (NW * nl)
-        for i in range(nl):
+        a.ctrllimited, a.ctrlrange = limited, [-torque, torque]
+        last, before, turn = palm, np.zeros(3), 0.0                    # the band
+        p = np.column_stack([line[:, 0] * side, line[:, 1], np.full(len(line), z)])
+        for i, (a, b) in enumerate(zip(p, p[1:])):
+            link = last.add_body(name='%s%s_b%d' % (prefix, name, i), pos=a - before)
+            e = b - a
+            now = math.atan2(e[1], e[0])
+            now = now if i == 0 else turn + (now - turn + math.pi) % (2 * math.pi) - math.pi
+            bent = side * (turn - now) if i else 0.0                   # how much it curls round the limb at this pin
+            limits = sorted((side * (bent - lim)) for lim in ((-0.15, 0.7) if i else (-2.0, 2.0)))
+            link.add_joint(name='%s%s_p%d' % (prefix, name, i), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=limits, limited=limited, damping=[PIN, 0, 0], armature=5e-6,
+                           stiffness=[SPRING if i else 0.0, 0, 0])
+            link.mass, link.ipos, link.explicitinertial = PLATE, e / 2, True
+            link.inertia = [1e-7, 1e-7, 1e-7]
+            turnq = [math.cos(now / 2), 0, 0, math.sin(now / 2)]
+            link.add_geom(name='%s%s_plate%d' % (prefix, name, i), type=mujoco.mjtGeom.mjGEOM_BOX, pos=e / 2, quat=turnq, size=[PITCH * 0.47, 0.001, shape.wide / 2], mass=0, contype=0, conaffinity=0,
+                          rgba=[0.10, 0.62, 0.68, 1])
             for j in range(NW):
-                w = (j / (NW - 1) - 0.5) * shape.wide
-                if i == 0:
-                    names.append(palm.name)
-                    verts += [shape.start[0] * side, shape.start[1], z + w]
-                elif i == nl - 1:
-                    names.append(f.name)
-                    verts += [*pts[-1][:2], w]
-                else:
-                    b = spec.worldbody.add_body(name='%s%s_c%d_%d' % (prefix, name, i, j), pos=[at[0] + line[i, 0], at[1] + line[i, 1], at[2] + z + w])
-                    for ax in np.eye(3):
-                        b.add_joint(type=mujoco.mjtJoint.mjJNT_SLIDE, axis=ax, armature=ARMATURE)
-                    b.mass, b.inertia, b.explicitinertial = each, [1e-8] * 3, True
-                    names.append(b.name)
-                    verts += [0, 0, 0]
-        e = [t for i in range(nl - 1) for j in range(NW - 1) for a in [i * NW + j] for t in (a, a + 1, a + NW + 1, a, a + NW + 1, a + NW)]
-        s = spec.add_flex(name=prefix + name, dim=2, radius=SKIN, elem=e, vert=verts, nodebody=[], vertbody=names, rgba=[0.10, 0.62, 0.68, 1], contype=4, conaffinity=1, condim=3,
-                          friction=[MU, 0.005, 0.0001], solref=[0.006, 1], solimp=[0.95, 0.99, 0.001, 0.5, 2])
-        s.selfcollide, s.priority = mujoco.mjtFlexSelf.mjFLEXSELF_NONE, 1             # the cloth's friction counts, not the larger of two
-        s.elastic2d, s.thickness, s.young, s.poisson, s.damping = 1, 1e-3, BACK * 12 / 1e-9, 0.0, 0.002
-        q = spec.add_equality(name=prefix + name + '_edges', type=mujoco.mjtEq.mjEQ_FLEX, objtype=mujoco.mjtObj.mjOBJ_FLEX, name1=prefix + name)
-        q.solref, q.solimp = [0.006, 1], [0.95, 0.99, 0.001, 0.5, 2]
+                link.add_geom(name='%s%s_c%d_%d' % (prefix, name, i, j), type=mujoco.mjtGeom.mjGEOM_SPHERE, pos=e / 2 + [0, 0, ((j + 0.5) / NW - 0.5) * shape.wide], size=[SKIN, 0, 0], mass=0,
+                              contype=4, conaffinity=1, condim=3, friction=[MU, 0.005, 0.0001], solref=[SOFT, 1], solimp=[0.6, 0.95, 0.002, 0.5, 2], priority=1, rgba=[0.12, 0.68, 0.74, 1])
+            last, before, turn = link, a, now
+        q = spec.add_equality(name=prefix + name + '_end', type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=last.name, name2=f.name)
+        q.data[:3] = e
+        q.solref, q.solimp = [0.005, 1], [0.95, 0.99, 0.001, 0.5, 2]
 
 
 def cloth(model, prefix='hug/'):
-    """Bodies of the cloth's free points and the first of their three positions."""
-    b = np.array([i for i in range(model.nbody) if model.body(i).name.startswith(prefix) and '_c' in model.body(i).name])
-    return b, model.jnt_qposadr[model.body_jntadr[b]], model.jnt_dofadr[model.body_jntadr[b]]
+    """The washing surface: a mask over the geoms."""
+    return np.array([model.geom(g).name.startswith((prefix + 'left_c', prefix + 'right_c')) for g in range(model.ngeom)])
 
 
-def carry(model, data, points, at, x, R, shape, prefix='hug/'):
-    """The cloth of an open gripper whose palm is at ``x``, turned by ``R``."""
-    b, q, v = points
-    line = arc(shape.start, shape.tip(shape.open), shape.long, shape.nl, 1)
-    p = np.zeros((len(b), 3))
-    for n, i in enumerate(b):
-        name, ij = model.body(i).name[len(prefix):].split('_c')
-        i, j = map(int, ij.split('_'))
-        side = 1 if name == 'left' else -1
-        p[n] = [line[i, 0] * side, line[i, 1], OFFSET * side + (j / (NW - 1) - 0.5) * shape.wide]
-    p = x + p @ R.T
-    for k in range(3):
-        data.qpos[q + k] = p[:, k] - model.body_pos[b, k]
-        data.qvel[v + k] = 0.0
+def set_open(model, data, shape, prefix='hug/'):
+    """Fingers and bands as they are when the gripper is open."""
+    line, closed = arc(shape.start, shape.tip(shape.open), shape.long, shape.nl, 1), shape.ring(shape.rest, shape.bent, shape.nl)
+    way = lambda q: np.unwrap(np.arctan2(*np.diff(q, axis=0).T[::-1]))
+    turn = np.unwrap(way(line) - way(closed))
+    turn -= 2 * math.pi * round(turn[0] / 2 / math.pi)
+    for name, side in (('left', 1), ('right', -1)):
+        data.qpos[model.joint(prefix + name).qposadr[0]] = side * (shape.open - shape.rest)
+        for i, q in enumerate(np.diff(turn, prepend=0.0)):
+            data.qpos[model.joint('%s%s_p%d' % (prefix, name, i)).qposadr[0]] = side * q

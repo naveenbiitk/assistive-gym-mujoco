@@ -5,16 +5,20 @@ import mujoco
 import numpy as np
 
 import hug
-from scene import BED, PREFIX, Bath, frame, quat
+from scene import BED, EDGE, PREFIX, Bath, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
 LIFT = dict(up=math.radians(70), out=math.radians(90), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
-STRAIGHT, PULL = math.radians(15), 40.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
+RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
+STRAIGHT, PULL = math.radians(15), 50.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
+STIFF = 1000.0                                                         # N/m: the hand that holds the arm gives way like a spring
+MORE = 2                                                               # rounds, wrist and back, after the first
 SPEED = 0.12                                                           # m/s along the arm
-AIM = 7.0                                                              # mmHg, how hard the strips should press
-BRAKE = 0.15                                                           # Nm s/rad, of the fingers' motors
+RUB = 1.3 * 5 * 133.322 * 0.02                                         # N/m, pressure times width of a band: what one wipe needs and 30 % more
+ROLL = math.radians(60)                                                # the gripper also turns about the limb, this far to both sides: no band covers all of the way round
+BRAKE = 0.02                                                           # Nm s/rad, of the fingers' motors
 ROUND = 0.06                                                           # m, how gently the way turns at the elbow
-MOST = 7.5                                                             # N, what the strips may press in total by the robot's own estimate
+MOST = 8.0                                                             # N, what the strips may press in total by the robot's own estimate
 
 
 def ease(u):
@@ -51,22 +55,36 @@ class Lifted(Bath):
         if self.d.eq_active[self.hold]:
             n = self.d.nefc
             rows = np.flatnonzero((self.d.efc_type[:n] == mujoco.mjtConstraint.mjCNSTR_EQUALITY) & (self.d.efc_id[:n] == self.hold))
-            self.hold_now = float(np.linalg.norm(self.d.efc_force[rows]))
+            f = self.d.efc_force[rows]                                 # on the holder; the arm's weight pulls it down
+            self.hold_now = float(np.linalg.norm(f))
+            self.give += (f / STIFF - self.give) * self.m.opt.timestep / 0.05
             self.hold_peak = max(self.hold_peak, self.hold_now)
 
     def lift_goal(self):
         S, E, W = self.seen()
-        L = np.linalg.norm(S - E) + np.linalg.norm(E - W) + self.rh
+        self.long = L = np.linalg.norm(S - E) + np.linalg.norm(E - W) + self.rh
         u, o = LIFT['up'], LIFT['out']
         return S + LIFT['far'] * L * np.array([-math.sin(o) * math.cos(u), -math.cos(o) * math.cos(u), math.sin(u)])
+
+    def round_shoulder(self, a, b):
+        """From ``a`` to ``b`` round the shoulder; the hand first comes a little nearer to it, as the elbow hangs down, so nothing pulls on the arm."""
+        S = self.seen()[0]
+        ra, rb = np.linalg.norm(a - S), np.linalg.norm(b - S)
+        p, q = (a - S) / ra, (b - S) / rb
+        w = math.acos(np.clip(p @ q, -1, 1))
+        near = min(ra, rb, NEARER * self.long)
+
+        def at(u):
+            e = (math.sin((1 - u) * w) * p + math.sin(u * w) * q) / math.sin(w)
+            return S + e * (ra + (near - ra) * ease(np.clip((u - RISE) / 0.25, 0, 1)) + (rb - near) * ease(max(0, 4 * u - 3)))
+        return at
 
     def lift(self, watch=None):
         a, b = self.d.geom_xpos[self.gh].copy(), self.lift_goal()
         self.laid = a
         self.d.mocap_pos[self.holder] = a
-        self.d.eq_active[self.hold] = True
-        self.path = lambda u: (1 - u) ** 2 * a + 2 * u * (1 - u) * ((a + b) / 2 + [-0.12, 0, 0.2]) + u * u * b
-        self.at = self.path
+        self.d.eq_active[self.hold], self.give = True, np.zeros(3)
+        self.at = self.path = self.round_shoulder(a, b)
         if not (self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 0.5, watch)):
             return False
         u = b - self.seen()[0]
@@ -91,19 +109,20 @@ class Lifted(Bath):
         return math.acos(np.clip((E - S) @ (W - E) / np.linalg.norm(E - S) / np.linalg.norm(W - E), -1, 1))
 
     def lower(self, watch=None):
-        self.at = lambda u: self.path(1 - u) + (self.up - self.path(1.0)) * (1 - u) + [0, 0, 0.004]
+        back = self.round_shoulder(self.laid + [0, 0, 0.004], self.up)
+        self.at = lambda u: back(1 - u)
         ok = self.run('the arm is laid down', 4.0, watch)
         self.d.eq_active[self.hold] = False
         self.at = None
         return ok and self.run('nobody touches the arm', 1.0, watch)
 
-    at = None
+    at, give = None, np.zeros(3)                                       # where the hand wants to be, and how far the arm pulls it away from there
 
     def control(self, u):
         if self.at is not None:
-            self.d.mocap_pos[self.holder] = self.at(ease(min(1.0, u)))
+            last = self.at(ease(min(1.0, u)))
+            self.d.mocap_pos[self.holder] = last + self.give
             if u >= 1.0:
-                last = self.d.mocap_pos[self.holder].copy()
                 self.at = lambda _: last
 
     # ------------------------------------------------------------- the way along the arm
@@ -133,7 +152,7 @@ class Hug(Lifted):
     AT = np.array([-1.2, -0.6, 1.3])
     SIDE = FEET                                                        # the gripper comes from here
     AWAY = 0.22                                                        # m, this far back it is clear of the arm
-    TRAIL = 0.015                                                      # m, the strips trail about this much behind the gripper
+    FROM = 0.055                                                       # m, the washing starts here, counted from 3 cm beyond the wrist: nearer the bands climb onto the hand
 
     def add_washer(self, s):
         self.shape = hug.Shape(hug.size_for(float(s.geom(PREFIX + 'right_upperarm').size[0])))
@@ -143,7 +162,7 @@ class Hug(Lifted):
         p.add_geom(name='palm_weight', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.05, 0], size=[0.05, 0.03, 0.05], mass=3.0, contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
         w = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='washer', name2='palm')
         w.solref, w.solimp = [0.006, 1], [0.95, 0.99, 0.001, 0.5, 2]
-        hug.add(s, p, self.shape, self.AT)
+        hug.add(s, p, self.shape)
         for k in ('left', 'right'):
             s.body('hug/' + k).gravcomp = 1.0
 
@@ -152,17 +171,17 @@ class Hug(Lifted):
         self.palm, self.washer = m.body('palm').id, m.body('washer').mocapid[0]
         self.is_tool[[g for g in range(m.ngeom) if m.geom(g).name.startswith('hug/')]] = True
         self.fingers = [(m.joint('hug/' + k).qposadr[0], m.joint('hug/' + k).dofadr[0], m.actuator('hug/' + k).id, side) for k, side in (('left', 1), ('right', -1))]
-        self.points = hug.cloth(m)
+        self.cloth_geom[:-1] = hug.cloth(m)
         self.turn, self.where, self.radius = 0.0, None, self.ru        # turn: how fast the fingers turn, rad/s, + closes
         self.toolgeoms = [g for g in range(m.ngeom) if self.is_tool[g]]
         self.trunk = [g for g in range(m.ngeom) if self.is_human[g] and not self.is_arm[g] and g not in (self.gh, self.gw)]
 
-    def place(self, along, back=0.0):
-        """The palm so that the point ``along`` the arm is in its grasp, ``back`` metres before that."""
+    def place(self, along, back=0.0, roll=0.0):
+        """The palm so that the point ``along`` the arm is in its grasp, ``back`` metres before that, turned about the limb by ``roll``."""
         s, P, T, r = self.line(*self.seen())
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         self.radius = float(np.interp(along, s, r))
-        R = frame(t, -self.SIDE)
+        R = frame(t, -self.SIDE) @ np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         return c - R[:, 1] * (self.radius + hug.GAP + back), R
 
     def control(self, u):
@@ -171,7 +190,9 @@ class Hug(Lifted):
         if self.where is not None:
             x, R = self.where(u)
             d.mocap_pos[self.washer], d.mocap_quat[self.washer] = x, quat(R)
-        T = min(AIM * 133.322 * self.radius * self.shape.wide, MOST / 8.0)          # the tension that presses with AIM on this thickness; no sensor on the skin
+            if u >= 1.0:
+                self.where = lambda _: (x, R)
+        T = min(RUB * self.radius, MOST / 9.0)                         # the tension that rubs enough on this thickness; there is no sensor on the skin
         for q, v, a, side in self.fingers:
             lever, rest = self.shape.lever(self.shape.rest + side * d.qpos[q], self.radius)
             w = -side * d.qvel[v]                                      # how fast the finger closes; the motor brakes it, or it would swing on its strip
@@ -180,67 +201,66 @@ class Hug(Lifted):
                 push = min(push, T * max(lever, 0.05))
             d.ctrl[a] = -side * float(np.clip(push, -0.3, 0.3))
 
-    def free_until(self, lo, hi):
+    def free_until(self, lo, hi, rolls=(-ROLL, 0.0, ROLL)):
         """How far up the arm the closed gripper can go without coming nearer than 1 cm to the trunk or the head."""
         k = mujoco.MjData(self.m)
         k.qpos[:] = self.d.qpos
         q = self.m.jnt_qposadr[self.m.body_jntadr[self.palm]]
         pair = np.zeros(6)
         for s in np.arange(hi, lo, -0.01):
-            x, R = self.place(s)
-            k.qpos[q:q + 3], k.qpos[q + 3:q + 7] = x, quat(R)
-            for f, v, a, side in self.fingers:
-                k.qpos[f] = side * (self.shape.closed(self.radius) - self.shape.rest)
-            mujoco.mj_kinematics(self.m, k)
-            if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) > 0.01:
+            for roll in rolls:
+                x, R = self.place(s, 0.0, roll)
+                k.qpos[q:q + 3], k.qpos[q + 3:q + 7] = x, quat(R)
+                for f, v, a, side in self.fingers:
+                    k.qpos[f] = side * (self.shape.closed(self.radius) - self.shape.rest)
+                mujoco.mj_kinematics(self.m, k)
+                if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) < 0.01:
+                    break
+            else:
                 return s
         return lo
 
-    def parts(self):
-        """The two stretches of the arm, each as (from, to): the forearm from the wrist to the elbow, the upper arm from the armpit to the elbow."""
+    def ends(self):
+        """From where to where the gripper's middle goes, along the arm: from the wrist to the armpit, or as near as the trunk allows."""
         S, E, W = self.seen()
         elbow = np.linalg.norm(E - W) + 0.03
-        end = elbow + np.linalg.norm(S - E)
-        top = self.free_until(elbow + 0.05, end - self.armpit + hug.OFFSET + self.TRAIL)
-        return [(0.033, elbow - 0.01), (top, elbow + 0.01)]
+        return self.FROM, elbow, self.free_until(elbow + 0.05, elbow + np.linalg.norm(S - E) - self.armpit)
 
-    def wash(self, passes=5, watch=None, whole=False):
-        first = True
-        parts = self.parts()
-        if whole:
-            parts = [(parts[0][0], parts[1][0])]
-        for name, (a, b) in zip(('whole arm',) if whole else ('forearm', 'upper arm'), parts):
-            mid = (a + b) / 2
-            self.turn = -1.5
-            if first:
-                x, R = self.place(mid, 0.30)                            # the ideal hand is simply there
-                self.d.mocap_pos[self.washer], self.d.mocap_quat[self.washer] = x, quat(R)
-                self.teleport(x, R)
-                self.where = lambda u: self.place(mid, 0.30 * (1 - ease(u)))
-            else:
-                self.where = lambda u: self.place(old + (mid - old) * ease(min(1, 2 * u)), self.AWAY * (1 - ease(max(0, 2 * u - 1))))
-            if not self.run('it comes to the ' + name, 2.0, watch):
+    def plan(self):
+        """The way of the washing, as (place along the arm, turn about it): up and down the whole arm, and at both ends it turns to and fro, where the two bands do not both reach."""
+        a, e, b = self.ends()
+        r = ROLL
+        return [((a + b) / 2, 0), (a, r), (a, -r), (a, r), (a, -r), (b, -r), (b, r), (b, -r), (b, r)] + [(a, r), (a, -r), (b, -r), (b, r)] * MORE + [((a + b) / 2, 0)]
+
+    def wash(self, watch=None):
+        way = self.plan()
+        mid = way[0][0]
+        self.turn = -1.5
+        x, R = self.place(mid, 0.30)                                    # the ideal hand is simply there
+        self.d.mocap_pos[self.washer], self.d.mocap_quat[self.washer] = x, quat(R)
+        self.teleport(x, R)
+        self.where = lambda u: self.place(mid, 0.30 * (1 - ease(u)))
+        if not self.run('it comes', 2.0, watch):
+            return False
+        self.where, self.turn = (lambda u: self.place(mid)), 1.5
+        if not self.run('it closes', 1.5, watch):
+            return False
+        for n, ((p, v), (q, w)) in enumerate(zip(way, way[1:])):
+            self.heading = 1 if n % 2 else -1
+            self.where = lambda u: self.place(p + (q - p) * ease(u), 0.0, v + (w - v) * ease(u))
+            if not self.run('stroke %d' % n, max(0.8, 1.3 * (abs(q - p) + 0.04 * abs(w - v)) / SPEED), watch):
                 return False
-            self.where, self.turn = (lambda u: self.place(mid)), 1.5
-            if not self.run('it closes', 1.5, watch):
-                return False
-            stops = [mid, a] + [b if n % 2 == 0 else a for n in range(passes - 1)] + [mid]          # every place is passed ``passes`` times
-            for n, (p, q) in enumerate(zip(stops, stops[1:])):
-                self.heading = 1 if q > p else -1
-                self.where = lambda u: self.place(p + (q - p) * ease(u))
-                if not self.run('%s, stroke %d' % (name, n), max(0.8, 1.3 * abs(q - p) / SPEED), watch):
-                    return False
-            self.heading, self.turn, old = 0, -1.5, stops[-1]
-            self.where = lambda u: self.place(old)
-            if not self.run('it opens', 1.5, watch):
-                return False
-            self.where = lambda u: self.place(old, self.AWAY * ease(u))
-            if not self.run('it leaves the ' + name, 1.0, watch):
-                return False
-            first = False
-        x, R = self.place(old, self.AWAY)
-        self.where = lambda u: (x + ease(u) * np.array([-0.4, -0.3, 0]), R)
-        return True
+        self.heading, self.turn = 0, -1.5
+        self.where = lambda u: self.place(mid)
+        if not self.run('it opens', 1.5, watch):
+            return False
+        self.where = lambda u: self.place(mid, self.AWAY * ease(u))
+        if not self.run('it leaves', 1.0, watch):
+            return False
+        x, R = self.place(mid, self.AWAY)
+        out = np.array([EDGE - 0.45, x[1], max(x[2], BED + 0.5)])
+        self.where = lambda u: (x + ease(u) * (out - x), R)
+        return self.run('it goes away', 1.5, watch)
 
     def teleport(self, x, R):
         """Before anything is touched: put the gripper and its cloth at its start."""
@@ -249,11 +269,9 @@ class Hug(Lifted):
         q = m.jnt_qposadr[j]
         d.qpos[q:q + 3], d.qpos[q + 3:q + 7] = x, quat(R)
         d.qvel[m.jnt_dofadr[j]:m.jnt_dofadr[j] + 6] = 0
-        for f, v, a, side in self.fingers:
-            d.qpos[f], d.qvel[v] = side * (self.shape.open - self.shape.rest), 0
-        hug.carry(m, d, self.points, self.AT, x, R, self.shape)
+        hug.set_open(m, d, self.shape)
         mujoco.mj_forward(m, d)
 
     def go(self, watch=None):
-        ok = self.run('the arm lies', 0.5, watch) and self.lift(watch) and self.wash(4, watch) and self.lower(watch)
+        ok = self.run('the arm lies', 0.5, watch) and self.lift(watch) and self.wash(watch) and self.lower(watch)
         return dict(ok=ok, why=self.why, **self.score())
