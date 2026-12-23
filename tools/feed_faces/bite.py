@@ -170,8 +170,8 @@ def steer(bite, path, now, dt, pos, pushed=0.0):
     return p, v, R, *((bite.w.push, bite.w.twist) if inside else (5.0, 0.2))
 
 
-def told(sim, mouth, eater):
-    """The true mouth, as ``Bite`` wants it."""
+def told(sim, mouth, eater, off=np.zeros(3)):
+    """The true mouth, as ``Bite`` wants it; its place is wrong by ``off`` (m, in the head's axes)."""
     closed_at, least = [None], [0.0, None, 0.0]
 
     def see():
@@ -184,6 +184,6 @@ def told(sim, mouth, eater):
             least[1], least[2] = q, d.time
         if closing and closed_at[0] is None and d.time - max(eater.since, least[2]) > 0.3:
             closed_at[0] = d.time
-        return dict(mouth=p + R @ up_lip, out=-R[:, 1], up=R[:, 2], opening=float(np.linalg.norm(low - up_lip)), middle=p + R @ ((up_lip + low) / 2),
+        return dict(mouth=p + R @ (up_lip + off), out=-R[:, 1], up=R[:, 2], opening=float(np.linalg.norm(low - up_lip)), middle=p + R @ ((up_lip + low) / 2 + off),
                     steady=eater.state == 'open' and eater.target >= eater.angle - 1e-6, closing=closing, closed=closed_at[0] is not None, closed_at=closed_at[0] or 0.0)
     return see

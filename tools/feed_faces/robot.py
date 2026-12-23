@@ -8,6 +8,7 @@ import importlib
 
 import mujoco
 import numpy as np
+from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
 from tools.feed_faces.bite import Bite, Smooth, steer, told
@@ -26,21 +27,27 @@ def env_class(robot, spoon):
 
         def place_task_objects(self, draws):
             super().place_task_objects(draws)
+            mujoco.mj_kinematics(self.sim.model, self.sim.data)
+            m = self.sim.model
+            m.geom_rgba[m.body_mocapid[m.geom_bodyid] == self.target_mocap, 3] = 0.0          # the gym's green ball in the mouth
             self.arm = SpoonArm(self)
-            self.arm.start(self.look(self))
+            face = self.look(self)
+            if face is not None:
+                self.arm.start(face)
     return Env
 
 
-def told_before(env):
-    """The true face, mouth still closed, as :class:`Bite` wants it."""
+def told_before(env, off=np.zeros(3)):
+    """The true face, mouth still closed, as :class:`Bite` wants it; wrong by ``off`` (m, in the head's axes)."""
     d = env.sim.data
     mujoco.mj_kinematics(env.sim.model, d)
-    R, p, m = d.xmat[env.head_id].reshape(3, 3), d.xpos[env.head_id], env.face.mouth
+    R, p, m = d.xmat[env.head_id].reshape(3, 3), d.xpos[env.head_id], env.face.mouth + off
     return dict(mouth=p + R @ m, out=-R[:, 1], up=R[:, 2], middle=p + R @ (m - [0, 0, EXPECTED / 2]))
 
 
 class SpoonArm:
     SEEDS, CLEAR, ENOUGH = 40, 0.05, 0.025
+    SKIN = 0.008                                                  # m: how far the skin may be from the nearest measured point
     YAWS = (0, 15, -15, 30, -30)                                  # degrees from the side
 
     def __init__(self, env):
@@ -59,6 +66,14 @@ class SpoonArm:
         self.around = np.array(list(env.furniture_geoms) + [g for g in env.human_geoms if m.geom_contype[g]], dtype=int)
         self.reach_sum = m.geom_rbound[self.own][:, None] + m.geom_rbound[self.around][None]
         self.segment, self.plan = np.zeros(6), None
+        self.points = None                                        # by sight: the person as points, and the links' hulls
+
+    def sees(self, tree, cloud):
+        """From now on the person is not the true one, but what a camera has measured."""
+        m = self.env.sim.model
+        self.around = np.array(sorted(self.env.furniture_geoms), dtype=int)
+        self.reach_sum = m.geom_rbound[self.own][:, None] + m.geom_rbound[self.around][None]
+        self.points = tree, cloud, hulls(m, self.own)
 
     # ------------------------------------------------------------------ the arm's posture
     def spoon(self, d=None):
@@ -93,6 +108,13 @@ class SpoonArm:
         for i, j in order[np.argsort(gap[tuple(order.T)])]:
             if gap[i, j] < least:
                 least = min(least, mujoco.mj_geomDistance(m, d, int(self.own[i]), int(self.around[j]), least, self.segment))
+        if self.points is not None:
+            tree, cloud, planes = self.points
+            for g, side in zip(self.own, planes):
+                near = tree.query_ball_point(d.geom_xpos[g], m.geom_rbound[g] + self.CLEAR + self.SKIN)
+                if near:
+                    x = (cloud[near] - d.geom_xpos[g]) @ d.geom_xmat[g].reshape(3, 3)
+                    least = min(least, float((x @ side[:, :3].T + side[:, 3]).max(1).min()) - self.SKIN)
         return least
 
     def solve(self, d, q, pos, R, steps=60, near=0.05):
@@ -173,20 +195,53 @@ class SpoonArm:
         return (a / max(1.0, np.abs(a).max())).astype(np.float32)
 
 
-def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=20.0, person=None):
+def wrong(seed, mm):
+    """An error of this size in a direction drawn for this person, always the same during the bite."""
+    v = np.random.default_rng([374, 1, seed]).normal(size=3)
+    return 0.001 * mm * v / np.linalg.norm(v)
+
+
+def hulls(m, geoms):
+    """Every link as the planes of its convex hull."""
+    out = []
+    for g in geoms:
+        if m.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH:
+            raise ValueError('only mesh links are handled')
+        k = m.geom_dataid[g]
+        v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+        out.append(np.unique(ConvexHull(v).equations.round(5), axis=0))
+    return out
+
+
+def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=20.0, person=None, knows='told', off=0.0):
+    """``knows``: 'told' the true mouth (wrong by ``off`` mm), or by 'sight'."""
     from tools.feed_faces.episode import Force, score
     env = env_class(robot, spoon)()
     env.WAY, env.BITE = person or {}, way
+    eyes, off = [], wrong(seed, off)
+    if knows == 'sight':
+        from tools.feed_faces.sight import Look
+
+        def look(env):
+            eyes.append(Look(env, seed))
+            face = eyes[0].before()
+            if face is not None:
+                env.arm.sees(eyes[0].tree, eyes[0].cloud)
+            return face
+        env.look = look
+    else:
+        env.look = lambda env: told_before(env, off)
     env.reset(seed=seed)
     d = env.sim.data
     force = Force(env.sim, env.human_geoms, env.tool_geoms, set(env.robot_geoms) - set(env.tool_geoms))
     env.sim.on_substep = force
     arm, start = env.arm, d.time
     at_start = int((np.linalg.norm(env.particles.positions() - arm.spoon()[0], axis=1) < 0.045).sum())
-    arm.begin(told(env.sim, env.face, env.eater))
+    arm.begin(eyes[0].see if eyes else told(env.sim, env.face, env.eater, off))
     deepest = -1.0
+    still = np.zeros(env.action_robot_len, dtype=np.float32)
     for _ in range(int(seconds / env.control_dt)):
-        env.step(arm.action())
+        env.step(still if eyes and eyes[0].failed else arm.action())           # not sure of the face: nothing moves
         s = env.eater.local(spoon_front(env)) - env.face.mouth
         deepest = max(deepest, s[1] if abs(s[0]) < 0.03 and -0.06 < s[2] < 0.03 else -1)
         if on_step:
@@ -198,5 +253,8 @@ def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=20.0, person=
     score(row, env.sim, env.eater, env.near, force, env.particles.positions(), arm.spoon()[0], deepest)
     row.update(ended=arm.bite.state, seconds=round(d.time - start, 1), when=str(force.when), log=str(arm.bite.log + env.eater.log),
                food_at_start=at_start, room_mm=None if arm.plan is None else round(1000 * arm.plan[1]), yaw=None if arm.plan is None else arm.plan[3])
+    if eyes:
+        row.update(eyes[0].report(), unsure=int(eyes[0].failed))
+        eyes[0].close()
     env.close()
     return row

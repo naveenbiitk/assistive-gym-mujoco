@@ -113,6 +113,9 @@ def one(job):
     try:
         if who == 'hand':
             return with_hand(seed, way, **options)
+        if '-' in who:
+            from tools.feed_faces.scripts import with_script
+            return with_script(who, seed, way, **options)
         from tools.feed_faces.robot import with_robot
         return with_robot(who, seed, way, **options)
     except Exception as e:                                   # noted, and counted as a miss
@@ -151,14 +154,17 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--who', default='hand'); p.add_argument('--first', type=int, default=1200000); p.add_argument('--n', type=int, default=40)
     p.add_argument('--way', action='append'); p.add_argument('--spoon'); p.add_argument('--out'); p.add_argument('--workers', type=int, default=4)
-    p.add_argument('--seeds')
+    p.add_argument('--seeds'); p.add_argument('--knows', default='told'); p.add_argument('--off', type=float, default=0.0); p.add_argument('--person', default='')
     a = p.parse_args()
     seeds = [int(s) for s in a.seeds.split(',')] if a.seeds else range(a.first, a.first + a.n)
+    options = dict(spoon=a.spoon, person={k: float(v) for k, v in (x.split('=') for x in a.person.split(',') if x)})
+    if a.knows != 'told' or a.off:
+        options.update(knows=a.knows, off=a.off)
     with ProcessPoolExecutor(a.workers) as pool:
         for text in a.way or ['']:
             t = time.time()
             way = changed(Way(), text)
-            rows = list(pool.map(one, [(a.who, s, way, dict(spoon=a.spoon)) for s in seeds]))
+            rows = list(pool.map(one, [(a.who, s, way, options) for s in seeds]))
             print('%s %s %s (%.1f min)\n    %s' % (a.who, a.spoon or 'gym spoon', text or 'as it is', (time.time() - t) / 60, table(rows)), flush=True)
             if a.seeds:
                 for r in rows:

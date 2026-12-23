@@ -31,6 +31,13 @@ def with_mouths(base):
                 m.geom_rgba[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'human/head_hair'), :3] = self.face.hair_colour
             colour = m.geom_rgba[next(g for g in self.human.visual_geoms if m.geom_group[g] == 1)]
             m.skin_rgba[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SKIN, 'person_skin')] = colour
+            if 'stiff' in self.way:                                 # a check: lips that give way less
+                for side in ('upper', 'lower'):
+                    for i in range(5):
+                        for k in 'xy':
+                            j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, 'human/j_%s_%d_%s' % (side, i, k))
+                            m.jnt_stiffness[j] *= self.way['stiff']
+                            m.dof_damping[m.jnt_dofadr[j]] *= np.sqrt(self.way['stiff'])
             self.eater = Eater(self.sim, self.face, self.way, self.head_id)
             self.near = np.zeros(self.particles.count, bool)    # by the gym's rule
             return out
