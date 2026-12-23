@@ -1,0 +1,45 @@
+Panda, long sleeve, 434001: the joints make 0.26 of the asked movement; opening over the hand at step 21
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 18 cm, most 53 cm
+   look ahead with share 0.3: at step 21, path 0 steps late; hands apart, middle case 8 cm, most 12 cm
+Panda, long sleeve, 434002: the joints make 0.15 of the asked movement; opening over the hand at step 22
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 17 cm, most 55 cm
+   look ahead with share 0.3: at step 22, path 0 steps late; hands apart, middle case 10 cm, most 25 cm
+Panda, long sleeve, 434046: the joints make 0.27 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 21 cm, most 49 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 4 cm, most 6 cm
+Panda, long sleeve, 434079: the joints make 0.28 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 17 cm, most 42 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 2 cm, most 4 cm
+Panda, long sleeve, 434098: the joints make 0.11 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 14 cm, most 45 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 3 cm, most 22 cm
+Panda, usual sleeve, 434001: the joints make 0.25 of the asked movement; opening over the hand at step 8
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 16 cm, most 48 cm
+   look ahead with share 0.3: at step 8, path 0 steps late; hands apart, middle case 6 cm, most 9 cm
+Panda, usual sleeve, 434002: the joints make 0.18 of the asked movement; opening over the hand at step 19
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 17 cm, most 48 cm
+   look ahead with share 0.3: at step 19, path 0 steps late; hands apart, middle case 8 cm, most 21 cm
+Panda, usual sleeve, 434046: the joints make 0.24 of the asked movement; opening over the hand at step 18
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 15 cm, most 43 cm
+   look ahead with share 0.3: at step 18, path 0 steps late; hands apart, middle case 4 cm, most 7 cm
+Panda, usual sleeve, 434079: the joints make 0.29 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 14 cm, most 34 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 1 cm, most 6 cm
+Panda, usual sleeve, 434098: the joints make 0.10 of the asked movement; opening over the hand at step 19
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 11 cm, most 37 cm
+   look ahead with share 0.3: at step 19, path 0 steps late; hands apart, middle case 2 cm, most 17 cm
+Jaco, long sleeve, 434001: the joints make 0.31 of the asked movement; opening over the hand at step 21
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 21 cm, most 51 cm
+   look ahead with share 0.3: at step 21, path 0 steps late; hands apart, middle case 6 cm, most 11 cm
+Jaco, long sleeve, 434002: the joints make 0.31 of the asked movement; opening over the hand at step 22
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 18 cm, most 56 cm
+   look ahead with share 0.3: at step 22, path 0 steps late; hands apart, middle case 9 cm, most 13 cm
+Jaco, long sleeve, 434046: the joints make 0.31 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 16 cm, most 46 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 4 cm, most 9 cm
+Jaco, long sleeve, 434079: the joints make 0.27 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 15 cm, most 40 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 2 cm, most 4 cm
+Jaco, long sleeve, 434098: the joints make 0.34 of the asked movement; opening over the hand at step 20
+   look ahead with share 1.0: at step 81, path 46 steps late; hands apart, middle case 17 cm, most 45 cm
+   look ahead with share 0.3: at step 20, path 0 steps late; hands apart, middle case 2 cm, most 7 cm
