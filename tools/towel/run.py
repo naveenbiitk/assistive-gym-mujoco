@@ -15,7 +15,7 @@ from tools.blanket_cover.run import WAYS as BLANKET_WAYS                        
 from tools.blanket_cover.run import people_of                                                            # noqa: E402
 
 FIELDS = ('person', 'target', 'way', 'gender', 'height', 'radius', 'pose', 'target_end', 'target_min', 'rest_covered', 'head_max', 'head_after', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n',
-          'robots_n', 'grip_n', 'seconds_task', 'seconds', 'error')
+          'robots_n', 'grip_n', 'seconds_task', 'seconds', 'error', 'mattress')
 SAME = {k: v for k, v in BLANKET_WAYS['ours'].items() if k not in ('width', 'length', 'inset', 'edge')}      # how the hands move: the blanket's script, unchanged
 WAYS = {'first': dict(SAME, chin=None), 'plain': SAME, 'even': dict(SAME, evenly=True)}
 # Both free ends equally long, pulled straighter, the edge 7 cm below the chin; over a body on its side the hands let go 30 cm above the mattress instead of pressing the towel down.
@@ -33,7 +33,7 @@ def episode(job, watch=None):
     from tools.towel.scene import Lay, Way, person
     seed, target, way = job
     t, p, lay = time.time(), person(seed), None
-    row = dict(person=seed, target=target, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
+    row = dict(person=seed, target=target, way=way, mattress=way_of(way).get('mattress', Way.mattress) or 2.5, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
         w = way_of(way)
         w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))

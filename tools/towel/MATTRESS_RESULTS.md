@@ -1,5 +1,7 @@
 # Towel with true friction: the mattress held its rear edge (card 384)
 
+> **Naveen decided on 23 December 2026: the cloth feels the mattress with 1.0 in all new bed experiments.** It is now the default; `mattress=None` gives the old 2.5. Every new row says which one it had (column `mattress`). Results made before with 2.5 are old and are not compared with new ones.
+
 Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (7000 to 7069), three body parts each, MuJoCo 4.2.0, simulation, laptop, true friction (elliptic cone, `impratio` 100). Runs: `results/mattress_test.csv`; numbers: `python -m tools.towel.mattress_check tools/towel/results/mattress_test.csv`. The blanket, and how the robot tips: `tools/blanket_cover/MATTRESS_RESULTS.md` on the blanket's branch.
 
 **Problem before.** With MuJoCo's usual friction our script laid the towel on 96 % (101) of 105 body parts, with true friction on 72 % (76). Robots tipped over, or the towel pressed with more than 10 N.
@@ -32,7 +34,7 @@ Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (70
 
 **Limits**
 - 1.0 is a choice above published values for other woven cloth, not a measurement of a towel on a hospital sheet.
-- `mattress=1.0` makes the task easier. Both options are off by default, so old results can be repeated.
+- `mattress=1.0` makes the task easier. Old results can still be repeated with `mattress=None`. `give` stays off by default.
 - The two changes were not tried together.
 - As before: ideal grip, a person who lies still, the robots know the body's shape, the towel passes through the robots.
 
