@@ -104,7 +104,7 @@ class Taped(Scene):
             self.shape[k] *= size
         self.shape['length'] *= 1 + 0.5 * (size - 1)
         self.size, self.peel, self.slide, self.elastic = size, peel, slide, elastic
-        self.stuck, self.landing = np.zeros((2, 6), bool), None
+        self.stuck, self.landing, self.ticks, self.inside = np.zeros((2, 6), bool), None, 0, 0.0
         super().__init__(who, None, leg)
 
     # ---------------------------------------------------------------- the scene
@@ -165,6 +165,8 @@ class Taped(Scene):
         m, d = self.m, self.d
         self.tool = [m.geom('tool%d' % i).id for i in range(4)]
         self.tab, self.tabgeom, self.hooks = ([f('%s%d' % (n, i)).id for i in range(2)] for f, n in ((m.body, 'tab'), (m.geom, 'tab'), (m.geom, 'hooks')))
+        self.body = [g for g in range(m.ngeom) if self.is_human[g]]
+        self.arms = [g for g in self.body if any(x in m.geom(g).name for x in ('arm', 'hand'))]
         self.vert = np.array([m.body('brief_%d' % i).id for i in range(len(self.flat))])
         self.hold = [[m.equality('hold%d_%d' % (i, j)).id for j in range(3)] for i in range(2)] + [[m.equality('finger%d' % i).id] for i in range(2)]
         self.hook = np.array([[m.equality('hook%d_%d' % (i, j)).id for j in range(6)] for i in range(2)])
@@ -260,7 +262,21 @@ class Taped(Scene):
                 out['cloth' if flex[i] else 'tool' if tool[i] else 'tab'] += x
             elif flex[i] and self.floor in (a, b):
                 out['floor'] += x
+        self.ticks += 1
+        if self.ticks % 10 == 0:                                        # a gripper more than 2 mm inside the person: stopped like one that presses
+            self.inside = max(self.inside, -min(self.nearest(i) for i in range(4)))
+            if self.inside > 0.002:
+                out['tool'] += 100
         return out, touching
+
+    def nearest(self, i, place=None, parts=None):
+        """Room between gripper ``i`` (at ``place``) and the person, m; below zero it is inside. MuJoCo works out no force between the two, both are held in place."""
+        m, d, was, ft = self.m, self.d, self.d.geom_xpos[self.tool[i]].copy(), np.zeros(6)
+        if place is not None:
+            d.geom_xpos[self.tool[i]] = place
+        x = min(mujoco.mj_geomDistance(m, d, self.tool[i], g, 0.2, ft) for g in (self.body if parts is None else parts))
+        d.geom_xpos[self.tool[i]] = was
+        return x
 
     def closed(self, t):
         return int(self.stuck[t].sum())
@@ -385,11 +401,22 @@ def put_on(s, more, watch=None):
 
     back = more.get('back', 0.03)                                       # the back is pulled up higher than the front, or it hangs below the hips' widest part and the brief slides off
 
+    room = more.get('arms', 0.02)                                       # the front's hands stay so far from the person's arms, which hold the bar in front of the hips
+
+    def between_arms(i, y, z):
+        """How wide the front may be held at this height, times its width."""
+        x = (-1, 1)[i]
+        for w in np.arange(1.0, 0.3, -0.02):
+            if s.nearest(i, grip(i, np.array([x * k['front'] * w, y, z]), None)[0], s.arms) >= room:
+                return w
+        return 0.3
+
     def ends(dz, gap, wide=1.0):
         P, Q = np.zeros((4, 3)), np.zeros((4, 4))
         for i in range(2):
             x = (-1, 1)[i]
-            P[i], Q[i] = grip(i, np.array([x * k['front'] * wide, ys[0] - gap, top + dz]), None)
+            w = min(wide, *(between_arms(i, ys[0] - gap, top + h) for h in (dz - 0.03, dz, dz + 0.03)))
+            P[i], Q[i] = grip(i, np.array([x * k['front'] * w, ys[0] - gap, top + dz]), None)
             P[i + 2], Q[i + 2] = finger(i, np.array([x * k['rear'] * wide, ys[1] + gap, z + dz + (back if wide == 1 else 0)]), np.c_[[x, 0, 0], [0, 0, x], [0, -1, 0]])
         return P, Q
     P, Q = ends(-more.get('wait', 0.24), gap + 0.05, fold)
@@ -413,11 +440,22 @@ def put_on(s, more, watch=None):
     half = line.long / 2
     s.line, s.z = line, z
 
+    most, given = more.get('give', 1e9), np.zeros((4, 3))
+
+    def give(P):
+        """The hands at the tabs give way, 15 mm/s for each N above ``most``, to where the cloth pulls them."""
+        for i in (2, 3):
+            n = np.linalg.norm(s.pull[i])
+            if s.held(i) and s.landing != i - 2 and n > most:
+                given[i] += s.pull[i] / n * 0.015 * (n - most) * s.m.opt.timestep
+            P[i] += given[i]
+        return P
+
     def path(moves):
         """All four from here; ``moves``: gripper -> its place and direction at 0..1, the others stay."""
-        P0, Q0 = d.mocap_pos.copy(), d.mocap_quat.copy()
+        P0, Q0 = d.mocap_pos - given, d.mocap_quat.copy()
 
-        def at(u):
+        def at(u, yields=True):
             P, Q = P0.copy(), Q0.copy()
             for i, f in moves.items():
                 a, b = f(u)
@@ -426,7 +464,8 @@ def put_on(s, more, watch=None):
                 P[i] = P0[i] + (a - P0[i]) * w if w < 1 else a
                 b = Q0[i] + (b - Q0[i]) * w
                 Q[i] = b / np.linalg.norm(b)
-            return P, Q
+            return (give(P), Q) if yields else (P, Q)
+        at.bare = lambda u: at(u, False)
         return at
     slack, off, blind = more.get('slack', 0.012), more.get('off', 0.045), 'blind' in more      # blind: the same places, reckoned from the person's measures, without stopping by feel
     land = half - (k['rear'] + 0.005) + slack                          # where the tab should land, from the front's middle
@@ -447,19 +486,22 @@ def put_on(s, more, watch=None):
 
         def at(u):
             P, Q = d.mocap_pos.copy(), d.mocap_quat.copy()
+            Pg = f.bare(0)[0]
+            for i in (2, 3):
+                P[i] = Pg[i]
             for i in moves:
-                a, b = f(went[i])
-                back = f(went[i] + 0.3)[0][i] - a[i]                  # the way it goes, level: the cloth pulls against it
+                a, b = f.bare(went[i])
+                back = f.bare(went[i] + 0.3)[0][i] - a[i]                  # the way it goes, level: the cloth pulls against it
                 if blind or -s.pull[i] @ back / np.linalg.norm(back) < limit:
                     went[i] += u - last[0]
-                    a, b = f(went[i])
+                    a, b = f.bare(went[i])
                 P[i], Q[i] = a[i], b[i]
             last[0] = u
-            return P, Q
+            return give(P), Q
         at.went = went
         return at
     front = k['front'] - slack
-    if not go('front on', path({i: (lambda u, i=i: corner_at(i, front, 0.05 - 0.038 * u)) for i in range(2)}), 2.0):
+    if not go('front on', path({i: (lambda u, i=i: corner_at(i, front, more.get('wide', 0.05) - (more.get('wide', 0.05) - 0.012) * u)) for i in range(2)}), 2.0):
         return False
     if not go('front snug', tighten({i: (lambda u, i=i: corner_at(i, front + (0 if blind else 0.06) * u, 0.012)) for i in range(2)}, snug), 2.0):
         return False
