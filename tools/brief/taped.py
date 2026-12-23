@@ -294,7 +294,12 @@ class Outline:
     """The person's outline at one height: place, direction to the front's middle and inward direction, by the way (m) from the front's middle."""
 
     def __init__(self, s, z):
-        self.P, self.long, self.z = *way_round(s, z), z
+        thick, y, up = getattr(s, 'wrong', (0, 0, 0))                    # what the robot believes may be off: thickness (radius), place forward and height of the hips, m
+        self.P, self.long, self.z = *way_round(s, z - up), z
+        if thick or y:
+            c = self.P.mean(axis=0)
+            self.P = c + (self.P - c) * (1 + thick / s.hips_r) + [0, y]
+            self.long *= 1 + thick / s.hips_r
 
     def at(self, k, far, out=0.0, z=None):
         """Side ``k`` (0 right, 1 left), ``far`` m from the front's middle, ``out`` m off the skin."""
@@ -312,7 +317,8 @@ class Outline:
 def put_on(s, more, watch=None):
     """The steps, for a scene ``s`` with a taped brief. False: stopped, ``s.stage`` and ``s.why`` say where and why."""
     d, k = s.d, s.shape
-    L, r, hips = k['length'] / 2, s.hips_r, s.hips
+    wrong = getattr(s, 'wrong', (0, 0, 0))
+    L, r, hips = k['length'] / 2, s.hips_r + wrong[0], s.hips + [0, wrong[1], wrong[2]]
     go = lambda *a, **q: s.move(*a, watch=watch, **q)                                                    # noqa: E731
     here = lambda: d.mocap_pos.copy()                                                                    # noqa: E731
     if not go('settle', here(), 1.5):

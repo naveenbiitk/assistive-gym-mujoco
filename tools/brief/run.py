@@ -150,12 +150,16 @@ def taped(row, who, more, watch, t0):
     never above 10 N."""
     from tools.brief.taped import Outline, Taped, put_on as put_taped, size_for
     try:
-        still, more = 'still' in more, dict((k, float(v)) for k, v in (x.split('=') for x in more if '=' in x))
+        still, more = 'still' in more, dict((x.split('=') + [1])[:2] for x in more)
+        more = {k: float(v) for k, v in more.items()}
         if who and not more.get('together'):                            # the person is asked to stand with the feet a little apart, 3 to 6 degrees for each leg
             who = dict(who, apart=3 + 0.6 * who['apart'])
+        wrong = np.random.default_rng([356, max(row['person'], 0), 9]).uniform(-1, 1, 3) * more.get('err', 0)      # the robot's measures of this person are off by up to so many m
         s = Taped(who, leg=not still)
-        size = size_for(Outline(s, s.hips[2] + 0.07).long / 2, more.get('room', 0.045))
+        s.wrong = wrong
+        size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
         s = Taped(who, size, leg=not still)
+        s.wrong = wrong
         row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
         s.kept_s = 0.0
         ok = put_taped(s, more, watch)
