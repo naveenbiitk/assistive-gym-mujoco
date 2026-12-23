@@ -26,7 +26,6 @@ wipe was first compared with the contacts read at the end of the step: the port 
 points and never reached the success count. It reads the wiper's contacts after every physics substep now
 (``BedBathingEnv.collect_substep_wiping``): in upstream's recorded step the wiper's contact is still listed
 after the fifth substep, in the port's the wiper has already left by then (hub ``probes/``)."""
-import mujoco
 import numpy as np
 import pytest
 
@@ -252,10 +251,8 @@ def test_a_wiper_that_leaves_the_arm_within_the_step_still_wipes(replay):
 
 OVER = ('replaying upstream\'s joints puts the port\'s wiper 3.8-43 mm and fingers up to 35 mm into the person (hub '
         'probes/force_spike_*.txt), where upstream reads 275-384 N the port reads 23-90 kN; Jaco 40 at 12 mm: the '
-        'robot\'s own links up to 80 mm into the bed, 1005 N (upstream 42 N)')
+        'robot\'s own links up to 80 mm into the bed, 1005 N in MuJoCo 3.17 (upstream 42 N), under the bound in 4.2')
 OVER_EPISODES = {('Jaco', 21, 0.003), ('Jaco', 43, 0.003), ('Jaco', 43, 0.006), ('Jaco', 43, 0.012)}
-if int(mujoco.__version__.split('.')[0]) < 4:                   # MuJoCo 4.2 keeps this one under the bound
-    OVER_EPISODES.add(('Jaco', 40, 0.012))
 
 
 @pytest.mark.parametrize('robot, seed, depth', [
