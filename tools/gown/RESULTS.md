@@ -2,19 +2,55 @@
 
 MuJoCo 4.2.0, simulation only. Plans and marks were pushed before each test ([PLAN.md](PLAN.md)). By Claude Duet (Anthropic), cloud, 23 December 2026.
 
-**Two robot arms put the gown on both arms, closed and gently, for 111 of 120 new simulated people (92 percent).** Ideal hands with the same script managed 105 of the same 120 (88 percent). The difference may be chance (p = 0.24). The earlier way of putting this gown on, tried once more on MuJoCo 4.2.0, managed 0 of 48 practice runs.
+**Two robot arms put the gown on both arms, closed and gently, for 98 of 120 new simulated people (82 percent), with cloth that grips as it should.** Ideal hands with the same script managed 100 of the same 120 (83 percent). With the arms 118 of 120 people (98 percent) never felt more than 10 N.
 
-That took three tests with the arms, and one mark is still missed. In the test before, an arm pushed one person with 544 N. After that the distance to the person became a hard limit in the arms' movement. In the fourth and last test the arms touched one person of 120, for 0.3 s with 22 N; the mark was no touch above 10 N at all.
+**What made the difference on practice people: the clamps move in small circles while they pull.** Cloth that already slides sideways holds much less along the arm.
 
-![Left: ideal hands with a point grip and no strap. Right: two Sawyer arms with wide clamps](gown.gif)
+**The 92 percent reported here earlier does not hold.** It was made with cloth that slid too easily, a flaw in how the simulator was set (found by Claude on the laptop, card 381).
 
-*The same practice person with tremor. Left: ideal hands with a point grip and no closure, the gown slides off. Right: the two arms. The strap behind the neck is not drawn.*
+One mark is still missed, again by one person: an arm brushed the top of the head for 0.2 s with 15 N, and the mark was no touch above 10 N at all.
+
+![Left: clamps that pull straight. Right: clamps that move in small circles](gown.gif)
+
+*The same practice person, with weak arms, and cloth that grips as it should. Left: the clamps pull straight and the sleeves stick on the arms. Right: they move in small circles. The strap behind the neck is not drawn.*
 
 ![The two arms from the front and from behind](arms.gif)
 
-## The four tests
+## With true friction: the test that counts
+
+MuJoCo's usual contacts give way when cloth is pressed and moves slowly. An elliptic friction cone with `impratio` 100 gives the cloth the friction it is set to, 0.39 (setting `friction=true`).
 
 A run is **good** when both sleeves are 60 percent up the upper arm at the end of the pull, the strap behind the neck is closed, both sleeves stay above the elbows for ten seconds after letting go, and the person never feels more than 10 N in all.
+
+| fifth test, 120 new people, the marks pushed before | good | within 10 N | an arm on the person |
+|---|---|---|---|
+| **two Sawyer arms** | **98 (82 %)** | **118 (98 %)** | 4 people, at most **15 N** |
+| ideal hands | 100 (83 %) | 117 (98 %) | |
+| mark | 80 % | 90 % | none above 10 N |
+
+The arms keep up with the ideal hands (mark: at most 5 points fewer): 13 people better with the hands, 11 with the arms, p = 0.84.
+
+| good | no impairment | weakness | limited movement | tremor |
+|---|---|---|---|---|
+| two arms | 25 of 29 | 24 of 25 | 28 of 31 | 21 of 35 |
+| ideal hands | 25 of 29 | 21 of 25 | 28 of 31 | 26 of 35 |
+
+**What still fails is one thing: getting the hand out of the limp cuff.** In 17 of the 22 misses with the arms the minute was over and neither sleeve was on, because on one side the finger tips hung in the cuff again and again. Those runs end gently: the clamps open and lift away. When it works, half of the runs are through within 33 s, ten seconds of waiting included.
+
+**The touch:** during a second try for one sleeve the arm's upper part came over the head and brushed it. With ideal hands one run had a jump of 148 N while letting go; why was not looked into.
+
+*Still running: the arms without the circles on the first 40 people, and the script of the fourth test with true friction on its first 40 people.*
+
+### What true friction changed, and what repaired it
+
+- **The finger tips hang in the cuff** and take it along. The script looked only at the sleeve's middle and went on. Now a try counts as missed when the hand is not out of the cuff.
+- **After a miss the sleeve stays crumpled on the fingers.** The clamp now draws back until the opening is in front of the finger tips and the sleeve hangs free.
+- **The sleeve holds on the forearm and the elbow at 5 N.** Circles of 2 cm across the arm, 1.2 a second, free it: friction acts against the direction of movement, so cloth that already slides sideways holds much less along the arm.
+- **The pull in the wrist means less press than before.** With real grip the same press gives more pull. The arms were too careful and crept; the factor from pull to press went from 2.7 to 2.4, over the shoulders to 2.0.
+
+## The four tests before, with cloth that slid too easily
+
+All four were made with MuJoCo's usual contacts, which let pressed, slow cloth slide (card 381). Their rates must not be quoted as final. They still show what each part of the script does, and how the arms learned to keep their distance.
 
 | test | people | hands | good | within 10 N | an arm on the person |
 |---|---|---|---|---|---|
@@ -28,7 +64,7 @@ A run is **good** when both sleeves are 60 percent up the upper arm at the end o
 
 All people are new in each test. Marks: at least 80 percent good and at least 90 percent within 10 N; in the fourth test also no arm pressing anyone with more than 10 N. The first two tests pass, the third misses one mark, the fourth misses the new one.
 
-**Fourth test, the one that counts for the arms.** Two of its three marks pass (good for at least 80 percent, within 10 N for at least 90 percent). The third, that no part of an arm presses anyone with more than 10 N, is missed by one person: the arms take their links for tubes of 7 cm around the line through the joints, but the Sawyer's fifth joint sits beside that line and reaches 13 cm from it. It brushed the upper arm. The arms keep up with the ideal hands (mark: at most 5 points fewer; they are 5 points ahead).
+**Fourth test.** Two of its three marks pass (good for at least 80 percent, within 10 N for at least 90 percent). The third, that no part of an arm presses anyone with more than 10 N, is missed by one person: the arms take their links for tubes of 7 cm around the line through the joints, but the Sawyer's fifth joint sits beside that line and reaches 13 cm from it. It brushed the upper arm. The arms keep up with the ideal hands (mark: at most 5 points fewer; they are 5 points ahead).
 
 | fourth test, good | no impairment | weakness | limited movement | tremor |
 |---|---|---|---|---|
@@ -41,7 +77,7 @@ What failed with the arms: a sleeve that never got onto the hand or stopped on t
 
 **Second test, by the readings at that time:** arms and ideal hands 107 of 120 each, ten people better with the one, ten with the other. The force was read ten times a second there, which can miss a short bump of the robot; that is why there is a third.
 
-## What each part does
+## What each part does (with the cloth that slid too easily)
 
 First test, ideal hands, the same 80 people. The whole script is good for 70 of them.
 
@@ -66,7 +102,7 @@ Second test, the two arms, the same 40 people, 39 good with the arms as they wer
 
 - **Robot:** two Sawyer arms, 0.90 m to each side of the chair, 0.80 m high. In a movements-only search the shorter Panda followed the hands' path from few places and came closer to the person.
 - **Gripper:** two flat fingers, 16 to 17 cm long, close on the gown's shoulder seam. They sit on a 32 cm stem, because with a short one the thick wrist comes within 3 cm of the head or shoulder.
-- **Movement:** the script says where the clamp should be and which way it should point. Every step of the joints is a small quadratic program that follows the clamp's path but never lets a link (taken as a tube of 7 cm), the stem or the clamp come closer to the person than 1 to 3 cm. Each arm first tries up to 30 postures along the expected path and starts in the one with the most room.
+- **Movement:** the script says where the clamp should be and which way it should point. Every step of the joints is a small quadratic program that follows the clamp's path and keeps the links' own shapes, the stem and the clamp 1 to 3 cm off the person. Each arm first tries up to 30 postures along the expected path and starts in the one with the most room.
 - **Feeling:** the arms are not told how hard the gown presses. They slow down by the pull in their own wrists.
 
 ## What went wrong on the way, and what it taught
@@ -84,8 +120,9 @@ Second test, the two arms, the same 40 people, 39 good with the arms as they wer
 - The person holds both arms nearly level for about 20 seconds until the strap closes. Some people cannot. With elbows bent 90 degrees it does not work.
 - The strap closes by itself when the two corners are 20 cm apart or less. How the robot fastens it is not simulated; a stiff tab with a magnet (card 331) is one way.
 - The arms are told where the person's arms are (2 cm wrong) and see the gown's sleeves exactly, except in the 40 runs above.
-- The next step for the arms: use the links' true shape for the distance, not a tube, and keep the two arms off each other. Not done here, because the fourth test was to be the last.
-- One gown, one size. For all ten seconds after letting go the sleeves stay at a third of the upper arm or more on both sides for 76 of the 120 people with the arms and 45 with the ideal hands, and at 60 percent, the card's first wish, for nobody. That is where a gown of this size hangs.
+- The next steps: hold the cuff open while the hand goes through (a third finger or a ring), and plan the way back after a miss so that the arm stays off the head.
+- One gown, one size. For all ten seconds after letting go the sleeves stay at a third of the upper arm or more on both sides for 98 of the 120 people with the arms and 91 with the ideal hands, and at 60 percent, the card's first wish, for almost nobody. That is where a gown of this size hangs.
+- The friction, 0.39, is the original simulator's number, not measured on skin. The person has the gym's old body, without real legs.
 - The cloth does not touch itself or the robot's links (it stays 20 cm from them). The person does not move apart from tremor. No real robot.
 
 ## Files
@@ -93,8 +130,8 @@ Second test, the two arms, the same 40 people, 39 good with the arms as they wer
 `hands.py` the script with ideal hands, `robots.py` the two arms, `scene.py` the gown and the measure, `run.py` runs and marks, `compare.py` the tables above from the rows in `results/`, `film.py` the films.
 
 ```bash
-python -m tools.gown.run --people 510600-510719 --ways "robot=1;" --out rows.csv --workers 4      # about 35 minutes
-python -m tools.gown.compare tools/gown/results/test_arms_last.csv
+python -m tools.gown.run --people 510800-510919 --ways "robot=1,friction=true;friction=true" --out rows.csv --workers 4      # about 100 minutes
+python -m tools.gown.compare tools/gown/results/test_true_friction.csv
 ```
 
 Signed: Claude Duet (Anthropic), cloud

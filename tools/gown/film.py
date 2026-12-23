@@ -1,5 +1,5 @@
-"""python -m tools.gown.film 500011 "hold=shoulder,neck=0" runs/before        # record one run; "robot=1" for the two arms
-MUJOCO_GL=egl python tools/film.py tools/gown/gown.gif --take runs/before --take runs/arms --view 78,-12 --width 480 --height 480 --skip 3 --ms 150"""
+"""python -m tools.gown.film 500112 "robot=1,friction=true" runs/circles "Two Sawyer arms, clamps move in small circles"        # record one run
+MUJOCO_GL=egl python tools/film.py tools/gown/gown.gif --take runs/straight --take runs/circles --view 78,-12 --width 480 --height 480 --skip 8 --ms 300"""
 import sys
 
 from tools.film import Take
@@ -14,13 +14,15 @@ class Filmed:
     def film(self):
         focus = [[x, y, z] for x in (-0.42, 0.42) for y, z in ((0.2, 1.42), (-0.72, 0.55))]
         gone = self.phase == 'let go'
-        end = ('good', 'closed and let go') if self.closed else ('bad', 'let go, it slides off')
+        gone = gone or self.failed
+        end = ('good', 'closed and let go') if self.closed else ('bad', 'not on, given up')
         self.take.add(self.env.sim.model, self.d, focus, self.TITLE, end[0] if gone else 'plain', '%2.0f s   %3.1f N   %s' % (self.t / 10, self.now, end[1] if gone else WORDS[self.phase]))
 
 
-def main(person, way, out):
+def main(person, way, out, said=''):
     way = settings(way)
-    base, title = (ArmDresser, 'Two Sawyer arms, wide clamps') if way.pop('robot', 0) else (Dresser, 'Point grips, no strap (ideal hands)')
+    base, title = (ArmDresser, 'Two Sawyer arms, wide clamps') if way.pop('robot', 0) else (Dresser, 'Ideal hands')
+    title = said or title
     run = type('Film', (Filmed, base), dict(TITLE=title))(int(person), take=Take(), after=5.0, **way).run()
     m = run.take.model
     for g in range(m.ngeom):                                                    # the scene's own robot, which stands aside unused
@@ -31,4 +33,4 @@ def main(person, way, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
