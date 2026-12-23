@@ -95,6 +95,8 @@ class RobotTurn(Turn):
         m = self.m
         self.rod, self.fork = Arm(m, 'rod_arm', 'clips'), Arm(m, 'fork_arm', 'fork')
         self.clips = [m.equality('clip%d' % k).id for k in range(2)]
+        for k, y in zip(self.clips, (-CLIP, CLIP)):
+            m.eq_data[k, :6] = [0, y, 0, 0, y, 0]
         self.held = False
         self.clip_at, self.lean = FAR.copy(), LEAN[0]
         turn, at = fork_mount()
@@ -121,13 +123,17 @@ class RobotTurn(Turn):
         self.lean = LEAN[0] + (LEAN[1] - LEAN[0]) * u
         if self.held:
             self.clip_at = self.rod_at
+        elif self.sheet is not None and self.sheet.tied:
+            self.rod_sticks()
+        else:
+            self.rod_lies()
         self.rod.act(m, d, self.clip_at, self.clip_R(self.rod_R if self.held else np.eye(3)))
         self.fork.act(m, d, self.fork_at, self.fork_R, 1.5 * 9.81 if d.eq_active[self.carry] else 0.0)
         L = self.log
-        L['load'] = max(L.get('load', 0.0), self.rod.load, self.fork.load)
-        L['fast'] = max(L.get('fast', 0.0), self.rod.fast, self.fork.fast)
-        L.setdefault('links', 0.0)
-        L.setdefault('bump', 0.0)
+        for k in ('load', 'fast', 'links', 'bump'):
+            L.setdefault(k, 0.0)
+        self.worst('load', max(self.rod.load, self.fork.load))
+        self.worst('fast', max(self.rod.fast, self.fork.fast))
         f, links, bump = np.zeros(6), 0.0, 0.0
         for c in range(d.ncon):
             a, b = d.contact.geom[c]
@@ -138,7 +144,8 @@ class RobotTurn(Turn):
                     links += p
                 else:
                     bump += p
-        L['links'], L['bump'] = max(L['links'], links), max(L['bump'], bump)
+        self.worst('links', links)
+        self.worst('bump', bump)
 
     # ------------------------------------------------------------- taking the rod and letting it go
     def slide(self, name, x1, v, watch, done=None):

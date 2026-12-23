@@ -46,7 +46,7 @@ def one(number, k):
     if group == 'restless':
         who.update(restless=float(r.uniform(0.25, 0.75)))
     who.update(x=float(r.uniform(-0.05, 0.05)), yaw=float(np.radians(r.uniform(-4, 4))), mattress=float(r.uniform(80e3, 140e3)), pillow=float(r.uniform(0.07, 0.11)), mu=float(r.uniform(0.35, 0.55)),
-               right_arm=float(r.uniform(0.15, 0.6)), left_arm=float(r.uniform(0.15, 0.6)), elbows=float(r.uniform(-0.7, -0.1)), seed=int(r.integers(1 << 30)))
+               right_arm=float(r.uniform(0.10, 0.35)), left_arm=float(r.uniform(0.10, 0.60)), elbows=float(r.uniform(-0.7, -0.1)), seed=int(r.integers(1 << 30)))
     return who
 
 

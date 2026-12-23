@@ -21,6 +21,7 @@ def quat(R):
     return q
 
 
+STRONGEST = 290.0                                                      # N, what a UR30 is rated for
 SET = dict(lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=26.0, again=2, tie=True, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, sensor='chest', cover=W.COVER, grip=W.GRIP)
 # lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
 # middle of the trunk as told (m); stop: N, it may stop earlier when it meets this, and always at ``most``; level: where along the trunk rod and wedge are, 0 hips, 1 chest; low: lying less
@@ -67,7 +68,7 @@ class Turn(Bed):
         self.bind_carriers()
         self.pull, self.push = np.zeros(3), np.zeros(3)
         self.f_rod = self.f_fork = 0.0
-        self.log = {}
+        self.log, self.when = {}, {}
 
     def bind_carriers(self):
         m = self.m
@@ -81,7 +82,10 @@ class Turn(Bed):
     def start(self):
         self.told = self.look()
         t = self.told
-        x = np.array([t['x'] - t['half'] - self.set['beside'], t['mid'], BED + 0.015])
+        self.skin.move(self.d)
+        y = self.skin.x[np.char.startswith(self.skin.part, 'right_') & (np.abs(self.skin.x[:, 1] - t['mid']) < ROD + 0.05)]
+        x = np.array([min(t['x'] - t['half'] - self.set['beside'], y[:, 0].min() - 0.04), t['mid'], BED + 0.012])       # the rod lies beside the person, outside the arm
+        self.lies_at = x.copy()
         self.jump('rod', x, np.eye(3))
         self.rod_at, self.rod_R = x, np.eye(3)
         self.fork_at, self.fork_R = np.array([-1.05, t['mid'], BED + 0.35]), np.eye(3)
@@ -122,12 +126,30 @@ class Turn(Bed):
         self.feel_forces()
         self.watch_now()
 
+    def rod_lies(self):
+        """The rod on the bed: held there by its friction, at most 5 N."""
+        d, b = self.d, self.b['rod']
+        v = self.m.jnt_dofadr[self.m.body_jntadr[b]]
+        e = self.lies_at - d.xpos[b]
+        self.lies_at[:2] -= e[:2] - np.clip(e[:2], -0.005, 0.005)      # pushed harder it slides along
+        d.xfrc_applied[b, :3] += np.clip(1000 * e, -5, 5) * [1, 1, 4] - 40 * d.qvel[v:v + 3]
+        d.xfrc_applied[b, 3:] += 10 * rotvec(d.xmat[b].reshape(3, 3).T) - 0.5 * d.cvel[b, :3]
+
+    def rod_sticks(self):
+        """The rod on the hook tape on the wedge's back."""
+        d, b, w = self.d, self.b['rod'], self.b['wedge']
+        v = self.m.jnt_dofadr[self.m.body_jntadr[b]]
+        x = d.xpos[w] + d.xmat[w].reshape(3, 3) @ [-W.DEEP - 0.012, 0, max(0.02, W.HIGH - self.down)]
+        d.xfrc_applied[b, :3] += np.clip(500 * (x - d.xpos[b]), -20, 20) - 40 * d.qvel[v:v + 3]
+        d.xfrc_applied[b, 3:] += 10 * rotvec(d.xmat[w].reshape(3, 3) @ d.xmat[b].reshape(3, 3).T) - 0.5 * d.cvel[b, :3]
+
     def move_carriers(self):
         for n, s, x, R in (('rod', self.rod, self.rod_at, self.rod_R), ('fork', self.fork, self.fork_at, self.fork_R)):
             if n == 'rod' and not self.held:
-                x = self.d.xpos[s.b] * [1, 1, 0] + [0, 0, BED + 0.012]    # it lies on the bed
-                s.x, s.R = x, np.eye(3)
-                s.act(self.m, self.d)
+                if not (self.sheet is not None and self.sheet.tied):
+                    self.rod_lies()
+                else:
+                    self.rod_sticks()
                 continue
             s.x, s.R = x, R
             s.act(self.m, self.d)
@@ -138,20 +160,24 @@ class Turn(Bed):
         self.f_rod += ((np.linalg.norm(self.rod.f) if self.held else 0.0) + e[0] - self.f_rod) * DT / 0.05
         self.f_fork += (float(self.fork.f[0]) + e[1] - self.f_fork) * DT / 0.05
 
+    def worst(self, k, v):
+        if v > self.log.get(k, 0.0):
+            self.log[k], self.when[k] = float(v), (round(self.d.time, 1), self.stage)
+
     def watch_now(self):
         """The worst of everything, at every step."""
         L, d = self.log, self.d
         if 'pull' not in L:
-            L.update(pull=0.0, fork=0.0, wrap=0.0, twist=0.0, bend=0.0, neck=0.0, speed=0.0, strip=0.0, arm=0.0, prong=0.0, slid=0.0)
-        L['pull'] = max(L['pull'], float(np.linalg.norm(self.pull)))
-        L['fork'] = max(L['fork'], abs(self.f_fork))
-        L['twist'] = max(L['twist'], abs(self.angle('j_waist_z')))
-        L['bend'] = max(L['bend'], abs(self.angle('j_waist_y')))
-        L['neck'] = max(L['neck'], abs(self.angle('j_head_z')))
-        L['speed'] = max(L['speed'], abs(math.degrees(d.cvel[self.root, 1])))
+            L.update(pull=0.0, fork=0.0, wrap=0.0, twist=0.0, bend=0.0, neck=0.0, speed=0.0, strip=0.0, arm_worst=0.0, slid=0.0)
+        for k, v in (('pull', np.linalg.norm(self.pull)), ('fork', abs(self.f_fork)), ('twist', abs(self.angle('j_waist_z'))), ('bend', abs(self.angle('j_waist_y'))),
+                     ('neck', abs(self.angle('j_head_z'))), ('speed', abs(math.degrees(d.cvel[self.root, 1])))):
+            self.worst(k, v)
+        if self.steps % 10 == 0:
+            self.worst('arm_worst', max(self.arm_load(), 0.0))
         if self.sheet is not None:
-            L['strip'], L['slid'] = max(L['strip'], float(self.sheet.T.max())), float(self.sheet.slid.max())
-            L['wrap'] = max(L['wrap'], self.sheet.hardest())
+            self.worst('strip', self.sheet.T.max())
+            self.worst('slid', self.sheet.slid.max())
+            self.worst('wrap', self.sheet.hardest())
 
     # ------------------------------------------------------------- the parts of the routine
     def go(self, watch=None, **rest):
@@ -260,6 +286,8 @@ class Turn(Bed):
             self.sense()
             if self.way == 'set':
                 v = c['fast'] * 0.6 if self.way_s < c['far'] * self.told['half'] / 0.16 else 0.0
+            elif self.f_rod > STRONGEST:                               # the arm is not made for more
+                v = -0.02
             elif self.f_rod < 20 and self.tilt_felt - self.tilt_start < 5:              # the sheet is still loose
                 v = c['fast']
             else:
@@ -323,7 +351,8 @@ class Turn(Bed):
         self.d.eq_active[self.carry] = 0
         w = self.d.xpos[self.b['fork']] + [W.DEEP, 0, -W.UP]           # where the wedge is, as the fork feels it
         if not (self.glide('the fork slides out', 'fork', self.fork_at - [0.22, 0, 0], None, 0.15, watch) and
-                self.glide('the fork goes away', 'fork', self.fork_at + [-0.10, 0, 0.30], None, 0.25, watch)):
+                self.glide('the fork goes away', 'fork', self.fork_at + [-0.05, 0.10, 0.25], None, 0.25, watch) and
+                self.glide('the fork goes away', 'fork', np.array([-0.95, self.told['mid'] + 0.45, 1.15]), None, 0.35, watch)):
             return False
         back = w + [-W.DEEP - 0.012, 0, 0]
         if self.set['tie']:
@@ -355,6 +384,8 @@ class Turn(Bed):
         ok = self.until('left alone again', lambda: False, 5.0, None, watch)
         self.stays = dict(chest=self.tilt, hips=self.tilt_hips)
         self.final = self.pressures()
+        x = self.skin.x[np.isin(self.skin.part, ('chest', 'waist', 'hips', 'left_pecs', 'left_thigh', 'head'))]
+        self.edge = WIDE - float(x[:, 0].max())                        # m, from the body to the far edge of the bed
         return ok
 
     # ------------------------------------------------------------- what the skin feels
@@ -363,7 +394,7 @@ class Turn(Bed):
         p, s = self.press / MMHG, self.skin
         trunk = np.isin(s.part, ('chest', 'waist', 'hips', 'right_pecs', 'left_pecs'))
         area = lambda k: float(s.area[k].sum() * 1e4)                                # noqa: E731
-        return dict(sacrum=float(p[self.sacrum].mean()), trunk=float(p[trunk].max()), all=float(p.max()), over32=area(p > 32), touch=area(p > 1), arm=self.arm_load(),
+        return dict(sacrum=float(p[self.sacrum].mean()), trunk=float(p[trunk].max()), all=float(p.max()), over32=area(p > 32), touch=area(p > 1), arm=self.arm_load(), arm2=self.arm_load('right'),
                     left_arm=float(p[np.isin(s.part, ('left_upperarm', 'left_forearm', 'left_hand'))].max()))
 
     def arm_load(self, side='left'):

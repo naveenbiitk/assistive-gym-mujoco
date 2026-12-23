@@ -75,6 +75,7 @@ class Bed:
         self.dofs = np.array([self.dof[n] for n in self.names])
         self.press = np.zeros(self.skin.n)
         self.start()
+        mujoco.mj_forward(m, d)
 
     # what subclasses fill in
     def tools(self, s):
