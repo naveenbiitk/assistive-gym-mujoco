@@ -90,7 +90,7 @@ class Bed:
         """Before every step: move the tools; add their forces."""
 
     def pose(self):
-        """How the person lies: legs a little apart, arms beside the body or on the belly, a stiff person with bent hips and knees."""
+        """How the person lies: legs a little apart, arms beside the body (limp arms do not stay on this round, hard belly), a stiff person with bent hips and knees."""
         w, q = self.who, dict.fromkeys(self.names, 0.0)
         for side, s in (('right', 1), ('left', -1)):
             q['j_%s_hip_y' % side] = 0.10 * s
@@ -98,10 +98,7 @@ class Bed:
             if w.get('bent'):
                 q['j_%s_hip_x' % side], q['j_%s_knee' % side] = -w['bent'], 1.6 * w['bent']
                 q['j_%s_hip_y' % side], q['j_%s_hip_z' % side] = 0.05 * s, 0.0
-            if w[side + '_arm'] == 'side':
-                q['j_%s_shoulder_x' % side], q['j_%s_shoulder_y' % side], q['j_%s_elbow' % side] = 0.35 * s, 0.05, -0.25
-            else:
-                q['j_%s_shoulder_x' % side], q['j_%s_shoulder_y' % side], q['j_%s_shoulder_z' % side], q['j_%s_elbow' % side] = 0.35 * s, -0.25, 0.9 * s, -1.45
+            q['j_%s_shoulder_x' % side], q['j_%s_shoulder_y' % side], q['j_%s_elbow' % side] = w[side + '_arm'] * s, 0.05, w['elbows']      # beside the body, more or less far away
         self.start_pose = q
         for n, v in q.items():
             lo, hi = self.m.jnt_range[self.m.joint(PREFIX + n).id]

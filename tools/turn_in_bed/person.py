@@ -19,28 +19,39 @@ LOOSE = {'pecs': (20.0, 2.0), 'shoulder': (1.0, 0.8), 'elbow': (0.6, 0.6), 'fore
          'hip': (4.0, 2.5), 'knee': (2.0, 1.5), 'ankle': (3.0, 0.5)}
 
 
+LIGHTEST, HEAVIEST = 40.0, 145.0                                       # kg
+
+
 def draw(number):
-    """Person ``number``: the five groups take turns."""
-    r, group = np.random.default_rng([379, number]), GROUPS[number % 5]
+    """Person ``number``: the five groups take turns. Nobody lighter than 40 kg or heavier than 145 kg."""
+    for k in range(100):
+        who = one(number, k)
+        who['weight'] = weight_of(who)
+        if LIGHTEST <= who['weight'] <= HEAVIEST and (who['group'] != 'heavy' or who['weight'] > 90):
+            return who
+
+
+def one(number, k):
+    r, group = np.random.default_rng([379, number, k]), GROUPS[number % 5]
     who = dict(person=number, group=group, gender=str(r.choice(['male', 'female'])), height=float(r.uniform(0.92, 1.08)), trunk=float(r.uniform(0.92, 1.12)),
                legs=float(r.uniform(0.9, 1.12)), arms=float(r.uniform(0.9, 1.12)), stiff=float(np.exp(r.uniform(math.log(0.6), math.log(1.8)))), restless=0.0)
     if group == 'heavy':
         fat = float(r.uniform(1.18, 1.36))
         who.update(trunk=fat, legs=1 + 0.7 * (fat - 1), arms=1 + 0.8 * (fat - 1))
     if group == 'light':
-        thin = float(r.uniform(0.80, 0.90))
+        thin = float(r.uniform(0.84, 0.92))
         who.update(trunk=thin, legs=thin - 0.02, arms=thin - 0.02, height=float(r.uniform(0.9, 1.02)))
     if group == 'stiff':
         who.update(stiff=float(r.uniform(2.5, 5.0)), bent=float(np.radians(r.uniform(15, 40))))
     if group == 'restless':
-        who.update(restless=float(r.uniform(0.5, 1.5)))
+        who.update(restless=float(r.uniform(0.25, 0.75)))
     who.update(x=float(r.uniform(-0.05, 0.05)), yaw=float(np.radians(r.uniform(-4, 4))), mattress=float(r.uniform(80e3, 140e3)), pillow=float(r.uniform(0.07, 0.11)), mu=float(r.uniform(0.35, 0.55)),
-               right_arm=str(r.choice(['side', 'belly'])), left_arm=str(r.choice(['side', 'belly'])), seed=int(r.integers(1 << 30)))
+               right_arm=float(r.uniform(0.15, 0.6)), left_arm=float(r.uniform(0.15, 0.6)), elbows=float(r.uniform(-0.7, -0.1)), seed=int(r.integers(1 << 30)))
     return who
 
 
 USUAL = dict(person=-1, group='usual', gender='male', height=1.0, trunk=1.0, legs=1.0, arms=1.0, stiff=1.0, restless=0.0, x=0.0, yaw=0.0, mattress=100e3, pillow=0.09, mu=0.45,
-             right_arm='side', left_arm='side', seed=0)
+             right_arm=0.3, left_arm=0.3, elbows=-0.25, seed=0)
 
 
 def size_of(who, mass=None):
