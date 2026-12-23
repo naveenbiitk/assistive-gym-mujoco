@@ -1,6 +1,38 @@
-# A brief with tape tabs, put on by feel: good for 77 to 82 % of 100 new people, 14 % without feeling
+# A brief with tape tabs, put on by feel: good for 95 % of 100 new people, 89 % when the measures are 2 cm wrong
 
-Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulation. Plan, marks and the exact rule for "good": [BRIEF_PLAN.md](BRIEF_PLAN.md), pushed before the test. One test on the laptop, people 1000 to 1099, each once in each way.
+Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulation. Plan, marks and the exact rule for "good": [BRIEF_PLAN.md](BRIEF_PLAN.md); the plan of each test was pushed before it ran.
+
+**In short.** The first test showed that the brief slid off people thicker than 1.1 times the usual. The strip between the legs was too short for them. With longer big sizes it holds. Three of the four marks of the second test are met; the third is missed by half a point.
+
+## Second test: longer big sizes
+
+**Problem before.** The strip between the legs is too short for a thick person. Pulling the brief up ends when the hands feel 3.5 N, so the tabs end level with the widest place of the hips, and the brief slides down.
+
+**What changed.** A bigger size now gets longer 1.6 times as fast as it gets wider, before half as fast. The tabs are worn at most 4.5 cm above the widest place of the hips, so that the hands stay clear of the forearms.
+
+**How it works now** (people 2000 to 2099, never used before, each once in each way, on `onboard`; no run stopped with an error)
+
+| | Old brief | New brief |
+|---|---:|---:|
+| Exact measures | 88 % (88 of 100) | **95 % (95)** |
+| Up to 2 cm wrong, touches the hips first | 70 % (70) | **89 % (89)** |
+| Thicker than 1.1, exact (39 people) | 77 % (30) | **95 % (37)** |
+| Thicker than 1.1, 2 cm wrong | 41 % (16) | **82 % (32)** |
+| Up to 1.1, exact (61 people) | 95 % (58) | 95 % (58) |
+| Up to 1.1, 2 cm wrong | 89 % (54) | 93 % (57) |
+
+| Mark | Result | |
+|---|---|---|
+| 1. exact measures: good for at least 85 % | 95 % | pass |
+| 2. 2 cm wrong, touching first: at least 80 % | 89 % | pass |
+| 3. thicker than 1.1, both ways together: at least 30 points more, and p < 0.01 | 29.5 points (59 % to 88 %); 23 people better, 3 worse, p = 0.00009 | **missed by half a point** |
+| 4. up to 1.1, both ways together: at most 5 points fewer | 2 points more | pass |
+
+**Positive.** The old brief did better here than in the first test (88 % instead of 77 % with exact measures), because these 100 people are other people; that is why both briefs were run on the same ones.
+
+**What still goes wrong** (16 of 200 runs with the new brief): 10 times a little over 10 N, mostly while the left wing goes round, and 6 times the brief slides down.
+
+## First test
 
 **Problem before.** Our first brief was a soft strip of cloth. It stretched by up to 14 %, was held by simple links and looked solved for everybody. Then we found that the front hands passed through the person's forearms: the simulator works out no force between two bodies that are both held in place, so it showed 0 N.
 
@@ -10,7 +42,7 @@ Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulati
 - **By feel:** the hands pull the front and the wings until they feel 0.8 N, give way above 1.4 N and press each tab on with 0.8 N.
 - **Hands:** the distance to the person is measured. More than 2 mm inside is a failure, and the hands keep 2 cm away from the arms.
 
-**How it works now**
+**How the first version worked** (one test on the laptop, people 1000 to 1099)
 
 | Of 100 new people | Good | Fell off after letting go | Over 10 N while putting on | Hand touched the person, tab did not stick |
 |---|---:|---:|---:|---:|
@@ -35,15 +67,18 @@ Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulati
 
 In the last practice thick people had looked fine (16 of 17), so the practice number, 92 %, was too good.
 
-**Why it falls off.** Nearly all misses are one thing: the last hands let go and the brief slides down. In the table of the program some of them read "over 10 N", because the falling brief hits the feet. The band holds by its pull round the hips alone, about 5 N. On thick people the strip between the legs is too short for the way it has to go, and it pulls the band down.
+**Why it falls off.** Nearly all misses are one thing: the last hands let go and the brief slides down. In the table of the program some of them read "over 10 N", because the falling brief hits the feet. The band holds by its pull round the hips alone, about 5 N. On thick people the strip between the legs is too short for the way it has to go, so the tabs end level with the widest place of the hips instead of above it.
 
-**Limits**
+**Two more checks with the first version** (same 100 people, `results/test_also.csv`): measures 1 cm wrong without touching first 79 % (79), with touching 78 % (78). Feet together instead of apart 72 % (72).
+
+## Limits
+
 - Four ideal grippers, no robot arms: Naveen wants the task first without robots.
-- The person is made of capsules, holds a bar, lifts one leg on request and does not move otherwise.
+- The person is made of capsules, with legs like tubes, holds a bar, lifts one leg on request and does not move otherwise.
 - How strongly the hooks hold (0.5 N to peel, 4 N to drag, per patch) and the stiffness of the elastic are assumed.
 - "Stays on" means 4 seconds of standing still. Walking, sitting and leaking are not looked at.
 - The height of the hips is not felt, only their front and back.
 
-Rows: `results/test.csv`, `results/test_blind.csv`, `results/practice_last.csv`, `results/practice_without_feeling.csv`. Clip: `python -m tools.brief.clip`.
+Rows: `results/test2.csv` (second test), `results/practice_longer.csv`, `results/test.csv`, `results/test_blind.csv`, `results/practice_last.csv`, `results/practice_without_feeling.csv`. Clip: `python -m tools.brief.clip`.
 
 Signed: Claude (Anthropic), on Naveen's laptop
