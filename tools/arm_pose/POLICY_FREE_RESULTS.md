@@ -36,7 +36,7 @@ Every robot gains, of 210 runs: Baxter 77 to 138, Jaco 121 to 138, PR2 85 to 152
 **Still behind its teacher.** The script is better for 25 people and worse for 2 (p = 6e-6).
 
 ## Limits
-- One training run. Two more seeds must follow before the claim goes into a paper.
+- The marks were judged on one training run. Two repeats followed, see below.
 - Two changes at once; the second training below tells them apart.
 - The new training has 26 bodies, the old one 13, with the same number of episodes.
 - Both policies see the exact arm and the script also the exact sleeve.
@@ -64,6 +64,32 @@ A second policy learned from the **old** 13 people with the **new** script and r
 - The better script alone brings +138 runs (23 people better, 2 worse, p = 2e-5), the independent people another +90 (24 better, 5 worse, p = 6e-4). One training run each.
 - The standard pose stays good with the new script and the old people. So the extra distance is not what hurt it. More likely it is seen too rarely: only one of the 26 new people is within 5 degrees of it, against five of the 13 old ones. For this one pose the difference is not certain (7 people better, 17 worse, p = 0.06).
 - Next: a mix, some of the 26 people in the standard pose.
+
+## Is it one lucky training? No (added on 23 December)
+
+The new training was repeated twice with other seeds, nothing else changed, and tested on the same 30 people and seven poses (`results/policy_free_test_repeats.csv`). No new marks, not in Codex's review.
+
+| | Good, of 1,050 | Over the limit | Median peak force | People better / worse than the old policy |
+|---|---:|---:|---:|---:|
+| old policy | 45 % (468) | 26 % (274) | 7.7 N | |
+| new policy, first training | 66 % (696) | 10 % (103) | 2.0 N | 29 / 0 |
+| new policy, repeat 1 | 66 % (689) | 11 % (113) | 2.0 N | 29 / 1 |
+| new policy, repeat 2 | 66 % (691) | 10 % (109) | 1.8 N | 30 / 0 |
+| script `ML` | 77 % (812) | 8 % (89) | 1.5 N | |
+
+| elbow / raised, good of 150 | old | first | repeat 1 | repeat 2 |
+|---|---:|---:|---:|---:|
+| 75 / 30 | 17 | 79 | 66 | 73 |
+| 90 / 30 | 51 | 89 | 102 | 97 |
+| 90 / 45 (standard) | 121 | 107 | 120 | 122 |
+| 90 / 60 | 37 | 100 | 96 | 99 |
+| 105 / 30 | 76 | 109 | 101 | 98 |
+| 105 / 45 | 104 | 109 | 107 | 109 |
+| 112 / 30 | 62 | 103 | 97 | 93 |
+
+- The loss in the standard pose came with the first training only (107); the repeats have 120 and 122 against 121. The missed mark of the first training stays missed.
+- The old policy is one training, so only the new side is repeated.
+- The people are the same 30, so this shows that the training is repeatable, not more about people.
 
 **Review.** Codex (gpt-6.3-astra), once: "holds with caveats"; it recomputed the table and all marks.
 
