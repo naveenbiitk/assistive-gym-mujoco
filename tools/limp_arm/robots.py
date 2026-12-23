@@ -80,8 +80,8 @@ class Robot:
         self.jp, self.jr, self.jk = np.zeros((3, m.nv)), np.zeros((3, m.nv)), np.zeros((3, m.nv))
         self.tried, self.fast, self.room = np.zeros(7), np.zeros(7), 9.0
 
-    def jacobian(self, m, d):
-        mujoco.mj_jacBody(m, d, self.jp, self.jr, self.tool)
+    def jacobian(self, m, d, at=None):
+        mujoco.mj_jac(m, d, self.jp, self.jr, d.xpos[self.tool] if at is None else at, self.tool)
         return np.vstack([self.jp[:, self.dof], self.jr[:, self.dof]])
 
     def clear(self, m, d, near, wrong=np.zeros(3)):
@@ -122,9 +122,9 @@ class Robot:
         d.qpos[self.adr] = np.clip(d.qpos[self.adr] + dq, -LIMIT + 0.03, LIMIT - 0.03)
         return float(np.linalg.norm(e[:3])), float(np.linalg.norm(e[3:]))
 
-    def push(self, m, d, wrench, away, w):
-        """The joints' torques that push with ``wrench`` (N and Nm, at the tool's origin), keep the links clear and the spare joint calm."""
-        J, q, v = self.jacobian(m, d), d.qpos[self.adr], d.qvel[self.dof]
+    def push(self, m, d, wrench, at, away, w):
+        """The joints' torques that push with ``wrench`` (N and Nm) at the tool's point ``at``, keep the links clear and the spare joint calm."""
+        J, q, v = self.jacobian(m, d, at), d.qpos[self.adr], d.qvel[self.dof]
         t = J.T @ wrench + self.spare(J, w['spare'] * self.wishes(q, 0 * away) + w['off'] * away - 8.0 * w['slow'] * v) - w['slow'] * v
         d.ctrl[self.act] = np.clip(t, -TORQUE, TORQUE)
         self.tried, self.fast = np.maximum(self.tried, np.abs(t) / TORQUE), np.maximum(self.fast, np.abs(v) / FASTEST)
@@ -157,7 +157,7 @@ class Arms(Hands):
             if g.type == mujoco.mjtGeom.mjGEOM_PLANE:
                 g.conaffinity |= TOOL_BIT                              # the floor
         self.a, self.b = Robot('a', w['base_a'], w['rest_a'], self.BIT_A, self.BIT_B), Robot('b', w['base_b'], w['rest_b'], self.BIT_B, self.BIT_A)
-        t = self.a.build(spec, [0, 0, self.cup + 0.022 + w['long']], SLIM_ON_FLANGE)
+        t = self.a.build(spec, [0, 0, w['long']], SLIM_ON_FLANGE)
         slim.add(spec, t, self.cup, self.way['tube'], w['long'], bits=self.BIT_A)
         c = self.b.build(spec, [0, 0, w['stem']], clamp_on_flange(w['lean']))
         up = stem_way(w['lean'])
@@ -168,8 +168,7 @@ class Arms(Hands):
     def bind_tools(self):
         m = self.m
         self.a.bind(m), self.b.bind(m)
-        mine = np.array([m.geom(g).name.startswith('clamp') for g in range(m.ngeom)] + [False])
-        self.b.links |= mine
+        self.b.links |= np.array([m.geom(g).name.startswith('clamp') for g in range(m.ngeom)] + [False])
         c = self.sleeve
         for k in c.held:                                               # the second arm holds the sleeve, not the empty hand
             q = m.equality(c.n('hold%d' % k)).id
@@ -181,7 +180,7 @@ class Arms(Hands):
     def start(self):
         """The arms jump to where the script starts."""
         self.jaws.put(self.d)
-        for r, x, R in ((self.a, self.at, self.R), (self.b, self.cx, self.cR)):
+        for r, x, R in ((self.a, self.root(self.at, self.R, self.jaws.want), self.R), (self.b, self.cx, self.cR)):
             self.d.qpos[r.adr] = r.rest
             for k in range(150):
                 mujoco.mj_kinematics(self.m, self.d)
@@ -198,14 +197,14 @@ class Arms(Hands):
             self.least = [min(x, r.room) for x, r in zip(getattr(self, 'least', (9.0, 9.0)), (self.a, self.b))]
         self.ticks += 1
         f, t = self.wrench(goal, R)
-        self.a.push(self.m, self.d, np.concatenate([f, t]), self.away[0], w)
+        self.a.push(self.m, self.d, np.concatenate([f, t]), self.slim_at()[0], self.away[0], w)
         x, X, v = self.d.xpos[self.b.tool], self.d.xmat[self.b.tool].reshape(3, 3), np.zeros(6)
         mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_XBODY, self.b.tool, v, 0)
         self.cv += 0.1 * (capped(self.cx - self.last_c, 0.5 * STEP) / STEP - self.cv)
         self.last_c = self.cx.copy()
         f = capped(w['spring_b'] * (self.cx - x) + w['damp_b'] * (self.cv - v[3:]), w['most_b'])
         t = capped(w['twist_b'] * turn_between(X, self.cR), w['wrist_b']) - w['turn_b'] * v[:3]
-        self.b.push(self.m, self.d, np.concatenate([f, t]), self.away[1], w)
+        self.b.push(self.m, self.d, np.concatenate([f, t]), x, self.away[1], w)
         self.off_b = max(self.off_b, float(np.linalg.norm(self.cx - x)))
 
     def put(self):
