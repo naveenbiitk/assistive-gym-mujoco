@@ -37,7 +37,8 @@ class Moves:
     high: float = 1.09                     # and carry at least this high, m
     lift: float = 1.05                     # the first hand lifts the edge to this height for the second, m
     spare: float = 0.010                   # and this one on the way to the edge, by plan, m
-    chin: float = 0.0                      # and it stays this much farther from the chin than the first time, m
+    chin: float = 0.03                     # and it stays this much farther from the chin than the first time, m
+    chin_end: float = -0.03                # the same when they correct it before they let go, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
     settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
@@ -46,6 +47,8 @@ class Moves:
     pull: float = 8.0                      # the first hand does not bring the edge towards the other against more than this, N
     side: float = 0.08                     # the gripper comes down this far beside the edge, m, and then goes to it
     tight: float = 1.1                     # distance of the hands while they carry, as a share of the towel between them
+    loose: float = 0.95                    # and when they let the towel down over the target
+    shifts: int = 6                        # so often they move the edge a little before they let go, by what the camera sees
     lay: float = 0.20                      # let go this far above the mattress, m
     closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
     wrong: float = 0.0                     # the robots believe the edge this far (m) from where it is, in another direction for every hand and every try
@@ -334,7 +337,7 @@ class Cycle(Lay):
                 self.step(goal, drive=False)
         self.wait(self.moves.wash, phase)
 
-    def carry(self, row_y, phase, stop=None, rest=-9.0):
+    def carry(self, row_y, phase, stop=None, rest=-9.0, loose=None):
         """The held edge goes up and along the bed to ``row_y``, or until ``stop()``, and down."""
         w, now, end = self.moves, self.tips(), MATTRESS + self.moves.lay
         mid, half = float(np.clip(now[:, 0].mean(), CENTRE - 0.12, CENTRE + 0.12)), w.tight * self.between / 2
@@ -365,7 +368,27 @@ class Cycle(Lay):
         if y < rest:                                                    # a long towel would hang over the foot end and slide off: its led edge comes back onto the bed
             y = rest
             self.go(at(y, high), phase, near=0.02, level=True)
+        if loose and self.between:                                      # the hands come together a little while they go down, so that the edge does not jump back when they let go
+            x = np.array([max(mid - half * loose / w.tight, x[0]), min(mid + half * loose / w.tight, x[1])])
         self.go(at(y, [end if w.hands == 'ideal' else max(end, self.lowest(i, x[i], y, 0.03)) for i in range(2)]), phase, near=0.02, most=4.0)
+
+    def shift(self, row, phase):
+        """The edge ``row`` is down but still held: the hands move it so that the towel lies over the target as far on both sides, and not too near to the chin."""
+        w, A, legs = self.moves, self.area, self.target == 'lower legs'
+        for _ in range(w.shifts):
+            goal, on = self.tips(), np.zeros(2)
+            half, face = np.arange(len(A.chin_x)) < len(A.chin_x) / 2, A.face[0] < np.median(A.face[0])
+            for i in range(2):                                          # every hand looks at its own half
+                past, left = self.margins(row, half if i == 0 else ~half)
+                on[i] = (left - past) / 2 if legs else min((left - past) / 2, self.chin_gap(row, face if i == 0 else ~face) - self.way.chin - w.chin_end)
+            if np.abs(on).max() < 0.01:
+                break
+            goal[:, 1] += np.clip(on, -0.05, 0.05) * (-1 if legs else 1)
+            if min(self.clear(i, goal[i]) for i in range(2)) < 0.01:
+                break
+            self.go(goal, phase, near=0.01, most=1.5)
+            for _ in range(5):
+                self.step(goal)
 
     # when to stop: what a camera above the bed sees
     def bared(self):
@@ -377,22 +400,22 @@ class Cycle(Lay):
         V = self.towel()
         return abs(float(np.median(V[:, -1, 1]) - np.median(V[:, 0, 1]))) >= self.moves.flat * self.way.length
 
-    def margins(self, row):
-        """How far (m) the edge ``row`` is past the target's end where it belongs, and the other edge past the other end: the least over the target's width. Below 0: a strip is bare."""
+    def margins(self, row, at=slice(None)):
+        """How far (m) the edge ``row`` is past the target's end where it belongs, and the other edge past the other end: the least over the target's width, or the part ``at`` of it. Below 0: a strip is bare."""
         A, V = self.area, self.towel()
 
         def y(k):
             e = V[np.argsort(V[:, k, 0]), k]
-            return np.interp(A.chin_x + self.off[0], e[:, 0], e[:, 1]) - self.off[1]
+            return (np.interp(A.chin_x + self.off[0], e[:, 0], e[:, 1]) - self.off[1])[at]
         head, foot = (row, self.ny - 1 - row)[::-1 if self.target == 'lower legs' else 1]
         head, foot = float((y(head) - A.top_end).min()), float((A.low - y(foot)).min())
         return (foot, head) if self.target == 'lower legs' else (head, foot)
 
-    def at_chin(self, row):
-        """The edge ``row`` may not go farther towards the head."""
+    def chin_gap(self, row, at=slice(None)):
+        """The least distance (m) from the edge ``row`` to the chin; below 0: over it."""
         A, e = self.area, self.towel()[:, row]
         e = e[np.argsort(e[:, 0])]
-        return float((A.face[1] - np.interp(A.face[0] + self.off[0], e[:, 0], e[:, 1]) + self.off[1]).min()) <= self.way.chin + self.moves.chin
+        return float((A.face[1] - np.interp(A.face[0] + self.off[0], e[:, 0], e[:, 1]) + self.off[1])[at].min())
 
     def laid(self, row):
         """The edge ``row`` that leads is where it belongs: past the target's end; or it may not go farther, because the chin is there or because the other edge would come off the target."""
@@ -400,7 +423,9 @@ class Cycle(Lay):
         self.best = max(self.best, now)
         if not self.between:                                            # one hand: the edge comes slanting, only the covered share counts
             return now >= 0.98 or self.best > 0.5 and now < self.best - 0.02
-        if self.best > 0.6 and now < self.best - 0.04 or not legs and self.at_chin(row):                  # from here on it only gets worse
+        if self.best > 0.6 and now < self.best - 0.04 or not legs and self.chin_gap(row) <= self.way.chin + self.moves.chin:                  # from here on it only gets worse
+            return True
+        if not legs and self.tips()[:, 1].max() - self.off[1] >= self.area.face[1].min() - self.way.chin:          # the edge is caught behind the hands: when it comes free it must not jump over the chin
             return True
         past, left = self.margins(row)
         self.lay_free = max(self.lay_free, left)                        # so far the other edge lay outside the target; less now: it comes along
@@ -461,7 +486,8 @@ class Cycle(Lay):
             out['done'] = 'folded'
             self.take('take 2', -away, [(tail, -away)], alone=w.alone)
             self.best, self.lay_free = 0.0, -9.0
-            self.carry(-1.6 if legs else 0.6, 'lay again', stop=lambda: self.laid(tail))
+            self.carry(-1.6 if legs else 0.6, 'lay again', stop=lambda: self.laid(tail), loose=w.loose)
+            self.shift(tail, 'lay again')
             self.release('covered')
             out['done'] = 'laid again'
             self.take('take 3', -1, [(tail, -1), (lead, 1)] if legs else [(lead, -1), (tail, 1)], alone=True)
