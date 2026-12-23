@@ -40,7 +40,7 @@ class Shape:
         self.reach = 0.120 * size
         self.start = np.array([0.034, 0.018]) * size
         self.long = 0.240 * size
-        self.pulls = {}
+        self.pulls, self.angles = {}, {}
         self.nl = int(round(self.long / PITCH)) + 1
         self.hook = np.array([(0, 0), (-0.012, 0.020), (-0.014, 0.060), (0.010, 0.095), (0.050, 0.108), (0.088, 0.095), (0.106, 0.056)]) * size          # the finger, drawn closed round the thickest limb
         self.drawn = math.atan2(self.hook[-1][1], self.hook[-1][0])
@@ -94,10 +94,10 @@ class Shape:
 
     def closed(self, r):
         """The finger's angle when the strip is just taut round a limb of radius ``r``."""
-        for a in np.arange(self.open, self.shut, -0.01):
-            if a < 1.9 and self.lever(a, r)[1] < 0:
-                return a
-        return self.shut
+        r = round(r, 4)
+        if r not in self.angles:
+            self.angles[r] = next((a for a in np.arange(min(self.open, 1.9), self.shut, -0.01) if self.lever(a, r)[1] < 0), self.shut)
+        return self.angles[r]
 
 
 def size_for(r):
@@ -149,7 +149,7 @@ def add(spec, palm, shape, torque=1.0, prefix='hug/'):
         now = math.atan2(e[1], e[0])
         now = now if i == 0 else turn + (now - turn + math.pi) % (2 * math.pi) - math.pi
         bent = turn - now if i else 0.0                                # how much it curls round the limb at this pin
-        link.add_joint(name='%spin%d' % (prefix, i), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=[bent - 0.7, bent + 0.15] if i else [-2.0, 2.0], limited=limited, damping=[PIN, 0, 0],
+        link.add_joint(name='%spin%d' % (prefix, i), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=[bent - 0.7, bent + 0.15] if i else [-0.35, 0.5], limited=limited, damping=[PIN, 0, 0],
                        armature=5e-6, stiffness=[SPRING if i else 0.0, 0, 0])
         link.mass, link.ipos, link.explicitinertial, link.inertia = PLATE, e / 2, True, [1e-7] * 3
         link.add_geom(name='%splate%d' % (prefix, i), type=box, pos=e / 2, quat=[math.cos(now / 2), 0, 0, math.sin(now / 2)], size=[PITCH * 0.47, 0.001, shape.wide / 2], mass=0, contype=0, conaffinity=0,

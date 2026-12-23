@@ -8,11 +8,11 @@ import hug
 from scene import BED, EDGE, PREFIX, Bath, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
-LIFT = dict(up=math.radians(70), out=math.radians(90), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
+LIFT = dict(up=math.radians(55), out=math.radians(95), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
 STRAIGHT, PULL = math.radians(15), 50.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
-GENTLE = 400.0                                                         # N/m: the hand that washes also gives way, so the gripper finds its own place round the limb
-DAMP, TWIST, DAMP_TWIST = 80.0, 10.0, 0.6                              # Ns/m, Nm/rad, Nm s/rad
+GENTLE = 400.0                                                         # N/m: the soft mount between gripper and hand
+DAMP, TWIST, DAMP_TWIST = 25.0, 10.0, 0.3                              # Ns/m, Nm/rad, Nm s/rad: of the soft mount
 TICK = 5                                                               # physics steps
 TAUT = 0.01                                                            # m: on the way down the hand pulls the arm this far beyond its length, against its own spring
 STIFF = 2000.0                                                         # N/m: the hand that holds the arm gives way like a spring
@@ -23,7 +23,7 @@ RUB, TIGHT = 2.7 * 5 * 133.322 * 0.02, 1.35                            # N/m, pr
 ROLL = math.radians(85)                                                # the gripper also turns about the limb, this far to both sides: the band covers 210 to 265 degrees
 BRAKE = 0.02                                                           # Nm s/rad, of the finger's motor
 ROUND, SWING = 0.020, 0.045                                            # m, how gently the way turns at the elbow, and the gripper with it
-ROOM = 0.000                                                           # m, more room at a bent elbow (times the tangent of half the bend)
+SPARE = 0.4                                                            # share
 
 
 def ease(u):
@@ -170,55 +170,64 @@ class Hug(Lifted):
 
     def add_washer(self, s):
         self.shape = hug.Shape(hug.size_for(float(s.geom(PREFIX + 'right_upperarm').size[0])))
-        p = s.worldbody.add_body(name='palm', pos=self.AT, gravcomp=1.0)
-        p.add_freejoint()
-        p.add_geom(name='palm_weight', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.05, 0], size=[0.05, 0.03, 0.05], mass=3.0, contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
+        s.worldbody.add_body(name='washer', mocap=True, pos=self.AT)
+        f = s.worldbody.add_body(name='flange', pos=self.AT, gravcomp=1.0)                     # the ideal hand: a weight that is led along the way
+        f.add_freejoint()
+        f.add_geom(name='flange', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.05, 0], size=[0.03, 0.01, 0.03], mass=3.0, contype=0, conaffinity=0, rgba=[0.95, 0.62, 0.12, 1])
+        w = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='washer', name2='flange')
+        w.solref, w.solimp = [0.006, 1], [0.95, 0.99, 0.001, 0.5, 2]
+        self.soft_mount(f)
+        p = s.body('palm')
         hug.add(s, p, self.shape)
         s.body('hug/finger').gravcomp = 1.0                            # the motor knows the finger's weight
 
     loose, first = False, True
+    spare, back = 1.0, 1.0                                             # back: how far (m) the gripper still is from its place
     tight, uneven = 0.0, 0.0                                           # how tight the finger pulls the band (N), and the logarithm of how much tighter it is at its root
+
+    def soft_mount(self, flange):
+        """The gripper sits on the hand (or later on the robot's wrist) with a soft rubber mount, so that it finds its own place round the limb and follows a trembling arm."""
+        p = flange.add_body(name='palm', gravcomp=1.0)                 # whoever carries it knows its weight
+        for i, ax in enumerate(np.eye(3)):
+            p.add_joint(name='mount_s%d' % i, type=mujoco.mjtJoint.mjJNT_SLIDE, axis=ax, stiffness=[GENTLE, 0, 0], damping=[DAMP, 0, 0])
+        for i, ax in enumerate(np.eye(3)):
+            p.add_joint(name='mount_t%d' % i, type=mujoco.mjtJoint.mjJNT_HINGE, axis=ax, stiffness=[TWIST, 0, 0], damping=[DAMP_TWIST, 0, 0])
+        p.add_geom(name='palm_weight', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.03, 0], size=[0.05, 0.01, 0.03], mass=0.3, contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
 
     def bind_washer(self):
         m = self.m
-        self.palm = m.body('palm').id
+        self.palm, self.washer = m.body('palm').id, m.body('washer').mocapid[0]
+        self.free = m.jnt_qposadr[m.body_jntadr[m.body('flange').id]]
+        self.mount = [m.joint('mount_' + k).qposadr[0] for k in ('s0', 's1', 's2', 't0', 't1', 't2')]
         self.is_tool[[g for g in range(m.ngeom) if m.geom(g).name.startswith('hug/')]] = True
         j = m.joint('hug/finger')
         a = m.sensor('hug/root').adr[0]
         self.root = slice(a, a + 2)                                    # across the limb; along it the band is only dragged
         self.finger = j.qposadr[0], j.dofadr[0], m.actuator('hug/finger').id
         self.cloth_geom[:-1] = hug.cloth(m)
-        self.before, self.tick = None, 0
+        self.old, self.new, self.tick = None, None, 0
         self.turn, self.where, self.radius = 0.0, None, self.ru        # turn: how fast the finger turns, rad/s, + closes
         self.toolgeoms = [g for g in range(m.ngeom) if self.is_tool[g]]
         self.trunk = [g for g in range(m.ngeom) if self.is_human[g] and not self.is_arm[g] and g not in (self.gh, self.gw)]
 
     def guide(self, x, R):
-        """The hand moves the palm to ``x``, ``R`` like a spring with a damper (impedance control, as robots do), so the gripper finds its own place round the limb."""
-        m, d, b = self.m, self.d, self.palm
-        j = m.body_dofadr[b]
-        now, dt = d.xmat[b].reshape(3, 3), m.opt.timestep
-        w = now @ d.qvel[j + 3:j + 6]
-        arm = R @ m.body_ipos[b]
-        x = x + arm                                                    # the force acts at the middle of its mass
-        if self.before is None:
-            self.before = x
-        v = (x - self.before) / max(1, TICK - self.tick % TICK) / dt
-        self.before = x = self.before + v * dt
-        turn = 0.5 * sum(np.cross(now[:, i], R[:, i]) for i in range(3))
-        d.xfrc_applied[b, :3] = GENTLE * (x - d.xipos[b]) + DAMP * (v - d.qvel[j:j + 3] - np.cross(w, d.xipos[b] - d.xpos[b]))
-        d.xfrc_applied[b, 3:] = TWIST * turn - DAMP_TWIST * w
-        if self.tight:                                                 # and it holds against the pull of its own band, or it would be drawn to one side
-            d.xfrc_applied[b, :3] -= R[:, :2] @ self.shape.pull(self.radius) * self.tight
+        """Brings the gripper to ``x``, ``R``. The hand holds against the pull of the gripper's own band, or the soft mount would be drawn to one side."""
+        if self.tight:
+            x = x - R[:, :2] @ self.shape.pull(self.radius) * self.tight / GENTLE
+        self.carry(x, R)
+
+    def carry(self, x, R):
+        self.d.mocap_pos[self.washer], self.d.mocap_quat[self.washer] = x, quat(R)
 
     def place(self, along, back=0.0, roll=0.0):
         """The palm so that the point ``along`` the arm is in its grasp, ``back`` metres before that, turned about the limb by ``roll``."""
+        self.back = back
         s, P, T, r = self.line(*self.seen())
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         self.radius = float(np.interp(along, s, r))
         S, E, W = self.seen()
         near = max(0.0, 1 - ((along - np.linalg.norm(E - W) - 0.03) / 0.06) ** 2)
-        back += ROOM * near * math.tan(self.bend() / 2)                # a bent elbow needs more room in the grasp
+        self.spare = 1 - SPARE * near * float(np.clip(math.degrees(self.bend()) / 25 - 2, 0, 1))                # a very bent elbow is squeezed between the edges of the band: pull less there
         R = frame(t, -self.SIDE) @ np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         return c - R[:, 1] * (self.radius + hug.GAP + back), R
 
@@ -227,9 +236,11 @@ class Hug(Lifted):
         d = self.d
         if self.where is not None:
             if self.tick % TICK == 0:                                  # the way is worked out 100 times a second, and followed evenly in between
-                self.aim_x, self.aim_R = self.where(u)
-            x, R = self.aim_x, self.aim_R
-            self.guide(x, R)
+                self.old, self.new = self.new, self.where(u)
+            q = (self.tick % TICK + 1) / TICK
+            (x0, R0), (x1, R1) = self.old or self.new, self.new
+            R = R0 + q * (R1 - R0)
+            self.guide(x0 + q * (x1 - x0), frame(R[:, 2], R[:, 1]))
             self.tick += 1
             if u >= 1.0:
                 last = self.where(1.0)
@@ -237,13 +248,16 @@ class Hug(Lifted):
         root, tip = max(float(np.linalg.norm(d.sensordata[self.root])), 0.02), max(self.tight, 0.02)
         self.uneven += ((np.clip(math.log(root / tip), -2.5, 2.5) if self.tight else 0.0) - self.uneven) * self.m.opt.timestep / 0.02
         e = self.uneven
-        T = min(RUB * self.radius, TIGHT) * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)            # the finger pulls so that the band is as tight as it should be on average
+        T = min(RUB * self.radius, TIGHT) * self.spare * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)            # the finger pulls so that the band is as tight as it should be on average
         q, v, a = self.finger
         lever, rest = self.shape.lever(self.shape.rest + d.qpos[q], self.radius)
         w = -d.qvel[v]                                                 # how fast the finger closes; the motor brakes it
         push = T * max(lever, 0.02) - BRAKE * w if self.turn > 0 and rest < 0.004 else 0.4 * (self.turn - w)
         if self.turn > 0:
             push = min(push, T * max(lever, 0.05))
+        if self.turn < 0:                                              # open; it folds round the limb while that comes in, so that the band has slack
+            goal = math.radians(60 + 50 * min(1.0, self.back / 0.1))
+            push = float(np.clip(0.4 * (d.qpos[q] + self.shape.rest - goal), -0.06, 0.06)) - 0.03 * w
         if self.first:                                                 # until the band sits on the skin the finger closes slowly
             push = min(push, 0.5 * (0.3 + 40 * max(0.0, rest - 0.004) - w))
         if self.loose:                                                 # the band hangs a little loose round the limb
@@ -256,12 +270,12 @@ class Hug(Lifted):
         """How far up the arm the closed gripper can go without coming nearer than 1 cm to the trunk or the head."""
         k = mujoco.MjData(self.m)
         k.qpos[:] = self.d.qpos
-        q = self.m.jnt_qposadr[self.m.body_jntadr[self.palm]]
+        k.qpos[self.mount] = 0
         pair = np.zeros(6)
         for s in np.arange(hi, lo, -0.01):
             for roll in rolls:
                 x, R = self.place(s, 0.0, roll)
-                k.qpos[q:q + 3], k.qpos[q + 3:q + 7] = x, quat(R)
+                self.jump(k, x, R)
                 k.qpos[self.finger[0]] = self.shape.closed(self.radius) - self.shape.rest
                 mujoco.mj_kinematics(self.m, k)
                 if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) < 0.01:
@@ -297,7 +311,7 @@ class Hug(Lifted):
             return False
         for n, ((p, v), (q, w)) in enumerate(zip(way, way[1:])):
             self.heading = 1 if n % 2 else -1
-            self.loose = w > v and abs(q - p) < 0.01                   # turning this way the skin would pull the band tighter and tighter, like a rope round a post
+            self.loose = w > v                   # turning this way the skin would pull the band tighter and tighter, like a rope round a post
             self.where = lambda u: self.place(p + (q - p) * ease(u), 0.0, v + (w - v) * ease(u))
             if not self.run('stroke %d' % n, max(0.8, 1.3 * (abs(q - p) + 0.04 * abs(w - v)) / SPEED), watch):
                 return False
@@ -313,15 +327,17 @@ class Hug(Lifted):
         self.where = lambda u: (x + ease(u) * (out - x), R)
         return self.run('it goes away', 1.5, watch)
 
+    def jump(self, d, x, R):
+        d.qpos[self.free:self.free + 3], d.qpos[self.free + 3:self.free + 7] = x, quat(R)
+
     def teleport(self, x, R):
-        """Before anything is touched: put the gripper and its cloth at its start."""
+        """Before anything is touched: put the gripper at its start."""
         m, d = self.m, self.d
-        j = m.body_jntadr[self.palm]
-        q = m.jnt_qposadr[j]
-        d.qpos[q:q + 3], d.qpos[q + 3:q + 7] = x, quat(R)
-        d.qvel[m.jnt_dofadr[j]:m.jnt_dofadr[j] + 6] = 0
+        self.carry(x, R)
+        self.jump(d, x, R)
+        d.qpos[self.mount] = 0
+        self.old, self.new = None, None
         hug.set_open(m, d, self.shape)
-        self.before = None
         mujoco.mj_forward(m, d)
 
     def go(self, watch=None):
