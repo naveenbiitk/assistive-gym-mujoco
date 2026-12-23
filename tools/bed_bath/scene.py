@@ -25,6 +25,7 @@ STEP = 0.015                                                           # distanc
 SETTLE = 4.0                                                           # s: the arm first comes to rest on the bed
 LOOK = 5                                                               # the wiping is read every so many physics steps (10 ms); the forces at every one
 ROUND = int(mujoco.mjtGeom.mjGEOM_SPHERE), int(mujoco.mjtGeom.mjGEOM_CAPSULE)
+LATEST = 4.0                                                           # s: so long a part of the work waits for a robot that lags behind
 GROUPS = ('usual', 'very broad', 'elbow stays bent', 'arm shakes', 'stiff shoulder')
 USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None, rub=0.4, body='real')
 
@@ -258,7 +259,12 @@ class Bath:
     def run(self, name, seconds, watch=None):
         """``control`` is called before every physics step, with the share of the time that has passed."""
         m, d, n, self.stage = self.m, self.d, int(round(seconds / self.m.opt.timestep)), name
-        for k in range(n):
+        k, waited = -1, 0
+        while k < n - 1:
+            if waited < LATEST / m.opt.timestep and k > 0 and self.late():
+                waited += 1
+            else:
+                k += 1
             self.control((k + 1) / n)
             if self.who['shake']:
                 for j, a in self.shake:
@@ -272,6 +278,10 @@ class Bath:
             if watch is not None and k % 50 == 0:
                 watch(self)
         return True
+
+    def late(self):
+        """Whether time has to stand still, because a robot is not where it should be."""
+        return False
 
     # ------------------------------------------------------------- where the arm is
     def seen(self):

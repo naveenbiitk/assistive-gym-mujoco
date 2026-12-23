@@ -26,7 +26,7 @@ def load():
 class Kinematics:
     """The arm alone, its base at the origin, with a tool ``length`` metres in front of the flange, turned by ``turn`` (a rotation matrix from tool to flange).
     ``handle``: places along the tool's handle, m from the flange, that must not touch anything either."""
-    def __init__(self, length, turn=np.eye(3), handle=()):
+    def __init__(self, length, turn=np.eye(3), handle=(), thick=THICK):
         s = load()
         for g in list(s.geoms):
             if g.type == mujoco.mjtGeom.mjGEOM_MESH:
@@ -34,7 +34,7 @@ class Kinematics:
         for x in list(s.meshes):
             s.delete(x)
         for z in handle:
-            s.body('link7').add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, pos=[0, 0, FLANGE + z], size=[THICK, 0, 0])
+            s.body('link7').add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, pos=[0, 0, FLANGE + z], size=[thick, 0, 0])
         q = np.zeros(4)
         mujoco.mju_mat2Quat(q, np.asarray(turn, float).ravel())
         s.body('link7').add_body(name='tool', pos=[0, 0, FLANGE + length], quat=q)

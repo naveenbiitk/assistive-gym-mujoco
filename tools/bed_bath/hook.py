@@ -24,7 +24,7 @@ BLEND = 0.16                                                           # m
 CLEAR = 0.03                                                           # m: so far every corner of the hook stays from the arm while it turns round
 DEEP = 0.006                                                           # m: so deep the hand may dent the sponge
 AROUND = 0.10                                                          # m per rad
-LOSS, FINE = 30.0, 3.0                                                 # what a metre costs that the hook does not reach, all six lines together; the first way with a price below this is taken
+LOSS, FINE = 30.0, 4.0                                                 # what a metre costs that the hook does not reach, all six lines together; the first way with a price below this is taken
 PUSH, THIN = 4.4, 0.043                                                # N, for an upper arm of this radius (m) or less
 
 
@@ -239,7 +239,9 @@ class Hook(pad.Pad):
             if not self.hold_elsewhere(*self.directions()[best[2]], watch):
                 self.why = self.why or 'it finds no way back'
                 return False
-            self.look(best[1])
+            price, _ = self.look(best[1])
+            if price > best[0] + 1.0:                                  # the arm does not hang exactly as it did before
+                self.look()
         return True
 
     def wash(self, watch=None):

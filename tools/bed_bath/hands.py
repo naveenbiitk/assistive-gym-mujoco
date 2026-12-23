@@ -11,7 +11,7 @@ FEET = np.array([0.0, -1.0, 0.0])                                      # the per
 FAR = 0.80                                                             # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
 BROAD = 1.22, 1.10                                                     # a person more than so many times as thick as the usual one counts as very broad; and one whose elbow can be straightened
 HOLDS = [(55, 95), (62, 95), (48, 95)]                                 # degrees, how far up and out the arm can be held; the first is right for most
-LOWER = [(40, 95), (30, 95), (48, 95)]                                 # beside a high chest there is more room at the armpit when the arm is held lower
+LOWER = [(40, 95), (55, 95), (48, 95)]                                 # beside a high chest there is more room at the armpit when the arm is held lower
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
 STRAIGHT, PULL, MORE = math.radians(15), 50.0, 20.0                    # then it pulls gently until the elbow is as straight as this, or it feels this force, or for a heavy arm this much more than its weight (N)
 GENTLE = 400.0                                                         # N/m: the soft mount between gripper and hand
@@ -21,8 +21,10 @@ TAUT = 0.01                                                            # m: on t
 SUPPORT = 3.0                                                          # how late (3: in the last third) the hand stops carrying the weight on the way down
 SIDE = 10.0                                                            # N: sideways it leads a bent arm no harder than this on the way down
 LAYS, TURNS = (5.0, 7.0), 0.55                                         # s, to lay down an arm, and a bent one; the share of it before the forearm turns down
-EASY = 40.0                                                            # N
+OVER = 20.0                                                            # N: with so much more than its weight it leads the arm down at most
 FOLDED = math.radians(35)                                              # an elbow that is still so bent when the arm hangs from the hand stays bent
+RAISED = 0.15                                                          # m: so far the elbow is lifted over the bed on its way back to where it lay, for a very broad person
+INWARD = 0.7                                                           # share of the way down from which on the hand comes nearer to the shoulder again, if the arm did not lie straight
 LIGHT = 0.010                                                          # m: on the way up the soft cuff is never pushed further than this towards the shoulder
 STIFF = 1000.0                                                         # N/m: the soft cuff round the person's hand
 LOOSE = 0.2                                                            # rad
@@ -237,9 +239,9 @@ class Lifted(Bath):
         def down(u):                                                   # nearly straight, with a little pull, so that the elbow does not reach the bed long before the hand
             pull = TAUT * ease(min(1, 5 * u)) * ease(min(1, 5 * (1 - u)))
             e = self.sideways((math.sin(u * w) * p + math.sin((1 - u) * w) * q) / math.sin(w), u)
-            return S + e * (rb + (ra - rb) * ease(min(1, 4 * u)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
+            return S + e * (rb + (ra - rb) * ease(np.clip((u - INWARD) / (1 - INWARD), 0, 1)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
 
-        easy = min(EASY, 1.2 * self.weighs + 4)
+        easy = weight + OVER                                           # a heavy arm is carried fully, or its elbow sinks onto the bed at once and drags
 
         # An elbow that stays bent: the upper arm first comes down to where it lay, with the forearm upright, and then the forearm turns down about it. Straight back down the elbow
         # would touch the bed in a wrong place, stay there, and the shoulder be twisted.
@@ -253,12 +255,14 @@ class Lifted(Bath):
         rt = np.linalg.norm(t)
         v = math.acos(np.clip(over @ t / rh / rt, -1, 1))
 
+        high_up = RAISED * (1.0 if broad(self.who) else 0.6)           # and lifted over the bed
+
         def back(u):
             q = ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))
             if u < TURNS:
                 k = u / TURNS
                 e = self.sideways((math.sin((1 - k) * v) * t / rt + math.sin(k * v) * over / rh) / math.sin(v), k)
-                x = S0 + e * (rt + (rh - rt) * k)
+                x = S0 + e * (rt + (rh - rt) * k) + [0, 0, high_up * math.sin(math.pi * k)]
             else:
                 x = o + about(axis, turn * (1 - (u - TURNS) / (1 - TURNS))) @ side
             return x + [0, 0, weight / STIFF * q]

@@ -1,4 +1,4 @@
-"""Could the robot do it with a plain sponge? python reach.py 720000 40 [procs]
+"""Could the robot do it with a plain sponge? python reach.py 730000 40 [procs]
 
 The arm is lifted by the first robot. Then, for each of the six lines round it, the washing robot looks for a posture from which a flat sponge at its wrist can follow that
 line without coming near the person, the bed or the other robot. It may start every line afresh, in both directions and with three lengths of stem, which is more than it could
@@ -31,7 +31,7 @@ def one(number):
     b.lift()
     c.d.qpos[c.adr] = b.d.qpos[b.adr]
     mujoco.mj_forward(c.m, c.d)
-    body, rods, h = robots.person(b), robots.limb(b), b.holds
+    body, rods, h = robots.person(b, b.washes), robots.limb(b), b.holds
     h.k.fk(b.d.qpos[h.adr])
     other = h.k.d.geom_xpos @ h.B.T + h.base, h.k.m.geom_size[:, 0].copy()
     S, E, W = c.seen()

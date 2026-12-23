@@ -25,8 +25,8 @@ PAYLOAD = 1.2                                                          # kg: the
 WASH = dict(base=(-0.879, 0.478, 1.026), long=0.075, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
             start=(1.85, -1.50, 0.53, 1.35, -0.23, -1.85, -1.15), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))
 WIDE = dict(base=(-1.066, 0.307, 1.071), long=0.18, start=(2.05, -1.48, 0.55, 1.2, -0.1, -1.8, -1.5), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))           # beside a very broad person its stand is wheeled further out
-HOLD = dict(base=(-0.712, 0.775, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
-            home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))
+HOLD = dict(base=(-0.712, 0.775, 0.664), long=(0.22, 0.16), down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
+            home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))          # long: of the stem between flange and hand, and beside a very broad person
 UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the gripper on the flange: its y (towards the limb) is the flange's z
 
 
@@ -37,12 +37,13 @@ class Robot:
         self.name, self.base, self.long, self.turn, self.spin = name, np.array(base), long, np.asarray(turn), spin
         yaw = math.atan2(0.30 - base[1], -0.45 - base[0])
         self.B = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
-        self.rest = np.array(rest, float)
-        self.k = arm.Kinematics(long, turn, () if spin else np.arange(0.03, long - 0.03, 0.04))
+        self.rest, self.thick = np.array(rest, float), STEM if spin else arm.THICK
+        along = np.arange(0.03, long - 0.05, 0.02) if spin else np.arange(0.03, long - 0.03, 0.04)
+        self.k, self.stem = arm.Kinematics(long, turn, along, self.thick), len(along) if spin else 0
 
     def build(self, s):
         x, y, z = self.base
-        s.worldbody.add_geom(name=self.name + '_stand', type=mujoco.mjtGeom.mjGEOM_CYLINDER, pos=[x, y, z / 2], size=[0.11, z / 2, 0], rgba=[0.75, 0.77, 0.80, 1], contype=0, conaffinity=0)
+        s.worldbody.add_geom(name=self.name + '_stand', type=mujoco.mjtGeom.mjGEOM_CYLINDER, pos=[x, y, z / 2], size=[STAND, z / 2, 0], rgba=[0.75, 0.77, 0.80, 1], contype=8, conaffinity=1 | 8)
         f = s.worldbody.add_frame(pos=self.base, quat=hands.quat(self.B))
         child = arm.load()
         child.option.integrator = s.option.integrator
@@ -63,11 +64,11 @@ class Robot:
         s.attach(child, prefix=self.name + '/', frame=f)
         q = hands.quat(self.turn)
         t = s.body(self.name + '/link7').add_body(name=self.name + '_flange', pos=[0, 0, arm.FLANGE + self.long], quat=q, gravcomp=1.0)
-        t.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, fromto=[*(self.turn.T @ [0, 0, -self.long]), *(self.turn.T @ [0, 0, -0.01])], size=[arm.THICK, 0, 0], mass=PAYLOAD, contype=0, conaffinity=0,
+        t.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, fromto=[*(self.turn.T @ [0, 0, -self.long]), *(self.turn.T @ [0, 0, -0.01])], size=[self.thick, 0, 0], mass=PAYLOAD, contype=0, conaffinity=0,
                    rgba=[0.25, 0.27, 0.30, 1])
-        if not self.spin and self.long > 0.095:                        # its handle touches things like the arm's links do
-            t.add_geom(name=self.name + '_handle', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*(self.turn.T @ [0, 0, 0.04 - self.long]), *(self.turn.T @ [0, 0, -0.05])], size=[arm.THICK, 0, 0], mass=0,
-                       contype=8, conaffinity=1 | 8, rgba=[0, 0, 0, 0])
+        if self.long > 0.095:                                          # its handle touches things like the arm's links do
+            t.add_geom(name=self.name + '_handle', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*(self.turn.T @ [0, 0, 0.04 - self.long]), *(self.turn.T @ [0, 0, -0.08 if self.spin else -0.05])], size=[self.thick, 0, 0], mass=0,
+                       contype=0 if self.spin else 8, conaffinity=2 | 4 | 8 if self.spin else 1 | 8, rgba=[0, 0, 0, 0])                                            # the stem of the cuff touches only the other robot and the hook: see RESULTS.md
         return t
 
     def bind(self, m):
@@ -75,7 +76,7 @@ class Robot:
         self.adr, self.dof = np.array([x.qposadr[0] for x in j]), np.array([x.dofadr[0] for x in j])
         self.act = np.array([m.actuator('%s/joint%d' % (self.name, i + 1)).id for i in range(7)])
         self.kv = -m.actuator_biasprm[self.act, 2]
-        self.links = [g for g in range(m.ngeom) if m.geom(g).name == '' and m.body(m.geom_bodyid[g]).name.startswith(self.name + '/') and m.geom_contype[g] or m.geom(g).name == self.name + '_handle']
+        self.links = [g for g in range(m.ngeom) if m.geom(g).name == '' and m.body(m.geom_bodyid[g]).name.startswith(self.name + '/') and m.geom_contype[g] or m.geom(g).name in (self.name + '_handle', self.name + '_stand')]
         self.q0 = self.q1 = self.last = None
         self.load, self.tick, self.tried, self.off = np.zeros(6), 0, np.zeros(7), 0.0
 
@@ -94,7 +95,7 @@ class Robot:
         self.q0 = self.q1 = np.array(q)
 
     strong = False
-    near, stuck, waits = None, 0, 0                                              # how much room a posture has; how often it had to stand still for want of room
+    near, stuck, waits, shy = None, 0, 0, -99                                              # how much room a posture has; how often it had to stand still for want of room
     halt, shown, rate = False, 0.0, 1.0                                # it waits where it is on its way; and how fast it goes, compared with the plan
 
     def lead(self, d, x, R, dt):
@@ -107,21 +108,26 @@ class Robot:
                 self.clock += TICK * dt * self.rate
                 self.shown = self.shown if self.halt else self.clock
                 rest = np.array([np.interp(self.shown, self.plan[0], self.plan[1][:, i]) for i in range(7)])
-                now, most = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt
+                now, most, goal = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt, None
                 if self.spin:                                          # a round cuff may point where the thought-out posture points it
                     R = self.B @ self.k.fk(rest)[1]
+                if self.shy > -50:                                     # after it had to go back it does not dart forward again
+                    a, goal = self.B @ self.k.fk(self.q0)[0] + self.base, x
+                    x = a + (x - a) * min(1.0, CALM / max(1e-9, float(np.linalg.norm(x - a))))
                 ways = [lambda: self.k.move(self.q0, *self.inside(x, R), rest, self.spin, most=most, share=0.3, pull=1.0)[:2],           # its spare joint keeps to the posture that it thought of;
                         lambda: self.k.move(self.q0, *self.inside(x, R), rest, self.spin, most=most, share=0.0)[:2],                                # if a link would come too near, only the tool goes on;
-                        lambda: (self.q0 + 0.5 * (rest - self.q0) * min(1.0, float(np.min(most / np.maximum(np.abs(rest - self.q0), 1e-9)))), self.off)]    # or it goes back to that posture, if the sponge does not press hard already
+                        lambda: (self.q0 + BACKWARD * (rest - self.q0) * min(1.0, float(np.min(most / np.maximum(np.abs(rest - self.q0), 1e-9)))), self.off)]    # or it goes back to that posture, if the sponge does not press hard already
                 for go in ways[:2] if self.strong else ways:
                     self.q1, self.off = go()
                     room = self.near(self.q1)
-                    if room > NEAREST or room >= now + 1e-5:
-                        self.stuck = 0
+                    if room > NEAREST + (SHY if self.shy > 0 and go is not ways[-1] else 0.0) or room >= now + 1e-5:
+                        self.stuck, self.shy = 0, 30 if go is ways[2] else self.shy - 1                                                        # once it had to go back it waits for a little more room, or a trembling arm shakes it too
                         break
                 else:                                                  # and if that is too near as well, it stops where it is
                     self.q1, self.stuck = self.q0, self.stuck + 1
                     self.waits += 1
+                if goal is not None:
+                    self.off = float(np.linalg.norm(self.B @ self.k.fk(self.q1)[0] + self.base - goal))
             self.last = np.array(x)
         self.drive(d, dt)
 
@@ -157,17 +163,23 @@ PATIENCE = 12                                                          # hundred
 NEAREST = 0.005                                                        # m: it makes no move that brings a link nearer than this to the person, the bed or the other robot
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
 TOUCH = 0.005                                                          # m: nearer than this counts as a contact
+BACKWARD, SHY, CALM = 0.15, 0.004, 0.002                               # share of the way back to the thought-out posture in 10 ms; m; m in 10 ms
+STEM = 0.012                                                           # m, the radius of the steel stem between the holding robot's flange and the cuff
+STAND = 0.11                                                           # m, the radius of a stand
 DODGE = 0.03                                                           # m: with less room than this it swings its elbow away
 ROOM = 0.010                                                           # m: so far every link stays from the person, the bed and the other robot
 
 
-def person(b):
-    """The person as the planner sees them: round-ended rods, without the arm that is washed."""
+def person(b, robot):
+    """The person as the planner of ``robot`` sees them: round-ended rods, without the arm that is washed."""
     m, d, out = b.m, b.d, []
     for g in range(m.ngeom):
         if b.is_human[g] and not b.is_arm[g] and g not in (b.gh, b.gw):
             R = d.geom_xmat[g].reshape(3, 3)
             out += [(d.geom_xpos[g] + R @ u, d.geom_xpos[g] + R @ v, r) for u, v, r in cover(m, g)]
+    for r in (b.holds, b.washes):                                      # and the robots' stands; a robot never comes near the top of its own
+        x, y, z = r.base
+        out.append((np.array([x, y, 0.1]), np.array([x, y, z - (0.25 if r is robot else 0.06)]), STAND))
     return tuple(np.array(x) for x in zip(*out))
 
 
@@ -232,6 +244,7 @@ def rooms(robot, P, body, rods, other):
     if robot.spin:                                                     # the holding arm is at the hand anyway
         rods = tuple(x[:2] for x in rods)
     room = np.minimum(np.minimum(gaps(P, body), gap_bed(P)), gaps(P, rods)) - rad
+    room[len(room) - robot.stem:] = 9.0
     return room, 9.0 if other is None else float(((np.linalg.norm(P[:, None] - other[0][None], axis=2) - other[1]).min(1) - rad)[1:].min())
 
 
@@ -263,7 +276,7 @@ def swing(rods, f, c, weight):
     return S, S + B @ (E - S), S + B @ (W - S)
 
 
-def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enough=9e9):
+def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enough=9e9, clear=ROOM):
     """Follow ``way`` in thought from every posture that reaches its start. Gives the best: how much it breaks the rules (0: nothing), its first posture, details."""
     k, lim, best, seen, firsts = robot.k, arm.LIMIT if limit is None else limit, None, [], []
     fail, off = 3.0, 9.0
@@ -290,7 +303,7 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
                 room, far = rooms(robot, k.d.geom_xpos @ robot.B.T + robot.base, body, rods, other)
                 return room, far, min(far, float(room[1:].min()))
             room, far, least = look(q)
-            if least < DODGE:                                          # little room: it swings its elbow to the side where there is more
+            if least < DODGE or e > 0.004:                             # little room, or at the end of its reach: it swings its elbow to the side where that is better
                 for a in (0.3 * dt, 0.3 * dt, 0.3 * dt, 0.15 * dt):
                     v = k.spare(q)
                     tries = []
@@ -301,14 +314,14 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
                     if t[0][2] - 2 * max(0.0, t[2] - 0.004) < least - 2 * max(0.0, e - 0.004) + 1e-4:
                         break
                     (room, far, least), q, e, n = t
-                    if least > DODGE:
+                    if least > DODGE and e < 0.004:
                         break
             if other is not None:
-                K.append(far < min(ROOM, float(room[1:].min())))
+                K.append(far < min(clear, float(room[1:].min())))
                 room[1] = min(room[1], far)
             c, j = float(room[1:].min()), float((lim - np.abs(q)).min())
             w = 1.0 if near else 0.3
-            C.append(min(3.0, w * max(0.0, e - 0.008) / 0.02 + w * max(0.0, n - 0.06) / 0.1 + max(0.0, ROOM - c) / 0.02 + max(0.0, TOUCH - c) / 0.002 + 0.1 * max(0.0, 0.05 - j) / 0.05))
+            C.append(min(3.0, w * max(0.0, e - 0.008) / 0.02 + w * max(0.0, n - 0.06) / 0.1 + max(0.0, clear - c) / 0.02 + max(0.0, TOUCH - c) / 0.002 + 0.1 * max(0.0, 0.05 - j) / 0.05))
             cost += C[-1]
             worst = [max(worst[0], e * w), max(worst[1], n * w), min(worst[2], c), min(worst[3], j)]
             Q.append(q)
@@ -342,7 +355,7 @@ class TwoRobots:
     def carrier(self, s, name, pos, size):
         if name == 'holder':
             self.down = pointing(HOLD['down'])
-            self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
+            self.holds = r = Robot('holder', HOLD['base'], HOLD['long'][hands.broad(self.who)], np.eye(3), HOLD['rest'], spin=True)
         else:
             self.stand = {**WASH, **WIDE} if hands.broad(self.who) else WASH
             self.washes = r = Robot('washer', self.stand['base'], self.stand['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
@@ -385,8 +398,13 @@ class TwoRobots:
     def carry(self, x, R):
         self.wash_goal = x, R
 
+    def late(self):
+        """The arm is led on only while the holding robot is where it should be; it goes back to the posture that it thought of first."""
+        return self.hold_goal is not None and self.holds.plan is not None and self.holds.off > 0.025
+
     def control(self, u):
         more = self.more
+        self.holds.rate = 0.0 if self.late() else 1.0
         super().control(u)
         if self.washes.stuck or self.washes.off > 0.004:               # while the robot is not where it should be, too little force is no reason to press harder
             self.more = min(self.more, more)
@@ -446,10 +464,13 @@ class TwoRobots:
 
     def think_hold(self, parts, every=0.2):
         """``parts``: (seconds, where the hand is held or the empty cuff goes, whether it holds the hand). Finds from which side to hold it, and a posture for every moment."""
-        r, body, best = self.holds, person(self), None
+        r, body, best = self.holds, person(self, self.holds), None
         self.washes.k.fk(self.d.qpos[self.washes.adr])
         other = self.washes.k.d.geom_xpos @ self.washes.B.T + self.washes.base, self.washes.k.m.geom_size[:, 0]
         lies, now = limb(self), r.q1.copy()
+        x, y, z = self.washes.base
+        tower = np.array([[x, y, h] for h in np.arange(0.5, z, 0.05)])
+        tower = np.vstack([other[0], tower]), np.append(other[1], np.full(len(tower), STAND))
         first = r.B @ r.k.fk(now)[1]
         x0 = r.B @ r.k.fk(now)[0] + r.base
         tries = [(aside, down, spare) for aside in ASIDE for down in DOWNS for spare in SPARES]
@@ -460,10 +481,12 @@ class TwoRobots:
                 for _, x, holds in points:
                     arm_is = self.hangs(x) if holds else arm_is        # where the hand is let go, the arm stays
                     rods.append(arm_is)
+                hits = sum(max(0.0, 0.03 - float((gaps(tower[0], x) - tower[1]).min())) / 0.02 for x, p in zip(rods, points) if p[2])                    # the arm that it carries must not meet the other robot either
             R = pointing(down)
             way = [(points[0][0], x0, first, False, lies)] + [(dt, x, R, True, arm_rods) for (dt, x, _), arm_rods in zip(points, rods)]
             r.rest = np.array(spare)
-            o = think(r, way, body, lies, other, starts=[now], enough=best[0] if best else 9e9)
+            o = think(r, way, body, lies, other, starts=[now], enough=(best[0] if best else 9e9) - hits, clear=2 * ROOM)
+            o = (o[0] + hits, *o[1:])
             if o[1] is not None and (best is None or o[0] < best[0]):
                 best, times, self.pointed = o, np.cumsum([w[0] for w in way]) - way[0][0], (aside, down, spare[2])
                 if best[0] < HAPPY:
@@ -503,6 +526,9 @@ class TwoRobots:
         self.at = lambda u: hand()
         if not self.run('it takes the hand', 0.5, watch):
             return False
+        if self.holds.off > 0.04:
+            self.why = 'the robot does not reach the hand'
+            return False
         self.d.eq_active[self.hold] = True
         return True
 
@@ -522,7 +548,7 @@ class TwoRobots:
 
     def look(self, hint=None):
         """Think first: from which side, where to stop, where to come to the arm. ``hint``: how it was best before, when only that is worth a thought."""
-        body, rods, r = person(self), limb(self), self.washes
+        body, rods, r = person(self, self.washes), limb(self), self.washes
         self.holds.plan, self.down = None, self.holds.B @ self.holds.k.fk(self.holds.q1)[1]                                             # the other one just holds still now
         self.holds.k.fk(self.d.qpos[self.holds.adr])
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]

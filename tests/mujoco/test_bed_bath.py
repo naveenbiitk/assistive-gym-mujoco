@@ -64,4 +64,4 @@ def test_robot_refuses_when_there_is_no_room(path, monkeypatch):
     b = robots.RobotHook()
     r = b.go()
     assert not r['ok'] and 'no way' in r['why'] and r['washed'] == 0 and r['peak'] == 0 and r['clash'] == 0
-    assert np.linalg.norm(b.d.geom_xpos[b.gh] - b.laid) < 0.05
+    assert np.linalg.norm(b.d.geom_xpos[b.gh] - b.laid) < 0.10

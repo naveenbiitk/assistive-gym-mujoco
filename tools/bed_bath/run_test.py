@@ -1,4 +1,4 @@
-"""Washes many simulated people in one way and writes one line per person: python run_test.py robots 720000 100 [procs]
+"""Washes many simulated people in one way and writes one line per person: python run_test.py robots 730000 100 [procs]
 
 Ways: lying (sponge, ideal hand, arm stays on the bed), sponge (sponge led all round the lifted arm by an ideal hand), gripper (the hugging gripper in ideal hands),
 hands (the hook in ideal hands), robots (the hook and the cuff carried by two KUKA arms). After a colon one thing can be changed: wrong=0.02 (shoulder, elbow and wrist are

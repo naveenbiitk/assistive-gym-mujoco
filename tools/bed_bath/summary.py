@@ -10,7 +10,7 @@ GROUPS = ('usual', 'very broad', 'elbow stays bent', 'arm shakes', 'stiff should
 
 def good(r):
     """The pass mark for one person, as in PLAN.md."""
-    return bool(r['ok'] and r['washed'] >= 90 and r['peak'] <= 10 and r.get('clash', 0) == 0 and r['limits'] <= 3)
+    return bool(r['ok'] and r['washed'] >= 90 and r['peak'] <= 10 and r.get('clash', 0) == 0 and r['limits'] <= 3 and r['left'] <= 0.25)
 
 
 def load(way, folder=TEST):
