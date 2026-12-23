@@ -12,6 +12,8 @@ looks five times a second. It never gets the true mouth, jaw or body.
 """
 import mujoco
 import numpy as np
+from scipy.sparse import coo_array
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from tools.feed_faces.bite import about
@@ -73,9 +75,9 @@ class UpperHead(HeadFinder):
 class Look:
     """What the robot sees, in the form in which ``Bite`` wants it."""
     BEFORE, EVERY = 12, 0.2                    # pictures before it takes the spoon to the start; s between pictures afterwards
-    POINTS = 1500                              # on the chin
-    ANGLES = np.radians(np.arange(-3, 36, 1.5))
+    ANGLES = np.radians(np.arange(-3, 41, 1.5))
     OPEN_ENOUGH, BACK = np.radians(5), np.radians(4)
+    LONG = 1.5                                 # s that the mouth has been open: then it has finished opening, however much the reading trembles
 
     def __init__(self, env, seed):
         self.env = env
@@ -84,7 +86,7 @@ class Look:
         self.model = ClosedMouth()
         self.eyes.finder = UpperHead(self.model)
         self.q, self.angles, self.last, self.closed_at, self.most, self.least, self.least_at = 0.0, [], None, None, 0.0, None, 0.0
-        self.closing = False
+        self.closing, self.open_since = False, 0.0
         self.failed, self.blind, self.errors = False, 0, []
 
     # ------------------------------------------------------------------ before the bite
@@ -92,8 +94,11 @@ class Look:
         """Looks at the person who waits. Returns the face as ``told_before`` does, or None."""
         f = self.eyes.finder
         for _ in range(5):                                         # it may try again
-            for _ in range(self.BEFORE + self.eyes.SETTLED):
+            self.waiting = []                                      # the person's points while the mouth is closed
+            for k in range(self.BEFORE + self.eyes.SETTLED):
                 self.eyes.look(learn=True)
+                if k >= self.eyes.SETTLED + 2:
+                    self.waiting.append(self.eyes.points)
             if f.R is not None and f.merit >= f.SURE:
                 break
             f.forget()
@@ -120,16 +125,24 @@ class Look:
 
     # ------------------------------------------------------------------ the jaw
     def chin(self):
-        """Points all over this person's chin and cheeks below the lower lip: (place, normal, share that goes with the jaw)."""
+        """This person's own chin and cheeks below the lower lip as they were measured while the mouth was closed, in the head's
+        axes: (place, normal, share that goes with the jaw). The known head only says which points belong to it."""
         f, m = self.eyes.finder, self.model
-        low = np.zeros(len(f.v), bool)
-        low[m.skin] = (m.with_jaw[m.skin] > 0.6) & (f.v[m.skin, 2] < f.lips_at[2] - 0.006)
-        t = m.triangles[low[m.triangles].all(1)]
-        size = np.linalg.norm(np.cross(f.v[t[:, 1]] - f.v[t[:, 0]], f.v[t[:, 2]] - f.v[t[:, 0]]), axis=1)
-        rng = np.random.default_rng(0)
-        pick, w = t[rng.choice(len(t), self.POINTS, p=size / size.sum())], rng.dirichlet(np.ones(3), self.POINTS)
-        mix = lambda x: np.einsum('ij,ij...->i...', w, x[pick])
-        return mix(f.v), mix(f.n), mix(m.with_jaw)
+        x = (np.vstack(self.waiting) - f.t) @ f.R
+        far, i = f.tree.query(x, distance_upper_bound=0.025)
+        x, i, far = x[np.isfinite(far)], m.skin[i[np.isfinite(far)]], far[np.isfinite(far)]
+        out = ((x - f.v[i]) * f.n[i]).sum(1)
+        aside = np.sqrt(np.maximum(far ** 2 - out ** 2, 0))          # neck and shoulder lie beside or below it, not on it
+        low = (m.with_jaw[i] > 0.7) & (x[:, 2] < f.lips_at[2] - 0.006) & (aside < 0.006) & (np.abs(out) < 0.010)
+        x, i = x[low], i[low]
+        cell, back, n = np.unique((x / 0.003).round().astype(int), axis=0, return_inverse=True, return_counts=True)
+        mean = lambda y: np.stack([np.bincount(back.ravel(), c) for c in y.T], 1) / n[:, None]
+        some = n >= 3
+        normal, x = mean(f.n[i]), mean(x)
+        near = coo_array(cKDTree(x[some]).sparse_distance_matrix(cKDTree(x[some]), 0.0065))          # and it is one piece
+        piece = connected_components(near)[1]
+        some[np.flatnonzero(some)[piece != np.bincount(piece).argmax()]] = False
+        return x[some], (normal / np.linalg.norm(normal, axis=1)[:, None])[some], mean(m.with_jaw[i][:, None])[some, 0]
 
     def jaw(self):
         """rad: the angle at which the known chin lies on the measured one."""
@@ -146,10 +159,10 @@ class Look:
             ok = (facing > 0.25) & (col >= 0) & (col < WIDTH) & (row >= 0) & (row < HEIGHT)
             seen = picture[row[ok], col[ok]]
             gap = (np.where(seen > 0, seen, np.nan) - z[ok]) * facing[ok]          # distance along the skin's normal
-            gap = gap[np.isfinite(gap) & (gap > -0.03)]            # something in front of the chin says nothing
-            if len(gap) >= 40:
+            gap = gap[np.isfinite(gap) & (gap > -0.01)]            # something in front of the chin says nothing
+            if len(gap) >= max(20, 0.12 * len(v0)):
                 costs[i] = np.minimum(np.abs(gap), 0.012).mean()
-        self.chin_seen = int(np.isfinite(costs).sum())
+        self.costs, self.chin_seen = costs, int(np.isfinite(costs).sum())
         if self.chin_seen < 5:
             return None
         i = int(np.nanargmin(costs))
@@ -169,8 +182,9 @@ class Look:
             q = max(0.0, q - self.closed_angle)
             self.angles.append((now, q))
             self.q = float(np.median([a for _, a in self.angles[-2:]]))
-            self.most = max(self.most, self.q)
-            if not self.closing and self.most > self.OPEN_ENOUGH and self.q < min(0.75 * self.most, self.most - self.BACK) and q < self.most - self.BACK:
+            before = self.env.arm.bite.state in ('comes', 'waits')               # nothing to close on yet
+            self.most = self.q if before else max(self.most, float(np.median([a for _, a in self.angles[-3:]])))
+            if not before and not self.closing and self.most > self.OPEN_ENOUGH and self.q < min(0.75 * self.most, self.most - self.BACK) and q < self.most - self.BACK:
                 self.closing, self.least, self.least_at = True, self.q, now
             if self.closing:
                 if self.q < self.least - np.radians(1.5):
@@ -189,7 +203,9 @@ class Look:
         low = m.axis + about(np.array([1.0, 0, 0]), self.q, lips - m.axis)
         mouth, out, up = f.face()
         recent = [a for t, a in self.angles if t > now - 0.7]
-        steady = len(recent) >= 3 and max(recent) - min(recent) < np.radians(4) and self.q > self.OPEN_ENOUGH
+        if self.q < self.OPEN_ENOUGH:
+            self.open_since = now
+        steady = len(recent) >= 3 and max(recent) - min(recent) < np.radians(4) and self.q > self.OPEN_ENOUGH or now - self.open_since > self.LONG
         return dict(mouth=mouth, out=out, up=up, opening=float(np.linalg.norm(low - lips)), middle=mouth + f.R @ (low - lips) / 2, steady=steady and not self.closing,
                     closing=self.closing, closed=self.closed_at is not None, closed_at=self.closed_at or 0.0)
 

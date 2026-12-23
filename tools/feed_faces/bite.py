@@ -31,6 +31,7 @@ class Way:
     raise_out: float = 0.0         # degrees that the spoon's handle is raised while it leaves
     stop: float = 0.006            # m that the holder may be stretched while the spoon leaves; then it waits
     wait: float = 0.8              # s after the lips have closed before it leaves
+    believe: float = 2.5           # s in the mouth after which it takes it that the lips have closed, although it has not seen the jaw close
     patience: float = 6.0          # s that it waits in the mouth for the lips at most
     speed: float = 0.12            # m/s on the way to the face and back
     gentle: float = 0.5            # m/s2: the most it speeds up or slows down, so that nothing rolls off
@@ -98,6 +99,8 @@ class Bite:
     def _goal(self, now):
         w = self.w
         s = self.seen(now)                                          # mouth, out, up, opening (m), middle of the opening, closed
+        if self.state == 'rests' and not s['closing'] and now - self.since > w.believe:       # weak lips can close while the jaw stays
+            s = {**s, 'closing': True, 'closed': True, 'closed_at': self.since + w.believe}
         self.closing, self.shut = s['closing'], s['closed']
         R, place = self.places(s)
         h = R[:, 2]
