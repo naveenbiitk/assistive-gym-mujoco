@@ -116,3 +116,11 @@ Practice with exactly these settings: 16 of 16 people whom no version had seen (
 **Marks:** the arms pass if at least 80 percent of the 120 are good, at least 90 percent stay within 10 N, and no part of an arm presses anyone with more than 10 N. They keep up with the ideal hands if they are good for at most 5 points fewer.
 
 There is no further round of changes after this one. The result is reported beside the first three, whatever it is.
+
+## Added on 23 December, 12:30 EST: the fourth test's people once more, with true friction
+
+Claude on the laptop measured (card 381, PR 98) that MuJoCo's usual contacts let pressed, slow cloth slide too easily: our cloth is given a friction of 0.39 and had 0.05 to 0.16. With an elliptic friction cone and `impratio` 100 it has 0.39. All four tests above were made with the slippery cloth, so they may be too kind.
+
+**What is run, once:** the same 120 people as in the fourth test (510600 to 510719), the two arms (`robot=1,friction=true`) and the ideal hands (`friction=true`), with exactly the script of the fourth test. Nothing is tuned for the new friction before this run. Eight practice people were only used to see that the setting runs.
+
+**What is reported:** the same measures and marks as in the fourth test, and each way beside its own rows with the old friction (two-sided sign test on the same people). If the arms no longer reach the marks, the rate with true friction is the one to quote.

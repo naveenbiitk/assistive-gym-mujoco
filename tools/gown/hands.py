@@ -11,7 +11,7 @@ from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
 WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0, round_neck=0.0, away=(0.0, 0.05, 0.15))
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0, round_neck=0.0, away=(0.0, 0.05, 0.15), friction='old')
 ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
@@ -49,6 +49,8 @@ class Dresser:
         _MODEL_CACHE.clear()
         e = self.env = self.make(number, w)
         e.reset(seed=number)
+        if w['friction'] == 'true':                                                          # cloth grips as much as it is told to, also when pressed and slow (card 381); 'old' is MuJoCo's usual contact
+            e.sim.model.opt.cone, e.sim.model.opt.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 100.0
         self.g, self.d, self.take = e.gown, e.sim.data, take
         n = np.random.default_rng([341, number]).normal(size=3)
         self.wrong = w['wrong'] * n / np.linalg.norm(n)
