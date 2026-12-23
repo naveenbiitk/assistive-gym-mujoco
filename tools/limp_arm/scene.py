@@ -1,7 +1,7 @@
 """A person in a wheelchair whose left arm hangs limp, and one sleeve of a gown (card #369). MuJoCo 4.2.0 only.
 
-The arm has its real weight and nothing in it helps: its joints only resist a little when they turn. It lies where it falls: on the lap, on the armrest, or
-beside the chair. The shoulder blade is held by the trunk (springs), as in a person who sits. The sleeve is the dressing task's, the one of every sleeve card here.
+The arm has its real weight and nothing in it helps: its joints only resist a little when they turn. It lies where it falls: on a cushion on the lap, on the armrest,
+or beside the chair. The shoulder blade is held by the trunk (springs), as in a person who sits. The sleeve is the dressing task's, the one of every sleeve card here.
 """
 import mujoco
 import numpy as np
@@ -15,7 +15,7 @@ from assistive_mujoco.envs.human_params import SITTING_POSE
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
-STEP = 0.002                                                    # s
+STEP, CUSHION = 0.002, 0.015                                    # s; m, half the cushion's thickness
 JOINTS = group_joints('left_arm')
 GROUPS = ('usual', 'thick arms', 'elbow stays bent', 'stiff shoulder', 'spasms')
 USUAL = dict(person=-1, group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
@@ -27,7 +27,7 @@ def draw(person):
     the arm's joints. ``tone``: how strongly a spastic elbow pulls back to a right angle (Nm/rad), the more when it is stretched fast. ``pose``: where the arm falls from (degrees)."""
     r, group = np.random.default_rng([369, person]), GROUPS[person % 5]
     rest = str(r.choice(['lap', 'armrest', 'beside']))
-    start = dict(lap=(-8, -28, -30, -80, 0), armrest=(-14, -15, 20, -80, 0), beside=(-38, 0, 0, -20, 0))[rest]
+    start = dict(lap=(-8, -28, -22, -80, 0), armrest=(-14, -15, 20, -80, 0), beside=(-38, 0, 0, -20, 0))[rest]
     return dict(person=person, group=group, gender=str(r.choice(['male', 'female'])), height=float(r.uniform(0.9, 1.1)),
                 thickness=float(r.uniform(1.25, 1.5) if group == 'thick arms' else r.uniform(0.85, 1.2)),
                 bent=float(np.radians(r.uniform(30, 60))) if group == 'elbow stays bent' else 0.0,
@@ -114,11 +114,21 @@ class Scene:
         for g in s.geoms:
             if g.name.startswith(PREFIX):
                 g.rgba, g.friction, g.solref = SKIN, [0.4, 0.005, 0.0001], [0.02, 1]
+            if g.name.startswith((PREFIX, 'furniture/')) and g.contype:
+                g.conaffinity |= TOOL_BIT                        # tools and robots touch the person and the chair
         fore, hand = s.geom(PREFIX + 'left_forearm'), s.body(PREFIX + 'left_hand')
+        palm, t = s.geom(PREFIX + 'left_hand'), w['thickness']
+        R = float(palm.size[0]) / t * (1 + 0.4 * (t - 1))        # the gym makes a thick person's hand as much thicker as the arm; hands grow less
+        palm.size, palm.pos = [R, 0, 0], [0, 0, -R]
         r = float(fore.size[0])                                  # the gym's hand and forearm are two balls that touch in one point; people have a wrist there
         z = float(hand.pos[2])
-        s.body(PREFIX + 'left_forearm').add_geom(name=PREFIX + 'left_wrist', type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[0.85 * r, 0, 0], mass=0.0, rgba=SKIN,
-                                                 fromto=[0, 0, z + 1.2 * r, 0, 0, z - 0.4 * r], friction=[0.4, 0.005, 0.0001], solref=[0.02, 1])
+        s.body(PREFIX + 'left_forearm').add_geom(name=PREFIX + 'left_wrist', type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[min(0.85 * r, 0.68 * R), 0, 0], mass=0.0, rgba=SKIN,
+                                                 fromto=[0, 0, z + 1.2 * r, 0, 0, z - 0.4 * r], friction=[0.4, 0.005, 0.0001], solref=[0.02, 1], conaffinity=1 | TOOL_BIT)
+        s.add_exclude(bodyname1=PREFIX + 'chest', bodyname2=PREFIX + 'left_upperarm')           # thick bodies overlap here from the start
+        g, t = s.geom(PREFIX + 'left_thigh'), s.body(PREFIX + 'left_thigh')                    # a flat cushion on the lap, as carers put it under a weak arm
+        half = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos)))
+        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.19, CUSHION, 0.17], pos=[-half, -(g.size[0] + CUSHION), g.pos[2] - 0.02], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
+                   friction=[0.6, 0.005, 0.0001], solref=[0.03, 1], conaffinity=1 | TOOL_BIT)
         s.body(PREFIX + 'left_upperarm').add_site(name='shoulder', group=4)
         s.add_sensor(name='shoulder', type=mujoco.mjtSensor.mjSENS_FORCE, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='shoulder')
         if self.cloth:
@@ -227,11 +237,16 @@ class Scene:
                 watch(self)
         return True
 
-    def settle(self, seconds=1.5):
-        """The arm falls where it falls; the forces of this do not count."""
-        m, d = self.m, self.d
-        for _ in range(int(seconds / STEP)):
+    def settle(self, seconds=1.5, most=8.0):
+        """The arm falls where it falls, until it lies still; the forces of this do not count."""
+        m, d, still = self.m, self.d, 0
+        for k in range(int(most / STEP)):
             d.qfrc_applied[self.dof] = 0
             self.tone()
+            if self.cloth:                                        # the sleeve waits far above
+                d.qpos[self.sleeve.qadr], d.qvel[self.sleeve.dofadr] = 0, 0
             mujoco.mj_step(m, d)
+            still = still + 1 if np.abs(d.qvel[self.dof]).max() < 0.05 else 0
+            if k * STEP > seconds and still * STEP > 0.3:
+                break
         d.time = 0.0
