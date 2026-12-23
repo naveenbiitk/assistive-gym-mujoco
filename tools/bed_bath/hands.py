@@ -199,6 +199,14 @@ class Lifted(Bath):
     # ------------------------------------------------------------- the way along the arm
     def line(self, S, E, W, n=90):
         """The arm's middle line from ``BEYOND`` the wrist to the shoulder, its corner at the elbow rounded: points, directions, thickness, distance along it."""
+        key = np.concatenate([S, E, W]).tobytes()
+        if key not in self.lines:                                      # the planner asks for the same one again and again
+            self.lines = dict([*self.lines.items()][-15:]) | {key: self.new_line(S, E, W, n)}
+        return self.lines[key]
+
+    lines = {}
+
+    def new_line(self, S, E, W, n):
         beyond = W + (W - E) / np.linalg.norm(W - E) * 0.03
         a, b = np.linalg.norm(E - beyond), np.linalg.norm(S - E)
         s = np.linspace(-0.05, a + b, n)

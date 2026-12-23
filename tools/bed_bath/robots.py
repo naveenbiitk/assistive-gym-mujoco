@@ -14,14 +14,14 @@ import arm
 import hands
 import hook
 from hands import TICK, ease
-from scene import BED, EDGE, SETTLE
+from scene import BED, EDGE, SETTLE, cross
 
 STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad: the joints' position control
 INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, roughly what each joint moves
 ROTOR = 0.05                                                           # kg m2
 CAREFUL = 0.8                                                          # of the joints' top speeds
 PAYLOAD = 1.2                                                          # kg: the gripper's motor, force sensor and mount; and the cuff's
-WASH = dict(base=(-0.953, 0.462, 1.008), long=0.053, approach=0.080, clock=1.392, lean=0.35, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
+WASH = dict(base=(-0.953, 0.462, 1.008), long=0.053, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
             start=(-1.34, 1.55, -2.319, 1.51, -0.36, -1.726, -1.058), home=(-0.612, -1.994, 2.225, -1.013, -1.04, 0.956, -1.905))
 HOLD = dict(base=(-0.724, 0.741, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
             home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))
@@ -88,6 +88,7 @@ class Robot:
         d.qpos[self.adr] = q
         self.q0 = self.q1 = np.array(q)
 
+    near, waits = None, 0                                              # how much room a posture has; how often it had to stand still for want of room
     halt, shown, rate = False, 0.0, 1.0                                # it waits where it is on its way; and how fast it goes, compared with the plan
 
     def lead(self, d, x, R, dt):
@@ -96,11 +97,19 @@ class Robot:
             self.q0 = self.q1
             if self.plan is None:
                 self.q1, self.off, _ = self.step(self.q1, x, R, TICK * dt, still=self.last is not None and np.abs(self.last - x).max() < 1e-7)
-            else:                                                      # its spare joint keeps to the posture that it thought of
+            else:
                 self.clock += TICK * dt * self.rate
                 self.shown = self.shown if self.halt else self.clock
                 rest = np.array([np.interp(self.shown, self.plan[0], self.plan[1][:, i]) for i in range(7)])
-                self.q1, self.off, _ = self.k.move(self.q1, *self.inside(x, R), rest, most=arm.FASTEST * CAREFUL * TICK * dt, share=0.3, pull=1.0)
+                now, most = self.near(self.q0), arm.FASTEST * CAREFUL * TICK * dt
+                for share in (0.3, 0.0):                               # its spare joint keeps to the posture that it thought of, unless a link would come too near; then only the tool goes on
+                    self.q1, self.off, _ = self.k.move(self.q0, *self.inside(x, R), rest, most=most, share=share, pull=1.0)
+                    room = self.near(self.q1)
+                    if room > NEAREST or room >= now:
+                        break
+                else:                                                  # and if that is too near as well, it stops where it is
+                    self.q1 = self.q0
+                    self.waits += 1
             self.last = np.array(x)
         self.drive(d, dt)
 
@@ -125,11 +134,14 @@ class Robot:
 SEEDS = [np.array([a, b, 0, c, 0, d, 0.0]) for a in (0, 1.2, -1.2) for b, c, d in ((0.8, -1.6, 0.8), (0.3, -1.9, 1.0), (-0.6, 1.6, -0.8))]
 TRIES = 10
 LONG, SHORT = (0.42, 0.25), hook.LATE                                  # m from the shoulder: from here on the hook leans, and fully
-OPTIONS = ((0.0, 0.35, LONG), (0.3, 0.50, LONG), (0.0, 0.35, SHORT), (0.3, 0.50, SHORT), (0.0, 0.15, SHORT), (0.2, 0.35, LONG), (0.3, 0.15, SHORT), (-0.2, 0.35, LONG),
-           (0.3, 0.35, SHORT), (0.0, 0.50, LONG), (0.4, 0.35, SHORT))
+OPTIONS = [(0.0, 0.35, LONG), (0.0, 0.15, SHORT), (0.0, 0.35, SHORT), (0.3, 0.50, LONG), (0.3, 0.35, SHORT)]
+OPTIONS += [(side, lean, where) for side in (0.0, 0.2, 0.3, 0.4, 0.6, -0.2, -0.4) for lean, where in ((0.35, LONG), (0.35, SHORT), (0.15, SHORT), (0.50, LONG), (0.50, SHORT))]
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
-LOSS, UNSURE = 20.0, 4.0                                               # what a metre of skin that it leaves out costs; and it does not start with a plan worse than this
+FIRST, MOST, PAIRS = 5, 14, 4                                                    # it always thinks through the first ones, and then those that reach most of the skin, so many in all;
+#                                                                      at last a few pairs, one for the first half of the washing and one for the second
+LOSS, UNSURE = 30.0, 4.0                                               # what a metre that the hook does not reach costs, all six lines together; and it does not start with a plan worse than this
 GIVES = 1 / hands.GENTLE + 0.0035                                      # m/N: where it presses, the soft mount gives way, and the sponge
+NEAREST = 0.006                                                        # m: it makes no move that brings a link nearer than this to the person, the bed or the other robot
 STOP = 0.012                                                           # m: when a link comes this near to anything during a stroke, the sponge goes no further that way
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
 TOUCH = 0.005                                                          # m: nearer than this counts as a contact
@@ -180,6 +192,8 @@ def samples(b, every=0.15):
     """(seconds, place, turn, close to the skin, the person's arm where it swings aside, line of the washing) along the way."""
     out, rods = [], limb(b)
     for name, seconds, where, push, _, line in b.segments():
+        if name == 'it turns round':
+            b.halfway = len(out)
         n = max(2, int(round(seconds / every)))
         for u in (np.arange(n) + 1) / n:
             (x, R), p, arm_rods = where(u), push(u), None
@@ -197,7 +211,7 @@ def swing(rods, f, c, weight):
     a = (H - S) / np.linalg.norm(H - S)
     off = lambda x: x - S - ((x - S) @ a) * a
     c = min((p + np.clip((c - p) @ (q - p) / ((q - p) @ (q - p)), 0, 1) * (q - p) for p, q in ((S, E), (E, W))), key=lambda x: np.linalg.norm(x - c))
-    turn = a @ np.cross(off(c), f) / (weight * np.linalg.norm(off(E)) * math.hypot(a[0], a[1]) + 1e-6)
+    turn = a @ cross(off(c), f) / (weight * np.linalg.norm(off(E)) * math.hypot(a[0], a[1]) + 1e-6)
     B = hands.about(a, math.asin(np.clip(turn, -0.6, 0.6)))
     return S, S + B @ (E - S), S + B @ (W - S)
 
@@ -259,7 +273,6 @@ class TwoRobots:
             self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
         else:
             self.washes = r = Robot('washer', WASH['base'], WASH['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
-            self.approach = WASH['approach']
         return r.build(s)
 
     def bind_holder(self):
@@ -275,14 +288,13 @@ class TwoRobots:
         self.is_robot = np.zeros(self.m.ngeom + 1, bool)
         self.is_robot[self.holds.links + self.washes.links] = True
         self.twin = self.TWIN(self.who)                                # the planner's picture of the person, with the bare tool
-        self.twin.approach = self.approach
         self.bump, self.clash = 0.0, 0.0
         self.heavy = 0.5 * 9.81 * float(self.m.body_subtreemass[self.S])                                                              # N: as if half of the arm's weight hung at the elbow
 
     def ends_of(self, *a):
         self.twin.d.qpos[self.twin.adr] = self.d.qpos[self.adr]
         mujoco.mj_forward(self.twin.m, self.twin.d)
-        self.twin.lean, self.twin.leaning, self.twin.approach = self.lean, self.leaning, self.approach
+        self.twin.how = self.how
         return self.twin.ends_of(*a)
 
     swung = None
@@ -365,16 +377,35 @@ class TwoRobots:
         body, rods, r = person(self), limb(self), self.washes
         self.holds.k.fk(self.d.qpos[self.holds.adr])
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
-        best, self.turns, self.passes = None, WASH['turns'], 1
+        self.turns, self.passes = WASH['turns'], 1
         S, E, W = self.seen()
-        for side, self.lean, self.leaning in OPTIONS:
-            self.cut, self.enter, self.approach = {}, type(self).enter, WASH['approach'] + side
+        full = np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
+
+        def take(ab, cut, enter):                                      # one way for the first half of the washing, one for the half after it has turned round
+            self.how, self.cut, self.enter = [(WASH['approach'] + OPTIONS[n][0], *OPTIONS[n][1:]) for n in ab], dict(cut), enter
+        least = []
+        for n in range(len(OPTIONS)):
+            take((n, n), {}, type(self).enter)
+            self.segments()
+            least.append([LOSS * sum(full - x for k, x in self.far_ends.items() if k[2] == flip) for flip in (False, True)])
+        best, half = (9e9,), [{}, {}]
+
+        def trial(ab, cut, enter):
+            nonlocal best
+            take(ab, cut, enter)
             for _ in range(TRIES):
                 way = samples(self, 0.4)
                 o = think(r, way, body, rods, other, starts=[np.array(WASH['start'])])
-                price = o[0] + LOSS * sum(self.cut.values())
-                if best is None or price < best[0]:
-                    best = price, o, dict(self.cut), self.enter, self.approach, self.lean, self.leaning
+                if o[1] is None:
+                    price = [o[0], o[0]]
+                else:
+                    c = o[4][:self.halfway].sum(), o[4][self.halfway:].sum()
+                    price = [least[n][h] + 5 * c[h] - 4 * min(0.5, c[h]) + LOSS * sum(v for k, v in self.cut.items() if k[0][2] == h) for h, n in enumerate(ab)]
+                for h, n in enumerate(ab):
+                    if price[h] < half[h].get(n, (9e9,))[0]:
+                        half[h][n] = price[h], {k: v for k, v in self.cut.items() if k[0][2] == h}, self.enter
+                if sum(price) < best[0]:
+                    best = sum(price), o, (ab, dict(self.cut), self.enter)
                 if o[1] is None or o[0] < 1.0:
                     break
                 short, move = {}, 0.0                                  # where it has no room it stops a little earlier, or comes to the arm at another place
@@ -390,9 +421,18 @@ class TwoRobots:
                     self.enter = float(np.clip(self.enter + math.copysign(0.08, move), 0.15, 0.75))
                 for k, v in short.items():
                     self.cut[k] = self.cut.get(k, 0.0) + v
-            if best[0] < 2.0:
-                break
-        _, o, self.cut, self.enter, self.approach, self.lean, self.leaning = best
+        far = [sorted(range(FIRST, len(OPTIONS)), key=lambda n: least[n][h]) for h in (0, 1)]
+        for n in [*range(FIRST), *dict.fromkeys(n for two in zip(*far) for n in two)][:MOST]:
+            if any(least[n][h] < min((v[0] for v in half[h].values()), default=9e9) for h in (0, 1)):                   # otherwise it cannot get better than what it has
+                trial((n, n), {}, type(self).enter)
+        pairs = sorted((a[0] + b[0], n, k) for n, a in half[0].items() for k, b in half[1].items() if n != k)
+        for price, n, k in pairs[:PAIRS]:                              # the best first half with the best second half
+            if price < best[0]:
+                (_, a, enter), (_, b, _) = half[0][n], half[1][k]
+                trial((n, k), {**a, **b}, enter)
+        o = best[1]
+        take(*best[2])
+        self.price = best[0]
         self.thought, self.worst, self.passes = o[0], o[3], type(self).passes
         if o[0] > UNSURE:
             self.why = 'the robot finds no way with enough room'
@@ -408,7 +448,8 @@ class TwoRobots:
             r.k.fk(q)
             room, far = rooms(r, r.k.d.geom_xpos @ r.B.T + r.base, body, limb(self), other)
             return min(float(room[1:].min()), far)
-        self.near, self.room, self.stops = near, 9.0, {}
+        self.near = r.near = near
+        self.room, self.stops = 9.0, {}
         a, b = self.washes.q1.copy(), o[1]
         self.joint_goal = lambda u: a + (b - a) * ease(u)
         ok = self.run('the other robot comes', max(1.5, 1.6 * np.max(np.abs(b - a) / (arm.FASTEST * CAREFUL))), watch)
@@ -436,7 +477,7 @@ class TwoRobots:
         return dict(ok=bool(ok and done), why=self.why, **self.score())
 
     def score(self):
-        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), lean=self.lean, thought=round(float(getattr(self, 'thought', -1)), 2), stops=len(self.stops),
+        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for h in self.how or []], thought=round(float(getattr(self, 'thought', -1)), 2), stops=len(self.stops), waits=self.washes.waits,
                     motor=round(100 * float(max(self.holds.tried.max(), self.washes.tried.max()))))
 
 

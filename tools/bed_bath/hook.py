@@ -1,7 +1,7 @@
 """A washing tool without motors: a stiff hook with a soft sponge on each of its three inner sides (card #362).
 
 The hook is open on one side; the arm enters there and has about a finger's room inside. Only one of the three sponges touches the arm at a time, pressed on with a steady,
-small force through the soft mount: the near one is pushed, the one at the side is pushed sideways, the far one is pulled. So whoever carries it washes all round the limb
+small force through the soft mount: the far one is pulled, the one at the side is pushed sideways, the near one is pushed. So whoever carries it washes all round the limb
 and stays on one side of it. Half way it leaves the arm, turns round by half a turn and comes in from the other side.
 """
 import math
@@ -12,7 +12,7 @@ import numpy as np
 import pad
 from hands import GENTLE, about, ease
 from pad import ACROSS, PASSES, PITCH, SINK
-from scene import BED, EDGE, PREFIX, frame
+from scene import BED, EDGE, PREFIX, cross, frame
 
 THICK = SINK + 0.010                                                   # from a sponge's face to the outside of its stiff back
 ROOM = 0.018                                                           # m, on every side of the thickest place of the arm
@@ -30,11 +30,12 @@ def blend(a, b, u):
 
 class Hook(pad.Pad):
     passes = PASSES
-    leaning = LATE                                              # m from the shoulder: from here on it leans away from the shoulder, and fully
+    leaning = LATE                                                     # m from the shoulder: from here on it leans away from the shoulder, and fully
+    how = None                                                         # (approach, lean, leaning) before and after it turns round, where these differ
     enter = 0.55                                                       # share of the forearm, from the wrist
     cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
-    LINES = (((('near', 0.0), ('side', TILT), ('side', -TILT))), ((('side', -TILT), ('side', TILT), ('far', 0.0))))
+    LINES = (('far', 0.0), ('side', -TILT), ('side', TILT)), (('side', TILT), ('side', -TILT), ('near', 0.0))                      # before and after it turns round
 
     def add_washer(self, s):
         R = float(s.geom(PREFIX + 'right_upperarm').size[0])
@@ -59,11 +60,12 @@ class Hook(pad.Pad):
         s, P, T, r = self.line(*self.seen())
         S = self.seen()[0]
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
-        a = roll * (-1 if flip else 1) + self.approach
+        approach, lean, leaning = self.how[flip] if self.how else (self.approach, self.lean, self.leaning)
+        a = roll * (-1 if flip else 1) + approach
         R = frame(t, -self.SIDE) @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        first, last = LATE if face == 'near' else self.leaning         # the near sponge passes through the crook of the elbow and would press its edge into it
-        lean = self.lean * float(np.clip((first - np.linalg.norm(S - c)) / (first - last), 0, 1))
-        R = about(np.cross(R[:, 1], t), lean) @ R
+        first, last = LATE if face == 'near' else leaning         # the near sponge passes through the crook of the elbow and would press its edge into it
+        lean = lean * float(np.clip((first - np.linalg.norm(S - c)) / (first - last), 0, 1))
+        R = about(cross(R[:, 1], t), lean) @ R
         if flip:
             R = R * [-1, 1, -1]
         o = np.array([out, -self.middle - back, 0.0])
@@ -139,8 +141,12 @@ class Hook(pad.Pad):
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
 
                 def turned(u):
-                    (x0, R), (x1, _) = self.place(mid, out=OUT, back=BACK), self.place(mid, out=OUT, back=BACK, flip=True)
-                    return x0 + (x1 - x0) * ease(u), about(R[:, 1], self.turns * math.pi * ease(u)) @ R
+                    (x0, R), (x1, Q) = self.place(mid, out=OUT, back=BACK), self.place(mid, out=OUT, back=BACK, flip=True)
+                    q, w = np.zeros(4), np.zeros(3)                    # a half turn, and what is left to the other half's own turn about the arm
+                    mujoco.mju_mat2Quat(q, (Q @ (about(R[:, 1], self.turns * math.pi) @ R).T).ravel())
+                    mujoco.mju_quat2Vel(w, q, 1.0)
+                    n = np.linalg.norm(w)
+                    return x0 + (x1 - x0) * ease(u), (about(w / n, n * ease(u)) if n > 1e-6 else np.eye(3)) @ about(R[:, 1], self.turns * math.pi * ease(u)) @ R
                 out.append(('it turns round', self.slow, turned, none, 0, None))
                 out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=BACK * (1 - ease(u)), flip=True), none, 0, None))
             else:

@@ -17,6 +17,7 @@ FRONT = np.array([0, PUSH, 0])
 ACROSS, ALONG, PITCH, BALL, SINK = 7, 3, 0.012, 0.008, 0.02            # the sponge's face: balls on springs
 SPRING = 35.0                                                          # N/m, of each ball
 AWAY = 0.06                                                            # m: between two lines the sponge leaves the skin this far
+CLOSE = 0.015                                                          # m: so far above the skin it goes along the arm
 LINES, PASSES = 6, 3
 CORRECT, FAR = 0.30, 0.035                                             # s and m: how fast and how far the carrier goes after the force that it feels
 
@@ -102,47 +103,64 @@ class Pad(hands.Hug):
         pair = np.zeros(6)
 
         def free(s):
-            self.jump(k, *self.place(s, 0.0, roll))
-            mujoco.mj_kinematics(self.m, k)
-            return min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) > 0.005
+            x, R = self.place(s, 0.0, roll)
+            for up in (0.0, 0.03, 0.06, 0.09, 0.12) if self.lying else (0.0,):                                         # on the bed it comes down from above
+                self.jump(k, x + np.array([0, 0, up]), R)
+                mujoco.mj_kinematics(self.m, k)
+                if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) < 0.005:
+                    return False
+            return True
         ok = [s for s in np.arange(lo, hi, 0.01) if free(s)]
         return (min(ok), max(ok)) if ok else None
+
+    def above(self, u, a, b):
+        """Between two lines, ``a`` and ``b`` (place along the arm, turn about it): away from the skin, round, and back. On the bed it goes up and comes down again; round the
+        lifted arm it goes back to the forearm close above the skin and turns there, far from the trunk."""
+        (p, v), (q, w) = a, b
+        up, there, down = ease(min(1.0, 3 * u)), ease(float(np.clip(3 * u - 1, 0, 1))), ease(max(0.0, 3 * u - 2))
+        if self.lying:
+            x, R = self.place(p + (q - p) * there, 0.004, v + (w - v) * there)
+            return x + np.array([0, 0, 0.15]) * (up - down), R
+        mid = 0.03 + 0.4 * np.linalg.norm(self.seen()[1] - self.seen()[2])
+        return self.place(p + (mid - p) * up + (q - mid) * down, CLOSE + (AWAY - CLOSE) * (ease(max(0.0, 2 * up - 1)) - ease(min(1.0, 2 * down))), v + (w - v) * there)
 
     def wash(self, watch=None):
         S, E, W = self.seen()
         lo, hi = self.FROM, np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
-        first, mid = True, (lo + hi) / 2
-        for roll in np.arange(LINES) * 2 * math.pi / LINES if not self.lying else np.radians([-90, -60, -30, 0, 30, 60, 90]):
-            ends = self.reach(roll, lo, hi)
-            if ends is None or ends[1] - ends[0] < 0.05:
-                continue
-            if first:
-                x, R = self.place(ends[0], AWAY, roll)
-                self.jump(self.d, x, R)
-                self.old, self.new, first = None, (x, R, np.zeros(3)), False
-                self.carry(x, R)
-                mujoco.mj_forward(self.m, self.d)
-            else:                                                      # round the arm, in the air
-                a, b = last, roll
-                self.where = lambda u: (*self.place(end + (ends[0] - end) * ease(u), AWAY, a + (b - a) * ease(u)), np.zeros(3))
-                if not self.run('it goes to the next line', 1.5, watch):
-                    return False
-            pts = [ends[0] if n % 2 == 0 else ends[1] for n in range(PASSES + 1)]
-            self.where = lambda u: (*self.place(ends[0], AWAY * (1 - ease(u)), roll), FRONT * max(0.0, 2 * u - 1))
-            if not self.run('it touches', 1.0, watch):
+        rolls = np.arange(LINES) * 2 * math.pi / LINES if not self.lying else np.radians([-90, -60, -30, 0, 30, 60, 90])
+        lines = [(r, e) for r, e in ((r, self.reach(r, lo, hi)) for r in rolls) if e is not None and e[1] - e[0] >= 0.05]
+        off, none = 0.004 if self.lying else CLOSE, np.zeros(3)
+        x, R = self.above(0.5, (lines[0][1][0], lines[0][0]), (lines[0][1][0], lines[0][0]))
+        self.jump(self.d, x, R)
+        self.old, self.new = None, (x, R, none)
+        self.carry(x, R)
+        mujoco.mj_forward(self.m, self.d)
+        last = None
+        for roll, ends in lines:
+            here = ends[0], roll
+            self.where = lambda u: (*self.above(u if last else 0.5 + 0.5 * u, last or here, here), none)
+            if not self.run('it goes to the next line', 3.0, watch):
                 return False
+            self.where = lambda u: (*self.place(ends[0], off * (1 - ease(u)), roll), FRONT * u)
+            if not self.run('it touches', 0.6, watch):
+                return False
+            pts = [ends[0] if n % 2 == 0 else ends[1] for n in range(PASSES + 1)]
             for n, (p, q) in enumerate(zip(pts, pts[1:])):
                 self.heading = 1 if q > p else -1
                 self.where = lambda u: (*self.place(p + (q - p) * ease(u), 0.0, roll), FRONT)
                 if not self.run('stroke %d' % n, max(0.8, 1.3 * abs(q - p) / self.speed), watch):
                     return False
-            self.heading, end, last = 0, pts[-1], roll
-            self.where = lambda u: (*self.place(end, AWAY * ease(u), roll), FRONT * max(0.0, 1 - 2 * u))
-            if not self.run('it leaves', 1.0, watch):
+            self.heading, last = 0, (pts[-1], roll)
+            self.where = lambda u: (*self.place(last[0], off * ease(u), roll), FRONT * (1 - u))
+            if not self.run('it leaves', 0.6, watch):
                 return False
+        end = (self.FROM + 0.05, 0.0 if self.lying else 2 * math.pi)   # and at last back to the side it came from
+        self.where = lambda u: (*self.above(0.67 * u, last, end), none)
+        if not self.run('it goes away', 2.0, watch):
+            return False
         x, R, _ = self.new
         out = np.array([EDGE - 0.45, x[1] - 0.3, max(x[2], BED + 0.5)])
-        self.where = lambda u: (x + ease(u) * (out - x), R, np.zeros(3))
+        self.where = lambda u: (x + ease(u) * (out - x), R, none)
         return self.run('it goes away', 1.5, watch)
 
     def go(self, watch=None):

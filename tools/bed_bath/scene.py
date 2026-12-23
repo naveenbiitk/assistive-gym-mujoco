@@ -39,12 +39,18 @@ def draw(person):
                 reach=float(r.uniform(0.45, 0.6)) if group == 'stiff shoulder' else 1.0, rub=0.4, noise=r.uniform(-0.1, 0.1, 41))
 
 
+def cross(a, b):
+    out = np.zeros(3)
+    mujoco.mju_cross(out, a, b)                                        # ten times as fast as numpy's
+    return out
+
+
 def frame(z, y):
     """Rotation matrix with this z axis and y as near as possible to ``y``."""
     z = z / np.linalg.norm(z)
     y = y - (y @ z) * z
     y = y / np.linalg.norm(y)
-    return np.column_stack([np.cross(y, z), y, z])
+    return np.column_stack([cross(y, z), y, z])
 
 
 def quat(R):
