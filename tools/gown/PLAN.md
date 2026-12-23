@@ -41,7 +41,7 @@ New people, never seen: 510000 to 510159, run once. Impairments (none, limited m
 | no strap | `neck=0` | the first 80 |
 | no yielding | `soft=0,stop=1e9,calm=0` | the first 80 |
 | the usual arm pose | `pose=usual` (elbows bent 90 degrees) | the first 80 |
-| a point grip | `hold=corner` | the first 80 |
+| a point grip in the middle of the seam | `hold=shoulder` | the first 80 |
 
 **The script passes** if at least 80 percent of the 160 are good and at least 90 percent stay within 10 N.
 A part of the script **matters** if leaving it out makes fewer of the same 80 people good, two-sided sign test p below 0.0125 (0.05 over four comparisons).
