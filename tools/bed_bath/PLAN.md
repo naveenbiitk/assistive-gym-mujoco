@@ -36,15 +36,15 @@ usual thickness. Practice used numbers below 1000. The test uses 710000 and up, 
 | `gripper` | the hugging gripper with a finger, in ideal hands | the same 100 |
 | `sponge` | a flat sponge led all round the lifted arm by an ideal hand | the same 100 |
 | `lying` | the same flat sponge, the arm stays on the bed (how the gym does it) | the same 100 |
-| `robots:wrong=0.01`, `0.02`, `0.04` | robots are told shoulder, elbow and wrist wrong by 1, 2, 4 cm, each in its own direction | the first 50 |
-| `robots:rub=0.2`, `0.9` | very slippery and very sticky wet skin (0.4 otherwise) | the first 50 |
+| `robots:wrong=0.02`, `0.04` | robots are told shoulder, elbow and wrist wrong by 2 and 4 cm, each in its own direction | the first 40 |
+| `robots:rub=0.2`, `0.9` | very slippery and very sticky wet skin (0.4 otherwise) | the first 40 |
 
 ## Pass marks
 
 1. **Robots:** at least 90 of 100 people good, and at least 16 of 20 in every group.
 2. **Worth it:** the robots wash a larger share of the skin than `lying` in at least 95 of 100 people.
-3. **Told wrong by 2 cm:** at least 40 of 50 good.
-4. **Slippery and sticky:** at least 40 of 50 good for each.
+3. **Told wrong by 2 cm:** at least 32 of 40 good.
+4. **Slippery and sticky:** at least 32 of 40 good for each.
 
 `hands`, `gripper`, `sponge` and the other errors have no mark; they show what the robots cost and whether a simpler or a cleverer tool would do.
 

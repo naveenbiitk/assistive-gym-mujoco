@@ -24,6 +24,10 @@ AROUND = 0.10                                                          # m per r
 PUSH, THIN = 4.4, 0.043                                                # N, for an upper arm of this radius (m) or less
 
 
+def blend(a, b, u):
+    return a + (b - a) * ease(u)
+
+
 class Hook(pad.Pad):
     passes = PASSES
     leaning = LATE                                              # m from the shoulder: from here on it leans away from the shoulder, and fully
@@ -83,6 +87,14 @@ class Hook(pad.Pad):
                 return s
         return lo
 
+    stops, held, along = {}, False, None                               # line -> between where and where it stays there, when it notices on the way that it has no room further on
+
+    def within(self, key, s):
+        lo, hi = self.stops.get(key, (-9.0, 9.0))
+        self.along, out = (key, s), min(hi, max(lo, s))
+        self.held = abs(out - s) > 1e-9
+        return out
+
     def segments(self):
         """name, seconds, where (share of the time -> place, turn), the push in the tool's own directions (share -> N), heading, which line it belongs to"""
         S, E, W = self.seen()
@@ -107,21 +119,21 @@ class Hook(pad.Pad):
                 pts = [(a, b)[(n + (abs(at - a) > abs(at - b))) % 2] for n in range(self.passes + 1)]
                 safe = min(max(at, lo + 0.05), hi - 0.12)
                 if abs(at - safe) > 0.005:
-                    out.append(('it goes to the next line', max(0.6, 1.5 * span(at, safe) / 0.2), lambda u, put=put, at=at, safe=safe, turn=turn: put(at + (safe - at) * ease(u), roll=turn), none, 0, line))
-                    at = safe
+                    out.append(('it goes to the next line', max(0.6, 1.5 * span(at, safe) / 0.2), lambda u, put=put, key=line, at=at, safe=safe, turn=turn: put(blend(self.within(key, at), safe, u), roll=turn), none, 0, line))
+                    at, line = safe, None
                 if abs(turn - roll) > 0.01:
-                    out.append(('it goes to the next line', 1.0, lambda u, put=put, at=at, turn=turn, roll=roll: put(at, roll=turn + (roll - turn) * ease(u)), none, 0, None))
+                    out.append(('it goes to the next line', 1.0, lambda u, put=put, key=line, at=at, turn=turn, roll=roll: put(self.within(key, at), roll=blend(turn, roll, u)), none, 0, None))
                     turn = roll
-                line = key
                 p = pts[0]
-                out.append(('it goes to the next line', max(0.6, 1.5 * span(at, p) / 0.2), lambda u, put=put, at=at, p=p, turn=turn: put(at + (p - at) * ease(u), roll=turn), none, 0, key))
+                out.append(('it goes to the next line', max(0.6, 1.5 * span(at, p) / 0.2), lambda u, put=put, old=line, at=at, p=p, turn=turn: put(blend(self.within(old, at), p, u), roll=turn), none, 0, key))
+                line = key
                 out.append(('it touches', 0.8, lambda u, put=put, p=p, turn=turn, face=face: put(p, face, turn, touch=ease(u)), lambda u, push=push: push * ease(u), 0, key))
                 for m, (p, q) in enumerate(zip(pts, pts[1:])):
                     out.append(('stroke %d%s of %s' % (m, 'b' if flip else '', face), max(0.8, 1.3 * span(p, q) / self.speed),
-                                lambda u, put=put, p=p, q=q, turn=turn, face=face: put(p + (q - p) * ease(u), face, turn), lambda u, push=push: push, 1 if q > p else -1, key))
+                                lambda u, put=put, key=key, p=p, q=q, turn=turn, face=face: put(self.within(key, blend(p, q, u)), face, turn), lambda u, push=push: push, 1 if q > p else -1, key))
                 at = pts[-1]
-                out.append(('it lets go', 0.6, lambda u, put=put, at=at, turn=turn, face=face: put(at, face, turn, touch=1 - ease(u)), lambda u, push=push: push * (1 - ease(u)), 0, key))
-            out.append(('it goes to the middle', max(0.6, 1.5 * span(at, mid) / 0.2), lambda u, put=put, at=at, turn=turn: put(at + (mid - at) * ease(u), roll=turn * (1 - ease(u))), none, 0, key))
+                out.append(('it lets go', 0.6, lambda u, put=put, key=key, at=at, turn=turn, face=face: put(self.within(key, at), face, turn, touch=1 - ease(u)), lambda u, push=push: push * (1 - ease(u)), 0, key))
+            out.append(('it goes to the middle', max(0.6, 1.5 * span(at, mid) / 0.2), lambda u, put=put, key=key, at=at, turn=turn: put(blend(self.within(key, at), mid, u), roll=blend(turn, 0.0, u)), none, 0, key))
             out.append(('it leaves the arm', 2.0, lambda u, put=put: put(mid, out=OUT * ease(u)), none, 0, None))
             if f == 0:
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
@@ -147,9 +159,16 @@ class Hook(pad.Pad):
         self.old, self.new, parts = None, None, self.segments()
         for name, seconds, where, push, heading, _ in parts:
             self.where, self.heading = (lambda u, where=where, push=push: (*where(u), push(u))), heading
-            if not self.run(name, seconds, watch):
+            if not self.run(name, self.longer(name, seconds, where), watch):
                 return False
         return self.leave(watch)
+
+    def longer(self, name, seconds, where):
+        """When it stopped earlier on a line, the way from there to the next one can be longer than it was planned."""
+        if not self.stops or not name.startswith('it goes to the'):
+            return seconds
+        x = [where(u)[0] for u in np.linspace(0, 1, 11)]
+        return max(seconds, 1.5 * sum(np.linalg.norm(b - a) for a, b in zip(x, x[1:])) / 0.2)
 
     def leave(self, watch):
         x, R, _ = self.new
