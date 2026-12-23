@@ -1,0 +1,12 @@
+{
+ "way": "no-cup-watch",
+ "settings": "",
+ "people": "turning",
+ "first": 810000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "51799d893e6da83653bba4ad903aa7f3b4a7599f",
+ "changed_files": "",
+ "minutes": 10.0
+}

@@ -1,0 +1,9 @@
+{
+ "way": "sight",
+ "people": "turning",
+ "first": 810000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 6.4,
+ "commit": "523b1e70284bde6c49e139b17ed950e9c51c204b"
+}

@@ -1,0 +1,12 @@
+{
+ "way": "told",
+ "settings": "",
+ "people": "still",
+ "first": 810000,
+ "n": 300,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "f7f26b32d3cbf2304152491992017e63c906e3ba",
+ "changed_files": "",
+ "minutes": 7.5
+}
