@@ -21,7 +21,7 @@ from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
 from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, Forces, raster, resized, shift
+from tools.blanket_cover.scene import Base, Forces, LetGo, follow, orders, raster, resized, shift
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -338,15 +338,18 @@ class Bib:
         """How far (m) the lowest point of the opening hangs below the base of the neck."""
         return float(self.view.neck[2] + self.off[2] - self.sim.data.flexvert_xpos[self.rim, 2].min())
 
-    def run(self, watch=None):
-        """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
+    def run(self, watch=None, pilot=None):
+        """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step; ``pilot``: another method moves the hands, see the blanket's scene."""
         w, v = self.way, Seen(self.view, self.off)
         goal, seen = self.clips(), []                                   # goals are of the clips
         reach = REACH + self.rod[0, 2]
 
         def step(phase, along=0.0, drive=True):
-            for b, g in zip(self.bases, goal - self.rod):
-                b.command(g, along, drive)
+            if pilot is None or phase == 'let go':
+                for b, g in zip(self.bases, goal - self.rod):
+                    b.command(g, along, drive)
+            else:
+                follow(self, pilot(self, orders(self, goal, along, drive, phase == 'hold on', self.rod)))
             self.sim.step()
             seen.append((phase, *v.look()))
             if watch:
@@ -354,6 +357,17 @@ class Bib:
             if self.peak['cloth'] > 40 or self.peak['robot_chair'] > 60 or self.peak['robot_person'] > 20:
                 raise RuntimeError('stopped: cloth %.0f N, robot on the chair %.0f N, on the person %.0f N' % (self.peak['cloth'], self.peak['robot_chair'], self.peak['robot_person']))
 
+        try:
+            self._bring(step, goal, v, reach)
+            while pilot is not None:                                    # the script would let go now
+                step('hold on')
+        except LetGo:
+            goal[:] = self.clips()
+        return self._let_go(step, goal, seen, reach)
+
+    def _bring(self, step, goal, v, reach):
+        """Until the hands let go."""
+        w = self.way
         for _ in range(10):
             step('hold', drive=False)
         if w.apart is not None:
@@ -361,7 +375,7 @@ class Bib:
         if w.clear is not None:
             goal[:, 0] = min(goal[0, 0], v.head_x[0] - w.clear), max(goal[1, 0], v.head_x[1] + w.clear)
         if w.tabs is not None:
-            return self._close(step, goal, v, seen, reach)
+            return self._close(step, goal, v, reach)
         beside = lambda x: np.array([min(x[0], -HEADREST), max(x[1], HEADREST)]) if w.chair else x       # noqa: E731
         goal[:, 0] = beside(goal[:, 0])
         goal[:, 2] = 1.123 if w.above is None else np.minimum(v.shoulders + w.above, reach)
@@ -391,9 +405,8 @@ class Bib:
             step('lower', drive=False)
             if i >= 14 and np.abs(self.clips() - goal)[:, 2].max() < 0.01:
                 break
-        return self._let_go(step, goal, seen, reach)
 
-    def _close(self, step, goal, v, seen, reach):
+    def _close(self, step, goal, v, reach):
         """With tabs: past the head with the tips beside it, together behind the neck until the magnets catch, a little down."""
         w, V = self.way, DT * SUBSTEPS
         wide = np.array([min(goal[0, 0], v.head_x[0] - w.pass_by - w.tabs), max(goal[1, 0], v.head_x[1] + w.pass_by + w.tabs)])
@@ -416,7 +429,6 @@ class Bib:
         for _ in range(round(w.down / 0.05 / V)):
             goal[:, 2] -= 0.05 * V
             step('lower', drive=False)
-        return self._let_go(step, goal, seen, reach)
 
     def _let_go(self, step, goal, seen, reach):
         w = self.way

@@ -29,7 +29,7 @@ def way_of(name):
     return dict(WAYS[base], **{k: ast.literal_eval(v) for k, v in (m.split('=') for m in more)})
 
 
-def episode(job, watch=None):
+def episode(job, watch=None, pilot=None):
     from tools.towel.scene import Lay, Way, person
     seed, target, way = job
     t, p, lay = time.time(), person(seed), None
@@ -38,7 +38,7 @@ def episode(job, watch=None):
         w = way_of(way)
         w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))
         lay = Lay(seed, target, Way(**w))
-        r = lay.run(watch)
+        r = lay.run(watch, pilot)
         r = dict(r, target_end=r['cover_end'], target_min=r['cover_min'])
         row.update({k: round(float(v), 4) for k, v in r.items() if k in FIELDS})
     except Exception as x:                                                                               # noqa: BLE001
