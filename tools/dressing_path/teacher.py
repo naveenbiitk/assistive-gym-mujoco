@@ -87,6 +87,7 @@ class PathTeacher(DressingTeacher):
         self.ramp, self.margin, self.low, self.far = ramp, np.array([margin, margin, 0.0]), low, far
         self.up, self.pull, self.fit = up, pull, fit
         self.smooth, self.mean, self.count = 0.0, None, 0           # s: average the arm it is told over this long
+        self.jitter, self.noise = 0.0, None                      # m: every joint it is told jumps by this much (standard deviation) at every step, each by itself, as from a camera (card 385)
         self.wrong = np.zeros(3)                                 # m: the arm the script is told lies this far from the real one
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
@@ -100,6 +101,8 @@ class PathTeacher(DressingTeacher):
                 return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
+        if self.jitter:
+            arm = [x + self.noise.normal(0, self.jitter, 3) for x in arm]
         if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds
             self.mean = np.array(arm) if self.mean is None else self.mean + max(1 / (self.count + 1), 0.1 / self.smooth) * (np.array(arm) - self.mean)
             self.count, arm = self.count + 1, list(self.mean)

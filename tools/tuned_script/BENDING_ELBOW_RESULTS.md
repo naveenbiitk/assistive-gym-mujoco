@@ -7,8 +7,8 @@ Simulation only, MuJoCo 4.2.0, tube body, true cloth friction, `onboard`. People
 60 % up the upper arm, never more than 10 N on the person, no error. The plan and the marks were committed first ([plan](BENDING_ELBOW_PLAN.md), commit c86623b).
 
 - **Problem before:** the script turned 15 cm beyond the elbow. When the elbow bent, the sleeve caught in the crease, the robot waited for the cloth to press less, and waited for ever.
-- **What changed:** it turns up to 5 cm sooner when it sees the elbow's angle change by 4 to 10 degrees (`see=0.05`), and 5 mm sooner with each step after it has stood still for a
-  second above 8 N (`ease=0.05`).
+- **What changed:** it turns up to 5 cm sooner when it sees the elbow's angle change by 4 to 10 degrees (`see=0.05`), and 5 mm sooner with each further step once the cloth has made it stand
+  still for ten steps in total, a second, above 8 N (`ease=0.05`; a step above 9 N counts twice, and the steps need not follow one another).
 
 | Mark | Needed | Measured | |
 |---|---|---|---|
@@ -31,7 +31,11 @@ Simulation only, MuJoCo 4.2.0, tube body, true cloth friction, `onboard`. People
 **Limits**
 - The test came out lower than practice (69 instead of 78 %), and 9 people were worse, where practice had none.
 - The elbow bends once, by about 15 degrees. Larger or repeated movements were not tried.
-- The script is told where shoulder, elbow and wrist are, 2 cm wrong. A camera has not been tried.
+- **The script knows the elbow's angle exactly.** It is told where shoulder, elbow and wrist are, all wrong by the same 2 cm, and an equal error cancels out in an angle. The rule that
+  stops the pull also reads the simulator. A camera would shake, and that has not been tested.
 - The body has tubes for limbs. No real robot, no real person.
+
+**Review** (Codex, gpt-6.3-astra, read only): the numbers follow from the rows, the comparison is fair, "holds with caveats". Its caveats are the exact angle, how `ease` counts, and that
+one run stands at exactly 10.00 N after rounding.
 
 Rows: `results/385_test_elbow.csv`, `results/385_test_other_arms.csv` (300 each). Again: `python -m tools.tuned_script.run --help`; the two ways are in the column `way`.
