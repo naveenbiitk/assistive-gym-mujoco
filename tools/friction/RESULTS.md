@@ -31,7 +31,11 @@ So the slower and the harder pressed, the more slippery. A sleeve is pulled at a
 | Bib | 72 | 100 % (72) | 100 % (72) | 0 / 0 | 1 |
 | Towel over a body part | 105 | 96 % (101) | **72 % (76)** | 2 / 27 | < 0.0001 |
 
-**Negative for three scripts, positive for the research:** the sleeve, blanket and towel scripts were tuned on cloth that was too slippery. Their old rates must not be quoted as final. Taking a sleeve off and laying a bib hold.
+**Negative for three scripts, positive for the research:** the old rates for sleeve on, blanket and towel must not be quoted as final. Taking a sleeve off and laying a bib hold.
+
+**The causes were found later the same day, and they are not the same:**
+- **Sleeve on: the script.** It was tuned on cloth that was too slippery. Repaired in card #382: 47 % (141) to 88 % (265) of 300 new people with true friction.
+- **Blanket and towel: mostly our mattress, not the scripts.** The bed has a friction of 2.5, the original simulator's number that keeps the person from sliding, and the cloth felt it too. The weak friction hid that. When the cloth feels the mattress with 1.0 (woven cloth on woven cloth was measured at 0.55 to 0.97), the unchanged scripts give 93 % (65 of 70) and 93 % (195 of 210) on new people (card #384, PR 101 and 102). That makes the task easier, and 1.0 is a choice, not a measurement on a hospital sheet. The option is off by default.
 
 **What fails now**
 - Sleeve on: 36 of 60 misses stop with the sleeve's middle 40 to 60 % up the upper arm, 17 never get onto it, 6 are up but press with more than 10 N or ended with an error. The slippery sleeve (friction 0.195) still works for 16 of 16, the rough one (0.585) for 4 of 16. In the traced runs the cloth wraps around the elbow, which is bent by 90 degrees, and holds on the under side of the forearm.
@@ -43,7 +47,7 @@ So the slower and the harder pressed, the more slippery. A sleeve is pulled at a
 **Limits**
 - The friction 0.39 itself is a value of the original simulator, not a measurement on skin.
 - `pull.py` holds 5 of its 25 points, so part of the load rests on the holder; the friction is worked out from the forces that were really there.
-- The scripts were not changed for this table. Repair of the sleeve script: card #382.
+- The scripts were not changed for this table.
 - Policies learned with the old friction (#344, #371) were not tested with the new one.
 
 Codex (gpt-6.3-astra, medium effort) read the measurement and the setting before this page was written: diagnosis right, setting sound, provided the solver check above passes.
