@@ -125,8 +125,25 @@ class SeeingArm(PatientArm):
     def look_at_cup(self):
         self.held = self.eyes.held if self.eyes.held is not None else self.eyes.in_hand(self.env.sim.data)
 
+    # room is worth more than sight, but of two ways with room it takes the one on which it keeps seeing the face
+    SEE, WORTH = 0.45, 0.04
+
     def look_ahead(self):
         return super().look_ahead() if self.ready else None
+
+    def best_posture(self, d, q0, places):
+        """As in card 360, with a price for a way on which arm and cup would hide the face from the camera."""
+        found = super().best_posture(d, q0, places)
+        if found is None or self.blind_after is not None:
+            return found
+        e = self.eyes.d
+        self.eyes.expect()
+        e.qpos[self.env.robot_qadr] = found[3]
+        mujoco.mj_kinematics(self.env.sim.model, e)
+        pos, R = self.eyes.cup(e)
+        self.eyes.put_cup(e, pos, R)
+        self.in_sight = self.eyes.in_sight(e)
+        return (found[0] - self.WORTH * max(0.0, self.SEE - self.in_sight) / self.SEE,) + found[1:]
 
     def __call__(self):
         eyes, now = self.eyes, self.env.iteration * self.env.control_dt
@@ -204,20 +221,20 @@ class SeeingArm(PatientArm):
         true = lip(d.site_xpos[s], d.site_xmat[s].reshape(3, 3))
         cup = lip(*eyes.cup(d)) - true
         mouth = eyes.finder.mouth() - env.target_pos
-        self.errors.append((env.iteration, np.linalg.norm(mouth), np.linalg.norm(mouth - cup), eyes.finder.trust, np.linalg.norm(true - env.target_pos)))
+        self.errors.append((env.iteration, np.linalg.norm(mouth), np.linalg.norm(mouth - cup), eyes.finder.trust, np.linalg.norm(true - env.target_pos), eyes.finder.open))
 
     def report(self):
         env, d = self.env, self.env.sim.data
         held, first = self.eyes.in_hand(d), self.held_first
         gone = float(np.linalg.norm(held[0] - first[0]))
-        e = np.array(self.errors) if self.errors else np.full((1, 5), np.nan)
+        e = np.array(self.errors) if self.errors else np.full((1, 6), np.nan)
         close = e[e[:, 4] < 0.04]
         mm = lambda x: round(1000 * float(np.median(x)), 1) if len(x) else -1.0
         return dict(slip_mm=round(1000 * gone, 1), slip_deg='', dropped=int(gone > 0.03),
                     planned_clear=None if self.plan is None else round(float(self.plan[1]), 3), yaw=self.way.yaw,
                     pauses=self.way.pauses, swings=self.swings, stage=self.way.stage, mouth_mm_start=mm(e[5:10, 1]), mouth_mm=mm(close[:, 1]),
                     mouth_to_cup_mm=mm(close[:, 2]), mouth_to_cup_mm_90=round(1000 * float(np.percentile(close[:, 2], 90)), 1) if len(close) else -1.0,
-                    merit=round(float(self.merit), 2), trust_least=round(float(e[:, 3].min()), 2), blind=self.lost, waited=round(self.waited, 1))
+                    merit=round(float(self.merit), 2), trust_least=round(float(e[:, 3].min()), 2), open=round(float(np.median(close[:, 5])), 2) if len(close) else -1.0, blind=self.lost, waited=round(self.waited, 1))
 
     def close(self):
         self.eyes.close()

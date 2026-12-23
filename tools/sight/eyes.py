@@ -115,11 +115,13 @@ class Eyes:
         if self.held is None:
             self.held = self.in_hand(env.sim.data)
         if self.cup_q is not None and self.robot_seen:
-            pos, R = self.cup(d)
-            body = R @ self.site_axes.T
-            d.qpos[self.cup_q:self.cup_q + 3] = pos - body @ self.site_pos
-            d.qpos[self.cup_q + 3:self.cup_q + 7] = Rotation.from_matrix(body).as_quat(scalar_first=True)
-            mujoco.mj_kinematics(env.sim.model, d)
+            self.put_cup(d, *self.cup(d))
+
+    def put_cup(self, d, pos, R):
+        body = R @ self.site_axes.T
+        d.qpos[self.cup_q:self.cup_q + 3] = pos - body @ self.site_pos
+        d.qpos[self.cup_q + 3:self.cup_q + 7] = Rotation.from_matrix(body).as_quat(scalar_first=True)
+        mujoco.mj_kinematics(self.env.sim.model, d)
 
     def in_hand(self, d):
         """How the cup sits in the hand when the fingers have just closed: the robot knows its own grasp."""
@@ -174,6 +176,18 @@ class Eyes:
             turn = R @ Rotation.from_rotvec(d[:3]).as_matrix() @ R.T
             pos = middle + turn @ (pos - middle) + R @ d[3:]
             self.held = H.T @ (pos - self.d.xpos[self.hand]), clean(H.T @ turn @ R)
+
+    def in_sight(self, d):
+        """How much of the face the first camera would see if robot and cup were as in ``d``: 0 to 1."""
+        eye, f = self.eyes[0], self.finder
+        place, axes = eye.pose(d)
+        known = self.known.picture(eye.camera, d, place, axes)
+        v, n = f.v[f.bare] @ f.R.T + f.t, f.n[f.bare] @ f.R.T
+        c = (v - place) @ axes
+        z = -c[:, 2]
+        col, row = (c[:, 0] / z * FOCAL + WIDTH / 2).astype(int), (-c[:, 1] / z * FOCAL + HEIGHT / 2).astype(int)
+        ok = (((place - v) * n).sum(1) > 0) & (col >= 0) & (col < WIDTH) & (row >= 0) & (row < HEIGHT)
+        return float((known[row[ok], col[ok]] > z[ok] - 0.01).sum() / max(ok.sum(), 1))
 
     def face(self):
         return self.finder.face()

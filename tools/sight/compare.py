@@ -30,7 +30,7 @@ WAYS = {
 }
 STEPS = {'still': 300, 'turning': 300, 'gym-heads': 300}      # 30 s; the gym's own 20 s are reported beside it (``drank_at``)
 EMPTY = dict(slip_mm='', slip_deg='', dropped='', planned_clear='', yaw='', pauses='', swings='', stage='', mouth_mm_start='', mouth_mm='',
-             mouth_to_cup_mm='', mouth_to_cup_mm_90='', merit='', trust_least='', blind='', waited='')
+             mouth_to_cup_mm='', mouth_to_cup_mm_90='', merit='', trust_least='', open='', blind='', waited='')
 
 
 def good(r):
@@ -96,7 +96,7 @@ def main():
                 for r in rows:
                     if not r['good'] or (r['mouth_to_cup_mm'] != '' and r['mouth_to_cup_mm'] > 8):
                         print('   ', {k: r[k] for k in ('seed', 'impairment', 'good', 'drunk', 'lost', 'gulp', 'cup_peak', 'robot_peak', 'first',
-                                                        'planned_clear', 'pauses', 'stage', 'mouth_mm_start', 'mouth_mm', 'mouth_to_cup_mm', 'merit', 'trust_least', 'waited')})
+                                                        'planned_clear', 'pauses', 'stage', 'mouth_mm_start', 'mouth_mm', 'mouth_to_cup_mm', 'merit', 'trust_least', 'open', 'waited', 'yaw')})
 
 
 if __name__ == '__main__':

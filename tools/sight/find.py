@@ -44,6 +44,7 @@ class HeadFinder:
     SIGMA = 0.004            # m: how far a measured point lies from the known head, all causes together
     GOOD, SURE = 1.0, 0.85   # merit below which it searches again with more turns; below which it does not trust itself
     LOST = 0.6               # less trust than this: the head has been lost
+    HIDDEN = 0.12            # less of its skin than this in sight: it does not trust what is left
     LIPS = 3.0               # extra weight of the skin around the mouth
     SHARE = 0.04             # neighbouring points err together: this share of them counts as independent
 
@@ -63,6 +64,7 @@ class HeadFinder:
         self.bare = self.model.skin[self.hair[self.model.skin] < 0.3]
         self.out_sum, self.out_n = np.zeros(len(near)), np.zeros(len(near))
         self.worn, self.sure, self.doubts, self.last = False, False, 0, None
+        self.open = self.most_open = 0.0
         self.build()
 
     def build(self):
@@ -148,8 +150,8 @@ class HeadFinder:
         """How well the whole known head fits the picture, not only the measured points: the share of its visible skin
         that lies on the measured surface, minus the skin that sticks out where the camera saw through."""
         if isinstance(view, list):
-            each = [(self.agrees(R, t, v), self.trust) for v in view]
-            self.trust = float(np.mean([x[1] for x in each]))
+            each = [(self.agrees(R, t, v), self.trust, self.open) for v in view]
+            self.trust, self.open = float(np.mean([x[1] for x in each])), float(np.max([x[2] for x in each]))
             return float(np.mean([x[0] for x in each]))
         picture, place, axes, focal = view
         v, n = self.v[self.bare] @ R.T + t, self.n[self.bare] @ R.T
@@ -165,6 +167,7 @@ class HeadFinder:
         gap = np.where(seen > 0, seen, np.nan) - z[ok]
         fits, sticks_out = np.sum(np.abs(gap) < 0.008), np.sum(gap > 0.012)
         self.trust = float((fits - sticks_out) / max(fits + sticks_out, 60))   # of the skin that nothing hides
+        self.open = float((fits + sticks_out) / ok.sum())                      # how much of the skin nothing hides
         return float((fits - 1.5 * sticks_out) / ok.sum())
 
     def judge(self, view):
@@ -263,6 +266,8 @@ class HeadFinder:
         p = p[np.linalg.norm(p - (self.t + self.R @ np.array([0, -0.02, 0.08])), axis=1) < 0.2]
         if len(p) > most:
             p = p[np.random.default_rng(self.seen).choice(len(p), most, replace=False)]
+        if self.seen >= 3 and self.open < 0.7 * self.most_open:
+            learn = False                                    # the arm has come in between
         if not learn and not self.worn and self.seen >= 3:
             self.wear()
         learn = not self.worn
@@ -276,7 +281,8 @@ class HeadFinder:
         self.judge(view)
         if learn and self.trust > 0.8 and self.seen > 2:
             self.measure(p)
-        if self.seen > 1 and self.trust < self.LOST:
+        self.most_open = max(self.most_open, self.open)
+        if self.seen > 1 and (self.trust < self.LOST or self.open < self.HIDDEN):
             return self.doubt()
         self.sure, self.doubts, self.last = True, 0, (self.R, self.t)
         return True
