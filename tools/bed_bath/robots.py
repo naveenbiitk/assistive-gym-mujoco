@@ -149,6 +149,7 @@ LONG, SHORT = (0.42, 0.25), hook.LATE                                  # m from 
 OPTIONS = [(0.0, 0.35, LONG), (0.0, 0.15, SHORT), (0.0, 0.35, SHORT), (0.3, 0.50, LONG), (0.3, 0.35, SHORT)]
 OPTIONS += [(side, lean, where) for side in (0.0, 0.2, 0.3, 0.4, 0.6, -0.2, -0.4) for lean, where in ((0.35, LONG), (0.35, SHORT), (0.15, SHORT), (0.50, LONG), (0.50, SHORT))]
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
+MIXES = 16                                                             # so many changes of single lines it thinks through
 FIRST, MOST = 5, 14                                                              # it always thinks through the first ones, and then those that reach most of the skin, so many in all
 UNSURE = 9.0                                                           # it does not start with a plan worse than this
 GIVES = 1 / hands.GENTLE + 0.0035                                      # m/N: where it presses, the soft mount gives way, and the sponge
@@ -290,7 +291,7 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
                 return room, far, min(far, float(room[1:].min()))
             room, far, least = look(q)
             if least < DODGE:                                          # little room: it swings its elbow to the side where there is more
-                for a in (0.12, 0.12, 0.12, 0.06):
+                for a in (0.3 * dt, 0.3 * dt, 0.3 * dt, 0.15 * dt):
                     v = k.spare(q)
                     tries = []
                     for sign in (1, -1):
@@ -530,57 +531,76 @@ class TwoRobots:
         S, E, W = self.seen()
         full = np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
 
-        def take(four, cut, enter):                                    # one way of OPTIONS each for forearm and upper arm, before and after it turns round
-            a, b, c, d = [(WASH['approach'] + OPTIONS[n][0], *OPTIONS[n][1:]) for n in four]
-            self.how, self.cut, self.enter = ((a, b), (c, d)), dict(cut), enter
+        keys = [(*line, bool(f)) for f, lines in enumerate(self.LINES) for line in lines]
+        N = 2 * len(keys)                                              # each line has a half at the forearm and one at the upper arm
+
+        def take(parts, cut, enter):                                   # one of OPTIONS for each half of each line
+            h = [(WASH['approach'] + OPTIONS[n][0], *OPTIONS[n][1:]) for n in parts]
+            self.how, self.cut, self.enter = {k: (h[2 * i], h[2 * i + 1]) for i, k in enumerate(keys)}, dict(cut), enter
         least = []
         for n in range(len(OPTIONS)):
-            take((n,) * 4, {}, type(self).enter)
+            take((n,) * N, {}, type(self).enter)
             self.segments()
-            least.append([LOSS * sum(full - x for k, x in self.far_ends.items() if k[2] == flip) if end else 0.0 for flip in (False, True) for end in (0, 1)])
-        best, part = (9e9,), [{} for _ in range(4)]
+            least.append([LOSS * (full - self.far_ends[k]) if end else 0.0 for k in keys for end in (0, 1)])
+        best, part = (9e9,), [{} for _ in range(N)]
 
-        def trial(four, cut, enter):
+        def trial(parts, cut, enter, tries=TRIES):
             nonlocal best
-            take(four, cut, enter)
-            for _ in range(TRIES):
+            take(parts, cut, enter)
+            for _ in range(tries):
                 way = samples(self, 0.4)
                 o = think(r, way, body, rods, other, starts=[np.array(self.stand['start'])])
-                short, move, c = {}, 0.0, np.zeros(4)
+                short, move, c = {}, 0.0, np.zeros(N)
                 if o[1] is not None:                                   # where it has no room it stops a little earlier, or comes to the arm at another place
+                    now = 0
                     for m, (cost, robot, (_, x, _, _, _, line)) in enumerate(zip(o[4], o[5], way)):
+                        now = keys.index(line) if line else max(now, len(self.LINES[0])) if m >= self.halfway else now
                         end = int(np.linalg.norm(x - S) < np.linalg.norm(x - W))
-                        c[2 * (m >= self.halfway) + end] += cost
+                        c[2 * now + end] += cost
                         if cost > 0.03 and line is None:
                             move += cost if robot else -cost
                         elif cost > 0.03:
                             short[line, end] = max(short.get((line, end), 0.0), 0.01 if cost < 0.2 else 0.02 if cost < 0.8 else 0.03)
                 else:
                     c += o[0]
-                cuts = [{k: v for k, v in self.cut.items() if 2 * k[0][2] + k[1] == h} for h in range(4)]
-                price = [least[n][h] + 5 * c[h] - 4 * min(0.25, c[h]) + LOSS * sum(cuts[h].values()) for h, n in enumerate(four)]
-                for h, n in enumerate(four):
+                cuts = [{(k, e): v for (k, e), v in self.cut.items() if 2 * keys.index(k) + e == h} for h in range(N)]
+                price = [least[n][h] + 5 * c[h] - 4 * min(0.1, c[h]) + LOSS * sum(cuts[h].values()) for h, n in enumerate(parts)]
+                for h, n in enumerate(parts):
                     if price[h] < part[h].get(n, (9e9,))[0]:
                         part[h][n] = price[h], cuts[h], self.enter
                 if sum(price) < best[0]:
-                    best = sum(price), o, (four, dict(self.cut), self.enter)
-                if o[0] < 1.0 or not (short or move):
+                    best = sum(price), o, (parts, dict(self.cut), self.enter), price
+                if o[0] < 0.5 or not (short or move):
                     break
                 if abs(move) > 0.1:
                     self.enter = float(np.clip(self.enter + math.copysign(0.08, move), 0.15, 0.75))
                 for k, v in short.items():
                     self.cut[k] = self.cut.get(k, 0.0) + v
-        far = [sorted(range(FIRST, len(OPTIONS)), key=lambda n: least[n][h]) for h in (1, 3)]
         if hint:
             trial(*hint)
-            far, part = [[], []], [{} for _ in range(4)]
-        for n in [] if hint else [*range(FIRST), *dict.fromkeys(n for two in zip(*far) for n in two)][:MOST]:
-            if any(least[n][h] + 0.3 < min((v[0] for v in part[h].values()), default=9e9) for h in range(4)):                                 # otherwise it cannot get better than what it has
-                trial((n,) * 4, {}, type(self).enter)
-        orders = [sorted(p, key=lambda n: p[n][0]) for p in part]      # and then the best ways for the four parts together, also with a second best one
-        for four in [] if hint else [tuple(o[0] for o in orders)] + [tuple(o[min(1, len(o) - 1)] if h == k else o[0] for h, o in enumerate(orders)) for k in range(4)]:
-            if len(set(four)) > 1 and sum(p[n][0] for p, n in zip(part, four)) < best[0] - 0.5:
-                trial(four, {k: v for p, n in zip(part, four) for k, v in p[n][1].items()}, part[0][four[0]][2])
+        else:
+            far = [sorted(range(FIRST, len(OPTIONS)), key=lambda n: sum(least[n][f * len(self.LINES[0]) * 2:][:2 * len(self.LINES[f])])) for f in (0, 1)]
+            for n in [*range(FIRST), *dict.fromkeys(n for two in zip(*far) for n in two)][:MOST]:
+                if any(least[n][h] + 0.3 < min((v[0] for v in part[h].values()), default=9e9) for h in range(N)):                                 # otherwise it cannot get better than what it has
+                    trial((n,) * N, {}, type(self).enter)
+            mix = [min(p, key=lambda n: p[n][0]) for p in part]
+            if best[0] > 1.0 and len(set(mix)) > 1:                    # the best way for every half together
+                trial(tuple(mix), {k: v for p, n in zip(part, mix) for k, v in p[n][1].items()}, best[2][2], 4)
+            tried = set()                                              # and then, one after the other, another way for a half or a whole line where that promises most
+            for _ in range(MIXES):
+                parts, cut, enter = best[2]
+                moves = []
+                for h in range(N):
+                    for halves in ((h,), (h, h + 1))[:1 + (h % 2 == 0)]:
+                        for n in part[h]:
+                            if all(n in part[k] for k in halves) and (halves, n) not in tried:
+                                moves.append((sum(best[3][k] - part[k][n][0] for k in halves), halves, n))
+                gain, halves, n = max(moves, default=(0.0, (), 0))
+                if gain < 0.4 or best[0] < 1.0:
+                    break
+                tried.add((halves, n))
+                same = {(k, e): v for (k, e), v in cut.items() if 2 * keys.index(k) + e not in halves}
+                trial(tuple(n if h in halves else q for h, q in enumerate(parts)), same | {k: v for h in halves for k, v in part[h][n][1].items()}, enter, 4)
         o = best[1]
         take(*best[2])
         self.thought, self.worst, self.passes = o[0], o[3], type(self).passes
@@ -631,7 +651,7 @@ class TwoRobots:
         return dict(ok=bool(ok and done), why=self.why, **self.score())
 
     def score(self):
-        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in self.how or () for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), holds=self.thoughts, prices=getattr(self, 'prices', []), stops=len(self.stops), waits=self.washes.waits,
+        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in (self.how or {}).values() for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), holds=self.thoughts, prices=getattr(self, 'prices', []), stops=len(self.stops), waits=self.washes.waits,
                     motor=round(100 * float(max(self.holds.tried.max(), self.washes.tried.max()))))
 
 

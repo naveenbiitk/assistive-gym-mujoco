@@ -31,10 +31,15 @@ def blend(a, b, u):
     return a + (b - a) * ease(u)
 
 
+def between(a, b, u):
+    """From one of ``leans`` to another."""
+    return tuple((blend(p[0], q[0], u), blend(p[1], q[1], u), (blend(p[2][0], q[2][0], u), blend(p[2][1], q[2][1], u))) for p, q in zip(a, b))
+
+
 class Hook(pad.Pad):
     passes = PASSES
     leaning = LATE                                                     # m from the shoulder: from here on it leans away from the shoulder, and fully
-    how = None                                                         # (approach, lean, leaning) at the forearm and at the upper arm, before and after it turns round, where these differ
+    how = None                                                         # line -> (approach, lean, leaning) at the forearm and at the upper arm, where these differ
     enter = 0.55                                                       # share of the forearm, from the wrist
     cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
@@ -59,12 +64,16 @@ class Hook(pad.Pad):
             p.add_geom(name='pad/leg%d_back' % i, type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[w, y, 0, w, self.middle + math.copysign(a, y - self.middle), 0], size=[0.006, 0, 0], mass=0.02, contype=2,
                        conaffinity=1, rgba=[0.3, 0.33, 0.38, 1])
 
-    def place(self, along, face=None, roll=0.0, flip=False, out=0.0, back=0.0, touch=1.0):
-        """The palm so that the arm at ``along`` is in the middle of the hook, or touches the sponge ``face``; ``out``: the hook has moved sideways out of the arm's way."""
+    def leans(self, key):
+        return self.how[key] if self.how else ((self.approach, self.lean, self.leaning),) * 2
+
+    def place(self, along, face=None, roll=0.0, flip=False, out=0.0, back=0.0, touch=1.0, how=None):
+        """The palm so that the arm at ``along`` is in the middle of the hook, or touches the sponge ``face``; ``out``: the hook has moved sideways out of the arm's way;
+        ``how``: from ``leans``."""
         s, P, T, r = self.line(*self.seen())
         S, E, W = self.seen()
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
-        fore, upper = self.how[flip] if self.how else ((self.approach, self.lean, self.leaning),) * 2
+        fore, upper = how
         share = ease(float(np.clip(0.5 + (along - 0.03 - np.linalg.norm(E - W)) / BLEND, 0, 1)))                                              # it goes over from the one to the other about the elbow
         a = roll * (-1 if flip else 1) + fore[0] + (upper[0] - fore[0]) * share
         R = frame(t, -self.SIDE) @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
@@ -92,7 +101,7 @@ class Hook(pad.Pad):
         pair = np.zeros(6)
 
         def room(s, others):
-            self.jump(k, *self.place(s, face, roll, flip))
+            self.jump(k, *self.place(s, face, roll, flip, how=self.leans((face, roll, flip))))
             mujoco.mj_kinematics(self.m, k)
             return min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in others)
         first = next((s for s in np.arange(lo, lo + 0.05, 0.005) if room(s, (self.gh, self.gw)) > -DEEP), lo + 0.05)
@@ -118,7 +127,8 @@ class Hook(pad.Pad):
             return abs(q - p) + (AROUND * bent if min(p, q) < elbow < max(p, q) else 0.0)
         for f, lines in enumerate(self.LINES):
             flip = bool(f)
-            put = lambda *a, flip=flip, **k: self.place(*a, flip=flip, **k)
+            how = self.leans((*lines[0], flip))
+            put = lambda *a, flip=flip, how=how, **k: self.place(*a, flip=flip, how=how, **k)
             if f == 0:
                 out.append(('it comes', 1.5, lambda u, put=put: put(mid, out=OUT, back=self.behind * (1 - ease(u))), none, 0, None))
             out.append(('it goes round the arm', 2.0, lambda u, put=put: put(mid, out=OUT * (1 - ease(u))), none, 0, None))
@@ -133,9 +143,13 @@ class Hook(pad.Pad):
                 if abs(at - safe) > 0.005:
                     out.append(('it goes to the next line', max(0.6, 1.5 * span(at, safe) / 0.2), lambda u, put=put, key=line, at=at, safe=safe, turn=turn: put(blend(self.within(key, at), safe, u), roll=turn), none, 0, line))
                     at, line = safe, None
-                if abs(turn - roll) > 0.01:
-                    out.append(('it goes to the next line', 1.0, lambda u, put=put, key=line, at=at, turn=turn, roll=roll: put(self.within(key, at), roll=blend(turn, roll, u)), none, 0, None))
+                old, how = how, self.leans(key)
+                if abs(turn - roll) > 0.01 or old != how:
+                    far = max(abs((roll - turn) * (-1 if flip else 1) + q[0] - p[0]) for p, q in zip(old, how))
+                    out.append(('it goes to the next line', max(1.0, far), lambda u, put=put, key=line, at=at, turn=turn, roll=roll, old=old, how=how: put(
+                        self.within(key, at), roll=blend(turn, roll, u), how=between(old, how, u)), none, 0, None))
                     turn = roll
+                    put = lambda *a, flip=flip, how=how, **k: self.place(*a, flip=flip, how=how, **k)
                 p = pts[0]
                 out.append(('it goes to the next line', max(0.6, 1.5 * span(at, p) / 0.2), lambda u, put=put, old=line, at=at, p=p, turn=turn: put(blend(self.within(old, at), p, u), roll=turn), none, 0, key))
                 line = key
@@ -150,15 +164,17 @@ class Hook(pad.Pad):
             if f == 0:
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=self.behind * ease(u)), none, 0, None))
 
-                def turned(u):
-                    (x0, R), (x1, Q) = self.place(mid, out=OUT, back=self.behind), self.place(mid, out=OUT, back=self.behind, flip=True)
+                then = self.leans((*self.LINES[1][0], True))
+
+                def turned(u, put=put, then=then):
+                    (x0, R), (x1, Q) = put(mid, out=OUT, back=self.behind), self.place(mid, out=OUT, back=self.behind, flip=True, how=then)
                     q, w = np.zeros(4), np.zeros(3)                    # a half turn, and what is left to the other half's own turn about the arm
                     mujoco.mju_mat2Quat(q, (Q @ (about(R[:, 1], self.turns * math.pi) @ R).T).ravel())
                     mujoco.mju_quat2Vel(w, q, 1.0)
                     n = np.linalg.norm(w)
                     return x0 + (x1 - x0) * ease(u), (about(w / n, n * ease(u)) if n > 1e-6 else np.eye(3)) @ about(R[:, 1], self.turns * math.pi * ease(u)) @ R
                 out.append(('it turns round', self.slow, turned, none, 0, None))
-                out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=self.behind * (1 - ease(u)), flip=True), none, 0, None))
+                out.append(('it comes', 1.2, lambda u, then=then: self.place(mid, out=OUT, back=self.behind * (1 - ease(u)), flip=True, how=then), none, 0, None))
             else:
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=self.behind * ease(u)), none, 0, None))
         return out

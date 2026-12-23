@@ -71,9 +71,18 @@ class Kinematics:
             g = np.clip((n - CONE[0]) / (CONE[1] - CONE[0]), 0, 1)       # and the direction itself only matters when it is far off
             P = g * (np.eye(3) - np.outer(z, z))
             J[3:], e[3:], n = P @ J[3:], P @ e[3:], max(0.0, n - CONE[1])
-        A = J.T @ np.linalg.inv(J @ J.T + damp ** 2 * np.eye(6))
-        dq = A @ e
-        dq += share * (np.eye(7) - A @ J) @ (pull * (rest - q) - 0.3 * q / limit * (np.abs(q) / limit) ** 6)                # its spare freedom: near a posture, away from the joints' ends
-        if most is not None:
-            dq = dq / max(1.0, float(np.max(np.abs(dq) / most)))
+        lo, hi, free, stop = -limit + 0.02 - q, limit - 0.02 - q, np.ones(7, bool), np.zeros(7)
+        for _ in range(3):                                             # a joint that is at its end stays there, and the others do its part
+            F = J * free
+            A = F.T @ np.linalg.inv(F @ F.T + damp ** 2 * np.eye(6))
+            dq = A @ (e - J @ stop) + stop
+            spare = share * ((np.eye(7) - A @ F) @ (free * (pull * (rest - q) - 0.3 * q / limit * (np.abs(q) / limit) ** 6)))                       # its spare freedom: near a posture, away from the joints' ends
+            if most is not None:                                       # the tool comes first: the spare motion only gets the speed that is left
+                dq = dq / max(1.0, float(np.max(np.abs(dq) / most)))
+                spare = spare * min(1.0, float(np.min((most - np.abs(dq) + 1e-9) / np.maximum(np.abs(spare), 1e-9))))
+            dq = dq + spare
+            out = free & ((dq < lo) | (dq > hi))
+            if not out.any() or free.sum() - out.sum() < 5:
+                break
+            free, stop = free & ~out, np.where(out, np.clip(dq, lo, hi), stop)
         return np.clip(q + dq, -limit + 0.02, limit - 0.02), float(np.linalg.norm(x - x0)), n
