@@ -40,8 +40,8 @@ The robot does 27 % of the lifting work (middle), the person the rest. All pass 
 ## What we learned
 
 - **The help fits the person by itself.** People whose legs can do 55 to 65 % of what is needed get 44 % of the work done for them (39 people), those at 85 to 95 % get 14 % (53 people). The robot only watches how fast the belt comes up.
-- **The set way is not bad.** A slow, soft-limited forward-and-up motion gets 88 % up and gives about as much help. What it lacks shows when something goes wrong: it leaves people hanging half way or lets them slide off the seat.
-- **Forward first.** The same robot pulling straight up fails for half the people, and 35 % (70) fall: the hips never come over the feet.
+- **The set way is not bad.** A slow, soft-limited forward-and-up motion gets 88 % up and gives about as much help. What it lacks shows when something goes wrong: 17 of 200 people end neither up nor back on the seat, and 4 fall.
+- **Forward first.** The same robot pulling straight up fails for half the people, and 35 % (70) fall, most likely because nothing brings the hips over the feet.
 - **Feeling beats knowing.** On 60 more people the same lift for everybody does nearly twice the work and gets fewer people up, and even a lift set from the person's true strength does not do better:
 
 | 60 more people | good | robot's share of the work |
@@ -52,7 +52,7 @@ The robot does 27 % of the lifting work (middle), the person the rest. All pass 
 | feels its way, but no pull forward | 83 % (50) | 34 % |
 
   The gaps to the last two are real (sign tests p = 0.016 and 0.021); the one to the second row can be chance (p = 0.25).
-- **It is safe when things go wrong.** Another try with the same 60 people, now with the worst that can happen:
+- **It is much safer when things go wrong.** Another try with the same 60 people, now with the worst that can happen:
 
 | 60 people | stand | sat down gently | fall | other |
 |---|---|---|---|---|
