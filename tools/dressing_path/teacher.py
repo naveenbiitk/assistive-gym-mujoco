@@ -74,6 +74,8 @@ class PathTeacher(DressingTeacher):
         self.hold = None                                         # N: no further along the path while the cloth presses harder than this (card 382)
         self.ring = False                                        # stops when the whole middle ring is far enough up, also when the benchmark's two triangles miss the arm (card 382)
         self.held = 0                                            # steps it stood still for that
+        self.see, self.first_bend = 0.0, None                    # m: it turns this much sooner when the elbow has bent by 10 degrees since the start; from 4 degrees on a part of it (card 385)
+        self.ease, self.eased = 0.0, 0.0                         # m: it turns up to this much sooner, 5 mm a step, once it has stood still for 1 s because the cloth presses (card 385)
         self.sway, self.period = 0.0, 10                         # m, steps: on the upper arm the hand sways this far to both sides; cloth that slides around the arm holds less against sliding along it (card 382)
         self.drop = 0.0                                          # m: on the upper arm the hand goes this much lower, so that the sleeve's under side is not pulled up against the arm (card 382)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
@@ -119,6 +121,8 @@ class PathTeacher(DressingTeacher):
                 return self._move(goal - ee, d)
         if self.hold and b.cloth_force_newtons > self.hold:      # stands still, and from 1 N more goes back along its path as fast as it came
             self.held += 1 + (b.cloth_force_newtons > self.hold + 1)
+            if self.held > 10:
+                self.eased = min(self.ease, self.eased + 0.005)
         now = b.iteration - self.late - self.held
         phase = float(np.interp(now, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
@@ -133,7 +137,12 @@ class PathTeacher(DressingTeacher):
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
         longer = self.by_length * max(0.0, b.sleeve.LENGTH - 0.22) / 2      # else the end of a long sleeve is still on the fingers when the robot turns
-        corner = elbow - (past + self.shift + longer) * along + lift + np.array([0, 0, self.higher])
+        sooner = self.eased
+        if self.see:
+            now_bent = bend(shoulder, elbow, wrist)
+            self.first_bend = now_bent if self.first_bend is None else self.first_bend
+            sooner = max(sooner, self.see * float(np.interp(abs(now_bent - self.first_bend), (4, 10), (0, 1))))
+        corner = elbow - (past + self.shift - sooner + longer) * along + lift + np.array([0, 0, self.higher])
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
         else:
