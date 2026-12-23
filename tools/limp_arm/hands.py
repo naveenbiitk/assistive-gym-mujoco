@@ -15,8 +15,8 @@ from tools.limp_arm.scene import CUSHION, STEP, Scene, frame, quat, rotation
 
 WAY = dict(straight=0.88, below=5.0, out=20.0,           # where the hand is held: distance from the shoulder (share of the arm's length), degrees below level, degrees to the side
            lift=0.10, draw=0.08, carry=0.25,             # m/s: lifting the arm, drawing the sleeve over it, moving without load
-           high=0.09, over=0.045,                        # m: the clamp above the middle of the limb; and above the skin where that is more
-           upto=0.72, tilt=0.5,                          # how far up the upper arm the sleeve's middle is led; how much the clamp turns with the limb
+           high=0.09, over=0.030,                        # m: the clamp above the middle of the limb; and above the skin where that is more
+           upto=0.72, tilt=0.5, past=1.0,                          # how far up the upper arm the sleeve's middle is led; how much the clamp turns with the limb
            calm=4.0, stop=9.0,                           # N: the drawing slows down from here to here
            spring=1500.0, damp=60.0, twist=60.0, bend=65.0, wrist=3.0, push=5.0,   # N/m, N s/m, Nm/rad: how stiffly the slim hand is led; degrees: how far it may point away from the forearm
            most=0.80, feel=1, yields=0.15, back=0.02,    # it gives way when the shoulder is pulled with more than this share of the arm's weight, at most so fast; and returns so fast (m/s)
@@ -172,14 +172,14 @@ class Reach(Scene):
                         break
                 else:
                     least = min(least, self.room(H, R, 0.0, [self.gh]) + 0.005)
-                score = min(least, 0.012) - 0.01 * (abs(R[:, 0] @ fore) + abs(R[:, 0] @ palm)) - 0.010 * off - 5e-5 * abs(down) - 3e-5 * abs(side)
+                score = min(least, 0.012) - 4 * max(0.0, 0.004 - least) - 0.01 * (abs(R[:, 0] @ fore) + abs(R[:, 0] @ palm)) - 0.010 * off - 5e-5 * abs(down) - 3e-5 * abs(side)
                 if found is None or score > found[0]:
                     found = score, R, least
         return found[1:]
 
 
 class Hands(Hold):
-    TITLE = 'two ideal hands'
+    TITLE, SLIM = 'two ideal hands', 'slim'
 
     def __init__(self, who=None, watch=None, **way):
         self.watch = watch
@@ -201,7 +201,7 @@ class Hands(Hold):
 
     def bind_tools(self):
         m, d = self.m, self.d
-        self.slim, self.clamp, self.jaws = m.body('slim').id, self.sleeve.anchor_mocap, slim.Jaws(m, self.cup)
+        self.slim, self.clamp, self.jaws = m.body(self.SLIM).id, self.sleeve.anchor_mocap, slim.Jaws(m, self.cup)
         self.is_tool[:-1] = [m.geom(g).name.startswith('slim_') for g in range(m.ngeom)]
         self.is_grip[:-1] = self.is_tool[:-1]
         self.guess_weight()
@@ -376,6 +376,8 @@ class Hands(Hold):
         S, E, W, H = self.seen()
         w, r = self.way, self.radius
         x, X = self.slim_at()
+        a, b = (E - W) / np.linalg.norm(E - W), (S - E) / np.linalg.norm(S - E)
+        E = E + w['past'] * r['upper'] * np.linalg.norm(np.cross(a, b)) * a             # round a bent elbow it goes on along the forearm first, until the whole ring is past the elbow
         P = np.array([x - X[:, 1] * (self.cup + 0.03), H, W, E, S])
         up = np.array([w['high'], max(w['high'], self.cup + 0.012 + w['over']), max(w['high'], r['fore'] + w['over']), max(w['high'], r['upper'] + w['over']), 0.106 * self.who['thickness'] + w['over']])
         return P, up
@@ -468,7 +470,7 @@ class Hands(Hold):
     def lap(self):
         """Where the hand is laid: on the cushion, straight ahead of the shoulder, so that the upper arm hangs down beside the trunk."""
         x, S = self.d.geom_xpos[self.m.geom(PREFIX + 'cushion').id] + self.wrong, self.seen()[0]
-        return np.array([min(S[0] - 0.02, x[0] + 0.15), max(S[1] - self.lengths[1] - self.radius['hand'], x[1] - 0.13), x[2] + CUSHION + self.radius['hand'] + 0.01])
+        return np.array([min(S[0] - 0.02, x[0] + 0.15), max(S[1] - self.lengths[1] - self.radius['hand'], x[1] - 0.13), x[2] + CUSHION + self.radius['hand'] + 0.025])
 
     def with_arm(self, x0, R0):
         """The clamp keeps its place on the upper arm while that moves."""
@@ -495,7 +497,7 @@ class Hands(Hold):
         self.jaws.closing = False
         self.take(False)
         S, E, *_ = self.seen()
-        ok = self.go('let go', 0.6)
+        ok = self.go('let go', 1.0)
         x, R = self.at.copy(), self.R.copy()
         return ok and self.go('leave', 1.5, lambda u: (x - 0.30 * u * R[:, 1], R)) and self.go('rest', 1.0)
 

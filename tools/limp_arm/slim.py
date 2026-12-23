@@ -25,9 +25,9 @@ def opened(c):
     return float((c + 0.016 - (c + BAR) * np.cos(TO) * np.cos(SPREAD)) / reach)
 
 
-def add(spec, body, c, tube, long, touch=True, name='slim'):
+def add(spec, body, c, tube, long, touch=True, name='slim', bits=0):
     """Give ``body`` the slim hand with a cup of radius ``c`` at the end of a tube."""
-    look = dict(contype=(TOOL_BIT | CLOTH_CONTACT_BIT) if touch else 0, conaffinity=0, friction=FRICTION, condim=4, solref=[0.01, 1], rgba=[0.20, 0.45, 0.80, 1])
+    look = dict(contype=(TOOL_BIT | CLOTH_CONTACT_BIT | bits) if touch else 0, conaffinity=0, friction=FRICTION, condim=4, solref=[0.01, 1], rgba=[0.20, 0.45, 0.80, 1])
     root = -(c + 0.022)
     body.add_geom(name=name + '_tube', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[0, root - 0.010, 0, 0, root - long, 0], size=[tube, 0, 0], mass=0.45, **{**look, 'friction': [0.3, 0.005, 0.0001]})          # polished: the sleeve slides on it
     for side in (-1, 1):
@@ -64,7 +64,7 @@ class Jaws:
             elif self.goal > -0.5:
                 self.goal -= (0.2 if self.locked else 1.0) * SPEED * dt
         else:
-            self.goal = min(self.wide, self.goal + SPEED * dt, float(np.mean(d.qpos[self.adr])) + 0.008)        # and opens gently
+            self.goal = min(self.wide, self.goal + 0.6 * SPEED * dt, float(np.mean(d.qpos[self.adr])) + 0.004)        # and opens gently
             self.locked = False
         d.ctrl[self.act] = self.goal
 
