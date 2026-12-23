@@ -98,7 +98,7 @@ def way_round(s, z, band=0.035, n=720):
 class Taped(Scene):
     """Grippers 0 and 1: the front corners, right and left of the person; 2 and 3: the tabs, right and left."""
 
-    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0, long=0.5):
+    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0, long=1.6):
         self.shape = dict(SHAPE, **(shape or {}))
         for k in ('front', 'rear'):
             self.shape[k] *= size
@@ -421,7 +421,7 @@ def put_on(s, more, watch=None):
         return False
     # up between the legs: the ends turn up, front in front of the person and rear behind
     z = hips[2] + L - k['panel'] / 2 - np.pi / 2 * r - more.get('ease', 0.04) + more.get('high', 0.0)      # height of the tabs, worn
-    z = min(z, hips[2] + more.get('top', 9.0))                          # but not further above the hips' widest place than it needs to rest on it: the arms are up there
+    z = min(z, hips[2] + more.get('top', 0.045))                          # but not further above the hips' widest place than it needs to rest on it: the arms are up there
     top = z + k['panel'] / 2
     line = Outline(s, z)
     s.line, s.z = line, z

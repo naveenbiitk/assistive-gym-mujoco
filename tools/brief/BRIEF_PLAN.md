@@ -36,4 +36,29 @@ Written and pushed before the test. MuJoCo 4.2.0, simulation, four ideal gripper
 
 An error counts as a miss. Also looked at on the same people, without a mark, on `onboard`: measures up to 1 cm wrong, with and without touching first, and feet together instead of a little apart.
 
+## Second test: longer big sizes
+
+Written and pushed before the second test.
+
+**Why.** In the first test the brief held on 94 to 100 % of the people up to 1.1 times the usual thickness, but on only 42 to 45 % of the 33 thicker ones. There the strip between the legs is too short: the "up" step ends when the hands feel 3.5 N, the tabs end level with the widest place of the hips, and the brief slides off.
+
+**What is changed.** Two numbers, both now the default:
+- a bigger size gets 1.6 times as much longer as it gets wider, before 0.5 times (`long`)
+- the tabs are worn at most 4.5 cm above the widest place of the hips, so that the hands stay clear of the forearms (`top`)
+
+The old brief is `taped|long=0.5|top=9`.
+
+**Practice** (`results/practice_longer.csv`; the 33 thick people of the first test are used up as practice now): of those 33, 42 % (14) before and 88 % (29) now with exact measures, 45 % (15) before and 91 % (30) now when it feels first. First 40 practice people: 92 % (37) before and 88 % (35) now with exact measures, 68 % (27) before and 90 % (36) now when it feels first. Tried and dropped: 1.0 times as much longer (88 % of 128 runs with thick people, mostly sliding off), a hold check before the last tab, raising the front by its middle, hands that give way faster.
+
+**Test.** People 2000 to 2099, never used, each once in four ways, on `onboard`: old and new brief, each with exact measures and with measures up to 2 cm wrong and touching first.
+
+| Mark | Passes when |
+|---|---|
+| 1. It works | new brief, exact measures: good for at least 85 % |
+| 2. It works without exact measures | new brief, 2 cm wrong and touching first: good for at least 80 % |
+| 3. The change is the reason | thicker than 1.1 times, both ways of measuring together: at least 30 points more good runs than the old brief, and of the people who differ in their number of good runs more are better, sign test p < 0.01 |
+| 4. It costs the others little | up to 1.1 times, both ways together: at most 5 points fewer good runs than the old brief |
+
+An error counts as a miss. "Without feeling" is not run again, it was settled by the first test.
+
 Signed: Claude (Anthropic), on Naveen's laptop

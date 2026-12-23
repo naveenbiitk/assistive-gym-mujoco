@@ -165,7 +165,7 @@ def taped(row, who, more, watch, t0):
                 raise StopIteration
             s.wrong = wrong
         size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
-        s = Taped(who, size, leg=not still, long=more.get('long', 0.5))
+        s = Taped(who, size, leg=not still, long=more.get('long', 1.6))
         s.wrong = wrong
         row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
         s.kept_s = 0.0
