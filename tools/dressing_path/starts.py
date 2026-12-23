@@ -56,6 +56,10 @@ def script_errors():
     return InitialPoseError
 
 
+def options_of(way):
+    return dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+
+
 class Rigid:
     """The sleeve as the robot sees it hanging at the start, as if it were stiff: it goes where the hand goes."""
 
@@ -117,14 +121,24 @@ class Ahead:
         return x
 
 
-def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
+PLACES = np.concatenate([np.eye(3), -np.eye(3)])                         # six directions around the place where the robot believes the person
+
+
+def look_along(u, q, person, way=WAY, x=script.HAND, every=3, off=None, enough=-1.0):
     """Follows the script's path from posture ``q`` with the joints only. Returns the smallest distance to the person on the way (m) and how
-    far the hand fell behind its path at most (m)."""
+    far the hand fell behind its path at most (m). ``off``: the person stands this far (m) from the believed place, while the path stays
+    where the robot plans it. Gives up as soon as the distance is under ``enough``."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
-    a.share = float(dict(m.split('=') for m in way.split('|')[1:]).get('share', 1.0))
-    t.whole = t.go_on = 0.0                                             # there is no cloth here to look at: the planned path, to its usual end
+    more = options_of(way)
+    a.share = more.get('share', 1.0)
+    t.whole = 0.0                                                       # there is no cloth here to look at: the planned path, to its usual end
+    t.go_on *= more.get('end', 0.0)                                     # end=1: and the last piece, where the robot goes on because the sleeve is not up yet (card 363)
     a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
+    if more.get('exact'):                                               # for comparison only: knows the person's true place
+        a.wrong = np.zeros(3)
+    if off is not None:
+        a.wrong = a.wrong + off
     a.now()
     clear, behind, move = 1.0, [0.0], t._move
 
@@ -132,11 +146,13 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
         behind.append(float(np.linalg.norm(err)))
         return move(err, d)
     t._move = watch
-    for k in range(175):
+    for k in range(200 if more.get('end') else 175):
         a.go(t.action())
         if k % every == 0:
             clear = min(clear, a.clear())
-    return clear, max(behind[60:])
+            if clear < enough:
+                break
+    return clear, max(behind[60:] or behind)
 
 
 def best_start(env, person, way, x, tries, options=None):
@@ -149,17 +165,27 @@ def best_start(env, person, way, x, tries, options=None):
     other_start(u, person, 0, range(1, tries + 1))
     env.reset(seed=person, options=options)
     room = {k: look_along(u, q, person, way, x) for k, q in u.starts.items()}
-    best = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
+    order = lambda k: (round(room[k][0], 3), -room[k][1])                                               # noqa: E731
+    best, places = max(room, key=order), PLACES[:int(options_of(way).get('worst', 0))] * script.WRONG
+    if len(places):                                                     # the smallest room over the believed place and these around it (card 363)
+        found = -1.0
+        for k in sorted(room, key=order, reverse=True):
+            for off in places:
+                if round(room[k][0], 3) < round(found, 3):              # another posture is better already
+                    break
+                room[k] = min(room[k][0], look_along(u, u.starts[k], person, way, x, off=off, enough=found - 0.0006)[0]), room[k][1]
+            found = max(found, room[k][0])
+        best = max(room, key=order)
     other_start(u, person, best)
     env.reset(seed=person, options=options)
     return best
 
 
 def one(job):
-    robot, cond, person, number = job
+    robot, cond, person, number, way = job
     u = script.env_of(robot, cond).unwrapped
     other_start(u, person, number)
-    r = script.episode((robot, cond, WAY + '|start=%d' % number, person, script.HAND))
+    r = script.episode((robot, cond, way + '|start=%d' % number, person, script.HAND))
     up, peak, steps, error, cloth, own = r[4:10]
     return robot, cond, person, number, up, peak, cloth, own, steps, error, ' '.join('%.2f' % q for q in getattr(u, 'started_at', ()))
 
@@ -170,8 +196,9 @@ def several(jobs):
 
 def ceiling(a):
     with open(a.scenes) as f:
-        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if r['way'] == 'hand|thread=0.08' and float(r['robot_n']) > 10]
-    jobs = [[(*s, k) for k in range(i, min(i + 5, a.tries + 1))] for i in range(0, a.tries + 1, 5) for s in scenes]
+        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if r['way'] == a.misses and float(r['robot_n']) > 10]
+    way = WAY if a.misses == 'hand|thread=0.08' else '|'.join(m for m in a.misses.split('|') if not m.startswith('look='))
+    jobs = [[(*s, k, way) for k in range(i, min(i + 5, a.tries + 1))] for i in range(0, a.tries + 1, 5) for s in scenes]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
@@ -202,6 +229,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('what', choices=('ceiling', 'summarize'))
     p.add_argument('--scenes')
+    p.add_argument('--misses', default='hand|thread=0.08', help='the way in FILE.csv whose own-arm misses are tried again with every posture')
     p.add_argument('--tries', type=int, default=12)
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--out', required=True)
