@@ -71,6 +71,12 @@ class SpoonArm:
         d, (at, R) = self.env.sim.data, self.spoon()
         return float((d.site_xpos[self.env.tool_tip_site] - at) @ R[:, 1])
 
+    def stretched(self):
+        """How far (m) the holder is pulled out along the handle."""
+        m, d = self.env.sim.model, self.env.sim.data
+        j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, 'tool/holder_along')
+        return 0.0 if j < 0 else abs(float(d.qpos[m.jnt_qposadr[j]]))
+
     def error(self, d, pos, R, W=0.12, near=0.03, turn=0.25):
         env, dofs = self.env, self.env.robot_dofadr
         now, R_now = self.spoon(d)
@@ -154,6 +160,7 @@ class SpoonArm:
 
     def action(self):
         env = self.env
+        self.bite.held_back = self.stretched()
         goal, speed, R, *_ = steer(self.bite, self.path, env.sim.data.time, env.control_dt, self.spoon()[0], self.env.BITE.follow * self.bent())
         e, J = self.error(env.sim.data, goal, R)
         A = J @ J.T + 1e-4 * np.eye(6)

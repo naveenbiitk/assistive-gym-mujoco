@@ -16,6 +16,7 @@ class Way:
     deep: float = 0.045            # m: how far the front end goes behind the lips' inner edge
     pitch: float = 0.0             # degrees that the spoon may lean to follow the face; more spills
     tuck: float = 15.0             # degrees that it leans to follow the face once the lips have closed on it, or before if it tips the food inwards
+    tip: float = 0.0               # degrees that it tips sideways with the lips once they have closed
     roll: float = 0.0              # degrees that it may tip sideways to follow the lips; more spills
     calm: float = 0.4              # s over which it averages where the face is: people tremble
     lift: float = -0.003            # m higher (+) or lower (-) than the middle of the opening
@@ -28,6 +29,7 @@ class Way:
     speed_out: float = 0.04
     lower: float = 0.0             # m that it sinks once it is in, onto the tongue
     raise_out: float = 0.0         # degrees that the spoon's handle is raised while it leaves
+    stop: float = 0.006            # m that the holder may be stretched while the spoon leaves; then it waits
     wait: float = 0.8              # s after the lips have closed before it leaves
     patience: float = 6.0          # s that it waits in the mouth for the lips at most
     speed: float = 0.12            # m/s on the way to the face and back
@@ -52,6 +54,7 @@ class Bite:
         self.w, self.see, self.spoon = way, see, spoon              # spoon(): (position, rotation matrix)
         self.state, self.since, self.log, self.line = 'comes', 0.0, [], None
         self.closing = self.shut = False
+        self.held_back, self.last = 0.0, 0.0                        # m that the holder is stretched
         self.yaw = 0.0                                              # degrees from the side, when the straight way is not free
         self.mean, self.before, self.lag = None, 0.0, 0.0            # lag: m that the spoon is behind its path
 
@@ -74,7 +77,8 @@ class Bite:
         lean = np.clip(np.arcsin(np.clip(out[2], -1, 1)), -most, most)
         h = flat * np.cos(lean) + np.array([0, 0, np.sin(lean)])
         x = unit(np.cross([0, 0, 1.0], h))
-        tip = np.clip(np.arcsin(np.clip(unit(up) @ x, -1, 1)), -np.radians(w.roll), np.radians(w.roll))
+        most = np.radians(w.tip if self.state == 'rests' and self.shut else w.roll)
+        tip = np.clip(np.arcsin(np.clip(unit(up) @ x, -1, 1)), -most, most)
         x = about(h, -tip, x)
         return np.column_stack([x, np.cross(h, x), h])
 
@@ -86,6 +90,12 @@ class Bite:
         return R, lambda deep, lift: at + (self.front - deep) * h + (lift - self.middle) * u
 
     def goal(self, now):
+        try:
+            return self._goal(now)
+        finally:
+            self.last = now
+
+    def _goal(self, now):
         w = self.w
         s = self.seen(now)                                          # mouth, out, up, opening (m), middle of the opening, closed
         self.closing, self.shut = s['closing'], s['closed']
@@ -114,11 +124,12 @@ class Bite:
             goal = place(self.line, w.lift - min(w.lower, 0.02 * (now - self.since)))
             if (s['closed'] and now - s['closed_at'] > w.wait) or now - self.since > w.patience:
                 self.go('out', now)
-                self.line = (pos.copy(), R.copy())
+                self.line, self.far = (pos.copy(), R.copy()), 0.0
             else:
                 return goal, R, 0.03
         start, R0 = self.line
-        way_out = min(w.speed_out * (now - self.since), 0.16)
+        self.far += w.speed_out * (now - self.last) * (self.held_back < w.stop)       # waits while something holds the spoon back
+        way_out = min(self.far, 0.16)
         tilt = np.radians(w.raise_out) * min(1.0, way_out / 0.05)
         x = R0[:, 0]
         R = np.column_stack([x, about(x, -tilt, R0[:, 1]), about(x, -tilt, R0[:, 2])])
@@ -161,7 +172,7 @@ def steer(bite, path, now, dt, pos, pushed=0.0):
 
 def told(sim, mouth, eater):
     """The true mouth, as ``Bite`` wants it."""
-    closed_at = [None]
+    closed_at, least = [None], [0.0, None, 0.0]
 
     def see():
         d = sim.data
@@ -169,7 +180,9 @@ def told(sim, mouth, eater):
         q = max(0.0, d.qpos[eater.jaw_q])
         up_lip, low = mouth.mouth, mouth.axis + about(np.array([1.0, 0, 0]), q, mouth.mouth - mouth.axis)
         closing = eater.state == 'closed'
-        if closing and closed_at[0] is None and d.time - eater.since > 0.3 and abs(d.qvel[eater.jaw_v]) < 0.05:
+        if closing and (least[1] is None or q < least[1] - 0.01):               # the jaw has not come up any further for 0.3 s
+            least[1], least[2] = q, d.time
+        if closing and closed_at[0] is None and d.time - max(eater.since, least[2]) > 0.3:
             closed_at[0] = d.time
         return dict(mouth=p + R @ up_lip, out=-R[:, 1], up=R[:, 2], opening=float(np.linalg.norm(low - up_lip)), middle=p + R @ ((up_lip + low) / 2),
                     steady=eater.state == 'open' and eater.target >= eater.angle - 1e-6, closing=closing, closed=closed_at[0] is not None, closed_at=closed_at[0] or 0.0)
