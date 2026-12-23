@@ -10,7 +10,7 @@ import numpy as np
 
 import hands
 from hands import GENTLE, TICK, ease
-from scene import EDGE, BED, frame
+from scene import BED, EDGE, SETTLE, frame
 
 PUSH = 6.0                                                             # N
 FRONT = np.array([0, PUSH, 0])
@@ -136,7 +136,7 @@ class Pad(hands.Hug):
     def go(self, watch=None):
         if not self.lying:
             return super().go(watch)
-        ok = self.run('the arm lies', 0.5, watch) and self.wash(watch)
+        ok = self.run('the arm lies', SETTLE, watch) and self.wash(watch)
         return dict(ok=ok, why=self.why, **self.score())
 
 

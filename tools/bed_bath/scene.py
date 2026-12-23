@@ -22,6 +22,7 @@ NEAR = 0.015                                                           # the pre
 LIMIT = 10.0                                                           # N, the most the washing tool may press in total, at any physics step
 MUSCLE = 0.14                                                          # the forearm's muscle ends this far from the elbow, m
 STEP = 0.015                                                           # distance of the patches, m
+SETTLE = 4.0                                                           # s: the arm first comes to rest on the bed
 LOOK = 5                                                               # the wiping is read every so many physics steps (10 ms); the forces at every one
 GROUPS = ('usual', 'very broad', 'elbow stays bent', 'arm shakes', 'stiff shoulder')
 USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None, rub=0.4)

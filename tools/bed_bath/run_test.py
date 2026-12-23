@@ -12,28 +12,21 @@ from multiprocessing import Pool
 
 import numpy as np
 
-import scene
-
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEEP = ('person', 'group', 'gender', 'height', 'thickness', 'ok', 'why', 'washed', 'once', 'upper', 'fore', 'peak', 'trunk', 'hold', 'press', 'time', 'patches', 'bump', 'clash', 'motor',
-        'lean', 'thought', 'left', 'limits')
+sys.path[:0] = [HERE, os.path.dirname(os.path.dirname(HERE))]
+
+import hands  # noqa: E402
+import hook  # noqa: E402
+import pad  # noqa: E402
+import robots  # noqa: E402
+import scene  # noqa: E402
+
+WAYS = dict(robots=robots.RobotHook, hands=hook.Hook, gripper=hands.Hug, sponge=pad.Pad, lying=pad.PadLying)
 
 
 def make(way):
     way, _, change = way.partition(':')
-    if way == 'robots':
-        import robots
-        cls = robots.RobotHook
-    elif way == 'hands':
-        import hook
-        cls = hook.Hook
-    elif way == 'gripper':
-        import hands
-        cls = hands.Hug
-    else:
-        import pad
-        cls = dict(lying=pad.PadLying, sponge=pad.Pad)[way]
-    return cls, dict([change.split('=')]) if change else {}
+    return WAYS[way], dict([change.split('=')]) if change else {}
 
 
 def one(job):

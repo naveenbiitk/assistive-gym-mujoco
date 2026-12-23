@@ -1,13 +1,16 @@
 """Films one washing: python film.py out.gif [person] [robots|hands] . Skin that still has to be washed is shown brown, half washed yellow, washed blue."""
+import os
 import sys
 
 import mujoco
 import numpy as np
 from PIL import Image
 
-import hook
-import scene
-from scene import WIPES
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))]
+
+import hook  # noqa: E402
+import scene  # noqa: E402
+from scene import WIPES  # noqa: E402
 
 COLOR = np.array([[0.42, 0.25, 0.12, 1], [0.72, 0.52, 0.22, 1], [0.93, 0.80, 0.42, 1], [0.35, 0.72, 0.98, 1]])
 

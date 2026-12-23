@@ -5,7 +5,7 @@ import mujoco
 import numpy as np
 
 import hug
-from scene import BED, EDGE, PREFIX, Bath, frame, quat
+from scene import BED, EDGE, PREFIX, SETTLE, Bath, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
 LIFT = dict(up=math.radians(55), out=math.radians(95), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
@@ -16,6 +16,8 @@ DAMP, TWIST, DAMP_TWIST = 25.0, 10.0, 0.3                              # Ns/m, N
 TICK = 5                                                               # physics steps
 TAUT = 0.01                                                            # m: on the way down the hand pulls the arm this far beyond its length, against its own spring
 SUPPORT = 3.0                                                          # how late (3: in the last third) the hand stops carrying the weight on the way down
+EASY = 40.0                                                            # N
+FOLDED = math.radians(35)                                              # an elbow that is still so bent when the arm hangs from the hand stays bent
 STIFF = 1000.0                                                         # N/m: the soft cuff round the person's hand
 LOOSE = 0.2                                                            # rad
 ROUNDS = 2                                                             # from the wrist to the armpit and back, each way round
@@ -134,9 +136,9 @@ class Lifted(Bath):
 
     def lift(self, watch=None):
         a, b = self.d.geom_xpos[self.gh].copy(), self.lift_goal()
-        self.laid = a
         if not self.grip(a, watch):
             return False
+        self.laid = a = self.d.geom_xpos[self.gh].copy()
         self.at = self.path = self.round_shoulder(a, b)
         if not (self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 0.5, watch)):
             return False
@@ -171,11 +173,18 @@ class Lifted(Bath):
             pull = TAUT * ease(min(1, 5 * u)) * ease(min(1, 5 * (1 - u)))
             e = (math.sin(u * w) * p + math.sin((1 - u) * w) * q) / math.sin(w)
             return S + e * (rb + (ra - rb) * ease(min(1, 4 * u)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
-        self.at = down
+
+        def back(u):                                                   # an elbow that stays bent: just the way it came
+            q = ease(min(1, 5 * u))
+            x = self.path(1 - u) * q + b * (1 - q) + [0, 0, weight / STIFF * q * ease(min(1, SUPPORT * (1 - u)))]
+            e = x - self.d.geom_xpos[self.gh]                          # and never with more than EASY, or the shoulder is twisted: the forearm sinks down by itself
+            return x - e * max(0.0, 1 - EASY / STIFF / max(1e-9, np.linalg.norm(e)))
+        self.at = back if self.bend() > FOLDED else down
         ok = self.run('the arm is laid down', 5.0, watch)
         return ok and self.let_go(watch)
 
     at = None                                                          # where the hand wants to be
+    hold_now = 0.0                                                     # N, the force at the person's hand
 
     def hold_to(self, x):
         self.d.mocap_pos[self.holder] = x
@@ -411,5 +420,5 @@ class Hug(Lifted):
         return True
 
     def go(self, watch=None):
-        ok = self.run('the arm lies', 0.5, watch) and self.lift(watch) and self.wash(watch) and self.lower(watch)
+        ok = self.run('the arm lies', SETTLE, watch) and self.lift(watch) and self.wash(watch) and self.lower(watch)
         return dict(ok=ok, why=self.why, **self.score())

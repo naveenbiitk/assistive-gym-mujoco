@@ -14,7 +14,7 @@ import arm
 import hands
 import hook
 from hands import TICK, ease
-from scene import BED, EDGE
+from scene import BED, EDGE, SETTLE
 
 STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad: the joints' position control
 INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, roughly what each joint moves
@@ -22,9 +22,9 @@ ROTOR = 0.05                                                           # kg m2
 CAREFUL = 0.8                                                          # of the joints' top speeds
 PAYLOAD = 1.2                                                          # kg: the gripper's motor, force sensor and mount; and the cuff's
 WASH = dict(base=(-0.953, 0.462, 1.008), long=0.053, approach=0.080, clock=1.392, lean=0.35, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
-            start=(-1.211, 1.639, -2.313, 1.325, -0.359, -1.766, -1.097), home=(-0.682, -1.994, -0.074, -1.994, 0.76, -1.15, 1.992))
-HOLD = dict(base=(-0.72, 0.77, 0.672), long=0.160, down=(-0.059, -0.960, -1.0), rest=(0, 0.23, 0, -1.5, 0, 0.7, 0),
-            home=(-0.312, 0.778, -0.183, -0.937, -0.094, 0.337, 0.0))
+            start=(-1.34, 1.55, -2.319, 1.51, -0.36, -1.726, -1.058), home=(-0.612, -1.994, 2.225, -1.013, -1.04, 0.956, -1.905))
+HOLD = dict(base=(-0.724, 0.741, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
+            home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))
 UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the gripper on the flange: its y (towards the limb) is the flange's z
 
 
@@ -293,12 +293,19 @@ class TwoRobots:
     # ------------------------------------------------------------- the parts of the work that an ideal hand does not have
     def grip(self, x, watch):
         """It comes from above, and takes the hand. (How the cuff is closed round the hand is not simulated: once there, it holds.)"""
-        a, up = self.d.xpos[self.flange_h].copy(), x + [0, 0, 0.15]
-        self.at = lambda u: a + (up - a) * u
-        if not self.run('the robot comes to the hand', max(2.0, np.linalg.norm(up - a) / 0.25), watch):
+        a, up, seen = self.d.xpos[self.flange_h].copy(), np.array([0, 0, 0.15]), [x]
+
+        def hand():                                                    # it keeps looking at the hand, which may still move
+            seen[0] = seen[0] + 0.02 * (self.d.geom_xpos[self.gh] - seen[0])
+            return seen[0]
+        self.at = lambda u: a + (hand() + up - a) * u
+        if not self.run('the robot comes to the hand', max(2.0, np.linalg.norm(x + up - a) / 0.25), watch):
             return False
-        self.at = lambda u: up + (x - up) * u
-        if not (self.run('it takes the hand', 1.5, watch) and self.run('it takes the hand', 0.3, watch)):
+        self.at = lambda u: hand() + up * (1 - u)
+        if not self.run('it takes the hand', 1.5, watch):
+            return False
+        self.at = lambda u: hand()
+        if not self.run('it takes the hand', 0.5, watch):
             return False
         self.d.eq_active[self.hold] = True
         return True
@@ -369,7 +376,7 @@ class TwoRobots:
         return ok
 
     def go(self, watch=None):
-        ok = self.run('the arm lies', 0.5, watch) and self.lift(watch)
+        ok = self.run('the arm lies', SETTLE, watch) and self.lift(watch)
         done = ok and self.wash(watch)
         ok = ok and self.why != 'unstable' and self.lower(watch)       # also when it did not wash
         return dict(ok=bool(ok and done), why=self.why, **self.score())
