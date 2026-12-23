@@ -24,6 +24,7 @@ WAY = dict(straight=0.88, below=5.0, out=20.0,           # where the hand is hel
            strong=1.2,                                   # the slim hand never pushes or pulls with more than this times the arm's weight
            think=1, lifts=1, draws=1, tube=0.018, long=0.45, wrong=0.0)
 BEHIND = 0.05                                             # m: the sleeve waits this far behind the slim hand's wrist joint
+FROM = np.array([0.75, -1.05, 0.71])                       # m: the slim hand is carried from about here: the shoulder of the first robot arm
 LEGS = np.array([[0, 0, 0.05], [0.07, 0, 0.02], [0.03, -0.05, 0.02]])                        # m: up, out, forward: how a lying or hanging arm is freed first
 BOWS = (0, 15, -15, 30, -30, 45, 60)                     # degrees: how far the hand goes round on the way, to pass the armrest
 
@@ -191,6 +192,8 @@ class Reach(Scene):
                         c = ahead(R, bent)
                         score = (-0.006 * abs(R[:, 0] @ fore) - 0.006 * abs(R[:, 0] @ palm) - 0.012 * float(np.arccos(np.clip(c @ out, -1, 1))) - 0.002 * abs(bent)
                                  - 5e-5 * abs(down - 15) - 3e-5 * abs(side))
+                        far = float(np.linalg.norm(H - (self.cup + slim.ROOT) * c - (self.who['long'] + 0.12) * a - FROM))          # from the side where the arm that carries it can reach
+                        score -= 0.20 * max(0.0, far - 0.72)
                         if found is not None and score + 0.012 < found[0]:
                             continue
                         least = 0.04
@@ -331,7 +334,8 @@ class Hands(Hold):
             v = np.cross(T[:, 1], a)
             v = v / max(np.linalg.norm(v), 1e-6) * float(np.arccos(np.clip(T[:, 1] @ a, -1, 1)))
         A, v = np.array([np.cross(T[:, 0], p), np.cross(T[:, 0], u)]), capped(8.0 * v, 1.0)          # it turns slowly where it only would like to, and faster where it must
-        v = v + A.T @ np.linalg.solve(A @ A.T + 0.02 * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
+        G = (0.1 * np.eye(3) + 0.9 * np.outer(T[:, 1], T[:, 1])) @ A.T                                 # it rather rolls about its own line than swings its other end round
+        v = v + G @ np.linalg.solve(A @ G + 0.004 * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
         v = capped(v, 2.5) * STEP
         self.turned = turned(v, float(np.linalg.norm(v))) @ T
         if self.still:
@@ -550,7 +554,7 @@ class Hands(Hold):
     def lap(self):
         """Where the hand is laid: on the cushion, straight ahead of the shoulder, so that the upper arm hangs down beside the trunk."""
         x, S = self.d.geom_xpos[self.m.geom(PREFIX + 'cushion').id] + self.wrong, self.seen()[0]
-        return np.array([min(S[0] - 0.02, x[0] + 0.15), max(S[1] - self.lengths[1] - self.radius['hand'], x[1] - 0.13), x[2] + CUSHION + self.radius['hand'] + 0.025])
+        return np.array([min(S[0] + 0.02, x[0] + 0.19), max(S[1] - self.lengths[1] - self.radius['hand'], x[1] - 0.13), x[2] + CUSHION + self.radius['hand'] + 0.025])
 
     def with_arm(self, x0, R0):
         """The clamp keeps its place on the upper arm while that moves."""
