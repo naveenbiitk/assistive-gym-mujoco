@@ -13,10 +13,12 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np                                                                                       # noqa: E402
 
 FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'pose', 'cover_end', 'cover_min', 'head_max', 'head_after', 'neck_end', 'cloth_n', 'cloth_rest_n', 'robot_person_n', 'robot_bed_n', 'robots_n', 'grip_n', 'seconds_task',
-          'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet', 'seconds', 'error')
+          'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet', 'seconds', 'error', 'mattress')
 _A = dict(width=1.1, length=1.6, inset=0.1, taut=0.08, lay=0.10, spread=0.03, leave='out', edge=0.05, back=True, smooth=True, above_body=0.15, speed=0.1)
 WAYS = {'dot': {}, 'gap': _A, 'soft': dict(_A, length=1.8, ridge=0.0, lay_ridge=0.2, centre=True)}
 WAYS['ours'] = dict(WAYS['soft'], smooth=False, lay=0.2, taut=0.04)
+WAYS['real'] = dict(WAYS['ours'], density=0.32, friction=0.45)                                        # real cloth values (card 328)
+WAYS['wide'] = dict(WAYS['real'], width=1.3, inset=0.2)                                 # both sides hang down and hold it (card 337)
 
 
 def way_of(name):
@@ -35,7 +37,7 @@ def episode(job, watch=None):
     seed, way = job
     t, p = time.time(), person(seed)
     cover = None
-    row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
+    row = dict(person=seed, way=way, mattress=way_of(way).get('mattress', Way.mattress) or 2.5, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
         cover = Cover(seed, Way(**way_of(way)))
         row.update({k: round(float(v), 4) for k, v in cover.run(watch).items()})
