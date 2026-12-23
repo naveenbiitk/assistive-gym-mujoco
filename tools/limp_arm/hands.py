@@ -375,6 +375,9 @@ class Hands(Hold):
         """One step; False if the simulation fails or the hand has come out of the jaws (which close further than on a hand, and nothing presses on the palm)."""
         if not self.step(watch=self.watch):
             return False
+        self.steps += 1
+        if self.steps % 5 == 0 and self.d.eq_active[self.holds_cloth[0]]:
+            self.hardest = max(self.hardest, float(norm(self.drag())))
         if self.holds and self.jaws.closing and norm(self.arm()[3] - self.slim_at()[0]) > 0.035:
             self.why = 'hand lost: ' + self.stage
             return False
@@ -498,13 +501,15 @@ class Hands(Hold):
     def length(P):
         return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
 
-    def tug(self):
-        """How hard the sleeve pulls at the clamp beyond its own weight (N): what the clamp's hand feels in its wrist."""
+    def drag(self):
+        """What the sleeve does to the clamp beyond its own weight (N, a vector)."""
         d = self.d
         rows = np.flatnonzero((d.efc_type == mujoco.mjtConstraint.mjCNSTR_EQUALITY) & np.isin(d.efc_id, self.holds_cloth))
-        f = d.efc_force[rows].reshape(-1, 3).sum(axis=0)
-        f = f - [0, 0, 9.81 * self.sleeve.mass] + self.noise.normal(0, self.way['noise'] / np.sqrt(3), 3)
-        return float(norm(f))
+        return d.efc_force[rows].reshape(-1, 3).sum(axis=0) - [0, 0, 9.81 * self.sleeve.mass]
+
+    def tug(self):
+        """How hard the sleeve pulls at the clamp: what the clamp's hand feels in its wrist."""
+        return float(norm(self.drag() + self.noise.normal(0, self.way['noise'] / np.sqrt(3), 3)))
 
     def pace(self):
         c, s = self.way['calm'], self.way['stop']
@@ -515,7 +520,7 @@ class Hands(Hold):
 
     def run(self):
         w = self.way
-        self.d.time, self.held, self.end = 0.0, -2.0, -2.0
+        self.d.time, self.held, self.end, self.steps, self.hardest = 0.0, -2.0, -2.0, 0, 0.0
         ok = self.go('hang', 0.8)
         self.first = self.thought = (0, 0, 0)
         ok = ok and self.grasp()
@@ -642,5 +647,5 @@ class Hands(Hold):
     def row(self):
         p = self.peak
         return dict(held=round(self.held, 2), end=round(self.end, 2), loose=round(self.loose, 2), peak=round(p['all'], 1), cloth=round(p['cloth'], 1), robot=round(p['robot'], 1), hold=round(p['hold'], 1), edge=round(p['edge'], 1),
-                    after=round(max(self.log.get((k, 'robot'), 0.0) for k in ('let go', 'leave', 'rest', 'sleeve let go')), 1), traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), why=self.why,
+                    after=round(max(self.log.get((k, 'robot'), 0.0) for k in ('let go', 'leave', 'rest', 'sleeve let go')), 1), traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), tug=round(self.hardest, 1), why=self.why,
                     more='%s %s %.3f again %d' % (self.first, self.thought, self.room, getattr(self, 'again', 0)))

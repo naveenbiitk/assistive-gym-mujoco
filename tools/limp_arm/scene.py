@@ -21,7 +21,7 @@ assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only,
 STEP, CUSHION = 0.002, 0.015                                    # s; m, half the cushion's thickness
 JOINTS = group_joints('left_arm')
 GROUPS = ('usual', 'thick arms', 'elbow stays bent', 'stiff shoulder', 'spasms')
-USUAL = dict(person=-1, group='usual', body='real', gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
+USUAL = dict(person=-1, group='usual', body='real', impratio=100.0, gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
 SKIN, TOOL_BIT = [0.80, 0.62, 0.50, 1], 8
 
 
@@ -120,7 +120,7 @@ class Scene:
     def build(self):
         w = self.who
         s = self.spec = new_world(STEP, (0, 0, -9.81), name='limp_arm', integrator=mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
-        s.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
+        s.option.cone, s.option.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, w['impratio']      # without 100 here, cloth that is pressed creeps as if it were oiled (card #381)
         s.visual.global_.offwidth, s.visual.global_.offheight = 1280, 960
         add_floor(s)
         Wheelchair.add_to_scene(s, arm_mount=False)

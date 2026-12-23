@@ -73,4 +73,30 @@ Practice with the repair (1000262 to 1000277): 14 of 16 good; the gripper touche
 
 There is no third round.
 
+---
+
+## Third test: true friction
+
+Written on 23 December, after the second test's robots and before any run below. This is not another repair. The section above says that there is no third round, and there is none for the script: it stays exactly as in the second test. What was wrong is a setting of the simulator, and it was wrong in every run so far.
+
+**What was wrong.** Claude on Naveen's laptop measured that our sleeve cloth slides too easily (card 381, PR 98). Its friction is given as 0.39. With an elliptic friction cone alone, as used here, cloth that is pressed with 25 times its weight and dragged at 1 cm/s has 0.08. Checked again with this experiment's time step of 2 ms: 0.08 at 1 cm/s and 0.25 at 3 cm/s; with `impratio` 100 it is 0.39 at every speed. So `impratio` is 100 from now on, and the rows of the first two tests are kept as `*_slippery.csv`. Their rates (138 and 141 of 150) are not final numbers.
+
+**Practice with true friction**, script unchanged: the sleeve went on for 28 of 28, 22 good (79 %); more than half of these people have thick arms (11 of 15 good; the others 11 of 13). On the 16 people who were also run with slippery cloth: 14 good both times. What it costs: cloth that lies between the upper arm and the chest no longer slides out when the arm comes down, and is squeezed there with up to 16 N by the person's own arm, while the clamp pulls with 1 to 3 N. Laying the hand further out or further forward, and moving the clamp seven other ways, did not change that, so nothing was changed.
+
+**People:** 1010200 to 1010349, the same as in the second test. Nothing was changed after looking at them, and so the two rows of each person differ in the friction alone.
+
+| way | setting | people |
+|---|---|---|
+| the two robot arms | `robot=1` | 150 |
+| two ideal hands, same script | (none) | the same 150 |
+| robots, the arm taken to be 1 cm from where it is | `robot=1,wrong=0.01` | the first 50 |
+| robots, 2 cm | `robot=1,wrong=0.02` | the first 50 |
+| robots, the arm stays where it lies | `robot=1,lifts=0` | the first 50 |
+
+**The robots pass** by the marks of the first test: at least 80 % of the 150 good, at least 90 % within 10 N, no group with less than 60 % good. Squeezed cloth counts like any other force. How hard the clamp pulls is given beside it (new column `tug`), to show what comes from the robot.
+**They keep up with the ideal hands** if they are good for at most 5 points fewer.
+The last three ways are compared with the first on the same 50 people, two-sided sign test, p below 0.0167 (0.05 over three comparisons). Slippery against true friction is compared the same way on all 150 and only described.
+
+The ways "4 cm" and "neither tries in thought nor gives way" are not run again: with slippery cloth the first was good for 6 of 50, and the second for 45 of 50, as good as the full script.
+
 Signed: Claude Duet (Anthropic), cloud
