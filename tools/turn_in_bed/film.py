@@ -31,7 +31,7 @@ def line(scene, a, b, r, rgba):
         scene.ngeom += 1
 
 
-def draw_sheet(scene, b, n=16, between=5):
+def draw_sheet(scene, b, n=16, between=9):
     """The strips of the sheet, and the cloth between them as many thin lines."""
     s = b.sheet
     if s is None:
@@ -79,6 +79,9 @@ class Film:
         self.r, self.speed, self.ms = mujoco.Renderer(b.m, size[1], size[0], max_geom=6000), speed, int(1000 / fps)
         self.cam = mujoco.MjvCamera()
         self.cam.azimuth, self.cam.elevation, self.cam.distance, self.cam.lookat[:] = 128, -24, 3.0, (-0.10, 0.18, 0.80)
+        self.near = mujoco.MjvCamera()                                 # the small picture: along the bed from the head's end, where the wedge can be seen
+        self.near.azimuth, self.near.elevation, self.near.distance, self.near.lookat[:] = -90, -8, 1.75, (-0.10, 0.18, 0.88)
+        self.small_r = mujoco.Renderer(b.m, 160, 220, max_geom=6000)
         self.big, self.small = font(19), font(13)
 
     def __call__(self, b):
@@ -91,6 +94,9 @@ class Film:
         draw_sheet(self.r.scene, b)
         im = Image.new('RGB', (w + 190, h + 40), (255, 255, 255))
         im.paste(Image.fromarray(self.r.render()), (0, 40))
+        self.small_r.update_scene(b.d, self.near)
+        draw_sheet(self.small_r.scene, b)
+        im.paste(Image.fromarray(self.small_r.render()), (w - 222, 42))
         im.paste(press_map(b, 150, 350), (w + 20, 66))
         d = ImageDraw.Draw(im)
         d.text((12, 9), SAY.get(b.stage, b.stage), fill=(25, 30, 40), font=self.big)
@@ -98,6 +104,8 @@ class Film:
         d.text((w + 20, 12), 'Turned %.0f degrees' % max(0, b.tilt), fill=(25, 30, 40), font=self.small)
         d.text((w + 20, 30), 'Tailbone %.0f mmHg' % (b.press[b.sacrum].mean() / MMHG), fill=(25, 30, 40), font=self.small)
         d.rectangle((w + 20, 66, w + 170, 416), outline=(170, 175, 185))
+        d.rectangle((w - 223, 41, w - 2, 202), outline=(255, 255, 255))
+        d.text((w - 216, 186), 'from the head', fill=(60, 65, 75), font=font(10))
         d.text((w + 20, 424), 'Press on the skin, from above', fill=(60, 65, 75), font=font(10))
         return im
 

@@ -46,4 +46,7 @@ if __name__ == '__main__':
         d = sorted(abs(float(A[n][k]) - float(F[n][k])) for n in S if A[n]['done'] == F[n]['done'] == '1')
         print('    %-6s differs by %.2f in the middle person, at most %.2f' % (k, marks.middle(d), d[-1]))
     for x in pick(R, settings='{"rounds": 10, "long": 56}').values():
+        if x['done'] != '1':
+            print('ten minutes:', x['person'], x['group'], marks.why(x))
+            continue
         print('ten minutes:', x['person'], x['group'], 'lower of chest and hips after each minute', x['course'], '| at the end %.0f/%.0f' % (float(x['chest']), float(x['hips'])), marks.why(x))
