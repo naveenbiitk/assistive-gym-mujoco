@@ -1,14 +1,16 @@
-# A brief with tape tabs, put on by feel: good for 95 % of 100 new people, 89 % when the measures are 2 cm wrong
+# A brief with tape tabs, put on by feel: it holds on 95 % of 100 new people, but its strip hangs 13 cm too low
 
 Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulation. Plan, marks and the exact rule for "good": [BRIEF_PLAN.md](BRIEF_PLAN.md); the plan of each test was pushed before it ran.
 
-**In short.** The first test showed that the brief slid off people thicker than 1.1 times the usual. The strip between the legs was too short for them. With longer big sizes it holds. Three of the four marks of the second test are met; the third is missed by half a point.
+**In short.** The first test showed that the brief slid off people thicker than 1.1 times the usual. With longer big sizes it holds. Three of the four marks of the second test are met; the third is missed by half a point.
+
+**The brief is not worn right yet.** "Good" asks that it is closed, holds for four seconds and presses with at most 10 N. It does not ask where the strip between the legs is. Codex's review pointed at this gap, so we measured it: in the good runs the middle of the strip hangs 13 cm under the body (middle value; 8 to 19 cm in most runs), with the old, shorter brief 9 cm. A real brief lies against the body there. So this result says "the closing works and holds", not "the brief fits". The next version (card #377) gets this as a mark.
 
 ## Second test: longer big sizes
 
-**Problem before.** The strip between the legs is too short for a thick person. Pulling the brief up ends when the hands feel 3.5 N, so the tabs end level with the widest place of the hips, and the brief slides down.
+**Problem before.** On a thick person pulling the brief up ends early, when the hands feel 3.5 N. The tabs then end level with the widest place of the hips, and the brief slides down. We took the strip for too short. That is not the cause: it hangs loose under the body even then. More likely it is caught between the thighs (not tested on its own).
 
-**What changed.** A bigger size now gets longer 1.6 times as fast as it gets wider, before half as fast. The tabs are worn at most 4.5 cm above the widest place of the hips, so that the hands stay clear of the forearms.
+**What changed,** two things at once, so the test cannot say which of them helps. A bigger size now gets longer 1.6 times as fast as it gets wider, before half as fast. The tabs are worn at most 4.5 cm above the widest place of the hips, so that the hands stay clear of the forearms.
 
 **How it works now** (people 2000 to 2099, never used before, each once in each way, on `onboard`; no run stopped with an error)
 
@@ -30,7 +32,7 @@ Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulati
 
 **Positive.** The old brief did better here than in the first test (88 % instead of 77 % with exact measures), because these 100 people are other people; that is why both briefs were run on the same ones.
 
-**What still goes wrong** (16 of 200 runs with the new brief): 10 times a little over 10 N, mostly while the left wing goes round, and 6 times the brief slides down.
+**What still goes wrong** (16 of 200 runs with the new brief): 10 times over 10 N, mostly a little and while the left wing goes round, and 6 times the brief slides down.
 
 ## First test
 
@@ -67,7 +69,7 @@ Hub card #356, the task comes from Dot (dot-tasks PR 89). MuJoCo 4.2.0, simulati
 
 In the last practice thick people had looked fine (16 of 17), so the practice number, 92 %, was too good.
 
-**Why it falls off.** Nearly all misses are one thing: the last hands let go and the brief slides down. In the table of the program some of them read "over 10 N", because the falling brief hits the feet. The band holds by its pull round the hips alone, about 5 N. On thick people the strip between the legs is too short for the way it has to go, so the tabs end level with the widest place of the hips instead of above it.
+**Why it falls off.** Nearly all misses are one thing: the last hands let go and the brief slides down. In the table of the program some of them read "over 10 N", because the falling brief hits the feet. The band holds by its pull round the hips alone, about 5 N. On thick people the tabs end level with the widest place of the hips instead of above it.
 
 **Two more checks with the first version** (same 100 people, `results/test_also.csv`): measures 1 cm wrong without touching first 79 % (79), with touching 78 % (78). Feet together instead of apart 72 % (72).
 
@@ -76,6 +78,9 @@ In the last practice thick people had looked fine (16 of 17), so the practice nu
 - Four ideal grippers, no robot arms: Naveen wants the task first without robots.
 - The person is made of capsules, with legs like tubes, holds a bar, lifts one leg on request and does not move otherwise.
 - How strongly the hooks hold (0.5 N to peel, 4 N to drag, per patch) and the stiffness of the elastic are assumed.
+- **The strip hangs 8 to 19 cm under the body** (hips' height minus the hips' radius minus the strip's height, from the rows; checked on one person: 135 and 136 mm).
+- **A hook patch sticks when the cloth is up to 9 mm from the tab.** With at most 3 mm, three of three practice people were still good, with 4 to 6 instead of 5 to 6 patches on each side. Stricter from card #377 on.
+- **Old body.** On the body with real legs, feet and buttocks (card #375) this brief is good for only 45 % (18) of 40 practice people instead of 88 % (35), and 52 % (21) instead of 90 % (36) with wrong measures and touching first: the strip rubs on the thicker thighs. Card #377.
 - "Stays on" means 4 seconds of standing still. Walking, sitting and leaking are not looked at.
 - The height of the hips is not felt, only their front and back.
 
