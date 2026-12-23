@@ -8,9 +8,11 @@ import hug
 from scene import BED, PREFIX, Bath, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
-LIFT = dict(up=math.radians(70), out=math.radians(60), far=0.86)      # where the hand goes: above the shoulder, a little outwards, not quite as far as the arm reaches
+LIFT = dict(up=math.radians(70), out=math.radians(90), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
+STRAIGHT, PULL = math.radians(15), 40.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
 SPEED = 0.12                                                           # m/s along the arm
 AIM = 7.0                                                              # mmHg, how hard the strips should press
+BRAKE = 0.15                                                           # Nm s/rad, of the fingers' motors
 ROUND = 0.06                                                           # m, how gently the way turns at the elbow
 MOST = 7.5                                                             # N, what the strips may press in total by the robot's own estimate
 
@@ -65,10 +67,31 @@ class Lifted(Bath):
         self.d.eq_active[self.hold] = True
         self.path = lambda u: (1 - u) ** 2 * a + 2 * u * (1 - u) * ((a + b) / 2 + [-0.12, 0, 0.2]) + u * u * b
         self.at = self.path
-        return self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 1.0, watch)
+        if not (self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 0.5, watch)):
+            return False
+        u = b - self.seen()[0]
+        u, done, k0 = u / np.linalg.norm(u), [0.0, False], self.m.opt.timestep
+
+        def pull(_):
+            if not done[1]:
+                S, E, W = self.seen()
+                self.felt = 0.98 * self.felt + 0.02 * self.hold_now
+                done[1] = self.bend() < STRAIGHT or self.felt > PULL
+                done[0] += 0.04 * k0
+            return b + done[0] * u
+        self.felt, self.at = self.hold_now, pull
+        if not self.run('it is pulled straight', 3.0, watch):
+            return False
+        self.up = b + done[0] * u
+        self.at = lambda _: self.up
+        return self.run('the arm comes to rest', 0.5, watch)
+
+    def bend(self):
+        S, E, W = self.seen()
+        return math.acos(np.clip((E - S) @ (W - E) / np.linalg.norm(E - S) / np.linalg.norm(W - E), -1, 1))
 
     def lower(self, watch=None):
-        self.at = lambda u: self.path(1 - u) + [0, 0, 0.004]
+        self.at = lambda u: self.path(1 - u) + (self.up - self.path(1.0)) * (1 - u) + [0, 0, 0.004]
         ok = self.run('the arm is laid down', 4.0, watch)
         self.d.eq_active[self.hold] = False
         self.at = None
@@ -80,7 +103,7 @@ class Lifted(Bath):
         if self.at is not None:
             self.d.mocap_pos[self.holder] = self.at(ease(min(1.0, u)))
             if u >= 1.0:
-                last = self.at(1.0)
+                last = self.d.mocap_pos[self.holder].copy()
                 self.at = lambda _: last
 
     # ------------------------------------------------------------- the way along the arm
@@ -119,7 +142,7 @@ class Hug(Lifted):
         p.add_freejoint()
         p.add_geom(name='palm_weight', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.05, 0], size=[0.05, 0.03, 0.05], mass=3.0, contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
         w = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='washer', name2='palm')
-        w.solref = [0.01, 1]
+        w.solref, w.solimp = [0.006, 1], [0.95, 0.99, 0.001, 0.5, 2]
         hug.add(s, p, self.shape, self.AT)
         for k in ('left', 'right'):
             s.body('hug/' + k).gravcomp = 1.0
@@ -150,9 +173,12 @@ class Hug(Lifted):
             d.mocap_pos[self.washer], d.mocap_quat[self.washer] = x, quat(R)
         T = min(AIM * 133.322 * self.radius * self.shape.wide, MOST / 8.0)          # the tension that presses with AIM on this thickness; no sensor on the skin
         for q, v, a, side in self.fingers:
-            lever, rest = self.shape.lever(self.shape.open + side * d.qpos[q], self.radius)
-            most = T * max(lever, 0.02) if self.turn > 0 else 0.3
-            d.ctrl[a] = float(np.clip(0.4 * (-side * self.turn - d.qvel[v]), -most, most))
+            lever, rest = self.shape.lever(self.shape.rest + side * d.qpos[q], self.radius)
+            w = -side * d.qvel[v]                                      # how fast the finger closes; the motor brakes it, or it would swing on its strip
+            push = T * max(lever, 0.02) - BRAKE * w if self.turn > 0 and rest < 0.004 else 0.4 * (self.turn - w)
+            if self.turn > 0:
+                push = min(push, T * max(lever, 0.05))
+            d.ctrl[a] = -side * float(np.clip(push, -0.3, 0.3))
 
     def free_until(self, lo, hi):
         """How far up the arm the closed gripper can go without coming nearer than 1 cm to the trunk or the head."""
@@ -164,7 +190,7 @@ class Hug(Lifted):
             x, R = self.place(s)
             k.qpos[q:q + 3], k.qpos[q + 3:q + 7] = x, quat(R)
             for f, v, a, side in self.fingers:
-                k.qpos[f] = side * (self.shape.closed(self.radius) - self.shape.open)
+                k.qpos[f] = side * (self.shape.closed(self.radius) - self.shape.rest)
             mujoco.mj_kinematics(self.m, k)
             if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) > 0.01:
                 return s
@@ -178,9 +204,12 @@ class Hug(Lifted):
         top = self.free_until(elbow + 0.05, end - self.armpit + hug.OFFSET + self.TRAIL)
         return [(0.033, elbow - 0.01), (top, elbow + 0.01)]
 
-    def wash(self, passes=4, watch=None):
+    def wash(self, passes=5, watch=None, whole=False):
         first = True
-        for name, (a, b) in zip(('forearm', 'upper arm'), self.parts()):
+        parts = self.parts()
+        if whole:
+            parts = [(parts[0][0], parts[1][0])]
+        for name, (a, b) in zip(('whole arm',) if whole else ('forearm', 'upper arm'), parts):
             mid = (a + b) / 2
             self.turn = -1.5
             if first:
@@ -221,8 +250,8 @@ class Hug(Lifted):
         d.qpos[q:q + 3], d.qpos[q + 3:q + 7] = x, quat(R)
         d.qvel[m.jnt_dofadr[j]:m.jnt_dofadr[j] + 6] = 0
         for f, v, a, side in self.fingers:
-            d.qpos[f], d.qvel[v] = 0, 0
-        hug.carry(m, d, self.points, self.AT, x, R)
+            d.qpos[f], d.qvel[v] = side * (self.shape.open - self.shape.rest), 0
+        hug.carry(m, d, self.points, self.AT, x, R, self.shape)
         mujoco.mj_forward(m, d)
 
     def go(self, watch=None):
