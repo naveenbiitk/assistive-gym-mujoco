@@ -642,5 +642,5 @@ class Hands(Hold):
     def row(self):
         p = self.peak
         return dict(held=round(self.held, 2), end=round(self.end, 2), loose=round(self.loose, 2), peak=round(p['all'], 1), cloth=round(p['cloth'], 1), robot=round(p['robot'], 1), hold=round(p['hold'], 1), edge=round(p['edge'], 1),
-                    traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), why=self.why,
+                    after=round(max(self.log.get((k, 'robot'), 0.0) for k in ('let go', 'leave', 'rest', 'sleeve let go')), 1), traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), why=self.why,
                     more='%s %s %.3f again %d' % (self.first, self.thought, self.room, getattr(self, 'again', 0)))

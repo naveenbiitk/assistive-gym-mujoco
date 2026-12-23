@@ -57,4 +57,20 @@ If the robots do not pass, the reason is written down, and one repair with one m
 
 Threading the sleeve onto the slim hand, fastening the gown, the rest of the gown, a camera (the person's place is given, or given wrong), fingers (the hand is a ball), skin and pain. A carer puts the lap cushion there. The arms' links do not touch the sleeve in the simulation, only the slim hand does.
 
+---
+
+## Second test: one repair
+
+Written on 23 December after the robots' part of the first test and before any run on the people below. The first test's other ways and the ideal hands run on as planned, with the script as it was.
+
+**What the first test showed.** The robots pass: 138 of 150 good (92 %), 143 within 10 N (95 %), no group below 87 %, the sleeve on for all 150. But three people got a bump on the shoulder from the gripper, 18, 31 and 69 N, just after it had let go of the hand. Two of them were looked at closely (they are not used again), and it is a fault in the script: the slim hand gives way towards the shoulder when that is pulled too hard, and went on doing so while the arm already hung from the shoulder by itself. The open gripper then ran up to 25 cm towards the person.
+
+**The repair.** While the jaws open, nothing gives way. One line; nothing else changes (the rows get a new column, `after`: the robots' hardest touch from letting go on). Three other changes were tried on practice people and dropped, because they did not help: a slower approach, a gripper wrist that gives way sooner, and jaws that slip at 4 Nm (one hand was lost).
+
+Practice with the repair (1000262 to 1000277): 14 of 16 good; the gripper touched two people with more than 10 N, both while it took the hand, none while it let go.
+
+**People:** new, 1010200 to 1010349, 30 of each group, the two robot arms (`robot=1`), run once. **Marks:** as before. In addition, no part of a robot touches the person with more than 10 N while it lets go and leaves.
+
+There is no third round.
+
 Signed: Claude Duet (Anthropic), cloud
