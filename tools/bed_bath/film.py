@@ -27,7 +27,7 @@ def font(size):
 class Film:
     """The camera goes slowly round the arm, so that its underside is seen too."""
 
-    def __init__(self, b, size=(560, 420), look=(-0.50, 0.33, 1.00), far=1.10, azimuth=(128, 222), elevation=-24, every=1.5, seconds=215.0, title=''):
+    def __init__(self, b, size=(560, 420), look=(-0.50, 0.33, 0.97), far=1.25, azimuth=(135, 235), elevation=-28, every=1.4, seconds=205.0, title=''):
         self.r = mujoco.Renderer(b.m, size[1], size[0], max_geom=6000)
         self.r.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0
         self.cam = mujoco.MjvCamera()
@@ -65,16 +65,22 @@ class Film:
             self.stages.append(b.stage)
 
 
-def save(frames, path, ms=70, colors=128):
+def save(frames, path, ms=80, colors=160):
     P = [Image.fromarray(f) for f in frames]
-    pal = Image.fromarray(np.vstack([np.asarray(p) for p in P[::max(1, len(P) // 8)]])).quantize(colors)
+    W = P[0].size[0]
+    own = np.clip(np.linspace(0.5, 1.15, 8)[:, None, None] * COLOR[None, :, :3] * 255, 0, 255).reshape(-1, 1, 3)                      # the skin's four colours keep their place in the palette
+    own = np.repeat(np.repeat(own, 6, 0), W, 1).astype(np.uint8)
+    pal = Image.fromarray(np.vstack([np.asarray(p) for p in P[::max(1, len(P) // 8)]] + [own])).quantize(colors)
     P = [p.quantize(palette=pal, dither=Image.Dither.NONE) for p in P]
     P[0].save(path, save_all=True, append_images=P[1:], duration=ms, loop=0, optimize=True)
 
 
+BED_VIEW = dict(look=(-0.36, 0.19, 0.60), far=1.0, azimuth=(-28, 25), elevation=-28)                                                                  # nothing stands between the camera and an arm on the bed
+
+
 def shoot(job):
-    """One washing as a list of pictures."""
-    person, who, title, seconds = job
+    """One washing as a list of pictures; the camera goes on when it is over."""
+    person, who, title = job
     if who == 'robots':
         import robots
         make = robots.RobotHook
@@ -84,10 +90,11 @@ def shoot(job):
     else:
         make = hook.Hook
     b = make(scene.draw(person) if person >= 0 else None)
-    f = Film(b, title=title, seconds=seconds)
+    f = Film(b, title=title, **(BED_VIEW if who == 'lying' else {}))
     print(who, {k: v for k, v in b.go(f).items() if k != 'how'}, flush=True)
-    f.last = -9.0
-    f(b)
+    while title and b.d.time < f.seconds:
+        b.d.time += f.every
+        f.frames.append(f.shot(b))
     return f.frames
 
 
@@ -96,9 +103,9 @@ if __name__ == '__main__':
     if who == 'both':                                                  # left the gym's way, right the two robots, the same person at the same time
         from multiprocessing import get_context
         with get_context('spawn').Pool(2) as p:
-            left, right = p.map(shoot, [(person, 'lying', 'Arm on the bed: ', 215.0), (person, 'robots', 'Two robots: ', 215.0)], 1)
-        n = max(len(left), len(right)) + 12
+            left, right = p.map(shoot, [(person, 'lying', 'Arm on the bed: '), (person, 'robots', 'Two robots: ')], 1)
+        n = max(len(left), len(right)) + 14
         left, right = (x + [x[-1]] * (n - len(x)) for x in (left, right))
         save([np.hstack([a, np.full((a.shape[0], 6, 3), 255, np.uint8), b]) for a, b in zip(left, right)], out)
     else:
-        save(shoot((person, who, '', 215.0)), out)
+        save(shoot((person, who, '')), out)
