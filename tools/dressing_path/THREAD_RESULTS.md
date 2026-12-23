@@ -2,8 +2,8 @@
 
 Plan and marks: `THREAD_PLAN.md`, committed before the test. 300 new people (404000 to 404299), each once, five robots, six kinds of arm and body, MuJoCo 4.2.0, laptop, simulation. Runs: `results/thread_test.csv`, `results/thread_fourfold.csv`; tables: `python -m tools.tuned_script.run --summarize FILE`.
 
-**Before.** Of the people whose sleeve did not go up, almost all had it not on the arm at all. Our script brought the middle of the whole sleeve to the finger tips. The opening then hung 7 to 9 cm too high, and passed beside the hand.
-**Changed, one thing.** The opening first goes in front of the finger tips, then 8 cm over the hand; then the old path goes on (`thread` in `teacher.py`). The robot's hand moves by where the opening hangs at rest, not where it swings at the moment.
+**Before.** Of the people whose sleeve did not go up, almost all had it not on the upper arm at all. Our script brought the middle of the whole sleeve to the finger tips. In the practice runs we looked at, the opening then hung 7 to 9 cm too high and passed beside the hand.
+**Changed, one thing.** The opening first goes in front of the finger tips, if it is more than 4 cm beside them, then towards a point 8 cm over the hand; then the old path goes on (`thread` in `teacher.py`). The robot's hand moves by a slow mean of where the opening hangs, not where it swings at the moment.
 **Result: positive, all four marks met.**
 
 | 300 people | Good | Not up | Too hard |
@@ -29,7 +29,7 @@ A run can be both not up and too hard. Good: the sleeve's middle at least 60 % u
 | arm's links ignored | 53 % (160) | 71 % (214) |
 | links aside (card 342) | 68 % (203) | **89 % (267)** |
 
-Each repairs another failure: links aside the force (too hard 82 to 30 people), the opening the sleeve that is not up (83 to 13). Together 111 people better, 4 worse.
+Links aside mostly repairs the force (too hard 82 to 30 people), the opening mostly the sleeve that is not up (83 to 13). Together 111 people better, 4 worse.
 
 | Robot (60 people each) | Neither | Links aside | Both |
 |---|---:|---:|---:|
@@ -48,10 +48,14 @@ Each repairs another failure: links aside the force (too hard 82 to 30 people), 
 | arm lower | 16 % (8) | 18 % (9) | **86 % (43)** |
 | elbow bends during the pull | 54 % (27) | 70 % (35) | **90 % (45)** |
 
-**What is left (33 people).** The Panda's own arm presses in 14 of its 15 misses, half of them with a high arm. That is also the one kind of scene that did not gain: arm higher 80 % (40) before, 76 % (38) now. In 5 runs the sleeve is still not on the arm. Two people have no start pose and count as failed in every row.
+**What is left (33 people).** The Panda's own arm presses in 14 of its 15 misses, half of them with a high arm. That is also the one kind of scene that did not gain: arm higher 80 % (40) before, 76 % (38) now. In 5 runs the sleeve is still not on the upper arm. Two people have no start pose and count as failed in every row.
 
-**Force.** Read ten times a second. At every physics step, measured on 120 people of card 342 with both versions, no run went over 10 N unseen (`results/every_step.csv`).
+**Force.** Read ten times a second. Read at every physics step on 117 people of card 342 with both versions, 234 runs, none went over 10 N unseen (`results/every_step.csv`). For the 300 people of this test it was not measured.
 
-**Not real.** The script knows where the sleeve's opening is; a real robot needs a camera that sees it. It knows the shape of the person's body when the links go aside. The person does not react.
+**Not real.** The new script is told one thing more than the old one: where the sleeve's opening is, not only its middle, both exactly. A real robot would have to find it, for example with a camera. It knows the shape of the person's body when the links go aside. The person does not react.
+
+**Known flaw, not repaired after the test.** When the way onto the hand takes longer than 3.5 s, a straight arm's pull starts up to 2.5 s later than needed (`teacher.py`, `late`).
+
+Reviewed by Codex (gpt-6.3-astra, medium) from the code and the CSVs: counts recomputed, the result holds; the text above has its corrections.
 
 Signed: Claude (Anthropic), on Naveen's laptop
