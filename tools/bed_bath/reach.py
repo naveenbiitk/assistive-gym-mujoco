@@ -1,4 +1,4 @@
-"""Could the robot do it with a plain sponge? python reach.py 710000 40 [procs]
+"""Could the robot do it with a plain sponge? python reach.py 720000 40 [procs]
 
 The arm is lifted by the first robot. Then, for each of the six lines round it, the washing robot looks for a posture from which a flat sponge at its wrist can follow that
 line without coming near the person, the bed or the other robot. It may start every line afresh, in both directions and with three lengths of stem, which is more than it could

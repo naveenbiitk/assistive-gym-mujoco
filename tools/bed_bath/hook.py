@@ -21,6 +21,7 @@ TILT = math.radians(30)
 OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm, for an upper arm of 3.5 cm radius
 LATE = 0.24, 0.16                                                      # m from the shoulder
 BLEND = 0.16                                                           # m
+CLEAR = 0.03                                                           # m: so far every corner of the hook stays from the arm while it turns round
 DEEP = 0.006                                                           # m: so deep the hand may dent the sponge
 AROUND = 0.10                                                          # m per rad
 LOSS, FINE = 30.0, 3.0                                                 # what a metre costs that the hook does not reach, all six lines together; the first way with a price below this is taken
@@ -173,11 +174,37 @@ class Hook(pad.Pad):
                     mujoco.mju_quat2Vel(w, q, 1.0)
                     n = np.linalg.norm(w)
                     return x0 + (x1 - x0) * ease(u), (about(w / n, n * ease(u)) if n > 1e-6 else np.eye(3)) @ about(R[:, 1], self.turns * math.pi * ease(u)) @ R
-                out.append(('it turns round', self.slow, turned, none, 0, None))
+                wider = self.wider(turned)
+                out.append(('it turns round', self.slow + 2 * np.linalg.norm(wider) / 0.2, lambda u, turned=turned, wider=wider: (turned(u)[0] + 4 * ease(u) * (1 - ease(u)) * wider, turned(u)[1]), none, 0, None))
                 out.append(('it comes', 1.2, lambda u, then=then: self.place(mid, out=OUT, back=self.behind * (1 - ease(u)), flip=True, how=then), none, 0, None))
             else:
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=self.behind * ease(u)), none, 0, None))
         return out
+
+    def wider(self, way):
+        """How much further away from the arm the middle of ``way`` has to be, so that no corner of the hook comes nearer than CLEAR to it."""
+        S, E, W = self.seen()
+        H = self.d.geom_xpos[self.gh]
+        A, U = np.array([S, E, W]), np.array([E - S, W - E, H - W])
+        w, a, r = self.half + THICK, ACROSS * PITCH / 2, np.array([self.ru, self.ru, self.rh])
+        P = np.array([(x, self.middle + y, z) for x, y in [(x, y) for x in np.linspace(-a, w, 5) for y in (-w, w)] + [(w, y) for y in np.linspace(-w, w, 5)[1:-1]] for z in (-a, 0, a)])
+        us = np.linspace(0, 1, 13)
+        at = [way(u) for u in us]
+        d = at[0][0] + at[-1][0] - (E + W)                             # square to the forearm, towards the hook
+        d -= (d @ (W - E)) * (W - E) / ((W - E) @ (W - E))
+        d /= np.linalg.norm(d)
+
+        def gap(u, x, R, far):
+            Q = x + 4 * ease(u) * (1 - ease(u)) * far * d + P @ R.T
+            t = np.clip(np.einsum('ijk,jk->ij', Q[:, None] - A[None], U) / (U * U).sum(1), 0, 1)
+            return float((np.linalg.norm(Q[:, None] - A[None] - t[:, :, None] * U[None], axis=2) - r).min())
+        ends = min(CLEAR, gap(0, *at[0], 0), gap(1, *at[-1], 0))
+        self.gap = []
+        for far in np.arange(0, 0.21, 0.01):
+            self.gap.append(min(gap(u, *p, far) for u, p in zip(us, at)))
+            if self.gap[-1] >= ends - 0.002:
+                break
+        return d * 0.01 * int(np.argmax(self.gap))
 
     def ready(self, x, R, watch):
         self.jump(self.d, x, R)

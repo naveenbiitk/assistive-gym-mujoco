@@ -9,9 +9,9 @@ from scene import BED, EDGE, PREFIX, SETTLE, Bath, cross, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
 FAR = 0.80                                                             # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
-BROAD = 1.22                                                           # a person so many times as thick as the usual one counts as very broad
-HOLDS = [(55, 95), (48, 95)]                      # degrees, how far up and out the arm can be held; the first is right for most
-LOWER = [(40, 95), (30, 95), (48, 95)]                       # beside a high chest there is more room at the armpit when the arm is held lower
+BROAD = 1.22, 1.10                                                     # a person more than so many times as thick as the usual one counts as very broad; and one whose elbow can be straightened
+HOLDS = [(55, 95), (62, 95), (48, 95)]                                 # degrees, how far up and out the arm can be held; the first is right for most
+LOWER = [(40, 95), (30, 95), (48, 95)]                                 # beside a high chest there is more room at the armpit when the arm is held lower
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
 STRAIGHT, PULL, MORE = math.radians(15), 50.0, 20.0                    # then it pulls gently until the elbow is as straight as this, or it feels this force, or for a heavy arm this much more than its weight (N)
 GENTLE = 400.0                                                         # N/m: the soft mount between gripper and hand
@@ -36,6 +36,11 @@ ROUND, SWING = 0.020, 0.045                                            # m, how 
 SPARE, BENT = 0.45, (50, 75)                                           # share, degrees: from the first bend on, and fully at the second
 SLACK = 0.010                                                          # m: the band is loose when the finger could close this much further (by its own reckoning)
 LAG = 0.02                                                             # s, over which the force at the band's root is averaged
+
+
+def broad(who):
+    """Is this someone with a high chest beside the arm? Then the arm is held lower and the washing robot stands further out."""
+    return who['thickness'] > BROAD[0 if who['bent'] else 1]
 
 
 def ease(u):
@@ -122,7 +127,7 @@ class Lifted(Bath):
             self.hold_peak = max(self.hold_peak, self.hold_now)
 
     def directions(self):
-        return LOWER if self.who['thickness'] > BROAD else HOLDS
+        return LOWER if broad(self.who) else HOLDS
 
     def lift_goal(self):
         S, E, W = self.seen()

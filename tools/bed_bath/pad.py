@@ -20,6 +20,7 @@ AWAY = 0.06                                                            # m: betw
 CLOSE = 0.015                                                          # m: so far above the skin it goes along the arm
 LINES, PASSES = 6, 3
 CORRECT, FAR = 0.30, 0.035                                             # s and m: how fast and how far the carrier goes after the force that it feels
+GIVE = 0.10                                                            # s: and faster where it presses too hard
 
 
 def sponge(p, name, at, n, rub):
@@ -85,7 +86,7 @@ class Pad(hands.Hug):
             n = p / want
             f = -GENTLE * self.d.qpos[self.mount[:3]]
             self.presses = felt = math.copysign(np.linalg.norm(f), f @ n)                                                               # all of it, also what the sponge drags and what pushes along the arm
-            self.more = min(FAR, max(-FAR, self.more + (want - felt) / GENTLE * dt / CORRECT))
+            self.more = min(FAR, max(-FAR, self.more + (want - felt) / GENTLE * dt / (CORRECT if felt < want else GIVE)))
             p = p / GENTLE + self.more * n
         else:
             self.more *= 1 - dt / CORRECT

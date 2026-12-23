@@ -244,7 +244,8 @@ class Bath:
             self.pushed[touched] += p[touched] * v[touched] * dt
             self.hardest = np.maximum(self.hardest, p)
         q = self.d.qpos[self.adr]
-        self.beyond = max(self.beyond, float(np.max(np.maximum(self.range[0] - q, q - self.range[1]))))
+        if self.stage != 'the arm lies':                               # not while the simulated arm still drops onto the bed at the very start
+            self.beyond = max(self.beyond, float(np.max(np.maximum(self.range[0] - q, q - self.range[1]))))
         self.idle = np.where(touched, 0.0, self.idle + dt)
         self.close_pass(self.idle > 0.15)
 

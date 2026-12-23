@@ -344,7 +344,7 @@ class TwoRobots:
             self.down = pointing(HOLD['down'])
             self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
         else:
-            self.stand = {**WASH, **WIDE} if self.who['thickness'] > hands.BROAD else WASH
+            self.stand = {**WASH, **WIDE} if hands.broad(self.who) else WASH
             self.washes = r = Robot('washer', self.stand['base'], self.stand['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
         return r.build(s)
 

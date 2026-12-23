@@ -1,4 +1,4 @@
-"""Films one washing: python film.py out.gif [person] [robots|hands] . Skin that still has to be washed is shown brown, half washed yellow, washed blue."""
+"""Films one washing: python film.py out.gif [person] [both|robots|hands|lying]. Skin that still has to be washed is shown brown, half washed yellow, washed blue."""
 import os
 import sys
 
@@ -72,14 +72,33 @@ def save(frames, path, ms=70, colors=128):
     P[0].save(path, save_all=True, append_images=P[1:], duration=ms, loop=0, optimize=True)
 
 
-if __name__ == '__main__':
-    out, person, who = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else -1, sys.argv[3] if len(sys.argv) > 3 else 'robots'
+def shoot(job):
+    """One washing as a list of pictures."""
+    person, who, title, seconds = job
     if who == 'robots':
         import robots
         make = robots.RobotHook
+    elif who == 'lying':
+        import pad
+        make = pad.PadLying
     else:
         make = hook.Hook
     b = make(scene.draw(person) if person >= 0 else None)
-    f = Film(b)
-    print(b.go(f))
-    save(f.frames, out)
+    f = Film(b, title=title, seconds=seconds)
+    print(who, {k: v for k, v in b.go(f).items() if k != 'how'}, flush=True)
+    f.last = -9.0
+    f(b)
+    return f.frames
+
+
+if __name__ == '__main__':
+    out, person, who = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else -1, sys.argv[3] if len(sys.argv) > 3 else 'both'
+    if who == 'both':                                                  # left the gym's way, right the two robots, the same person at the same time
+        from multiprocessing import get_context
+        with get_context('spawn').Pool(2) as p:
+            left, right = p.map(shoot, [(person, 'lying', 'Arm on the bed: ', 215.0), (person, 'robots', 'Two robots: ', 215.0)], 1)
+        n = max(len(left), len(right)) + 12
+        left, right = (x + [x[-1]] * (n - len(x)) for x in (left, right))
+        save([np.hstack([a, np.full((a.shape[0], 6, 3), 255, np.uint8), b]) for a, b in zip(left, right)], out)
+    else:
+        save(shoot((person, who, '', 215.0)), out)
