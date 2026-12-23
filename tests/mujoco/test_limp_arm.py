@@ -31,6 +31,22 @@ def test_a_limp_arm_hangs_with_its_own_weight_on_the_shoulder():
     assert np.mean(pull) == pytest.approx(s.arm_weight, rel=0.03)
 
 
+def test_pressed_things_do_not_creep():
+    """Without this pair of settings pressed cloth slides as if it were oiled (card #381)."""
+    m = Scene(draw(PERSON)).m
+    assert m.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC and m.opt.impratio == 100
+
+
+def test_the_arm_rests_against_the_trunk_and_not_in_it():
+    who = draw(1000131)                                                    # thick arms, beside the chair
+    deep = []
+    for flesh in (0.0, 0.04):
+        s = Scene({**who, 'flesh': flesh}, cloth=False)
+        s.settle()
+        deep.append(-mujoco.mj_geomDistance(s.m, s.d, s.m.geom('human/chest').id, s.gu, 0.3, None))
+    assert deep[0] > 0.028 and deep[1] < 0.025
+
+
 def test_the_sleeve_is_only_on_the_arm_when_the_whole_ring_is_round_it():
     s = Scene(draw(PERSON))
     S, E, W, H = s.arm()
@@ -62,6 +78,16 @@ def test_the_cup_fits_the_hand():
     for r in (0.030, 0.0349, 0.045):
         c = slim.cup(r)
         assert r < c <= r + 0.0061 and slim.opened(c) > 0
+
+
+def test_the_jaws_only_count_a_hand_they_are_round():
+    class Data:
+        qpos = np.zeros(2)
+    j = object.__new__(slim.Jaws)
+    j.adr, d = [0, 1], Data()
+    for wide, locked, there in ((0.02, True, True), (0.19, True, False), (-0.3, True, False), (0.02, False, False)):
+        j.locked, d.qpos[:] = locked, wide
+        assert j.on_hand(d) == there
 
 
 def test_small_vector_helpers():

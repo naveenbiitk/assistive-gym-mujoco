@@ -26,7 +26,8 @@ ARMS = dict(base_a=(0.60, -0.93, 0.28), rest_a=(-0.79, 0.0, -1.05, -2.81, -1.42,
             long=0.38,                                                 # m: the slim hand's tube; shorter than the ideal hands', for the wrist's sake
             stem=0.33, lean=(0.79, -0.30),                             # m; the stem's way from the clamp: this much out and forward for one up
             damp_a=130.0, turn_a=6.0, spring_b=2000.0, damp_b=160.0, most_b=40.0, twist_b=60.0, turn_b=6.0, wrist_b=8.0,         # N s/m, Nm s/rad, N/m, N, Nm/rad, Nm
-            near=0.06, off=400.0, spare=20.0, slow=1.5)                # m, N/m: links are pushed away from what is nearer than this; Nm/rad, Nm s/rad: the spare joint
+            near=0.06, off=400.0, spare=20.0, slow=1.5,                # m, N/m: links are pushed away from what is nearer than this; Nm/rad, Nm s/rad: the spare joint
+            last=0.015, stiff=5000.0)                                     # m, N/m: nearer than this the whole arm gives way, not only its spare joint
 MARGIN = 0.07
 
 
@@ -105,10 +106,10 @@ class Robot:
         mujoco.mj_jac(m, d, self.jp, self.jr, d.xpos[self.tool] if at is None else at, self.tool)
         return np.vstack([self.jp[:, self.dof], self.jr[:, self.dof]])
 
-    def clear(self, m, d, near, wrong=np.zeros(3)):
+    def clear(self, m, d, near, wrong=np.zeros(3), last=0.0):
         """The joint-space direction (1/m as a spring's stretch, summed) that takes the links away from whatever is nearer than ``near``; keeps the least room.
-        ``wrong``: the person is taken to be this far from where they are."""
-        g, out, least = d.contact.geom[:d.ncon], np.zeros(7), 9.0
+        ``wrong``: the person is taken to be this far from where they are. ``self.flee``: the same for what is nearer than ``last``."""
+        g, out, least, self.flee = d.contact.geom[:d.ncon], np.zeros(7), 9.0, np.zeros(7)
         mine = self.links[g]
         for i in np.flatnonzero(mine[:, 0] ^ mine[:, 1]):
             c = d.contact[i]
@@ -119,6 +120,7 @@ class Robot:
             if gap < near:
                 mujoco.mj_jac(m, d, self.jk, None, c.pos, int(m.geom_bodyid[g[i, k]]))
                 out += (near - gap) * (away @ self.jk[:, self.dof])
+                self.flee += max(0.0, last - gap) * (away @ self.jk[:, self.dof])
         self.room = least
         return out
 
@@ -143,7 +145,7 @@ class Robot:
         d.qpos[self.adr] = np.clip(d.qpos[self.adr] + dq, -LIMIT + 0.03, LIMIT - 0.03)
         return float(np.linalg.norm(e[:3])), float(np.linalg.norm(e[3:]))
 
-    def settle(self, m, d, x, R, tries=14):
+    def settle(self, m, d, x, R, tries=60):
         """The posture to start in: of several, one that reaches the tool's place, far from the joints' ends and from everything else, and near the usual posture."""
         rng, best = np.random.default_rng(369), None
         for k in range(tries):
@@ -162,12 +164,14 @@ class Robot:
             bad = 20 * e[0] + 4 * e[1] + 10 * max(0.0, 0.03 - self.room) + 2 * max(0.0, 0.15 - float(np.min(1 - np.abs(q) / LIMIT))) + 0.1 * float(np.linalg.norm(q - self.rest))
             if best is None or bad < best[0]:
                 best = bad, q
+            if k >= 13 and best[0] < 0.25:
+                break
         return best[1]
 
     def push(self, m, d, wrench, at, away, w):
         """The joints' torques that push with ``wrench`` (N and Nm) at the tool's point ``at``, keep the links clear and the spare joint calm."""
         J, q, v = self.jacobian(m, d, at), d.qpos[self.adr], d.qvel[self.dof]
-        t = J.T @ wrench + self.spare(J, w['spare'] * self.wishes(q, 0 * away) + w['off'] * away - 8.0 * w['slow'] * v) - w['slow'] * v
+        t = J.T @ wrench + self.spare(J, w['spare'] * self.wishes(q, 0 * away) + w['off'] * away - 8.0 * w['slow'] * v) - w['slow'] * v + w['stiff'] * self.flee
         d.ctrl[self.act] = np.clip(t, -TORQUE, TORQUE)
         self.tried, self.fast = np.maximum(self.tried, np.abs(t) / TORQUE), np.maximum(self.fast, np.abs(v) / FASTEST)
 
@@ -241,7 +245,7 @@ class Arms(Hands):
     def lead(self, goal, R):
         w = self.arms
         if self.ticks % 5 == 0:                                        # 100 times a second they look round
-            self.away = [r.clear(self.m, self.d, w['near'], self.wrong) for r in (self.a, self.b)]
+            self.away = [r.clear(self.m, self.d, w['near'], self.wrong, w['last']) for r in (self.a, self.b)]
             self.least = [min(x, r.room) for x, r in zip(getattr(self, 'least', (9.0, 9.0)), (self.a, self.b))]
         self.ticks += 1
         for r, x in zip((self.a, self.b), self.wrists(self.root(goal, R, self.jaws.bent), R)):

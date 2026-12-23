@@ -21,7 +21,7 @@ assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only,
 STEP, CUSHION = 0.002, 0.015                                    # s; m, half the cushion's thickness
 JOINTS = group_joints('left_arm')
 GROUPS = ('usual', 'thick arms', 'elbow stays bent', 'stiff shoulder', 'spasms')
-USUAL = dict(person=-1, group='usual', body='real', impratio=100.0, gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
+USUAL = dict(person=-1, group='usual', body='real', impratio=100.0, flesh=0.04, gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
 SKIN, TOOL_BIT = [0.80, 0.62, 0.50, 1], 8
 
 
@@ -151,6 +151,12 @@ class Scene:
         s.body(PREFIX + 'left_forearm').add_geom(name=PREFIX + 'left_wrist', type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[min(0.85 * r, 0.68 * R), 0, 0], mass=0.0, rgba=SKIN,
                                                  fromto=[0, 0, z + 1.2 * r, 0, 0, z - 0.4 * r], friction=[0.4, 0.005, 0.0001], solref=[0.02, 1], conaffinity=1 | TOOL_BIT)
         s.add_exclude(bodyname1=PREFIX + 'chest', bodyname2=PREFIX + 'left_upperarm')           # thick bodies overlap here from the start
+        if w['flesh']:                                           # but the arm does not go through the trunk: it comes to rest against it, and the flesh gives way over this depth (m)
+            for k in ('chest', 'waist'):
+                c = s.geom(PREFIX + k)
+                c.parent.add_geom(name=PREFIX + k + '_flesh', type=c.type, pos=c.pos, quat=c.quat, size=c.size, fromto=c.fromto, mass=0.0, contype=0, conaffinity=0, group=4)
+                s.add_pair(name=k + '_arm', geomname1=PREFIX + k + '_flesh', geomname2=PREFIX + 'left_upperarm', condim=3, friction=[0.3, 0.3, 0.005, 0.0001, 0.0001],
+                           solref=[0.04, 1], solimp=[0.05, 0.95, w['flesh'], 0.5, 2])
         t = s.body(PREFIX + 'left_thigh')                        # a flat cushion on the lap, as carers put it under a weak arm
         front = -float(np.array(thigh(w['gender'], 1.0, w['thickness'], w['height']))[:, 1].min()) if w['body'] == 'real' else float(s.geom(PREFIX + 'left_thigh').size[0])
         half, long = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos))), float(s.body(PREFIX + 'left_shin').pos[2])

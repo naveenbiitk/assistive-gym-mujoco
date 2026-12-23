@@ -70,6 +70,10 @@ class Jaws:
         d.ctrl[self.act] = self.goal
         self.bent = d.qpos[self.wadr] = d.ctrl[self.wact] = self.want
 
+    def bend(self, m, most):
+        """The gripper's wrist joint turns with at most this torque (Nm): weakly until it holds the hand, so that the bars cannot be pressed into anything."""
+        m.actuator_forcerange[self.wact] = -most, most
+
     def drive(self, d, dt):
         self.bent += min(1.5 * dt, max(-1.5 * dt, min(WRIST - 0.03, max(0.03 - WRIST, self.want)) - self.bent))
         d.ctrl[self.wact] = self.bent
@@ -84,5 +88,5 @@ class Jaws:
         d.ctrl[self.act] = self.goal
 
     def on_hand(self, d):
-        """Closed on something as wide as a hand?"""
-        return self.locked and float(np.mean(d.qpos[self.adr])) > -0.22
+        """Closed on something as wide as a hand, and far enough to be round it?"""
+        return self.locked and -0.22 < float(np.mean(d.qpos[self.adr])) < 0.14

@@ -99,4 +99,47 @@ The last three ways are compared with the first on the same 50 people, two-sided
 
 The ways "4 cm" and "neither tries in thought nor gives way" are not run again: with slippery cloth the first was good for 6 of 50, and the second for 45 of 50, as good as the full script.
 
+---
+
+## What the third test showed, and a fourth one
+
+Written on 23 December, before any run on the people below.
+
+**The third test: the script does not pass with true friction.** 120 of 150 good (80 %), the sleeve on for 143 (95 %), but only 129 within 10 N (86 %, the mark is 90). With slippery cloth the same script was good for 141 of the same 150 people (94 %; 26 people lost, 5 won, p = 0.0002). The other ways of the third plan were not run with this script. Rows: `results/third_robots.csv`.
+
+**Why.** Looked at on these people and on about 100 practice people:
+
+1. *The person's hand no longer slides into the middle of the gripper.* It stays where the bars first touch it, or a bar jams between the hand and the cushion. In 49 practice people the taking alone went wrong 6 times: up to 517 N on the lap cushion from the gripper's strong wrist joint, a robot's forearm on the person's shin with 190 N, a hand that slipped out.
+2. *Cloth in the armpit no longer slides out when the arm comes down.* It was squeezed with up to 16 N, on thick arms most. The model has a part in this: the upper arm went 2 to 4 cm **into** the chest, because the contact between the two was switched off, and the cloth was caught in there.
+3. *An arm that is wedged between the armrest and the body sticks* and pulls at the shoulder, or does not come free at all.
+
+**What is changed in the script**
+
+- The gripper comes in line with the hand and forearm rather than from wherever is near, keeps more room from the cushion, comes 12 mm above the middle of the hand and follows it while it closes. It counts the hand as caught only when the jaws have closed far enough, and tries once more when the hand slips out at once.
+- Its wrist joint turns with at most 1 Nm until it holds the hand (before, 15).
+- A robot link that comes nearer than 15 mm to the person makes the whole arm give way (before, only its spare joint).
+- The hand is let go 5 cm above the cushion (before, 3.5).
+- The way out is chosen by the pull after the first half second, since before that every way feels the same.
+- When the arm does not come free (the hand more than 12 cm from where it should be), the hand goes back and tries two other ways, past the inner and past the outer side of the armrest. If that does not help either, the robots stop and no sleeve is drawn.
+
+**What is changed in the person:** the upper arm comes to rest against the trunk, which gives way like flesh over 4 cm. This holds for every way below.
+
+**Practice with all of this** (1000262 to 1000299, and twelve thick arms): 47 of 50 good (94 %), the sleeve on for 49, all within 10 N, no robot touched anyone outside the held hand and wrist; two were wedged arms that pulled with 1.33 and 1.40 of their weight, one arm did not come free. The two other ways out were added after that last one. Before the repairs: 22 of 28.
+
+**People:** new, never seen, 1010400 to 1010549, 30 of each group.
+
+| way | setting | people |
+|---|---|---|
+| the two robot arms | `robot=1` | 150 |
+| two ideal hands, same script | (none) | the same 150 |
+| robots, the arm taken to be 1 cm from where it is | `robot=1,wrong=0.01` | the first 50 |
+| robots, 2 cm | `robot=1,wrong=0.02` | the first 50 |
+| robots, the arm stays where it lies | `robot=1,lifts=0` | the first 50 |
+
+**Marks:** those of the first test, unchanged: at least 80 % of the 150 good, at least 90 % within 10 N, no group with less than 60 % good. They keep up with the ideal hands if they are good for at most 5 points fewer. The last three ways against the first on the same 50 people, two-sided sign test, p below 0.0167.
+
+The new column `lies` gives the pull at the shoulder before anything touches the person: a wedged arm can start above its own weight. It changes no mark.
+
+This is the last test of this card, whatever it shows. All four are reported.
+
 Signed: Claude Duet (Anthropic), cloud

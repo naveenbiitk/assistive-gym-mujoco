@@ -23,14 +23,16 @@ WAY = dict(straight=0.88, below=-10.0, out=20.0,          # where the hand is he
            most=0.80, feel=1, yields=0.15, back=0.02,    # it gives way when the shoulder is pulled with more than this share of the arm's weight, at most so fast; and returns so fast (m/s)
            raise_to=1.31,                                # rad: the upper arm is not lifted further than this from hanging straight down (75 degrees)
            light=4.0,                                    # N: the most it pushes before it holds the hand
-           above=0.035,                                  # m: the hand is let go this high above the cushion
+           above=0.050,                                  # m: the hand is let go this high above the cushion
            strong=1.2,                                   # the slim hand never pushes or pulls with more than this times the arm's weight
+           rise=0.012, weak=1.0,                         # m: the cup comes this far above the middle of the hand; Nm: its wrist joint, until it holds the hand
            aims=0.5, first=1.5,                          # rad: how far the cup follows the wrist while the jaws close; Nm: how hard they hold until the arm is lifted
            think=1, lifts=1, draws=1, tube=0.018, long=0.45, wrong=0.0)
 BEHIND = 0.05                                             # m: the sleeve waits this far behind the slim hand's wrist joint
 FROM = np.array([0.75, -1.05, 0.71])                       # m: the slim hand is carried from about here: the shoulder of the first robot arm
 LEGS = np.array([[0, 0, 0.05], [0.06, 0, 0.05], [0.03, -0.05, 0.05]])                       # m: up, out, forward: how a lying or hanging arm is freed first
-TRIES = ((0, 0), (2, 0), (-2, 0), (0, 2), (0, -2), (2.5, 2.5), (-2.5, 2.5), (2.5, -2.5), (-2.5, -2.5))       # cm
+FREE = np.array([[-0.08, -0.12, 0.03], [0.12, -0.06, 0.03]])      # m: how an elbow comes out from behind the armrest: past its inner side, past its outer side
+TRIES = ((0, 0), (0, 1), (2, 0), (-2, 0), (0, 2), (0, -2), (2.5, 2.5), (-2.5, 2.5), (2.5, -2.5), (-2.5, -2.5))       # cm
 BOWS = (0, 15, -15, 30, -30, 45, 60)                     # degrees: how far the hand goes round on the way, to pass the armrest
 
 
@@ -140,7 +142,7 @@ class Hold(Scene):
             self.at = way(smooth(k / n)) if k >= 0 else x + smooth(1 + k / first) * leg if k >= -first else x
             self.control()
             mujoco.mj_step(self.m, self.d)
-            if k % 10 == 0 and k > -first:                                                 # what the wrong angles press at the start does not count
+            if k % 10 == 0 and k > 250 - first:                                            # what an arm that is wedged in somewhere feels before it moves is the same for every way
                 bad = max(bad, float(self.d.sensordata[self.sensor + 2]) / self.guess, 1.0 + 10 * (float(norm(self.at - self.d.geom_xpos[self.gh])) - 0.06 - self.give),
                           0.9 + 3.0 * (self.raised() - 1.4))                                # nor is the elbow lifted above the shoulder
             if bad > most:
@@ -202,7 +204,7 @@ class Reach(Scene):
                         if abs(bent) > slim.WRIST - 0.05:
                             continue
                         c = ahead(R, bent)
-                        score = (-0.006 * abs(R[:, 0] @ fore) - 0.006 * abs(R[:, 0] @ palm) - 0.012 * float(np.arccos(clip(c @ out, -1, 1))) - 0.002 * abs(bent)
+                        score = (-0.02 * (abs(R[:, 0] @ fore) + abs(R[:, 0] @ palm)) - 0.012 * float(np.arccos(clip(c @ out, -1, 1))) - 0.002 * abs(bent)
                                  - 5e-5 * abs(down - 15) - 3e-5 * abs(side))
                         far = float(norm(H - (self.cup + slim.ROOT) * c - (self.who['long'] + 0.12) * a - FROM))          # from the side where the arm that carries it can reach
                         score -= 0.20 * max(0.0, far - 0.72)
@@ -215,7 +217,7 @@ class Reach(Scene):
                                 break
                         else:
                             least = min(least, self.room(H, R, bent, 0.0, [self.gh]) + 0.005)
-                        score += min(least, 0.012) - 4 * max(0.0, 0.004 - least)
+                        score += min(least, 0.012) - 8 * max(0.0, 0.004 - least)
                         if found is None or score > found[0]:
                             found = score, R, bent, least
         return found[1:]
@@ -523,19 +525,32 @@ class Hands(Hold):
         self.d.time, self.held, self.end, self.steps, self.hardest = 0.0, -2.0, -2.0, 0, 0.0
         ok = self.go('hang', 0.8)
         self.first = self.thought = (0, 0, 0)
-        ok = ok and self.grasp()
-        self.at = self.slim_at()[0]
-        self.take()
-        if ok and w['lifts']:
+        for self.takes in (1, 2, 3):
+            ok = ok and self.grasp()
+            self.at = self.slim_at()[0]
+            self.take()
+            if not ok or not w['lifts']:
+                break
             x = self.hold_place()
             (leg, bow), x0, S = self.think(x, LEGS), self.at.copy(), self.seen()[0]
             self.still, self.toward = self.thought[1] == 0, (S - x) * [1, 1, 0.3] / norm((S - x) * [1, 1, 0.3])     # the tube need not turn with a hanging arm: its wrist joint does
             ok = self.go('lift the arm', 1.2, lambda u: x0 + u * leg, self.riding)                                       # free of what it lies on or under first
+            if ok or self.takes == 3 or not self.why.startswith('hand lost'):
+                break
+            self.why, ok = '', self.let_be()                                                                     # it slipped out while it still lay there: once more
+        if ok and w['lifts']:
             self.still, self.first, self.jaws.hard = False, self.thought, slim.SQUEEZE[1]
-            way, far = self.sweep(self.at, x, bow)
-            ok = ok and self.go('lift the arm', max(2.0, far / w['lift'] * 1.5), way, self.riding)
-            self.toward = None
+            for self.frees in (0, 1, 2):
+                way, far = self.sweep(self.at, x, bow)
+                ok = ok and self.go('lift the arm', max(2.0, far / w['lift'] * 1.5), way, self.riding, self.stuck)
+                self.toward = None
+                if not ok or self.frees == len(FREE) or not self.stuck():
+                    break
+                way, far = self.sweep(self.at, x0, 0)                                  # the elbow is wedged behind the armrest: all the way back, and out another way
+                ok = self.go('lift the arm', max(2.0, far / w['lift'] * 1.5), way, self.riding) and self.go('lift the arm', 2.0, lambda u: x0 + u * FREE[self.frees], self.riding)
             ok = ok and self.go('wait', 0.8, clamp=self.riding)
+            if ok and self.stuck():                                                    # no sleeve is drawn over an arm that is not where it should be
+                self.why, ok = 'the arm did not come free', False
         if ok and w['draws']:
             ok = self.draw()
         self.held = self.up() if ok else -2.0
@@ -548,19 +563,34 @@ class Hands(Hold):
             self.loose = self.up() if self.go('sleeve let go', 1.5) else -2.0
         return self
 
+    def stuck(self):
+        """The hand stays far behind where it is led."""
+        return norm(self.last - self.slim_at()[0]) > 0.12
+
+    def let_be(self):
+        """The slim hand opens and goes back a little."""
+        self.R, self.jaws.want = self.tube_at()[1], float(self.d.qpos[self.jaws.wadr])
+        self.take(False)
+        self.jaws.closing, x = False, self.slim_at()[0]
+        return self.go('take the hand', 1.0, lambda u: (x - 0.12 * u * ahead(self.R, self.jaws.want), self.R), self.riding)
+
     def grasp(self):
         """The slim hand goes to the person's hand, wherever that is now, and closes. If the jaws close on nothing it goes back and tries again a little beside that: 2 cm to
         each side, then 3.5 cm off to the corners."""
+        w = self.way
+        self.jaws.bend(self.m, w['weak'])
         for self.tries, aside in enumerate(TRIES, 1):
             aside = 0.01 * (aside[0] * self.R[:, 0] + aside[1] * cross(self.R[:, 0], ahead(self.R, self.jaws.want)))
             self.planned = self.jaws.want if self.tries == 1 else self.planned
-            near = lambda u: (self.seen()[3] + aside + [0, 0, 0.005] - 0.12 * (1 - u) * ahead(self.R, self.jaws.want), self.R)     # noqa: E731
+            near = lambda u: (self.seen()[3] + aside + [0, 0, w['rise']] - 0.12 * (1 - u) * ahead(self.R, self.jaws.want), self.R)     # noqa: E731
             if not self.go('take the hand', 1.2, near, self.riding):
                 return False
             self.jaws.closing, self.jaws.hard = True, self.way['first']
-            if not self.go('take the hand', 2.0, clamp=self.riding, until=lambda: self.aim() or self.jaws.locked):
+            there = lambda u: (self.seen()[3] + aside + [0, 0, w['rise']], self.R)          # noqa: E731    the hand moves when the jaws touch it: they stay with it
+            if not self.go('take the hand', 2.0, there, self.riding, until=lambda: self.aim() or self.jaws.locked):
                 return False
             if self.jaws.on_hand(self.d) and norm(self.arm()[3] - self.slim_at()[0]) < 0.02:            # the jaws and the palm feel it
+                self.jaws.bend(self.m, slim.LOCK)
                 return True
             self.jaws.closing = False
             x = self.at.copy()
@@ -647,5 +677,5 @@ class Hands(Hold):
     def row(self):
         p = self.peak
         return dict(held=round(self.held, 2), end=round(self.end, 2), loose=round(self.loose, 2), peak=round(p['all'], 1), cloth=round(p['cloth'], 1), robot=round(p['robot'], 1), hold=round(p['hold'], 1), edge=round(p['edge'], 1),
-                    after=round(max(self.log.get((k, 'robot'), 0.0) for k in ('let go', 'leave', 'rest', 'sleeve let go')), 1), traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), tug=round(self.hardest, 1), why=self.why,
-                    more='%s %s %.3f again %d' % (self.first, self.thought, self.room, getattr(self, 'again', 0)))
+                    after=round(max(self.log.get((k, 'robot'), 0.0) for k in ('let go', 'leave', 'rest', 'sleeve let go')), 1), traction=round(p['traction'] / self.arm_weight, 2), lies=round(self.log.get(('hang', 'traction'), 0.0) / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), tug=round(self.hardest, 1), why=self.why,
+                    more='%s %s %.3f again %d tries %d %d' % (self.first, self.thought, self.room, getattr(self, 'again', 0), getattr(self, 'takes', 0), getattr(self, 'tries', 0)))
