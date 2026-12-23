@@ -1,0 +1,1201 @@
+robot,cond,way,person,up,peak_n,steps,error,cloth_n,robot_n,moved_mm
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432228,0.67,0.74,200,,0.74,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432228,0.67,0.74,200,,0.74,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432000,0.542,30.97,200,,2.92,29.33,0.6
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432000,0.687,25.68,200,,0.77,25.0,0.1
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432000,0.687,25.68,200,,0.77,25.0,0.1
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432000,0.688,0.65,200,,0.65,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432000,0.688,0.65,200,,0.65,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432012,0.543,29.15,200,,1.96,28.42,0.4
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432012,0.692,0.75,200,,0.75,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432012,0.692,0.75,200,,0.75,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432012,0.698,0.65,200,,0.65,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432012,0.698,0.65,200,,0.65,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432024,0.696,34.93,200,,1.58,34.23,0.4
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432024,0.727,1.15,200,,1.15,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432024,0.727,1.15,200,,1.15,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432024,0.717,1.52,200,,1.52,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432024,0.717,1.52,200,,1.52,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432036,0.695,1.32,200,,1.32,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432036,0.698,1.44,200,,1.44,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432036,0.698,1.44,200,,1.44,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432036,0.686,0.69,200,,0.69,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432036,0.686,0.69,200,,0.69,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432048,0.691,33.85,200,,2.52,32.49,1.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432048,0.854,2.74,200,,2.74,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432048,0.854,2.74,200,,2.74,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432048,0.684,1.3,200,,1.3,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432048,0.684,1.3,200,,1.3,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432060,0.712,0.96,200,,0.96,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432060,0.707,0.91,200,,0.91,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432060,0.707,0.91,200,,0.91,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432192,0.707,1.53,200,,1.53,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432204,0.71,1.48,200,,1.48,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432204,0.709,1.12,200,,1.12,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432204,0.709,1.12,200,,1.12,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432204,0.673,0.67,200,,0.67,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432204,0.673,0.67,200,,0.67,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432216,0.685,31.18,200,,1.49,30.69,2.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432216,0.692,1.32,200,,1.32,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432216,0.692,1.32,200,,1.32,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432216,0.508,34.75,200,,2.41,34.04,0.2
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432216,0.508,34.75,200,,2.41,34.04,0.2
+Panda,nominal,hand|thread=0.08|limits=0.5,432228,0.718,0.68,200,,0.68,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432228,0.718,0.68,200,,0.68,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432228,0.718,0.68,200,,0.68,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432060,0.699,0.79,200,,0.79,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432060,0.699,0.79,200,,0.79,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432072,0.694,33.4,200,,0.82,32.66,0.1
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432072,0.693,0.84,200,,0.84,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432072,0.693,0.84,200,,0.84,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432072,0.697,1.07,200,,1.07,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432072,0.697,1.07,200,,1.07,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432084,0.637,38.67,200,,3.9,35.09,0.2
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432084,0.685,1.43,200,,1.43,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432084,0.685,1.43,200,,1.43,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432084,0.716,1.34,200,,1.34,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432084,0.716,1.34,200,,1.34,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432096,0.689,1.34,200,,1.34,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432096,0.689,1.37,200,,1.37,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432096,0.691,0.95,200,,0.95,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432096,0.709,4.49,200,,4.49,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432096,0.709,4.49,200,,4.49,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432108,0.674,0.96,200,,0.96,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432108,0.674,0.96,200,,0.96,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432108,0.674,0.96,200,,0.96,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432108,0.772,1.52,200,,1.52,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432108,0.772,1.52,200,,1.52,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432120,0.843,2.03,200,,2.03,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432120,0.843,2.05,200,,2.05,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432120,0.843,2.05,200,,2.05,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432120,0.685,1.27,200,,1.27,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432120,0.685,1.27,200,,1.27,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432132,0.695,1.2,200,,1.2,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432001,0.681,0.78,200,,0.78,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432001,0.681,0.78,200,,0.78,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432001,0.681,0.78,200,,0.78,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432001,0.731,0.83,200,,0.83,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432001,0.731,0.83,200,,0.83,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432013,0.734,1.44,200,,1.44,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432013,0.705,1.17,200,,1.17,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432013,0.75,1.44,200,,1.44,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432013,0.702,1.32,200,,1.32,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432013,0.702,1.32,200,,1.32,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432025,0.692,1.0,200,,1.0,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432025,0.708,1.1,200,,1.1,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432025,0.692,1.0,200,,1.0,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432025,0.7,0.99,200,,0.99,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432132,0.692,0.84,200,,0.84,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432132,0.692,0.84,200,,0.84,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432132,0.693,0.97,200,,0.97,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432132,0.693,0.97,200,,0.97,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432144,0.675,32.95,200,,1.31,31.9,0.7
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432144,0.685,1.31,200,,1.31,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432144,0.685,1.31,200,,1.31,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432144,0.695,0.88,200,,0.88,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432144,0.695,0.88,200,,0.88,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432156,0.684,0.85,200,,0.85,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432156,0.684,0.85,200,,0.85,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432156,0.684,0.85,200,,0.85,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432156,0.683,0.85,200,,0.85,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432156,0.683,0.85,200,,0.85,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432168,0.699,32.59,200,,1.9,32.07,1.3
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432168,0.694,1.1,200,,1.1,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432168,0.694,1.1,200,,1.1,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432168,0.704,0.98,200,,0.98,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432168,0.704,0.98,200,,0.98,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432180,0.705,1.79,200,,1.79,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432180,0.771,2.52,200,,2.52,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432180,0.683,1.76,200,,1.76,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432180,0.717,1.77,200,,1.77,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432180,0.717,1.77,200,,1.77,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5,432192,0.681,0.93,200,,0.93,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|look=12,432192,0.681,0.93,200,,0.93,0.0,0.0
+Panda,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432192,0.681,0.92,200,,0.92,0.0,0.0
+Panda,nominal,hand|thread=0.08|healthy=1|look=12,432192,0.707,1.53,200,,1.53,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432229,0.696,0.88,200,,0.88,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432229,0.696,0.88,200,,0.88,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432061,0.685,1.11,200,,1.11,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432061,0.685,1.11,200,,1.11,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432073,0.69,0.99,200,,0.99,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432073,0.69,0.99,200,,0.99,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432073,0.687,1.08,200,,1.08,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432073,0.662,0.8,200,,0.8,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432073,0.662,0.8,200,,0.8,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432085,0.698,0.84,200,,0.84,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432085,0.698,0.84,200,,0.84,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432085,0.696,0.84,200,,0.84,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432085,0.675,0.59,200,,0.59,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432085,0.675,0.59,200,,0.59,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432097,0.847,1.42,200,,1.42,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432097,0.847,1.42,200,,1.42,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432133,0.707,1.01,200,,1.01,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432133,0.707,1.03,200,,1.03,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432133,0.662,0.61,200,,0.61,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432133,0.662,0.61,200,,0.61,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432145,0.701,1.06,200,,1.06,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432145,0.701,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432145,0.701,1.06,200,,1.06,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432145,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432145,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,nominal,hand|thread=0.08|limits=0.5,432157,0.699,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432157,0.699,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432157,0.698,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432157,0.696,1.51,200,,1.51,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432157,0.696,1.51,200,,1.51,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432025,0.7,0.99,200,,0.99,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432037,0.695,1.3,200,,1.3,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432037,0.695,1.3,200,,1.3,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432037,0.695,1.29,200,,1.29,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432037,0.687,1.13,200,,1.13,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432037,0.687,1.13,200,,1.13,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432049,0.675,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432049,0.675,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432049,0.675,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432049,0.675,0.73,200,,0.73,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432049,0.675,0.73,200,,0.73,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432061,0.813,1.34,200,,1.34,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432061,0.813,1.34,200,,1.34,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432061,0.702,0.93,200,,0.93,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432193,0.702,0.68,200,,0.68,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432205,0.693,1.1,200,,1.1,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432205,0.693,1.03,200,,1.03,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432205,0.693,1.03,200,,1.03,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432205,0.914,2.67,200,,2.67,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432205,0.914,2.67,200,,2.67,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432217,0.692,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432217,0.709,1.04,200,,1.04,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432217,0.68,0.75,200,,0.75,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432217,0.711,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432217,0.711,1.07,200,,1.07,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432229,0.698,1.1,200,,1.1,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432229,0.698,1.08,200,,1.08,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432229,0.688,1.34,200,,1.34,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432169,0.698,0.82,200,,0.82,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432169,0.698,0.83,200,,0.83,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432169,0.697,0.83,200,,0.83,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432169,0.684,0.6,200,,0.6,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432169,0.684,0.6,200,,0.6,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432181,0.689,0.8,200,,0.8,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432181,0.689,0.8,200,,0.8,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432181,0.702,0.8,200,,0.8,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432181,0.698,1.09,200,,1.09,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432181,0.698,1.09,200,,1.09,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432193,0.696,0.61,200,,0.61,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432193,0.696,0.61,200,,0.61,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432193,0.696,0.61,200,,0.61,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432193,0.702,0.68,200,,0.68,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432097,0.847,1.42,200,,1.42,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432097,0.674,0.51,200,,0.51,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432097,0.674,0.51,200,,0.51,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432109,0.711,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432109,0.711,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432109,0.71,0.76,200,,0.76,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432109,0.716,0.77,200,,0.77,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432109,0.716,0.77,200,,0.77,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432121,0.685,1.14,200,,1.14,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|look=12,432121,0.685,1.14,200,,1.14,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432121,0.685,1.14,200,,1.14,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|look=12,432121,0.703,2.36,200,,2.36,0.0,0.0
+Jaco,nominal,hand|thread=0.08|healthy=1|fit=0.08|look=12,432121,0.703,2.36,200,,2.36,0.0,0.0
+Jaco,nominal,hand|thread=0.08|limits=0.5,432133,0.707,1.02,200,,1.02,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432230,0.909,1.84,200,,1.84,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432230,0.909,1.84,200,,1.84,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432002,0.789,1.0,200,,1.0,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432002,0.694,0.67,200,,0.67,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432002,0.694,0.67,200,,0.67,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432002,0.685,0.65,200,,0.65,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432002,0.685,0.65,200,,0.65,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432014,0.693,0.52,200,,0.52,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432014,0.694,0.52,200,,0.52,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432014,0.694,0.52,200,,0.52,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432014,0.697,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432014,0.697,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432026,0.679,0.57,200,,0.57,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432026,0.679,0.57,200,,0.57,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432026,0.679,0.57,200,,0.57,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432026,0.658,0.66,200,,0.66,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432026,0.658,0.66,200,,0.66,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432038,0.688,0.51,200,,0.51,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432038,0.688,0.48,200,,0.48,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432038,0.688,0.48,200,,0.48,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432038,0.674,0.6,200,,0.6,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432038,0.674,0.6,200,,0.6,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432050,0.683,0.73,200,,0.73,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432050,0.68,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432050,0.68,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432050,0.735,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432050,0.735,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432062,0.674,0.47,200,,0.47,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432062,0.674,0.47,200,,0.47,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432062,0.674,0.47,200,,0.47,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432062,0.673,0.98,200,,0.98,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432062,0.673,0.98,200,,0.98,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432074,0.716,0.77,200,,0.77,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432074,0.716,0.77,200,,0.77,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432074,0.716,0.77,200,,0.77,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432074,0.702,0.69,200,,0.69,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432074,0.702,0.69,200,,0.69,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432086,0.673,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432086,0.673,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432086,0.673,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432086,0.68,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432086,0.68,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432098,0.533,44.54,200,,1.45,43.35,0.3
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432098,0.696,0.95,200,,0.95,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432170,0.685,0.63,200,,0.63,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432170,0.685,0.63,200,,0.63,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432170,0.731,0.7,200,,0.7,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432170,0.781,0.79,200,,0.79,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432170,0.781,0.79,200,,0.79,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432182,0.55,43.66,200,,3.33,41.75,0.5
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432182,0.672,0.82,200,,0.82,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432182,0.672,0.82,200,,0.82,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432182,0.725,0.92,200,,0.92,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432182,0.725,0.92,200,,0.92,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432194,0.687,0.54,200,,0.54,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432194,0.688,0.54,200,,0.54,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432194,0.688,0.54,200,,0.54,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432194,0.828,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432134,0.668,0.59,200,,0.59,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432134,0.668,0.59,200,,0.59,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432134,0.822,1.44,200,,1.44,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432134,0.822,1.44,200,,1.44,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432146,0.685,35.55,200,,0.85,34.83,0.1
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432146,0.714,0.9,200,,0.9,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432146,0.714,0.9,200,,0.9,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432146,0.682,0.95,200,,0.95,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432146,0.682,0.95,200,,0.95,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432158,0.68,0.72,200,,0.72,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432158,0.696,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432158,0.696,0.74,200,,0.74,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432158,0.664,0.55,200,,0.55,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432158,0.664,0.55,200,,0.55,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432098,0.696,0.95,200,,0.95,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432098,0.682,4.08,200,,4.08,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432098,0.682,4.08,200,,4.08,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432110,0.534,44.11,200,,1.63,43.13,0.5
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432110,0.678,0.54,200,,0.54,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432110,0.678,0.54,200,,0.54,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432110,0.7,0.58,200,,0.58,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432110,0.7,0.58,200,,0.58,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432122,0.54,32.49,200,,0.97,31.75,0.3
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432122,0.817,0.97,200,,0.97,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432122,0.817,0.97,200,,0.97,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432122,0.709,0.72,200,,0.72,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432122,0.709,0.72,200,,0.72,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432134,0.687,0.89,200,,0.89,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432003,0.698,1.01,200,,1.01,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432003,0.698,1.01,200,,1.01,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432003,0.698,1.01,200,,1.01,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432003,0.691,0.57,200,,0.57,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432003,0.691,0.57,200,,0.57,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432015,0.681,0.86,200,,0.86,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432015,0.681,0.86,200,,0.86,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432015,0.681,0.85,200,,0.85,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432015,0.725,0.71,200,,0.71,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432015,0.725,0.71,200,,0.71,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432027,0.685,0.85,200,,0.85,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432027,0.685,0.85,200,,0.85,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432027,0.684,0.85,200,,0.85,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432027,0.726,0.75,200,,0.75,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432231,0.75,1.23,200,,1.23,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432231,0.75,1.23,200,,1.23,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432027,0.726,0.75,200,,0.75,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432039,0.689,0.89,200,,0.89,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432039,0.689,0.89,200,,0.89,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432039,0.689,0.89,200,,0.89,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432039,0.687,0.94,200,,0.94,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432039,0.687,0.94,200,,0.94,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432051,0.685,1.12,200,,1.12,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432051,0.685,1.13,200,,1.13,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432051,0.685,1.12,200,,1.12,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432051,0.678,0.9,200,,0.9,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432051,0.678,0.9,200,,0.9,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432063,0.674,0.74,200,,0.74,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432063,0.674,0.74,200,,0.74,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432063,0.685,0.72,200,,0.72,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432194,0.828,0.86,200,,0.86,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432206,0.668,0.67,200,,0.67,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432206,0.668,0.67,200,,0.67,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432206,0.668,0.68,200,,0.68,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432206,0.777,0.91,200,,0.91,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432206,0.777,0.91,200,,0.91,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432218,0.686,0.73,200,,0.73,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432218,0.686,0.73,200,,0.73,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432218,0.686,0.73,200,,0.73,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|look=12,432218,0.665,0.5,200,,0.5,0.0,0.0
+Panda,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432218,0.665,0.5,200,,0.5,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5,432230,0.678,0.83,200,,0.83,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|look=12,432230,0.678,0.83,200,,0.83,0.0,0.0
+Panda,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432230,0.678,0.83,200,,0.83,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432099,0.69,0.7,200,,0.7,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432099,0.69,0.83,200,,0.83,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432099,0.69,0.83,200,,0.83,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432111,0.669,0.75,200,,0.75,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432111,0.685,0.73,200,,0.73,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432111,0.669,0.82,200,,0.82,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432111,0.681,0.56,200,,0.56,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432111,0.681,0.56,200,,0.56,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432123,0.703,0.98,200,,0.98,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432123,0.722,1.12,200,,1.12,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432123,0.722,1.12,200,,1.12,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432123,0.684,0.97,200,,0.97,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432123,0.684,0.97,200,,0.97,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432135,0.701,0.93,200,,0.93,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432135,0.701,0.93,200,,0.93,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432135,0.701,0.93,200,,0.93,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432135,0.696,1.37,200,,1.37,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432135,0.696,1.37,200,,1.37,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432147,0.698,0.81,200,,0.81,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432147,0.842,1.01,200,,1.01,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432147,0.842,1.01,200,,1.01,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432147,0.689,0.75,200,,0.75,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432147,0.689,0.75,200,,0.75,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432159,0.697,0.73,200,,0.73,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432159,0.697,0.72,200,,0.72,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432159,0.683,0.66,200,,0.66,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432159,0.671,0.73,200,,0.73,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432159,0.671,0.73,200,,0.73,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432171,0.687,0.57,200,,0.57,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432171,0.687,0.57,200,,0.57,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432171,0.687,0.57,200,,0.57,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432171,0.682,0.9,200,,0.9,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432171,0.682,0.9,200,,0.9,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432183,0.688,0.65,200,,0.65,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432183,0.68,0.61,200,,0.61,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432183,0.68,0.61,200,,0.61,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432183,0.837,1.17,200,,1.17,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432183,0.837,1.17,200,,1.17,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432195,0.69,0.68,200,,0.68,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432195,0.69,0.68,200,,0.68,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432195,0.689,0.68,200,,0.68,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432195,0.679,0.62,200,,0.62,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432063,0.665,0.59,200,,0.59,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432063,0.665,0.59,200,,0.59,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432075,0.668,0.82,200,,0.82,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432075,0.668,0.82,200,,0.82,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432075,0.668,0.82,200,,0.82,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432075,0.682,0.61,200,,0.61,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432075,0.682,0.61,200,,0.61,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432087,0.673,0.62,200,,0.62,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432087,0.673,0.62,200,,0.62,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432087,0.673,0.62,200,,0.62,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432087,0.69,0.63,200,,0.63,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432087,0.69,0.63,200,,0.63,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432099,0.69,0.71,200,,0.71,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432099,0.69,0.7,200,,0.7,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432195,0.679,0.62,200,,0.62,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432207,0.713,0.89,200,,0.89,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432207,0.679,0.95,200,,0.95,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432207,0.709,0.91,200,,0.91,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432207,0.676,0.65,200,,0.65,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432207,0.676,0.65,200,,0.65,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432219,0.733,1.1,200,,1.1,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432219,0.698,1.05,200,,1.05,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432219,0.732,1.1,200,,1.1,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|look=12,432219,0.705,0.95,200,,0.95,0.0,0.0
+Jaco,small,hand|thread=0.08|healthy=1|fit=0.08|look=12,432219,0.705,0.95,200,,0.95,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5,432231,0.728,1.18,200,,1.18,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|look=12,432231,0.728,1.18,200,,1.18,0.0,0.0
+Jaco,small,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432231,0.728,1.18,200,,1.18,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432232,0.68,1.76,200,,1.76,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432232,0.68,1.76,200,,1.76,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432004,0.697,0.87,200,,0.87,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432004,0.697,0.88,200,,0.88,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432004,0.697,0.86,200,,0.86,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432004,0.688,0.71,200,,0.71,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432004,0.688,0.71,200,,0.71,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432016,0.706,46.32,200,,1.58,44.74,2.4
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432016,0.685,1.39,200,,1.39,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432016,0.685,1.39,200,,1.39,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432016,0.73,1.29,200,,1.29,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432016,0.73,1.29,200,,1.29,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432028,0.685,0.76,200,,0.76,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432028,0.679,0.77,200,,0.77,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432028,0.686,0.76,200,,0.76,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432028,0.676,0.51,200,,0.51,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432005,0.694,1.17,200,,1.17,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432005,0.681,1.33,200,,1.33,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432005,0.681,1.33,200,,1.33,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432005,0.679,0.67,200,,0.67,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432005,0.679,0.67,200,,0.67,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432017,0.894,2.08,200,,2.08,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432017,0.894,2.08,200,,2.08,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432017,0.694,0.91,200,,0.91,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432017,0.704,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432017,0.704,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432029,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432029,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432029,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432029,0.68,1.45,200,,1.45,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432100,0.73,0.97,200,,0.97,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432100,0.683,0.61,200,,0.61,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432100,0.683,0.61,200,,0.61,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432112,0.722,1.08,200,,1.08,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432112,0.722,1.08,200,,1.08,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432112,0.722,1.08,200,,1.08,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432112,0.737,1.69,200,,1.69,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432112,0.737,1.69,200,,1.69,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432124,0.546,29.41,200,,2.28,27.89,0.4
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432124,0.546,29.72,200,,2.29,27.74,0.3
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432124,0.546,29.72,200,,2.29,27.74,0.3
+Panda,large,hand|thread=0.08|healthy=1|look=12,432124,0.716,0.75,200,,0.75,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432124,0.716,0.75,200,,0.75,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432136,0.712,1.45,200,,1.45,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432196,0.713,1.68,200,,1.68,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432208,0.545,43.74,200,,3.04,43.26,7.7
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432208,0.666,1.08,200,,1.08,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432208,0.666,1.08,200,,1.08,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432208,0.692,0.96,200,,0.96,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432208,0.692,0.96,200,,0.96,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432220,0.693,1.91,200,,1.91,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432220,0.706,2.04,200,,2.04,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432220,0.704,1.94,200,,1.94,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432220,0.714,1.81,200,,1.81,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432220,0.714,1.81,200,,1.81,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432232,0.445,50.74,200,,4.96,45.85,0.1
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432232,0.695,1.37,200,,1.37,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432232,0.695,1.37,200,,1.37,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432028,0.676,0.51,200,,0.51,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432040,0.545,29.34,200,,3.44,27.24,0.5
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432040,0.679,3.2,200,,3.2,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432040,0.708,0.97,200,,0.97,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432040,0.768,1.22,200,,1.22,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432040,0.768,1.22,200,,1.22,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432052,0.69,0.81,200,,0.81,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432052,0.691,0.79,200,,0.79,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432052,0.69,0.88,200,,0.88,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432052,0.68,0.68,200,,0.68,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432052,0.68,0.68,200,,0.68,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432064,0.678,39.22,200,,1.31,38.49,1.1
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432064,0.717,0.91,200,,0.91,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432064,0.717,0.91,200,,0.91,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432136,0.677,56.44,200,,1.8,54.65,13.4
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432136,0.677,56.44,200,,1.8,54.65,13.4
+Panda,large,hand|thread=0.08|healthy=1|look=12,432136,0.676,2.68,200,,2.68,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432136,0.676,2.68,200,,2.68,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432148,0.522,36.73,200,,2.19,35.96,0.3
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432148,0.522,36.73,200,,2.19,35.96,0.3
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432148,0.703,0.86,200,,0.86,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432148,0.702,0.5,200,,0.5,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432148,0.702,0.5,200,,0.5,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432160,0.704,0.95,200,,0.95,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432160,0.704,0.95,200,,0.95,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432160,0.704,0.94,200,,0.94,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432160,0.693,0.75,200,,0.75,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432160,0.693,0.75,200,,0.75,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432172,0.542,25.08,200,,2.22,23.02,0.3
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432172,0.688,0.96,200,,0.96,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432172,0.688,0.96,200,,0.96,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432172,0.668,0.42,200,,0.42,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432172,0.668,0.42,200,,0.42,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432184,0.679,34.73,200,,1.23,34.23,0.1
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432184,0.679,34.73,200,,1.23,34.23,0.1
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432184,0.679,34.73,200,,1.23,34.23,0.1
+Panda,large,hand|thread=0.08|healthy=1|look=12,432184,0.714,0.81,200,,0.81,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432184,0.714,0.81,200,,0.81,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432196,0.695,1.31,200,,1.31,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432196,0.695,1.31,200,,1.31,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432196,0.694,1.31,200,,1.31,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432196,0.713,1.68,200,,1.68,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432233,0.689,1.73,200,,1.73,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432233,0.689,1.73,200,,1.73,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432101,0.683,1.03,200,,1.03,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432101,0.685,1.64,200,,1.64,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432101,0.685,1.64,200,,1.64,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432113,0.703,0.82,200,,0.82,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432113,0.702,0.82,200,,0.82,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432113,0.695,0.82,200,,0.82,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432113,0.692,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432113,0.692,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432125,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432125,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432125,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432125,0.715,2.64,200,,2.64,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432125,0.715,2.64,200,,2.64,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432137,0.686,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432029,0.68,1.45,200,,1.45,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432041,0.721,1.62,200,,1.62,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432041,0.721,1.62,200,,1.62,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432041,0.721,1.62,200,,1.62,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432041,0.697,1.11,200,,1.11,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432041,0.697,1.11,200,,1.11,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432053,0.694,1.94,200,,1.94,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432053,0.694,1.94,200,,1.94,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432053,0.694,1.94,200,,1.94,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432053,0.686,0.98,200,,0.98,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432053,0.686,0.98,200,,0.98,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432065,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432065,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432065,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Panda,large,hand|thread=0.08|healthy=1|look=12,432064,0.686,0.89,200,,0.89,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432064,0.686,0.89,200,,0.89,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432076,0.545,25.28,200,,1.78,23.64,0.1
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432076,0.687,1.0,200,,1.0,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432076,0.687,0.91,200,,0.91,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|look=12,432076,0.687,0.63,200,,0.63,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432076,0.687,0.63,200,,0.63,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432088,0.654,69.92,200,,2.77,67.65,32.5
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432088,0.648,52.74,200,,2.77,50.64,16.8
+Panda,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432088,0.648,52.74,200,,2.77,50.64,16.8
+Panda,large,hand|thread=0.08|healthy=1|look=12,432088,0.703,1.56,200,,1.56,0.0,0.0
+Panda,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432088,0.703,1.56,200,,1.56,0.0,0.0
+Panda,large,hand|thread=0.08|limits=0.5,432100,0.532,39.0,200,,2.78,37.66,0.3
+Panda,large,hand|thread=0.08|limits=0.5|look=12,432100,0.702,32.24,200,,1.15,31.67,1.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432065,0.708,1.28,200,,1.28,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432065,0.708,1.28,200,,1.28,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432077,0.696,0.87,200,,0.87,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432077,0.696,0.88,200,,0.88,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432077,0.696,0.87,200,,0.87,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432077,0.703,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432077,0.703,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432089,0.718,1.6,200,,1.6,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432089,0.718,1.6,200,,1.6,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432089,0.718,1.6,200,,1.6,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432089,0.696,1.88,200,,1.88,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432089,0.696,1.88,200,,1.88,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432101,0.683,1.03,200,,1.03,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432101,0.683,1.02,200,,1.02,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432137,0.686,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432137,0.686,0.85,200,,0.85,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432137,0.701,0.84,200,,0.84,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432137,0.701,0.84,200,,0.84,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432149,0.697,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432149,0.697,0.88,200,,0.88,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432149,0.696,0.86,200,,0.86,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432149,0.682,0.71,200,,0.71,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432149,0.682,0.71,200,,0.71,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432161,0.692,1.17,200,,1.17,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432161,0.692,1.21,200,,1.21,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432161,0.692,1.21,200,,1.21,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432161,0.692,1.66,200,,1.66,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432161,0.692,1.66,200,,1.66,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432173,0.703,0.98,200,,0.98,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432173,0.703,0.98,200,,0.98,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432173,0.694,0.93,200,,0.93,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432173,0.693,1.08,200,,1.08,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432173,0.693,1.08,200,,1.08,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432185,0.703,1.47,200,,1.47,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432185,0.703,1.46,200,,1.46,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432185,0.703,1.46,200,,1.46,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432185,0.684,2.48,200,,2.48,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432185,0.684,2.48,200,,2.48,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432197,0.723,0.9,200,,0.9,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432197,0.723,0.9,200,,0.9,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432197,0.723,0.9,200,,0.9,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432197,0.682,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432197,0.682,0.73,200,,0.73,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432209,0.683,0.89,200,,0.89,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432209,0.683,0.89,200,,0.89,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432209,0.683,0.89,200,,0.89,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432209,0.695,0.74,200,,0.74,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432209,0.695,0.74,200,,0.74,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432221,0.726,1.16,200,,1.16,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432221,0.726,1.16,200,,1.16,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432221,0.726,1.16,200,,1.16,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|look=12,432221,0.729,2.42,200,,2.42,0.0,0.0
+Jaco,large,hand|thread=0.08|healthy=1|fit=0.08|look=12,432221,0.729,2.42,200,,2.42,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5,432233,0.701,0.95,200,,0.95,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|look=12,432233,0.684,0.57,200,,0.57,0.0,0.0
+Jaco,large,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432233,0.685,0.68,200,,0.68,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432234,0.681,0.72,200,,0.72,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432234,0.681,0.72,200,,0.72,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432006,0.677,41.88,200,,1.02,41.0,0.5
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432006,0.69,0.95,200,,0.95,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432006,0.69,0.95,200,,0.95,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432006,0.575,52.38,200,,1.44,51.03,2.9
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432006,0.575,52.38,200,,1.44,51.03,2.9
+Panda,posture+,hand|thread=0.08|limits=0.5,432018,0.669,0.54,200,,0.54,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432018,0.669,0.54,200,,0.54,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432018,0.669,0.54,200,,0.54,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432018,0.666,0.41,200,,0.41,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432018,0.666,0.41,200,,0.41,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432030,0.668,0.43,200,,0.43,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432030,0.668,0.43,200,,0.43,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432030,0.668,0.43,200,,0.43,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432030,0.669,0.48,200,,0.48,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432030,0.669,0.48,200,,0.48,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432042,0.668,0.65,200,,0.65,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432042,0.687,0.69,200,,0.69,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432042,0.687,0.69,200,,0.69,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432042,0.673,0.52,200,,0.52,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432042,0.673,0.52,200,,0.52,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432054,0.677,0.66,200,,0.66,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432054,0.677,0.66,200,,0.66,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432054,0.677,0.66,200,,0.66,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432054,0.671,0.54,200,,0.54,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432054,0.671,0.54,200,,0.54,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432066,0.689,0.61,200,,0.61,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432066,0.688,0.61,200,,0.61,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432066,0.688,0.61,200,,0.61,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432066,0.652,0.53,200,,0.53,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432066,0.652,0.53,200,,0.53,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432078,0.474,34.43,200,,0.82,33.81,0.3
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432078,0.664,0.42,200,,0.42,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432078,0.664,0.42,200,,0.42,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432078,0.667,0.45,200,,0.45,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432078,0.667,0.45,200,,0.45,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432090,0.682,1.0,200,,1.0,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432090,0.748,0.95,200,,0.95,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432090,0.748,0.95,200,,0.95,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432090,0.716,0.96,200,,0.96,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432090,0.716,0.96,200,,0.96,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432102,0.672,0.79,200,,0.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432102,0.676,0.79,200,,0.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432138,0.661,0.41,200,,0.41,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432138,0.661,0.41,200,,0.41,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432138,0.674,0.57,200,,0.57,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432138,0.674,0.57,200,,0.57,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432150,0.722,0.98,200,,0.98,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432150,0.724,1.09,200,,1.09,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432150,0.724,1.09,200,,1.09,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432150,0.546,52.35,200,,1.89,50.74,4.2
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432150,0.546,52.35,200,,1.89,50.74,4.2
+Panda,posture+,hand|thread=0.08|limits=0.5,432162,0.749,0.78,200,,0.78,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432162,0.749,0.78,200,,0.78,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432162,0.749,0.78,200,,0.78,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432162,0.674,0.68,200,,0.68,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432162,0.674,0.68,200,,0.68,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432174,0.699,1.16,200,,1.16,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432174,0.616,2.02,200,,2.02,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432174,0.616,2.02,200,,2.02,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432174,0.673,49.05,200,,1.6,48.42,8.4
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432174,0.673,49.05,200,,1.6,48.42,8.4
+Panda,posture+,hand|thread=0.08|limits=0.5,432186,0.669,0.69,200,,0.69,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432186,0.669,0.69,200,,0.69,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432186,0.669,0.69,200,,0.69,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432186,0.692,0.97,200,,0.97,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432186,0.692,0.97,200,,0.97,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432198,0.682,0.62,200,,0.62,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432198,0.682,0.62,200,,0.62,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432198,0.682,0.62,200,,0.62,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432198,0.588,1.05,200,,1.05,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432007,0.664,0.4,200,,0.4,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432007,0.664,0.4,200,,0.4,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432007,0.664,0.4,200,,0.4,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432007,0.663,0.28,200,,0.28,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432007,0.663,0.28,200,,0.28,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432019,0.665,0.49,200,,0.49,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432019,0.697,0.97,200,,0.97,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432019,0.697,0.97,200,,0.97,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432019,0.682,0.88,200,,0.88,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432019,0.682,0.88,200,,0.88,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432031,0.728,1.42,200,,1.42,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432031,0.781,1.63,200,,1.63,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432031,0.781,1.63,200,,1.63,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432031,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432031,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|limits=0.5,432043,0.687,0.91,200,,0.91,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432043,0.687,0.92,200,,0.92,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432043,0.687,0.92,200,,0.92,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432043,0.84,1.93,200,,1.93,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432043,0.84,1.93,200,,1.93,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432055,0.68,0.79,200,,0.79,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432055,0.68,0.78,200,,0.78,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432055,0.68,0.78,200,,0.78,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432055,0.678,0.9,200,,0.9,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432055,0.678,0.9,200,,0.9,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432067,0.673,0.63,200,,0.63,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432067,0.673,0.63,200,,0.63,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432067,0.673,0.63,200,,0.63,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432198,0.588,1.05,200,,1.05,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432210,0.53,64.18,200,,0.49,63.71,13.1
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432210,0.668,0.59,200,,0.59,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432210,0.668,0.59,200,,0.59,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432210,0.535,56.73,200,,0.79,56.04,2.2
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432210,0.535,56.73,200,,0.79,56.04,2.2
+Panda,posture+,hand|thread=0.08|limits=0.5,432222,0.69,0.89,200,,0.89,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432222,0.6,0.79,200,,0.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432222,0.6,0.79,200,,0.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432222,0.673,0.73,200,,0.73,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432222,0.673,0.73,200,,0.73,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432234,0.708,0.98,200,,0.98,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432234,0.708,0.98,200,,0.98,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432234,0.708,0.98,200,,0.98,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432235,0.678,0.62,200,,0.62,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432235,0.678,0.62,200,,0.62,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432102,0.676,0.79,200,,0.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432102,0.572,51.31,200,,1.4,49.97,5.2
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432102,0.572,51.31,200,,1.4,49.97,5.2
+Panda,posture+,hand|thread=0.08|limits=0.5,432114,0.695,0.98,200,,0.98,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432114,0.614,1.79,200,,1.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432114,0.614,1.79,200,,1.79,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432114,0.659,51.43,200,,1.49,49.95,10.9
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432114,0.659,51.43,200,,1.49,49.95,10.9
+Panda,posture+,hand|thread=0.08|limits=0.5,432126,0.665,0.56,200,,0.56,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|look=12,432126,0.665,0.55,200,,0.55,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432126,0.665,0.55,200,,0.55,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|look=12,432126,0.678,0.57,200,,0.57,0.0,0.0
+Panda,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432126,0.678,0.57,200,,0.57,0.0,0.0
+Panda,posture+,hand|thread=0.08|limits=0.5,432138,0.665,0.42,200,,0.42,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432067,0.682,0.89,200,,0.89,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432067,0.682,0.89,200,,0.89,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432079,0.667,0.75,200,,0.75,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432079,0.667,0.75,200,,0.75,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432079,0.667,0.75,200,,0.75,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432079,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432079,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|limits=0.5,432091,0.69,0.83,200,,0.83,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432091,0.69,0.83,200,,0.83,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432091,0.69,0.83,200,,0.83,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432091,0.672,0.77,200,,0.77,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432091,0.672,0.77,200,,0.77,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432103,0.785,1.27,200,,1.27,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432103,0.671,0.7,200,,0.7,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432139,0.68,0.8,200,,0.8,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432139,0.68,0.8,200,,0.8,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432139,0.68,0.74,200,,0.74,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432139,0.68,0.74,200,,0.74,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432151,0.696,0.65,200,,0.65,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432151,0.694,0.65,200,,0.65,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432151,0.694,0.65,200,,0.65,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432151,0.662,0.58,200,,0.58,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432151,0.662,0.58,200,,0.58,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432163,0.706,0.92,200,,0.92,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432163,0.673,0.95,200,,0.95,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432163,0.673,0.95,200,,0.95,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432163,0.68,0.86,200,,0.86,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432163,0.68,0.86,200,,0.86,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432199,0.657,0.41,200,,0.41,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432211,0.665,0.68,200,,0.68,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432211,0.665,0.68,200,,0.68,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432211,0.665,0.68,200,,0.68,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432211,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432211,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,
+Jaco,posture+,hand|thread=0.08|limits=0.5,432223,0.672,0.45,200,,0.45,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432223,0.672,0.45,200,,0.45,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432223,0.672,0.45,200,,0.45,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432223,0.668,0.45,200,,0.45,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432223,0.668,0.45,200,,0.45,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432235,0.693,0.56,200,,0.56,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432235,0.693,0.56,200,,0.56,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432235,0.693,0.56,200,,0.56,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432103,0.671,0.7,200,,0.7,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432103,0.683,0.79,200,,0.79,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432103,0.683,0.79,200,,0.79,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432115,0.667,0.71,200,,0.71,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432115,0.667,0.71,200,,0.71,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432115,0.667,0.71,200,,0.71,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432115,0.678,0.6,200,,0.6,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432115,0.678,0.6,200,,0.6,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432127,0.0,0.21,200,,0.21,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432127,0.0,0.18,200,,0.18,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432127,0.0,0.18,200,,0.18,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432127,0.753,1.22,200,,1.22,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432127,0.753,1.22,200,,1.22,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432139,0.685,0.73,200,,0.73,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432175,0.7,1.03,200,,1.03,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432175,0.7,1.03,200,,1.03,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432175,0.7,1.03,200,,1.03,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432175,0.684,0.85,200,,0.85,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432175,0.684,0.85,200,,0.85,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432187,0.675,0.58,200,,0.58,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432187,0.675,0.58,200,,0.58,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432187,0.675,0.58,200,,0.58,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432187,0.667,0.5,200,,0.5,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|fit=0.08|look=12,432187,0.667,0.5,200,,0.5,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5,432199,0.67,0.57,200,,0.57,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|look=12,432199,0.669,0.57,200,,0.57,0.0,0.0
+Jaco,posture+,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432199,0.669,0.57,200,,0.57,0.0,0.0
+Jaco,posture+,hand|thread=0.08|healthy=1|look=12,432199,0.657,0.41,200,,0.41,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432236,0.673,3.39,200,,3.39,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432236,0.673,3.39,200,,3.39,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432008,0.72,12.65,200,,12.65,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432008,0.719,14.01,200,,14.01,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432008,0.793,13.6,200,,13.6,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432008,0.666,3.58,200,,3.58,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432008,0.666,3.58,200,,3.58,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432020,0.708,8.27,200,,8.27,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432020,0.709,8.14,200,,8.14,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432020,0.724,8.27,200,,8.27,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432020,0.688,4.2,200,,4.2,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432020,0.688,4.2,200,,4.2,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432032,0.756,8.5,200,,8.5,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432032,0.756,8.32,200,,8.32,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432032,0.756,8.36,200,,8.36,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432032,0.676,3.73,200,,3.73,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432032,0.676,3.73,200,,3.73,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432044,0.929,8.21,200,,8.21,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432044,1.008,8.47,200,,8.47,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432044,1.004,8.62,200,,8.62,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432044,0.672,3.57,200,,3.57,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432044,0.672,3.57,200,,3.57,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432056,0.765,8.21,200,,8.21,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432056,0.73,8.33,200,,8.33,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432056,0.765,8.69,200,,8.69,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432056,0.675,3.46,200,,3.46,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432056,0.675,3.46,200,,3.46,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432068,0.741,8.26,200,,8.26,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432068,0.721,8.38,200,,8.38,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432068,0.726,8.42,200,,8.42,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432104,1.035,8.22,200,,8.22,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432104,0.672,4.55,200,,4.55,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432104,0.672,4.55,200,,4.55,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432116,0.703,41.22,200,,4.54,41.22,34.7
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432116,0.701,19.85,200,,3.96,15.99,4.5
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432116,0.7,3.93,200,,3.93,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432116,0.693,6.47,200,,6.47,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432116,0.693,6.47,200,,6.47,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432128,0.731,8.79,200,,8.79,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432128,0.741,8.44,200,,8.44,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432128,0.74,8.49,200,,8.49,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432128,0.684,4.51,200,,4.51,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432128,0.684,4.51,200,,4.51,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432140,0.759,8.06,200,,8.06,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432009,0.734,24.98,200,,8.21,17.29,0.1
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432009,0.734,24.98,200,,8.21,17.29,0.1
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432009,0.707,8.1,200,,8.1,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432009,0.712,4.21,200,,4.21,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432009,0.712,4.21,200,,4.21,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432021,0.693,19.86,200,,3.75,19.6,9.7
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432021,0.693,19.85,200,,3.89,17.49,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432021,0.692,3.58,200,,3.58,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432021,0.716,6.49,200,,6.49,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432021,0.716,6.49,200,,6.49,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432033,0.682,18.96,200,,2.74,17.47,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432033,0.682,18.8,200,,2.64,17.47,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432033,0.666,2.19,200,,2.19,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432033,0.687,4.24,200,,4.24,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432140,0.759,7.94,200,,7.94,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432140,0.759,7.95,200,,7.95,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432140,0.693,2.02,200,,2.02,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432140,0.693,2.02,200,,2.02,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432152,0.917,8.59,200,,8.59,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432152,0.893,8.87,200,,8.87,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432152,0.915,9.43,200,,9.43,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432152,0.67,3.05,200,,3.05,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432152,0.67,3.05,200,,3.05,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432164,0.7,19.85,200,,3.85,16.11,6.8
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432164,0.701,19.9,200,,3.91,16.11,6.8
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432164,0.698,3.85,200,,3.85,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432164,0.685,5.91,200,,5.91,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432164,0.685,5.91,200,,5.91,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432176,0.688,19.49,200,,3.52,16.05,4.3
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432176,0.688,19.49,200,,3.52,16.05,4.3
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432176,0.69,3.32,200,,3.32,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432176,0.695,4.67,200,,4.67,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432176,0.695,4.67,200,,4.67,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432188,0.685,2.68,200,,2.68,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432188,0.685,2.59,200,,2.59,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432188,0.688,2.61,200,,2.61,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432188,0.695,4.14,200,,4.14,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432188,0.695,4.14,200,,4.14,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432200,0.754,8.29,200,,8.29,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432200,0.754,8.29,200,,8.29,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432200,0.825,8.13,200,,8.13,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432200,1.022,3.77,200,,3.77,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432068,0.688,4.27,200,,4.27,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432068,0.688,4.27,200,,4.27,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432080,0.685,2.63,200,,2.63,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432080,0.685,2.64,200,,2.64,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432080,0.685,2.64,200,,2.64,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432080,0.719,5.44,200,,5.44,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432080,0.719,5.44,200,,5.44,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432092,0.668,22.02,200,,4.56,18.8,10.3
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432092,0.693,2.79,200,,2.79,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432092,0.693,2.71,200,,2.71,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432092,0.698,6.17,200,,6.17,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432092,0.698,6.17,200,,6.17,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432104,0.935,8.54,200,,8.54,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432104,1.007,8.14,200,,8.14,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432200,1.022,3.77,200,,3.77,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432212,0.682,2.78,200,,2.78,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432212,0.682,3.05,200,,3.05,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432212,0.676,2.97,200,,2.97,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432212,0.7,5.26,200,,5.26,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432212,0.7,5.26,200,,5.26,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432224,0.724,7.86,200,,7.86,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432224,0.727,8.3,200,,8.3,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432224,0.8,8.01,200,,8.01,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|look=12,432224,0.702,3.09,200,,3.09,0.0,0.0
+Panda,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432224,0.702,3.09,200,,3.09,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5,432236,0.686,8.12,200,,8.12,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|look=12,432236,0.7,7.9,200,,7.9,0.0,0.0
+Panda,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432236,0.695,8.14,200,,8.14,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432237,0.806,4.75,200,,4.75,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432237,0.806,4.75,200,,4.75,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432033,0.687,4.24,200,,4.24,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432045,0.723,25.67,200,,9.0,17.45,0.4
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432045,0.727,25.05,200,,8.28,17.43,0.1
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432045,0.726,8.28,200,,8.28,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432045,0.683,3.76,200,,3.76,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432045,0.683,3.76,200,,3.76,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432057,0.703,19.31,200,,3.04,17.38,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432057,0.703,19.31,200,,3.06,17.38,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432057,0.699,2.83,200,,2.83,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432057,0.684,6.16,200,,6.16,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432057,0.684,6.16,200,,6.16,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432069,0.701,25.0,200,,8.49,17.66,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432069,0.787,25.0,200,,8.34,17.64,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432069,0.678,7.86,200,,7.86,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432105,0.665,8.49,200,,8.49,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432105,0.681,1.35,200,,1.35,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432105,0.681,1.35,200,,1.35,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432117,0.734,25.29,200,,8.67,17.66,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432117,0.686,25.3,200,,8.62,17.7,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432117,0.764,8.04,200,,8.04,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432117,0.692,3.72,200,,3.72,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432117,0.692,3.72,200,,3.72,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432129,0.726,25.17,200,,8.57,17.32,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432129,0.726,25.38,200,,8.9,17.4,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432129,0.714,8.83,200,,8.83,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432129,0.679,3.54,200,,3.54,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432129,0.679,3.54,200,,3.54,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432141,0.692,25.13,200,,8.72,17.64,0.6
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432141,0.692,25.29,200,,8.84,17.64,0.5
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432141,0.815,8.09,200,,8.09,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432141,0.702,3.24,200,,3.24,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432141,0.702,3.24,200,,3.24,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432153,0.68,18.93,200,,2.68,18.12,14.7
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432153,0.68,18.88,200,,2.65,17.38,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432153,0.679,2.66,200,,2.66,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432153,0.695,5.47,200,,5.47,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432153,0.695,5.47,200,,5.47,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432165,0.699,20.59,200,,4.61,17.34,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432165,0.701,20.59,200,,4.63,17.37,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432165,0.716,5.71,200,,5.71,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432165,0.688,5.69,200,,5.69,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432165,0.688,5.69,200,,5.69,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432177,0.69,25.1,200,,8.48,17.26,1.1
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432177,0.685,25.13,200,,8.53,17.22,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432177,0.866,9.28,200,,9.28,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432177,0.67,3.01,200,,3.01,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432177,0.67,3.01,200,,3.01,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432189,0.81,24.5,200,,7.79,18.33,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432189,0.718,24.86,200,,8.19,17.55,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432189,0.736,7.67,200,,7.67,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432189,0.686,3.75,200,,3.75,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432189,0.686,3.75,200,,3.75,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432201,0.677,18.78,200,,2.52,17.45,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432201,0.677,18.79,200,,2.54,17.44,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432201,0.683,2.34,200,,2.34,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432201,0.683,4.78,200,,4.78,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432069,0.666,2.26,200,,2.26,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432069,0.666,2.26,200,,2.26,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432081,0.686,18.92,200,,2.72,17.42,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432081,0.686,18.92,200,,2.65,17.42,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432081,0.684,2.94,200,,2.94,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432081,0.68,5.58,200,,5.58,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432081,0.68,5.58,200,,5.58,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432093,0.712,24.75,200,,8.12,17.34,1.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432093,0.724,24.55,200,,7.75,17.2,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432093,0.74,7.87,200,,7.87,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432093,0.697,4.17,200,,4.17,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432093,0.697,4.17,200,,4.17,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432105,0.901,25.51,200,,8.95,17.29,0.5
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432105,1.036,25.29,200,,8.9,17.31,0.6
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432010,0.69,3.48,200,,3.48,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432010,0.689,3.35,200,,3.35,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432010,0.689,3.35,200,,3.35,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432010,0.674,2.86,200,,2.86,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432010,0.674,2.86,200,,2.86,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432022,0.668,2.01,200,,2.01,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432022,0.668,2.01,200,,2.01,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432022,0.668,2.01,200,,2.01,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432022,0.727,2.79,200,,2.79,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432022,0.727,2.79,200,,2.79,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432034,0.663,30.62,200,,2.11,30.35,81.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432034,0.666,1.96,200,,1.96,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432034,0.666,1.96,200,,1.96,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432034,0.679,2.2,200,,2.2,0.0,90.4
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432201,0.683,4.78,200,,4.78,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432213,0.701,20.1,200,,3.99,18.06,16.4
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432213,0.702,20.34,200,,4.45,17.41,0.3
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432213,0.701,4.03,200,,4.03,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432213,0.693,5.92,200,,5.92,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432213,0.693,5.92,200,,5.92,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432225,0.682,24.73,200,,8.16,17.31,0.9
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432225,0.678,25.17,200,,8.64,17.29,0.1
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432225,0.679,8.28,200,,8.28,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|look=12,432225,0.743,2.05,200,,2.05,0.0,0.0
+Jaco,posture-,hand|thread=0.08|healthy=1|fit=0.08|look=12,432225,0.743,2.05,200,,2.05,0.0,0.0
+Jaco,posture-,hand|thread=0.08|limits=0.5,432237,0.689,18.89,200,,2.67,17.43,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|look=12,432237,0.689,18.93,200,,2.78,17.43,0.2
+Jaco,posture-,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432237,0.685,2.75,200,,2.75,0.0,0.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432238,0.69,5.29,200,,5.29,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432238,0.69,5.29,200,,5.29,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432070,0.698,4.96,200,,4.96,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432070,0.698,4.96,200,,4.96,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432082,0.698,31.59,200,,5.11,27.43,105.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432082,1.003,134.23,200,,7.61,130.69,128.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432082,0.694,4.73,200,,4.73,0.0,106.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432082,0.69,32.31,200,,6.32,27.24,119.8
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432082,0.69,32.31,200,,6.32,27.24,119.8
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432094,0.639,41.88,200,,6.04,41.13,88.7
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432094,0.631,137.96,200,,5.91,136.24,95.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432094,0.631,137.96,200,,5.91,136.24,95.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432094,0.714,5.37,200,,5.37,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432094,0.714,5.37,200,,5.37,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432106,0.665,2.99,200,,2.99,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432106,0.668,34.72,200,,2.95,32.14,82.6
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432034,0.679,2.2,200,,2.2,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432046,0.684,27.16,200,,5.55,25.75,86.9
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432046,0.731,133.19,200,,8.52,131.12,131.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432046,0.731,133.19,200,,8.52,131.12,131.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432046,0.684,31.64,200,,5.43,26.51,109.5
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432046,0.684,31.64,200,,5.43,26.51,109.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432058,0.595,27.5,200,,5.0,23.09,80.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432058,0.664,34.38,200,,2.37,32.3,82.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432058,0.664,34.38,200,,2.37,32.3,82.5
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432058,0.678,3.78,200,,3.78,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432058,0.678,3.78,200,,3.78,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432070,0.684,21.0,200,,5.49,15.89,107.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432070,0.653,31.95,200,,6.01,29.07,94.6
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432070,0.679,5.9,200,,5.9,0.0,106.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432106,0.668,34.72,200,,2.95,32.14,82.6
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432106,0.69,3.59,200,,3.59,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432106,0.69,3.59,200,,3.59,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432118,0.715,39.67,200,,8.3,38.24,147.7
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432118,0.845,94.09,200,,7.51,92.84,138.9
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432118,0.845,94.09,200,,7.51,92.84,138.9
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432118,0.693,6.49,200,,6.49,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432118,0.693,6.49,200,,6.49,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432130,0.598,37.23,200,,5.57,31.96,97.5
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432130,0.68,82.31,200,,3.93,80.12,138.9
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432130,0.68,82.31,200,,3.93,80.12,138.9
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432130,0.696,5.48,200,,5.48,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432130,0.696,5.48,200,,5.48,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432142,0.549,50.53,200,,7.6,44.68,95.3
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432142,0.816,102.53,200,,6.12,100.94,144.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432142,0.816,102.53,200,,6.12,100.94,144.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432142,0.693,5.98,200,,5.98,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432142,0.693,5.98,200,,5.98,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432154,0.692,4.84,200,,4.84,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432154,0.694,4.82,200,,4.82,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432154,0.694,4.82,200,,4.82,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432154,0.729,3.33,200,,3.33,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432154,0.729,3.33,200,,3.33,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432166,0.683,3.9,200,,3.9,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432166,0.684,4.03,200,,4.03,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432166,0.684,3.77,200,,3.77,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432166,0.709,2.69,200,,2.69,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432166,0.709,2.69,200,,2.69,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432178,0.68,125.2,200,,5.47,123.41,85.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432178,0.651,118.95,200,,5.75,117.11,85.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432178,0.694,31.39,200,,5.31,27.43,108.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432178,0.686,5.35,200,,5.35,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432178,0.686,5.35,200,,5.35,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432190,0.758,20.59,200,,4.87,15.91,107.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432190,0.65,27.94,200,,6.09,26.07,94.6
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432190,0.673,26.17,200,,4.72,22.19,107.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432190,0.694,4.2,200,,4.2,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432190,0.694,4.2,200,,4.2,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432202,0.681,25.57,200,,3.83,24.09,88.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432202,0.689,60.34,200,,3.55,58.57,104.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432202,0.689,60.34,200,,3.55,58.57,104.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432202,0.677,5.12,200,,5.12,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432011,0.694,25.05,200,,6.24,21.14,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432011,0.693,25.51,200,,6.24,21.15,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432011,0.711,21.31,200,,6.13,15.5,105.8
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432011,0.685,6.47,200,,6.47,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432011,0.685,6.47,200,,6.47,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432023,0.684,27.68,200,,4.81,25.19,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432023,0.684,27.75,200,,4.9,25.2,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432023,0.677,4.63,200,,4.63,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432023,0.669,3.85,200,,3.85,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432023,0.669,3.85,200,,3.85,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432035,0.701,26.58,200,,4.3,22.75,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432035,0.702,25.14,200,,4.44,21.04,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432035,0.698,4.37,200,,4.37,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432035,0.7,6.0,200,,6.0,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432239,0.688,6.1,200,,6.1,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432239,0.688,6.1,200,,6.1,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432202,0.677,5.12,200,,5.12,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432214,0.709,36.11,200,,6.92,32.58,102.9
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432214,0.744,117.14,200,,7.05,115.36,82.9
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432214,0.711,42.57,200,,6.91,39.49,119.6
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432214,0.685,6.04,200,,6.04,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432214,0.685,6.04,200,,6.04,0.0,98.0
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432226,0.836,4.53,200,,4.53,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432226,0.739,4.65,200,,4.65,0.0,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432226,0.749,22.1,200,,4.52,18.77,92.2
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432226,0.675,4.19,200,,4.19,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432226,0.675,4.19,200,,4.19,0.0,90.4
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432238,0.652,129.09,200,,5.2,127.71,87.6
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432238,0.685,26.35,200,,4.53,25.06,105.3
+Panda,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432238,0.696,23.06,200,,4.27,19.87,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432035,0.7,6.0,200,,6.0,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432047,0.687,28.44,200,,6.72,25.19,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432047,0.687,30.63,200,,7.18,29.14,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432047,0.687,6.61,200,,6.61,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432047,0.683,5.01,200,,5.01,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432047,0.683,5.01,200,,5.01,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432059,0.659,20.23,200,,2.56,20.06,89.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432059,0.66,20.27,200,,2.51,20.06,89.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432059,0.665,3.35,200,,3.35,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432059,0.699,1.95,200,,1.95,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432059,0.699,1.95,200,,1.95,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432071,0.687,29.08,200,,3.48,26.19,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432071,0.688,27.23,200,,3.48,25.23,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432071,0.688,3.46,200,,3.46,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432071,0.685,6.1,200,,6.1,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432071,0.685,6.1,200,,6.1,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432083,0.706,20.51,200,,4.54,20.05,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432083,0.707,20.46,200,,4.47,20.08,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432083,0.705,4.49,200,,4.49,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432083,0.693,5.11,200,,5.11,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432083,0.693,5.11,200,,5.11,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432095,0.686,31.47,200,,3.66,30.16,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432095,0.678,25.65,200,,3.59,23.09,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432095,0.69,3.41,200,,3.41,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432095,0.697,6.51,200,,6.51,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432095,0.697,6.51,200,,6.51,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432107,0.695,23.49,200,,3.66,21.23,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432107,0.694,23.53,200,,3.62,21.17,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432107,0.695,3.62,200,,3.62,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432107,0.686,6.24,200,,6.24,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432107,0.686,6.24,200,,6.24,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432119,0.714,20.3,200,,4.35,20.11,89.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432119,0.715,20.3,200,,4.43,20.15,89.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432119,0.705,4.4,200,,4.4,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432119,0.689,3.5,200,,3.5,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432119,0.689,3.5,200,,3.5,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432131,0.724,20.56,200,,4.7,20.21,89.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432131,0.722,20.27,200,,4.25,20.19,89.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432131,0.737,4.58,200,,4.58,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432131,0.688,3.84,200,,3.84,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432131,0.688,3.84,200,,3.84,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432143,0.695,20.14,200,,2.55,20.02,89.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432179,0.704,20.16,200,,2.9,20.11,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432179,0.704,20.16,200,,2.9,20.11,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432179,0.702,2.92,200,,2.92,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432179,0.685,4.01,200,,4.01,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432179,0.685,4.01,200,,4.01,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432191,0.691,20.11,200,,3.63,19.97,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432191,0.877,20.66,200,,3.37,19.96,89.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432191,0.675,3.7,200,,3.7,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432191,0.807,1.91,200,,1.91,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432191,0.807,1.91,200,,1.91,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432203,0.701,25.82,200,,4.82,22.69,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432203,0.701,25.82,200,,4.82,22.69,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432203,0.701,4.44,200,,4.44,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432203,0.687,5.83,200,,5.83,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432143,0.696,20.24,200,,2.76,20.02,89.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432143,0.697,2.55,200,,2.55,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432143,0.708,3.67,200,,3.67,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432143,0.708,3.67,200,,3.67,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432155,0.998,26.76,200,,5.93,22.65,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432155,1.007,26.34,200,,6.01,22.75,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432155,0.666,5.83,200,,5.83,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432155,0.673,4.75,200,,4.75,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432155,0.673,4.75,200,,4.75,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432167,1.013,32.78,200,,6.96,29.47,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432167,1.015,32.46,200,,6.82,29.34,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432167,1.012,35.03,200,,6.62,29.3,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432167,0.948,5.01,200,,5.01,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432167,0.948,5.01,200,,5.01,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432203,0.687,5.83,200,,5.83,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432215,0.713,32.95,200,,6.29,29.17,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432215,0.717,32.98,200,,5.94,29.27,96.9
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432215,0.713,5.99,200,,5.99,0.0,106.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432215,0.675,6.05,200,,6.05,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432215,0.675,6.05,200,,6.05,0.0,98.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432227,0.723,19.38,200,,2.68,19.32,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432227,0.723,19.39,200,,2.7,19.31,89.1
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432227,0.735,2.68,200,,2.68,0.0,92.2
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|look=12,432227,0.696,4.14,200,,4.14,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|healthy=1|fit=0.08|look=12,432227,0.696,4.14,200,,4.14,0.0,90.4
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5,432239,0.682,23.89,200,,3.99,21.19,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|look=12,432239,0.687,24.42,200,,3.71,22.18,97.0
+Jaco,elbow bends mid-pull,hand|thread=0.08|limits=0.5|fit=0.08|look=12,432239,0.699,3.82,200,,3.82,0.0,106.0
