@@ -33,3 +33,19 @@ A run is good when the sleeve is at least 60 % up the upper arm, no force on the
 **Without a mark:** the new script with the old, weak friction on the first 100 of these people, to see that it does not depend on the setting.
 
 There is one test. If a mark fails, that is the result.
+
+## Second test: three other robots (written after the first test, before this one)
+
+The first test is done (`results/382_test.csv`). The script was made with the Panda and the Jaco only. In a first look with the Sawyer, the Baxter and the PR2 on 120 practice people
+(446120 to 446239, `results/382_practice_other_robots.csv`) it went from 49 % (59) to 85 % (102) without any change.
+
+**Test.** 300 new people (449000 to 449299), never used before, Sawyer, Baxter and PR2 in turn, eight kinds of sleeve in turn, both scripts, the same friction setting and the same rule. **Nothing in the script is changed for these robots.**
+
+| Mark | Needed |
+|---|---|
+| 1. Good with the new script | at least 78 % of 300 |
+| 2. Better than the old script, same people | at least 25 points, p < 0.01 (McNemar) |
+| 3. More than 10 N on the person | at most 10 % |
+| 4. Each robot | at least 68 % |
+
+There is one test. If a mark fails, that is the result.
