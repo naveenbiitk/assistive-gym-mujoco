@@ -236,8 +236,8 @@ class Dresser:
             self.step()
             if len(done) == 2 and self.t > max(done.values()) + 8:
                 break
-        else:                                                                       # out of time: not over the shoulders with a sleeve that is not on
-            self.failed = len(done) < 2
+        else:                                                                       # out of time: over the shoulders only if both sleeves are nearly up
+            self.failed = any(at[s] < far[-1] - 0.15 or not self.in_sleeve(s) for s in SIDES)
         self.held = [up_the_arm(self.env, s) for s in SIDES]
         if self.failed:                                                             # give up gently: open the clamps, and away upwards
             for s in SIDES:

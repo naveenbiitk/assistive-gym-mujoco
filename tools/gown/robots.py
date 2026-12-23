@@ -193,7 +193,7 @@ def plan(M, P, W, around, good=0.06):
                 if i == 0 and n > 10 and e < 0.002 and t < 0.02 and c > 0.1:
                     break
             first = q.copy() if i == 0 else first
-            miss, bend, near = max(miss, e), max(bend, t), min(near, c)
+            miss, bend, near = max(miss, e), max(bend, t), min(near, c, 0.3 * float(np.min(np.minimum(q - M.lo, M.hi - q)[:4])))        # 0.2 rad from the end of a big joint counts as 6 cm from the person
             if miss > 0.08 or bend > 0.6 or best is not None and best[0][0] and near < best[0][1]:
                 break
         else:

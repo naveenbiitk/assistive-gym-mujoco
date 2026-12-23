@@ -92,3 +92,27 @@ Written on 23 December after the second test (arms 107 of 120 good, 112 within 1
 **People:** new, 510400 to 510519, run once: the two arms (`robot=1`) and the ideal hands (as the script stands, unchanged).
 
 **Marks, the same as before:** the arms pass if at least 80 percent of the 120 are good and at least 90 percent stay within 10 N; they keep up with the ideal hands if they are good for at most 5 points fewer. This test counts, not the second, for what the arms can do.
+
+## Fourth and last test: the arms with the distance to the person as a hard limit
+
+Written on 23 December after the third test and before any run on the people below.
+
+**What the third test showed.** The arms were good for 100 of 120 people (83 percent, the mark is 80), ideal hands for 97. They stayed within 10 N for 107 of 120 (89.2 percent), one person short of the mark of 90 percent. So the arms did not pass. In five runs a part of an arm touched the person, and one of these was bad: 544 N on the head and neck. The time had run out with a sleeve still missed, the arms went on over the shoulders all the same, and the script's only guard was a soft push away.
+
+**What changed in the arms.**
+
+- **Room is a hard limit now.** Each step of the joints is the solution of a small quadratic program: follow the clamp's path, but never let a link, the stem or the clamp come closer to the body, the head or the chair than 1 to 3 cm. If both cannot be had, the clamp leaves its path.
+- **The joints are soft and weak.** A joint may push with at most 18 N m, a fifth to a third of what the real arm can. Before, only the real arm's limits held.
+- **The clamp goes round the head, 9 cm from the neck's middle, on its way behind the neck**, not past the ear, and moves straight outward after letting go.
+- **The arms give up gently.** When the time is out and a sleeve is not nearly up, or a clamp cannot reach its place for 1.5 s, both clamps open and lift away. The run counts as failed.
+- **The starting posture keeps the big joints away from the ends of their turn.**
+
+The ideal hands use the same script; for them only the rule on giving up is new.
+
+Practice with exactly these settings: 16 of 16 people whom no version had seen (500100 to 500115), no touch, highest force 9.3 N. Of the eight hardest practice people, chosen because earlier versions failed with them, 5 good and 7 within 10 N, no touch.
+
+**People:** new, 510600 to 510719, run once: the two arms (`robot=1`) and the ideal hands (as the script stands), force read 100 times a second.
+
+**Marks:** the arms pass if at least 80 percent of the 120 are good, at least 90 percent stay within 10 N, and no part of an arm presses anyone with more than 10 N. They keep up with the ideal hands if they are good for at most 5 points fewer.
+
+There is no further round of changes after this one. The result is reported beside the first three, whatever it is.
