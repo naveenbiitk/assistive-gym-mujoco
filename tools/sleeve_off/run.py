@@ -215,6 +215,7 @@ def episode(job, watch=None):
         u.reset(seed=person)
         u.human.before = np.array(u.human.target_angles, float)
         teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
+        teacher.thread, teacher.room = 0.08, 0.06                       # cards 343 and 342
         for k in range(200):
             _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
             trail.append(u.sim.data.site_xpos[u.ee_site].copy())
