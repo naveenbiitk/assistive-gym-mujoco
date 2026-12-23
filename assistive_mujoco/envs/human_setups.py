@@ -118,7 +118,7 @@ def build_passive_scene(setup: str, gender: str, size: Optional[BodySize] = None
 def standing_root_height(poser: 'human_mod.SeatedPoser', q: np.ndarray) -> float:
     """Upstream ``HumanTesting``: chest height that puts the lowest point of the human on the floor
     (``Agent.get_heights``: base height minus the lowest AABB point, with the human at ``q``). Uses
-    the exact extent of the capsules and spheres and the head mesh's vertices."""
+    the exact extent of the capsules, spheres and ellipsoids and the vertices of the meshes."""
     ref, d = poser.ref, poser.ref_data
     d.qpos[ref.jnt_qposadr] = q
     mujoco.mj_kinematics(ref, d)
@@ -132,6 +132,8 @@ def standing_root_height(poser: 'human_mod.SeatedPoser', q: np.ndarray) -> float
         elif t == mujoco.mjtGeom.mjGEOM_CAPSULE:
             axis_z = d.geom_xmat[g].reshape(3, 3)[2, 2]
             z = d.geom_xpos[g, 2] - abs(axis_z) * ref.geom_size[g, 1] - ref.geom_size[g, 0]
+        elif t == mujoco.mjtGeom.mjGEOM_ELLIPSOID:
+            z = d.geom_xpos[g, 2] - np.linalg.norm(d.geom_xmat[g].reshape(3, 3)[2] * ref.geom_size[g])
         elif t == mujoco.mjtGeom.mjGEOM_MESH:
             mid = ref.geom_dataid[g]
             start, n = ref.mesh_vertadr[mid], ref.mesh_vertnum[mid]
