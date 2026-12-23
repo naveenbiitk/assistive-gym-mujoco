@@ -351,6 +351,7 @@ def main():
     a.add_argument('--ways', default='top;cuff')
     a.add_argument('--each', action='store_true', help='every person once, robots and arms in turn, instead of all of them per person')
     a.add_argument('--tremor', action='store_true', help='only the people with a tremor')
+    a.add_argument('--steady', action='store_true', help='only the people without a tremor')
     a.add_argument('--first', type=int, help='only the first so many of them')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
@@ -360,10 +361,10 @@ def main():
         return summarize(a.summarize)
     low, high = map(int, a.people.split('-'))
     robots, conds, arms, ways, people = a.robots.split(','), a.conds.split(','), a.arms.split(','), a.ways.split(';'), range(low, high + 1)
-    if a.tremor:
-        people = [p for p in people if trembles(p)][:a.first]
+    if a.tremor or a.steady:
+        people = [p for p in people if trembles(p) == a.tremor][:a.first]
     if a.each:                                                          # with --tremor in turn along the list, or the robots and arms would not come equally often
-        turn = {p: i if a.tremor else p for i, p in enumerate(people)}
+        turn = {p: i if a.tremor or a.steady else p for i, p in enumerate(people)}
         jobs = [(robots[turn[p] % len(robots)], conds[0], arms[turn[p] % len(arms)], w, p) for p in people for w in ways]
     else:
         jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
