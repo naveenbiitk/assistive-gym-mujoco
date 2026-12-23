@@ -59,6 +59,8 @@ def test_robot_refuses_when_there_is_no_room(path, monkeypatch):
     import robots
     monkeypatch.setattr(robots, 'UNSURE', -1.0)
     monkeypatch.setattr(robots, 'OPTIONS', robots.OPTIONS[:1])
+    monkeypatch.setattr(robots, 'FIRST', 1)
+    monkeypatch.setattr(robots, 'TRIES', 1)
     b = robots.RobotHook()
     r = b.go()
     assert not r['ok'] and 'no way' in r['why'] and r['washed'] == 0 and r['peak'] == 0 and r['clash'] == 0

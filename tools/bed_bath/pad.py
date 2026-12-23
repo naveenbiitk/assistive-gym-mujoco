@@ -25,7 +25,7 @@ CORRECT, FAR = 0.30, 0.035                                             # s and m
 def sponge(p, name, at, n, rub):
     """A soft face at ``at`` that looks along ``n`` (in the tool's x-y plane): balls on springs on a stiff back."""
     side = np.cross(n, [0, 0, 1.0])
-    size = np.abs(side) * ACROSS * PITCH / 2 + np.abs(n) * 0.004 + np.array([0, 0, ALONG * PITCH / 2])
+    size = np.abs(side) * ACROSS * PITCH / 2 + np.abs(n) * 0.004 + np.array([0, 0, ALONG * PITCH / 4])                             # the sponge sticks out beyond its back, so that a tilted one does not press with the back's edge
     p.add_geom(name='pad/%s_back' % name, type=mujoco.mjtGeom.mjGEOM_BOX, pos=at - n * (SINK + 0.006), size=size, mass=0.05, contype=2, conaffinity=1, rgba=[0.3, 0.33, 0.38, 1])
     for i in range(ACROSS):
         for j in range(ALONG):

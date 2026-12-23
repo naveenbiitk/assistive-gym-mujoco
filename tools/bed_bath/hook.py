@@ -20,6 +20,7 @@ NORMAL = dict(near=np.array([0, 1.0, 0]), side=np.array([-1.0, 0, 0]), far=np.ar
 TILT = math.radians(30)
 OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm
 LATE = 0.24, 0.16                                                      # m from the shoulder
+BLEND = 0.16                                                           # m
 AROUND = 0.10                                                          # m per rad
 PUSH, THIN = 4.4, 0.043                                                # N, for an upper arm of this radius (m) or less
 
@@ -31,7 +32,7 @@ def blend(a, b, u):
 class Hook(pad.Pad):
     passes = PASSES
     leaning = LATE                                                     # m from the shoulder: from here on it leans away from the shoulder, and fully
-    how = None                                                         # (approach, lean, leaning) before and after it turns round, where these differ
+    how = None                                                         # (approach, lean, leaning) at the forearm and at the upper arm, before and after it turns round, where these differ
     enter = 0.55                                                       # share of the forearm, from the wrist
     cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
@@ -58,13 +59,16 @@ class Hook(pad.Pad):
     def place(self, along, face=None, roll=0.0, flip=False, out=0.0, back=0.0, touch=1.0):
         """The palm so that the arm at ``along`` is in the middle of the hook, or touches the sponge ``face``; ``out``: the hook has moved sideways out of the arm's way."""
         s, P, T, r = self.line(*self.seen())
-        S = self.seen()[0]
+        S, E, W = self.seen()
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
-        approach, lean, leaning = self.how[flip] if self.how else (self.approach, self.lean, self.leaning)
-        a = roll * (-1 if flip else 1) + approach
+        fore, upper = self.how[flip] if self.how else ((self.approach, self.lean, self.leaning),) * 2
+        share = ease(float(np.clip(0.5 + (along - 0.03 - np.linalg.norm(E - W)) / BLEND, 0, 1)))                                              # it goes over from the one to the other about the elbow
+        a = roll * (-1 if flip else 1) + fore[0] + (upper[0] - fore[0]) * share
         R = frame(t, -self.SIDE) @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        first, last = LATE if face == 'near' else leaning         # the near sponge passes through the crook of the elbow and would press its edge into it
-        lean = lean * float(np.clip((first - np.linalg.norm(S - c)) / (first - last), 0, 1))
+        far, lean = np.linalg.norm(S - c), 0.0
+        for (_, most, leaning), much in ((fore, 1 - share), (upper, share)):
+            first, last = LATE if face == 'near' else leaning          # the near sponge passes through the crook of the elbow and would press its edge into it
+            lean += much * most * float(np.clip((first - far) / (first - last), 0, 1))
         R = about(cross(R[:, 1], t), lean) @ R
         if flip:
             R = R * [-1, 1, -1]
