@@ -227,6 +227,9 @@ class Cover:
         self.now = self.pull = 0.0
         self.forces, self.sim.on_substep = None, self._feel
 
+    def _more(self, spec):
+        """For subclasses: more parts in the scene (tools/towel/cycle.py)."""
+
     def _build(self):
         w, p = self.way, self.person
         s = scene.new_world(DT, (0, 0, -9.81), name='blanket_cover')
@@ -260,6 +263,7 @@ class Cover:
         for i, (robot, v) in enumerate(zip(self.robots, self.corners)):
             e = s.add_equality(name='grip%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=robot.n(robot.end_effector_body), name2='blanket/sheet_%d' % v, active=False)
             e.solref, e.solimp = [0.02, 1], [0.9, 0.95, 0.001, 0.5, 2]
+        self._more(s)
         m = s.compile()
         for robot in self.robots:
             robot.finalize(m)
