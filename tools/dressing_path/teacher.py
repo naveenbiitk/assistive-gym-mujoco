@@ -69,6 +69,7 @@ class PathTeacher(DressingTeacher):
         self.way_in = None
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
+        self.size = None                                         # m: the radius of this person's hand; None: a usual hand's (card 358)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -99,10 +100,11 @@ class PathTeacher(DressingTeacher):
         if self.offset is None:
             self.offset = ee - centre
         along = _unit(wrist - elbow)
-        hand = wrist + (2.0 * human_params(b.gender).hand_radius + self.lead) * along
+        palm = self.size or human_params(b.gender).hand_radius
+        hand = wrist + (2.0 * palm + self.lead) * along
         past, lift, reach = self.past, self.lift, self.reach
         if self.thread:
-            goal = self._onto_the_hand(ee, wrist + 2.0 * human_params(b.gender).hand_radius * along, along)
+            goal = self._onto_the_hand(ee, wrist + 2.0 * palm * along, along)
             if goal is not None:
                 return self._move(goal - ee, d)
         now = b.iteration - self.late
