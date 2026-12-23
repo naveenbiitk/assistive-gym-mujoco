@@ -125,7 +125,7 @@ class SeeingArm(PatientArm):
     def look_at_cup(self):
         self.held = self.eyes.held if self.eyes.held is not None else self.eyes.in_hand(self.env.sim.data)
 
-    # room is worth more than sight, but of two ways with room it takes the one on which it keeps seeing the face
+    # room comes first; of two ways with room it takes the one on which it keeps seeing the face
     SEE, WORTH = 0.45, 0.04
 
     def look_ahead(self):
@@ -143,7 +143,8 @@ class SeeingArm(PatientArm):
         pos, R = self.eyes.cup(e)
         self.eyes.put_cup(e, pos, R)
         self.in_sight = self.eyes.in_sight(e)
-        return (found[0] - self.WORTH * max(0.0, self.SEE - self.in_sight) / self.SEE,) + found[1:]
+        price = self.WORTH * max(0.0, self.SEE - self.in_sight) / self.SEE * np.clip(found[1] / 0.015, 0, 1)
+        return (found[0] - price,) + found[1:]
 
     def __call__(self):
         eyes, now = self.eyes, self.env.iteration * self.env.control_dt

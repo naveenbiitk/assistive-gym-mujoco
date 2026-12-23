@@ -45,6 +45,8 @@ class HeadFinder:
     GOOD, SURE = 1.0, 0.85   # merit below which it searches again with more turns; below which it does not trust itself
     LOST = 0.6               # less trust than this: the head has been lost
     HIDDEN = 0.12            # less of its skin than this in sight: it does not trust what is left
+    STILL = 0.8              # the trust it takes to believe that a hardly visible head has not moved
+    LITTLE = 0.3             # with less than this in sight it does not believe that the mouth has jumped by 2 cm
     LIPS = 3.0               # extra weight of the skin around the mouth
     SHARE = 0.04             # neighbouring points err together: this share of them counts as independent
 
@@ -290,10 +292,33 @@ class HeadFinder:
         if learn and self.trust > 0.8 and self.seen > 2:
             self.measure(p)
         self.most_open = max(self.most_open, self.open)
-        if self.seen > 1 and (self.trust < self.LOST or self.open < self.HIDDEN):
-            return self.doubt()
+        if self.seen > 1 and (self.trust < self.LOST or self.open < self.HIDDEN or (self.open < self.LITTLE and self.jump() > 0.02)):
+            if not self.still_there(view):
+                return self.doubt()
         self.sure, self.doubts, self.last = True, 0, (self.R, self.t)
         return True
+
+    def still_there(self, view):
+        """Little is in sight. Does that little lie where the head was last? Then it takes it that nothing has moved."""
+        if self.last is None:
+            return False
+        here = self.R, self.t
+        self.R, self.t = self.last
+        self.judge(view)
+        if self.trust > self.STILL and self.open > self.HIDDEN / 2:
+            return True
+        self.R, self.t = here
+        return False
+
+    def jump(self):
+        """m: how far the mouth is from where it was in the last picture that it was sure of."""
+        if self.last is None:
+            return 0.0
+        now, here = self.mouth(), (self.R, self.t)
+        self.R, self.t = self.last
+        before = self.mouth()
+        self.R, self.t = here
+        return float(np.linalg.norm(now - before))
 
     def doubt(self):
         """The head does not fit the picture any more: keep the last good place, and search anew after a while."""
