@@ -14,12 +14,12 @@ from assistive_mujoco.envs.agents.sawyer import Sawyer
 from tools.gown.hands import Dresser, scene_of
 from tools.gown.scene import SIDES, Gown
 
-ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, radius=0.07, rate=1, feel=1, noise=0.2, times=2.5)
+ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, radius=0.07, stem_clear=(0.08, 0.04), rate=1, feel=1, noise=0.2, times=2.7)
 JOINTS = ['right_j%d' % i for i in range(7)]
 LINKS = ['right_l0', 'right_l1', 'right_l2', 'right_l3', 'right_l4', 'right_l5', 'right_l6', 'right_hand']
 TORQUE = [80.0, 80.0, 40.0, 40.0, 9.0, 9.0, 9.0]        # N m, the real arm's
 SPEED = np.array([1.74, 1.33, 1.96, 1.96, 3.49, 3.49, 4.55]) * 0.6           # rad/s, 60 percent of the real arm's
-WAY = dict(clear=0.045)                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off
+WAY = dict(clear=0.045, round=1)                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
 STIFF, DAMP = [3000.0, 3000.0, 1500.0, 1500.0, 400.0, 400.0, 300.0], [200.0, 200.0, 90.0, 90.0, 16.0, 16.0, 10.0]
 N = 'robot_%s/'
 
@@ -70,10 +70,16 @@ class Model:
             of += [self.links[k]] * n
         return np.array(out + [x[-1]]), of + [self.links[-1]]
 
-    def nearest(self, people, chair):
+    def stem_points(self):
+        """Points along the stem, from the flange to 8 cm before the clamp."""
+        x, z = self.d.xpos[self.links[-1]], self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]
+        n = max(2, int((self.way['stem'] - 0.08) / 0.04) + 1)
+        return x + np.linspace(0.02, self.way['stem'] - 0.08, n)[:, None] * z, [self.links[-1]] * n
+
+    def nearest(self, people, chair, points, radius):
         """(distance to the nearest part of the person or the chair, the point of the arm, its link, the way out), all in the arm's own frame."""
-        p, of = self.body_points()
-        a, b, r = people
+        p, of = points
+        a, b, r = people[:3]
         ab = b - a
         t = np.clip(((p[:, None] - a) * ab).sum(2) / np.maximum((ab * ab).sum(1), 1e-12), 0, 1)
         v = p[:, None] - (a + t[..., None] * ab)
@@ -84,7 +90,7 @@ class Model:
         j = int(np.argmin(f))
         if f[j] < best[0]:
             k, best = j, (f[j], (p[j] - chair.data[i[j]]) / max(f[j], 1e-9))
-        return best[0] - self.way['radius'], p[k], of[k], best[1]
+        return best[0] - radius, p[k], of[k], best[1]
 
     def turn(self, q, p, w, people, chair, most):
         """One step of the joints towards clamp place ``p`` and width ``w``. Returns the step, both errors and the distance to the person."""
@@ -97,10 +103,15 @@ class Model:
         e = np.concatenate([ep, 0.3 * ew])
         e = e * min(1.0, 0.15 / max(np.linalg.norm(e), 1e-9))
         g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2
-        near, at, link, out = self.nearest(people, chair)
-        if near < self.way['clear']:
-            mujoco.mj_jac(self.m, self.d, self.jk, None, at, link)
-            g = g + 7.5 * (self.way['clear'] - near) * self.jk.T @ out
+        room = []
+        head, stem = people[3], self.stem_points()
+        for points, radius, clear, whom in ((self.body_points(), self.way['radius'], self.way['clear'], slice(None)), (stem, 0.02, self.way['stem_clear'][0], head), (stem, 0.02, self.way['stem_clear'][1], ~head)):
+            near, at, link, out = self.nearest([x[whom] for x in people[:3]], chair, points, radius)
+            room.append(near)
+            if near < clear:
+                mujoco.mj_jac(self.m, self.d, self.jk, None, at, link)
+                g = g + 7.5 * (clear - near) * self.jk.T @ out
+        near = min(room)
         z = self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]                      # the stem comes from above
         if z[2] > -0.3:
             g = g - 0.3 * (z[2] + 0.3) * np.cross(self.jr.T, z)[:, 2]
@@ -224,15 +235,16 @@ class ArmDresser(Dresser):
         return out[np.unique(np.round(out / 0.03).astype(int), axis=0, return_index=True)[1]]
 
     def person(self):
-        """The person as capsules, as wrong as the arms are taken to be."""
+        """The person as capsules, as wrong as the arms are taken to be: ends, radii, and which are head or neck."""
         m, d, a, b, r = self.env.sim.model, self.d, [], [], []
+        head = np.array([m.body(m.geom_bodyid[g]).name.endswith(('head', 'neck')) for g in self.env.human_geoms])
         for g in self.env.human_geoms:
             x, t = d.geom_xpos[g] + self.wrong, m.geom_type[g]
             h = m.geom_size[g][1] if t == mujoco.mjtGeom.mjGEOM_CAPSULE else 0.0
             along = d.geom_xmat[g].reshape(3, 3)[:, 2] * h
             a.append(x - along), b.append(x + along)
             r.append(m.geom_size[g][0] if t in (mujoco.mjtGeom.mjGEOM_CAPSULE, mujoco.mjtGeom.mjGEOM_SPHERE) else m.geom_rbound[g])
-        return np.array(a), np.array(b), np.array(r)
+        return np.array(a), np.array(b), np.array(r), head
 
     def hands_on_person(self):
         """What the arms press on the person (N); how they press on each other is kept too."""
@@ -271,7 +283,7 @@ class ArmDresser(Dresser):
 
     def seen_from(self, s, people):
         r = self.robot[s]
-        return (people[0] - r['p']) @ r['R'], (people[1] - r['p']) @ r['R'], people[2]
+        return (people[0] - r['p']) @ r['R'], (people[1] - r['p']) @ r['R'], people[2], people[3]
 
     def expected(self, s):
         """The clamp's path as the script will ask for it if nothing pulls: places and widths, every 5 cm or 10 degrees."""

@@ -147,12 +147,12 @@ class Gown(Agent):
         return float(np.linalg.norm(p[self.corner('left')] - p[self.corner('right')]))
 
     def close_neck(self, strap):
-        """The strap behind the neck closes if the two corners are no further apart than it is long (m), at the length they are apart. True if it did."""
+        """The strap behind the neck closes if the two corners are no further apart than it is long (m), at the length they are apart and 1 cm more. True if it did."""
         gap = float(self.sim.data.ten_length[self.neck])             # the way round the neck
         if gap > strap:
             return False
         m = self.sim.model
-        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3], m.tendon_group[self.neck] = [0, gap], 1, 0
+        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3], m.tendon_group[self.neck] = [0, gap + 0.01], 1, 0
         return True
 
     def strap_on_neck(self):

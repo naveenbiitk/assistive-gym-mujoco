@@ -11,7 +11,7 @@ from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
 WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0)
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0)
 ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
@@ -104,23 +104,33 @@ class Dresser:
             self.hand[s] = self.hand[s] + capped(self.goal[s] - self.hand[s], SPEED * self.env.sim.timestep)
             w = self.width[s] + capped(self.look[s] - self.width[s], TURN * self.env.sim.timestep)
             self.width[s] = w / np.linalg.norm(w)
+            if self.way['round'] and self.phase != 'let go':
+                self.hand[s] = self.keep_clear(self.hand[s], self.width[s], self.long[s])
         self.put()
 
     def step(self):
         e, self.caps = self.env, self.capsules()
         e.update_human_targets()
+        most = [0.0]
+        e.sim.on_substep = lambda: most.append(self.press())                      # read at every physics step, a hundred times a second
         e.sim.step()
         self.t += 1
-        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms))) + self.g.strap_on_neck() + self.hands_on_person()
+        self.now = self.press()
         self.felt = self.feel()
-        self.peak = max(self.peak, self.now)
-        self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), self.now)
+        most = max(most + [self.now])
+        self.peak = max(self.peak, most)
+        self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), most)
         if self.take is not None and self.t % 2 == 0:
             self.film()
 
     def film(self):
         focus = [[x, y, z] for x in (-0.45, 0.45) for y, z in ((0.25, 1.45), (-0.75, 0.45))]
         self.take.add(self.env.sim.model, self.d, focus, self.TITLE, 'plain', '%.0f s   %.1f N   %s' % (self.t / 10, self.now, self.phase))
+
+    def press(self):
+        """All that presses on the person now (N): cloth, strap and hands."""
+        e = self.env
+        return float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms))) + self.g.strap_on_neck() + self.hands_on_person()
 
     def hands_on_person(self):
         """What the hands themselves press on the person (N); ideal hands have no body."""
