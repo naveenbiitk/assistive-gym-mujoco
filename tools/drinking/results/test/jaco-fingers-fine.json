@@ -1,0 +1,10 @@
+{
+ "way": "jaco-fingers-fine",
+ "first": 610000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "75f28beb980886bb4b49efdc9c197002dff6b2e1",
+ "changed_files": "",
+ "minutes": 3.4
+}
