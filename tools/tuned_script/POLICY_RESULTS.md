@@ -41,6 +41,18 @@ Mark 3 lies on the line and depends on the five people without a start: 15.0 % o
 
 **Where the network loses.** The robot itself presses with more than 10 N in 31 runs (script 15), the cloth in 18 (script 5); in some runs both.
 
+**Is it the missing distance? Only partly** (looked at after the test, same 300 people, no mark). The script was run once more without its exact clearance:
+
+| | Good | Robot over 10 N | Cloth over 10 N | Not far enough up |
+|---|---:|---:|---:|---:|
+| script | 90 % (270) | 15 | 5 | 5 |
+| network | 78 % (235) | 31 | 18 | 15 |
+| script without its exact clearance | 75 % (225) | 60 | 4 | 6 |
+
+- The exact distance is worth 15 points to the script. The network does not get it and still presses half as often as the script without it: it has learned much of the evading. With the Panda it is good for 41 of 60, the script without clearance for 24; with the Jaco 43 and 34.
+- What it loses, it loses with the cloth: over 10 N or not far enough up in 33 runs, the script in 10. With the three other robots, where the clearance hardly matters, it is behind both scripts (151 of 180, against 172 and 167). So the next step is a steadier hand at the sleeve, not more senses.
+- A robot's own arm can be known exactly from its joints, the person's arm cannot. For the paper both scripts belong in the table.
+
 **Limits**
 - One training. Earlier trainings of this kind (#283) differed by about one point between seeds; that is not shown here.
 - Both get how far up the sleeve is from the exact arm.
