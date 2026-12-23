@@ -137,7 +137,7 @@ def train(a):
                                                                                sum(r['up'] < 0.6 for r in rows), sum(r['peak'] > FORCE for r in rows), sum(bool(r['error']) for r in rows)))
 
     first = TRAIN + 2000 * a.seed
-    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         def go(n, person, **kw):                                        # every person once
             jobs = [dict(pair=b, cond=c, person=person + i * len(scenes) + k, **kw) for i in range(n) for k, (b, c) in enumerate(scenes)]
             for j in jobs:
@@ -180,7 +180,7 @@ def test(a):
     lo, hi = map(int, a.people.split('-'))
     jobs = [dict(pair=ROBOTS[p % 5], cond=SIX[p % 6], person=p, policy=a.ckpt, teach=False, beta=0.0) for p in range(lo, hi + 1)]
     new = not os.path.exists(a.out)
-    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         w = csv.writer(f)
         if new:
             w.writerow(FIELDS)
