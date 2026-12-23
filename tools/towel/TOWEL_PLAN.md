@@ -10,6 +10,8 @@ Written on 22 December 2026, after the practice runs and before any run on the t
 - `first`: the blanket script of card 321, unchanged, only with a towel and the target's upper end as its stop.
 - `ours`: both free ends of the towel equally long over the target; pulled straighter; the edge stays 7 cm below the chin; over a person lying on the side the hands let go 30 cm above the mattress instead of pressing the towel down; a longer towel for the middle.
 
+**Practice (people 3035 to 3069, not used to make `ours`).** `ours` 95 % (100 of 105): chest 86 % (30 of 35), middle 100 % (35), lower legs 100 % (35). `first` 38 % (40): chest 0 %, middle 26 % (9), lower legs 89 % (31). Wrong by 2 cm 90 % (95), by 4 cm 81 % (85). On the chest there is little room: 4 cm too high is over the chin, 4 cm too low leaves the chest bare. Going slower at the end (`near`) or stopping lower did not help (84 to 87 % of all 70) and was dropped.
+
 **Test.** 70 people never used, 4000 to 4069, ten in each of seven poses, all three targets: 210 runs per version. Also `ours|wrong=0.02` and `ours|wrong=0.04` (the robots take the person to be 2 or 4 cm from the real place), reported without a mark.
 
 **Marks**
