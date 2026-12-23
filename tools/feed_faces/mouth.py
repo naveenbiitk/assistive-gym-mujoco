@@ -100,7 +100,7 @@ def eater(seed):
              speed=rng.uniform(0.5, 0.9),            # s for the whole movement
              feels=rng.uniform(0.2, 0.6),            # s from the spoon resting in the mouth until it closes
              lips=rng.uniform(0.20, 0.35),           # N that one of the ten pads can press with
-             bite=rng.uniform(1.0, 2.5))             # N at the front teeth while the lips are closed on the spoon
+             bite=rng.uniform(0.4, 1.2))             # N of the jaw while the lips are closed on the spoon: people close the lips on it, they do not bite
     if kind == 'opens little':
         p['gap'] = rng.uniform(0.022, 0.028)
     elif kind == 'opens late':
@@ -108,7 +108,7 @@ def eater(seed):
     elif kind == 'closes early':
         p['feels'] = 0.0
     elif kind == 'weak lips':
-        p['lips'], p['bite'] = rng.uniform(0.05, 0.10), rng.uniform(0.5, 1.0)
+        p['lips'], p['bite'] = rng.uniform(0.05, 0.10), rng.uniform(0.2, 0.5)
     return p
 
 

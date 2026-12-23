@@ -9,11 +9,14 @@ import numpy as np
 
 from assistive_mujoco.envs.agents.tool import Spoon
 
-SHAPES = {                                # half width, half length, depth (m)
-    'flat': (0.0135, 0.0245, 0.0045),
-    'flatter': (0.0135, 0.0245, 0.0030),
-    'deeper': (0.0135, 0.0245, 0.0070),
-    'wide': (0.0175, 0.0245, 0.0045),
+SHAPES = {                                # half width, half length, depth (m), how high its front edge is against the other edges
+    'flat': (0.0135, 0.0245, 0.0045, 1.0),
+    'flatter': (0.0135, 0.0245, 0.0030, 1.0),
+    'deeper': (0.0135, 0.0245, 0.0070, 1.0),
+    'wide': (0.0175, 0.0245, 0.0045, 1.0),
+    'open': (0.0135, 0.0245, 0.0045, 0.4),
+    'open2': (0.0135, 0.0245, 0.0035, 0.4),
+    'narrow': (0.0120, 0.0245, 0.0040, 0.4),
 }
 
 
@@ -23,13 +26,14 @@ class GymSpoon(Spoon):
 
 class FlatSpoon(GymSpoon):
     """Frame as the gym's spoon: y up, z towards the handle; the bowl's lowest point is at y = 0.0015."""
-    WIDTH, LENGTH, DEPTH = SHAPES['flat']
+    WIDTH, LENGTH, DEPTH, OPEN = SHAPES['flat']
     THICK, FLOOR, KG = 0.0015, 0.0015, 0.2
 
     @classmethod
     def surface(cls, u, v):
         """Upper side of the bowl; (u, v) on the unit disc."""
         r2 = u * u + v * v
+        r2 = r2 * (1 - (1 - cls.OPEN) * (max(0.0, -v) / max(np.sqrt(r2), 1e-9)) ** 2)
         return np.stack([cls.WIDTH * u, cls.FLOOR + cls.THICK + cls.DEPTH * r2, cls.LENGTH * v], -1)
 
     @classmethod
@@ -88,8 +92,8 @@ def with_spoon(base, name=None):
         def food_on(self, r, at, R):                          # the gym's heap, 2 by 2 by 2
             return np.array([at + R @ [(i - 0.5) * 2 * r, k * 2 * r + 0.010, (j - 0.5) * 2 * r] for i in range(2) for j in range(2) for k in range(2)])
         return type(base.__name__, (base,), {'tool_class': tool, 'food_on': food_on})
-    w, l, d = SHAPES[name]
-    tool = type('Spoon_' + name, (FlatSpoon,), dict(WIDTH=w, LENGTH=l, DEPTH=d, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
+    w, l, d, front = SHAPES[name]
+    tool = type('Spoon_' + name, (FlatSpoon,), dict(WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
 
     def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along
         return np.array([at + R @ [(i - 0.5) * 2.02 * r, tool.FLOOR + tool.THICK + r + 0.001 + 0.5 * tool.DEPTH, (k - 1.5) * 2.02 * r] for i in range(2) for k in range(4)])

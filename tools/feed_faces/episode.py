@@ -26,6 +26,7 @@ class Force:
     For every piece of the person (a lip pad, a tooth, ...) the contact forces on it are added as vectors, and the sizes of
     these are summed. ``plain`` is the gym's way, the sum of all normal forces: it also counts forces that cancel out,
     where two pieces of the spoon's shell hold the same lip from both sides."""
+    detail = False
     PARTS = ('lip', 'teeth', 'tongue', 'palate', 'lining', 'skin')
 
     def __init__(self, sim, human, tool, robot=()):
@@ -53,6 +54,7 @@ class Force:
             on[who] = on.get(who, 0) + (1 if who == c.geom[1] else -1) * (c.frame.reshape(3, 3).T @ self.buffer[:3])
             if k[i, 1] == 21:
                 self.robot = max(self.robot, float(self.buffer[0]))
+        self.now = {self.sim.model.geom(g).name.split('mouth_')[-1]: f.round(1).tolist() for g, f in on.items()} if self.detail else None
         now = np.zeros(len(self.PARTS))
         for g, f in on.items():
             now[self.kind[g] - 1] += np.linalg.norm(f)
@@ -68,7 +70,7 @@ def score(row, sim, eater, near, force, positions, spoon_pos, deepest):
     held = np.linalg.norm(positions - spoon_pos, axis=1) < 0.045
     peak = float(max(force.total))
     row.update(kind=eater.way['kind'], eaten=int(inside.sum()), on_spoon=int((held & ~inside).sum()), lost=int((~held & ~inside).sum()), gym_rule=int(near.sum()),
-               force=round(peak, 2), plain=round(max(force.plain), 2), robot_force=round(force.robot, 2), deep_mm=round(1000 * deepest, 1),
+               force=round(peak, 2), plain=round(max(force.plain), 2), over_ms=round(1000 * sim.timestep * sum(f > MOST_N for f in force.plain)), robot_force=round(force.robot, 2), deep_mm=round(1000 * deepest, 1),
                **{'n_' + p: round(float(f), 2) for p, f in zip(Force.PARTS, force.parts)})
     row['good'] = int(row['eaten'] >= FED and peak <= MOST_N and deepest <= MOST_DEEP)
     return row
@@ -128,6 +130,7 @@ def table(rows):
     text = 'good %d of %d (%.0f %%) | 6 of 8 in the mouth %d | at most 10 N %d | not too deep %d | gym rule %d | pieces in mouth %d, on spoon %d, lost %d of %d' % (
         q(lambda r: r['good']), n, 100 * q(lambda r: r['good']) / n, q(lambda r: r['eaten'] >= FED), q(lambda r: r['force'] <= MOST_N), q(lambda r: r['deep_mm'] <= 1000 * MOST_DEEP),
         q(lambda r: r['gym_rule'] >= FED), q(lambda r: r['eaten']), q(lambda r: r['on_spoon']), q(lambda r: r['lost']), 8 * n)
+    text += ' | ms over 10 N, middle of those %.0f' % (np.median([r['over_ms'] for r in ok if r['over_ms']] or [0]))
     text += '\n    ' + ', '.join('%s %d of %d' % (k, good[k], kinds[k]) for k in sorted(kinds))
     if ok:
         text += '\n    N middle/90 %%: all %.1f/%.1f (plain sum %.1f/%.1f), %s' % (*np.percentile([r['force'] for r in ok], [50, 90]), *np.percentile([r['plain'] for r in ok], [50, 90]), ', '.join('%s %.1f/%.1f' % (p, *np.percentile([r['n_' + p] for r in ok], [50, 90])) for p in Force.PARTS))

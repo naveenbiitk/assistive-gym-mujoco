@@ -13,11 +13,11 @@ from scipy.spatial.transform import Rotation
 @dataclass(frozen=True)
 class Way:
     stand: float = 0.03            # m: how far in front of the lips the spoon's front end waits
-    deep: float = 0.050            # m: how far the front end goes behind the lips' inner edge
+    deep: float = 0.045            # m: how far the front end goes behind the lips' inner edge
     pitch: float = 0.0             # degrees that the spoon may lean to follow the face; more spills
     roll: float = 0.0              # degrees that it may tip sideways to follow the lips; more spills
     calm: float = 0.4              # s over which it averages where the face is: people tremble
-    lift: float = 0.0              # m higher (+) or lower (-) than the middle of the opening
+    lift: float = -0.003            # m higher (+) or lower (-) than the middle of the opening
     enough: float = 0.016          # m between the lips before it goes in
     push: float = 3.0              # N: the most the hand pushes while the spoon is in the mouth
     twist: float = 0.06            # N m: and the most it turns it with
@@ -31,7 +31,7 @@ class Way:
     speed: float = 0.12            # m/s on the way to the face and back
     gentle: float = 0.5            # m/s2: the most it speeds up or slows down, so that nothing rolls off
     quick: float = 0.5             # m/s2: the same on the way in
-    go_on: float = 0.0             # 1: goes on in when the lips already close, until it is held back
+    go_on: float = 1.0             # 1: goes on in when the lips already close, until it is held back
 
 
 def unit(v):
