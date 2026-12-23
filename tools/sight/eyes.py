@@ -16,8 +16,8 @@ from tools.sight.camera import FAR, FOCAL, HEIGHT, RAYS, WIDTH, DepthCamera, Kno
 from tools.sight.find import HeadFinder, HeadModel, cross_rows
 
 # Where a camera can sit. 'chair': on a bent holder at the left armrest, where people have their talker or tablet.
-# 'wrist': on the last link that does not turn with the cup.
-CHAIR = dict(eye=(0.34, -0.60, 1.0), target=(0.0, -0.10, 1.17))
+# It stands on its short side ('upright'), so that it sees from the forearms on the armrests to the top of the head.
+CHAIR = dict(eye=(0.34, -0.60, 1.0), target=(-0.03, -0.12, 1.07), upright=True)
 PLACES = {'chair': CHAIR}
 
 
@@ -67,6 +67,8 @@ class Eye:
         m = env.sim.model
         body = 0 if 'body' not in place else mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, env.robot.n(place['body']))
         axes = place['axes'] if 'axes' in place else look_at(place['eye'], np.array(place['target']))
+        if place.get('upright'):
+            axes = np.column_stack([axes[:, 1], -axes[:, 0], axes[:, 2]])
         self.camera = DepthCamera(m, body, place['eye'], axes, rng, perfect=perfect)
         self.calibrate, self.own = calibrate, Still(np.radians(0.5), 0.005)
         self.turn, self.shift = np.eye(3), np.zeros(3)

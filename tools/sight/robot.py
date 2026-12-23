@@ -4,7 +4,7 @@ import numpy as np
 from scipy.spatial import ConvexHull, cKDTree
 
 from tools.drinking.cups import RIM_HEIGHT, RIM_RADIUS
-from tools.drinking.robot import Arm
+from tools.drinking.robot import Arm, turned_for
 from tools.sight.eyes import Eyes
 from tools.sight.way import PatientSips
 
@@ -16,6 +16,7 @@ class PatientArm(Arm):
     """Told everything, as in card 360, but with a person who may move: the reference for the seeing arm."""
 
     def __init__(self, env, **kw):
+        self.spare, self.plan_made, self.swings = None, 0, 0
         super().__init__(env, ways=PatientSips, **kw)
         self.planned_for = None
 
@@ -25,22 +26,77 @@ class PatientArm(Arm):
             if self.planned_for is None:
                 self.planned_for = mouth
             elif np.linalg.norm(mouth - self.planned_for) > 0.015:
-                self.plan, self.planned_for = self.look_ahead(), mouth
+                self.plan, self.planned_for, self.plan_made = self.look_ahead(), mouth, self.plan_made + 1
+
+    def look_ahead(self):
+        self.way.from_room = None
+        plan = super().look_ahead()
+        self.way.from_room = self.way.stations()[1][1]           # the direction the cup comes from, in the room
+        return plan
+
+    ELBOW, SWING = 0.03, 0.06                # m of room that shoulder, elbow and forearm keep; rad of one try
+
+    def keep_elbow_clear(self):
+        """While the hand follows the mouth, a seven-jointed arm can still swing its elbow. When it comes close to the
+        person or the chair it swings to the side with more room; otherwise it goes for the planned posture."""
+        if self.plan is None or self.way.stage == 'bring':
+            return
+        env, m = self.env, self.env.sim.model
+        if self.spare is None:
+            self.spare, self.wanted_end = mujoco.MjData(m), None
+            # link 1 only turns on its post; links 2 to 5 are shoulder, elbow and forearm
+            self.upper = [[i for i, g in enumerate(self.own) if m.body(m.geom_bodyid[g]).name == env.robot.n('j2s7s300_link_%d' % k)] for k in (2, 3, 4, 5)]
+        if self.wanted_end is None or self.wanted_end[0] != self.plan_made:
+            self.wanted_end = self.plan_made, self.plan[3]
+        q, d = env.robot_joint_angles(), self.spare
+        d.qpos[:] = env.sim.data.qpos
+        d.mocap_pos[:], d.mocap_quat[:] = env.sim.data.mocap_pos, env.sim.data.mocap_quat
+        own, reach, hulls = self.own, self.reach_sum, getattr(self, 'hulls', None)
+
+        def tight(q):
+            """How much room is missing, all four links together (0: all have enough)."""
+            d.qpos[env.robot_qadr] = q
+            mujoco.mj_kinematics(m, d)
+            missing = 0.0
+            for i in self.upper:
+                self.own, self.reach_sum = own[i], reach[i]
+                if hulls is not None:
+                    self.hulls = [hulls[k] for k in i]
+                missing += max(0.0, self.ELBOW - self.clearance(d)) ** 2
+            return missing
+        try:
+            now, end = tight(q), self.wanted_end[1]
+            if now > 0:
+                mujoco.mj_comPos(m, d)
+                J = self.error(d, self.goal[0], turned_for(*self.goal))[1]
+                free = np.linalg.svd(J)[2][-1]
+                a, b = tight(q + self.SWING * free), tight(q - self.SWING * free)
+                if min(a, b) < now:
+                    end = q + (0.3 if a < b else -0.3) * free
+                    self.swings += 1
+                else:
+                    end = q
+            self.plan = self.plan[:3] + (end,) + self.plan[4:]
+        finally:
+            self.own, self.reach_sum = own, reach
+            if hulls is not None:
+                self.hulls = hulls
 
     def __call__(self):
         self.replan_if_moved()
+        self.keep_elbow_clear()
         before = self.way.stage
         action = super().__call__()
         if before == 'follow' and self.way.stage == 'touch' and self.plan is not None:
             # the head is somewhere else now: which posture near this one keeps the arm clear at the end?
             new = self.look_ahead()
             if new is not None and np.abs(new[3] - self.env.robot_joint_angles()).max() < 0.8:
-                self.plan = new
+                self.plan, self.plan_made = new, self.plan_made + 1
         return action
 
     def report(self):
         out = super().report()
-        return dict(out, pauses=self.way.pauses, stage=self.way.stage)
+        return dict(out, pauses=self.way.pauses, swings=self.swings, stage=self.way.stage)
 
 
 class AverageArm(PatientArm):
@@ -62,7 +118,7 @@ class SeeingArm(PatientArm):
         self.blind_after, self.ready, self.cloud = blind_after, False, None
         self.errors, self.lost, self.waited = [], 0, -1.0
         self.merit = -1.0
-        super().__init__(env, source=self.eyes.face, **kw)
+        super().__init__(env, source=self.eyes.face, certain=self.certain, **kw)
         self.prepare_links()
 
     # the parts of card 360's arm that were told something
@@ -90,6 +146,9 @@ class SeeingArm(PatientArm):
                 self.waited, self.merit = now, eyes.finder.merit
             return np.zeros(self.env.action_robot_len, dtype=np.float32)
         return super().__call__()
+
+    def certain(self):
+        return self.eyes.finder.sure or self.blind_after is not None
 
     def cup_is_far(self):
         if self.eyes.finder.R is None:
@@ -156,7 +215,7 @@ class SeeingArm(PatientArm):
         mm = lambda x: round(1000 * float(np.median(x)), 1) if len(x) else -1.0
         return dict(slip_mm=round(1000 * gone, 1), slip_deg='', dropped=int(gone > 0.03),
                     planned_clear=None if self.plan is None else round(float(self.plan[1]), 3), yaw=self.way.yaw,
-                    pauses=self.way.pauses, stage=self.way.stage, mouth_mm_start=mm(e[5:10, 1]), mouth_mm=mm(close[:, 1]),
+                    pauses=self.way.pauses, swings=self.swings, stage=self.way.stage, mouth_mm_start=mm(e[5:10, 1]), mouth_mm=mm(close[:, 1]),
                     mouth_to_cup_mm=mm(close[:, 2]), mouth_to_cup_mm_90=round(1000 * float(np.percentile(close[:, 2], 90)), 1) if len(close) else -1.0,
                     merit=round(float(self.merit), 2), trust_least=round(float(e[:, 3].min()), 2), blind=self.lost, waited=round(self.waited, 1))
 
