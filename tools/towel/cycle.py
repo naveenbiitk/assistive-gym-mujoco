@@ -30,6 +30,7 @@ class Moves:
     """How the towel is folded back, laid again and taken off."""
     hands: str = 'robots'                  # or 'ideal': two points without a body that hold the towel anywhere and move as told
     grip: str = 'free'                     # 'free': only where a finger gets under the edge; 'same': the points that were let go; 'backwards': these too, but only if a finger gets under them
+    wide: float = 0.5                      # the hands hold the edge at least this far apart, m; if that does not come after three looks, closer
     apart: float = 0.02                    # 10 cm more between the hands along the edge is worth as much as this much more room, m
     room: float = 0.03                     # so much free room (m) around the point of the edge that is taken
     past: float = 0.03                     # the towel is folded back until this much beside the target is bare too, m
@@ -41,6 +42,7 @@ class Moves:
     chin_end: float = -0.03                # the same when they correct it before they let go, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
+    gap: float = -0.03                     # between y = -1.2 (the mattress ends at -1.17) and the table there: they touch; was 0.14 in card 338, m
     settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
     flat: float = 0.85                     # folded back, its two edges are at least this share of its length apart
     speed: float = 0.20                    # m/s along the bed
@@ -52,7 +54,6 @@ class Moves:
     lay: float = 0.20                      # let go this far above the mattress, m
     closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
     wrong: float = 0.0                     # the robots believe the edge this far (m) from where it is, in another direction for every hand and every try
-    put: float = 0.20                      # the same for the towel that is folded back, m
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
     again: int = 2                         # so often the robots look and draw the towel on if the target is not bare
     alone: bool = True                     # one hand does it if the other finds no place
@@ -86,6 +87,10 @@ class Cycle(Lay):
         b.add_geom(name='probe', type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[0.001, 0, 0], contype=0, conaffinity=0, rgba=[0, 0, 0, 0])
         for i in range(2):
             spec.worldbody.add_body(name='hand%d' % i, pos=[i, 0, 3], mocap=True)
+        tray, body = spec.geom('tray'), spec.body('tray')               # the table goes on towards the bed, so that no towel falls between the two
+        foot, near = body.pos[1] - tray.size[1], BED_END - self.moves.gap
+        if near > body.pos[1] + tray.size[1]:
+            tray.size[1], body.pos[1] = (near - foot) / 2, (near + foot) / 2
 
     # what is measured
     def _feel(self):
@@ -304,9 +309,9 @@ class Cycle(Lay):
             why = 'the two hands do not both get hold of the edge'
             if not self.fetch(i, row, found[i], towards, name):
                 continue
-            for _ in range(6):
+            for k in range(6):
                 other = self.pick(1 - i, row, towards, held=found[i]['u'])
-                if other['room'] >= w.spare:
+                if other['room'] >= w.spare and (abs(other['u'] - found[i]['u']) >= 10 * w.wide or k > 2):
                     if self.fetch(1 - i, row, other, towards, name):
                         self.between = 0.1 * abs(round(other['u']) - round(found[i]['u']))                # towel between the hands, m
                         return row
@@ -340,7 +345,7 @@ class Cycle(Lay):
 
     def carry(self, row_y, phase, stop=None, rest=-9.0, loose=None):
         """The held edge goes up and along the bed to ``row_y``, or until ``stop()``, and down."""
-        w, now, end = self.moves, self.tips(), MATTRESS + (self.moves.put if phase == 'fold back' else self.moves.lay)
+        w, now, end = self.moves, self.tips(), MATTRESS + self.moves.lay
         mid, half = float(np.clip(now[:, 0].mean(), CENTRE - 0.12, CENTRE + 0.12)), w.tight * self.between / 2
         ys = np.linspace(now[:, 1].mean(), row_y, 2 + int(abs(row_y - now[:, 1].mean()) / 0.08))
         ys = ys[ys > -1.25]                                              # beyond the bed's end there is nothing in the way
@@ -385,8 +390,6 @@ class Cycle(Lay):
             if np.abs(on).max() < 0.01:
                 break
             goal[:, 1] += np.clip(on, -0.05, 0.05) * (-1 if legs else 1)
-            if not legs:                                                # a hand itself never goes past this line either
-                goal[:, 1] = np.minimum(goal[:, 1], A.face[1].min() + self.off[1] - w.chin_end - self.way.chin)
             if min(self.clear(i, goal[i]) for i in range(2)) < 0.01:
                 break
             self.go(goal, phase, near=0.01, most=1.5)
