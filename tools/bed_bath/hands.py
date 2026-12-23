@@ -25,6 +25,7 @@ ROLL = math.radians(25)                                                # the gri
 BRAKE = 0.02                                                           # Nm s/rad, of the finger's motor
 ROUND, SWING = 0.020, 0.045                                            # m, how gently the way turns at the elbow, and the gripper with it
 SPARE, BENT = 0.45, (50, 75)                                           # share, degrees: from the first bend on, and fully at the second
+SLACK = 0.010                                                          # m: the band is loose when the finger could close this much further (by its own reckoning)
 LAG = 0.02                                                             # s, over which the force at the band's root is averaged
 
 
@@ -39,7 +40,7 @@ def hand(s, name, pos, size):
     f.add_freejoint()
     f.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, -0.05, 0], size=size, mass=3.0, contype=0, conaffinity=0, rgba=[0.95, 0.62, 0.12, 1])
     w = s.add_equality(name=name, type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=name, name2=name + '_flange')
-    w.solref, w.solimp = [0.006, 1], [0.95, 0.99, 0.001, 0.5, 2]
+    w.solref, w.solimp = [0.004, 1], [0.9999, 0.9999, 0.001, 0.5, 2]     # stiff: an ideal hand does not give way, its soft mount does
     return f
 
 
@@ -208,6 +209,7 @@ class Hug(Lifted):
 
     loose, first = False, True
     spare, back = 1.0, 1.0                                             # back: how far (m) the gripper still is from its place
+    pulls = 0.0                                                        # the pull of the band that the hand holds against, N
     tight, uneven = 0.0, 0.0                                           # how tight the finger pulls the band (N), and the logarithm of how much tighter it is at its root
 
     def soft_mount(self, flange):
@@ -237,8 +239,7 @@ class Hug(Lifted):
 
     def guide(self, x, R):
         """Brings the gripper to ``x``, ``R``. The hand holds against the pull of the gripper's own band, or the soft mount would be drawn to one side."""
-        if self.tight:
-            x = x - R[:, :2] @ self.shape.pull(self.radius) * self.tight / GENTLE
+        x = x - R[:, :2] @ self.shape.pull(self.radius) * self.pulls / GENTLE
         self.carry(x, R)
 
     def carry(self, x, R):
@@ -273,26 +274,30 @@ class Hug(Lifted):
             if u >= 1.0:
                 last = self.where(1.0)
                 self.where = lambda _: last
-        root, tip = max(float(np.linalg.norm(d.sensordata[self.root])), 0.02), max(self.tight, 0.02)
-        self.uneven += ((np.clip(math.log(root / tip), -2.5, 2.5) if self.tight else 0.0) - self.uneven) * self.m.opt.timestep / LAG
-        e = self.uneven
-        T = min(RUB * self.radius, TIGHT) * self.spare * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)            # the finger pulls so that the band is as tight as it should be on average
+        # The finger. There is no sensor on the skin: it knows its own torque and angle, and the force at the band's root.
         q, v, a = self.finger
         lever, rest = self.shape.lever(self.shape.rest + d.qpos[q], self.radius)
-        w = -d.qvel[v]                                                 # how fast the finger closes; the motor brakes it
-        push = T * max(lever, 0.02) - BRAKE * w if self.turn > 0 and rest < 0.004 else 0.4 * (self.turn - w)
+        w, dt = -d.qvel[v], self.m.opt.timestep                        # how fast the finger closes
+        slack = rest > SLACK
+        root, tip, known = max(math.hypot(*d.sensordata[self.root]), 0.02), max(self.tight, 0.02), self.tight and w < 0.4
+        self.uneven += ((min(2.5, max(-2.5, math.log(root / tip))) if known else 0.0) - self.uneven) * dt / LAG
+        e = self.uneven
+        mean = min(RUB * self.radius, TIGHT) * self.spare              # so tight should the band be on average: it rubs enough, and does not press too hard
+        T = mean * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)
+        push = T * max(lever, 0.02) - BRAKE * w
         if self.turn > 0:
-            push = min(push, T * max(lever, 0.05))
+            push = min(push, T * max(lever, 0.05), 0.4 * ((1.5 if slack else 9.0) - w))
         if self.turn < 0:                                              # open; it folds round the limb while that comes in, so that the band has slack
             goal = math.radians(60 + 50 * min(1.0, self.back / 0.1))
-            push = float(np.clip(0.4 * (d.qpos[q] + self.shape.rest - goal), -0.06, 0.06)) - 0.03 * w
+            push = min(0.06, max(-0.06, 0.4 * (d.qpos[q] + self.shape.rest - goal))) - 0.03 * w
         if self.first:                                                 # until the band sits on the skin the finger closes slowly
             push = min(push, 0.5 * (0.3 + 40 * max(0.0, rest - 0.004) - w))
         if self.loose:                                                 # the band hangs a little loose round the limb
             push = 0.6 * (d.qpos[q] + self.shape.rest - self.shape.closed(self.radius) - LOOSE) - 0.03 * w
-        d.ctrl[a] = -float(np.clip(push, -0.3, 0.3))
+        d.ctrl[a] = -min(0.3, max(-0.3, push))
         self.first = self.loose or self.turn < 0 or (self.first and not (root > 0.6 * RUB * self.radius and w < 0.1))
-        self.tight = T if self.turn > 0 and rest < 0.004 and not self.loose else 0.0
+        self.tight = T if self.turn > 0 and not slack and not self.loose else 0.0
+        self.pulls += ((mean if self.tight else 0.0) - self.pulls) * dt / 0.08
 
     def free_until(self, lo, hi, ways=[(r, f) for r in (-ROLL, 0.0, ROLL) for f in (False, True)]):
         """How far up the arm the closed gripper can go without coming nearer than 1 cm to the trunk or the head."""

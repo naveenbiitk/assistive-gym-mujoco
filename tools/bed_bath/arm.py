@@ -44,7 +44,7 @@ class Kinematics:
         mujoco.mj_comPos(self.m, self.d)
         return self.d.xpos[self.tool].copy(), self.d.xmat[self.tool].reshape(3, 3).copy()
 
-    def move(self, q, x, R, rest, spin=False, most=None, damp=0.02, pull=0.03):
+    def move(self, q, x, R, rest, spin=False, most=None, damp=0.02, pull=0.03, limit=LIMIT):
         """One step from ``q`` towards the place ``x``, ``R``. ``spin``: the turn about the tool's own direction (the flange's z) is free. ``most``: largest change of a joint."""
         x0, R0 = self.fk(q)
         mujoco.mj_jacBody(self.m, self.d, self.jp, self.jr, self.tool)
@@ -60,7 +60,7 @@ class Kinematics:
             J[3:], e[3:] = P @ J[3:], P @ e[3:]
         A = J.T @ np.linalg.inv(J @ J.T + damp ** 2 * np.eye(6))
         dq = A @ e
-        dq += (np.eye(7) - A @ J) @ (pull * (rest - q))
+        dq += (np.eye(7) - A @ J) @ (pull * (rest - q) - 0.3 * q / limit * (np.abs(q) / limit) ** 6)                # its spare freedom: near a posture, away from the joints' ends
         if most is not None:
             dq = dq / max(1.0, float(np.max(np.abs(dq) / most)))
-        return np.clip(q + dq, -LIMIT + 0.02, LIMIT - 0.02), float(np.linalg.norm(x - x0)), n
+        return np.clip(q + dq, -limit + 0.02, limit - 0.02), float(np.linalg.norm(x - x0)), n
