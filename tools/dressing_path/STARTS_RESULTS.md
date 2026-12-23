@@ -36,7 +36,7 @@ Hub card #350. Plan and marks: `STARTS_PLAN.md`, committed in `d6bbf09` before t
 **What still fails** (30 people)
 - 15 times the robot's own arm, 8 of these when the person bends the elbow during the pull. The robot plans with the arm as it is at the start and cannot foresee that; 4 of the 5 people who got worse are of this kind.
 - 4 times the scene finds no starting posture at all for the Jaco, always with the arm raised more.
-- The rest: the sleeve does not get up, or the cloth presses.
+- 7 times the cloth presses, 5 of these with the arm lower. 3 times the sleeve does not get up. Once arm and cloth together are over 10 N.
 
 **Limits**
 - The choice uses the robot's exact model and the person's shape, 2 cm off its true place. A wrong shape or size is not tested.
