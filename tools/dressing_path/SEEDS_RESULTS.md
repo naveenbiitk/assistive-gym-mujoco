@@ -25,7 +25,7 @@ Hub card #270, plan and bars: `SEEDS_PLAN.md`. MuJoCo **3.17.0**, simulation. Ea
 | 3. over five seeds better in at least 4 of 5 in each of the three | 5 of 5 in all three | pass |
 | 4. all values shown, none left out | above | done |
 
-**What it says.** The gain on changed bodies and postures does not hang on one lucky training. On the usual body there is no gain and no loss. For the large body the size of the gain differs more between repeats (24 to 41 of 150).
+**What it says.** The gain on changed bodies and postures does not hang on one lucky training: it is there in all five repeats. As the plan asks after a missed bar 1: for the large body the gain is reported as depending on the training seed, 24 to 41 of 150 people more, and for seed 1 not certain when counted by people. On the usual body the two differ by +3, +1, -3, -3 and -1 of 150; that is within the loss we allowed, not a proof that they are equal.
 
 **To know**
 - The plan did not say whether pairs are single runs or people; that is why bar 1 is given in both ways and judged by the stricter one.
@@ -33,6 +33,8 @@ Hub card #270, plan and bars: `SEEDS_PLAN.md`. MuJoCo **3.17.0**, simulation. Ea
 - In every test the same 8 of 900 scenes have no start pose for the robot. They count as failed.
 - All seeds are tested on the same 30 people, so the spread shown is that of the training, not of the people.
 - Older simulator version and the robots' own force limits: do not compare these rates with cards #342 to #347 (4.2.0, 10 N for every robot).
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbers, bars and sign tests recomputed; its corrections are in this text.
 
 Rows: `results/student_test.csv` (seed 0), `results/seeds/`. Table: `python -m tools.dressing_path.seeds`.
 
