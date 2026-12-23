@@ -32,13 +32,14 @@ class Moves:
     grip: str = 'free'                     # 'free': only where a finger gets under the edge; 'same': the points that were let go; 'backwards': these too, but only if a finger gets under them
     room: float = 0.03                     # so much free room (m) around the point of the edge that is taken
     past: float = 0.03                     # the towel is folded back until this much beside the target is bare too, m
-    above: float = 0.04                    # the grippers keep this distance to the body while they carry, m
+    above: float = 0.04                    # the grippers keep this distance to the body while they carry, m; half of it where the body is too high
     high: float = 1.09                     # and carry at least this high, m
     lift: float = 1.05                     # the first hand lifts the edge to this height for the second, m
     spare: float = 0.010                   # and this one on the way to the edge, by plan, m
     chin: float = 0.02                     # and it stays this much farther from the chin than the first time, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
+    settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
     flat: float = 0.85                     # folded back, its two edges are at least this share of its length apart
     speed: float = 0.20                    # m/s along the bed
     side: float = 0.08                     # the gripper comes down this far beside the edge, m, and then goes to it
@@ -199,6 +200,8 @@ class Cycle(Lay):
         sign, (near, far), can, best = (-1, 1)[i], self.reach(i), [], dict(u=-1, room=0.0, score=0.0)
         for u in np.arange(0, self.nx - 0.99, 0.25):
             p = self.edge(row, u)
+            if held is None and sign * (u - (self.nx - 1) / 2) < -1:     # the first hand takes the edge on its own side
+                continue
             if self.moves.grip == 'backwards' and abs(u - self.corners[i] // self.ny) > 0.3:
                 continue
             if sign * near < sign * p[0] < sign * far and (held is None or abs(u - held) >= 2.5 and np.linalg.norm(p - self.tips()[1 - i]) > 0.2):
@@ -276,7 +279,7 @@ class Cycle(Lay):
         if w.grip == 'backwards':
             options = [(self.ny - 1, 1)]
         why = 'no place where a gripper gets under the edge'
-        for row, towards in options * 2:
+        for row, towards in [o for o in options for _ in range(3)]:
             self.sim.data.eq_active[self.grips] = False
             self.go(np.array([[self.reach(i)[1], self.tips()[i, 1], TOP] for i in range(2)]), name, near=0.03, most=3.0)        # up and out of the way
             found = [self.pick(i, row, towards) for i in range(2)]
@@ -320,11 +323,11 @@ class Cycle(Lay):
         mid, half = float(np.clip(now[:, 0].mean(), CENTRE - 0.12, CENTRE + 0.12)), w.tight * self.between / 2
         ys = np.linspace(now[:, 1].mean(), row_y, 2 + int(abs(row_y - now[:, 1].mean()) / 0.08))
         ys = ys[ys > -1.25]                                              # beyond the bed's end there is nothing in the way
-        for wider in np.arange(0, 0.13, 0.03):
+        for above, wider in [(a, x) for a in (w.above, w.above / 2) for x in np.arange(0, 0.13, 0.03)]:
             x = np.array([max(mid - half - wider, self.reach(0)[1]), min(mid + half + wider, self.reach(1)[1])])
             if not self.between:                                        # one hand holds the towel, the other goes along empty
                 x = np.array([now[i, 0] + (-1, 1)[i] * wider if self.sim.data.eq_active[self.grips[i]] else self.reach(i)[1] for i in range(2)])
-            high = np.array([[TOP if w.hands == 'ideal' else self.lowest(i, x[i], y, w.above) for y in ys] or [0.0] for i in range(2)]).max(axis=1)
+            high = np.array([[TOP if w.hands == 'ideal' else self.lowest(i, x[i], y, above) for y in ys] or [0.0] for i in range(2)]).max(axis=1)
             if high.max() <= TOP:
                 break
         else:
@@ -363,6 +366,10 @@ class Cycle(Lay):
         def y(k, x):
             e = V[np.argsort(V[:, k, 0]), k]
             return np.interp(x + self.off[0], e[:, 0], e[:, 1]) - self.off[1]
+        if not self.between:                                            # one hand: the edge comes slanting, only the covered share counts
+            now = A.look()[0]
+            self.best = max(self.best, now)
+            return now >= 0.98 or self.best > 0.5 and now < self.best - 0.02
         rest = self.ny - 1 - row
         if self.target == 'lower legs':
             past, left, end = float((A.low - y(row, A.chin_x)).min()), float((y(rest, A.chin_x) - A.top_end).min()), min(0.25, A.low - BED_END)
@@ -370,7 +377,7 @@ class Cycle(Lay):
             past, left, end = float((y(row, A.chin_x) - A.top_end).min()), float((A.low - y(rest, A.chin_x)).min()), 9.0
             if float((A.face[1] - y(row, A.face[0])).min()) <= self.way.chin + self.moves.chin:
                 return True
-        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or past >= 0 and left <= past
+        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or left <= past + self.moves.settle
 
     # the whole
     def run(self, watch=None):
@@ -410,12 +417,15 @@ class Cycle(Lay):
             self.release('bare')
             out['done'] = 'folded'
             self.take('take 2', -away, [(tail, -away)], alone=w.alone)
+            self.best = 0.0
             self.carry(-1.6 if legs else 0.6, 'lay again', stop=lambda: self.laid(tail))
             self.release('covered')
             out['done'] = 'laid again'
             self.take('take 3', -1, [(tail, -1), (lead, 1)] if legs else [(lead, -1), (tail, 1)], alone=True)
-            L = self.way.length
-            self.carry(-1.29 - (L if self.between else np.hypot(L, 0.1 * self.nx)), 'take off', rest=-1.29 - L)       # onto the tray; with one hand far enough that the last corner is off too
+            if self.between:
+                self.carry(-1.29 - self.way.length, 'take off')           # onto the tray
+            else:                                                       # with one hand the towel trails: until all of it is past the bed, then down on the tray's middle
+                self.carry(-1.29 - np.hypot(self.way.length, 0.1 * self.nx), 'take off', stop=lambda: self.towel()[:, :, 1].max() < -1.32, rest=-1.70)
             self.release('off')
             out['done'] = 'taken off'
         except Cannot as x:
