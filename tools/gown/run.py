@@ -1,7 +1,8 @@
 """python -m tools.gown.run --people 500000-500015 --ways "hold=shoulder;hold=corner,over=0.08" --out rows.csv [--workers 4]
 python -m tools.gown.run --summarize rows.csv
 
-A way is a list of settings of tools/gown/hands.py, "" the script as it stands."""
+A way is a list of settings of tools/gown/hands.py, "" the script as it stands with the ideal hands. "robot=1" gives the two Sawyer arms (tools/gown/robots.py);
+settings of the arms start with "arm_"."""
 import argparse
 import csv
 import multiprocessing as mp
@@ -12,7 +13,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('way', 'person', 'sex', 'impairment', 'held_l', 'held_r', 'over_l', 'over_r', 'after_l', 'after_r', 'low_l', 'low_r', 'peak', 'peak_on', 'peak_over', 'peak_after', 'closed', 'gap', 'tries_l', 'tries_r', 'seconds', 'wall', 'error')
+FIELDS = ('way', 'person', 'sex', 'impairment', 'held_l', 'held_r', 'over_l', 'over_r', 'after_l', 'after_r', 'low_l', 'low_r', 'peak', 'peak_on', 'peak_over', 'peak_after', 'closed', 'gap', 'tries_l', 'tries_r', 'seconds', 'touch', 'off', 'near', 'load', 'arms', 'wall', 'error')
 UP, FORCE = 0.6, 10.0
 
 
@@ -29,15 +30,19 @@ def settings(way):
 
 def episode(job):
     from tools.gown.hands import Dresser
+    from tools.gown.robots import ArmDresser
     way, person = job
-    t = time.time()
+    t, given = time.time(), settings(way)
     try:
-        r = Dresser(person, **settings(way)).run()
+        if given.pop('robot', 0):
+            r = ArmDresser(person, arm={k[4:]: given.pop(k) for k in list(given) if k.startswith('arm_')}, **given).run()
+        else:
+            r = Dresser(person, **given).run()
         p = r.peaks
         return (way, person, r.env.gender, r.env.impairment, *np.round(r.held + r.over_up + r.after + getattr(r, 'lowest', [0, 0]), 2), round(r.peak, 1), round(p.get('up the arms', 0), 1),
-                round(p.get('over the shoulders', 0), 1), round(p.get('let go', 0), 1), int(r.closed), round(getattr(r, 'gap', 9), 2), r.tries['left'], r.tries['right'], r.t / 10, round(time.time() - t, 1), '')
+                round(p.get('over the shoulders', 0), 1), round(p.get('let go', 0), 1), int(r.closed), round(getattr(r, 'gap', 9), 2), r.tries['left'], r.tries['right'], r.t / 10, *np.round(getattr(r, 'worst', (0,) * 5), 3), round(time.time() - t, 1), '')
     except Exception as e:                                                                               # noqa: BLE001
-        return (way, person, '', '') + (0,) * 8 + (999, 999, 999, 999, 0, 9, 0, 0, 0, round(time.time() - t, 1), '%s: %s' % (type(e).__name__, str(e)[:90]))
+        return (way, person, '', '') + (0,) * 8 + (999, 999, 999, 999, 0, 9, 0, 0, 0) + (0,) * 5 + (round(time.time() - t, 1), '%s: %s' % (type(e).__name__, str(e)[:90]))
 
 
 def judge(r):

@@ -11,7 +11,8 @@ from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
 WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.20, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=45.0, after=10.0, wrong=0.02)
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02)
+ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
 
@@ -40,19 +41,24 @@ def turning(a, b):
 
 
 class Dresser:
+    TITLE = 'Hospital gown, two ideal hands'
+
     def __init__(self, number, take=None, **way):
         self.way = w = dict(WAY, **way)
         from assistive_mujoco.envs.env import _MODEL_CACHE
         _MODEL_CACHE.clear()
-        e = self.env = scene_of(number, w)()
+        e = self.env = self.make(number, w)
         e.reset(seed=number)
         self.g, self.d, self.take = e.gown, e.sim.data, take
         n = np.random.default_rng([341, number]).normal(size=3)
         self.wrong = w['wrong'] * n / np.linalg.norm(n)
-        self.t, self.now, self.peak, self.phase, self.log = 0, 0.0, 0.0, 'hang', []
-        self.peaks, self.closed = {}, False
+        self.t, self.now, self.felt, self.peak, self.phase = 0, 0.0, 0.0, 0.0, 'hang'
+        self.peaks, self.closed, self.failed = {}, False, False
         self.hand, self.goal, self.width, self.look = {}, {}, {}, {}
         self.hang()
+
+    def make(self, number, way):
+        return scene_of(number, way)()
 
     # ---------------------------------------------------------------- what it sees
     def arm(self, s):
@@ -103,7 +109,8 @@ class Dresser:
         e.update_human_targets()
         e.sim.step()
         self.t += 1
-        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms))) + self.g.strap_on_neck()
+        self.now = float(sum(np.linalg.norm(c[2]) for c in e.sim.flex_contacts(self.g.flex_id, e.human_geoms))) + self.g.strap_on_neck() + self.hands_on_person()
+        self.felt = self.feel()
         self.peak = max(self.peak, self.now)
         self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), self.now)
         if self.take is not None and self.t % 2 == 0:
@@ -111,12 +118,20 @@ class Dresser:
 
     def film(self):
         focus = [[x, y, z] for x in (-0.45, 0.45) for y, z in ((0.25, 1.45), (-0.75, 0.45))]
-        self.take.add(self.env.sim.model, self.d, focus, 'Hospital gown, two ideal hands', 'plain', '%.0f s   %.1f N   %s' % (self.t / 10, self.now, self.phase))
+        self.take.add(self.env.sim.model, self.d, focus, self.TITLE, 'plain', '%.0f s   %.1f N   %s' % (self.t / 10, self.now, self.phase))
+
+    def hands_on_person(self):
+        """What the hands themselves press on the person (N); ideal hands have no body."""
+        return 0.0
+
+    def feel(self):
+        """The press on the person that the script goes by (N): here the true one, as a sensing sleeve on the person would give it."""
+        return self.now
 
     def pace(self):
         """1 while the cloth presses less than ``calm`` (N), down to 0 at ``stop``."""
         c, s = self.way['calm'], self.way['stop']
-        return float(np.clip((s - self.now) / max(s - c, 1e-9), 0, 1)) if s < 1e8 else 1.0
+        return float(np.clip((s - self.felt) / max(s - c, 1e-9), 0, 1)) if s < 1e8 else 1.0
 
     def capsules(self):
         """The parts of the person the hands keep away from: (one end, other end, radius), as the hands take them to be."""
@@ -126,6 +141,9 @@ class Dresser:
             if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_CAPSULE and part.endswith(('upperarm', 'forearm', 'pecs', 'neck', 'chest')):
                 x, along = self.d.geom_xpos[g] + self.wrong, self.d.geom_xmat[g].reshape(3, 3)[:, 2] * m.geom_size[g][1]
                 out.append((x - along, x + along, m.geom_size[g][0]))
+            elif part.endswith('_hand') and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_SPHERE:
+                x = self.d.geom_xpos[g] + self.wrong
+                out.append((x, x, m.geom_size[g][0]))
             elif part == 'head' and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_CAPSULE:
                 x = self.d.geom_xpos[g] + self.wrong
                 out.append((x, x, float(np.linalg.norm(m.geom_size[g][:2]))))
@@ -151,31 +169,40 @@ class Dresser:
     def dress(self):
         """The openings go in front of the finger tips, over the hands, along the forearms and up the upper arms, both sides together."""
         w, at, done = self.way, {s: 0.0 for s in SIDES}, {}
-        self.phase = 'opening to the hands'
+        self.phase, self.say = 'opening to the hands', {}
         ready, left_over = {s: False for s in SIDES}, {s: 0.0 for s in SIDES}
         self.tries, since, beside = {s: 1 for s in SIDES}, {s: self.t for s in SIDES}, {s: 0 for s in SIDES}
+        back = {s: False for s in SIDES}
         for _ in range(int(w['limit'] * 10)):
             for s in SIDES:
                 a = self.arm(s)
                 way = np.array([a.tip + w['thread'] * a.along, a.tip, a.elbow, a.elbow + w['reach'] * (a.shoulder - a.elbow)])
                 way[2:, 2] += w['lift']
                 far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
-                beside[s] = 0 if self.in_sleeve(s) else beside[s] + 1
-                if at[s] > w['thread'] + 0.08 and at[s] < far[2] and self.tries[s] < w['tries'] and beside[s] > 5:
-                    at[s], ready[s], since[s] = 0.0, False, self.t                  # the hand is beside the sleeve: back, and once more a little higher or lower
+                past = float((a.tip - self.opening(s)) @ a.along)                       # how far the sleeve's middle is past the finger tips
+                missed = not self.in_sleeve(s) and (past > 0.04 or at[s] - w['thread'] - past > 0.12)
+                beside[s] = beside[s] + 1 if missed else 0
+                if at[s] > w['thread'] + 0.08 and at[s] < far[2] and beside[s] > 5:
+                    if self.tries[s] == w['tries']:                                  # that was the last one: up and away
+                        self.failed = True
+                        break
+                    back[s], ready[s] = True, False                                 # the arm is beside the sleeve: back the way it came, and once more a little aside
                     self.tries[s] += 1
+                if back[s]:
+                    at[s], since[s], beside[s] = max(0.0, at[s] - w['vback'] * 0.1), self.t, 0
+                    back[s] = at[s] > 0
                 target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
-                target[2] += w['shift'] * (0, 1, -1, 0.5)[(self.tries[s] - 1) % 4] * float(np.clip(1.5 - at[s] / far[1], 0, 1))
+                target += w['shift'] * np.array([ASIDE[self.tries[s] - 1][0] * (1 if s == 'left' else -1), 0, ASIDE[self.tries[s] - 1][1]]) * float(np.clip(1.5 - at[s] / far[1], 0, 1))
                 if w['centre'] and at[s] < far[1] + 0.14:
                     target = target - self.aside(s, a)                              # the finger tips to the middle of the sleeve just ahead of them
                 miss = target - self.opening(s)
-                if not ready[s]:
+                if not ready[s] and not back[s]:
                     ready[s] = np.linalg.norm(miss) < 0.03 or self.t > since[s] + 40
                 if not all(ready.values()):
                     left_over[s] = far[-1] + (w['stagger'] if s == 'right' else 0.0)
                 else:
                     self.phase = 'up the arms'
-                    lag = min(1.0, max(0.0, 1.5 - np.linalg.norm(miss) / 0.08))
+                    lag = min(1.0, max(w['creep'], 1.5 - np.linalg.norm(miss) / 0.08))
                     other = left_over['right' if s == 'left' else 'left']
                     mine = left_over[s]
                     lead = max(0.0, other - mine) / w['together']                       # how far this side is ahead of the other
@@ -184,15 +211,25 @@ class Dresser:
                     if at[s] >= far[-1]:
                         done.setdefault(s, self.t)
                 self.goal[s] = target + self.rest[s] + w['gain'] * (self.pace() if w['soft'] else 1.0) * capped((self.hand[s] - self.opening(s)) - self.rest[s], w['pull'])
-                self.goal[s] = self.keep_clear(self.goal[s], self.look[s], self.long[s])
+                wanted = self.goal[s]
+                self.goal[s] = self.keep_clear(wanted, self.look[s], self.long[s])
+                self.say[s] = (at[s], far[-1], miss, self.goal[s] - wanted, self.hand[s] - self.opening(s) - self.rest[s])
+            if self.failed:
+                break
             self.step()
             if len(done) == 2 and self.t > max(done.values()) + 8:
                 break
+        if self.failed:
+            for _ in range(20):
+                for s in SIDES:
+                    self.goal[s] = self.hand[s] + 0.03 * self.arm(s).along + [0, 0, 0.02]
+                self.step()
         self.held = [up_the_arm(self.env, s) for s in SIDES]
 
     def in_sleeve(self, s):
-        """Does the arm go through the sleeve's middle? Seen, not felt."""
-        return through(self.g.ring(s), Arm(self.env, s).line)[0] != 0
+        """Does the arm go through the sleeve's middle or its cuff? Seen, not felt."""
+        line = Arm(self.env, s).line
+        return through(self.g.ring(s), line)[0] != 0 or through(self.g.cuff(s), line)[0] != 0
 
     def aside(self, s, a):
         """How far the sleeve's middle line, just ahead of the finger tips, lies beside its ring (m, across the arm). Seen."""
@@ -213,24 +250,28 @@ class Dresser:
         m = self.env.sim.model
         return float(max(m.geom_size[g][0] for g in self.env.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('_pecs')))
 
+    def over_place(self, s, at, give, hand0, tip0):
+        """The hand's place and the clamp's direction ``at`` (0 to 1) of the way over the shoulder, from the hand and the clamp's tip at its start; and the way's length."""
+        w, a, n, out = self.way, self.arm(s), self.neck_at(), 1 if s == 'left' else -1
+        top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
+        hand = [hand0, top + [0, 0, 0.02], top]
+        tip = [tip0, a.shoulder + [-0.03 * out, w['mid'], self.shoulder_radius() + 0.12], n + [out * w['over'], w['back'], w['high2']]]
+        b, c = (np.array([np.interp(at, (0, 0.5, 1), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
+        look = (c - b) / np.linalg.norm(c - b)
+        return c - self.long[s] * look, look, float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
+
     def over(self):
         """The hands go up over the shoulders and to the back of the neck; there the gown's two corners snap together, if it has a closure."""
         w, self.phase = self.way, 'over the shoulders'
         long, at, give = self.long, 0.0, 0.0
         begin = {s: (self.hand[s].copy(), self.hand[s] + long[s] * self.width[s]) for s in SIDES}
-        thick, best, last = self.shoulder_radius(), 1.0, self.t
+        best, last = 1.0, self.t
         for _ in range(int(w['tie'] * 10)):
             for s in SIDES:
-                a, n, out = self.arm(s), self.neck_at(), 1 if s == 'left' else -1
-                top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
-                hand = [begin[s][0], top + [0, 0, 0.02], top]
-                tip = [begin[s][1], a.shoulder + [-0.03 * out, w['mid'], thick + 0.12], n + [out * w['over'], w['back'], w['high2']]]
-                far = float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
-                b, c = (np.array([np.interp(at, (0, 0.5, 1), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
-                self.look[s] = (c - b) / np.linalg.norm(c - b)
-                self.goal[s] = self.keep_clear(c - long[s] * self.look[s], self.look[s], long[s])
+                goal, self.look[s], far = self.over_place(s, at, give, *begin[s])
+                self.goal[s] = self.keep_clear(goal, self.look[s], long[s])
             self.step()
-            give = float(np.clip(give + (0.02 if self.now > 0.5 * (w['calm'] + w['stop']) else -0.005), 0, w['give']))     # a tight gown: back down the arm
+            give = float(np.clip(give + (0.02 if self.felt > 0.5 * (w['calm'] + w['stop']) else -0.005), 0, w['give']))     # a tight gown: back down the arm
             behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) + long[s] * np.linalg.norm(self.look[s] - self.width[s]) for s in SIDES)
             if behind < 0.04:
                 at = min(1.0, at + w['vover'] * 0.1 / far * self.pace())
@@ -238,7 +279,7 @@ class Dresser:
             if gap < best - 0.005:
                 best, last = gap, self.t
             ends = at >= 1 and behind < 0.01 or self.t > last + 20 and self.behind_neck()             # there, or no nearer for 2 s
-            if w['neck'] and self.behind_neck() and (gap <= w['snug'] or self.now > w['enough'] or ends) and self.g.close_neck(w['neck']):
+            if w['neck'] and self.behind_neck() and (gap <= w['snug'] or self.felt > w['enough'] or ends) and self.g.close_neck(w['neck']):
                 self.closed = True
             if self.closed or ends and gap <= w['neck']:
                 break
@@ -260,8 +301,8 @@ class Dresser:
 
     def run(self):
         self.dress()
-        self.over_up, self.after = self.held, [0.0, 0.0]
-        if self.way['stages'] < 2:
+        self.over_up, self.after, self.lowest = self.held, [0.0, 0.0], [0.0, 0.0]
+        if self.way['stages'] < 2 or self.failed:
             return self
         self.over()
         self.over_up = [up_the_arm(self.env, s) for s in SIDES]
