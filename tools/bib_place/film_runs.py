@@ -10,7 +10,7 @@ from film import Take                                            # noqa: E402
 from .run import good, way_of                                    # noqa: E402
 from .scene import Bib, Way                                      # noqa: E402
 
-TITLES = {'dot': 'First version', 'ours': 'Our version'}
+TITLES = {'dot': 'First version', 'ours': 'Our version', 'ours|density=0.42|friction=0.45': 'Straps laid over the shoulders', 'shut|straps=0.2': 'Closed behind the neck'}
 
 
 def record(seed, way, every=2):
@@ -34,7 +34,7 @@ def record(seed, way, every=2):
         print(x)
     add('good' if ok else 'bad', ': on' if ok else ': not on')
     os.makedirs('runs/film', exist_ok=True)
-    t.save('runs/film/bib_%s_%d' % (way, seed))
+    t.save('runs/film/bib_%s_%d' % (way.replace('|', '_'), seed))
     print(seed, way, ok, {k: round(float(row[k]), 3) for k in ('cover_min', 'cloth_n', 'neck_n') if k in row})
 
 

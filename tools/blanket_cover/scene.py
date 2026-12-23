@@ -9,7 +9,7 @@ blanket lies ready on a tray at the foot end, its front corners in the grippers)
 person does not move and the robots know the body's shape.
 """
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional
 
 import mujoco
@@ -63,6 +63,11 @@ class Way:
     feel: Optional[float] = None           # stop lowering as soon as one hand feels more pull than this, N
     ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
     lay_ridge: Optional[float] = None      # the same as lay, for such a body
+    wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
+    density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
+    friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
+    thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
+    tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
 
 
 @dataclass(frozen=True)
@@ -97,6 +102,56 @@ class SizedLyingHuman(LyingHuman):
     def bind(self, sim, gender):
         self._posers[gender] = SeatedPoser(gender, sim.model, self.live_joints, pose=self.pose, size=self.size)
         super().bind(sim, gender)
+
+
+class Forces:
+    """The contact forces after a physics step, read all at once. Same numbers as ``Simulator.contacts`` and ``flex_contacts``, to rounding."""
+    def __init__(self, sim, **groups):
+        self.sim, n = sim, sim.model.ngeom
+        self.is_in = {k: np.isin(np.arange(n + 1), list(g)) for k, g in groups.items()}      # the last entry stands for "no geom" (-1)
+
+    def read(self):
+        m, d = self.sim.model, self.sim.data
+        c, n = d.contact, d.ncon
+        self.geom, self.flex, start, dim = c.geom[:n], c.flex[:n].max(axis=1) >= 0, c.efc_address[:n], c.dim[:n]
+        self.normal, self.size = np.zeros(n), np.zeros(n)
+        k = np.flatnonzero((start >= 0) & (dim == 3)) if m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL else np.zeros(0, int)
+        if len(k):
+            e, mu = d.efc_force[start[k, None] + np.arange(4)], c.friction[k]
+            self.normal[k] = e.sum(axis=1)
+            self.size[k] = np.sqrt(self.normal[k] ** 2 + ((e[:, 0] - e[:, 1]) * mu[:, 0]) ** 2 + ((e[:, 2] - e[:, 3]) * mu[:, 1]) ** 2)
+        for i in np.flatnonzero(start >= 0) if len(k) < (start >= 0).sum() else ():            # contacts of another kind, one by one
+            if dim[i] == 3 and len(k):
+                continue
+            f = np.zeros(6)
+            mujoco.mj_contactForce(m, d, i, f)
+            self.normal[i], self.size[i] = f[0], np.linalg.norm(f[:3])
+
+    def cloth(self, group):
+        """Sum of the cloth's forces on these geoms, friction included, N."""
+        return float(self.size[self.flex & self.is_in[group][self.geom.max(axis=1, initial=-1)]].sum())
+
+    def between(self, a, b):
+        """Sum of the normal forces between two groups of geoms, N."""
+        g, A, B = self.geom, self.is_in[a], self.is_in[b]
+        return float(self.normal[(A[g[:, 0]] & B[g[:, 1]]) | (A[g[:, 1]] & B[g[:, 0]])].sum())
+
+    def grip(self, equalities):
+        """The largest force of these equality constraints, N."""
+        d = self.sim.data
+        kind, who, f = d.efc_type[:d.ne], d.efc_id[:d.ne], d.efc_force[:d.ne]
+        return float(max(np.linalg.norm(f[(kind == 0) & (who == e)]) for e in equalities))
+
+
+def resized(p, way):
+    """The same person with the way's height and thickness, if it sets them."""
+    return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
+
+
+def shift(seed, far):
+    """A step of ``far`` metres in a random direction, the same direction for the same person."""
+    e = np.random.default_rng(770000 + seed).normal(size=3)
+    return far * e / np.linalg.norm(e)
 
 
 def settle(p: Person, size: BodySize):
@@ -161,14 +216,15 @@ class Base:
 
 class Cover:
     def __init__(self, seed: int, way: Way = Way()):
-        self.way, self.person = way, person(seed)
+        self.way, self.person = way, resized(person(seed), way)
         self.nx, self.ny = round(way.width / 0.1) + 1, round(way.length / 0.1) + 1
         self._build()
         self._stage()
         self.area = Area(self)
+        self.off = shift(seed, way.wrong)                                # where the robots take the person to be, minus where the person is
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
         self.now = self.pull = 0.0
-        self.sim.on_substep = self._feel
+        self.forces, self.sim.on_substep = None, self._feel
 
     def _build(self):
         w, p = self.way, self.person
@@ -193,8 +249,8 @@ class Cover:
                     if g.contype or g.conaffinity:
                         g.contype |= CLOTH_BIT
         xml = ('<mujoco><worldbody><flexcomp name="sheet" type="grid" count="%d %d 1" spacing="0.1 0.1 0.1" pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
-               '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="0.8"/></flexcomp></worldbody></mujoco>'
-               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, DENSITY * w.width * w.length, CLOTH_BIT))
+               '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
+               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, w.density * w.width * w.length, CLOTH_BIT, w.friction))
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='blanket/')
         tray = s.worldbody.add_body(name='tray', pos=[CENTRE, START_Y - 0.05 - w.length / 2, 0.70])
         tray.add_geom(name='tray', type=mujoco.mjtGeom.mjGEOM_BOX, size=[w.width / 2 + 0.02, w.length / 2 - 0.01, 0.035], rgba=[0.45, 0.48, 0.5, 1], contype=1 | CLOTH_BIT, conaffinity=1)
@@ -248,19 +304,19 @@ class Cover:
 
     def _feel(self):
         """Forces after every physics step: sums of the contacts' sizes, N."""
-        sim, d = self.sim, self.sim.data
-        both, f = self.robot_geoms[0] + self.robot_geoms[1], lambda a, b: sum(c[3] for c in sim.contacts(a, b))
-        self.now = float(sum(np.linalg.norm(c[2]) for c in sim.flex_contacts(0, self.human.geoms)))
-        self.pull = float(max(np.linalg.norm(d.efc_force[(d.efc_type == 0) & (d.efc_id == e)]) for e in self.grips))
-        for k, v in dict(cloth=self.now, robot_person=f(both, list(self.human.geoms)), robot_bed=f(both, self.bed_geoms), robots=f(*self.robot_geoms),
-                         grip=self.pull).items():
+        if self.forces is None:
+            self.forces = Forces(self.sim, both=self.robot_geoms[0] + self.robot_geoms[1], one=self.robot_geoms[0], two=self.robot_geoms[1], person=self.human.geoms, bed=self.bed_geoms)
+        f = self.forces
+        f.read()
+        self.now, self.pull = f.cloth('person'), f.grip(self.grips)
+        for k, v in dict(cloth=self.now, robot_person=f.between('both', 'person'), robot_bed=f.between('both', 'bed'), robots=f.between('one', 'two'), grip=self.pull).items():
             self.peak[k] = max(self.peak[k], float(v))
 
     def gap(self):
         """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
         V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
         k = np.argsort(V[:, 0])
-        return float((self.area.chin - np.interp(self.area.chin_x, V[k, 0], V[k, 1])).min())
+        return float((self.area.chin + self.off[1] - np.interp(self.area.chin_x + self.off[0], V[k, 0], V[k, 1])).min())
 
     def run(self, watch=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
@@ -277,14 +333,15 @@ class Cover:
             if self.peak['cloth'] > 60 or self.peak['robot_bed'] > 60:
                 raise RuntimeError('stopped: stuck, cloth %.0f N, robot on the bed %.0f N' % (self.peak['cloth'], self.peak['robot_bed']))
 
-        end = self.area.head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else self.area.head_y - w.below_head
-        high = 1.075 if w.above_body is None else float(np.clip(self.area.highest(min(end, self.area.head_y)) + w.above_body, 0.95, 1.115))
+        head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
+        end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
+        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95, 1.115))
         goal[:, 2] = high
-        ridge = self.area.highest(self.area.head_y) > high - 0.03
+        ridge = highest(head_y) > high - 0.03
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
-            goal[:, 0] += float(np.clip(self.area.middle - goal[:, 0].mean(), -0.12, 0.12))
+            goal[:, 0] += float(np.clip(self.area.middle + self.off[0] - goal[:, 0].mean(), -0.12, 0.12))
         for _ in range(10):
             step('lift', drive=False)
         for _ in range(400):
@@ -296,7 +353,7 @@ class Cover:
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
         if w.back:
-            line = min(self.area.head_y - w.edge, goal[0, 1])
+            line = min(head_y - w.edge, goal[0, 1])
             for _ in range(60):
                 goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                 step('back')
@@ -321,7 +378,7 @@ class Cover:
         if not np.isfinite(self.sim.data.qpos).all():
             raise FloatingPointError('nonfinite')
         over = self.area.last
-        return dict(neck_end=float(over[self.area.neck].mean()) if self.area.neck.any() else 0.0, cover_end=after[-1][1], cover_min=min(s[1] for s in after), head_max=max(s[2] for s in seen), cloth_n=self.peak['cloth'], cloth_rest_n=self.now,
+        return dict(neck_end=float(over[self.area.neck].mean()) if self.area.neck.any() else 0.0, cover_end=after[-1][1], cover_min=min(s[1] for s in after), head_max=max(s[2] for s in seen), head_after=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now,
                     robot_person_n=self.peak['robot_person'], robot_bed_n=self.peak['robot_bed'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], seconds_task=len(seen) * DT * SUBSTEPS,
                     **self.area.bare())
 
@@ -331,11 +388,12 @@ def raster(T, xs, ys, only=None):
     z = np.full((len(xs), len(ys)), -9.0)
     lo, hi = T.min(axis=1), T.max(axis=1)
     x, y = (xs, ys) if only is None else (xs[only.any(axis=1)], ys[only.any(axis=0)])
-    for (a, b, c), l, h in zip(T[k := (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])], lo[k], hi[k]):
-        i0, i1, j0, j1 = np.searchsorted(xs, l[0]), np.searchsorted(xs, h[0]), np.searchsorted(ys, l[1]), np.searchsorted(ys, h[1])
-        det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
-        if i0 == i1 or j0 == j1 or abs(det) < 1e-12:
-            continue
+    k = (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])
+    cells = np.stack([np.searchsorted(xs, lo[:, 0]), np.searchsorted(xs, hi[:, 0]), np.searchsorted(ys, lo[:, 1]), np.searchsorted(ys, hi[:, 1])], axis=1)
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    D = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1])
+    k &= (cells[:, 0] < cells[:, 1]) & (cells[:, 2] < cells[:, 3]) & (np.abs(D) >= 1e-12)
+    for (a, b, c), (i0, i1, j0, j1), det in zip(T[k].tolist(), cells[k].tolist(), D[k].tolist()):
         X, Y = xs[i0:i1, None] - a[0], ys[None, j0:j1] - a[1]
         u, v = (X * (c[1] - a[1]) - Y * (c[0] - a[0])) / det, (Y * (b[0] - a[0]) - X * (b[1] - a[1])) / det
         h_ = np.where((u >= 0) & (v >= 0) & (u + v <= 1), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]), -9.0)

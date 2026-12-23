@@ -12,11 +12,13 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end', 'cover_min', 'face_max', 'cloth_n', 'cloth_rest_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'collar_end', 'seconds_task', 'lean_left', 'seconds', 'error')
+FIELDS = ('person', 'way', 'gender', 'height', 'radius', 'posture', 'cover_end', 'cover_min', 'face_max', 'cloth_n', 'cloth_rest_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'collar_end', 'magnet', 'magnet_n', 'seconds_task', 'lean_left', 'seconds', 'error')
 WAYS = {'dot': {}, 'rod': dict(width=0.5, panel=0.45, straps=0.3, neck=0.075, mass=None, weights=0.12, inner=1, above=0.052, behind=0.399, apart=0.1, lower=-0.041, collar=0.0, speed=0.1, clear=0.03, close=0.12, rod=(0.2, 0.13))}
 WAYS['low'] = dict(WAYS['rod'], panel=0.4, lower=-0.1)
 WAYS['wide'] = dict(WAYS['rod'], width=0.6, inner=0, collar=-0.02, speed=0.13)
 WAYS['ours'] = dict(WAYS['wide'], inner=2, chair=True, density=0.35, collar=-0.06, speed=0.1)
+
+WAYS['shut'] = dict(WAYS['ours'], density=0.42, friction=0.45, weights=0.0, tabs=0.18)      # real cloth, and a magnet behind the neck
 
 
 def way_of(name):
@@ -34,11 +36,15 @@ def episode(job, watch=None):
     from tools.bib_place.scene import Bib, Way, person
     seed, way = job
     t, p = time.time(), person(seed)
+    bib = None
     row = dict(person=seed, way=way, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), posture=p.posture, error='')
     try:
-        row.update({k: round(float(v), 4) for k, v in Bib(seed, Way(**way_of(way))).run(watch).items()})
+        bib = Bib(seed, Way(**way_of(way)))
+        row.update({k: round(float(v), 4) for k, v in bib.run(watch).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+        if bib is not None:                                            # the largest forces until the stop
+            row.update({k + '_n': round(float(v), 4) for k, v in bib.peak.items() if k + '_n' in FIELDS})
     row['seconds'] = round(time.time() - t)
     return row
 
