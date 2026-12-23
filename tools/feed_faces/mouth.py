@@ -18,13 +18,13 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from assistive_mujoco.core import contact
 from tools.feed_faces.make_mouths import CHEEK, HEAD, JAW, LIP_PARTS, hinge, normals
 from tools.sight.faces import GYM_MOUTH, TO_GYM, scalp
 
 LIP_MM = 8.0                      # how far a lip can go to meet the other one
-LIP_KP, LIP_KV, LIP_KG = 60.0, 1.2, 0.01
-JAW_KP, JAW_KV, JAW_KG = 12.0, 0.25, 0.15
-SPILL_M = 0.10
+LIP_KP, LIP_KV, LIP_KG = 60.0, 3.0, 0.1              # each pad moves as if it weighed 100 g: slow, soft tissue
+JAW_KP, JAW_KV, JAW_KG, JAW_INERTIA = 12.0, 0.6, 0.15, 0.004
 
 
 @lru_cache(None)
@@ -123,17 +123,17 @@ def put_on(spec, mouth, prefix='human/', head='head'):
     v = mouth.vertices
     slide, turn = mujoco.mjtJoint.mjJNT_SLIDE, mujoco.mjtJoint.mjJNT_HINGE
 
-    def moving(parent, name, place, kind, axis, reach, kg, kp, kv):
+    def moving(parent, name, place, kind, axis, reach, kg, armature, kp, kv):
         b = parent.add_body(name=prefix + name, pos=place, mass=kg, ipos=[0, 0, 0], inertia=[kg * 0.03 ** 2] * 3, explicitinertial=True, gravcomp=1.0)
-        b.add_joint(name=prefix + 'j_' + name, type=kind, axis=axis, range=reach, limited=mujoco.mjtLimited.mjLIMITED_TRUE, armature=kg * (0.03 ** 2 if kind == turn else 1))
+        b.add_joint(name=prefix + 'j_' + name, type=kind, axis=axis, range=reach, limited=mujoco.mjtLimited.mjLIMITED_TRUE, armature=armature)
         a = spec.add_actuator(name=prefix + 'a_' + name, target=prefix + 'j_' + name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
         a.set_to_position(kp=kp, kv=kv)
         a.forcelimited, a.forcerange = mujoco.mjtLimited.mjLIMITED_TRUE, [-1, 1]
         return b
 
-    jaw = moving(body, 'jaw', mouth.axis, turn, [1, 0, 0], [0, 1.4 * mouth.full], JAW_KG, JAW_KP, JAW_KV)
+    jaw = moving(body, 'jaw', mouth.axis, turn, [1, 0, 0], [0, 1.4 * mouth.full], JAW_KG, JAW_INERTIA, JAW_KP, JAW_KV)
     cheek = body.add_body(name=prefix + 'cheek', pos=mouth.axis, mass=0.05, ipos=[0, 0, 0], inertia=[0.05 * 0.03 ** 2] * 3, explicitinertial=True, gravcomp=1.0)
-    cheek.add_joint(name=prefix + 'j_cheek', type=turn, axis=[1, 0, 0], armature=0.05 * 0.03 ** 2)
+    cheek.add_joint(name=prefix + 'j_cheek', type=turn, axis=[1, 0, 0], armature=JAW_INERTIA / 2)
     half = spec.add_equality(name=prefix + 'half', type=mujoco.mjtEq.mjEQ_JOINT, objtype=mujoco.mjtObj.mjOBJ_JOINT,
                              name1=prefix + 'j_cheek', name2=prefix + 'j_jaw')
     half.data[:5] = [0, 0.5, 0, 0, 0]
@@ -147,7 +147,7 @@ def put_on(spec, mouth, prefix='human/', head='head'):
             up = p['what'] == 'upper lip'
             name = '%s_%d' % ('upper' if up else 'lower', len(lips[p['what']]))
             place = q.mean(0)
-            parent = moving(parent, name, place - bodies[p['body']][1], slide, [0, 0, -1.0 if up else 1.0], [-0.001, LIP_MM / 1000], LIP_KG, LIP_KP, LIP_KV)
+            parent = moving(parent, name, place - bodies[p['body']][1], slide, [0, 0, -1.0 if up else 1.0], [-0.001, LIP_MM / 1000], 0.01, LIP_KG, LIP_KP, LIP_KV)
             lips[p['what']].append((prefix + name, place))
             q = np.vstack([q, q + [0, 0.002, 0.007 if up else -0.007]])         # goes on behind the skin, so that no gap opens
         elif p['thick']:
@@ -195,7 +195,30 @@ def put_on(spec, mouth, prefix='human/', head='head'):
         for other in ('neck', 'chest', 'right_pecs', 'left_pecs'):
             if (mine, other) != (prefix + head, 'neck'):
                 spec.add_exclude(name=mine + '-' + other, bodyname1=mine, bodyname2=prefix + other)
+    # the gym's neck is a post that goes up into the mouth: spoon and food must not meet it there
+    for b in [b.name for b in spec.bodies if b.name.startswith(('tool/', 'particle/'))]:
+        spec.add_exclude(name='neck-' + b, bodyname1=b, bodyname2=prefix + 'neck')
     return lips
+
+
+SOFT = ('corner', 'face', 'head_', 'lining', 'tongue')     # about 0.6 N per mm against a spoon of the gym's 1 kg; lips move themselves
+
+
+def finalize(model):
+    """Contacts of teeth, lips, spoon and food as stiff as the physics step allows: the gym's usual ones let a thin spoon
+    sink several millimetres into a lip. Cheeks and tongue give way. Food meets everything stiffly, it weighs only 1 g."""
+    stiff = (2 * model.opt.timestep, 1.0)
+    for g in range(model.ngeom):
+        n = model.geom(g).name
+        if not (model.geom_contype[g] or model.geom_conaffinity[g]):
+            continue
+        if n.startswith('particle/'):
+            model.geom_priority[g], model.geom_solref[g] = 3, stiff
+        elif 'mouth_' in n:
+            soft = n.split('mouth_')[1].startswith(SOFT)
+            model.geom_priority[g], model.geom_solref[g] = 2, contact.SOLREF if soft else stiff
+        elif n.startswith('tool/'):
+            model.geom_priority[g], model.geom_solref[g] = 1, stiff
 
 
 class Eater:

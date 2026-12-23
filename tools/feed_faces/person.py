@@ -5,7 +5,7 @@ import numpy as np
 from assistive_mujoco.core.sim import Simulator
 from assistive_mujoco.core.transforms import multiply_transforms
 from assistive_mujoco.envs.mouth_task import MOUTH_RADIUS
-from tools.feed_faces.mouth import Eater, Mouth, eater, put_on
+from tools.feed_faces.mouth import Eater, Mouth, eater, finalize, put_on
 
 
 def spoon_front(env):
@@ -16,7 +16,8 @@ def spoon_front(env):
 
 def with_mouths(base):
     class Env(base):
-        SPOON_FRONT = np.array([0.0, 0.012, -0.0296])           # in the spoon's own frame
+        SPOON_FRONT = np.array([0.0, base.tool_class.RIM - 0.002, -base.tool_class.FRONT])      # in the spoon's own frame
+        TIME_STEP, N_SUBSTEPS = 0.005, 20                       # finer than the gym's, for thin things between lips
         WAY = {}                                                # changes to how the person eats, for checks
 
         def reset(self, *, seed=None, options=None):
@@ -49,6 +50,11 @@ def with_mouths(base):
         def add_task_objects(cls, spec):
             super().add_task_objects(spec)
             put_on(spec, cls._face)
+
+        @classmethod
+        def finalize_task_model(cls, model):
+            super().finalize_task_model(model)
+            finalize(model)
 
         def update_targets(self):
             head = self.sim.body_pose(self.head_id)

@@ -1,0 +1,95 @@
+"""Spoons: the gym's own, and a small flat one as therapists use for people whose lips are weak (card 374).
+
+The gym's is a soup spoon: 36 mm wide and 13 mm deep, so that lips which close on it touch the rim and leave the food in
+the bowl. The flat ones are made here from the shape of a shallow dish, cut into convex pieces, and hold the same 8 pieces of
+food in one layer.
+"""
+import mujoco
+import numpy as np
+
+from assistive_mujoco.envs.agents.tool import Spoon
+
+SHAPES = {                                # half width, half length, depth (m)
+    'flat': (0.0135, 0.0245, 0.0045),
+    'flatter': (0.0135, 0.0245, 0.0030),
+    'deeper': (0.0135, 0.0245, 0.0070),
+    'wide': (0.0175, 0.0245, 0.0045),
+}
+
+
+class GymSpoon(Spoon):
+    FRONT, RIM = 0.0296, 0.0155           # m from the spoon's frame to its front end; height of its rim
+
+
+class FlatSpoon(GymSpoon):
+    """Frame as the gym's spoon: y up, z towards the handle; the bowl's lowest point is at y = 0.0015."""
+    WIDTH, LENGTH, DEPTH = SHAPES['flat']
+    THICK, FLOOR = 0.0015, 0.0015
+
+    @classmethod
+    def surface(cls, u, v):
+        """Upper side of the bowl; (u, v) on the unit disc."""
+        r2 = u * u + v * v
+        return np.stack([cls.WIDTH * u, cls.FLOOR + cls.THICK + cls.DEPTH * r2, cls.LENGTH * v], -1)
+
+    @classmethod
+    def pieces(cls):
+        """Convex pieces (n, 3) of the bowl: rings of the dish, each cut into segments."""
+        down = np.array([0, cls.THICK, 0])
+        rings = [(0.0, 0.42, 8), (0.42, 0.74, 14), (0.74, 1.0, 18)]
+        out = []
+        for a, b, n in rings:
+            for k in range(n):
+                t = 2 * np.pi * np.array([k, k + 1]) / n
+                top = np.array([cls.surface(r * np.cos(x), r * np.sin(x)) for r in ((b,) if a == 0 else (a, b)) for x in t] + ([cls.surface(0.0, 0.0)] if a == 0 else []))
+                out.append(np.vstack([top, top - down]))
+        return out
+
+    @classmethod
+    def shape(cls, spec):
+        spoon = spec.body(cls.BODY)
+        old = [g for g in spoon.geoms if g.type == mujoco.mjtGeom.mjGEOM_MESH]
+        proto = next(g for g in old if g.contype)
+        look = dict(margin=proto.margin, contype=proto.contype, conaffinity=proto.conaffinity, group=1, rgba=[0.85, 0.87, 0.9, 1])
+        mass = spoon.mass, np.array(spoon.ipos), np.array(spoon.inertia), np.array(spoon.iquat), spoon.explicitinertial
+        for g in old:
+            spec.delete(g)
+        for i, p in enumerate(cls.pieces()):
+            spec.add_mesh(name=cls.prefix + 'flat_%d' % i, uservert=p.ravel())
+            spoon.add_geom(name=cls.prefix + 'spoon_collision_%d' % i, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=cls.prefix + 'flat_%d' % i, **look)
+        # the handle: from the bowl's rear end, a little below its rim, up to where the gym's spoon is held
+        rim = cls.FLOOR + cls.THICK + cls.DEPTH
+        for i, (a, b, half) in enumerate((((0, rim - 0.0015, cls.LENGTH - 0.004), (0, 0.0135, 0.070), 0.0035), ((0, 0.0135, 0.070), (0, 0.0045, 0.139), 0.0045))):
+            a, b = np.array(a), np.array(b)
+            h = (b - a) / np.linalg.norm(b - a)
+            y = np.cross(h, [1.0, 0, 0])
+            quat = np.zeros(4)
+            mujoco.mju_mat2Quat(quat, np.column_stack([[1.0, 0, 0], y, h]).ravel())
+            spoon.add_geom(name=cls.prefix + 'spoon_handle_%d' % i, type=mujoco.mjtGeom.mjGEOM_BOX, pos=(a + b) / 2, quat=quat,
+                           size=[half, 0.0012, np.linalg.norm(b - a) / 2], **look)
+        spoon.mass, spoon.ipos, spoon.inertia, spoon.iquat, spoon.explicitinertial = mass
+
+    @classmethod
+    def attach_to_robot(cls, spec, robot, task, hand=None):
+        super().attach_to_robot(spec, robot, task, hand)
+        cls.shape(spec)
+
+
+def with_spoon(base, name=None):
+    """``base`` with another spoon; None: the gym's."""
+    if name in (None, 'gym'):
+        tool = GymSpoon
+
+        def food_on(self, r, at, R):                          # the gym's heap, 2 by 2 by 2
+            return np.array([at + R @ [(i - 0.5) * 2 * r, k * 2 * r + 0.010, (j - 0.5) * 2 * r] for i in range(2) for j in range(2) for k in range(2)])
+        return type(base.__name__, (base,), {'tool_class': tool, 'food_on': food_on})
+    w, l, d = SHAPES[name]
+    tool = type('Spoon_' + name, (FlatSpoon,), dict(WIDTH=w, LENGTH=l, DEPTH=d, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
+
+    def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along
+        return np.array([at + R @ [(i - 0.5) * 2.02 * r, tool.FLOOR + tool.THICK + r + 0.001 + 0.5 * tool.DEPTH, (k - 1.5) * 2.02 * r] for i in range(2) for k in range(4)])
+
+    def particle_positions(self, tool_pos):
+        return food_on(self, self.particles.radius, tool_pos, self.sim.data.site_xmat[self.tool_tip_site].reshape(3, 3))
+
+    return type(base.__name__, (base,), {'tool_class': tool, 'particle_positions': particle_positions, 'food_on': food_on})

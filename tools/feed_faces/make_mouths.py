@@ -109,7 +109,9 @@ def main(clone, out):
     away = np.linalg.norm(mean[ids] - [0, -3.5, 11], axis=1)
     outside = ((mean[ids] - [0, 0, 1.5]) * normals(mean, t)[ids]).sum(1) > 0
     # no piece where the lips' own inner side meets the lining
-    patches(ids[(away < 5) & outside], t, 40, 'face', 0.4)
+    corner = np.minimum(*(np.linalg.norm(mean[ids] - mean[k], axis=1) for k in (INNER_LIPS[0], INNER_LIPS[4]))) < 1.9
+    patches(ids[corner & outside], t, 30, 'corner', 0.15)                       # small and thin where the mouth's corners would be filled up
+    patches(ids[(away < 5) & outside & ~corner], t, 36, 'face', 0.4)
     patches(ids[(away >= 5) & outside], t, 40, 'head', 1.2, 0.5)
     t = of('lining')
     ids = np.unique(t)
