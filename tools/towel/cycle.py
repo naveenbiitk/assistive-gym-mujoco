@@ -44,6 +44,7 @@ class Moves:
     side: float = 0.08                     # the gripper comes down this far beside the edge, m, and then goes to it
     tight: float = 1.1                     # distance of the hands while they carry, as a share of the towel between them
     lay: float = 0.20                      # let go this far above the mattress, m
+    closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
     alone: bool = True                     # one hand does it if the other finds no place
     wash: float = 3.0                      # seconds between two moves
@@ -55,7 +56,7 @@ class Cannot(Exception):
 
 class Cycle(Lay):
     def __init__(self, seed: int, target: str, way: Way = Way(), moves: Moves = Moves()):
-        self.moves = moves
+        self.moves, self.closer = moves, moves.closer
         super().__init__(seed, target, way)
         m = self.sim.model
         m.opt.noslip_iterations = moves.noslip

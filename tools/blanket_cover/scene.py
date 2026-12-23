@@ -227,6 +227,8 @@ class Cover:
         self.now = self.pull = 0.0
         self.forces, self.sim.on_substep = None, self._feel
 
+    closer = 0.0, 0.0                       # the robots (at the person's right, left) stand this much closer to the bed, m; tools/towel/cycle.py
+
     def _more(self, spec):
         """For subclasses: more parts in the scene (tools/towel/cycle.py)."""
 
@@ -241,7 +243,7 @@ class Cover:
         self.human.add_to_scene(s, p.gender)
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
         for robot, sign in zip(self.robots, (1, -1)):
-            robot.add_to_scene(s, 'bed_bathing', np.array([CENTRE - sign * (w.width / 2 - w.inset + 0.55), START_Y - sign * 0.085, 0.09]), quat_from_euler([0, 0, sign * math.pi / 2]))
+            robot.add_to_scene(s, 'bed_bathing', np.array([CENTRE - sign * (w.width / 2 - w.inset + 0.55 - self.closer[sign < 0]), START_Y - sign * 0.085, 0.09]), quat_from_euler([0, 0, sign * math.pi / 2]))
         for b in s.bodies:                                              # the robots touch each other, the person and the bed, not the blanket
             if b.name.startswith(('robot/', 'robot2/')):
                 own, other = (2, 8) if b.name.startswith('robot/') else (8, 2)
