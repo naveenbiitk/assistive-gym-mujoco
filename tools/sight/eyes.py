@@ -1,0 +1,169 @@
+"""What the robot sees: where the head is, how the cup sits in its hand and what must not be touched (card 364).
+
+One or more depth cameras (``camera.py``), the head finder (``find.py``) and two corrections that make a real camera
+good enough for 1 cm:
+
+* **The camera's own place.** Robot, cup and wheelchair have known shapes. Where they appear in the picture says how
+  far the camera sits from where the robot believes it sits. The error is always the same, so it averages out.
+* **The cup in the hand.** The fingers let the cup shift by up to 1 cm. The camera looks at the cup, too.
+"""
+import mujoco
+import numpy as np
+from scipy.ndimage import minimum_filter
+from scipy.spatial.transform import Rotation
+
+from tools.sight.camera import FAR, FOCAL, HEIGHT, RAYS, WIDTH, DepthCamera, Known, look_at
+from tools.sight.find import HeadFinder, HeadModel, cross_rows
+
+# Where a camera can sit. 'chair': on a bent holder at the left armrest, where people have their talker or tablet.
+# 'wrist': on the last link that does not turn with the cup.
+CHAIR = dict(eye=(0.38, -0.62, 1.25), target=(0.0, -0.10, 1.17))
+PLACES = {'chair': CHAIR}
+
+
+def picture_normals(P, ok):
+    """Normals of a picture of points (h, w, 3), towards the camera; and where they are reliable."""
+    dx, dy = np.zeros_like(P), np.zeros_like(P)
+    dx[:, 1:-1], dy[1:-1] = P[:, 2:] - P[:, :-2], P[2:] - P[:-2]
+    n = np.cross(dx, dy)
+    size = np.linalg.norm(n, axis=2)
+    n /= np.maximum(size, 1e-12)[..., None]
+    n *= -np.sign((n * P).sum(2))[..., None]
+    good = ok & (size > 0) & (np.linalg.norm(dx, axis=2) < 0.03) & (np.linalg.norm(dy, axis=2) < 0.03)
+    good[:, [0, -1]] = good[[0, -1]] = False
+    return n, good & (-(n * P).sum(2) > 0.25 * np.linalg.norm(P, axis=2))
+
+
+class Still:
+    """A small shift and turn, estimated better and better from many pictures (a Kalman filter)."""
+    SIGMA, SHARE = 0.003, 0.02         # m, and which share of the pixels counts as independent
+
+    def __init__(self, turn, shift, drift_turn=0.0, drift_shift=0.0):
+        self.info = np.diag(1 / np.r_[np.full(3, turn), np.full(3, shift)] ** 2)
+        self.drift = np.diag(np.r_[np.full(3, drift_turn), np.full(3, drift_shift)] ** 2)
+
+    def update(self, J, r, cut=0.012):
+        if self.drift.any():
+            self.info = np.linalg.inv(np.linalg.inv(self.info) + self.drift)
+        if len(r) < 50:
+            return np.zeros(6)
+        w = np.clip(1 - (r / cut) ** 2, 0, None) ** 2 * self.SHARE / self.SIGMA ** 2
+        H = (J * w[:, None]).T @ J
+        self.info = self.info + H
+        return np.linalg.solve(self.info, (J * w[:, None]).T @ r)
+
+
+class Eye:
+    """One camera and what it says about itself."""
+
+    def __init__(self, env, place, rng, calibrate=True, perfect=False):
+        m = env.sim.model
+        body = 0 if 'body' not in place else mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, env.robot.n(place['body']))
+        axes = place['axes'] if 'axes' in place else look_at(place['eye'], np.array(place['target']))
+        self.camera = DepthCamera(m, body, place['eye'], axes, rng, perfect=perfect)
+        self.calibrate, self.own = calibrate, Still(np.radians(0.5), 0.005)
+        self.turn, self.shift = np.eye(3), np.zeros(3)
+
+    def pose(self, data):
+        place, axes = self.camera.believed(data)
+        return place + axes @ self.shift, axes @ self.turn
+
+
+class Eyes:
+    SLIP = dict(turn=np.radians(5), shift=0.006, drift_turn=np.radians(0.5), drift_shift=0.0005)
+
+    def __init__(self, env, seed, places=('chair',), calibrate=True, watch_cup=True, perfect=False):
+        self.env, m = env, env.sim.model
+        rng = np.random.default_rng([364, 1, seed])
+        self.eyes = [Eye(env, PLACES[p] if isinstance(p, str) else p, rng, calibrate, perfect) for p in places]
+        self.known, self.d = Known(env), mujoco.MjData(m)
+        self.finder = HeadFinder(HeadModel())
+        self.hand = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, env.robot.n(env.robot.tool_body))
+        self.site = env.tool_tip_site
+        self.cup_body = int(m.site_bodyid[self.site])
+        joint = m.body_jntadr[self.cup_body]
+        self.cup_q = int(m.jnt_qposadr[joint]) if joint >= 0 and m.jnt_type[joint] == mujoco.mjtJoint.mjJNT_FREE else None
+        self.watch_cup, self.slip = watch_cup and self.cup_q is not None, Still(**self.SLIP)
+        self.site_pos = m.site_pos[self.site].copy()
+        q = np.zeros(9)
+        mujoco.mju_quat2Mat(q, m.site_quat[self.site])
+        self.site_axes = q.reshape(3, 3).copy()
+        self.held = None                       # (place, axes) of the cup in the hand
+        self.cloud = []                        # points of the person
+        self.pictures = 0
+
+    # ------------------------------------------------------------------ what the robot knows without looking
+    def expect(self):
+        """Robot, cup and wheelchair as the robot believes they are now, in ``self.d``."""
+        env, d = self.env, self.d
+        d.qpos[:] = env.sim.data.qpos
+        d.mocap_pos[:], d.mocap_quat[:] = env.sim.data.mocap_pos, env.sim.data.mocap_quat
+        mujoco.mj_kinematics(env.sim.model, d)
+        if self.held is None:
+            self.held = self.in_hand(env.sim.data)
+        if self.cup_q is not None:
+            pos, R = self.cup(d)
+            body = R @ self.site_axes.T
+            d.qpos[self.cup_q:self.cup_q + 3] = pos - body @ self.site_pos
+            d.qpos[self.cup_q + 3:self.cup_q + 7] = Rotation.from_matrix(body).as_quat(scalar_first=True)
+            mujoco.mj_kinematics(env.sim.model, d)
+
+    def in_hand(self, d):
+        """How the cup sits in the hand when the fingers have just closed: the robot knows its own grasp."""
+        H = d.xmat[self.hand].reshape(3, 3)
+        return H.T @ (d.site_xpos[self.site] - d.xpos[self.hand]), H.T @ d.site_xmat[self.site].reshape(3, 3)
+
+    def cup(self, d):
+        H = d.xmat[self.hand].reshape(3, 3)
+        return d.xpos[self.hand] + H @ self.held[0], H @ self.held[1]
+
+    # ------------------------------------------------------------------ one look with every camera
+    def look(self, learn=True):
+        self.expect()
+        self.pictures += 1
+        clouds, views = [], []
+        for eye in self.eyes:
+            z = eye.camera.shoot(self.env.sim.data)
+            place, axes = eye.pose(self.d)
+            expected = self.known.picture(eye.camera, self.d, place, axes)
+            if eye.calibrate or self.watch_cup:
+                self.compare(eye, z, expected, place, axes)
+                place, axes = eye.pose(self.d)
+            person = (z > 0) & (z < minimum_filter(expected, size=5) - 0.015) & (z < 1.6)
+            clouds.append(eye.camera.points(z, person) @ axes.T + place)
+            views.append((z, place, axes, FOCAL))
+        self.points = np.vstack(clouds)
+        self.found = self.finder.see(self.points, views, learn=learn)
+        return self.found
+
+    def compare(self, eye, z, expected, place, axes):
+        """Known things in the picture: move the camera's believed place, and the cup in the hand, so that they fit."""
+        K = RAYS * expected[..., None]
+        n, good = picture_normals(K, expected < FAR)
+        good &= (z > 0) & (np.abs(z - expected) < 0.025)
+        P, K, n = (RAYS * z[..., None])[good], K[good], n[good]
+        r = ((K - P) * n).sum(1)
+        pos, R = self.cup(self.d)
+        c = (K @ axes.T + place - pos) @ R
+        cup = (np.hypot(c[:, 0], c[:, 2]) < 0.0505) & (c[:, 1] > -0.005) & (c[:, 1] < 0.13) if self.cup_q is not None else np.zeros(len(r), bool)
+        if eye.calibrate:
+            some = ~cup & (-K[:, 2] < 1.4)
+            d = eye.own.update(np.column_stack([cross_rows(P[some], n[some]), n[some]]), r[some])
+            eye.shift = eye.shift + eye.turn @ d[3:]
+            eye.turn = eye.turn @ Rotation.from_rotvec(d[:3]).as_matrix()
+        if self.watch_cup:
+            middle = (pos + 0.06 * R[:, 1] - place) @ axes
+            d = self.slip.update(np.column_stack([cross_rows(K[cup] - middle, n[cup]), n[cup]]), -r[cup])
+            # the cup's shift and turn in the camera's axes -> in the hand's
+            H = self.d.xmat[self.hand].reshape(3, 3)
+            turn = axes @ Rotation.from_rotvec(d[:3]).as_matrix() @ axes.T
+            middle = pos + 0.06 * R[:, 1]
+            pos = middle + turn @ (pos - middle) + axes @ d[3:]
+            self.held = H.T @ (pos - self.d.xpos[self.hand]), H.T @ turn @ R
+
+    def face(self):
+        return self.finder.face()
+
+    def close(self):
+        for eye in self.eyes:
+            eye.camera.close()
