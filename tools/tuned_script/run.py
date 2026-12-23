@@ -111,6 +111,8 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    if more.get('hand'):                                                # it knows how thick this person's hand is, not only a usual one's (card 358)
+        t.size = next(float(u.sim.model.geom_size[g][0]) for g in u.human_geoms if u.sim.model.body(u.sim.model.geom_bodyid[g]).name.endswith('left_hand'))
     if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
         e = np.random.default_rng([343, person]).normal(size=3)
         t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
@@ -132,7 +134,8 @@ def other_arm(u, person, more):
 
 
 def other_mount(u, more):
-    """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m)."""
+    """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m).
+    'ahead': the place where the sleeve hangs before the start, this much further in front of the person's hand (m, card 358)."""
     if u.robot.placement != 'wheelchair':
         return
     move, usual = np.array([more.get('out', 0.0), -more.get('front', 0.0), -more.get('down', 0.0)]), type(u)._simulator
@@ -143,6 +146,8 @@ def other_mount(u, more):
         sim.model.body_pos[base] = np.add(type(u).robot_base_pose(u.robot)[0], move)
         return sim
     u._simulator = moved
+    ahead = np.array([0.0, -more.get('ahead', 0.0), 0.0])
+    u._initial_pose = lambda place, quat: type(u)._initial_pose(u, place + ahead, quat)
 
 
 def room_at_base(u):
@@ -301,6 +306,7 @@ def main():
     a.add_argument('--ways', default='hand')
     a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve, or names from these with a / between, such as 'long sleeve' or '1.6 times thicker/nominal'")
     a.add_argument('--robots', help='only these, in turn')
+    a.add_argument('--just', help='of these scenes run only the ones with this robot')
     a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -317,7 +323,7 @@ def main():
     assert all(c in CONDS or c in SLEEVES for c in conds), conds
     only = (a.robots or '').split(',')
     scenes = [(only[p % len(only)], conds[p // len(only) % len(conds)], p) for p in people] if a.each and a.robots else [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
-    jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
+    jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items() if a.just in (None, b)]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
