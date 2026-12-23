@@ -52,6 +52,7 @@ class Moves:
     lay: float = 0.20                      # let go this far above the mattress, m
     closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
     wrong: float = 0.0                     # the robots believe the edge this far (m) from where it is, in another direction for every hand and every try
+    put: float = 0.20                      # the same for the towel that is folded back, m
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
     again: int = 2                         # so often the robots look and draw the towel on if the target is not bare
     alone: bool = True                     # one hand does it if the other finds no place
@@ -339,7 +340,7 @@ class Cycle(Lay):
 
     def carry(self, row_y, phase, stop=None, rest=-9.0, loose=None):
         """The held edge goes up and along the bed to ``row_y``, or until ``stop()``, and down."""
-        w, now, end = self.moves, self.tips(), MATTRESS + self.moves.lay
+        w, now, end = self.moves, self.tips(), MATTRESS + (self.moves.put if phase == 'fold back' else self.moves.lay)
         mid, half = float(np.clip(now[:, 0].mean(), CENTRE - 0.12, CENTRE + 0.12)), w.tight * self.between / 2
         ys = np.linspace(now[:, 1].mean(), row_y, 2 + int(abs(row_y - now[:, 1].mean()) / 0.08))
         ys = ys[ys > -1.25]                                              # beyond the bed's end there is nothing in the way
@@ -384,6 +385,8 @@ class Cycle(Lay):
             if np.abs(on).max() < 0.01:
                 break
             goal[:, 1] += np.clip(on, -0.05, 0.05) * (-1 if legs else 1)
+            if not legs:                                                # a hand itself never goes past this line either
+                goal[:, 1] = np.minimum(goal[:, 1], A.face[1].min() + self.off[1] - w.chin_end - self.way.chin)
             if min(self.clear(i, goal[i]) for i in range(2)) < 0.01:
                 break
             self.go(goal, phase, near=0.01, most=1.5)
