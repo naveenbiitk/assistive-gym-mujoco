@@ -214,6 +214,8 @@ class Place:
         self.will.sewn = self.is_handle | self.is_grip | self.is_arm                                     # the person feels all of these
         self.trunk = ids(m.geom, PP.TRUNK)
         self.grips = np.array([[self.hold[2 * i], self.hold[2 * i + 1], self.wide[2 * i], self.wide[2 * i + 1]] for i in range(len(STATIONS))])
+        self.prong, self.clasp = np.full(m.neq + 1, -1), np.zeros(m.neq + 1, bool)
+        self.prong[self.grips.ravel()], self.clasp[self.plate] = np.arange(self.grips.size), True
         self.grip_bodies = [b for b in range(m.nbody) if m.body(b).name.startswith(('grip', 'link', 'prong', 'magnet'))]
 
     def reset(self):
@@ -302,38 +304,48 @@ class Place:
 
     def feel(self):
         """What touches what, how hard; magnets that catch or let go; how tight the strap is."""
-        m, d, f, n = self.m, self.d, np.zeros(6), self.d.ncon
-        g = d.contact.geom[:n]
-        cloth = (d.contact.flex[:n] >= 0).any(axis=1) | self.is_handle[g].any(axis=1)
+        d, n = self.d, self.d.ncon
+        c, g = d.contact, d.contact.geom[:n]
+        cloth = (c.flex[:n] >= 0).any(axis=1) | self.is_handle[g].any(axis=1)
         grip, arm = self.is_grip[g].any(axis=1), self.is_arm[g].any(axis=1)
         human, chair, stand, low = (x[g].any(axis=1) for x in (self.human, self.chair, self.stand, self.low))
-        touch = np.zeros(3)                                            # N on the gripper by the person
-        out = dict.fromkeys(('belt', 'grip', 'arm', 'chair', 'stand', 'floor', 'chest'), 0.0)
-        for i in np.flatnonzero((cloth | grip | arm) & (human | chair | stand | low)):
-            mujoco.mj_contactForce(m, d, i, f)
-            x = float(np.linalg.norm(f[:3]))
-            out['belt' if human[i] and cloth[i] else 'grip' if human[i] and grip[i] else 'arm' if human[i] else 'chair' if chair[i] else 'stand' if stand[i] else 'floor'] += x
-            if human[i] and self.trunk[0] in g[i]:
-                out['chest'] += abs(f[0])
-            if grip[i] and human[i]:
-                touch += d.contact.frame[i].reshape(3, 3).T @ f[:3] * (1 if self.is_grip[g[i][1]] else -1)
-        self.now, self.touch = out, touch
+        k = np.flatnonzero((cloth | grip | arm) & (human | chair | stand | low) & (c.efc_address[:n] >= 0))
+        cloth, grip, human, chair, stand, g = cloth[k], grip[k], human[k], chair[k], stand[k], g[k]
+        F, at, dim = np.zeros((len(k), 3)), c.efc_address[k], c.dim[k]
+        for a in range(3):                                             # the cones are elliptic: the force stands there as it is, across first, then along
+            F[dim > a, a] = d.efc_force[at[dim > a] + a]
+        size = np.linalg.norm(F, axis=1)
+        sort = np.where(human, np.where(cloth, 0, np.where(grip, 1, 2)), np.where(chair, 3, np.where(stand, 4, 5)))
+        out = dict(zip(('belt', 'grip', 'arm', 'chair', 'stand', 'floor'), np.bincount(sort, size, 6).tolist()))
+        out['chest'] = float(np.abs(F[human & (g == self.trunk[0]).any(axis=1), 0]).sum())
+        mine = np.flatnonzero(human & grip)
+        self.now, self.touch = out, np.einsum('kji,kj,k->i', c.frame[k[mine]].reshape(-1, 3, 3), F[mine], np.where(self.is_grip[g[mine, 1]], 1.0, -1.0))      # N on the gripper by the person
         P = self.peak.setdefault(self.stage, {})
         for k, v in out.items():
             P[k] = max(P.get(k, 0.0), v)
         P['together'] = max(P.get('together', 0.0), out['belt'] + out['grip'] + out['arm'])
         if self.catching:
             self.catch()
-        on = d.eq_active[self.hold]
-        if on.any():
-            row = np.isin(d.efc_type, 0) & np.isin(d.efc_id, self.grips.ravel())
-            ids, F = d.efc_id[row], d.efc_force[row]
-            pull = np.array([np.linalg.norm(F[np.isin(ids, e)].reshape(-1, 3).sum(axis=0)) for e in self.grips])
-            self.pulled += 0.2 * (pull - self.pulled)                  # over about 0.02 s
+        n = d.nefc
+        rows = np.flatnonzero(d.efc_type[:n] == 0)                     # the equality constraints' rows, three for each connection
+        ids = d.efc_id[rows]
+        if d.eq_active[self.hold].any():
+            k = self.prong[ids]
+            j, F = np.flatnonzero(k >= 0), np.zeros((len(self.grips), 4, 3))
+            F[k[j] // 4, k[j] % 4, self.axis(ids[j])] = d.efc_force[rows[j]]
+            self.pulled += 0.2 * (np.linalg.norm(F.sum(axis=1), axis=1) - self.pulled)      # over about 0.02 s
             for i in np.flatnonzero(self.pulled > MAGNET):
                 d.eq_active[self.grips[i]] = False
         if self.shut:
-            self.tension = float(np.linalg.norm(d.efc_force[(d.efc_type == 0) & np.isin(d.efc_id, self.plate)].reshape(-1, 3).sum(axis=0)))
+            j = np.flatnonzero(self.clasp[ids])
+            self.tension = float(np.linalg.norm(d.efc_force[rows[j]].reshape(-1, 3).sum(axis=0)))
+
+    @staticmethod
+    def axis(ids):
+        """0, 1, 2 for the three rows of every connection."""
+        first = np.r_[True, ids[1:] != ids[:-1]] if len(ids) else np.zeros(0, bool)
+        at = np.arange(len(ids))
+        return at - np.maximum.accumulate(np.where(first, at, 0)) if len(ids) else at
 
     def catch(self):
         """A magnet takes its plate when it touches it and is not further than CATCH beside it. It holds it where it touched it."""

@@ -107,7 +107,7 @@ class Routine:
         self.s, self.plan, self.watch, self.checks, self.more = s, plan, watch, checks, more
         self.eyes = eyes or Eyes(s, plan)
         self.why, self.log, self.done, self.after = '', {}, [], None
-        self.felt, self.give, self.rng = np.zeros(3), np.zeros(3), np.random.default_rng(s.who.get('person', 0) + 11)
+        self.pace, self.felt, self.give, self.rng = 1.0, np.zeros(3), np.zeros(3), np.random.default_rng(s.who.get('person', 0) + 11)
 
     # ------------------------------------------------------------- moving the gripper
     def go(self, name, seconds, to=None, until=None, curl=True):
@@ -116,15 +116,20 @@ class Routine:
         s.stage = name
         n = max(int(round(seconds / 0.01)), 1)
         self.stage_t = s.d.time
-        for k in range(n):
+        k, waited = 0.0, 0.0
+        while k < n:
+            k, waited = k + self.pace, waited + 1 - self.pace
+            if waited > 300:                                           # it does not wait for ever: 3 s
+                self.pace = 1.0
             if to is not None:
-                self.aim = to(smooth((k + 1) / n))
+                self.aim = to(smooth(min(k / n, 1.0)))
             p, q, c = self.aim
             s.want = list(self.eyes.moved(p, q))
             if self.checks and name in GIVES_WAY:
                 self.yield_()
-            elif name != 'tighten':
-                self.give = self.give * 0.98
+            else:
+                self.pace = 1.0
+                self.give = self.give * (1.0 if name == 'tighten' else 0.98)
             s.want[0] = s.want[0] + self.give
             if curl:
                 s.curl = np.asarray(c, float)
@@ -137,10 +142,16 @@ class Routine:
         """The gripper touches the person: a force sensor in its coupling feels it (error 1 N), and it moves away from the touch until that is gone."""
         self.felt += 0.2 * (self.s.touch + self.rng.normal(size=3) - self.felt)      # over about 0.05 s
         f = np.linalg.norm(self.felt)
+        self.pace = float(np.clip(1 - (f - 2.0) / self.more.get('waits', 4.0), 0, 1))      # and it goes on more slowly, or waits
         if f > 2.0:
             self.give = self.give + self.felt / f * min(0.04 * (f - 2.0), 0.10) * 0.01
-            self.give *= min(1.0, 0.03 / np.linalg.norm(self.give))
+            self.give *= min(1.0, self.more.get('far', 0.05) / np.linalg.norm(self.give))
         self.log['gave_way'] = max(self.log.get('gave_way', 0.0), float(np.linalg.norm(self.give)))
+
+    def gentle(self, on):
+        """Near the person the arm holds the gripper less stiffly, so that a touch grows slowly enough to give way."""
+        if self.s.robot is not None:
+            self.s.robot.soften(self.more.get('soft', 0.5) if on and self.checks else 1.0)
 
     def line(self, b, a=None):
         """From here to there in a straight line, turning evenly."""
@@ -207,6 +218,7 @@ class Routine:
         """In behind the back, round the waist, the two halves of the buckle together."""
         s, pl, eyes = self.s, self.plan, self.eyes
         eyes.follow = 0.5                                              # half of it, so that it stays as far from the chair as from the person
+        self.gentle(True)
         self.go('behind the back', self.more.get('in', 5.0), lambda u: pl.at(0, -pl.far * (1 - u)))
         last = pl.clock[-5]
         self.go('round the waist', self.more.get('round', 10.0), lambda u: pl.at(u * last))
@@ -248,8 +260,7 @@ class Routine:
             s.robot.soften(0.5)
         self.pull_tight(self.more.get('tight', TIGHT))
         s.let_go()
-        if s.robot is not None:
-            s.robot.soften(1.0)
+        self.gentle(True)
         s.m.actuator_forcerange[:] = -3.0, 3.0
         return True
 
@@ -278,12 +289,15 @@ class Routine:
         s, pl, eyes = self.s, self.plan, self.eyes
         c, full = np.asarray(s.curl).copy(), pl.at(1)
         a = self.aim
+        off = np.array([0, 0.0 if self.more.get('way') == 'joined' else self.more.get('back', 0.010), 0])      # without the belt it can keep a little further from the back
+        away = lambda k, x: (x[0] + k * off, *x[1:])                                                     # noqa: E731
         self.go('let go', 0.4)
-        self.go('leave', 1.5, self.line(full, (a[0], a[1], c)))
+        self.go('leave', 1.5, self.line(away(1, full), (a[0], a[1], c)))
         eyes.follow = 0.5
-        self.go('leave', self.more.get('round', 10.0) * 0.7, lambda u: pl.at(1 - u))
+        self.go('leave', self.more.get('round', 10.0) * 0.7, lambda u: away(1, pl.at(1 - u)))
         eyes.follow = 0.0
-        self.go('leave', 3.0, lambda u: pl.at(0, -pl.far * u))
+        self.gentle(False)
+        self.go('leave', 3.0, lambda u: away(1 - u, pl.at(0, -pl.far * u)))
         s.wish.lean = PP.UPRIGHT
         a = self.aim
         high = (pl.over_there(s.p0), turn(np.pi / 4), a[2])
