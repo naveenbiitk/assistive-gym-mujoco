@@ -59,7 +59,7 @@ def film(text):
 
 def main():
     out, S = sys.argv[1], [film(t) for t in sys.argv[2:]]
-    n, F = max(len(p) for _, p in S) + FPS, []
+    n, F = min(max(len(p) for _, p in S) + FPS, int(float(os.environ.get('LAST', 99)) * FPS)), []
     for k in range(n):
         row = []
         for title, p in S:
