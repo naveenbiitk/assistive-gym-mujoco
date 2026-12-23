@@ -1,5 +1,24 @@
 # Turning 12 cm later with a long sleeve: negative (card #308)
 
+## Scored again (23 December, card #317): one mark passes now, still negative
+
+The benchmark's check sometimes misses a sleeve that is on, because it looks at two triangles of the sleeve's ring. The 400 runs were made again, all of them the same, and scored by the whole ring (column `up_ring` of `results/long_test_ring.csv`; `up_cross` is stricter, by the place where the arm crosses the ring).
+
+| Of 200 people | As now | 12 cm later | Better / worse |
+|---|---:|---:|---:|
+| success, published | 32 % (64) | 40 % (79) | 40 / 25, p = 0.08 |
+| **success, corrected** | 44 % (88) | **53 % (106)** | 36 / 18, p = 0.02 |
+| success, stricter | 38 % (77) | 46 % (93) | 33 / 17, p = 0.03 |
+| pressed too hard | 20 % (39) | **26 % (52)** | |
+
+- Marks: 1 is missed (18 more people, 20 were needed), 2 passes now (p = 0.02), 3 is missed (13 more pressed too hard, at most 10 allowed). **The later turn stays dropped:** more sleeves are on, but more people are pressed too hard.
+- The force is still the one read ten times a second, so "too hard" is a little too low in both columns.
+- A later turn that watches the sleeve did work, in newer code and with one limit of 10 N (card #349, pull request 73).
+
+**The numbers below are the published ones, with the old scoring.**
+
+## As published
+
 One test on 200 new people (308000-308199), Nano, 400 runs, no errors. Plan and marks: `LONG_TEST.md` (155a874, before any run). Rows: `results/long_test.csv`; score: `python -m tools.ask_pose.long_score tools/ask_pose/results/long_test.csv`.
 
 | | As now | 12 cm later |
