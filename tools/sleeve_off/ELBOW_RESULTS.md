@@ -25,13 +25,16 @@ Hub card #354. Plan and marks: `ELBOW_PLAN.md`, committed in `9d9eaba` before th
 
 By robot, bent and low with tremor: Panda 8 to 15 of 23, Sawyer 13 to 20 of 24, Baxter 14 to 19 of 22, PR2 14 to 17 of 22, Jaco 14 and 14 of 24.
 
-**What still fails** there (30 people): 11 sleeves still on (37 before), 8 times the cloth presses while pulling, 10 times it is too much at the first grip at the shoulder end (5 times the robot, 5 times the cloth), once the robot on the way to the cuff.
+**What still fails** there (30 people): 11 sleeves still on (37 before), 8 times the cloth presses while pulling, 10 times it is over 10 N already at the first grip at the shoulder end (in 5 of these the robot itself presses with more than 10 N), once the robot on the way to the cuff.
 
 **Limits**
 - Without tremor nothing is gained: 10 of 59 people change, 4 for the better and 6 for the worse. With a steady arm the change could be left out; that was not tested as a rule.
 - The rule's numbers (6 cm past the elbow, 10 cm away from the upper arm) were set on practice people and not tuned further.
-- The Jaco gains nothing.
+- The Jaco breaks even here, 2 people better and 2 worse.
+- The robot is given the exact place of the arm's joints, the chest and the whole edge of the cuff, also where a camera would not see it. Whether that can be measured was not tested.
 - The same people come out differently on the laptop and the Nano now and then, so this must not be compared with the numbers of #348, which ran on the Nano. "Before" is the script of #348, run here on the same people.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, all numbers and marks recomputed; its corrections are in this text.
 
 Rows: `results/elbow_test_low.csv`, `_others.csv`, `_steady.csv`. Practice and dropped ideas: `ELBOW_PLAN.md`.
 
