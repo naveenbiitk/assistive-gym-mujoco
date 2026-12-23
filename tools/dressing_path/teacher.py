@@ -73,6 +73,8 @@ class PathTeacher(DressingTeacher):
         self.on, self.extra = 0.0, 0.0                           # m: at the end of the path the hand goes on this far at most while the sleeve is not yet up (card 382)
         self.hold = None                                         # N: no further along the path while the cloth presses harder than this (card 382)
         self.held = 0                                            # steps it stood still for that
+        self.sway, self.period = 0.0, 10                         # m, steps: on the upper arm the hand sways this far to both sides; cloth that slides around the arm holds less against sliding along it (card 382)
+        self.drop = 0.0                                          # m: on the upper arm the hand goes this much lower, so that the sleeve's under side is not pulled up against the arm (card 382)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -135,6 +137,11 @@ class PathTeacher(DressingTeacher):
                 if not (self.hold and b.cloth_force_newtons > self.hold):
                     self.extra = min(self.on, self.extra + 0.004)
                 target = target + self.extra * _unit(shoulder - elbow)
+        if phase > 1.0 and (self.sway or self.drop):
+            upper = _unit(shoulder - elbow)
+            side = np.cross(upper, [0, 0, 1.0])
+            side = side / max(np.linalg.norm(side), 0.3)         # a hanging arm has no clear side: less of it
+            target = target + min(1.0, 5 * (phase - 1.0)) * (self.sway * np.sin(2 * np.pi * b.iteration / self.period) * side - np.array([0, 0, self.drop]))
         goal = target + self.offset
         if self.mobile:
             return self.stretch.action_toward(goal)
