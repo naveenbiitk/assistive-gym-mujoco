@@ -72,6 +72,7 @@ class PathTeacher(DressingTeacher):
         self.size = None                                         # m: the radius of this person's hand; None: a usual hand's (card 358)
         self.on, self.extra = 0.0, 0.0                           # m: at the end of the path the hand goes on this far at most while the sleeve is not yet up (card 382)
         self.hold = None                                         # N: no further along the path while the cloth presses harder than this (card 382)
+        self.ring = False                                        # stops when the whole middle ring is far enough up, also when the benchmark's two triangles miss the arm (card 382)
         self.held = 0                                            # steps it stood still for that
         self.sway, self.period = 0.0, 10                         # m, steps: on the upper arm the hand sways this far to both sides; cloth that slides around the arm holds less against sliding along it (card 382)
         self.drop = 0.0                                          # m: on the upper arm the hand goes this much lower, so that the sleeve's under side is not pulled up against the arm (card 382)
@@ -91,6 +92,10 @@ class PathTeacher(DressingTeacher):
         b = self.env
         if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
+        if self.ring and b.iteration > self.steps[1] and hasattr(b.sleeve, 'RING'):      # not in the look ahead, where the sleeve is a stiff piece
+            from tools.dressing_path.ring import ring_up
+            if ring_up(b)[0] >= self.up:
+                return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
         if self.smooth:                                          # running mean at first, then a mean over about `smooth` seconds

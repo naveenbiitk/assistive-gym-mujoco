@@ -118,6 +118,7 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    t.ring = bool(more.get('ring', 0))                                  # stops by the whole ring (card 382)
     t.sway, t.period, t.drop = more.get('sway', 0.0), more.get('period', 10), more.get('drop', 0.0)      # the hand sways, and goes lower, on the upper arm (card 382)
     t.on, t.hold = more.get('on', 0.0), more.get('hold')                # goes on pulling while the sleeve is not up; stands still above this many N (card 382)
     if more.get('hand'):                                                # it knows how thick this person's hand is, not only a usual one's (card 358)
