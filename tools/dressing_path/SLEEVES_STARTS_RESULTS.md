@@ -4,7 +4,7 @@ Hub card #355. Plan and marks: `SLEEVES_STARTS_PLAN.md`, committed in `f7f6223` 
 
 **Problem before.** With unusual sleeves the Panda's own arm often pressed on the person. The starting posture that repaired this (#350) had been tested with the usual sleeve only.
 
-**What changed.** Before it starts, the robot looks along its path from 13 starting postures and takes the one that keeps its arm furthest from the person. Nothing else.
+**What changed.** Before it starts, the robot looks along its path from up to 13 starting postures and takes the one with the most room between its arm and the person, estimated at points along the path (more than 15 cm counts as 15). Nothing else.
 
 **How it works now.** 320 new people, Panda and Jaco in turn, 40 people for each kind of sleeve, the same person with and without. Good: the sleeve's middle at least 60 % up the upper arm, by the whole ring, and never above 10 N on the person.
 
@@ -32,7 +32,7 @@ Hub card #355. Plan and marks: `SLEEVES_STARTS_PLAN.md`, committed in `f7f6223` 
 | 3. long sleeve at least 80 % good | 80 % (32 of 40) | pass, exactly on the mark |
 | 4. no kind of sleeve more than 2 of its 40 people worse | long sleeve: 3 worse (and 9 better) | **not passed** |
 
-**What still fails** (17 people, 51 before): the robot's own arm over 10 N 4 times (38 before), the cloth 3 times (3), the sleeve not far enough up 8 times (8), no starting place for the arm twice (2).
+**What still fails** (17 people, 51 before), force counted first: the robot's own arm over 10 N 4 times (38 before), the cloth 3 times (3), the sleeve not far enough up without too much force 8 times (8), no starting place for the arm twice (2).
 
 **The weak spot** is the long sleeve with the Panda: 7 to 13 of 20 (35 to 65 %). With the Jaco it is 19 of 20 both times.
 
@@ -40,6 +40,9 @@ Hub card #355. Plan and marks: `SLEEVES_STARTS_PLAN.md`, committed in `f7f6223` 
 - Usual body and arm only. Unusual arms were tested with the usual sleeve (#351), not both together.
 - 40 people for each sleeve: single sleeves show a direction, only the sum is firm.
 - The robot knows where the person's arm and trunk are.
+- Person 433126 reaches exactly 0.600 in the rounded rows, with both ways, and is counted as good.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, all numbers and marks recomputed; its corrections are in this text.
 
 Rows: `results/sleeves_starts_test.csv`.
 
