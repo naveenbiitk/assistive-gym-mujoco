@@ -2,7 +2,6 @@
 
 The belt is PR 94's: 10 cm wide cloth, a 5 cm strap in front, four sewn-on handles, closed and pulled snug. Here the body in it is free and moves.
 """
-import math
 import os
 
 import mujoco
