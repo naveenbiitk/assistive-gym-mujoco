@@ -6,6 +6,8 @@ Hub card #353. Plan and marks: `MOUNT_PLAN.md`, committed in `e729ffb` before th
 
 **What changed.** The base goes 5 cm forward if the person's arm at rest is closer than 8 cm to it. That moves it for 131 of the 240 people with limited movement and for nobody with a healthy arm (counted afterwards by placing everyone once more; 3 and 4 people have no starting posture). The robot also chooses its starting posture (#350).
 
+**Correction (found in card #357).** The robot judges the room along an approximate path that is often incomplete: the look ahead moved the joints by the whole asked step at once, while the servos make about 0.3 of it. The measured results stay as they are, and so does the finding about the mount, which the robot does not look ahead for.
+
 **How it works now.** 240 new people, Panda and Jaco in turn, six arms, the same people in every column. Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N on the person.
 
 | | Limited, nothing | Limited, chosen posture | Limited, posture and mount | Healthy, chosen posture |
