@@ -1,0 +1,452 @@
+"""Two mobile Stretch robots pull a blanket over a person in bed, let go and move away.
+
+The task, the staging and the first controller are Dot's (OpenAI; dot-tasks PR 85). Here every person is drawn at random (man or
+woman, size, place, sleep pose), the robots' motors have the port's own speed and force limits, and what counts is the share of
+the body, seen from straight above, that has blanket over it.
+
+Not real: the grip (each robot holds one corner by an equality constraint until it lets go; nothing slips), the start (the
+blanket lies ready on a tray at the foot end, its front corners in the grippers), the blanket passes through the robots, the
+person does not move and the robots know the body's shape.
+"""
+import math
+from dataclasses import dataclass, replace
+from typing import Optional
+
+import mujoco
+import numpy as np
+
+from assistive_mujoco.core import contact, scene
+from assistive_mujoco.core.sim import Simulator
+from assistive_mujoco.core.transforms import quat_from_euler
+from assistive_mujoco.envs.agents.furniture import Bed
+from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
+from assistive_mujoco.envs.bed_task import LyingHuman
+from assistive_mujoco.envs.human_creation import BodySize, SeatedPoser, add_human
+from assistive_mujoco.envs.human_setups import BedSettler, human_gravcomp
+
+DT, SUBSTEPS = 0.01, 10                    # physics step; physics steps per control step (0.1 s)
+CENTRE, START_Y = -0.15, -1.30             # the bed's middle line; where the front edge starts, beyond the feet
+DENSITY = 0.8 / (0.9 * 1.3)                # kg per square metre, Dot's blanket
+MATTRESS = 0.76                            # height of the mattress at the person's sides, m
+CLOTH_BIT = 4
+
+# name: (roll about the long axis of the bed, joint angles) in degrees; the first two are the plain and the spread-arm pose of PR 85
+POSES = {
+    'on the back': (0, {}),
+    'arms apart': (0, dict(right_elbow=-50, left_elbow=-35, right_shoulder_x=20, left_shoulder_x=-15)),
+    'knees bent': (0, dict(right_hip_x=-20, left_hip_x=-20, right_knee=40, left_knee=40)),
+    'left side': (85, dict(right_hip_x=-20, left_hip_x=-20, right_knee=35, left_knee=35, right_shoulder_x=15, left_shoulder_x=-15, right_elbow=-25, left_elbow=-25)),
+    'right side': (-85, dict(right_hip_x=-20, left_hip_x=-20, right_knee=35, left_knee=35, right_shoulder_x=15, left_shoulder_x=-15, right_elbow=-25, left_elbow=-25)),
+    'one knee bent': (0, dict(right_hip_x=-30, right_knee=60, left_hip_x=0, left_knee=0)),
+    'curled up': (75, dict(right_hip_x=-45, left_hip_x=-45, right_knee=65, left_knee=65, right_shoulder_x=25, left_shoulder_x=-25, right_elbow=-45, left_elbow=-45)),
+}
+JITTER = ('right_hip_x', 'left_hip_x', 'right_knee', 'left_knee', 'right_shoulder_x', 'left_shoulder_x', 'right_elbow', 'left_elbow')
+
+
+@dataclass(frozen=True)
+class Way:
+    """How the blanket is brought. Dot's way is the default; ``None`` means: the same for everybody, as there."""
+    width: float = 0.9
+    length: float = 1.3
+    below_head: Optional[float] = None     # the front edge stops this far (m) below the person's head and neck; None: at y = 0.29
+    edge: Optional[float] = None           # instead: go on until the blanket's own front edge, over the neck, is this far below the head
+    above_body: Optional[float] = None     # carry height above the highest point of the body it passes; None: at 1.075 m
+    lay: Optional[float] = None            # the corners are let go this far above the mattress; None: at 0.99 m
+    spread: float = 0.0                    # the hands go this far apart (m, each) while they go down
+    leave: str = 'up'                      # after letting go: 'up' through the blanket, or 'out' to the side and then up
+    speed: float = 0.20                    # m/s along the bed
+    inset: float = 0.0                     # the hands hold the front edge this far inside its corners: a shorter span sags less
+    back: bool = False                     # while they go down the hands move back to the line where the edge should lie: it straightens then
+    smooth: bool = False                   # a smooth tray (friction 0.2 instead of 0.8): less pull in the blanket
+    taut: float = 0.0                      # and pull this far (m, each) outwards
+    centre: bool = False                   # the hands' middle goes to the middle of the body (it is off the bed's middle line on the side)
+    feel: Optional[float] = None           # stop lowering as soon as one hand feels more pull than this, N
+    ridge: Optional[float] = None          # the same as taut, for a body that lies higher than the hands can go (on the side)
+    lay_ridge: Optional[float] = None      # the same as lay, for such a body
+    wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
+    density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
+    friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
+    thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
+    tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+
+
+@dataclass(frozen=True)
+class Person:
+    seed: int
+    gender: str
+    height: float
+    radius: float
+    pose: str
+    roll: float
+    angles: tuple
+    place: tuple
+
+
+def person(seed: int) -> Person:
+    """The person of this seed: the poses take turns, everything else is drawn."""
+    rng = np.random.default_rng([321, seed])
+    name = list(POSES)[seed % len(POSES)]
+    roll, angles = POSES[name]
+    return Person(seed, ('female', 'male')[int(rng.integers(2))], float(rng.uniform(0.92, 1.08)), float(rng.uniform(0.92, 1.12)), name, roll + float(rng.uniform(-8, 8)),
+                  tuple((j, angles.get(j, 0.0) + float(rng.uniform(-8, 8))) for j in JITTER), tuple(rng.uniform(-0.04, 0.04, 2)))
+
+
+class SizedLyingHuman(LyingHuman):
+    def __init__(self, size):
+        super().__init__()
+        self.size = size
+
+    def add_to_scene(self, spec, gender):
+        add_human(spec, gender, self.live_joints, pose={}, size=self.size, gravcomp=human_gravcomp('lying'))
+
+    def bind(self, sim, gender):
+        self._posers[gender] = SeatedPoser(gender, sim.model, self.live_joints, pose=self.pose, size=self.size)
+        super().bind(sim, gender)
+
+
+class Forces:
+    """The contact forces after a physics step, read all at once. Same numbers as ``Simulator.contacts`` and ``flex_contacts``, to rounding."""
+    def __init__(self, sim, **groups):
+        self.sim, n = sim, sim.model.ngeom
+        self.is_in = {k: np.isin(np.arange(n + 1), list(g)) for k, g in groups.items()}      # the last entry stands for "no geom" (-1)
+
+    def read(self):
+        m, d = self.sim.model, self.sim.data
+        c, n = d.contact, d.ncon
+        self.geom, self.flex, start, dim = c.geom[:n], c.flex[:n].max(axis=1) >= 0, c.efc_address[:n], c.dim[:n]
+        self.normal, self.size = np.zeros(n), np.zeros(n)
+        k = np.flatnonzero((start >= 0) & (dim == 3)) if m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL else np.zeros(0, int)
+        if len(k):
+            e, mu = d.efc_force[start[k, None] + np.arange(4)], c.friction[k]
+            self.normal[k] = e.sum(axis=1)
+            self.size[k] = np.sqrt(self.normal[k] ** 2 + ((e[:, 0] - e[:, 1]) * mu[:, 0]) ** 2 + ((e[:, 2] - e[:, 3]) * mu[:, 1]) ** 2)
+        for i in np.flatnonzero(start >= 0) if len(k) < (start >= 0).sum() else ():            # contacts of another kind, one by one
+            if dim[i] == 3 and len(k):
+                continue
+            f = np.zeros(6)
+            mujoco.mj_contactForce(m, d, i, f)
+            self.normal[i], self.size[i] = f[0], np.linalg.norm(f[:3])
+
+    def cloth(self, group):
+        """Sum of the cloth's forces on these geoms, friction included, N."""
+        return float(self.size[self.flex & self.is_in[group][self.geom.max(axis=1, initial=-1)]].sum())
+
+    def between(self, a, b):
+        """Sum of the normal forces between two groups of geoms, N."""
+        g, A, B = self.geom, self.is_in[a], self.is_in[b]
+        return float(self.normal[(A[g[:, 0]] & B[g[:, 1]]) | (A[g[:, 1]] & B[g[:, 0]])].sum())
+
+    def grip(self, equalities):
+        """The largest force of these equality constraints, N."""
+        d = self.sim.data
+        kind, who, f = d.efc_type[:d.ne], d.efc_id[:d.ne], d.efc_force[:d.ne]
+        return float(max(np.linalg.norm(f[(kind == 0) & (who == e)]) for e in equalities))
+
+
+def resized(p, way):
+    """The same person with the way's height and thickness, if it sets them."""
+    return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
+
+
+def shift(seed, far):
+    """A step of ``far`` metres in a random direction, the same direction for the same person."""
+    e = np.random.default_rng(770000 + seed).normal(size=3)
+    return far * e / np.linalg.norm(e)
+
+
+def settle(p: Person, size: BodySize):
+    """The body comes to rest on the mattress with weak springs that hold its pose and a weak support of its roll (Dot's five-pose settle)."""
+    s = BedSettler(p.gender, size)
+    m, d = s.model, s.sim.data
+    s.sim.reset()
+    q = np.zeros(len(s.hinge_names))
+    for k, v in p.angles:
+        q[s.hinge_names.index('j_' + k)] = math.radians(v)
+    q = np.clip(q, s.range0[:, 0], s.range0[:, 1])
+    adr, dof = m.jnt_qposadr[s.hinge_ids], m.jnt_dofadr[s.hinge_ids]
+    d.qpos[adr] = m.qpos_spring[adr] = q
+    m.jnt_stiffness[s.hinge_ids], m.dof_damping[dof] = 2.0, 1.0
+    if abs(p.roll) > 45:                    # on the side: no springs in the arms, so that they come to rest on the body and the bed
+        m.jnt_stiffness[[j for j, n in zip(s.hinge_ids, s.hinge_names) if any(k in n for k in ('shoulder', 'elbow', 'forearm', 'wrist', 'pecs'))]] = 0.0
+    want = np.zeros(4)
+    mujoco.mju_mulQuat(want, quat_from_euler([0, math.radians(p.roll), 0]), quat_from_euler([-np.pi / 2, 0, 0]))
+    d.qpos[s.free_qadr:s.free_qadr + 7] = [CENTRE + p.place[0], 0.2 + p.place[1], 1.06, *want]
+    mujoco.mj_forward(m, d)
+    free, err = m.jnt_dofadr[m.joint('human/base').id], np.zeros(3)
+    for _ in range(1000):
+        mujoco.mju_subQuat(err, want, d.xquat[s.root_body])
+        d.xfrc_applied[s.root_body, 3:] = np.clip(12 * d.xmat[s.root_body].reshape(3, 3) @ err - 4 * d.qvel[free + 3:free + 6], -8, 8)
+        s.sim.step()
+    mujoco.mj_forward(m, d)
+    return dict(root_pos=d.xpos[s.root_body].copy(), root_quat=d.xquat[s.root_body].copy(), q=dict(zip(s.hinge_names, np.clip(d.qpos[adr], s.range0[:, 0], s.range0[:, 1]))))
+
+
+class Base:
+    """One Stretch: wheels, lift and telescopic arm follow a goal of the gripper, with the port's motor speed and force limits."""
+
+    def __init__(self, sim, robot, sign):
+        self.sim, self.robot, self.sign = sim, robot, sign           # sign 1: at the person's right, faces the head end
+        m = sim.model
+        self.q = m.jnt_qposadr[m.actuator_trnid[robot.actuators, 0]]
+        self.rate = np.asarray(robot.servo_rate, dtype=float)
+        sim.set_servos(robot.actuators, self.rate, robot.servo_force_limit)
+        self.x0, self.yaw0, self.jac = robot.base_pose()[0][0], sign * math.pi / 2, np.zeros((3, m.nv))
+        self.dofs = [m.jnt_dofadr[m.joint(robot.n(j)).id] for j in (robot.lift_joint, *ARM_SEGMENTS)]
+
+    def tip(self):
+        return self.sim.data.site_xpos[self.robot.ee_site].copy()
+
+    def command(self, goal, along, drive=True):
+        """``along``: speed (m/s) along the bed that the goal itself has."""
+        m, d, r = self.sim.model, self.sim.data, self.robot
+        (x, _, _), w = r.base_pose()
+        yaw = math.atan2(2 * (w[0] * w[3] + w[1] * w[2]), 1 - 2 * (w[2] ** 2 + w[3] ** 2))
+        err = goal - self.tip()
+        turn = self.yaw0 + float(np.clip((x - self.x0) * 2 * self.sign, -0.12, 0.12)) - yaw
+        v = float(np.clip(along + 1.1 * err[1], -0.3, 0.3)) * self.sign if drive else 0.0
+        spin = float(np.clip(2 * math.atan2(math.sin(turn), math.cos(turn)), -0.5, 0.5)) if drive else 0.0
+        mujoco.mj_jacSite(m, d, self.jac, None, r.ee_site)
+        J = np.column_stack([self.jac[:, self.dofs[0]], self.jac[:, self.dofs[1:]].sum(axis=1)])
+        lift, arm = np.linalg.lstsq(J[[0, 2]], err[[0, 2]], rcond=None)[0]
+        speed = np.array([(v + spin * 0.158) / 0.0508, (v - spin * 0.158) / 0.0508, np.clip(3 * lift, -0.15, 0.15), *[np.clip(3 * arm, -0.05, 0.05)] * 4, 0.0])
+        q = d.qpos[self.q] + speed / self.rate                        # the servo's speed is rate x distance to its target
+        q[2], q[3:7], q[7] = np.clip(q[2], 0, 1.1), np.clip(q[3:7], 0, 0.13), 0.0
+        d.ctrl[r.actuators] = q
+
+
+class Cover:
+    def __init__(self, seed: int, way: Way = Way()):
+        self.way, self.person = way, resized(person(seed), way)
+        self.nx, self.ny = round(way.width / 0.1) + 1, round(way.length / 0.1) + 1
+        self._build()
+        self._stage()
+        self.area = Area(self)
+        self.off = shift(seed, way.wrong)                                # where the robots take the person to be, minus where the person is
+        self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
+        self.now = self.pull = 0.0
+        self.forces, self.sim.on_substep = None, self._feel
+
+    def _build(self):
+        w, p = self.way, self.person
+        s = scene.new_world(DT, (0, 0, -9.81), name='blanket_cover')
+        scene.add_floor(s)
+        s.worldbody.add_light(pos=[0, -1, 3], dir=[0, 0.3, -1], diffuse=[0.8, 0.8, 0.8])
+        Bed.add_to_scene(s)
+        size = BodySize(radius_scale=p.radius, height_scale=p.height)
+        self.human = SizedLyingHuman(size)
+        self.human.add_to_scene(s, p.gender)
+        self.robots = [Stretch(), Stretch(prefix='robot2/')]
+        for robot, sign in zip(self.robots, (1, -1)):
+            robot.add_to_scene(s, 'bed_bathing', np.array([CENTRE - sign * (w.width / 2 - w.inset + 0.55), START_Y - sign * 0.085, 0.09]), quat_from_euler([0, 0, sign * math.pi / 2]))
+        for b in s.bodies:                                              # the robots touch each other, the person and the bed, not the blanket
+            if b.name.startswith(('robot/', 'robot2/')):
+                own, other = (2, 8) if b.name.startswith('robot/') else (8, 2)
+                for g in b.geoms:
+                    if (g.contype, g.conaffinity) == (2, 1):
+                        g.contype, g.conaffinity = own, 1 | other
+            elif b.name.startswith(('human/', 'furniture/')):
+                for g in b.geoms:
+                    if g.contype or g.conaffinity:
+                        g.contype |= CLOTH_BIT
+        xml = ('<mujoco><worldbody><flexcomp name="sheet" type="grid" count="%d %d 1" spacing="0.1 0.1 0.1" pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
+               '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
+               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, w.density * w.width * w.length, CLOTH_BIT, w.friction))
+        s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='blanket/')
+        tray = s.worldbody.add_body(name='tray', pos=[CENTRE, START_Y - 0.05 - w.length / 2, 0.70])
+        tray.add_geom(name='tray', type=mujoco.mjtGeom.mjGEOM_BOX, size=[w.width / 2 + 0.02, w.length / 2 - 0.01, 0.035], rgba=[0.45, 0.48, 0.5, 1], contype=1 | CLOTH_BIT, conaffinity=1)
+        k = round(w.inset / 0.1)
+        self.corners = [(k + 1) * self.ny - 1, (self.nx - k) * self.ny - 1]              # the held points of the front edge, at the person's right and left
+        for i, (robot, v) in enumerate(zip(self.robots, self.corners)):
+            e = s.add_equality(name='grip%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=robot.n(robot.end_effector_body), name2='blanket/sheet_%d' % v, active=False)
+            e.solref, e.solimp = [0.02, 1], [0.9, 0.95, 0.001, 0.5, 2]
+        m = s.compile()
+        for robot in self.robots:
+            robot.finalize(m)
+        contact.apply(m)
+        Bed.set_friction(m)
+        for robot in self.robots:
+            robot.contact_settings(m)
+        if w.smooth:
+            g = m.geom('tray').id
+            m.geom_friction[g, 0], m.geom_priority[g] = 0.2, 1
+        self.sim = sim = Simulator(m, DT, [0, 0, -9.81], SUBSTEPS)
+        self.human.bind(sim, p.gender)
+        self.human.lie(settle(p, size), 1.0, 'none', np.zeros(0))
+        for robot in self.robots:
+            robot.bind(sim)
+            for j, v in ((robot.lift_joint, 1.025), *((a, 0.05) for a in ARM_SEGMENTS), ('joint_wrist_yaw', 0)):
+                sim.data.qpos[m.jnt_qposadr[m.joint(robot.n(j)).id]] = v
+            robot.set_floor_friction(0.8)
+        sim.forward()
+        self.bases = [Base(sim, robot, sign) for robot, sign in zip(self.robots, (1, -1))]
+        self.grips = [m.equality('grip%d' % i).id for i in range(2)]
+        self.triangles = np.array([t for i in range(self.nx - 1) for j in range(self.ny - 1) for a in [i * self.ny + j] for t in ((a, a + self.ny, a + self.ny + 1), (a, a + self.ny + 1, a + 1))])
+        self.robot_geoms = [list(r.geoms) for r in self.robots]
+        self.bed_geoms = [g for g in range(m.ngeom) if m.geom(g).name.startswith('furniture/bed_collision') or m.geom(g).name == 'tray']
+
+    def _stage(self):
+        """Before the first step: the blanket slopes from the tray up to the grippers, which hold its front corners."""
+        m, d = self.sim.model, self.sim.data
+        tips, old = np.array([b.tip() for b in self.bases]), d.flexvert_xpos.copy()
+        back, up = 0.745, float(tips[:, 2].mean()) - 0.745
+        run, front = math.sqrt(self.way.length ** 2 - up ** 2), float(tips[:, 1].mean())
+        for i, x in enumerate(np.linspace(tips[0, 0] - self.way.inset, tips[1, 0] + self.way.inset, self.nx)):
+            for j, t in enumerate(np.linspace(0, 1, self.ny)):
+                k = i * self.ny + j
+                a = m.jnt_qposadr[m.body_jntadr[int(m.flex_vertbodyid[k])]]
+                d.qpos[a:a + 3] += np.array([x, front - run * (1 - t), back + up * t]) - old[k]
+        self.sim.forward()
+        for robot, e, v in zip(self.robots, self.grips, self.corners):
+            b = m.body(robot.n(robot.end_effector_body)).id
+            m.eq_data[e, :3], m.eq_data[e, 3:6] = d.xmat[b].reshape(3, 3).T @ (d.flexvert_xpos[v] - d.xpos[b]), 0.0
+            d.eq_active[e] = True
+        self.sim.forward()
+
+    def _feel(self):
+        """Forces after every physics step: sums of the contacts' sizes, N."""
+        if self.forces is None:
+            self.forces = Forces(self.sim, both=self.robot_geoms[0] + self.robot_geoms[1], one=self.robot_geoms[0], two=self.robot_geoms[1], person=self.human.geoms, bed=self.bed_geoms)
+        f = self.forces
+        f.read()
+        self.now, self.pull = f.cloth('person'), f.grip(self.grips)
+        for k, v in dict(cloth=self.now, robot_person=f.between('both', 'person'), robot_bed=f.between('both', 'bed'), robots=f.between('one', 'two'), grip=self.pull).items():
+            self.peak[k] = max(self.peak[k], float(v))
+
+    def gap(self):
+        """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
+        V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
+        k = np.argsort(V[:, 0])
+        return float((self.area.chin + self.off[1] - np.interp(self.area.chin_x + self.off[0], V[k, 0], V[k, 1])).min())
+
+    def run(self, watch=None):
+        """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
+        w, tips = self.way, np.array([b.tip() for b in self.bases])
+        goal, seen = tips.copy(), []
+
+        def step(phase, along=0.0, drive=True):
+            for b, g in zip(self.bases, goal):
+                b.command(g, along, drive)
+            self.sim.step()
+            seen.append((phase, *self.area.look(head_only=phase != 'let go' and len(seen) % 5)))
+            if watch:
+                watch(self, phase)
+            if self.peak['cloth'] > 60 or self.peak['robot_bed'] > 60:
+                raise RuntimeError('stopped: stuck, cloth %.0f N, robot on the bed %.0f N' % (self.peak['cloth'], self.peak['robot_bed']))
+
+        head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
+        end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
+        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95, 1.115))
+        goal[:, 2] = high
+        ridge = highest(head_y) > high - 0.03
+        lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
+        goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
+        if w.centre:
+            goal[:, 0] += float(np.clip(self.area.middle + self.off[0] - goal[:, 0].mean(), -0.12, 0.12))
+        for _ in range(10):
+            step('lift', drive=False)
+        for _ in range(400):
+            goal[:, 1] = np.minimum(goal[:, 1] + w.speed * DT * SUBSTEPS, end)
+            step('carry', w.speed if goal[0, 1] < end else 0.0)
+            if w.edge is not None and self.gap() <= w.edge:
+                goal[:, 1] = [b.tip()[1] for b in self.bases]
+                break
+            if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
+                break
+        if w.back:
+            line = min(head_y - w.edge, goal[0, 1])
+            for _ in range(60):
+                goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
+                step('back')
+                if max(b.tip()[1] for b in self.bases) < line + 0.02:
+                    break
+        goal[:, 2] = 0.99 if lay is None else MATTRESS + lay
+        goal[:, 0] += np.array([-1, 1]) * w.spread
+        for i in range(60):
+            step('lay down')
+            if w.feel is not None and self.pull > w.feel:
+                goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
+            if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015:
+                break
+        self.sim.data.eq_active[self.grips] = False
+        for i in range(40):
+            if w.leave == 'out' and i < 12:
+                goal[:, 0] = [b.tip()[0] - b.sign * 0.05 for b in self.bases]
+            else:
+                goal[:, 2] = 1.075
+            step('let go', drive=False)
+        after = [s for s in seen if s[0] == 'let go']
+        if not np.isfinite(self.sim.data.qpos).all():
+            raise FloatingPointError('nonfinite')
+        over = self.area.last
+        return dict(neck_end=float(over[self.area.neck].mean()) if self.area.neck.any() else 0.0, cover_end=after[-1][1], cover_min=min(s[1] for s in after), head_max=max(s[2] for s in seen), head_after=max(s[2] for s in after), cloth_n=self.peak['cloth'], cloth_rest_n=self.now,
+                    robot_person_n=self.peak['robot_person'], robot_bed_n=self.peak['robot_bed'], robots_n=self.peak['robots'], grip_n=self.peak['grip'], seconds_task=len(seen) * DT * SUBSTEPS,
+                    **self.area.bare())
+
+
+def raster(T, xs, ys, only=None):
+    """Triangles (n x 3 corners x 3) drawn on the grid xs, ys: the largest third coordinate over each cell, -9 where there is none."""
+    z = np.full((len(xs), len(ys)), -9.0)
+    lo, hi = T.min(axis=1), T.max(axis=1)
+    x, y = (xs, ys) if only is None else (xs[only.any(axis=1)], ys[only.any(axis=0)])
+    k = (hi[:, 0] >= x[0]) & (lo[:, 0] <= x[-1]) & (hi[:, 1] >= y[0]) & (lo[:, 1] <= y[-1])
+    cells = np.stack([np.searchsorted(xs, lo[:, 0]), np.searchsorted(xs, hi[:, 0]), np.searchsorted(ys, lo[:, 1]), np.searchsorted(ys, hi[:, 1])], axis=1)
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    D = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (C[:, 0] - A[:, 0]) * (B[:, 1] - A[:, 1])
+    k &= (cells[:, 0] < cells[:, 1]) & (cells[:, 2] < cells[:, 3]) & (np.abs(D) >= 1e-12)
+    for (a, b, c), (i0, i1, j0, j1), det in zip(T[k].tolist(), cells[k].tolist(), D[k].tolist()):
+        X, Y = xs[i0:i1, None] - a[0], ys[None, j0:j1] - a[1]
+        u, v = (X * (c[1] - a[1]) - Y * (c[0] - a[0])) / det, (Y * (b[0] - a[0]) - X * (b[1] - a[1])) / det
+        h_ = np.where((u >= 0) & (v >= 0) & (u + v <= 1), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]), -9.0)
+        z[i0:i1, j0:j1] = np.maximum(z[i0:i1, j0:j1], h_)
+    return z
+
+
+class Area:
+    """The body seen from straight above on a 1 cm grid, and which part of it has blanket over it."""
+    PARTS = dict(bare_chest=('chest', 'pecs'), bare_arms=('upperarm', 'forearm', 'hand'), bare_middle=('waist', 'hips', 'thigh'), bare_shins=('shin',), bare_feet=('foot',))
+
+    def __init__(self, cover, cell=0.01):
+        self.cover = cover
+        m, d = cover.sim.model, cover.sim.data
+        geoms = list(cover.human.geoms)
+        P, R = d.geom_xpos[geoms], m.geom_rbound[geoms]
+        self.x, self.y = np.arange((P[:, 0] - R).min(), (P[:, 0] + R).max(), cell), np.arange((P[:, 1] - R).min(), (P[:, 1] + R).max(), cell)
+        self.top, who = np.full((len(self.x), len(self.y)), -9.0), np.full((len(self.x), len(self.y)), -1)
+        down = np.array([0, 0, -1.0])
+        for k, g in enumerate(geoms):
+            pos, mat, size, kind = P[k].copy(), d.geom_xmat[g].copy(), m.geom_size[g].copy(), int(m.geom_type[g])
+            for i in np.flatnonzero(abs(self.x - pos[0]) <= R[k]):
+                for j in np.flatnonzero(abs(self.y - pos[1]) <= R[k]):
+                    at = np.array([self.x[i], self.y[j], 3.0])
+                    t = mujoco.mj_rayMesh(m, d, g, at, down, None) if kind == mujoco.mjtGeom.mjGEOM_MESH else mujoco.mju_rayGeom(pos, mat, size, at, down, kind, None)
+                    if t >= 0 and 3 - t > self.top[i, j]:
+                        self.top[i, j], who[i, j] = 3 - t, k
+        self.part = np.array([m.body(int(m.geom_bodyid[g])).name.split('/')[-1] for g in geoms] + [''])[who]
+        self.head, self.neck = self.part == 'head', self.part == 'neck'
+        self.body = (who >= 0) & ~self.head & ~self.neck
+        self.head_y = float(self.y[self.head.any(axis=0)].min())
+        wide = self.head.any(axis=1)
+        self.chin_x, self.chin = self.x[wide], np.array([self.y[c].min() for c in self.head[wide]])      # the head's lower outline
+        across = self.x[self.body.any(axis=1)]
+        self.middle = float(across[0] + across[-1]) / 2
+        self.last = None
+
+    def highest(self, before):
+        """The body's highest point on the way to ``before`` (y)."""
+        return float(self.top[:, self.y < before][self.body[:, self.y < before]].max())
+
+    def sheet(self, only=None):
+        """Height of the blanket over each cell, -9 where there is none; ``only``: just around these cells."""
+        return raster(self.cover.sim.data.flexvert_xpos[self.cover.triangles], self.x, self.y, only)
+
+    def look(self, head_only=False):
+        """(share of the body without head and neck that is covered, share of the head that is covered)."""
+        over = self.sheet(self.head if head_only else None) > self.top - 0.01
+        if not head_only:
+            self.last = over
+        return None if head_only else float(over[self.body].mean()), float(over[self.head].mean())
+
+    def bare(self):
+        """Which parts are bare at the end, as shares of the whole body's area."""
+        n = self.body.sum()
+        return {k: float((self.body & ~self.last & np.array([[q.endswith(v) for q in row] for row in self.part])).sum() / n) for k, v in self.PARTS.items()}
