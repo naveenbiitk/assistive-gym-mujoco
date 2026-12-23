@@ -67,7 +67,7 @@ class Way:
     sees: Optional[float] = None           # a camera sees the blanket's edge and the chin in one picture, wrong by this much (m); None: the stop relies on `wrong`
     density: float = 0.8 / (0.9 * 1.3)      # kg per square metre; a cotton hospital blanket has about 0.32
     friction: float = 0.8                  # of the blanket on everything but the mattress; dry skin on a hospital fabric about 0.42
-    mattress: Optional[float] = None       # friction of the blanket on the mattress; None: the bed's own 2.5, which upstream gives it to hold the person. Woven cloth on woven cloth: 0.6 to 0.96
+    mattress: Optional[float] = None       # friction of the blanket on the mattress; None: the bed's own 2.5, which upstream gives it to hold the person. Woven cloth on woven cloth: 0.55 to 0.97
     give: Optional[float] = None           # a robot that feels more pull than this, N, does not go further until the pull is smaller; the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
