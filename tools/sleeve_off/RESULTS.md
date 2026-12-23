@@ -2,7 +2,7 @@
 
 Hub card #339, plan and marks: `PLAN.md`, committed before the test (0ec21ff, the commit the test ran at, laptop). MuJoCo 4.2.0, simulation, five robots, 240 new people (421000 to 421239), each once per way.
 
-**Problem before.** Pulling the sleeve back the way it went on works while the arm stays as it was. When the person has bent or lowered the arm meanwhile, the shoulder end does not get over the elbow and the middle peak force is 9 to 16 N.
+**Problem before.** Pulling the sleeve back the way it went on works while the arm stays as it was. When the person has bent or lowered the arm meanwhile it often fails: the sleeve stays on in 29 of 58 (bent), 48 of 57 (low) and 57 of 60 (both), and the middle peak force is 9 to 16 N.
 
 **What changed.** The robot
 1. pushes the shoulder end down to the elbow,
@@ -37,9 +37,14 @@ Hub card #339, plan and marks: `PLAN.md`, committed before the test (0ec21ff, th
 
 **Limits**
 - Simulation. The robot is told exactly where the arm and the sleeve are.
+- The force counts from the moment the robot goes for the sleeve. While the person moves the arm before that, the force is stored apart (`moved_n`); in one good run it reached 124 N. With that counted it is 200 of 235.
+- "Off" is judged by geometry: no ring of the sleeve goes round the line of the arm at the end.
+- The two simple ways run at full speed and without keeping the robot's arm away, so this test shows what the whole script gains, not what each part gains.
 - The sleeve is one simple tube. Between putting on and taking off, a stand-in for the rest of the garment holds its shoulder end; a grip is a tie between hand and cloth, no finger friction.
 - The person moves the arm only between putting on and taking off.
 - The sleeve was put on by our own script first. Force while putting on is not part of this measure.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbers and marks recomputed; its corrections are in this text.
 
 Practice and dropped ideas: `PLAN.md` and the card. Rows: `results/test.csv`. Table: `python -m tools.sleeve_off.run --summarize tools/sleeve_off/results/test.csv`.
 

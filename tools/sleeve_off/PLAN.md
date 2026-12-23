@@ -14,7 +14,7 @@ Hub card #339. MuJoCo 4.2.0, simulation. Written after practice and before the t
 | `top` | takes the shoulder end and pulls it back the way the sleeve went on |
 | `cuff` | takes the cuff and pulls it along the forearm |
 
-**Practice** (`results/practice_10.csv`, 8 people, 156 runs per way counted): `ours` 78 % (122), `top` 37 % (57), `cuff` 12 % (18). By arm for `ours`: as it was 87 % (34 of 39), bent 92 % (36), low 62 % (24), bent and low 72 % (28). In the practice before (20 people, 80 runs per arm, `results/practice_8.csv`): 85, 85, 81 and 59 %.
+**Practice** (`results/practice_10.csv`, 8 people, 156 runs per way counted): `ours` 78 % (122), `top` 37 % (57), `cuff` 12 % (18). By arm for `ours`: as it was 87 % (34 of 39), bent 92 % (36), low 62 % (24), bent and low 72 % (28). In the practice before (16 people, 80 runs per arm, `results/practice_8.csv`): 85, 85, 81 and 59 %.
 
 **Test.** 240 new people (421000 to 421239), each once per way, robots and arm positions in turn, 60 per arm position. Marks:
 
