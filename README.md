@@ -33,6 +33,81 @@ All three pictures come from `MUJOCO_GL=egl python tools/render_readme_images.py
 closer than the one `env.render()` uses, which is the original's GUI camera
 ([docs/mujoco-rendering.md](docs/mujoco-rendering.md)).
 
+## Cloth tasks
+
+Steps of dressing somebody and of caring for them in bed, with everything soft simulated as cloth. They are sorted by what the
+cloth has to do, because tasks in one row need the same skill:
+
+| The cloth | Tasks here | What makes it hard |
+| --- | --- | --- |
+| goes round the body and is closed | sleeves, hospital gown, bib, gait belt | the narrow way behind the back or the neck; it has to stay on after the robot lets go |
+| goes under the body | towel under the ankle | the person lifts the leg for a few seconds only |
+| goes over the body | blanket | the edge has to stop at the chin |
+| comes off again | blanket off one forearm | the rest has to stay where it is |
+
+Each picture includes a run that worked; the success rates are next to it. The controllers are scripted, not learned, and read the
+simulator's state. Nothing here has been tried on a real robot or a real person.
+
+![Two Stretch robots pull a blanket over a person lying in bed](docs/images/cloth/cover-in-bed.gif)
+
+**Covering a person in bed.** Two Stretch robots pull a blanket up to the chin and stop there, in seven sleeping poses. At least 90 % of
+the body covered, the head free and no hard pressing: 89 % (62 of 70 new people), the first version of the script 9 % (6). With the weight of
+a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 % (11)
+([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
+[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)).
+
+![Two Stretch robots lay a bib on a seated person and close it behind the neck](docs/images/cloth/bib-closed-behind-neck.gif)
+
+**Putting on a bib.** Two Stretch robots lay a bib on a person in a wheelchair and close its straps behind the neck with small magnets. At
+least 90 % of the chest covered, the face free and little pressure on the neck: 100 % (72 of 72 new people), without the closure 67 %
+(48). When the robots are 4 cm wrong about where the person is: 90 % (65). It does not yet fit very thick necks
+([PR 62](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/62)).
+
+![A Panda with a wrapping gripper puts a belt with handles round the waist of a person in a wheelchair](docs/images/cloth/gait-belt-round-waist.gif)
+
+**Putting on a belt round the waist.** A gait belt has handles that a carer holds to help somebody stand up. It is worn over the
+clothes, and putting it on takes the same steps as the ties of a gown or a waistband: in between the back and the backrest, round
+the waist, closed, pulled tight. One Panda does it with a gripper that wraps round the waist. The belt is on and holds a pull of 150 N on
+its handles, with at most 10 N on the person while it goes on: 97 % (87 of 90 new people), ideal hands without a robot 73 % (66). The robot is
+told the person's exact shape and pose, the gripper exists only in simulation, and nobody is lifted. MuJoCo 4.2.0; the code is not
+in this repository yet.
+
+![A Stretch slides a towel under the ankle while the person lifts the leg, then pulls its tray out](docs/images/cloth/towel-under-ankle.gif)
+
+**Cloth under a lifted leg.** The person lifts one leg, a Stretch slides a small towel under the ankle on a thin smooth tray, the leg
+comes down and the tray slides out. Trousers and briefs need the same teamwork: the person lifts, the cloth goes under, the robot gets
+out without pulling it along. The leg rests on the towel, and the robot never pressed the person: 100 % (300 of 300 new people, some with
+a leg that shakes or gets tired); the first version, made for one person, 21 % (62). With the foot lifted only 3 cm it is 58 % (23 of 40),
+and in a failed run the robot can press the leg. MuJoCo 4.2.0; the code is not in this repository yet.
+
+![One Baxter behind a wheelchair pulls a sleeve onto each arm of a seated person, front and side view](docs/images/cloth/baxter-both-sleeves.gif)
+
+**One robot, both sleeves.** A Baxter stands behind the wheelchair and uses one arm per sleeve (front and side view). Both sleeves
+on at the end for 60 % (18 of 30 new people); two separate robots reach 67 % (20)
+([results](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-318-baxter-two-sleeves/tools/one_robot_sleeves)). When it
+pulls on, both sleeves end at least 60 % up the upper arm, with at most 15 N, for 68 % (41 of 60 other people); with elbows bent to about
+105 degrees for 23 % (14) ([PR 58](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/58)).
+
+![Old robot stuck on a low arm, new robot asks for a higher arm and dresses it](docs/images/cloth/asks-for-arm-pose.gif)
+
+**Asking for a better arm pose.** The new robot (right) asks a person whose arm hangs low to raise it, then dresses. Sleeve well up the arm without pressing too hard: 65 % (312) of 480 new people and eight kinds of sleeve, old robot 41 % (199) ([PR 53](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/53)).
+
+![Old and new sleeve path on a bent arm](docs/images/cloth/bent-arm-old-vs-new.gif)
+
+**A bent arm.** A sleeve path that goes wider round the elbow: 88 % dressed (220 of 250 runs) instead of 3 % (8), at any force ([results](tools/dressing_path/RESULTS.md)).
+
+| | |
+| --- | --- |
+| ![A Jaco and a Sawyer pull one sleeve each](docs/images/cloth/two-robots-both-sleeves.gif) | ![Two ideal hands put both arms into a hospital gown](docs/images/cloth/hospital-gown.gif) |
+| **Two robots, two sleeves.** A Jaco and a Sawyer dress both arms at once. Both sleeves on at the end for 67 % (20 of 30 new people), the same as ideal hands ([PR 35](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/35)). | **Hospital gown.** Two sleeves joined by a front panel, held by two ideal hands; no robot yet. Still hard: both arms in for 30 % (9 of 30 people) ([first look](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-263-two-robot-sleeves/tools/two_arm_gown)). |
+| ![A Jaco pulls the blanket, beside two ideal grips that fold it](docs/images/cloth/blanket-one-arm-vs-two-grips.gif) | ![A Stretch pulls the blanket off the right forearm](docs/images/cloth/blanket-stretch.gif) |
+| **Blanket: uncover only the forearm.** Left one robot arm, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is 83 % uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
+
+"On" and "dressed" are the benchmark's own rule: the sleeve has passed the elbow. In the two-sleeve runs it ends about half way
+up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
+on, so the rates are being scored again with a corrected one. The rates for asking robots, for the Baxter that pulls on and for the blanket
+already use the corrected check or do not need it.
+
 ## Install
 
 Python 3.10 or newer, Linux.
