@@ -43,6 +43,7 @@ class HeadFinder:
     """Follows one head. ``see(points)``: points of the person in the robot's frame (m)."""
     SIGMA = 0.004            # m: how far a measured point lies from the known head, all causes together
     GOOD, SURE = 1.0, 0.85   # merit below which it searches again with more turns; below which it does not trust itself
+    LOST = 0.6               # less trust than this: the head has been lost
     LIPS = 3.0               # extra weight of the skin around the mouth
     SHARE = 0.04             # neighbouring points err together: this share of them counts as independent
 
@@ -56,18 +57,59 @@ class HeadFinder:
         self.info = np.diag(1 / self.model.prior_sd ** 2)
         self.seen = 0
         near = np.linalg.norm(self.model.mean - self.model.mean[self.model.lips].mean(0), axis=1)
-        self.weight = 1 + self.LIPS * np.exp(-(near / 0.035) ** 2)
-        hair = scalp(self.model.mean)
-        self.weight *= 1 - 0.95 * hair                     # there may be hair: that part of the head says little
-        self.bare = self.model.skin[hair[self.model.skin] < 0.3]
+        self.weight_face = 1 + self.LIPS * np.exp(-(near / 0.035) ** 2)
+        self.hair = scalp(self.model.mean)
+        self.weight = self.weight_face * (1 - 0.95 * self.hair)      # there may be hair: that part of the head says little
+        self.bare = self.model.skin[self.hair[self.model.skin] < 0.3]
+        self.out_sum, self.out_n = np.zeros(len(near)), np.zeros(len(near))
+        self.worn, self.sure, self.doubts, self.last = False, False, 0, None
         self.build()
 
     def build(self):
         self.v, self.n = self.model.shape(self.b)
         self.tree = cKDTree(self.v[self.model.skin])
 
+    # ------------------------------------------------------------------ this person's own surface
+    def measure(self, p):
+        """Note how far the measured skin and hair lie outside the known head, vertex by vertex."""
+        x = (p - self.t) @ self.R
+        dist, i = self.tree.query(x, distance_upper_bound=0.05)
+        ok = np.isfinite(dist)
+        x, i = x[ok], self.model.skin[i[ok]]
+        out = ((x - self.v[i]) * self.n[i]).sum(1)
+        aside = np.sqrt(np.maximum(dist[ok] ** 2 - out ** 2, 0))
+        use = (aside < 0.012) & np.where(self.hair[i] > 0.3, (out > -0.008) & (out < 0.048), np.abs(out) < 0.012)
+        np.add.at(self.out_sum, i[use], out[use])
+        np.add.at(self.out_n, i[use], 1)
+
+    def wear(self):
+        """From now on follow this person's own surface where it has been seen, not the average one: with half of the
+        face hidden, small differences would otherwise pull the head aside."""
+        skin = self.model.skin
+        have = skin[self.out_n[skin] >= 2]
+        if len(have) < 100:
+            return
+        mean = self.out_sum[have] / self.out_n[have]
+        d, near = cKDTree(self.v[have]).query(self.v[skin], k=6)
+        w = np.exp(-(d / 0.006) ** 2) * np.sqrt(self.out_n[have][near])
+        total = w.sum(1)
+        out = np.where(total > 0.3, (w * mean[near]).sum(1) / np.maximum(total, 1e-9), 0.0)
+        hidden_hair = (total <= 0.3) & (self.hair[skin] > 0.3)
+        hair = have[self.hair[have] > 0.3]
+        if len(hair) > 20:
+            out[hidden_hair] = np.median(self.out_sum[hair] / self.out_n[hair])
+        lips = self.v[self.model.lips].mean(0)
+        self.v = self.v.copy()
+        self.v[skin] += out[:, None] * self.n[skin]
+        self.n = normals(self.v, self.model.triangles)
+        self.tree = cKDTree(self.v[skin])
+        self.weight = self.weight_face * np.where(self.hair > 0.3, 0.5, 1.0)
+        self.weight[skin[hidden_hair]] = 0.0
+        self.lips_at, self.worn = lips, True
+
     def mouth(self):
-        return self.R @ self.v[self.model.lips].mean(0) + self.t
+        lips = self.lips_at if self.worn else self.v[self.model.lips].mean(0)
+        return self.R @ lips + self.t
 
     def face(self):
         """(mouth, direction out of the face, up in the face)."""
@@ -221,14 +263,31 @@ class HeadFinder:
         p = p[np.linalg.norm(p - (self.t + self.R @ np.array([0, -0.02, 0.08])), axis=1) < 0.2]
         if len(p) > most:
             p = p[np.random.default_rng(self.seen).choice(len(p), most, replace=False)]
-        full = self.fit(p, (0.02, 0.012, 0.008, 0.008, 0.008) if self.seen else (0.015,) * 3 + (0.008,) * 8, learn or not self.seen)
+        if not learn and not self.worn and self.seen >= 3:
+            self.wear()
+        learn = not self.worn
+        full = self.fit(p, (0.02, 0.012, 0.008, 0.008, 0.008) if self.seen else (0.015,) * 3 + (0.008,) * 8, learn)
         if full is None:
-            return False
-        if len(full) > 6:
+            self.trust = -1.0
+            return self.doubt()
+        if learn:
             self.learn(full)
         self.seen += 1
         self.judge(view)
+        if learn and self.trust > 0.8 and self.seen > 2:
+            self.measure(p)
+        if self.seen > 1 and self.trust < self.LOST:
+            return self.doubt()
+        self.sure, self.doubts, self.last = True, 0, (self.R, self.t)
         return True
+
+    def doubt(self):
+        """The head does not fit the picture any more: keep the last good place, and search anew after a while."""
+        self.sure = False
+        self.doubts += 1
+        if self.last is not None:
+            self.R, self.t = self.last
+        return False
 
     def learn(self, full):
         """Remember what this picture says about the shape once place and turn are free."""

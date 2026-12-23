@@ -34,13 +34,20 @@ def picture_normals(P, ok):
     return n, good & (-(n * P).sum(2) > 0.25 * np.linalg.norm(P, axis=2))
 
 
+def clean(R):
+    """The nearest proper rotation: rounding errors would otherwise grow from picture to picture."""
+    U, _, Vt = np.linalg.svd(R)
+    return U @ Vt
+
+
 class Still:
     """A small shift and turn, estimated better and better from many pictures (a Kalman filter)."""
     SIGMA, SHARE = 0.003, 0.02         # m, and which share of the pixels counts as independent
 
     def __init__(self, turn, shift, drift_turn=0.0, drift_shift=0.0):
-        self.info = np.diag(1 / np.r_[np.full(3, turn), np.full(3, shift)] ** 2)
-        self.drift = np.diag(np.r_[np.full(3, drift_turn), np.full(3, drift_shift)] ** 2)
+        three = lambda x: np.broadcast_to(x, 3)
+        self.info = np.diag(1 / np.r_[three(turn), three(shift)] ** 2)
+        self.drift = np.diag(np.r_[three(drift_turn), three(drift_shift)] ** 2)
 
     def update(self, J, r, cut=0.012):
         if self.drift.any():
@@ -70,7 +77,10 @@ class Eye:
 
 
 class Eyes:
-    SLIP = dict(turn=np.radians(5), shift=0.006, drift_turn=np.radians(0.5), drift_shift=0.0005)
+    # The cup in the hand, in the cup's axes (y: from bottom to rim). A round cup looks the same when it turns about its
+    # own axis, so there the robot goes on believing its grasp.
+    SLIP = dict(turn=np.radians([4, 0.1, 4]), shift=0.005, drift_turn=np.radians([0.4, 0.01, 0.4]), drift_shift=0.0005)
+    SETTLED = 5                                # pictures after which its own place is known well enough to judge the cup
 
     def __init__(self, env, seed, places=('chair',), calibrate=True, watch_cup=True, perfect=False):
         self.env, m = env, env.sim.model
@@ -152,16 +162,16 @@ class Eyes:
             some = ~cup & (-K[:, 2] < 1.4)
             d = eye.own.update(np.column_stack([cross_rows(P[some], n[some]), n[some]]), r[some])
             eye.shift = eye.shift + eye.turn @ d[3:]
-            eye.turn = eye.turn @ Rotation.from_rotvec(d[:3]).as_matrix()
-        if self.watch_cup:
-            middle = (pos + 0.06 * R[:, 1] - place) @ axes
-            d = self.slip.update(np.column_stack([cross_rows(K[cup] - middle, n[cup]), n[cup]]), -r[cup])
-            # the cup's shift and turn in the camera's axes -> in the hand's
-            H = self.d.xmat[self.hand].reshape(3, 3)
-            turn = axes @ Rotation.from_rotvec(d[:3]).as_matrix() @ axes.T
+            eye.turn = clean(eye.turn @ Rotation.from_rotvec(d[:3]).as_matrix())
+        if self.watch_cup and self.pictures > self.SETTLED:
+            C = axes.T @ R                                       # the cup's axes in the camera's
             middle = pos + 0.06 * R[:, 1]
-            pos = middle + turn @ (pos - middle) + axes @ d[3:]
-            self.held = H.T @ (pos - self.d.xpos[self.hand]), H.T @ turn @ R
+            k, m = K[cup], n[cup]
+            d = self.slip.update(np.column_stack([cross_rows(k - (middle - place) @ axes, m) @ C, m @ C]), -r[cup])
+            H = self.d.xmat[self.hand].reshape(3, 3)
+            turn = R @ Rotation.from_rotvec(d[:3]).as_matrix() @ R.T
+            pos = middle + turn @ (pos - middle) + R @ d[3:]
+            self.held = H.T @ (pos - self.d.xpos[self.hand]), clean(H.T @ turn @ R)
 
     def face(self):
         return self.finder.face()
