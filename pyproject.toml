@@ -11,7 +11,7 @@ name = "assistive-gym"
 version = "1.1.0"
 description = "Assistive Gym on MuJoCo: simulation of assistive robotics and physical human-robot interaction."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Zackory Erickson", email = "zackory@gatech.edu" }]
 keywords = ["robotics", "assistive robotics", "human-robot interaction", "physics simulation", "mujoco"]
@@ -23,9 +23,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# The port's physics. CPU bindings only. Held to 3.17: the committed assets, the test bounds and every
-# recorded number were made with 3.17.0; moving to a newer minor version means re-running them.
-mujoco = ["mujoco>=3.17,<3.18"]
+# The port's physics. CPU bindings only. 4.2 needs Python 3.11. Every number before 22 December 2026 was made
+# with 3.17.0: never compare a number across the two versions.
+mujoco = ["mujoco>=4.2,<4.3"]
 # torch: on a Jetson install NVIDIA's JetPack wheel first if you want the GPU (README)
 # pillow: tools/record_mujoco_video.py writes its GIF with it (the render test calls that tool)
 train = ["stable-baselines3>=2.3", "torch", "pyyaml", "pandas", "matplotlib", "pillow"]
