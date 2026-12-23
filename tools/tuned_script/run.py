@@ -170,6 +170,7 @@ def main():
     a.add_argument('--rounds', type=int, default=30)
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
+    a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -180,7 +181,9 @@ def main():
         return search(a.out, a.workers, a.rounds)
     lo, hi = map(int, a.people.split('-'))
     X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
-    jobs = [(b, c, w, p, x) for p in range(lo, hi + 1) for b in ROBOTS for c in SIX for w, x in X.items()]
+    people = range(lo, hi + 1)
+    scenes = [(ROBOTS[p % 5], SIX[p % 6], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in SIX]
+    jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
