@@ -49,6 +49,7 @@ class Bite:
         self.front, self.middle = tool.FRONT, 0.0015 + (tool.RIM + 0.007) / 2     # m: its front end; half the height of spoon and food
         self.w, self.see, self.spoon = way, see, spoon              # spoon(): (position, rotation matrix)
         self.state, self.since, self.log, self.line = 'comes', 0.0, [], None
+        self.yaw = 0.0                                              # degrees from the side, when the straight way is not free
         self.mean, self.before, self.lag = None, 0.0, 0.0            # lag: m that the spoon is behind its path
 
     def go(self, state, now):
@@ -65,7 +66,7 @@ class Bite:
     def axes(self, out, up):
         """The spoon's axes for a face that looks along ``out``: handle towards the front, level sideways, leaning a little."""
         w = self.w
-        flat = unit(np.array([out[0], out[1], 0.0]))
+        flat = about(np.array([0, 0, 1.0]), np.radians(self.yaw), unit(np.array([out[0], out[1], 0.0])))
         lean = np.clip(np.arcsin(np.clip(out[2], -1, 1)), -np.radians(w.pitch), np.radians(w.pitch))
         h = flat * np.cos(lean) + np.array([0, 0, np.sin(lean)])
         x = unit(np.cross([0, 0, 1.0], h))
@@ -73,14 +74,19 @@ class Bite:
         x = about(h, -tip, x)
         return np.column_stack([x, np.cross(h, x), h])
 
+    def places(self, s):
+        """The spoon's turn for the face ``s``, and where its frame is for a front end so deep behind the lips and so much higher."""
+        R = self.axes(s['out'], s['up'])
+        u, h = R[:, 1], R[:, 2]
+        at = s['middle'] + ((s['mouth'] - s['middle']) @ h) * h      # as far out as the lips' inner edge, in the middle of the opening
+        return R, lambda deep, lift: at + (self.front - deep) * h + (lift - self.middle) * u
+
     def goal(self, now):
         w = self.w
         s = self.seen(now)                                          # mouth, out, up, opening (m), middle of the opening, closed
         self.closing = s['closing']
-        R = self.axes(s['out'], s['up'])
-        u, h = R[:, 1], R[:, 2]
-        at = s['middle'] + ((s['mouth'] - s['middle']) @ h) * h      # as far out as the lips' inner edge, in the middle of the opening
-        place = lambda deep, lift: at + (self.front - deep) * h + (lift - self.middle) * u
+        R, place = self.places(s)
+        h = R[:, 2]
         pos, _ = self.spoon()
         if self.state == 'comes':
             goal = place(-w.stand, w.lift)
