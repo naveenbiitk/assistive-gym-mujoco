@@ -102,7 +102,7 @@ class Routine:
     def __init__(self, s, plan, eyes=None, watch=None, checks=True, **more):
         self.s, self.plan, self.watch, self.checks, self.more = s, plan, watch, checks, more
         self.eyes = eyes or Eyes(s, plan)
-        self.why, self.log = '', {}
+        self.why, self.log, self.done, self.after = '', {}, [], None
 
     # ------------------------------------------------------------- moving the gripper
     def go(self, name, seconds, to=None, until=None, curl=True):
@@ -159,7 +159,8 @@ class Routine:
             self.go('pick up', 1.5, self.line(self.over(0.02, dx, dz)))
             self.go('pick up', 1.2, self.line(self.over(-0.004, dx, dz)))
             s.catching = False
-            if s.held() == len(s.hold) or not self.checks:
+            on = s.d.eq_active[s.hold].reshape(-1, 2)
+            if on.any(axis=1).all() and on.sum() >= 14 or not self.checks:      # every prong has it
                 break
             if self.tries < 5:
                 s.let_go()
@@ -293,7 +294,7 @@ class Routine:
         s = self.s
         s.stage = name
         at = lambda: s.robot.tips()[0] if s.robot is not None else np.array([s.point(0), s.point(3)])     # noqa: E731
-        way = np.array([0, -math.sin(0.3), math.cos(0.3)])
+        way = np.array([0, 0, 1.0])                                    # straight up: forward would draw the person to the front of the seat
         p = None
         for f, seconds in ((0.1, 0.3), (1.0, 0.8), (1.0, 0.5)):
             f0 = np.linalg.norm(s.pull[0])
@@ -387,6 +388,8 @@ class Routine:
         """One link after the other; stops at the first that breaks."""
         s, self.link = self.s, ''
         for name, link in self.links():
+            if name in self.done:
+                continue
             self.link = name
             ok = link()
             if name == 'fasten' and ok:
@@ -400,6 +403,9 @@ class Routine:
                 self.log['on'] = int(not why)
             if not ok:
                 return False
+            self.done.append(name)
+            if self.after:
+                self.after(name, self)
         self.link = ''
         return True
 
@@ -413,7 +419,7 @@ class Routine:
         for n in range(1 + (int(self.more.get('again', 1)) if self.checks else 0)):
             self.tries += 1
             feet = s.d.geom_xpos[soles].copy()
-            ok = self.stand(name='stand up %d' % (n + 1), help=ways[self.more.get('way', 'ours')], again=n)
+            ok = self.stand(name='stand up %d' % (n + 1), help=ways[self.more.get('way', 'ours')], again=n, **self.more.get('lift', {}))
             slip = np.linalg.norm((s.d.geom_xpos[soles] - feet)[:, :2], axis=1).reshape(2, 4)
             L = self.log['stand up %d' % (n + 1)]
             L['slip'], self.last = float(np.median(slip, axis=1).max()), L

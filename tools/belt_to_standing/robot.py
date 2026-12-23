@@ -23,6 +23,7 @@ SIDE, HANDLE = ('right', 'left'), (0, 3)
 AIM = np.array([0, -0.012, 0.045])                                     # where on a handle's bar the hook is aimed at: above the middle
 CLOSE = 0.008                                                          # m, how near the bar has to be for the hook to snap shut
 MOST = RATED * 9.81 - 9.81                                             # N: rated load less the hook's own weight
+OVER = np.array([[1.4, -2.35, -2.5, 1.15, 0.15, 0.0], [-1.4, -0.8, 2.5, 1.95, -0.1, 0.0]])      # elbows up: where the search for the lifting postures starts, right and left arm, rad
 KP, KD = 400.0, 40.0                                                   # 1/s2, 1/s
 STURDY = np.diag([0, 0, 0, 1.5, 1.5, 1.5])                              # kg m2: the light wrist is held as firmly as if it were heavier
 FRAME_KG = 120.0
@@ -103,7 +104,7 @@ class Robot:
         k = [0] + [int(np.argmax(share >= x)) or end for x in (0.15, 0.4, 0.65, 0.9)] + [end]
         chair = chair_rods(seen['seat'])
         self.hands = [np.array([way[i][n] for i in k]) for n in range(2)]
-        self.bodies = [join(way[i][2], chair) for i in k]
+        self.bodies = [join(way[i][2], chair, self.columns) for i in k]
         self.heights = [np.maximum.accumulate(h[:, 2] - h[0, 2]) + np.arange(len(k)) * 1e-6 for h in self.hands]
         self.weight = s.will.weight
 
@@ -126,8 +127,8 @@ class Robot:
                 r.append((q - before) * 0.25)
             return np.concatenate(r)
         lo, hi, mid, start = arm.lo + 0.02, arm.hi - 0.02, len(way) // 2, []
-        for _ in range(tries):
-            s = least_squares(cost, rng.uniform(-2.5, 2.5, 6), args=(mid, None), bounds=(lo, hi), max_nfev=30)
+        for n in range(tries):
+            s = least_squares(cost, OVER[k] + rng.normal(size=6) * 0.15 * n, args=(mid, None), bounds=(lo, hi), max_nfev=30)
             start.append((s.cost, s.x))
         start.sort(key=lambda x: x[0])
         best = None
@@ -182,37 +183,73 @@ class Robot:
         self.wrap_room, self.wrap_free = best[1:3]
         return best[3]
 
-    def path(self, k, a, b, obstacles, seed=0, room=0.03):
-        """Joint angles from ``a`` to ``b`` that keep clear of everything: straight if it can, else round one or two other postures."""
+    def path(self, k, a, b, obstacles, seed=0, room=0.03, most=6000):
+        """Joint angles from ``a`` to ``b`` that keep clear of everything: straight if it can, else two trees that grow towards each other (RRT-Connect), then cut short."""
         arm = self.arms[k]
         b = a + (b - a + np.pi) % (2 * np.pi) - np.pi                  # the short way round
         for i in range(6):
-            if not arm.lo[i] < b[i] < arm.hi[i]:
+            if not arm.lo[i] + 0.05 < b[i] < arm.hi[i] - 0.05:
                 b[i] -= np.sign(b[i]) * 2 * np.pi
+        looks = [0]
+
+        def gap(q):
+            looks[0] += 1
+            arm.set(q)
+            return min(float((between(arm.capsules(), o).min(axis=1) - np.minimum(arm.margin, room)).min()) for o in obstacles) if arm.d.site_xpos[arm.flange][2] > 0.15 else -1.0
+        ends = min(gap(a), gap(b), 0.0)                                # where it starts or ends nearer than that, it may stay so near
 
         def free(p, q):
-            n = max(int(np.abs(q - p).max() / 0.08), 1)
-            least = 1.0
-            for u in np.linspace(0, 1, n + 1):
-                arm.set(p + (q - p) * u)
-                least = min(least, self.room(arm, *obstacles))
-                if least < 0:
-                    break
-            return least
-        rng, best = np.random.default_rng(seed), ((free(a, b), [a, b]))
-        if best[0] >= room:
-            return best[1], best[0]
-        for n in range(150):
-            c = a + (b - a) * rng.uniform(0.2, 0.8) + rng.normal(size=6) * [0.8, 0.7, 0.8, 0.5, 0.3, 0.3]
-            c = np.clip(c, arm.lo + 0.1, arm.hi - 0.1)
-            least = free(a, c)
-            if least > best[0]:
-                least = min(least, free(c, b))
-                if least > best[0]:
-                    best = least, [a, c, b]
-                if least >= room:
-                    break
-        return best[1], best[0]
+            n = max(int(np.ceil(np.abs(q - p).max() / 0.08)), 1)
+            return all(gap(p + (q - p) * u) >= ends - 1e-6 for u in np.linspace(0, 1, n + 1)[1:])
+        if free(a, b):
+            return [a, b], ends + room
+        rng = np.random.default_rng(seed)
+        lo, hi = np.minimum(a, b) - [1.0, 1.0, 1.2, 1.5, 1.5, 0.5], np.maximum(a, b) + [1.0, 1.0, 1.2, 1.5, 1.5, 0.5]
+        lo, hi = np.maximum(lo, arm.lo + 0.05), np.minimum(hi, arm.hi - 0.05)
+        T = [([a], [-1]), ([b], [-1])]
+
+        def grow(tree, to, step=0.35):
+            """One step towards ``to`` from the nearest knot; the new knot, or None."""
+            Q, up = tree
+            d = np.abs(np.array(Q) - to).max(axis=1)
+            i = int(d.argmin())
+            q = Q[i] + (to - Q[i]) * min(1.0, step / max(d[i], 1e-9))
+            if not free(Q[i], q):
+                return None
+            Q.append(q)
+            up.append(i)
+            return q
+        way = None
+        while way is None and looks[0] < most:
+            to = rng.uniform(lo, hi) if rng.random() < 0.85 else T[1][0][0]
+            q = grow(T[0], to)
+            if q is not None:
+                while True:
+                    r = grow(T[1], q)
+                    if r is None:
+                        break
+                    if np.abs(r - q).max() < 1e-9:
+                        parts = []
+                        for Q, up in T:
+                            i, line = len(Q) - 1, []
+                            while i >= 0:
+                                line.append(Q[i])
+                                i = up[i]
+                            parts.append(line)
+                        way = parts[0][::-1] + parts[1][1:]
+                        if way[0] is not a and np.abs(way[0] - a).max() > 1e-9:
+                            way = way[::-1]
+                        break
+            T = T[::-1]
+        if way is None:
+            return [a, b], -1.0
+        for _ in range(60):                                            # cut corners
+            if len(way) < 3:
+                break
+            i, j = sorted(rng.integers(0, len(way), 2))
+            if j - i > 1 and free(way[i], way[j]):
+                way = way[:i + 1] + way[j:]
+        return way, ends + room
 
     # ------------------------------------------------------------- in the scene
     def add(self, place, s):
@@ -362,7 +399,7 @@ class Robot:
         ways = []
         self.path_room = 1.0
         for k, a in enumerate((up, here[1])):
-            w, room = self.path(k, a, starts[k], (body, stand, self.columns))
+            w, room = self.path(k, a, starts[k], (body, stand, self.columns), seed=k)
             self.path_room = min(self.path_room, room)
             ways.append(w)
             self.turns.append(np.round((w[-1] - self.lift[k][0]) / (2 * np.pi)) * 2 * np.pi)
