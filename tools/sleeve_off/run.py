@@ -24,6 +24,7 @@ FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
+    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03),      # shoulder end down to the elbow, then the cuff; the arm's links keep away from the person
     'cuff': dict(edge='cuff'),                                          # take the cuff's edge and pull it along the forearm and off the hand
 }
 ARMS = {                                                                # what the person does with the arm between putting on and taking off, degrees
@@ -147,9 +148,9 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15):
         go(walk.action())
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
-    path, goes down to the edge, takes it, and pulls; past the finger tips it turns towards the robot (``turn``), where it can reach further.
+    path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     t.room = room
@@ -180,7 +181,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     else:                                                               # the cuff's middle goes round the elbow if it is still above it, then along the forearm
         c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
         above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
-        pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + [tip + ee() - c]
+        pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + ([w - 0.05 * along + ee() - c] if high else []) + [tip + [0, 0, high] + ee() - c]
     walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel), 0
     for k in range(STEPS):
         go(walk.action())
