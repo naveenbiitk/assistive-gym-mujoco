@@ -15,19 +15,20 @@ class Way:
     stand: float = 0.03            # m: how far in front of the lips the spoon's front end waits
     deep: float = 0.045            # m: how far the front end goes behind the lips' inner edge
     pitch: float = 0.0             # degrees that the spoon may lean to follow the face; more spills
+    tuck: float = 15.0             # degrees that it leans to follow the face once the lips have closed on it, or before if it tips the food inwards
     roll: float = 0.0              # degrees that it may tip sideways to follow the lips; more spills
     calm: float = 0.4              # s over which it averages where the face is: people tremble
     lift: float = -0.003            # m higher (+) or lower (-) than the middle of the opening
     enough: float = 0.016          # m between the lips before it goes in
     push: float = 3.0              # N: the most the hand pushes while the spoon is in the mouth
     twist: float = 0.06            # N m: and the most it turns it with
-    follow: float = 0.0            # share of the holder's bending that the robot's hand takes over in every step, while the spoon rests
+    follow: float = 0.4            # share of the holder's bending that the robot's hand takes over in every step, while the spoon rests
     floats: float = 1.0            # 1: once the lips close, the hand lets them lift and lower the spoon
     speed_in: float = 0.06         # m/s
-    speed_out: float = 0.05
+    speed_out: float = 0.04
     lower: float = 0.0             # m that it sinks once it is in, onto the tongue
     raise_out: float = 0.0         # degrees that the spoon's handle is raised while it leaves
-    wait: float = 0.3              # s after the lips have closed before it leaves
+    wait: float = 0.8              # s after the lips have closed before it leaves
     patience: float = 6.0          # s that it waits in the mouth for the lips at most
     speed: float = 0.12            # m/s on the way to the face and back
     gentle: float = 0.5            # m/s2: the most it speeds up or slows down, so that nothing rolls off
@@ -50,6 +51,7 @@ class Bite:
         self.front, self.middle = tool.FRONT, 0.0015 + (tool.RIM + 0.007) / 2     # m: its front end; half the height of spoon and food
         self.w, self.see, self.spoon = way, see, spoon              # spoon(): (position, rotation matrix)
         self.state, self.since, self.log, self.line = 'comes', 0.0, [], None
+        self.closing = self.shut = False
         self.yaw = 0.0                                              # degrees from the side, when the straight way is not free
         self.mean, self.before, self.lag = None, 0.0, 0.0            # lag: m that the spoon is behind its path
 
@@ -68,7 +70,8 @@ class Bite:
         """The spoon's axes for a face that looks along ``out``: handle towards the front, level sideways, leaning a little."""
         w = self.w
         flat = about(np.array([0, 0, 1.0]), np.radians(self.yaw), unit(np.array([out[0], out[1], 0.0])))
-        lean = np.clip(np.arcsin(np.clip(out[2], -1, 1)), -np.radians(w.pitch), np.radians(w.pitch))
+        most = np.radians(w.tuck if self.state == 'rests' and (self.shut or out[2] > 0) else w.pitch)
+        lean = np.clip(np.arcsin(np.clip(out[2], -1, 1)), -most, most)
         h = flat * np.cos(lean) + np.array([0, 0, np.sin(lean)])
         x = unit(np.cross([0, 0, 1.0], h))
         tip = np.clip(np.arcsin(np.clip(unit(up) @ x, -1, 1)), -np.radians(w.roll), np.radians(w.roll))
@@ -85,7 +88,7 @@ class Bite:
     def goal(self, now):
         w = self.w
         s = self.seen(now)                                          # mouth, out, up, opening (m), middle of the opening, closed
-        self.closing = s['closing']
+        self.closing, self.shut = s['closing'], s['closed']
         R, place = self.places(s)
         h = R[:, 2]
         pos, _ = self.spoon()
