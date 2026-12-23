@@ -22,6 +22,7 @@ ROUNDS = 2                                                             # from th
 SPEED = 0.12                                                           # m/s along the arm
 RUB, TIGHT = 2.5 * 5 * 133.322 * 0.02, 1.30                            # N/m, pressure times width of the band: 2.5 times what one wipe needs; N, but never tighter than this
 ROLL = math.radians(25)                                                # the gripper also turns about the limb, this far to both sides
+LEAN_AT = (0.27, 0.17)                                                 # m from the shoulder: from here on the gripper leans, and fully
 BRAKE = 0.02                                                           # Nm s/rad, of the finger's motor
 ROUND, SWING = 0.020, 0.045                                            # m, how gently the way turns at the elbow, and the gripper with it
 SPARE, BENT = 0.45, (50, 75)                                           # share, degrees: from the first bend on, and fully at the second
@@ -55,12 +56,13 @@ class Lifted(Bath):
     """A hand takes the person's hand, lifts the arm until it hangs from there like a chain, and lays it down again at the end."""
 
     def tools(self, s):
-        self.soft_cuff(hand(s, 'holder', self.HOLD_AT, [0.02, 0.02, 0.02]))
+        self.soft_cuff(self.carrier(s, 'holder', self.HOLD_AT, [0.02, 0.02, 0.02]))
         e = s.add_equality(name='hold', type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='cuff', name2=PREFIX + 'right_hand', active=False)
         e.solref = [0.01, 1]
         self.add_washer(s)
 
     HOLD_AT = np.array([-1.0, 1.2, 1.3])
+    carrier = staticmethod(hand)                                       # what carries the cuff and the gripper
 
     def soft_cuff(self, flange):
         """What holds the person's hand gives way like a spring in every direction."""
@@ -77,14 +79,27 @@ class Lifted(Bath):
         self.hold = m.equality('hold').id
         m.eq_data[self.hold, :3] = 0
         m.eq_data[self.hold, 3:6] = [0, 0, -self.rh]
-        self.holder = m.body('holder').mocapid[0]
-        self.free_hold = m.jnt_qposadr[m.body_jntadr[m.body('holder_flange').id]]
-        self.d.mocap_pos[self.holder] = self.d.qpos[self.free_hold:self.free_hold + 3] = self.d.geom_xpos[self.gh]
-        self.hand_goal = self.d.geom_xpos[self.gh].copy()
+        self.bind_holder()
         self.bind_washer()
+
+    def bind_holder(self):
+        m, d = self.m, self.d
+        self.holder, q = m.body('holder').mocapid[0], m.jnt_qposadr[m.body_jntadr[m.body('holder_flange').id]]
+        d.mocap_pos[self.holder] = d.qpos[q:q + 3] = d.geom_xpos[self.gh]
 
     def bind_washer(self):
         pass
+
+    def grip(self, x, watch):
+        """Take the person's hand, which is at ``x``. The ideal hand is simply there."""
+        self.hold_to(x)
+        self.d.eq_active[self.hold] = True
+        return True
+
+    def let_go(self, watch):
+        self.d.eq_active[self.hold] = False
+        self.at = None
+        return self.run('nobody touches the arm', 1.0, watch)
 
     def read(self, k):
         super().read(k)
@@ -116,8 +131,8 @@ class Lifted(Bath):
     def lift(self, watch=None):
         a, b = self.d.geom_xpos[self.gh].copy(), self.lift_goal()
         self.laid = a
-        self.d.mocap_pos[self.holder] = a
-        self.d.eq_active[self.hold] = True
+        if not self.grip(a, watch):
+            return False
         self.at = self.path = self.round_shoulder(a, b)
         if not (self.run('the arm is lifted', 4.0, watch) and self.run('the arm comes to rest', 0.5, watch)):
             return False
@@ -154,9 +169,7 @@ class Lifted(Bath):
             return S + e * (rb + (ra - rb) * ease(min(1, 4 * u)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
         self.at = down
         ok = self.run('the arm is laid down', 5.0, watch)
-        self.d.eq_active[self.hold] = False
-        self.at = None
-        return ok and self.run('nobody touches the arm', 1.0, watch)
+        return ok and self.let_go(watch)
 
     at = None                                                          # where the hand wants to be
 
@@ -201,7 +214,7 @@ class Hug(Lifted):
 
     def add_washer(self, s):
         self.shape = hug.Shape(hug.size_for(float(s.geom(PREFIX + 'right_upperarm').size[0])))
-        f = hand(s, 'washer', self.AT, [0.03, 0.01, 0.03])
+        f = self.carrier(s, 'washer', self.AT, [0.03, 0.01, 0.03])
         self.soft_mount(f)
         p = s.body('palm')
         hug.add(s, p, self.shape)
@@ -223,8 +236,8 @@ class Hug(Lifted):
 
     def bind_washer(self):
         m = self.m
-        self.palm, self.washer = m.body('palm').id, m.body('washer').mocapid[0]
-        self.free = m.jnt_qposadr[m.body_jntadr[m.body('washer_flange').id]]
+        self.palm = m.body('palm').id
+        self.bind_carrier()
         self.mount = [m.joint('mount_' + k).qposadr[0] for k in ('s0', 's1', 's2', 't0', 't1', 't2')]
         self.is_tool[[g for g in range(m.ngeom) if m.geom(g).name.startswith('hug/')]] = True
         j = m.joint('hug/finger')
@@ -242,6 +255,10 @@ class Hug(Lifted):
         x = x - R[:, :2] @ self.shape.pull(self.radius) * self.pulls / GENTLE
         self.carry(x, R)
 
+    def bind_carrier(self):
+        m = self.m
+        self.washer, self.free = m.body('washer').mocapid[0], m.jnt_qposadr[m.body_jntadr[m.body('washer_flange').id]]
+
     def carry(self, x, R):
         self.d.mocap_pos[self.washer], self.d.mocap_quat[self.washer] = x, quat(R)
 
@@ -256,6 +273,8 @@ class Hug(Lifted):
         near = max(0.0, 1 - ((along - np.linalg.norm(E - W) - 0.03) / 0.06) ** 2)
         self.spare = 1 - SPARE * near * float(np.clip((math.degrees(self.bend()) - BENT[0]) / (BENT[1] - BENT[0]), 0, 1))                # a very bent elbow is squeezed between the edges of the band: pull less there
         R = frame(t, -self.SIDE) @ np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
+        lean = self.lean * float(np.clip((LEAN_AT[0] - np.linalg.norm(S - c)) / (LEAN_AT[0] - LEAN_AT[1]), 0, 1))
+        R = about(np.cross(R[:, 1], t), lean) @ R
         if flip:
             R = R * [-1, 1, -1]
         return c - R[:, 1] * (self.radius + hug.GAP + back), R
@@ -330,42 +349,41 @@ class Hug(Lifted):
         fro = lambda x, n: [(x, r), (x, -r)] * n
         return [(m, 0), (a, -r)] + (fro(a, 1) + [(a, r), (b, r), (b, -r)] + fro(b, 1) + [(a, -r)]) * ROUNDS + fro(a, 1) + [(m, 0)]
 
-    def wash(self, watch=None):
-        """The whole washing twice: once with the finger on one side and once on the other, as the band does not reach all the way round."""
-        way = self.plan()
+    def segments(self):
+        """The whole washing twice: once with the finger on one side and once on the other, as the band does not reach all the way round.
+        Each part: name, seconds, where the gripper is (as a function of the share of the time), finger (+ closes, - opens), band loose or not, heading."""
+        way, out = self.plan(), []
         mid = way[0][0]
         for flip in (False, True):
-            put = lambda *a: self.place(*a, flip=flip)
+            put = lambda *a, flip=flip: self.place(*a, flip=flip)
             s = -1 if flip else 1                                      # the other way round the turns are mirrored too
-            self.turn = -1.5
-            if not flip:
-                x, R = put(mid, 0.30)                                  # the ideal hand is simply there
-                self.teleport(x, R)
-            self.where = lambda u: put(mid, 0.30 - 0.30 * ease(u))
-            if not self.run('it comes', 2.0, watch):
-                return False
-            self.where, self.turn = (lambda u: put(mid)), 1.5
-            if not self.run('it closes', 1.5, watch):
-                return False
+            out += [('it comes', 2.0, lambda u, put=put: put(mid, 0.30 - 0.30 * ease(u)), -1.5, False, 0), ('it closes', 1.5, lambda u, put=put: put(mid), 1.5, False, 0)]
             for n, ((p, v), (q, w)) in enumerate(zip(way, way[1:])):
-                self.heading = 1 if n % 2 else -1
-                self.loose = w > v                                     # turning this way the skin would pull the band tighter and tighter, like a rope round a post
-                self.where = lambda u: put(p + (q - p) * ease(u), 0.0, s * (v + (w - v) * ease(u)))
-                if not self.run('stroke %d%s' % (n, 'b' if flip else ''), max(0.8, 1.3 * (abs(q - p) + 0.04 * abs(w - v)) / SPEED), watch):
-                    return False
-            self.heading, self.turn, self.loose = 0, -1.5, False
-            self.where = lambda u: put(mid)
-            if not self.run('it opens', 1.5, watch):
-                return False
-            self.where = lambda u: put(mid, 0.30 * ease(u))
-            if not self.run('it leaves', 1.5, watch):
-                return False
+                out.append(('stroke %d%s' % (n, 'b' if flip else ''), max(0.8, 1.3 * (abs(q - p) + 0.04 * abs(w - v)) / self.speed),
+                            lambda u, put=put, s=s, p=p, q=q, v=v, w=w: put(p + (q - p) * ease(u), 0.0, s * (v + (w - v) * ease(u))),
+                            1.5, w > v, 1 if n % 2 else -1))           # loose: turning this way the skin would pull the band tighter and tighter, like a rope round a post
+            out += [('it opens', 1.5, lambda u, put=put: put(mid), -1.5, False, 0), ('it leaves', 1.5, lambda u, put=put: put(mid, 0.30 * ease(u)), -1.5, False, 0)]
             if not flip:
-                (x, R), (_, R1) = put(mid, 0.30), self.place(mid, 0.30, flip=True)
-                self.where = lambda u: (x, about(R[:, 1], math.pi * ease(u)) @ R)
-                if not self.run('it turns round', 2.0, watch):
-                    return False
-        x, R = put(mid, 0.30)
+                def turned(u):
+                    x, R = self.place(mid, 0.30)
+                    return x, about(R[:, 1], self.turns * math.pi * ease(u)) @ R
+                out.append(('it turns round', self.slow, turned, -1.5, False, 0))
+        return out
+
+    def wash(self, watch=None):
+        parts = self.segments()
+        if not self.ready(*parts[0][2](0.0), watch):
+            return False
+        for name, seconds, where, turn, loose, heading in parts:
+            self.where, self.turn, self.loose, self.heading = where, turn, loose, heading
+            if not self.run(name, seconds, watch):
+                return False
+        return self.leave(watch)
+
+    turns = 1                                                          # which way it turns round
+
+    def leave(self, watch):
+        x, R = self.new
         out = np.array([EDGE - 0.45, x[1], max(x[2], BED + 0.5)])
         self.where = lambda u: (x + ease(u) * (out - x), R)
         return self.run('it goes away', 1.5, watch)
@@ -373,8 +391,11 @@ class Hug(Lifted):
     def jump(self, d, x, R):
         d.qpos[self.free:self.free + 3], d.qpos[self.free + 3:self.free + 7] = x, quat(R)
 
-    def teleport(self, x, R):
-        """Before anything is touched: put the gripper at its start."""
+    lean = 0.0                                                         # near the armpit the gripper can lean away from the shoulder, to give a robot's wrist room there
+    speed, slow = SPEED, 2.0                                           # m/s along the skin; s to turn the gripper round
+
+    def ready(self, x, R, watch):
+        """Brings the gripper near the arm. The ideal hand is simply there."""
         m, d = self.m, self.d
         self.carry(x, R)
         self.jump(d, x, R)
@@ -382,6 +403,7 @@ class Hug(Lifted):
         self.old, self.new = None, None
         hug.set_open(m, d, self.shape)
         mujoco.mj_forward(m, d)
+        return True
 
     def go(self, watch=None):
         ok = self.run('the arm lies', 0.5, watch) and self.lift(watch) and self.wash(watch) and self.lower(watch)
