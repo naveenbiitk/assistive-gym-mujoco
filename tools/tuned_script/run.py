@@ -242,46 +242,53 @@ def room_at_base(u):
     return min((mujoco.mj_geomDistance(m, d, int(g), int(h), 0.5, seg) for g in base for h in arm), default=0.5)
 
 
+def begin(robot, cond, way, person, x):
+    """The scene as this way starts it: mount, sleeve, posture, time. Returns the environment, the way with what the person's arm added to it, and the size of the sleeve."""
+    env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
+    more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+    arm, size = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None, more.get('size', 1.0)
+    if 'easy' in more:                                              # the smallest sleeve whose narrow end is this much (m) wider all round than the person's arm (card 358)
+        see_person(env, person, arm)
+        room = lambda k: k * type(env.unwrapped).sleeve_class.CUFF_RADIUS - arm_radius(env.unwrapped)        # noqa: E731
+        size = next((k for k in SIZES if room(k) >= more['easy']), SIZES[-1])
+    if size != 1.0 or 'ghost' in more:                              # ghost: the ceiling, only what the hand does with the cloth counts
+        env = env_of(robot, cond, size, 'ghost' in more)
+    free_arm(env.unwrapped, more.get('rest'))
+    if 'thick' in more:
+        see_person(env, person, arm)
+        way = way + for_thickness(env.unwrapped, more['thick'])
+        more = dict((k, float(v)) for k, v in (m.split('=') for m in way.split('|')[1:]))
+    other_mount(env.unwrapped, more)
+    if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base
+        env.unwrapped.__dict__.pop('init_robot_pose', None)
+        env.reset(seed=person, options=arm)
+        if room_at_base(env.unwrapped) < more['fit']:
+            other_mount(env.unwrapped, {**more, 'front': more.get('front', 0.0) + 0.05})
+    if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
+        from tools.dressing_path.starts import best_start
+        best_start(env, person, way, x, look[0], arm)
+    elif 'start' in more:                                           # already chosen by the caller
+        env.reset(seed=person, options=arm)
+    else:
+        env.unwrapped.__dict__.pop('init_robot_pose', None)
+        env.reset(seed=person, options=arm)
+    u = env.unwrapped
+    u.EPISODE_STEPS, e = type(u).EPISODE_STEPS + int(more.get('longer', 0)), env      # so many steps of 0.1 s more than the benchmark's 200
+    while e is not u:
+        if hasattr(e, '_max_episode_steps'):
+            e._max_episode_steps = u.EPISODE_STEPS
+        e = e.env
+    return env, way, size
+
+
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
     asked = way
     most, who = np.zeros(2), ('', '', '', '')
     try:
-        env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
-        more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
-        arm, size = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None, more.get('size', 1.0)
-        if 'easy' in more:                                              # the smallest sleeve whose narrow end is this much (m) wider all round than the person's arm (card 358)
-            see_person(env, person, arm)
-            room = lambda k: k * type(env.unwrapped).sleeve_class.CUFF_RADIUS - arm_radius(env.unwrapped)        # noqa: E731
-            size = next((k for k in SIZES if room(k) >= more['easy']), SIZES[-1])
-        if size != 1.0 or 'ghost' in more:                              # ghost: the ceiling, only what the hand does with the cloth counts
-            env = env_of(robot, cond, size, 'ghost' in more)
-        free_arm(env.unwrapped, more.get('rest'))
-        if 'thick' in more:
-            see_person(env, person, arm)
-            way = way + for_thickness(env.unwrapped, more['thick'])
-            more = dict((k, float(v)) for k, v in (m.split('=') for m in way.split('|')[1:]))
-        other_mount(env.unwrapped, more)
-        if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base
-            env.unwrapped.__dict__.pop('init_robot_pose', None)
-            env.reset(seed=person, options=arm)
-            if room_at_base(env.unwrapped) < more['fit']:
-                other_mount(env.unwrapped, {**more, 'front': more.get('front', 0.0) + 0.05})
-        if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
-            from tools.dressing_path.starts import best_start
-            best_start(env, person, way, x, look[0], arm)
-        elif 'start' in more:                                           # already chosen by the caller
-            env.reset(seed=person, options=arm)
-        else:
-            env.unwrapped.__dict__.pop('init_robot_pose', None)
-            env.reset(seed=person, options=arm)
+        env, way, size = begin(robot, cond, way, person, x)
         u, peak, steps = env.unwrapped, 0.0, 0
-        u.EPISODE_STEPS, e = type(u).EPISODE_STEPS + int(more.get('longer', 0)), env      # so many steps of 0.1 s more than the benchmark's 200
-        while e is not u:
-            if hasattr(e, '_max_episode_steps'):
-                e._max_episode_steps = u.EPISODE_STEPS
-            e = e.env
         t, wrist, moved, at = teacher_with(u, x, way, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0, 0
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
