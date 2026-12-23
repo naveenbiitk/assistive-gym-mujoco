@@ -12,7 +12,7 @@ import mujoco
 import numpy as np
 
 from assistive_mujoco.envs.human_creation import PREFIX
-from tools.brief.scene import USUAL, Scene
+from tools.brief.scene import USUAL, Scene, surface
 
 SHAPE = dict(front=0.25, rear=0.29, crotch=0.045, length=0.72, panel=0.15, straight=0.12)      # half widths at the front, rear and between the legs; length; height of the side panels; half length of the narrow part, m
 GRID = 0.032                                                            # m between the cloth's points
@@ -85,6 +85,9 @@ def way_round(s, z, band=0.035, n=720):
             q, t = np.sqrt(r * r - (near - c[2]) ** 2), np.linspace(0, 2 * np.pi, 181)
             for e in (-h, h):
                 pts.append(np.c_[c[0] + e + q * np.cos(t), c[1] + q * np.sin(t)])
+    for side in ('right_buttock', 'left_buttock') if s.who.get('body') == 'real' else ():
+        p = surface(s.m, s.d, s.m.geom(PREFIX + side).id)
+        pts.append(p[abs(p[:, 2] - z) <= band][:, :2])
     pts = np.vstack(pts)
     H = pts[ConvexHull(pts).vertices]
     H = np.vstack([H, H[:1]])
@@ -340,9 +343,9 @@ def feel(s, seed=0, soft=0.003, watch=None):
     go = lambda a, b, t: s.move('feel', np.vstack([a, b, d.mocap_pos[2:]]), t, watch=watch)               # noqa: E731
     low = z - 0.04                                                      # round the person below the arms
     a, b = d.mocap_pos[0].copy(), d.mocap_pos[1].copy()
-    if not (go(a + [0, -0.25, 0.2], b + [0, -0.25, 0.2], 1.0) and go([-0.75, ends[0] - 0.05, low], [-0.75, ends[1] + 0.05, low], 2.5) and go([x, ends[0], z], [x, ends[1], z], 2.0)):
+    if not (go(a + [0, -0.25, 0.2], b + [0, -0.25, 0.2], 1.0) and go([-0.75, ends[0] - 0.05, low], [-0.75, ends[1] + 0.05, low], 2.5) and go([x, ends[0], z], [x + (0.07 if s.who.get('body') == 'real' else 0), ends[1], z], 2.0)):
         return None
-    start, found, hips = d.mocap_pos.copy(), [None, None], [s.m.geom(PREFIX + n).id for n in ('hips', 'waist')]
+    start, found, hips = d.mocap_pos.copy(), [None, None], [s.m.geom(PREFIX + n).id for n in ('hips', 'waist') + (('right_buttock', 'left_buttock') if s.who.get('body') == 'real' else ())]
 
     def closer(u):
         P = d.mocap_pos.copy()
@@ -402,7 +405,7 @@ def put_on(s, more, watch=None):
 
     if not go('lift', here() + [0, 0, 0.25], 1.25) or not go('carry', here() + [0.75, 0, 0], 3.5):
         return False
-    foot, lift, tight = float(d.geom_xpos[s.m.geom(PREFIX + 'right_foot').id][1]), s.who['lift'], more.get('tight', 0.985)
+    foot, lift, tight = s.foot_middle, s.who['lift'], more.get('tight', 0.985)
 
     fold = more.get('fold', 0.5)                                        # how wide it is held between the legs, times its width: gathered lengthwise, as a caregiver does
 

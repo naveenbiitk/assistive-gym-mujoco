@@ -29,6 +29,30 @@ def draw(person):
     return dict(gender=str(r.choice(['male', 'female'])), height=r.uniform(0.9, 1.1), thickness=r.uniform(0.85, 1.25), lift=r.uniform(0.08, 0.14), apart=r.uniform(0, 5))
 
 
+def body_size(who):
+    """``who['body'] == 'real'`` (card #375): legs, feet and buttocks with real outlines. The same person: trunk and arms as thick as before, the legs
+    follow with 0.8 of it (round mid-thigh then 47 to 64 cm for men, the middle at 80 years and the 95th of 100 of all)."""
+    t = who['thickness']
+    if who.get('body') == 'real':
+        return BodySize(None, t, who['height'], shape='real', legs=1 + 0.8 * (t - 1))
+    return None if t == 1 and who['height'] == 1 else BodySize(None, t, who['height'])
+
+
+def surface(m, d, g):
+    """Points on geom ``g``, world frame, close enough together to measure from."""
+    kind, size, G = m.geom_type[g], m.geom_size[g], mujoco.mjtGeom
+    if kind == G.mjGEOM_MESH:
+        k = m.geom_dataid[g]
+        p = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]].astype(float)
+    else:
+        t, a = np.meshgrid(np.linspace(-np.pi / 2, np.pi / 2, 61), np.linspace(0, 2 * np.pi, 72, endpoint=False))
+        u = np.c_[(np.cos(t) * np.cos(a)).ravel(), (np.cos(t) * np.sin(a)).ravel(), np.sin(t).ravel()]
+        p = u * (size if kind == G.mjGEOM_ELLIPSOID else size[0])
+        if kind == G.mjGEOM_CAPSULE:
+            p = np.vstack([p + [0, 0, h] for h in (-size[1], size[1])] + [p[abs(p[:, 2]) < 0.05 * size[0]] + [0, 0, h] for h in np.linspace(-size[1], size[1], 9)])
+    return p @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g]
+
+
 def garment(front, rear, length, crotch):
     y = np.linspace(-length / 2, length / 2, NY)
     w = np.interp(abs(y) / length * 0.68, [0, 0.10, 0.20, 0.34], [crotch, crotch, 0.145, 0.215])
@@ -80,8 +104,7 @@ class Scene:
         self.joints = list(group_joints('right_leg'))
         pose = {k: math.radians(x) for k, x in STAND.items()}
         pose['j_right_hip_y'], pose['j_left_hip_y'] = math.radians(w['apart']), -math.radians(w['apart'])
-        usual = w['height'] == 1 and w['thickness'] == 1
-        add_human(s, w['gender'], self.joints, pose=pose, servo_force=40.0, gravcomp=1.0, size=None if usual else BodySize(None, w['thickness'], w['height']))
+        add_human(s, w['gender'], self.joints, pose=pose, servo_force=40.0, gravcomp=1.0, size=body_size(w))
         chest = s.body(PREFIX + 'chest')
         chest.quat = [math.cos(math.radians(5)), math.sin(math.radians(5)), 0, 0]
         for k in self.joints:
@@ -99,7 +122,9 @@ class Scene:
             self.d.qpos[self.adr] = self.rest
             mujoco.mj_forward(self.m, self.d)
         compiled()
-        low = min(self.d.geom_xpos[g][2] - abs(self.d.geom_xmat[g][8]) * self.m.geom_size[g][1] - self.m.geom_size[g][0] for g in (self.m.geom(PREFIX + x + '_foot').id for x in ('left', 'right')))
+        real = w.get('body') == 'real'
+        feet = [self.m.geom(PREFIX + x + '_foot').id for x in ('left', 'right')]
+        low = min(surface(self.m, self.d, g)[:, 2].min() if real else self.d.geom_xpos[g][2] - abs(self.d.geom_xmat[g][8]) * self.m.geom_size[g][1] - self.m.geom_size[g][0] for g in feet)
         chest.pos = np.asarray(chest.pos) + [0, 0, 0.003 - low]
         compiled()
         m, d = self.m, self.d
@@ -114,6 +139,13 @@ class Scene:
         mujoco.mj_forward(m, d)
         g = m.geom(PREFIX + 'hips').id
         self.hips, self.hips_r, self.hips_half = d.geom_xpos[g].copy(), float(m.geom_size[g][0]), float(m.geom_size[g][1])
+        self.foot_middle = float(d.geom_xpos[feet[1]][1])
+        if real:                                                       # the same three numbers with the buttocks: half as deep as the hips at their widest place, and what they are wider
+            P = np.vstack([surface(m, d, m.geom(PREFIX + x).id) for x in ('hips', 'right_buttock', 'left_buttock')])
+            f = surface(m, d, feet[1])[:, 1]
+            self.foot_middle = float((f.min() + f.max()) / 2)
+            self.hips[1], self.hips_r = (P[:, 1].min() + P[:, 1].max()) / 2, float(np.ptp(P[:, 1]) / 2)
+            self.hips_half = float(max(np.ptp(P[:, 0]) / 2 - self.hips_r, 0.0))
         self.leg_path()
 
     def bind_cloth(self):

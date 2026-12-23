@@ -99,7 +99,9 @@ def room(s, p, parts):
 
 def away(s):
     """Each gripper goes back the way that keeps it furthest from the body."""
+    from tools.brief.scene import surface
     m, d, now, out = s.m, s.d, s.d.mocap_pos.copy(), []
+    other = [surface(m, d, g)[::3] for g in s.human if m.geom_type[g] in (4, 7)] if s.who.get('body') == 'real' else []
 
     def clear(path):
         c = 9.0
@@ -108,6 +110,8 @@ def away(s):
                 a, v = d.geom_xmat[g].reshape(3, 3)[:, 2], path - d.geom_xpos[g]
                 along = np.clip(v @ a, -m.geom_size[g][1], m.geom_size[g][1]) if m.geom_type[g] == 3 else np.zeros(len(v))
                 c = min(c, float((np.linalg.norm(v - along[:, None] * a, axis=1) - m.geom_size[g][0] - 0.018).min()))
+        for p in other:
+            c = min(c, float(np.linalg.norm(path[::5, None] - p[None], axis=2).min()) - 0.018)
         return c
     for p in now:
         V = [np.array([np.sign(p[0]) * 0.16, y, z]) for y in (-0.16, -0.10, -0.05, 0, 0.05, 0.10, 0.16) for z in (-0.14, -0.08, -0.03, 0, 0.04, 0.09, 0.14)]
@@ -150,6 +154,8 @@ def taped(row, who, more, watch, t0):
     never above 10 N."""
     from tools.brief.taped import Outline, Taped, feel, put_on as put_taped, size_for
     try:
+        if 'real' in more:                                              # the body of card #375
+            who = dict(who, body='real')
         still, more = 'still' in more, dict((x.split('=') + [1])[:2] for x in more)
         more = {k: float(v) for k, v in more.items()}
         if who and not more.get('together'):                            # the person is asked to stand with the feet a little apart, 3 to 6 degrees for each leg
@@ -215,7 +221,7 @@ def main():
     from tools.brief.scene import draw
     jobs = [(p, w) for p in range(lo, hi + 1) if draw(p)['thickness'] >= a.thick for w in a.ways.split(';')]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:
-        w = csv.DictWriter(f, FIELDS)
+        w = csv.DictWriter(f, FIELDS, extrasaction='ignore')
         w.writeheader()
         for r in pool.imap_unordered(episode, jobs):
             w.writerow(r)
