@@ -21,9 +21,10 @@ import numpy as np                                                              
 from tools.tuned_script import run as script                                                             # noqa: E402
 
 PEOPLE = ('robot', 'cond', 'setup', 'person', 'gender', 'found', 'attempts', 'others', 'grip_mm', 'grip_link', 'grip_on', 'hand_top', 'x', 'y', 'z')
-GAP = ('robot', 'cond', 'person', 'gender', 'climbed', 'check_mm', 'check_link', 'check_on', 'pull_mm', 'pull_link', 'pull_on', 'hand_moved_mm', 'hand_up_mm', 'gripper_moved_mm')
+GAP = ('robot', 'cond', 'person', 'gender', 'climbed', 'check_mm', 'check_link', 'check_on', 'pull_mm', 'pull_link', 'pull_on', 'hand_moved_mm', 'hand_up_mm', 'gripper_moved_mm', 'error')
 TRIES = ('robot', 'cond', 'setup', 'person', 'gender', 'attempt', 'reached', 'why', 'mm', 'link', 'on', 'arm_mm', 'arm_link', 'arm_on')
 SETUPS = {'before': '', 'rule': '|thick=1'}
+WAY = 'hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1|climb=0.04'
 
 
 def nearest(u, A, B, most=0.3):
@@ -105,31 +106,41 @@ def look(job):
     return row, [] if found else [(robot, cond, setup, person, u.gender, k + 1, *t) for k, t in enumerate(tries[:seen['first']])]
 
 
-def gap(robot, cond, person):
-    """The closest moving link to the person at the check of the posture and after the second in which the sleeve settles, and how far hand and gripper moved in it."""
-    env = script.env_of(robot, cond)
-    u, seen = env.unwrapped, {}
-    script.see_person(env, person)
-    more = dict((k, float(v)) for k, v in (m.split('=') for m in (script.for_thickness(u) + '|climb=0.04').strip('|').split('|')))
-    script.other_mount(u, more)
-    m, d, hold = u.sim.model, u.sim.data, u.hold_initial_pose
-    hand = next(g for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('left_hand'))
+class Ready(BaseException):
+    """The set-up is done and the pull would begin. Not an Exception: ``episode`` must not catch it."""
 
-    def now():
+
+def gap(job):
+    """The closest moving link to the person at the check of the posture and after the second in which the sleeve settles, and how far hand and gripper moved in it.
+    The set-up is the one of the runs (``tuned_script.run.episode``) with the fitted mount and the chosen posture; it stops where the pull would begin."""
+    robot, cond, person, way = job
+    u, seen = script.env_of(robot, cond).unwrapped, {}
+    hold, teacher = u.hold_initial_pose, script.teacher_with
+
+    def now():                                                          # men and women are two models, known only after the reset
+        m, d = u.sim.model, u.sim.data
+        hand = next(g for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.endswith('left_hand'))
         return nearest(u, list(u.robot_moving_geoms) + list(u.tool_geoms), u.human_geoms), d.geom_xpos[hand].copy(), d.site_xpos[u.ee_site].copy()
 
     def at_check():
         u.sim.kinematics()
         seen['check'] = now()
         hold()
-    u.hold_initial_pose = at_check
+
+    def stop(*a, **kw):
+        raise Ready
+    u.hold_initial_pose, script.teacher_with = at_check, stop
     try:
-        env.reset(seed=person)
+        error = script.episode((robot, cond, way, person, tuple(script.HAND)))[7]
+        return robot, cond, person, '', '', *[''] * 9, error
+    except Ready:
+        pass
     finally:
-        del u.hold_initial_pose
+        script.teacher_with = teacher
+        u.__dict__.pop('hold_initial_pose', None)
     (a, h, g), (b, h2, g2) = seen['check'], now()
     mm = lambda x: round(1000 * float(x), 1)                                                             # noqa: E731
-    return robot, cond, person, u.gender, u.climbed, mm(a[0]), *a[1:], mm(b[0]), *b[1:], mm(np.linalg.norm(h2 - h)), mm(h2[2] - h[2]), mm(np.linalg.norm(g2 - g))
+    return robot, cond, person, u.gender, getattr(u, 'climbed', 0.0), mm(a[0]), *a[1:], mm(b[0]), *b[1:], mm(np.linalg.norm(h2 - h)), mm(h2[2] - h[2]), mm(np.linalg.norm(g2 - g)), ''
 
 
 def script_errors():
@@ -196,6 +207,7 @@ def main():
     a.add_argument('what', choices=('look', 'show', 'gap', 'marks'))
     a.add_argument('--people')
     a.add_argument('--conds', default='1.6 times thicker')
+    a.add_argument('--way', default=WAY, help='gap: the way whose set-up is measured')
     a.add_argument('--workers', type=int, default=4)
     a.add_argument('--out', required=True, nargs='+')
     a = a.parse_args()
@@ -204,12 +216,14 @@ def main():
     a.out = a.out[0]
     if a.what == 'gap':
         lo, hi = map(int, a.people.split('-'))
-        with open(a.out, 'x', newline='') as f:
+        jobs = sorted((('Panda', 'Jaco')[p % 2], c, p, a.way) for c in a.conds.split('/') for p in range(lo, hi + 1))
+        with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers) as pool:
             w = csv.writer(f)
             w.writerow(GAP)
-            for p in range(lo, hi + 1):
-                w.writerow(gap(('Panda', 'Jaco')[p % 2], a.conds, p))
-        R = list(csv.DictReader(open(a.out)))
+            for row in pool.imap_unordered(gap, jobs, chunksize=5):
+                w.writerow(row)
+                f.flush()
+        R = [r for r in csv.DictReader(open(a.out)) if not r['error']]
         for b in ('Panda', 'Jaco'):
             for name, q in (('start as before', [r for r in R if r['robot'] == b and float(r['climbed']) == 0]), ('higher start', [r for r in R if r['robot'] == b and float(r['climbed']) > 0])):
                 if q:
