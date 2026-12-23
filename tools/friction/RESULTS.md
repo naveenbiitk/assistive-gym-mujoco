@@ -35,7 +35,8 @@ So the slower and the harder pressed, the more slippery. A sleeve is pulled at a
 
 **What fails now**
 - Sleeve on: 36 of 60 misses stop with the sleeve's middle 40 to 60 % up the upper arm, 17 never get onto it, 6 are up but press with more than 10 N or ended with an error. The slippery sleeve (friction 0.195) still works for 16 of 16, the rough one (0.585) for 4 of 16. In the traced runs the cloth wraps around the elbow, which is bent by 90 degrees, and holds on the under side of the forearm.
-- Blanket and towel: the robot gets stuck, or the cloth presses with more than 10 N.
+- Blanket (friction 0.45): 21 runs stop because a robot is stuck on the bed. In the one we traced the blanket pulls with 10 N on a hand 1.1 m high, the Stretch tips over and its hand falls onto the bed.
+- Towel (friction 0.45): the cloth presses with more than 10 N (21 of 27 losses) or covers too little.
 
 **Is it solved well enough?** Four times the solver steps and a tighter tolerance give the same outcome in 117 of 120 sleeve runs (52 %, 63) and 67 of 70 blanket runs (69 %, 48).
 
