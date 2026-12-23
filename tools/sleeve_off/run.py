@@ -197,10 +197,16 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
     outer = np.array([0, 0, 1.0])
-    if side == 'robot':                                                 # the cuff's side towards the robot, across the plane of the arm (card 354)
-        outer = np.cross(e - s, w - e)
-        outer *= np.sign(outer @ (u.robot_base_frame()[0] - e)) / np.linalg.norm(outer)
-        side = outer
+    ua = (s - e) / np.linalg.norm(s - e)
+    if side == 'outer':                                                 # the cuff's side away from the trunk, across the plane of the arm, if its underside is not past the elbow yet; else its top (card 354)
+        cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:]
+        side = (0, 0, 1)
+        if along @ ua > 0.3 and ((cuff - e) @ ua).min() > -0.06:
+            outer = np.cross(ua, along)
+            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
+            side = outer
+        else:
+            around = 0.0
     points = u.sleeve.points(edge, side, pinch is True)
     away = ahead * along + above * outer                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
@@ -238,7 +244,6 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
         pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + ([w - 0.05 * along + ee() - c] if high and (c - w) @ along < -0.05 else []) + [tip + [0, 0, high] + ee() - c]
     if around:                                                          # first straight away from the upper arm, so that the cuff's underside comes round the elbow; along the forearm alone it slides up a strongly bent arm
-        ua = (s - e) / np.linalg.norm(s - e)
         off = along - (along @ ua) * ua
         pts = [ee() + around * off / np.linalg.norm(off), *pts]
     walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
