@@ -10,9 +10,9 @@ import numpy as np
 
 import person as PP
 from assistive_mujoco.envs.human_creation import PREFIX
-from body import Will, Wish, add_chair, add_person, sit, soft_seat, weight_of  # noqa: F401
+from body import Will, Wish, add_chair, add_person, sit, soft_seat
 from people import fit_strength
-from wrap import ABOVE, ACROSS, BAR, BEHIND, BELL, BOOM, BOOM_UP, HANDLES, MASS, NX, NY, PRONG, REACH, SKIN, STATIONS, STRAP, WIDTH, Room, chain, way
+from wrap import ABOVE, ACROSS, BAR, BEHIND, BELL, BOOM, BOOM_UP, HANDLES, MASS, NX, NY, PRONG, REACH, SKIN, STATIONS, STRAP, WIDTH
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
@@ -144,7 +144,7 @@ class Place:
 
     def grip(self, s):
         """The wrap gripper, a thing of its own: whoever carries it holds it at the coupling at the end of its boom."""
-        T, L, step = mujoco.mjtGeom, self.L, self.L / (NX - 1)
+        T, step = mujoco.mjtGeom, self.L / (NX - 1)
         top, up = WIDTH / 2 + ABOVE, WIDTH / 2 + ABOVE + BOOM_UP
         g = s.worldbody.add_body(name='grip', pos=[0, 0, 3])
         g.add_freejoint(name='grip')

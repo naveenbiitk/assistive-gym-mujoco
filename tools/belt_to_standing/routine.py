@@ -7,7 +7,7 @@ from scipy.interpolate import PchipInterpolator
 
 import person as PP
 import wrap
-from place import DT, FACE, Place, mat, quat, times, turn, unit
+from place import DT, FACE, mat, quat, times, turn
 
 ERRORS = dict(x=0.010, y=0.010, z=0.010, lean=math.radians(2), girth=0.03, height=0.01, belt_x=0.004, belt_y=0.004, belt_turn=math.radians(0.5), handles=0.006)      # the largest, m or a share
 LATE = 0.1                                                             # s, how late the camera's picture of the person is
@@ -327,7 +327,7 @@ class Routine:
         return s.robot.take_handles(self) or self.fail('the hooks did not reach the handles')
 
     def tug(self, force=150.0, name='test pull'):
-        """Pulls on both handles, up and a little forward, before anybody is lifted: how far does the belt give way, m? The robot sees that from its own joints."""
+        """Pulls on both handles, straight up, before anybody is lifted: how far does the belt give way, m? The robot sees that from its own joints."""
         s = self.s
         s.stage = name
         at = lambda: s.robot.tips()[0] if s.robot is not None else np.array([s.point(0), s.point(3)])     # noqa: E731

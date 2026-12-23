@@ -13,9 +13,9 @@ from scipy.spatial import ConvexHull                                            
 
 import body                                                                                              # noqa: E402
 from assistive_mujoco.envs.human_creation import PREFIX                                                  # noqa: E402
-from people import GROUPS, draw as draw_person                                                           # noqa: E402,F401
+from people import draw as draw_person                                                                   # noqa: E402,F401
 from shape import narrowest, slices                                                                          # noqa: E402
-from wrap import SKIN, WIDTH                                                                             # noqa: E402
+from wrap import WIDTH                                                                                   # noqa: E402
 
 CROSSED, RAISED = dict(body.ARMS), {}
 for side, sign in (('right', 1), ('left', -1)):                       # hands at the chest, elbows up and out

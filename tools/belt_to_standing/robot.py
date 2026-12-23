@@ -1,7 +1,7 @@
 """One robot for the whole routine: two UR30 arms on the U-shaped wheeled frame of card 367, one on each side of the chair, brakes on. Each hand ends in a snap hook on a swivel for a handle of the
 belt. Round the right one is a coupling: there it carries the wrap gripper, until it has put it back on the stand.
 
-Why this arm: in card 367 one hook pulled up to 285 N, and the arm there was rated for 14 kg. This one is rated for 30 kg, and here no hand pulls harder than that. It also reaches from the stand
+Why this arm: in card 367 one hook pulled up to 285 N, and the arm there was rated for 14 kg. This one is rated for 30 kg, and no hand is told to pull harder than that (when a heavy person drops, the hook can still get more). It also reaches from the stand
 behind the chair to the person's front. The place of the frame, of the stand, and which way the hand points at the gripper were found by a search on practice people and are the same for everybody.
 
 What the arms do is put on the joints as torques (``act``): they follow a place (while they carry the gripper), go through joint angles, or pull with a force."""
@@ -13,7 +13,7 @@ import person as PP
 import shape
 import ur30
 from assistive_mujoco.envs.human_creation import PREFIX
-from place import DT, EVERY, POINT, WIDTH, mat, quat, turn
+from place import EVERY, POINT, WIDTH, mat, quat, turn
 from ur30 import FAST, HOOK, RATED, TOP, Arm, between, nearest
 from wrap import ABOVE, BEHIND, BOOM_UP, REACH
 
