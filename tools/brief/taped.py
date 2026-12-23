@@ -98,11 +98,11 @@ def way_round(s, z, band=0.035, n=720):
 class Taped(Scene):
     """Grippers 0 and 1: the front corners, right and left of the person; 2 and 3: the tabs, right and left."""
 
-    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0):
+    def __init__(self, who=None, size=1.0, leg=True, shape=None, peel=PEEL, slide=SLIDE, elastic=1.0, long=0.5):
         self.shape = dict(SHAPE, **(shape or {}))
         for k in ('front', 'rear'):
             self.shape[k] *= size
-        self.shape['length'] *= 1 + 0.5 * (size - 1)
+        self.shape['length'] *= 1 + (long if size > 1 else 0.5) * (size - 1)      # how much of a size's extra width it gets longer
         self.size, self.peel, self.slide, self.elastic = size, peel, slide, elastic
         self.stuck, self.landing, self.ticks, self.inside = np.zeros((2, 6), bool), None, 0, 0.0
         super().__init__(who, None, leg)

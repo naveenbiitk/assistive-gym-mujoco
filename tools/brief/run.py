@@ -165,7 +165,7 @@ def taped(row, who, more, watch, t0):
                 raise StopIteration
             s.wrong = wrong
         size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
-        s = Taped(who, size, leg=not still)
+        s = Taped(who, size, leg=not still, long=more.get('long', 0.5))
         s.wrong = wrong
         row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
         s.kept_s = 0.0
@@ -199,6 +199,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--usual', action='store_true')
     a.add_argument('--people')
+    a.add_argument('--thick', type=float, default=0.0, help='only people at least this thick, times the usual')
     a.add_argument('--ways', default='fixed;follow')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
@@ -211,7 +212,8 @@ def main():
             print(episode((-1, w)), flush=True)
         return
     lo, hi = map(int, a.people.split('-'))
-    jobs = [(p, w) for p in range(lo, hi + 1) for w in a.ways.split(';')]
+    from tools.brief.scene import draw
+    jobs = [(p, w) for p in range(lo, hi + 1) if draw(p)['thickness'] >= a.thick for w in a.ways.split(';')]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
