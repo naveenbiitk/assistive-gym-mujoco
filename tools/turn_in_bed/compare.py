@@ -45,6 +45,8 @@ if __name__ == '__main__':
     for k in ('chest', 'hips', 'pull', 'wrap', 'aside'):
         d = sorted(abs(float(A[n][k]) - float(F[n][k])) for n in S if A[n]['done'] == F[n]['done'] == '1')
         print('    %-6s differs by %.2f in the middle person, at most %.2f' % (k, marks.middle(d), d[-1]))
+    pair('A, L only the sheet on the mattress at friction 1.0', A, pick(rows('friction.csv'), settings='{"cloth": 1.0}'))
+    pair('A, K skin, sheet and mattress at friction 1.0', A, pick(rows('friction.csv'), settings='{"mu": 1.0}'))
     for x in pick(R, settings='{"rounds": 10, "long": 56}').values():
         if x['done'] != '1':
             print('ten minutes:', x['person'], x['group'], marks.why(x))

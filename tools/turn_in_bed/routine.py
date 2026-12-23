@@ -284,7 +284,7 @@ class Turn(Bed):
         self.log.clear(), self.when.clear()                            # what counts begins here: before, the person only sank into the mattress
         d, t = self.d, self.told
         low, top = d.geom_xpos[self.m.geom(PREFIX + 'hips').id][1] - 0.10, d.xpos[self.root][1] + 0.17 * self.who['height']
-        self.sheet = Sheet(self.m, self.skin, self.b['rod'], ROD, low, top, mu=self.who['mu'])
+        self.sheet = Sheet(self.m, self.skin, self.b['rod'], ROD, low, top, mu=0.5 * (self.who['mu'] + self.who.get('cloth', self.who['mu'])))      # held by skin and by mattress; ``cloth``: friction on the mattress, a check
         self.sheet.lay(d, self.press, 0.05)
         return ok
 

@@ -2,7 +2,8 @@
 
 **Yes, in simulation, for people who cannot move at all.** Two robot arms turned 95 % (152 of 160 new people) well: chest and hips lie about 33 degrees over, the press on the sacrum is a third of
 before, no arm is trapped, and they still lie so after 15 s, 4 s of shaking and 5 s more. **The weak spot is what comes after:** shaken once a minute for ten minutes, only 5 of 8 people still lay
-well. On a wedge half as grippy only 40 % (16 of 40) stay.
+well. And friction decides a lot: with a wedge half as grippy only 40 % (16 of 40) stay, and when the skin sticks to the bed twice as much, only 52 % (21 of 40) go well, because the lower arm can no
+longer be slid aside gently.
 
 ![One turn, a man of 125 kg](results/turn.gif)
 
@@ -69,6 +70,17 @@ hand within 4 %. Pushed with nine tenths of what friction can hold, the wedge do
 **Contacts that slide too easily (card #381).** Mattress, pillow, wedge and sheet have their own friction here, which holds. MuJoCo's own contacts (body on body, bar on arm) were run again with
 `impratio` 100 on 40 of the test people: 37 and 37 turned well, the same people, tilt changed by 0.3 degrees in the middle person and at most 2.4. The numbers above stand.
 
+**How strongly the bed holds.** Skin and sheet hold on the mattress with a friction of 0.35 to 0.55, drawn for each person; the wedge with 0.6. Run again on 40 of the test people (`results/friction.csv`):
+
+| Friction | Turned well |
+|---|---|
+| as in the test | 92 % (37 of 40) |
+| the sheet on the mattress 1.0, as decided for cloth in new bed experiments (comment on card #379) | 92 % (37 of 40, the same people) |
+| skin, sheet and mattress all 1.0 | **52 % (21 of 40)** |
+
+With skin at 1.0, damp or bare skin perhaps, the arm lies like on rubber. In 8 people the robot could not lay it aside and stopped; in 11 it pressed the arm with more than the 80 N allowed (at most 107 N), and 2
+of these also came to lie on it. Turning and staying are no problem then: 32 of the 32 who were turned lie 20 to 50 degrees over. The arm should be lifted there, not slid.
+
 ## Limits
 
 - Simulation only. No real robot, sheet, wedge or person.
@@ -84,6 +96,7 @@ hand within 4 %. Pushed with nine tenths of what friction can hold, the wedge do
 
 - Runs B to I leave out the restless people, who do not count for any mark (B has the first ten of them).
 - J, the run with `impratio` 100, was added after the plan, on the word of card #381. For it `scene.py` got a switch; its usual setting is what it was.
+- The two runs with friction 1.0 were added after the test as well.
 
 ## What others have
 
@@ -97,5 +110,5 @@ Not found (the search was not exhaustive): robot arms that do the whole turn alo
 ## Next
 
 1. **Staying for hours:** something under the pelvis as well (a longer wedge, or a pillow between the knees), and a robot that looks again after a while. This is the weak spot.
-2. The lower arm of stiff people.
+2. The lower arm lifted aside instead of slid: for stiff people and for skin that sticks.
 3. The sheet put under the person by the robot; turning back and to the other side.
