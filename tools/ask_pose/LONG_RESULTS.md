@@ -13,7 +13,7 @@ The benchmark's check sometimes misses a sleeve that is on, because it looks at 
 
 - Marks: 1 is missed (18 more people, 20 were needed), 2 passes now (p = 0.02), 3 is missed (13 more pressed too hard, at most 10 allowed). **The later turn stays dropped:** more sleeves are on, but more people are pressed too hard.
 - The force is still the one read ten times a second, so "too hard" is a little too low in both columns.
-- A later turn that watches the sleeve did work, in newer code and with one limit of 10 N (card #349, pull request 73).
+- A smaller shift did work later: 5.5 cm instead of 12 cm, in newer code, on MuJoCo 4.2.0 and with one limit of 10 N, 60 to 85 % of 100 people (card #349, pull request 73). The two tests are not comparable number by number.
 
 **The numbers below are the published ones, with the old scoring.**
 
