@@ -121,6 +121,7 @@ class Ahead:
         return x
 
 
+ENOUGH = 0.03                                                            # m: more room than this does not make a posture better
 PLACES = np.concatenate([np.eye(3), -np.eye(3)])                         # six directions around the place where the robot believes the person
 
 
@@ -146,7 +147,9 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3, off=None, enough=-
         behind.append(float(np.linalg.norm(err)))
         return move(err, d)
     t._move = watch
-    for k in range(200 if more.get('end') else 175):
+    k = -1
+    while k + 1 < (more['until'] + t.late if 'until' in more else 200 if more.get('end') else 175):      # until=160: only as far as the robot goes in the middle case; then the sleeve is up and it stops
+        k += 1
         a.go(t.action())
         if k % every == 0:
             clear = min(clear, a.clear())
@@ -176,6 +179,17 @@ def best_start(env, person, way, x, tries, options=None):
                 room[k] = min(room[k][0], look_along(u, u.starts[k], person, way, x, off=off, enough=found - 0.0006)[0]), room[k][1]
             found = max(found, room[k][0])
         best = max(room, key=order)
+    if 'places' in options_of(way):                                     # the room, counted up to ENOUGH, on average over the believed place and these around it; no room counts 0, however deep (card 363)
+        some, most = PLACES[:int(options_of(way)['places'])] * script.WRONG, -1.0
+        for k in sorted(room, key=order, reverse=True):
+            got = [min(max(room[k][0], 0.0), ENOUGH)]
+            for off in some:
+                if sum(got) + ENOUGH * (len(some) + 1 - len(got)) <= most:                              # cannot be better than the best so far
+                    break
+                got.append(min(max(look_along(u, u.starts[k], person, way, x, off=off, enough=0.0)[0], 0.0), ENOUGH))
+            else:
+                if sum(got) > most:
+                    best, most = k, sum(got)
     other_start(u, person, best)
     env.reset(seed=person, options=options)
     return best
@@ -196,8 +210,8 @@ def several(jobs):
 
 def ceiling(a):
     with open(a.scenes) as f:
-        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if r['way'] == a.misses and float(r['robot_n']) > 10]
-    way = WAY if a.misses == 'hand|thread=0.08' else '|'.join(m for m in a.misses.split('|') if not m.startswith('look='))
+        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if a.way or r['way'] == a.misses and float(r['robot_n']) > 10]
+    way = a.way or (WAY if a.misses == 'hand|thread=0.08' else '|'.join(m for m in a.misses.split('|') if not m.startswith('look=')))
     jobs = [[(*s, k, way) for k in range(i, min(i + 5, a.tries + 1))] for i in range(0, a.tries + 1, 5) for s in scenes]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         w = csv.writer(f)
@@ -230,6 +244,7 @@ def main():
     p.add_argument('what', choices=('ceiling', 'summarize'))
     p.add_argument('--scenes')
     p.add_argument('--misses', default='hand|thread=0.08', help='the way in FILE.csv whose own-arm misses are tried again with every posture')
+    p.add_argument('--way', help='instead of the misses: every row of FILE.csv (robot, cond, person) with every posture, in this way')
     p.add_argument('--tries', type=int, default=12)
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--out', required=True)
