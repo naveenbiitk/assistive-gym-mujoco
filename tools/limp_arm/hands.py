@@ -18,7 +18,7 @@ WAY = dict(straight=0.88, below=5.0, out=20.0,           # where the hand is hel
            high=0.09, over=0.030,                        # m: the clamp above the middle of the limb; and above the skin where that is more
            upto=0.72, tilt=0.5, past=1.0,                          # how far up the upper arm the sleeve's middle is led; how much the clamp turns with the limb
            calm=4.0, stop=9.0,                           # N: the drawing slows down from here to here
-           spring=1500.0, damp=60.0, twist=60.0, bend=65.0, wrist=3.0, push=5.0,   # N/m, N s/m, Nm/rad: how stiffly the slim hand is led; degrees: how far it may point away from the forearm
+           spring=1500.0, damp=60.0, twist=60.0, bend=65.0, share=0.5, wrist=3.0, push=5.0,   # N/m, N s/m, Nm/rad: how stiffly the slim hand is led; degrees: how far it may point away from the forearm
            most=0.80, feel=1, yields=0.15, back=0.02,    # it gives way when the shoulder is pulled with more than this share of the arm's weight, at most so fast; and returns so fast (m/s)
            light=4.0,                                    # N: the most it pushes before it holds the hand
            strong=1.2,                                   # the slim hand never pushes or pulls with more than this times the arm's weight
@@ -40,6 +40,13 @@ def turn_between(R0, R1):
     q, v = quat(R1 @ R0.T), np.zeros(3)
     mujoco.mju_quat2Vel(v, q, 1.0)
     return v
+
+
+def turned(axis, a):
+    """The rotation by ``a`` (rad) about ``axis``."""
+    q = np.zeros(4)
+    mujoco.mju_axisAngle2Quat(q, axis / max(float(np.linalg.norm(axis)), 1e-9), a)
+    return rotation(q)
 
 
 def about_y(R, a):
@@ -85,7 +92,7 @@ class Hold(Scene):
             d.qfrc_applied[self.dof] = q[self.dof]
 
     def take(self, yes=True):
-        self.holds, self.give, self.felt_pull, self.turned, self.level = yes, 0.0, np.zeros(3), None, False
+        self.holds, self.give, self.felt_pull, self.turned, self.level, self.still = yes, 0.0, np.zeros(3), None, False, False
 
     def seen(self):
         return self.arm()
@@ -267,13 +274,19 @@ class Hands(Hold):
         self.lead(self.yielding() if self.holds else self.at, self.along_forearm() if self.holds else self.R)
 
     def along_forearm(self):
-        """The slim hand turns until its tube is in line with the forearm, but so that its other end stays above the floor or, with ``level``, above the lap (then the jaws' closing
+        """The slim hand turns until its tube is about in line with the forearm, but so that its other end stays above the floor or, with ``level``, above the lap (then the jaws' closing
         line (x) is led to be level too). The person's wrist and forearm must be able to come out between its two jaws: the jaws' closing line stays square to both, and the tube
-        points away from them by at most ``bend``. So it never rolls round where the forearm would have to go through a bar."""
+        points away from the forearm by at most ``bend``. So it never rolls round where the forearm would have to go through a bar."""
         S, E, W, H = self.seen()
         T, most = self.slim_at()[1] if self.turned is None else self.turned, np.radians(self.way['bend'])
+        if self.still:
+            self.turned = T
+            return T
         p, u = (W - H) / np.linalg.norm(W - H), (E - W) / np.linalg.norm(E - W)
-        a, high = u.copy(), float(np.clip((H[2] - (self.lap()[2] + 0.05 if self.level else 0.30)) / 0.5, -0.5, 0.5))
+        n, a = np.cross(T[:, 1], p), T[:, 1]
+        between = turned(n, self.way['share'] * float(np.arctan2(np.linalg.norm(n), a @ p))) @ a                   # a hand that was taken from the side: half of the corner is left to the wrist
+        n = np.cross(between, u)
+        a, high = turned(n, float(np.arctan2(np.linalg.norm(n), between @ u))) @ a, float(np.clip((H[2] - (self.lap()[2] + 0.05 if self.level else 0.30)) / 0.5, -0.5, 0.5))
         if a[2] > high:
             a[:2] *= np.sqrt(1 - high ** 2) / max(np.linalg.norm(a[:2]), 1e-6)
             a[2] = high
@@ -283,12 +296,12 @@ class Hands(Hold):
             v = np.cross(T[:, 1], a)
             v = v / max(np.linalg.norm(v), 1e-6) * float(np.arccos(np.clip(T[:, 1] @ a, -1, 1)))
         rows, miss = [], []
-        for u in (p, u):
-            rows.append(np.cross(T[:, 0], u)), miss.append(-float(T[:, 0] @ u))
-            b, c = np.cross(T[:, 1], u), float(np.arccos(np.clip(T[:, 1] @ u, -1, 1)))
-            b = b / max(np.linalg.norm(b), 1e-6)
-            if c > most - 0.02 and v @ b < c - most:
-                rows.append(b), miss.append(c - most)
+        for k in (p, u):
+            rows.append(np.cross(T[:, 0], k)), miss.append(-float(T[:, 0] @ k))
+        b, c = np.cross(T[:, 1], u), float(np.arccos(np.clip(T[:, 1] @ u, -1, 1)))
+        b = b / max(np.linalg.norm(b), 1e-6)
+        if c > most - 0.02 and v @ b < c - most:
+            rows.append(b), miss.append(c - most)
         A = np.array(rows)
         v = v + A.T @ np.linalg.solve(A @ A.T + 0.02 * np.eye(len(A)), np.array(miss) - A @ v)
         v, q = capped(8.0 * v, 2.5) * STEP, np.zeros(4)
@@ -413,8 +426,9 @@ class Hands(Hold):
         self.at = self.slim_at()[0]
         self.take()
         if ok and w['lifts']:
-            x0 = self.at.copy()
+            x0, self.still = self.at.copy(), True
             ok = self.go('lift the arm', 1.2, lambda u: x0 + [0, 0, 0.05 * u], self.riding)                              # straight up first
+            self.still = False
             x = self.hold_place()
             way, far = self.sweep(self.at, x, self.think(x))
             self.first = self.thought
