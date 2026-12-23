@@ -12,7 +12,7 @@ from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
 from tools.limp_arm.scene import TOOL_BIT
 
 BAR, SPREAD, FROM, TO = 0.006, np.radians(34), np.radians(-62), np.radians(40)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
-PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, (0.6, 1.5), 15.0                              # m; rad/s; Nm: it closes with the first of these (about 8 N at the bars) and holds on with the second; Nm: what the closed drive holds
+PIVOT, SPEED, SQUEEZE, LOCK, YIELD = 0.014, 0.5, (0.6, 1.5), 4.0, 5.0                   # m; rad/s; Nm: it closes with the first of these (about 8 N at the bars) and holds on with the second; Nm: where the closed drive slips, so that it cannot pinch; Nm: where the hand's own wrist gives way
 ROOT, WRIST = 0.022, np.radians(110)                                               # m: from the cup's edge back to the wrist joint; how far that bends
 FRICTION = [0.9, 0.01, 0.0001]                                                     # rubber on skin
 
@@ -39,7 +39,7 @@ def add(spec, body, c, tube, long, touch=True, name='slim', bits=0):
     w.armature, w.damping = 0.005, [0.05, 0, 0]
     a = spec.add_actuator(name=name + '_wrist', trntype=mujoco.mjtTrn.mjTRN_JOINT, target=w.name)
     a.set_to_position(kp=200.0, kv=3.0)
-    a.forcelimited, a.forcerange = True, [-LOCK, LOCK]
+    a.forcelimited, a.forcerange = True, [-YIELD, YIELD]
     cup.add_geom(name=name + '_palm', type=mujoco.mjtGeom.mjGEOM_BOX, pos=[0, root + 0.004, 0], size=[0.018, 0.006, 0.010], mass=0.05, **look)
     for side in (-1, 1):
         j = cup.add_body(name='%s_jaw%d' % (name, side > 0), pos=[side * PIVOT, root, 0], gravcomp=1.0)

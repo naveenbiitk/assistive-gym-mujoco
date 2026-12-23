@@ -82,7 +82,7 @@ class Hold(Scene):
         """Where the held hand is wanted: at ``at``, and nearer to the shoulder the harder that is pulled."""
         S, E, W, H = self.seen()
         w = self.way
-        if w['feel']:
+        if w['feel'] and self.gives:
             u = (E - S) / norm(E - S)
             self.pulls = float(u @ (self.felt_pull - [0, 0, self.guess]))             # what the shoulder must feel along the upper arm, from the hand's own force and the arm's weight
             over = self.pulls / self.guess - w['most']
@@ -111,7 +111,7 @@ class Hold(Scene):
             d.qfrc_applied[self.dof] = q[self.dof]
 
     def take(self, yes=True):
-        self.holds, self.give, self.felt_pull, self.turned, self.level, self.still, self.toward, self.sag, self.low = yes, 0.0, np.zeros(3), None, False, False, None, 0.0, 0.0
+        self.holds, self.give, self.felt_pull, self.turned, self.level, self.still, self.toward, self.sag, self.low, self.gives = yes, 0.0, np.zeros(3), None, False, False, None, 0.0, 0.0, True
 
     def seen(self):
         return self.arm()
@@ -341,14 +341,15 @@ class Hands(Hold):
         if a[2] > high:
             a[:2] *= np.sqrt(1 - high ** 2) / max(norm(a[:2]), 1e-6)
             a[2] = high
-        if self.level:
+        near = self.level and H[2] < self.lap()[2] + 0.12                              # only just above the lap do the jaws lie down: higher up the forearm would lever them apart
+        if near:
             v = min((turn_between(T, X) for X in (frame(a), about_y(frame(a), np.pi))), key=norm)          # the two jaws are alike
         else:
             v = cross(T[:, 1], a)
             v = v / max(norm(v), 1e-6) * float(np.arccos(clip(T[:, 1] @ a, -1, 1)))
         A, v = np.array([cross(T[:, 0], p), cross(T[:, 0], u)]), capped(8.0 * v, 1.0)          # it turns slowly where it only would like to, and faster where it must
         G = (0.1 * np.eye(3) + 0.9 * np.outer(T[:, 1], T[:, 1])) @ A.T                                 # it rather rolls about its own line than swings its other end round
-        v = v + G @ np.linalg.solve(A @ G + (0.3 if self.level else 0.004) * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
+        v = v + G @ np.linalg.solve(A @ G + (0.3 if near else 0.004) * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
         v = capped(v, 2.5) * STEP
         self.turned = turned(v, float(norm(v))) @ T
         if self.still:
@@ -629,7 +630,7 @@ class Hands(Hold):
 
     def leave(self):
         """The jaws open just above the lap while the slim hand still carries what it carries, and the person's hand drops the last centimetre or two. Then it goes back and up."""
-        self.jaws.closing = False
+        self.jaws.closing, self.gives = False, False                                   # an arm that hangs from the shoulder pulls there with its own weight: nothing to give way to
         self.at, self.give, self.low = self.slim_at()[0] + self.felt_pull / self.way['spring'] - [0, 0, self.sag], 0.0, 0.0       # where it is now is right
         if not self.go('let go', 3.5, until=lambda: self.jaws.goal > self.jaws.wide - 0.01) or not self.go('let go', 0.3):
             return False
