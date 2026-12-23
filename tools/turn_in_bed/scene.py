@@ -15,6 +15,7 @@ assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only,
 
 BED, WIDE, LONG, THICK = 0.70, 0.45, 1.05, 0.15                        # height of the mattress, half width, half length, thickness of the foam, m
 DT = float(os.environ.get('TURN_DT', 0.002))                          # s; the checks halve it
+IMPRATIO = float(os.environ.get('TURN_IMPRATIO', 1))                    # a check: 100 makes MuJoCo's own contacts hold instead of creep (card #381). Mattress, wedge and sheet have their own friction
 STIR = dict(hip=6.0, waist=6.0, knee=4.0, shoulder=2.5, elbow=1.5, pecs=2.0)  # Nm: a person who stirs, one standard deviation
 SACRUM = 0.055                                                         # m: the sacrum's skin is within this of the middle line, at the height of the buttocks
 
@@ -24,14 +25,14 @@ class Bed:
 
     def __init__(self, who=None):
         self.who = {**P.USUAL, **(who or {})}
-        s = mujoco.MjSpec.from_string('''<mujoco><compiler angle="radian"/><option timestep="%g" integrator="implicitfast" solver="Newton" iterations="20" cone="elliptic"/>
+        s = mujoco.MjSpec.from_string('''<mujoco><compiler angle="radian"/><option timestep="%g" integrator="implicitfast" solver="Newton" iterations="%d" cone="elliptic" impratio="%g"/>
 <visual><global offwidth="1280" offheight="960"/><headlight ambient=".5 .5 .5" diffuse=".4 .4 .4" specular="0 0 0"/><map znear=".01"/></visual>
 <asset><texture name="sky" type="skybox" builtin="gradient" rgb1=".95 .97 .99" rgb2=".84 .89 .94" width="128" height="128"/></asset>
 <worldbody><light pos="-1 -2 3" dir=".2 .4 -1" diffuse=".5 .5 .5"/>
 <geom name="floor" type="plane" size="4 4 .1" rgba=".87 .89 .91 1" contype="4" conaffinity="4"/>
 <geom name="mattress" type="box" pos="0 0 %g" size="%g %g %g" rgba=".93 .94 .97 1" contype="0" conaffinity="0"/>
 <geom name="frame" type="box" pos="0 0 %g" size="%g %g .04" rgba=".62 .66 .72 1" contype="4" conaffinity="4"/>
-</worldbody></mujoco>''' % (DT, BED - THICK / 2, WIDE, LONG, THICK / 2, BED - THICK - 0.04, WIDE, LONG))
+</worldbody></mujoco>''' % (DT, 20 if IMPRATIO == 1 else 100, IMPRATIO, BED - THICK / 2, WIDE, LONG, THICK / 2, BED - THICK - 0.04, WIDE, LONG))
         self.spec = s
         self.names = P.add_person(s, self.who)
         self.tools(s)

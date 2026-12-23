@@ -59,7 +59,33 @@ def log(angle=30.0, weight=40.0, r=0.15, off=0.06):
     return float(np.mean(pull)), weight * 9.81 * off * math.sin(math.radians(a)) / r, a
 
 
+def creep(share, seconds=60.0, mu=0.6):
+    """The wedge on the mattress, loaded with 200 N, pushed sideways with ``share`` of what friction can hold. Returns how far it moves between 5 s and the end, m."""
+    import wedge as W
+    s = mujoco.MjSpec.from_string('<mujoco><option timestep="0.002" integrator="implicitfast"/><worldbody/></mujoco>')
+    W.add_wedge(s, [0, 0, 0.5])
+    m = s.compile()
+    d = mujoco.MjData(m)
+    _, sole = W.bind(m)
+    bed, b = Foam('flat', [1, 1, 0.5], 100e3, mu, 0.15, lag=1.0), m.body('wedge').id
+    weight = 200 + 9.81 * 5.0 * 0.3
+    for k in range(int(seconds / 0.002)):
+        d.xfrc_applied[:] = 0
+        sole.move(d)
+        bed.act(m, d, sole)
+        d.xfrc_applied[b, 2] -= 200
+        if k * 0.002 > 2:
+            d.xfrc_applied[b, 0] += share * mu * weight
+            d.xfrc_applied[b, 4] -= share * mu * weight * (d.xipos[b, 2] - 0.5)       # pushed at its foot, so that it does not tip
+        mujoco.mj_step(m, d)
+        if k == int(5 / 0.002):
+            x = d.xpos[b, 0]
+    return float(d.xpos[b, 0] - x)
+
+
 if __name__ == '__main__':
+    for a in (0.5, 0.9, 1.1):
+        print('wedge pushed with %.1f of what friction holds: moves %.4f m in 55 s' % (a, creep(a)))
     print('lying still, 78 kg:', {k: round(v, 1) for k, v in lie().items()})
     for t in (15, 30, 45):
         print('log rolled to %.0f degrees: pull %.1f N, by hand %.1f N' % (t, *log(t)[:2]))
