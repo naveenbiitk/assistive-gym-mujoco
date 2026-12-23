@@ -36,12 +36,13 @@ NUMBERS = (('margin',   0.0,   0.05,  0.02),        # m, further out and back, a
            ('turn_b',   70.0,  140.0, 105.0),
            ('end_b',    130.0, 195.0, 180.0))
 LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
-FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'moved_mm')     # cloth and robot: the largest force of each; how far the wrist ever got from where it was
+FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'moved_mm', 'gender', 'arm_mm', 'size', 'at')     # cloth and robot: the largest force of each; how far the wrist ever got from where it was; (card 358) the arm's largest radius, the sleeve's width times the usual, the step with the largest force
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
 ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
 # other bodies (card 329): height and thickness of trunk and limbs, times the usual; the arm as usual
 BODIES = {'1.3 times thicker': (1.0, 1.3), '1.6 times thicker': (1.0, 1.6), '1.11 times taller': (1.11, 1.0), '0.89 times as tall': (0.89, 1.0)}
 CONDS.update({k: (k, *v, {}) for k, v in BODIES.items()})
+CONDS.update({'%g times thicker' % k: ('%g times thicker' % k, 1.0, k, {}) for k in (1.1, 1.2, 1.4, 1.5)})      # card 358
 # other sleeves (card 345), usual body and arm: one property changed at a time, as in card 312
 SLEEVES = {'%s sleeve' % k: k for k in ('usual', 'narrow', 'wide', 'long', 'slippery', 'rough', 'stiff', 'heavy')}
 _ENVS = {}
@@ -58,10 +59,36 @@ def other_sleeve(name, kind):
     return gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
 
 
-def env_of(robot, cond):
+def sized(env, size, ghost=False):
+    """The same scene with a sleeve ``size`` times as wide, from end to end (card 358); the length stays. ``ghost``: the robot's arm and hand touch nothing."""
+    import gymnasium as gym
+    base = type(env.unwrapped)
+    usual, tag = base.sleeve_class, '%s_x%s%s' % (base.__name__, ('%g' % size).replace('.', 'p'), '_ghost' * ghost)
+    wide = type(tag + '_cloth', (usual,), dict(BASE_RADIUS=size * usual.BASE_RADIUS, CUFF_RADIUS=size * usual.CUFF_RADIUS))
+
+    def finalize(c, model):
+        super(cls, c).finalize_task_model(model)
+        for g in range(model.ngeom):
+            if ghost and model.body(model.geom_bodyid[g]).name.startswith('robot/'):
+                model.geom_contype[g] = model.geom_conaffinity[g] = 0
+    cls = type(tag, (base,), dict(sleeve_class=wide, finalize_task_model=classmethod(finalize), __module__=__name__, __qualname__=tag))         # its own class: compiled models are kept per class
+    return gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
+
+
+def arm_radius(u):
+    """The largest radius (m) of the dressed arm: hand, forearm, upper arm. A tape measure gives it."""
+    m = u.sim.model
+    return max(float(m.geom_size[g][0]) for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.split('/')[-1] in LEFT and (m.geom_contype[g] or m.geom_conaffinity[g]))
+
+
+def env_of(robot, cond, size=1.0, ghost=False):
     from tools.generalization import motion, variants
+    if size != 1.0 or ghost:
+        if (robot, cond, size, ghost) not in _ENVS:
+            _ENVS[robot, cond, size, ghost] = sized(env_of(robot, cond), size, ghost)
+        return _ENVS[robot, cond, size, ghost]
     if (robot, cond) not in _ENVS:
-        _ENVS.clear()                                                   # one scene in memory per worker
+        _ENVS.clear()                                                   # one scene in memory per worker, with its other sizes of sleeve
         name = 'assistive_mujoco/Dressing%s-v0' % robot
         _ENVS[robot, cond] = other_sleeve(name, SLEEVES[cond]) if cond in SLEEVES else motion.make(name, 'move-') if CONDS[cond] is None else variants.make(name, *CONDS[cond][1:])
     return _ENVS[robot, cond]
@@ -90,6 +117,8 @@ def teacher_with(u, x, way, person):
     return t
 
 
+SIZES = (1.0, 1.15, 1.3, 1.45)                                          # widths of sleeve, times the usual, that there are to choose from
+LEFT = ('left_upperarm', 'left_forearm', 'left_hand', 'left_shoulder', 'left_elbow', 'left_wrist')
 ARMS = ('healthy', 'weak', 'limits', 'tremor')
 
 
@@ -128,17 +157,24 @@ def room_at_base(u):
         return n
     base = [g for g in u.robot_geoms if m.geom_contype[g] and joints(m.geom_bodyid[g]) <= 1]
     arm = [g for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.split('/')[-1] in ('left_hand', 'left_wrist', 'left_forearm', 'left_elbow') and (m.geom_contype[g] or m.geom_conaffinity[g])]
-    return min(mujoco.mj_geomDistance(m, d, int(g), int(h), 0.5, seg) for g in base for h in arm)
+    return min((mujoco.mj_geomDistance(m, d, int(g), int(h), 0.5, seg) for g in base for h in arm), default=0.5)
 
 
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
-    most = np.zeros(2)
+    most, who = np.zeros(2), ('', '', '', '')
     try:
         env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
-        arm = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None
+        arm, size = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None, more.get('size', 1.0)
+        if 'easy' in more:                                              # the smallest sleeve whose narrow end is this much (m) wider all round than the person's arm (card 358)
+            env.unwrapped.__dict__.pop('init_robot_pose', None)
+            env.reset(seed=person, options=arm)
+            room = lambda k: k * type(env.unwrapped).sleeve_class.CUFF_RADIUS - arm_radius(env.unwrapped)        # noqa: E731
+            size = next((k for k in SIZES if room(k) >= more['easy']), SIZES[-1])
+        if size != 1.0 or 'ghost' in more:                              # ghost: the ceiling, only what the hand does with the cloth counts
+            env = env_of(robot, cond, size, 'ghost' in more)
         other_mount(env.unwrapped, more)
         if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base
             env.unwrapped.__dict__.pop('init_robot_pose', None)
@@ -154,18 +190,20 @@ def episode(job):
             env.unwrapped.__dict__.pop('init_robot_pose', None)
             env.reset(seed=person, options=arm)
         u, peak, steps = env.unwrapped, 0.0, 0
-        t, wrist, moved = teacher_with(u, x, way, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0
+        t, wrist, moved, at = teacher_with(u, x, way, person), u.sim.data.xpos[u.wrist_id].copy(), 0.0, 0
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
-            peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
+            steps += 1
+            if info['total_force_on_human_newtons'] > peak:
+                peak, at = info['total_force_on_human_newtons'], steps
             most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
             moved = max(moved, 1000 * float(np.linalg.norm(u.sim.data.xpos[u.wrist_id] - wrist)))
             if term or trunc:
                 break
-        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2), round(moved, 1)
+        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2), round(moved, 1), u.gender, round(1000 * arm_radius(u), 1), size, at
     except Exception as err:                                                                             # noqa: BLE001
-        _ENVS.pop((robot, cond), None)
-        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2), ''
+        _ENVS.clear()
+        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2), '', *who
 
 
 def batch(jobs):
@@ -234,7 +272,7 @@ def summarize(path):
     G = {}
     for r in rows:
         G.setdefault(r['way'], {})[r['robot'], r['cond'], r['person']] = r
-    conds = [c for c in (*SIX, *BODIES, *SLEEVES) if any(r['cond'] == c for r in rows)]
+    conds = [c for c in dict.fromkeys((*SIX, *CONDS, *SLEEVES)) if any(r['cond'] == c for r in rows)]
     print('| Way | Good | Not up | Too hard | No start | Middle force N | %s | %s |\n%s' % (' | '.join(conds), ' | '.join(ROBOTS), '|---' * (6 + len(conds) + 5) + '|'))
     for w, g in G.items():
         v = list(g.values())
@@ -261,7 +299,7 @@ def main():
     a.add_argument('--rounds', type=int, default=30)
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
-    a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve, or the name of one, such as 'long sleeve'")
+    a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve, or names from these with a / between, such as 'long sleeve' or '1.6 times thicker/nominal'")
     a.add_argument('--robots', help='only these, in turn')
     a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
@@ -275,7 +313,8 @@ def main():
     lo, hi = map(int, a.people.split('-'))
     X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
     people = range(lo, hi + 1)
-    conds = {'bodies': tuple(BODIES), 'sleeves': tuple(SLEEVES), **{k: (k,) for k in SLEEVES}}.get(a.conds, SIX)
+    conds = {'bodies': tuple(BODIES), 'sleeves': tuple(SLEEVES), None: SIX}.get(a.conds) or tuple(a.conds.split('/'))
+    assert all(c in CONDS or c in SLEEVES for c in conds), conds
     only = (a.robots or '').split(',')
     scenes = [(only[p % len(only)], conds[p // len(only) % len(conds)], p) for p in people] if a.each and a.robots else [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
     jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
