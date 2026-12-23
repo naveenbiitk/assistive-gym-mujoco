@@ -1,0 +1,185 @@
+"""A turning sheet that lies under the person, pulled at its edge (card #379).
+
+Nurses turn people with a sheet that stays under them from shoulders to buttocks, often with handles or a stiff rod in its edge. It is modelled as strips side by side, each about
+10 cm wide. A strip has no weight and hardly stretches. It is held under the person, where their weight presses it into the bed, comes out at the side, lies against whatever
+it is pulled around (back, side, arm) and runs straight to the rod. So its tension presses on the skin where it bends round the body, and draws at the place where it is held. If it
+is pulled harder than the weight can hold, it slides out from under the person. Not modelled: that neighbouring strips are sewn together, and friction along the skin outside the
+pressed part. ``check_cloth.py`` compares it with MuJoCo's own cloth.
+"""
+import math
+
+import numpy as np
+
+from foam import MMHG, _push, njit
+
+STRIP = 0.10                                                           # m, about the width of a strip
+STRETCH = 6000.0                                                       # N/m per strip: 5 mm longer at 30 N
+DRAG = 30.0                                                            # Ns/m per strip
+EVERY = 5                                                              # steps: how often it is worked out what a strip lies against
+MOST = 40                                                              # the most places at which a strip bends
+
+
+@njit(cache=True)
+def _long(x, e, path, n):
+    """Length of a strip from the place where it is held to the rod's point ``e``."""
+    s = 0.0
+    for k in range(n):
+        a = x[path[k]]
+        b = x[path[k + 1]] if k + 1 < n else e
+        s += math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)
+    return s
+
+
+@njit(cache=True)
+def _find(x, area, press, use, y, width, side, E, path, count, load):
+    """What every strip lies against, like a thread pulled tight from the place where it is held, round the body, to the rod. Seen from the head's end, the rod to the right."""
+    near = np.zeros(len(x), np.int64)
+    for i in range(len(y)):
+        n, held, total = 0, 0, 0.0
+        for j in range(len(x)):
+            if use[j] and abs(x[j, 1] - y[i]) < 0.6 * width:
+                near[n] = j
+                n += 1
+                if press[j] > 0:
+                    held += 1
+                    total += press[j] * area[j]
+        count[i], load[i] = 0, total
+        if held == 0:
+            continue
+        who, at = np.zeros(held, np.int64), np.zeros(held)
+        k = 0
+        for q in range(n):
+            j = near[q]
+            if press[j] > 0:
+                who[k], at[k] = j, side * x[j, 0]
+                k += 1
+        order, c, start = np.argsort(at), 0.0, who[0]
+        for q in order:                                                # held where 70 % of the weight lies behind it
+            c += press[who[q]] * area[who[q]]
+            start = who[q]
+            if c >= 0.7 * total:
+                break
+        path[i, 0], m = start, 1
+        px, pz = side * x[start, 0], x[start, 2]
+        ex, ez = side * E[i, 0], E[i, 2]
+        way = 0.0                                                      # the direction it has now: at first flat along the bed, outwards
+        while m < MOST:
+            vx, vz = ex - px, ez - pz
+            L = max(math.sqrt(vx * vx + vz * vz), 1e-9)
+            best, bend = -1, 1e9
+            for q in range(n):
+                j = near[q]
+                rx, rz = side * x[j, 0] - px, x[j, 2] - pz
+                if (vx * rz - vz * rx) / L < -0.002 and rx * rx + rz * rz > 1.6e-5:      # on the wrong side of the straight line to the rod
+                    a = (math.atan2(rz, rx) - way + math.pi) % (2 * math.pi) - math.pi
+                    if -0.5 < a < bend:
+                        used = False
+                        for k in range(m):
+                            used = used or path[i, k] == j
+                        if not used:
+                            best, bend = j, a
+            if best < 0:
+                break
+            rx, rz = side * x[best, 0] - px, x[best, 2] - pz
+            way = math.atan2(rz, rx)
+            px, pz = side * x[best, 0], x[best, 2]
+            path[i, m] = best
+            m += 1
+        count[i] = m
+
+
+@njit(cache=True)
+def _pull(x, area, body, width, E, VE, cvel, com, xipos, xfrc, rod, path, count, load, mu, free, slid, T, wrap, dt, total):
+    total[:] = 0.0
+    wrap[:] = 0.0
+    u, w = np.zeros(3), np.zeros(3)
+    for i in range(len(count)):
+        T[i], n = 0.0, count[i]
+        if n == 0:
+            continue
+        over = _long(x, E[i], path[i], n) - free[i]
+        if over <= 0:
+            continue
+        a = path[i, n - 1]
+        b = body[a]
+        d = E[i] - x[a]
+        d = d / max(math.sqrt((d * d).sum()), 1e-9)
+        r = x[a] - com[b]
+        v = (VE[i] - cvel[b, 3:]) - np.cross(cvel[b, :3], r)
+        t = max(0.0, STRETCH * over + DRAG * (d * v).sum())
+        most = 2 * mu * load[i]                                        # held on both sides: by the skin and by the mattress
+        if t > most:
+            free[i] += (t - most) / STRETCH
+            slid[i] += (t - most) / STRETCH
+            t = most
+        T[i] = t
+        w[:] = 0.0
+        before = 0.0
+        for k in range(n):
+            q = x[path[i, k + 1]] if k + 1 < n else E[i]
+            for c in range(3):
+                u[c] = q[c] - x[path[i, k], c]
+            L = max(math.sqrt((u * u).sum()), 1e-9)
+            u /= L
+            f = t * (u - w)
+            j = path[i, k]
+            _push(xfrc, xipos, body[j], x[j], f[0], f[1], f[2])
+            if k:                                                      # pressure where it bends round the skin
+                wrap[j] = max(wrap[j], math.sqrt((f * f).sum()) / (width * max(0.5 * (before + min(L, 0.05)), 0.02)))
+            before = min(L, 0.05)
+            w[:] = u
+        _push(xfrc, xipos, rod, E[i], -t * u[0], -t * u[1], -t * u[2])
+        for c in range(3):
+            total[c] += t * u[c]
+
+
+class Sheet:
+    """``rod``: the MuJoCo body of the stiff rod in the edge, its long side (its y) along the person; ``half``: half its length; the sheet lies from ``y0`` to ``y1``."""
+
+    def __init__(self, m, skin, rod, half, y0, y1, mu=0.45, side=-1.0):
+        self.m, self.skin, self.rod, self.mu, self.side = m, skin, rod, mu, side
+        n = max(2, int(round((y1 - y0) / STRIP)))
+        self.y = y0 + (np.arange(n) + 0.5) * (y1 - y0) / n             # where the strips lie on the bed
+        self.width = (y1 - y0) / n
+        self.at = np.c_[np.zeros(n), np.linspace(-half, half, n), np.zeros(n)]       # where they end on the rod
+        self.n = n
+        self.free = np.zeros(n)                                        # m, between the place where it is held and the rod
+        self.T, self.slid, self.load = np.zeros(n), np.zeros(n), np.zeros(n)
+        self.path, self.count = np.zeros((n, MOST), np.int64), np.zeros(n, np.int64)
+        self.use = ~np.isin(skin.part, ('head', 'neck'))
+        self.wrap, self.total = np.zeros(skin.n), np.zeros(3)
+        self.k = 0
+
+    def ends(self, d):
+        return d.xpos[self.rod] + self.at @ d.xmat[self.rod].reshape(3, 3).T
+
+    def find(self, press, E):
+        _find(self.skin.x, self.skin.area, press, self.use, self.y, self.width, self.side, E, self.path, self.count, self.load)
+
+    def long(self, E):
+        return np.array([_long(self.skin.x, E[i], self.path[i], self.count[i]) for i in range(self.n)])
+
+    def lay(self, d, press, slack):
+        """The rod is where it is; every strip gets ``slack`` metres more than it needs to reach it."""
+        E = self.ends(d)
+        self.find(press, E)
+        self.free = self.long(E) + slack
+
+    def act(self, d, press):
+        """Adds the forces of all strips on the person and on the rod. Returns the whole pull on the person."""
+        E = self.ends(d)
+        if self.k % EVERY == 0:                                        # the sheet itself does not get longer or shorter by looking again
+            old = self.long(E)
+            self.find(press, E)
+            new = self.long(E)
+            self.free += np.where((old > 0) & (self.count > 0), new - old, 0)
+        self.k += 1
+        r, cv = self.rod, d.cvel[self.rod]
+        VE = cv[3:] + np.cross(cv[:3], E - d.subtree_com[self.m.body_rootid[r]])
+        _pull(self.skin.x, self.skin.area, self.skin.body, self.width, E, VE, d.cvel, d.subtree_com[self.skin.root], d.xipos, d.xfrc_applied, r, self.path, self.count, self.load,
+              self.mu, self.free, self.slid, self.T, self.wrap, self.m.opt.timestep, self.total)
+        return self.total
+
+    def hardest(self):
+        """mmHg, where the sheet bends round the skin."""
+        return float(self.wrap.max()) / MMHG

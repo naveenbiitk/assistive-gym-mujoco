@@ -1,0 +1,327 @@
+"""The whole turn, step by step, for whoever carries rod and fork: ideal hands here, robot arms in ``robot.py`` (card #379).
+
+1. (if needed) the fork moves the person's lower arm away from the trunk; 2. the rod in the turning sheet's edge is pulled up and over until the person lies turned far enough;
+3. the fork pushes the wedge in behind the back; 4. the rod goes back until the person lies on the wedge; 5. both let go and leave."""
+import math
+
+import mujoco
+import numpy as np
+
+import wedge as W
+from foam import MMHG, Foam
+from hands import ROD, Spring, about_y, rotvec
+from person import PREFIX
+from scene import BED, DT, LONG, THICK, WIDE, Bed
+from sheet import Sheet
+
+
+def quat(R):
+    q = np.zeros(4)
+    mujoco.mju_mat2Quat(q, np.asarray(R, float).ravel())
+    return q
+
+
+SET = dict(lean=45, turn=55.0, rate=8.0, stop=25.0, toe=0.02, slack=0.04, fast=0.10, down=6.0, level=0.45, cover=W.COVER, grip=W.GRIP)
+# lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); stop: N, the wedge is in when it meets
+# this; level: where along the trunk rod and wedge are, 0 hips, 1 chest
+
+
+class Turn(Bed):
+    """``way``: 'feel' (goes by the tilt sensor and by what the hands feel) or 'set' (the same movement for everybody of this size)."""
+    CARRIER = 'ideal'
+
+    def __init__(self, who=None, way='feel', told=None, sweep=True, **settings):
+        self.way, self.sweep_too = way, sweep
+        self.set = {**SET, **settings}
+        self.told_error = told or {}
+        super().__init__(who)
+
+    # ------------------------------------------------------------- the things in the scene
+    def tools(self, s):
+        G = mujoco.mjtGeom
+        r = s.worldbody.add_body(name='rod', pos=[-0.40, 0.3, BED + 0.02], gravcomp=1.0)
+        r.add_freejoint()
+        r.explicitinertial, r.mass, r.ipos, r.inertia = True, 1.2, [0, 0, 0], [0.05, 0.01, 0.05]
+        r.add_geom(name='rod', type=G.mjGEOM_CAPSULE, size=[0.010, 0, 0], fromto=[0, -ROD, 0, 0, ROD, 0], contype=1, conaffinity=1, rgba=[0.85, 0.35, 0.15, 1], solref=[0.03, 1], friction=[0.3, 0.005, 0.0001])
+        W.add_wedge(s, [-1.0, 0, BED + 0.2])
+        self.carriers(s)
+        e = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='fork', name2='wedge', active=True)
+        e.data[:11] = [0, 0, 0, W.DEEP, 0, -W.UP, 1, 0, 0, 0, 1]          # the wedge's place seen from the fork
+        e.solref, e.solimp = [0.01, 1], [0.95, 0.99, 0.001, 0.5, 2]
+        s.add_exclude(bodyname1='fork', bodyname2='wedge')
+
+    def carriers(self, s):
+        f = s.worldbody.add_body(name='fork', pos=[-1.0 - W.DEEP, 0, BED + 0.2 + W.UP], gravcomp=1.0)
+        f.add_freejoint()
+        W.add_fork(f)
+        f.explicitinertial, f.mass, f.ipos, f.inertia = True, 2.5, [0, 0, 0], [0.04, 0.04, 0.04]
+
+    def bind(self):
+        m = self.m
+        self.slope, self.sole = W.bind(m, self.set['cover'])
+        self.under = Foam('flat', [WIDE, LONG, BED], self.who['mattress'], self.set['grip'], THICK, lag=1.0)
+        self.b = {n: m.body(n).id for n in ('rod', 'fork', 'wedge')}
+        self.carry = m.equality('carry').id
+        self.sheet = None
+        self.bind_carriers()
+        self.pull, self.push = np.zeros(3), np.zeros(3)
+        self.f_rod = self.f_fork = 0.0
+        self.log = {}
+
+    def bind_carriers(self):
+        m = self.m
+        self.rod, self.fork = Spring(m, 'rod'), Spring(m, 'fork')
+        self.rod.k[:] = 4000
+        self.rod.c = 100
+        self.fork.k[:] = 2500
+        self.fork.c = 110
+        self.held = False
+
+    def start(self):
+        self.told = self.look()
+        t = self.told
+        x = np.array([-0.40, t['mid'], BED + 0.015])
+        self.jump('rod', x, np.eye(3))
+        self.rod_at, self.rod_R = x, np.eye(3)
+        self.fork_at, self.fork_R = np.array([-1.05, t['mid'], BED + 0.35]), np.eye(3)
+        self.jump('fork', self.fork_at, self.fork_R)
+        self.jump('wedge', self.fork_at + [W.DEEP, 0, -W.UP], np.eye(3))
+
+    def jump(self, n, x, R):
+        q = self.m.jnt_qposadr[self.m.body_jntadr[self.b[n]]]
+        self.d.qpos[q:q + 3], self.d.qpos[q + 3:q + 7] = x, quat(R)
+
+    # ------------------------------------------------------------- what the robot is told, and what it senses
+    def look(self):
+        """Told once, before it starts, as a camera above the bed might say it: where chest and hips are, how wide and thick the trunk is. ``told_error``: how wrong."""
+        d, m, e = self.d, self.m, self.told_error
+        chest, hips = d.xpos[self.root].copy(), d.geom_xpos[m.geom(PREFIX + 'hips').id].copy()
+        w = self.who
+        t = dict(chest=chest[:2] + e.get('chest', 0), hips=hips[:2] + e.get('hips', 0), half=0.16 * w['trunk'] * (1 + e.get('size', 0)), thick=0.25 * w['trunk'] * (1 + e.get('size', 0)))
+        k = self.set['level']
+        t['mid'] = float((1 - k) * t['hips'][1] + k * t['chest'][1])
+        t['x'] = float((1 - k) * t['hips'][0] + k * t['chest'][0])
+        return t
+
+    def feel_tilt(self):
+        """The tilt sensor on the chest: a small patch like those worn in hospitals. Off by a fixed error, and it trembles a little."""
+        e = self.told_error
+        return self.tilt + e.get('tilt', 0.0) + e.get('noise', 0.0) * self.noise.normal()
+
+    # ------------------------------------------------------------- every step
+    def control(self):
+        m, d = self.m, self.d
+        self.touch(self.slope)
+        self.sole.move(d)
+        self.under.act(m, d, self.sole)
+        if self.sheet is not None:
+            self.pull = self.sheet.act(d, self.press).copy()
+        self.f_rod += (np.linalg.norm(self.pull) - self.f_rod) * DT / 0.05
+        self.move_carriers()
+        self.watch_now()
+
+    def move_carriers(self):
+        for n, s, x, R in (('rod', self.rod, self.rod_at, self.rod_R), ('fork', self.fork, self.fork_at, self.fork_R)):
+            if n == 'rod' and not self.held:
+                x = self.d.xpos[s.b] * [1, 1, 0] + [0, 0, BED + 0.012]    # it lies on the bed
+                s.x, s.R = x, np.eye(3)
+                s.act(self.m, self.d)
+                continue
+            s.x, s.R = x, R
+            s.act(self.m, self.d)
+        self.push = self.fork.f
+        self.f_fork += (float(self.fork.f[0]) - self.f_fork) * DT / 0.05      # how hard the fork has to push towards the person
+
+    peak = None
+
+    def watch_now(self):
+        """The worst of everything, at every step."""
+        L, d = self.log, self.d
+        if not L:
+            L.update(pull=0.0, fork=0.0, wrap=0.0, twist=0.0, bend=0.0, neck=0.0, speed=0.0, strip=0.0, arm=0.0, prong=0.0, slid=0.0)
+        L['pull'] = max(L['pull'], float(np.linalg.norm(self.pull)))
+        L['fork'] = max(L['fork'], abs(self.f_fork))
+        L['twist'] = max(L['twist'], abs(self.angle('j_waist_z')))
+        L['bend'] = max(L['bend'], abs(self.angle('j_waist_y')))
+        L['neck'] = max(L['neck'], abs(self.angle('j_head_z')))
+        L['speed'] = max(L['speed'], abs(math.degrees(d.cvel[self.root, 1])))
+        if self.sheet is not None:
+            L['strip'], L['slid'] = max(L['strip'], float(self.sheet.T.max())), float(self.sheet.slid.max())
+            L['wrap'] = max(L['wrap'], self.sheet.hardest())
+
+    # ------------------------------------------------------------- the parts of the routine
+    def go(self, watch=None, **rest):
+        return (self.settle(watch) and self.take(watch) and self.turn_over(watch) and self.wedge_in(watch) and self.lay_back(watch) and self.leave(watch) and self.rest(watch, **rest))
+
+    def until(self, name, done, most, each=None, watch=None):
+        self.stage, t0 = name, self.d.time
+        while self.d.time - t0 < most:
+            if each is not None:
+                each()
+            if not self.step():
+                return False
+            if watch is not None and int(round(self.d.time / DT)) % 50 == 0:
+                watch(self)
+            if done():
+                break
+        return True
+
+    def glide(self, name, n, x1, R1=None, v=0.15, watch=None):
+        """Moves rod or fork ('rod', 'fork') evenly to a place."""
+        x0, R0 = getattr(self, n + '_at').copy(), getattr(self, n + '_R').copy()
+        R1 = R0 if R1 is None else R1
+        turn = rotvec(R1 @ R0.T)
+        T = max(np.linalg.norm(x1 - x0) / v * 1.5, np.linalg.norm(turn) / 0.8 * 1.5, 0.1)
+        t0 = self.d.time
+
+        def each():
+            u = min(1.0, (self.d.time + DT - t0) / T)
+            u = u * u * (3 - 2 * u)
+            q, A = np.zeros(4), np.zeros(9)
+            a = np.linalg.norm(turn)
+            mujoco.mju_axisAngle2Quat(q, turn / a if a > 1e-9 else np.array([1.0, 0, 0]), a * u)
+            mujoco.mju_quat2Mat(A, q)
+            setattr(self, n + '_at', x0 + u * (x1 - x0))
+            setattr(self, n + '_R', A.reshape(3, 3) @ R0)
+        return self.until(name, lambda: self.d.time - t0 >= T, T + 1, each, watch)
+
+    def settle(self, watch=None):
+        ok = self.until('the person lies on the back', lambda: False, 1.5, None, watch)
+        self.before = self.pressures()
+        d, t = self.d, self.told
+        low, top = d.geom_xpos[self.m.geom(PREFIX + 'hips').id][1] - 0.10, d.xpos[self.root][1] + 0.17 * self.who['height']
+        self.sheet = Sheet(self.m, self.skin, self.b['rod'], ROD, low, top, mu=self.who['mu'])
+        self.sheet.lay(d, self.press, 0.05)
+        return ok
+
+    def take(self, watch=None):
+        """The rod is taken in the hand."""
+        self.rod_at = self.d.xpos[self.b['rod']].copy()
+        self.held = True
+        return True
+
+    def along(self):
+        a = math.radians(self.set['lean'])
+        return np.array([math.sin(a), 0, math.cos(a)])
+
+    def turn_over(self, watch=None):
+        """The rod goes up and over. By feel: slower when the person comes over faster than wanted, further when they do not come."""
+        c, x0, u = self.set, self.rod_at.copy(), self.along()
+        self.way_s, self.tilt_felt, old = 0.0, self.feel_tilt(), [self.feel_tilt()]
+        self.rate_felt = 0.0
+
+        def each():
+            t = self.feel_tilt()
+            self.tilt_felt += (t - self.tilt_felt) * DT / 0.05
+            self.rate_felt += ((self.tilt_felt - old[0]) / DT - self.rate_felt) * DT / 0.15
+            old[0] = self.tilt_felt
+            if self.way == 'set':
+                v = c['fast'] * 0.6 if self.way_s < c['far'] * self.told['half'] / 0.16 else 0.0
+            elif self.f_rod < 12 and self.tilt_felt < 10:              # the sheet is still loose
+                v = c['fast']
+            else:
+                want = min(c['rate'], 1.5 * (c['turn'] - self.tilt_felt))
+                v = np.clip((want + 1.2 * (want - self.rate_felt)) / 170, -0.05, 0.08)
+            self.way_s += v * DT
+            self.rod_at = x0 + self.way_s * u
+        self.rod_from = x0
+        self.hold_on = each
+        return self.until('the sheet turns the person', lambda: self.tilt_felt > c['turn'] - 1.5 and self.rate_felt < 1.5, 25, each, watch)
+
+    def wedge_in(self, watch=None):
+        """The wedge comes along the bed until it meets the back."""
+        c, t = self.set, self.told
+        keep = self.hold_on
+        z = BED + W.UP - 0.004
+        side = np.array([-WIDE - 0.10 - W.DEEP, t['mid'], z + 0.05])
+        steps = [side, np.array([side[0] + 0.06, t['mid'], z])]
+        for x in steps:
+            if not self.glide2('the wedge comes', x, 0.25, keep, watch):
+                return False
+        x0, s, end = self.fork_at.copy(), [0.0], c['toe'] + t['x']
+
+        def each():
+            keep()
+            if self.f_fork < c['stop']:
+                s[0] += 0.08 * DT
+            self.fork_at = x0 + [s[0], 0, 0]
+        ok = self.until('the wedge goes behind the back', lambda: self.f_fork >= c['stop'] or self.fork_at[0] + W.DEEP >= end, 12, each, watch)
+        self.wedge_met = self.f_fork
+        return ok
+
+    def glide2(self, name, x1, v, keep, watch):
+        x0 = self.fork_at.copy()
+        T, t0 = max(0.1, np.linalg.norm(x1 - x0) / v * 1.5), self.d.time
+
+        def each():
+            keep()
+            u = min(1.0, (self.d.time + DT - t0) / T)
+            self.fork_at = x0 + u * u * (3 - 2 * u) * (x1 - x0)
+        return self.until(name, lambda: self.d.time - t0 >= T, T + 1, each, watch)
+
+    def lay_back(self, watch=None):
+        """The rod goes back, evenly, until nothing hangs on it any more. The fork holds the wedge where it is."""
+        c, x0, u, old = self.set, self.rod_from, self.along(), [self.tilt_felt]
+        t0 = self.d.time
+
+        def each():
+            t = self.feel_tilt()
+            self.tilt_felt += (t - self.tilt_felt) * DT / 0.05
+            self.rate_felt += ((self.tilt_felt - old[0]) / DT - self.rate_felt) * DT / 0.15
+            old[0] = self.tilt_felt
+            if self.way == 'set':
+                v = -0.04
+            else:
+                v = np.clip((-c['down'] + 1.2 * (-c['down'] - self.rate_felt)) / 170, -0.07, 0.0)
+                if self.d.time - t0 > 1 and self.rate_felt > -1:
+                    v = -0.05
+            self.way_s = max(0.0, self.way_s + v * DT)
+            self.rod_at = x0 + self.way_s * u
+        return self.until('the person comes to lie on the wedge', lambda: self.d.time - t0 > 1.5 and (self.f_rod < 4 or self.way_s <= 0), 20, each, watch)
+
+    def leave(self, watch=None):
+        """The rod is laid down beside the person, the fork slides out of the wedge."""
+        if not self.glide('the rod is laid down', 'rod', np.array([-WIDE - 0.02, self.told['mid'], max(BED + 0.02, 0)]) + [0, 0, 0.18], None, 0.3, watch):
+            return False
+        self.held = False
+        self.sheet = None
+        self.pull = np.zeros(3)
+        self.d.eq_active[self.carry] = 0
+        if not self.glide('the fork slides out', 'fork', self.fork_at - [0.30, 0, 0], None, 0.15, watch):
+            return False
+        return self.glide('the fork goes away', 'fork', self.fork_at + [-0.05, 0, 0.4], None, 0.3, watch)
+
+    def rest(self, watch=None, long=15.0, stir=4.0):
+        """Nobody touches the person: they lie, are shaken a little, and lie again."""
+        if not self.until('left alone', lambda: False, long, None, watch):
+            return False
+        self.after = self.pressures()
+        self.lies = dict(chest=self.tilt, hips=self.tilt_hips)
+        self.stir = 1.0
+        if not self.until('the person stirs', lambda: False, stir, None, watch):
+            return False
+        self.stir = 0.0
+        ok = self.until('left alone again', lambda: False, 5.0, None, watch)
+        self.stays = dict(chest=self.tilt, hips=self.tilt_hips)
+        self.final = self.pressures()
+        return ok
+
+    # ------------------------------------------------------------- what the skin feels
+    def pressures(self):
+        """mmHg on the skin: the sacrum (mean of its patches), the hardest place anywhere on the trunk, and what the lower arm and the trunk do to each other (N)."""
+        p, s = self.press / MMHG, self.skin
+        trunk = np.isin(s.part, ('chest', 'waist', 'hips', 'right_pecs', 'left_pecs'))
+        area = lambda k: float(s.area[k].sum() * 1e4)                                # noqa: E731
+        return dict(sacrum=float(p[self.sacrum].mean()), trunk=float(p[trunk].max()), all=float(p.max()), over32=area(p > 32), touch=area(p > 1), arm=self.arm_load(),
+                    left_arm=float(p[np.isin(s.part, ('left_upperarm', 'left_forearm', 'left_hand'))].max()))
+
+    def arm_load(self, side='left'):
+        """N: how hard the person's own body presses on the arm under it."""
+        m, d, f, out = self.m, self.d, np.zeros(6), 0.0
+        arm = {m.body(PREFIX + side + '_' + k).id for k in ('forearm', 'hand', 'upperarm')}
+        for c in range(d.ncon):
+            a, b = (m.geom_bodyid[g] for g in d.contact.geom[c])
+            if (a in arm) != (b in arm) and all(m.body(x).name.startswith(PREFIX) for x in (a, b)):
+                mujoco.mj_contactForce(m, d, c, f)
+                out += float(np.linalg.norm(f[:3]))
+        return out
