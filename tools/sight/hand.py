@@ -32,13 +32,11 @@ class SeeingHand(PatientHand):
 
     def __call__(self):
         f = self.eyes.finder
-        if not self.ready or self.env.iteration % 2 == 0:
-            self.eyes.look(learn=f.R is None or np.linalg.norm(self.way.lip - f.mouth()) > 0.12)
         if not self.ready:
-            if f.R is not None and f.merit < f.SURE:
-                f.forget()
-            self.ready = f.R is not None and f.seen >= 6
+            self.ready = self.eyes.find_head(6)
             return np.zeros(self.env.action_robot_len)
+        if self.env.iteration % 2 == 0:
+            self.eyes.look(learn=np.linalg.norm(self.way.lip - f.mouth()) > 0.12)
         self.errors.append(np.linalg.norm(f.mouth() - self.env.target_pos))
         return super().__call__()
 

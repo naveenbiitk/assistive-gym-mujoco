@@ -20,7 +20,7 @@ def cross_rows(a, b):
 
 
 class HeadModel:
-    """The head as the robot knows it: average, ``WAYS`` ways to differ, the jaw."""
+    """The head as the robot knows it: average, ``WAYS`` ways to differ, the jaw, larger or smaller as a whole."""
 
     def __init__(self, ways=WAYS):
         z = data()
@@ -30,9 +30,9 @@ class HeadModel:
         skin = skin[((z['mean'][skin] - centre) * n[skin]).sum(1) > 0]
         self.skin = skin[z['mean'][skin, 2] > -0.02 - 0.3 * np.maximum(z['mean'][skin, 1] + 0.06, 0)]      # no neck
         self.triangles, self.lips = z['triangles'], z['inner_lips']
-        self.basis = np.concatenate([z['identity'][:ways], z['moves']['jawOpen'][None]])                # (ways + 1, n, 3)
+        self.basis = np.concatenate([z['identity'][:ways], z['moves']['jawOpen'][None], (z['mean'] - centre)[None]])   # (ways + 2, n, 3)
         self.mean, self.ways = z['mean'], ways
-        self.prior_mean, self.prior_sd = np.r_[np.zeros(ways), 0.25], np.r_[np.ones(ways), 0.1]
+        self.prior_mean, self.prior_sd = np.r_[np.zeros(ways), 0.25, 0.0], np.r_[np.ones(ways), 0.1, 0.08]
 
     def shape(self, b):
         v = self.mean + np.tensordot(b, self.basis, 1)
@@ -189,7 +189,7 @@ class HeadFinder:
         towards = towards / np.linalg.norm(towards)
         best = self.search(near, few, towards, view, (-60, -40, -20, 0, 20, 40, 60), (-25, 0, 25), (-20, 0, 20), 6)
         if best is None or best[0] < self.GOOD:
-            more = self.search(near, few, towards, view, range(-60, 61, 15), (-35, -12, 12, 35), (-35, -12, 12, 35), 14)
+            more = self.search(near, few, towards, view, range(-60, 61, 15), (-35, -12, 12, 35), (-35, -12, 12, 35), 14, (0.0, -0.13))
             best = max((x for x in (best, more) if x is not None), key=lambda x: x[0], default=None)
         if best is None:
             self.R, self.b = None, self.model.prior_mean.copy()
@@ -211,9 +211,30 @@ class HeadFinder:
         """A seated person looks roughly to the front and holds the head roughly upright."""
         return R[1, 1] > 0.35 and R[2, 2] > 0.35
 
-    def search(self, near, few, towards, view, yaws, nods, leans, most):
-        self.b = self.model.prior_mean.copy()
-        self.build()
+    def search(self, near, few, towards, view, yaws, nods, leans, most, sizes=(0.0,)):
+        tries = []
+        for size in sizes:
+            self.b = self.model.prior_mean.copy()
+            self.b[-1] = size
+            self.build()
+            tries += self.rough(near, few, towards, view, yaws, nods, leans)
+        tries.sort(key=lambda x: -x[0])
+        kept, best = [], None
+        for _, R, t, b in tries:
+            if all(np.linalg.norm(Rotation.from_matrix(R.T @ Q).as_rotvec()) > 0.2 or b[-1] != c[-1] for Q, c in kept):
+                kept.append((R, b))
+                self.R, self.t, self.b = R, t, b.copy()
+                self.build()
+                self.fit(near, (0.015,) * 5 + (0.01,) * 8)
+                merit = self.judge(view)
+                if self.possible(self.R) and (best is None or merit > best[0]):
+                    best = merit, self.R, self.t, self.b
+            if len(kept) == most * len(sizes):
+                break
+        return best
+
+    def rough(self, near, few, towards, view, yaws, nods, leans):
+        """All turns, only roughly, with the head as it is now."""
         tries = []
         for yaw in yaws:
             for nod in nods:
@@ -227,21 +248,8 @@ class HeadFinder:
                             if not np.isfinite(cost):
                                 break
                         if np.isfinite(cost) and self.possible(R):
-                            tries.append((self.agrees(R, t, view), R, t))
-        tries.sort(key=lambda x: -x[0])
-        kept, best = [], None
-        for _, R, t in tries:
-            if all(np.linalg.norm(Rotation.from_matrix(R.T @ Q).as_rotvec()) > 0.2 for Q in kept):
-                kept.append(R)
-                self.R, self.t, self.b = R, t, self.model.prior_mean.copy()
-                self.build()
-                self.fit(near, (0.015,) * 5 + (0.01,) * 8)
-                merit = self.judge(view)
-                if self.possible(self.R) and (best is None or merit > best[0]):
-                    best = merit, self.R, self.t, self.b
-            if len(kept) == most:
-                break
-        return best
+                            tries.append((self.agrees(R, t, view), R, t, self.b))
+        return tries
 
     def fit(self, p, cuts, shape=True):
         """Lay the head into the points; returns the last step's equations or None."""

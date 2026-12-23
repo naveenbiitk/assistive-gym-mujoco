@@ -147,21 +147,20 @@ class SeeingArm(PatientArm):
 
     def __call__(self):
         eyes, now = self.eyes, self.env.iteration * self.env.control_dt
-        if not self.ready or ((self.blind_after is None or now < self.blind_after) and self.env.iteration % self.EVERY == 0):
+        if self.ready and (self.blind_after is None or now < self.blind_after) and self.env.iteration % self.EVERY == 0:
             eyes.look(learn=self.cup_is_far())
             self.lost += not eyes.found
-        self.note()
         if not self.ready:
-            if eyes.finder.R is not None and eyes.finder.merit < eyes.finder.SURE:
-                eyes.finder.forget()                             # not sure that this is the face: look again from the start
-            elif eyes.finder.seen >= self.FIRST:
+            if eyes.find_head(self.FIRST):
                 self.remember()
                 for _ in range(3):
                     self.way.watch()
                 self.ready = True
                 self.plan, self.planned_for = self.look_ahead(), self.way.told()[0]
                 self.waited, self.merit = now, eyes.finder.merit
+            self.note()
             return np.zeros(self.env.action_robot_len, dtype=np.float32)
+        self.note()
         return super().__call__()
 
     def certain(self):

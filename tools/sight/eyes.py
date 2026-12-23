@@ -103,7 +103,7 @@ class Eyes:
         self.held = None                       # (place, axes) of the cup in the hand
         self.robot_seen = len(env.robot_geoms) > 0                 # an ideal hand has no robot
         self.cloud = []                        # points of the person
-        self.pictures = 0
+        self.pictures = self.tries = self.wait_until = 0
 
     # ------------------------------------------------------------------ what the robot knows without looking
     def expect(self):
@@ -149,8 +149,25 @@ class Eyes:
             views.append((z, place, axes, FOCAL))
         self.points = np.vstack(clouds)
         self.views = views
-        self.found = self.finder.see(self.points, views, learn=learn)
+        # first it finds out where its camera is, then it looks for the head
+        self.found = self.pictures >= self.SETTLED and self.finder.see(self.points, views, learn=learn)
         return self.found
+
+    AGAIN, TRIES = 10, 6                       # control steps until it tries anew when it is not sure of the head; how often
+
+    def find_head(self, pictures):
+        """Before anything moves: True when the head has been found, surely, and seen in that many pictures. When it is not
+        sure it tries again a second later, and after some tries it leaves it: then nothing moves at all."""
+        now, f = self.env.iteration, self.finder
+        if self.tries >= self.TRIES or now < self.wait_until:
+            return False
+        self.look()
+        if self.pictures < self.SETTLED:
+            return False
+        if f.R is None or f.merit < f.SURE:
+            f.forget()
+            self.tries, self.wait_until = self.tries + 1, now + self.AGAIN
+        return f.seen >= pictures
 
     def compare(self, eye, z, expected, place, axes):
         """Known things in the picture: move the camera's believed place, and the cup in the hand, so that they fit."""
