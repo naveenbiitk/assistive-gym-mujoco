@@ -56,6 +56,10 @@ def script_errors():
     return InitialPoseError
 
 
+def options_of(way):
+    return dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+
+
 class Rigid:
     """The sleeve as the robot sees it hanging at the start, as if it were stiff: it goes where the hand goes."""
 
@@ -122,7 +126,8 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     far the hand fell behind its path at most (m)."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
-    a.share = float(dict(m.split('=') for m in way.split('|')[1:]).get('share', 1.0))
+    more = options_of(way)
+    a.share = more.get('share', 1.0)
     t.whole = t.go_on = 0.0                                             # there is no cloth here to look at: the planned path, to its usual end
     a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
     a.now()
@@ -132,10 +137,12 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
         behind.append(float(np.linalg.norm(err)))
         return move(err, d)
     t._move = watch
-    for k in range(175):
+    k = 0
+    while k < (more['until'] + t.late if 'until' in more else 175):     # until=160: only as far as the robot really goes in the middle case; then the sleeve is up and it stops (card 363)
         a.go(t.action())
         if k % every == 0:
             clear = min(clear, a.clear())
+        k += 1
     return clear, max(behind[60:])
 
 
@@ -149,17 +156,18 @@ def best_start(env, person, way, x, tries, options=None):
     other_start(u, person, 0, range(1, tries + 1))
     env.reset(seed=person, options=options)
     room = {k: look_along(u, q, person, way, x) for k, q in u.starts.items()}
-    best = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
+    lag = options_of(way).get('lag', np.inf)                            # lag=0.04: first the postures whose hand stays this close to its path (m) (card 363)
+    best = max(room, key=lambda k: (room[k][1] < lag, round(room[k][0], 3), -room[k][1]))
     other_start(u, person, best)
     env.reset(seed=person, options=options)
     return best
 
 
 def one(job):
-    robot, cond, person, number = job
+    robot, cond, person, number, way = job
     u = script.env_of(robot, cond).unwrapped
     other_start(u, person, number)
-    r = script.episode((robot, cond, WAY + '|start=%d' % number, person, script.HAND))
+    r = script.episode((robot, cond, way + '|start=%d' % number, person, script.HAND))
     up, peak, steps, error, cloth, own = r[4:10]
     return robot, cond, person, number, up, peak, cloth, own, steps, error, ' '.join('%.2f' % q for q in getattr(u, 'started_at', ()))
 
@@ -170,8 +178,9 @@ def several(jobs):
 
 def ceiling(a):
     with open(a.scenes) as f:
-        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if r['way'] == 'hand|thread=0.08' and float(r['robot_n']) > 10]
-    jobs = [[(*s, k) for k in range(i, min(i + 5, a.tries + 1))] for i in range(0, a.tries + 1, 5) for s in scenes]
+        scenes = [(r['robot'], r['cond'], int(r['person'])) for r in csv.DictReader(f) if a.way or r['way'] == a.misses and float(r['robot_n']) > 10]
+    way = a.way or (WAY if a.misses == 'hand|thread=0.08' else '|'.join(m for m in a.misses.split('|') if not m.startswith('look=')))
+    jobs = [[(*s, k, way) for k in range(i, min(i + 5, a.tries + 1))] for i in range(0, a.tries + 1, 5) for s in scenes]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
@@ -202,6 +211,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('what', choices=('ceiling', 'summarize'))
     p.add_argument('--scenes')
+    p.add_argument('--misses', default='hand|thread=0.08', help='the way in FILE.csv whose own-arm misses are tried again with every posture')
+    p.add_argument('--way', help='instead of the misses: every row of FILE.csv (robot, cond, person) with every posture, in this way')
     p.add_argument('--tries', type=int, default=12)
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--out', required=True)
