@@ -38,8 +38,9 @@ def depth_colours(z):
     return c.astype(np.uint8)
 
 
-def what_it_sees(eyes, height=SIZE[1]):
-    """The last depth picture, standing upright, with the head where the robot believes it is."""
+def what_it_sees(eyes, middle, height=SIZE[1], half=50):
+    """The last depth picture around the head (``middle``: pixel), standing upright, with the head where the robot believes
+    it is."""
     z, place, axes, _ = eyes.views[0]
     picture = depth_colours(np.where(z < 1.6, z, 0))
     f = eyes.finder
@@ -50,14 +51,15 @@ def what_it_sees(eyes, height=SIZE[1]):
         c = (np.vstack([v[front][::3], f.mouth()]) - place) @ axes
         spots = np.column_stack([c[:, 0] / -c[:, 2] * FOCAL + WIDTH / 2, -c[:, 1] / -c[:, 2] * FOCAL + HEIGHT / 2])
     # the camera stands on its short side: its x axis points up in the room
-    image = Image.fromarray(np.rot90(picture, 1))
-    scale = height / image.height
-    image = image.resize((int(image.width * scale), height), Image.Resampling.NEAREST)
+    scale = height / (3.5 * half)
+    x0, y0 = middle[0] - half, middle[1] - 1.7 * half
+    image = Image.fromarray(np.rot90(picture, 1)).crop((int(x0), int(y0), int(x0) + 2 * half, int(y0) + int(3.5 * half)))
+    image = image.resize((int(2 * half * scale), height), Image.Resampling.NEAREST)
     draw = ImageDraw.Draw(image)
     for k, (col, row) in enumerate(spots):
-        x, y = row * scale, (WIDTH - col) * scale
-        r = 6 if k == len(spots) - 1 else 0.8
-        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 40, 60) if r > 1 else (90, 255, 160))
+        x, y = (row - int(x0)) * scale, (WIDTH - col - int(y0)) * scale
+        r = 7 if k == len(spots) - 1 else 1.1
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 40, 60) if r > 2 else (90, 255, 160))
     return image
 
 
@@ -68,7 +70,7 @@ def panel(job):
     from tools.sight.robot import SeeingArm
     env = TurningGripEnv()
     env.EPISODE_STEPS = 300
-    shots, sees, made = [], [], []
+    shots, sees, made, middle = [], [], [], []
 
     def make(e):
         cam = Camera(e, size=SIZE, **view)
@@ -93,10 +95,14 @@ def panel(job):
         shots.append(label(Image.fromarray(picture.clip(0, 255).astype(np.uint8)), title,
                            '%4.1f s   drunk %d g, spilled %d g' % (0.1 * (k + 1), e.task_success, spilt)))
         if arm.eyes.pictures:
-            image = what_it_sees(arm.eyes)
-            sees.append(label(image, 'What it sees', 'red: the mouth'))
+            z, place, axes, _ = arm.eyes.views[0]
+            c = (e.sim.data.xpos[e.head_id] - place) @ axes if not middle else None
+            if c is not None:
+                middle.append((-c[1] / -c[2] * FOCAL + HEIGHT / 2 - 12, WIDTH - (c[0] / -c[2] * FOCAL + WIDTH / 2)))
+            image = what_it_sees(arm.eyes, middle[0])
+            sees.append(label(image, 'What it sees (depth)', 'red: the mouth it found'))
         else:
-            sees.append(label(Image.new('RGB', (int(HEIGHT * SIZE[1] / WIDTH), SIZE[1])), 'What it sees', ''))
+            sees.append(label(Image.new('RGB', (240, SIZE[1])), 'What it sees (depth)', ''))
     row = run(env, seed, make, on_step=on)
     return row, shots, sees
 
@@ -120,6 +126,9 @@ if __name__ == '__main__':
     else:
         frames += [frames[-1]] * 12
         images = [Image.fromarray(f) for f in frames]
-        palette = images[len(images) // 2].quantize(200, method=Image.Quantize.MEDIANCUT)
+        sample = images[len(images) // 2].copy()
+        ImageDraw.Draw(sample).rectangle((0, 40, 60, 100), fill=(255, 40, 60))            # small things keep their colours, too
+        ImageDraw.Draw(sample).rectangle((0, 100, 60, 160), fill=(90, 255, 160))
+        palette = sample.quantize(220, method=Image.Quantize.MEDIANCUT)
         images = [i.quantize(palette=palette, dither=Image.Dither.NONE) for i in images]
         images[0].save(a.out, save_all=True, append_images=images[1:], duration=100 * a.every // 2, loop=0, optimize=True)
