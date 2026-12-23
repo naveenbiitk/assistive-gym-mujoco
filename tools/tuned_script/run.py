@@ -36,7 +36,7 @@ NUMBERS = (('margin',   0.0,   0.05,  0.02),        # m, further out and back, a
            ('turn_b',   70.0,  140.0, 105.0),
            ('end_b',    130.0, 195.0, 180.0))
 LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
-FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error')
+FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
 _ENVS = {}
 
@@ -62,6 +62,7 @@ def teacher_of(u, x):
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
+    most = np.zeros(2)
     try:
         env = env_of(robot, cond)
         env.reset(seed=person)
@@ -69,15 +70,17 @@ def episode(job):
         t = teacher_of(u, x)
         e = np.random.default_rng([341, person]).normal(size=3)
         t.wrong = WRONG * e / np.linalg.norm(e)
+        t.room = float(way.split('room=')[1]) if 'room=' in str(way) else None
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
+            most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
             if term or trunc:
                 break
-        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, ''
+        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2)
     except Exception as err:                                                                             # noqa: BLE001
         _ENVS.pop((robot, cond), None)
-        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90])
+        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2)
 
 
 def batch(jobs):
@@ -176,7 +179,7 @@ def main():
     if a.search:
         return search(a.out, a.workers, a.rounds)
     lo, hi = map(int, a.people.split('-'))
-    X = {w: tuple(HAND) if w == 'hand' else tuple(np.loadtxt(w)) for w in a.ways.split(',')}
+    X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
     jobs = [(b, c, w, p, x) for p in range(lo, hi + 1) for b in ROBOTS for c in SIX for w, x in X.items()]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)

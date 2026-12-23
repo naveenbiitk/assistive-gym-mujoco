@@ -66,6 +66,7 @@ def up_the_arm(state):
 class PathTeacher(DressingTeacher):
     def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, blind=False, shift=0.0, higher=0.0, **kw):
         super().__init__(env, **kw)
+        self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
         self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
         if blind:
@@ -119,4 +120,9 @@ class PathTeacher(DressingTeacher):
         err = goal - ee + self.feedback * _limit_norm((ee - centre) - self.offset, 0.05)
         mujoco.mj_jacSite(b.sim.model, d, self.jpos, self.jrot, b.ee_site)
         scale = b.ACTION_REPEAT * b.ACTION_SCALE * b.action_scale()
-        return _damped_pos_ik(self.jpos[:, b.robot_dofadr], 2.5 * err, scale).astype(np.float32)
+        J = self.jpos[:, b.robot_dofadr]
+        act = _damped_pos_ik(J, 2.5 * err, scale)
+        if self.room:
+            from tools.dressing_path.aside import aside
+            act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)))
+        return act.astype(np.float32)
