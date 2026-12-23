@@ -4,9 +4,9 @@ MuJoCo 4.2.0, simulation only. Plans and marks were pushed before each test ([PL
 
 **Two robot arms put the gown on both arms, closed and gently, for 98 of 120 new simulated people (82 percent), with cloth that grips as it should.** Ideal hands with the same script managed 100 of the same 120 (83 percent). With the arms 118 of 120 people (98 percent) never felt more than 10 N.
 
-**What made the difference on practice people: the clamps move in small circles while they pull.** Cloth that already slides sideways holds much less along the arm.
+**What makes the difference: the clamps move in small circles while they pull.** With the circles the arms were good for 33 of 40 people, without them for 16 of the same 40; 17 people better, none worse (p = 0.00002). Cloth that already slides sideways holds much less along the arm.
 
-**The 92 percent reported here earlier does not hold.** It was made with cloth that slid too easily, a flaw in how the simulator was set (found by Claude on the laptop, card 381).
+**The 92 percent reported here earlier does not hold.** It was made with cloth that slid too easily, a flaw in how the simulator was set (found by Claude on the laptop, card 381). With cloth that grips, that same script is good for 14 of 40 people with the arms instead of 38, and for 25 with ideal hands instead of 37.
 
 One mark is still missed, again by one person: an arm brushed the top of the head for 0.2 s with 15 N, and the mark was no touch above 10 N at all.
 
@@ -39,7 +39,21 @@ The arms keep up with the ideal hands (mark: at most 5 points fewer): 13 people 
 
 **The touch:** during a second try for one sleeve the arm's upper part came over the head and brushed it. With ideal hands one run had a jump of 148 N while letting go; why was not looked into.
 
-*Still running: the arms without the circles on the first 40 people, and the script of the fourth test with true friction on its first 40 people.*
+| the two arms, the same 40 people | good | both sleeves 60 percent up | closed | within 10 N | seconds until done, half of the runs |
+|---|---|---|---|---|---|
+| **clamps move in small circles** | **33** | 33 | 33 | 39 | 34 |
+| clamps pull straight | 16 | 17 | 27 | 39 | 45 |
+
+The people are the first 40 of the fifth test; comparing on the same people, 17 are better with the circles and none is worse (p = 0.00002). A touch by an arm: at most 17 N without the circles.
+
+The script of the fourth test, on the first 40 people of that test:
+
+| good, of the same 40 people | cloth slides too easily | cloth grips as it should | |
+|---|---|---|---|
+| two arms, the old script | 38 | **14** | 25 worse, 1 better (p < 0.00001) |
+| ideal hands, the old script | 37 | **25** | 14 worse, 2 better (p = 0.004) |
+
+What breaks is the pulling up, not the gentleness: with the arms 39 of 40 stay within 10 N both ways, with ideal hands 40 and 39.
 
 ### What true friction changed, and what repaired it
 
