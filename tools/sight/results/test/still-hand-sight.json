@@ -1,0 +1,12 @@
+{
+ "way": "hand-sight",
+ "settings": "",
+ "people": "still",
+ "first": 810000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "523b1e70284bde6c49e139b17ed950e9c51c204b",
+ "changed_files": "",
+ "minutes": 6.1
+}
