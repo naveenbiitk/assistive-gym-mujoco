@@ -71,7 +71,7 @@ class Jaws:
         self.bent = d.qpos[self.wadr] = d.ctrl[self.wact] = self.want
 
     def drive(self, d, dt):
-        self.bent += float(np.clip(np.clip(self.want, -WRIST + 0.03, WRIST - 0.03) - self.bent, -1.5 * dt, 1.5 * dt))
+        self.bent += min(1.5 * dt, max(-1.5 * dt, min(WRIST - 0.03, max(0.03 - WRIST, self.want)) - self.bent))
         d.ctrl[self.wact] = self.bent
         if self.closing:                                              # it closes until it comes no further on either side of the hand, and again whenever that gives; it never gives way
             if max(abs(float(d.actuator_force[a])) for a in self.act) < SQUEEZE[int(self.locked)] and self.goal > -0.5:

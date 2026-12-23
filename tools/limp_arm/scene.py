@@ -1,8 +1,10 @@
 """A person in a wheelchair whose left arm hangs limp, and one sleeve of a gown (card #369). MuJoCo 4.2.0 only.
 
 The arm has its real weight and nothing in it helps: its joints only resist a little when they turn. It lies where it falls: on a cushion on the lap, on the armrest,
-or beside the chair. The shoulder blade is held by the trunk (springs), as in a person who sits. The sleeve is the dressing task's, the one of every sleeve card here.
+or beside the chair. The body is the gym's one with real legs and de Leva's weights (``body='real'``, card #375). The shoulder blade is held by the trunk (springs), as in a person who sits. The sleeve is the dressing task's, the one of every sleeve card here.
 """
+import math
+
 import mujoco
 import numpy as np
 
@@ -12,13 +14,14 @@ from assistive_mujoco.envs.agents.human import group_joints
 from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT, Sleeve
 from assistive_mujoco.envs.human_creation import DEFAULT_MASS, PREFIX, BodySize, add_human
 from assistive_mujoco.envs.human_params import SITTING_POSE
+from assistive_mujoco.envs.human_shape import thigh
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
 STEP, CUSHION = 0.002, 0.015                                    # s; m, half the cushion's thickness
 JOINTS = group_joints('left_arm')
 GROUPS = ('usual', 'thick arms', 'elbow stays bent', 'stiff shoulder', 'spasms')
-USUAL = dict(person=-1, group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
+USUAL = dict(person=-1, group='usual', body='real', gender='male', height=1.0, thickness=1.0, bent=0.0, reach=1.0, tone=0.0, rest='lap', pose=(-10.0, -20.0, 0.0, -80.0, 0.0))
 SKIN, TOOL_BIT = [0.80, 0.62, 0.50, 1], 8
 
 
@@ -36,6 +39,20 @@ def draw(person):
                 rest=rest, pose=tuple(np.array(start) + r.uniform(-6, 6, 5)))
 
 
+# numpy's own are ten times slower for three numbers, and these are called some thousand times a second
+def norm(v):
+    return math.sqrt(v.dot(v))
+
+
+def clip(x, lo, hi):
+    return lo if x < lo else hi if x > hi else x
+
+
+def cross(a, b):
+    (a, b, c), (x, y, z) = np.asarray(a).tolist(), np.asarray(b).tolist()
+    return np.array([b * z - c * y, c * x - a * z, a * y - b * x])
+
+
 def rotation(q):
     R = np.zeros(9)
     mujoco.mju_quat2Mat(R, q)
@@ -50,10 +67,10 @@ def quat(R):
 
 def frame(y, up=(0.0, 0.0, 1.0)):
     """Rotation matrix whose y points along ``y`` and whose z is as near as possible to ``up``."""
-    y = np.asarray(y, float) / np.linalg.norm(y)
+    y = np.asarray(y, float) / norm(y)
     z = np.asarray(up, float) - (np.asarray(up, float) @ y) * y
-    z = z / np.linalg.norm(z)
-    return np.column_stack([np.cross(y, z), y, z])
+    z = z / norm(z)
+    return np.column_stack([cross(y, z), y, z])
 
 
 def through(loop, line):
@@ -104,7 +121,7 @@ class Scene:
         s.visual.global_.offwidth, s.visual.global_.offheight = 1280, 960
         add_floor(s)
         Wheelchair.add_to_scene(s, arm_mount=False)
-        size = BodySize(DEFAULT_MASS[w['gender']] * w['thickness'] ** 1.5 * w['height'], w['thickness'], w['height'])
+        size = BodySize(DEFAULT_MASS[w['gender']] * w['thickness'] ** 1.5 * w['height'], w['thickness'], w['height'], shape=w['body'])
         add_human(s, w['gender'], JOINTS, pose=SITTING_POSE, gravcomp=0.0, size=size, servos=False)
         for j in JOINTS:
             q = s.joint(PREFIX + j)
@@ -122,16 +139,19 @@ class Scene:
                 g.conaffinity |= TOOL_BIT                        # tools and robots touch the person and the chair
         fore, hand = s.geom(PREFIX + 'left_forearm'), s.body(PREFIX + 'left_hand')
         palm, t = s.geom(PREFIX + 'left_hand'), w['thickness']
-        R = float(palm.size[0]) / t * (1 + 0.4 * (t - 1))        # the gym makes a thick person's hand as much thicker as the arm; hands grow less
+        R = float(palm.size[0])
+        if w['body'] == 'tubes':
+            R *= (1 + 0.4 * (t - 1)) / t                         # this body makes a thick person's hand as much thicker as the arm; hands grow less
         palm.size, palm.pos = [R, 0, 0], [0, 0, -R]
         r = float(fore.size[0])                                  # the gym's hand and forearm are two balls that touch in one point; people have a wrist there
         z = float(hand.pos[2])
         s.body(PREFIX + 'left_forearm').add_geom(name=PREFIX + 'left_wrist', type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[min(0.85 * r, 0.68 * R), 0, 0], mass=0.0, rgba=SKIN,
                                                  fromto=[0, 0, z + 1.2 * r, 0, 0, z - 0.4 * r], friction=[0.4, 0.005, 0.0001], solref=[0.02, 1], conaffinity=1 | TOOL_BIT)
         s.add_exclude(bodyname1=PREFIX + 'chest', bodyname2=PREFIX + 'left_upperarm')           # thick bodies overlap here from the start
-        g, t = s.geom(PREFIX + 'left_thigh'), s.body(PREFIX + 'left_thigh')                    # a flat cushion on the lap, as carers put it under a weak arm
-        half = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos)))
-        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.23, CUSHION, 0.21], pos=[-half, -(g.size[0] + CUSHION), g.pos[2] - 0.06], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
+        t = s.body(PREFIX + 'left_thigh')                        # a flat cushion on the lap, as carers put it under a weak arm
+        front = -float(np.array(thigh(w['gender'], 1.0, w['thickness'], w['height']))[:, 1].min()) if w['body'] == 'real' else float(s.geom(PREFIX + 'left_thigh').size[0])
+        half, long = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos))), float(s.body(PREFIX + 'left_shin').pos[2])
+        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.26, CUSHION, 0.21], pos=[-half, -(front + CUSHION), 0.5 * long - 0.06], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
                    friction=[0.6, 0.005, 0.0001], solref=[0.03, 1], conaffinity=1 | TOOL_BIT)
         s.body(PREFIX + 'left_upperarm').add_site(name='shoulder', group=4)
         s.add_sensor(name='shoulder', type=mujoco.mjtSensor.mjSENS_FORCE, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='shoulder')
@@ -194,7 +214,7 @@ class Scene:
     def raised(self):
         """How far the upper arm is from hanging straight down (rad)."""
         S, E = self.d.xpos[self.S], self.d.xpos[self.E]
-        return float(np.arccos(np.clip((S[2] - E[2]) / np.linalg.norm(S - E), -1, 1)))
+        return math.acos(clip((S[2] - E[2]) / norm(S - E), -1.0, 1.0))
 
     # ------------------------------------------------------------- one step
     def read(self):
