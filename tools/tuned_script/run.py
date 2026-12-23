@@ -186,6 +186,32 @@ def see_person(env, person, options=None):
         env.unwrapped.__dict__.pop('init_robot_pose', None)
 
 
+def free_arm(u, on):
+    """'rest=1' (card 370): a thick upper arm starts inside the thick chest, and in the second before the pull the contact pushes it out. With this the shoulder is opened
+    before the robot is placed, by quarter degrees and only until arm and chest no longer touch; the person then holds that posture. Nothing changes for who has room."""
+    u.human.__dict__.pop('setup_joints', None)
+    if not on:
+        return
+    import mujoco
+    seat = u.human.setup_joints
+
+    def seated(*a, **kw):
+        seat(*a, **kw)
+        m, d, h = u.sim.model, u.sim.data, u.human
+        part = lambda name: [g for g in u.human.geoms if m.body(m.geom_bodyid[g]).name.split('/')[-1] == name]        # noqa: E731
+        chest, arm, k = part('chest'), part('left_upperarm'), [m.joint(j).name.split('/')[-1] for j in h.joint_ids].index('j_left_pecs_y')
+        h.opened = 0.0
+        while h.opened < 30:
+            u.sim.kinematics()
+            if min(mujoco.mj_geomDistance(m, d, int(x), int(y), 0.05, None) for x in chest for y in arm) >= 0:
+                break
+            h.opened += 0.25
+            h.target_angles[k] -= np.radians(0.25)
+            d.qpos[h.qadr[k]] = h.target_angles[k]
+        d.ctrl[h.actuators] = h.target_angles
+    u.human.setup_joints = seated
+
+
 def for_thickness(u, times=1.0):
     """What a thicker arm asks for (card 358), as text for the way: one number, how much its largest radius is over a usual man's 4.3 cm, sets three distances.
     The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times.
@@ -224,6 +250,7 @@ def episode(job):
             size = next((k for k in SIZES if room(k) >= more['easy']), SIZES[-1])
         if size != 1.0 or 'ghost' in more:                              # ghost: the ceiling, only what the hand does with the cloth counts
             env = env_of(robot, cond, size, 'ghost' in more)
+        free_arm(env.unwrapped, more.get('rest'))
         if 'thick' in more:
             see_person(env, person, arm)
             way = way + for_thickness(env.unwrapped, more['thick'])
