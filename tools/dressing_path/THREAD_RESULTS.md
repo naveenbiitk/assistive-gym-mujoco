@@ -52,6 +52,18 @@ Links aside mostly repairs the force (too hard 82 to 30 people), the opening mos
 
 **Force.** Read ten times a second. Read at every physics step on 117 people of card 342 with both versions, 234 runs, none went over 10 N unseen (`results/every_step.csv`). For the 300 people of this test it was not measured.
 
+**Other bodies** (240 more new people, 406000 to 406239, 60 per body, each once per way, run on the Nano, no marks; `results/thread_bodies.csv`):
+
+| Body | Neither | Both |
+|---|---:|---:|
+| 1.11 times taller | 62 % (37) | 93 % (56) |
+| 0.89 times as tall | 62 % (37) | 93 % (56) |
+| 1.3 times thicker | 45 % (27) | 82 % (49) |
+| 1.6 times thicker | 38 % (23) | 47 % (28) |
+| All 240 | 52 % (124) | 79 % (189) |
+
+73 better, 8 worse. At 1.6 times thicker the gain is too small to count on. The sleeve is the same for all bodies.
+
 **Not real.** The new script is told one thing more than the old one: where the sleeve's opening is, not only its middle, both exactly. A real robot would have to find it, for example with a camera. It knows the shape of the person's body when the links go aside. The person does not react.
 
 **Known flaw, not repaired after the test.** When the way onto the hand takes longer than 3.5 s, a straight arm's pull starts up to 2.5 s later than needed (`teacher.py`, `late`).
