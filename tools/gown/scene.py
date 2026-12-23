@@ -102,12 +102,12 @@ class Gown(Agent):
             q = spec.add_equality(name=self.n('hold_%s_%d' % (s, k)), type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY,
                                   name1=names[k], name2=self.n('hand_' + s))
             q.solref, q.solimp = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP)
-        a, b = (int(self.corner(s)) for s in SIDES)                  # the neck's closure, open until ``close_neck``
-        q = spec.add_equality(name=self.n('neck'), type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[a], name2=names[b])
-        q.solref, q.solimp, q.active = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP), 0
+        for k, n in enumerate(names):
+            spec.body(n).add_site(name=self.n('s%d' % k), group=4)
+        t = spec.add_tendon(name=self.n('neck'), width=0.004, rgba=[0.2, 0.3, 0.5, 0], limited=1, range=[0, 9.0], solref_limit=list(Sleeve.EDGE_SOLREF), solimp_limit=list(Sleeve.EDGE_SOLIMP))
+        for s in SIDES:                                              # the strap behind the neck, open (9 m long) until ``close_neck``
+            t.wrap_site(self.n('s%d' % self.corner(s)))
         if self.BEND_STIFFNESS:
-            for k, n in enumerate(names):
-                spec.body(n).add_site(name=self.n('s%d' % k), group=4)
             for q, (a, b) in enumerate(self.bending_pairs()):
                 rest = float(np.linalg.norm(self.vertices[a] - self.vertices[b]))
                 t = spec.add_tendon(name=self.n('bend%d' % q), stiffness=[self.BEND_STIFFNESS, 0, 0], damping=[self.BEND_DAMPING, 0, 0], springlength=[rest, rest], group=4)
@@ -129,17 +129,23 @@ class Gown(Agent):
         self.qadr, self.dofadr = m.jnt_qposadr[j], m.jnt_dofadr[j]
         self.mocap = {s: int(m.body_mocapid[self.name2id(mujoco.mjtObj.mjOBJ_BODY, 'hand_' + s)]) for s in SIDES}
         self.grips = {s: [q for q in range(m.neq) if m.equality(q).name.startswith(self.n('hold_%s_' % s))] for s in SIDES}
-        self.neck = self.name2id(mujoco.mjtObj.mjOBJ_EQUALITY, 'neck')
+        for s in SIDES:                                              # each point sits in the hand's frame where it does in the gown at rest
+            for q in self.grips[s]:
+                m.eq_data[q, :3], m.eq_data[q, 3:6] = 0, self.vertices[int(m.equality(q).name.rsplit('_', 1)[1])] - self.hold[s][1]
+        self.neck = self.name2id(mujoco.mjtObj.mjOBJ_TENDON, 'neck')
         a = int(m.flex_vertadr[self.flex_id])
         self.slice = slice(a, a + n)
 
-    def close_neck(self, within=0.04):
-        """The two corners snap together if they are this close (m). True if they did."""
-        p, m = self.positions(), self.sim.model
-        if np.linalg.norm(p[self.corner('left')] - p[self.corner('right')]) > within:
+    def neck_gap(self):
+        p = self.positions()
+        return float(np.linalg.norm(p[self.corner('left')] - p[self.corner('right')]))
+
+    def close_neck(self, strap):
+        """The strap behind the neck snaps shut if the two corners are no further apart than it is long (m). True if it did."""
+        if self.neck_gap() > strap:
             return False
-        m.eq_data[self.neck, :6] = 0
-        self.sim.data.eq_active[self.neck] = 1
+        m = self.sim.model
+        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3] = [0, strap], 1
         return True
 
     def let_go(self, side):

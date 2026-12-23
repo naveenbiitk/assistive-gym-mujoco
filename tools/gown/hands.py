@@ -10,8 +10,8 @@ from tools.generalization import variants
 from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, up_the_arm
 
-WAY = dict(hold='seam', pose='forward', lead='ring', together=0.05, start=0.10, v=0.10, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.03, over=0.02, back=0.09, high2=0.10, vover=0.10,
-           calm=1e9, stop=1e9, neck=0, stages=3, limit=20.0, after=4.0, wrong=0.02)
+WAY = dict(hold='seam', pose='forward', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.66, above=0.03, base=0.2, mid=0.06, over=0.04, back=0.09, high2=0.10, vover=0.10,
+           calm=1e9, stop=1e9, neck=0.10, stages=3, limit=20.0, after=4.0, wrong=0.02)
 TURN = 1.0                                              # rad/s, the most a hand turns
 
 
@@ -197,15 +197,15 @@ class Dresser:
         for _ in range(100):
             for s in SIDES:
                 a, n, out = self.arm(s), self.neck_at(), 1 if s == 'left' else -1
-                top = a.shoulder + [0, 0, thick + w['above']]
+                top = a.shoulder + w['base'] * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, thick + w['above']]
                 hand = [begin[s][0], top + [0, 0, 0.02], top]
-                tip = [begin[s][1], top + [-0.05 * out, 0.02, 0.10], n + [out * w['over'], w['back'], w['high2']]]
+                tip = [begin[s][1], a.shoulder + [-0.03 * out, w['mid'], thick + 0.12], n + [out * w['over'], w['back'], w['high2']]]
                 far = float(np.linalg.norm(np.diff(tip, axis=0), axis=1).sum())
                 b, c = (np.array([np.interp(at, (0, 0.5, 1), np.array(x)[:, k]) for k in range(3)]) for x in (hand, tip))
                 self.look[s] = (c - b) / np.linalg.norm(c - b)
-                self.goal[s] = c - long[s] * self.look[s]
+                self.goal[s] = self.keep_clear(c - long[s] * self.look[s], self.look[s], long[s])
             self.step()
-            behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) for s in SIDES)
+            behind = max(np.linalg.norm(self.goal[s] - self.hand[s]) + long[s] * np.linalg.norm(self.look[s] - self.width[s]) for s in SIDES)
             if at >= 1 and behind < 0.01:
                 break
             if behind < 0.04:
@@ -213,6 +213,7 @@ class Dresser:
             self.closed = self.closed or bool(w['neck']) and at > 0.8 and self.g.close_neck(w['neck'])
             if self.closed:
                 break
+        self.gap = self.g.neck_gap()
         if self.closed:
             for _ in range(5):
                 self.step()
