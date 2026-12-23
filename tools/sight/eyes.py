@@ -17,7 +17,7 @@ from tools.sight.find import HeadFinder, HeadModel, cross_rows
 
 # Where a camera can sit. 'chair': on a bent holder at the left armrest, where people have their talker or tablet.
 # 'wrist': on the last link that does not turn with the cup.
-CHAIR = dict(eye=(0.38, -0.62, 1.25), target=(0.0, -0.10, 1.17))
+CHAIR = dict(eye=(0.34, -0.60, 1.0), target=(0.0, -0.10, 1.17))
 PLACES = {'chair': CHAIR}
 
 

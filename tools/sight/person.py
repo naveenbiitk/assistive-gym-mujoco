@@ -14,7 +14,7 @@ def with_faces(base):
     """``base`` (a drinking or feeding env) with a new head for every seed."""
 
     class Env(base):
-        MAKE_HEAD_LIVE = False
+        TURNS_HEAD = False
 
         def reset(self, *, seed=None, options=None):
             self.face = faces.Face(seed)
@@ -25,7 +25,7 @@ def with_faces(base):
 
         def model_variant(self, draws):
             variant = super().model_variant(draws)
-            if self.MAKE_HEAD_LIVE and variant is None:
+            if self.TURNS_HEAD and variant is None:
                 variant = HEAD_LIVE
                 self.human = self._humans[variant]
             return variant
@@ -48,6 +48,23 @@ def with_faces(base):
             super().add_task_objects(spec)
             faces.put_on(spec, cls._face)
 
+        def pose_human(self, draws):
+            super().pose_human(draws)
+            self.head_rest, self.turn = None, None
+            if self.TURNS_HEAD:
+                self.turn = head_turn(self.face.seed, np.asarray(draws['head_angles'], float))
+
+        def update_human_targets(self):
+            """A person who turns the head once in the middle of the drink, and leaves it there."""
+            if self.turn is not None:
+                if self.head_rest is None:
+                    self.head_rest = np.array(self.human.target_angles, float)
+                start, seconds, by = self.turn
+                u = np.clip((self.iteration * self.control_dt - start) / seconds, 0, 1)
+                self.human.target_angles = self.head_rest + by * (0.5 - 0.5 * np.cos(np.pi * u))
+                self.sim.data.ctrl[self.human.actuators] = self.human.target_angles
+            super().update_human_targets()
+
         def update_targets(self):
             head = self.sim.body_pose(self.head_id)
             self.target_pos = multiply_transforms(*head, self.face.mouth, [1, 0, 0, 0])[0]
@@ -57,4 +74,19 @@ def with_faces(base):
     return Env
 
 
+def head_turn(seed, angles):
+    """(start in s, duration in s, change of the joints neck, nod, lean, turn in rad): 12 to 25 degrees to the side, a
+    small nod with it, towards the middle for people who already look far to one side."""
+    rng = np.random.default_rng([364, 2, seed])
+    side = rng.uniform(12, 25) * rng.choice([-1, 1])
+    if abs(np.degrees(angles[2]) + side) > 35:
+        side = -side
+    by = np.radians([0.0, rng.uniform(-6, 6), 0.0, side])
+    return float(rng.uniform(7, 12)), float(rng.uniform(0.7, 1.5)), by
+
+
 FacesGripEnv = with_faces(GripEnv)
+
+
+class TurningGripEnv(FacesGripEnv):
+    TURNS_HEAD = True

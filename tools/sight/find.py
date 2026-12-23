@@ -48,7 +48,7 @@ class HeadFinder:
 
     def __init__(self, model=None, start_box=None):
         self.model = model or HeadModel()
-        self.R = None
+        self.R, self.score = None, -1.0
         self.b = self.model.prior_mean.copy()
         self.info = np.diag(1 / self.model.prior_sd ** 2)
         self.seen = 0

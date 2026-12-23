@@ -46,6 +46,7 @@ class Face:
 
     def __init__(self, seed):
         z, rng = data(), np.random.default_rng([364, seed])
+        self.seed = seed
         self.identity = rng.normal(size=len(z['identity']))
         self.moves = {'jawOpen': rng.uniform(0.12, 0.4), 'mouthPucker': rng.uniform(0, 0.3) * (rng.random() < 0.5)}
         smile = rng.uniform(0, 0.4) * (rng.random() < 0.3)
