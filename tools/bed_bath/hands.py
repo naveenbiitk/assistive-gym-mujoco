@@ -12,17 +12,18 @@ LIFT = dict(up=math.radians(70), out=math.radians(90), far=0.80)      # where th
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
 STRAIGHT, PULL = math.radians(15), 50.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
 GENTLE = 400.0                                                         # N/m: the hand that washes also gives way, so the gripper finds its own place round the limb
-DAMP, TWIST, DAMP_TWIST = 80.0, 40.0, 1.5                              # Ns/m, Nm/rad, Nm s/rad
+DAMP, TWIST, DAMP_TWIST = 80.0, 10.0, 0.6                              # Ns/m, Nm/rad, Nm s/rad
 TICK = 5                                                               # physics steps
 TAUT = 0.01                                                            # m: on the way down the hand pulls the arm this far beyond its length, against its own spring
 STIFF = 2000.0                                                         # N/m: the hand that holds the arm gives way like a spring
 LOOSE = 0.2                                                            # rad
 ROUNDS = 4                                                             # from the wrist to the armpit and back
 SPEED = 0.12                                                           # m/s along the arm
-RUB = 2.2 * 5 * 133.322 * 0.02                                         # N/m, pressure times width of the band: 2.2 times what one wipe needs
+RUB, TIGHT = 2.7 * 5 * 133.322 * 0.02, 1.35                            # N/m, pressure times width of the band: 2.7 times what one wipe needs; N, but never tighter than this
 ROLL = math.radians(85)                                                # the gripper also turns about the limb, this far to both sides: the band covers 210 to 265 degrees
 BRAKE = 0.02                                                           # Nm s/rad, of the finger's motor
-ROUND = 0.035                                                          # m, how gently the way turns at the elbow
+ROUND, SWING = 0.020, 0.045                                            # m, how gently the way turns at the elbow, and the gripper with it
+ROOM = 0.000                                                           # m, more room at a bent elbow (times the tangent of half the bend)
 
 
 def ease(u):
@@ -144,9 +145,9 @@ class Lifted(Bath):
         a, b = np.linalg.norm(E - beyond), np.linalg.norm(S - E)
         s = np.linspace(-0.05, a + b, n)
         raw = lambda q: np.where((q < a)[:, None], beyond + np.clip(q, None, a)[:, None] * (E - beyond) / a, E + np.clip(q - a, 0, None)[:, None] * (S - E) / b)
-        o = np.linspace(-ROUND, ROUND, 9)
-        P = raw((s[None] + o[:, None]).ravel()).reshape(9, n, 3).mean(axis=0)
-        T = np.gradient(P, s, axis=0)
+        o = np.linspace(-1, 1, 9)[:, None]
+        P, T = (raw((s[None] + o * q).ravel()).reshape(9, n, 3).mean(axis=0) for q in (ROUND, SWING))
+        T = np.gradient(T, s, axis=0)
         T /= np.linalg.norm(T, axis=1)[:, None]
         r = np.where(s < a, self.muscle(a - s), self.ru)
         return s, P, T, r
@@ -175,7 +176,7 @@ class Hug(Lifted):
         hug.add(s, p, self.shape)
         s.body('hug/finger').gravcomp = 1.0                            # the motor knows the finger's weight
 
-    loose = False
+    loose, first = False, True
     tight, uneven = 0.0, 0.0                                           # how tight the finger pulls the band (N), and the logarithm of how much tighter it is at its root
 
     def bind_washer(self):
@@ -215,6 +216,9 @@ class Hug(Lifted):
         s, P, T, r = self.line(*self.seen())
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         self.radius = float(np.interp(along, s, r))
+        S, E, W = self.seen()
+        near = max(0.0, 1 - ((along - np.linalg.norm(E - W) - 0.03) / 0.06) ** 2)
+        back += ROOM * near * math.tan(self.bend() / 2)                # a bent elbow needs more room in the grasp
         R = frame(t, -self.SIDE) @ np.array([[math.cos(roll), -math.sin(roll), 0], [math.sin(roll), math.cos(roll), 0], [0, 0, 1]])
         return c - R[:, 1] * (self.radius + hug.GAP + back), R
 
@@ -231,18 +235,21 @@ class Hug(Lifted):
                 last = self.where(1.0)
                 self.where = lambda _: last
         root, tip = max(float(np.linalg.norm(d.sensordata[self.root])), 0.02), max(self.tight, 0.02)
-        self.uneven += (np.clip(math.log(root / tip), -2.5, 2.5) - self.uneven) * self.m.opt.timestep / 0.02
+        self.uneven += ((np.clip(math.log(root / tip), -2.5, 2.5) if self.tight else 0.0) - self.uneven) * self.m.opt.timestep / 0.02
         e = self.uneven
-        T = RUB * self.radius * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)            # the finger pulls so that the band is as tight as it should be on average
+        T = min(RUB * self.radius, TIGHT) * (e / (math.exp(e) - 1) if abs(e) > 0.05 else 1 - e / 2)            # the finger pulls so that the band is as tight as it should be on average
         q, v, a = self.finger
         lever, rest = self.shape.lever(self.shape.rest + d.qpos[q], self.radius)
         w = -d.qvel[v]                                                 # how fast the finger closes; the motor brakes it
         push = T * max(lever, 0.02) - BRAKE * w if self.turn > 0 and rest < 0.004 else 0.4 * (self.turn - w)
         if self.turn > 0:
             push = min(push, T * max(lever, 0.05))
+        if self.first:                                                 # until the band sits on the skin the finger closes slowly
+            push = min(push, 0.5 * (0.3 + 40 * max(0.0, rest - 0.004) - w))
         if self.loose:                                                 # the band hangs a little loose round the limb
             push = 0.6 * (d.qpos[q] + self.shape.rest - self.shape.closed(self.radius) - LOOSE) - 0.03 * w
         d.ctrl[a] = -float(np.clip(push, -0.3, 0.3))
+        self.first = self.loose or self.turn < 0 or (self.first and not (root > 0.6 * RUB * self.radius and w < 0.1))
         self.tight = T if self.turn > 0 and rest < 0.004 and not self.loose else 0.0
 
     def free_until(self, lo, hi, rolls=(-ROLL, 0.0, ROLL)):
