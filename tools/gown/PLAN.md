@@ -47,3 +47,34 @@ New people, never seen: 510000 to 510159, run once. Impairments (none, limited m
 A part of the script **matters** if leaving it out makes fewer of the same 80 people good, two-sided sign test p below 0.0125 (0.05 over four comparisons).
 
 The robots come next whatever the outcome; their plan is added below before their own test.
+
+## Second test: two robot arms in place of the ideal hands
+
+Naveen asked for this on 23 December: robots after the ideal hands, with the robot, the gripper and the mechanism left to me. Written after the first test's result for the script (135 of 160 good) and before any run on the people below.
+
+**What was chosen, on practice people (500000 to 500047).**
+
+- **Robot: two Sawyer arms**, one on each side of the chair, 0.90 m out and 0.80 m high. In a movements-only search over stand places and clamp shapes the Sawyer kept clear of the person from many places; the shorter Panda followed the path from few and came closer.
+- **Gripper: a wide clamp**, two flat fingers 16 to 17 cm long that close on the gown's shoulder seam, on a 32 cm stem at 105 degrees to the fingers. With a 12 to 20 cm stem the thick wrist came within 3 cm of the shoulder or the head for half of the arms; with 32 cm all twelve kept over 3 cm.
+- **Mechanism: the script asks for the clamp's place and the direction of its fingers** (five numbers). The arm's two spare joints keep its links off the person and the chair. Before the start each arm tries up to 30 postures along the whole expected path and takes the one that stays furthest away. Joints are servos with the real arm's torque limits and 60 percent of its top speeds.
+- **Feeling: the arms are not told how hard the gown presses.** They go by the pull in their own wrists (noise 0.2 N), less the gown's weight, times 2.5. On practice people that number was chosen from 2, 2.5 and 3.
+
+**What changed in the script since the first test**, so both kinds of hands are run with the new one: a try counts as missed only if the arm is neither in the sleeve's middle nor in its cuff; the hand goes back the way it came; up to six tries, a little aside each time; after the last one it lifts away; it never stands still because the cloth lags. The clamp has a body now, so with arms it keeps 4.5 cm off the person instead of 3.
+
+Practice result with these settings, on the 24 people not used for tuning the arms (500024 to 500047): arms 24 of 24 good, ideal hands 22 of 24.
+
+**How a run is judged:** as above, and what the arms themselves press on the person counts in the 10 N.
+
+**People:** new, 510200 to 510319, run once.
+
+| way | setting | people |
+|---|---|---|
+| two arms, by the pull in their wrists | `robot=1` | 120 |
+| ideal hands, told the press on the person | as the script stands | the same 120 |
+| arms told the press on the person | `robot=1,arm_feel=0` | the first 40 |
+| arms that do not yield | `robot=1,soft=0,stop=1e9,calm=0` | the first 40 |
+| arms that see each sleeve 2 cm wrong | `robot=1,blur=0.02` | the first 40 |
+
+**The arms pass** if at least 80 percent of the 120 are good and at least 90 percent stay within 10 N.
+**The arms keep up with the ideal hands** if they are good for at most 5 points fewer of the 120.
+The last three ways are compared with the first on the same 40 people, two-sided sign test, p below 0.017.

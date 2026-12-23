@@ -104,7 +104,7 @@ class Gown(Agent):
             q.solref, q.solimp = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP)
         for k, n in enumerate(names):
             spec.body(n).add_site(name=self.n('s%d' % k), group=4)
-        t = spec.add_tendon(name=self.n('neck'), width=0.004, rgba=[0.2, 0.3, 0.5, 0], limited=1, range=[0, 9.0], solref_limit=list(Sleeve.EDGE_SOLREF), solimp_limit=list(Sleeve.EDGE_SOLIMP))
+        t = spec.add_tendon(name=self.n('neck'), width=0.004, group=4, rgba=[0.2, 0.3, 0.5, 0], limited=1, range=[0, 9.0], solref_limit=list(Sleeve.EDGE_SOLREF), solimp_limit=list(Sleeve.EDGE_SOLIMP))
         neck = spec.body(body_name('neck'))                          # the strap behind the neck, open (9 m long) until ``close_neck``; it goes round the neck, not through it
         shape = next(g for g in neck.geoms if g.type == mujoco.mjtGeom.mjGEOM_CAPSULE)
         w = neck.add_geom(name=self.n('round_neck'), type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[shape.size[0] + 0.004, shape.size[1] + 0.05, 0], group=4, contype=0, conaffinity=0, mass=0, rgba=[0, 0, 0, 0])
@@ -152,7 +152,7 @@ class Gown(Agent):
         if gap > strap:
             return False
         m = self.sim.model
-        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3] = [0, gap], 1
+        m.tendon_range[self.neck], m.tendon_rgba[self.neck, 3], m.tendon_group[self.neck] = [0, gap], 1, 0
         return True
 
     def strap_on_neck(self):

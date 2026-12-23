@@ -11,7 +11,7 @@ from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
 WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02)
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0)
 ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
@@ -52,6 +52,8 @@ class Dresser:
         self.g, self.d, self.take = e.gown, e.sim.data, take
         n = np.random.default_rng([341, number]).normal(size=3)
         self.wrong = w['wrong'] * n / np.linalg.norm(n)
+        n = np.random.default_rng([342, number]).normal(size=(2, 3))
+        self.blur = {s: w['blur'] * v / np.linalg.norm(v) for s, v in zip(SIDES, n)}         # how wrong each sleeve is seen (m)
         self.t, self.now, self.felt, self.peak, self.phase = 0, 0.0, 0.0, 0.0, 'hang'
         self.peaks, self.closed, self.failed = {}, False, False
         self.hand, self.goal, self.width, self.look = {}, {}, {}, {}
@@ -68,7 +70,7 @@ class Dresser:
         return a
 
     def opening(self, s):
-        return self.g.ring(s, self.way['lead']).mean(axis=0)
+        return self.g.ring(s, self.way['lead']).mean(axis=0) + self.blur[s]
 
     # ---------------------------------------------------------------- the hands
     def hang(self):
