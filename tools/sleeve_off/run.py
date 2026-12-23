@@ -80,31 +80,6 @@ def move_arm(u, delta, share):
     u.sim.data.ctrl[h.actuators] = np.where(m.jnt_limited[h.joint_ids], np.clip(h.target_angles, lo, hi), h.target_angles)
 
 
-def aside(u, room, gain=4.0):
-    """Joint movement (rad) that takes the arm's links away from the person where they are closer than ``room`` (m): the push of every
-    close pair, as the joints feel it. The hand's own geoms are left out: the hand has to be close."""
-    m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
-    hand, seg, J, dq = m.site_bodyid[u.ee_site], np.zeros(6), np.zeros((3, m.nv)), np.zeros(len(dof))
-    links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]] not in (0, m.body_weldid[hand])]
-    H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
-    for g in links:
-        near = H[np.linalg.norm(d.geom_xpos[H] - d.geom_xpos[g], axis=1) < m.geom_rbound[H] + m.geom_rbound[g] + room]
-        best, at = room, None
-        for h in near:
-            x = mujoco.mj_geomDistance(m, d, int(g), int(h), room, seg)
-            if x < best:
-                best, at = x, seg.copy()
-        if at is None:
-            continue
-        n = (at[:3] - at[3:]) * (1 if best > 0 else -1)
-        if np.linalg.norm(n) < 1e-9:
-            continue
-        mujoco.mj_jac(m, d, J, None, at[:3], m.geom_bodyid[g])
-        Jn = (n / np.linalg.norm(n)) @ J[:, dof]
-        dq += (room - best) * Jn / (Jn @ Jn + 0.02)
-    return gain * dq
-
-
 def toward(u, t, goal):
     """The action that takes the hand to ``goal``."""
     if t.mobile:
@@ -115,10 +90,8 @@ def toward(u, t, goal):
     J, scale = t.jpos[:, u.robot_dofadr], u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
     act = _damped_pos_ik(J, 2.5 * (goal - d.site_xpos[u.ee_site]), scale)
     if getattr(t, 'room', None):                                        # the links go aside with the movement that leaves the hand where it is
-        dq = aside(u, t.room)
-        free = (dq - J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(3), J @ dq)) / scale
-        act = act + free * min(1.0, 0.8 / max(np.abs(free).max(), 1e-9))
-        act = act / max(1.0, np.abs(act).max())
+        from tools.dressing_path.aside import aside
+        act = aside(u, act, J, scale, t.room, float(np.linalg.norm(goal - d.site_xpos[u.ee_site])))
     return act.astype(np.float32)
 
 
