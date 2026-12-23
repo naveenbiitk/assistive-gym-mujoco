@@ -1,7 +1,7 @@
 """The sleeve script with its settings found by a search, CMA-ES (card 341).
 
     python -m tools.tuned_script.run --search --out folder --workers 8          # goes on where it stopped
-    python -m tools.tuned_script.run --people 401000-401049 --ways hand,folder/best.txt --out rows.csv --workers 8
+    python -m tools.tuned_script.run --people 405000-405299 --each --ways hand,folder/best.txt --out rows.csv --workers 8
     python -m tools.tuned_script.run --summarize rows.csv
 
 Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring (tools/dressing_path/ring.py), and never more than 10 N.
@@ -39,6 +39,7 @@ LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
 FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
 ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
+THREAD = 0.08                                                           # m: the opening goes this far over the hand first (card 343); for 'hand' only when asked: 'hand|thread=0.08'
 # other bodies (card 329): height and thickness of trunk and limbs, times the usual; the arm as usual
 BODIES = {'1.3 times thicker': (1.0, 1.3), '1.6 times thicker': (1.0, 1.6), '1.11 times taller': (1.11, 1.0), '0.89 times as tall': (0.89, 1.0)}
 CONDS.update({k: (k, *v, {}) for k, v in BODIES.items()})
@@ -75,7 +76,7 @@ def episode(job):
         e = np.random.default_rng([341, person]).normal(size=3)
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
-        t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
+        t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread', None if str(way).split('|')[0] == 'hand' else THREAD) or None, more.get('gain', 4.0)
         if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
             e = np.random.default_rng([343, person]).normal(size=3)
             t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])

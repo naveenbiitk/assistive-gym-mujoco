@@ -1,0 +1,601 @@
+robot,cond,way,person,up,peak_n,steps,error,cloth_n,robot_n
+Panda,posture+,hand,405213,0.68,0.73,200,,0.73,0.0
+Panda,posture+,searched,405213,0.693,0.83,200,,0.83,0.0
+Panda,posture+,hand,405243,0.583,55.13,200,,1.34,54.65
+Panda,posture+,searched,405243,0.508,77.15,200,,1.09,76.77
+Panda,posture+,hand,405273,0.708,1.2,200,,1.2,0.0
+Panda,posture+,searched,405273,0.683,1.08,200,,1.08,0.0
+Jaco,small,hand,405211,0.698,0.9,200,,0.9,0.0
+Jaco,small,searched,405211,0.689,1.02,200,,1.02,0.0
+Jaco,small,hand,405241,0.701,0.5,200,,0.5,0.0
+Jaco,small,searched,405241,0.66,0.56,200,,0.56,0.0
+Jaco,small,hand,405271,0.673,0.58,200,,0.58,0.0
+Jaco,small,searched,405271,0.679,0.56,200,,0.56,0.0
+PR2,large,hand,405212,0.671,0.51,200,,0.51,0.0
+PR2,large,searched,405212,0.72,0.67,200,,0.67,0.0
+PR2,large,hand,405242,0.678,0.59,200,,0.59,0.0
+PR2,large,searched,405242,0.699,0.83,200,,0.83,0.0
+PR2,large,hand,405272,0.684,1.26,200,,1.26,0.0
+PR2,large,searched,405272,0.694,1.5,200,,1.5,0.0
+Baxter,nominal,hand,405210,0.674,0.66,200,,0.66,0.0
+Baxter,nominal,searched,405210,0.73,0.81,200,,0.81,0.0
+Baxter,nominal,hand,405240,0.689,0.65,200,,0.65,0.0
+Baxter,nominal,searched,405240,0.694,0.6,200,,0.6,0.0
+Baxter,nominal,hand,405270,0.678,0.92,200,,0.92,0.0
+Baxter,nominal,searched,405270,0.693,0.82,200,,0.82,0.0
+Jaco,small,hand,405001,0.678,0.6,200,,0.6,0.0
+Jaco,small,searched,405001,0.696,2.85,200,,2.85,0.0
+Jaco,small,hand,405031,0.674,2.21,200,,2.21,0.0
+Jaco,small,searched,405031,0.715,1.06,200,,1.06,0.0
+Jaco,small,hand,405061,0.668,0.96,200,,0.96,0.0
+Jaco,small,searched,405061,0.7,0.71,200,,0.71,0.0
+Jaco,small,hand,405091,0.717,1.35,200,,1.35,0.0
+Jaco,small,searched,405091,0.698,1.06,200,,1.06,0.0
+Jaco,small,hand,405121,0.667,0.85,200,,0.85,0.0
+Jaco,small,searched,405121,0.692,0.82,200,,0.82,0.0
+Jaco,small,hand,405151,0.873,1.67,200,,1.67,0.0
+Jaco,small,searched,405151,0.787,1.43,200,,1.43,0.0
+Jaco,small,hand,405181,0.831,1.03,200,,1.03,0.0
+Jaco,small,searched,405181,0.733,0.67,200,,0.67,0.0
+Panda,posture+,hand,405003,0.0,48.41,200,,0.23,48.38
+Panda,posture+,searched,405003,0.0,30.05,200,,0.32,30.01
+Panda,posture+,hand,405033,0.714,1.29,200,,1.29,0.0
+Panda,posture+,searched,405033,0.7,1.64,200,,1.64,0.0
+Panda,posture+,hand,405063,0.725,0.64,200,,0.64,0.0
+Panda,posture+,searched,405063,0.696,0.71,200,,0.71,0.0
+Panda,posture+,hand,405093,0.707,33.33,200,,0.88,33.11
+Panda,posture+,searched,405093,0.713,40.76,200,,0.82,40.41
+Panda,posture+,hand,405123,0.669,81.42,200,,0.57,81.1
+Panda,posture+,searched,405123,0.677,0.51,200,,0.51,0.0
+Panda,posture+,hand,405153,0.67,0.32,200,,0.32,0.0
+Panda,posture+,searched,405153,0.67,0.51,200,,0.51,0.0
+Panda,posture+,hand,405183,0.673,0.92,200,,0.92,0.0
+Panda,posture+,searched,405183,0.711,0.96,200,,0.96,0.0
+Sawyer,posture-,hand,405214,0.686,5.7,200,,5.7,0.0
+Sawyer,posture-,searched,405214,0.809,4.13,200,,4.13,0.0
+Sawyer,posture-,hand,405244,0.67,4.96,200,,4.96,0.0
+Sawyer,posture-,searched,405244,0.694,4.52,200,,4.52,0.0
+Sawyer,posture-,hand,405274,0.704,6.23,200,,6.23,0.0
+Sawyer,posture-,searched,405274,0.736,4.96,200,,4.96,0.0
+Jaco,nominal,hand,405216,0.684,0.74,200,,0.74,0.0
+Jaco,nominal,searched,405216,0.717,0.69,200,,0.69,0.0
+Jaco,nominal,hand,405246,0.678,0.58,200,,0.58,0.0
+Jaco,nominal,searched,405246,0.711,0.98,200,,0.98,0.0
+Jaco,nominal,hand,405276,0.669,0.8,200,,0.8,0.0
+Jaco,nominal,searched,405276,0.712,0.79,200,,0.79,0.0
+Baxter,nominal,hand,405000,0.685,8.8,200,,8.8,0.0
+Baxter,nominal,searched,405000,0.714,10.64,200,,10.64,0.0
+Baxter,nominal,hand,405030,0.0,9.9,200,,9.9,0.0
+Baxter,nominal,searched,405030,0.0,7.38,200,,7.38,0.0
+Baxter,nominal,hand,405060,0.86,1.84,200,,1.84,0.0
+Baxter,nominal,searched,405060,0.787,1.21,200,,1.21,0.0
+Baxter,nominal,hand,405090,0.696,9.85,200,,9.85,0.0
+Baxter,nominal,searched,405090,0.685,0.56,200,,0.56,0.0
+Baxter,nominal,hand,405120,0.685,1.35,200,,1.35,0.0
+Baxter,nominal,searched,405120,0.713,1.27,200,,1.27,0.0
+Baxter,nominal,hand,405150,0.682,0.74,200,,0.74,0.0
+Baxter,nominal,searched,405150,0.71,0.68,200,,0.68,0.0
+Baxter,nominal,hand,405180,0.695,1.05,200,,1.05,0.0
+Baxter,nominal,searched,405180,0.699,0.91,200,,0.91,0.0
+Baxter,elbow bends mid-pull,hand,405215,0.691,5.33,200,,5.33,0.0
+Baxter,elbow bends mid-pull,searched,405215,0.726,5.22,200,,5.22,0.0
+Baxter,elbow bends mid-pull,hand,405245,0.0,7.25,200,,7.25,0.0
+Baxter,elbow bends mid-pull,searched,405245,0.0,7.01,200,,7.01,0.0
+Baxter,elbow bends mid-pull,hand,405275,0.688,6.81,200,,6.81,0.0
+Baxter,elbow bends mid-pull,searched,405275,0.73,5.26,200,,5.26,0.0
+PR2,large,hand,405002,0.695,0.7,200,,0.7,0.0
+PR2,large,searched,405002,0.703,0.71,200,,0.71,0.0
+PR2,large,hand,405032,0.696,0.86,200,,0.86,0.0
+PR2,large,searched,405032,0.698,0.73,200,,0.73,0.0
+PR2,large,hand,405062,0.698,0.51,200,,0.51,0.0
+PR2,large,searched,405062,0.708,0.83,200,,0.83,0.0
+PR2,large,hand,405092,0.688,1.28,200,,1.28,0.0
+PR2,large,searched,405092,0.691,0.83,200,,0.83,0.0
+PR2,large,hand,405122,0.705,3.95,200,,3.95,0.0
+PR2,large,searched,405122,0.699,1.36,200,,1.36,0.0
+PR2,large,hand,405152,0.709,1.66,200,,1.66,0.0
+PR2,large,searched,405152,0.716,1.32,200,,1.32,0.0
+PR2,large,hand,405182,0.716,1.57,200,,1.57,0.0
+PR2,large,searched,405182,0.722,1.26,200,,1.26,0.0
+Sawyer,posture-,hand,405004,0.73,5.02,200,,5.02,0.0
+Sawyer,posture-,searched,405004,0.714,3.04,200,,3.04,0.0
+Sawyer,posture-,hand,405034,0.869,2.65,200,,2.65,0.0
+Sawyer,posture-,searched,405034,0.703,1.36,200,,1.36,0.0
+Sawyer,posture-,hand,405064,0.68,6.55,200,,6.55,0.0
+Sawyer,posture-,searched,405064,0.732,5.19,200,,5.19,0.0
+Sawyer,posture-,hand,405094,0.69,4.11,200,,4.11,0.0
+Sawyer,posture-,searched,405094,0.698,2.45,200,,2.45,0.0
+Sawyer,posture-,hand,405124,0.691,5.1,200,,5.1,0.0
+Sawyer,posture-,searched,405124,0.684,3.98,200,,3.98,0.0
+Sawyer,posture-,hand,405154,0.688,4.34,200,,4.34,0.0
+Sawyer,posture-,searched,405154,0.731,1.53,200,,1.53,0.0
+Sawyer,posture-,hand,405184,0.833,2.8,200,,2.8,0.0
+Sawyer,posture-,searched,405184,0.715,1.02,200,,1.02,0.0
+PR2,small,hand,405217,0.767,0.87,200,,0.87,0.0
+PR2,small,searched,405217,0.689,0.71,200,,0.71,0.0
+PR2,small,hand,405247,0.776,0.86,200,,0.86,0.0
+PR2,small,searched,405247,0.673,0.62,200,,0.62,0.0
+PR2,small,hand,405277,0.708,0.73,200,,0.73,0.0
+PR2,small,searched,405277,0.698,0.58,200,,0.58,0.0
+Panda,large,hand,405218,0.872,1.41,200,,1.41,0.0
+Panda,large,searched,405218,0.684,0.69,200,,0.69,0.0
+Panda,large,hand,405248,0.993,55.41,200,,6.65,52.28
+Panda,large,searched,405248,0.732,1.79,200,,1.79,0.0
+Panda,large,hand,405278,0.689,2.47,200,,2.47,0.0
+Panda,large,searched,405278,0.706,1.38,200,,1.38,0.0
+Baxter,elbow bends mid-pull,hand,405005,0.748,8.61,200,,8.61,0.0
+Baxter,elbow bends mid-pull,searched,405005,0.712,13.11,200,,13.11,0.0
+Baxter,elbow bends mid-pull,hand,405035,0.686,3.82,200,,3.82,0.0
+Baxter,elbow bends mid-pull,searched,405035,0.722,2.62,200,,2.62,0.0
+Baxter,elbow bends mid-pull,hand,405065,0.0,188.12,200,,79.97,115.16
+Baxter,elbow bends mid-pull,searched,405065,0.0,153.03,200,,104.64,103.56
+Baxter,elbow bends mid-pull,hand,405095,0.669,3.25,200,,3.25,0.0
+Baxter,elbow bends mid-pull,searched,405095,0.768,1.19,200,,1.19,0.0
+Baxter,elbow bends mid-pull,hand,405125,0.666,4.08,200,,4.08,0.0
+Baxter,elbow bends mid-pull,searched,405125,0.877,2.2,200,,2.2,0.0
+Baxter,elbow bends mid-pull,hand,405155,0.67,6.78,200,,6.78,0.0
+Baxter,elbow bends mid-pull,searched,405155,0.706,3.21,200,,3.21,0.0
+Baxter,elbow bends mid-pull,hand,405185,0.687,5.66,200,,5.66,0.0
+Baxter,elbow bends mid-pull,searched,405185,0.851,4.25,200,,4.25,0.0
+Jaco,nominal,hand,405006,0.697,1.37,200,,1.37,0.0
+Jaco,nominal,searched,405006,0.707,1.75,200,,1.75,0.0
+Jaco,nominal,hand,405036,0.694,0.81,200,,0.81,0.0
+Jaco,nominal,searched,405036,0.693,0.95,200,,0.95,0.0
+Jaco,nominal,hand,405066,0.724,0.78,200,,0.78,0.0
+Jaco,nominal,searched,405066,0.684,0.7,200,,0.7,0.0
+Jaco,nominal,hand,405096,0.67,0.9,200,,0.9,0.0
+Jaco,nominal,searched,405096,0.701,0.82,200,,0.82,0.0
+Jaco,nominal,hand,405126,0.693,1.01,200,,1.01,0.0
+Jaco,nominal,searched,405126,0.702,0.86,200,,0.86,0.0
+Jaco,nominal,hand,405156,0.681,0.95,200,,0.95,0.0
+Jaco,nominal,searched,405156,0.695,0.97,200,,0.97,0.0
+Jaco,nominal,hand,405186,0.688,0.84,200,,0.84,0.0
+Jaco,nominal,searched,405186,0.72,0.69,200,,0.69,0.0
+Panda,large,hand,405008,0.673,1.88,200,,1.88,0.0
+Panda,large,searched,405008,0.695,1.51,200,,1.51,0.0
+Panda,large,hand,405038,0.68,1.37,200,,1.37,0.0
+Panda,large,searched,405038,0.709,0.91,200,,0.91,0.0
+Panda,large,hand,405068,0.692,1.98,200,,1.98,0.0
+Panda,large,searched,405068,0.686,1.84,200,,1.84,0.0
+Panda,large,hand,405098,0.464,42.45,200,,3.93,41.32
+Panda,large,searched,405098,0.455,34.28,200,,3.08,33.63
+Panda,large,hand,405128,0.7,0.87,200,,0.87,0.0
+Panda,large,searched,405128,0.715,0.79,200,,0.79,0.0
+Panda,large,hand,405158,0.701,1.68,200,,1.68,0.0
+Panda,large,searched,405158,0.7,1.57,200,,1.57,0.0
+Panda,large,hand,405188,0.549,32.31,200,,3.47,29.97
+Panda,large,searched,405188,0.555,32.57,200,,2.53,31.88
+PR2,small,hand,405007,0.859,1.63,200,,1.63,0.0
+PR2,small,searched,405007,0.708,0.61,200,,0.61,0.0
+PR2,small,hand,405037,0.678,0.5,200,,0.5,0.0
+PR2,small,searched,405037,0.688,0.68,200,,0.68,0.0
+PR2,small,hand,405067,0.684,2.0,200,,2.0,0.0
+PR2,small,searched,405067,0.689,4.19,200,,4.19,0.0
+PR2,small,hand,405097,0.712,1.02,200,,1.02,0.0
+PR2,small,searched,405097,0.709,0.92,200,,0.92,0.0
+PR2,small,hand,405127,0.704,0.69,200,,0.69,0.0
+PR2,small,searched,405127,0.696,0.63,200,,0.63,0.0
+PR2,small,hand,405157,0.719,0.82,200,,0.82,0.0
+PR2,small,searched,405157,0.671,0.76,200,,0.76,0.0
+PR2,small,hand,405187,0.702,0.5,200,,0.5,0.0
+PR2,small,searched,405187,0.681,0.52,200,,0.52,0.0
+Sawyer,posture+,hand,405219,0.685,0.85,200,,0.85,0.0
+Sawyer,posture+,searched,405219,0.671,0.82,200,,0.82,0.0
+Sawyer,posture+,hand,405249,0.674,0.54,200,,0.54,0.0
+Sawyer,posture+,searched,405249,0.686,0.57,200,,0.57,0.0
+Sawyer,posture+,hand,405279,0.736,1.15,200,,1.15,0.0
+Sawyer,posture+,searched,405279,0.656,0.82,200,,0.82,0.0
+Baxter,posture-,hand,405220,0.682,5.25,200,,5.25,0.0
+Baxter,posture-,searched,405220,0.718,4.33,200,,4.33,0.0
+Baxter,posture-,hand,405250,0.693,4.73,200,,4.73,0.0
+Baxter,posture-,searched,405250,0.766,3.43,200,,3.43,0.0
+Baxter,posture-,hand,405280,0.695,2.39,200,,2.39,0.0
+Baxter,posture-,searched,405280,0.72,9.54,200,,9.54,0.0
+Jaco,elbow bends mid-pull,hand,405221,0.69,6.0,200,,6.0,0.0
+Jaco,elbow bends mid-pull,searched,405221,0.718,4.54,200,,4.54,0.0
+Jaco,elbow bends mid-pull,hand,405251,0.701,3.43,200,,3.43,0.0
+Jaco,elbow bends mid-pull,searched,405251,0.712,1.34,200,,1.34,0.0
+Jaco,elbow bends mid-pull,hand,405281,0.699,2.54,200,,2.54,0.0
+Jaco,elbow bends mid-pull,searched,405281,0.727,1.16,200,,1.16,0.0
+Panda,small,hand,405223,0.543,31.03,200,,1.44,29.77
+Panda,small,searched,405223,0.55,28.03,200,,1.29,26.87
+Panda,small,hand,405253,0.694,0.68,200,,0.68,0.0
+Panda,small,searched,405253,0.686,0.57,200,,0.57,0.0
+Panda,small,hand,405283,0.689,1.0,200,,1.0,0.0
+Panda,small,searched,405283,0.696,1.29,200,,1.29,0.0
+PR2,nominal,hand,405222,0.707,1.12,200,,1.12,0.0
+PR2,nominal,searched,405222,0.697,1.19,200,,1.19,0.0
+PR2,nominal,hand,405252,0.696,0.66,200,,0.66,0.0
+PR2,nominal,searched,405252,0.698,0.63,200,,0.63,0.0
+PR2,nominal,hand,405282,0.712,1.15,200,,1.15,0.0
+PR2,nominal,searched,405282,0.683,0.76,200,,0.76,0.0
+Jaco,elbow bends mid-pull,hand,405011,0.704,4.22,200,,4.22,0.0
+Jaco,elbow bends mid-pull,searched,405011,0.71,2.03,200,,2.03,0.0
+Jaco,elbow bends mid-pull,hand,405041,0.685,36.91,200,,3.93,33.35
+Jaco,elbow bends mid-pull,searched,405041,0.883,2.0,200,,2.0,0.0
+Jaco,elbow bends mid-pull,hand,405071,0.685,6.64,200,,6.64,0.0
+Jaco,elbow bends mid-pull,searched,405071,0.7,4.18,200,,4.18,0.0
+Jaco,elbow bends mid-pull,hand,405101,0.94,6.51,200,,6.51,0.0
+Jaco,elbow bends mid-pull,searched,405101,0.737,6.09,200,,6.09,0.0
+Jaco,elbow bends mid-pull,hand,405131,0.679,4.9,200,,4.9,0.0
+Jaco,elbow bends mid-pull,searched,405131,0.7,3.82,200,,3.82,0.0
+Jaco,elbow bends mid-pull,hand,405161,0.8,5.65,200,,5.65,0.0
+Jaco,elbow bends mid-pull,searched,405161,0.72,4.42,200,,4.42,0.0
+Jaco,elbow bends mid-pull,hand,405191,0.687,40.68,200,,4.56,37.35
+Jaco,elbow bends mid-pull,searched,405191,0.794,3.86,200,,3.86,0.0
+Baxter,posture-,hand,405010,0.706,2.19,200,,2.19,0.0
+Baxter,posture-,searched,405010,0.705,1.25,200,,1.25,0.0
+Baxter,posture-,hand,405040,0.703,2.66,200,,2.66,0.0
+Baxter,posture-,searched,405040,0.721,1.52,200,,1.52,0.0
+Baxter,posture-,hand,405070,0.696,4.48,200,,4.48,0.0
+Baxter,posture-,searched,405070,0.694,2.92,200,,2.92,0.0
+Baxter,posture-,hand,405100,0.694,2.41,200,,2.41,0.0
+Baxter,posture-,searched,405100,0.739,1.4,200,,1.4,0.0
+Baxter,posture-,hand,405130,0.697,3.37,200,,3.37,0.0
+Baxter,posture-,searched,405130,0.87,2.29,200,,2.29,0.0
+Baxter,posture-,hand,405160,0.703,5.19,200,,5.19,0.0
+Baxter,posture-,searched,405160,0.743,4.09,200,,4.09,0.0
+Baxter,posture-,hand,405190,0.703,2.9,200,,2.9,0.0
+Baxter,posture-,searched,405190,0.719,1.16,200,,1.16,0.0
+Panda,small,hand,405013,0.59,33.17,200,,2.23,31.08
+Panda,small,searched,405013,0.543,34.87,200,,0.78,34.18
+Panda,small,hand,405043,0.694,0.58,200,,0.58,0.0
+Panda,small,searched,405043,0.686,0.63,200,,0.63,0.0
+Panda,small,hand,405073,0.675,0.7,200,,0.7,0.0
+Panda,small,searched,405073,0.686,0.61,200,,0.61,0.0
+Panda,small,hand,405103,0.688,2.52,200,,2.52,0.0
+Panda,small,searched,405103,0.61,34.67,200,,1.19,33.74
+Panda,small,hand,405133,0.699,0.58,200,,0.58,0.0
+Panda,small,searched,405133,0.684,0.69,200,,0.69,0.0
+Panda,small,hand,405163,0.697,0.79,200,,0.79,0.0
+Panda,small,searched,405163,0.688,0.94,200,,0.94,0.0
+Panda,small,hand,405193,0.694,0.74,200,,0.74,0.0
+Panda,small,searched,405193,0.691,0.84,200,,0.84,0.0
+Sawyer,posture+,hand,405009,0.67,0.55,200,,0.55,0.0
+Sawyer,posture+,searched,405009,0.678,0.55,200,,0.55,0.0
+Sawyer,posture+,hand,405039,0.68,0.61,200,,0.61,0.0
+Sawyer,posture+,searched,405039,0.69,0.77,200,,0.77,0.0
+Sawyer,posture+,hand,405069,0.0,0.34,200,,0.34,0.0
+Sawyer,posture+,searched,405069,0.0,0.3,200,,0.3,0.0
+Sawyer,posture+,hand,405099,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,0.0,0.0
+Sawyer,posture+,searched,405099,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,0.0,0.0
+Sawyer,posture+,hand,405129,0.664,0.45,200,,0.45,0.0
+Sawyer,posture+,searched,405129,0.685,0.44,200,,0.44,0.0
+Sawyer,posture+,hand,405159,0.695,1.18,200,,1.18,0.0
+Sawyer,posture+,searched,405159,0.696,1.08,200,,1.08,0.0
+Sawyer,posture+,hand,405189,0.675,0.5,200,,0.5,0.0
+Sawyer,posture+,searched,405189,0.682,0.36,200,,0.36,0.0
+Sawyer,large,hand,405224,0.686,0.58,200,,0.58,0.0
+Sawyer,large,searched,405224,0.695,0.7,200,,0.7,0.0
+Sawyer,large,hand,405254,0.684,0.78,200,,0.78,0.0
+Sawyer,large,searched,405254,0.685,0.62,200,,0.62,0.0
+Sawyer,large,hand,405284,0.688,0.58,200,,0.58,0.0
+Sawyer,large,searched,405284,0.688,0.64,200,,0.64,0.0
+Jaco,posture-,hand,405226,0.682,3.42,200,,3.42,0.0
+Jaco,posture-,searched,405226,0.732,1.42,200,,1.42,0.0
+Jaco,posture-,hand,405256,0.702,5.54,200,,5.54,0.0
+Jaco,posture-,searched,405256,0.703,4.74,200,,4.74,0.0
+Jaco,posture-,hand,405286,0.671,5.08,200,,5.08,0.0
+Jaco,posture-,searched,405286,0.714,3.49,200,,3.49,0.0
+Baxter,posture+,hand,405225,0.717,1.15,200,,1.15,0.0
+Baxter,posture+,searched,405225,0.724,1.05,200,,1.05,0.0
+Baxter,posture+,hand,405255,0.753,1.04,200,,1.04,0.0
+Baxter,posture+,searched,405255,0.7,0.84,200,,0.84,0.0
+Baxter,posture+,hand,405285,0.692,0.93,200,,0.93,0.0
+Baxter,posture+,searched,405285,0.699,0.7,200,,0.7,0.0
+PR2,elbow bends mid-pull,hand,405227,0.687,8.51,200,,8.51,0.0
+PR2,elbow bends mid-pull,searched,405227,0.741,7.19,200,,7.19,0.0
+PR2,elbow bends mid-pull,hand,405257,0.666,3.59,200,,3.59,0.0
+PR2,elbow bends mid-pull,searched,405257,0.706,1.42,200,,1.42,0.0
+PR2,elbow bends mid-pull,hand,405287,0.69,7.36,200,,7.36,0.0
+PR2,elbow bends mid-pull,searched,405287,0.722,5.81,200,,5.81,0.0
+Sawyer,large,hand,405014,0.688,0.84,200,,0.84,0.0
+Sawyer,large,searched,405014,0.695,1.41,200,,1.41,0.0
+Sawyer,large,hand,405044,0.688,1.42,200,,1.42,0.0
+Sawyer,large,searched,405044,0.677,1.31,200,,1.31,0.0
+Sawyer,large,hand,405074,0.71,1.13,200,,1.13,0.0
+Sawyer,large,searched,405074,0.714,1.18,200,,1.18,0.0
+Sawyer,large,hand,405104,0.731,1.09,200,,1.09,0.0
+Sawyer,large,searched,405104,0.706,0.73,200,,0.73,0.0
+Sawyer,large,hand,405134,0.721,2.01,200,,2.01,0.0
+Sawyer,large,searched,405134,0.685,2.09,200,,2.09,0.0
+Sawyer,large,hand,405164,0.667,1.18,200,,1.18,0.0
+Sawyer,large,searched,405164,0.695,1.27,200,,1.27,0.0
+Sawyer,large,hand,405194,0.7,2.02,200,,2.02,0.0
+Sawyer,large,searched,405194,0.704,1.5,200,,1.5,0.0
+PR2,nominal,hand,405012,0.865,3.0,200,,3.0,0.0
+PR2,nominal,searched,405012,0.786,1.83,200,,1.83,0.0
+PR2,nominal,hand,405042,0.679,9.31,200,,9.31,0.0
+PR2,nominal,searched,405042,0.741,14.15,200,,14.15,0.0
+PR2,nominal,hand,405072,0.717,1.99,200,,1.99,0.0
+PR2,nominal,searched,405072,0.762,1.71,200,,1.71,0.0
+PR2,nominal,hand,405102,0.667,0.66,200,,0.66,0.0
+PR2,nominal,searched,405102,0.709,0.75,200,,0.75,0.0
+PR2,nominal,hand,405132,0.672,0.56,200,,0.56,0.0
+PR2,nominal,searched,405132,0.697,0.67,200,,0.67,0.0
+PR2,nominal,hand,405162,0.703,0.8,200,,0.8,0.0
+PR2,nominal,searched,405162,0.685,0.64,200,,0.64,0.0
+PR2,nominal,hand,405192,0.686,0.8,200,,0.8,0.0
+PR2,nominal,searched,405192,0.677,0.67,200,,0.67,0.0
+Jaco,posture-,hand,405016,0.684,2.13,200,,2.13,0.0
+Jaco,posture-,searched,405016,0.743,1.19,200,,1.19,0.0
+Jaco,posture-,hand,405046,0.694,4.56,200,,4.56,0.0
+Jaco,posture-,searched,405046,0.701,3.08,200,,3.08,0.0
+Jaco,posture-,hand,405076,0.69,5.37,200,,5.37,0.0
+Jaco,posture-,searched,405076,0.743,3.97,200,,3.97,0.0
+Jaco,posture-,hand,405106,0.673,3.39,200,,3.39,0.0
+Jaco,posture-,searched,405106,0.734,2.16,200,,2.16,0.0
+Jaco,posture-,hand,405136,0.685,49.59,200,,6.17,47.43
+Jaco,posture-,searched,405136,0.716,48.97,200,,6.85,47.39
+Jaco,posture-,hand,405166,0.689,3.42,200,,3.42,0.0
+Jaco,posture-,searched,405166,0.703,2.41,200,,2.41,0.0
+Jaco,posture-,hand,405196,0.686,3.79,200,,3.79,0.0
+Jaco,posture-,searched,405196,0.704,2.82,200,,2.82,0.0
+Panda,nominal,hand,405228,0.514,36.68,200,,1.89,35.81
+Panda,nominal,searched,405228,0.504,30.99,200,,1.03,30.1
+Panda,nominal,hand,405258,0.853,1.01,200,,1.01,0.0
+Panda,nominal,searched,405258,0.821,0.86,200,,0.86,0.0
+Panda,nominal,hand,405288,0.708,0.71,200,,0.71,0.0
+Panda,nominal,searched,405288,0.696,0.81,200,,0.81,0.0
+Sawyer,small,hand,405229,0.675,0.95,200,,0.95,0.0
+Sawyer,small,searched,405229,0.742,1.02,200,,1.02,0.0
+Sawyer,small,hand,405259,0.662,0.5,200,,0.5,0.0
+Sawyer,small,searched,405259,0.706,0.57,200,,0.57,0.0
+Sawyer,small,hand,405289,0.786,0.79,200,,0.79,0.0
+Sawyer,small,searched,405289,0.686,0.51,200,,0.51,0.0
+Panda,nominal,hand,405018,0.69,1.09,200,,1.09,0.0
+Panda,nominal,searched,405018,0.692,0.99,200,,0.99,0.0
+Panda,nominal,hand,405048,0.606,49.65,200,,2.29,47.5
+Panda,nominal,searched,405048,0.561,49.52,200,,1.6,48.21
+Panda,nominal,hand,405078,0.679,1.37,200,,1.37,0.0
+Panda,nominal,searched,405078,0.7,0.92,200,,0.92,0.0
+Panda,nominal,hand,405108,0.688,0.78,200,,0.78,0.0
+Panda,nominal,searched,405108,0.795,1.16,200,,1.16,0.0
+Panda,nominal,hand,405138,0.722,0.97,200,,0.97,0.0
+Panda,nominal,searched,405138,0.72,1.07,200,,1.07,0.0
+Panda,nominal,hand,405168,0.667,0.93,200,,0.93,0.0
+Panda,nominal,searched,405168,0.691,0.87,200,,0.87,0.0
+Panda,nominal,hand,405198,0.728,0.77,200,,0.77,0.0
+Panda,nominal,searched,405198,0.737,0.75,200,,0.75,0.0
+PR2,elbow bends mid-pull,hand,405017,0.697,5.68,200,,5.68,0.0
+PR2,elbow bends mid-pull,searched,405017,0.826,4.4,200,,4.4,0.0
+PR2,elbow bends mid-pull,hand,405047,0.692,3.78,200,,3.78,0.0
+PR2,elbow bends mid-pull,searched,405047,0.702,1.75,200,,1.75,0.0
+PR2,elbow bends mid-pull,hand,405077,0.682,5.44,200,,5.44,0.0
+PR2,elbow bends mid-pull,searched,405077,0.727,2.45,200,,2.45,0.0
+PR2,elbow bends mid-pull,hand,405107,0.677,4.61,200,,4.61,0.0
+PR2,elbow bends mid-pull,searched,405107,0.739,2.71,200,,2.71,0.0
+PR2,elbow bends mid-pull,hand,405137,0.672,4.28,200,,4.28,0.0
+PR2,elbow bends mid-pull,searched,405137,0.711,3.12,200,,3.12,0.0
+PR2,elbow bends mid-pull,hand,405167,0.7,4.95,200,,4.95,0.0
+PR2,elbow bends mid-pull,searched,405167,0.725,2.84,200,,2.84,0.0
+PR2,elbow bends mid-pull,hand,405197,0.68,4.75,200,,4.75,0.0
+PR2,elbow bends mid-pull,searched,405197,0.712,3.38,200,,3.38,0.0
+Baxter,large,hand,405230,0.68,0.66,200,,0.66,0.0
+Baxter,large,searched,405230,0.687,0.5,200,,0.5,0.0
+Baxter,large,hand,405260,0.751,1.12,200,,1.12,0.0
+Baxter,large,searched,405260,0.714,0.86,200,,0.86,0.0
+Baxter,large,hand,405290,0.0,0.16,200,,0.16,0.0
+Baxter,large,searched,405290,0.0,0.19,200,,0.19,0.0
+Jaco,posture+,hand,405021,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0
+Jaco,posture+,searched,405021,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0
+Jaco,posture+,hand,405051,0.722,1.05,200,,1.05,0.0
+Jaco,posture+,searched,405051,0.655,0.85,200,,0.85,0.0
+Jaco,posture+,hand,405081,0.692,0.94,200,,0.94,0.0
+Jaco,posture+,searched,405081,0.658,0.69,200,,0.69,0.0
+Jaco,posture+,hand,405111,0.677,0.8,200,,0.8,0.0
+Jaco,posture+,searched,405111,0.687,0.81,200,,0.81,0.0
+Jaco,posture+,hand,405141,0.687,0.74,200,,0.74,0.0
+Jaco,posture+,searched,405141,0.628,0.58,200,,0.58,0.0
+Jaco,posture+,hand,405171,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0
+Jaco,posture+,searched,405171,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0
+Jaco,posture+,hand,405201,0.692,0.78,200,,0.78,0.0
+Jaco,posture+,searched,405201,0.706,0.72,200,,0.72,0.0
+Jaco,posture+,hand,405231,0.693,0.99,200,,0.99,0.0
+Jaco,posture+,searched,405231,0.767,1.09,200,,1.09,0.0
+Jaco,posture+,hand,405261,0.681,0.82,200,,0.82,0.0
+Jaco,posture+,searched,405261,0.695,0.83,200,,0.83,0.0
+Jaco,posture+,hand,405291,0.741,1.06,200,,1.06,0.0
+Jaco,posture+,searched,405291,0.739,0.94,200,,0.94,0.0
+Sawyer,small,hand,405019,0.685,0.63,200,,0.63,0.0
+Sawyer,small,searched,405019,0.651,0.64,200,,0.64,0.0
+Sawyer,small,hand,405049,0.686,0.6,200,,0.6,0.0
+Sawyer,small,searched,405049,0.689,0.51,200,,0.51,0.0
+Sawyer,small,hand,405079,0.685,0.67,200,,0.67,0.0
+Sawyer,small,searched,405079,0.704,0.54,200,,0.54,0.0
+Sawyer,small,hand,405109,0.713,0.76,200,,0.76,0.0
+Sawyer,small,searched,405109,0.711,0.68,200,,0.68,0.0
+Sawyer,small,hand,405139,0.686,0.82,200,,0.82,0.0
+Sawyer,small,searched,405139,0.703,1.01,200,,1.01,0.0
+Sawyer,small,hand,405169,0.673,0.59,200,,0.59,0.0
+Sawyer,small,searched,405169,0.693,0.88,200,,0.88,0.0
+Sawyer,small,hand,405199,0.73,0.67,200,,0.67,0.0
+Sawyer,small,searched,405199,0.723,0.84,200,,0.84,0.0
+PR2,posture-,hand,405232,0.702,4.58,200,,4.58,0.0
+PR2,posture-,searched,405232,0.855,2.04,200,,2.04,0.0
+PR2,posture-,hand,405262,0.68,2.64,200,,2.64,0.0
+PR2,posture-,searched,405262,0.698,1.48,200,,1.48,0.0
+PR2,posture-,hand,405292,0.939,4.81,200,,4.81,0.0
+PR2,posture-,searched,405292,0.734,8.92,200,,8.92,0.0
+Panda,elbow bends mid-pull,hand,405233,0.605,47.63,200,,8.71,39.95
+Panda,elbow bends mid-pull,searched,405233,0.633,51.42,200,,7.02,47.02
+Panda,elbow bends mid-pull,hand,405263,0.682,35.86,200,,4.53,31.38
+Panda,elbow bends mid-pull,searched,405263,0.735,3.26,200,,3.26,0.0
+Panda,elbow bends mid-pull,hand,405293,0.678,3.09,200,,3.09,0.0
+Panda,elbow bends mid-pull,searched,405293,0.701,1.26,200,,1.26,0.0
+Baxter,large,hand,405020,0.835,2.71,200,,2.71,0.0
+Baxter,large,searched,405020,0.696,1.66,200,,1.66,0.0
+Baxter,large,hand,405050,0.67,5.38,200,,5.38,0.0
+Baxter,large,searched,405050,0.694,4.52,200,,4.52,0.0
+Baxter,large,hand,405080,0.702,16.94,200,,16.94,0.0
+Baxter,large,searched,405080,0.738,16.94,200,,16.94,0.0
+Baxter,large,hand,405110,0.689,0.89,200,,0.89,0.0
+Baxter,large,searched,405110,0.722,0.7,200,,0.7,0.0
+Baxter,large,hand,405140,0.685,1.47,200,,1.47,0.0
+Baxter,large,searched,405140,0.686,0.53,200,,0.53,0.0
+Baxter,large,hand,405170,0.687,0.95,200,,0.95,0.0
+Baxter,large,searched,405170,0.707,0.71,200,,0.71,0.0
+Baxter,large,hand,405200,0.0,27.44,200,,27.44,0.0
+Baxter,large,searched,405200,0.0,11.56,200,,11.56,0.0
+Sawyer,nominal,hand,405234,0.7,1.38,200,,1.38,0.0
+Sawyer,nominal,searched,405234,0.72,1.29,200,,1.29,0.0
+Sawyer,nominal,hand,405264,0.693,0.57,200,,0.57,0.0
+Sawyer,nominal,searched,405264,0.701,0.95,200,,0.95,0.0
+Sawyer,nominal,hand,405294,0.68,0.78,200,,0.78,0.0
+Sawyer,nominal,searched,405294,0.696,0.98,200,,0.98,0.0
+Baxter,small,hand,405235,0.698,0.61,200,,0.61,0.0
+Baxter,small,searched,405235,0.714,0.67,200,,0.67,0.0
+Baxter,small,hand,405265,0.674,0.78,200,,0.78,0.0
+Baxter,small,searched,405265,0.692,0.65,200,,0.65,0.0
+Baxter,small,hand,405295,0.685,0.77,200,,0.77,0.0
+Baxter,small,searched,405295,0.709,0.81,200,,0.81,0.0
+PR2,posture-,hand,405022,0.702,4.19,200,,4.19,0.0
+PR2,posture-,searched,405022,0.702,1.9,200,,1.9,0.0
+PR2,posture-,hand,405052,0.688,3.48,200,,3.48,0.0
+PR2,posture-,searched,405052,0.704,2.24,200,,2.24,0.0
+PR2,posture-,hand,405082,0.689,4.38,200,,4.38,0.0
+PR2,posture-,searched,405082,0.745,3.5,200,,3.5,0.0
+PR2,posture-,hand,405112,0.688,6.43,200,,6.43,0.0
+PR2,posture-,searched,405112,0.706,4.98,200,,4.98,0.0
+PR2,posture-,hand,405142,0.685,12.95,200,,12.95,0.0
+PR2,posture-,searched,405142,0.734,20.61,200,,20.61,0.0
+PR2,posture-,hand,405172,0.703,1.7,200,,1.7,0.0
+PR2,posture-,searched,405172,0.69,0.87,200,,0.87,0.0
+PR2,posture-,hand,405202,0.943,2.57,200,,2.57,0.0
+PR2,posture-,searched,405202,0.703,0.97,200,,0.97,0.0
+Jaco,large,hand,405236,0.698,0.74,200,,0.74,0.0
+Jaco,large,searched,405236,0.691,0.75,200,,0.75,0.0
+Jaco,large,hand,405266,0.686,0.93,200,,0.93,0.0
+Jaco,large,searched,405266,0.688,0.73,200,,0.73,0.0
+Jaco,large,hand,405296,0.695,0.65,200,,0.65,0.0
+Jaco,large,searched,405296,0.679,0.87,200,,0.87,0.0
+Sawyer,nominal,hand,405024,0.712,2.28,200,,2.28,0.0
+Sawyer,nominal,searched,405024,0.685,2.02,200,,2.02,0.0
+Sawyer,nominal,hand,405054,0.683,1.11,200,,1.11,0.0
+Sawyer,nominal,searched,405054,0.69,0.8,200,,0.8,0.0
+Sawyer,nominal,hand,405084,0.699,0.7,200,,0.7,0.0
+Sawyer,nominal,searched,405084,0.703,0.57,200,,0.57,0.0
+Sawyer,nominal,hand,405114,0.73,1.05,200,,1.05,0.0
+Sawyer,nominal,searched,405114,0.689,1.56,200,,1.56,0.0
+Sawyer,nominal,hand,405144,0.667,0.68,200,,0.68,0.0
+Sawyer,nominal,searched,405144,0.734,0.75,200,,0.75,0.0
+Sawyer,nominal,hand,405174,0.829,1.59,200,,1.59,0.0
+Sawyer,nominal,searched,405174,0.698,0.67,200,,0.67,0.0
+Sawyer,nominal,hand,405204,0.691,0.71,200,,0.71,0.0
+Sawyer,nominal,searched,405204,0.7,0.69,200,,0.69,0.0
+Baxter,posture+,hand,405015,0.0,0.11,200,,0.11,0.0
+Baxter,posture+,searched,405015,0.0,0.11,200,,0.11,0.0
+Baxter,posture+,hand,405045,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,0.0,0.0
+Baxter,posture+,searched,405045,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,0.0,0.0
+Baxter,posture+,hand,405075,0.692,1.13,200,,1.13,0.0
+Baxter,posture+,searched,405075,0.659,0.87,200,,0.87,0.0
+Baxter,posture+,hand,405105,0.678,0.93,200,,0.93,0.0
+Baxter,posture+,searched,405105,0.695,0.97,200,,0.97,0.0
+Baxter,posture+,hand,405135,0.68,0.77,200,,0.77,0.0
+Baxter,posture+,searched,405135,0.696,1.0,200,,1.0,0.0
+Baxter,posture+,hand,405165,0.678,0.83,200,,0.83,0.0
+Baxter,posture+,searched,405165,0.623,0.48,200,,0.48,0.0
+Baxter,posture+,hand,405195,0.674,0.45,200,,0.45,0.0
+Baxter,posture+,searched,405195,0.695,0.47,200,,0.47,0.0
+Panda,elbow bends mid-pull,hand,405023,0.688,29.21,200,,7.42,27.15
+Panda,elbow bends mid-pull,searched,405023,0.85,21.15,200,,5.01,17.65
+Panda,elbow bends mid-pull,hand,405053,0.867,5.56,200,,5.56,0.0
+Panda,elbow bends mid-pull,searched,405053,0.863,4.57,200,,4.57,0.0
+Panda,elbow bends mid-pull,hand,405083,0.666,2.87,200,,2.87,0.0
+Panda,elbow bends mid-pull,searched,405083,0.736,1.57,200,,1.57,0.0
+Panda,elbow bends mid-pull,hand,405113,0.464,5.48,200,,5.48,0.0
+Panda,elbow bends mid-pull,searched,405113,0.743,4.78,200,,4.78,0.0
+Panda,elbow bends mid-pull,hand,405143,0.687,30.55,200,,5.5,25.3
+Panda,elbow bends mid-pull,searched,405143,0.836,74.24,200,,4.68,70.03
+Panda,elbow bends mid-pull,hand,405173,0.882,3.56,200,,3.56,0.0
+Panda,elbow bends mid-pull,searched,405173,0.709,1.36,200,,1.36,0.0
+Panda,elbow bends mid-pull,hand,405203,0.683,3.58,200,,3.58,0.0
+Panda,elbow bends mid-pull,searched,405203,0.712,2.27,200,,2.27,0.0
+Jaco,large,hand,405026,0.735,1.21,200,,1.21,0.0
+Jaco,large,searched,405026,0.684,0.9,200,,0.9,0.0
+Jaco,large,hand,405056,0.679,2.21,200,,2.21,0.0
+Jaco,large,searched,405056,0.693,2.02,200,,2.02,0.0
+Jaco,large,hand,405086,0.696,0.72,200,,0.72,0.0
+Jaco,large,searched,405086,0.688,0.58,200,,0.58,0.0
+Jaco,large,hand,405116,0.681,1.03,200,,1.03,0.0
+Jaco,large,searched,405116,0.729,1.15,200,,1.15,0.0
+Jaco,large,hand,405146,0.724,1.33,200,,1.33,0.0
+Jaco,large,searched,405146,0.7,1.42,200,,1.42,0.0
+Jaco,large,hand,405176,0.718,3.67,200,,3.67,0.0
+Jaco,large,searched,405176,0.689,2.34,200,,2.34,0.0
+Jaco,large,hand,405206,0.923,2.29,200,,2.29,0.0
+Jaco,large,searched,405206,0.738,0.93,200,,0.93,0.0
+Baxter,small,hand,405025,0.681,0.81,200,,0.81,0.0
+Baxter,small,searched,405025,0.685,0.57,200,,0.57,0.0
+Baxter,small,hand,405055,0.693,0.77,200,,0.77,0.0
+Baxter,small,searched,405055,0.69,0.6,200,,0.6,0.0
+Baxter,small,hand,405085,0.675,0.94,200,,0.94,0.0
+Baxter,small,searched,405085,0.687,0.98,200,,0.98,0.0
+Baxter,small,hand,405115,0.679,1.59,200,,1.59,0.0
+Baxter,small,searched,405115,0.686,1.11,200,,1.11,0.0
+Baxter,small,hand,405145,0.71,0.82,200,,0.82,0.0
+Baxter,small,searched,405145,0.713,0.8,200,,0.8,0.0
+Baxter,small,hand,405175,0.702,0.78,200,,0.78,0.0
+Baxter,small,searched,405175,0.683,0.63,200,,0.63,0.0
+Baxter,small,hand,405205,0.667,0.43,200,,0.43,0.0
+Baxter,small,searched,405205,0.685,0.57,200,,0.57,0.0
+PR2,posture+,hand,405237,0.688,0.83,200,,0.83,0.0
+PR2,posture+,searched,405237,0.689,0.82,200,,0.82,0.0
+PR2,posture+,hand,405267,0.682,0.71,200,,0.71,0.0
+PR2,posture+,searched,405267,0.693,0.76,200,,0.76,0.0
+PR2,posture+,hand,405297,0.827,1.42,200,,1.42,0.0
+PR2,posture+,searched,405297,0.687,0.78,200,,0.78,0.0
+Panda,posture-,hand,405238,0.675,88.53,200,,2.76,87.55
+Panda,posture-,searched,405238,0.703,76.04,200,,1.36,75.09
+Panda,posture-,hand,405268,0.71,2.87,200,,2.87,0.0
+Panda,posture-,searched,405268,0.735,1.93,200,,1.93,0.0
+Panda,posture-,hand,405298,0.713,2.0,200,,2.0,0.0
+Panda,posture-,searched,405298,0.756,1.0,200,,1.0,0.0
+Sawyer,elbow bends mid-pull,hand,405239,0.678,5.1,200,,5.1,0.0
+Sawyer,elbow bends mid-pull,searched,405239,0.722,3.29,200,,3.29,0.0
+Sawyer,elbow bends mid-pull,hand,405269,0.691,1.1,200,,1.1,0.0
+Sawyer,elbow bends mid-pull,searched,405269,0.729,0.98,200,,0.98,0.0
+Sawyer,elbow bends mid-pull,hand,405299,0.71,2.32,200,,2.32,0.0
+Sawyer,elbow bends mid-pull,searched,405299,0.708,1.1,200,,1.1,0.0
+Panda,posture-,hand,405028,0.677,4.64,200,,4.64,0.0
+Panda,posture-,searched,405028,0.722,3.57,200,,3.57,0.0
+Panda,posture-,hand,405058,0.69,4.23,200,,4.23,0.0
+Panda,posture-,searched,405058,0.719,2.65,200,,2.65,0.0
+Panda,posture-,hand,405088,0.681,4.39,200,,4.39,0.0
+Panda,posture-,searched,405088,0.694,3.32,200,,3.32,0.0
+Panda,posture-,hand,405118,0.671,3.93,200,,3.93,0.0
+Panda,posture-,searched,405118,0.708,1.54,200,,1.54,0.0
+Panda,posture-,hand,405148,0.706,4.23,200,,4.23,0.0
+Panda,posture-,searched,405148,0.928,3.02,200,,3.02,0.0
+Panda,posture-,hand,405178,0.685,3.28,200,,3.28,0.0
+Panda,posture-,searched,405178,0.745,1.34,200,,1.34,0.0
+Panda,posture-,hand,405208,0.692,4.98,200,,4.98,0.0
+Panda,posture-,searched,405208,0.705,9.93,200,,9.93,0.0
+PR2,posture+,hand,405027,0.691,0.63,200,,0.63,0.0
+PR2,posture+,searched,405027,0.703,0.87,200,,0.87,0.0
+PR2,posture+,hand,405057,0.676,0.65,200,,0.65,0.0
+PR2,posture+,searched,405057,0.689,0.4,200,,0.4,0.0
+PR2,posture+,hand,405087,0.809,1.06,200,,1.06,0.0
+PR2,posture+,searched,405087,0.642,0.56,200,,0.56,0.0
+PR2,posture+,hand,405117,0.0,0.71,200,,0.71,0.0
+PR2,posture+,searched,405117,0.0,0.87,200,,0.87,0.0
+PR2,posture+,hand,405147,0.69,1.0,200,,1.0,0.0
+PR2,posture+,searched,405147,0.713,0.96,200,,0.96,0.0
+PR2,posture+,hand,405177,0.831,1.21,200,,1.21,0.0
+PR2,posture+,searched,405177,0.667,0.65,200,,0.65,0.0
+PR2,posture+,hand,405207,0.663,0.57,200,,0.57,0.0
+PR2,posture+,searched,405207,0.645,0.38,200,,0.38,0.0
+Sawyer,elbow bends mid-pull,hand,405029,0.678,26.13,200,,3.6,23.55
+Sawyer,elbow bends mid-pull,searched,405029,0.727,28.17,200,,1.52,27.17
+Sawyer,elbow bends mid-pull,hand,405059,0.694,3.66,200,,3.66,0.0
+Sawyer,elbow bends mid-pull,searched,405059,0.704,1.42,200,,1.42,0.0
+Sawyer,elbow bends mid-pull,hand,405089,0.73,6.43,200,,6.43,0.0
+Sawyer,elbow bends mid-pull,searched,405089,0.905,5.65,200,,5.65,0.0
+Sawyer,elbow bends mid-pull,hand,405119,0.685,4.22,200,,4.22,0.0
+Sawyer,elbow bends mid-pull,searched,405119,0.723,1.69,200,,1.69,0.0
+Sawyer,elbow bends mid-pull,hand,405149,0.68,4.76,200,,4.76,0.0
+Sawyer,elbow bends mid-pull,searched,405149,0.699,3.66,200,,3.66,0.0
+Sawyer,elbow bends mid-pull,hand,405179,0.67,3.4,200,,3.4,0.0
+Sawyer,elbow bends mid-pull,searched,405179,0.729,1.34,200,,1.34,0.0
+Sawyer,elbow bends mid-pull,hand,405209,0.714,5.22,200,,5.22,0.0
+Sawyer,elbow bends mid-pull,searched,405209,0.7,4.57,200,,4.57,0.0
