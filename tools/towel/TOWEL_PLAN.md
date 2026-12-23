@@ -23,3 +23,7 @@ Written on 22 December 2026, after the practice runs and before any run on the t
 One run. Nothing is changed after it.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Added after the test, on Codex's advice (22 December 2026, before these runs)
+
+`first` has a shorter towel for the middle and does not look at the chin, so part of the gain is not our way of laying. The same test people get one more version, one run each: the blanket script with our towel lengths and our 7 cm below the chin (`plain|lengths={'middle':0.9}|chin=0.07`). No marks; the text is changed to what comes out.
