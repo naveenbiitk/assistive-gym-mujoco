@@ -21,6 +21,8 @@ Written and pushed before the test. MuJoCo 4.2.0, simulation, four ideal gripper
 | `taped\|err=0.02\|feel` | the same, but it first touches the hips in front and behind (3 mm noise, about 8 s) and chooses the size after that. The height is not felt |
 | without feeling | the same path reckoned from exact measures, nothing stops by feel. Three closings (`slack` 0.005, 0.012, 0.02 with `ease=0.02`) are tried on the 40 practice people; the one with most good runs goes into the test, on a tie the middle one |
 
+**Chosen by that rule, before its test started** (40 practice people, `results/practice_without_feeling.csv`): `slack=0.005` with 15 % (6), against 10 % (4) and 5 % (2). It is `taped|blind|ease=0.02|slack=0.005`.
+
 **Practice** (people 0 to 39, `results/practice_last.csv`): 92 % (37 of 40) with exact measures, 40 % (16) with measures up to 2 cm wrong, 68 % (27) when it feels first. Settings are fixed since commit c2c4302; after that only "without feeling" was changed, it no longer presses the tab on by feel.
 
 **Test.** People 1000 to 1099, never used, each once in each way, on the laptop.
