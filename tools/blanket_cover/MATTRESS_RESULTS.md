@@ -18,26 +18,30 @@ Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (70
 |---|---:|---:|---:|---:|---:|
 | as it was, mattress 2.5 | 70 % (49 of 70) | | 21 | 0 | 0 |
 | **mattress 1.0** | **93 % (65)** | 16 / 0, p 0.00003 | 3 | 0 | 2 |
-| mattress 2.5, robots wait above 7 N | 79 % (55) | 6 / 0, p 0.03 | 7 | 7 | 1 |
+| mattress 2.5, target stops above 7 N (`give=7`) | 79 % (55) | 6 / 0, p 0.03 | 7 | 7 | 1 |
 
 | Mark | Asked | Got | |
 |---|---|---|---|
 | 1. good | at least 88 % (62) | 93 % (65) | met |
 | 2. better than before | p < 0.01 | p 0.00003 | met |
-| 3. nobody falls | at most 1 stuck; pull under 11.5 N in at least 67 | 3 stuck; 66 | **missed** |
+| 3. stuck runs, largest pull on a hand | at most 1 stuck; pull under 11.5 N in at least 67 | 3 stuck; 66 | **missed** |
 
 **What is left.** The three stuck runs have another cause: the blanket catches on the arm of a person who lies on the side (11 to 14 N there, 0 to 3 N on the mattress). The other two went over the chin on the way, one of them also with more than 20 N.
 
 **How much does the number matter?** Used people 3100 to 3169, same script (`results/mattress_practice.csv`): friction 2.5 gives 70 % (49 of 70), 1.5 gives 94 % (66), 1.0 and 0.6 give 100 % (70). The new people are harder than the used ones.
 
-**Is the falling itself real?** Yes, but ours falls a little too early (`results/mattress_tip.txt`). Pulled forward at a hand height of 1.1 m it tips at 11.5 N; the friction setting hardly matters (10.7 N before). In other directions it takes 31 N or more. The published Stretch tips forward at 16.4 N at this height: 23 kg, balance point 8 cm behind the drive axle (Kemp et al., *The Design of Stretch*, arXiv 2109.10892, section III-D: 18.04 Nm). Ours weighs 32.5 kg, but its balance point is only 3.6 cm behind the axle, because the original simulator gives the base and each wheel 10 kg. The robot on the person's left has to drive backwards, so the blanket pulls it exactly in its weak direction. With the published weight and balance the script as it was reached 80 % (56 of 70 used people, 9 stuck); so the balance is a part of it, the mattress is the main part.
+**Is the falling itself real?** Yes, but ours falls a little too early (`results/mattress_tip.txt`). Pulled forward at a hand height of 1.1 m it tips at 11.5 N; the friction setting hardly matters (10.7 N before). In other directions it takes 31 N or more. For the published Stretch the paper's model gives 16.4 N at this height: 23 kg, balance point 8 cm behind the drive axle (Kemp et al., *The Design of Stretch*, arXiv 2109.10892, section III-D: 18.04 Nm). Our simulation with that weight and balance tips at 17.3 N. "Tips" means a lean of 5 degrees while the pull grows by 1 N per second. Ours weighs 32.5 kg, but its balance point is only 3.6 cm behind the axle, because the original simulator gives the base and each wheel 10 kg. The robot on the person's left has to drive backwards, so the blanket pulls it exactly in its weak direction. With the published weight and balance the script as it was reached 80 % (56 of 70 used people, 9 stuck); so the balance is a part of it, the mattress is the main part.
 
-**A thing a real robot could do** was tried too: wait while the hand feels more than 6, 7 or 8 N. At 6 N no robot falls any more, but 17 of 70 people stay partly bare (76 %, 53). It is no repair for the blanket. For the towel it is one.
+**A thing a real robot could do** was tried too: stop the hand's target while it feels more than 6, 7 or 8 N (the hand itself still creeps up to 9 cm further, because the drive command goes on). At 6 N no run ends as stuck any more, but 17 of 70 people stay partly bare (76 %, 53). It is no repair for the blanket. For the towel it is one.
 
 **Limits**
 - 1.0 is a choice above published values for other woven cloth, not a measurement of a blanket on a hospital sheet.
 - The change makes the task easier. It is off by default (`mattress=None` is the old 2.5), so old results can be repeated.
 - The weights of the robot were not changed.
 - As before: ideal grip, a person who lies still, no real camera picture, the blanket passes through the robots.
+
+"Stuck" means that the run was stopped because a robot pressed on the bed, or the blanket on the person, with more than 60 N. In all 21 lost runs that were traced the robot had tipped over.
+
+Reviewed by Codex (gpt-6.3-astra, medium effort): cause, code and counts agree; five sentences on these two pages were corrected after it.
 
 Signed: subagent of Claude (Anthropic), on Naveen's laptop
