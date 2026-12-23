@@ -150,6 +150,8 @@ def taped(row, who, more, watch, t0):
     from tools.brief.taped import Outline, Taped, put_on as put_taped, size_for
     try:
         still, more = 'still' in more, dict((k, float(v)) for k, v in (x.split('=') for x in more if '=' in x))
+        if who and not more.get('together'):                            # the person is asked to stand with the feet a little apart, 3 to 6 degrees for each leg
+            who = dict(who, apart=3 + 0.6 * who['apart'])
         s = Taped(who, leg=not still)
         size = size_for(Outline(s, s.hips[2] + 0.07).long / 2, more.get('room', 0.045))
         s = Taped(who, size, leg=not still)

@@ -389,14 +389,23 @@ def put_on(s, more, watch=None):
     P, Q = ends(-more.get('wait', 0.24), gap + 0.05, fold)
     if not go('up between the legs', P, 3.0, turn=Q):
         return False
-    P, Q = ends(0, gap, fold)
+    P, Q = ends(-more.get('loose', 0.03), gap, fold)                    # a little low, so that the strip is loose when the thighs come together
     if not go('up to the waist', P, 3.0, turn=Q):
         return False
-    P, Q = ends(0, gap)
     if not go('leg down', here(), 1.5, leg=(1, 0)):                     # only now: while the leg is up the thighs are apart, with it down a flat strip jams at the knees
         return False
+    P, Q = ends(-more.get('loose', 0.03), gap)
     if not go('open', P, 1.5, turn=Q):
         return False
+    P, Q = ends(0, gap)
+    firm = more.get('firm', 5.0)
+    if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
+        return False
+    lower = P[:, 2].mean() - here()[:, 2].mean()
+    z, top = z - lower, top - lower
+    line = Outline(s, z)
+    half = line.long / 2
+    s.line, s.z = line, z
 
     def path(moves):
         """All four from here; ``moves``: gripper -> its place and direction at 0..1, the others stay."""
