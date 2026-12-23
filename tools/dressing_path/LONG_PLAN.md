@@ -14,7 +14,7 @@ Hub card #349, follow-up of `SLEEVES8_RESULTS.md` (card #345: long sleeve 48 %, 
 - long sleeve, 100 new people, 424000 to 424099;
 - usual sleeve, 20 new people, 424100 to 424119.
 
-**Good:** the whole sleeve's end at least 60 % up the upper arm and never above 10 N on the person, as in #345. An error is a miss.
+**Good**, as in #345: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N on the person. (Wording put right after the test; the measure in the code was the same all along.) An error is a miss.
 
 **Marks** (from the card):
 1. Long sleeve at least 10 points better, two-sided sign test p < 0.05.
