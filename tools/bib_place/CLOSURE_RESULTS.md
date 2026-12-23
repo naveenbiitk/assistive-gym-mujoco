@@ -20,9 +20,13 @@
 
 **Positive.** The 7 misses with a 4 cm error all cover the chest; the neck is pressed with 2.4 to 4.9 N instead of at most 2. All 7 are men.
 
+**Is it the magnet?** Yes. The new bib also has shorter straps, no weights, stiff tabs and another movement. So, after the test and on Codex's advice, the same 72 people got the same bib with a magnet that holds nothing: **0 % (0 of 72)**, all of them slide off. With the magnet again 100 % (72). The lower force is the merit of the whole new bib (no weights, nothing pressed down), not of the magnet alone. Runs: `results/closure_magnet_off.csv` (laptop; it repeats the result of `onboard` for each of the 72 people).
+
 **Is it real?** (`closure_check.py`, 12 test people) The closed tabs lie 3 to 8 cm behind the neck. They sink at most 7 mm into the neck, 9 mm into the body and 0 into the chair (soft contacts). 30 seconds after letting go 11 of 12 bibs still cover at least 90 % of the chest, one covers 85 %.
 
 **Known limit.** Very thick bodies: 69 % at 1.6 times, with longer straps (see "Thicker necks" below).
+
+**How it is measured.** Covered means a 24 cm wide strip of the chest, seen from the front, for 4 seconds after letting go.
 
 **Not real.** The tabs pass through the robots; a grip on a tab never slips; the robots know the body and the free room behind the neck; the person sits still; the magnets are a rule, not a field. Nothing was tried on a real robot or person. Taking the bib off was not tried.
 
