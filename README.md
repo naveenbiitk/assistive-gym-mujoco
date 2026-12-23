@@ -55,7 +55,10 @@ simulator's state. Nothing here has been tried on a real robot or a real person.
 the body covered, the head free and no hard pressing: 89 % (62 of 70 new people), the first version of the script 9 % (6). With the weight of
 a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 % (11)
 ([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
-[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)).
+[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)). These are
+old numbers: the cloth slid too easily and felt a mattress friction of 2.5, meant to hold the person. With the corrected cloth friction and 1.0 for cloth on
+the mattress, which all new bed experiments use: 93 % (65 of 70 other new people)
+([PR 101](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/101)).
 
 ![Two Stretch robots lay a bib on a seated person and close it behind the neck](docs/images/cloth/bib-closed-behind-neck.gif)
 
