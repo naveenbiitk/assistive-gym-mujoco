@@ -118,6 +118,8 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    t.on, t.hold = more.get('on', 0.0), more.get('hold')                # goes on pulling while the sleeve is not up; stands still above this many N (card 382)
+    u.EPISODE_STEPS = type(u).EPISODE_STEPS + int(more.get('longer', 0))
     if more.get('hand'):                                                # it knows how thick this person's hand is, not only a usual one's (card 358)
         t.size = next(float(u.sim.model.geom_size[g][0]) for g in u.human_geoms if u.sim.model.body(u.sim.model.geom_bodyid[g]).name.endswith('left_hand'))
     if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction

@@ -70,6 +70,9 @@ class PathTeacher(DressingTeacher):
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
         self.size = None                                         # m: the radius of this person's hand; None: a usual hand's (card 358)
+        self.on, self.extra = 0.0, 0.0                           # m: at the end of the path the hand goes on this far at most while the sleeve is not yet up (card 382)
+        self.hold = None                                         # N: no further along the path while the cloth presses harder than this (card 382)
+        self.held = 0                                            # steps it stood still for that
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -107,7 +110,9 @@ class PathTeacher(DressingTeacher):
             goal = self._onto_the_hand(ee, wrist + 2.0 * palm * along, along)
             if goal is not None:
                 return self._move(goal - ee, d)
-        now = b.iteration - self.late
+        if self.hold and b.cloth_force_newtons > self.hold:
+            self.held += 1
+        now = b.iteration - self.late - self.held
         phase = float(np.interp(now, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
             s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
@@ -126,6 +131,10 @@ class PathTeacher(DressingTeacher):
             target = hand + (corner - hand) * phase
         else:
             target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
+            if self.on and phase >= 2.0:                         # the sleeve hangs behind the hand: go on along the upper arm, 4 mm a step
+                if not (self.hold and b.cloth_force_newtons > self.hold):
+                    self.extra = min(self.on, self.extra + 0.004)
+                target = target + self.extra * _unit(shoulder - elbow)
         goal = target + self.offset
         if self.mobile:
             return self.stretch.action_toward(goal)
