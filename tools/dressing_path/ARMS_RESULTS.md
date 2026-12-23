@@ -18,20 +18,22 @@ Weak and limited movement are the strongest our scene ever draws. A run can be b
 |---|---|---|
 | 1. at least 75 % with weak, limited movement and usual tremor | 88, 78, 84 % | pass |
 | 2. none of the three more than 10 points below healthy | 0, 10.0, 5 points | pass, limited movement just |
-| 3. the arm of weak people more than 5 cm away in at most 10 % | 8 % (16 of 196) | pass, see below |
+| 3. the arm of weak people more than 5 cm away in at most 10 % | 24 % (56 of 236) | **miss**; 8 % (16 of 196) without the scenes in which the person moves the arm |
 
 **Is the arm pushed aside instead of dressed?** A force limit alone does not show that. So the way of the wrist was measured.
-- In 40 of the 240 scenes the person bends the elbow while the robot pulls. There the wrist always goes further than 5 cm, by the person's own movement. Mark 3 did not think of that. With these scenes it is 24 % (56 of 236), without them 8 % (16 of 196). The second number is the one the mark was meant for, but it was chosen after seeing the data.
+- In 40 of the 240 scenes the person bends the elbow while the robot pulls. There the wrist always goes further than 5 cm, by the person's own movement. Mark 3 did not think of that, so it is missed as written. Without these scenes 16 of 196 weak arms (8 %) went further than 5 cm. That is the question the mark was meant for, but this count was chosen after seeing the data.
 - Healthy 1 of 196, limited movement 0 of 199.
-- Of the 16 weak arms 5 count as good. In 2 of the 16 the robot hardly touched the person (under 0.2 N), so the arm sank by itself.
-- With tremor the wrist moves by itself; the middle case is 26 mm with the usual and 57 mm with the strong tremor.
+- Of the 16 weak arms 5 count as good. In 2 of the 16 the force stayed under 0.2 N, so the robot can hardly have pushed them; what moved them was not looked at.
+- With tremor the wrist moves by itself; the middle case is 26 mm with the usual and 57 mm with the strong tremor (without the 40 scenes).
 
 **What makes limited movement hard:** the arm stands in another pose, and the robot's own arm presses more often, over 10 N in 41 runs against 16 when healthy, 38 of the 41 with the Panda and the Jaco.
 
 **Limits**
-- Simulation. The tremor is our simulator's: the joints' targets jump to the other side at every step, all at once, which makes five full swings a second. It was not compared with measured tremor of real people.
+- Simulation. The tremor is our simulator's: the joints' targets jump to the other side at every step, all at once, which makes five full swings a second. It was not compared with measured tremor of real people. People with tremor also have a hard stop at the end of every joint and hold the arm more firmly while the sleeve is hung up before the start, so the comparison is "a person with tremor", not the shaking alone.
 - A weak arm here holds its pose with less strength. Nobody lets the arm drop, pulls back or helps.
 - In all versions the robot is told where the arm is, 2 cm wrong, at every moment, also while it trembles.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbers recomputed; mark 3 was called a pass before its review.
 
 Rows: `results/arms_test.csv`. Table: `python -m tools.tuned_script.run --summarize tools/dressing_path/results/arms_test.csv`.
 
