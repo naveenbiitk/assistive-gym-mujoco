@@ -35,9 +35,18 @@ closer than the one `env.render()` uses, which is the original's GUI camera
 
 ## Cloth tasks
 
-Sleeves, a hospital gown, a blanket and a bib, all simulated as cloth. Each picture includes a run that worked; the
-success rates are next to it. The controllers are scripted, not learned, and read the simulator's state. Nothing here
-has been tried on a real robot or a real person.
+Steps of dressing somebody and of caring for them in bed, with everything soft simulated as cloth. They are sorted by what the
+cloth has to do, because tasks in one row need the same skill:
+
+| The cloth | Tasks here | What makes it hard |
+| --- | --- | --- |
+| goes round the body and is closed | sleeves, hospital gown, bib, gait belt | the narrow way behind the back or the neck; it has to stay on after the robot lets go |
+| goes under the body | towel under the ankle | the person lifts the leg for a few seconds only |
+| goes over the body | blanket | the edge has to stop at the chin |
+| comes off again | blanket off one forearm | the rest has to stay where it is |
+
+Each picture includes a run that worked; the success rates are next to it. The controllers are scripted, not learned, and read the
+simulator's state. Nothing here has been tried on a real robot or a real person.
 
 ![Two Stretch robots pull a blanket over a person lying in bed](docs/images/cloth/cover-in-bed.gif)
 
@@ -53,6 +62,23 @@ a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 
 least 90 % of the chest covered, the face free and little pressure on the neck: 100 % (72 of 72 new people), without the closure 67 %
 (48). When the robots are 4 cm wrong about where the person is: 90 % (65). It does not yet fit very thick necks
 ([PR 62](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/62)).
+
+![A Panda with a wrapping gripper puts a belt with handles round the waist of a person in a wheelchair](docs/images/cloth/gait-belt-round-waist.gif)
+
+**Putting on a belt round the waist.** A gait belt has handles that a carer holds to help somebody stand up. It is worn over the
+clothes, and putting it on takes the same steps as the ties of a gown or a waistband: in between the back and the backrest, round
+the waist, closed, pulled tight. One Panda does it with a gripper that wraps round the waist. The belt is on and holds a pull of 150 N on
+its handles, with at most 10 N on the person while it goes on: 97 % (87 of 90 new people), ideal hands without a robot 73 % (66). The robot is
+told the person's exact shape and pose, the gripper exists only in simulation, and nobody is lifted. MuJoCo 4.2.0; the code is not
+in this repository yet.
+
+![A Stretch slides a towel under the ankle while the person lifts the leg, then pulls its tray out](docs/images/cloth/towel-under-ankle.gif)
+
+**Cloth under a lifted leg.** The person lifts one leg, a Stretch slides a small towel under the ankle on a thin smooth tray, the leg
+comes down and the tray slides out. Trousers and briefs need the same teamwork: the person lifts, the cloth goes under, the robot gets
+out without pulling it along. The leg rests on the towel, and the robot never pressed the person: 100 % (300 of 300 new people, some with
+a leg that shakes or gets tired); the first version, made for one person, 21 % (62). With the foot lifted only 3 cm it is 58 % (23 of 40),
+and in a failed run the robot can press the leg. MuJoCo 4.2.0; the code is not in this repository yet.
 
 ![One Baxter behind a wheelchair pulls a sleeve onto each arm of a seated person, front and side view](docs/images/cloth/baxter-both-sleeves.gif)
 
