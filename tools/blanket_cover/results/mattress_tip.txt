@@ -1,0 +1,32 @@
+# usual friction (cone=0)
+weight 32.5 kg, balance point 0.036 m behind the drive axle
+hand at 1.10 m, pulled forward : tips at 10.7 N, hand moved 0.10 m
+hand at 1.10 m, pulled backward: tips at 31.2 N, hand moved 1.07 m
+hand at 1.10 m, pulled arm_side: tips at 31.8 N, hand moved 0.50 m
+hand at 1.10 m, pulled away    : tips at 35.1 N, hand moved 1.99 m
+hand at 0.95 m, pulled forward : tips at 13.2 N, hand moved 0.08 m
+hand at 0.95 m, pulled backward: tips at 31.6 N, hand moved 1.05 m
+hand at 0.95 m, pulled arm_side: tips at 37.4 N, hand moved 0.50 m
+hand at 0.95 m, pulled away    : tips at 38.2 N, hand moved 1.95 m
+
+# true friction (cone=1,impratio=100)
+weight 32.5 kg, balance point 0.036 m behind the drive axle
+hand at 1.10 m, pulled forward : tips at 11.5 N, hand moved 0.09 m
+hand at 1.10 m, pulled backward: tips at 44.1 N, hand moved 0.79 m
+hand at 1.10 m, pulled arm_side: tips at 32.9 N, hand moved 0.45 m
+hand at 1.10 m, pulled away    : tips at 41.2 N, hand moved 0.81 m
+hand at 0.95 m, pulled forward : tips at 13.2 N, hand moved 0.09 m
+hand at 0.95 m, pulled backward: does not tip up to 70 N, hand moved 0.71 m
+hand at 0.95 m, pulled arm_side: tips at 37.8 N, hand moved 0.45 m
+hand at 0.95 m, pulled away    : tips at 47.3 N, hand moved 1.94 m
+
+# true friction, --published
+weight 23.0 kg, balance point 0.080 m behind the drive axle
+hand at 1.10 m, pulled forward : tips at 17.3 N, hand moved 0.12 m
+hand at 1.10 m, pulled backward: tips at 34.3 N, hand moved 0.83 m
+hand at 1.10 m, pulled arm_side: tips at 19.4 N, hand moved 0.46 m
+hand at 1.10 m, pulled away    : tips at 21.5 N, hand moved 1.93 m
+hand at 0.95 m, pulled forward : tips at 19.8 N, hand moved 0.08 m
+hand at 0.95 m, pulled backward: does not tip up to 70 N, hand moved 0.73 m
+hand at 0.95 m, pulled arm_side: tips at 22.1 N, hand moved 0.42 m
+hand at 0.95 m, pulled away    : tips at 24.4 N, hand moved 1.93 m
