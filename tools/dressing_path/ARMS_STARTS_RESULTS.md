@@ -25,7 +25,7 @@ Hub card #351. Plan and marks: `ARMS_STARTS_PLAN.md`, committed before the test 
 
 I had not expected a gain with strong tremor.
 
-**What still fails.** The Jaco with limited movement: its own arm presses on 40 of 120 people with either posture. By arm, over both robots: "elbow bends during the pull" 32 % good (13 of 40) and "lower" 42 % (17 of 40); the four others 85 to 100 %. Whether another posture would help the Jaco, or this rule just does not find it, was not looked at yet.
+**What still fails.** The Jaco with limited movement: its own arm presses on 40 of 120 people with either posture. By arm, over both robots: "elbow bends during the pull" 32 % good (13 of 40) and "lower" 42 % (17 of 40); the four others 85 to 100 %. Found later (card #353): in all six cases traced it is the robot's base on the wheelchair that the person's hand rests against, not the moving arm, so the starting posture changes nothing there. With the base moved 5 cm the Jaco reaches 95 % of 120 new people.
 
 **Limits.** The same as in `STARTS_RESULTS.md`. The rates here are for Panda and Jaco only and must not be compared with the 78 % and 71 % of #347, which are over five robots.
 
