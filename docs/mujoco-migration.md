@@ -1559,8 +1559,12 @@ between the two: the 60 random episodes were run again and give the same control
 
 **Install.** `pip install -e ".[mujoco,train]"`. The base dependencies are gymnasium, NumPy, SciPy and
 h5py; PyBullet, screeninfo and numpngw are in the `pybullet` extra (PyBullet has no PyPI wheel for
-aarch64 or Python 3.12). MuJoCo is held to 3.17: the committed assets, the test bounds and the recorded
-numbers were made with 3.17.0, so a newer minor version is a change to check, not a free upgrade.
+aarch64 or Python 3.12). Two MuJoCo versions are tested: 3.17.0 (Python 3.10,
+which has nothing newer) and 4.2.0 (Python 3.11 and newer, since 23 December 2026). The committed assets
+come out the same from both but for rounding. Every number before 22 December 2026 was made with 3.17.0, so
+do not compare a number across the two. What differs in the tests: one arm pose of 102 ends 6 cm instead of
+1 cm from upstream's (the arm is still falling when the step ends), one placement that pressed a person with
+far too much force now stays under the bound, and one feeding run presses with 77 N at most instead of 252 N.
 
 **The reference.** `assistive_gym/` is now `legacy/assistive_gym/`, moved without edits except that its
 `train_sb3.py` became an alias of `assistive_mujoco/train_sb3.py`, the trainer's new place. It is

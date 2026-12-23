@@ -546,7 +546,7 @@ def test_cup_against_the_forearm_stays_under_the_force_bound(envs):
 
 
 @pytest.mark.parametrize('task,robot,human,seed,steps,floor', [
-    ('Feeding', 'Stretch', False, 4, 200, 100.0),    # 252 N at control step 190 (card #70 review 1, force.csv)
+    ('Feeding', 'Stretch', False, 4, 200, 50.0),     # 252 N at control step 190 (card #70 review 1, force.csv); 77 N in MuJoCo 4.2
     ('Feeding', 'Jaco', True, 0, 200, 5.0),          # the cooperative env: 16 N at step 172
     ('Drinking', 'Stretch', True, 4, 30, 100.0),     # the cooperative env: 223 N at step 12
 ])

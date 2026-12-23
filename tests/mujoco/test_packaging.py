@@ -122,6 +122,12 @@ def test_asset_check_tolerates_rounding_only():
         moved = bare.replace('size="1"', other + ' size="1"')
         assert build.number_difference(build.without_default_poses(moved), build.without_default_poses(geom)) is None
     assert build.without_default_poses('<body pos="0 0 0">') == '<body pos="0 0 0">'   # geoms only
+    # what MuJoCo 4.2 writes where 3.17 wrote the default; a joint with a range keeps its limited="false"
+    noisy = bare.replace('size="1"', 'pos="5.3e-16 -7.1e-20 0" size="1"')
+    assert build.without_default_poses(noisy) == bare
+    assert build.without_default_poses('<joint name="a" limited="false"/>') == '<joint name="a"/>'
+    kept = '<joint name="a" range="-1 1" limited="false"/>'
+    assert build.without_default_poses(kept) == kept
 
 
 def test_asset_check_compares_names_exactly():
