@@ -16,13 +16,15 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+from . import human_shape
+
 Vec3 = Tuple[float, float, float]
 
 
 @dataclass(frozen=True)
 class GeomDef:
     name: str
-    kind: str                      # 'capsule', 'sphere' or 'mesh'
+    kind: str                      # 'capsule', 'sphere', 'mesh', 'ellipsoid' or 'hull'
     radius: float = 0.0
     length: float = 0.0            # cylinder part of a capsule (PyBullet "length"/"height")
     pos: Vec3 = (0.0, 0.0, 0.0)
@@ -31,6 +33,8 @@ class GeomDef:
     visual_mesh: Optional[str] = None
     scale: float = 1.0
     collide: bool = True
+    half: Vec3 = (0.0, 0.0, 0.0)   # half sizes of an ellipsoid
+    points: Tuple[Vec3, ...] = ()  # corners of a convex hull, in the body frame
 
 
 @dataclass(frozen=True)
@@ -126,11 +130,51 @@ def _dims(gender: str, rs: float, hs: float) -> dict:
     raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
 
 
+def _real_shape(bodies: List[BodyDef], gender: str, trunk: float, legs: float, height: float) -> List[BodyDef]:
+    """Real outlines for hips and legs and de Leva's masses, on the same joints."""
+    out = []
+    for b in bodies:
+        side, _, part = b.name.rpartition('_')
+        s = -1.0 if side == 'right' else 1.0
+        geoms = b.geoms
+        if part == 'hips':
+            r, l = human_shape.PELVIS[gender]
+            at, half = human_shape.BUTTOCK[gender]
+            z = b.geoms[0].pos[2]                                      # the hip joints' height
+            geoms = (GeomDef('hips', 'capsule', r * trunk, l * height, (0, 0, z), (0, _HALF_PI, 0)),) + tuple(
+                GeomDef(n + '_buttock', 'ellipsoid', pos=(k * at[0] * height, at[1] * trunk, z + at[2] * trunk),
+                        half=tuple(h * trunk for h in half)) for n, k in (('right', -1), ('left', 1)))
+        elif part == 'thigh':
+            geoms = (GeomDef(b.name, 'hull', points=human_shape.thigh(gender, s, legs, height)),)
+        elif part == 'shin':
+            geoms = (GeomDef(b.name, 'hull', points=human_shape.shin(gender, legs, height)),)
+        elif part == 'foot':
+            geoms = (GeomDef(b.name, 'hull', points=human_shape.foot(gender, s, legs, height)),)
+        out.append(BodyDef(b.name, b.parent, b.pos, human_shape.MASS[gender][part], b.pybullet_link, b.joints, geoms))
+    return out
+
+
 def human_params(gender: str, mass: Optional[float] = None, radius_scale: float = 1.0,
-                 height_scale: float = 1.0) -> HumanParams:
+                 height_scale: float = 1.0, shape: str = 'tubes', arms: Optional[float] = None,
+                 trunk: Optional[float] = None, legs: Optional[float] = None) -> HumanParams:
     """The capsule human of the reference, as data. Default sizes are the reference's
-    (config.ini: male 78.4 kg, female 62.5 kg, scales 1.0)."""
+    (config.ini: male 78.4 kg, female 62.5 kg, scales 1.0).
+
+    ``shape='real'`` (card #375) gives legs, feet and buttocks the outline of real ones
+    (:mod:`assistive_mujoco.envs.human_shape`) and the masses of de Leva 1996; ``arms``, ``trunk`` and
+    ``legs`` then set the thickness of each apart (None: ``radius_scale``)."""
+    if shape not in ('tubes', 'real'):
+        raise ValueError("shape must be 'tubes' or 'real', got %r" % (shape,))
+    if shape == 'tubes' and (arms, trunk, legs) != (None, None, None):
+        raise ValueError("arms, trunk and legs apart need shape='real'")
     d = _dims(gender, radius_scale, height_scale)
+    if shape == 'real':
+        arms, trunk, legs = (radius_scale if v is None else v for v in (arms, trunk, legs))
+        d = _dims(gender, trunk, height_scale)
+        arm_d = _dims(gender, arms, height_scale)
+        hand = _dims(gender, human_shape.less(arms, 0.25), height_scale)['hand']
+        d.update({k: arm_d[k] for k in ('upperarm', 'forearm', 'elbow_visual', 'hand_p')}, hand=hand,
+                 thigh_p=(human_shape.HIP[gender] * height_scale, 0, d['thigh_p'][2]))
     m = mass if mass is not None else (78.4 if gender == 'male' else 62.5)
     neg = lambda v: (-v[0], v[1], v[2])
     twice = lambda v: (2 * v[0], 2 * v[1], 2 * v[2])
@@ -225,10 +269,13 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
     ]
     bodies += leg('right', 28)
     bodies += leg('left', 35)
+    if shape == 'real':
+        bodies = _real_shape(bodies, gender, trunk, legs, height_scale)
     # The reference gives link 24 (waist) no mass and link 27 (hips) 0.14 m; the 0.13 m entry
     # sits on helper link 26. Put it on the waist capsule so the total stays m.
-    bodies = [b if b.name != 'waist' else BodyDef(b.name, b.parent, b.pos, 0.13, b.pybullet_link, b.joints, b.geoms)
-              for b in bodies]
+    if shape == 'tubes':
+        bodies = [b if b.name != 'waist' else BodyDef(b.name, b.parent, b.pos, 0.13, b.pybullet_link, b.joints, b.geoms)
+                  for b in bodies]
     l_ua, r_ua = d['upperarm'][1], d['upperarm'][0]
     l_fa, r_fa = d['forearm'][1], d['forearm'][0]
     return HumanParams(gender=gender, mass=m, base_height=d['base_height'], upperarm=(l_ua, r_ua),
