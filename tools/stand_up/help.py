@@ -9,6 +9,8 @@ handles are when this person stands (from the length of the legs). Nobody tells 
 import mujoco
 import numpy as np
 
+from scene import DT
+
 HANDS = (0, 3)                                                         # right side, left side
 TOP = 0.50                                                             # most pull, both hands together, as a share of the body weight
 
@@ -49,7 +51,7 @@ class Hands:
         pass
 
     def __call__(self, s):
-        dt = 0.002
+        dt = DT
         p, v = self.at()
         self.v += (v - self.v) * 0.3                                   # a sensor's lag, 5 ms
         f = self.want(s.d.time - self.t0, p, self.v, dt)
@@ -93,7 +95,7 @@ class Ours(Hands):
     PATH = ((0.0, 0.17), (0.3, 0.13), (0.6, 0.085), (1.0, 0.045))      # share of the way up -> how far behind the middle of the feet the handles are, m
 
     def start(self):
-        self.lift, self.high, self.stuck, self.back = 0.0, 0.0, 0.0, None
+        self.lift, self.high, self.stuck, self.back, self.mark, self.last, self.hangs, self.slow = 0.0, 0.0, 0.0, None, 0.0, 0.0, 0.0, np.zeros(2)
         self.normal, self.catch = self.top, max(self.more.get('catch', 0.8) * self.weight / 2, self.top)
 
     def want(self, t, p, v, dt):
@@ -101,32 +103,37 @@ class Ours(Hands):
         z, vz = p[:, 2].mean() - self.p0[:, 2].mean(), v[:, 2].mean()
         h = np.clip(z / self.rise, 0, 1.1)
         self.high = max(self.high, h)
+        if h > self.mark + 0.03 or h > 0.9 and self.lift < 0.2 * W or self.high < 0.1:      # when the person last got further up
+            self.mark, self.last = max(self.mark, h), t
+        self.slow += np.array([vz - self.slow[0], self.f[:, 2].sum() / W - self.slow[1]]) * dt / 0.3
+        hangs = self.high > 0.15 and self.slow[1] > 0.38 and self.slow[0] < 0.04      # the belt may have slid up: the hands' height alone does not show that the person sank
+        self.hangs = max(self.hangs + (dt if hangs else -dt), 0.0)
         self.stuck = self.stuck + dt if self.lift > 1.9 * self.normal and h < 0.5 and vz < 0.02 else 0.0
-        if self.back is None and g('sit_back', 1) and (self.stuck > 2.5 or self.high > 0.25 and h < self.high - 0.25 or t > 9 and h < 0.5):
+        if self.back is None and g('sit_back', 1) and (self.stuck > 2.5 or t - self.last > g('wait', 3.0) or self.hangs > g('hangs', 1.5) or t > 9 and h < 0.5):
             self.back = (t, h, p[:, 1].mean())
             self.s.wish.told = t + self.t0 - self.s.wish.start         # the robot speaks
         self.top = self.catch if self.back or vz < -0.08 and self.high > 0.1 else self.normal
         y0 = self.p0[:, 1].mean()
         if self.back:
-            far = np.clip(h / max(self.back[1], 0.1), 0, 1)
-            y = y0 + (self.back[2] - y0) * smooth(far)                 # over the seat again before the hips are down
+            y = y0 + (self.back[2] - y0) * (1 - smooth((t - self.back[0]) / 1.5))      # first over the seat again, then down
         else:
             y = y0 + (self.feet + np.interp(h, *zip(*self.PATH)) - y0) * smooth((t - 0.2) / g('forward', 1.3))
         f = np.zeros((2, 3))
         cap, brake = g('level', 0.12) * W / 2, g('brake', 0.25) * W / 2      # forward is a light pull, holding back may be firm
         f[:, 1] = np.clip(g('ky', 600) * (np.clip(3 * (y - p[:, 1]), -0.25, 0.25) - v[:, 1]), -cap, brake)
         f[:, 0] = np.clip(-600 * (p[:, 0].mean()) - 100 * v[:, 0].mean(), -0.03 * W, 0.03 * W)
-        if self.back:                                                  # down at 0.12 m/s
-            self.lift += np.clip(4.0 * (-0.12 - vz), -0.4, 2.0) * W * dt if h > 0.03 else -0.5 * W * dt
+        if self.back:                                                  # down at 0.12 m/s, but not in front of the seat
+            down = 0.12 if h > 0.5 or p[:, 1].mean() > y0 - 0.06 else 0.0
+            self.lift += np.clip(4.0 * (-down - vz), -0.4, 2.0) * W * dt if h > 0.03 else -0.5 * W * dt
         elif t > g('go', 1.0):
             fixed = g('told', 0) and max(1.15 - self.s.wish.can, 0.0) or g('fixed', 0)      # for comparison: a lift that does not depend on how it goes
-            short = g('speed', 0.16) * np.clip((1.0 - h) / 0.15, 0, 1) - vz
+            short = g('speed', 0.12) * np.clip((1.0 - h) / 0.15, 0, 1) - vz
             if h > 0.95:
                 self.lift = self.lift - g('ease', 0.10) * W * dt
             elif fixed:
                 self.lift = min(self.lift + 0.25 * W * dt, fixed * W)
             else:
-                self.lift += np.clip(g('ki', 2.0) * short, -0.5, g('grow', 0.25)) * W * dt
+                self.lift += np.clip((g('ki', 2.0) if short > 0 else g('fall', 5.0)) * short, -0.6, g('grow', 0.15)) * W * dt
         self.lift = np.clip(self.lift, 0, 2 * (self.catch if self.back else self.normal))
         drop = max(-vz - (0.12 if self.back else 0), 0) * g('hold', 1500) if self.high > 0.1 else 0.0
         lift = self.lift + drop + (max(self.high - 0.03 - h, 0) * 3000 if self.high > 0.5 and not self.back else 0.0)

@@ -27,7 +27,7 @@ LONGEST, STAYS = 14.0, 4.0                                             # s: most
 def episode(job, watch=None):
     from help import WAYS
     from people import draw
-    from scene import DT, Scene
+    from scene import DT, EVERY, Scene
     person, name = job
     t0, (puller, way, *more) = time.time(), name.split('|')
     more = {k: float(v) for k, v in (x.split('=') for x in more)}
@@ -50,12 +50,12 @@ def episode(job, watch=None):
         mem = dict(work=0.0, z=w.d.xpos[w.hips][2], since=None, up_at=None)
 
         def look(s):
-            if s.k % 5 == 0:
+            if s.k % EVERY == 0:
                 f = robot.pulling(s) if robot is not None else s.pull[[0, 3]]
-                mem['work'] += float((s.pull[[0, 3]] * hands.v).sum()) * 5 * DT
+                mem['work'] += float((s.pull[[0, 3]] * hands.v).sum()) * EVERY * DT
                 share, z = P.share(), w.d.xpos[w.hips][2]
                 q = s.d.qpos[w.bq]
-                lean, vz = 2 * np.arctan2(q[4], q[3]), (z - mem['z']) / (5 * DT)
+                lean, vz = 2 * np.arctan2(q[4], q[3]), (z - mem['z']) / (EVERY * DT)
                 mem['z'] = z
                 every, chest = s.press()
                 belt = s.belt()[0] - s.belt0
@@ -83,7 +83,7 @@ def episode(job, watch=None):
         stands = mem['since'] is not None and s.d.time - mem['since'] > min(STAYS, 2.0)
         ribs = s.belt()[2] - s.belt0
         fell = best['low'] <= -0.25
-        slip = float(np.linalg.norm(s.d.geom_xpos[[s.m.geom(w.m.geom(g).name).id for g in w.sole.ravel()]] - feet0, axis=1).max())
+        slip = float(np.median(np.linalg.norm((s.d.geom_xpos[[s.m.geom(w.m.geom(g).name).id for g in w.sole.ravel()]] - feet0)[:, :2], axis=1).reshape(2, 4), axis=1).max())      # along the floor; a heel that comes up is not a slide
         gain = w.weight * (float(w.d.subtree_com[w.root][2]) - up0)
         why = ('falls' if fell else 'back on the seat' if not stands and abs(share) < 0.12 else 'does not get up' if not stands else 'the belt slides up to the ribs' if best['belt'] > ribs - 0.02 else
                'the feet slide' if slip > 0.05 else 'drops on the way' if best['drop'] > 0.25 else 'the robot presses on the person' if best['touch'] > 10 else '')

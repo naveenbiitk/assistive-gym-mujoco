@@ -16,6 +16,8 @@ from scipy.optimize import least_squares
 
 from assistive_mujoco.envs.human_creation import PREFIX
 
+from scene import EVERY, POINT
+
 ARM = os.environ.get('STAND_UP_ARM', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mujoco_menagerie', 'kuka_iiwa_14'))
 TOP = np.array([320, 320, 176, 176, 110, 40, 40.])                     # N m, maker's data
 FAST = np.deg2rad([85, 85, 100, 75, 130, 135, 135])                    # rad/s
@@ -171,7 +173,7 @@ class Robot:
             way, bodies, share = [], [], []
 
             def watch(s):
-                if s.k % 25 == 0:
+                if s.k % (5 * EVERY) == 0:
                     way.append(s.point(3))                             # noqa: B023
                     bodies.append(capsules(s.m, s.d, False))           # noqa: B023
                     share.append(s.wish.share())                       # noqa: B023
@@ -222,7 +224,6 @@ class Robot:
         self.q = np.array([[m.jnt_qposadr[m.joint('%s_arm/joint%d' % (k, i)).id] for i in range(1, 8)] for k in SIDE])
         self.v = np.array([[m.jnt_dofadr[m.joint('%s_arm/joint%d' % (k, i)).id] for i in range(1, 8)] for k in SIDE])
         self.eq = np.array([m.equality('hooked_' + k).id for k in SIDE])
-        from scene import POINT
         m.eq_data[self.eq, :6] = [0, 0, self.reach, *POINT]             # the compiler had put its own numbers there
         m.eq_solref[self.eq] = [0.01, 1]
         self.mine = np.array([m.geom(g).name.startswith(('right_arm/', 'left_arm/')) or m.body(m.geom_bodyid[g]).name == 'frame' for g in range(m.ngeom)] + [False])

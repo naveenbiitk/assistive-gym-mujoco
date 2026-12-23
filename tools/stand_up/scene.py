@@ -3,6 +3,7 @@
 The belt is PR 94's: 10 cm wide cloth, a 5 cm strap in front, four sewn-on handles, closed and pulled snug. Here the body in it is free and moves.
 """
 import math
+import os
 
 import mujoco
 import numpy as np
@@ -19,7 +20,8 @@ NX, NY = 25, 3                                                         # points 
 HANDLES = (6, 9, 14, 17)                                               # right side, right back, left back, left side
 SKIN = 0.003                                                           # half the belt's thickness
 WIDTH, STRAP, MASS = 0.10, 0.05, 0.40
-DT = 0.002
+DT = 0.002 / int(os.environ.get('STAND_UP_FINER', 1))                 # s; 2: half steps, to check that the result does not hang on them
+EVERY = int(round(0.01 / DT))                                           # the person thinks every 10 ms
 POINT = np.array([0, -0.36 * WIDTH, 0.045])                            # where a handle is held, in its own frame: the top of its bar
 
 
@@ -204,9 +206,9 @@ class Scene:
     def step(self, seconds, hands=None, watch=None):
         m, d, w = self.m, self.d, self.will
         for _ in range(int(round(seconds / DT))):
-            if self.k % 5 == 0:
+            if self.k % EVERY == 0:
                 w.look(d)
-                w.think(self.wish.goal(d.time, 5 * DT))
+                w.think(self.wish.goal(d.time, EVERY * DT))
             if hands is not None:
                 hands(self)
             d.qfrc_applied[w.bv[6:]] = w.act(DT)
@@ -215,7 +217,7 @@ class Scene:
                 self.robot.act(self)
             mujoco.mj_step(m, d)
             self.k += 1
-            if self.k % 5 == 0:
+            if self.k % EVERY == 0:
                 self.tension = float(np.linalg.norm(d.efc_force[(d.efc_type == 0) & np.isin(d.efc_id, self.plate)].reshape(-1, 3).sum(axis=0)))
             if watch is not None:
                 watch(self)
