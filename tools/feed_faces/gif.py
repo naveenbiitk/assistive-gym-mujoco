@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault('MUJOCO_GL', 'egl')
 os.environ.setdefault('OMP_NUM_THREADS', '1')
+os.environ.setdefault('ASSISTIVE_BODY', 'real')
 
 import mujoco
 import numpy as np
@@ -40,6 +41,7 @@ class Film:
         m = env.sim.model
         self.light = m.vis.headlight.ambient.copy(), m.vis.headlight.diffuse.copy(), m.vis.headlight.specular.copy()
         light_up(m)
+        m.vis.quality.shadowsize = 8192
         self.now = m.vis.headlight.ambient.copy(), m.vis.headlight.diffuse.copy(), m.vis.headlight.specular.copy()
         self.colour, self.depth = mujoco.Renderer(m, size[1], size[0]), mujoco.Renderer(m, size[1], size[0])
         self.depth.enable_depth_rendering()
@@ -87,9 +89,9 @@ def one(job):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('--seeds', required=True); p.add_argument('--out', required=True); p.add_argument('--stills'); p.add_argument('--knows', default='sight')
+    p.add_argument('--seeds', required=True); p.add_argument('--out', required=True); p.add_argument('--stills'); p.add_argument('--keep'); p.add_argument('--knows', default='sight')
     p.add_argument('--every', type=int, default=2); p.add_argument('--across', type=int, default=3); p.add_argument('--size', type=int, default=260)
-    p.add_argument('--wide', type=int, default=0, help='1: also one wide picture of the first person')
+    p.add_argument('--wide', type=int, default=0, help='n: also one wide picture of the n-th person')
     p.add_argument('--wide-azimuth', type=float, default=35); p.add_argument('--azimuth', type=float, default=55); p.add_argument('--distance', type=float, default=0.33); p.add_argument('--elevation', type=float, default=-4)
     p.add_argument('--start', type=float, default=0.0)
     a = p.parse_args()
@@ -98,7 +100,7 @@ if __name__ == '__main__':
     jobs = [(s, (a.size, a.size), [near], a.every, a.knows) for s in seeds]
     if a.wide:
         rows = -(-len(seeds) // a.across)
-        jobs.append((seeds[0], (a.size * rows, a.size * rows), [dict(azimuth=a.wide_azimuth, distance=1.15, elevation=-10, up=-0.09, back=-0.10)], a.every, a.knows))
+        jobs.append((seeds[a.wide - 1], (a.size * rows, a.size * rows), [dict(azimuth=a.wide_azimuth, distance=1.15, elevation=-10, up=-0.09, back=-0.10)], a.every, a.knows))
     with ProcessPoolExecutor(4) as pool:
         done = list(pool.map(one, jobs))
     for row, _ in done[:len(seeds)]:
@@ -111,10 +113,15 @@ if __name__ == '__main__':
         rows = [np.hstack([f[k] for f in films[i:i + a.across]]) for i in range(0, len(seeds), a.across)]
         frame = np.vstack(rows)
         frames.append(np.hstack([films[-1][k], frame]) if a.wide else frame)
+    if a.keep:
+        np.savez_compressed(a.keep, frames=np.array(frames))
     if a.stills:
         Image.fromarray(np.vstack([frames[int(float(t) / (0.1 * a.every)) - first] for t in a.stills.split(',')])).save(a.out)
     else:
         images = [Image.fromarray(f) for f in frames + [frames[-1]] * 8]
-        palette = images[len(images) // 2].quantize(230, method=Image.Quantize.MEDIANCUT)
+        sample = np.vstack([np.array(images[int(k)])[::2, ::2] for k in np.linspace(0, len(images) - 1, 6)])
+        small = [np.array(c) * f for c in ((242, 115, 26), (190, 95, 90), (120, 35, 35), (240, 235, 215)) for f in (0.55, 0.75, 0.95)]      # food, lips, mouth and teeth
+        strip = np.repeat(np.repeat(np.array(small)[None], sample.shape[1] // len(small) + 1, 1), sample.shape[0] // 6, 0)[:, :sample.shape[1]]      # are small, but keep their colours
+        palette = Image.fromarray(np.vstack([sample, strip.clip(0, 255).astype(np.uint8)])).quantize(250, method=Image.Quantize.MEDIANCUT)
         images = [i.quantize(palette=palette, dither=Image.Dither.NONE) for i in images]
         images[0].save(a.out, save_all=True, append_images=images[1:], duration=100 * a.every // 2, loop=0, optimize=True)
