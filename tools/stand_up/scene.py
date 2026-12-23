@@ -20,6 +20,7 @@ HANDLES = (6, 9, 14, 17)                                               # right s
 SKIN = 0.003                                                           # half the belt's thickness
 WIDTH, STRAP, MASS = 0.10, 0.05, 0.40
 DT = 0.002
+POINT = np.array([0, -0.36 * WIDTH, 0.045])                            # where a handle is held, in its own frame: the top of its bar
 
 
 def unit(v):
@@ -51,14 +52,20 @@ class Scene:
         self.trunk_names = [PREFIX + k for k in ('chest', 'waist', 'hips')]
         self.measure(plain, d)
         self.sew(s, plain, d)
+        if robot is not None:
+            for k, n in (('right', 0), ('left', 3)):
+                e = s.add_equality(name='hooked_' + k, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=k + '_arm/link7', name2='handle%d' % n, active=False)
+                e.data[:6] = [0, 0, robot.reach, *POINT]
         m = self.m = s.compile()
         self.will = Will(m, who)
         self.start = sit(self.will, who)
         self.d = d = mujoco.MjData(m)
+        self.handle = np.array([m.body('handle%d' % n).id for n in range(4)])
         self.reset()
+        if robot is not None:
+            robot.bind(self)
         ids = lambda kind, names: np.array([kind(n).id for n in names], int)                             # noqa: E731
         self.trunk = ids(m.geom, self.trunk_names)
-        self.handle = ids(m.body, ['handle%d' % n for n in range(4)])
         self.bar = ids(m.geom, ['bar%d' % n for n in range(4)])
         self.plate = ids(m.equality, ['buckle', 'buckle_up', 'buckle_low'])
         name = [m.geom(g).name for g in range(m.ngeom)]
@@ -175,6 +182,9 @@ class Scene:
             self.step(0.02)
             force += 0.3 * (self.tension - force)
         self.step(0.2)
+        if self.robot is not None:
+            self.robot.hook(self)
+            self.step(0.3)
         self.t0, self.belt0 = float(self.d.time), self.belt()[0]
         self.wish = Wish(self.will, self.who, self.t0 + self.who.get('wait', 0.3))
 
@@ -213,16 +223,23 @@ class Scene:
                 return False
         return True
 
+    def point(self, n):
+        """Where handle ``n`` is held."""
+        b = self.handle[n]
+        return self.d.xpos[b] + self.d.xmat[b].reshape(3, 3) @ POINT
+
     def push(self):
-        """The hands' pull acts on the middle of each handle's bar."""
+        """The ideal hands' pull."""
         d = self.d
         d.xfrc_applied[self.handle] = 0
+        if self.robot is not None:
+            return
         for n in range(4):
             f = self.pull[n]
             if f.any():
                 b = self.handle[n]
                 d.xfrc_applied[b, :3] = f
-                d.xfrc_applied[b, 3:] = np.cross(d.geom_xpos[self.bar[n]] - d.xipos[b], f)
+                d.xfrc_applied[b, 3:] = np.cross(self.point(n) - d.xipos[b], f)
 
     # ------------------------------------------------------------- looking
     def belt(self):

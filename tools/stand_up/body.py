@@ -119,6 +119,8 @@ class Will:
         self.tau = np.zeros(len(LIVE))                                 # what the muscles do now
         self.want = np.zeros(len(LIVE))
         self.fails, self.helped = 0, 0.0
+        self.fit, self.knee = 1.0, np.ones(2)                          # share of the strength that is used now; a knee that gives way
+        self.shaky, self.noise = np.random.default_rng(who.get('person', 0) + 7), np.zeros(len(LIVE))
         self.felt = np.zeros(self.n)                                   # what others do to the body, as joint torques
         names = [model.geom(g).name for g in range(model.ngeom)]
         self.mine = np.array([n.startswith(PREFIX) for n in names] + [False])
@@ -164,7 +166,7 @@ class Will:
 
     def limits(self):
         """Least and greatest torque of every joint now, N m, muscles only."""
-        q, v, s = self.d.qpos[self.jq], self.d.qvel[self.jv], self.who['strength']
+        q, v, s = self.d.qpos[self.jq], self.d.qvel[self.jv], np.array(self.who['strength']) * self.fit
         g, wh, lo, hi = self.who['gender'], self.wh, np.zeros(len(LIVE)), np.zeros(len(LIVE))
         general = max(np.mean(s), 0.35)                                # the trunk: not weaker than this
         for i, n in enumerate(LIVE):
@@ -176,7 +178,7 @@ class Will:
             if n.endswith('hip_x'):                                    # negative: bent
                 hi[i], lo[i] = s[k] * most(g, 'hip_extension', -q[i], v[i], wh), -s[k] * most(g, 'hip_flexion', -q[i], -v[i], wh)
             elif n.endswith('knee'):                                   # positive: bent
-                lo[i], hi[i] = -s[k] * most(g, 'knee_extension', q[i], -v[i], wh), s[k] * most(g, 'knee_flexion', q[i], v[i], wh)
+                lo[i], hi[i] = -s[k] * self.knee[k] * most(g, 'knee_extension', q[i], -v[i], wh), s[k] * most(g, 'knee_flexion', q[i], v[i], wh)
             elif n.endswith('ankle_x'):                                # negative: toes up
                 hi[i], lo[i] = s[k] * most(g, 'plantar', -q[i], v[i], wh), -s[k] * most(g, 'dorsi', -q[i], -v[i], wh)
             else:                                                      # sideways and turning: not measured there, taken as a part of the hip's or ankle's strength
@@ -300,9 +302,10 @@ class Will:
         return self.want
 
     def act(self, dt):
-        """Muscles follow what is wanted with a lag of 40 ms. Returns the joint torques."""
+        """Muscles follow what is wanted with a lag of 40 ms and tremble a little. Returns the joint torques."""
         self.tau += (self.want - self.tau) * min(dt / 0.04, 1)
-        return self.tau
+        self.noise += -self.noise * dt / 0.1 + self.shaky.normal(size=len(LIVE)) * math.sqrt(2 * dt / 0.1)
+        return self.tau * (1 + self.who.get('noise', 0.0) * self.noise)
 
 
 
@@ -318,6 +321,7 @@ class Wish:
         self.y0 = float(d.xpos[will.hips][1])
         self.lean0 = who.get('lean0', 0.05)
         self.z1 = will.up - 0.010
+        self.buckled = None
         self.at, self.start, self.rising, self.gave_up, self.sure = 0.0, start, None, None, False
         self.feet()
         # nobody leans further than their hips can hold the trunk
@@ -383,6 +387,11 @@ class Wish:
     def goal(self, t, dt):
         who, w = self.who, self.w
         t = t - self.start
+        w.fit = 1 - who.get('lazy', 0.0) * np.clip(w.helped / 0.4, 0, 1)      # some people do less the more they are helped
+        if who.get('gives_way') and self.buckled is None and self.share() > who['gives_way']:
+            self.buckled = t
+        if self.buckled is not None:                                   # one knee goes soft for a moment
+            w.knee[who['side']] = 0.1 if t - self.buckled < who['soft'] else 1.0
         T1, T2 = who['quick'], who['quick'] * 1.7
         u = np.clip(t / T1, 0, 1)
         s, sv = u * u * (3 - 2 * u), 6 * u * (1 - u) / T1
@@ -410,7 +419,7 @@ class Wish:
         u = np.clip(t / (1.3 * T1), 0, 1)
         s, sv = u * u * (3 - 2 * u), 6 * u * (1 - u) / (1.3 * T1)
         # people know what their legs can do: the hips only leave their place on the seat when legs and felt help together are enough
-        self.sure = self.can > (1 - max(w.helped, 0)) * (0.9 if self.sure else 1.0)
+        self.sure = self.can > (1 - max(w.helped, 0)) * (0.95 if self.sure else 1.1)      # getting up takes a tenth more than holding still
         aim = self.mid.copy()                                          # the weight comes over the ankles first and further forward only as the body rises
         aim[1] += (self.heel - 0.05 - aim[1]) * (1 - np.clip(self.share() / 0.4, 0, 1))
         return dict(com=self.c0 + (aim - self.c0) * s, com_v=(aim - self.c0) * sv, z=self.z0 + (self.z1 - self.z0) * _smooth(self.at), z_v=zv, lean=lean, lean_v=lean_v, bend=0.0, stay=self.share() < 0.1 and not self.sure, share=self.share(), y0=self.y0)

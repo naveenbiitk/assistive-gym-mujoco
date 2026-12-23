@@ -32,7 +32,7 @@ class Hands:
 
     def at(self):
         s = self.s
-        return np.array([s.d.geom_xpos[s.bar[n]] for n in HANDS])
+        return s.robot.tips() if s.robot is not None else np.array([s.point(n) for n in HANDS])      # the robot knows it from its own joints
 
     def start(self):
         pass
@@ -95,8 +95,9 @@ class Ours(Hands):
         u = smooth((t - 0.2) / g('forward', 1.3))
         y = y0 + (aim - y0) * u
         f = np.zeros((2, 3))
-        cap = g('level', 0.12) * W / 2
-        f[:, 1] = np.clip(g('ky', 1200) * (y - p[:, 1]) - 150 * v[:, 1], -cap, cap)
+        cap, brake = g('level', 0.12) * W / 2, g('brake', 0.25) * W / 2      # forward is a light pull, holding back may be firm
+        v_want = np.clip(3 * (y - p[:, 1]), -0.25, 0.25)
+        f[:, 1] = np.clip(g('ky', 600) * (v_want - v[:, 1]), -cap, brake)
         f[:, 0] = np.clip(-600 * (p[:, 0].mean()) - 100 * v[:, 0].mean(), -0.03 * W, 0.03 * W)
         # up
         if t > g('go', 1.0):
