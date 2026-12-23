@@ -24,7 +24,7 @@ FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
-    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03, pinch=True),      # shoulder end down to the elbow, then the cuff, held as between two finger tips; the arm's links keep away from the person
+    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03, pinch=True),      # shoulder end down to the elbow, then the cuff, held as between two finger tips (the shoulder end not: one point does not bring the whole edge down); the arm's links keep away from the person
     'cuff': dict(edge='cuff'),                                          # take the cuff's edge and pull it along the forearm and off the hand
 }
 ARMS = {                                                                # what the person does with the arm between putting on and taking off, degrees
@@ -169,7 +169,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     s, e, w, tip = arm_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
-        push_down(u, t, go, over, above, speed, out, until, pinch)
+        push_down(u, t, go, over, above, speed, out, until, pinch == 'both')
     points = u.sleeve.points(edge, side, pinch)
     away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
