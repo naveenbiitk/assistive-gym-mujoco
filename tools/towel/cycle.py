@@ -36,7 +36,7 @@ class Moves:
     high: float = 1.09                     # and carry at least this high, m
     lift: float = 1.05                     # the first hand lifts the edge to this height for the second, m
     spare: float = 0.010                   # and this one on the way to the edge, by plan, m
-    chin: float = 0.02                     # and it stays this much farther from the chin than the first time, m
+    chin: float = 0.01                     # and it stays this much farther from the chin than the first time, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
     settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
@@ -47,6 +47,7 @@ class Moves:
     tight: float = 1.1                     # distance of the hands while they carry, as a share of the towel between them
     lay: float = 0.20                      # let go this far above the mattress, m
     closer: tuple = (0.10, 0.10)           # the robots (at the person's right, left) stand this much closer to the bed than in card 338, m: so both reach its middle line
+    wrong: float = 0.0                     # the robots believe the edge this far (m) from where it is, in another direction for every hand and every try
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
     alone: bool = True                     # one hand does it if the other finds no place
     wash: float = 3.0                      # seconds between two moves
@@ -65,7 +66,8 @@ class Cycle(Lay):
         self.solid = self.bed_geoms + list(self.human.geoms)
         self.probe, self.probe_at = m.geom('probe').id, m.body('probe').mocapid[0]
         self.hand = [m.body('hand%d' % i).id for i in range(2)]
-        self.inside, self.touch, self.new = 0.0, 0, None                # deepest a robot was inside the person or the bed, m; physics steps with a robot on the person
+        self.dice = np.random.default_rng(seed)
+        self.inside, self.touch = 0.0, 0                                               # deepest a robot was inside the person or the bed, m; physics steps with a robot on the person
         self.seen, self.phase, self.grips_at, self.by_phase, self.near, self.low, self.on_bed = [], '', [], {}, 0.1, 9.0, 1.0
         self.ghost = mujoco.MjData(m)                                   # to ask where a gripper would fit
         self.ghost.geom_xpos[:], self.ghost.geom_xmat[:] = self.sim.data.geom_xpos, self.sim.data.geom_xmat
@@ -239,15 +241,17 @@ class Cycle(Lay):
 
     def fetch(self, i, row, best, towards, name):
         """Hand ``i`` goes to the point it picked and closes. False: the towel moved meanwhile or the hand did not get there."""
-        m, d = self.sim.model, self.sim.data
-        goal, was = self.tips(), self.edge(row, best['u'])
+        goal, was, by = self.tips(), self.edge(row, best['u']), best['by']
+        if self.moves.wrong:
+            off = self.dice.normal(size=3)
+            by = by + self.moves.wrong * off / np.linalg.norm(off)
         for n, stop in enumerate(best['way']):
             if n > 1 and np.abs(self.edge(row, best['u']) - was).max() > 0.02:
                 return False
-            goal[i] = self.edge(row, best['u']) + best['by'] if n == 3 else stop
+            goal[i] = self.edge(row, best['u']) + by if n == 3 else stop + by - best['by']
             self.go(goal, name, near=0.006 if n == 3 else 0.012, most=4.0 if n else 12.0)
         at = self.edge(row, best['u'])
-        if np.abs(self.tips()[i] - at - best['by']).max() > 0.012:
+        if np.abs(self.tips()[i] - at - by).max() > 0.012 or np.linalg.norm(self.tips()[i] - at) > 0.03:        # not there, or the edge is not between the finger tips
             return False
         self.grips_at.append((name, i, float(best['u']), row, round(100 * best['room'], 1), round(100 * float(np.linalg.norm(self.tips()[i] - at)), 1)))
         self.hold(i, row, best['u'])
@@ -298,7 +302,11 @@ class Cycle(Lay):
                     if self.fetch(1 - i, row, other, towards, name):
                         self.between = 0.1 * abs(round(other['u']) - round(found[i]['u']))                # towel between the hands, m
                         return row
-                    break
+                    back = self.tips()                                  # the towel moved: up, out and look again; the first hand keeps its hold
+                    for x in (back[1 - i, 0], self.reach(1 - i)[1]):
+                        back[1 - i, [0, 2]] = x, TOP
+                        self.go(back, name, near=0.03, most=3.0)
+                    continue
                 if self.pull > w.pull:                                  # the towel is caught somewhere: do not pull harder
                     continue
                 up, side = self.tips(), (-1, 1)[i]
@@ -382,7 +390,8 @@ class Cycle(Lay):
             past, left, end = float((y(row, A.chin_x) - A.top_end).min()), float((A.low - y(rest, A.chin_x)).min()), 9.0
             if float((A.face[1] - y(row, A.face[0])).min()) <= self.way.chin + self.moves.chin:
                 return True
-        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or left <= past + self.moves.settle
+        self.lay_free = max(self.lay_free, left)                        # so far the other edge lay outside the target; less now: it comes along
+        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or left <= past + self.moves.settle and (past >= 0 or left < self.lay_free - 0.03)
 
     # the whole
     def run(self, watch=None):
@@ -422,7 +431,7 @@ class Cycle(Lay):
             self.release('bare')
             out['done'] = 'folded'
             self.take('take 2', -away, [(tail, -away)], alone=w.alone)
-            self.best = 0.0
+            self.best, self.lay_free = 0.0, -9.0
             self.carry(-1.6 if legs else 0.6, 'lay again', stop=lambda: self.laid(tail))
             self.release('covered')
             out['done'] = 'laid again'
