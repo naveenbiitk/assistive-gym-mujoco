@@ -89,6 +89,7 @@ def episode(job):
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
         t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
+        t.by_length = more.get('by_length', 0.0)
         if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
             e = np.random.default_rng([343, person]).normal(size=3)
             t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
@@ -193,7 +194,7 @@ def main():
     a.add_argument('--rounds', type=int, default=30)
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
-    a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve")
+    a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve, or the name of one, such as 'long sleeve'")
     a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -206,7 +207,7 @@ def main():
     lo, hi = map(int, a.people.split('-'))
     X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
     people = range(lo, hi + 1)
-    conds = {'bodies': tuple(BODIES), 'sleeves': tuple(SLEEVES)}.get(a.conds, SIX)
+    conds = {'bodies': tuple(BODIES), 'sleeves': tuple(SLEEVES), **{k: (k,) for k in SLEEVES}}.get(a.conds, SIX)
     scenes = [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
     jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:

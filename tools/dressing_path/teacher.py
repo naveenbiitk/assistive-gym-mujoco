@@ -68,6 +68,7 @@ class PathTeacher(DressingTeacher):
         super().__init__(env, **kw)
         self.way_in = None
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
+        self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -117,7 +118,8 @@ class PathTeacher(DressingTeacher):
             phase += s * (float(np.interp(now, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
-        corner = elbow - (past + self.shift) * along + lift + np.array([0, 0, self.higher])
+        longer = self.by_length * max(0.0, b.sleeve.LENGTH - 0.22) / 2      # else the end of a long sleeve is still on the fingers when the robot turns
+        corner = elbow - (past + self.shift + longer) * along + lift + np.array([0, 0, self.higher])
         if phase <= 1.0:
             target = hand + (corner - hand) * phase
         else:
