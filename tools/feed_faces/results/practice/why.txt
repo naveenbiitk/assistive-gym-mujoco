@@ -1,0 +1,8 @@
+mouth point behind the front of the lips, mm: middle 8.0, 6.5 to 10.0
+gym/script/in    ate 6 of 8: 30 of 40 | at most 10 N 22 | both 14 | pieces {0: 9, 5: 1, 8: 30} | food to mouth point, mm: middle 26
+new/script/in    ate 6 of 8:  6 of 40 | at most 10 N 21 | both  4 | pieces {0: 9, 2: 2, 4: 8, 5: 15, 7: 2, 8: 4} | food to mouth point, mm: middle 32
+new/script/front ate 6 of 8: 30 of 40 | at most 10 N 23 | both 15 | pieces {0: 8, 2: 1, 5: 1, 7: 2, 8: 28} | food to mouth point, mm: middle 25
+gym/pr31/in      ate 6 of 8: 40 of 40 | at most 10 N 36 | both 36 | pieces {7: 5, 8: 35} | food to mouth point, mm: middle 25
+new/pr31/in      ate 6 of 8: 36 of 40 | at most 10 N 36 | both 32 | pieces {5: 4, 7: 11, 8: 25} | food to mouth point, mm: middle 26
+new/pr31/front   ate 6 of 8: 40 of 40 | at most 10 N 36 | both 36 | pieces {7: 3, 8: 37} | food to mouth point, mm: middle 25
+0.8 min
