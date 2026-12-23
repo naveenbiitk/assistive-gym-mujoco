@@ -60,6 +60,10 @@ def put_on(s, d, more, watch=None):
     if not go('up between the legs', t, 2.75):
         return False
     t = np.c_[np.array([-1, 1, -1, 1]) * (x + 0.06), np.array([-0.10 - d['r'], -0.10 - d['r'], 0.22 + d['r'], 0.22 + d['r']]) + d['y'], np.full(4, z + 0.025)] + off
+    if 'arms' in more:                                                  # the two front corners stay so far (m) from the forearms that hold the bar: lower where they must
+        for i in (0, 1):
+            while room(s, t[i] - off[i], ('left_forearm', 'right_forearm', 'left_hand', 'right_hand')) < more['arms'] and t[i][2] > z - 0.15:
+                t[i][2] -= 0.01
     if not go('unfold', t, 3.5) or not go('leg down', here(), 1.5, leg=(1, 0)):
         return False
     for k, (i, j) in enumerate(((0, 2), (1, 3))):
@@ -80,6 +84,17 @@ def put_on(s, d, more, watch=None):
     ok = go('stay on', here(), 4.0)
     s.kept_s = s.d.time - began
     return ok
+
+
+def room(s, p, parts):
+    """How far (m) a pad at ``p`` would be from these parts of the person."""
+    from assistive_mujoco.envs.human_creation import PREFIX
+    m, d, c = s.m, s.d, 9.0
+    for g in (m.geom(PREFIX + k).id for k in parts):
+        a, v = d.geom_xmat[g].reshape(3, 3)[:, 2], p - d.geom_xpos[g]
+        along = np.clip(v @ a, -m.geom_size[g][1], m.geom_size[g][1]) if m.geom_type[g] == 3 else 0.0
+        c = min(c, float(np.linalg.norm(v - along * a)) - m.geom_size[g][0] - 0.018)
+    return c
 
 
 def away(s):
