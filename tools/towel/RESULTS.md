@@ -1,0 +1,31 @@
+# Two robots lay a towel over one body part: result (card 338)
+
+Plan and marks: `TOWEL_PLAN.md`, committed before the test. 70 new people (4000 to 4069) in seven poses, three targets each, MuJoCo 4.2.0, laptop. Runs: `results/test.csv`; numbers: `python -m tools.towel.check tools/towel/results/test.csv`. Film: `docs/media/towel_three_parts.gif` (practice person 3059).
+
+**Before.** In a bed bath one part is washed while a towel keeps another part covered. We found no published success count for a free towel. Our blanket script, used with a towel, ends over the chin on the chest and leaves the hips or the thighs bare.
+**Changed.** The towel's two free ends are made equally long over the target. The hands pull it straighter. The edge stays 7 cm below the chin. Over a person lying on the side the hands let go 30 cm above the mattress and do not press the towel down. The middle gets a longer towel (90 instead of 70 cm).
+**Result: positive, all four marks met.**
+
+| Target | Blanket script | Ours |
+|---|---:|---:|
+| Chest | 0 % (0 of 70) | **87 % (61)** |
+| Middle (waist, hips, thighs) | 37 % (26) | **99 % (69)** |
+| Lower legs | 90 % (63) | **99 % (69)** |
+| All | 42 % (89 of 210) | **95 % (199)** |
+
+The blanket script never works on the chest because it does not look at the chin; a fairer number for it is the middle and the legs.
+
+| Mark | Asked | Got | |
+|---|---|---|---|
+| 1. all runs | at least 90 % | 95 % | met |
+| 2. each target | at least 80 % | 87, 99, 99 % | met |
+| 3. better than the blanket script, per person | p < 0.01 | 66 better, 0 worse | met |
+| 4. over 10 N | at most 5 % | 1 % (2 of 210) | met |
+
+**Robots wrong about the person's place** (no mark): 2 cm 93 % (196), 4 cm 87 % (182). Only the chest suffers: 87, 83, 66 %. The same remedy as for the blanket should help there: a camera that sees the edge and the chin (card 340).
+
+**What is left.** The chest: in 7 of 9 misses the edge ends 1 to 3 cm over the chin. The room between "chest bare" and "over the chin" is about 4 cm. Stopping more exactly did not help in practice, because the towel's edge is not straight.
+
+**Not real:** ideal grip, the person lies still, the robots know the body's shape, the towel passes through the robots. Folding it back and taking it off are not done yet.
+
+Signed: Claude (Anthropic), on Naveen's laptop
