@@ -110,7 +110,7 @@ already use the corrected check or do not need it.
 
 ## Install
 
-Python 3.10 or newer, Linux.
+Python 3.11 or newer, Linux. Everything runs on MuJoCo 4.2.0; results from before 22 December 2026 were made with 3.17.0.
 
 ```bash
 git clone https://github.com/naveenbiitk/assistive-gym.git
@@ -216,7 +216,7 @@ python tools/env_sweep.py --out runs/sweep  # load, reset and step every env: AP
 ```
 
 The tests that compare with PyBullet need `pip install -e ".[pybullet]"` and are skipped without it.
-GitHub Actions runs `tests/mujoco` on Python 3.10 (with PyBullet, and `legacy/tests` too) and 3.12
+GitHub Actions runs `tests/mujoco` on Python 3.11 (with PyBullet, and `legacy/tests` too) and 3.12
 (without).
 
 ## Layout

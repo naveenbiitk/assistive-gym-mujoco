@@ -64,6 +64,6 @@ def test_links_files_and_modules_exist(doc):
 def test_ci_runs_the_tests_on_both_pythons():
     yaml = pytest.importorskip('yaml')
     job = yaml.safe_load(read('.github', 'workflows', 'mujoco-tests.yml'))['jobs']['test']
-    assert job['strategy']['matrix']['python-version'] == ['3.10', '3.12']
+    assert job['strategy']['matrix']['python-version'] == ['3.11', '3.12']
     script = '\n'.join(step.get('run', '') for step in job['steps'])
     assert 'pip install -e ".[mujoco,train]"' in script and 'pytest -q -rs tests/mujoco' in script
