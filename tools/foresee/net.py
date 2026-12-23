@@ -88,7 +88,7 @@ class Many:
         """dict of force N at each quantile, chance over 8 and 10 N, way in m."""
         O = np.mean([n.raw(X) for n in self.nets], 0)
         nq = len(QUANTILES)
-        return dict(force=np.expm1(np.maximum.accumulate(O[:, :nq], 1)), over=1 / (1 + np.exp(-O[:, nq:-1])), way=O[:, -1] / 10)
+        return dict(force=np.maximum(np.expm1(np.maximum.accumulate(O[:, :nq], 1)), 0), over=1 / (1 + np.exp(-O[:, nq:-1])), way=O[:, -1] / 10)
 
     def save(self, path):
         np.savez_compressed(path, n=len(self.nets), **{'%s%d_%d' % (k, i, j): a for i, n in enumerate(self.nets) for k, v in (('W', n.W), ('b', n.b), ('s', [n.mean, n.std])) for j, a in enumerate(v)})
