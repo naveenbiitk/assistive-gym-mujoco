@@ -421,6 +421,7 @@ def put_on(s, more, watch=None):
         return False
     # up between the legs: the ends turn up, front in front of the person and rear behind
     z = hips[2] + L - k['panel'] / 2 - np.pi / 2 * r - more.get('ease', 0.04) + more.get('high', 0.0)      # height of the tabs, worn
+    z = min(z, hips[2] + more.get('top', 9.0))                          # but not further above the hips' widest place than it needs to rest on it: the arms are up there
     top = z + k['panel'] / 2
     line = Outline(s, z)
     s.line, s.z = line, z
