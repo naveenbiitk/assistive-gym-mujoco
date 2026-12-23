@@ -17,6 +17,11 @@ SHAPES = {                                # half width, half length, depth (m), 
     'open': (0.0135, 0.0245, 0.0045, 0.4),
     'open2': (0.0135, 0.0245, 0.0035, 0.4),
     'narrow': (0.0120, 0.0245, 0.0040, 0.4),
+    'paddle': (0.0135, 0.0245, 0.0012, 1.0),            # card 399: nearly flat, no edge that teeth catch on
+    'paddle2': (0.0135, 0.0245, 0.0020, 1.0),
+    'short': (0.0165, 0.0195, 0.0045, 1.0),             # card 399: short and wide, the food lies near its front end
+    'short3': (0.0165, 0.0195, 0.0030, 1.0),
+    'short3n': (0.0150, 0.0195, 0.0030, 1.0),
 }
 
 
@@ -117,7 +122,10 @@ def with_spoon(base, name=None):
     w, l, d, front = SHAPES[name]
     tool = type('Spoon_' + name, (FlatSpoon,), dict(GIVES=gives[0], SIDE=gives[1], ALONG=gives[2], WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
 
-    def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along
+    def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along; short spoons: 3, 3 and 2 across
+        if name.startswith('short'):
+            place = [(i, -1) for i in (-1, 0, 1)] + [(i, 0) for i in (-1, 0, 1)] + [(-0.5, 0.95), (0.5, 0.95)]
+            return np.array([at + R @ [i * 2.02 * r, tool.FLOOR + tool.THICK + r + 0.001 + 0.7 * tool.DEPTH, k * 2.02 * r] for i, k in place])
         return np.array([at + R @ [(i - 0.5) * 2.02 * r, tool.FLOOR + tool.THICK + r + 0.001 + 0.5 * tool.DEPTH, (k - 1.5) * 2.02 * r] for i in range(2) for k in range(4)])
 
     def particle_positions(self, tool_pos):

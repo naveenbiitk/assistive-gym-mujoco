@@ -13,7 +13,7 @@ from assistive_mujoco.envs.agents.tool import Spoon
 from assistive_mujoco.envs.feeding import FeedingEnv
 from assistive_mujoco.envs.mouth_task import HEAD_JOINTS, HEAD_LIVE, MOUTH_RADIUS, TARGET_BODY
 from tools.feed_faces.bite import Smooth, steer
-from tools.feed_faces.mouth import Eater, put_on
+from tools.feed_faces.mouth import put_on
 from tools.feeding_ladder.spoon_only import SpoonOnly
 
 
@@ -23,6 +23,7 @@ STIFF, DAMP = 12.0, 0.03          # 1/s towards its place; s in which it takes u
 class Hand(SpoonOnly):
     """``SpoonOnly`` (gym PR 31) with a person whose mouth works, and a hand that follows a smooth path 50 times a second."""
     STEP = 4                      # physics steps
+    ALONG = 0.0                   # N/m: 0: soft in every direction alike; else this stiff along the handle, damped (card 399)
 
     def build_for(self, src, human):
         spec = scene.new_world(src.TIME_STEP, (0, 0, FeedingEnv.GRAVITY), name='hand')
@@ -49,7 +50,7 @@ class Hand(SpoonOnly):
         sim = Simulator(self.build_for(src, human), src.TIME_STEP, (0, 0, FeedingEnv.GRAVITY), self.STEP)
         self._sims = {(src.gender, HEAD_LIVE if src.impairment == 'tremor' else None): (sim, human, src.tool_class(), FeedingEnv.make_particles())}
         self.face, self.way = src.face, src.way
-        self.eater = Eater(sim, src.face, src.way, mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_BODY, 'human/head'))
+        self.eater = src.EATER(sim, src.face, src.way, mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_BODY, 'human/head'))
         self.near, self.SPOON_FRONT = np.zeros(self.PARTICLE_COUNT, bool), src.SPOON_FRONT
         super().reset_from(src)
         m = sim.model
@@ -107,7 +108,12 @@ class Hand(SpoonOnly):
             tip, rot = self.spoon_pose()
             v = capped(speed + STIFF * (goal - tip), 0.3)
             w = capped(STIFF * (want * rot.inv()).as_rotvec(), 1.0)
-            d.xfrc_applied[body, :3] = capped(m.body_mass[body] * (v - d.qvel[v0:v0 + 3]) / DAMP, most)
+            force = m.body_mass[body] * (v - d.qvel[v0:v0 + 3]) / DAMP
+            if self.ALONG:
+                h = rot.as_matrix()[:, 2]
+                pull = self.ALONG * (goal - tip) @ h + 2 * np.sqrt(self.ALONG * m.body_mass[body]) * (speed - d.qvel[v0:v0 + 3]) @ h
+                force += (pull - force @ h) * h
+            d.xfrc_applied[body, :3] = capped(force, most)
             local = rot.inv().apply(w) - d.qvel[v0 + 3:v0 + 6]
             torque = rot.apply(inertia.apply(m.body_inertia[body] * inertia.inv().apply(local)) / DAMP)
             d.xfrc_applied[body, 3:] = capped(torque, twist)

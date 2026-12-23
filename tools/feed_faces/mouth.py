@@ -227,6 +227,8 @@ def finalize(model):
             model.geom_priority[g], model.geom_solref[g] = 2, contact.SOLREF if soft else stiff
         elif n.startswith('tool/'):
             model.geom_priority[g], model.geom_solref[g] = 1, stiff
+    if os.environ.get('MOUTH_FRICTION') == 'true':               # card 399: friction that holds what is pressed (card 381); card 374 ran without it
+        model.opt.cone, model.opt.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 100
 
 
 class Eater:

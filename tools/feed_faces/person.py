@@ -19,6 +19,7 @@ def with_mouths(base):
         SPOON_FRONT = np.array([0.0, base.tool_class.RIM - 0.002, -base.tool_class.FRONT])      # in the spoon's own frame
         TIME_STEP, N_SUBSTEPS = 0.005, 20                       # finer than the gym's, for thin things between lips
         WAY = {}                                                # changes to how the person eats, for checks
+        EATER = Eater                                           # how the person moves the mouth (card 399 has others)
 
         def reset(self, *, seed=None, options=None):
             self.face = Mouth(seed)
@@ -38,7 +39,7 @@ def with_mouths(base):
                             j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, 'human/j_%s_%d_%s' % (side, i, k))
                             m.jnt_stiffness[j] *= self.way['stiff']
                             m.dof_damping[m.jnt_dofadr[j]] *= np.sqrt(self.way['stiff'])
-            self.eater = Eater(self.sim, self.face, self.way, self.head_id)
+            self.eater = self.EATER(self.sim, self.face, self.way, self.head_id)
             self.near = np.zeros(self.particles.count, bool)    # by the gym's rule
             return out
 
