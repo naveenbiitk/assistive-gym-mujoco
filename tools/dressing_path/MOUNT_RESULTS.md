@@ -2,9 +2,9 @@
 
 Hub card #353. Plan and marks: `MOUNT_PLAN.md`, committed in `e729ffb` before the test. MuJoCo 4.2.0, simulation, laptop, one run of the test.
 
-**Problem before.** With half the range in every joint, people were dressed less often because "the robot's own arm presses". For the Jaco this was not the moving arm but its **base on the wheelchair**: the forearm sticks out further and the hand rests on the base before the robot moves. No path and no starting posture can repair that.
+**Problem before.** With half the range in every joint, people were dressed less often because "the robot's own arm presses". For the Jaco this was not the moving arm but its **base on the wheelchair**: the forearm sticks out further and the hand rests on the base before the robot moves. Choosing among 13 starting postures changed nothing for these people (#351).
 
-**What changed.** The base goes 5 cm forward if the person's arm at rest is closer than 8 cm to it. That moved it for 113 of 240 people with limited movement and for nobody with a healthy arm. The robot also chooses its starting posture (#350).
+**What changed.** The base goes 5 cm forward if the person's arm at rest is closer than 8 cm to it. That moves it for 131 of the 240 people with limited movement and for nobody with a healthy arm (counted afterwards by placing everyone once more; 3 and 4 people have no starting posture). The robot also chooses its starting posture (#350).
 
 **How it works now.** 240 new people, Panda and Jaco in turn, six arms, the same people in every column. Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N on the person.
 
@@ -40,6 +40,8 @@ Fitted mount against posture alone: 45 people better, 1 worse, two-sided sign te
 - The rule uses the exact room between arm and base before the start. Someone who mounts the robot can measure that; the robot does not see it here.
 - One other place, 5 cm forward, and one distance, 8 cm, both read from practice. For the Panda alone the mount's gain is small (7 better, 1 worse, p = 0.07).
 - The base's place came from the original scene. On a real wheelchair the mount would be fitted anyway; the point is how much depends on it.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, all numbers and marks recomputed; its corrections are in this text.
 
 Rows: `results/mount_places.csv`, `results/mount_practice.csv`, `results/mount_test.csv`.
 
