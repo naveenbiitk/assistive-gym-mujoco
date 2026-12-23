@@ -14,15 +14,17 @@ from multiprocessing import Pool
 import numpy as np
 
 FIELDS = ['person', 'group', 'who', 'way', 'errors', 'settings', 'kg', 'cm', 'gender', 'stiff', 'restless', 'done', 'why', 'tries', 'chest_lies', 'hips_lies', 'chest', 'hips', 'chest_least', 'sacrum_before', 'sacrum',
-          'trunk_before', 'trunk', 'over32_before', 'over32', 'arm', 'arm2', 'arm_worst', 'edge', 'pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'down', 'loose', 'load', 'fast', 'links', 'bump', 'time', 'wall']
+          'trunk_before', 'trunk', 'over32_before', 'over32', 'arm', 'arm2', 'arm_worst', 'edge', 'pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'down', 'loose', 'load', 'fast', 'links', 'bump', 'aside', 'arm_from', 'arm_to', 'hand', 'time', 'wall']
 
 
 def told(number, share=1.0):
-    """What the robot is told and senses wrongly, for this person: where chest and hips are (up to 2 cm each way), how big the trunk is (6 %), where the rod lies (5 mm), the tilt sensor
+    """What the robot is told and senses wrongly, for this person: where chest and hips are and the joints of the
+    lower arm are (up to 2 cm each way), how big the trunk is (6 %), where the rod lies (5 mm), the tilt sensor
     (3 degrees, and it trembles by 0.5), the force sensors in the wrists (5 N)."""
     r, u = np.random.default_rng([3790, number]), share
-    return dict(chest=r.uniform(-0.02, 0.02, 2) * u, hips=r.uniform(-0.02, 0.02, 2) * u, size=r.uniform(-0.06, 0.06) * u, rod=np.r_[r.uniform(-0.005, 0.005, 2), 0] * u,
+    out = dict(chest=r.uniform(-0.02, 0.02, 2) * u, hips=r.uniform(-0.02, 0.02, 2) * u, size=r.uniform(-0.06, 0.06) * u, rod=np.r_[r.uniform(-0.005, 0.005, 2), 0] * u,
                 tilt=r.uniform(-3, 3) * u, noise=0.5 * u, force=tuple(r.uniform(-5, 5, 2) * u))
+    return {**out, **{k: r.uniform(-0.02, 0.02, 2) * u for k in ('shoulder', 'elbow', 'wrist')}}
 
 
 def one(job):
@@ -39,10 +41,10 @@ def one(job):
     except Exception as e:                                             # noqa: BLE001: written down, not hidden
         ok, b.why = False, repr(e)
     row.update(done=int(ok), why='' if ok else '%s (%s)' % (b.why, b.stage), tries=getattr(b, 'tries', 0), down=getattr(b, 'down', 0), loose=getattr(b, 'loose', 0), time=b.d.time)
-    row.update({k: b.log[k] for k in ('pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'load', 'fast', 'links', 'bump', 'arm_worst') if k in b.log})
+    row.update({k: b.log[k] for k in ('pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'load', 'fast', 'links', 'bump', 'aside', 'arm_worst') if k in b.log})
     if ok:
         row.update(chest_lies=b.lies['chest'], hips_lies=b.lies['hips'], chest=b.stays['chest'], hips=b.stays['hips'], sacrum_before=b.before['sacrum'], sacrum=b.final['sacrum'],
-                   trunk_before=b.before['trunk'], trunk=b.final['trunk'], over32_before=b.before['over32'], over32=b.final['over32'], arm=b.final['arm'], arm2=b.final['arm2'], edge=b.edge)
+                   trunk_before=b.before['trunk'], trunk=b.final['trunk'], over32_before=b.before['over32'], over32=b.final['over32'], arm=b.final['arm'], arm2=b.final['arm2'], edge=b.edge, arm_from=b.arms[0], arm_to=b.arms[-1], hand=b.hand)
     row['wall'] = time.time() - t0
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}
 

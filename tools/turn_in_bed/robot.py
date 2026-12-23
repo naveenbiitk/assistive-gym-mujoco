@@ -15,17 +15,17 @@ import ur30
 import wedge as W
 from hands import about_y, rotvec
 from person import PREFIX
-from routine import Turn, quat
+from routine import Turn, about_z, quat
 from scene import BED, DT
 
-PLACE = dict(rod=(-0.70, -0.43, 0.71), fork=(-0.65, 0.80, 0.78))       # where the arms' feet stand, on pedestals
-CLIP, BAR = 0.12, 0.16                                                 # half distance of the clips, distance from flange to rod, m
+PLACE = dict(rod=(-0.61, -0.31, 0.80), fork=(-0.73, 0.98, 0.80))       # where the arms' feet stand, on pedestals; found by a search for places from which both reach everything and stay
+CLIP, BAR, LOW = 0.12, 0.20, 0.030                                     # 10 cm apart. Half distance of the clips, distance from flange to rod, from the bar to the rod, m
 LEAN = (math.radians(16), math.radians(33))                            # the flange looks down, and so much to the person's left: at the beginning and at the end of the rod's way
 MOUNT = math.radians(50)                                               # the fork hangs under the flange, turned by this
 OVER = np.array([-0.06, 0, 0.15])                                      # the flange's place seen from the fork
 SOFT, TURN, DRAG, DRAG_TURN = 4000.0, 250.0, 420.0, 22.0               # N/m, Nm/rad, Ns/m, Nms/rad
-GUESS = dict(rod=(3.85, -1.18, 2.09, -2.77, -1.81, 2.24), fork=(-1.29, -2.15, -1.63, 2.45, -2.24, -2.78))
-FAR = np.array([-0.55, 0.24, 1.10])                                    # where the clips wait
+STIFF, STEADY = np.array([4000, 4000, 2500, 300, 300, 200.]), np.array([450, 450, 250, 18, 18, 8.])                                # Nm/rad, Nms/rad: when the joints are led one by one
+GUESS = {k: np.array(q) for k, q in dict(rod=(1.80, -2.16, -2.69, 0.07, 1.30, 3.38), fork=(0.85, -0.86, 1.66, -1.87, -1.07, -0.86), arm=(0.98, -1.82, -1.75, -0.97, 1.37, 2.43)).items()}
 
 
 def fork_mount():
@@ -44,6 +44,8 @@ class Arm:
         self.q, self.v = m.jnt_qposadr[self.j], m.jnt_dofadr[self.j]
         self.f, self.tau = np.zeros(3), np.zeros(6)
         self.load = self.fast = 0.0
+        self.soft = 1.0
+        self.hold = None                                               # when set: the joints go there instead
         self.Jp, self.Jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
 
     def act(self, m, d, x, R, carry=0.0):
@@ -51,9 +53,13 @@ class Arm:
         mujoco.mj_jacBody(m, d, self.Jp, self.Jr, self.tool)
         J, G = self.Jp[:, self.v], self.Jr[:, self.v]
         v = d.qvel[self.v]
-        self.f = SOFT * (x - d.xpos[self.tool]) - DRAG * (J @ v)
+        self.f = self.soft * SOFT * (x - d.xpos[self.tool]) - math.sqrt(self.soft) * DRAG * (J @ v)
         t = TURN * rotvec(R @ d.xmat[self.tool].reshape(3, 3).T) - DRAG_TURN * (G @ v)
-        self.tau = d.qfrc_bias[self.v] + J.T @ (self.f + [0, 0, carry]) + G.T @ t
+        if self.hold is None:
+            self.tau = d.qfrc_bias[self.v] + J.T @ (self.f + [0, 0, carry]) + G.T @ t
+        else:
+            self.f = np.zeros(3)
+            self.tau = d.qfrc_bias[self.v] + STIFF * (self.hold - d.qpos[self.q]) - STEADY * v
         self.load = float(np.max(np.abs(self.tau) / ur30.TOP))
         self.fast = float(np.max(np.abs(v) / ur30.FAST))
         d.qfrc_applied[self.v] += np.clip(self.tau, -ur30.TOP, ur30.TOP)
@@ -74,11 +80,11 @@ class RobotTurn(Turn):
             s.worldbody.add_geom(name=n + '_stand', type=G.mjGEOM_CYLINDER, size=[0.10, z / 2, 0], pos=[x, y, z / 2], contype=0, conaffinity=0, rgba=[0.62, 0.66, 0.72, 1])
         w = s.body('rod_arm/wrist_3')
         kw = dict(contype=2, conaffinity=1, rgba=[0.25, 0.27, 0.30, 1])
-        w.add_geom(name='clip_stem', type=G.mjGEOM_CAPSULE, size=[0.018, 0, 0], fromto=[0, 0, 0.01, 0, 0, BAR - 0.05], mass=0.3, **kw)
-        w.add_geom(name='clip_bar', type=G.mjGEOM_CAPSULE, size=[0.012, 0, 0], fromto=[0, -CLIP, BAR - 0.045, 0, CLIP, BAR - 0.045], mass=0.4, **kw)
+        w.add_geom(name='clip_stem', type=G.mjGEOM_CAPSULE, size=[0.018, 0, 0], fromto=[0, 0, 0.01, 0, 0, BAR - LOW], mass=0.3, **kw)
+        w.add_geom(name='clip_bar', type=G.mjGEOM_CAPSULE, size=[0.012, 0, 0], fromto=[0, -CLIP, BAR - LOW, 0, CLIP, BAR - LOW], mass=0.4, **kw)
         b = w.add_body(name='clips', pos=[0, 0, BAR])
         for k, y in enumerate((-CLIP, CLIP)):
-            b.add_geom(name='clip%d' % k, type=G.mjGEOM_BOX, size=[0.016, 0.012, 0.022], pos=[0, y, -0.018], mass=0.1, contype=0, conaffinity=0, rgba=[0.85, 0.65, 0.15, 1])
+            b.add_geom(name='clip%d' % k, type=G.mjGEOM_BOX, size=[0.016, 0.012, 0.016], pos=[0, y, -0.012], mass=0.1, contype=0, conaffinity=0, rgba=[0.85, 0.65, 0.15, 1])
             e = s.add_equality(name='clip%d' % k, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='clips', name2='rod', active=False)
             e.data[:6] = [0, y, 0, 0, y, 0]
             e.solref = [0.01, 1]
@@ -91,6 +97,39 @@ class RobotTurn(Turn):
             s.add_exclude(bodyname1=x, bodyname2='wedge')
         s.add_exclude(bodyname1='rod_arm/wrist_3', bodyname2='rod')
 
+    def gently(self, yes):
+        self.rod.soft = 0.25 if yes else 1.0
+
+    def fly(self, name, n, x, R, watch=None, guess=None):
+        """The empty bar or fork goes somewhere else: all joints of the arm at once, each evenly, until the tool is at ``x``, ``R``."""
+        which = 'rod' if n == 'bar' else 'fork'
+        a, d = getattr(self, which), self.d
+        q0 = d.qpos[a.q].copy()
+        r, q1, miss = np.random.default_rng(0), None, 1.0
+        for k in range(12):                                            # the first try starts at the guess, the others near it
+            q1, miss = self.own[which].solve(GUESS[guess] + (0.3 * r.normal(size=6) if k else 0), x, R, tries=200)
+            if miss < 2e-3 and np.abs(q1 - GUESS[guess]).max() < 1.8:
+                break
+        else:
+            self.why = 'the %s arm cannot reach this' % which
+            return False
+        T, t0 = float(np.max(np.abs(q1 - q0))) / 1.2 * 1.5, d.time
+
+        def each():
+            u = min(1.0, (d.time + DT - t0) / T)
+            a.hold = q0 + u * u * (3 - 2 * u) * (q1 - q0)
+        ok = self.until(name, lambda: d.time - t0 >= T, T + 1, each, watch)
+        a.hold = None
+        setattr(self, n + '_at', np.asarray(x, float))
+        setattr(self, n + '_R', R)
+        return ok
+
+    ASIDE = 'bar'
+
+    def aside_tool(self, x, b):
+        """The turning arm lays the lower arm aside with its bar, in line with the forearm; the flange leans away from the trunk."""
+        return x + [0, 0, 0.01 - LOW], about_z(b) @ about_y(math.pi + math.radians(15))
+
     def bind_carriers(self):
         m = self.m
         self.rod, self.fork = Arm(m, 'rod_arm', 'clips'), Arm(m, 'fork_arm', 'fork')
@@ -98,12 +137,13 @@ class RobotTurn(Turn):
         for k, y in zip(self.clips, (-CLIP, CLIP)):
             m.eq_data[k, :6] = [0, y, 0, 0, y, 0]
         self.held = False
-        self.clip_at, self.lean = FAR.copy(), LEAN[0]
+        self.lean = LEAN[0]
         turn, at = fork_mount()
         self.own = dict(rod=ur30.Arm(PLACE['rod'], (0, 0, BAR), np.eye(3)), fork=ur30.Arm(PLACE['fork'], at, turn))
         names = [m.body(b).name for b in range(m.nbody)]
         self.robot = np.array([names[b].startswith(('rod_arm/', 'fork_arm/', 'clips')) or names[b] == 'fork' for b in m.geom_bodyid])
         self.links = np.array([names[b].startswith(('rod_arm/', 'fork_arm/', 'clips')) for b in m.geom_bodyid])
+        self.lower = np.array([names[b].startswith(PREFIX + 'left_') and names[b].endswith(('arm', 'hand')) for b in m.geom_bodyid])
         self.human = np.array([names[b].startswith(PREFIX) for b in m.geom_bodyid])
 
     def clip_R(self, rod=np.eye(3)):
@@ -112,7 +152,8 @@ class RobotTurn(Turn):
     def jump(self, n, x, R):
         if n != 'fork':
             return super().jump(n, x, R)
-        for k, a, x, R in (('fork', self.fork, x, R), ('rod', self.rod, self.clip_at, self.clip_R())):
+        self.bar_at, self.bar_R = np.array([-0.45, self.told['mid'], 1.12]), self.clip_R()
+        for k, a, x, R in (('fork', self.fork, x, R), ('rod', self.rod, self.bar_at, self.bar_R)):
             q, miss = self.own[k].solve(GUESS[k], x, R, tries=300)
             assert miss < 1e-3, (k, miss)
             self.d.qpos[a.q] = q
@@ -122,51 +163,47 @@ class RobotTurn(Turn):
         u = min(1.0, getattr(self, 'way_s', 0.0) / 0.7)
         self.lean = LEAN[0] + (LEAN[1] - LEAN[0]) * u
         if self.held:
-            self.clip_at = self.rod_at
+            self.bar_at, self.bar_R = self.rod_at, self.clip_R(self.rod_R)
         elif self.sheet is not None and self.sheet.tied:
             self.rod_sticks()
         else:
             self.rod_lies()
-        self.rod.act(m, d, self.clip_at, self.clip_R(self.rod_R if self.held else np.eye(3)))
+        self.rod.act(m, d, self.bar_at, self.bar_R)
         self.fork.act(m, d, self.fork_at, self.fork_R, 1.5 * 9.81 if d.eq_active[self.carry] else 0.0)
         L = self.log
-        for k in ('load', 'fast', 'links', 'bump'):
+        for k in ('load', 'fast', 'links', 'bump', 'aside'):
             L.setdefault(k, 0.0)
         self.worst('load', max(self.rod.load, self.fork.load))
         self.worst('fast', max(self.rod.fast, self.fork.fast))
-        f, links, bump = np.zeros(6), 0.0, 0.0
+        f, links, bump, aside = np.zeros(6), 0.0, 0.0, 0.0
         for c in range(d.ncon):
             a, b = d.contact.geom[c]
             if self.robot[a] or self.robot[b]:
                 mujoco.mj_contactForce(m, d, c, f)
                 p = float(np.linalg.norm(f[:3]))
-                if self.human[a] or self.human[b]:
+                if self.lower[a] or self.lower[b]:                     # on purpose
+                    aside += p
+                elif self.human[a] or self.human[b]:
                     links += p
                 else:
                     bump += p
         self.worst('links', links)
+        self.worst('aside', aside)
         self.worst('bump', bump)
 
     # ------------------------------------------------------------- taking the rod and letting it go
-    def slide(self, name, x1, v, watch, done=None):
-        x0 = self.clip_at.copy()
-        T, t0 = max(0.2, np.linalg.norm(x1 - x0) / v * 1.5), self.d.time
-
-        def each():
-            u = min(1.0, (self.d.time + DT - t0) / T)
-            self.clip_at = x0 + u * u * (3 - 2 * u) * (x1 - x0)
-        return self.until(name, lambda: self.d.time - t0 >= T, T + 1, each, watch)
-
     def take(self, watch=None):
-        """The clips go over the rod and down onto it; they close when both are nearer than 1.5 cm."""
+        """The clips go over the rod and down onto it; their mouths are 5 cm wide, so they close when both are nearer than 2.5 cm."""
         rod = self.rod_place()
-        for x, v in ((rod + [0, 0, 0.12], 0.25), (rod + [0, 0, 0.003], 0.10)):
-            if not self.slide('the arm takes the rod', x, v, watch):
-                return False
+        if not self.fly('the arm takes the rod', 'bar', rod + [0, 0, 0.12], self.clip_R(), watch, 'rod'):
+            return False
+        rod = self.rod_place()                                         # it looks again: the person may have pushed it
+        if not self.glide('the arm takes the rod', 'bar', rod + [0, 0, 0.003], None, 0.10, watch):
+            return False
         d, b = self.d, self.b['rod']
         R, C = d.xmat[b].reshape(3, 3), d.xmat[self.rod.tool].reshape(3, 3)
         self.missed = max(np.linalg.norm(d.xpos[b] + R @ [0, y, 0] - d.xpos[self.rod.tool] - C @ [0, y, 0]) for y in (-CLIP, CLIP))
-        if self.missed > 0.015:
+        if self.missed > 0.025:
             self.why = 'the clips missed the rod by %.0f mm' % (1000 * self.missed)
             return False
         d.eq_active[self.clips] = 1
@@ -181,5 +218,4 @@ class RobotTurn(Turn):
     def let_go(self, watch=None):
         self.d.eq_active[self.clips] = 0
         self.held = False
-        self.clip_at = self.rod_at.copy()
-        return self.slide('the arm goes away', self.clip_at + [-0.05, 0, 0.30], 0.25, watch)
+        return self.glide('the arm goes away', 'bar', self.bar_at + [-0.05, 0, 0.30], None, 0.25, watch)

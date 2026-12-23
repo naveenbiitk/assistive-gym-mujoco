@@ -15,6 +15,11 @@ from scene import BED, DT, LONG, THICK, WIDE, Bed
 from sheet import Sheet
 
 
+def about_z(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+
+
 def quat(R):
     q = np.zeros(4)
     mujoco.mju_mat2Quat(q, np.asarray(R, float).ravel())
@@ -22,8 +27,9 @@ def quat(R):
 
 
 STRONGEST = 290.0                                                      # N, what a UR30 is rated for
-SET = dict(lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=26.0, again=2, tie=True, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, sensor='chest', cover=W.COVER, grip=W.GRIP)
-# lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
+TABLE = (-1.02, 0.74)                                                  # the wedge waits on a table beside the bed: the place (x) of its back, and the table's height, m
+SET = dict(far=0.70, aside=55.0, enough=37.0, lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=26.0, again=2, tie=True, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, sensor='chest', cover=W.COVER, grip=W.GRIP)
+# far: how far the rod goes when it goes by no feeling (m, for a trunk 32 cm wide); aside: so far from the trunk the lower arm is laid first (degrees; 0: not), and from here it lies far enough (enough); lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
 # middle of the trunk as told (m); stop: N, it may stop earlier when it meets this, and always at ``most``; level: where along the trunk rod and wedge are, 0 hips, 1 chest; low: lying less
 # turned than this (degrees) is not good enough: once more, the wedge ``deeper`` (m), at most ``again`` times
 
@@ -32,8 +38,8 @@ class Turn(Bed):
     """``way``: 'feel' (goes by the tilt sensor and by what the hands feel) or 'set' (the same movement for everybody of this size)."""
     CARRIER = 'ideal'
 
-    def __init__(self, who=None, way='feel', told=None, sweep=True, **settings):
-        self.way, self.sweep_too = way, sweep
+    def __init__(self, who=None, way='feel', told=None, **settings):
+        self.way = way
         self.set = {**SET, **settings}
         self.told_error = told or {}
         super().__init__(who)
@@ -46,8 +52,11 @@ class Turn(Bed):
         r.explicitinertial, r.mass, r.ipos, r.inertia = True, 1.2, [0, 0, 0], [0.05, 0.01, 0.05]
         r.add_geom(name='rod', type=G.mjGEOM_CAPSULE, size=[0.010, 0, 0], fromto=[0, -ROD, 0, 0, ROD, 0], contype=1, conaffinity=1, rgba=[0.85, 0.35, 0.15, 1], solref=[0.03, 1], friction=[0.3, 0.005, 0.0001])
         W.add_wedge(s, [-1.0, 0, BED + 0.2])
+        x, z = TABLE
+        s.worldbody.add_geom(name='table', type=G.mjGEOM_BOX, size=[W.DEEP / 2 + 0.02, W.HALF, 0.012], pos=[x + W.DEEP / 2, 0.25, z - 0.012], contype=4, conaffinity=4, rgba=[0.75, 0.70, 0.62, 1])
+        s.worldbody.add_geom(name='table_leg', type=G.mjGEOM_BOX, size=[0.03, 0.05, z / 2 - 0.012], pos=[x + 0.03, 0.25, z / 2 - 0.012], contype=4, conaffinity=4, rgba=[0.75, 0.70, 0.62, 1])
         self.carriers(s)
-        e = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='fork', name2='wedge', active=True)
+        e = s.add_equality(name='carry', type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='fork', name2='wedge', active=False)
         e.data[:11] = [0, 0, 0, W.DEEP, 0, -W.UP, 1, 0, 0, 0, 1]          # the wedge's place seen from the fork
         e.solref, e.solimp = [0.01, 1], [0.95, 0.99, 0.001, 0.5, 2]
         s.add_exclude(bodyname1='fork', bodyname2='wedge')
@@ -88,9 +97,11 @@ class Turn(Bed):
         self.lies_at = x.copy()
         self.jump('rod', x, np.eye(3))
         self.rod_at, self.rod_R = x, np.eye(3)
-        self.fork_at, self.fork_R = np.array([-1.05, t['mid'], BED + 0.35]), np.eye(3)
+        self.rack = np.array([TABLE[0] + W.DEEP, t['mid'], TABLE[1] + 0.001])          # the wedge on the table: the place of its toe
+        self.on_table = True
+        self.fork_at, self.fork_R = np.array([-1.0, t['mid'], 1.12]), np.eye(3)
         self.jump('fork', self.fork_at, self.fork_R)
-        self.jump('wedge', self.fork_at + [W.DEEP, 0, -W.UP], np.eye(3))
+        self.jump('wedge', self.rack, np.eye(3))
 
     def jump(self, n, x, R):
         q = self.m.jnt_qposadr[self.m.body_jntadr[self.b[n]]]
@@ -104,6 +115,8 @@ class Turn(Bed):
         w = self.who
         t = dict(chest=chest[:2] + e.get('chest', 0), hips=hips[:2] + e.get('hips', 0), half=0.16 * w['trunk'] * (1 + e.get('size', 0)), thick=0.25 * w['trunk'] * (1 + e.get('size', 0)))
         k = self.set['level']
+        for n, part in (('shoulder', 'upperarm'), ('elbow', 'forearm'), ('wrist', 'hand')):
+            t[n] = d.xpos[m.body(PREFIX + 'left_' + part).id][:2] + e.get(n, 0)       # of the arm that will be underneath
         t['mid'] = float((1 - k) * t['hips'][1] + k * t['chest'][1])
         t['x'] = float((1 - k) * t['hips'][0] + k * t['chest'][0])
         return t
@@ -118,8 +131,13 @@ class Turn(Bed):
     def control(self):
         m, d = self.m, self.d
         self.touch(self.slope)
-        self.sole.move(d)
-        self.under.act(m, d, self.sole)
+        if self.on_table:
+            self.jump('wedge', self.rack, np.eye(3))
+            v = m.jnt_dofadr[m.body_jntadr[self.b['wedge']]]
+            d.qvel[v:v + 6] = 0
+        else:
+            self.sole.move(d)
+            self.under.act(m, d, self.sole)
         if self.sheet is not None:
             self.pull = self.sheet.act(d, self.press).copy()
         self.move_carriers()
@@ -182,7 +200,7 @@ class Turn(Bed):
     # ------------------------------------------------------------- the parts of the routine
     def go(self, watch=None, **rest):
         self.tries, self.extra = 0, 0.0
-        if not (self.settle(watch) and self.take(watch)):
+        if not (self.settle(watch) and self.arm_aside(watch) and self.fetch(watch) and self.take(watch)):
             return False
         while True:
             if not (self.turn_over(watch) and self.wedge_in(watch) and self.lay_back(watch)):
@@ -249,11 +267,95 @@ class Turn(Bed):
     def settle(self, watch=None):
         ok = self.until('the person lies on the back', lambda: False, 1.5, None, watch)
         self.before = self.pressures()
+        self.log.clear(), self.when.clear()                            # what counts begins here: before, the person only sank into the mattress
         d, t = self.d, self.told
         low, top = d.geom_xpos[self.m.geom(PREFIX + 'hips').id][1] - 0.10, d.xpos[self.root][1] + 0.17 * self.who['height']
         self.sheet = Sheet(self.m, self.skin, self.b['rod'], ROD, low, top, mu=self.who['mu'])
         self.sheet.lay(d, self.press, 0.05)
         return ok
+
+    def fly(self, name, n, x, R, watch=None, guess=None):
+        """An empty hand goes somewhere else, high above the person."""
+        at = getattr(self, n + '_at')
+        return (self.glide(name, n, np.array([at[0], at[1], 1.2]), None, 0.4, watch) and
+                self.glide(name, n, np.array([x[0], x[1], 1.2]), R, 0.4, watch) and self.glide(name, n, x, None, 0.4, watch))
+
+    def arm_out(self, t):
+        """How far the lower arm is from the trunk, degrees, as told or true."""
+        a = t['elbow'] - t['shoulder']
+        return math.degrees(math.atan2(a[0], -a[1]))
+
+    def arm_aside(self, watch=None):
+        """A hand (the fork's two prongs, pointing down; the robot takes its bar) goes between trunk and lower arm, a little below the elbow, and draws the arm away from the trunk along a circle round the shoulder. It looks
+        again, and does it once more if the arm did not come along."""
+        c, name = self.set, 'the lower arm is laid aside'
+        self.arms = [self.arm_out(self.truth())]
+        seen = -90.0
+        for k in range(3):
+            t = self.look()
+            a0, a1 = math.radians(self.arm_out(t)), math.radians(c['aside'])
+            if math.degrees(a0) > c['enough'] or not c['aside'] or abs(math.degrees(a0) - seen) < 4 and math.degrees(a0) > c['enough'] - 10:
+                break                                                  # far enough, or it does not come further
+            seen = math.degrees(a0)
+            S, L = t['shoulder'], float(np.linalg.norm(t['elbow'] - t['shoulder']))
+            f = t['wrist'] - t['elbow']
+            b0 = math.atan2(f[0], -f[1])                               # the way the forearm points
+
+            def place(a, b, gap, z):                                   # ``gap``: from the forearm's middle line towards the trunk
+                e, f, n = S + L * np.array([math.sin(a), -math.cos(a)]), np.array([math.sin(b), -math.cos(b)]), np.array([math.cos(b), math.sin(b)])
+                return self.aside_tool(np.r_[e + 0.07 * f - gap * n, z], b)
+            gap = 0.075 + 0.01 * k
+            n, (x, R) = self.ASIDE, place(a0, b0, gap, BED + 0.36)
+            if not self.fly(name, n, x, R, watch, 'arm'):
+                if k and 'reach' in self.why:                          # it has been there once: go on with the arm as it lies now
+                    break
+                return False
+            self.gently(True)
+            if not self.glide(name, n, place(a0, b0, gap, BED + 0.02)[0], None, 0.15, watch):
+                return False
+            T, t0 = L * (a1 - a0) / 0.10 * 1.5, self.d.time
+            for_wrist = 0.35                                           # the forearm turns less than the arm, so that the hand stays on the bed
+
+            def each():
+                u = min(1.0, (self.d.time + DT - t0) / T)
+                u = u * u * (3 - 2 * u)
+                x, R = place(a0 + u * (a1 - a0), b0 + for_wrist * u * (a1 - a0), gap - 0.03 * u, BED + 0.02)
+                setattr(self, n + '_at', x)
+                setattr(self, n + '_R', R)
+            if not (self.until(name, lambda: self.d.time - t0 >= T, T + 1, each, watch) and self.glide(name, n, getattr(self, n + '_at') + [0, 0, 0.34], None, 0.25, watch)):
+                return False
+            self.gently(False)
+            self.arms.append(self.arm_out(self.truth()))
+        return True
+
+    ASIDE = 'fork'                                                     # what lays the arm aside
+
+    def aside_tool(self, x, b):
+        """Place and turn of the fork whose tips, pointing down, are at ``x`` on both sides, in line with a forearm that points to ``b``."""
+        R = about_z(b) @ about_y(math.radians(80))
+        return x - R @ [W.PRONG, 0, 0], R
+
+    def gently(self, yes):
+        """The fork gives way easily (a third as stiff) while it is near the person's arm."""
+        self.fork.k[:] = 800 if yes else 2500
+        self.fork.c = 70 if yes else 110
+
+    def truth(self):
+        d, m = self.d, self.m
+        return {n: d.xpos[m.body(PREFIX + 'left_' + k).id][:2] for n, k in (('shoulder', 'upperarm'), ('elbow', 'forearm'), ('wrist', 'hand'))}
+
+    def fetch(self, watch=None):
+        """The fork takes the wedge from the table: its prongs slide into the pockets."""
+        name, x = 'the fork takes the wedge', self.rack + [-W.DEEP, 0, W.UP]
+        if not (self.fly(name, 'fork', x + [-0.19, 0, 0], np.eye(3), watch, 'fork') and self.glide(name, 'fork', x, None, 0.2, watch)):
+            return False
+        miss = np.linalg.norm(self.d.xpos[self.b['fork']] - x)
+        if miss > 0.01:
+            self.why = 'the fork missed the wedge by %.0f mm' % (1000 * miss)
+            return False
+        self.d.eq_active[self.carry] = 1
+        self.on_table = False
+        return self.glide(name, 'fork', x + [0, 0, 0.03], None, 0.2, watch)
 
     def take(self, watch=None):
         """The rod is taken in the hand."""
@@ -296,7 +398,9 @@ class Turn(Bed):
             self.way_s += v * DT
             self.rod_at, self.rod_R = x0 + self.way_s * u, self.pitched(u)
         self.hold_on = each
-        return self.until('the sheet turns the person', lambda: self.tilt_felt > c['turn'] - 1.5 and self.rate_felt < 1.5, 25, each, watch)
+        far = c['far'] * self.told['half'] / 0.16
+        done = (lambda: self.way_s >= far - 1e-4) if self.way == 'set' else (lambda: self.tilt_felt > c['turn'] - 1.5 and self.rate_felt < 1.5)
+        return self.until('the sheet turns the person', done, 25, each, watch)
 
     def wedge_in(self, watch=None):
         """The wedge comes along the bed until it meets the back."""
@@ -304,7 +408,7 @@ class Turn(Bed):
         keep = self.hold_on
         z = BED + W.UP - 0.004
         side = np.array([-WIDE - 0.10 - W.DEEP, t['mid'], z + 0.05])
-        steps = [side, np.array([side[0] + 0.06, t['mid'], z])]
+        steps = [side, np.array([side[0] + 0.06, t['mid'], z])]                       # over the edge of the bed, down
         for x in steps if not self.tries else []:
             if not self.glide2('the wedge comes', x, 0.25, keep, watch):
                 return False
@@ -344,7 +448,8 @@ class Turn(Bed):
                     v = -0.05
             self.way_s = max(0.0, self.way_s + v * DT)
             self.rod_at, self.rod_R = x0 + self.way_s * u, self.pitched(u)
-        return self.until('the person comes to lie on the wedge', lambda: self.d.time - t0 > 1.5 and (self.f_rod < c['free'] or self.way_s <= 0), 20, each, watch)
+        done = (lambda: self.way_s <= 0.05) if self.way == 'set' else (lambda: self.d.time - t0 > 1.5 and (self.f_rod < c['free'] or self.way_s <= 0))
+        return self.until('the person comes to lie on the wedge', done, 25, each, watch)
 
     def leave(self, watch=None):
         """The fork slides out of the wedge; the sheet is drawn over the wedge and its rod pressed on the wedge's back; both hands go away."""
@@ -352,7 +457,7 @@ class Turn(Bed):
         w = self.d.xpos[self.b['fork']] + [W.DEEP, 0, -W.UP]           # where the wedge is, as the fork feels it
         if not (self.glide('the fork slides out', 'fork', self.fork_at - [0.22, 0, 0], None, 0.15, watch) and
                 self.glide('the fork goes away', 'fork', self.fork_at + [-0.05, 0.10, 0.25], None, 0.25, watch) and
-                self.glide('the fork goes away', 'fork', np.array([-0.95, self.told['mid'] + 0.45, 1.15]), None, 0.35, watch)):
+                self.glide('the fork goes away', 'fork', np.array([-1.0, self.told['mid'], 1.12]), None, 0.35, watch)):
             return False
         back = w + [-W.DEEP - 0.012, 0, 0]
         if self.set['tie']:
@@ -386,6 +491,7 @@ class Turn(Bed):
         self.final = self.pressures()
         x = self.skin.x[np.isin(self.skin.part, ('chest', 'waist', 'hips', 'left_pecs', 'left_thigh', 'head'))]
         self.edge = WIDE - float(x[:, 0].max())                        # m, from the body to the far edge of the bed
+        self.hand = WIDE - float(self.truth()['wrist'][0])             # m, from the lower wrist to that edge
         return ok
 
     # ------------------------------------------------------------- what the skin feels
@@ -394,8 +500,14 @@ class Turn(Bed):
         p, s = self.press / MMHG, self.skin
         trunk = np.isin(s.part, ('chest', 'waist', 'hips', 'right_pecs', 'left_pecs'))
         area = lambda k: float(s.area[k].sum() * 1e4)                                # noqa: E731
-        return dict(sacrum=float(p[self.sacrum].mean()), trunk=float(p[trunk].max()), all=float(p.max()), over32=area(p > 32), touch=area(p > 1), arm=self.arm_load(), arm2=self.arm_load('right'),
+        return dict(sacrum=float(p[self.sacrum].mean()), trunk=float(p[trunk].max()), all=float(p.max()), over32=area(p > 32), touch=area(p > 1), arm=self.arm_load(), arm2=self.arm_carries('right'),
                     left_arm=float(p[np.isin(s.part, ('left_upperarm', 'left_forearm', 'left_hand'))].max()))
+
+    def arm_carries(self, side):
+        """N: how much of the body's weight rests on an arm: what all foams hold it up with, less its own weight."""
+        arm = [side + '_' + k for k in ('upperarm', 'forearm', 'hand')]
+        mass = sum(self.m.body_mass[self.m.body(PREFIX + k).id] for k in arm)
+        return max(0.0, sum(self.load(f, arm) for f in (self.mattress, self.pillow, self.slope)) - 9.81 * mass)
 
     def arm_load(self, side='left'):
         """N: how hard the person's own body presses on the arm under it."""

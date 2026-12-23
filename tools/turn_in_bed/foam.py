@@ -123,12 +123,15 @@ def _act(kind, q, k, mu, thick, lag, hold, dt, o, R, cvel_of, com_of, of, first,
     y, v, n = np.zeros(3), np.zeros(3), np.zeros(3)
     for i in range(first[0], first[1]):
         p_out[i] = 0.0
+        nz = R[0, 2] * nrm[i, 0] + R[1, 2] * nrm[i, 1] + R[2, 2] * nrm[i, 2]
+        if nz > -0.02:                                                 # it looks away from the foam
+            slip[i, 0] = slip[i, 1] = 0.0
+            continue
         dx0, dx1, dx2 = x[i, 0] - o[0], x[i, 1] - o[1], x[i, 2] - o[2]
         for r in range(3):
             y[r] = R[0, r] * dx0 + R[1, r] * dx1 + R[2, r] * dx2
         c = _height(kind, q, y[0], y[1]) - y[2]
-        nz = R[0, 2] * nrm[i, 0] + R[1, 2] * nrm[i, 1] + R[2, 2] * nrm[i, 2]
-        if c <= 0 or c > 1.5 * thick or nz > -0.02:
+        if c <= 0 or c > 1.5 * thick:
             slip[i, 0] = slip[i, 1] = 0.0
             continue
         b = body[i]
