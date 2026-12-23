@@ -28,6 +28,9 @@ Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (70
 | 2. better than before | p < 0.01 | p 0.00003 | met |
 | 3. stuck runs, largest pull on a hand | at most 1 stuck; pull under 11.5 N in at least 67 | 3 stuck; 66 | **missed** |
 
+**Which force limit.** "Good" in this table allows the blanket up to 20 N on the person, as in all blanket tests here. Our other cloth tasks allow 10 N. With 10 N (counted after the test, no mark):
+as it was 47 % (33 of 70), **mattress 1.0 77 % (54)**, `give=7` 54 % (38). The gain is the same, but the blanket is not yet a 10 N task: 11 of the 16 misses with mattress 1.0 lie between 10 and 11 N.
+
 **What is left.** The three stuck runs have another cause: the blanket catches on the arm of a person who lies on the side (11 to 14 N there, 0 to 3 N on the mattress). The other two went over the chin on the way, one of them also with more than 20 N.
 
 **How much does the number matter?** Used people 3100 to 3169, same script (`results/mattress_practice.csv`): friction 2.5 gives 70 % (49 of 70), 1.5 gives 94 % (66), 1.0 and 0.6 give 100 % (70). The new people are harder than the used ones.
