@@ -61,4 +61,14 @@ The old brief is `taped|long=0.5|top=9`.
 
 An error counts as a miss. "Without feeling" is not run again, it was settled by the first test.
 
+## Third version: a wider stance, on the body with real legs (card 377)
+
+**Why.** On the body with real legs, feet and buttocks (card 375) the brief of the second test is good for 45 % (18) of the first 40 practice people instead of 88 % (35), and 52 % (21) instead of 90 % (36) with measures 2 cm wrong and touching first. The strip between the legs rubs on both thicker thighs.
+
+**What is changed**
+- `wider`: the person is asked to stand with the feet that many degrees further apart, each leg.
+- `reach`: a hook patch sticks only when the cloth touches the tab (3 mm); before, a gap of up to 9 mm was enough (found by Codex).
+
+**Practice:** people 0 to 39, `wider` 3, 6 and 9; the smallest that reaches the best number within 2 people is taken. Marks and the test on people 3000 to 3099 are written here before the test.
+
 Signed: Claude (Anthropic), on Naveen's laptop

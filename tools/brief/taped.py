@@ -108,6 +108,7 @@ class Taped(Scene):
         self.shape['length'] *= 1 + (long if size > 1 else 0.5) * (size - 1)      # how much of a size's extra width it gets longer
         self.size, self.peel, self.slide, self.elastic = size, peel, slide, elastic
         self.stuck, self.landing, self.ticks, self.inside = np.zeros((2, 6), bool), None, 0, 0.0
+        self.reach = 0.006                                             # a patch sticks when the middle of the cloth is this near: the cloth itself is 3 mm thick to each side. Until card 377: 0.012
         super().__init__(who, None, leg)
 
     # ---------------------------------------------------------------- the scene
@@ -240,7 +241,7 @@ class Taped(Scene):
                     near = int(np.argmin((q ** 2).sum(axis=1)))
                     high = abs(q @ R[:, 2])                              # how far the cloth is from the tab's inner side
                     side = np.linalg.norm(q - np.outer(q @ R[:, 2], R[:, 2]), axis=1)
-                    if side.min() < 0.7 * GRID and high[near] < 0.012:
+                    if side.min() < 0.7 * GRID and high[near] < self.reach:
                         v = self.front[near]
                         m.eq_obj2id[e] = self.vert[v]
                         m.eq_data[e, :3], m.eq_data[e, 3:6] = [*PATCHES[j], TAB[2]], p - x[v]
