@@ -138,9 +138,11 @@ class PathTeacher(DressingTeacher):
             act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)))
         return act.astype(np.float32)
 
-    def _onto_the_hand(self, ee, tip, along, front=0.05, step=0.015, beside=0.04):
+    def _onto_the_hand(self, ee, tip, along, front=0.05, step=0.012, beside=0.04):
         """Where the robot's hand goes while the sleeve's opening is brought over the person's hand; None when that is done. The opening
-        (the middle of the ring at the shoulder end) goes in front of the finger tips first, if it is beside them, and then along the arm."""
+        (the middle of the ring at the shoulder end) goes in front of the finger tips first, if it is beside them, and then along the arm.
+        The sleeve hangs from the hand and swings. Following the swinging opening makes it swing more, so the hand goes by where the opening
+        hangs at rest: a slow mean of what it sees."""
         middle = self.env.sleeve.positions()[:self.env.sleeve.N_AROUND].mean(axis=0)
         if self.way_in is None:
             x = middle - tip
@@ -150,9 +152,10 @@ class PathTeacher(DressingTeacher):
                 pts[1:1] = [middle + max(0.0, front - ahead) * along, tip + front * along]
             pts = np.array(pts)
             self.far_in = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
-            self.way_in, self.at_in, self.first_in = pts, 0.0, self.env.iteration
+            self.way_in, self.at_in, self.first_in, self.hang = pts, 0.0, self.env.iteration, ee - middle
+        self.hang = self.hang + 0.05 * (ee - middle - self.hang)
         goal = np.array([np.interp(self.at_in, self.far_in, self.way_in[:, k]) for k in range(3)])
-        miss = float(np.linalg.norm(goal - middle))
+        miss = float(np.linalg.norm(goal + self.hang - ee))
         if (self.at_in >= self.far_in[-1] and miss < 0.03) or self.env.iteration - self.first_in > 80:
             self.thread = None                                   # done; the path starts now if it is later than planned
             start = PATHS['wide slow']['steps'][1] if self.ramp else self.steps[1]
@@ -160,4 +163,4 @@ class PathTeacher(DressingTeacher):
             return None
         if miss < 0.05:
             self.at_in = min(self.at_in + step, self.far_in[-1])
-        return ee + goal - middle
+        return goal + self.hang
