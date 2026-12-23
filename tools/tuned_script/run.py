@@ -76,23 +76,36 @@ def teacher_of(u, x):
     return t
 
 
+def teacher_with(u, x, way, person):
+    """The script with the numbers ``x``, what the way's text asks for, and this person's measuring error."""
+    t = teacher_of(u, x)
+    e = np.random.default_rng([341, person]).normal(size=3)
+    more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+    t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
+    t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
+    t.by_length = more.get('by_length', 0.0)
+    if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
+        e = np.random.default_rng([343, person]).normal(size=3)
+        t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
+    return t
+
+
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
     most = np.zeros(2)
     try:
-        env = env_of(robot, cond)
-        env.reset(seed=person)
+        env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
+        if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
+            from tools.dressing_path.starts import best_start
+            best_start(env, person, way, x, look[0])
+        elif '|start=' in str(way):                                     # already chosen by the caller
+            env.reset(seed=person)
+        else:
+            env.unwrapped.__dict__.pop('init_robot_pose', None)
+            env.reset(seed=person)
         u, peak, steps = env.unwrapped, 0.0, 0
-        t = teacher_of(u, x)
-        e = np.random.default_rng([341, person]).normal(size=3)
-        more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
-        t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
-        t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
-        t.by_length = more.get('by_length', 0.0)
-        if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
-            e = np.random.default_rng([343, person]).normal(size=3)
-            t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
+        t = teacher_with(u, x, way, person)
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             peak, steps = max(peak, info['total_force_on_human_newtons']), steps + 1
@@ -195,6 +208,7 @@ def main():
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
     a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies, 'sleeves' for eight kinds of sleeve, or the name of one, such as 'long sleeve'")
+    a.add_argument('--robots', help='only these, in turn')
     a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -208,7 +222,8 @@ def main():
     X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
     people = range(lo, hi + 1)
     conds = {'bodies': tuple(BODIES), 'sleeves': tuple(SLEEVES), **{k: (k,) for k in SLEEVES}}.get(a.conds, SIX)
-    scenes = [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
+    only = (a.robots or '').split(',')
+    scenes = [(only[p % len(only)], conds[p // len(only) % len(conds)], p) for p in people] if a.each and a.robots else [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
     jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)
