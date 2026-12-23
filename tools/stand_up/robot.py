@@ -53,9 +53,9 @@ def arm_spec():
 class Alone:
     """One arm by itself: the robot's picture of it. Planning is done with the left one; the right one's plan is the mirror image."""
 
-    def __init__(self, side=1):
+    def __init__(self, side=1, base=BASE):
         s = arm_spec()
-        s.body('base').pos = BASE * [side, 1, 1]
+        s.body('base').pos = np.asarray(base) * [side, 1, 1]
         s.body('base').quat = [0, 0, 0, 1] if side == 1 else [1, 0, 0, 0]      # both look to the person's middle
         self.m = m = s.compile()
         self.d = mujoco.MjData(m)
@@ -88,9 +88,9 @@ class Alone:
         return np.linalg.norm(p - a - t[..., None] * ab, axis=-1) - r - self.r[:, None]
 
 
-def plan(way, bodies, pull, tries=24, seed=0):
+def plan(way, bodies, pull, tries=24, seed=0, base=BASE):
     """Joint angles of the left arm for every point of ``way``; ``bodies``: the person's capsules there; ``pull``: N upward on one hook. Also the largest load and the least room."""
-    arm, rng, best = Alone(), np.random.default_rng(seed), None
+    arm, rng, best = Alone(1, base), np.random.default_rng(seed), None
     mid = (arm.lo + arm.hi) / 2
     half = (arm.hi - arm.lo) / 2
 
@@ -163,7 +163,7 @@ class Robot:
         self.more, keep = more, more.get('keep')                       # ``keep``: a file for the plan, to save time when the same person comes again
         if keep and os.path.exists(keep):
             z = np.load(keep)
-            self.way, self.Q, self.up, (self.load, self.room, self.miss) = z['way'], z['Q'], z['up'], z['n']
+            self.way, self.Q, self.up, self.base, (self.load, self.room, self.miss) = z['way'], z['Q'], z['up'], z['base'], z['n']
             return self.ready()
         seen = {k: who[k] for k in ('gender', 'height', 'thickness', 'seat', 'tuck', 'forward')}
         for lean, quick in ((0.65, 1.1), (0.55, 1.3), (0.75, 1.3), (0.65, 1.6)):
@@ -181,21 +181,22 @@ class Robot:
         share, end = np.array(share), len(share) - 1
         k = [0] + [int(np.argmax(share >= x)) or end for x in (0.03, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9)] + [end]
         self.way = np.array([way[i] for i in k])
-        for seed in range(4):                                          # looks again when it is not happy with what it found
-            Q, load, room, miss = plan(self.way, [bodies[i] for i in k], np.full(len(k), 0.25 * s.will.weight), tries=more.get('tries', 12), seed=seed)
+        for seed, dy in enumerate((0, -0.08, 0.08, 0, -0.16)):         # not happy with what it found: the frame rolls a little further and it looks again
+            base = BASE + [0, dy, 0]
+            Q, load, room, miss = plan(self.way, [bodies[i] for i in k], np.full(len(k), 0.25 * s.will.weight), tries=more.get('tries', 12), seed=seed, base=base)
             bad = max(load - 0.7, 0) + 10 * max(0.03 - room, 0) + 100 * max(miss - 0.003, 0) + 0.3 * max(np.abs(np.diff(Q, axis=0)).max() - 0.8, 0)
             if seed == 0 or bad < best:                                # noqa: F821
-                best, self.Q, self.load, self.room, self.miss = bad, Q, load, room, miss
+                best, self.Q, self.load, self.room, self.miss, self.base = bad, Q, load, room, miss, base
             if best == 0:
                 break
         self.up = np.maximum.accumulate(self.way[:, 2] - self.way[0, 2])
         self.up += np.arange(len(k)) * 1e-6
         if keep:
-            np.savez(keep, way=self.way, Q=self.Q, up=self.up, n=[self.load, self.room, self.miss])
+            np.savez(keep, way=self.way, Q=self.Q, up=self.up, base=self.base, n=[self.load, self.room, self.miss])
         self.ready()
 
     def ready(self):
-        self.arm, self.plans = [Alone(-1), Alone(1)], [self.Q * MIRROR, self.Q]
+        self.arm, self.plans = [Alone(-1, self.base), Alone(1, self.base)], [self.Q * MIRROR, self.Q]
         self.hooked, self.most, self.fast, self.goal = False, np.zeros((2, 7)), 0.0, None
 
     def add(self, s, who):
@@ -203,7 +204,7 @@ class Robot:
         G = mujoco.mjtGeom
         steel, kw = [0.86, 0.87, 0.89, 1], dict(contype=16, conaffinity=1)
         f = s.worldbody.add_body(name='frame')
-        x, y, z = BASE
+        x, y, z = self.base
         for side in (-1, 1):
             f.add_geom(type=G.mjGEOM_BOX, size=[0.055, 0.50, 0.03], pos=[side * x, y - 0.18, 0.07], rgba=steel, **kw)
             f.add_geom(type=G.mjGEOM_BOX, size=[0.075, 0.09, (z - 0.10) / 2], pos=[side * x, y, 0.10 + (z - 0.10) / 2], rgba=[0.25, 0.42, 0.55, 1], **kw)
@@ -302,6 +303,18 @@ class Robot:
         return on, chair
 
     def pulling(self, s):
-        """What the hooks really pull with, N, right and left."""
+        """What the hooks really pull with, N: right and left, x, y, z."""
         d = s.d
-        return np.array([np.linalg.norm(d.efc_force[:d.nefc][(d.efc_type[:d.nefc] == 0) & (d.efc_id[:d.nefc] == e)]) for e in self.eq])
+        f = np.array([d.efc_force[:d.nefc][(d.efc_type[:d.nefc] == 0) & (d.efc_id[:d.nefc] == e)] for e in self.eq])
+        return f if f.shape == (2, 3) else np.zeros((2, 3))
+
+    def steady(self, s):
+        """How far inside its wheels the frame's weight stays while it pulls, m (below 0 it would tip). Frame 90 kg, arms 2 x 30 kg."""
+        x, y, z = self.base
+        F, P = -s.pull[[0, 3]], self.tips()[0]                         # what the person does to the hooks
+        W = 9.81 * 150
+        down = W - F[:, 2].sum()
+        turn_x = (P[:, 0] * -F[:, 2] + F[:, 0] * P[:, 2]).sum()        # about the floor
+        turn_y = W * (y - 0.17) + (P[:, 1] * -F[:, 2] + F[:, 1] * P[:, 2]).sum()
+        px, py = turn_x / down, turn_y / down
+        return float(min(x - abs(px), y + 0.30 - py, py - (y - 0.64)))

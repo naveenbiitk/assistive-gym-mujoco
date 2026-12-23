@@ -119,6 +119,7 @@ class Will:
         self.tau = np.zeros(len(LIVE))                                 # what the muscles do now
         self.want = np.zeros(len(LIVE))
         self.fails, self.helped = 0, 0.0
+        self.anchor = None                                             # where the soles stand
         self.fit, self.knee = 1.0, np.ones(2)                          # share of the strength that is used now; a knee that gives way
         self.shaky, self.noise = np.random.default_rng(who.get('person', 0) + 7), np.zeros(len(LIVE))
         self.felt = np.zeros(self.n)                                   # what others do to the body, as joint torques
@@ -222,14 +223,29 @@ class Will:
             A.append(np.hstack([rows, np.zeros((len(rows), 3 * k))]))
             y.append(np.atleast_1d(target))
             w.append(np.full(len(rows), float(weight)))
-        # feet stay
-        f = np.repeat(foot, 3) if k else np.zeros(0, bool)
-        if f.any():
-            task(J[f], -20 * (J[f] @ qd), 300)
+        # feet stay where they are, flat on the floor
+        at = d.geom_xpos[self.sole.ravel()]
+        if self.anchor is None:
+            self.anchor = at.copy()
+            self.anchor[:, 2] = SOLE
+        off = self.anchor - at
+        slid = np.linalg.norm(off[:, :2], axis=1).reshape(2, 4).min(axis=1) > 0.03      # a foot that has slid stands where it is now
+        for side in np.flatnonzero(slid):
+            self.anchor[4 * side:4 * side + 4, :2] = at[4 * side:4 * side + 4, :2]
+        Jf = np.zeros((24, n))
+        for i, g in enumerate(self.sole.ravel()):
+            mujoco.mj_jac(m, d, Jf[3 * i:3 * i + 3], None, at[i], self.foot[i // 4])
+        on = np.repeat(at[:, 2] < SOLE + 0.012, 3)
+        go = 100 * np.clip(self.anchor - at, -0.03, 0.03).ravel() - 20 * (Jf @ qd)
+        for part, weight in ((on, 300), (~on, 3)):                     # a heel may leave the floor for a moment
+            if part.any():
+                task(Jf[part], go[part], weight)
         Jc = np.zeros((3, n))
         mujoco.mj_jacSubtreeCom(m, d, Jc, self.root)
         c, cv = d.subtree_com[self.root], Jc @ qd
-        task(Jc[:2], 9 * (np.clip(4 * (goal['com'] - c[:2]), -0.3, 0.3) - cv[:2]), 2 if goal['stay'] else 10)      # not faster than the feet can catch
+        goes = c[1] + cv[1] * math.sqrt(max(c[2], 0.3) / 9.81)           # where the weight would come to rest; near the toes balance goes before everything else
+        near = np.clip((goal.get('toe', -9) + 0.12 - goes) / 0.05, 0, 1)
+        task(Jc[:2], 9 * (np.clip(4 * (goal['com'] - c[:2]), -0.3, 0.3) - cv[:2]), 2 if goal['stay'] else 10 + 100 * near)      # not faster than the feet can catch
         Jp, Jr = np.zeros((3, n)), np.zeros((3, n))
         mujoco.mj_jacBody(m, d, Jp, None, self.hips)
         z, zv = d.xpos[self.hips][2], Jp[2] @ qd
@@ -321,7 +337,7 @@ class Wish:
         self.y0 = float(d.xpos[will.hips][1])
         self.lean0 = who.get('lean0', 0.05)
         self.z1 = will.up - 0.010
-        self.buckled = None
+        self.buckled = self.told = self.down = None
         self.at, self.start, self.rising, self.gave_up, self.sure = 0.0, start, None, None, False
         self.feet()
         # nobody leans further than their hips can hold the trunk
@@ -390,8 +406,15 @@ class Wish:
         w.fit = 1 - who.get('lazy', 0.0) * np.clip(w.helped / 0.4, 0, 1)      # some people do less the more they are helped
         if who.get('gives_way') and self.buckled is None and self.share() > who['gives_way']:
             self.buckled = t
-        if self.buckled is not None:                                   # one knee goes soft for a moment
-            w.knee[who['side']] = 0.1 if t - self.buckled < who['soft'] else 1.0
+        if self.buckled is not None:                                   # one knee goes soft for a moment, or both
+            w.knee[slice(None) if who.get('both') else who['side']] = 0.1 if t - self.buckled < who['soft'] else 1.0
+        if self.told is not None and t > self.told + 0.4:              # "please sit down again"
+            self.at = min(self.at, self.share())
+            self.down = max((self.share() if self.down is None else self.down) - 0.15 * dt / (self.z1 - self.z0), -0.05)
+            h = np.clip(self.share(), 0, 1)
+            aim = self.c0 + (self.mid - self.c0) * _smooth(h / 0.7 if h < 0.7 else 1)
+            return dict(com=aim, com_v=np.zeros(2), z=self.z0 + (self.z1 - self.z0) * self.down, z_v=-0.15 if self.down > 0 else 0.0, lean=0.05 + 0.5 * (1 - abs(2 * h - 1)), lean_v=0.0, bend=0.0,
+                        stay=h < 0.03, share=h, y0=self.y0)
         T1, T2 = who['quick'], who['quick'] * 1.7
         u = np.clip(t / T1, 0, 1)
         s, sv = u * u * (3 - 2 * u), 6 * u * (1 - u) / T1
@@ -422,7 +445,7 @@ class Wish:
         self.sure = self.can > (1 - max(w.helped, 0)) * (0.95 if self.sure else 1.1)      # getting up takes a tenth more than holding still
         aim = self.mid.copy()                                          # the weight comes over the ankles first and further forward only as the body rises
         aim[1] += (self.heel - 0.05 - aim[1]) * (1 - np.clip(self.share() / 0.4, 0, 1))
-        return dict(com=self.c0 + (aim - self.c0) * s, com_v=(aim - self.c0) * sv, z=self.z0 + (self.z1 - self.z0) * _smooth(self.at), z_v=zv, lean=lean, lean_v=lean_v, bend=0.0, stay=self.share() < 0.1 and not self.sure, share=self.share(), y0=self.y0)
+        return dict(com=self.c0 + (aim - self.c0) * s, com_v=(aim - self.c0) * sv, z=self.z0 + (self.z1 - self.z0) * _smooth(self.at), z_v=zv, lean=lean, lean_v=lean_v, bend=0.0, stay=self.share() < 0.1 and not self.sure, share=self.share(), y0=self.y0, toe=self.toe)
 
 
 def _smooth(u):

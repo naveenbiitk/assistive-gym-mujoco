@@ -24,8 +24,10 @@ class Hands:
     def __init__(self, s, **more):
         self.s, self.more = s, more
         self.p0 = self.at()[0]
-        self.rise = s.wish.z1 - s.wish.z0 + more.get('height_error', 0.0)
-        self.weight = s.will.weight                                    # a scale in the seat or a nurse's note; +-5 % does not matter
+        seen = s.who.get('seen') or dict(feet=0.0, rise=0.0, weight=1.0)
+        self.rise = s.wish.z1 - s.wish.z0 + seen['rise'] + more.get('rise_error', 0.0)
+        self.weight = s.will.weight * seen['weight']
+        self.feet = s.wish.mid[1] + seen['feet'] + more.get('feet_error', 0.0)      # seen by a camera
         self.top = more.get('top', TOP) * self.weight / 2
         self.v, self.t0 = np.zeros((2, 3)), s.t0
         self.f = np.zeros((2, 3))
@@ -75,9 +77,9 @@ class Lead(Hands):
     """The hands lead along a way of their own: forward, then up, in ``time`` seconds, like a stiff machine."""
 
     def want(self, t, p, v, dt):
-        T, ahead = self.more.get('time', 3.0), self.more.get('ahead', 0.36)
+        T, ahead = self.more.get('time', 3.0), self.feet + 0.045 - self.p0[:, 1].mean()      # ends over the feet
         u = np.clip((t - 0.5) / T, 0, 1)
-        q = self.p0 + np.array([0, -ahead, 0]) * smooth(u / 0.7) + np.array([0, 0, self.rise]) * smooth((u - 0.3) / 0.7)
+        q = self.p0 + np.array([0, ahead, 0]) * smooth(u / 0.7) + np.array([0, 0, self.rise]) * smooth((u - 0.3) / 0.7)
         return 3000 * (q - p) - 250 * v
 
 
@@ -86,41 +88,50 @@ class Ours(Hands):
 
     Forward first: a light pull brings the hips towards the feet. Then up: the pull grows as long as the person does not come up at ``speed``, and shrinks when they
     come up faster by themselves. Along the way the hands keep the belt over the feet, as far forward as it is when people stand up by themselves (``PATH``), so they
-    hold the person against falling to the front and back. Each side gets more when it hangs lower. When the person drops, the hands hold on."""
+    hold the person against falling to the front and back. Each side gets more when it hangs lower. When the person drops, the hands hold on, harder than they ever help.
+    When it does not work out, the robot says so and lets the person down on the seat, slowly (``back``)."""
     PATH = ((0.0, 0.17), (0.3, 0.13), (0.6, 0.085), (1.0, 0.045))      # share of the way up -> how far behind the middle of the feet the handles are, m
 
     def start(self):
-        self.lift, self.on, self.high = 0.0, False, 0.0
-        self.feet = self.s.wish.mid[1] + self.more.get('feet_error', 0.0)      # seen by a camera
+        self.lift, self.high, self.stuck, self.back = 0.0, 0.0, 0.0, None
+        self.normal, self.catch = self.top, max(self.more.get('catch', 0.8) * self.weight / 2, self.top)
 
     def want(self, t, p, v, dt):
         g, W = self.more.get, self.weight
         z, vz = p[:, 2].mean() - self.p0[:, 2].mean(), v[:, 2].mean()
         h = np.clip(z / self.rise, 0, 1.1)
         self.high = max(self.high, h)
-        aim = self.feet + np.interp(h, *zip(*self.PATH))
+        self.stuck = self.stuck + dt if self.lift > 1.9 * self.normal and h < 0.5 and vz < 0.02 else 0.0
+        if self.back is None and g('sit_back', 1) and (self.stuck > 2.5 or self.high > 0.25 and h < self.high - 0.25 or t > 9 and h < 0.5):
+            self.back = (t, h, p[:, 1].mean())
+            self.s.wish.told = t + self.t0 - self.s.wish.start         # the robot speaks
+        self.top = self.catch if self.back or vz < -0.08 and self.high > 0.1 else self.normal
         y0 = self.p0[:, 1].mean()
-        u = smooth((t - 0.2) / g('forward', 1.3))
-        y = y0 + (aim - y0) * u
+        if self.back:
+            far = np.clip(h / max(self.back[1], 0.1), 0, 1)
+            y = y0 + (self.back[2] - y0) * smooth(far)                 # over the seat again before the hips are down
+        else:
+            y = y0 + (self.feet + np.interp(h, *zip(*self.PATH)) - y0) * smooth((t - 0.2) / g('forward', 1.3))
         f = np.zeros((2, 3))
         cap, brake = g('level', 0.12) * W / 2, g('brake', 0.25) * W / 2      # forward is a light pull, holding back may be firm
-        v_want = np.clip(3 * (y - p[:, 1]), -0.25, 0.25)
-        f[:, 1] = np.clip(g('ky', 600) * (v_want - v[:, 1]), -cap, brake)
+        f[:, 1] = np.clip(g('ky', 600) * (np.clip(3 * (y - p[:, 1]), -0.25, 0.25) - v[:, 1]), -cap, brake)
         f[:, 0] = np.clip(-600 * (p[:, 0].mean()) - 100 * v[:, 0].mean(), -0.03 * W, 0.03 * W)
-        # up
-        if t > g('go', 1.0):
-            speed = g('speed', 0.16) * np.clip((1.0 - h) / 0.15, 0, 1)
-            short = speed - vz
+        if self.back:                                                  # down at 0.12 m/s
+            self.lift += np.clip(4.0 * (-0.12 - vz), -0.4, 2.0) * W * dt if h > 0.03 else -0.5 * W * dt
+        elif t > g('go', 1.0):
+            fixed = g('told', 0) and max(1.15 - self.s.wish.can, 0.0) or g('fixed', 0)      # for comparison: a lift that does not depend on how it goes
+            short = g('speed', 0.16) * np.clip((1.0 - h) / 0.15, 0, 1) - vz
             if h > 0.95:
-                self.lift = max(self.lift - g('ease', 0.10) * W * dt, 0.0)
+                self.lift = self.lift - g('ease', 0.10) * W * dt
+            elif fixed:
+                self.lift = min(self.lift + 0.25 * W * dt, fixed * W)
             else:
                 self.lift += np.clip(g('ki', 2.0) * short, -0.5, g('grow', 0.25)) * W * dt
-            self.lift = np.clip(self.lift, 0, 2 * self.top)
-        drop = max(-vz, 0) * g('hold', 1500) if self.high > 0.1 else 0.0
-        lift = self.lift + drop + (max(self.high - 0.03 - h, 0) * 3000 if self.high > 0.5 else 0.0)
+        self.lift = np.clip(self.lift, 0, 2 * (self.catch if self.back else self.normal))
+        drop = max(-vz - (0.12 if self.back else 0), 0) * g('hold', 1500) if self.high > 0.1 else 0.0
+        lift = self.lift + drop + (max(self.high - 0.03 - h, 0) * 3000 if self.high > 0.5 and not self.back else 0.0)
         tilt = np.clip((p[0, 2] - self.p0[0, 2]) - (p[1, 2] - self.p0[1, 2]), -0.05, 0.05)
-        part = np.clip(0.5 + np.array([-1, 1]) * g('tilt', 6) * tilt, 0.2, 0.8)
-        f[:, 2] = lift * part
+        f[:, 2] = lift * np.clip(0.5 + np.array([-1, 1]) * g('tilt', 6) * tilt, 0.2, 0.8)
         return f
 
 

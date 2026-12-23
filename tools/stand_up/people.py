@@ -13,6 +13,7 @@ def draw(person):
     who = dict(person=person, group=group, gender=str(r.choice(['male', 'female'])), height=u(0.92, 1.08), thickness=u(0.88, 1.15), seat=u(0.42, 0.50), tuck=u(0.07, 0.15), forward=u(-0.01, 0.03),
                lean=u(0.45, 0.85), quick=u(0.9, 1.4), wait=u(0.2, 0.6), can=u(0.55, 0.95), grip=u(0.30, 0.60), side=int(r.integers(2)), noise=0.04, patience=8.0,
                uneven=1.0, lazy=0.0, gives_way=0.0, soft=0.0, strength=(1.0, 1.0))
+    who['seen'] = dict(feet=u(-0.02, 0.02), rise=u(-0.03, 0.03), weight=u(0.95, 1.05))      # what the robot gets wrong: where the feet are, how much higher the belt will be, the weight
     weak, lazy, way, soft = u(0.4, 0.75), u(0.15, 0.40), u(0.25, 0.75), u(0.4, 0.8)
     if group == 'one side weaker':
         who['uneven'] = weak
