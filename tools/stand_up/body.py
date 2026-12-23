@@ -119,8 +119,10 @@ class Will:
         self.tau = np.zeros(len(LIVE))                                 # what the muscles do now
         self.want = np.zeros(len(LIVE))
         self.fails, self.helped = 0, 0.0
+        self.felt = np.zeros(self.n)                                   # what others do to the body, as joint torques
         names = [model.geom(g).name for g in range(model.ngeom)]
         self.mine = np.array([n.startswith(PREFIX) for n in names] + [False])
+        self.sewn = np.array([model.body(model.geom_bodyid[g]).name.startswith('handle') for g in range(model.ngeom)] + [False])
         self.ground = np.array([n in ('floor', 'seat', 'back', 'post0', 'post1') for n in names] + [False])
 
     def standing_height(self):
@@ -140,6 +142,25 @@ class Will:
             mujoco.mj_contactForce(self.big, data, c, f)
             on += (data.contact.frame[c].reshape(3, 3).T @ f[:3])[2] * (1 if self.mine[data.contact.geom[c][1]] else -1)
         self.helped += (1 - on / self.weight - self.helped) * 0.1
+        self.feel(data)
+
+    def feel(self, data):
+        """The belt's push on the body, felt with a lag of 0.1 s. Without it the muscles would work against the help."""
+        n = data.ncon
+        flex, geom = data.contact.flex[:n], data.contact.geom[:n]
+        f, F = np.zeros(6), {}
+        for c in np.flatnonzero(((flex >= 0).any(axis=1) | self.sewn[geom].any(axis=1)) & self.mine[geom].any(axis=1)):
+            mujoco.mj_contactForce(self.big, data, c, f)
+            k = 0 if self.mine[geom[c][0]] else 1
+            w = data.contact.frame[c].reshape(3, 3).T @ f[:3] * (1 if k else -1)
+            b = self.big.geom_bodyid[geom[c][k]]
+            o = F.setdefault(b, np.zeros(6))
+            o[:3] += w
+            o[3:] += np.cross(data.contact.pos[c] - data.xpos[b], w)
+        q = np.zeros(self.n)
+        for b, o in F.items():
+            mujoco.mj_applyFT(self.m, self.d, o[:3], o[3:], self.d.xpos[self.m.body(self.big.body(b).name).id], self.m.body(self.big.body(b).name).id, q)
+        self.felt += (q - self.felt) * 0.1
 
     def limits(self):
         """Least and greatest torque of every joint now, N m, muscles only."""
@@ -168,7 +189,7 @@ class Will:
         m, d, n = self.m, self.d, self.n
         M = np.zeros((n, n))
         mujoco.mj_fullM(m, d, M)
-        h = d.qfrc_bias - d.qfrc_passive                              # weight, and the joints' own drag
+        h = d.qfrc_bias - d.qfrc_passive - self.felt                  # weight, and the joints' own drag
         # contacts that can carry: soles on the floor, seat
         P, mu, foot = [], [], []
         for side in range(2):
@@ -220,7 +241,7 @@ class Will:
         mujoco.mju_negQuat(back, q)
         mujoco.mju_mulQuat(err, want, back)
         mujoco.mju_quat2Vel(e, err, 1.0)
-        task(Jr, 60 * e + 15 * (np.array([goal['lean_v'], 0, 0]) - Jr @ qd), 2)
+        task(Jr, 60 * e + 15 * (np.array([goal['lean_v'], 0, 0]) - Jr @ qd), 8)
         mujoco.mj_jacBody(m, d, None, Jr, self.hips)
         task(Jr[2], -10 * (Jr[2] @ qd), 1)
         # posture: hips and knees out of the way of each other, back straight
