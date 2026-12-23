@@ -153,6 +153,23 @@ python -m assistive_mujoco.learn --evaluate --model runs/<name>/model.zip
 
 `--config <yaml>` trains another env; `configs/ppo_scratchitch_jaco_mujoco.yaml` is the example.
 
+### The person's body
+
+There are two bodies. The default is the original gym's, made of tubes. The other one has real legs, feet and buttocks:
+
+![the tube body on the left, the body with real legs on the right](docs/images/body/whole.gif)
+
+```bash
+ASSISTIVE_BODY=real python my_task.py      # every task gets the body with real legs
+```
+
+or in code, for one person: `BodySize(shape='real')` from `assistive_mujoco.envs.human_creation`.
+
+- **Use it for new work where cloth or a robot touches legs, feet or the seat.** On arms, chest and neck our tasks give the same results with both ([numbers](tools/body/RESULTS.md)).
+- Say which body a result was made with, and never compare results across the two.
+- Joints, heights and arms are the same, so existing scripts run unchanged. Only a program that reads the size of a leg's geom as a radius has to change: a mesh has no radius.
+- Shapes, weights and tests: [docs/mujoco-human.md](docs/mujoco-human.md#a-second-body-with-real-legs-feet-and-buttocks-card-375).
+
 ## Environments
 
 The ids are `assistive_mujoco/<Task><Robot>-v0`. "+ Human" means there is also
