@@ -13,7 +13,7 @@ from tools.drinking.analyse import paired, rate
 
 
 def load(folder):
-    d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(folder, '*.csv')))], ignore_index=True)
+    d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(folder, '[!f]*.csv')))], ignore_index=True)
     d['gentle'] = (d.force_peak <= 10).astype(int)
     d['neat'] = (d.lost <= 6).astype(int)
     d['sips'] = (d.gulp <= 25).astype(int)
@@ -50,7 +50,7 @@ def eyes(d):
         ok = near >= 0
         print('%s %s: mouth at the start %.1f mm (middle), %.0f %% within 10 mm; with the cup at the mouth %.1f mm, %.0f %% within 10; '
               'mouth against cup %.1f mm, %.0f %% within 10 (%d people); looked %.1f s before moving (95th percentile %.1f)' % (
-                  people, way, start.median(), 100 * (start <= 10).mean(), near[ok].median(), 100 * (near[ok] <= 10).mean(),
+                  people, way, start[start >= 0].median(), 100 * ((start >= 0) & (start <= 10)).mean(), near[ok].median(), 100 * (near[ok] <= 10).mean(),
                   cup[ok].median(), 100 * (cup[ok] <= 10).mean(), ok.sum(), y.waited.median(), y.waited.quantile(0.95)))
 
 
@@ -70,6 +70,14 @@ def groups(d, people, way):
     print('  cup dropped %d, pauses %.1f a person' % (pd.to_numeric(x.dropped, errors='coerce').sum(), pd.to_numeric(x.pauses, errors='coerce').mean()))
 
 
+def feeding(folder):
+    for f in sorted(glob.glob(os.path.join(folder, 'feeding-*.csv'))):
+        x = pd.read_csv(f)
+        print('feeding, %s, %s: ate %s; never above 10 N %s; pieces %.0f %% (%d of %d); mouth %s mm' % (
+            x.people[0], x.way[0], rate(x.success), rate((x.force_peak <= 10).astype(int)), 100 * x.eaten.sum() / (8 * len(x)), x.eaten.sum(),
+            8 * len(x), '%.1f' % pd.to_numeric(x.mouth_mm).median() if x.way[0] == 'sight' else '-'))
+
+
 if __name__ == '__main__':
     q = argparse.ArgumentParser()
     q.add_argument('folder')
@@ -78,3 +86,5 @@ if __name__ == '__main__':
     table(d); print(); pairs(d); print(); eyes(d)
     for people in ('still', 'turning'):
         groups(d, people, 'sight')
+    print()
+    feeding(a.folder)
