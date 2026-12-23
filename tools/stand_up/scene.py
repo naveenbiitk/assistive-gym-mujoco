@@ -22,6 +22,7 @@ HANDLES = (6, 9, 14, 17)                                               # right s
 SKIN = 0.003                                                           # half the belt's thickness
 WIDTH, STRAP, MASS = 0.10, 0.05, 0.40
 DT = 0.002 / int(os.environ.get('STAND_UP_FINER', 1))                 # s; 2: half steps, to check that the result does not hang on them
+IMPRATIO = float(os.environ.get('STAND_UP_IMPRATIO', 10))               # how hard friction is held against pressing. 10: card 367; 100: heavily pressed, slow contacts do not creep (card 381)
 EVERY = int(round(0.01 / DT))                                           # the person thinks every 10 ms
 POINT = np.array([0, -0.36 * WIDTH, 0.045])                            # where a handle is held, in its own frame: the top of its bar
 
@@ -33,11 +34,11 @@ def unit(v):
 class Scene:
     def __init__(self, who, robot=None, snug=40.0, belt=True):
         self.who, self.robot = who, robot
-        s = mujoco.MjSpec.from_string('''<mujoco><option timestep="%g" integrator="discrete" solver="Newton" iterations="50" cone="elliptic" impratio="10"/>
+        s = mujoco.MjSpec.from_string('''<mujoco><option timestep="%g" integrator="discrete" solver="Newton" iterations="50" cone="elliptic" impratio="%g"/>
 <visual><global offwidth="1280" offheight="960"/><headlight ambient=".45 .45 .45" diffuse=".35 .35 .35" specular=".05 .05 .05"/></visual>
 <asset><texture name="sky" type="skybox" builtin="flat" rgb1=".93 .95 .97" rgb2=".93 .95 .97" width="64" height="64"/></asset>
 <worldbody><light pos="-1.5 -2 3" dir=".4 .6 -1" diffuse=".55 .55 .55"/>
-<geom name="floor" type="plane" size="4 4 .1" rgba=".90 .92 .94 1" contype="3" conaffinity="3"/></worldbody></mujoco>''' % DT)
+<geom name="floor" type="plane" size="4 4 .1" rgba=".90 .92 .94 1" contype="3" conaffinity="3"/></worldbody></mujoco>''' % (DT, IMPRATIO))
         add_person(s, who)
         add_chair(s, who)
         soft_seat(s)

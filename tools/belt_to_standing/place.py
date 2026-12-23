@@ -16,6 +16,7 @@ from wrap import ABOVE, ACROSS, BAR, BEHIND, BELL, BOOM, BOOM_UP, HANDLES, MASS,
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
+IMPRATIO = float(os.environ.setdefault('STAND_UP_IMPRATIO', '100'))     # friction is held this much harder than pressing: with 10, heavily pressed and slow contacts creep (card 381, PR 98)
 DT = 0.002 / int(os.environ.get('FINER', 1))                           # s; 2: half steps, to check that the result does not hang on them
 EVERY = int(round(0.01 / DT))                                           # the person thinks every 10 ms
 HELD = [k * NY + j for k in STATIONS for j in (0, NY - 1)]
@@ -65,11 +66,11 @@ class Place:
         self.who, self.L, self.robot = who, L, robot
         self.shelf = {**SHELF, **(shelf or {})}
         self.R0, self.p0 = np.array(self.shelf['axes'], float).T, np.array(self.shelf['pos'], float)
-        s = mujoco.MjSpec.from_string('''<mujoco><option timestep="%g" integrator="discrete" solver="Newton" iterations="50" cone="elliptic" impratio="10"/>
+        s = mujoco.MjSpec.from_string('''<mujoco><option timestep="%g" integrator="discrete" solver="Newton" iterations="50" cone="elliptic" impratio="%g"/>
 <visual><global offwidth="1280" offheight="960"/><headlight ambient=".45 .45 .45" diffuse=".35 .35 .35" specular=".05 .05 .05"/></visual>
 <asset><texture name="sky" type="skybox" builtin="flat" rgb1=".93 .95 .97" rgb2=".93 .95 .97" width="64" height="64"/></asset>
 <worldbody><light pos="-1.5 -2 3" dir=".4 .6 -1" diffuse=".55 .55 .55"/>
-<geom name="floor" type="plane" size="4 4 .1" rgba=".90 .92 .94 1" contype="3" conaffinity="3"/></worldbody></mujoco>''' % DT)
+<geom name="floor" type="plane" size="4 4 .1" rgba=".90 .92 .94 1" contype="3" conaffinity="3"/></worldbody></mujoco>''' % (DT, IMPRATIO))
         who['lean0'] = PP.UPRIGHT
         add_person(s, who)
         add_chair(s, who)
