@@ -40,7 +40,7 @@ makes a non-controllable human like this, and the port follows it:
   to its limits, which ``limit_scale`` shrinks (:class:`SeatedPoser`).
 """
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -152,11 +152,12 @@ class BodySize:
     heights; the head mesh keeps its 0.89 scale.
 
     ``shape='real'`` (card #375): legs, feet and buttocks with real outlines, and the thickness of ``arms``,
-    ``trunk`` and ``legs`` apart (None: ``radius_scale``). Never compare results of the two shapes."""
+    ``trunk`` and ``legs`` apart (None: ``radius_scale``). Never compare results of the two shapes.
+    ``ASSISTIVE_BODY=real`` in the environment makes it the default of every task."""
     mass: Optional[float] = None
     radius_scale: float = 1.0
     height_scale: float = 1.0
-    shape: str = 'tubes'
+    shape: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_BODY', 'tubes'))
     arms: Optional[float] = None
     trunk: Optional[float] = None
     legs: Optional[float] = None
@@ -249,7 +250,7 @@ def add_frozen_human(spec: mujoco.MjSpec, gender: str, pose: Optional[Dict[str, 
 
 
 def is_default_size(gender: str, size: Optional[BodySize]) -> bool:
-    return size is None or size.is_default(gender)
+    return (DEFAULT_SIZE if size is None else size).is_default(gender)
 
 
 def add_human(spec: mujoco.MjSpec, gender: str, live_joints: Sequence[str], pose: Optional[Dict[str, float]] = None,
