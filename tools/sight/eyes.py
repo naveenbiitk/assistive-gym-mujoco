@@ -101,7 +101,7 @@ class Eyes:
         mujoco.mju_quat2Mat(q, m.site_quat[self.site])
         self.site_axes = q.reshape(3, 3).copy()
         self.held = None                       # (place, axes) of the cup in the hand
-        self.robot_seen = env.sim.model.geom_rgba[list(env.robot_geoms)[0], 3] > 0     # an ideal hand has no robot
+        self.robot_seen = len(env.robot_geoms) > 0                 # an ideal hand has no robot
         self.cloud = []                        # points of the person
         self.pictures = 0
 

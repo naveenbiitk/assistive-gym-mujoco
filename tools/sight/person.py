@@ -10,6 +10,25 @@ from tools.drinking.grip import GripEnv
 from tools.sight import faces
 
 
+def hide_target(env):
+    """The gym shows a green ball in the mouth. A camera must not see it."""
+    m = env.sim.model
+    m.geom_rgba[m.body_mocapid[m.geom_bodyid] == env.target_mocap, 3] = 0.0
+
+
+def gym_heads(base):
+    """``base`` with the gym's own two heads, which are not from the face model the robot knows."""
+
+    class Env(base):
+        def reset(self, *, seed=None, options=None):
+            out = super().reset(seed=seed, options=options)
+            hide_target(self)
+            return out
+
+    Env.__name__ = Env.__qualname__ = 'Seen' + base.__name__
+    return Env
+
+
 def with_faces(base):
     """``base`` (a drinking or feeding env) with a new head for every seed."""
 
@@ -19,8 +38,8 @@ def with_faces(base):
         def reset(self, *, seed=None, options=None):
             self.face = faces.Face(seed)
             out = super().reset(seed=seed, options=options)
-            m = self.sim.model                    # the gym's green ball in the mouth: a camera must not see it
-            m.geom_rgba[m.body_mocapid[m.geom_bodyid] == self.target_mocap, 3] = 0.0
+            hide_target(self)
+            m = self.sim.model
             if self.face.hair is not None:        # the gym has painted it like skin
                 m.geom_rgba[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'human/head_hair'), :3] = self.face.hair_colour
             return out

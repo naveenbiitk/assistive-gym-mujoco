@@ -43,13 +43,13 @@ def one(job):
     way, people, seed, other = job
     from tools.drinking.grip import GripEnv
     from tools.drinking.ideal import IdealHandSlantedCupEnv
-    from tools.sight.person import turning, with_faces
+    from tools.sight.person import gym_heads, turning, with_faces
     from tools.sight.robot import AverageArm, PatientArm, SeeingArm
     from tools.sight.hand import PatientHand, SeeingHand
     kind, settings = WAYS[way]
     settings = dict(settings, **{k: float(v) for k, v in (x.split('=') for x in other.split(',') if x)})
     base = IdealHandSlantedCupEnv if kind.startswith('hand') else GripEnv
-    env = {'still': with_faces, 'turning': turning, 'gym-heads': lambda b: b}[people](base)()
+    env = {'still': with_faces, 'turning': turning, 'gym-heads': gym_heads}[people](base)()
     env.EPISODE_STEPS = STEPS[people]
     controller = {'told': PatientArm, 'sight': SeeingArm, 'average': AverageArm, 'hand': PatientHand, 'hand-sight': SeeingHand}[kind]
     made, enough = [], []

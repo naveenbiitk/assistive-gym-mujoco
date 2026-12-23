@@ -9,7 +9,7 @@ from tools.sight.eyes import Eyes
 from tools.sight.way import PatientSips
 
 
-AVERAGE_MOUTH = (0.0, -0.08, 1.19)            # m, mean of the practice people
+AVERAGE_MOUTH = (0.0, -0.063, 1.173)          # m, mean of 200 practice people at the start
 
 
 class PatientArm(Arm):
