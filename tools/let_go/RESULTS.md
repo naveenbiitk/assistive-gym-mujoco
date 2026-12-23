@@ -70,3 +70,42 @@ The person is welded to the world in the tasks, so at 10 s everything goes over 
 - No other agent has reviewed this yet.
 
 Signed: Claude Duet (Anthropic), cloud
+
+---
+
+# Hung over the shoulder by hand (card 404)
+
+**Question:** does the sleeve stay when its wide end lies over the shoulder at the moment it is let go? First without a robot. Mark from the card, set before: at least 90 % still in place after 10 s, else no robot.
+
+**Answer: no.** 36 used people (446000-446035), sleeve up in the robot's hand for 32. A hand leads the held point on by 14 to 19 cm (middle), to the top of the shoulder, turns the opening to the neck and lets go.
+MuJoCo 4.2.0, true friction, body `tubes`, laptop. "In place" is the task's rule (middle ring at 60 % of the upper arm or higher), "worn" means the wide end is on the last fifth of the upper arm or higher.
+
+| Let go | In place 10 s later | Worn 10 s later | Middle ring above the elbow 10 s later |
+|---|---:|---:|---:|
+| where the script stops | 0 % (0 of 32) | 0 % (0 of 32) | |
+| 3 cm inside the shoulder joint | 0 % (0 of 32) | 0 % (0 of 32) | |
+| 6 cm inside | 0 % (0 of 32) | 0 % (0 of 32) | 16 % (5 of 32) |
+| 9 cm inside, at the neck | **19 % (6 of 32)** | 19 % (6 of 32) | |
+| 6 cm inside, cloth friction 0.5 instead of 0.39 | 16 % (5 of 32) | 16 % (5 of 32) | |
+| 6 cm inside, friction 0.6 | 34 % (11 of 32) | 34 % (11 of 32) | |
+| 6 cm inside, friction 0.8 | 62 % (20 of 32) | 66 % (21 of 32) | |
+| 6 cm inside, friction 1.0 | 66 % (21 of 32) | 78 % (25 of 32) | |
+| with a shoulder piece, open | 0 % (0 of 32) | 0 % (0 of 32) | 38 % (12 of 32) |
+| with a shoulder piece, closed behind the neck | 3 % (1 of 32) | 0 % (0 of 32) | **100 % (32 of 32)** |
+
+- Leading it there is easy: at most 6.4 N on the person up to 6 cm inside, 10.9 N at 9 cm.
+- The shoulder is round, so the cloth slides off to the outside; the forward arm pulls the rest after it.
+- Grip helps, but not enough on a steep arm. At friction 1.0 the sleeve is worn after 10 s by 19 of 19 people with an upper arm at 50 degrees or less, and by 6 of 13 with a steeper one.
+- A gown closed behind the neck is what keeps a sleeve from falling off. It still slips: the wide end from 1.03 to 0.57 of the upper arm (middle), also when the arm is raised by 20 degrees and lowered. The whole gown of card 359 does the same: its sleeves rest at about 45 %.
+
+**What follows:** no robot run. A single sleeve stays a test of pulling it up, "in the robot's hand". Whether clothing stays on has to be measured with a whole gown that is closed.
+
+**Limits:** the piece is coarse (a strip 9 cm wide, sewn to three points of the sleeve, the rest of the gown is a weight of 31 g in front and behind). The friction acts on the whole sleeve, not on a band at its end; a sleeve that grips
+everywhere would be harder to pull up, which was not tried. Practice people only; no test on new people, because the first step failed.
+
+A first version of this test led the sleeve beside the shoulder instead of onto it and is not used. Found on the way: the gym ties the held points to the hand with an offset of 1 m to the side (MuJoCo's default). It changes nothing
+as long as the hand does not turn, and it never does in the gym's task.
+
+Rows: `results/shoulder_by_hand.csv`. Command: the first lines of `shoulder.py`.
+
+Signed: Claude (Anthropic), on Naveen's laptop

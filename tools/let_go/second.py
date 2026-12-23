@@ -45,8 +45,8 @@ def turn(q, v):
 
 
 class Second:
-    def __init__(self, model, data, compiled=None):
-        """``compiled``: the model the description belongs to, if ``model`` is a copy of it."""
+    def __init__(self, model, data, compiled=None, more=None):
+        """``compiled``: the model the description belongs to, if ``model`` is a copy of it. ``more(spec)``: puts something new into the scene, its names begin with 'new/' (card 404)."""
         self.old, old = model, model
         s = spec_of(model if compiled is None else compiled).copy()
         self.parts, shapes = [], {}
@@ -65,13 +65,16 @@ class Second:
             for g in shapes[name]:
                 mesh = {} if g['type'] != mujoco.mjtGeom.mjGEOM_MESH else dict(meshname=g['meshname'])
                 b.add_geom(name=g['name'], type=g['type'], size=g['size'], pos=g['pos'], quat=g['quat'], rgba=g['rgba'], group=g['group'], contype=CLOTH_BIT if g['contype'] & CLOTH_BIT else 0, conaffinity=0, **mesh)
+        if more:
+            more(s)
         self.model = m = _compile(s)
+        KEPT.append((m, s))                                             # a third scene can be made from this one
         self._copy_numbers(old, m, data)
         self.data = d = mujoco.MjData(m)
         self._pairs = []                                                # where each part of the cloth has its place and speed in both scenes
         for b in range(m.nbody):
             name = m.body(b).name
-            if m.body_jntnum[b] and name not in self.parts:
+            if m.body_jntnum[b] and name not in self.parts and not name.startswith('new/'):
                 o = old.body(name).id
                 j, k, n = m.body_jntadr[b], old.body_jntadr[o], m.body_jntnum[b]
                 assert n == old.body_jntnum[o], name
@@ -79,7 +82,7 @@ class Second:
                 self._pairs.append((m.jnt_qposadr[j], old.jnt_qposadr[k], nq, m.jnt_dofadr[j], old.jnt_dofadr[k], nv))
         for a, b, n, i, j, k in self._pairs:
             d.qpos[a:a + n], d.qvel[i:i + k] = data.qpos[b:b + n], data.qvel[j:j + k]
-        d.eq_active[:] = [bool(data.eq_active[o]) for o in self._eq]
+        d.eq_active[:] = [bool(data.eq_active[o]) if o is not None else bool(m.eq_active0[e]) for e, o in enumerate(self._eq)]
         if m.nmocap:
             d.mocap_pos[:] = data.mocap_pos[[old.body_mocapid[old.body(m.body(b).name).id] for b in range(m.nbody) if m.body_mocapid[b] >= 0]]
         ids = [m.body(n).id for n in self.parts]
@@ -107,17 +110,19 @@ class Second:
                     getattr(m, f)[g] = getattr(old, f)[o]
         for b in range(1, m.nbody):
             name = m.body(b).name
-            if name and name not in self.parts:
+            if name and name not in self.parts and not name.startswith('new/'):
                 o = old.body(name).id
                 m.body_mass[b], m.body_inertia[b], m.body_gravcomp[b] = old.body_mass[o], old.body_inertia[o], old.body_gravcomp[o]
         for f in ('flex_friction', 'flex_solref', 'flex_solimp', 'flex_condim', 'flex_priority', 'flex_margin', 'flex_gap', 'flex_contype', 'flex_conaffinity', 'flex_edgestiffness', 'flex_edgedamping'):
-            getattr(m, f)[:] = getattr(old, f)
+            getattr(m, f)[:len(getattr(old, f))] = getattr(old, f)      # what is new comes after what was there
         mine, theirs = ([(x.eq_type[e], x.equality(e).name, self._ends(x, e)) for e in range(x.neq)] for x in (m, old))
-        self._eq = [theirs.index(k) for k in mine]
-        for e, o in enumerate(self._eq):
+        self._eq = [theirs.index(k) if k in theirs else None for k in mine]
+        both = [(e, o) for e, o in enumerate(self._eq) if o is not None]
+        assert len(both) == len(mine) or any(m.body(b).name.startswith('new/') for b in range(m.nbody))
+        for e, o in both:
             m.eq_data[e], m.eq_solref[e], m.eq_solimp[e] = old.eq_data[o], old.eq_solref[o], old.eq_solimp[o]
         mujoco.mj_setConst(m, mujoco.MjData(m))
-        for e, o in enumerate(self._eq):                                # setConst works some of these out again from the scene's first moment
+        for e, o in both:                                               # setConst works some of these out again from the scene's first moment
             m.eq_data[e] = old.eq_data[o]
         m.opt.tolerance = TOLERANCE
 
@@ -134,7 +139,7 @@ class Second:
             if m.geom_contype[g] & CLOTH_BIT:
                 o = old.geom(m.geom(g).name).id
                 assert np.allclose(d.geom_xpos[g], data.geom_xpos[o], atol=2e-6) and np.allclose(d.geom_xmat[g], data.geom_xmat[o], atol=2e-5) and np.allclose(m.geom_size[g], old.geom_size[o], atol=1e-6), m.geom(g).name
-        assert np.allclose(d.flexvert_xpos, data.flexvert_xpos, atol=2e-6)
+        assert np.allclose(d.flexvert_xpos[:len(data.flexvert_xpos)], data.flexvert_xpos, atol=2e-6)
         others = [old.geom(g).name for g in range(old.ngeom) if old.geom_contype[g] & CLOTH_BIT and not old.body(old.geom_bodyid[g]).name.startswith('robot')]
         assert set(others) <= {m.geom(g).name for g in range(m.ngeom)}
 
