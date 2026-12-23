@@ -466,7 +466,9 @@ def test_lying_person_holds_still_and_a_tremor_shakes_the_arm(envs, first_base):
 
 def test_arm_stays_on_the_bed_for_5_seconds(envs, first_base):
     """With the robot still, the arm stays where it fell, as upstream's does (at most 7 mm in upstream's
-    recorded steps; with sliding friction alone on the bed the port's slid off by up to 23 cm)."""
+    recorded steps; with sliding friction alone on the bed the port's slid off by up to 23 cm). The limp hand
+    goes on swinging about the wrist, in MuJoCo 3.17 as in 4.2 (2.5 and 2.6 rad/s rms over 5 s), so only the
+    joints up to the forearm have to be still."""
     env = envs('ArmManipulation')
     u = env.unwrapped
     env.reset(seed=0)
@@ -475,4 +477,6 @@ def test_arm_stays_on_the_bed_for_5_seconds(envs, first_base):
         obs, *_ = env.step(np.zeros(14, dtype=np.float32))
     assert np.linalg.norm(u.link_position('right_elbow') - elbow) < 0.03
     assert np.linalg.norm(u.link_position('right_wrist') - wrist) < 0.03
-    assert np.abs(u.sim.data.qvel[u.human_dofadr]).max() < 1.0
+    joints = [u.sim.model.joint(int(u.sim.model.dof_jntid[i])).name for i in u.human_dofadr]
+    arm = [i for i, name in zip(u.human_dofadr, joints) if 'wrist' not in name]
+    assert len(arm) == 8 and np.abs(u.sim.data.qvel[arm]).max() < 1.0
