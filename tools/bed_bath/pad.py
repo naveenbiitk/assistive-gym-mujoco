@@ -104,7 +104,7 @@ class Pad(hands.Hug):
 
         def free(s):
             x, R = self.place(s, 0.0, roll)
-            for up in (0.0, 0.03, 0.06, 0.09, 0.12) if self.lying else (0.0,):                                         # on the bed it comes down from above
+            for up in (0.0, 0.03, 0.06, 0.09, 0.12, 0.16, 0.20, 0.25) if self.lying else (0.0,):                                         # on the bed it comes down from above
                 self.jump(k, x + np.array([0, 0, up]), R)
                 mujoco.mj_kinematics(self.m, k)
                 if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) < 0.005:
@@ -120,7 +120,7 @@ class Pad(hands.Hug):
         up, there, down = ease(min(1.0, 3 * u)), ease(float(np.clip(3 * u - 1, 0, 1))), ease(max(0.0, 3 * u - 2))
         if self.lying:
             x, R = self.place(p + (q - p) * there, 0.004, v + (w - v) * there)
-            return x + np.array([0, 0, 0.15]) * (up - down), R
+            return x + np.array([0, 0, 0.25]) * (up - down), R
         mid = 0.03 + 0.4 * np.linalg.norm(self.seen()[1] - self.seen()[2])
         return self.place(p + (mid - p) * up + (q - mid) * down, CLOSE + (AWAY - CLOSE) * (ease(max(0.0, 2 * up - 1)) - ease(min(1.0, 2 * down))), v + (w - v) * there)
 
@@ -128,16 +128,18 @@ class Pad(hands.Hug):
         S, E, W = self.seen()
         lo, hi = self.FROM, np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
         rolls = np.arange(LINES) * 2 * math.pi / LINES if not self.lying else np.radians([-90, -60, -30, 0, 30, 60, 90])
-        lines = [(r, e) for r, e in ((r, self.reach(r, lo, hi)) for r in rolls) if e is not None and e[1] - e[0] >= 0.05]
-        off, none = 0.004 if self.lying else CLOSE, np.zeros(3)
-        x, R = self.above(0.5, (lines[0][1][0], lines[0][0]), (lines[0][1][0], lines[0][0]))
-        self.jump(self.d, x, R)
-        self.old, self.new = None, (x, R, none)
-        self.carry(x, R)
-        mujoco.mj_forward(self.m, self.d)
-        last = None
-        for roll, ends in lines:
+        off, none, last = 0.004 if self.lying else CLOSE, np.zeros(3), None
+        for roll in rolls:
+            ends = self.reach(roll, lo, hi)                            # the arm on the bed may have rolled a little in the meantime
+            if ends is None or ends[1] - ends[0] < 0.05:
+                continue
             here = ends[0], roll
+            if last is None:
+                x, R = self.above(0.5, here, here)
+                self.jump(self.d, x, R)
+                self.old, self.new = None, (x, R, none)
+                self.carry(x, R)
+                mujoco.mj_forward(self.m, self.d)
             self.where = lambda u: (*self.above(u if last else 0.5 + 0.5 * u, last or here, here), none)
             if not self.run('it goes to the next line', 3.0, watch):
                 return False

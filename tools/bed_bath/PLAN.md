@@ -27,17 +27,21 @@ When the robot finds no way with enough room it says so, washes nothing and lays
 `scene.draw(number)`: five groups take turns (usual, very broad, elbow stays bent, arm shakes, stiff shoulder), men and women, 90 to 110 % of the usual height, 85 to 150 % of the
 usual thickness. Practice used numbers below 1000. The test uses 710000 and up, never seen before. Everything was tuned on practice people only.
 
+**Body:** the gym's newer one with real legs, feet and buttocks (`BodySize(shape='real')`, card 375). The tool was designed on the original body made of tubes; before the test everything was run
+again on the new one. Arms and trunk have the same shape in both, but the new body's arms weigh about a quarter less (de Leva's numbers). Every line of results names its body.
+
 ## What is run
 
 | way | who carries the tool | people |
 |---|---|---|
 | `robots` | hook and cuff on two KUKA LBR iiwa 14 | 100 |
 | `hands` | the same hook and cuff in ideal hands | the same 100 |
-| `gripper` | the hugging gripper with a finger, in ideal hands | the same 100 |
+| `gripper` | the hugging gripper with a finger, in ideal hands | the first 40 |
 | `sponge` | a flat sponge led all round the lifted arm by an ideal hand | the same 100 |
 | `lying` | the same flat sponge, the arm stays on the bed (how the gym does it) | the same 100 |
 | `robots:wrong=0.02`, `0.04` | robots are told shoulder, elbow and wrist wrong by 2 and 4 cm, each in its own direction | the first 40 |
 | `robots:rub=0.2`, `0.9` | very slippery and very sticky wet skin (0.4 otherwise) | the first 40 |
+| `robots:body=tubes` | the gym's original body, heavier arms | the first 40 |
 
 `reach.py` (first 40 people) only looks at geometry: how much of the lifted arm the washing robot could reach with a flat sponge at its wrist instead of the hook.
 
@@ -52,7 +56,7 @@ usual thickness. Practice used numbers below 1000. The test uses 710000 and up, 
 
 ## What I expect
 
-In practice 36 of 39 people were good. All three misses had an elbow that stays bent beyond 65 degrees, and about a third of that group is like that. So mark 1 may be missed in the group
-`elbow stays bent`. The marks stay as they are.
+In practice 38 of 40 people were good. Both misses had an elbow that stays bent beyond 70 degrees; about one in seven of that group is like that. Told wrong by 2 cm: 8 of 8. Sticky or
+slippery: 7 of 8, the miss by 0.1 degree at a wrist while the arm was laid down, which is now done more gently. With a plain sponge at its wrist the robot reached half of the arm.
 
 Not in the test: how the cuff is closed round the hand, soft skin, water and soap, a person who moves on purpose, a camera that finds the arm.

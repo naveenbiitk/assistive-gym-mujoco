@@ -143,7 +143,7 @@ OPTIONS = [(0.0, 0.35, LONG), (0.0, 0.15, SHORT), (0.0, 0.35, SHORT), (0.3, 0.50
 OPTIONS += [(side, lean, where) for side in (0.0, 0.2, 0.3, 0.4, 0.6, -0.2, -0.4) for lean, where in ((0.35, LONG), (0.35, SHORT), (0.15, SHORT), (0.50, LONG), (0.50, SHORT))]
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
 FIRST, MOST = 5, 14                                                              # it always thinks through the first ones, and then those that reach most of the skin, so many in all
-LOSS, UNSURE = 30.0, 4.0                                               # what a metre that the hook does not reach costs, all six lines together; and it does not start with a plan worse than this
+LOSS, UNSURE = 30.0, 9.0                                               # what a metre that the hook does not reach costs, all six lines together; and it does not start with a plan worse than this
 GIVES = 1 / hands.GENTLE + 0.0035                                      # m/N: where it presses, the soft mount gives way, and the sponge
 PATIENCE = 12                                                          # hundredths of a second that it waits for room, as a trembling arm may give it a moment later
 NEAREST = 0.005                                                        # m: it makes no move that brings a link nearer than this to the person, the bed or the other robot

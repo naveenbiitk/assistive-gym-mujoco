@@ -153,6 +153,7 @@ class Lifted(Bath):
                 done[0] += 0.04 * k0
             return b + done[0] * u
         self.felt, self.at, most = self.hold_now, pull, max(PULL, self.hold_now + MORE)
+        self.weighs = self.hold_now                                    # N: so much of the arm hangs from the hand before it is pulled
         if not self.run('it is pulled straight', 4.0, watch):
             return False
         self.up = b + done[0] * u
@@ -174,11 +175,13 @@ class Lifted(Bath):
             e = (math.sin(u * w) * p + math.sin((1 - u) * w) * q) / math.sin(w)
             return S + e * (rb + (ra - rb) * ease(min(1, 4 * u)) + pull) + [0, 0, weight / STIFF * ease(min(1, 5 * u)) * ease(min(1, SUPPORT * (1 - u)))]
 
+        easy = min(EASY, 1.2 * self.weighs + 4)
+
         def back(u):                                                   # an elbow that stays bent: just the way it came
             q = ease(min(1, 5 * u))
             x = self.path(1 - u) * q + b * (1 - q) + [0, 0, weight / STIFF * q * ease(min(1, SUPPORT * (1 - u)))]
-            e = x - self.d.geom_xpos[self.gh]                          # and never with more than EASY, or the shoulder is twisted: the forearm sinks down by itself
-            return x - e * max(0.0, 1 - EASY / STIFF / max(1e-9, np.linalg.norm(e)))
+            e = x - self.d.geom_xpos[self.gh]                          # and never with much more than the arm weighs, or shoulder and wrist are twisted: the forearm sinks down by itself
+            return x - e * max(0.0, 1 - easy / STIFF / max(1e-9, np.linalg.norm(e)))
         self.at = back if self.bend() > FOLDED else down
         ok = self.run('the arm is laid down', 5.0, watch)
         return ok and self.let_go(watch)
