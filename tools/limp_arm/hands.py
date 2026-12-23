@@ -154,7 +154,7 @@ class Reach(Scene):
         d.qpos[self.adr] = q
         mujoco.mj_kinematics(m, d)
         S, E, W, H = self.arm()
-        found, own = None, float(np.degrees(np.arctan2(E[0] - H[0], E[1] - H[1])))
+        found, fore, own = None, (E - H) / np.linalg.norm(E - H), float(np.degrees(np.arctan2(E[0] - H[0], E[1] - H[1])))
         for down in (10, 20, 30, 45, 60):
             for side in (0, 20, -20, 40, -40, 60) + ((own,) if abs(own) < 75 else ()):       # also in line with the forearm, seen from above
                 a = np.array([np.sin(np.radians(side)) * np.cos(np.radians(down)), np.cos(np.radians(side)) * np.cos(np.radians(down)), -np.sin(np.radians(down))])
@@ -167,7 +167,7 @@ class Reach(Scene):
                             break
                     else:
                         least = min(least, self.room(H, R, 0.0, [self.gh]) + 0.005)
-                    score = min(least, 0.012) - 1e-4 * down - 5e-5 * abs(side) - (0.002 if roll % 90 else 0.0)
+                    score = min(least, 0.012) - 0.01 * abs(R[:, 0] @ fore) - 1e-4 * down - 5e-5 * abs(side) - (0.002 if roll % 90 else 0.0)
                     if found is None or score > found[0]:
                         found = score, R, least
         return found[1:]
@@ -260,32 +260,24 @@ class Hands(Hold):
         self.lead(self.yielding() if self.holds else self.at, self.along_forearm(self.R) if self.holds and self.follows else self.R)
 
     def along_forearm(self, R):
-        """The slim hand's turn ``R``, changed so far that the forearm comes out between the two jaws and is not bent against them."""
-        S, E, W, H = self.arm()
-        u, a, most = (E - H) / np.linalg.norm(E - H), R[:, 1], np.radians(self.way['bend'])
-        c = np.arccos(np.clip(u @ a, -1, 1))
+        """The slim hand turns towards ``R`` only as far as the forearm can come out between its two jaws: their closing line (x) stays square to the forearm, and the tube
+        points away from it by at most ``bend``. It never rolls round where the forearm would have to go through a bar."""
+        S, E, W, H = self.seen()
+        u, most = (E - H) / np.linalg.norm(E - H), np.radians(self.way['bend'])
+        T = self.slim_at()[1] if self.turned is None else self.turned
+        v = min((turn_between(T, X) for X in (R, about_y(R, np.pi))), key=np.linalg.norm)          # the two jaws are alike
+        n = np.cross(T[:, 0], u)
+        n = n / max(np.linalg.norm(n), 1e-6)
+        v = v - (v @ n) * n - float(T[:, 0] @ u) * n
+        b, c = np.cross(T[:, 1], u), float(np.arccos(np.clip(T[:, 1] @ u, -1, 1)))
         if c > most:
-            side = a - (a @ u) * u
-            a = np.cos(most) * u + np.sin(most) * side / np.linalg.norm(side)
-        out = np.cross(a, u)                                                           # the jaws close along x: the forearm may lie anywhere in the plane of y and z
-        share = min(1.0, np.linalg.norm(out) / 0.35)
-        x = R[:, 0] - (R[:, 0] @ a) * a
-        x = x / np.linalg.norm(x)
-        if share > 0.05:
-            out = out / np.linalg.norm(out)
-            x = (1 - share) * x + share * out * np.sign(out @ x if abs(out @ x) > 1e-6 else 1.0)
-            x = x / np.linalg.norm(x)
-        want = np.column_stack([x, a, np.cross(x, a)])
-        self.turned = want if self.turned is None else self.turned @ rotation(self.small(self.turned.T @ want, 2.5 * STEP))
-        return self.turned
-
-    @staticmethod
-    def small(R, most):
-        """The rotation ``R`` cut to at most ``most`` (rad), as a quaternion."""
-        v, q = turn_between(np.eye(3), R), np.zeros(4)
+            b = b / max(np.linalg.norm(b), 1e-6)
+            v = v - min(0.0, float(v @ b)) * b + (c - most) * b
+        v, q = capped(8.0 * v, 2.5) * STEP, np.zeros(4)
         a = float(np.linalg.norm(v))
-        mujoco.mju_axisAngle2Quat(q, v / max(a, 1e-9), min(a, most))
-        return q
+        mujoco.mju_axisAngle2Quat(q, v / max(a, 1e-12), a)
+        self.turned = rotation(q) @ T
+        return self.turned
 
     def lead(self, goal, R):
         f, t = self.wrench(goal, R)                                                    # MuJoCo applies the push at the body's centre of mass, 25 cm behind the cup
@@ -399,12 +391,13 @@ class Hands(Hold):
         ok = ok and self.grasp()
         self.at = self.slim_at()[0]
         self.take()
+        self.follows = True
         if ok and w['lifts']:
             x = self.at + [0, 0, 0.05]
             ok = self.go('lift the arm', 1.2, self.between(self.at, self.R, x, self.R), self.riding)                    # straight up first
             x, R = self.hold_place()
             way, far = self.sweep(self.at, x, self.think(x))
-            self.first, turn, self.follows = self.thought, self.between(self.at, self.R, x, R), True
+            self.first, turn = self.thought, self.between(self.at, self.R, x, R)
             ok = ok and self.go('lift the arm', max(2.0, far / w['lift'] * 1.5), lambda u: (way(u), turn(u)[1]), self.riding) and self.go('wait', 0.5, clamp=self.riding)
         if ok and w['draws']:
             ok = self.draw()

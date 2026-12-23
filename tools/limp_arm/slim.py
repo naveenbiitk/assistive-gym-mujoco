@@ -9,8 +9,8 @@ import numpy as np
 from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
 from tools.limp_arm.scene import TOOL_BIT
 
-BAR, SPREAD, FROM, TO = 0.006, np.radians(27), np.radians(-62), np.radians(32)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
-PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, 0.45, 8.0                               # m; rad/s; Nm: closing stops at this torque (about 5 N at the bars); Nm: what the closed drive holds
+BAR, SPREAD, FROM, TO = 0.006, np.radians(34), np.radians(-62), np.radians(28)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
+PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, 0.9, 8.0                               # m; rad/s; Nm: closing stops at this torque (about 12 N at the bars); Nm: what the closed drive holds
 FRICTION = [0.6, 0.01, 0.0001]
 
 
