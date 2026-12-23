@@ -204,7 +204,7 @@ class Cycle(Lay):
                 continue
             if self.moves.grip == 'backwards' and abs(u - self.corners[i] // self.ny) > 0.3:
                 continue
-            if sign * near < sign * p[0] < sign * far and (held is None or abs(u - held) >= 2.5 and np.linalg.norm(p - self.tips()[1 - i]) > 0.2):
+            if sign * near < sign * p[0] < sign * far and p[2] < TOP - 0.015 and (held is None or abs(u - held) >= 2.5 and np.linalg.norm(p - self.tips()[1 - i]) > 0.2):
                 r = min(self.room(p), self.under(p, round(u), row))
                 if r >= self.moves.room:
                     can.append((min(r, 0.05) + 0.01 * abs(u - (self.nx - 1) / 2 if held is None else u - held), r, u, p))
