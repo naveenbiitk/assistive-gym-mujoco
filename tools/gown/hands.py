@@ -10,8 +10,8 @@ from tools.generalization import variants
 from tools.gown.people import person_of
 from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
-WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.75, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
-           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.15, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=14.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0, round_neck=0.0, away=(0.0, 0.05, 0.15), friction='old')
+WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.80, above=0.06, base=0.35, mid=0.03, over=0.03, back=0.09, high2=0.10, vover=0.10,
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=6, shift=0.03, neck=0.20, creep=0.15, vback=0.25, snug=0.12, enough=6.5, centre=0.03, give=0.4, stages=3, tie=20.0, limit=60.0, after=10.0, wrong=0.02, blur=0.0, round=0, round_neck=0.0, away=(0.0, 0.05, 0.15), friction='old', caught=0.10, stir=0.02, stir_hz=1.2, stir_to='all', aside=0.06, out=0.30)
 ASIDE = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 0))     # where the next tries go: outward and up, in units of ``shift``
 TURN = 1.0                                              # rad/s, the most a hand turns
 
@@ -190,7 +190,7 @@ class Dresser:
         self.phase, self.say = 'opening to the hands', {}
         ready, left_over = {s: False for s in SIDES}, {s: 0.0 for s in SIDES}
         self.tries, since, beside = {s: 1 for s in SIDES}, {s: self.t for s in SIDES}, {s: 0 for s in SIDES}
-        back = {s: False for s in SIDES}
+        back, free, waited = {s: False for s in SIDES}, {s: 0 for s in SIDES}, {s: 0 for s in SIDES}
         for _ in range(int(w['limit'] * 10)):
             for s in SIDES:
                 a = self.arm(s)
@@ -199,20 +199,29 @@ class Dresser:
                 far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
                 past = float((a.tip - self.opening(s)) @ a.along)                       # how far the sleeve's middle is past the finger tips
                 missed = not self.in_sleeve(s) and (past > 0.04 or at[s] - w['thread'] - past > 0.12)
+                missed = missed or past > w['caught'] and not self.out_of_cuff(s)       # the finger tips hang in the limp cuff
                 beside[s] = beside[s] + 1 if missed else 0
                 if at[s] > w['thread'] + 0.08 and at[s] < far[2] and beside[s] > 5:
                     if self.tries[s] == w['tries']:                                  # that was the last one
                         self.failed = True
                         break
-                    back[s], ready[s] = True, False                                 # the arm is beside the sleeve: back the way it came, and once more a little aside
+                    back[s], ready[s], free[s], waited[s] = True, False, 0, 0                                 # the arm is beside the sleeve: back the way it came, and once more a little aside
                     self.tries[s] += 1
                 if back[s]:
-                    at[s], since[s], beside[s] = max(0.0, at[s] - w['vback'] * 0.1), self.t, 0
-                    back[s] = at[s] > 0
-                target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
+                    clear = at[s] <= 0 and self.hangs_free(s, a)
+                    since[s], beside[s], free[s] = self.t, 0, free[s] + 1 if clear else 0
+                    if not clear:                                                   # until the sleeve is off the fingers and hangs free again
+                        at[s] = max(-w['out'], at[s] - w['vback'] * 0.1)
+                        waited[s] = waited[s] + 1 if at[s] == -w['out'] else 0
+                    back[s] = free[s] < 5 and waited[s] < 20
+                target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)]) + max(0.0, -at[s]) * a.along
                 target += w['shift'] * np.array([ASIDE[self.tries[s] - 1][0] * (1 if s == 'left' else -1), 0, ASIDE[self.tries[s] - 1][1]]) * float(np.clip(1.5 - at[s] / far[1], 0, 1))
                 if w['centre'] and at[s] < far[1] + 0.14:
                     target = target - self.aside(s, a)                              # the finger tips to the middle of the sleeve just ahead of them
+                if w['stir'] and (back[s] or w['thread'] - 0.06 < at[s] < (far[1] + 0.14 if w['stir_to'] == 'cuff' else far[-1] + 1)):      # small circles across the arm: they open the limp cuff and let the cloth slide
+                    u = np.cross(a.along, [0, 0, 1.0])
+                    turn = 2 * np.pi * w['stir_hz'] * self.t / 10
+                    target = target + w['stir'] * (np.cos(turn) * u / np.linalg.norm(u) + np.sin(turn) * np.cross(u / np.linalg.norm(u), a.along))
                 miss = target - self.opening(s)
                 if not ready[s] and not back[s]:
                     ready[s] = np.linalg.norm(miss) < 0.03 or self.t > since[s] + 40
@@ -253,13 +262,22 @@ class Dresser:
         line = Arm(self.env, s).line
         return through(self.g.ring(s), line)[0] != 0 or through(self.g.cuff(s), line)[0] != 0
 
+    def out_of_cuff(self, s):
+        """Has the hand come out of the sleeve's end? Seen."""
+        return through(self.g.cuff(s), Arm(self.env, s).line)[0] != 0
+
+    def hangs_free(self, s, a):
+        """Is the opening in front of the finger tips and the sleeve stretched out ahead of it, not crumpled on them? Seen."""
+        opening, end = (float((x.mean(axis=0) - a.tip) @ a.along) for x in (self.g.ring(s, 'armhole'), self.g.cuff(s)))
+        return opening > 0.06 and end - opening > 0.06
+
     def aside(self, s, a):
         """How far the sleeve's middle line, just ahead of the finger tips, lies beside its ring (m, across the arm). Seen."""
         c = np.array([self.g.ring(s, 'armhole').mean(axis=0), self.g.ring(s).mean(axis=0), self.g.cuff(s).mean(axis=0)])
         x = (c - a.tip) @ a.along
         i = np.argsort(x)
         p = np.array([np.interp(self.way['centre'], x[i], c[i, k]) for k in range(3)]) - c[1]
-        return capped(p - (p @ a.along) * a.along, 0.06)
+        return capped(p - (p @ a.along) * a.along, self.way['aside'])
 
     def neck_at(self):
         return self.d.xpos[self.env.sim.model.body(body_name('neck')).id] + self.wrong

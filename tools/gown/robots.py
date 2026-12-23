@@ -14,12 +14,12 @@ from assistive_mujoco.envs.agents.sawyer import Sawyer
 from tools.gown.hands import Dresser, scene_of
 from tools.gown.scene import SIDES, Gown
 
-ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, radius=0.07, rate=1, feel=1, noise=0.2, times=2.7)
+ARM = dict(base=(0.90, -0.05, 0.80), stem=0.32, angle=105.0, at=0.9, starts=30, clear=0.12, rate=1, feel=1, noise=0.2, times=2.4, times_over=2.0)
 JOINTS = ['right_j%d' % i for i in range(7)]
 LINKS = ['right_l0', 'right_l1', 'right_l2', 'right_l3', 'right_l4', 'right_l5', 'right_l6', 'right_hand']
 TORQUE = [18.0, 18.0, 10.0, 12.0, 3.0, 3.0, 2.0]          # N m, the most a joint may push: a third more than the script ever needs, a fifth to a third of what the real arm can
 SPEED = np.array([1.74, 1.33, 1.96, 1.96, 3.49, 3.49, 4.55]) * 0.6           # rad/s, 60 percent of the real arm's
-WAY = dict(clear=0.045, round=1, reach=0.78, round_neck=0.09, away=(0.15, 0.0, 0.08))                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
+WAY = dict(clear=0.045, round=1, reach=0.80, round_neck=0.09, away=(0.15, 0.0, 0.08))                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
 STIFF, DAMP = [600.0, 600.0, 300.0, 300.0, 80.0, 80.0, 60.0], [70.0, 70.0, 32.0, 32.0, 6.0, 6.0, 4.0]                   # N m/rad and N m s/rad: soft, so that a touch stays light
 N = 'robot_%s/'
 
@@ -53,6 +53,9 @@ class Model:
         self.d, self.way, self.long = mujoco.MjData(m), way, long
         self.clamp, self.links = m.body('a/clamp').id, [m.body('a/' + k).id for k in LINKS]
         self.lo, self.hi = m.jnt_range.T
+        ball, tube = int(mujoco.mjtGeom.mjGEOM_SPHERE), int(mujoco.mjtGeom.mjGEOM_CYLINDER)
+        self.shapes = [(g, int(m.geom_bodyid[g]), 0.0 if m.geom_type[g] == ball else float(m.geom_size[g][1])) for g in range(m.ngeom)
+                       if m.geom_bodyid[g] in self.links and m.geom_type[g] in (ball, tube) and (m.geom_contype[g] or m.geom_conaffinity[g])]
         self.jp, self.jr, self.jk = np.zeros((3, 7)), np.zeros((3, 7)), np.zeros((3, 7))
 
     def at(self, q):
@@ -62,19 +65,19 @@ class Model:
         return self.d.xpos[self.clamp].copy(), self.d.xmat[self.clamp].reshape(3, 3).copy()
 
     def body_points(self):
-        """Points every 6 cm or less along the links (not the clamp), and the link each belongs to."""
-        x, out, of = self.d.xpos[self.links], [], []
-        for k in range(len(x) - 1):
-            n = max(1, int(np.linalg.norm(x[k + 1] - x[k]) / 0.06))
-            out += [x[k] + (x[k + 1] - x[k]) * i / n for i in range(n)]
-            of += [self.links[k]] * n
-        return np.array(out + [x[-1]]), of + [self.links[-1]]
+        """Points every 6 cm or less inside the links' own shapes (spheres and cylinders), the link each belongs to and how thick it is there."""
+        out, of, thick = [], [], []
+        for g, link, half in self.shapes:
+            for f in np.linspace(-1, 1, max(1, 2 * int(np.ceil(half / 0.06)) + 1)) if half else (0.0,):
+                out.append(self.d.geom_xpos[g] + f * half * self.d.geom_xmat[g].reshape(3, 3)[:, 2])
+                of.append(link), thick.append(self.m.geom_size[g][0])
+        return np.array(out), of, np.array(thick)
 
     def stem_points(self):
         """Points along the stem, from the flange to 8 cm before the clamp."""
         x, z = self.d.xpos[self.links[-1]], self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]
         n = max(2, int((self.way['stem'] - 0.08) / 0.04) + 1)
-        return x + np.linspace(0.02, self.way['stem'] - 0.08, n)[:, None] * z, [self.links[-1]] * n
+        return x + np.linspace(0.02, self.way['stem'] - 0.08, n)[:, None] * z, [self.links[-1]] * n, 0.018
 
     def rooms(self, around):
         """For each link, the stem and the clamp: how near it is to the person's body, head and the chair. Rows of (room beyond the least allowed (m), point, body, the way out),
@@ -82,8 +85,9 @@ class Model:
         a, b, r, head, chair = around
         x, X = self.d.xpos[self.clamp], self.d.xmat[self.clamp].reshape(3, 3)[:, 2]
         out, links = [], (9.0, None)
-        for (p, of), radius, (to_body, to_head, to_chair) in ((self.body_points(), self.way['radius'], (0.02, 0.02, 0.0)), (self.stem_points(), 0.018, (0.01, 0.03, 0.01)),
-                                                              ((x + np.linspace(0, self.long, 5)[:, None] * X, [self.clamp] * 5), 0.011, (0.025, 0.025, 0.01))):
+        for (p, of, radius), (to_body, to_head, to_chair) in ((self.body_points(), (0.02, 0.02, 0.0)), (self.stem_points(), (0.01, 0.03, 0.01)),
+                                                              ((x + np.linspace(0, self.long, 5)[:, None] * X, [self.clamp] * 5, 0.011), (0.025, 0.025, 0.01))):
+            arm, radius = np.ndim(radius) == 1, np.broadcast_to(radius, len(p))
             of = np.array(of)
             t = np.clip(((p[:, None] - a) * (b - a)).sum(2) / np.maximum(((b - a) ** 2).sum(1), 1e-12), 0, 1)
             v = p[:, None] - (a + t[..., None] * (b - a))
@@ -94,13 +98,14 @@ class Model:
                 f, j = tree.query(p)
                 found.append((f, (p - tree.data[j]) / np.maximum(f, 1e-9)[:, None], least))
             for d, away, least in found:
+                d = d - radius
                 for link in np.unique(of):
                     k = np.flatnonzero(of == link)
                     k = k[np.argmin(d[k])]
-                    if d[k] - radius < 0.15:
-                        out.append((d[k] - radius - least, p[k], link, away[k]))
-                    if radius == self.way['radius'] and d[k] - radius < links[0]:
-                        links = (d[k] - radius, (p[k], link, away[k]))
+                    if d[k] < 0.15:
+                        out.append((d[k] - least, p[k], link, away[k]))
+                    if arm and d[k] < links[0]:
+                        links = (d[k], (p[k], link, away[k]))
         return out, links
 
     def turn(self, q, p, w, around, most, share=0.2):
@@ -305,13 +310,13 @@ class ArmDresser(Dresser):
         return self.off > 15
 
     def feel(self):
-        """With ``feel`` the arms go only by the pull in their own wrists, less half the gown's weight each, times ``times``, over the last half second."""
+        """With ``feel`` the arms go only by the pull in their own wrists, less half the gown's weight each, times ``times`` (over the shoulders ``times_over``), over the last half second."""
         if not self.armway['feel']:
             return self.now
         if not hasattr(self, 'rng'):
             self.rng, self.half, self.pulled = np.random.default_rng(359), np.array([0, 0, 0.5 * 9.81 * float(self.g.mass.sum())]), []
         self.pulled.append(sum(float(np.linalg.norm(f - self.half)) for f in self.pulls().values()))
-        return self.armway['times'] * float(np.mean(self.pulled[-5:]))
+        return self.armway['times_over' if self.phase == 'over the shoulders' else 'times'] * float(np.mean(self.pulled[-5:]))
 
     def seen_from(self, s, people):
         r = self.robot[s]

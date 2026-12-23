@@ -124,3 +124,30 @@ Claude on the laptop measured (card 381, PR 98) that MuJoCo's usual contacts let
 **What is run, once:** the same 120 people as in the fourth test (510600 to 510719), the two arms (`robot=1,friction=true`) and the ideal hands (`friction=true`), with exactly the script of the fourth test. Nothing is tuned for the new friction before this run. Eight practice people were only used to see that the setting runs.
 
 **What is reported:** the same measures and marks as in the fourth test, and each way beside its own rows with the old friction (two-sided sign test on the same people). If the arms no longer reach the marks, the rate with true friction is the one to quote.
+
+## Fifth test: the repaired movement, with true friction
+
+Written on 23 December, 14:50 EST, before any run on the people below. The run above (the fourth test's people with true friction, script unchanged) was paused after its first dozen people: the arms were good for 4 of the first 9, so the script of the fourth test does not hold and the machine was needed for the repair. It goes on after this test, up to the first 40 people, and is reported whatever it shows.
+
+**What goes wrong with true friction (practice people 500000 to 500047 and 500100 to 500132).** The cloth holds where it touches. The finger tips hang in the limp cuff and take it along; the script did not notice. After a miss the sleeve stayed crumpled on the fingers, so the next try began in the same mess. Further up, the sleeve stuck on the forearm and the elbow at 5 N. And the arms took the pull in their wrists for more press than it is, because the same press now gives more pull.
+
+**What changed in the script (arms and ideal hands alike).**
+
+- **The clamp stirs:** it goes round in circles of 2 cm, 1.2 times a second, across the arm, from the finger tips to the shoulder. Cloth that already moves sideways holds much less along the arm.
+- **The cuff counts:** a try is missed when the sleeve's middle is 10 cm past the finger tips and the hand is not out of the cuff.
+- **After a miss** the clamp draws back until the opening is in front of the finger tips and the sleeve hangs free, at most 30 cm further, then tries again.
+- The sleeves are pulled to 80 percent of the upper arm (75 and 78 before). The step over the shoulders may take 20 s (14 before).
+
+**What changed in the arms:** the pull in the wrists counts 2.4 times, 2.0 times over the shoulders (2.7 before), measured on four practice people. The distance to the person is kept with the links' own shapes, not with a 7 cm tube, which caused the 22 N bump of the fourth test.
+
+Practice with these settings: arms 15 of 16 good (13 of them people not used for the changes), no touch, highest force 9.0 N.
+
+**People:** new, 510800 to 510919, run once, true friction, force read 100 times a second.
+
+| way | setting | people |
+|---|---|---|
+| two arms | `robot=1,friction=true` | 120 |
+| ideal hands | `friction=true` | the same 120 |
+| arms that do not stir | `robot=1,friction=true,stir=0` | the first 40 |
+
+**Marks, the same as in the fourth test:** the arms pass if at least 80 percent of the 120 are good, at least 90 percent stay within 10 N, and no part of an arm presses anyone with more than 10 N. They keep up with the ideal hands if they are good for at most 5 points fewer. Stirring counts as needed if the arms without it are worse on the same 40 people (two-sided sign test, p below 0.05).
