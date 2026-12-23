@@ -306,7 +306,7 @@ class Hands(Hold):
             f = f - max(0.0, float(f @ u) - w['push']) * u
         f = capped(f, w['strong'] * self.guess if self.holds else w['light'])
         self.feel(f)
-        return f, capped(w['twist'] * turn_between(X, R), w['wrist']) - 0.04 * w['twist'] * turning[:3]
+        return f, capped(w['twist'] * turn_between(X, R), w['wrist'] if self.holds else 0.4 * w['wrist']) - 0.04 * w['twist'] * turning[:3]
 
     def control(self):
         self.d.qfrc_applied[self.dof] = 0
@@ -362,7 +362,7 @@ class Hands(Hold):
         """One step; False if the simulation fails or the hand has come out of the jaws (which close further than on a hand, and nothing presses on the palm)."""
         if not self.step(watch=self.watch):
             return False
-        if self.holds and np.linalg.norm(self.arm()[3] - self.slim_at()[0]) > 0.035:
+        if self.holds and self.jaws.closing and np.linalg.norm(self.arm()[3] - self.slim_at()[0]) > 0.035:
             self.why = 'hand lost: ' + self.stage
             return False
         return True
@@ -458,6 +458,21 @@ class Hands(Hold):
         R = frame(a / np.linalg.norm(a) * [1, 1, self.way['tilt']])
         return x + np.interp(s, far, up) * (0.5 * R[:, 2] + 0.5 * np.array([0, 0, 1.0])), R
 
+    def clear(self, x, gap=0.042):
+        """The clamp's place ``x``, moved out of the forearm and the upper arm where it is too near to their skin; at a bent elbow, to the inner side."""
+        S, E, W, H = self.seen()
+        a, b = (E - W) / np.linalg.norm(E - W), (S - E) / np.linalg.norm(S - E)
+        inner = b - a + np.array([0, 0, 0.3])
+        for _ in range(2):
+            for p, q, r in ((W, E, self.radius['fore']), (E, S, self.radius['upper'])):
+                u = q - p
+                k = p + u * float(np.clip((x - p) @ u / (u @ u), 0, 1))
+                d = x - k
+                if np.linalg.norm(d) < r + gap or d @ inner < 0 and np.linalg.norm(d) < 0.15:
+                    d = d if d @ inner > 0 else inner - (inner @ u) * u / (u @ u)
+                    x = k + d / max(np.linalg.norm(d), 1e-6) * (r + gap)
+        return x
+
     @staticmethod
     def length(P):
         return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
@@ -539,6 +554,7 @@ class Hands(Hold):
                 s = max(back, s - w['draw'] * STEP)
                 back, best, idle = (None, s, 0.0) if s <= back else (back, best, idle)
             x, R = self.on_line(s, P, up)
+            x = self.clear(x)
             self.cx = self.cx + capped(x - self.cx, 0.3 * STEP)
             self.cR = self.between(self.cx, self.cR, self.cx, R)(0.01)[1]
             self.put()
@@ -577,15 +593,15 @@ class Hands(Hold):
                 and self.go('lay the arm down', 1.5, lambda u: x + u * (goal - x), clamp, there))
 
     def leave(self):
-        self.at, self.R, self.jaws.want = self.slim_at()[0], self.tube_at()[1], float(self.d.qpos[self.jaws.wadr])
+        """The jaws open just above the lap while the slim hand still carries what it carries, and the person's hand drops the last centimetre or two. Then it goes back and up."""
         self.jaws.closing = False
+        if not self.go('let go', 1.0):
+            return False
+        self.at, self.R, self.jaws.want = self.slim_at()[0], self.tube_at()[1], float(self.d.qpos[self.jaws.wadr])
         self.take(False)
-        S, E, *_ = self.seen()
-        x = self.at.copy()
-        ok = self.go('let go', 1.0, lambda u: (x + [0, 0, 0.02 * u], self.R))                                          # rising a little, so that the jaws do not open into the cushion
         x, R, back = self.at.copy(), self.R.copy(), self.slim_at()[1][:, 1]
         back[2] = min(back[2], -0.2)                                                    # back, and up from the cushion
-        return ok and self.go('leave', 1.5, lambda u: (x - 0.30 * u * back, R)) and self.go('rest', 1.0)
+        return self.go('leave', 0.5, lambda u: (x + [0, 0, 0.02 * u], R)) and self.go('leave', 1.5, lambda u: (x + [0, 0, 0.02] - 0.30 * u * back, R)) and self.go('rest', 1.0)
 
     def row(self):
         p = self.peak

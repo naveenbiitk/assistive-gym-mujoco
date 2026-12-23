@@ -21,10 +21,10 @@ FLANGE, ROTOR = 0.045, 0.05                                            # m, from
 TORQUE = np.array([320, 320, 176, 176, 110, 40, 40.0])                 # Nm, KUKA's data sheet
 FASTEST = np.radians([85, 85, 100, 75, 130, 135, 135.0])               # rad/s, the same
 LIMIT = np.radians([170, 120, 170, 120, 170, 120, 175.0])
-ARMS = dict(base_a=(0.60, -1.08, 0.30), rest_a=(2.0, 1.8, 0.32, -1.19, -0.45, 0.42, 0.33), track_a=(0.57, 0.09, 1.22),       # m, rad: where they stand (at first), the posture they like, and
-            base_b=(1.02, 0.05, 0.85), rest_b=(-1.45, 0.0, 0.7, -2.74, 0.13, 1.14, 0.03), track_b=(0.35, -0.45, 0.25),         # their tracks: this far beside the wrist, from, to
-            long=0.36,                                                 # m: the slim hand's tube; shorter than the ideal hands', for the wrist's sake
-            stem=0.20, lean=(0.33, -0.24),                              # m; the stem's way from the clamp: this much out and forward for one up
+ARMS = dict(base_a=(0.60, -0.93, 0.28), rest_a=(-0.79, 0.0, -1.05, -2.81, -1.42, -0.35, 0.0), track_a=(0.48, 0.09, 1.30),    # m, rad: where they stand (at first), the posture they like, and
+            base_b=(0.85, -0.08, 0.79), rest_b=(0.29, 0.60, -0.15, -1.52, -0.07, 0.76, 0.42), track_b=(0.53, -0.45, 0.50),     # their tracks: this far beside the wrist, from, to (place.py)
+            long=0.38,                                                 # m: the slim hand's tube; shorter than the ideal hands', for the wrist's sake
+            stem=0.33, lean=(0.79, -0.30),                             # m; the stem's way from the clamp: this much out and forward for one up
             damp_a=130.0, turn_a=6.0, spring_b=2000.0, damp_b=160.0, most_b=40.0, twist_b=60.0, turn_b=6.0, wrist_b=8.0,         # N s/m, Nm s/rad, N/m, N, Nm/rad, Nm
             near=0.06, off=400.0, spare=20.0, slow=1.5)                # m, N/m: links are pushed away from what is nearer than this; Nm/rad, Nm s/rad: the spare joint
 MARGIN = 0.07
