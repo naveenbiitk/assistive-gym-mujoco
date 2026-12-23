@@ -120,6 +120,10 @@ def teacher_with(u, x, way, person):
     t.by_length = more.get('by_length', 0.0)
     t.ring = bool(more.get('ring', 0))                                  # stops by the whole ring (card 382)
     t.sway, t.period, t.drop = more.get('sway', 0.0), more.get('period', 10), more.get('drop', 0.0)      # the hand sways, and goes lower, on the upper arm (card 382)
+    t.see, t.ease = more.get('see', 0.0), more.get('ease', 0.0)         # turns sooner when the elbow has bent, and when the cloth holds it back (card 385)
+    t.jitter, t.noise = more.get('jitter', 0.0), np.random.default_rng([385, person])      # the arm it is told shakes (card 385)
+    if more.get('mean'):                                                # and is evened out over about so many seconds
+        t.smooth = more['mean']
     t.on, t.hold = more.get('on', 0.0), more.get('hold')                # goes on pulling while the sleeve is not up; stands still above this many N (card 382)
     if more.get('hand'):                                                # it knows how thick this person's hand is, not only a usual one's (card 358)
         t.size = next(float(u.sim.model.geom_size[g][0]) for g in u.human_geoms if u.sim.model.body(u.sim.model.geom_bodyid[g]).name.endswith('left_hand'))
