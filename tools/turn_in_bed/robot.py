@@ -1,0 +1,178 @@
+"""Two UR30 arms beside the bed do what the ideal hands did (card #379).
+
+Arm: rated for 30 kg; turning a person of 140 kg takes about 25 kg. It has a force sensor at the flange and takes torques from outside. Both stand on the same side of the bed, so the bed
+can stand at a wall. *The turning arm* (at the person's hips) has a bar with two snap clips, 24 cm apart, that close round the rod in the sheet's edge; the rod can turn in them. *The wedge
+arm* (at the head's end) has a fork with two padded prongs. Neither tool has a finger or touches the person with anything that could squeeze.
+
+Control: every arm draws its tool to the wanted place like a soft spring (joint torques from the tool's force, limited to the motors' torques), and carries its own weight.
+"""
+import math
+
+import mujoco
+import numpy as np
+
+import ur30
+import wedge as W
+from hands import about_y, rotvec
+from person import PREFIX
+from routine import Turn, quat
+from scene import BED, DT
+
+PLACE = dict(rod=(-0.70, -0.43, 0.71), fork=(-0.65, 0.80, 0.78))       # where the arms' feet stand, on pedestals
+CLIP, BAR = 0.12, 0.16                                                 # half distance of the clips, distance from flange to rod, m
+LEAN = (math.radians(16), math.radians(33))                            # the flange looks down, and so much to the person's left: at the beginning and at the end of the rod's way
+MOUNT = math.radians(50)                                               # the fork hangs under the flange, turned by this
+OVER = np.array([-0.06, 0, 0.15])                                      # the flange's place seen from the fork
+SOFT, TURN, DRAG, DRAG_TURN = 4000.0, 250.0, 420.0, 22.0               # N/m, Nm/rad, Ns/m, Nms/rad
+GUESS = dict(rod=(3.85, -1.18, 2.09, -2.77, -1.81, 2.24), fork=(-1.29, -2.15, -1.63, 2.45, -2.24, -2.78))
+FAR = np.array([-0.55, 0.24, 1.10])                                    # where the clips wait
+
+
+def fork_mount():
+    """Turn (fork to flange) and place (seen from the flange) of the fork."""
+    z, y = np.array([math.cos(MOUNT), 0, -math.sin(MOUNT)]), np.array([0, 1.0, 0])
+    F = np.column_stack([np.cross(y, z), y, z])
+    return F.T, -F.T @ OVER
+
+
+class Arm:
+    """One arm in the scene."""
+
+    def __init__(self, m, n, tool):
+        self.n, self.tool = n, m.body(tool).id
+        self.j = np.array([m.joint(n + '/' + k).id for k in ur30.JOINTS])
+        self.q, self.v = m.jnt_qposadr[self.j], m.jnt_dofadr[self.j]
+        self.f, self.tau = np.zeros(3), np.zeros(6)
+        self.load = self.fast = 0.0
+        self.Jp, self.Jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
+
+    def act(self, m, d, x, R, carry=0.0):
+        """Torques that draw the tool to ``x``, ``R``. ``carry``: N, the weight of what it holds."""
+        mujoco.mj_jacBody(m, d, self.Jp, self.Jr, self.tool)
+        J, G = self.Jp[:, self.v], self.Jr[:, self.v]
+        v = d.qvel[self.v]
+        self.f = SOFT * (x - d.xpos[self.tool]) - DRAG * (J @ v)
+        t = TURN * rotvec(R @ d.xmat[self.tool].reshape(3, 3).T) - DRAG_TURN * (G @ v)
+        self.tau = d.qfrc_bias[self.v] + J.T @ (self.f + [0, 0, carry]) + G.T @ t
+        self.load = float(np.max(np.abs(self.tau) / ur30.TOP))
+        self.fast = float(np.max(np.abs(v) / ur30.FAST))
+        d.qfrc_applied[self.v] += np.clip(self.tau, -ur30.TOP, ur30.TOP)
+
+
+class RobotTurn(Turn):
+    CARRIER = 'robots'
+
+    def carriers(self, s):
+        G = mujoco.mjtGeom
+        for n, (kind, aff) in dict(rod=(2, 1), fork=(4, 3)).items():   # solid for the person and for each other
+            a = ur30.spec()
+            for g in a.geoms:
+                g.contype, g.conaffinity = kind, aff
+            f = s.worldbody.add_frame(pos=PLACE[n])
+            s.attach(a, prefix=n + '_arm/', frame=f)
+            x, y, z = PLACE[n]
+            s.worldbody.add_geom(name=n + '_stand', type=G.mjGEOM_CYLINDER, size=[0.10, z / 2, 0], pos=[x, y, z / 2], contype=0, conaffinity=0, rgba=[0.62, 0.66, 0.72, 1])
+        w = s.body('rod_arm/wrist_3')
+        kw = dict(contype=2, conaffinity=1, rgba=[0.25, 0.27, 0.30, 1])
+        w.add_geom(name='clip_stem', type=G.mjGEOM_CAPSULE, size=[0.018, 0, 0], fromto=[0, 0, 0.01, 0, 0, BAR - 0.05], mass=0.3, **kw)
+        w.add_geom(name='clip_bar', type=G.mjGEOM_CAPSULE, size=[0.012, 0, 0], fromto=[0, -CLIP, BAR - 0.045, 0, CLIP, BAR - 0.045], mass=0.4, **kw)
+        b = w.add_body(name='clips', pos=[0, 0, BAR])
+        for k, y in enumerate((-CLIP, CLIP)):
+            b.add_geom(name='clip%d' % k, type=G.mjGEOM_BOX, size=[0.016, 0.012, 0.022], pos=[0, y, -0.018], mass=0.1, contype=0, conaffinity=0, rgba=[0.85, 0.65, 0.15, 1])
+            e = s.add_equality(name='clip%d' % k, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='clips', name2='rod', active=False)
+            e.data[:6] = [0, y, 0, 0, y, 0]
+            e.solref = [0.01, 1]
+        turn, at = fork_mount()
+        b = s.body('fork_arm/wrist_3').add_body(name='fork', pos=at, quat=quat(turn))
+        W.add_fork(b)
+        p = turn.T @ -at                                               # from the fork's plate up to the flange
+        b.add_geom(name='fork_stem', type=G.mjGEOM_CAPSULE, size=[0.016, 0, 0], fromto=[-0.02, 0, 0.02, *(p * 0.95)], mass=0.3, contype=4, conaffinity=3, rgba=[0.25, 0.27, 0.30, 1])
+        for x in ('fork_arm/wrist_3', 'fork_arm/wrist_2', 'fork_arm/wrist_1'):
+            s.add_exclude(bodyname1=x, bodyname2='wedge')
+        s.add_exclude(bodyname1='rod_arm/wrist_3', bodyname2='rod')
+
+    def bind_carriers(self):
+        m = self.m
+        self.rod, self.fork = Arm(m, 'rod_arm', 'clips'), Arm(m, 'fork_arm', 'fork')
+        self.clips = [m.equality('clip%d' % k).id for k in range(2)]
+        self.held = False
+        self.clip_at, self.lean = FAR.copy(), LEAN[0]
+        turn, at = fork_mount()
+        self.own = dict(rod=ur30.Arm(PLACE['rod'], (0, 0, BAR), np.eye(3)), fork=ur30.Arm(PLACE['fork'], at, turn))
+        names = [m.body(b).name for b in range(m.nbody)]
+        self.robot = np.array([names[b].startswith(('rod_arm/', 'fork_arm/', 'clips')) or names[b] == 'fork' for b in m.geom_bodyid])
+        self.links = np.array([names[b].startswith(('rod_arm/', 'fork_arm/', 'clips')) for b in m.geom_bodyid])
+        self.human = np.array([names[b].startswith(PREFIX) for b in m.geom_bodyid])
+
+    def clip_R(self, rod=np.eye(3)):
+        return rod @ about_y(math.pi - self.lean)
+
+    def jump(self, n, x, R):
+        if n != 'fork':
+            return super().jump(n, x, R)
+        for k, a, x, R in (('fork', self.fork, x, R), ('rod', self.rod, self.clip_at, self.clip_R())):
+            q, miss = self.own[k].solve(GUESS[k], x, R, tries=300)
+            assert miss < 1e-3, (k, miss)
+            self.d.qpos[a.q] = q
+
+    def move_carriers(self):
+        d, m = self.d, self.m
+        u = min(1.0, getattr(self, 'way_s', 0.0) / 0.7)
+        self.lean = LEAN[0] + (LEAN[1] - LEAN[0]) * u
+        if self.held:
+            self.clip_at = self.rod_at
+        self.rod.act(m, d, self.clip_at, self.clip_R(self.rod_R if self.held else np.eye(3)))
+        self.fork.act(m, d, self.fork_at, self.fork_R, 1.5 * 9.81 if d.eq_active[self.carry] else 0.0)
+        L = self.log
+        L['load'] = max(L.get('load', 0.0), self.rod.load, self.fork.load)
+        L['fast'] = max(L.get('fast', 0.0), self.rod.fast, self.fork.fast)
+        L.setdefault('links', 0.0)
+        L.setdefault('bump', 0.0)
+        f, links, bump = np.zeros(6), 0.0, 0.0
+        for c in range(d.ncon):
+            a, b = d.contact.geom[c]
+            if self.robot[a] or self.robot[b]:
+                mujoco.mj_contactForce(m, d, c, f)
+                p = float(np.linalg.norm(f[:3]))
+                if self.human[a] or self.human[b]:
+                    links += p
+                else:
+                    bump += p
+        L['links'], L['bump'] = max(L['links'], links), max(L['bump'], bump)
+
+    # ------------------------------------------------------------- taking the rod and letting it go
+    def slide(self, name, x1, v, watch, done=None):
+        x0 = self.clip_at.copy()
+        T, t0 = max(0.2, np.linalg.norm(x1 - x0) / v * 1.5), self.d.time
+
+        def each():
+            u = min(1.0, (self.d.time + DT - t0) / T)
+            self.clip_at = x0 + u * u * (3 - 2 * u) * (x1 - x0)
+        return self.until(name, lambda: self.d.time - t0 >= T, T + 1, each, watch)
+
+    def take(self, watch=None):
+        """The clips go over the rod and down onto it; they close when both are nearer than 1.5 cm."""
+        rod = self.rod_place()
+        for x, v in ((rod + [0, 0, 0.12], 0.25), (rod + [0, 0, 0.003], 0.10)):
+            if not self.slide('the arm takes the rod', x, v, watch):
+                return False
+        d, b = self.d, self.b['rod']
+        R, C = d.xmat[b].reshape(3, 3), d.xmat[self.rod.tool].reshape(3, 3)
+        self.missed = max(np.linalg.norm(d.xpos[b] + R @ [0, y, 0] - d.xpos[self.rod.tool] - C @ [0, y, 0]) for y in (-CLIP, CLIP))
+        if self.missed > 0.015:
+            self.why = 'the clips missed the rod by %.0f mm' % (1000 * self.missed)
+            return False
+        d.eq_active[self.clips] = 1
+        self.rod_at = rod + [0, 0, 0.003]
+        self.held = True
+        return True
+
+    def rod_place(self):
+        """Where the rod lies, as told."""
+        return self.d.xpos[self.b['rod']] + self.told_error.get('rod', 0.0)
+
+    def let_go(self, watch=None):
+        self.d.eq_active[self.clips] = 0
+        self.held = False
+        self.clip_at = self.rod_at.copy()
+        return self.slide('the arm goes away', self.clip_at + [-0.05, 0, 0.30], 0.25, watch)

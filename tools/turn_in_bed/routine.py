@@ -21,7 +21,7 @@ def quat(R):
     return q
 
 
-SET = dict(lean=45, turn=55.0, rate=8.0, stop=25.0, most=60.0, toe=0.08, deeper=0.05, low=26.0, again=2, tie=True, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=0.0, sensor='chest', cover=W.COVER, grip=W.GRIP)
+SET = dict(lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=26.0, again=2, tie=True, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, sensor='chest', cover=W.COVER, grip=W.GRIP)
 # lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
 # middle of the trunk as told (m); stop: N, it may stop earlier when it meets this, and always at ``most``; level: where along the trunk rod and wedge are, 0 hips, 1 chest; low: lying less
 # turned than this (degrees) is not good enough: once more, the wedge ``deeper`` (m), at most ``again`` times
@@ -118,8 +118,8 @@ class Turn(Bed):
         self.under.act(m, d, self.sole)
         if self.sheet is not None:
             self.pull = self.sheet.act(d, self.press).copy()
-        self.f_rod += (np.linalg.norm(self.pull) - self.f_rod) * DT / 0.05
         self.move_carriers()
+        self.feel_forces()
         self.watch_now()
 
     def move_carriers(self):
@@ -131,15 +131,17 @@ class Turn(Bed):
                 continue
             s.x, s.R = x, R
             s.act(self.m, self.d)
-        self.push = self.fork.f
-        self.f_fork += (float(self.fork.f[0]) - self.f_fork) * DT / 0.05      # how hard the fork has to push towards the person
 
-    peak = None
+    def feel_forces(self):
+        """What a force sensor in the wrist says: N on the rod's hand, and how hard the fork has to push towards the person. ``force``: how wrong the sensors are (N)."""
+        e = self.told_error.get('force', (0.0, 0.0))
+        self.f_rod += ((np.linalg.norm(self.rod.f) if self.held else 0.0) + e[0] - self.f_rod) * DT / 0.05
+        self.f_fork += (float(self.fork.f[0]) + e[1] - self.f_fork) * DT / 0.05
 
     def watch_now(self):
         """The worst of everything, at every step."""
         L, d = self.log, self.d
-        if not L:
+        if 'pull' not in L:
             L.update(pull=0.0, fork=0.0, wrap=0.0, twist=0.0, bend=0.0, neck=0.0, speed=0.0, strip=0.0, arm=0.0, prong=0.0, slid=0.0)
         L['pull'] = max(L['pull'], float(np.linalg.norm(self.pull)))
         L['fork'] = max(L['fork'], abs(self.f_fork))
@@ -250,7 +252,7 @@ class Turn(Bed):
         c, u = self.set, self.along()
         if not self.tries:
             self.rod_from, self.way_s = self.rod_at.copy(), 0.0
-            self.tilt_felt = self.tilt_old = self.feel_tilt()
+            self.tilt_felt = self.tilt_old = self.tilt_start = self.feel_tilt()
             self.rate_felt = 0.0
         x0 = self.rod_from
 
@@ -258,7 +260,7 @@ class Turn(Bed):
             self.sense()
             if self.way == 'set':
                 v = c['fast'] * 0.6 if self.way_s < c['far'] * self.told['half'] / 0.16 else 0.0
-            elif self.f_rod < 12 and self.tilt_felt < 10:              # the sheet is still loose
+            elif self.f_rod < 20 and self.tilt_felt - self.tilt_start < 5:              # the sheet is still loose
                 v = c['fast']
             else:
                 want = min(c['rate'], 1.5 * (c['turn'] - self.tilt_felt))
@@ -314,27 +316,31 @@ class Turn(Bed):
                     v = -0.05
             self.way_s = max(0.0, self.way_s + v * DT)
             self.rod_at, self.rod_R = x0 + self.way_s * u, self.pitched(u)
-        return self.until('the person comes to lie on the wedge', lambda: self.d.time - t0 > 1.5 and (self.f_rod < 4 or self.way_s <= 0), 20, each, watch)
+        return self.until('the person comes to lie on the wedge', lambda: self.d.time - t0 > 1.5 and (self.f_rod < c['free'] or self.way_s <= 0), 20, each, watch)
 
     def leave(self, watch=None):
-        """The rod is laid down beside the person, the fork slides out of the wedge."""
+        """The fork slides out of the wedge; the sheet is drawn over the wedge and its rod pressed on the wedge's back; both hands go away."""
+        self.d.eq_active[self.carry] = 0
+        w = self.d.xpos[self.b['fork']] + [W.DEEP, 0, -W.UP]           # where the wedge is, as the fork feels it
+        if not (self.glide('the fork slides out', 'fork', self.fork_at - [0.22, 0, 0], None, 0.15, watch) and
+                self.glide('the fork goes away', 'fork', self.fork_at + [-0.10, 0, 0.30], None, 0.25, watch)):
+            return False
+        back = w + [-W.DEEP - 0.012, 0, 0]
         if self.set['tie']:
-            w = self.fork_at + [W.DEEP, 0, -W.UP]                      # where the wedge is, as the fork feels it
-            back = w + [-W.DEEP - 0.012, 0, 0]
-            if not (self.glide('the sheet is drawn over the wedge', 'rod', back + [-0.05, 0, W.HIGH + 0.10], None, 0.3, watch) and
-                    self.glide('the sheet is drawn over the wedge', 'rod', back + [0, 0, W.HIGH - 0.05], None, 0.15, watch)):
+            if not (self.glide('the sheet is drawn over the wedge', 'rod', back + [-0.05, 0, W.HIGH + 0.10], np.eye(3), 0.25, watch) and
+                    self.glide('the sheet is drawn over the wedge', 'rod', back + [-0.02, 0, W.HIGH - 0.05], None, 0.15, watch)):
                 return False
             self.down, self.loose = self.sheet.tie(self.d, self.press, self.b['wedge'], ([-W.DEEP + 0.01, -ROD, W.HIGH], [-W.DEEP + 0.01, ROD, W.HIGH]), (0.02, 0.15))
         else:
-            if not self.glide('the rod is laid down', 'rod', np.array([-WIDE - 0.02, self.told['mid'], BED + 0.20]), None, 0.3, watch):
+            if not self.glide('the rod is laid down', 'rod', np.array([-WIDE - 0.02, self.told['mid'], BED + 0.20]), np.eye(3), 0.3, watch):
                 return False
             self.sheet = None
             self.pull = np.zeros(3)
+        return self.let_go(watch)
+
+    def let_go(self, watch=None):
         self.held = False
-        self.d.eq_active[self.carry] = 0
-        if not self.glide('the fork slides out', 'fork', self.fork_at - [0.30, 0, 0], None, 0.15, watch):
-            return False
-        return self.glide('the fork goes away', 'fork', self.fork_at + [-0.05, 0, 0.4], None, 0.3, watch)
+        return True
 
     def rest(self, watch=None, long=15.0, stir=4.0):
         """Nobody touches the person: they lie, are shaken a little, and lie again."""
