@@ -127,7 +127,7 @@ def teacher_with(u, x, way, person):
 
 
 SIZES = (1.0, 1.15, 1.3, 1.45)                                          # widths of sleeve, times the usual, that there are to choose from
-USUAL = 0.043                                                            # m: the radius of a usual man's upper arm
+USUAL, THICK = 0.043, 0.05                                               # m: the radius of a usual man's upper arm; from here on an arm counts as thick
 LEFT = ('left_upperarm', 'left_forearm', 'left_hand', 'left_shoulder', 'left_elbow', 'left_wrist')
 ARMS = ('healthy', 'weak', 'limits', 'tremor')
 
@@ -177,8 +177,9 @@ def see_person(env, person, options=None):
 
 def for_thickness(u, times=1.0):
     """What a thicker arm asks for (card 358), as text for the way: one number, how much its largest radius is over a usual man's 4.3 cm, sets three distances.
-    The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times."""
-    more = times * max(0.0, arm_radius(u) - USUAL - 1e-6)
+    The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times.
+    Arms under 5 cm (31 cm round) are treated as before."""
+    more = times * (arm_radius(u) - USUAL) if arm_radius(u) >= THICK else 0.0
     return '|out=%.4f|ahead=%.4f|shift=%.4f' % (4 * more, 3 * more, 1.5 * more) if more else ''
 
 
