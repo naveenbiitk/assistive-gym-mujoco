@@ -30,7 +30,7 @@ Plan and marks: `ASIDE_PLAN.md`, committed before the test. 300 new people (4030
 
 **Three people without a run.** For 3 of the 300 the scene found no start pose. They count as failed for both versions, so 297 pairs were really compared.
 
-**Is the force read often enough?** It is read once per control step, ten times a second. Measured afterwards on 120 of these people with both versions of card 343, at every physics step (`results/every_step.csv` and `tools/tuned_script/every_step.py` on the branch of card 343): in none of 234 runs did the force go over 10 N without our reading seeing it. The highest force of a run that is over the limit can be higher than the one we give.
+**Is the force read often enough?** It is read once per control step, ten times a second. Measured afterwards on 120 of these people with both versions of card 343, at every physics step (`results/every_step.csv`, `tools/tuned_script/every_step.py`): in none of 234 runs did the force go over 10 N without our reading seeing it. The highest force of a run that is over the limit can be higher than the one we give.
 
 **Compared with older numbers.** These people, one limit for all robots and the 2 cm error make the task harder than in cards 299 and 317 (MuJoCo 3.17.0). Do not mix the numbers.
 

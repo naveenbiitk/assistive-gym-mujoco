@@ -32,12 +32,12 @@ def push(u, room, gain=4.0):
     return gain * dq
 
 
-def aside(u, act, J, scale, room, behind=0.0):
+def aside(u, act, J, scale, room, behind=0.0, gain=4.0):
     """The action ``act`` for the hand, with the links taken aside. ``J``: the hand's position Jacobian for the arm's joints. The hand comes
     first: the links get what it leaves of the joints' speed, and a joint near its limit does not go further that way.
     When the hand is ``behind`` its goal by more than 4 cm the links push less, at 8 cm not at all: they may have gone to the side from which
     the hand cannot reach."""
-    m, dq = u.sim.model, push(u, room)
+    m, dq = u.sim.model, push(u, room, gain)
     if not dq.any():
         return act
     j = m.dof_jntid[u.robot_dofadr]

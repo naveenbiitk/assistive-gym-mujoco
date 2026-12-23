@@ -66,6 +66,9 @@ def up_the_arm(state):
 class PathTeacher(DressingTeacher):
     def __init__(self, env, past=0.0, lift=0.0, reach=0.9, steps=(0, 60, 110, 167, 200), ramp=None, margin=0.0, low=None, far=None, up=None, pull=None, fit=False, blind=False, shift=0.0, higher=0.0, **kw):
         super().__init__(env, **kw)
+        self.way_in = None
+        self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
+        self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
         self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
@@ -97,7 +100,12 @@ class PathTeacher(DressingTeacher):
         along = _unit(wrist - elbow)
         hand = wrist + (2.0 * human_params(b.gender).hand_radius + self.lead) * along
         past, lift, reach = self.past, self.lift, self.reach
-        phase = float(np.interp(b.iteration, self.steps, [0, 0, 1, 2, 2]))
+        if self.thread:
+            goal = self._onto_the_hand(ee, wrist + 2.0 * human_params(b.gender).hand_radius * along, along)
+            if goal is not None:
+                return self._move(goal - ee, d)
+        now = b.iteration - self.late
+        phase = float(np.interp(now, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
             s, w = float(np.interp(bend(shoulder, elbow, wrist), self.ramp, (0, 1))), PATHS['wide slow']
             if self.low:
@@ -106,7 +114,7 @@ class PathTeacher(DressingTeacher):
             if self.far:                                         # 6 cm further past the elbow and 4 cm higher
                 f = float(np.interp(bend(shoulder, elbow, wrist), self.far, (0, 1)))
                 past, lift = past + 0.06 * f, lift + np.array([0, 0, 0.04 * f])
-            phase += s * (float(np.interp(b.iteration, w['steps'], [0, 0, 1, 2, 2])) - phase)
+            phase += s * (float(np.interp(now, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
         corner = elbow - (past + self.shift) * along + lift + np.array([0, 0, self.higher])
@@ -118,11 +126,42 @@ class PathTeacher(DressingTeacher):
         if self.mobile:
             return self.stretch.action_toward(goal)
         err = goal - ee + self.feedback * _limit_norm((ee - centre) - self.offset, 0.05)
+        return self._move(err, d)
+
+    def _move(self, err, d):
+        b = self.env
         mujoco.mj_jacSite(b.sim.model, d, self.jpos, self.jrot, b.ee_site)
         scale = b.ACTION_REPEAT * b.ACTION_SCALE * b.action_scale()
         J = self.jpos[:, b.robot_dofadr]
         act = _damped_pos_ik(J, 2.5 * err, scale)
         if self.room:
             from tools.dressing_path.aside import aside
-            act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)))
+            act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)), self.gain)
         return act.astype(np.float32)
+
+    def _onto_the_hand(self, ee, tip, along, front=0.05, step=0.012, beside=0.04):
+        """Where the robot's hand goes while the sleeve's opening is brought over the person's hand; None when that is done. The opening
+        (the middle of the ring at the shoulder end) goes in front of the finger tips first, if it is beside them, and then along the arm.
+        The sleeve hangs from the hand and swings. Following the swinging opening makes it swing more, so the hand goes by where the opening
+        hangs at rest: a slow mean of what it sees."""
+        middle = self.env.sleeve.positions()[:self.env.sleeve.N_AROUND].mean(axis=0)
+        if self.way_in is None:
+            x = middle - tip
+            ahead = float(x @ along)
+            pts = [middle, tip - self.thread * along]
+            if np.linalg.norm(x - ahead * along) > beside:
+                pts[1:1] = [middle + max(0.0, front - ahead) * along, tip + front * along]
+            pts = np.array(pts)
+            self.far_in = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+            self.way_in, self.at_in, self.first_in, self.hang = pts, 0.0, self.env.iteration, ee - middle
+        self.hang = self.hang + 0.05 * (ee - middle - self.hang)
+        goal = np.array([np.interp(self.at_in, self.far_in, self.way_in[:, k]) for k in range(3)])
+        miss = float(np.linalg.norm(goal + self.hang - ee))
+        if (self.at_in >= self.far_in[-1] and miss < 0.03) or self.env.iteration - self.first_in > 80:
+            self.thread = None                                   # done; the path starts now if it is later than planned
+            start = PATHS['wide slow']['steps'][1] if self.ramp else self.steps[1]
+            self.late = max(0, self.env.iteration - start)
+            return None
+        if miss < 0.05:
+            self.at_in = min(self.at_in + step, self.far_in[-1])
+        return goal + self.hang
