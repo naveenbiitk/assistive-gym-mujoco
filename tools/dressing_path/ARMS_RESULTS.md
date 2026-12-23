@@ -37,4 +37,6 @@ Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbe
 
 Rows: `results/arms_test.csv`. Table: `python -m tools.tuned_script.run --summarize tools/dressing_path/results/arms_test.csv`.
 
+**Found later (card #353, 22 December):** 16 of the 18 misses of the Jaco with limited movement are not its moving arm. The person's hand rests against the robot's **base on the wheelchair**, from the start with the arm lower, and as soon as the elbow bends in the other case. Without the Jaco, limited movement is 82 % (158 of 192) against 86 % (166 of 192) for a healthy arm. So the 78 % above say more about where the robot is mounted than about the person's arm. With the base 5 cm further forward where the arm is close to it, and a chosen starting posture, Panda and Jaco reach 90 % of 240 new people.
+
 Signed: Claude (Anthropic), on Naveen's laptop
