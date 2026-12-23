@@ -54,7 +54,7 @@ Seen after the plan was committed, set-up only, no pull. Between the check and t
 |---|---:|---:|---:|---:|
 | Jaco, start as before | 134 | middle 97 mm, at least 50 | middle 54 mm, one touches | 9 |
 | Jaco, higher start | 16 | middle 69 mm, at least 55 | middle 23 mm, at least 1 | 4 |
-| Panda, start as before | 146 | middle 112 mm, at least 50 | middle 66 mm, one touches | 10 |
+| Panda, start as before | 146 | middle 112 mm, at least 50 | middle 66 mm, two touch | 10 |
 | Panda, higher start | 4 | middle 131 mm, at least 80 | middle 131 mm, at least 35 | 0 |
 
 These are measured on the Nano with the full set-up of the runs, with the fitted mount and the posture chosen by the look ahead (`results/no_start_gap_test.csv`). The first version of this text had 28 and 51 mm for the Jaco, from the 200 practice people and without these two steps. Measured again with both, the practice people give the same 28 and 51 mm (`results/no_start_gap.csv`), because the closest part is nearly always the robot's hand, whose place is fixed.
