@@ -8,10 +8,10 @@ import numpy as np
 from assistive_mujoco.envs.human_creation import body_name
 from tools.generalization import variants
 from tools.gown.people import person_of
-from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, up_the_arm
+from tools.gown.scene import SIDES, SPEED, Arm, GownEnv, through, up_the_arm
 
-WAY = dict(hold='seam', pose='forward', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.66, above=0.03, base=0.2, mid=0.06, over=0.04, back=0.09, high2=0.10, vover=0.10,
-           calm=1e9, stop=1e9, neck=0.10, stages=3, limit=20.0, after=4.0, wrong=0.02)
+WAY = dict(hold='seam', pose='level', lead='ring', together=0.05, start=0.10, v=0.06, gain=1.0, pull=0.12, clear=0.03, thread=0.17, lift=0.0, reach=0.72, above=0.03, base=0.35, mid=0.06, over=0.04, back=0.09, high2=0.10, vover=0.10,
+           calm=4.0, stop=9.0, soft=1, stagger=0.0, tries=4, shift=0.03, neck=0.10, stages=3, limit=45.0, after=4.0, wrong=0.02)
 TURN = 1.0                                              # rad/s, the most a hand turns
 
 
@@ -153,33 +153,43 @@ class Dresser:
         w, at, done = self.way, {s: 0.0 for s in SIDES}, {}
         self.phase = 'opening to the hands'
         ready, left_over = {s: False for s in SIDES}, {s: 0.0 for s in SIDES}
+        self.tries, since = {s: 1 for s in SIDES}, {s: self.t for s in SIDES}
         for _ in range(int(w['limit'] * 10)):
             for s in SIDES:
                 a = self.arm(s)
                 way = np.array([a.tip + w['thread'] * a.along, a.tip, a.elbow, a.elbow + w['reach'] * (a.shoulder - a.elbow)])
                 way[2:, 2] += w['lift']
                 far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
+                if at[s] > w['thread'] + 0.08 and at[s] < far[2] and self.tries[s] < w['tries'] and not self.in_sleeve(s):
+                    at[s], ready[s], since[s] = 0.0, False, self.t                  # the hand is beside the sleeve: back, and once more a little higher or lower
+                    self.tries[s] += 1
                 target = np.array([np.interp(at[s], far, way[:, k]) for k in range(3)])
+                target[2] += w['shift'] * (0, 1, -1, 0.5)[(self.tries[s] - 1) % 4] * float(np.clip(1.5 - at[s] / far[1], 0, 1))
                 miss = target - self.opening(s)
                 if not ready[s]:
-                    ready[s] = np.linalg.norm(miss) < 0.03 or self.t > 60
+                    ready[s] = np.linalg.norm(miss) < 0.03 or self.t > since[s] + 40
                 if not all(ready.values()):
-                    left_over[s] = far[-1]
+                    left_over[s] = far[-1] + (w['stagger'] if s == 'right' else 0.0)
                 else:
                     self.phase = 'up the arms'
                     lag = min(1.0, max(0.0, 1.5 - np.linalg.norm(miss) / 0.08))
                     other = left_over['right' if s == 'left' else 'left']
-                    lead = max(0.0, other - (far[-1] - at[s])) / w['together']                       # how far this side is ahead of the other
+                    mine = left_over[s]
+                    lead = max(0.0, other - mine) / w['together']                       # how far this side is ahead of the other
                     at[s] = min(at[s] + w['v'] * 0.1 * self.pace() * lag * max(0.0, 1.0 - lead), far[-1])
-                    left_over[s] = far[-1] - at[s]
+                    left_over[s] = far[-1] - at[s] + (w['stagger'] if s == 'right' and at[s] < far[-1] else 0.0)
                     if at[s] >= far[-1]:
                         done.setdefault(s, self.t)
-                self.goal[s] = target + self.rest[s] + w['gain'] * capped((self.hand[s] - self.opening(s)) - self.rest[s], w['pull'])
+                self.goal[s] = target + self.rest[s] + w['gain'] * (self.pace() if w['soft'] else 1.0) * capped((self.hand[s] - self.opening(s)) - self.rest[s], w['pull'])
                 self.goal[s] = self.keep_clear(self.goal[s], self.look[s], self.long[s])
             self.step()
             if len(done) == 2 and self.t > max(done.values()) + 8:
                 break
         self.held = [up_the_arm(self.env, s) for s in SIDES]
+
+    def in_sleeve(self, s):
+        """Does the arm go through the sleeve's middle? Seen, not felt."""
+        return through(self.g.ring(s), Arm(self.env, s).line)[0] != 0
 
     def neck_at(self):
         return self.d.xpos[self.env.sim.model.body(body_name('neck')).id] + self.wrong

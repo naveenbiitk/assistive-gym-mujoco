@@ -12,7 +12,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('way', 'person', 'sex', 'impairment', 'held_l', 'held_r', 'over_l', 'over_r', 'after_l', 'after_r', 'peak', 'peak_on', 'peak_over', 'peak_after', 'closed', 'gap', 'seconds', 'wall', 'error')
+FIELDS = ('way', 'person', 'sex', 'impairment', 'held_l', 'held_r', 'over_l', 'over_r', 'after_l', 'after_r', 'peak', 'peak_on', 'peak_over', 'peak_after', 'closed', 'gap', 'tries_l', 'tries_r', 'seconds', 'wall', 'error')
 UP, FORCE = 0.6, 10.0
 
 
@@ -35,9 +35,9 @@ def episode(job):
         r = Dresser(person, **settings(way)).run()
         p = r.peaks
         return (way, person, r.env.gender, r.env.impairment, *np.round(r.held + r.over_up + r.after, 2), round(r.peak, 1), round(p.get('up the arms', 0), 1),
-                round(p.get('over the shoulders', 0), 1), round(p.get('let go', 0), 1), int(r.closed), round(getattr(r, 'gap', 9), 2), r.t / 10, round(time.time() - t, 1), '')
+                round(p.get('over the shoulders', 0), 1), round(p.get('let go', 0), 1), int(r.closed), round(getattr(r, 'gap', 9), 2), r.tries['left'], r.tries['right'], r.t / 10, round(time.time() - t, 1), '')
     except Exception as e:                                                                               # noqa: BLE001
-        return (way, person, '', '') + (0,) * 6 + (999, 999, 999, 999, 0, 9, 0, round(time.time() - t, 1), '%s: %s' % (type(e).__name__, str(e)[:90]))
+        return (way, person, '', '') + (0,) * 6 + (999, 999, 999, 999, 0, 9, 0, 0, 0, round(time.time() - t, 1), '%s: %s' % (type(e).__name__, str(e)[:90]))
 
 
 def summarize(path):
