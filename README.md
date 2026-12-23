@@ -42,6 +42,7 @@ cloth has to do, because tasks in one row need the same skill:
 | --- | --- | --- |
 | goes round the body and is closed | sleeves, hospital gown, bib, gait belt | the narrow way behind the back or the neck; it has to stay on after the robot lets go |
 | goes under the body | towel under the ankle | the person lifts the leg for a few seconds only |
+| goes under the body, then round it | brief with tabs, [not solved yet](#not-solved-yet) | it has to come up between the legs and sit close, without pressing |
 | goes over the body | blanket | the edge has to stop at the chin |
 | comes off again | blanket off one forearm | the rest has to stay where it is |
 
@@ -112,6 +113,25 @@ pulls on, both sleeves end at least 60 % up the upper arm, with at most 15 N, fo
 up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
 on, so the rates are being scored again with a corrected one. The rates for asking robots, for the Baxter that pulls on and for the blanket
 already use the corrected check or do not need it.
+
+### Not solved yet
+
+![Four ideal grippers bring a brief under a lifted foot and up, then close a tab on each side; front and back view](docs/images/cloth/brief-with-tabs.gif)
+
+**Putting on a brief with tabs.** Adults who cannot hold their urine wear one, and changing it is daily work for carers. The person
+stands with support and lifts one foot, the brief goes under the foot and up between the legs, then round the waist, and a tab closes it on
+each side. This needs both skills from above: under the body as with the ankle towel, round the body as with the belt. The run shown works: both tabs
+closed, at most 9.5 N, it stays on by itself, and the strip between the legs ends 2 cm below the body. It is the best of our practice
+runs, not a usual one.
+
+- **It holds but does not fit.** On the older tube body it stayed on for 95 % (95 of 100 new people), but in most of these runs the strip hung
+  8 to 19 cm too low, and our rule did not look at that.
+- **On the body with real legs it is harder.** With the corrected friction of cloth 44 % (58 of 133 practice runs, several versions) stayed on, and
+  only 2 % (3) also sat within 5 cm of the body.
+- **Why:** what brings the strip up also pulls the cloth over the hips, and then it presses with more than 10 N.
+- **No robot yet:** four ideal grippers that float in the air.
+
+Code and results so far: [PR 93](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/93). Next idea: two tabs on each side.
 
 ## Install
 
