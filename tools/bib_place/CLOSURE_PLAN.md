@@ -25,3 +25,7 @@ One run. Nothing is changed after it.
 **Not real.** The tabs pass through the robots; the grip on a tab never slips; the robots know the body's shape and the free room behind the neck; the person does not move; the magnets are a rule (catch at 8 mm, give way at 6 N), not a field.
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Added after the test, on Codex's advice (22 December 2026, before these runs)
+
+The new bib differs from the old one in more than the magnet: shorter straps, no weights, tabs, another movement. So the test people get two more versions, one run each: `shut|straps=0.2` again and `shut|straps=0.2|hold=0`, the same tabs, straps and movement with a magnet that holds nothing. No marks; it only says how much of the gain is the closure. The text is changed to what comes out.

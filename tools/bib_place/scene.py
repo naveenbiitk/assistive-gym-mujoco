@@ -66,6 +66,7 @@ class Way:
     wrong: float = 0.0                     # the robots take the person to be this far (m) from where the person is, in a random direction
     tabs: Optional[float] = None           # a stiff tab with a magnet in the hem of each strap reaches this far inwards from the clip (m); they catch each other behind the neck
     pass_by: float = 0.03                  # with tabs: their tips pass the head this far beside it, m
+    hold: float = HOLD                     # the magnets let go above this force, N; 0: same tabs and movement, but nothing holds them together
     corridor: float = 0.4                  # and meet behind the neck, at this share of the room in front of the headrest
     high: float = 0.09                     # and this far above the base of the neck, m (the hands stay above the shoulders where they can reach)
     down: float = 0.0                      # and are lowered by this much before the hands let go, m
@@ -315,7 +316,7 @@ class Bib:
         elif d.eq_active[self.magnet]:
             n = self.forces.grip([self.magnet])
             self.magnet_n = max(self.magnet_n, n)
-            if n > HOLD:
+            if n > self.way.hold:
                 d.eq_active[self.magnet] = False
 
     def _feel(self):
