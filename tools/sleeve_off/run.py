@@ -20,7 +20,7 @@ import numpy as np                                                              
 
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
-FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'seconds', 'error')
+FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -100,19 +100,20 @@ def toward(u, t, goal):
 class Walk:
     """Moves the hand along a list of points, a given distance per step."""
 
-    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None):
+    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0):
         self.u, self.t, self.miss = u, teacher, 1.0
         pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         keep = np.concatenate([[True], np.diff(far) > 1e-9])
         self.pts, self.far, self.at, self.step, self.feel = pts[keep], far[keep], 0.0, step * speed, feel
+        self.back = back                                                # above ``feel`` N it goes back, at most this share of its speed
 
     def action(self):
         goal = np.array([np.interp(self.at, self.far, self.pts[:, k]) for k in range(3)])
         self.miss = float(np.linalg.norm(goal - self.u.sim.data.site_xpos[self.u.ee_site]))
         if self.miss < 0.06:                                            # it waits when the arm cannot follow
-            slower = 1.0 if self.feel is None else float(np.clip(2 - 2 * self.u.sleeve.pull() / self.feel, 0.1, 1))      # from half of ``feel`` N on slower, at ``feel`` a tenth
-            self.at = min(self.at + self.step * slower, self.far[-1])
+            slower = 1.0 if self.feel is None else float(np.clip(2 - 2 * self.u.sleeve.pull() / self.feel, -self.back or 0.1, 1))      # from half of ``feel`` N on slower, at ``feel`` a tenth
+            self.at = float(np.clip(self.at + self.step * slower, 0, self.far[-1]))
         return toward(self.u, self.t, goal)
 
     @property
@@ -129,6 +130,27 @@ def rest(walk, go, steps=8):
         if before is not None and np.linalg.norm(now - before) < 0.001:
             break
         before = now
+
+
+def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
+    """Watches the trembling arm and the edge it is about to take (number ``point``) for ``look`` steps. The best moment to close the hand is the one at which the
+    held edge stays clear of the arm in all the places the arm has been seen at (else the next swing drives the arm into the hand); it waits for the next such moment, the arm within ``close`` m of it."""
+    def far(p, arm):
+        s, e, w = arm
+        d = []
+        for a, b in ((e, w), (e, s)):
+            d.append(np.linalg.norm(p - a - np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1) * (b - a)))
+        return min(d)
+
+    seen = []
+    for _ in range(look):
+        go(walk.action())
+        seen.append((u.sleeve.positions()[point].copy(), arm_line(u)[:3]))
+    best = seen[int(np.argmax([min(far(p, arm) for _, arm in seen) for p, _ in seen]))][1]
+    for _ in range(look):
+        if max(np.linalg.norm(a - b) for a, b in zip(arm_line(u)[1:3], best[1:])) < close:
+            break
+        go(walk.action())
 
 
 def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
@@ -161,7 +183,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
         go(walk.action())
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
@@ -177,15 +199,22 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     goal = u.sleeve.positions()[points[len(points) // 2]] + away
     near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
     walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
-    seen = []
+    seen, back = [], 0.0
+    t.phase = 'reach'
     for _ in range(150):
         go(walk.action())
-        seen.append(arm_line(u)[2])
+        seen.append(np.concatenate(arm_line(u)[1:3]))
         if walk.done:
             break
     rest(walk, go)
-    if pinch == 'tremor' and np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:      # it sees the wrist move: only one point, as between two finger tips
+    swing = np.ptp(np.array(seen[-15:]), axis=0)                        # elbow and wrist
+    shakes = swing[3:].max() > TREMBLES or (moment and swing.max() > TREMBLES)      # with ``moment`` it also sees an elbow that swings while the wrist stays
+    if moment and shakes:                                               # it closes the hand at the right moment of the swing: else the next swing drives the arm into the held edge (card 348)
+        wait_for_the_arm(u, go, walk, points[len(points) // 2])
+    if pinch == 'tremor' and shakes:      # it sees the wrist move: only one point, as between two finger tips
         points = points[1:2]
+        if gentle:                                                      # and then it pulls more gently (card 348)
+            speed, feel, back = gentle
     u.sleeve.release()                                                  # the garment lets go of the shoulder end
     u.sleeve.hold(points, ee())
     held_at = ee()
@@ -200,7 +229,8 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
         above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
         pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + ([w - 0.05 * along + ee() - c] if high and (c - w) @ along < -0.05 else []) + [tip + [0, 0, high] + ee() - c]
-    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel), 0
+    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
+    t.phase = 'pull'
     for k in range(STEPS):
         go(walk.action())
         clear = clear + 1 if rings(u) == 0 else 0                       # it sees that the arm is out of the sleeve, and goes on for a second
@@ -259,22 +289,32 @@ def episode(job, watch=None):
         s, e, w, _ = arm_line(u)
         row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
         row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
-        most, least, steps = np.zeros(3), 9, 0
+        most, least, steps, part = np.zeros(3), 9, 0, dict(down=0.0, reach=0.0, pull=0.0)
+        teacher.phase = 'down'
 
         def go(action):
             nonlocal most, least, steps
             _, _, _, _, info = u.step(np.clip(action, -1, 1))
             most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
+            part[teacher.phase] = max(part[teacher.phase], info['total_force_on_human_newtons'])
             if watch:
                 watch(u)
             least = min(least, rings(u))
 
         miss = undress(u, teacher, go, **way_of(way))
-        row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3))
+        row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     row['seconds'] = round(time.time() - t0)
     return row
+
+
+def trembles(person):
+    """Whether the scene draws this person with a tremor: its first three draws, as in ``env._sample_human`` (checked on 298 people)."""
+    from gymnasium.utils import seeding
+    r = seeding.np_random(person)[0]
+    r.uniform(0.025, 0.5), r.choice(['male', 'female'])
+    return str(r.choice(['none', 'limits', 'weakness', 'tremor'])) == 'tremor'
 
 
 def was_on(r):
@@ -310,6 +350,9 @@ def main():
     a.add_argument('--arms', default=','.join(ARMS))
     a.add_argument('--ways', default='top;cuff')
     a.add_argument('--each', action='store_true', help='every person once, robots and arms in turn, instead of all of them per person')
+    a.add_argument('--tremor', action='store_true', help='only the people with a tremor')
+    a.add_argument('--steady', action='store_true', help='only the people without a tremor')
+    a.add_argument('--first', type=int, help='only the first so many of them')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -318,8 +361,11 @@ def main():
         return summarize(a.summarize)
     low, high = map(int, a.people.split('-'))
     robots, conds, arms, ways, people = a.robots.split(','), a.conds.split(','), a.arms.split(','), a.ways.split(';'), range(low, high + 1)
-    if a.each:
-        jobs = [(robots[p % len(robots)], conds[0], arms[p % len(arms)], w, p) for p in people for w in ways]
+    if a.tremor or a.steady:
+        people = [p for p in people if trembles(p) == a.tremor][:a.first]
+    if a.each:                                                          # with --tremor in turn along the list, or the robots and arms would not come equally often
+        turn = {p: i if a.tremor or a.steady else p for i, p in enumerate(people)}
+        jobs = [(robots[turn[p] % len(robots)], conds[0], arms[turn[p] % len(arms)], w, p) for p in people for w in ways]
     else:
         jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
