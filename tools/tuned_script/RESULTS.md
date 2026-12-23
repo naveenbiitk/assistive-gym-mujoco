@@ -37,6 +37,6 @@ For 4 more people the scene finds no start pose with either script; they count a
 
 Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, the search is a fair try, numbers recomputed; its corrections are in this text.
 
-Rows: `results/rounds.csv` (every round), `results/choice.csv`, `results/searched.txt`.
+Rows: `results/rounds.csv` (every round), `results/choice.csv`, `results/searched.txt`. Again: `python -m tools.tuned_script.run --people 405000-405299 --each --ways "hand|thread=0.08,tools/tuned_script/results/searched.txt" --out FILE`. In `choice.csv` the hand-made script with the opening first is called `hand`, as in the code of the run.
 
 Signed: Claude (Anthropic), on Naveen's laptop

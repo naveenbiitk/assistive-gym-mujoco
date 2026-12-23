@@ -39,7 +39,10 @@ LOW, HIGH, HAND = (np.array([n[k] for n in NUMBERS]) for k in (1, 2, 3))
 FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n')            # cloth and robot: the largest force of each
 WRONG, FORCE, UP = 0.02, 10.0, 0.6
 ROOM = 0.06                                                             # m: the arm's links keep away from the person (card 342); 'hand|room=0' as before
-THREAD = 0.08                                                           # m: the opening goes this far over the hand first (card 343); 'hand|thread=0' as before
+THREAD = 0.08                                                           # m: the opening goes this far over the hand first (card 343); for 'hand' only when asked: 'hand|thread=0.08'
+# other bodies (card 329): height and thickness of trunk and limbs, times the usual; the arm as usual
+BODIES = {'1.3 times thicker': (1.0, 1.3), '1.6 times thicker': (1.0, 1.6), '1.11 times taller': (1.11, 1.0), '0.89 times as tall': (0.89, 1.0)}
+CONDS.update({k: (k, *v, {}) for k, v in BODIES.items()})
 _ENVS = {}
 
 
@@ -73,7 +76,7 @@ def episode(job):
         e = np.random.default_rng([341, person]).normal(size=3)
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
-        t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread', THREAD) or None, more.get('gain', 4.0)
+        t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread', None if str(way).split('|')[0] == 'hand' else THREAD) or None, more.get('gain', 4.0)
         if 'wrist' in more:                                             # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
             e = np.random.default_rng([343, person]).normal(size=3)
             t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
@@ -155,12 +158,14 @@ def summarize(path):
     G = {}
     for r in rows:
         G.setdefault(r['way'], {})[r['robot'], r['cond'], r['person']] = r
-    print('| Way | Good | Not up | Too hard | Middle force N | %s | %s |\n%s' % (' | '.join(SIX), ' | '.join(ROBOTS), '|---' * (5 + 6 + 5) + '|'))
+    conds = [c for c in (*SIX, *BODIES) if any(r['cond'] == c for r in rows)]
+    print('| Way | Good | Not up | Too hard | No start | Middle force N | %s | %s |\n%s' % (' | '.join(conds), ' | '.join(ROBOTS), '|---' * (6 + len(conds) + 5) + '|'))
     for w, g in G.items():
         v = list(g.values())
+        ran = [r for r in v if not r['error']]                          # a scene without a start pose is not good, but neither too hard nor not up
         part = lambda k, z: (lambda q: '%.0f %%' % (100 * np.mean([ok(r) for r in q])) if q else '')([r for r in v if r[k] == z])      # noqa: E731
-        print('| %s | %.0f %% (%d of %d) | %d | %d | %.1f | %s | %s |' % (w, 100 * np.mean([ok(r) for r in v]), sum(map(ok, v)), len(v), sum(float(r['up']) < UP for r in v), sum(float(r['peak_n']) > FORCE for r in v),
-                                                                            np.median([float(r['peak_n']) for r in v]), ' | '.join(part('cond', c) for c in SIX), ' | '.join(part('robot', b) for b in ROBOTS)))
+        print('| %s | %.0f %% (%d of %d) | %d | %d | %d | %.1f | %s | %s |' % (w, 100 * np.mean([ok(r) for r in v]), sum(map(ok, v)), len(v), sum(float(r['up']) < UP for r in ran), sum(float(r['peak_n']) > FORCE for r in ran), len(v) - len(ran),
+                                                                                 np.median([float(r['peak_n']) for r in ran]), ' | '.join(part('cond', c) for c in conds), ' | '.join(part('robot', b) for b in ROBOTS)))
     ways = list(G)
     for i, a in enumerate(ways):
         for b in ways[i + 1:]:
@@ -176,6 +181,7 @@ def main():
     a.add_argument('--rounds', type=int, default=30)
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
+    a.add_argument('--conds', help="instead of the six kinds of arm: 'bodies' for the four other bodies")
     a.add_argument('--each', action='store_true', help='every person once, robots and conditions in turn, instead of all 30 scenes per person')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
@@ -188,7 +194,8 @@ def main():
     lo, hi = map(int, a.people.split('-'))
     X = {w: tuple(HAND) if w.split('|')[0] == 'hand' else tuple(np.loadtxt(w.split('|')[0])) for w in a.ways.split(',')}      # 'hand|room=0.1': links aside
     people = range(lo, hi + 1)
-    scenes = [(ROBOTS[p % 5], SIX[p % 6], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in SIX]
+    conds = tuple(BODIES) if a.conds == 'bodies' else SIX
+    scenes = [(ROBOTS[p % 5], conds[p % len(conds)], p) for p in people] if a.each else [(b, c, p) for p in people for b in ROBOTS for c in conds]
     jobs = [(b, c, w, p, x) for b, c, p in scenes for w, x in X.items()]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)
