@@ -1,5 +1,7 @@
 # The robot fell over because the mattress gripped the blanket like rubber (card 384)
 
+> **Naveen decided on 23 December 2026: the cloth feels the mattress with 1.0 in all new bed experiments.** It is now the default; `mattress=None` gives the old 2.5. Every new row says which one it had (column `mattress`). Results made before with 2.5 are old and are not compared with new ones.
+
 Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (7000 to 7069), MuJoCo 4.2.0, simulation, laptop, true friction (elliptic cone, `impratio` 100). Runs: `results/mattress_test.csv`; numbers: `python -m tools.blanket_cover.mattress_check tools/blanket_cover/results/mattress_test.csv`. The towel, same cause and same test: `tools/towel/MATTRESS_RESULTS.md` on the towel's branch.
 
 **Problem before.** With MuJoCo's usual friction our script covered 97 % (68) of 70 people. With true friction it covered 70 % (49): the robot on the person's left tipped over.
@@ -36,7 +38,7 @@ Plan and marks: `MATTRESS_PLAN.md`, committed before the test. 70 new people (70
 
 **Limits**
 - 1.0 is a choice above published values for other woven cloth, not a measurement of a blanket on a hospital sheet.
-- The change makes the task easier. It is off by default (`mattress=None` is the old 2.5), so old results can be repeated.
+- The change makes the task easier. Old results can still be repeated with `mattress=None`.
 - The weights of the robot were not changed.
 - As before: ideal grip, a person who lies still, no real camera picture, the blanket passes through the robots.
 
