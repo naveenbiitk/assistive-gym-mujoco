@@ -10,15 +10,47 @@ from tools.hard_bite.people import Biter
 
 class HeldSpoon(Bite):
     """The robot knows where its hand is and, from the holder's sensor, how far the spoon is pulled out of it."""
-    arm = None
+    arm, yields = None, True
 
     def spoon_at(self):
         at, R = self.arm.spoon()
         return at - self.arm.stretched() * R[:, 2]
 
+    def pulls(self):
+        return self.w.along * self.arm.stretched()
+
+
+class PullingArm(SpoonArm):
+    """The gym's motors are soft: a hand that is held back by 2 N stays 2 to 3 cm behind. So on the way out the arm aims further and
+    further ahead until the holder's spring shows the wanted pull, and lets this go as soon as the spoon comes."""
+    MOST, STEP = 0.12, 0.015                                  # m, m per action
+    ahead, came, aside = 0.0, 0.0, 0.0
+
+    def error(self, d, pos, R, W=0.12, near=0.03, turn=0.25):
+        if d is self.env.sim.data and self.bite.state == 'out' and self.bite.w.pull:
+            self.aside = float(np.clip(self.aside + 0.3 * (pos - self.spoon(d)[0]) @ R[:, 0], -0.04, 0.04))          # and it keeps its hand from being pushed aside
+            pos, near = pos + self.ahead * R[:, 2] + self.aside * R[:, 0], near + self.ahead
+        return super().error(d, pos, R, W, near, turn)
+
+    def action(self):
+        b, now = self.bite, self.env.sim.data.time
+        if b.state == 'out' and b.w.pull:
+            came = float((b.spoon_at() - b.line[0]) @ b.line[1][:, 2])
+            if came > self.came + 0.004 or now < b.waits_until:
+                self.ahead = 0.0
+            elif b.pulls() < b.w.pull:
+                self.ahead = min(self.ahead + self.STEP, self.MOST)
+            else:
+                self.ahead = max(self.ahead - self.STEP, 0.0)
+            self.came = came
+        else:
+            self.ahead = 0.0
+        return super().action()
+
 
 def begin(arm, see):
     env = arm.env
+    arm.__class__ = PullingArm
     arm.bite = HeldSpoon(env.BITE, see, arm.spoon, env.tool_class)
     arm.bite.arm = arm
     arm.bite.yaw = 0 if arm.plan is None else arm.plan[3]
@@ -30,7 +62,13 @@ def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None,
     from tools.feed_faces.episode import score
     from tools.hard_bite.episode import SECONDS, finish, person
     from tools.hard_bite.measure import Push
-    env = env_class(robot, spoon)()
+    base = env_class(robot, spoon)
+
+    class Env(base):
+        def robot_servo_settings(self):                       # the gym's motors, or as strong as ``way.motor`` says
+            rate, force = super().robot_servo_settings()
+            return rate, force * way.motor
+    env = Env()
     env.WAY, env.BITE, env.EATER = person(seed, group, change), way, Biter
     eyes, off = [], wrong(seed, off)
     if knows == 'sight':
@@ -47,7 +85,7 @@ def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None,
         env.look = lambda env: told_before(env, off)
     env.reset(seed=seed)
     d = env.sim.data
-    push = Push(env.sim, env.human_geoms, env.tool_geoms, env.eater, set(env.robot_geoms) - set(env.tool_geoms))
+    push = Push(env.sim, env.human_geoms, env.tool_geoms, env.eater, lambda: spoon_front(env), set(env.robot_geoms) - set(env.tool_geoms))
     env.sim.on_substep = push
     arm, start = env.arm, d.time
     begin(arm, eyes[0].see if eyes else told(env.sim, env.face, env.eater, off))

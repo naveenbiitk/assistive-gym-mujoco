@@ -16,7 +16,7 @@ from tools.feed_faces.episode import Force
 
 
 class Push(Force):
-    def __init__(self, sim, human, tool, eater, robot=()):
+    def __init__(self, sim, human, tool, eater, front, robot=()):
         super().__init__(sim, human, tool, robot)
         m = sim.model
         self.eater, self.added, self.net, self.own = eater, [], [], []
@@ -25,7 +25,7 @@ class Push(Force):
         self.side = np.array([any(w in m.geom(g).name for w in ('corner', 'lining', 'face_')) for g in range(m.ngeom)])
         self.up = ~self.low & ~self.side
         self.low &= ~self.side
-        self.jaw = jaw
+        self.jaw, self.front = jaw, front                    # front(): the spoon's front end (world)
         self.sinks = 0.0
 
     @staticmethod
@@ -69,4 +69,4 @@ class Push(Force):
         self.added.append(added)
         self.net.append(float(np.linalg.norm(sum(on.values()))) if on else 0.0)
         self.parts = np.maximum(self.parts, now)
-        self.eater.touched, self.eater.teeth = bool(total > 0.05), bool(now[self.PARTS.index('teeth')] > 0.05)
+        self.eater.beat(self.front(), bool(total > 0.05), bool(now[self.PARTS.index('teeth')] > 0.05))

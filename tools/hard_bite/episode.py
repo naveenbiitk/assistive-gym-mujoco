@@ -47,15 +47,18 @@ def with_hand(seed, way, group, spoon='flat', change=None, on_step=None):
     env.WAY, env.EATER = person(seed, group, change), Biter
     env.reset(seed=seed)
     hand = Hand()
-    if way.lead:
+    if way.pull:
         hand.ALONG = way.along
     hand.reset_from(env)
-    push = Push(hand.sim, hand.human_geoms, hand.tool_geoms, hand.eater)
+    push = Push(hand.sim, hand.human_geoms, hand.tool_geoms, hand.eater, hand.front)
     hand.touched = push
     see = told(hand.sim, hand.face, hand.eater)
     bite = Bite(way, see, lambda: (lambda p, R: (p, R.as_matrix()))(*hand.spoon_pose()), env.tool_class)
     deepest, d = -1.0, hand.sim.data
     for _ in range(int(SECONDS / hand.sim.control_dt)):
+        if way.pull:
+            p, R = hand.spoon_pose()
+            bite.ahead = max(0.0, float((hand.path.p - p) @ R.as_matrix()[:, 2]))
         hand.move(bite)
         s = hand.eater.local(hand.front()) - hand.face.mouth
         deepest = max(deepest, s[1] if abs(s[0]) < 0.03 and -0.06 < s[2] < 0.03 else -1)

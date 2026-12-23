@@ -22,6 +22,7 @@ SHAPES = {                                # half width, half length, depth (m), 
     'short': (0.0165, 0.0195, 0.0045, 1.0),             # card 399: short and wide, the food lies near its front end
     'short3': (0.0165, 0.0195, 0.0030, 1.0),
     'short3n': (0.0150, 0.0195, 0.0030, 1.0),
+    'shortdrop': (0.0150, 0.0195, 0.0030, 1.0),         # the same, drawn out to the handle like a drop: teeth cannot hook behind it
 }
 
 
@@ -32,6 +33,7 @@ class GymSpoon(Spoon):
 class FlatSpoon(GymSpoon):
     """Frame as the gym's spoon: y up, z towards the handle; the bowl's lowest point is at y = 0.0015."""
     WIDTH, LENGTH, DEPTH, OPEN = SHAPES['flat']
+    DROP = 0.0                            # m: how far behind its middle the bowl's drawn out rear ends
     THICK, FLOOR, KG = 0.0015, 0.0015, 0.2
 
     @classmethod
@@ -57,6 +59,13 @@ class FlatSpoon(GymSpoon):
                     for i in (0, 1) if len(rings) == 0 else (2, 3):
                         under[i] += [-0.0008 * np.cos(t[i - 2]), edge * cls.THICK, -0.0008 * np.sin(t[i - 2])]
                 out.append(np.vstack([top, under]))
+        if cls.DROP:                                                            # from the bowl's rear rim to a point on the handle
+            rim = cls.FLOOR + cls.THICK + cls.DEPTH
+            y = rim - 0.0015 + (cls.DROP - cls.LENGTH + 0.004) / (0.070 - cls.LENGTH + 0.004) * (0.0135 - rim + 0.0015)          # the handle's middle there
+            tip = np.array([[x, y + h, cls.DROP] for x in (-0.0035, 0.0035) for h in (-0.0012, 0.0012)])
+            t = np.radians(np.linspace(-68, 68, 9))
+            for a, b in zip(t[:-1], t[1:]):
+                out.append(np.vstack([[[cls.WIDTH * np.sin(x), h, cls.LENGTH * np.cos(x)] for x in (a, b) for h in (rim - 0.0020, rim)], tip]))
         return out
 
     @classmethod
@@ -120,7 +129,7 @@ def with_spoon(base, name=None):
     gives = [float(x) for x in gives.split('/')] if gives else [0]
     gives += [0] * (3 - len(gives))
     w, l, d, front = SHAPES[name]
-    tool = type('Spoon_' + name, (FlatSpoon,), dict(GIVES=gives[0], SIDE=gives[1], ALONG=gives[2], WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
+    tool = type('Spoon_' + name, (FlatSpoon,), dict(GIVES=gives[0], SIDE=gives[1], ALONG=gives[2], WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, DROP=0.050 * (name == 'shortdrop'), FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
 
     def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along; short spoons: 3, 3 and 2 across
         if name.startswith('short'):

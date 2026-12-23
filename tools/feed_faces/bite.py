@@ -51,6 +51,8 @@ def about(axis, angle, v):
 class Bite:
     """``goal(now)``: where the spoon's frame has to be, its turn (columns: the spoon's x, y up, z to the handle), its speed."""
 
+    yields = False                 # True: the hand also follows the spoon up and down on the way out (card 399)
+
     def __init__(self, way, see, spoon, tool):
         self.front, self.middle = tool.FRONT, 0.0015 + (tool.RIM + 0.007) / 2     # m: its front end; half the height of spoon and food
         self.w, self.see, self.spoon = way, see, spoon              # spoon(): (position, rotation matrix)
@@ -167,7 +169,7 @@ def steer(bite, path, now, dt, pos, pushed=0.0):
     path.gentle = bite.w.quick if bite.state == 'in' else bite.w.gentle
     if bite.w.floats and (bite.state == 'out' or bite.state == 'rests' and bite.closing):
         up = path.R.as_matrix()[:, 1]
-        path.p, path.v = path.p + ((pos - path.p) @ up + pushed * (bite.state == 'rests')) * up, path.v - (path.v @ up) * up
+        path.p, path.v = path.p + ((pos - path.p) @ up + pushed * (bite.state == 'rests' or bite.yields)) * up, path.v - (path.v @ up) * up
         goal = goal + ((path.p - goal) @ up) * up
     p, v, R = path.step(goal, R, speed, dt)
     bite.lag = float(np.linalg.norm(p - pos))
