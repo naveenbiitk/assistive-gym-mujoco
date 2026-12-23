@@ -33,6 +33,33 @@ for only 47 % (141 of 300) of new people. The cloth wraps round the bent elbow: 
 | Old script | 63 % (24 of 38) | 21 % (8) | 42 % (16) | 32 % (12) | 92 % (35) | 24 % (9) | 39 % (14 of 36) | 64 % (23 of 36) |
 | New script | 100 % (38 of 38) | 97 % (37) | 92 % (35) | **68 % (26)** | 95 % (36) | **68 % (26)** | 97 % (35 of 36) | 89 % (32 of 36) |
 
+## Three other robots, script unchanged: positive
+
+Second test, 300 other new people (449000 to 449299), Sawyer, Baxter and PR2, on the Nano. The script was never tuned on these robots. All four marks pass.
+
+| | Old script | New script | Needed | |
+|---|---:|---:|---|---|
+| **Good** | 45 % (136) | **86 % (259)** | at least 78 % | passes |
+| Better / worse people | | 132 / 9, p < 0.0001 | at least 25 points, p < 0.01 | passes: 41 points |
+| Over 10 N on the person | 17 % (51) | 5 % (16) | at most 10 % | passes |
+| Sawyer | 45 % (45 of 100) | 88 % (88) | at least 68 % | passes |
+| Baxter | 40 % (40 of 100) | 81 % (81) | at least 68 % | passes |
+| PR2 | 51 % (51 of 100) | 90 % (90) | at least 68 % | passes |
+
+Weakest kinds here: rough 72 % (28 of 39) and heavy 72 % (26 of 36). Do not add the two tests together: they ran on different machines.
+
+## Other arms: one kind is not solved
+
+A look, not a test: practice people 446000 to 446299, five robots, 50 people for each kind of arm.
+
+| | small body | usual | large body | shoulder and elbow 15 degrees straighter | shoulder and elbow 15 degrees more bent | **elbow bends during the pull** |
+|---|---:|---:|---:|---:|---:|---:|
+| Old script | 64 % (32) | 64 % (32) | 60 % (30) | 72 % (36) | 14 % (7) | 38 % (19) |
+| New script | 92 % (46) | 96 % (48) | 86 % (43) | 78 % (39) | 76 % (38) | **34 % (17)** |
+
+When the person closes the elbow while the robot pulls, the cloth is caught in the crease and presses with about 8.5 N. The robot is told to wait above 8 N, and waits until the end (seen in one traced run; 21 of the 33 misses end
+like this). Next card: #385.
+
 ## Checked after the test
 
 - **Is it only the extra time?** No. The old script with the same 10 s more reaches 54 % (163 of 300). The new one is better for 112 of these people and worse for 10. It is also quicker: the sleeve is up after 12 s in the middle run (old script 16 s), and only 6 of the 265 good runs need more than 20 s.
