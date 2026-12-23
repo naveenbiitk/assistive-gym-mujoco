@@ -112,8 +112,8 @@ class PathTeacher(DressingTeacher):
             goal = self._onto_the_hand(ee, wrist + 2.0 * palm * along, along)
             if goal is not None:
                 return self._move(goal - ee, d)
-        if self.hold and b.cloth_force_newtons > self.hold:
-            self.held += 1
+        if self.hold and b.cloth_force_newtons > self.hold:      # stands still, and from 1 N more goes back along its path as fast as it came
+            self.held += 1 + (b.cloth_force_newtons > self.hold + 1)
         now = b.iteration - self.late - self.held
         phase = float(np.interp(now, self.steps, [0, 0, 1, 2, 2]))
         if self.ramp:
@@ -134,8 +134,8 @@ class PathTeacher(DressingTeacher):
         else:
             target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
             if self.on and phase >= 2.0:                         # the sleeve hangs behind the hand: go on along the upper arm, 4 mm a step
-                if not (self.hold and b.cloth_force_newtons > self.hold):
-                    self.extra = min(self.on, self.extra + 0.004)
+                step = 0 if self.hold and b.cloth_force_newtons > self.hold else 0.004
+                self.extra = min(self.on, self.extra + step)
                 target = target + self.extra * _unit(shoulder - elbow)
         if phase > 1.0 and (self.sway or self.drop):
             upper = _unit(shoulder - elbow)
