@@ -68,6 +68,7 @@ class PathTeacher(DressingTeacher):
         super().__init__(env, **kw)
         self.way_in = None
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
+        self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
         self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
@@ -135,7 +136,7 @@ class PathTeacher(DressingTeacher):
         act = _damped_pos_ik(J, 2.5 * err, scale)
         if self.room:
             from tools.dressing_path.aside import aside
-            act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)))
+            act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)), self.gain)
         return act.astype(np.float32)
 
     def _onto_the_hand(self, ee, tip, along, front=0.05, step=0.012, beside=0.04):
