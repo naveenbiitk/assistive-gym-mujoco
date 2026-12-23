@@ -33,6 +33,9 @@ frozen and pushed before. A task that was stopped gets no test: its comparison o
 | 3. Each tested task: runs over 10 N | at most 2 more than the script |
 | 4. The card's question, "yes" | marks 1 to 3 in at least 3 of the 5 tasks |
 
+**Added on 23 December, 22:25 UTC, after the bib's comparison and before any test.** The bib's found numbers were good for 144 of 144 (by hand 137), so 3,500 more runs can't find more good runs. The bib
+goes to the test with the numbers found so far: `shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134`.
+
 If a mark fails, that is the result. People 500000 to 500299 stay locked.
 
 Signed: Claude Duet (Anthropic), cloud
