@@ -13,8 +13,10 @@ from multiprocessing import Pool
 
 import numpy as np
 
+from person import GROUPS
+
 FIELDS = ['person', 'group', 'who', 'way', 'errors', 'settings', 'kg', 'cm', 'gender', 'stiff', 'restless', 'done', 'why', 'tries', 'chest_lies', 'hips_lies', 'chest', 'hips', 'chest_least', 'sacrum_before', 'sacrum',
-          'trunk_before', 'trunk', 'over32_before', 'over32', 'arm', 'arm2', 'arm_worst', 'edge', 'pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'down', 'loose', 'load', 'fast', 'links', 'bump', 'aside', 'arm_from', 'arm_to', 'hand', 'time', 'wall']
+          'trunk_before', 'trunk', 'over32_before', 'over32', 'arm', 'arm2', 'arm_worst', 'edge', 'pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'down', 'loose', 'load', 'fast', 'links', 'bump', 'aside', 'arm_from', 'arm_to', 'hand', 'time', 'course', 'wall']
 
 
 def told(number, share=1.0):
@@ -31,20 +33,20 @@ def one(job):
     import person
     from robot import RobotTurn
     from routine import Turn
-    number, who, way, errors, settings, people = job
+    number, who, way, errors, settings, people, rest = job
     t0, w = time.time(), {**person.draw(number), **people}
     b = {'robots': RobotTurn, 'hands': Turn}[who](w, way=way, told=told(number, errors), **settings)
-    row = dict(person=number, group=w['group'], who=who, way=way, errors=errors, settings=json.dumps({**settings, **people}), kg=b.mass, cm=(173 if w['gender'] == 'male' else 158) * w['height'],
+    row = dict(person=number, group=w['group'], who=who, way=way, errors=errors, settings=json.dumps({**settings, **people, **rest}), kg=b.mass, cm=(173 if w['gender'] == 'male' else 158) * w['height'],
                gender=w['gender'], stiff=w['stiff'], restless=w['restless'])
     try:
-        ok = b.go()
+        ok = b.go(**rest)
     except Exception as e:                                             # noqa: BLE001: written down, not hidden
         ok, b.why = False, repr(e)
     row.update(done=int(ok), why='' if ok else '%s (%s)' % (b.why, b.stage), tries=getattr(b, 'tries', 0), down=getattr(b, 'down', 0), loose=getattr(b, 'loose', 0), time=b.d.time)
     row.update({k: b.log[k] for k in ('pull', 'fork', 'wrap', 'twist', 'bend', 'neck', 'speed', 'slid', 'load', 'fast', 'links', 'bump', 'aside', 'arm_worst') if k in b.log})
     if ok:
         row.update(chest_lies=b.lies['chest'], hips_lies=b.lies['hips'], chest=b.stays['chest'], hips=b.stays['hips'], sacrum_before=b.before['sacrum'], sacrum=b.final['sacrum'],
-                   trunk_before=b.before['trunk'], trunk=b.final['trunk'], over32_before=b.before['over32'], over32=b.final['over32'], arm=b.final['arm'], arm2=b.final['arm2'], edge=b.edge, arm_from=b.arms[0], arm_to=b.arms[-1], hand=b.hand)
+                   trunk_before=b.before['trunk'], trunk=b.final['trunk'], over32_before=b.before['over32'], over32=b.final['over32'], arm=b.final['arm'], arm2=b.final['arm2'], edge=b.edge, arm_from=b.arms[0], arm_to=b.arms[-1], hand=b.hand, course=' '.join(map(str, b.course)))
     row['wall'] = time.time() - t0
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}
 
@@ -58,18 +60,20 @@ def main():
     p.add_argument('--errors', type=float, default=1.0)
     p.add_argument('--set', nargs='*', default=[])
     p.add_argument('--people', nargs='*', default=[], help='change something in every person, such as mu=0.3')
+    p.add_argument('--rest', nargs='*', default=[], help='rounds=10 long=56: how long they are watched afterwards')
+    p.add_argument('--groups', nargs='*', default=[], help='only these groups')
     p.add_argument('--out', required=True)
     p.add_argument('--cores', type=int, default=4)
     a = p.parse_args()
     pairs = lambda L: {k: json.loads(v) for k, v in (x.split('=') for x in L)}                       # noqa: E731
-    settings, people = pairs(a.set), pairs(a.people)
-    key = json.dumps({**settings, **people})
+    settings, people, rest = pairs(a.set), pairs(a.people), pairs(a.rest)
+    key = json.dumps({**settings, **people, **rest})
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     have = set()
     if os.path.exists(a.out):
         with open(a.out) as f:
             have = {(int(x['person']), x['who'], x['way'], float(x['errors']), x['settings']) for x in csv.DictReader(f)}
-    jobs = [(n, a.who, a.way, a.errors, settings, people) for n in range(a.first, a.first + a.count) if (n, a.who, a.way, a.errors, key) not in have]
+    jobs = [(n, a.who, a.way, a.errors, settings, people, rest) for n in range(a.first, a.first + a.count) if (not a.groups or GROUPS[n % 5] in a.groups) and (n, a.who, a.way, a.errors, key) not in have]
     new = not os.path.exists(a.out)
     with open(a.out, 'a', newline='') as f, Pool(a.cores) as pool:
         w = csv.DictWriter(f, FIELDS)

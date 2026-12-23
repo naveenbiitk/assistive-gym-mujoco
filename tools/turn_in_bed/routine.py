@@ -28,8 +28,8 @@ def quat(R):
 
 STRONGEST = 290.0                                                      # N, what a UR30 is rated for
 TABLE = (-1.02, 0.74)                                                  # the wedge waits on a table beside the bed: the place (x) of its back, and the table's height, m
-SET = dict(far=0.75, back=0.42, aside=66.0, enough=44.0, lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=24.0, again=2, tie=True, tight=30.0, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, cover=W.COVER, grip=W.GRIP)
-# far: how far the rod goes when it goes by no feeling (m, for a trunk 32 cm wide), and how far back (back); aside: so far from the trunk the lower arm is laid first (degrees; 0: not), and from here it lies far enough (enough); lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
+SET = dict(far=0.75, back=0.42, least=0.36, aside=66.0, enough=44.0, lean=45, turn=62.0, rate=8.0, stop=45.0, most=80.0, toe=0.08, deeper=0.05, low=24.0, again=2, tie=True, tight=30.0, free=10.0, beside=0.17, fast=0.10, down=6.0, level=0.45, pitch=8.0, cover=W.COVER, grip=W.GRIP)
+# far: how far the rod goes when it goes by no feeling (m, for a trunk 32 cm wide), and how far back (back); least: never further back than this, the wedge arm's hand is there (m); aside: so far from the trunk the lower arm is laid first (degrees; 0: not), and from here it lies far enough (enough); lean: the rod's way, degrees from upright to the person's left; turn: how far the person is turned (degrees), and how fast (rate, down: degrees/s); toe: how far the wedge goes beyond the
 # middle of the trunk as told (m); stop: N, it may stop earlier when it meets this, and always at ``most``; level: where along the trunk rod and wedge are, 0 hips, 1 chest; low: chest or hips lying less
 # turned than this (degrees) is not good enough: once more, the wedge ``deeper`` (m), at most ``again`` times
 
@@ -79,7 +79,7 @@ class Turn(Bed):
         self.pull, self.push = np.zeros(3), np.zeros(3)
         self.f_rod = self.f_fork = 0.0
         self.log, self.when = {}, {}
-        self.hips_felt = 0.0
+        self.hips_felt, self.even = 0.0, np.zeros(2)
 
     def bind_carriers(self):
         m = self.m
@@ -189,11 +189,12 @@ class Turn(Bed):
             self.log[k], self.when[k] = float(v), (round(self.d.time, 1), self.stage)
 
     def watch_now(self):
-        """The worst of everything, at every step."""
+        """The worst of everything, at every step. Pull and press of the sheet: averaged over 50 ms, because a strip that finds a new way round the body can jump for a step or two."""
         L, d = self.log, self.d
+        self.even += (np.array([np.linalg.norm(self.pull), self.sheet.hardest() if self.sheet is not None else 0.0]) - self.even) * DT / 0.05
         if 'pull' not in L:
             L.update(pull=0.0, fork=0.0, wrap=0.0, twist=0.0, bend=0.0, neck=0.0, speed=0.0, strip=0.0, arm_worst=0.0, slid=0.0)
-        for k, v in (('pull', np.linalg.norm(self.pull)), ('fork', abs(self.f_fork)), ('twist', abs(self.angle('j_waist_z'))), ('bend', abs(self.angle('j_waist_y'))),
+        for k, v in (('pull', self.even[0]), ('fork', abs(self.f_fork)), ('twist', abs(self.angle('j_waist_z'))), ('bend', abs(self.angle('j_waist_y'))),
                      ('neck', abs(self.angle('j_head_z'))), ('speed', abs(math.degrees(d.cvel[self.root, 1])))):
             self.worst(k, v)
         if self.steps % 10 == 0:
@@ -201,7 +202,7 @@ class Turn(Bed):
         if self.sheet is not None:
             self.worst('strip', self.sheet.T.max())
             self.worst('slid', self.sheet.slid.max())
-            self.worst('wrap', self.sheet.hardest())
+            self.worst('wrap', self.even[1])
 
     # ------------------------------------------------------------- the parts of the routine
     def go(self, watch=None, **rest):
@@ -317,7 +318,7 @@ class Turn(Bed):
             def place(a, b, gap, z):                                   # ``gap``: from the forearm's middle line towards the trunk
                 e, f, n = S + L * np.array([math.sin(a), -math.cos(a)]), np.array([math.sin(b), -math.cos(b)]), np.array([math.cos(b), math.sin(b)])
                 return self.aside_tool(np.r_[e + 0.07 * f - gap * n, z], b)
-            gap = 0.075 + 0.01 * k
+            gap = 0.075 - 0.01 * k
             n, (x, R) = self.ASIDE, place(a0, b0, gap, BED + 0.36)
             if not self.fly(name, n, x, R, watch, 'arm'):
                 if k and 'reach' in self.why:                          # it has been there once: go on with the arm as it lies now
@@ -327,6 +328,13 @@ class Turn(Bed):
             if not self.feel_down(name, n, place(a0, b0, gap, BED + 0.02)[0], np.array([math.cos(b0), math.sin(b0), 0]), watch):
                 return False
             aside = getattr(self, n + '_at') - place(a0, b0, gap, BED + 0.02)[0]
+            if aside[2] > 0.03:                                        # it did not get down between them: up, and another try
+                if not self.glide(name, n, getattr(self, n + '_at') + [0, 0, 0.30], None, 0.25, watch):
+                    return False
+                self.gently(False)
+                self.arms.append(self.arm_out(self.truth()))
+                seen = -90.0
+                continue
             T, t0 = L * (a1 - a0) / 0.10 * 1.5, self.d.time
             for_wrist = 0.35                                           # the forearm turns less than the arm, so that the hand stays on the bed
 
@@ -340,22 +348,27 @@ class Turn(Bed):
                 return False
             self.gently(False)
             self.arms.append(self.arm_out(self.truth()))
+        if c['aside'] and self.arm_out(self.look()) < c['enough'] - 14:
+            self.why = 'the lower arm could not be laid aside'         # better to call somebody than to turn the person onto their arm
+            return False
         return True
 
     def feel_down(self, name, n, x, across, watch):
-        """Down into the gap between trunk and arm. When it meets something (20 N) it waits there and gives way sideways, to where that pushes it, until it is free."""
+        """Down into the gap between trunk and arm. When it meets something (20 N) it waits there and gives way sideways until it is free: outwards when it is higher than an arm on a bed can
+        be, so on the trunk or the hips; otherwise to where it is pushed."""
         at, d = getattr(self, n + '_at').copy(), self.d
-        hand = getattr(self, dict(bar='rod').get(n, n))
+        hand, z0 = getattr(self, dict(bar='rod').get(n, n)), x[2]
         out = [0.0]
 
         def each():
             f = hand.f
             if np.linalg.norm(f) > 20:
-                out[0] = float(np.clip(out[0] - math.copysign(0.04 * DT, f @ across), -0.04, 0.04))
+                way = 1.0 if at[2] - z0 > 0.10 else -math.copysign(1.0, f @ across)
+                out[0] = float(np.clip(out[0] + 0.04 * DT * way, -0.04, 0.08))
             else:
-                at[2] = max(x[2], at[2] - 0.15 * DT)
+                at[2] = max(z0, at[2] - (0.15 if at[2] - z0 > 0.24 else 0.07) * DT)
             setattr(self, n + '_at', at + out[0] * across)
-        return self.until(name, lambda: at[2] <= x[2] + 1e-6, 5.0, each, watch)
+        return self.until(name, lambda: at[2] <= z0 + 1e-6, 7.0, each, watch)
 
     ASIDE = 'fork'                                                     # what lays the arm aside
 
@@ -482,7 +495,7 @@ class Turn(Bed):
                     v = -0.05
             self.way_s = max(0.0, self.way_s + v * DT)
             self.rod_at, self.rod_R = self.way_to(self.way_s), self.pitched(u)
-        done = (lambda: self.way_s <= c['back']) if self.way == 'set' else (lambda: self.d.time - t0 > 1.5 and (self.f_rod < c['free'] or self.way_s <= 0))
+        done = (lambda: self.way_s <= c['back']) if self.way == 'set' else (lambda: self.d.time - t0 > 1.5 and (self.f_rod < c['free'] or self.way_s <= c['least']))
         return self.until('the person comes to lie on the wedge', done, 25, each, watch)
 
     def leave(self, watch=None):
@@ -523,16 +536,19 @@ class Turn(Bed):
         self.held = False
         return True
 
-    def rest(self, watch=None, long=15.0, stir=4.0):
-        """Nobody touches the person: they lie, are shaken a little, and lie again."""
-        if not self.until('left alone', lambda: False, long, None, watch):
-            return False
-        self.after = self.pressures()
-        self.lies = dict(chest=self.tilt, hips=self.tilt_hips)
-        self.stir = 0.6
-        if not self.until('the person stirs', lambda: False, stir, None, watch):
-            return False
-        self.stir = 0.0
+    def rest(self, watch=None, long=15.0, stir=4.0, rounds=1):
+        """Nobody touches the person: they lie, are shaken a little, and lie again. ``rounds``: how often."""
+        self.course = []
+        for k in range(rounds):
+            if not self.until('left alone', lambda: False, long, None, watch):
+                return False
+            if not k:
+                self.after, self.lies = self.pressures(), dict(chest=self.tilt, hips=self.tilt_hips)
+            self.course.append(round(min(self.tilt, self.tilt_hips), 1))
+            self.stir = 0.6
+            if not self.until('the person stirs', lambda: False, stir, None, watch):
+                return False
+            self.stir = 0.0
         ok = self.until('left alone again', lambda: False, 5.0, None, watch)
         self.stays = dict(chest=self.tilt, hips=self.tilt_hips)
         self.final = self.pressures()
