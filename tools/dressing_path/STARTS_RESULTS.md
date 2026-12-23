@@ -6,6 +6,8 @@ Hub card #350. Plan and marks: `STARTS_PLAN.md`, committed in `d6bbf09` before t
 
 **What changed.** Before it starts, the robot follows the planned path with its joints only (no cloth, no contact) from the scene's posture and from 12 others, and starts with the one that keeps the most room between its links and the person. About 0.1 s per posture. It knows the person 2 cm wrong, as the path script does. Only for Panda and Jaco, which stand on a fixed mount.
 
+**Correction (found in card #357).** The robot judges the room along an approximate path that is often incomplete: the look ahead moved the joints by the whole asked step at once, while the servos make about 0.3 of it. The measured results stay as they are.
+
 **How it works now.** 300 new people, each once with both scripts, six arms in turn, usual sleeve. Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N on the person.
 
 | | First posture that fits | Chosen posture |
