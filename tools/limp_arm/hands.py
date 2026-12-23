@@ -341,15 +341,14 @@ class Hands(Hold):
         if a[2] > high:
             a[:2] *= np.sqrt(1 - high ** 2) / max(norm(a[:2]), 1e-6)
             a[2] = high
-        near = self.level and H[2] < self.lap()[2] + 0.12                              # only just above the lap do the jaws lie down: higher up the forearm would lever them apart
-        if near:
+        if self.level:
             v = min((turn_between(T, X) for X in (frame(a), about_y(frame(a), np.pi))), key=norm)          # the two jaws are alike
         else:
             v = cross(T[:, 1], a)
             v = v / max(norm(v), 1e-6) * float(np.arccos(clip(T[:, 1] @ a, -1, 1)))
         A, v = np.array([cross(T[:, 0], p), cross(T[:, 0], u)]), capped(8.0 * v, 1.0)          # it turns slowly where it only would like to, and faster where it must
         G = (0.1 * np.eye(3) + 0.9 * np.outer(T[:, 1], T[:, 1])) @ A.T                                 # it rather rolls about its own line than swings its other end round
-        v = v + G @ np.linalg.solve(A @ G + (0.3 if near else 0.004) * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
+        v = v + G @ np.linalg.solve(A @ G + (0.3 if self.level else 0.004) * np.eye(2), -8.0 * np.array([T[:, 0] @ p, T[:, 0] @ u]) - A @ v)
         v = capped(v, 2.5) * STEP
         self.turned = turned(v, float(norm(v))) @ T
         if self.still:
