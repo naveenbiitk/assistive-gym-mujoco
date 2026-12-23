@@ -19,6 +19,7 @@ ROOM = 0.012                                                           # m, on e
 NORMAL = dict(near=np.array([0, 1.0, 0]), side=np.array([-1.0, 0, 0]), far=np.array([0, -1.0, 0]))
 TILT = math.radians(30)
 OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm
+AROUND = 0.10                                                          # m per rad
 PUSH = 6.5                                                             # N
 
 
@@ -80,6 +81,10 @@ class Hook(pad.Pad):
         lo, hi = self.FROM, np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
         mid, out, none = 0.03 + self.enter * np.linalg.norm(E - W), [], lambda u: np.zeros(3)               # it enters and leaves at the forearm, far from the trunk
         self.far_ends = {}
+        elbow, bent = 0.03 + np.linalg.norm(E - W), self.bend()
+
+        def span(p, q):                                                # a way past a bent elbow takes longer, as the hook has to turn there
+            return abs(q - p) + (AROUND * bent if min(p, q) < elbow < max(p, q) else 0.0)
         for f, lines in enumerate(self.LINES):
             flip = bool(f)
             put = lambda *a, flip=flip, **k: self.place(*a, flip=flip, **k)
@@ -94,21 +99,21 @@ class Hook(pad.Pad):
                 pts = [(a, b)[(n + (abs(at - a) > abs(at - b))) % 2] for n in range(self.passes + 1)]
                 safe = min(max(at, lo + 0.05), hi - 0.12)
                 if abs(at - safe) > 0.005:
-                    out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - safe) / 0.2), lambda u, put=put, at=at, safe=safe, turn=turn: put(at + (safe - at) * ease(u), roll=turn), none, 0, line))
+                    out.append(('it goes to the next line', max(0.6, 1.5 * span(at, safe) / 0.2), lambda u, put=put, at=at, safe=safe, turn=turn: put(at + (safe - at) * ease(u), roll=turn), none, 0, line))
                     at = safe
                 if abs(turn - roll) > 0.01:
                     out.append(('it goes to the next line', 1.0, lambda u, put=put, at=at, turn=turn, roll=roll: put(at, roll=turn + (roll - turn) * ease(u)), none, 0, None))
                     turn = roll
                 line = key
                 p = pts[0]
-                out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - p) / 0.2), lambda u, put=put, at=at, p=p, turn=turn: put(at + (p - at) * ease(u), roll=turn), none, 0, key))
+                out.append(('it goes to the next line', max(0.6, 1.5 * span(at, p) / 0.2), lambda u, put=put, at=at, p=p, turn=turn: put(at + (p - at) * ease(u), roll=turn), none, 0, key))
                 out.append(('it touches', 0.8, lambda u, put=put, p=p, turn=turn, face=face: put(p, face, turn, touch=ease(u)), lambda u, push=push: push * ease(u), 0, key))
                 for m, (p, q) in enumerate(zip(pts, pts[1:])):
-                    out.append(('stroke %d%s of %s' % (m, 'b' if flip else '', face), max(0.8, 1.3 * abs(q - p) / self.speed),
+                    out.append(('stroke %d%s of %s' % (m, 'b' if flip else '', face), max(0.8, 1.3 * span(p, q) / self.speed),
                                 lambda u, put=put, p=p, q=q, turn=turn, face=face: put(p + (q - p) * ease(u), face, turn), lambda u, push=push: push, 1 if q > p else -1, key))
                 at = pts[-1]
                 out.append(('it lets go', 0.6, lambda u, put=put, at=at, turn=turn, face=face: put(at, face, turn, touch=1 - ease(u)), lambda u, push=push: push * (1 - ease(u)), 0, key))
-            out.append(('it goes to the middle', max(0.6, 1.5 * abs(at - mid) / 0.2), lambda u, put=put, at=at, turn=turn: put(at + (mid - at) * ease(u), roll=turn * (1 - ease(u))), none, 0, key))
+            out.append(('it goes to the middle', max(0.6, 1.5 * span(at, mid) / 0.2), lambda u, put=put, at=at, turn=turn: put(at + (mid - at) * ease(u), roll=turn * (1 - ease(u))), none, 0, key))
             out.append(('it leaves the arm', 2.0, lambda u, put=put: put(mid, out=OUT * ease(u)), none, 0, None))
             if f == 0:
                 out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))

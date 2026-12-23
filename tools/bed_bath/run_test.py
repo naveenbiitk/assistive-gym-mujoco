@@ -20,6 +20,7 @@ import hook  # noqa: E402
 import pad  # noqa: E402
 import robots  # noqa: E402
 import scene  # noqa: E402
+from summary import good  # noqa: E402
 
 WAYS = dict(robots=robots.RobotHook, hands=hook.Hook, gripper=hands.Hug, sponge=pad.Pad, lying=pad.PadLying)
 
@@ -41,17 +42,12 @@ def one(job):
         b.wrong = v / np.linalg.norm(v, axis=1)[:, None] * float(change['wrong'])
         if hasattr(b, 'twin'):
             b.twin.wrong = b.wrong
-    t, lay = time.time(), {}
+    t = time.time()
     out = b.go()
     q, (lo, hi) = b.d.qpos[b.adr], b.range
     out.update(person=person, group=who['group'], gender=who['gender'], height=round(who['height'], 3), thickness=round(who['thickness'], 3), wall=round(time.time() - t),
                limits=round(float(np.degrees(max(0.0, b.beyond))), 2), left=round(float(np.linalg.norm(b.d.geom_xpos[b.gh] - b.laid)), 3) if hasattr(b, 'laid') else 0.0)
     return out
-
-
-def good(r):
-    """The pass mark for one person."""
-    return bool(r['ok'] and r['washed'] >= 90 and r['peak'] <= 10 and r.get('clash', 0) == 0 and r['limits'] <= 3)
 
 
 def main():

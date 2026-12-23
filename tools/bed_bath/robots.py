@@ -120,9 +120,10 @@ class Robot:
 
 # ------------------------------------------------------------- thinking the way through before moving
 SEEDS = [np.array([a, b, 0, c, 0, d, 0.0]) for a in (0, 1.2, -1.2) for b, c, d in ((0.8, -1.6, 0.8), (0.3, -1.9, 1.0), (-0.6, 1.6, -0.8))]
-TRIES = 8
-SIDES = (0.0, 0.2, -0.2, 0.4, -0.4)                                   # rad: the whole washing can be turned about the arm by this much, to find room
-LOSS, UNSURE = 15.0, 12.0                                              # what a metre of skin that it leaves out costs; and it does not start with a plan worse than this
+TRIES = 10
+OPTIONS = ((0.0, 0.35), (0.3, 0.50), (0.0, 0.50), (0.2, 0.35), (-0.2, 0.35), (0.0, 0.15), (0.4, 0.35), (0.3, 0.15), (-0.4, 0.35))
+#                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
+LOSS, UNSURE = 15.0, 4.0                                               # what a metre of skin that it leaves out costs; and it does not start with a plan worse than this
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
 ROOM = 0.015                                                           # m: so far every link stays from the person, the bed and the other robot
 
@@ -217,7 +218,7 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
 
 class TwoRobots:
     """The whole washing by the two arms. To be mixed with the class of an ideal hand that carries the same tool."""
-    speed, slow = 0.08, 3.0
+    speed, slow, enter = 0.08, 5.0, 0.40
 
     def carrier(self, s, name, pos, size):
         if name == 'holder':
@@ -321,16 +322,16 @@ class TwoRobots:
         body, rods, r = person(self), limb(self), self.washes
         self.holds.k.fk(self.d.qpos[self.holds.adr])
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
-        best, self.lean, self.turns, self.passes = None, WASH['lean'], WASH['turns'], 1
+        best, self.turns, self.passes = None, WASH['turns'], 1
         S, E, W = self.seen()
-        for side in SIDES:
+        for side, self.lean in OPTIONS:
             self.cut, self.enter, self.approach = {}, type(self).enter, WASH['approach'] + side
             for _ in range(TRIES):
                 way = samples(self.segments(), 0.4)
                 o = think(r, way, body, rods, other, starts=[np.array(WASH['start'])])
                 price = o[0] + LOSS * sum(self.cut.values())
                 if best is None or price < best[0]:
-                    best = price, o, dict(self.cut), self.enter, self.approach
+                    best = price, o, dict(self.cut), self.enter, self.approach, self.lean
                 if o[1] is None or o[0] < 1.0:
                     break
                 short, move = {}, 0.0                                  # where it has no room it stops a little earlier, or comes to the arm at another place
@@ -339,7 +340,7 @@ class TwoRobots:
                         move += c if robot else -c
                     elif c > 0.03:
                         k = line, int(np.linalg.norm(x - S) < np.linalg.norm(x - W))
-                        short[k] = max(short.get(k, 0.0), 0.01 if c < 0.5 else 0.02)
+                        short[k] = max(short.get(k, 0.0), 0.01 if c < 0.2 else 0.02 if c < 0.8 else 0.03)
                 if not short and not move:
                     break
                 if abs(move) > 0.1:
@@ -348,8 +349,8 @@ class TwoRobots:
                     self.cut[k] = self.cut.get(k, 0.0) + v
             if best[0] < 3.0:
                 break
-        _, o, self.cut, self.enter, self.approach = best
-        self.thought, self.passes = o[0], type(self).passes
+        _, o, self.cut, self.enter, self.approach, self.lean = best
+        self.thought, self.worst, self.passes = o[0], o[3], type(self).passes
         if o[0] > UNSURE:
             self.why = 'the robot finds no way with enough room'
             return False
@@ -359,7 +360,6 @@ class TwoRobots:
             self.why = 'the robot finds no way with enough room'
             return False
         r.plan, r.clock = (np.cumsum([w[0] for w in way]), o[2]), 0.0
-        self.worst = o[3]
         a, b = self.washes.q1.copy(), o[1]
         self.joint_goal = lambda u: a + (b - a) * ease(u)
         ok = self.run('the other robot comes', max(1.5, 1.6 * np.max(np.abs(b - a) / (arm.FASTEST * CAREFUL))), watch)
