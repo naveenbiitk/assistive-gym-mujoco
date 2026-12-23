@@ -24,7 +24,9 @@ from tools.sight.faces import GYM_MOUTH, TO_GYM, scalp
 
 LIP_MM = 8.0                      # how far a lip can go to meet the other one
 LIP_KP, LIP_KV, LIP_KG = 60.0, 3.0, 0.1              # each pad moves as if it weighed 100 g: slow, soft tissue
-JAW_KP, JAW_KV, JAW_KG, JAW_INERTIA = 12.0, 0.6, 0.15, 0.004
+LIP_GIVES, LIP_GIVES_KV, LIP_GIVES_MM = 400.0, 8.0, 10.0      # N/m: a lip gives way sideways and forwards (an assumption, varied in a check)
+TONGUE_GIVES, TONGUE_KV, TONGUE_KG, TONGUE_MM = 200.0, 6.0, 0.1, 12.0      # N/m: so does the tongue, downwards
+JAW_KP, JAW_KV, JAW_KG, JAW_INERTIA = 12.0, 1.5, 0.15, 0.002
 
 
 @lru_cache(None)
@@ -139,15 +141,21 @@ def put_on(spec, mouth, prefix='human/', head='head'):
     half.data[:5] = [0, 0.5, 0, 0, 0]
     bodies = {HEAD: (body, np.zeros(3)), CHEEK: (cheek, mouth.axis), JAW: (jaw, mouth.axis)}
 
+    tongue = jaw.add_body(name=prefix + 'tongue', pos=[0, 0, 0], mass=0.02, ipos=[0, -0.05, 0], inertia=[2e-5] * 3, explicitinertial=True, gravcomp=1.0)
+    tongue.add_joint(name=prefix + 'j_tongue', type=slide, axis=[0, 0, 1], range=[-TONGUE_MM / 1000, 0], limited=mujoco.mjtLimited.mjLIMITED_TRUE,
+                     stiffness=TONGUE_GIVES, damping=TONGUE_KV, armature=TONGUE_KG)
     lips = {'upper lip': [], 'lower lip': []}
     for i, p in enumerate(z['pieces']):
         q = v[p['ids']]
-        parent, place = bodies[p['body']]
+        parent, place = bodies[p['body']] if p['what'] != 'tongue' else (tongue, mouth.axis)
         if p['what'] in lips:
             up = p['what'] == 'upper lip'
             name = '%s_%d' % ('upper' if up else 'lower', len(lips[p['what']]))
             place = q.mean(0)
             parent = moving(parent, name, place - bodies[p['body']][1], slide, [0, 0, -1.0 if up else 1.0], [-0.001, LIP_MM / 1000], 0.01, LIP_KG, LIP_KP, LIP_KV)
+            for k, axis in (('x', [1.0, 0, 0]), ('y', [0, 1.0, 0])):
+                parent.add_joint(name=prefix + 'j_%s_%s' % (name, k), type=slide, axis=axis, range=[-LIP_GIVES_MM / 1000, LIP_GIVES_MM / 1000],
+                                 limited=mujoco.mjtLimited.mjLIMITED_TRUE, stiffness=LIP_GIVES, damping=LIP_GIVES_KV, armature=LIP_KG)
             lips[p['what']].append((prefix + name, place))
             q = np.vstack([q, q + [0, 0.002, 0.007 if up else -0.007]])         # goes on behind the skin, so that no gap opens
         elif p['thick']:
@@ -191,7 +199,7 @@ def put_on(spec, mouth, prefix='human/', head='head'):
         spec.add_mesh(name='face_hair', uservert=hv.ravel(), userface=ht.ravel().astype(np.int32), inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
         body.add_geom(name=prefix + 'head_hair', type=G.mjGEOM_MESH, meshname='face_hair', contype=0, conaffinity=0, group=1, rgba=[*mouth.hair_colour, 1])
     body.mass, body.ipos, body.inertia, body.iquat, body.explicitinertial = mass
-    for mine in names + [prefix + 'cheek']:
+    for mine in names + [prefix + 'cheek', prefix + 'tongue']:
         for other in ('neck', 'chest', 'right_pecs', 'left_pecs'):
             if (mine, other) != (prefix + head, 'neck'):
                 spec.add_exclude(name=mine + '-' + other, bodyname1=mine, bodyname2=prefix + other)
@@ -229,12 +237,13 @@ class Eater:
         name = lambda kind, n: mujoco.mj_name2id(m, kind, prefix + n)
         J, A = mujoco.mjtObj.mjOBJ_JOINT, mujoco.mjtObj.mjOBJ_ACTUATOR
         self.sim, self.mouth, self.way, self.head = sim, mouth, way, head_id
-        self.jaw_q, self.jaw_a = m.jnt_qposadr[name(J, 'j_jaw')], name(A, 'a_jaw')
+        self.jaw_q, self.jaw_v, self.jaw_a = m.jnt_qposadr[name(J, 'j_jaw')], m.jnt_dofadr[name(J, 'j_jaw')], name(A, 'a_jaw')
         pads = ['%s_%d' % (s, i) for s in ('upper', 'lower') for i in range(LIP_PARTS)]
         self.lip_q = np.array([m.jnt_qposadr[name(J, 'j_' + n)] for n in pads])
         self.lip_a = np.array([name(A, 'a_' + n) for n in pads])
         self.angle = 2 * np.arcsin(way['gap'] / 2 / mouth.reach)               # how far the jaw turns for this gap
         self.state, self.since, self.target, self.felt = 'waits', 0.0, 0.0, None
+        self.deep, self.sinks = 0.0, 1.0
         self.log = []
         self.force(1.0, way['bite'])
 
@@ -247,26 +256,30 @@ class Eater:
         d = self.sim.data
         return d.xmat[self.head].reshape(3, 3).T @ (np.asarray(p) - d.xpos[self.head])
 
-    def step(self, tip, speed, dt):
-        """``tip``: the front end of the spoon (world), ``speed`` of the spoon (m/s)."""
+    def step(self, tip, dt):
+        """``tip``: the front end of the spoon (world)."""
         w, now = self.way, self.sim.data.time
         p = self.local(tip) - self.mouth.mouth
         deep = p[1]                                                            # m behind the lips' inner edge
         near = np.linalg.norm(p)
+        self.sinks += ((deep - self.deep) / dt - self.sinks) * min(1.0, dt / 0.3)     # m/s that the spoon goes in or out, as felt over 0.3 s
+        self.deep = deep
         go = lambda s: (setattr(self, 'state', s), setattr(self, 'since', now), self.log.append((round(now, 2), s)))
         if self.state == 'waits' and near < w['sees']:
             go('sees it')
         if self.state == 'sees it' and now - self.since > w['opens']:
             go('open')
         if self.state == 'open' and self.target >= self.angle - 1e-6 or self.state == 'open' and deep > 0.012:
-            rests = deep > 0.012 and (speed < 0.01 or w['kind'] == 'closes early')
+            rests = deep > 0.012 and (abs(self.sinks) < 0.012 or w['kind'] == 'closes early')
             self.felt = (self.felt or now) if rests else None
             if self.felt is not None and now - self.felt >= w['feels']:
                 go('closed')
         want = self.angle if self.state == 'open' else 0.0
-        rate = self.angle / w['speed'] * dt
-        self.target += np.clip(want - self.target, -rate, rate)
         d = self.sim.data
+        rate = self.angle / w['speed'] * dt
+        if self.state == 'closed' and (self.target < d.qpos[self.jaw_q] - 0.01 or (d.ctrl[self.lip_a] - d.qpos[self.lip_q]).max() > 0.002 and now - self.since > 0.15):
+            rate *= 0.25                                                       # feels the spoon between the lips: gently now
+        self.target += np.clip(want - self.target, -rate, rate)
         d.ctrl[self.jaw_a] = self.target
         half = max(0.0, d.qpos[self.jaw_q]) * self.mouth.reach / 2
         d.ctrl[self.lip_a] = min(half, LIP_MM / 1000) if self.state == 'closed' else 0.0

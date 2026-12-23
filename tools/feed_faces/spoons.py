@@ -24,7 +24,7 @@ class GymSpoon(Spoon):
 class FlatSpoon(GymSpoon):
     """Frame as the gym's spoon: y up, z towards the handle; the bowl's lowest point is at y = 0.0015."""
     WIDTH, LENGTH, DEPTH = SHAPES['flat']
-    THICK, FLOOR = 0.0015, 0.0015
+    THICK, FLOOR, KG = 0.0015, 0.0015, 0.2
 
     @classmethod
     def surface(cls, u, v):
@@ -36,13 +36,18 @@ class FlatSpoon(GymSpoon):
     def pieces(cls):
         """Convex pieces (n, 3) of the bowl: rings of the dish, each cut into segments."""
         down = np.array([0, cls.THICK, 0])
-        rings = [(0.0, 0.42, 8), (0.42, 0.74, 14), (0.74, 1.0, 18)]
+        rings = [(0.0, 0.45, 8), (0.45, 0.80, 20), (0.80, 1.0, 28)]
         out = []
         for a, b, n in rings:
             for k in range(n):
                 t = 2 * np.pi * np.array([k, k + 1]) / n
                 top = np.array([cls.surface(r * np.cos(x), r * np.sin(x)) for r in ((b,) if a == 0 else (a, b)) for x in t] + ([cls.surface(0.0, 0.0)] if a == 0 else []))
-                out.append(np.vstack([top, top - down]))
+                edge = 0.5 * (b == 1.0)                                         # the outer edge is rounded
+                under = top - down
+                if edge:
+                    for i in (0, 1) if len(rings) == 0 else (2, 3):
+                        under[i] += [-0.0008 * np.cos(t[i - 2]), edge * cls.THICK, -0.0008 * np.sin(t[i - 2])]
+                out.append(np.vstack([top, under]))
         return out
 
     @classmethod
@@ -67,7 +72,7 @@ class FlatSpoon(GymSpoon):
             mujoco.mju_mat2Quat(quat, np.column_stack([[1.0, 0, 0], y, h]).ravel())
             spoon.add_geom(name=cls.prefix + 'spoon_handle_%d' % i, type=mujoco.mjtGeom.mjGEOM_BOX, pos=(a + b) / 2, quat=quat,
                            size=[half, 0.0012, np.linalg.norm(b - a) / 2], **look)
-        spoon.mass, spoon.ipos, spoon.inertia, spoon.iquat, spoon.explicitinertial = mass
+        spoon.mass, spoon.ipos, spoon.inertia, spoon.iquat, spoon.explicitinertial = cls.KG, mass[1], mass[2] * cls.KG / mass[0], mass[3], mass[4]
 
     @classmethod
     def attach_to_robot(cls, spec, robot, task, hand=None):

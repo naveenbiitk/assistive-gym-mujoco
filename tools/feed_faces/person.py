@@ -33,7 +33,6 @@ def with_mouths(base):
             m.skin_rgba[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SKIN, 'person_skin')] = colour
             self.eater = Eater(self.sim, self.face, self.way, self.head_id)
             self.near = np.zeros(self.particles.count, bool)    # by the gym's rule
-            self.last_front = spoon_front(self)
             return out
 
         def _simulator(self, gender, variant=None):
@@ -62,9 +61,7 @@ def with_mouths(base):
             self.sim.data.mocap_pos[self.target_mocap] = self.target_pos
 
         def take_step(self, action):
-            front = spoon_front(self)
-            self.eater.step(front, np.linalg.norm(front - self.last_front) / self.control_dt, self.control_dt)
-            self.last_front = front
+            self.eater.step(spoon_front(self), self.control_dt)
             return super().take_step(action)
 
         def particle_events(self):

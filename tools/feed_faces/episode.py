@@ -37,7 +37,7 @@ class Force:
             self.kind[g] = 1 + next((i for i, p in enumerate(self.PARTS) if p in n), len(self.PARTS) - 1)
         self.kind[list(tool)] = 20
         self.kind[list(robot)] = 21
-        self.total, self.plain, self.parts, self.robot = [], [], np.zeros(len(self.PARTS)), 0.0
+        self.total, self.plain, self.parts, self.robot, self.when = [], [], np.zeros(len(self.PARTS)), 0.0, None
 
     def __call__(self):
         d = self.sim.data
@@ -56,6 +56,8 @@ class Force:
         now = np.zeros(len(self.PARTS))
         for g, f in on.items():
             now[self.kind[g] - 1] += np.linalg.norm(f)
+        if plain > max(self.plain, default=0.0):
+            self.when = (round(d.time, 2), {self.sim.model.geom(g).name.split('mouth_')[-1]: round(float(np.linalg.norm(f)), 1) for g, f in on.items() if np.linalg.norm(f) > 1})
         self.total.append(float(now.sum()))
         self.plain.append(plain)
         self.parts = np.maximum(self.parts, now)
@@ -84,13 +86,12 @@ def with_hand(seed, way, spoon=None, on_step=None, seconds=SECONDS, person=None)
     hand = Hand()
     hand.reset_from(env)
     force = Force(hand.sim, hand.human_geoms, hand.tool_geoms)
-    hand.touched, hand.path.gentle = force, way.gentle
+    hand.touched = force
     see = told(hand.sim, hand.face, hand.eater)
     bite = Bite(way, see, lambda: (lambda p, R: (p, R.as_matrix()))(*hand.spoon_pose()), env.tool_class)
     deepest, d = -1.0, hand.sim.data
     for k in range(int(seconds / hand.sim.control_dt)):
-        goal, R, speed = bite.goal(d.time)
-        hand.move(goal, R, speed)
+        hand.move(bite)
         s = hand.eater.local(hand.front()) - hand.face.mouth
         deepest = max(deepest, s[1] if abs(s[0]) < 0.03 and -0.06 < s[2] < 0.03 else -1)
         if on_step:
@@ -100,7 +101,7 @@ def with_hand(seed, way, spoon=None, on_step=None, seconds=SECONDS, person=None)
     row = dict(who='hand', seed=seed, gender=env.gender, impairment=env.impairment)
     hand.sim.kinematics()
     score(row, hand.sim, hand.eater, hand.near, force, hand.particles.positions(), hand.spoon_pose()[0], deepest)
-    row.update(ended=bite.state, seconds=round(d.time, 1))
+    row.update(ended=bite.state, seconds=round(d.time, 1), when=str(force.when), log=str(bite.log + hand.eater.log))
     env.close()
     return row
 

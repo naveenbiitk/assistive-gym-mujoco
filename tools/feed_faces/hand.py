@@ -12,12 +12,11 @@ from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.tool import Spoon
 from assistive_mujoco.envs.feeding import FeedingEnv
 from assistive_mujoco.envs.mouth_task import HEAD_JOINTS, HEAD_LIVE, MOUTH_RADIUS, TARGET_BODY
-from tools.feed_faces.bite import Smooth
+from tools.feed_faces.bite import Smooth, steer
 from tools.feed_faces.mouth import Eater, put_on
 from tools.feeding_ladder.spoon_only import SpoonOnly
 
 
-MAX_N, MAX_NM = 5.0, 0.2          # how hard the hand can push and turn the spoon
 STIFF, DAMP = 12.0, 0.03          # 1/s towards its place; s in which it takes up the wanted speed
 
 
@@ -56,7 +55,6 @@ class Hand(SpoonOnly):
         m = sim.model
         m.geom_rgba[m.body_mocapid[m.geom_bodyid] == self.target_mocap, 3] = 0.0
         self.level(src)
-        self.last = self.front()
 
     def level(self, src):
         """The hand holds the spoon level at the start and the food is put on it there (a robot's spoon starts a little tilted)."""
@@ -99,7 +97,7 @@ class Hand(SpoonOnly):
         self.task_success = int(self.eater.inside(p).sum())
         return 0.0, [], 0.0
 
-    def follow(self, goal, speed, R):
+    def follow(self, goal, speed, R, most=5.0, twist=0.2):
         """One step: the hand pushes the spoon to ``goal`` (m, world) moving at ``speed`` and turned to ``R``, with limited force."""
         d, m, body, v0 = self.sim.data, self.sim.model, self.tool.body, self.vadr
         capped = lambda v, most: v * min(1.0, most / max(np.linalg.norm(v), 1e-12))
@@ -109,10 +107,10 @@ class Hand(SpoonOnly):
             tip, rot = self.spoon_pose()
             v = capped(speed + STIFF * (goal - tip), 0.3)
             w = capped(STIFF * (want * rot.inv()).as_rotvec(), 1.0)
-            d.xfrc_applied[body, :3] = capped(m.body_mass[body] * (v - d.qvel[v0:v0 + 3]) / DAMP, MAX_N)
+            d.xfrc_applied[body, :3] = capped(m.body_mass[body] * (v - d.qvel[v0:v0 + 3]) / DAMP, most)
             local = rot.inv().apply(w) - d.qvel[v0 + 3:v0 + 6]
             torque = rot.apply(inertia.apply(m.body_inertia[body] * inertia.inv().apply(local)) / DAMP)
-            d.xfrc_applied[body, 3:] = capped(torque, MAX_NM)
+            d.xfrc_applied[body, 3:] = capped(torque, twist)
 
         def after():
             self.touched()
@@ -130,9 +128,8 @@ class Hand(SpoonOnly):
     def touched(self):
         """Hook: called after every physics step."""
 
-    def move(self, goal, R, speed):
+    def move(self, bite):
+        """One step of the person and of the hand that follows ``bite``."""
         dt = self.sim.control_dt
-        front = self.front()
-        self.eater.step(front, np.linalg.norm(front - self.last) / dt, dt)
-        self.last = front
-        self.follow(*self.path.step(goal, R, speed, dt))
+        self.eater.step(self.front(), dt)
+        self.follow(*steer(bite, self.path, self.sim.data.time, dt, self.spoon_pose()[0]))
