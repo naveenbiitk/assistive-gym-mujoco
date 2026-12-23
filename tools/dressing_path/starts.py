@@ -82,6 +82,7 @@ class Ahead:
         d.mocap_pos[:], d.mocap_quat[:] = u.sim.data.mocap_pos, u.sim.data.mocap_quat
         self.sleeve = Rigid(u.sleeve, u.sim.data.site_xpos[u.ee_site].copy())
         d.qpos[u.robot_qadr] = q
+        self.share = 1.0                                                # how much of the asked movement the joints make in a step; the scene's servos make about 0.3 (card 357)
         self.sim, self.wrong, self.person = types.SimpleNamespace(model=u.sim.model, data=d), np.zeros(3), list(u.human_geoms)
         self.now()
 
@@ -99,7 +100,7 @@ class Ahead:
         m, d, u = self.sim.model, self.sim.data, self.u
         j = m.dof_jntid[u.robot_dofadr]
         adr, (lo, hi) = m.jnt_qposadr[j], m.jnt_range[j].T
-        q = d.qpos[adr] + np.clip(act, -1, 1) * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        q = d.qpos[adr] + self.share * np.clip(act, -1, 1) * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
         d.qpos[adr] = np.where(m.jnt_limited[j].astype(bool), np.clip(q, lo, hi), q)
         self.iteration += 1
         self.now()
@@ -121,6 +122,8 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     far the hand fell behind its path at most (m)."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
+    a.share = float(dict(m.split('=') for m in way.split('|')[1:]).get('share', 1.0))
+    t.whole = t.go_on = 0.0                                             # there is no cloth here to look at: the planned path, to its usual end
     a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
     a.now()
     clear, behind, move = 1.0, [0.0], t._move

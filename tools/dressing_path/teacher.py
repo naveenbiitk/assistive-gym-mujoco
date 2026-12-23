@@ -9,6 +9,7 @@ import mujoco
 import numpy as np
 
 from assistive_mujoco.envs.human_params import human_params
+from tools.dressing_path.ring import ring_up
 from tools.rl_teachers import DressingTeacher, _damped_pos_ik, _limit_norm, _unit
 
 PATHS = {
@@ -69,6 +70,9 @@ class PathTeacher(DressingTeacher):
         self.way_in = None
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
+        self.whole = 0.0                                         # sees how far the sleeve is by the whole ring (ring.py), not by the benchmark's two triangles, and stops by that (card 357)
+        self.go_on = 0.0                                         # at the end of the path it goes on by this share of the upper arm per step until the sleeve is up, at most 0.3 further (card 357)
+        self.on = 0.0                                            # how far it has gone on
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -83,7 +87,8 @@ class PathTeacher(DressingTeacher):
 
     def action(self):
         b = self.env
-        if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
+        up = ring_up(b)[0] if self.whole and self.up else up_the_arm(b.sleeve_state)
+        if not self.blind and (up >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
@@ -118,6 +123,9 @@ class PathTeacher(DressingTeacher):
             phase += s * (float(np.interp(now, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
+        if phase >= 2.0:
+            self.on = min(0.3, self.on + self.go_on)
+            reach += self.on
         longer = self.by_length * max(0.0, b.sleeve.LENGTH - 0.22) / 2      # else the end of a long sleeve is still on the fingers when the robot turns
         corner = elbow - (past + self.shift + longer) * along + lift + np.array([0, 0, self.higher])
         if phase <= 1.0:

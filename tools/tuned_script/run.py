@@ -84,6 +84,7 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    t.whole, t.go_on = more.get('whole', 0.0), more.get('go_on', 0.0)
     if 'wrist' in more:                                                 # the hand's place is measured apart from the rest, wrong by this much (m) in another direction
         e = np.random.default_rng([343, person]).normal(size=3)
         t.wrong = np.array([t.wrong, t.wrong, more['wrist'] * e / np.linalg.norm(e)])
