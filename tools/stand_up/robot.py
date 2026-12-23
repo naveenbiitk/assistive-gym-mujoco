@@ -35,6 +35,9 @@ def arm_spec():
         s.delete(a)
     for k in list(s.keys):
         s.delete(k)
+    for j, (rotor, drag) in enumerate(zip((0.2, 0.2, 0.15, 0.15, 0.1, 0.05, 0.05), (2, 2, 1.5, 1.5, 1, 0.5, 0.5))):      # the motors' own inertia and drag, seen through the gears: guesses, the model has none
+        s.joint('joint%d' % (j + 1)).armature = rotor
+        s.joint('joint%d' % (j + 1)).damping = [drag, 0, 0]
     G, b = mujoco.mjtGeom, s.body('link7')
     kw = dict(contype=16, conaffinity=1, rgba=[0.25, 0.27, 0.30, 1])
     b.add_geom(name='swivel', type=G.mjGEOM_CAPSULE, size=[0.018, 0, 0], fromto=[0, 0, 0.045, 0, 0, 0.045 + HOOK - 0.045], mass=0.35, **kw)
@@ -163,19 +166,28 @@ class Robot:
             self.way, self.Q, self.up, (self.load, self.room, self.miss) = z['way'], z['Q'], z['up'], z['n']
             return self.ready()
         seen = {k: who[k] for k in ('gender', 'height', 'thickness', 'seat', 'tuck', 'forward')}
-        s = scene_class(dict(seen, lean=0.65, quick=1.1, wait=0.0, strength=(1.5, 1.5), patience=9.0, grip=0.45))
-        way, bodies, share = [], [], []
+        for lean, quick in ((0.65, 1.1), (0.55, 1.3), (0.75, 1.3), (0.65, 1.6)):
+            s = scene_class(dict(seen, lean=lean, quick=quick, wait=0.0, strength=(1.5, 1.5), patience=9.0, grip=0.45))
+            way, bodies, share = [], [], []
 
-        def watch(s):
-            if s.k % 25 == 0:
-                way.append(s.point(3))
-                bodies.append(capsules(s.m, s.d, False))
-                share.append(s.wish.share())
-        s.step(5.0, None, watch)
+            def watch(s):
+                if s.k % 25 == 0:
+                    way.append(s.point(3))                             # noqa: B023
+                    bodies.append(capsules(s.m, s.d, False))           # noqa: B023
+                    share.append(s.wish.share())                       # noqa: B023
+            s.step(5.5, None, watch)
+            if min(share[-20:]) > 0.9:                                 # the imagined person really stands
+                break
         share, end = np.array(share), len(share) - 1
         k = [0] + [int(np.argmax(share >= x)) or end for x in (0.03, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9)] + [end]
         self.way = np.array([way[i] for i in k])
-        self.Q, self.load, self.room, self.miss = plan(self.way, [bodies[i] for i in k], np.full(len(k), 0.25 * s.will.weight), tries=more.get('tries', 12))
+        for seed in range(4):                                          # looks again when it is not happy with what it found
+            Q, load, room, miss = plan(self.way, [bodies[i] for i in k], np.full(len(k), 0.25 * s.will.weight), tries=more.get('tries', 12), seed=seed)
+            bad = max(load - 0.7, 0) + 10 * max(0.03 - room, 0) + 100 * max(miss - 0.003, 0) + 0.3 * max(np.abs(np.diff(Q, axis=0)).max() - 0.8, 0)
+            if seed == 0 or bad < best:                                # noqa: F821
+                best, self.Q, self.load, self.room, self.miss = bad, Q, load, room, miss
+            if best == 0:
+                break
         self.up = np.maximum.accumulate(self.way[:, 2] - self.way[0, 2])
         self.up += np.arange(len(k)) * 1e-6
         if keep:
@@ -219,12 +231,17 @@ class Robot:
             q = least_squares(lambda x: np.r_[(a.at(x) - self.way[0] - u * self.away) * 60, (x - q) * 0.3], q, bounds=(a.lo + 0.02, a.hi - 0.02), max_nfev=30).x      # noqa: B023
         self.q_out = q
         s.d.qpos[self.q[1]], s.d.qpos[self.q[0]] = q, MIRROR * q
-        self.goal = self.tips()
+        self.goal = self.tips()[0]
 
     def tips(self):
-        """Where the hooks are, from the joints' angles; right, left."""
-        d = self.s.d
-        return np.array([self.arm[k].at(d.qpos[self.q[k]]) for k in range(2)])
+        """Where the hooks are and how fast they move, from the joints' angles and speeds; right, left."""
+        d, p, v = self.s.d, [], []
+        for k in range(2):
+            a, J = self.arm[k], np.zeros((3, 7))
+            p.append(a.at(d.qpos[self.q[k]]))
+            mujoco.mj_jacSite(a.m, a.d, J, None, a.site)
+            v.append(J @ d.qvel[self.v[k]])
+        return np.array(p), np.array(v)
 
     def hook(self, s):
         """Reaches for the two handles and closes the hooks on them."""
@@ -255,7 +272,7 @@ class Robot:
             mujoco.mj_jacSite(a.m, a.d, J, None, a.site)
             mujoco.mj_fullM(a.m, a.d, M)
             Mi = np.linalg.inv(M)
-            L = np.linalg.inv(J @ Mi @ J.T + 1e-6 * np.eye(3))
+            L = np.linalg.inv(J @ Mi @ J.T + 5e-3 * np.eye(3))      # a little soft, so that a stretched arm stays calm
             x = a.d.site_xpos[a.site]
             if self.goal is not None:
                 f = L @ (400 * (self.goal[k] - x) - 40 * (J @ v))
@@ -264,7 +281,8 @@ class Robot:
             up = np.clip(x[2] - self.way[0, 2], 0, self.up[-1])
             want = np.array([np.interp(up, self.up, Q[:, j]) for j in range(7)]) if self.hooked else Q[0]
             N = np.eye(7) - J.T @ (L @ J @ Mi)
-            tau = a.d.qfrc_bias + J.T @ f + N @ (M @ (60 * (want - q) - 15 * v))
+            keep = np.clip(N @ (M @ (50 * np.clip(want - q, -0.3, 0.3) - 14 * v)), -0.3 * TOP, 0.3 * TOP)
+            tau = a.d.qfrc_bias - a.d.qfrc_passive + J.T @ f + keep
             tau -= 30 * np.sign(v) * np.maximum(np.abs(v) - 0.9 * FAST, 0)
             tau = np.clip(tau, -TOP, TOP)
             self.most[k] = np.maximum(self.most[k], np.abs(tau) / TOP)

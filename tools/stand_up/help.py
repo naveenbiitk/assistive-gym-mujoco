@@ -6,6 +6,7 @@ handles are when this person stands (from the length of the legs). Nobody tells 
 'lead'    the hands go their own way, forward and then up, at a set speed, stiff
 'ours'    see ``Ours``
 """
+import mujoco
 import numpy as np
 
 HANDS = (0, 3)                                                         # right side, left side
@@ -22,26 +23,33 @@ class Hands:
 
     def __init__(self, s, **more):
         self.s, self.more = s, more
-        self.p0 = self.at()
+        self.p0 = self.at()[0]
         self.rise = s.wish.z1 - s.wish.z0 + more.get('height_error', 0.0)
         self.weight = s.will.weight                                    # a scale in the seat or a nurse's note; +-5 % does not matter
         self.top = more.get('top', TOP) * self.weight / 2
-        self.last, self.v, self.t0 = self.p0.copy(), np.zeros((2, 3)), s.t0
+        self.v, self.t0 = np.zeros((2, 3)), s.t0
         self.f = np.zeros((2, 3))
         self.start()
 
     def at(self):
+        """Where the two hands are, and how fast they move. The robot knows both from its own joints."""
         s = self.s
-        return s.robot.tips() if s.robot is not None else np.array([s.point(n) for n in HANDS])      # the robot knows it from its own joints
+        if s.robot is not None:
+            return s.robot.tips()
+        p, v, o = [], [], np.zeros(6)
+        for n in HANDS:
+            p.append(s.point(n))
+            mujoco.mj_objectVelocity(s.m, s.d, mujoco.mjtObj.mjOBJ_XBODY, s.handle[n], o, 0)
+            v.append(o[3:] + np.cross(o[:3], p[-1] - s.d.xpos[s.handle[n]]))
+        return np.array(p), np.array(v)
 
     def start(self):
         pass
 
     def __call__(self, s):
-        dt = 0.01
-        p = self.at()
-        self.v += ((p - self.last) / dt - self.v) * 0.3
-        self.last = p.copy()
+        dt = 0.002
+        p, v = self.at()
+        self.v += (v - self.v) * 0.3                                   # a sensor's lag, 5 ms
         f = self.want(s.d.time - self.t0, p, self.v, dt)
         size = np.linalg.norm(f, axis=1, keepdims=True)
         f = f * np.minimum(1, self.top / np.maximum(size, 1e-9))

@@ -207,8 +207,8 @@ class Scene:
             if self.k % 5 == 0:
                 w.look(d)
                 w.think(self.wish.goal(d.time, 5 * DT))
-                if hands is not None:
-                    hands(self)
+            if hands is not None:
+                hands(self)
             d.qfrc_applied[w.bv[6:]] = w.act(DT)
             self.push()
             if self.robot is not None:
