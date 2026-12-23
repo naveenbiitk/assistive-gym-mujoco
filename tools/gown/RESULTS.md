@@ -85,7 +85,7 @@ Second test, the two arms, the same 40 people, 39 good with the arms as they wer
 - The strap closes by itself when the two corners are 20 cm apart or less. How the robot fastens it is not simulated; a stiff tab with a magnet (card 331) is one way.
 - The arms are told where the person's arms are (2 cm wrong) and see the gown's sleeves exactly, except in the 40 runs above.
 - The next step for the arms: use the links' true shape for the distance, not a tube, and keep the two arms off each other. Not done here, because the fourth test was to be the last.
-- One gown, one size. Ten seconds after letting go the sleeves rest at a third of the upper arm or more on both sides for 76 of the 120 people with the arms and 45 with the ideal hands, and at 60 percent, the card's first wish, for nobody. That is where a gown of this size hangs.
+- One gown, one size. For all ten seconds after letting go the sleeves stay at a third of the upper arm or more on both sides for 76 of the 120 people with the arms and 45 with the ideal hands, and at 60 percent, the card's first wish, for nobody. That is where a gown of this size hangs.
 - The cloth does not touch itself or the robot's links (it stays 20 cm from them). The person does not move apart from tremor. No real robot.
 
 ## Files
