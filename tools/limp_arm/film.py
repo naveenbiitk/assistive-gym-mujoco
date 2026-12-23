@@ -1,6 +1,6 @@
-"""MUJOCO_GL=egl python -m tools.limp_arm.film 1000200 out.gif [robot=1] [azimuth=150] [from=0] [to=99] [fast=4]
+"""MUJOCO_GL=egl python -m tools.limp_arm.film 1000200 out.gif [robot=1] [side=25] [from=0] [to=99] [fast=4]
 
-A person's run as a GIF: ``fast`` times real speed, ten pictures a second, from two sides beside each other."""
+A person's run as a GIF: ``fast`` times real speed, ten pictures a second."""
 import sys
 
 import imageio.v3 as iio
@@ -12,7 +12,7 @@ from tools.limp_arm.scene import draw
 
 
 class Film:
-    def __init__(self, sides=(150, 35), size=(430, 480), look=(0.22, -0.30, 0.90), away=1.55, down=-14, fast=4.0, start=0.0, end=1e9):
+    def __init__(self, sides=(25,), size=(720, 540), look=(0.25, -0.30, 0.90), away=1.45, down=-14, fast=4.0, start=0.0, end=1e9):
         self.sides, self.size, self.look, self.away, self.down, self.every, self.due, self.end, self.frames, self.pen = sides, size, look, away, down, fast / 10, start, end, [], None
 
     def light(self, m):
@@ -46,7 +46,7 @@ class Film:
 
 def main():
     way = settings(','.join(sys.argv[3:]))
-    f = Film(fast=way.pop('fast', 4), start=way.pop('from', 0), end=way.pop('to', 1e9), away=way.pop('away', 1.55))
+    f = Film(fast=way.pop('fast', 4), start=way.pop('from', 0), end=way.pop('to', 1e9), away=way.pop('away', 1.45), sides=(way.pop('side', 25),))
     if way.pop('robot', 0):
         from tools.limp_arm.robots import Arms as Way
     else:
