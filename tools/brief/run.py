@@ -5,7 +5,7 @@
     python -m tools.brief.run --summarize rows.csv
 
 'fixed': the numbers of Dot's scene, whoever stands there. 'follow': the same path moved with the measured hips and a brief of the size that
-fits. 'still' after a bar: the leg is not lifted. Other numbers: 'follow|high=0.02'.
+fits. 'taped': the brief of taped.py with a real cut, elastic and tape tabs. 'still' after a bar: the leg is not lifted. Other numbers: 'follow|high=0.02'.
 """
 import argparse
 import csv
@@ -121,6 +121,8 @@ def episode(job, watch=None):
     t0, (base, *more) = time.time(), way.split('|')
     who = draw(person) if person >= 0 else {}
     row = dict(person=person, way=way, good=0, error='')
+    if base == 'taped':
+        return taped(row, who, [x for x in more if x], watch, t0)
     try:
         u, still = usual(), 'still' in more
         more = dict((k, float(v)) for k, v in (x.split('=') for x in more if '=' in x))
@@ -137,6 +139,26 @@ def episode(job, watch=None):
         ok = put_on(s, d, more, watch)
         row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed=int(sum(s.d.eq_active[s.latch])), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
                    centre_z=round(float(s.d.flexvert_xpos[NY // 2 * NX + NX // 2][2]), 3), time=round(float(s.d.time), 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
+    except Exception as x:                                                                               # noqa: BLE001
+        row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+    row['seconds'] = round(time.time() - t0)
+    return row
+
+
+def taped(row, who, more, watch, t0):
+    """The brief of ``taped.py``: real cut, elastic, tape tabs. Good: on and still on 4 s after the last hand let go, at least 3 of 6 patches at each side, never above 10 N."""
+    from tools.brief.taped import Outline, Taped, put_on as put_taped, size_for
+    try:
+        still, more = 'still' in more, dict((k, float(v)) for k, v in (x.split('=') for x in more if '=' in x))
+        s = Taped(who, leg=not still)
+        size = size_for(Outline(s, s.hips[2] + 0.07).long / 2, more.get('room', 0.045))
+        s = Taped(who, size, leg=not still)
+        row.update({k: v if isinstance(v, str) else round(v, 3) for k, v in s.who.items()}, size=size)
+        s.kept_s = 0.0
+        ok = put_taped(s, more, watch)
+        mid = int(np.argmin(np.linalg.norm(s.flat, axis=1)))
+        row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
+                   centre_z=round(float(s.d.flexvert_xpos[mid][2]), 3), time=round(float(s.d.time), 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     row['seconds'] = round(time.time() - t0)

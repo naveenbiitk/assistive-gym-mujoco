@@ -48,7 +48,7 @@ class Scene:
         self.stage_peak, self.stage = {}, ''
 
     # ---------------------------------------------------------------- the scene
-    def build(self):
+    def cloth(self):
         v, f = garment(**self.brief)
         v = v + [-1.45, 0.07, 0.80]
         self.corner = [0, NX - 1, (NY - 1) * NX, NY * NX - 1]
@@ -73,7 +73,10 @@ class Scene:
         for k, (i, j) in enumerate(SIDES):
             e = s.add_equality(name='latch%d' % k, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='pad%d' % i, name2='pad%d' % j, active=False)
             e.solref, e.solimp = [0.025, 1], [0.9, 0.95, 0.002, 0.5, 2]
-        w = self.who
+        return s
+
+    def build(self):
+        s, w = self.cloth(), self.who
         self.joints = list(group_joints('right_leg'))
         pose = {k: math.radians(x) for k, x in STAND.items()}
         pose['j_right_hip_y'], pose['j_left_hip_y'] = math.radians(w['apart']), -math.radians(w['apart'])
@@ -102,21 +105,26 @@ class Scene:
         m, d = self.m, self.d
         self.act = np.array([m.actuator(servo_name(k)).id for k in self.joints])
         d.ctrl[self.act] = self.rest
+        self.human = np.array([g for g in range(m.ngeom) if m.geom(g).name.startswith(PREFIX) and (m.geom_contype[g] or m.geom_conaffinity[g])])
+        self.is_human, self.floor = np.zeros(m.ngeom + 1, bool), m.geom('floor').id
+        self.is_human[self.human] = True
+        self.bind_cloth()
+        self.foot = m.body(PREFIX + 'right_foot').id
+        self.foot0 = d.xpos[self.foot].copy()
+        mujoco.mj_forward(m, d)
+        g = m.geom(PREFIX + 'hips').id
+        self.hips, self.hips_r, self.hips_half = d.geom_xpos[g].copy(), float(m.geom_size[g][0]), float(m.geom_size[g][1])
+        self.leg_path()
+
+    def bind_cloth(self):
+        m, d = self.m, self.d
         self.tool, self.pad = [m.geom('tool%d' % i).id for i in range(4)], [m.geom('pad%d' % i).id for i in range(4)]
         self.padbody = [m.body('pad%d' % i).id for i in range(4)]
         self.hold, self.latch = [m.equality('hold%d' % i).id for i in range(4)], [m.equality('latch%d' % i).id for i in range(2)]
         for i in range(4):
             m.eq_data[m.equality('sewn%d' % i).id, :6] = 0
-        self.human = np.array([g for g in range(m.ngeom) if m.geom(g).name.startswith(PREFIX) and (m.geom_contype[g] or m.geom_conaffinity[g])])
-        self.is_human, self.floor = np.zeros(m.ngeom + 1, bool), m.geom('floor').id
-        self.is_human[self.human] = True
-        self.foot = m.body(PREFIX + 'right_foot').id
-        self.foot0 = d.xpos[self.foot].copy()
         mujoco.mj_forward(m, d)
         self.before, self.offset = d.geom_xpos[self.pad].copy(), np.zeros((4, 3))
-        g = m.geom(PREFIX + 'hips').id
-        self.hips, self.hips_r, self.hips_half = d.geom_xpos[g].copy(), float(m.geom_size[g][0]), float(m.geom_size[g][1])
-        self.leg_path()
 
     def leg_path(self, points=21):
         """The leg's joints for the foot going straight up by ``lift`` and level all the way."""
@@ -194,15 +202,23 @@ class Scene:
                     out['tab'] += x
         return out, touching
 
-    def move(self, name, target, seconds, leg=None, watch=None):
-        """The grippers go to ``target`` in ``seconds``, softly; ``leg`` (from, to) moves the leg along its path meanwhile. False: stopped, ``self.why`` says why."""
-        m, d, start, n = self.m, self.d, self.d.mocap_pos.copy(), int(round(seconds / self.m.opt.timestep))
+    def move(self, name, target, seconds, leg=None, watch=None, turn=None, until=None):
+        """The grippers go to ``target`` (or along ``target(u)``: places and directions) in ``seconds``, softly; ``leg`` (from, to) moves the leg along its path meanwhile, ``turn`` the grippers' directions (quaternions); ``until()`` ends it early. False: stopped, ``self.why`` says why."""
+        m, d, start, n, turn0 = self.m, self.d, self.d.mocap_pos.copy(), int(round(seconds / self.m.opt.timestep)), self.d.mocap_quat.copy()
         self.stage, top = name, dict(cloth=0.0, tab=0.0, tool=0.0, floor=0.0)
         self.stage_peak[name] = top
         for k in range(n):
             u = (k + 1) / n
             u = u * u * (3 - 2 * u)
-            d.mocap_pos[:] = start + (target - start) * u
+            if callable(target):
+                d.mocap_pos[:], d.mocap_quat[:] = target(u)
+            else:
+                d.mocap_pos[:] = start + (target - start) * u
+            if turn is not None:
+                for i in range(len(turn)):
+                    q = turn[i] if turn[i] @ turn0[i] >= 0 else -turn[i]
+                    q = turn0[i] + (q - turn0[i]) * u
+                    d.mocap_quat[i] = q / np.linalg.norm(q)
             if leg is not None and self.leg:
                 x = (leg[0] + (leg[1] - leg[0]) * u) * (len(self.path) - 1)
                 d.ctrl[self.act] = [np.interp(x, range(len(self.path)), self.path[:, j]) for j in range(len(self.joints))]
@@ -222,6 +238,8 @@ class Scene:
                 self.why = 'gripper on the person' if self.peak['tool'] > 1 else 'tab opened' if self.broken else 'cloth and tabs over 10 N'
                 return False
             if self.active is not None and d.eq_active[self.latch[self.active]]:
+                return True
+            if until is not None and until():
                 return True
         return True
 
