@@ -16,17 +16,19 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
-FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at')
+FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body')
 LOCKED = range(500000, 500300)                                          # for the one final test of all methods
 
 
 def several(jobs):
-    from tools.compare.sleeve import episode
-    return [episode(j) for j in jobs]
+    from tools.compare import others, sleeve
+    return [others.episode(j) if j[0] in others.TASKS else sleeve.episode(j) for j in jobs]
 
 
 def jobs_of(task, methods, people):
-    assert task == 'sleeve on', 'not yet: ' + task
+    if task != 'sleeve on':
+        from tools.compare.others import jobs
+        return [[j] for j in jobs(task, methods, people)]
     scenes = {}
     for p in people:                                                    # the robot changes with every person, the arm with every five: all 30 pairs come up
         scenes.setdefault((ROBOTS[p % 5], SIX[p // 5 % 6]), []).append(p)
@@ -39,19 +41,22 @@ def sign(b, w):
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, w) + 1)) / 2 ** n) if n else 1.0
 
 
-def summarize(path, against=None):
+def summarize(path, against='script'):
     with open(path) as f:
-        R = list(csv.DictReader(f))
-    names = sorted({r['method'] for r in R}, key=lambda m: -sum(int(r['good']) for r in R if r['method'] == m))
-    G = {(r['method'], r['person']): int(r['good']) for r in R}
-    against = against or ('script' if 'script' in names else names[0])
-    for m in names:
-        S = [r for r in R if r['method'] == m]
-        n, P = sum(int(r['good']) for r in S), [r['person'] for r in S if (against, r['person']) in G]
-        b, w = (sum(G[m, p] > G[against, p] for p in P), sum(G[m, p] < G[against, p] for p in P))
-        print('%-28s good %3.0f %% (%d of %d) | over 10 N %d, not up %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
-            m, 100 * n / len(S), n, len(S), sum(float(r['peak_n']) > 10 for r in S if not r['error']), sum(float(r['up']) < 0.6 for r in S if not r['error']), sum(bool(r['error']) for r in S), against, b, w, sign(b, w),
-            ' '.join('%s %d/%d' % (k, v, sum(r['robot'] == k for r in S)) for k, v in sorted(Counter({b: sum(int(r['good']) for r in S if r['robot'] == b) for b in {r['robot'] for r in S}}).items()))))
+        R = [r for r in csv.DictReader(f)]
+    for task in dict.fromkeys(r['task'] for r in R):
+        T = [r for r in R if r['task'] == task and not r['start']]      # a sleeve that was not on cannot come off
+        key = lambda r: (r['person'], r['cond'] if task == 'towel' else '')                              # noqa: E731
+        G = {(r['method'], key(r)): int(r['good']) for r in T}
+        names = sorted({r['method'] for r in T}, key=lambda m: -sum(int(r['good']) for r in T if r['method'] == m))
+        print('%s, body: %s' % (task, ', '.join({r['body'] for r in T})))
+        for m in names:
+            S = [r for r in T if r['method'] == m]
+            n, P = sum(int(r['good']) for r in S), [key(r) for r in S if (against, key(r)) in G]
+            b, w = (sum(G[m, p] > G[against, p] for p in P), sum(G[m, p] < G[against, p] for p in P))
+            by = {b: [int(r['good']) for r in S if (r['robot'] or r['cond']) == b] for b in sorted({r['robot'] or r['cond'] for r in S})}
+            print('  %-28s good %3.0f %% (%d of %d) | over 10 N %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
+                m, 100 * n / len(S), n, len(S), sum(float(r['peak_n'] or 0) > 10 for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
 
 
 def main():
@@ -73,7 +78,7 @@ def main():
         w = csv.DictWriter(f, FIELDS, restval='')
         w.writeheader()
         for some in pool.imap_unordered(several, jobs_of(a.task, a.methods.split(';'), people)):
-            w.writerows(dict(r, task=a.task) for r in some)
+            w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes') for r in some)
             f.flush()
     summarize(a.out)
 
