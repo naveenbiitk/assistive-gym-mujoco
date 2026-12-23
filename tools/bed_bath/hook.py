@@ -18,10 +18,12 @@ THICK = SINK + 0.010                                                   # from a 
 ROOM = 0.018                                                           # m, on every side of the thickest place of the arm
 NORMAL = dict(near=np.array([0, 1.0, 0]), side=np.array([-1.0, 0, 0]), far=np.array([0, -1.0, 0]))
 TILT = math.radians(30)
-OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm
+OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm, for an upper arm of 3.5 cm radius
 LATE = 0.24, 0.16                                                      # m from the shoulder
 BLEND = 0.16                                                           # m
+DEEP = 0.006                                                           # m: so deep the hand may dent the sponge
 AROUND = 0.10                                                          # m per rad
+LOSS, FINE = 30.0, 3.0                                                 # what a metre costs that the hook does not reach, all six lines together; the first way with a price below this is taken
 PUSH, THIN = 4.4, 0.043                                                # N, for an upper arm of this radius (m) or less
 
 
@@ -43,6 +45,7 @@ class Hook(pad.Pad):
         self.push = PUSH * min(1.45, max(1.0, (R / THIN) ** 1.5))        # a thicker arm is flatter: the same pressure needs more force
         self.half = h = R + ROOM                                       # from the hook's middle to each sponge
         self.middle = h + THICK                                        # from the palm to the hook's middle
+        self.behind = BACK + 2 * max(0.0, R - 0.035)                     # it turns round in front of the arm, so a thicker one needs more room
         f = self.carrier(s, 'washer', self.AT, [0.03, 0.01, 0.03])
         self.soft_mount(f)
         p = s.body('palm')
@@ -82,16 +85,18 @@ class Hook(pad.Pad):
         self.trunk = self.trunk + [self.m.geom('bed').id]              # the hook must not get stuck on the bed either
 
     def ends_of(self, face, roll, flip, lo, hi):
+        """From where to where along the arm it can go on this line: a bent hand beside the wrist would push the sponge away, and near the armpit the hook meets the trunk."""
         k = mujoco.MjData(self.m)
         k.qpos[:] = self.d.qpos
         k.qpos[self.mount] = 0
         pair = np.zeros(6)
-        for s in np.arange(hi, lo, -0.01):
+
+        def room(s, others):
             self.jump(k, *self.place(s, face, roll, flip))
             mujoco.mj_kinematics(self.m, k)
-            if min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in self.trunk) > 0.005:
-                return s
-        return lo
+            return min(mujoco.mj_geomDistance(self.m, k, a, b, 0.05, pair) for a in self.toolgeoms for b in others)
+        first = next((s for s in np.arange(lo, lo + 0.05, 0.005) if room(s, (self.gh, self.gw)) > -DEEP), lo + 0.05)
+        return first, next((s for s in np.arange(hi, lo, -0.01) if room(s, self.trunk) > 0.005), lo)
 
     stops, held, along = {}, False, None                               # line -> between where and where it stays there, when it notices on the way that it has no room further on
 
@@ -115,13 +120,14 @@ class Hook(pad.Pad):
             flip = bool(f)
             put = lambda *a, flip=flip, **k: self.place(*a, flip=flip, **k)
             if f == 0:
-                out.append(('it comes', 1.5, lambda u, put=put: put(mid, out=OUT, back=BACK * (1 - ease(u))), none, 0, None))
+                out.append(('it comes', 1.5, lambda u, put=put: put(mid, out=OUT, back=self.behind * (1 - ease(u))), none, 0, None))
             out.append(('it goes round the arm', 2.0, lambda u, put=put: put(mid, out=OUT * (1 - ease(u))), none, 0, None))
             at, turn, line = mid, 0.0, None
             for n, (face, roll) in enumerate(lines):
                 key = face, roll, flip
-                b = self.far_ends[key] = self.ends_of(face, roll, flip, lo, hi) - self.cut.get((key, 1), 0.0)
-                a, push = lo + self.cut.get((key, 0), 0.0), NORMAL[face] * self.push
+                a, b = self.ends_of(face, roll, flip, lo, hi)
+                b = self.far_ends[key] = b - self.cut.get((key, 1), 0.0)
+                a, push = a + self.cut.get((key, 0), 0.0), NORMAL[face] * self.push
                 pts = [(a, b)[(n + (abs(at - a) > abs(at - b))) % 2] for n in range(self.passes + 1)]
                 safe = min(max(at, lo + 0.05), hi - 0.12)
                 if abs(at - safe) > 0.005:
@@ -142,19 +148,19 @@ class Hook(pad.Pad):
             out.append(('it goes to the middle', max(0.6, 1.5 * span(at, mid) / 0.2), lambda u, put=put, key=key, at=at, turn=turn: put(blend(self.within(key, at), mid, u), roll=blend(turn, 0.0, u)), none, 0, key))
             out.append(('it leaves the arm', 2.0, lambda u, put=put: put(mid, out=OUT * ease(u)), none, 0, None))
             if f == 0:
-                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
+                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=self.behind * ease(u)), none, 0, None))
 
                 def turned(u):
-                    (x0, R), (x1, Q) = self.place(mid, out=OUT, back=BACK), self.place(mid, out=OUT, back=BACK, flip=True)
+                    (x0, R), (x1, Q) = self.place(mid, out=OUT, back=self.behind), self.place(mid, out=OUT, back=self.behind, flip=True)
                     q, w = np.zeros(4), np.zeros(3)                    # a half turn, and what is left to the other half's own turn about the arm
                     mujoco.mju_mat2Quat(q, (Q @ (about(R[:, 1], self.turns * math.pi) @ R).T).ravel())
                     mujoco.mju_quat2Vel(w, q, 1.0)
                     n = np.linalg.norm(w)
                     return x0 + (x1 - x0) * ease(u), (about(w / n, n * ease(u)) if n > 1e-6 else np.eye(3)) @ about(R[:, 1], self.turns * math.pi * ease(u)) @ R
                 out.append(('it turns round', self.slow, turned, none, 0, None))
-                out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=BACK * (1 - ease(u)), flip=True), none, 0, None))
+                out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=self.behind * (1 - ease(u)), flip=True), none, 0, None))
             else:
-                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
+                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=self.behind * ease(u)), none, 0, None))
         return out
 
     def ready(self, x, R, watch):
@@ -163,8 +169,38 @@ class Hook(pad.Pad):
         mujoco.mj_forward(self.m, self.d)
         return True
 
+    def look(self, hint=None):
+        """What the washing would cost with the arm held as it is now, and how it would be done."""
+        self.segments()
+        S, E, W = self.seen()
+        full = np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
+        return LOSS * sum(full - x for x in self.far_ends.values()), None
+
+    def settle(self, watch):
+        """Looks how much of the arm it would reach, and holds the arm another way when that is not enough."""
+        self.prices, now, best = [], 0, (9e9, None, 0)
+        for n, way in enumerate(self.directions()):
+            if n:
+                if not self.hold_elsewhere(*way, watch):
+                    if self.why:
+                        return False
+                    self.prices.append(None)
+                    continue
+                now = n
+            price, how = self.look()
+            self.prices.append(round(float(price), 1))
+            best = min(best, (price, how, n), key=lambda x: x[0])
+            if price < FINE:
+                return True
+        if best[2] != now:
+            if not self.hold_elsewhere(*self.directions()[best[2]], watch):
+                self.why = self.why or 'it finds no way back'
+                return False
+            self.look(best[1])
+        return True
+
     def wash(self, watch=None):
-        if not self.ready(*self.segments()[0][2](0.0), watch):
+        if not self.settle(watch) or not self.ready(*self.segments()[0][2](0.0), watch):
             return False
         self.old, self.new, parts = None, None, self.segments()
         for name, seconds, where, push, heading, _ in parts:

@@ -14,6 +14,7 @@ import arm
 import hands
 import hook
 from hands import TICK, ease
+from hook import LOSS
 from scene import BED, EDGE, ROUND, SETTLE, cross
 
 STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad: the joints' position control
@@ -21,9 +22,10 @@ INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, 
 ROTOR = 0.05                                                           # kg m2
 CAREFUL = 0.8                                                          # of the joints' top speeds
 PAYLOAD = 1.2                                                          # kg: the gripper's motor, force sensor and mount; and the cuff's
-WASH = dict(base=(-0.953, 0.462, 1.008), long=0.053, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
-            start=(-1.34, 1.55, -2.319, 1.51, -0.36, -1.726, -1.058), home=(0.72, -1.7, -2.1, 1.05, -0.45, -1.8, -1.1))
-HOLD = dict(base=(-0.724, 0.741, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
+WASH = dict(base=(-0.879, 0.478, 1.026), long=0.075, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
+            start=(1.85, -1.50, 0.53, 1.35, -0.23, -1.85, -1.15), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))
+WIDE = dict(base=(-1.066, 0.307, 1.071), long=0.18, start=(2.05, -1.48, 0.55, 1.2, -0.1, -1.8, -1.5), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))           # beside a very broad person its stand is wheeled further out
+HOLD = dict(base=(-0.712, 0.775, 0.664), long=0.160, down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
             home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))
 UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the gripper on the flange: its y (towards the limb) is the flange's z
 
@@ -36,7 +38,7 @@ class Robot:
         yaw = math.atan2(0.30 - base[1], -0.45 - base[0])
         self.B = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
         self.rest = np.array(rest, float)
-        self.k = arm.Kinematics(long, turn)
+        self.k = arm.Kinematics(long, turn, () if spin else np.arange(0.03, long - 0.03, 0.04))
 
     def build(self, s):
         x, y, z = self.base
@@ -61,8 +63,11 @@ class Robot:
         s.attach(child, prefix=self.name + '/', frame=f)
         q = hands.quat(self.turn)
         t = s.body(self.name + '/link7').add_body(name=self.name + '_flange', pos=[0, 0, arm.FLANGE + self.long], quat=q, gravcomp=1.0)
-        t.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, fromto=[*(self.turn.T @ [0, 0, -self.long]), *(self.turn.T @ [0, 0, -0.01])], size=[0.028, 0, 0], mass=PAYLOAD, contype=0, conaffinity=0,
+        t.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, fromto=[*(self.turn.T @ [0, 0, -self.long]), *(self.turn.T @ [0, 0, -0.01])], size=[arm.THICK, 0, 0], mass=PAYLOAD, contype=0, conaffinity=0,
                    rgba=[0.25, 0.27, 0.30, 1])
+        if not self.spin and self.long > 0.095:                        # its handle touches things like the arm's links do
+            t.add_geom(name=self.name + '_handle', type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*(self.turn.T @ [0, 0, 0.04 - self.long]), *(self.turn.T @ [0, 0, -0.05])], size=[arm.THICK, 0, 0], mass=0,
+                       contype=8, conaffinity=1 | 8, rgba=[0, 0, 0, 0])
         return t
 
     def bind(self, m):
@@ -70,7 +75,7 @@ class Robot:
         self.adr, self.dof = np.array([x.qposadr[0] for x in j]), np.array([x.dofadr[0] for x in j])
         self.act = np.array([m.actuator('%s/joint%d' % (self.name, i + 1)).id for i in range(7)])
         self.kv = -m.actuator_biasprm[self.act, 2]
-        self.links = [g for g in range(m.ngeom) if m.geom(g).name == '' and m.body(m.geom_bodyid[g]).name.startswith(self.name + '/') and m.geom_contype[g]]
+        self.links = [g for g in range(m.ngeom) if m.geom(g).name == '' and m.body(m.geom_bodyid[g]).name.startswith(self.name + '/') and m.geom_contype[g] or m.geom(g).name == self.name + '_handle']
         self.q0 = self.q1 = self.last = None
         self.load, self.tick, self.tried, self.off = np.zeros(6), 0, np.zeros(7), 0.0
 
@@ -145,13 +150,14 @@ OPTIONS = [(0.0, 0.35, LONG), (0.0, 0.15, SHORT), (0.0, 0.35, SHORT), (0.3, 0.50
 OPTIONS += [(side, lean, where) for side in (0.0, 0.2, 0.3, 0.4, 0.6, -0.2, -0.4) for lean, where in ((0.35, LONG), (0.35, SHORT), (0.15, SHORT), (0.50, LONG), (0.50, SHORT))]
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
 FIRST, MOST = 5, 14                                                              # it always thinks through the first ones, and then those that reach most of the skin, so many in all
-LOSS, UNSURE = 30.0, 9.0                                               # what a metre that the hook does not reach costs, all six lines together; and it does not start with a plan worse than this
+UNSURE = 9.0                                                           # it does not start with a plan worse than this
 GIVES = 1 / hands.GENTLE + 0.0035                                      # m/N: where it presses, the soft mount gives way, and the sponge
 PATIENCE = 12                                                          # hundredths of a second that it waits for room, as a trembling arm may give it a moment later
 NEAREST = 0.005                                                        # m: it makes no move that brings a link nearer than this to the person, the bed or the other robot
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
 TOUCH = 0.005                                                          # m: nearer than this counts as a contact
-ROOM = 0.015                                                           # m: so far every link stays from the person, the bed and the other robot
+DODGE = 0.03                                                           # m: with less room than this it swings its elbow away
+ROOM = 0.010                                                           # m: so far every link stays from the person, the bed and the other robot
 
 
 def person(b):
@@ -278,9 +284,24 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
             rods = arm_rods if not more or more[0] is None else more[0]
             q, e, n = robot.step(q, x, R, dt, max(2, round(dt / 0.12)), lim, last is not None and np.abs(last - x).max() < 1e-7)
             last = x
-            k.fk(q)
-            P = k.d.geom_xpos @ robot.B.T + robot.base
-            room, far = rooms(robot, P, body, rods, other)
+            def look(q):
+                k.fk(q)
+                room, far = rooms(robot, k.d.geom_xpos @ robot.B.T + robot.base, body, rods, other)
+                return room, far, min(far, float(room[1:].min()))
+            room, far, least = look(q)
+            if least < DODGE:                                          # little room: it swings its elbow to the side where there is more
+                for a in (0.12, 0.12, 0.12, 0.06):
+                    v = k.spare(q)
+                    tries = []
+                    for sign in (1, -1):
+                        p, ep, np_ = robot.step(np.clip(q + sign * a * v, -lim + 0.03, lim - 0.03), x, R, dt, 1, lim, True)
+                        tries.append((look(p), p, ep, np_))
+                    t = max(tries, key=lambda t: t[0][2] - 2 * max(0.0, t[2] - 0.004))
+                    if t[0][2] - 2 * max(0.0, t[2] - 0.004) < least - 2 * max(0.0, e - 0.004) + 1e-4:
+                        break
+                    (room, far, least), q, e, n = t
+                    if least > DODGE:
+                        break
             if other is not None:
                 K.append(far < min(ROOM, float(room[1:].min())))
                 room[1] = min(room[1], far)
@@ -322,7 +343,8 @@ class TwoRobots:
             self.down = pointing(HOLD['down'])
             self.holds = r = Robot('holder', HOLD['base'], HOLD['long'], np.eye(3), HOLD['rest'], spin=True)
         else:
-            self.washes = r = Robot('washer', WASH['base'], WASH['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
+            self.stand = {**WASH, **WIDE} if self.who['thickness'] > hands.BROAD else WASH
+            self.washes = r = Robot('washer', self.stand['base'], self.stand['long'], UPRIGHT @ hands.about(np.array([0, 1.0, 0]), WASH['clock']), WASH['rest'])
         return r.build(s)
 
     def bind_holder(self):
@@ -334,7 +356,7 @@ class TwoRobots:
     def bind_carrier(self):
         self.thoughts = []
         self.washes.bind(self.m)
-        self.washes.put(self.d, np.array(WASH['home']))
+        self.washes.put(self.d, np.array(self.stand['home']))
         self.flange_w = self.m.body('washer_flange').id
         self.is_robot = np.zeros(self.m.ngeom + 1, bool)
         self.is_robot[self.holds.links + self.washes.links] = True
@@ -493,12 +515,17 @@ class TwoRobots:
         self.at = lambda u: a + np.array([0, 0, 0.20]) * u
         return self.run('the robot leaves the hand', 2.0, watch)
 
-    def ready(self, x, R, watch):
-        """Think first: from which side, where to stop, where to come to the arm; then go to the start."""
+    def before_moving(self, way, seconds):
+        ok = self.think_hold([(seconds, lambda u: way(ease(u)), True)])
+        return ok and self.thoughts[-1] < UNSURE
+
+    def look(self, hint=None):
+        """Think first: from which side, where to stop, where to come to the arm. ``hint``: how it was best before, when only that is worth a thought."""
         body, rods, r = person(self), limb(self), self.washes
         self.holds.plan, self.down = None, self.holds.B @ self.holds.k.fk(self.holds.q1)[1]                                             # the other one just holds still now
         self.holds.k.fk(self.d.qpos[self.holds.adr])
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
+        self.around = body, other
         self.turns, self.passes = WASH['turns'], 1
         S, E, W = self.seen()
         full = np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
@@ -518,7 +545,7 @@ class TwoRobots:
             take(four, cut, enter)
             for _ in range(TRIES):
                 way = samples(self, 0.4)
-                o = think(r, way, body, rods, other, starts=[np.array(WASH['start'])])
+                o = think(r, way, body, rods, other, starts=[np.array(self.stand['start'])])
                 short, move, c = {}, 0.0, np.zeros(4)
                 if o[1] is not None:                                   # where it has no room it stops a little earlier, or comes to the arm at another place
                     for m, (cost, robot, (_, x, _, _, _, line)) in enumerate(zip(o[4], o[5], way)):
@@ -544,22 +571,29 @@ class TwoRobots:
                 for k, v in short.items():
                     self.cut[k] = self.cut.get(k, 0.0) + v
         far = [sorted(range(FIRST, len(OPTIONS)), key=lambda n: least[n][h]) for h in (1, 3)]
-        for n in [*range(FIRST), *dict.fromkeys(n for two in zip(*far) for n in two)][:MOST]:
+        if hint:
+            trial(*hint)
+            far, part = [[], []], [{} for _ in range(4)]
+        for n in [] if hint else [*range(FIRST), *dict.fromkeys(n for two in zip(*far) for n in two)][:MOST]:
             if any(least[n][h] + 0.3 < min((v[0] for v in part[h].values()), default=9e9) for h in range(4)):                                 # otherwise it cannot get better than what it has
                 trial((n,) * 4, {}, type(self).enter)
         orders = [sorted(p, key=lambda n: p[n][0]) for p in part]      # and then the best ways for the four parts together, also with a second best one
-        for four in [tuple(o[0] for o in orders)] + [tuple(o[min(1, len(o) - 1)] if h == k else o[0] for h, o in enumerate(orders)) for k in range(4)]:
+        for four in [] if hint else [tuple(o[0] for o in orders)] + [tuple(o[min(1, len(o) - 1)] if h == k else o[0] for h, o in enumerate(orders)) for k in range(4)]:
             if len(set(four)) > 1 and sum(p[n][0] for p, n in zip(part, four)) < best[0] - 0.5:
                 trial(four, {k: v for p, n in zip(part, four) for k, v in p[n][1].items()}, part[0][four[0]][2])
         o = best[1]
         take(*best[2])
-        self.price = best[0]
         self.thought, self.worst, self.passes = o[0], o[3], type(self).passes
-        if o[0] > UNSURE:
+        return best[0], best[2]
+
+    def ready(self, x, R, watch):
+        """It goes to the start of the washing, if it found a way."""
+        (body, other), rods, r = self.around, limb(self), self.washes
+        if self.thought > UNSURE:
             self.why = 'the robot finds no way with enough room'
             return False
         way = samples(self, 0.2)
-        o = think(r, way, body, rods, other, starts=[np.array(WASH['start'])])
+        o = think(r, way, body, rods, other, starts=[np.array(self.stand['start'])])
         if o[1] is None:
             self.why = 'the robot finds no way with enough room'
             return False
@@ -584,7 +618,7 @@ class TwoRobots:
 
     def leave(self, watch):
         self.where, self.wash_goal, self.heading, self.washes.plan = None, None, 0, None
-        a, b = self.washes.q1.copy(), np.array(WASH['home'])
+        a, b = self.washes.q1.copy(), np.array(self.stand['home'])
         self.joint_goal = lambda u: a + (b - a) * ease(u)
         ok = self.run('it goes away', max(1.5, 1.6 * np.max(np.abs(b - a) / (arm.FASTEST * CAREFUL))), watch)
         self.joint_goal = None
@@ -597,7 +631,7 @@ class TwoRobots:
         return dict(ok=bool(ok and done), why=self.why, **self.score())
 
     def score(self):
-        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in self.how or () for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), holds=self.thoughts, stops=len(self.stops), waits=self.washes.waits,
+        return dict(super().score(), bump=round(self.bump, 1), clash=round(self.clash, 1), how=[[round(float(h[0] - WASH['approach']), 1), h[1]] for two in self.how or () for h in two], thought=round(float(getattr(self, 'thought', -1)), 2), holds=self.thoughts, prices=getattr(self, 'prices', []), stops=len(self.stops), waits=self.washes.waits,
                     motor=round(100 * float(max(self.holds.tried.max(), self.washes.tried.max()))))
 
 

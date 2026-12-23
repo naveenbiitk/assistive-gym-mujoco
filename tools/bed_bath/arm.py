@@ -10,6 +10,7 @@ FLANGE = 0.045                                                         # m, from
 TORQUE = np.array([320, 320, 176, 176, 110, 40, 40.0])                 # Nm, the limits in KUKA's data sheet
 FASTEST = np.radians([85, 85, 100, 75, 130, 135, 135.0])               # rad/s, the same
 CONE = (0.5, 0.8)                                                      # rad: a round cuff may be tilted this far
+THICK = 0.028                                                          # m, the handle's radius
 LIMIT = np.radians([170, 120, 170, 120, 170, 120, 175.0])
 
 
@@ -23,14 +24,17 @@ def load():
 
 
 class Kinematics:
-    """The arm alone, its base at the origin, with a tool ``length`` metres in front of the flange, turned by ``turn`` (a rotation matrix from tool to flange)."""
-    def __init__(self, length, turn=np.eye(3)):
+    """The arm alone, its base at the origin, with a tool ``length`` metres in front of the flange, turned by ``turn`` (a rotation matrix from tool to flange).
+    ``handle``: places along the tool's handle, m from the flange, that must not touch anything either."""
+    def __init__(self, length, turn=np.eye(3), handle=()):
         s = load()
         for g in list(s.geoms):
             if g.type == mujoco.mjtGeom.mjGEOM_MESH:
                 s.delete(g)
         for x in list(s.meshes):
             s.delete(x)
+        for z in handle:
+            s.body('link7').add_geom(type=mujoco.mjtGeom.mjGEOM_SPHERE, pos=[0, 0, FLANGE + z], size=[THICK, 0, 0])
         q = np.zeros(4)
         mujoco.mju_mat2Quat(q, np.asarray(turn, float).ravel())
         s.body('link7').add_body(name='tool', pos=[0, 0, FLANGE + length], quat=q)
@@ -44,6 +48,12 @@ class Kinematics:
         mujoco.mj_kinematics(self.m, self.d)
         mujoco.mj_comPos(self.m, self.d)
         return self.d.xpos[self.tool].copy(), self.d.xmat[self.tool].reshape(3, 3).copy()
+
+    def spare(self, q):
+        """The motion of the joints that swings the elbow and leaves the tool where it is."""
+        self.fk(q)
+        mujoco.mj_jacBody(self.m, self.d, self.jp, self.jr, self.tool)
+        return np.linalg.svd(np.vstack([self.jp, self.jr]))[2][-1]
 
     def move(self, q, x, R, rest, spin=False, most=None, damp=0.02, share=1.0, limit=LIMIT, pull=0.03):
         """One step from ``q`` towards the place ``x``, ``R``. ``spin``: the tool is a round cuff: its turn about its own direction (the flange's z) is free, and that direction may be off by ``CONE``. ``most``: largest change of a joint; ``share``: how much of the slow drift to a good posture."""

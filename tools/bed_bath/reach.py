@@ -38,7 +38,7 @@ def one(number):
     s = np.arange(c.FROM, np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - c.armpit, 0.01)
     best = np.zeros((pad.LINES, len(s)), bool)
     for stem in STEMS:
-        w = robots.WASH
+        w = b.stand
         r = robots.Robot('washer', w['base'], stem, robots.UPRIGHT @ hands.about(np.array([0, 1.0, 0]), w['clock']), w['rest'])
         for n in range(pad.LINES):
             way = [(0.1, *c.place(x, 0.0, n * 2 * math.pi / pad.LINES), True, None, None) for x in s]

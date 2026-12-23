@@ -84,7 +84,7 @@ class Bath:
         lie = b.settle(np.zeros(41) if w['noise'] is None else w['noise'], steps=800)
         pose = dict(zip(b.hinge_names, lie.q))
         self.joints = list(group_joints('right_arm'))
-        s = mujoco.MjSpec.from_string('''<mujoco><compiler angle="radian"/><option timestep="%g" integrator="discrete" solver="Newton" iterations="30" cone="elliptic"/>
+        s = mujoco.MjSpec.from_string('''<mujoco><compiler angle="radian"/><option timestep="%g" integrator="discrete" solver="Newton" iterations="50" cone="elliptic" impratio="100"/>
 <visual><global offwidth="1280" offheight="960"/><headlight ambient=".5 .5 .5" diffuse=".4 .4 .4" specular="0 0 0"/></visual>
 <asset><texture name="sky" type="skybox" builtin="gradient" rgb1=".95 .97 .99" rgb2=".84 .89 .94" width="128" height="128"/></asset>
 <worldbody><light pos="-1 -2 3" dir=".2 .4 -1" diffuse=".5 .5 .5"/>

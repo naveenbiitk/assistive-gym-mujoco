@@ -8,7 +8,10 @@ import hug
 from scene import BED, EDGE, PREFIX, SETTLE, Bath, cross, frame, quat
 
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
-LIFT = dict(up=math.radians(55), out=math.radians(95), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
+FAR = 0.80                                                             # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
+BROAD = 1.22                                                           # a person so many times as thick as the usual one counts as very broad
+HOLDS = [(55, 95), (48, 95)]                      # degrees, how far up and out the arm can be held; the first is right for most
+LOWER = [(40, 95), (30, 95), (48, 95)]                       # beside a high chest there is more room at the armpit when the arm is held lower
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
 STRAIGHT, PULL, MORE = math.radians(15), 50.0, 20.0                    # then it pulls gently until the elbow is as straight as this, or it feels this force, or for a heavy arm this much more than its weight (N)
 GENTLE = 400.0                                                         # N/m: the soft mount between gripper and hand
@@ -118,11 +121,14 @@ class Lifted(Bath):
             self.hold_now = float(np.linalg.norm(self.d.efc_force[rows]))
             self.hold_peak = max(self.hold_peak, self.hold_now)
 
+    def directions(self):
+        return LOWER if self.who['thickness'] > BROAD else HOLDS
+
     def lift_goal(self):
         S, E, W = self.seen()
         self.long = L = np.linalg.norm(S - E) + np.linalg.norm(E - W) + self.rh
-        u, o = LIFT['up'], LIFT['out']
-        return S + LIFT['far'] * L * np.array([-math.sin(o) * math.cos(u), -math.cos(o) * math.cos(u), math.sin(u)])
+        u, o = np.radians(self.directions()[0])
+        return S + FAR * L * np.array([-math.sin(o) * math.cos(u), -math.cos(o) * math.cos(u), math.sin(u)])
 
     aside = 0.0                                                        # the hand can go up and down further towards the person's feet, where a robot needs that
 
@@ -149,13 +155,7 @@ class Lifted(Bath):
             return False
         self.laid = a = self.d.geom_xpos[self.gh].copy()
         self.path, self.lay = self.round_shoulder(a, b), self.seen()
-        given = [0.0]
-
-        def lightly(x):                                                # an elbow that will not bend this way is not pushed: then the hand goes round the shoulder further out
-            S = self.seen()[0]
-            v = (x - S) / np.linalg.norm(x - S)
-            given[0] += 0.05 * max(0.0, (self.d.geom_xpos[self.gh] - x) @ v - given[0] - LIGHT)
-            return x + given[0] * v
+        lightly = self.lightly()
         self.at = lambda u: lightly(self.path(u))
         if not self.run('the arm is lifted', 4.0, watch):
             return False
@@ -180,6 +180,44 @@ class Lifted(Bath):
         self.up = b + done[0] * u
         self.at = lambda _: self.up
         return self.run('the arm comes to rest', 0.5, watch)
+
+    def lightly(self):
+        """An elbow that will not bend this way is not pushed: then the hand goes round the shoulder further out."""
+        given = [0.0]
+
+        def at(x):
+            S = self.seen()[0]
+            v = (x - S) / np.linalg.norm(x - S)
+            given[0] += 0.05 * max(0.0, (self.d.geom_xpos[self.gh] - x) @ v - given[0] - LIGHT)
+            return x + given[0] * v
+        return at
+
+    def hold_elsewhere(self, up, out, watch):
+        """Leads the lifted arm round the shoulder to another direction (degrees)."""
+        S, a, up, out = self.seen()[0], self.up.copy(), math.radians(up), math.radians(out)
+        r = np.linalg.norm(a - S)
+        p, q = (a - S) / r, np.array([-math.sin(out) * math.cos(up), -math.cos(out) * math.cos(up), math.sin(up)])
+        w, lightly = math.acos(np.clip(p @ q, -1, 1)), self.lightly()
+        if w < 0.01:
+            return True
+
+        def way(u):
+            return S + r * (math.sin((1 - u) * w) * p + math.sin(u * w) * q) / math.sin(w)
+        seconds = max(1.5, 1.5 * w * r / 0.15)
+        if not self.before_moving(way, seconds):
+            return False
+        self.at = lambda u: lightly(way(u))
+        if not self.run('the arm is held another way', seconds, watch):
+            return False
+        self.at = lambda _: lightly(way(1.0))
+        if not self.run('the arm comes to rest', 0.5, watch):
+            return False
+        self.up = up = lightly(way(1.0))
+        self.at = lambda _: up
+        return True
+
+    def before_moving(self, way, seconds):
+        return True
 
     def bend(self):
         S, E, W = self.seen()
