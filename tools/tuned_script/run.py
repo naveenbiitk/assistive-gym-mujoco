@@ -102,6 +102,20 @@ def other_arm(u, person, more):
                                  tremors=more.get('tremor', 0.0) * np.random.default_rng([347, person]).uniform(-wide, wide, size=n)))
 
 
+def other_mount(u, more):
+    """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m)."""
+    if u.robot.placement != 'wheelchair':
+        return
+    move, usual = np.array([more.get('out', 0.0), -more.get('front', 0.0), -more.get('down', 0.0)]), type(u)._simulator
+
+    def moved(*a, **kw):                                                # at every reset, in the model the scene takes for this person
+        sim = usual(u, *a, **kw)
+        base = next(b for b in range(sim.model.nbody) if sim.model.body(b).name.startswith('robot/'))         # the first one is its base
+        sim.model.body_pos[base] = np.add(type(u).robot_base_pose(u.robot)[0], move)
+        return sim
+    u._simulator = moved
+
+
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
@@ -110,6 +124,7 @@ def episode(job):
         env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         arm = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None
+        other_mount(env.unwrapped, more)
         if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
             from tools.dressing_path.starts import best_start
             best_start(env, person, way, x, look[0], arm)
