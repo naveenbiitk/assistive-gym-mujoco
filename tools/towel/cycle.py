@@ -36,6 +36,7 @@ class Moves:
     high: float = 1.09                     # and carry at least this high, m
     lift: float = 1.05                     # the first hand lifts the edge to this height for the second, m
     spare: float = 0.010                   # and this one on the way to the edge, by plan, m
+    chin: float = 0.02                     # and it stays this much farther from the chin than the first time, m
     over: float = 0.05                     # laid again, the edge is this far past the target's end, m
     foot: float = 0.30                     # the folded towel ends this far before the mattress does, m
     flat: float = 0.85                     # folded back, its two edges are at least this share of its length apart
@@ -44,6 +45,7 @@ class Moves:
     tight: float = 1.1                     # distance of the hands while they carry, as a share of the towel between them
     lay: float = 0.20                      # let go this far above the mattress, m
     noslip: int = 10                       # MuJoCo's extra friction steps. With 0, as in card 338, a towel that nobody touches creeps 2 to 21 cm in 20 s
+    alone: bool = True                     # one hand does it if the other finds no place
     wash: float = 3.0                      # seconds between two moves
 
 
@@ -355,17 +357,19 @@ class Cycle(Lay):
         return abs(float(np.median(V[:, -1, 1]) - np.median(V[:, 0, 1]))) >= self.moves.flat * self.way.length
 
     def laid(self, row):
-        """The edge ``row`` that leads is where it belongs: the target is covered and the edge past its end, or it may not go farther (the chin, or well past the feet)."""
-        A, V = self.area, self.towel()[:, row]
-        k = np.argsort(V[:, 0])
-        y = lambda x: np.interp(x + self.off[0], V[k, 0], V[k, 1]) - self.off[1]                          # noqa: E731
+        """The edge ``row`` that leads is where it belongs: past the target's end; or it may not go farther, because the chin is there or because the other edge would come off the target."""
+        A, V = self.area, self.towel()
+        def y(k, x):
+            e = V[np.argsort(V[:, k, 0]), k]
+            return np.interp(x + self.off[0], e[:, 0], e[:, 1]) - self.off[1]
+        rest = self.ny - 1 - row
         if self.target == 'lower legs':
-            past, end = float((A.low - y(A.chin_x)).min()), min(0.25, A.low - BED_END)
+            past, left, end = float((A.low - y(row, A.chin_x)).min()), float((y(rest, A.chin_x) - A.top_end).min()), min(0.25, A.low - BED_END)
         else:
-            past, end = float((y(A.chin_x) - A.top_end).min()), 9.0
-            if float((A.face[1] - y(A.face[0])).min()) <= self.way.chin:
+            past, left, end = float((y(row, A.chin_x) - A.top_end).min()), float((A.low - y(rest, A.chin_x)).min()), 9.0
+            if float((A.face[1] - y(row, A.face[0])).min()) <= self.way.chin + self.moves.chin:
                 return True
-        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97
+        return past >= end or past >= self.moves.over and A.look()[0] >= 0.97 or past >= 0 and left <= past
 
     # the whole
     def run(self, watch=None):
@@ -396,7 +400,7 @@ class Cycle(Lay):
                 self.release('off')
                 out['done'] = 'taken off'
                 raise Cannot('')
-            lead = self.take('take 1', away, [(ahead, away), (other, -away)])
+            lead = self.take('take 1', away, [(ahead, away), (other, -away)], alone=w.alone)
             tail = other if lead == ahead else ahead
             far = lambda: (lead == ahead or self.straight()) and self.bared() and max(self.pick(i, tail, -away, enough=w.spare + 0.01)['room'] for i in range(2)) >= w.spare + 0.01  # noqa: E731
             self.carry(float(A.face[1].min()) - 0.12 if legs else -1.9, 'fold back', stop=far, rest=BED_END + w.foot)
@@ -404,12 +408,13 @@ class Cycle(Lay):
             self.log = 'fold stopped %s: led edge y %.2f, resting edge y %.2f' % (self.stopped, np.median(self.towel()[:, lead, 1]), np.median(self.towel()[:, tail, 1]))
             self.release('bare')
             out['done'] = 'folded'
-            self.take('take 2', -away, [(tail, -away)])
+            self.take('take 2', -away, [(tail, -away)], alone=w.alone)
             self.carry(-1.6 if legs else 0.6, 'lay again', stop=lambda: self.laid(tail))
             self.release('covered')
             out['done'] = 'laid again'
             self.take('take 3', -1, [(tail, -1), (lead, 1)] if legs else [(lead, -1), (tail, 1)], alone=True)
-            self.carry(-1.29 - self.way.length, 'take off')               # onto the tray
+            L = self.way.length
+            self.carry(-1.29 - (L if self.between else np.hypot(L, 0.1 * self.nx)), 'take off', rest=-1.29 - L)       # onto the tray; with one hand far enough that the last corner is off too
             self.release('off')
             out['done'] = 'taken off'
         except Cannot as x:
