@@ -1,0 +1,12 @@
+{
+ "way": "sight",
+ "settings": "",
+ "people": "turning",
+ "first": 810000,
+ "n": 300,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "47165d4cfda97bd7b3df42ff834613e9add8b85e",
+ "changed_files": "",
+ "minutes": 29.2
+}

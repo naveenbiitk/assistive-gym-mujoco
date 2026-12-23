@@ -1,0 +1,12 @@
+{
+ "way": "told",
+ "settings": "",
+ "people": "turning",
+ "first": 810000,
+ "n": 300,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "0d3486c0423f5af14773159bf36e4ff00e55a3cc",
+ "changed_files": "M tools/sight/gif.py",
+ "minutes": 9.6
+}
