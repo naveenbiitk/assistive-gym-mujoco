@@ -71,7 +71,8 @@ class Rigid:
 
 
 class Ahead:
-    """The scene with joints only: no servos, no cloth, no contacts. The path script runs on it as on the scene itself."""
+    """The scene with joints only: no servos, no cloth, no contacts. The path script runs on it as on the scene itself. The person is where
+    the robot was told, ``wrong`` (m) from the real place, as for the path."""
 
     def __init__(self, u, q):
         import types
@@ -81,7 +82,7 @@ class Ahead:
         d.mocap_pos[:], d.mocap_quat[:] = u.sim.data.mocap_pos, u.sim.data.mocap_quat
         self.sleeve = Rigid(u.sleeve, u.sim.data.site_xpos[u.ee_site].copy())
         d.qpos[u.robot_qadr] = q
-        self.sim = types.SimpleNamespace(model=u.sim.model, data=d)
+        self.sim, self.wrong, self.person = types.SimpleNamespace(model=u.sim.model, data=d), np.zeros(3), list(u.human_geoms)
         self.now()
 
     def __getattr__(self, k):
@@ -91,6 +92,7 @@ class Ahead:
         m, d = self.sim.model, self.sim.data
         mujoco.mj_kinematics(m, d)
         mujoco.mj_comPos(m, d)
+        d.geom_xpos[self.person] += self.wrong
         self.sleeve.ee = d.site_xpos[self.u.ee_site].copy()
 
     def go(self, act):
@@ -119,6 +121,8 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     far the hand fell behind its path at most (m)."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
+    a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
+    a.now()
     clear, behind, move = 1.0, [0.0], t._move
 
     def watch(err, d):
