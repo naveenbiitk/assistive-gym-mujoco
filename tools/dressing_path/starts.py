@@ -136,19 +136,19 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     return clear, max(behind[60:])
 
 
-def best_start(env, person, way, x, tries):
+def best_start(env, person, way, x, tries, options=None):
     """Resets the scene and starts it with the posture that has the most room along the path, of its own and ``tries`` others. Only for a robot
     on a fixed mount: the others choose their place as well, which ``look_along`` does not follow."""
     u = env.unwrapped
     if u.robot.placement != 'wheelchair':
-        env.reset(seed=person)
+        env.reset(seed=person, options=options)
         return 0
     other_start(u, person, 0, range(1, tries + 1))
-    env.reset(seed=person)
+    env.reset(seed=person, options=options)
     room = {k: look_along(u, q, person, way, x) for k, q in u.starts.items()}
     best = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
     other_start(u, person, best)
-    env.reset(seed=person)
+    env.reset(seed=person, options=options)
     return best
 
 
