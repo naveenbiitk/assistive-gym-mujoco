@@ -170,6 +170,18 @@ or in code, for one person: `BodySize(shape='real')` from `assistive_mujoco.envs
 - Joints, heights and arms are the same, so existing scripts run unchanged. Only a program that reads the size of a leg's geom as a radius has to change: a mesh has no radius.
 - Shapes, weights and tests: [docs/mujoco-human.md](docs/mujoco-human.md#a-second-body-with-real-legs-feet-and-buttocks-card-375).
 
+### The friction of cloth
+
+MuJoCo's usual contacts let cloth slide far too easily when it is pressed and pulled slowly, as a sleeve is. With this switch it has the friction it is given:
+
+```bash
+ASSISTIVE_FRICTION=true python my_task.py      # scenes with cloth only; all others stay as they are
+```
+
+- **Use it for all new work with cloth.** It decides who succeeds: with the same scripts, a sleeve goes on in 50 % instead of 95 % of runs, a blanket covers 70 % instead of 97 %, a towel 72 % instead of 96 %. A bib (100 %) and taking sleeves off (90 %) hold ([numbers](tools/friction/RESULTS.md)).
+- Say which friction a result was made with, and never compare results across the two.
+- Results on this page and in the tables from before 23 December 2026 were made without it.
+
 ## Environments
 
 The ids are `assistive_mujoco/<Task><Robot>-v0`. "+ Human" means there is also
