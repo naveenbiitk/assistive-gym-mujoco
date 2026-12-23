@@ -1,0 +1,9 @@
+{
+ "way": "told",
+ "first": 1200300,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 1.0,
+ "commit": "af6ced3c427b4fe9e16c50f1aa8628ab7d928a16",
+ "changed": "M tools/feed_faces/episode.py\n M tools/feed_faces/mouth.py"
+}

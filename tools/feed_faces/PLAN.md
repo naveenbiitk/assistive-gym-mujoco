@@ -11,15 +11,17 @@ with many different faces?
 ## Why it failed (practice people only, `why.py`, `results/practice/why.txt`)
 
 The gym's face is a closed solid. Food counts as eaten when it comes within 3 cm of a point in the head, and disappears.
-On the new faces that point lies 6.5 to 10 mm behind the front of the lips, on the gym's own heads on the lips. The solid
-lips stop the spoon that much further away. With the point moved to the front of the lips the same script feeds 30 of 40
+On the new faces that point lies 6.5 to 10 mm behind the front of the lips, and the solid lips stop the spoon that much
+further away. With the point moved to the front of the lips the same script feeds 30 of 40
 instead of 6 of 40, as many as with the gym's heads. The best script that was here (PR 31) already gets 36 of 40 by that rule.
 So by the gym's rule there is little left to solve. But no spoon ever enters a mouth, and no food has to stay there.
 
 ## The new task
 
 **People.** Every person has a head of their own from the ICT Face Model Light (100 ways in which scanned faces differ; seed
-for seed the same faces as in card 364) on the gym's own body, tremor, weakness and limits included. New: the mouth works.
+for seed the same faces as in card 364) on the gym's new body with real legs (`ASSISTIVE_BODY=real`, card 375), tremor, weakness and
+limits included. I built all this on the old body made of tubes and changed over just before this plan: the same 100 practice
+people on both bodies ended the same in 99 of 100 (told: 93 fed on the old, 94 on the new; by sight 87 and 87). New: the mouth works.
 
 - The jaw turns about the face model's own hinge. Tongue and lower teeth go with it, the cheeks half the way.
 - Ten soft pads made of this person's own lips close round whatever is between them. Teeth, gums, palate, cheeks and tongue
@@ -53,8 +55,8 @@ A bite may take 30 s. The gym's own rule is noted beside it.
 | told-hard-bite, sight-hard-bite | the person's jaw presses with 2 N | first 100 |
 | told-stiff-lips, sight-stiff-lips | lips four times as stiff | first 100 |
 
-**Robot, gripper, mechanism, and why.** The Jaco, because it is the arm that people already have on their wheelchair, held by
-its own three-fingered hand. A small flat spoon, 27 mm wide and 4.5 mm deep, as therapists use for people whose lips are
+**Robot, gripper, mechanism, and why.** The Jaco, because it is the arm that people already have on their wheelchair, fixed in
+its own three-fingered hand as in the gym. A small flat spoon, 27 mm wide and 4.5 mm deep, as therapists use for people whose lips are
 weak: lips can only take food off a spoon that is not deeper than they are strong. Between hand and spoon a holder with
 springs (40 N/m up and down, 100 N/m sideways and along the handle), because a stiff arm that is a few mm wrong pushes the spoon against
 teeth and lips. The robot reads how far these springs are bent, and waits when something holds the spoon back.
@@ -66,7 +68,9 @@ hold it back it pulls on slowly, so the springs pull a little harder all the tim
 **By sight.** Camera, noise, mounting error and head finder are card 364's, not changed. That finder knows a head whose jaw keeps still. New: the
 head is followed by its upper part, and the person's own chin, measured while the mouth was closed, is turned
 about the jaw's hinge until it lies on the measured one. That gives how far the mouth is open. The arm plans round the points that it has
-measured. In every other way (`told` and all ways named above it but `sight...`) the robot is **told** the mouth.
+measured. It knows the average head, the 25 main ways in which heads differ and the average jaw hinge, all from the face model that
+also made the people, and takes it that the mouth is closed while it looks for the first time. When it is not sure of the face nothing moves,
+and the person counts as not fed. In all ways without `sight` in the name the robot is **told** the mouth.
 
 ## People
 
@@ -77,9 +81,17 @@ some people, and my count took a bite for done although the spoon was still held
 
 ## Pass marks
 
-REHEARSAL_TABLE
+Rehearsal: practice people 1200300 to 1200399 on the new body.
 
-"A robot can feed people with many different faces" needs marks 1 to 4. All other ways are reported without a mark.
+| | Mark | Rehearsal |
+|---|---|---|
+| 1 | told: at least 85 % fed well | 94 % (94 of 100) |
+| 2 | sight: at least 80 % fed well | 87 % (87 of 100) |
+| 3 | sight: at least 90 % of people never feel more than 10 N | 96 % (96 of 100) |
+| 4 | sight at most 12 points below told | 7 below |
+| 5 | sight at least 60 points better than the best old script (script-pr31, told the mouth), same people, paired test p < 0.001 | 0 of 100 for the old script (on the old body) |
+
+"A robot can feed people with many different faces" needs marks 1 to 5. All other ways are reported without a mark.
 
 ## Will not be changed after this commit
 
