@@ -29,7 +29,7 @@ meshes. The branch `original-robot-models` keeps the port as it was before these
 Ten seconds of Feeding, Drinking and Dressing under random actions, in real time. No trained
 policy is involved.
 
-All three pictures come from `MUJOCO_GL=egl python tools/render_readme_images.py`. Its camera is
+All three pictures come from `ASSISTIVE_BODY=real MUJOCO_GL=egl python tools/render_readme_images.py`. Its camera is
 closer than the one `env.render()` uses, which is the original's GUI camera
 ([docs/mujoco-rendering.md](docs/mujoco-rendering.md)).
 
@@ -46,7 +46,8 @@ cloth has to do, because tasks in one row need the same skill:
 | comes off again | blanket off one forearm | the rest has to stay where it is |
 
 Each picture includes a run that worked; the success rates are next to it. The controllers are scripted, not learned, and read the
-simulator's state. Nothing here has been tried on a real robot or a real person.
+simulator's state. Nothing here has been tried on a real robot or a real person. The pictures show the
+[body with real legs](#the-persons-body) on MuJoCo 4.2.0; the rates were measured before, most of them with the older tube body.
 
 ![Two Stretch robots pull a blanket over a person lying in bed](docs/images/cloth/cover-in-bed.gif)
 
@@ -101,7 +102,7 @@ pulls on, both sleeves end at least 60 % up the upper arm, with at most 15 N, fo
 | ![A Jaco and a Sawyer pull one sleeve each](docs/images/cloth/two-robots-both-sleeves.gif) | ![Two ideal hands put both arms into a hospital gown](docs/images/cloth/hospital-gown.gif) |
 | **Two robots, two sleeves.** A Jaco and a Sawyer dress both arms at once. Both sleeves on at the end for 67 % (20 of 30 new people), the same as ideal hands ([PR 35](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/35)). | **Hospital gown.** Two sleeves joined by a front panel, held by two ideal hands; no robot yet. Still hard: both arms in for 30 % (9 of 30 people) ([first look](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-263-two-robot-sleeves/tools/two_arm_gown)). |
 | ![A Jaco pulls the blanket, beside two ideal grips that fold it](docs/images/cloth/blanket-one-arm-vs-two-grips.gif) | ![A Stretch pulls the blanket off the right forearm](docs/images/cloth/blanket-stretch.gif) |
-| **Blanket: uncover only the forearm.** Left one robot arm, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is 83 % uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
+| **Blanket: uncover only the forearm.** Left one robot arm, which bares the forearm here but does not let go, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is fully uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
 
 "On" and "dressed" are the benchmark's own rule: the sleeve has passed the elbow. In the two-sleeve runs it ends about half way
 up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
@@ -166,7 +167,7 @@ ASSISTIVE_BODY=real python my_task.py      # every task gets the body with real 
 or in code, for one person: `BodySize(shape='real')` from `assistive_mujoco.envs.human_creation`.
 
 - **Use it for new work where cloth or a robot touches legs, feet or the seat.** On arms, chest and neck our tasks give the same results with both ([numbers](tools/body/RESULTS.md)).
-- Say which body a result was made with, and never compare results across the two.
+- Say which body a result was made with, and never compare results across the two. All pictures in this README show the body with real legs.
 - Joints, heights and arms are the same, so existing scripts run unchanged. Only a program that reads the size of a leg's geom as a radius has to change: a mesh has no radius.
 - Shapes, weights and tests: [docs/mujoco-human.md](docs/mujoco-human.md#a-second-body-with-real-legs-feet-and-buttocks-card-375).
 
@@ -202,7 +203,7 @@ SMPL files): [docs/handover.md](docs/handover.md).
 
 The search gives the first and the last pose. The motion between them is drawn in: it is not planned, not
 simulated and not checked for collisions. Made with
-`MUJOCO_GL=egl python tools/optimize_handover.py --object all --gif`.
+`ASSISTIVE_BODY=real MUJOCO_GL=egl python tools/optimize_handover.py --object all --gif`.
 
 ## Learned policies
 
