@@ -113,6 +113,11 @@ def build_human_spec(params: HumanParams, head_collision_files: List[str], head_
                 body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[g.radius, g.length / 2.0, 0], **common)
             elif g.kind == 'sphere':
                 body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[g.radius, 0, 0], **common)
+            elif g.kind == 'ellipsoid':
+                body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_ELLIPSOID, size=list(g.half), **common)
+            elif g.kind == 'hull':
+                spec.add_mesh(name=g.name, uservert=np.ravel(g.points).tolist(), smoothnormal=True)
+                body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=g.name, **common)
             elif g.kind == 'mesh':
                 head_scale = g.scale
                 for k, fname in enumerate(head_collision_files):
@@ -144,20 +149,28 @@ class BodySize:
     """Upstream ``create_human(mass, radius_scale, height_scale)``. ``mass`` None is the gender's
     default (78.4 kg male, 62.5 kg female, config.ini). Upstream applies ``radius_scale`` to every
     capsule and sphere radius and to the radius-dependent offsets, ``height_scale`` to lengths and
-    heights; the head mesh keeps its 0.89 scale."""
+    heights; the head mesh keeps its 0.89 scale.
+
+    ``shape='real'`` (card #375): legs, feet and buttocks with real outlines, and the thickness of ``arms``,
+    ``trunk`` and ``legs`` apart (None: ``radius_scale``). Never compare results of the two shapes."""
     mass: Optional[float] = None
     radius_scale: float = 1.0
     height_scale: float = 1.0
+    shape: str = 'tubes'
+    arms: Optional[float] = None
+    trunk: Optional[float] = None
+    legs: Optional[float] = None
 
     def resolved_mass(self, gender: str) -> float:
         return float(self.mass) if self.mass is not None else DEFAULT_MASS[gender]
 
     def is_default(self, gender: str) -> bool:
         return (self.resolved_mass(gender) == DEFAULT_MASS[gender] and self.radius_scale == 1.0
-                and self.height_scale == 1.0)
+                and self.height_scale == 1.0 and self.shape == 'tubes')
 
     def key(self, gender: str) -> tuple:
-        return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale))
+        return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale)) + (
+            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs))
 
 
 DEFAULT_SIZE = BodySize()
@@ -181,7 +194,7 @@ def params_for(gender: str, size: Optional[BodySize] = None) -> HumanParams:
     if gender not in GENDERS:
         raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
     return human_params(gender, mass=size.resolved_mass(gender), radius_scale=size.radius_scale,
-                        height_scale=size.height_scale)
+                        height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs)
 
 
 def human_spec(gender: str, size: Optional[BodySize] = None, limit_scale: float = 1.0,
