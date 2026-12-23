@@ -21,6 +21,7 @@ class Way:
     enough: float = 0.016          # m between the lips before it goes in
     push: float = 3.0              # N: the most the hand pushes while the spoon is in the mouth
     twist: float = 0.06            # N m: and the most it turns it with
+    follow: float = 0.0            # share of the holder's bending that the robot's hand takes over in every step, while the spoon rests
     floats: float = 1.0            # 1: once the lips close, the hand lets them lift and lower the spoon
     speed_in: float = 0.06         # m/s
     speed_out: float = 0.05
@@ -140,14 +141,15 @@ class Smooth:
         return self.p, self.v, self.R.as_matrix()
 
 
-def steer(bite, path, now, dt, pos):
-    """The next point of the path (place, speed, turn) and the force that the hand may use."""
+def steer(bite, path, now, dt, pos, pushed=0.0):
+    """The next point of the path (place, speed, turn) and the force that the hand may use. ``pushed``: m that the lips push the
+    spoon up in a holder that gives way; the hand follows."""
     goal, R, speed = bite.goal(now)
     inside = bite.state in ('in', 'rests', 'out')
     path.gentle = bite.w.quick if bite.state == 'in' else bite.w.gentle
     if bite.w.floats and (bite.state == 'out' or bite.state == 'rests' and bite.closing):
         up = path.R.as_matrix()[:, 1]
-        path.p, path.v = path.p + ((pos - path.p) @ up) * up, path.v - (path.v @ up) * up
+        path.p, path.v = path.p + ((pos - path.p) @ up + pushed * (bite.state == 'rests')) * up, path.v - (path.v @ up) * up
         goal = goal + ((path.p - goal) @ up) * up
     p, v, R = path.step(goal, R, speed, dt)
     bite.lag = float(np.linalg.norm(p - pos))

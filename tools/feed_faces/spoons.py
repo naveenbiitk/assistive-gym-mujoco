@@ -79,6 +79,7 @@ class FlatSpoon(GymSpoon):
         spoon.mass, spoon.ipos, spoon.inertia, spoon.iquat, spoon.explicitinertial = cls.KG, mass[1], mass[2] * cls.KG / mass[0], mass[3], mass[4]
 
     GIVES = 0.0                           # N/m at the bowl: how stiffly the holder keeps it up and down; 0: rigid
+    SIDE, ALONG = 0.0, 0.0                # N/m: the same sideways and along the handle
     HOLD = (0.0, 0.0045, 0.139)           # where the holder's hinge is, in the spoon's frame: the handle's end
 
     @classmethod
@@ -92,9 +93,14 @@ class FlatSpoon(GymSpoon):
             S = S.reshape(3, 3)
             kg = 0.05
             spoon.mass, spoon.ipos, spoon.iquat, spoon.inertia, spoon.explicitinertial = kg, np.array(site.pos), [1, 0, 0, 0], [kg * 0.03 ** 2] * 3, True
-            k = cls.GIVES * cls.HOLD[2] ** 2
-            spoon.add_joint(name=cls.prefix + 'holder', type=mujoco.mjtJoint.mjJNT_HINGE, pos=np.array(site.pos) + S @ np.array(cls.HOLD), axis=S @ [1.0, 0, 0],
-                            range=[-0.2, 0.2], limited=mujoco.mjtLimited.mjLIMITED_TRUE, stiffness=k, damping=1.4 * np.sqrt(k * kg * cls.HOLD[2] ** 2))
+            at, turn, slide = np.array(site.pos) + S @ np.array(cls.HOLD), mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE
+            arm2 = cls.HOLD[2] ** 2
+            for name, kind, axis, k, inertia, far in (('holder', turn, [1.0, 0, 0], cls.GIVES * arm2, kg * arm2, 0.2),
+                                                      ('holder_side', turn, [0, 1.0, 0], cls.SIDE * arm2, kg * arm2, 0.15),
+                                                      ('holder_along', slide, [0, 0, 1.0], cls.ALONG, kg, 0.015)):
+                if k:
+                    spoon.add_joint(name=cls.prefix + name, type=kind, pos=at, axis=S @ axis, range=[-far, far],
+                                    limited=mujoco.mjtLimited.mjLIMITED_TRUE, stiffness=k, damping=1.4 * np.sqrt(k * inertia))
 
 
 def with_spoon(base, name=None):
@@ -105,9 +111,11 @@ def with_spoon(base, name=None):
         def food_on(self, r, at, R):                          # the gym's heap, 2 by 2 by 2
             return np.array([at + R @ [(i - 0.5) * 2 * r, k * 2 * r + 0.010, (j - 0.5) * 2 * r] for i in range(2) for j in range(2) for k in range(2)])
         return type(base.__name__, (base,), {'tool_class': tool, 'food_on': food_on})
-    name, _, gives = name.partition('@')                      # 'flat@30': in a holder that gives way, 30 N/m
+    name, _, gives = name.partition('@')                      # 'flat@40/100/300': in a holder that gives way, N/m up and down, sideways, along
+    gives = [float(x) for x in gives.split('/')] if gives else [0]
+    gives += [0] * (3 - len(gives))
     w, l, d, front = SHAPES[name]
-    tool = type('Spoon_' + name, (FlatSpoon,), dict(GIVES=float(gives or 0), WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
+    tool = type('Spoon_' + name, (FlatSpoon,), dict(GIVES=gives[0], SIDE=gives[1], ALONG=gives[2], WIDTH=w, LENGTH=l, DEPTH=d, OPEN=front, FRONT=l, RIM=FlatSpoon.FLOOR + FlatSpoon.THICK + d))
 
     def food_on(self, r, at, R):                              # the same food in one layer, 2 across and 4 along
         return np.array([at + R @ [(i - 0.5) * 2.02 * r, tool.FLOOR + tool.THICK + r + 0.001 + 0.5 * tool.DEPTH, (k - 1.5) * 2.02 * r] for i in range(2) for k in range(4)])

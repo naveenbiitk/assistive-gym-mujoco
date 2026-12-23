@@ -66,6 +66,11 @@ class SpoonArm:
         H = d.xmat[self.hand].reshape(3, 3)
         return d.xpos[self.hand] + H @ self.held[0], H @ self.held[1]
 
+    def bent(self):
+        """How far (m) the lips have pushed the bowl up against the holder's hinge: a real one has an angle sensor there."""
+        d, (at, R) = self.env.sim.data, self.spoon()
+        return float((d.site_xpos[self.env.tool_tip_site] - at) @ R[:, 1])
+
     def error(self, d, pos, R, W=0.12, near=0.03, turn=0.25):
         env, dofs = self.env, self.env.robot_dofadr
         now, R_now = self.spoon(d)
@@ -149,7 +154,7 @@ class SpoonArm:
 
     def action(self):
         env = self.env
-        goal, speed, R, *_ = steer(self.bite, self.path, env.sim.data.time, env.control_dt, self.spoon()[0])
+        goal, speed, R, *_ = steer(self.bite, self.path, env.sim.data.time, env.control_dt, self.spoon()[0], self.env.BITE.follow * self.bent())
         e, J = self.error(env.sim.data, goal, R)
         A = J @ J.T + 1e-4 * np.eye(6)
         dq = J.T @ np.linalg.solve(A, e)
