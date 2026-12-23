@@ -10,7 +10,7 @@ from scene import BED, EDGE, PREFIX, SETTLE, Bath, frame, quat
 FEET = np.array([0.0, -1.0, 0.0])                                      # the person's feet point to -y
 LIFT = dict(up=math.radians(55), out=math.radians(95), far=0.80)      # where the hand goes first: above the shoulder, a little outwards, not as far as the arm reaches
 RISE, NEARER = 0.7, 0.9                                                 # the lift: the hand first goes up for this share of the way, then to this share of the arm's length
-STRAIGHT, PULL = math.radians(15), 50.0                                # then it pulls gently until the elbow is as straight as this, or it feels this much weight (N)
+STRAIGHT, PULL, MORE = math.radians(15), 50.0, 20.0                    # then it pulls gently until the elbow is as straight as this, or it feels this force, or for a heavy arm this much more than its weight (N)
 GENTLE = 400.0                                                         # N/m: the soft mount between gripper and hand
 DAMP, TWIST, DAMP_TWIST = 25.0, 10.0, 0.3                              # Ns/m, Nm/rad, Nm s/rad: of the soft mount
 TICK = 5                                                               # physics steps
@@ -149,10 +149,10 @@ class Lifted(Bath):
             if not done[1]:
                 S, E, W = self.seen()
                 self.felt = 0.98 * self.felt + 0.02 * self.hold_now
-                done[1] = self.bend() < STRAIGHT or self.felt > PULL
+                done[1] = self.bend() < STRAIGHT or self.felt > most
                 done[0] += 0.04 * k0
             return b + done[0] * u
-        self.felt, self.at = self.hold_now, pull
+        self.felt, self.at, most = self.hold_now, pull, max(PULL, self.hold_now + MORE)
         if not self.run('it is pulled straight', 4.0, watch):
             return False
         self.up = b + done[0] * u

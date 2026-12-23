@@ -12,12 +12,13 @@ import hands
 from hands import GENTLE, TICK, ease
 from scene import BED, EDGE, SETTLE, frame
 
-PUSH = 6.0                                                             # N
+PUSH = 4.4                                                             # N
 FRONT = np.array([0, PUSH, 0])
 ACROSS, ALONG, PITCH, BALL, SINK = 7, 3, 0.012, 0.008, 0.02            # the sponge's face: balls on springs
 SPRING = 35.0                                                          # N/m, of each ball
 AWAY = 0.06                                                            # m: between two lines the sponge leaves the skin this far
 LINES, PASSES = 6, 3
+CORRECT, FAR = 0.30, 0.035                                             # s and m: how fast and how far the carrier goes after the force that it feels
 
 
 def sponge(p, name, at, n, rub):
@@ -36,6 +37,7 @@ def sponge(p, name, at, n, rub):
 class Pad(hands.Hug):
     lying = False
     speed = 0.12
+    more = 0.0
 
     def add_washer(self, s):
         self.shape = None
@@ -76,7 +78,17 @@ class Pad(hands.Hug):
         (x0, R0, p0), (x1, R1, p1) = self.old or self.new, self.new
         R = R0 + q * (R1 - R0)
         R = frame(R[:, 2], R[:, 1])
-        self.carry(x0 + q * (x1 - x0) + R @ (p0 + q * (p1 - p0)) / GENTLE, R)                 # pressed on through the soft mount
+        p, dt = p0 + q * (p1 - p0), self.m.opt.timestep
+        want = float(np.linalg.norm(p))
+        if want > 1e-6:                                                # pressed on through the soft mount; a force sensor in it tells how hard, and the carrier slowly corrects
+            n = p / want
+            f = -GENTLE * self.d.qpos[self.mount[:3]]
+            felt = math.copysign(np.linalg.norm(f), f @ n)             # all of it, also what the sponge drags and what pushes along the arm
+            self.more = min(FAR, max(-FAR, self.more + (want - felt) / GENTLE * dt / CORRECT))
+            p = p / GENTLE + self.more * n
+        else:
+            self.more *= 1 - dt / CORRECT
+        self.carry(x0 + q * (x1 - x0) + R @ p, R)
         self.tick += 1
         if u >= 1.0:                                                   # and there it stays
             last = self.where(1.0)

@@ -15,17 +15,18 @@ from pad import ACROSS, PASSES, PITCH, SINK
 from scene import BED, EDGE, PREFIX, frame
 
 THICK = SINK + 0.010                                                   # from a sponge's face to the outside of its stiff back
-ROOM = 0.012                                                           # m, on every side of the thickest place of the arm
+ROOM = 0.018                                                           # m, on every side of the thickest place of the arm
 NORMAL = dict(near=np.array([0, 1.0, 0]), side=np.array([-1.0, 0, 0]), far=np.array([0, -1.0, 0]))
 TILT = math.radians(30)
 OUT, BACK = 0.21, 0.16                                                 # m: sideways out of the hook, and back from the arm
+LATE = 0.24, 0.16                                                      # m from the shoulder
 AROUND = 0.10                                                          # m per rad
-PUSH = 6.5                                                             # N
+PUSH, THIN = 4.4, 0.043                                                # N, for an upper arm of this radius (m) or less
 
 
 class Hook(pad.Pad):
     passes = PASSES
-    leaning = 0.27, 0.17                                               # m from the shoulder: from here on it leans away from the shoulder, and fully
+    leaning = LATE                                              # m from the shoulder: from here on it leans away from the shoulder, and fully
     enter = 0.55                                                       # share of the forearm, from the wrist
     cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
@@ -33,6 +34,7 @@ class Hook(pad.Pad):
 
     def add_washer(self, s):
         R = float(s.geom(PREFIX + 'right_upperarm').size[0])
+        self.push = PUSH * min(1.45, max(1.0, (R / THIN) ** 1.5))        # a thicker arm is flatter: the same pressure needs more force
         self.half = h = R + ROOM                                       # from the hook's middle to each sponge
         self.middle = h + THICK                                        # from the palm to the hook's middle
         f = self.carrier(s, 'washer', self.AT, [0.03, 0.01, 0.03])
@@ -55,7 +57,8 @@ class Hook(pad.Pad):
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         a = roll * (-1 if flip else 1) + self.approach
         R = frame(t, -self.SIDE) @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        lean = self.lean * float(np.clip((self.leaning[0] - np.linalg.norm(S - c)) / (self.leaning[0] - self.leaning[1]), 0, 1))
+        first, last = LATE if face == 'near' else self.leaning         # the near sponge passes through the crook of the elbow and would press its edge into it
+        lean = self.lean * float(np.clip((first - np.linalg.norm(S - c)) / (first - last), 0, 1))
         R = about(np.cross(R[:, 1], t), lean) @ R
         if flip:
             R = R * [-1, 1, -1]
@@ -63,6 +66,10 @@ class Hook(pad.Pad):
         if face is not None:
             o = o + NORMAL[face] * touch * (self.half - float(np.interp(along, s, r)))
         return c + R @ o, R
+
+    def bind_washer(self):
+        super().bind_washer()
+        self.trunk = self.trunk + [self.m.geom('bed').id]              # the hook must not get stuck on the bed either
 
     def ends_of(self, face, roll, flip, lo, hi):
         k = mujoco.MjData(self.m)
@@ -96,7 +103,7 @@ class Hook(pad.Pad):
             for n, (face, roll) in enumerate(lines):
                 key = face, roll, flip
                 b = self.far_ends[key] = self.ends_of(face, roll, flip, lo, hi) - self.cut.get((key, 1), 0.0)
-                a, push = lo + self.cut.get((key, 0), 0.0), NORMAL[face] * PUSH
+                a, push = lo + self.cut.get((key, 0), 0.0), NORMAL[face] * self.push
                 pts = [(a, b)[(n + (abs(at - a) > abs(at - b))) % 2] for n in range(self.passes + 1)]
                 safe = min(max(at, lo + 0.05), hi - 0.12)
                 if abs(at - safe) > 0.005:

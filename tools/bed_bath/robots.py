@@ -121,7 +121,7 @@ class Robot:
 # ------------------------------------------------------------- thinking the way through before moving
 SEEDS = [np.array([a, b, 0, c, 0, d, 0.0]) for a in (0, 1.2, -1.2) for b, c, d in ((0.8, -1.6, 0.8), (0.3, -1.9, 1.0), (-0.6, 1.6, -0.8))]
 TRIES = 10
-LONG, SHORT = (0.42, 0.25), (0.27, 0.17)                               # m from the shoulder: from here on the hook leans, and fully
+LONG, SHORT = (0.42, 0.25), hook.LATE                                  # m from the shoulder: from here on the hook leans, and fully
 OPTIONS = ((0.0, 0.35, LONG), (0.3, 0.50, LONG), (0.0, 0.35, SHORT), (0.3, 0.50, SHORT), (0.0, 0.15, SHORT), (0.2, 0.35, LONG), (0.3, 0.15, SHORT), (-0.2, 0.35, LONG),
            (0.3, 0.35, SHORT), (0.0, 0.50, LONG), (0.4, 0.35, SHORT))
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
