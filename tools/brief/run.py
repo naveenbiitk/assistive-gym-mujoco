@@ -148,7 +148,7 @@ def episode(job, watch=None):
 def taped(row, who, more, watch, t0):
     """The brief of ``taped.py``: real cut, elastic, tape tabs. Good: on and still on 4 s after the last hand let go, at least 3 of 6 patches at each side, not more than 3 cm lower than when it was let go,
     never above 10 N."""
-    from tools.brief.taped import Outline, Taped, put_on as put_taped, size_for
+    from tools.brief.taped import Outline, Taped, feel, put_on as put_taped, size_for
     try:
         still, more = 'still' in more, dict((x.split('=') + [1])[:2] for x in more)
         more = {k: float(v) for k, v in more.items()}
@@ -156,7 +156,14 @@ def taped(row, who, more, watch, t0):
             who = dict(who, apart=3 + 0.6 * who['apart'])
         wrong = np.random.default_rng([356, max(row['person'], 0), 9]).uniform(-1, 1, 3) * more.get('err', 0)      # the robot's measures of this person are off by up to so many m
         s = Taped(who, leg=not still)
-        s.wrong = wrong
+        s.wrong, felt = wrong, 0.0
+        if 'feel' in more:                                              # the robot touches the person in front and behind before it chooses the brief
+            wrong = feel(s, max(row['person'], 0), watch=watch)
+            felt = float(s.d.time)
+            if wrong is None:
+                row.update(good=0, stage='feel', why=getattr(s, 'why', 'nothing felt'), size=0, time=round(felt, 1))
+                raise StopIteration
+            s.wrong = wrong
         size = size_for(Outline(s, s.hips[2] + wrong[2] + 0.07).long / 2, more.get('room', 0.045))
         s = Taped(who, size, leg=not still)
         s.wrong = wrong
@@ -165,7 +172,9 @@ def taped(row, who, more, watch, t0):
         ok = put_taped(s, more, watch)
         mid = int(np.argmin(np.linalg.norm(s.flat, axis=1)))
         row.update(good=int(ok), stage='' if ok else s.stage, why='' if ok else s.why, closed='%d+%d' % (s.closed(0), s.closed(1)), slid_mm=round(1000 * getattr(s, 'slid', 0)), kept_s=round(s.kept_s, 1), lifted_mm=round(1000 * s.lifted), hips_z=round(float(s.hips[2]), 3),
-                   centre_z=round(float(s.d.flexvert_xpos[mid][2]), 3), time=round(float(s.d.time), 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
+                   centre_z=round(float(s.d.flexvert_xpos[mid][2]), 3), time=round(float(s.d.time) + felt, 1), **{k + '_n': round(v, 2) for k, v in s.peak.items()})
+    except StopIteration:
+        pass
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     row['seconds'] = round(time.time() - t0)

@@ -330,6 +330,35 @@ class Outline:
         return np.r_[p - inward * out, self.z if z is None else z], np.r_[t, 0.0], np.r_[inward, 0.0]
 
 
+def feel(s, seed=0, soft=0.003, watch=None):
+    """Before a brief is chosen: one hand touches the hips in front, one behind, where the robot believes them (``s.wrong``). From the two places it reckons how thick the person is and
+    where they stand, each place wrong by about ``soft`` m because skin gives. The height is not felt. Returns the new ``wrong``, or None if a hand found nothing or met something else."""
+    d, (thick, y, up), r = s.d, s.wrong, s.hips_r
+    x, z = s.hips[0], s.hips[2] + up
+    y0, wide = s.hips[1] + y, s.hips_half + r + 0.14
+    ends = [y0 - r - thick - 0.09, y0 + r + thick + 0.09]               # 7 cm off the skin it expects, and more
+    go = lambda a, b, t: s.move('feel', np.vstack([a, b, d.mocap_pos[2:]]), t, watch=watch)               # noqa: E731
+    low = z - 0.04                                                      # round the person below the arms
+    a, b = d.mocap_pos[0].copy(), d.mocap_pos[1].copy()
+    if not (go(a + [0, -0.25, 0.2], b + [0, -0.25, 0.2], 1.0) and go([-0.75, ends[0] - 0.05, low], [-0.75, ends[1] + 0.05, low], 2.5) and go([x, ends[0], z], [x, ends[1], z], 2.0)):
+        return None
+    start, found, hips = d.mocap_pos.copy(), [None, None], [s.m.geom(PREFIX + n).id for n in ('hips', 'waist')]
+
+    def closer(u):
+        P = d.mocap_pos.copy()
+        for i in range(2):
+            if found[i] is None:
+                if s.nearest(i, parts=hips) <= 0.0005:
+                    found[i] = P[i][1] + (GRIP if i == 0 else -GRIP)
+                else:
+                    P[i][1] = start[i][1] + (0.16 * u if i == 0 else -0.16 * u)
+        return P, d.mocap_quat.copy()
+    if not s.move('feel', closer, 5.0, watch=watch, until=lambda: None not in found) or None in found:
+        return None
+    a, b = np.array(found) + np.random.default_rng([356, seed, 11]).normal(0, soft, 2)
+    return np.array([(b - a) / 2 - r, (a + b) / 2 - s.hips[1], up])
+
+
 def put_on(s, more, watch=None):
     """The steps, for a scene ``s`` with a taped brief. False: stopped, ``s.stage`` and ``s.why`` say where and why."""
     d, k = s.d, s.shape
@@ -430,11 +459,12 @@ def put_on(s, more, watch=None):
     P, Q = ends(-more.get('loose', 0.03), gap)
     if not go('open', P, 1.5, turn=Q):
         return False
-    P, Q = ends(0, gap)
+    over = more.get('over', 0.0)                                        # so much higher than reckoned if the grips do not feel the brief by then
+    P, Q = ends(over, gap)
     firm = more.get('firm', 1e9 if 'blind' in more else 3.5)
     if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
         return False
-    lower = P[:, 2].mean() - here()[:, 2].mean()
+    lower = P[:, 2].mean() - here()[:, 2].mean() - over
     z, top = z - lower, top - lower
     line = Outline(s, z)
     half = line.long / 2
@@ -501,7 +531,8 @@ def put_on(s, more, watch=None):
         at.went = went
         return at
     front = k['front'] - slack
-    if not go('front on', path({i: (lambda u, i=i: corner_at(i, front, more.get('wide', 0.05) - (more.get('wide', 0.05) - 0.012) * u)) for i in range(2)}), 2.0):
+    wide = [next((w for w in np.arange(0.05, 0.012, -0.004) if s.nearest(i, corner_at(i, front, w)[0], s.arms) >= room), 0.012) for i in range(2)]      # closer to the hips where an arm is near
+    if not go('front on', path({i: (lambda u, i=i: corner_at(i, front, wide[i] - (wide[i] - 0.012) * u)) for i in range(2)}), 2.0):
         return False
     if not go('front snug', tighten({i: (lambda u, i=i: corner_at(i, front + (0 if blind else 0.06) * u, 0.012)) for i in range(2)}, snug), 2.0):
         return False
@@ -533,7 +564,7 @@ def put_on(s, more, watch=None):
             return False
     worn = np.array([d.xpos[s.tab[0]][2], d.xpos[s.tab[1]][2], d.flexvert_xpos[int(np.argmin(np.linalg.norm(s.flat, axis=1)))][2]])
     s.let_go([0, 1])
-    if not go('let go of the front', here() + np.array([[0, 0, 0.0]] * 4) + np.array([[-0.0, -0.10, 0.06], [0.0, -0.10, 0.06], [0, 0, 0], [0, 0, 0]]), 1.0):
+    if not go('let go of the front', here() + np.array([[0, -0.10, -0.05], [0, -0.10, -0.05], [0, 0, 0], [0, 0, 0]]), 1.0):
         return False
     began, mid = d.time, int(np.argmin(np.linalg.norm(s.flat, axis=1)))
     height = lambda: np.array([d.xpos[s.tab[0]][2], d.xpos[s.tab[1]][2], d.flexvert_xpos[mid][2]])       # noqa: E731
