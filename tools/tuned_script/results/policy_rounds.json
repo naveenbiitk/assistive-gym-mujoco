@@ -1,0 +1,128 @@
+{
+ "args": {
+  "what": "train",
+  "out": "/home/naveenb/research/data/card344/s0",
+  "first": 30,
+  "more": 6,
+  "dev": 5,
+  "rounds": 10,
+  "width": 1024,
+  "seed": 0,
+  "workers": 12,
+  "ckpt": null,
+  "name": "policy",
+  "people": null
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "loss": 0.0004622240783646703,
+   "good": 0.64,
+   "not_up": 32,
+   "too_hard": 36,
+   "n": 150,
+   "runs": 900,
+   "seconds": 1566
+  },
+  {
+   "round": 1,
+   "loss": 0.0002621594606898725,
+   "good": 0.7266666666666667,
+   "not_up": 19,
+   "too_hard": 30,
+   "n": 150,
+   "runs": 1080,
+   "seconds": 2293
+  },
+  {
+   "round": 2,
+   "loss": 0.00016187947505386547,
+   "good": 0.7066666666666667,
+   "not_up": 17,
+   "too_hard": 38,
+   "n": 150,
+   "runs": 1260,
+   "seconds": 3115
+  },
+  {
+   "round": 3,
+   "loss": 0.00013831618227413855,
+   "good": 0.6933333333333334,
+   "not_up": 23,
+   "too_hard": 35,
+   "n": 150,
+   "runs": 1440,
+   "seconds": 4033
+  },
+  {
+   "round": 4,
+   "loss": 0.00011572100716875865,
+   "good": 0.7266666666666667,
+   "not_up": 21,
+   "too_hard": 32,
+   "n": 150,
+   "runs": 1620,
+   "seconds": 5041
+  },
+  {
+   "round": 5,
+   "loss": 0.00010091025324072689,
+   "good": 0.6733333333333333,
+   "not_up": 30,
+   "too_hard": 37,
+   "n": 150,
+   "runs": 1800,
+   "seconds": 6136
+  },
+  {
+   "round": 6,
+   "loss": 9.022687387187033e-05,
+   "good": 0.6466666666666666,
+   "not_up": 29,
+   "too_hard": 43,
+   "n": 150,
+   "runs": 1980,
+   "seconds": 7325
+  },
+  {
+   "round": 7,
+   "loss": 8.365254398086108e-05,
+   "good": 0.6066666666666667,
+   "not_up": 32,
+   "too_hard": 46,
+   "n": 150,
+   "runs": 2160,
+   "seconds": 8607
+  },
+  {
+   "round": 8,
+   "loss": 8.202799843274988e-05,
+   "good": 0.7,
+   "not_up": 25,
+   "too_hard": 34,
+   "n": 150,
+   "runs": 2340,
+   "seconds": 9964
+  },
+  {
+   "round": 9,
+   "loss": 7.507519527280237e-05,
+   "good": 0.6533333333333333,
+   "not_up": 26,
+   "too_hard": 37,
+   "n": 150,
+   "runs": 2520,
+   "seconds": 11402
+  },
+  {
+   "round": 10,
+   "loss": 7.484747264243197e-05,
+   "good": 0.6933333333333334,
+   "not_up": 21,
+   "too_hard": 35,
+   "n": 150,
+   "runs": 2700,
+   "seconds": 12928
+  }
+ ]
+}

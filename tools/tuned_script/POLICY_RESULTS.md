@@ -1,0 +1,51 @@
+# A network that learns the sleeve script: good for 78 % of new people, its teacher for 90 %
+
+Hub card #344, where task, marks and stop rule were written before the training. MuJoCo 4.2.0, simulation, `onboard`, one training, one run of the test.
+
+**Problem before.** Our earlier policies learned from weaker scripts, saw other things than the script and were judged by another rule. So they could not be compared with it.
+
+**What changed.** One network for all five robots learns from the best script (#342, #343: 89 % on its own test). It gets what the script gets: the robot's joints, the arm (told 2 cm wrong), the sleeve's opening and middle, how far up the sleeve is; also the total force, its last action and the time. The script drives first (900 runs), then the network drives and the script says what it would have done (ten rounds of 180 runs). The best round was chosen on 150 practice people.
+
+**How it works now.** 300 new people, five robots, six kinds of arm and body, each person once with the network and once with the script, on the same machine. Good: the sleeve's middle at least 60 % up the upper arm at the end, by the whole ring, and never above 10 N on the person.
+
+| Of 300 people | Network | Script |
+|---|---:|---:|
+| **good** | **78 % (235)** | 90 % (270) |
+| over 10 N | 15 % (45) | 7 % (20) |
+| not far enough up, force fine | 5 % (15) | 2 % (5) |
+| no start found, never ran | 2 % (5) | 2 % (5) |
+| middle of the highest forces | 2.0 N | 1.3 N |
+
+The network is good where the script is not for 4 people, the other way round for 39 (two-sided sign test p = 3e-8).
+
+| Mark | Result | |
+|---|---|---|
+| 1. good for at least 75 % | 78 % | pass |
+| 2. at most 10 points below the script | 11.7 points | **missed** |
+| 3. more than 10 N in at most 15 % of the runs | 45 of 300 = 15.0 % | **counted as missed** |
+
+Mark 3 lies on the line and depends on the five people without a start: 15.0 % of all 300, 15.3 % of the 295 that ran, 16.7 % in the tool's own table, which gives them 99 N. The card did not say which, so it does not count as passed.
+
+**Verdict: a usable learned policy, but not as good as its teacher.** For the paper it is a fair second method: same senses, same people, same measure.
+
+| Of 60 | Network | Script | | Of 50 | Network | Script |
+|---|---:|---:|---|---|---:|---:|
+| Baxter | 48 | 55 | | usual arm | 43 | 48 |
+| Jaco | 43 | 54 | | small | 44 | 49 |
+| PR2 | 52 | 59 | | large | 39 | 45 |
+| Panda | 41 | 44 | | raised more | 35 | 40 |
+| Sawyer | 51 | 58 | | lower | 33 | 44 |
+| | | | | elbow bends during the pull | 41 | 44 |
+
+**More corrections did not help.** On the practice people the rounds gave 64, **73**, 71, 69, 73, 67, 65, 61, 70, 65 and 69 %. The network copies the script's actions ever more closely (loss 0.0005 to 0.0001), but is not good for more people. One round is uncertain by about 4 points, so the choice of round 1 among equals is partly luck.
+
+**Where the network loses.** The robot itself presses with more than 10 N in 31 runs (script 15), the cloth in 18 (script 5); in some runs both.
+
+**Limits**
+- One training. Earlier trainings of this kind (#283) differed by about one point between seeds; that is not shown here.
+- The script remembers where it is in its path; the network only sees the present moment and the time. Whether this causes the gap was not tested.
+- The script used here is the one from before the chosen starting posture (#350).
+
+Rows: `results/policy_test.csv`, `results/policy_test_script.csv`; rounds: `results/policy_rounds.json`. The weights (34 MB) stay on `onboard`, `~/research/data/card344/s0/best.pt`.
+
+Signed: Claude (Anthropic), on Naveen's laptop
