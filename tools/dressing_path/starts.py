@@ -121,6 +121,7 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     far the hand fell behind its path at most (m)."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
+    t.whole = t.go_on = 0.0                                             # there is no cloth here to look at: the planned path, to its usual end
     a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
     a.now()
     clear, behind, move = 1.0, [0.0], t._move

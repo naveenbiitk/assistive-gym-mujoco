@@ -9,6 +9,7 @@ import mujoco
 import numpy as np
 
 from assistive_mujoco.envs.human_params import human_params
+from tools.dressing_path.ring import ring_up
 from tools.rl_teachers import DressingTeacher, _damped_pos_ik, _limit_norm, _unit
 
 PATHS = {
@@ -69,6 +70,11 @@ class PathTeacher(DressingTeacher):
         self.way_in = None
         self.thread, self.late = None, 0                         # m: first the opening in front of the finger tips, then this far over the hand (card 343)
         self.by_length = 0.0                                     # turns at the elbow later by this share of half the length a sleeve has over the usual 22 cm (card 349)
+        self.whole = 0.0                                         # sees how far the sleeve is by the whole ring (ring.py), not by the benchmark's two triangles, and stops by that (card 357)
+        self.go_on = 0.0                                         # at the end of the path it goes on by this share of the upper arm per step until the sleeve is up, at most 0.3 further (card 357)
+        self.on = 0.0
+        self.keep = 0.0                                          # after the opening is over the hand, the path starts from there and does not go back in front of the finger tips (card 357)
+        self.kept = None
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
@@ -83,7 +89,8 @@ class PathTeacher(DressingTeacher):
 
     def action(self):
         b = self.env
-        if not self.blind and (up_the_arm(b.sleeve_state) >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
+        up = ring_up(b)[0] if self.whole and self.up else up_the_arm(b.sleeve_state)
+        if not self.blind and (up >= self.up if self.up else b.task_success >= b.config('task_success_threshold')):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
         arm = [d.xpos[i] + w for i, w in zip((b.shoulder_id, b.elbow_id, b.wrist_id), np.broadcast_to(self.wrong, (3, 3)))]      # one error for the arm, or one per joint
@@ -118,6 +125,9 @@ class PathTeacher(DressingTeacher):
             phase += s * (float(np.interp(now, w['steps'], [0, 0, 1, 2, 2])) - phase)
         if self.pull:                                            # share of the way from the corner to the shoulder
             reach = self.pull
+        if phase >= 2.0:
+            self.on = min(0.3, self.on + self.go_on)
+            reach += self.on
         longer = self.by_length * max(0.0, b.sleeve.LENGTH - 0.22) / 2      # else the end of a long sleeve is still on the fingers when the robot turns
         corner = elbow - (past + self.shift + longer) * along + lift + np.array([0, 0, self.higher])
         if phase <= 1.0:
@@ -125,6 +135,8 @@ class PathTeacher(DressingTeacher):
         else:
             target = corner + (shoulder + lift - corner) * (phase - 1.0) * reach
         goal = target + self.offset
+        if self.keep and self.kept is not None and phase <= 1.0:
+            goal = self.kept + (corner + self.offset - self.kept) * phase
         if self.mobile:
             return self.stretch.action_toward(goal)
         err = goal - ee + self.feedback * _limit_norm((ee - centre) - self.offset, 0.05)
@@ -160,7 +172,7 @@ class PathTeacher(DressingTeacher):
         goal = np.array([np.interp(self.at_in, self.far_in, self.way_in[:, k]) for k in range(3)])
         miss = float(np.linalg.norm(goal + self.hang - ee))
         if (self.at_in >= self.far_in[-1] and miss < 0.03) or self.env.iteration - self.first_in > 80:
-            self.thread = None                                   # done; the path starts now if it is later than planned
+            self.thread, self.kept = None, ee.copy()             # done; the path starts now if it is later than planned
             start = PATHS['wide slow']['steps'][1] if self.ramp else self.steps[1]
             self.late = max(0, self.env.iteration - start)
             return None
