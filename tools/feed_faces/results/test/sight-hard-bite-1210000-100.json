@@ -1,0 +1,10 @@
+{
+ "way": "sight-hard-bite",
+ "body": "real",
+ "first": 1210000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 6.2,
+ "commit": "d49f8e3b695061a24d335ed31b63192bbe181cbd",
+ "changed": ""
+}
