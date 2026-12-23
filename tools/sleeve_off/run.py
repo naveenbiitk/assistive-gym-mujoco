@@ -160,7 +160,14 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False):
         go(walk.action())
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0):
+def neighbours(sleeve, point):
+    """The points beside ``point`` on the same edge."""
+    n = sleeve.N_AROUND
+    first = point // n * n
+    return [first + (point - first + i) % n for i in (-1, 1)]
+
+
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, open_up=0.0):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
@@ -183,6 +190,15 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     rest(walk, go)
     u.sleeve.release()                                                  # the garment lets go of the shoulder end
     u.sleeve.hold(points, ee())
+    if open_up:                                                         # the finger tips lift the edge off the arm, then the whole hand takes it
+        walk = Walk(u, t, [ee() + [0, 0, open_up]])
+        for _ in range(12):
+            go(walk.action())
+            if walk.done:
+                break
+        u.sleeve.release()
+        points = [points[0], *neighbours(u.sleeve, points[0])]
+        u.sleeve.hold(points, ee())
     held_at = ee()
     for _ in range(wait):                                               # the loose shoulder end slides down by itself
         go(toward(u, t, held_at))
