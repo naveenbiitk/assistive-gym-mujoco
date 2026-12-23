@@ -29,7 +29,8 @@ class Way:
     speed_out: float = 0.04
     lower: float = 0.0             # m that it sinks once it is in, onto the tongue
     raise_out: float = 0.0         # degrees that the spoon's handle is raised while it leaves
-    stop: float = 0.006            # m that the holder may be stretched while the spoon leaves; then it waits
+    stop: float = 0.006            # m that the holder may be stretched while the spoon leaves; then it slows down
+    creep: float = 0.25            # to this share of its speed: it pulls more and more, but slowly
     wait: float = 0.8              # s after the lips have closed before it leaves
     believe: float = 2.5           # s in the mouth after which it takes it that the lips have closed, although it has not seen the jaw close
     patience: float = 6.0          # s that it waits in the mouth for the lips at most
@@ -131,7 +132,7 @@ class Bite:
             else:
                 return goal, R, 0.03
         start, R0 = self.line
-        self.far += w.speed_out * (now - self.last) * (self.held_back < w.stop)       # waits while something holds the spoon back
+        self.far += w.speed_out * (now - self.last) * (1.0 if self.held_back < w.stop else w.creep)       # something holds the spoon back
         way_out = min(self.far, 0.16)
         tilt = np.radians(w.raise_out) * min(1.0, way_out / 0.05)
         x = R0[:, 0]

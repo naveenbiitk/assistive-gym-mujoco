@@ -213,7 +213,7 @@ def hulls(m, geoms):
     return out
 
 
-def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=20.0, person=None, knows='told', off=0.0):
+def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=30.0, person=None, knows='told', off=0.0):
     """``knows``: 'told' the true mouth (wrong by ``off`` mm), or by 'sight'."""
     from tools.feed_faces.episode import Force, score
     env = env_class(robot, spoon)()
@@ -250,7 +250,7 @@ def with_robot(robot, seed, way, spoon=None, on_step=None, seconds=20.0, person=
             break
     row = dict(who=robot, seed=seed, gender=env.gender, impairment=env.impairment)
     env.sim.kinematics()
-    score(row, env.sim, env.eater, env.near, force, env.particles.positions(), arm.spoon()[0], deepest)
+    score(row, env.sim, env.eater, env.near, force, env.particles.positions(), arm.spoon()[0], deepest, s[1])
     row.update(ended=arm.bite.state, seconds=round(d.time - start, 1), when=str(force.when), log=str(arm.bite.log + env.eater.log),
                food_at_start=at_start, room_mm=None if arm.plan is None else round(1000 * arm.plan[1]), yaw=None if arm.plan is None else arm.plan[3])
     if eyes:

@@ -42,7 +42,7 @@ def with_script(who, seed, way=None, on_step=None, person=None, spoon=None, **_)
         from tools.sight.feed import ToMouth
         act = ToMouth(env, lambda: face(env), out=0.0, speed=0.85).action
     deepest, start, arm = -1.0, d.time, None
-    for k in range(260):
+    for k in range(300):
         if k == 200:                                                        # now out again, straight
             near = env.near.copy()
             arm = SpoonArm(env)
@@ -62,7 +62,7 @@ def with_script(who, seed, way=None, on_step=None, person=None, spoon=None, **_)
             on_step(env, arm)
     row = dict(who=who, seed=seed, gender=env.gender, impairment=env.impairment)
     env.sim.kinematics()
-    score(row, env.sim, env.eater, near, force, env.particles.positions(), SpoonArm(env).spoon()[0], deepest)
+    score(row, env.sim, env.eater, near, force, env.particles.positions(), SpoonArm(env).spoon()[0], deepest, s[1])
     row.update(ended='', seconds=round(d.time - start, 1), when=str(force.when), log=str(env.eater.log))
     env.close()
     return row

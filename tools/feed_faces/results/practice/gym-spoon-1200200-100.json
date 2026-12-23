@@ -1,9 +1,0 @@
-{
- "way": "gym-spoon",
- "first": 1200200,
- "n": 100,
- "mujoco": "4.2.0",
- "minutes": 1.3,
- "commit": "8b07d5565b713fa7857f570230921da91b9712cc",
- "changed": "M tools/feed_faces/gif.py\n M tools/feed_faces/sight.py"
-}

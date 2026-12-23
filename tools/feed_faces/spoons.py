@@ -97,7 +97,7 @@ class FlatSpoon(GymSpoon):
             arm2 = cls.HOLD[2] ** 2
             for name, kind, axis, k, inertia, far in (('holder', turn, [1.0, 0, 0], cls.GIVES * arm2, kg * arm2, 0.2),
                                                       ('holder_side', turn, [0, 1.0, 0], cls.SIDE * arm2, kg * arm2, 0.15),
-                                                      ('holder_along', slide, [0, 0, 1.0], cls.ALONG, kg, 0.015)):
+                                                      ('holder_along', slide, [0, 0, 1.0], cls.ALONG, kg, 0.04)):
                 if k:
                     spoon.add_joint(name=cls.prefix + name, type=kind, pos=at, axis=S @ axis, range=[-far, far],
                                     limited=mujoco.mjtLimited.mjLIMITED_TRUE, stiffness=k, damping=1.4 * np.sqrt(k * inertia))
