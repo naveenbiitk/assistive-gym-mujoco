@@ -57,7 +57,8 @@ a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 
 ([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
 [real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)). These are
 old numbers: the cloth slid too easily and felt a mattress friction of 2.5, meant to hold the person. With the corrected cloth friction and 1.0 for cloth on
-the mattress, which all new bed experiments use: 93 % (65 of 70 other new people)
+the mattress, which all new bed experiments use: 93 % (65 of 70 other new people). All these allow the blanket up to 20 N on the person; with 10 N, the limit
+of our other tasks, the last one is 77 % (54)
 ([PR 101](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/101)).
 
 ![Two Stretch robots lay a bib on a seated person and close it behind the neck](docs/images/cloth/bib-closed-behind-neck.gif)
