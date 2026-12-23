@@ -1,0 +1,46 @@
+# Take one sleeve off after the person has moved the arm: all four marks pass
+
+Hub card #339, plan and marks: `PLAN.md`, committed before the test (0ec21ff, the commit the test ran at, laptop). MuJoCo 4.2.0, simulation, five robots, 240 new people (421000 to 421239), each once per way.
+
+**Problem before.** Pulling the sleeve back the way it went on works while the arm stays as it was. When the person has bent or lowered the arm meanwhile, the shoulder end does not get over the elbow and the middle peak force is 9 to 16 N.
+
+**What changed.** The robot
+1. pushes the shoulder end down to the elbow,
+2. then takes the cuff and pulls the sleeve off along the forearm, at half the speed,
+3. takes the cuff with its finger tips when it sees the arm tremble (the wrist moves more than 1 cm in 1.5 s), otherwise with the whole hand,
+4. keeps its own arm away from the person.
+
+**Good:** the arm goes through none of the sleeve's rings any more, and the highest force we read while taking it off, ten times a second, is at most 10 N.
+
+235 of the 240 people count; for five the sleeve was not on (40 % up the upper arm) after they had moved the arm.
+
+| Arm after dressing | People | Shoulder end back | Cuff only | **New script** |
+|---|---:|---:|---:|---:|
+| as it was | 60 | 85 % (51) | 28 % (17) | **93 % (56)** |
+| elbow 30 degrees more bent | 58 | 45 % (26) | 2 % (1) | **88 % (51)** |
+| upper arm 25 degrees lower | 57 | 5 % (3) | 25 % (14) | **89 % (51)** |
+| both | 60 | 3 % (2) | 8 % (5) | **72 % (43)** |
+| **All** | 235 | 35 % (82) | 16 % (37) | **86 % (201)** |
+
+| Mark | Result | |
+|---|---|---|
+| 1. at least 70 % | 86 % | pass |
+| 2. at least 25 points better than the better simple way, p < 0.001 | 51 points; 122 better, 3 worse, p = 2e-32 | pass |
+| 3. arm as it was: at most 10 points worse than pulling the shoulder end back | 8 points better | pass |
+| 4. bent and low at least 50 % | 72 % | pass |
+
+**What is not good**
+- **Tremor** (looked at afterwards, no mark): 58 % (29 of 50) with tremor, 93 % (172 of 185) without.
+- **Panda** 68 % (32 of 47), with the arm bent and low 4 of 12. Baxter 98 % (44 of 45), PR2 90 % (43 of 48), Sawyer 89 % (42 of 47), Jaco 83 % (40 of 48).
+- Of the 34 misses, 30 press with more than 10 N (24 of them do get the sleeve off) and 10 leave part of the sleeve on. More often the cloth than the robot's arm is over the limit (25 against 9).
+- It takes about 26 s of simulated time, the simple ways 12 to 15 s.
+
+**Limits**
+- Simulation. The robot is told exactly where the arm and the sleeve are.
+- The sleeve is one simple tube. Between putting on and taking off, a stand-in for the rest of the garment holds its shoulder end; a grip is a tie between hand and cloth, no finger friction.
+- The person moves the arm only between putting on and taking off.
+- The sleeve was put on by our own script first. Force while putting on is not part of this measure.
+
+Practice and dropped ideas: `PLAN.md` and the card. Rows: `results/test.csv`. Table: `python -m tools.sleeve_off.run --summarize tools/sleeve_off/results/test.csv`.
+
+Signed: Claude (Anthropic), on Naveen's laptop
