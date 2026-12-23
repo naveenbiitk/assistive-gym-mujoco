@@ -31,9 +31,25 @@ Simulation only, MuJoCo 4.2.0, tube body, true cloth friction, `onboard`. People
 **Limits**
 - The test came out lower than practice (69 instead of 78 %), and 9 people were worse, where practice had none.
 - The elbow bends once, by about 15 degrees. Larger or repeated movements were not tried.
-- **The script knows the elbow's angle exactly.** It is told where shoulder, elbow and wrist are, all wrong by the same 2 cm, and an equal error cancels out in an angle. The rule that
-  stops the pull also reads the simulator. A camera would shake, and that has not been tested.
+- **In the test the script knew the elbow's angle exactly.** It is told where shoulder, elbow and wrist are, all wrong by the same 2 cm, and an equal error cancels out in an angle. The
+  check below lets the three places shake. The rule that stops the pull still reads the simulator.
 - The body has tubes for limbs. No real robot, no real person.
+
+## Check after the test: the measured arm shakes
+
+At every step each joint's place jumps by itself, 1 or 2 cm (standard deviation, per axis), as it might from a camera. Used people 446000 to 446099, elbow bends, five robots, same people in
+every row. This was run after the test, some of these people were used to choose the numbers, so it is a check and not a second test.
+
+| What the script is told | Script before | New script |
+|---|---:|---:|
+| Steady places (as in the test) | 53 % (53 of 100) | 81 % (81) |
+| 1 cm of shaking | not run | 76 % (76) |
+| 1 cm of shaking, averaged over 1 s | 44 % (44) | 72 % (72) |
+| 2 cm of shaking, averaged over 1 s | not run | 73 % (73) |
+
+- **The gain stays.** With 1 cm of shaking and averaging 31 people are better and 3 worse than with the script before, the same as without shaking.
+- **Shaking costs 5 to 9 points,** and averaging over a second does not win them back: with 1 cm it is not better than using the shaking places as they are.
+- Real cameras also lose the arm behind the sleeve and the robot. That is not in this check.
 
 **Review** (Codex, gpt-6.3-astra, read only): the numbers follow from the rows, the comparison is fair, "holds with caveats". Its caveats are the exact angle, how `ease` counts, and that
 one run stands at exactly 10.00 N after rounding.
