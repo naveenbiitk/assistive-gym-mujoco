@@ -42,6 +42,7 @@ class Moves:
     settle: float = 0.04                   # the towel comes this much farther when its edge is let down, m
     flat: float = 0.85                     # folded back, its two edges are at least this share of its length apart
     speed: float = 0.20                    # m/s along the bed
+    pull: float = 8.0                      # the first hand does not bring the edge towards the other against more than this, N
     side: float = 0.08                     # the gripper comes down this far beside the edge, m, and then goes to it
     tight: float = 1.1                     # distance of the hands while they carry, as a share of the towel between them
     lay: float = 0.20                      # let go this far above the mattress, m
@@ -146,6 +147,8 @@ class Cycle(Lay):
         if self.moves.hands != 'ideal':
             for i, tip in enumerate(self.tips()):
                 self.near = min(self.near, self.clear(i, tip, self.near))
+            if max(np.abs(b.robot.base_pose()[1][1:3]).max() for b in self.bases) > 0.1:
+                raise Cannot('a robot tips over')
         V = self.towel()
         self.low = min(self.low, float(V[:, :, 2].min()))
         if self.phase == 'bare':
@@ -239,7 +242,7 @@ class Cycle(Lay):
         m, d = self.sim.model, self.sim.data
         goal, was = self.tips(), self.edge(row, best['u'])
         for n, stop in enumerate(best['way']):
-            if n == 3 and np.abs(self.edge(row, best['u']) - was).max() > 0.02:
+            if n > 1 and np.abs(self.edge(row, best['u']) - was).max() > 0.02:
                 return False
             goal[i] = self.edge(row, best['u']) + best['by'] if n == 3 else stop
             self.go(goal, name, near=0.006 if n == 3 else 0.012, most=4.0 if n else 12.0)
@@ -296,6 +299,8 @@ class Cycle(Lay):
                         self.between = 0.1 * abs(round(other['u']) - round(found[i]['u']))                # towel between the hands, m
                         return row
                     break
+                if self.pull > w.pull:                                  # the towel is caught somewhere: do not pull harder
+                    continue
                 up, side = self.tips(), (-1, 1)[i]
                 for by in ([-0.06 * side, 0.03 * going, 0], [0, 0.06 * going, 0], [0.06 * side, 0.06 * going, 0]):
                     if side * (up[i, 0] + by[0]) > side * self.reach(i)[0] and self.clear(i, up[i] + by) > 0.02:
