@@ -291,8 +291,8 @@ def summarize(path):
         rows = list(csv.DictReader(f))
     print('%d runs, %d errors, sleeve on at the start in %d' % (len(rows), sum(bool(r['error']) for r in rows), sum(map(was_on, rows))))
     for way in dict.fromkeys(r['way'] for r in rows):
-        for cond in dict.fromkeys(r['arm'] for r in rows):
-            v = [r for r in rows if r['way'] == way and r['arm'] == cond and was_on(r)]
+        for cond in ('all', *dict.fromkeys(r['arm'] for r in rows)):
+            v = [r for r in rows if r['way'] == way and cond in ('all', r['arm']) and was_on(r)]
             z = [r for r in v if not r['error']]
             if not z:
                 continue
@@ -309,6 +309,7 @@ def main():
     a.add_argument('--conds', default='nominal')
     a.add_argument('--arms', default=','.join(ARMS))
     a.add_argument('--ways', default='top;cuff')
+    a.add_argument('--each', action='store_true', help='every person once, robots and arms in turn, instead of all of them per person')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -316,7 +317,11 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     low, high = map(int, a.people.split('-'))
-    jobs = [(r, c, m, w, p) for p in range(low, high + 1) for r in a.robots.split(',') for c in a.conds.split(',') for m in a.arms.split(',') for w in a.ways.split(';')]
+    robots, conds, arms, ways, people = a.robots.split(','), a.conds.split(','), a.arms.split(','), a.ways.split(';'), range(low, high + 1)
+    if a.each:
+        jobs = [(robots[p % len(robots)], conds[0], arms[p % len(arms)], w, p) for p in people for w in ways]
+    else:
+        jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
