@@ -6,7 +6,7 @@ Hub card #345, plan and marks: `SLEEVES8_PLAN.md`, committed before the test (46
 
 **What changed.** Nothing in the script. The robot keeps its own arm away from the person and brings the sleeve's opening onto the hand first. It does not know which sleeve it holds.
 
-**Good:** the sleeve is at least 60 % up the upper arm and the force was never above 10 N.
+**Good:** the sleeve is at least 60 % up the upper arm at the end and the highest force we read, ten times a second, is at most 10 N. (In 234 runs of card 343 read at every physics step, none went over 10 N without our reading seeing it, `ASIDE_RESULTS.md`; not checked again for these sleeves.)
 
 | Of 320 people | Good | Not up | Too hard | Middle peak force |
 |---|---:|---:|---:|---:|
@@ -41,6 +41,8 @@ Hub card #345, plan and marks: `SLEEVES8_PLAN.md`, committed before the test (46
 - Simulation. The sleeves are changes of one simple tube, one property at a time, not real garments.
 - The robot is told where the sleeve's opening is, exactly, and the arm 2 cm wrong. Usual arm and body only; other arms and bodies were tested with the usual sleeve (`THREAD_RESULTS.md`).
 - Do not compare with card #312 (60 % of 480, MuJoCo 3.17.0): other simulator version, other force limits, other view of the arm and the sleeve, other people.
+
+Reviewed once by Codex (gpt-6.3-astra, medium effort): holds with caveats, numbers and marks recomputed; its correction is in this text.
 
 Rows: `results/sleeves8_test.csv`. Table: `python -m tools.tuned_script.run --summarize tools/dressing_path/results/sleeves8_test.csv`.
 
