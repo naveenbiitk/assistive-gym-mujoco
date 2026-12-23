@@ -82,6 +82,7 @@ class Ahead:
         d.mocap_pos[:], d.mocap_quat[:] = u.sim.data.mocap_pos, u.sim.data.mocap_quat
         self.sleeve = Rigid(u.sleeve, u.sim.data.site_xpos[u.ee_site].copy())
         d.qpos[u.robot_qadr] = q
+        self.share = 1.0                                                # how much of the asked movement the joints make in a step; the scene's servos make about 0.3 (card 357)
         self.sim, self.wrong, self.person = types.SimpleNamespace(model=u.sim.model, data=d), np.zeros(3), list(u.human_geoms)
         self.now()
 
@@ -99,7 +100,7 @@ class Ahead:
         m, d, u = self.sim.model, self.sim.data, self.u
         j = m.dof_jntid[u.robot_dofadr]
         adr, (lo, hi) = m.jnt_qposadr[j], m.jnt_range[j].T
-        q = d.qpos[adr] + np.clip(act, -1, 1) * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        q = d.qpos[adr] + self.share * np.clip(act, -1, 1) * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
         d.qpos[adr] = np.where(m.jnt_limited[j].astype(bool), np.clip(q, lo, hi), q)
         self.iteration += 1
         self.now()
@@ -121,6 +122,7 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
     far the hand fell behind its path at most (m)."""
     a = Ahead(u, q)
     t = script.teacher_with(a, x, way, person)
+    a.share = float(dict(m.split('=') for m in way.split('|')[1:]).get('share', 1.0))
     t.whole = t.go_on = 0.0                                             # there is no cloth here to look at: the planned path, to its usual end
     a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
     a.now()
@@ -139,18 +141,23 @@ def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
 
 def best_start(env, person, way, x, tries, options=None):
     """Resets the scene and starts it with the posture that has the most room along the path, of its own and ``tries`` others. Only for a robot
-    on a fixed mount: the others choose their place as well, which ``look_along`` does not follow."""
+    on a fixed mount: the others choose their place as well, which ``look_along`` does not follow. Returns its number, and the way to go on with:
+    with 'turns=0.02' a robot that has less room than that (m) with every posture also looks along the path that turns at the elbow
+    earlier (by_length=1), and takes it if that leaves more room (card 357)."""
     u = env.unwrapped
     if u.robot.placement != 'wheelchair':
         env.reset(seed=person, options=options)
-        return 0
+        return 0, way
     other_start(u, person, 0, range(1, tries + 1))
     env.reset(seed=person, options=options)
-    room = {k: look_along(u, q, person, way, x) for k, q in u.starts.items()}
-    best = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
+    room = {(k, way): look_along(u, q, person, way, x) for k, q in u.starts.items()}
+    enough = float(dict(m.split('=') for m in way.split('|')[1:]).get('turns', -1))
+    if max(room.values())[0] < enough:
+        room.update({(k, way + '|by_length=1'): look_along(u, q, person, way + '|by_length=1', x) for k, q in u.starts.items()})
+    best, way = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
     other_start(u, person, best)
     env.reset(seed=person, options=options)
-    return best
+    return best, way
 
 
 def one(job):
