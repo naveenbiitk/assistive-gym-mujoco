@@ -47,6 +47,8 @@ class TwoGripSleeve(Sleeve):
         """Back to the scene as it was built, for the next person."""
         m = self.sim.model
         m.body_mass[:], m.body_invweight0[:], m.dof_invweight0[:] = self.built
+        if self.garment is not None:
+            self.sim.data.mocap_quat[self.anchor_mocap] = self.quat_then
         self.from_hand = self.garment = None
 
     def points(self, edge, direction):
@@ -65,8 +67,11 @@ class TwoGripSleeve(Sleeve):
             d.eq_active[self.grab_eq[k]] = True
 
     def held_by_garment(self, place):
-        """From now on the shoulder end goes with ``place()``, a point of the upper arm, as if the rest of the garment held it there."""
-        self.garment, self.from_garment = place, self.sim.data.mocap_pos[self.anchor_mocap] - place()
+        """From now on the shoulder end goes with the upper arm, as if the rest of the garment held it there. ``place()``: a point of the
+        upper arm and the arm's direction (unit); the end turns with it."""
+        d = self.sim.data
+        self.garment, (at, self.arm_then) = place, place()
+        self.from_garment, self.quat_then = d.mocap_pos[self.anchor_mocap] - at, d.mocap_quat[self.anchor_mocap].copy()
 
     def let_go(self):
         self.sim.data.eq_active[list(self.grab_eq.values())] = False
@@ -77,7 +82,14 @@ class TwoGripSleeve(Sleeve):
         if self.garment is None:
             super().move_anchor(gripper)
         else:
-            self.sim.data.mocap_pos[self.anchor_mocap] = self.garment() + self.from_garment
+            d, (at, now) = self.sim.data, self.garment()
+            axis = np.cross(self.arm_then, now)
+            turn, q = np.array([1 + self.arm_then @ now, *axis]), np.zeros(4)      # the smallest turn from the direction then to the one now
+            turn /= np.linalg.norm(turn)
+            moved = np.zeros(3)
+            mujoco.mju_rotVecQuat(moved, self.from_garment, turn)
+            mujoco.mju_mulQuat(q, turn, self.quat_then)
+            d.mocap_pos[self.anchor_mocap], d.mocap_quat[self.anchor_mocap] = at + moved, q
         if self.from_hand is not None:
             self.sim.data.mocap_pos[self.hand2] = gripper + self.from_hand
 

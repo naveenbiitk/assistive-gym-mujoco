@@ -20,7 +20,7 @@ import numpy as np                                                              
 
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
-FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'seconds', 'error')
+FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'seconds', 'error')
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -223,7 +223,7 @@ def episode(job, watch=None):
             if up_the_arm(u.sleeve_state) >= teacher.up:
                 break
         row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
-        u.sleeve.held_by_garment(lambda: (lambda s, e, *_: e + 0.65 * (s - e))(*arm_line(u)))
+        u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
         home, peak = Walk(u, teacher, trail[::-1]), 0.0
         for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
             walked = home.done and k > 20
@@ -238,6 +238,7 @@ def episode(job, watch=None):
                 break
         s, e, w, _ = arm_line(u)
         row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
+        row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
         most, least, steps = np.zeros(3), 9, 0
 
         def go(action):
