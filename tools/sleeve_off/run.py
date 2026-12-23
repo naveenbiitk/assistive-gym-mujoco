@@ -186,7 +186,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
         go(walk.action())
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
@@ -196,12 +196,17 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
+    outer = np.array([0, 0, 1.0])
+    if side == 'robot':                                                 # the cuff's side towards the robot, across the plane of the arm (card 354)
+        outer = np.cross(e - s, w - e)
+        outer *= np.sign(outer @ (u.robot_base_frame()[0] - e)) / np.linalg.norm(outer)
+        side = outer
     points = u.sleeve.points(edge, side, pinch is True)
-    away = ahead * along + [0, 0, above]                                # the hand is over the fabric it holds and a little towards the person's hand
+    away = ahead * along + above * outer                                # the hand is over the fabric it holds and a little towards the person's hand
     line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
     goal = u.sleeve.positions()[points[len(points) // 2]] + away
     near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
-    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal])
+    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + over * outer, goal])
     seen, back = [], 0.0
     t.phase = 'reach'
     for _ in range(150):
@@ -232,6 +237,10 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
         above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
         pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + ([w - 0.05 * along + ee() - c] if high and (c - w) @ along < -0.05 else []) + [tip + [0, 0, high] + ee() - c]
+    if around:                                                          # first straight away from the upper arm, so that the cuff's underside comes round the elbow; along the forearm alone it slides up a strongly bent arm
+        ua = (s - e) / np.linalg.norm(s - e)
+        off = along - (along @ ua) * ua
+        pts = [ee() + around * off / np.linalg.norm(off), *pts]
     walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
     t.phase = 'pull'
     for k in range(STEPS):
