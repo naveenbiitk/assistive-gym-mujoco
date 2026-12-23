@@ -24,18 +24,18 @@ MUSCLE = 0.14                                                          # the for
 STEP = 0.015                                                           # distance of the patches, m
 LOOK = 5                                                               # the wiping is read every so many physics steps (10 ms); the forces at every one
 GROUPS = ('usual', 'very broad', 'elbow stays bent', 'arm shakes', 'stiff shoulder')
-USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None)
+USUAL = dict(group='usual', gender='male', height=1.0, thickness=1.0, bent=0.0, shake=0.0, hz=5.0, reach=1.0, noise=None, rub=0.4)
 
 
 def draw(person):
     """Person number ``person``; the five groups take turns. ``bent``: the elbow cannot be straightened further than this (rad). ``shake``: Nm at shoulder and elbow.
-    ``reach``: share of the usual range of the arm's joints."""
+    ``reach``: share of the usual range of the arm's joints. ``rub``: friction between wet cloth and skin."""
     r, group = np.random.default_rng([362, person]), GROUPS[person % 5]
     return dict(group=group, gender=str(r.choice(['male', 'female'])), height=float(r.uniform(0.9, 1.1)),
                 thickness=float(r.uniform(1.25, 1.5) if group == 'very broad' else r.uniform(0.85, 1.2)),
                 bent=float(np.radians(r.uniform(40, 75))) if group == 'elbow stays bent' else 0.0,
                 shake=float(r.uniform(0.5, 1.5)) if group == 'arm shakes' else 0.0, hz=float(r.uniform(4, 6)),
-                reach=float(r.uniform(0.45, 0.6)) if group == 'stiff shoulder' else 1.0, noise=r.uniform(-0.1, 0.1, 41))
+                reach=float(r.uniform(0.45, 0.6)) if group == 'stiff shoulder' else 1.0, rub=0.4, noise=r.uniform(-0.1, 0.1, 41))
 
 
 def frame(z, y):
@@ -97,17 +97,17 @@ class Bath:
         for g in s.geoms:
             if g.name.startswith(PREFIX):
                 g.rgba = [0.80, 0.62, 0.50, 1]
-                g.friction = [0.4, 0.005, 0.0001]
+                g.friction = [w['rub'], 0.005, 0.0001]
         fore, hand = s.geom(PREFIX + 'right_forearm'), s.body(PREFIX + 'right_hand')
         r = float(fore.size[0])                                        # the gym's hand and forearm are two balls that touch in one point; people have a wrist there
         s.body(PREFIX + 'right_forearm').add_geom(name=PREFIX + 'right_wrist', type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[0.92 * r, 0, 0], mass=0.0, rgba=[0.80, 0.62, 0.50, 1],
-                                                  fromto=[0, 0, float(hand.pos[2]) + 1.2 * r, 0, 0, float(hand.pos[2]) - 0.4 * r], friction=[0.4, 0.005, 0.0001])
+                                                  fromto=[0, 0, float(hand.pos[2]) + 1.2 * r, 0, 0, float(hand.pos[2]) - 0.4 * r], friction=[w['rub'], 0.005, 0.0001])
         R = float(s.geom(PREFIX + 'right_upperarm').size[0])           # and between the thin forearm and the thick upper arm a step of 1 cm; people have a muscle there
         L = MUSCLE * w['height']
         cone = [(c * math.cos(x), c * math.sin(x), -L * q) for q in np.linspace(0, 1, 9) for c in [r + (R - r) * math.cos(q * math.pi / 2) ** 1.5] for x in np.arange(24) * math.pi / 12]
         s.add_mesh(name='muscle', uservert=np.ravel(cone))
         s.body(PREFIX + 'right_forearm').add_geom(name=PREFIX + 'right_muscle', type=mujoco.mjtGeom.mjGEOM_MESH, meshname='muscle', mass=0.0, rgba=[0.80, 0.62, 0.50, 1],
-                                                  friction=[0.4, 0.005, 0.0001])
+                                                  friction=[w['rub'], 0.005, 0.0001])
         self.muscle = lambda q: r + (R - r) * np.cos(np.clip(q / L, 0, 1) * math.pi / 2) ** 1.5             # the forearm's radius, q metres from the elbow
         self.tools(s)
         self.m = m = s.compile()
@@ -234,9 +234,12 @@ class Bath:
             self.slid[touched] += v[touched] * dt
             self.pushed[touched] += p[touched] * v[touched] * dt
             self.hardest = np.maximum(self.hardest, p)
+        q = self.d.qpos[self.adr]
+        self.beyond = max(self.beyond, float(np.max(np.maximum(self.range[0] - q, q - self.range[1]))))
         self.idle = np.where(touched, 0.0, self.idle + dt)
         self.close_pass(self.idle > 0.15)
 
+    beyond = -9.0                                                      # rad: how far a joint of the arm was pushed beyond its range
     heading = 0                                                        # +1: the tool moves towards the shoulder, -1: towards the wrist
 
     def control(self, k):
@@ -262,8 +265,10 @@ class Bath:
 
     # ------------------------------------------------------------- where the arm is
     def seen(self):
-        """Shoulder, elbow and wrist, as the hands or robots are told."""
-        return tuple(self.d.xpos[b].copy() for b in (self.S, self.E, self.W))
+        """Shoulder, elbow and wrist, as the hands or robots are told: each one off by ``wrong`` (m, a fixed vector for each)."""
+        return tuple(self.d.xpos[b] + e for b, e in zip((self.S, self.E, self.W), self.wrong))
+
+    wrong = np.zeros((3, 3))
 
     def score(self):
         self.close_pass(np.ones(len(self.skin), bool))

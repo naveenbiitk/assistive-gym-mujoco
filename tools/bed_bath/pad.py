@@ -20,7 +20,7 @@ AWAY = 0.06                                                            # m: betw
 LINES, PASSES = 6, 3
 
 
-def sponge(p, name, at, n):
+def sponge(p, name, at, n, rub):
     """A soft face at ``at`` that looks along ``n`` (in the tool's x-y plane): balls on springs on a stiff back."""
     side = np.cross(n, [0, 0, 1.0])
     size = np.abs(side) * ACROSS * PITCH / 2 + np.abs(n) * 0.004 + np.array([0, 0, ALONG * PITCH / 2])
@@ -30,7 +30,7 @@ def sponge(p, name, at, n):
             k = 'pad/%s%d_%d' % (name, i, j)
             b = p.add_body(name=k, pos=at - n * BALL + side * (i - (ACROSS - 1) / 2) * PITCH + np.array([0, 0, (j - (ALONG - 1) / 2) * PITCH]), gravcomp=1.0)
             b.add_joint(name=k, type=mujoco.mjtJoint.mjJNT_SLIDE, axis=n, stiffness=[SPRING, 0, 0], damping=[0.6, 0, 0], range=[-SINK, 0.002], limited=True)
-            b.add_geom(name=k, type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[BALL, 0, 0], mass=0.002, contype=4, conaffinity=1, friction=[0.4, 0.005, 0.0001], rgba=[0.55, 0.78, 0.95, 1])
+            b.add_geom(name=k, type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[BALL, 0, 0], mass=0.002, contype=4, conaffinity=1, friction=[rub, 0.005, 0.0001], rgba=[0.55, 0.78, 0.95, 1])
 
 
 class Pad(hands.Hug):
@@ -42,7 +42,7 @@ class Pad(hands.Hug):
         f = self.carrier(s, 'washer', self.AT, [0.03, 0.01, 0.03])
         self.soft_mount(f)
         p = s.body('palm')
-        sponge(p, 'a', np.zeros(3), np.array([0, 1.0, 0]))
+        sponge(p, 'a', np.zeros(3), np.array([0, 1.0, 0]), self.who['rub'])
 
     def bind_washer(self):
         m = self.m
@@ -78,6 +78,9 @@ class Pad(hands.Hug):
         R = frame(R[:, 2], R[:, 1])
         self.carry(x0 + q * (x1 - x0) + R @ (p0 + q * (p1 - p0)) / GENTLE, R)                 # pressed on through the soft mount
         self.tick += 1
+        if u >= 1.0:                                                   # and there it stays
+            last = self.where(1.0)
+            self.where = lambda _: last
 
     def reach(self, roll, lo, hi):
         """From where to where along the arm the sponge can go on this line without coming nearer than 5 mm to the trunk or the bed."""

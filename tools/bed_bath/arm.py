@@ -9,6 +9,7 @@ XML = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kuka_iiwa_14', '
 FLANGE = 0.045                                                         # m, from the last joint's frame to the flange
 TORQUE = np.array([320, 320, 176, 176, 110, 40, 40.0])                 # Nm, the limits in KUKA's data sheet
 FASTEST = np.radians([85, 85, 100, 75, 130, 135, 135.0])               # rad/s, the same
+CONE = (0.5, 0.8)                                                      # rad: a round cuff may be tilted this far
 LIMIT = np.radians([170, 120, 170, 120, 170, 120, 175.0])
 
 
@@ -35,7 +36,7 @@ class Kinematics:
         s.body('link7').add_body(name='tool', pos=[0, 0, FLANGE + length], quat=q)
         self.m = s.compile()
         self.d = mujoco.MjData(self.m)
-        self.tool = self.m.body('tool').id
+        self.tool, self.last, self.turn = self.m.body('tool').id, self.m.body('link7').id, np.asarray(turn, float)
         self.jp, self.jr = np.zeros((3, 7)), np.zeros((3, 7))
 
     def fk(self, q):
@@ -44,8 +45,8 @@ class Kinematics:
         mujoco.mj_comPos(self.m, self.d)
         return self.d.xpos[self.tool].copy(), self.d.xmat[self.tool].reshape(3, 3).copy()
 
-    def move(self, q, x, R, rest, spin=False, most=None, damp=0.02, pull=0.03, limit=LIMIT):
-        """One step from ``q`` towards the place ``x``, ``R``. ``spin``: the turn about the tool's own direction (the flange's z) is free. ``most``: largest change of a joint."""
+    def move(self, q, x, R, rest, spin=False, most=None, damp=0.02, share=1.0, limit=LIMIT, pull=0.03):
+        """One step from ``q`` towards the place ``x``, ``R``. ``spin``: the tool is a round cuff: its turn about its own direction (the flange's z) is free, and that direction may be off by ``CONE``. ``most``: largest change of a joint; ``share``: how much of the slow drift to a good posture."""
         x0, R0 = self.fk(q)
         mujoco.mj_jacBody(self.m, self.d, self.jp, self.jr, self.tool)
         M = R @ R0.T
@@ -55,12 +56,14 @@ class Kinematics:
             w = w / n * math.atan2(n, c)
         J, e = np.vstack([self.jp, 0.3 * self.jr]), np.concatenate([x - x0, 0.3 * w])
         if spin:                                                       # leave out the part about the tool's axis
-            z = self.d.xmat[self.m.body('link7').id].reshape(3, 3)[:, 2]
-            P = np.eye(3) - np.outer(z, z)
-            J[3:], e[3:] = P @ J[3:], P @ e[3:]
+            z = self.d.xmat[self.last].reshape(3, 3)[:, 2]
+            n = math.acos(np.clip(z @ (R @ self.turn.T)[:, 2], -1, 1))
+            g = np.clip((n - CONE[0]) / (CONE[1] - CONE[0]), 0, 1)       # and the direction itself only matters when it is far off
+            P = g * (np.eye(3) - np.outer(z, z))
+            J[3:], e[3:], n = P @ J[3:], P @ e[3:], max(0.0, n - CONE[1])
         A = J.T @ np.linalg.inv(J @ J.T + damp ** 2 * np.eye(6))
         dq = A @ e
-        dq += (np.eye(7) - A @ J) @ (pull * (rest - q) - 0.3 * q / limit * (np.abs(q) / limit) ** 6)                # its spare freedom: near a posture, away from the joints' ends
+        dq += share * (np.eye(7) - A @ J) @ (pull * (rest - q) - 0.3 * q / limit * (np.abs(q) / limit) ** 6)                # its spare freedom: near a posture, away from the joints' ends
         if most is not None:
             dq = dq / max(1.0, float(np.max(np.abs(dq) / most)))
         return np.clip(q + dq, -limit + 0.02, limit - 0.02), float(np.linalg.norm(x - x0)), n

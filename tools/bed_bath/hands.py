@@ -92,8 +92,12 @@ class Lifted(Bath):
 
     def grip(self, x, watch):
         """Take the person's hand, which is at ``x``. The ideal hand is simply there."""
+        m, d = self.m, self.d
         self.hold_to(x)
-        self.d.eq_active[self.hold] = True
+        q = m.jnt_qposadr[m.body_jntadr[m.body('holder_flange').id]]
+        d.qpos[q:q + 7], d.qpos[[m.joint('cuff_%d' % i).qposadr[0] for i in range(3)]] = [*x, 1, 0, 0, 0], 0
+        d.eq_active[self.hold] = True
+        mujoco.mj_forward(m, d)
         return True
 
     def let_go(self, watch):

@@ -23,6 +23,9 @@ PUSH = 6.5                                                             # N
 
 
 class Hook(pad.Pad):
+    passes = PASSES
+    enter = 0.55                                                       # share of the forearm, from the wrist
+    cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
     LINES = (((('near', 0.0), ('side', TILT), ('side', -TILT))), ((('side', -TILT), ('side', TILT), ('far', 0.0))))
 
@@ -35,7 +38,7 @@ class Hook(pad.Pad):
         p = s.body('palm')
         c = np.array([0, self.middle, 0])
         for k, n in NORMAL.items():
-            pad.sponge(p, k, c - n * h, n)
+            pad.sponge(p, k, c - n * h, n, self.who['rub'])
         w = h + THICK - 0.004                                          # the corners
         for i, y in enumerate((self.middle - w, self.middle + w)):
             a = ACROSS * PITCH / 2
@@ -72,49 +75,51 @@ class Hook(pad.Pad):
         return lo
 
     def segments(self):
-        """name, seconds, where (share of the time -> place, turn), the push in the tool's own directions (share -> N), heading"""
+        """name, seconds, where (share of the time -> place, turn), the push in the tool's own directions (share -> N), heading, which line it belongs to"""
         S, E, W = self.seen()
         lo, hi = self.FROM, np.linalg.norm(E - W) + 0.03 + np.linalg.norm(S - E) - self.armpit
-        mid, out, none = 0.03 + 0.55 * np.linalg.norm(E - W), [], lambda u: np.zeros(3)               # it enters and leaves in the middle of the forearm, far from the trunk
+        mid, out, none = 0.03 + self.enter * np.linalg.norm(E - W), [], lambda u: np.zeros(3)               # it enters and leaves at the forearm, far from the trunk
         self.far_ends = {}
         for f, lines in enumerate(self.LINES):
             flip = bool(f)
             put = lambda *a, flip=flip, **k: self.place(*a, flip=flip, **k)
             if f == 0:
-                out.append(('it comes', 1.5, lambda u, put=put: put(mid, out=OUT, back=BACK * (1 - ease(u))), none, 0))
-            out.append(('it goes round the arm', 2.0, lambda u, put=put: put(mid, out=OUT * (1 - ease(u))), none, 0))
-            at, turn = mid, 0.0
+                out.append(('it comes', 1.5, lambda u, put=put: put(mid, out=OUT, back=BACK * (1 - ease(u))), none, 0, None))
+            out.append(('it goes round the arm', 2.0, lambda u, put=put: put(mid, out=OUT * (1 - ease(u))), none, 0, None))
+            at, turn, line = mid, 0.0, None
             for n, (face, roll) in enumerate(lines):
-                b = self.far_ends[face, roll, flip] = self.ends_of(face, roll, flip, lo, hi)
-                a, push = lo, NORMAL[face] * PUSH
-                pts = [a, b, a, b] if abs(at - a) <= abs(at - b) else [b, a, b, a]
+                key = face, roll, flip
+                b = self.far_ends[key] = self.ends_of(face, roll, flip, lo, hi) - self.cut.get((key, 1), 0.0)
+                a, push = lo + self.cut.get((key, 0), 0.0), NORMAL[face] * PUSH
+                pts = [(a, b)[(n + (abs(at - a) > abs(at - b))) % 2] for n in range(self.passes + 1)]
                 safe = min(max(at, lo + 0.05), hi - 0.12)
                 if abs(at - safe) > 0.005:
-                    out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - safe) / 0.2), lambda u, put=put, at=at, safe=safe, turn=turn: put(at + (safe - at) * ease(u), roll=turn), none, 0))
+                    out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - safe) / 0.2), lambda u, put=put, at=at, safe=safe, turn=turn: put(at + (safe - at) * ease(u), roll=turn), none, 0, line))
                     at = safe
                 if abs(turn - roll) > 0.01:
-                    out.append(('it goes to the next line', 1.0, lambda u, put=put, at=at, turn=turn, roll=roll: put(at, roll=turn + (roll - turn) * ease(u)), none, 0))
+                    out.append(('it goes to the next line', 1.0, lambda u, put=put, at=at, turn=turn, roll=roll: put(at, roll=turn + (roll - turn) * ease(u)), none, 0, None))
                     turn = roll
+                line = key
                 p = pts[0]
-                out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - p) / 0.2), lambda u, put=put, at=at, p=p, turn=turn: put(at + (p - at) * ease(u), roll=turn), none, 0))
-                out.append(('it touches', 0.8, lambda u, put=put, p=p, turn=turn, face=face: put(p, face, turn, touch=ease(u)), lambda u, push=push: push * ease(u), 0))
+                out.append(('it goes to the next line', max(0.6, 1.5 * abs(at - p) / 0.2), lambda u, put=put, at=at, p=p, turn=turn: put(at + (p - at) * ease(u), roll=turn), none, 0, key))
+                out.append(('it touches', 0.8, lambda u, put=put, p=p, turn=turn, face=face: put(p, face, turn, touch=ease(u)), lambda u, push=push: push * ease(u), 0, key))
                 for m, (p, q) in enumerate(zip(pts, pts[1:])):
                     out.append(('stroke %d%s of %s' % (m, 'b' if flip else '', face), max(0.8, 1.3 * abs(q - p) / self.speed),
-                                lambda u, put=put, p=p, q=q, turn=turn, face=face: put(p + (q - p) * ease(u), face, turn), lambda u, push=push: push, 1 if q > p else -1))
+                                lambda u, put=put, p=p, q=q, turn=turn, face=face: put(p + (q - p) * ease(u), face, turn), lambda u, push=push: push, 1 if q > p else -1, key))
                 at = pts[-1]
-                out.append(('it lets go', 0.6, lambda u, put=put, at=at, turn=turn, face=face: put(at, face, turn, touch=1 - ease(u)), lambda u, push=push: push * (1 - ease(u)), 0))
-            out.append(('it goes to the middle', max(0.6, 1.5 * abs(at - mid) / 0.2), lambda u, put=put, at=at, turn=turn: put(at + (mid - at) * ease(u), roll=turn * (1 - ease(u))), none, 0))
-            out.append(('it leaves the arm', 2.0, lambda u, put=put: put(mid, out=OUT * ease(u)), none, 0))
+                out.append(('it lets go', 0.6, lambda u, put=put, at=at, turn=turn, face=face: put(at, face, turn, touch=1 - ease(u)), lambda u, push=push: push * (1 - ease(u)), 0, key))
+            out.append(('it goes to the middle', max(0.6, 1.5 * abs(at - mid) / 0.2), lambda u, put=put, at=at, turn=turn: put(at + (mid - at) * ease(u), roll=turn * (1 - ease(u))), none, 0, key))
+            out.append(('it leaves the arm', 2.0, lambda u, put=put: put(mid, out=OUT * ease(u)), none, 0, None))
             if f == 0:
-                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0))
+                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
 
                 def turned(u):
                     (x0, R), (x1, _) = self.place(mid, out=OUT, back=BACK), self.place(mid, out=OUT, back=BACK, flip=True)
                     return x0 + (x1 - x0) * ease(u), about(R[:, 1], self.turns * math.pi * ease(u)) @ R
-                out.append(('it turns round', self.slow, turned, none, 0))
-                out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=BACK * (1 - ease(u)), flip=True), none, 0))
+                out.append(('it turns round', self.slow, turned, none, 0, None))
+                out.append(('it comes', 1.2, lambda u: self.place(mid, out=OUT, back=BACK * (1 - ease(u)), flip=True), none, 0, None))
             else:
-                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0))
+                out.append(('it goes back', 1.2, lambda u, put=put: put(mid, out=OUT, back=BACK * ease(u)), none, 0, None))
         return out
 
     def ready(self, x, R, watch):
@@ -124,16 +129,13 @@ class Hook(pad.Pad):
         return True
 
     def wash(self, watch=None):
-        parts = self.segments()
-        if not self.ready(*parts[0][2](0.0), watch):
+        if not self.ready(*self.segments()[0][2](0.0), watch):
             return False
-        self.old, self.new = None, None
-        for name, seconds, where, push, heading in parts:
+        self.old, self.new, parts = None, None, self.segments()
+        for name, seconds, where, push, heading, _ in parts:
             self.where, self.heading = (lambda u, where=where, push=push: (*where(u), push(u))), heading
             if not self.run(name, seconds, watch):
                 return False
-            last = self.where(1.0)
-            self.where = lambda u: last
         return self.leave(watch)
 
     def leave(self, watch):
