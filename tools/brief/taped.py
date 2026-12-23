@@ -459,18 +459,17 @@ def put_on(s, more, watch=None):
     P, Q = ends(-more.get('loose', 0.03), gap)
     if not go('open', P, 1.5, turn=Q):
         return False
-    over = more.get('over', 0.0)                                        # so much higher than reckoned if the grips do not feel the brief by then
-    P, Q = ends(over, gap)
+    P, Q = ends(0, gap)
     firm = more.get('firm', 1e9 if 'blind' in more else 3.5)
     if not go('up', P, 2.0, turn=Q, until=lambda: -s.pull[:, 2].sum() > firm):      # until the grips carry this much together: the brief itself weighs 1.3 N
         return False
-    lower = P[:, 2].mean() - here()[:, 2].mean() - over
+    lower = P[:, 2].mean() - here()[:, 2].mean()
     z, top = z - lower, top - lower
     line = Outline(s, z)
     half = line.long / 2
     s.line, s.z = line, z
 
-    most, given = more.get('give', 1e9), np.zeros((4, 3))
+    most, given = 1e9 if 'blind' in more else more.get('give', 1.4), np.zeros((4, 3))
 
     def give(P):
         """The hands at the tabs give way, 15 mm/s for each N above ``most``, to where the cloth pulls them."""
@@ -550,7 +549,7 @@ def put_on(s, more, watch=None):
         at = s.land[i] = a0 - (0 if blind else 0.06) * f.went[i + 2]
         s.landing = i
         on = lambda: s.closed(i) >= more.get('patches', 5)                                               # noqa: E731
-        firmly, on_it = more.get('press', 1e9), path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)})
+        firmly, on_it = more.get('press', 0.8), path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)})
         gone, before = [0.0], [0.0]
 
         def press(u):                                                   # the finger goes on only while it feels less than ``press`` N, and back a little when it feels more
