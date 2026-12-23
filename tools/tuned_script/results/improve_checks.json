@@ -1,0 +1,132 @@
+{
+ "args": {
+  "what": "train",
+  "base": "/home/naveenb/research/data/card344/s0/best.pt",
+  "out": "/home/naveenb/research/data/card365/s0",
+  "fix": null,
+  "name": "rl",
+  "people": null,
+  "runs": 240,
+  "every": 10,
+  "hours": 8.0,
+  "patience": 2,
+  "seed": 0,
+  "workers": 12
+ },
+ "checks": [
+  {
+   "good": 116,
+   "n": 150,
+   "errors": 0,
+   "not_up": 8,
+   "over": 26,
+   "cloth_over": 12,
+   "robot_over": 16,
+   "by_robot": {
+    "Baxter": 26,
+    "Jaco": 25,
+    "PR2": 23,
+    "Panda": 19,
+    "Sawyer": 23
+   },
+   "round": 0,
+   "runs": 0,
+   "hours": 0.0
+  },
+  {
+   "good": 120,
+   "n": 150,
+   "errors": 0,
+   "not_up": 10,
+   "over": 20,
+   "cloth_over": 6,
+   "robot_over": 14,
+   "by_robot": {
+    "Baxter": 28,
+    "Jaco": 24,
+    "PR2": 25,
+    "Panda": 21,
+    "Sawyer": 22
+   },
+   "round": 10,
+   "runs": 2400,
+   "hours": 0.46
+  },
+  {
+   "good": 119,
+   "n": 150,
+   "errors": 0,
+   "not_up": 10,
+   "over": 21,
+   "cloth_over": 8,
+   "robot_over": 13,
+   "by_robot": {
+    "Baxter": 26,
+    "Jaco": 25,
+    "PR2": 24,
+    "Panda": 22,
+    "Sawyer": 22
+   },
+   "round": 20,
+   "runs": 4800,
+   "hours": 0.93
+  },
+  {
+   "good": 118,
+   "n": 150,
+   "errors": 0,
+   "not_up": 11,
+   "over": 21,
+   "cloth_over": 7,
+   "robot_over": 15,
+   "by_robot": {
+    "Baxter": 28,
+    "Jaco": 22,
+    "PR2": 25,
+    "Panda": 22,
+    "Sawyer": 21
+   },
+   "round": 30,
+   "runs": 7200,
+   "hours": 1.39
+  },
+  {
+   "good": 120,
+   "n": 150,
+   "errors": 0,
+   "not_up": 11,
+   "over": 19,
+   "cloth_over": 5,
+   "robot_over": 14,
+   "by_robot": {
+    "Baxter": 27,
+    "Jaco": 23,
+    "PR2": 25,
+    "Panda": 21,
+    "Sawyer": 24
+   },
+   "round": 40,
+   "runs": 9600,
+   "hours": 1.85
+  },
+  {
+   "good": 117,
+   "n": 150,
+   "errors": 0,
+   "not_up": 9,
+   "over": 24,
+   "cloth_over": 8,
+   "robot_over": 17,
+   "by_robot": {
+    "Baxter": 27,
+    "Jaco": 23,
+    "PR2": 26,
+    "Panda": 19,
+    "Sawyer": 22
+   },
+   "round": 50,
+   "runs": 12000,
+   "hours": 2.31
+  }
+ ]
+}
