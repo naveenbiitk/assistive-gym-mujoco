@@ -37,6 +37,7 @@ contacts get longer or more frequent. With card #102's coupled servos (``Simulat
 same 100 random-action episodes have 4632 substeps with force and a 90th percentile of 9.16 N on the
 last-substep read (upstream 4766 and 8.17 N); see ``docs/mujoco-migration.md``, difference 1.
 """
+import os
 from typing import Iterable, List, Optional
 
 import mujoco
@@ -54,11 +55,26 @@ def contact_geoms(model: mujoco.MjModel, exclude: Iterable[str] = EXCLUDE) -> Li
             if (model.geom_contype[g] or model.geom_conaffinity[g]) and g not in skip]
 
 
+def cloth_friction(model: mujoco.MjModel) -> None:
+    """With ``ASSISTIVE_FRICTION=true``, models with cloth get the friction that is asked for (hub card #381).
+
+    MuJoCo's usual contacts give way a little under load: our sleeve cloth, friction 0.39, had 0.05 when pressed with 25
+    times its weight and pulled at 1 cm/s (``tools/friction/RESULTS.md``). With an elliptic cone and ``impratio`` 100 it
+    has 0.39 at every load and speed tried. Only contacts change; ``noslip_iterations`` would change the motors too, which
+    are friction in the joints. Without the switch nothing changes, so that old results can be repeated."""
+    asked = os.environ.get('ASSISTIVE_FRICTION', 'old')
+    if asked not in ('old', 'true'):
+        raise ValueError('ASSISTIVE_FRICTION is "true" or "old", not %r' % asked)
+    if asked == 'true' and model.nflex:
+        model.opt.cone, model.opt.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 100.0
+
+
 def apply(model: mujoco.MjModel, geoms: Optional[Iterable[int]] = None) -> List[int]:
-    """Set solref, solimp and friction on ``geoms`` (default: :func:`contact_geoms`). Returns the geoms."""
+    """Set solref, solimp and friction on ``geoms`` (default: :func:`contact_geoms`), and the friction of cloth if asked. Returns the geoms."""
     geoms = contact_geoms(model) if geoms is None else [int(g) for g in geoms]
     for g in geoms:
         model.geom_solref[g] = SOLREF
         model.geom_solimp[g] = SOLIMP
         model.geom_friction[g] = FRICTION
+    cloth_friction(model)
     return geoms
