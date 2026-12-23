@@ -227,7 +227,7 @@ def person_rows(job, moves=None, watch=None):
     except Exception as x:                                                                               # noqa: BLE001
         from tools.tuned_script import run as script
         script._ENVS.clear()
-        return [dict(head, move=v, run_ok=False, usual_rule=False, error='%s: %s' % (type(x).__name__, str(x)[:100]), seconds=round(time.time() - t)) for v in moves]
+        return [dict(head, move=v, run_ok=0, usual_rule=0, error='%s: %s' % (type(x).__name__, str(x)[:100]), seconds=round(time.time() - t)) for v in moves]
     out = []
     for v in moves:
         row = dict(head, move=v, side=dict(arm=who.arm, knee=who.leg, trunk=who.side).get(v, ''))
@@ -252,6 +252,13 @@ def person_rows(job, moves=None, watch=None):
 
 
 # ------------------------------------------------------------------ counting
+def read(paths):
+    R = [r for p in paths for r in csv.DictReader(open(p))]
+    for r in R:                                                         # the test's rows of a run that stopped say False
+        r.update({k: int(r[k] in ('1', 'True')) for k in ('run_ok', 'run_ok_20n', 'usual_rule')})
+    return R
+
+
 def stages(r, ok='run_ok'):
     """(held, after 10 s, after the movement): the force rule of the run, and the cloth in place then; after the movement: in the new posture and back again."""
     if r['error']:
@@ -261,7 +268,7 @@ def stages(r, ok='run_ok'):
 
 
 def summarize(paths):
-    R = [r for p in paths for r in csv.DictReader(open(p))]
+    R = read(paths)
     pct = lambda k, n: '%3.0f %% (%d of %d)' % (100 * k / n, k, n) if n else '-'                          # noqa: E731
     names = list(dict.fromkeys(r['task'] for r in R))
     for task in names + (['towel, all'] if sum(t.startswith('towel') for t in names) > 1 else []):
@@ -282,7 +289,7 @@ def summarize(paths):
 
 def marks(paths):
     """The marks of PLAN.md, for each cloth."""
-    R = [r for p in paths for r in csv.DictReader(open(p))]
+    R = read(paths)
     say = lambda k, n, least: '%3.0f %% (%d of %d) %s' % (100 * k / max(n, 1), k, n, 'met' if n and k >= least * n else 'MISSED')      # noqa: E731
     for cloth in dict.fromkeys(r['task'].split(',')[0] for r in R):
         by = {}
