@@ -549,7 +549,7 @@ def put_on(s, more, watch=None):
         at = s.land[i] = a0 - (0 if blind else 0.06) * f.went[i + 2]
         s.landing = i
         on = lambda: s.closed(i) >= more.get('patches', 5)                                               # noqa: E731
-        firmly, on_it = more.get('press', 0.8), path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)})
+        firmly, on_it = 1e9 if blind else more.get('press', 0.8), path({i + 2: lambda u: tab_at(i, at, off - (off + more.get('deep', 0.03)) * u)})
         gone, before = [0.0], [0.0]
 
         def press(u):                                                   # the finger goes on only while it feels less than ``press`` N, and back a little when it feels more
