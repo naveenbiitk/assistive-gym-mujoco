@@ -19,7 +19,7 @@ def share(k, n):
     """Percent, the count, and the 95 % range (Wilson)."""
     p, z = k / n, 1.96
     m, h = (p + z * z / 2 / n) / (1 + z * z / n), z * sqrt(p * (1 - p) / n + z * z / 4 / n / n) / (1 + z * z / n)
-    return '%.0f %% (%d of %d, likely %.0f to %.0f %%)' % (100 * p, k, n, 100 * (m - h), 100 * (m + h))
+    return '%.0f %% (%d of %d, likely %.0f to %.0f %%)' % (100 * p, k, n, 100 * max(m - h, 0), 100 * min(m + h, 1))
 
 
 def sign_test(a, b):
