@@ -39,10 +39,34 @@ The robot does 27 % of the lifting work (middle), the person the rest. All pass 
 
 ## What we learned
 
-- **The help fits the person by itself.** The weakest quarter or so (legs at 55 to 65 % of what is needed) get 44 % of the work done for them, the strongest (85 to 95 %) 14 %. The robot only watches how fast the belt comes up.
+- **The help fits the person by itself.** People whose legs can do 55 to 65 % of what is needed get 44 % of the work done for them (39 people), those at 85 to 95 % get 14 % (53 people). The robot only watches how fast the belt comes up.
 - **The set way is not bad.** A slow, soft-limited forward-and-up motion gets 88 % up and gives about as much help. What it lacks shows when something goes wrong: it leaves people hanging half way or lets them slide off the seat.
 - **Forward first.** The same robot pulling straight up fails for half the people, and 35 % (70) fall: the hips never come over the feet.
-WORSTPARTS
+- **Feeling beats knowing.** On 60 more people the same lift for everybody does nearly twice the work and gets fewer people up, and even a lift set from the person's true strength does not do better:
+
+| 60 more people | good | robot's share of the work |
+|---|---|---|
+| **feels its way** | **97 % (58)** | 30 % |
+| lift set from the true strength | 92 % (55) | 57 % |
+| same lift for everybody, 40 % of the weight | 85 % (51) | 54 % |
+| feels its way, but no pull forward | 83 % (50) | 34 % |
+
+  The gaps to the last two are real (sign tests p = 0.016 and 0.021); the one to the second row can be chance (p = 0.25).
+- **It is safe when things go wrong.** Another try with the same 60 people, now with the worst that can happen:
+
+| 60 people | stand | sat down gently | fall | other |
+|---|---|---|---|---|
+| both knees give way for good, feels its way | 20 | 34 | **3 % (2)** | 4 |
+| both knees give way for good, set way | 9 | 4 | 30 % (18) | 29 |
+| legs can do only 45 %, feels its way | 15 | 44 | **2 % (1)** | 0 |
+| legs can do only 45 %, set way | 9 | 9 | 23 % (14) | 28 |
+
+![Both knees give way half way up](knees-give-way.gif)
+
+"Other": after 14 s still hanging half way or below the seat's front edge, or sat down harder than 0.5 m/s (one person in each of the first two rows).
+
+*Person 910207. Left: the set way, stopped when the hips are below the seat. Right: the robot holds on, moves the person back over the seat and lets them down.*
+
 ## Where it fails
 
 - **High seats.** All 10 misses are on seats of 46 cm or higher (116 of 126 good there, 74 of 74 on lower ones). In 9 the person slides off the front edge of the seat before the legs carry; the robot lifts them back and sits them down. In 1 the hooks did not reach the handles.
@@ -70,5 +94,6 @@ The frame never comes near tipping: its weight stays 31 cm or more inside the wh
 - The belt starts on the person, pulled snug to 50 N. The hook is a joint that closes within 8 mm of the handle; hook and handle do not rub or miss.
 - One hook pulls up to 285 N (29 kg). The arm's joints can do that close to the body, but the maker rates the arm for 14 kg. A product would need stronger arms or a hoist.
 - The set way has no "sit down again" step, so part of its trouble in the worst cases is that.
+- The person model by itself: the same bodies with legs at 130 % of what is needed get up alone in 90 % of tries (36 of 40, belt on, no robot), so one in ten strong people still fails for reasons of the model.
 - Half time steps on 20 practice people: 17 good instead of 19, nobody falls. The result does not hang on the step, but single people do come out differently.
 - Walking, turning, putting the belt on: not tried.
