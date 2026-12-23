@@ -29,7 +29,7 @@ meshes. The branch `original-robot-models` keeps the port as it was before these
 Ten seconds of Feeding, Drinking and Dressing under random actions, in real time. No trained
 policy is involved.
 
-All three pictures come from `MUJOCO_GL=egl python tools/render_readme_images.py`. Its camera is
+All three pictures come from `ASSISTIVE_BODY=real MUJOCO_GL=egl python tools/render_readme_images.py`. Its camera is
 closer than the one `env.render()` uses, which is the original's GUI camera
 ([docs/mujoco-rendering.md](docs/mujoco-rendering.md)).
 
@@ -42,11 +42,13 @@ cloth has to do, because tasks in one row need the same skill:
 | --- | --- | --- |
 | goes round the body and is closed | sleeves, hospital gown, bib, gait belt | the narrow way behind the back or the neck; it has to stay on after the robot lets go |
 | goes under the body | towel under the ankle | the person lifts the leg for a few seconds only |
+| goes under the body, then round it | brief with tabs, [not solved yet](#not-solved-yet) | it has to come up between the legs and sit close, without pressing |
 | goes over the body | blanket | the edge has to stop at the chin |
 | comes off again | blanket off one forearm | the rest has to stay where it is |
 
 Each picture includes a run that worked; the success rates are next to it. The controllers are scripted, not learned, and read the
-simulator's state. Nothing here has been tried on a real robot or a real person.
+simulator's state. Nothing here has been tried on a real robot or a real person. The pictures show the
+[body with real legs](#the-persons-body) on MuJoCo 4.2.0; the rates were measured before, most of them with the older tube body.
 
 ![Two Stretch robots pull a blanket over a person lying in bed](docs/images/cloth/cover-in-bed.gif)
 
@@ -54,7 +56,11 @@ simulator's state. Nothing here has been tried on a real robot or a real person.
 the body covered, the head free and no hard pressing: 89 % (62 of 70 new people), the first version of the script 9 % (6). With the weight of
 a real cotton blanket and the friction of dry skin: 94 % (66), first version 16 % (11)
 ([PR 59](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/59),
-[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)).
+[real values](https://github.com/naveenbiitk/assistive-gym-mujoco/blob/card-328-real-cloth/tools/blanket_cover/REAL_CLOTH_RESULTS.md)). These are
+old numbers: the cloth slid too easily and felt a mattress friction of 2.5, meant to hold the person. With the corrected cloth friction and 1.0 for cloth on
+the mattress, which all new bed experiments use: 93 % (65 of 70 other new people). All these allow the blanket up to 20 N on the person; with 10 N, the limit
+of our other tasks, the last one is 77 % (54)
+([PR 101](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/101)).
 
 ![Two Stretch robots lay a bib on a seated person and close it behind the neck](docs/images/cloth/bib-closed-behind-neck.gif)
 
@@ -101,16 +107,35 @@ pulls on, both sleeves end at least 60 % up the upper arm, with at most 15 N, fo
 | ![A Jaco and a Sawyer pull one sleeve each](docs/images/cloth/two-robots-both-sleeves.gif) | ![Two ideal hands put both arms into a hospital gown](docs/images/cloth/hospital-gown.gif) |
 | **Two robots, two sleeves.** A Jaco and a Sawyer dress both arms at once. Both sleeves on at the end for 67 % (20 of 30 new people), the same as ideal hands ([PR 35](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/35)). | **Hospital gown.** Two sleeves joined by a front panel, held by two ideal hands; no robot yet. Still hard: both arms in for 30 % (9 of 30 people) ([first look](https://github.com/naveenbiitk/assistive-gym-mujoco/tree/card-263-two-robot-sleeves/tools/two_arm_gown)). |
 | ![A Jaco pulls the blanket, beside two ideal grips that fold it](docs/images/cloth/blanket-one-arm-vs-two-grips.gif) | ![A Stretch pulls the blanket off the right forearm](docs/images/cloth/blanket-stretch.gif) |
-| **Blanket: uncover only the forearm.** Left one robot arm, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is 83 % uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
+| **Blanket: uncover only the forearm.** Left one robot arm, which bares the forearm here but does not let go, 13 % (4 of 30 scenes); right two ideal grips without a robot, 33 % (10 of 30) ([PR 38](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/38)). | **Blanket with a Stretch.** The forearm is fully uncovered here. An early demonstration: 1 of 4 new scenes worked ([details](tools/blanket_benchmark/README.md#stretch-bedside-feasibility)). |
 
 "On" and "dressed" are the benchmark's own rule: the sleeve has passed the elbow. In the two-sleeve runs it ends about half way
 up the upper arm. "Well up the arm" means at least 60 % of the way. The benchmark's check sometimes misses a sleeve that is
 on, so the rates are being scored again with a corrected one. The rates for asking robots, for the Baxter that pulls on and for the blanket
 already use the corrected check or do not need it.
 
+### Not solved yet
+
+![Four ideal grippers bring a brief under a lifted foot and up, then close a tab on each side; front and back view](docs/images/cloth/brief-with-tabs.gif)
+
+**Putting on a brief with tabs.** Adults who cannot hold their urine wear one, and changing it is daily work for carers. The person
+stands with support and lifts one foot, the brief goes under the foot and up between the legs, then round the waist, and a tab closes it on
+each side. This needs both skills from above: under the body as with the ankle towel, round the body as with the belt. The run shown works: both tabs
+closed, at most 9.5 N, it stays on by itself, and the strip between the legs ends 2 cm below the body. It is the best of our practice
+runs, not a usual one.
+
+- **It holds but does not fit.** On the older tube body it stayed on for 95 % (95 of 100 new people), but in most of these runs the strip hung
+  8 to 19 cm too low, and our rule did not look at that.
+- **On the body with real legs it is harder.** With the corrected friction of cloth 44 % (58 of 133 practice runs, several versions) stayed on, and
+  only 2 % (3) also sat within 5 cm of the body.
+- **Why:** what brings the strip up also pulls the cloth over the hips, and then it presses with more than 10 N.
+- **No robot yet:** four ideal grippers that float in the air.
+
+Code and results so far: [PR 93](https://github.com/naveenbiitk/assistive-gym-mujoco/pull/93). Next idea: two tabs on each side.
+
 ## Install
 
-Python 3.10 or newer, Linux.
+Python 3.11 or newer, Linux. Everything runs on MuJoCo 4.2.0; results from before 22 December 2026 were made with 3.17.0.
 
 ```bash
 git clone https://github.com/naveenbiitk/assistive-gym.git
@@ -153,6 +178,35 @@ python -m assistive_mujoco.learn --evaluate --model runs/<name>/model.zip
 
 `--config <yaml>` trains another env; `configs/ppo_scratchitch_jaco_mujoco.yaml` is the example.
 
+### The person's body
+
+There are two bodies. The default is the original gym's, made of tubes. The other one has real legs, feet and buttocks:
+
+![the tube body on the left, the body with real legs on the right](docs/images/body/whole.gif)
+
+```bash
+ASSISTIVE_BODY=real python my_task.py      # every task gets the body with real legs
+```
+
+or in code, for one person: `BodySize(shape='real')` from `assistive_mujoco.envs.human_creation`.
+
+- **Use it for new work where cloth or a robot touches legs, feet or the seat.** On arms, chest and neck our tasks give the same results with both ([numbers](tools/body/RESULTS.md)).
+- Say which body a result was made with, and never compare results across the two. All pictures in this README show the body with real legs.
+- Joints, heights and arms are the same, so existing scripts run unchanged. Only a program that reads the size of a leg's geom as a radius has to change: a mesh has no radius.
+- Shapes, weights and tests: [docs/mujoco-human.md](docs/mujoco-human.md#a-second-body-with-real-legs-feet-and-buttocks-card-375).
+
+### The friction of cloth
+
+MuJoCo's usual contacts let cloth slide far too easily when it is pressed and pulled slowly, as a sleeve is. With this switch it has the friction it is given:
+
+```bash
+ASSISTIVE_FRICTION=true python my_task.py      # scenes with cloth only; all others stay as they are
+```
+
+- **Use it for all new work with cloth.** It decides who succeeds: with the same scripts, a sleeve goes on in 50 % instead of 95 % of runs, a blanket covers 70 % instead of 97 %, a towel 72 % instead of 96 %. A bib (100 %) and taking sleeves off (90 %) hold ([numbers](tools/friction/RESULTS.md)).
+- Say which friction a result was made with, and never compare results across the two.
+- Results on this page and in the tables from before 23 December 2026 were made without it.
+
 ## Environments
 
 The ids are `assistive_mujoco/<Task><Robot>-v0`. "+ Human" means there is also
@@ -185,7 +239,7 @@ SMPL files): [docs/handover.md](docs/handover.md).
 
 The search gives the first and the last pose. The motion between them is drawn in: it is not planned, not
 simulated and not checked for collisions. Made with
-`MUJOCO_GL=egl python tools/optimize_handover.py --object all --gif`.
+`ASSISTIVE_BODY=real MUJOCO_GL=egl python tools/optimize_handover.py --object all --gif`.
 
 ## Learned policies
 
@@ -216,7 +270,7 @@ python tools/env_sweep.py --out runs/sweep  # load, reset and step every env: AP
 ```
 
 The tests that compare with PyBullet need `pip install -e ".[pybullet]"` and are skipped without it.
-GitHub Actions runs `tests/mujoco` on Python 3.10 (with PyBullet, and `legacy/tests` too) and 3.12
+GitHub Actions runs `tests/mujoco` on Python 3.11 (with PyBullet, and `legacy/tests` too) and 3.12
 (without).
 
 ## Layout

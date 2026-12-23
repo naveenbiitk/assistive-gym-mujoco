@@ -61,6 +61,33 @@ masses, scales and limit scales; `sizes_table.md`):
 
 The human has 41 hinge joints (upstream's 42 joints without the fixed joint 24).
 
+### A second body with real legs, feet and buttocks (card #375)
+
+Upstream's body is made of tubes: calf and ankle are equally thick, the foot of a man is 31.5 cm long and there are no
+buttocks. That matters where cloth passes a foot, an ankle or the seat. `BodySize(shape='real')` has the shapes of
+`envs/human_shape.py` instead; `ASSISTIVE_BODY=real` in the environment gives it to every task. Upstream's tubes stay the
+default. **Never compare results of the two bodies**, except on purpose on the same people.
+
+| | Joints | Thigh, shin, foot | Seat | Weights |
+|---|---|---|---|---|
+| `tubes` (default) | 41 | tubes | one lying tube | upstream's |
+| `real` | the same, at the same places | convex meshes `right_thigh`, `right_shin`, `right_foot` | the tube and two ellipsoids `right_buttock`, `left_buttock` on `hips` | de Leva 1996, table 4 |
+
+Size of the middle US adult, cm (`python tools/body/measure.py`; the real numbers are from CDC NHSR 10 and the US Army's 2012 survey):
+
+| | Man: tubes | Man: real | Middle man | Woman: tubes | Woman: real | Middle woman |
+|---|---:|---:|---:|---:|---:|---:|
+| round the thigh | 50.3 | 53.2 | 53.3 | 48.7 | 51.5 | 51.6 |
+| round the calf | 31.4 | 38.8 | 39.2 | 28.3 | 37.1 | 37.5 |
+| round the ankle | 31.4 | 21.7 | 22.2 | 28.3 | 20.2 | 20.5 |
+| length of the foot | 31.5 | 26.7 | 26.7 | 28.5 | 23.7 | 23.7 |
+| width of the hips | 36.1 | 35.0 | 33.9 | 37.1 | 34.4 | 34.4 |
+
+`arms`, `trunk` and `legs` scale the thickness of these parts apart; without them `radius_scale` holds for all. A program that
+measures the person must not read `geom_size` of a leg as a radius any more: a mesh has no radius. `tests/mujoco/agents/test_real_body.py`
+checks weights, joints, hanging and swinging legs, the weight of a lying body on the floor, a leg on a block and cloth on the thighs.
+`ASSISTIVE_BODY=real pytest tests/mujoco` skips the tests that compare with upstream's own body.
+
 ## 3. Random draws
 
 `draw_human(rng, controllable_joint_indices, gender, impairment)` is `Human.init` with

@@ -213,6 +213,10 @@ def build_jaco(out_dir: str):
                   discardvisual='false', balanceinertia='true')
     spec = mujoco.MjSpec.from_string(ET.tostring(root, encoding='unicode'))
     spec.modelname = 'jaco_j2s7s300'
+    for el in root.findall('joint[@type="continuous"]'):       # MuJoCo 3.17 kept their limits of one full turn, 4.2 drops them: the same arm from both
+        joint, limit = spec.joint(el.get('name')), el.find('limit')
+        joint.limited = mujoco.mjtLimited.mjLIMITED_AUTO
+        joint.range = [float(limit.get('lower')), float(limit.get('upper'))]
     # name the geoms so contacts can be reported per link
     for body in spec.bodies:
         for k, g in enumerate(body.geoms):
@@ -707,14 +711,21 @@ GENERATED = (('jaco',) + tuple(ROBOT_URDFS) + ('wheelchair', 'scratcher', 'human
 _NUMBER = re.compile(r'(?<=["\s])(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)(?=["\s])')
 ROUNDING = 1e-8   # relative to max(1, |value|): what the last digit may differ by between machines
 _GEOM = re.compile(r'<geom [^>]*>')
+_POSE = re.compile(r' (?:pos|quat)="[^"]*"')
+_FREE_JOINT = re.compile(r'(<joint (?:(?! range=)[^>])*) limited="false"')      # 4.2 writes it, 3.17 does not; with a range it would matter
 _DEFAULT_POSE = re.compile(r' (?:pos="-?0 -?0 -?0"|quat="1 -?0 -?0 -?0")')
 
 
 def without_default_poses(xml: str) -> str:
     """The text without ``pos="0 0 0"`` and ``quat="1 0 0 0"`` on geoms. MuJoCo leaves out an
     attribute that is exactly its default and writes one that only prints as it, and which of the
-    two a mesh geom gets differs between aarch64 and x86."""
-    return _GEOM.sub(lambda m: _DEFAULT_POSE.sub('', m.group(0)), xml)
+    two a mesh geom gets differs between aarch64 and x86. MuJoCo 4.2 writes the rounding itself
+    (``pos="5.3e-16 -7.1e-20 0"``), so a number under 1e-12 in a geom's pose counts as 0. 4.2 also writes
+    ``limited="false"`` on a joint without a range, which is the default."""
+    def rounded(pose):
+        return _NUMBER.sub(lambda n: '0' if abs(float(n.group(0))) < 1e-12 else n.group(0), pose.group(0))
+    xml = _FREE_JOINT.sub(r'\1', xml)
+    return _GEOM.sub(lambda m: _DEFAULT_POSE.sub('', _POSE.sub(rounded, m.group(0))), xml)
 
 
 def number_difference(a: str, b: str):
