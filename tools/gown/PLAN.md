@@ -78,3 +78,17 @@ Practice result with these settings, on the 24 people not used for tuning the ar
 **The arms pass** if at least 80 percent of the 120 are good and at least 90 percent stay within 10 N.
 **The arms keep up with the ideal hands** if they are good for at most 5 points fewer of the 120.
 The last three ways are compared with the first on the same 40 people, two-sided sign test, p below 0.017.
+
+## Third test: the arms once more, with the force read a hundred times a second
+
+Written on 23 December after the second test (arms 107 of 120 good, 112 within 10 N, ideal hands 107 and 117) and before any run on the people below.
+
+**Why.** The first two tests read the force ten times a second. The cloth's force changes slowly and hides nothing between two readings (seven practice people, 0.2 N at most). A robot part that bumps into the person does: with one practice person the stem hit the head for 0.3 s with 13.8 N, and the readings showed 5.6 N. So the second test may be too kind to the arms.
+
+**What changed in the arms.** The stem now keeps off the head and the neck too (before, only the links did). The clamp slides round the person's arm when its way would lead through it. The strap closes with 1 cm of slack. The arms trust the pull in their wrists a little more (times 2.7 instead of 2.5) and pull the sleeves a little further (78 instead of 75 percent of the upper arm). Practice with exactly these settings: 12 of 12 people good (500072 to 500083), no bump.
+
+**How a run is judged:** as before, with the force read at every physics step, 100 times a second, for the arms and for the ideal hands.
+
+**People:** new, 510400 to 510519, run once: the two arms (`robot=1`) and the ideal hands (as the script stands, unchanged).
+
+**Marks, the same as before:** the arms pass if at least 80 percent of the 120 are good and at least 90 percent stay within 10 N; they keep up with the ideal hands if they are good for at most 5 points fewer. This test counts, not the second, for what the arms can do.

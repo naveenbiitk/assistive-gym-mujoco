@@ -19,7 +19,7 @@ JOINTS = ['right_j%d' % i for i in range(7)]
 LINKS = ['right_l0', 'right_l1', 'right_l2', 'right_l3', 'right_l4', 'right_l5', 'right_l6', 'right_hand']
 TORQUE = [80.0, 80.0, 40.0, 40.0, 9.0, 9.0, 9.0]        # N m, the real arm's
 SPEED = np.array([1.74, 1.33, 1.96, 1.96, 3.49, 3.49, 4.55]) * 0.6           # rad/s, 60 percent of the real arm's
-WAY = dict(clear=0.045, round=1)                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
+WAY = dict(clear=0.045, round=1, reach=0.78)                                  # what the script does otherwise with arms: the clamp has a body now, so it keeps further off, and goes round the person's arm, not through it
 STIFF, DAMP = [3000.0, 3000.0, 1500.0, 1500.0, 400.0, 400.0, 300.0], [200.0, 200.0, 90.0, 90.0, 16.0, 16.0, 10.0]
 N = 'robot_%s/'
 
@@ -111,7 +111,7 @@ class Model:
             if near < clear:
                 mujoco.mj_jac(self.m, self.d, self.jk, None, at, link)
                 g = g + 7.5 * (clear - near) * self.jk.T @ out
-        near = min(room)
+        near = min(room[0], room[1] + 0.07)                                     # the stem is always near the neck at the end, whatever the posture
         z = self.d.xmat[self.links[-1]].reshape(3, 3)[:, 2]                      # the stem comes from above
         if z[2] > -0.3:
             g = g - 0.3 * (z[2] + 0.3) * np.cross(self.jr.T, z)[:, 2]
