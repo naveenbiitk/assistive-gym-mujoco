@@ -11,6 +11,7 @@ import os
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
+import mujoco                                                                                            # noqa: E402
 import numpy as np                                                                                       # noqa: E402
 
 from tools.tuned_script import run as script                                                             # noqa: E402
@@ -19,29 +20,139 @@ WAY = 'hand|thread=0.08|by_length=1'
 FIELDS = ('robot', 'cond', 'person', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'steps', 'error', 'joints')
 
 
-def other_start(u, person, number):
+def other_start(u, person, number, others=()):
     """From now on this scene starts with its ``number``-th other posture (0: the scene's own). The person and everything else stay the
     same: the scene's own draw is made first, so its random numbers go on as before."""
     if not hasattr(u, 'own_init_robot_pose'):
         u.own_init_robot_pose = u.init_robot_pose
 
-    def init(*a, **k):
-        u.own_init_robot_pose(*a, **k)
+    def init(*a, **kw):
+        u.own_init_robot_pose(*a, **kw)
+        u.starts = {0: u.sim.data.qpos[u.robot_qadr].copy()}
+        for k in others:                                                # the other postures, for ``look_along``; the scene's own comes back after them
+            own, u.np_random = u.np_random, np.random.default_rng([350, person, k])
+            try:
+                u.own_init_robot_pose(*a, **kw)
+                u.starts[k] = u.sim.data.qpos[u.robot_qadr].copy()
+            except script_errors():
+                pass
+            finally:
+                u.np_random = own
+        if len(others):
+            u.sim.data.qpos[u.robot_qadr] = u.starts[0]
+            mujoco.mj_kinematics(u.sim.model, u.sim.data)
         if number:
             own, u.np_random = u.np_random, np.random.default_rng([350, person, number])
             try:
-                u.own_init_robot_pose(*a, **k)
+                u.own_init_robot_pose(*a, **kw)
             finally:
                 u.np_random = own
         u.started_at = u.sim.data.qpos[u.robot_qadr].copy()
     u.init_robot_pose = init
 
 
+def script_errors():
+    from assistive_mujoco.envs.agents.robot import InitialPoseError
+    return InitialPoseError
+
+
+class Rigid:
+    """The sleeve as the robot sees it hanging at the start, as if it were stiff: it goes where the hand goes."""
+
+    def __init__(self, sleeve, ee):
+        self.N_AROUND, self.N_ALONG, self.LENGTH = sleeve.N_AROUND, sleeve.N_ALONG, sleeve.LENGTH
+        self.all, self.two, self.ee = sleeve.positions() - ee, [t - ee for t in sleeve.triangle_points()], ee
+
+    def positions(self):
+        return self.all + self.ee
+
+    def triangle_points(self):
+        return [t + self.ee for t in self.two]
+
+
+class Ahead:
+    """The scene with joints only: no servos, no cloth, no contacts. The path script runs on it as on the scene itself."""
+
+    def __init__(self, u, q):
+        import types
+        self.u, self.iteration, self.sleeve_state, self.task_success = u, 0, dict(upperarm_in_sleeve=False), 0.0
+        d = mujoco.MjData(u.sim.model)
+        d.qpos[:] = u.sim.data.qpos
+        d.mocap_pos[:], d.mocap_quat[:] = u.sim.data.mocap_pos, u.sim.data.mocap_quat
+        self.sleeve = Rigid(u.sleeve, u.sim.data.site_xpos[u.ee_site].copy())
+        d.qpos[u.robot_qadr] = q
+        self.sim = types.SimpleNamespace(model=u.sim.model, data=d)
+        self.now()
+
+    def __getattr__(self, k):
+        return getattr(self.u, k)
+
+    def now(self):
+        m, d = self.sim.model, self.sim.data
+        mujoco.mj_kinematics(m, d)
+        mujoco.mj_comPos(m, d)
+        self.sleeve.ee = d.site_xpos[self.u.ee_site].copy()
+
+    def go(self, act):
+        m, d, u = self.sim.model, self.sim.data, self.u
+        j = m.dof_jntid[u.robot_dofadr]
+        adr, (lo, hi) = m.jnt_qposadr[j], m.jnt_range[j].T
+        q = d.qpos[adr] + np.clip(act, -1, 1) * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        d.qpos[adr] = np.where(m.jnt_limited[j].astype(bool), np.clip(q, lo, hi), q)
+        self.iteration += 1
+        self.now()
+
+    def clear(self, most=0.15):
+        """Smallest distance (m) of the robot's links, without its hand, from the person."""
+        m, d, u = self.sim.model, self.sim.data, self.u
+        hand, seg, x = m.body_weldid[m.site_bodyid[u.ee_site]], np.zeros(6), most
+        H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
+        for g in u.robot_geoms:
+            if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]] not in (0, hand):
+                for h in H[np.linalg.norm(d.geom_xpos[H] - d.geom_xpos[g], axis=1) < m.geom_rbound[H] + m.geom_rbound[g] + x]:
+                    x = min(x, mujoco.mj_geomDistance(m, d, int(g), int(h), x, seg))
+        return x
+
+
+def look_along(u, q, person, way=WAY, x=script.HAND, every=3):
+    """Follows the script's path from posture ``q`` with the joints only. Returns the smallest distance to the person on the way (m) and how
+    far the hand fell behind its path at most (m)."""
+    a = Ahead(u, q)
+    t = script.teacher_with(a, x, way, person)
+    clear, behind, move = 1.0, [0.0], t._move
+
+    def watch(err, d):
+        behind.append(float(np.linalg.norm(err)))
+        return move(err, d)
+    t._move = watch
+    for k in range(175):
+        a.go(t.action())
+        if k % every == 0:
+            clear = min(clear, a.clear())
+    return clear, max(behind[60:])
+
+
+def best_start(env, person, way, x, tries):
+    """Resets the scene and starts it with the posture that has the most room along the path, of its own and ``tries`` others. Only for a robot
+    on a fixed mount: the others choose their place as well, which ``look_along`` does not follow."""
+    u = env.unwrapped
+    if u.robot.placement != 'wheelchair':
+        env.reset(seed=person)
+        return 0
+    other_start(u, person, 0, range(1, tries + 1))
+    env.reset(seed=person)
+    room = {k: look_along(u, q, person, way, x) for k, q in u.starts.items()}
+    best = max(room, key=lambda k: (round(room[k][0], 3), -room[k][1]))
+    other_start(u, person, best)
+    env.reset(seed=person)
+    return best
+
+
 def one(job):
     robot, cond, person, number = job
     u = script.env_of(robot, cond).unwrapped
     other_start(u, person, number)
-    r = script.episode((robot, cond, WAY, person, script.HAND))
+    r = script.episode((robot, cond, WAY + '|start=%d' % number, person, script.HAND))
     up, peak, steps, error, cloth, own = r[4:10]
     return robot, cond, person, number, up, peak, cloth, own, steps, error, ' '.join('%.2f' % q for q in getattr(u, 'started_at', ()))
 
