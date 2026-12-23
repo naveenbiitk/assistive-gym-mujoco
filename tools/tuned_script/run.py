@@ -102,6 +102,35 @@ def other_arm(u, person, more):
                                  tremors=more.get('tremor', 0.0) * np.random.default_rng([347, person]).uniform(-wide, wide, size=n)))
 
 
+def other_mount(u, more):
+    """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m)."""
+    if u.robot.placement != 'wheelchair':
+        return
+    move, usual = np.array([more.get('out', 0.0), -more.get('front', 0.0), -more.get('down', 0.0)]), type(u)._simulator
+
+    def moved(*a, **kw):                                                # at every reset, in the model the scene takes for this person
+        sim = usual(u, *a, **kw)
+        base = next(b for b in range(sim.model.nbody) if sim.model.body(b).name.startswith('robot/'))         # the first one is its base
+        sim.model.body_pos[base] = np.add(type(u).robot_base_pose(u.robot)[0], move)
+        return sim
+    u._simulator = moved
+
+
+def room_at_base(u):
+    """How far (m) the person's dressed arm is from the robot's base and first link before anything moves."""
+    import mujoco
+    m, d, seg = u.sim.model, u.sim.data, np.zeros(6)
+
+    def joints(b):
+        n = 0
+        while b:
+            n, b = n + m.body_jntnum[b], m.body_parentid[b]
+        return n
+    base = [g for g in u.robot_geoms if m.geom_contype[g] and joints(m.geom_bodyid[g]) <= 1]
+    arm = [g for g in u.human_geoms if m.body(m.geom_bodyid[g]).name.split('/')[-1] in ('left_hand', 'left_wrist', 'left_forearm', 'left_elbow') and (m.geom_contype[g] or m.geom_conaffinity[g])]
+    return min(mujoco.mj_geomDistance(m, d, int(g), int(h), 0.5, seg) for g in base for h in arm)
+
+
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
@@ -110,6 +139,12 @@ def episode(job):
         env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         arm = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None
+        other_mount(env.unwrapped, more)
+        if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base
+            env.unwrapped.__dict__.pop('init_robot_pose', None)
+            env.reset(seed=person, options=arm)
+            if room_at_base(env.unwrapped) < more['fit']:
+                other_mount(env.unwrapped, dict(front=0.05))
         if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
             from tools.dressing_path.starts import best_start
             best_start(env, person, way, x, look[0], arm)
