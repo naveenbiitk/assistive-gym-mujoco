@@ -18,7 +18,7 @@ import numpy as np                                                              
 from tools.towel.run import people_of                                                                    # noqa: E402
 from tools.towel.run import way_of as lay_way                                                            # noqa: E402
 
-FIELDS = ('person', 'target', 'way', 'good', 'gender', 'height', 'radius', 'pose', 'cover_min', 'lay_cloth_n', 'bare_min', 'on_bed', 'rest_y', 'drawn', 'again_min', 'left_on', 'face_max', 'cloth_n', 'grip_n',
+FIELDS = ('person', 'target', 'way', 'good', 'gender', 'height', 'radius', 'pose', 'cover_min', 'lay_cloth_n', 'lay_robot_n', 'lay_good', 'bare_min', 'on_bed', 'rest_y', 'drawn', 'again_min', 'left_on', 'face_max', 'cloth_n', 'grip_n',
           'robot_person_n', 'touch_steps', 'mended', 'near_mm', 'robot_bed_n', 'inside_mm', 'robots_n', 'low_z', 'seconds_task', 'done', 'fail', 'peaks', 'grips', 'seconds', 'error')
 LENGTH = {'middle': 0.8}                    # the towel's length, m; the rest 0.7. In card 338 the middle had 0.9: folded back, that slid off the foot end more often
 WAYS = {'ours': {}, 'backwards': dict(grip='backwards'), 'ideal hands': dict(hands='ideal', grip='same', tight=1.0)}
@@ -87,7 +87,7 @@ def summarize(path, detail=False):
     for way in dict.fromkeys(r['way'] for r in rows):
         v = [r for r in rows if r['way'] == way]
         bad = [why_not(r) for r in v]
-        print('%s: good %.0f %% (%d of %d), with the first laying %d' % (way, 100 * np.mean([not b for b in bad]), sum(not b for b in bad), len(v), sum(not b and float(r['cover_min']) >= 0.9 for r, b in zip(v, bad))))
+        print('%s: good %.0f %% (%d of %d), and also the first laying good %d' % (way, 100 * np.mean([not b for b in bad]), sum(not b for b in bad), len(v), sum(not b and r.get('lay_good', '1') == '1' and float(r['cover_min']) >= 0.9 for r, b in zip(v, bad))))
         for target in dict.fromkeys(r['target'] for r in v):
             q = [(r, b) for r, b in zip(v, bad) if r['target'] == target]
             z = [r for r, _ in q if not r['error']]

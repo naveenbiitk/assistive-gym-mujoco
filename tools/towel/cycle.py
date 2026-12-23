@@ -461,7 +461,9 @@ class Cycle(Lay):
         self.strip = np.zeros_like(A.goal)
         j = slice(j[-1], j[-1] + n) if legs else slice(max(j[0] - n, 0), j[0])
         self.strip[:, j] = A.body[:, j]
-        out = dict(first, lay_cloth_n=lay_peak['cloth'], done='', fail='')
+        out = dict(first, lay_cloth_n=lay_peak['cloth'], lay_robot_n=lay_peak['robot_person'], done='', fail='')
+        out['lay_good'] = int(first['cover_min'] >= 0.9 and first['head_max'] <= 0.10 and first['head_after'] <= 0.02 and lay_peak['cloth'] <= 10
+                              and max(lay_peak['robot_person'], lay_peak['robots']) <= 1 and lay_peak['robot_bed'] <= 5)           # the first laying, by card 338's marks
         away = 1 if legs else -1                                        # the lower legs' towel is drawn up to the hips, the others go towards the feet
         ahead, other = (front, feet) if legs else (feet, front)         # the edge that goes ahead when the towel is drawn away, and the other one
         try:
