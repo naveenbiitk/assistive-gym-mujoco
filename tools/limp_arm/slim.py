@@ -12,7 +12,7 @@ from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
 from tools.limp_arm.scene import TOOL_BIT
 
 BAR, SPREAD, FROM, TO = 0.006, np.radians(34), np.radians(-62), np.radians(40)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
-PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, 1.5, 15.0                              # m; rad/s; Nm: closing stops at this torque (about 20 N at the bars); Nm: what the closed drive holds
+PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, (0.6, 1.5), 15.0                              # m; rad/s; Nm: it closes with the first of these (about 8 N at the bars) and holds on with the second; Nm: what the closed drive holds
 ROOT, WRIST = 0.022, np.radians(110)                                               # m: from the cup's edge back to the wrist joint; how far that bends
 FRICTION = [0.9, 0.01, 0.0001]                                                     # rubber on skin
 
@@ -74,12 +74,12 @@ class Jaws:
         self.bent += float(np.clip(np.clip(self.want, -WRIST + 0.03, WRIST - 0.03) - self.bent, -1.5 * dt, 1.5 * dt))
         d.ctrl[self.wact] = self.bent
         if self.closing:                                              # it closes until it comes no further on either side of the hand, and again whenever that gives; it never gives way
-            if max(abs(float(d.actuator_force[a])) for a in self.act) < SQUEEZE and self.goal > -0.5:
+            if max(abs(float(d.actuator_force[a])) for a in self.act) < SQUEEZE[int(self.locked)] and self.goal > -0.5:
                 self.goal -= (0.2 if self.locked else 1.0) * SPEED * dt
             self.mark, self.felt = (self.goal, 0.0) if self.goal < self.mark - 0.015 else (self.mark, self.felt + dt)
             self.locked = self.locked or self.felt > 0.4
         else:
-            self.goal = min(self.wide, self.goal + 0.6 * SPEED * dt, float(np.mean(d.qpos[self.adr])) + 0.004)        # and opens gently
+            self.goal = min(self.wide, self.goal + 0.6 * SPEED * dt, float(np.mean(d.qpos[self.adr])) + 0.0012)        # and opens gently
             self.locked, self.felt, self.mark = False, 0.0, 9.0
         d.ctrl[self.act] = self.goal
 

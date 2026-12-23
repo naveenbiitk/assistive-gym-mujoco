@@ -17,7 +17,7 @@ WAY = dict(straight=0.88, below=5.0, out=20.0,           # where the hand is hel
            lift=0.10, draw=0.08, carry=0.25,             # m/s: lifting the arm, drawing the sleeve over it, moving without load
            high=0.09, over=0.030,                        # m: the clamp above the middle of the limb; and above the skin where that is more
            upto=0.76, tilt=0.5, past=1.0,                          # how far up the upper arm the sleeve's middle is led; how much the clamp turns with the limb
-           calm=4.0, stop=9.0,                           # N: the drawing slows down from here to here
+           calm=3.0, stop=8.0,                           # N: the drawing slows down from here to here
            spring=1500.0, damp=60.0, twist=60.0, wrist=3.0, share=0.6, push=5.0,   # N/m, N s/m, Nm/rad: how stiffly the slim hand is led
            most=0.80, feel=1, yields=0.15, back=0.02,    # it gives way when the shoulder is pulled with more than this share of the arm's weight, at most so fast; and returns so fast (m/s)
            light=4.0,                                    # N: the most it pushes before it holds the hand
@@ -310,7 +310,11 @@ class Hands(Hold):
         line (x) is led to be level too); its wrist joint does the rest. The person's wrist and forearm must be able to come out between the two jaws: so the jaws' closing line
         stays square to both. It never rolls round where the forearm would have to go through a bar."""
         S, E, W, H = self.seen()
-        T = self.tube_at()[1] if self.turned is None else self.turned
+        X = self.tube_at()[1]
+        T = X if self.turned is None else self.turned
+        v = turn_between(X, T)
+        if np.linalg.norm(v) > 0.35:                                                   # never further ahead of the real tube than 20 degrees
+            T = turned(v, 0.35) @ X
         p, u = (W - H) / np.linalg.norm(W - H), (E - W) / np.linalg.norm(E - W)
         a, high = u.copy() if self.toward is None else self.toward.copy(), float(np.clip((H[2] - (self.lap()[2] + 0.05 if self.level else 0.30)) / 0.5, -0.5, 0.5))
         if a[2] > high:
@@ -330,7 +334,12 @@ class Hands(Hold):
         C = self.slim_at()[1]                                                          # the held hand turns with the cup: a bent wrist is mostly straightened by that, so the
         crook = float(np.clip(np.arctan2(p @ C[:, 2], p @ C[:, 1]), -1.4, 1.4))        # forearm leaves the jaws on the side of the wrist and not over a bar
         if not self.still or abs(crook) > 0.7:
-            self.jaws.want = float(np.arctan2(u @ self.turned[:, 2], u @ self.turned[:, 1])) - self.way['share'] * crook
+            want = float(np.arctan2(u @ self.turned[:, 2], u @ self.turned[:, 1])) - self.way['share'] * crook - self.jaws.bent
+            want = self.jaws.bent + (want + np.pi) % (2 * np.pi) - np.pi
+            if self.level:                                                             # the slim hand's wrist joint stays clear of the lap
+                most = (H[2] - self.lap()[2] + self.radius['hand'] + 0.025 - 0.030) / (self.cup + slim.ROOT)
+                want = next((k for k in np.linspace(want, 0, 12) if ahead(self.turned, k)[2] < most), 0.0)
+            self.jaws.want = want
         return self.turned
 
     def lead(self, goal, R):
@@ -424,7 +433,7 @@ class Hands(Hold):
         w, r = self.way, self.radius
         x, X = self.tube_at()
         a, b = (E - W) / np.linalg.norm(E - W), (S - E) / np.linalg.norm(S - E)
-        E = E + w['past'] * r['upper'] * np.linalg.norm(np.cross(a, b)) * a             # round a bent elbow it goes on along the forearm first, until the whole ring is past the elbow
+        E = E + self.past[self.again] * r['upper'] * np.linalg.norm(np.cross(a, b)) * a             # round a bent elbow it goes on along the forearm first, until the whole ring is past the elbow
         P = np.array([x - BEHIND * X[:, 1], H, W, E, S])
         up = np.array([self.high, max(self.high, self.cup + 0.012 + w['over']), max(self.high, r['fore'] + w['over']), max(self.high, r['upper'] + w['over']), 0.106 * self.who['thickness'] + w['over']])
         return P, up
@@ -481,11 +490,12 @@ class Hands(Hold):
     def grasp(self):
         """The slim hand goes to the person's hand, wherever that is now, and closes. If the jaws close on nothing it goes back and tries again."""
         for self.tries in (1, 2, 3):
+            self.planned = self.jaws.want if self.tries == 1 else self.planned
             near = lambda u: (self.seen()[3] + [0, 0, 0.005] - 0.12 * (1 - u) * ahead(self.R, self.jaws.want), self.R)     # noqa: E731
             if not self.go('take the hand', 1.2, near, self.riding):
                 return False
             self.jaws.closing = True
-            if not self.go('take the hand', 2.0, clamp=self.riding, until=lambda: self.jaws.locked):
+            if not self.go('take the hand', 2.0, clamp=self.riding, until=lambda: self.aim() or self.jaws.locked):
                 return False
             if self.jaws.on_hand(self.d) and np.linalg.norm(self.arm()[3] - self.slim_at()[0]) < 0.02:            # the jaws and the palm feel it
                 return True
@@ -496,24 +506,39 @@ class Hands(Hold):
         self.why = 'hand not caught'
         return False
 
+    def aim(self):
+        """While the jaws close, the cup keeps in line with the person's wrist, which may swing."""
+        S, E, W, H = self.seen()
+        out, T = (W - H) / np.linalg.norm(W - H) + (E - W) / np.linalg.norm(E - W), self.tube_at()[1]
+        self.jaws.want = float(np.clip(np.arctan2(out @ T[:, 2], out @ T[:, 1]), self.planned - 0.5, self.planned + 0.5))
+
     def draw(self):
-        """The sleeve goes from the slim hand over the person's hand, along the forearm and up the upper arm."""
-        w, self.stage, self.felt = self.way, 'draw the sleeve', 0.0
-        s, tail = 0.0, 0.11                                          # the sleeve's middle is 11 cm behind its shoulder end
-        for k in range(int(40 / STEP)):
+        """The sleeve goes from the slim hand over the person's hand, along the forearm and up the upper arm. Where it catches (at a thick or much bent elbow), the clamp goes back
+        to the forearm and comes again, a little nearer to the elbow or further round it."""
+        w, self.stage, self.felt, self.again, self.past = self.way, 'draw the sleeve', 0.0, 0, self.way['past'] * np.array([1.0, 0.3, 1.7])
+        s, best, idle, back, tail = 0.0, 0.0, 0.0, None, 0.11                          # the sleeve's middle is 11 cm behind its shoulder end
+        for k in range(int(70 / STEP)):
             if k % 10 == 0:                                          # 50 times a second it looks where the arm is
                 P, up = self.line()
                 far = self.length(P)
                 end = far[3] + w['upto'] * (far[4] - far[3]) + tail
             self.felt += 0.02 * (self.now['all'] - self.felt)
-            s = min(end, s + w['draw'] * STEP * self.pace())
+            if back is None:
+                s = min(end, s + w['draw'] * STEP * self.pace())
+                best, idle = (s, 0.0) if s > best + 0.01 else (best, idle + STEP)
+            else:
+                s = max(back, s - w['draw'] * STEP)
+                back, best, idle = (None, s, 0.0) if s <= back else (back, best, idle)
             x, R = self.on_line(s, P, up)
             self.cx = self.cx + capped(x - self.cx, 0.3 * STEP)
             self.cR = self.between(self.cx, self.cR, self.cx, R)(0.01)[1]
             self.put()
             if not self.moved():
                 return False
-            if s >= end and np.linalg.norm(x - self.cx) < 0.005:
+            there = s >= end and np.linalg.norm(x - self.cx) < 0.005
+            if back is None and self.again + 1 < len(self.past) and (idle > 2.0 and not there or there and idle > 0.5 and self.felt > 7.0):
+                self.again, back = self.again + 1, max(0.0, far[3] - 0.08)             # it has caught
+            elif there and (idle > 0.5 or self.felt < 4.0):
                 break
         return self.go('wait', 0.5)
 
@@ -532,13 +557,13 @@ class Hands(Hold):
         S, E, *_ = self.seen()
         U = frame(S - E, up=(0, -1, 1))
         x0, R0 = U.T @ (self.cx - S), U.T @ self.cR
-        goal, high = self.lap(), np.array([0, 0, 0.06])
+        goal, high, self.level = self.lap(), np.array([0, 0, 0.06]), True
         way, far = self.sweep(self.at, goal + high, self.think(goal + high)[1])
         there = lambda: self.at[2] < goal[2] + 0.15 and self.felt_pull[2] < 2.0          # noqa: E731    the lap carries the arm now
         clamp = lambda u: self.with_arm(x0, R0)                                        # noqa: E731
         if not self.go('lay the arm down', max(2.0, far / self.way['lift'] * 1.5), way, clamp):
             return False
-        x, self.level = self.at.copy(), True
+        x = self.at.copy()
         return (self.go('lay the arm down', 1.0, None, clamp)
                 and self.go('lay the arm down', 1.5, lambda u: x + u * (goal - x), clamp, there))
 
@@ -556,4 +581,4 @@ class Hands(Hold):
         p = self.peak
         return dict(held=round(self.held, 2), end=round(self.end, 2), peak=round(p['all'], 1), cloth=round(p['cloth'], 1), robot=round(p['robot'], 1), hold=round(p['hold'], 1),
                     traction=round(p['traction'] / self.arm_weight, 2), raised=round(np.degrees(p['raised'])), time=round(self.d.time, 1), why=self.why,
-                    more='%s %s %.3f' % (self.first, self.thought, self.room))
+                    more='%s %s %.3f again %d' % (self.first, self.thought, self.room, getattr(self, 'again', 0)))
