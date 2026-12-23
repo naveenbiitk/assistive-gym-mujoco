@@ -25,6 +25,7 @@ PUSH = 6.5                                                             # N
 
 class Hook(pad.Pad):
     passes = PASSES
+    leaning = 0.27, 0.17                                               # m from the shoulder: from here on it leans away from the shoulder, and fully
     enter = 0.55                                                       # share of the forearm, from the wrist
     cut = {}                                                           # (line, end) -> how much earlier it stops there, m: for a robot that has no room
     speed = 0.12
@@ -54,7 +55,7 @@ class Hook(pad.Pad):
         c, t = (np.array([np.interp(along, s, A[:, i]) for i in range(3)]) for A in (P, T))
         a = roll * (-1 if flip else 1) + self.approach
         R = frame(t, -self.SIDE) @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        lean = self.lean * float(np.clip((0.27 - np.linalg.norm(S - c)) / 0.10, 0, 1))
+        lean = self.lean * float(np.clip((self.leaning[0] - np.linalg.norm(S - c)) / (self.leaning[0] - self.leaning[1]), 0, 1))
         R = about(np.cross(R[:, 1], t), lean) @ R
         if flip:
             R = R * [-1, 1, -1]

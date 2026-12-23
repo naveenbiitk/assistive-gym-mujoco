@@ -121,10 +121,14 @@ class Robot:
 # ------------------------------------------------------------- thinking the way through before moving
 SEEDS = [np.array([a, b, 0, c, 0, d, 0.0]) for a in (0, 1.2, -1.2) for b, c, d in ((0.8, -1.6, 0.8), (0.3, -1.9, 1.0), (-0.6, 1.6, -0.8))]
 TRIES = 10
-OPTIONS = ((0.0, 0.35), (0.3, 0.50), (0.0, 0.50), (0.2, 0.35), (-0.2, 0.35), (0.0, 0.15), (0.4, 0.35), (0.3, 0.15), (-0.4, 0.35))
+LONG, SHORT = (0.42, 0.25), (0.27, 0.17)                               # m from the shoulder: from here on the hook leans, and fully
+OPTIONS = ((0.0, 0.35, LONG), (0.3, 0.50, LONG), (0.0, 0.35, SHORT), (0.3, 0.50, SHORT), (0.0, 0.15, SHORT), (0.2, 0.35, LONG), (0.3, 0.15, SHORT), (-0.2, 0.35, LONG),
+           (0.3, 0.35, SHORT), (0.0, 0.50, LONG), (0.4, 0.35, SHORT))
 #                                                                      to find room, the whole washing can be turned about the arm (rad), and the hook can lean away from the shoulder (rad)
 LOSS, UNSURE = 15.0, 4.0                                               # what a metre of skin that it leaves out costs; and it does not start with a plan worse than this
+GIVES = 1 / hands.GENTLE + 0.0012                                      # m/N: where it presses, the soft mount gives way, and the arm about as much as 6 to 10 mm at 6.5 N
 DRIFT = 0.133                                                          # s: the spare joint moves to its best posture this slowly, in thought and in fact
+TOUCH = 0.005                                                          # m: nearer than this counts as a contact
 ROOM = 0.015                                                           # m: so far every link stays from the person, the bed and the other robot
 
 
@@ -163,9 +167,11 @@ def gap_bed(P):
 def samples(parts, every=0.15):
     """(seconds, place, turn, close to the skin, the person's arm if it is not where it is seen, line of the washing) along the way."""
     out = []
-    for name, seconds, where, *_, line in parts:
+    for name, seconds, where, push, _, line in parts:
         n = max(2, int(round(seconds / every)))
-        out += [(seconds / n, *where((i + 1) / n), 'stroke' in name or 'touches' in name, None, line) for i in range(n)]
+        for u in (np.arange(n) + 1) / n:
+            x, R = where(u)
+            out.append((seconds / n, x + GIVES * R @ push(u), R, 'stroke' in name or 'touches' in name, None, line))
     return out
 
 
@@ -194,15 +200,14 @@ def think(robot, way, body, arm_rods, other=None, limit=None, starts=None, enoug
             last = x
             k.fk(q)
             P = k.d.geom_xpos @ robot.B.T + robot.base
-            room = np.minimum(gaps(P, body), gap_bed(P)) - rad
-            room[inner] = np.minimum(room[inner], gaps(P[inner], rods) - rad[inner])
+            room = np.minimum(np.minimum(gaps(P, body), gap_bed(P)), np.where(robot.spin & ~inner, 9.0, gaps(P, rods))) - rad                # the last links of the holding arm are at the hand anyway
             if other is not None:
                 far = float(((np.linalg.norm(P[:, None] - other[0][None], axis=2) - other[1]).min(1) - rad)[1:].min())
                 K.append(far < min(ROOM, float(room[1:].min())))
                 room[1] = min(room[1], far)
             c, j = float(room[1:].min()), float((lim - np.abs(q)).min())
             w = 1.0 if near else 0.3
-            C.append(min(3.0, w * max(0.0, e - 0.008) / 0.02 + w * max(0.0, n - 0.06) / 0.1 + max(0.0, ROOM - c) / 0.02 + 0.1 * max(0.0, 0.05 - j) / 0.05))
+            C.append(min(3.0, w * max(0.0, e - 0.008) / 0.02 + w * max(0.0, n - 0.06) / 0.1 + max(0.0, ROOM - c) / 0.02 + max(0.0, TOUCH - c) / 0.002 + 0.1 * max(0.0, 0.05 - j) / 0.05))
             cost += C[-1]
             worst = [max(worst[0], e * w), max(worst[1], n * w), min(worst[2], c), min(worst[3], j)]
             Q.append(q)
@@ -251,7 +256,7 @@ class TwoRobots:
     def ends_of(self, *a):
         self.twin.d.qpos[self.twin.adr] = self.d.qpos[self.adr]
         mujoco.mj_forward(self.twin.m, self.twin.d)
-        self.twin.lean, self.twin.approach = self.lean, self.approach
+        self.twin.lean, self.twin.leaning, self.twin.approach = self.lean, self.leaning, self.approach
         return self.twin.ends_of(*a)
 
     # ------------------------------------------------------------- every physics step
@@ -324,14 +329,14 @@ class TwoRobots:
         other = self.holds.k.d.geom_xpos @ self.holds.B.T + self.holds.base, self.holds.k.m.geom_size[:, 0]
         best, self.turns, self.passes = None, WASH['turns'], 1
         S, E, W = self.seen()
-        for side, self.lean in OPTIONS:
+        for side, self.lean, self.leaning in OPTIONS:
             self.cut, self.enter, self.approach = {}, type(self).enter, WASH['approach'] + side
             for _ in range(TRIES):
                 way = samples(self.segments(), 0.4)
                 o = think(r, way, body, rods, other, starts=[np.array(WASH['start'])])
                 price = o[0] + LOSS * sum(self.cut.values())
                 if best is None or price < best[0]:
-                    best = price, o, dict(self.cut), self.enter, self.approach, self.lean
+                    best = price, o, dict(self.cut), self.enter, self.approach, self.lean, self.leaning
                 if o[1] is None or o[0] < 1.0:
                     break
                 short, move = {}, 0.0                                  # where it has no room it stops a little earlier, or comes to the arm at another place
@@ -347,9 +352,9 @@ class TwoRobots:
                     self.enter = float(np.clip(self.enter + math.copysign(0.08, move), 0.15, 0.75))
                 for k, v in short.items():
                     self.cut[k] = self.cut.get(k, 0.0) + v
-            if best[0] < 3.0:
+            if best[0] < 2.5:
                 break
-        _, o, self.cut, self.enter, self.approach, self.lean = best
+        _, o, self.cut, self.enter, self.approach, self.lean, self.leaning = best
         self.thought, self.worst, self.passes = o[0], o[3], type(self).passes
         if o[0] > UNSURE:
             self.why = 'the robot finds no way with enough room'
