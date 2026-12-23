@@ -1559,8 +1559,12 @@ between the two: the 60 random episodes were run again and give the same control
 
 **Install.** `pip install -e ".[mujoco,train]"`. The base dependencies are gymnasium, NumPy, SciPy and
 h5py; PyBullet, screeninfo and numpngw are in the `pybullet` extra (PyBullet has no PyPI wheel for
-aarch64 or Python 3.12). MuJoCo is held to 3.17: the committed assets, the test bounds and the recorded
-numbers were made with 3.17.0, so a newer minor version is a change to check, not a free upgrade.
+aarch64 or Python 3.12). Since 23 December 2026 the package needs MuJoCo 4.2
+(Python 3.11 or newer); before, it was 3.17.0. The committed assets come out the same from both but for
+rounding. Every number before 22 December 2026 was made with 3.17.0, so
+do not compare a number across the two. What differs in the tests: one arm pose of 102 ends 6 cm instead of
+1 cm from upstream's (the arm is still falling when the step ends), one placement that pressed a person with
+far too much force now stays under the bound, and one feeding run presses with 77 N at most instead of 252 N.
 
 **The reference.** `assistive_gym/` is now `legacy/assistive_gym/`, moved without edits except that its
 `train_sb3.py` became an alias of `assistive_mujoco/train_sb3.py`, the trainer's new place. It is
@@ -1573,9 +1577,9 @@ has been run.
 apart); `tests/mujoco/test_packaging.py`, `test_env_sweep.py`, `test_readme.py`.
 
 **CI.** `.github/workflows/mujoco-tests.yml` runs `pytest tests/mujoco` (the default set, without the
-`slow` sweeps) on Python 3.10 and 3.12, x86-64, after a fresh `pip install` in a new venv. PyBullet is
-installed for 3.10 only (it has no 3.12 wheel), so 3.12 skips the tests that compare with it, and
-3.10 also runs `legacy/tests`.
+`slow` sweeps) on Python 3.11 and 3.12, x86-64, after a fresh `pip install` in a new venv. PyBullet is
+installed for 3.11 only (it has no 3.12 wheel), so 3.12 skips the tests that compare with it, and
+3.11 also runs `legacy/tests`.
 
 **One latent fault it found.** The reference's Sawyer URDFs declare XML version "1". The jetson's expat
 accepts that; the newer one in CI's Python rejects it, so the asset check failed there on both versions.
