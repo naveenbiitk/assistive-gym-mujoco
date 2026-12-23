@@ -82,10 +82,17 @@ def arm_radius(u):
 
 
 def env_of(robot, cond, size=1.0, ghost=False):
+    from assistive_mujoco.envs.env import _MODEL_CACHE as cache
     from tools.generalization import motion, variants
     if size != 1.0 or ghost:
         if (robot, cond, size, ghost) not in _ENVS:
-            _ENVS[robot, cond, size, ghost] = sized(env_of(robot, cond), size, ghost)
+            usual = env_of(robot, cond)
+            for k in [k for k in _ENVS if len(k) == 4]:                  # at most one other sleeve in memory: seven scenes at once filled the Nano
+                old = _ENVS.pop(k)
+                old.close()
+                for m in [m for m in cache if m[1] == type(old.unwrapped).__qualname__]:
+                    del cache[m]
+            _ENVS[robot, cond, size, ghost] = sized(usual, size, ghost)
         return _ENVS[robot, cond, size, ghost]
     if (robot, cond) not in _ENVS:
         _ENVS.clear()                                                   # one scene in memory per worker, with its other sizes of sleeve
@@ -105,9 +112,9 @@ def teacher_of(u, x):
 
 def teacher_with(u, x, way, person):
     """The script with the numbers ``x``, what the way's text asks for, and this person's measuring error."""
-    t = teacher_of(u, x)
-    e = np.random.default_rng([341, person]).normal(size=3)
     more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
+    t = teacher_of(u, [more.get(n[0], v) if n[0] in ('shift', 'higher', 'feedback', 'turn', 'end') else v for n, v in zip(NUMBERS, x)])      # some numbers of the script can stand in the way's text (card 358)
+    e = np.random.default_rng([341, person]).normal(size=3)
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
@@ -120,6 +127,7 @@ def teacher_with(u, x, way, person):
 
 
 SIZES = (1.0, 1.15, 1.3, 1.45)                                          # widths of sleeve, times the usual, that there are to choose from
+USUAL = 0.043                                                            # m: the radius of a usual man's upper arm
 LEFT = ('left_upperarm', 'left_forearm', 'left_hand', 'left_shoulder', 'left_elbow', 'left_wrist')
 ARMS = ('healthy', 'weak', 'limits', 'tremor')
 
@@ -150,6 +158,30 @@ def other_mount(u, more):
     u._initial_pose = lambda place, quat: type(u)._initial_pose(u, place + ahead, quat)
 
 
+class Seen(Exception):
+    pass
+
+
+def see_person(env, person, options=None):
+    """The reset up to where the person sits there; the robot is not placed."""
+    def stop(*a, **kw):
+        raise Seen
+    env.unwrapped.init_robot_pose = stop
+    try:
+        env.reset(seed=person, options=options)
+    except Seen:
+        pass
+    finally:
+        env.unwrapped.__dict__.pop('init_robot_pose', None)
+
+
+def for_thickness(u, times=1.0):
+    """What a thicker arm asks for (card 358), as text for the way: one number, how much its largest radius is over a usual man's 4.3 cm, sets three distances.
+    The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times."""
+    more = times * max(0.0, arm_radius(u) - USUAL)
+    return '|out=%.4f|ahead=%.4f|shift=%.4f' % (4 * more, 3 * more, 1.5 * more) if more else ''
+
+
 def room_at_base(u):
     """How far (m) the person's dressed arm is from the robot's base and first link before anything moves."""
     import mujoco
@@ -168,24 +200,28 @@ def room_at_base(u):
 def episode(job):
     from tools.dressing_path.ring import ring_up
     robot, cond, way, person, x = job
+    asked = way
     most, who = np.zeros(2), ('', '', '', '')
     try:
         env, look = env_of(robot, cond), [int(m[5:]) for m in str(way).split('|') if m.startswith('look=')]
         more = dict((k, float(v)) for k, v in (m.split('=') for m in str(way).split('|')[1:]))
         arm, size = other_arm(env.unwrapped, person, more) if any(k in more for k in ARMS) else None, more.get('size', 1.0)
         if 'easy' in more:                                              # the smallest sleeve whose narrow end is this much (m) wider all round than the person's arm (card 358)
-            env.unwrapped.__dict__.pop('init_robot_pose', None)
-            env.reset(seed=person, options=arm)
+            see_person(env, person, arm)
             room = lambda k: k * type(env.unwrapped).sleeve_class.CUFF_RADIUS - arm_radius(env.unwrapped)        # noqa: E731
             size = next((k for k in SIZES if room(k) >= more['easy']), SIZES[-1])
         if size != 1.0 or 'ghost' in more:                              # ghost: the ceiling, only what the hand does with the cloth counts
             env = env_of(robot, cond, size, 'ghost' in more)
+        if 'thick' in more:
+            see_person(env, person, arm)
+            way = way + for_thickness(env.unwrapped, more['thick'])
+            more = dict((k, float(v)) for k, v in (m.split('=') for m in way.split('|')[1:]))
         other_mount(env.unwrapped, more)
         if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base
             env.unwrapped.__dict__.pop('init_robot_pose', None)
             env.reset(seed=person, options=arm)
             if room_at_base(env.unwrapped) < more['fit']:
-                other_mount(env.unwrapped, dict(front=0.05))
+                other_mount(env.unwrapped, {**more, 'front': more.get('front', 0.0) + 0.05})
         if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
             from tools.dressing_path.starts import best_start
             best_start(env, person, way, x, look[0], arm)
@@ -205,10 +241,10 @@ def episode(job):
             moved = max(moved, 1000 * float(np.linalg.norm(u.sim.data.xpos[u.wrist_id] - wrist)))
             if term or trunc:
                 break
-        return robot, cond, way, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2), round(moved, 1), u.gender, round(1000 * arm_radius(u), 1), size, at
+        return robot, cond, asked, person, round(ring_up(u)[0], 3), round(peak, 2), steps, '', *most.round(2), round(moved, 1), u.gender, round(1000 * arm_radius(u), 1), size, at
     except Exception as err:                                                                             # noqa: BLE001
         _ENVS.clear()
-        return robot, cond, way, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2), '', *who
+        return robot, cond, asked, person, 0.0, 99.0, 0, '%s: %s' % (type(err).__name__, str(err)[:90]), *most.round(2), '', *who
 
 
 def batch(jobs):
@@ -219,7 +255,7 @@ def in_batches(jobs, size=14):
     """The runs of one robot and condition together, in pieces that take about half a minute."""
     G = {}
     for j in jobs:
-        G.setdefault((j[0], j[1]), []).append(j)
+        G.setdefault((j[0], j[1], *[m for m in str(j[2]).split('|') if m.split('=')[0] in ('size', 'ghost')]), []).append(j)       # the same sleeve
     return [g[i:i + size] for g in G.values() for i in range(0, len(g), size)]
 
 
