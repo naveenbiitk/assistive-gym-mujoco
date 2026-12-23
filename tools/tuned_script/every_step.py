@@ -16,7 +16,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np                                                                                       # noqa: E402
 
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
-from tools.tuned_script.run import HAND, env_of, episode                                                 # noqa: E402
+from tools.tuned_script.run import HAND, SLEEVES, env_of, episode                                                 # noqa: E402
 
 FIELDS = ('robot', 'cond', 'way', 'person', 'up', 'seen_n', 'mean_n', 'peak_n', 'over_ms', 'error')
 
@@ -64,6 +64,8 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--people')
     a.add_argument('--ways', default='hand')
+    a.add_argument('--robots', help='only these, in turn')
+    a.add_argument('--sleeves', action='store_true', help='eight kinds of sleeve instead of the six kinds of arm')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -71,7 +73,9 @@ def main():
     if a.summarize:
         return summarize(a.summarize)
     lo, hi = map(int, a.people.split('-'))
-    jobs = sorted((ROBOTS[p % 5], SIX[p % 6], w, p) for p in range(lo, hi + 1) for w in a.ways.split(','))      # the scenes of run.py --each
+    conds, only = tuple(SLEEVES) if a.sleeves else SIX, a.robots.split(',') if a.robots else None
+    scene = (lambda p: (only[p % len(only)], conds[p // len(only) % len(conds)])) if only else (lambda p: (ROBOTS[p % 5], conds[p % len(conds)]))
+    jobs = sorted((*scene(p), w, p) for p in range(lo, hi + 1) for w in a.ways.split(','))      # the scenes of run.py --each
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.writer(f)
         w.writerow(FIELDS)
