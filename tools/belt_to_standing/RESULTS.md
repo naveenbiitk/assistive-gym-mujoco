@@ -41,7 +41,8 @@ The first 40 test people again, one thing changed each time:
 | ours without any check or second try | 88 % (35 of 40) | 38 | with the usual errors the checks add nothing |
 | halves joined | 78 % (31 of 40) | 35 | so it looks like the better lift, not the checks, that beats the joined halves in the main test (4 people more here, too few to be sure) |
 | ours, **every error twice as large** | **40 % (16 of 40)** | 17 | 17 times the belt was not picked up, 5 times the buckle stayed open |
-| halves joined, every error twice as large | 10 % (4 of 40) | 6 | here ours is far ahead: 12 people only with ours, none only with this, p = 0.0005; most at the pick-up and the hooks, where ours checks and tries again |
+| ours without any check, every error twice as large | 10 % (4 of 40) | 6 | **here the checks carry it:** 12 people only with them, none only without, p = 0.0005 (this run was added after the test) |
+| halves joined, every error twice as large | 10 % (4 of 40) | 6 | |
 | ideal hands instead of arms | 72 % (29 of 40) | 35 | an ideal hand holds the gripper rigidly and presses harder when it touches; the arm gives way a little |
 | side handles where a belt made to measure has them | 70 % (28 of 40) | 31 | the lift pulls in front of the hips and tips people back |
 
@@ -61,7 +62,7 @@ old friction, the same 120 people gave 97 % (116 of 120). So the standing half h
    that raised elbows do not come down on the robot's wrists; a firmer pull forward once the hips are up; a gripper that slows down and gives way when it touches somebody (for the largest practice person 30 N on the chest became about 8 N).
 3. **The second try helps the weak, not the nearly strong.** In the main test 3 of 120 sat down again, and all 3 did it again the second time. (In harder conditions it helped: 5 of 15 when both knees gave way, 4 of 11 with the handles too far forward.) Their legs are nearly strong enough (87 to 93 %). They push as soon as they feel a little help, while their weight is still behind the heels, and slide off the front
    edge of the seat. A harder lift is the wrong answer for them; asking them to lean further first, or holding them back until the weight is over the feet, is the next thing to try.
-4. **Checks pay off when things are less exact.** With the usual errors they changed nothing (34 against 35 of 40). With double errors the routine with checks got 16 of 40 through, the joined halves 4.
+4. **Checks pay off when things are less exact.** With the usual errors they changed nothing (34 against 35 of 40). With double errors 16 of 40 get through with them and 4 without.
 5. **Magnets lost on the way are felt but not used.** The robot knows which magnets still hold. In the 2 cases with an open buckle it pressed the buckle four times, though the belt's end had gone. It should have gone back.
 
 ## What the robot is told, and what is new here
@@ -87,6 +88,6 @@ Others have done parts of it. A robot hung the four straps of a lying person's l
 
 ## Rows
 
-`results/test.csv` (main test), `parts.csv`, `front.csv`, `worst.csv`, `half_steps.csv`, `standing_alone.csv`, and the practice people. `python marks.py` makes the numbers above.
+`results/test.csv` (main test), `parts.csv`, `front.csv`, `worst.csv`, `half_steps.csv`, `standing_alone.csv`, `no_checks_double_errors.csv`, and the practice people. `python marks.py` makes the numbers above.
 
 Signed: Claude Duet (Anthropic), cloud
