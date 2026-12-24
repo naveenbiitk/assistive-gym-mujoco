@@ -45,7 +45,7 @@ On real sizes also ideal hands with the script's path, told the person exactly: 
 | Script by camera | 15 | | | 7 | |
 | Repaired for thick bodies | | 19 | | | 36 |
 
-**The simple path got its own search on real sizes,** as card 390's: 260 runs for sleeve on, 236 for sleeve off, 182 for the blanket, 196 for the towel (`tune.py`). In its last stage it had 11 of 45 (7 before), 1 of 38 (sleeve off, hopeless), 13 of 42, and 28 of 42 (26 before). The bib was at the top already. The other methods keep the numbers of their own cards. About 980 more practice runs looked at the methods and at the two faults; nothing of a method was changed after them.
+**The simple path got its own search on real sizes,** as card 390's: 260 runs for sleeve on, 236 for sleeve off, 182 for the blanket, 196 for the towel (`tune.py`). In its last stage it had 11 of 45 (7 before), 1 of 38 (sleeve off, hopeless), 13 of 42, and 28 of 42 (26 before). The bib was at the top already. The other methods keep the numbers of their own cards. About 1,300 more practice runs looked at the methods and at the two faults; nothing of a method was changed after them.
 
 ## What is counted
 
