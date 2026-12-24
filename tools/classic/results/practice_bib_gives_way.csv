@@ -1,0 +1,133 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+bib,gives way,2000,leaning back,1,1,3.06,3.06,0.0,1.0,146,,1,,0.32,0.0,,,male,real,15
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2000,leaning back,1,1,3.17,3.17,0.0,1.0,145,,1,,0.42,0.0,,,male,real,12
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2000,leaning back,1,1,2.92,2.92,0.0,1.0,148,,1,,0.26,0.0,,,male,real,16
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2000,leaning back,1,1,3.54,3.54,0.0,1.0,147,,1,,0.49,0.0,,,male,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2000,leaning back,1,1,3.03,3.03,0.0,1.0,148,,1,,0.35,0.0,,,male,real,16
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2000,leaning back,1,1,2.96,2.96,0.0,1.0,148,,1,,0.38,0.0,,,male,real,13
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2000,leaning back,1,1,3.15,3.15,0.0,1.0,148,,1,,0.32,0.0,,,male,real,15
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2000,leaning back,1,1,3.22,3.22,0.0,1.0,145,,1,,0.37,0.0,,,male,real,14
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2001,leaning left,1,1,4.13,4.13,0.0,1.0,147,,1,,0.34,0.0,,,female,real,12
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2001,leaning left,1,1,4.51,4.51,0.0,1.0,145,,1,,0.67,0.0,,,female,real,13
+bib,gives way,2001,leaning left,1,1,4.58,4.58,0.0,1.0,146,,1,,0.64,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2001,leaning left,1,1,4.62,4.62,0.0,1.0,144,,1,,0.67,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2001,leaning left,1,1,4.4,4.4,0.0,1.0,148,,1,,0.3,0.0,,,female,real,14
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2001,leaning left,1,1,4.38,4.38,0.0,1.0,148,,1,,0.29,0.0,,,female,real,15
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2001,leaning left,1,1,4.39,4.39,0.0,1.0,148,,1,,0.41,0.0,,,female,real,15
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2001,leaning left,0,0,5.53,5.53,0.0,0.0759,196,,1,,0.23,0.0,,,female,real,22
+bib,gives way,2002,leaning right,1,1,3.82,3.82,0.0,1.0,148,,1,,0.15,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2002,leaning right,1,1,3.93,3.93,0.0,1.0,147,,1,,0.28,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2002,leaning right,1,1,3.61,3.61,0.0,1.0,151,,1,,0.15,0.0,,,female,real,15
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2002,leaning right,1,1,3.61,3.61,0.0,1.0,151,,1,,0.15,0.0,,,female,real,13
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2002,leaning right,1,1,3.59,3.59,0.0,1.0,150,,1,,0.12,0.0,,,female,real,15
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2002,leaning right,1,1,3.77,3.77,0.0,1.0,148,,1,,0.14,0.0,,,female,real,12
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2002,leaning right,1,1,3.6,3.6,0.0,1.0,150,,1,,0.14,0.0,,,female,real,15
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2002,leaning right,1,1,4.45,4.45,0.0,1.0,153,,1,,0.88,0.0,,,female,real,15
+bib,gives way,2003,head down,1,1,3.04,3.04,0.0,1.0,140,,1,,0.27,0.0,,,male,real,11
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2003,head down,1,1,3.16,3.16,0.0,1.0,138,,1,,0.29,0.0,,,male,real,13
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2003,head down,1,1,3.01,3.01,0.0,1.0,141,,1,,0.33,0.0,,,male,real,13
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2003,head down,1,1,3.1,3.1,0.0,1.0,140,,1,,0.29,0.0,,,male,real,11
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2003,head down,1,1,3.07,3.07,0.0,1.0,141,,1,,0.23,0.0,,,male,real,14
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2003,head down,1,1,3.03,3.03,0.0,1.0,141,,1,,0.21,0.0,,,male,real,14
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2003,head down,1,1,3.21,3.21,0.0,1.0,141,,1,,0.37,0.0,,,male,real,13
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2003,head down,1,1,3.85,3.85,0.0,1.0,138,,1,,0.66,0.0,,,male,real,11
+bib,gives way,2004,upright,1,1,4.52,4.52,0.0,1.0,145,,1,,0.48,0.0,,,female,real,11
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2004,upright,1,1,5.33,5.33,0.0,1.0,144,,1,,0.44,0.0,,,female,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2004,upright,1,1,4.44,4.44,0.0,1.0,148,,1,,0.23,0.0,,,female,real,13
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2004,upright,1,1,4.44,4.44,0.0,1.0,148,,1,,0.22,0.0,,,female,real,12
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2004,upright,1,1,4.47,4.47,0.0,1.0,148,,1,,0.22,0.0,,,female,real,14
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2004,upright,1,1,4.87,4.87,0.0,1.0,144,,1,,0.39,0.0,,,female,real,12
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2004,upright,1,1,4.43,4.43,0.0,1.0,147,,1,,0.31,0.0,,,female,real,14
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2004,upright,0,0,5.7,5.7,0.0,0.0522,196,,1,,0.25,0.0,,,female,real,17
+bib,gives way,2005,leaning forward,1,1,4.26,4.26,0.0,1.0,137,,1,,0.0,0.0,,,female,real,11
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2005,leaning forward,1,1,4.58,4.58,0.0,1.0,135,,1,,0.0,0.0,,,female,real,13
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2005,leaning forward,1,1,3.62,3.62,0.0,1.0,139,,1,,0.16,0.0,,,female,real,11
+bib,gives way|stiff=219|slow=0.602|dead=2.77,2005,leaning forward,1,1,3.62,3.62,0.0,1.0,139,,1,,0.16,0.0,,,female,real,11
+bib,gives way|stiff=386|slow=0.99|dead=1.59,2005,leaning forward,1,1,3.6,3.6,0.0,1.0,139,,1,,0.14,0.0,,,female,real,10
+bib,gives way|stiff=91.9|slow=0.327|dead=0.927,2005,leaning forward,1,1,4.07,4.07,0.0,1.0,136,,1,,0.0,0.0,,,female,real,11
+bib,gives way|stiff=178|slow=0.102|dead=1.93,2005,leaning forward,1,1,3.64,3.64,0.0,1.0,140,,1,,0.17,0.0,,,female,real,10
+bib,gives way|stiff=46.7|slow=0.174|dead=0.00412,2005,leaning forward,0,0,7.29,7.29,0.0,0.0,187,,1,,0.0,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2007,leaning left,1,1,3.27,3.27,0.0,1.0,140,,1,,0.71,0.0,,,female,real,11
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2007,leaning left,1,1,3.07,3.07,0.0,1.0,142,,1,,0.57,0.0,,,female,real,13
+bib,gives way,2008,leaning right,1,1,4.05,4.05,0.0,1.0,140,,1,,1.1,0.0,,,male,real,15
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2008,leaning right,1,1,4.92,4.92,0.0,1.0,140,,1,,1.16,0.0,,,male,real,12
+bib,gives way,2006,leaning back,1,1,3.29,3.29,0.0,1.0,155,,1,,0.09,0.0,,,male,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2006,leaning back,1,1,3.26,3.26,0.0,1.0,154,,1,,0.14,0.0,,,male,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2006,leaning back,1,1,3.09,3.09,0.0,1.0,155,,1,,0.06,0.0,,,male,real,15
+bib,gives way,2007,leaning left,1,1,3.28,3.28,0.0,1.0,141,,1,,0.54,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2008,leaning right,1,1,4.26,4.26,0.0,1.0,143,,1,,1.05,0.0,,,male,real,15
+bib,gives way,2009,head down,1,1,4.27,4.27,0.0,1.0,140,,1,,0.58,0.0,,,male,real,13
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2009,head down,1,1,4.49,4.49,0.0,1.0,140,,1,,0.53,0.0,,,male,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2009,head down,1,1,3.5,3.5,0.0,1.0,143,,1,,0.15,0.0,,,male,real,14
+bib,gives way,2010,upright,1,1,6.63,6.63,0.0,1.0,145,,1,,0.52,0.0,,,female,real,13
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2010,upright,1,1,7.39,7.39,0.0,1.0,145,,1,,0.54,0.0,,,female,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2010,upright,1,1,6.94,6.94,0.0,1.0,147,,1,,0.53,0.0,,,female,real,14
+bib,gives way,2011,leaning forward,1,1,3.15,3.15,0.0,1.0,138,,1,,0.11,0.0,,,male,real,13
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2011,leaning forward,1,1,2.91,2.91,0.0,1.0,137,,1,,0.1,0.0,,,male,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2011,leaning forward,1,1,3.23,3.23,0.0,1.0,139,,1,,0.11,0.0,,,male,real,14
+bib,gives way,2012,leaning back,1,1,3.07,3.07,0.0,1.0,150,,1,,0.39,0.0,,,male,real,15
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2012,leaning back,1,1,3.15,3.15,0.0,1.0,148,,1,,0.41,0.0,,,male,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2012,leaning back,1,1,2.93,2.93,0.0,1.0,151,,1,,0.19,0.0,,,male,real,15
+bib,gives way,2013,leaning left,1,1,3.01,3.01,0.0,1.0,146,,1,,0.37,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2013,leaning left,1,1,3.09,3.09,0.0,1.0,144,,1,,0.33,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2013,leaning left,1,1,2.99,2.99,0.0,1.0,147,,1,,0.15,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2015,head down,1,1,4.54,4.54,0.0,1.0,141,,1,,0.6,0.0,,,female,real,13
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2015,head down,1,1,3.73,3.73,0.0,1.0,144,,1,,0.5,0.0,,,female,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2014,leaning right,1,1,5.31,5.31,0.0,1.0,150,,1,,0.57,0.0,,,male,real,14
+bib,gives way,2015,head down,1,1,4.23,4.23,0.0,1.0,142,,1,,0.4,0.0,,,female,real,14
+bib,gives way,2016,upright,1,1,7.53,7.53,0.0,1.0,143,,1,,0.54,0.0,,,female,real,14
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2016,upright,1,1,8.89,8.89,0.0,1.0,145,,1,,0.55,0.0,,,female,real,15
+bib,gives way,2014,leaning right,0,0,5.34,5.34,0.0,0.0321,199,,1,,0.57,0.0,,,male,real,23
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2014,leaning right,0,0,5.44,5.44,0.0,0.0,197,,1,,0.46,0.0,,,male,real,19
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2016,upright,1,1,6.15,6.15,0.0,1.0,144,,1,,0.01,0.0,,,female,real,11
+bib,gives way,2017,leaning forward,1,1,5.71,5.71,0.0,1.0,137,,1,,0.11,0.0,,,male,real,8
+bib,gives way|stiff=64|slow=0.415|dead=0.71,2017,leaning forward,1,1,6.79,6.79,0.0,1.0,135,,1,,0.15,0.0,,,male,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2017,leaning forward,1,1,5.47,5.47,0.0,1.0,140,,1,,0.0,0.0,,,male,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2021,head down,1,1,3.16,3.16,0.0,1.0,144,,1,,0.16,0.0,,,male,real,9
+bib,gives way,2021,head down,1,1,3.34,3.34,0.0,1.0,143,,1,,0.24,0.0,,,male,real,12
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2018,leaning back,1,1,3.6,3.6,0.0,1.0,154,,1,,0.25,0.0,,,male,real,14
+bib,gives way,2018,leaning back,1,1,3.75,3.75,0.0,1.0,152,,1,,0.38,0.0,,,male,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2020,leaning right,1,1,3.33,3.33,0.0,1.0,146,,1,,0.37,0.0,,,female,real,15
+bib,gives way,2020,leaning right,1,1,3.21,3.21,0.0,1.0,144,,1,,0.7,0.0,,,female,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2019,leaning left,0,0,3.62,3.62,0.0,0.0017,199,,1,,0.31,0.0,,,male,real,21
+bib,gives way,2019,leaning left,0,0,3.84,3.84,0.0,0.0174,198,,1,,0.28,0.0,,,male,real,19
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2022,upright,1,1,4.48,4.48,0.0,1.0,147,,1,,0.05,0.0,,,male,real,15
+bib,gives way,2022,upright,1,1,4.61,4.61,0.0,1.0,144,,1,,0.07,0.0,,,male,real,13
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2023,leaning forward,1,1,3.23,3.23,0.0,1.0,134,,1,,0.04,0.0,,,male,real,14
+bib,gives way,2023,leaning forward,1,1,3.68,3.68,0.0,1.0,131,,1,,0.29,0.0,,,male,real,10
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2024,leaning back,1,1,3.1,3.1,0.0,1.0,152,,1,,0.31,0.0,,,male,real,16
+bib,gives way,2024,leaning back,1,1,3.28,3.28,0.0,1.0,150,,1,,0.43,0.0,,,male,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2025,leaning left,1,1,3.34,3.34,0.0,1.0,147,,1,,0.0,0.0,,,female,real,14
+bib,gives way,2025,leaning left,1,1,3.16,3.16,0.0,1.0,146,,1,,0.0,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2027,head down,1,1,3.15,3.15,0.0,1.0,140,,1,,0.2,0.0,,,female,real,10
+bib,gives way,2027,head down,1,1,3.18,3.18,0.0,1.0,137,,1,,0.19,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2026,leaning right,1,1,5.01,5.01,0.0,1.0,146,,1,,0.76,0.0,,,male,real,12
+bib,gives way,2026,leaning right,0,0,5.08,5.08,0.0,0.01,196,,1,,0.54,0.0,,,male,real,20
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2028,upright,1,1,3.57,3.57,0.0,1.0,149,,1,,0.0,0.0,,,female,real,15
+bib,gives way,2028,upright,1,1,3.42,3.42,0.0,1.0,148,,1,,0.0,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2029,leaning forward,1,1,4.22,4.22,0.0,1.0,138,,1,,0.0,0.0,,,female,real,15
+bib,gives way,2029,leaning forward,1,1,5.49,5.49,0.0,1.0,135,,1,,0.0,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2030,leaning back,1,1,3.3,3.3,0.0,1.0,154,,1,,0.14,0.0,,,female,real,11
+bib,gives way,2030,leaning back,1,1,3.68,3.68,0.0,1.0,152,,1,,0.29,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2031,leaning left,1,1,4.01,4.01,0.0,1.0,149,,1,,0.0,0.0,,,female,real,14
+bib,gives way,2031,leaning left,1,1,3.94,3.94,0.0,1.0,146,,1,,0.0,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2032,leaning right,1,1,4.87,4.87,0.0,1.0,147,,1,,0.4,0.0,,,female,real,15
+bib,gives way,2032,leaning right,1,1,5.46,5.46,0.0,1.0,145,,1,,0.65,0.0,,,female,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2033,head down,1,1,3.05,3.05,0.0,1.0,142,,1,,0.11,0.0,,,female,real,15
+bib,gives way,2033,head down,1,1,3.15,3.15,0.0,1.0,140,,1,,0.28,0.0,,,female,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2034,upright,1,1,3.27,3.27,0.0,1.0,147,,1,,0.11,0.0,,,male,real,14
+bib,gives way,2034,upright,1,1,3.22,3.22,0.0,1.0,146,,1,,0.08,0.0,,,male,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2035,leaning forward,1,1,4.76,4.76,0.0,1.0,138,,1,,0.0,0.0,,,male,real,14
+bib,gives way,2035,leaning forward,1,1,5.32,5.32,0.0,1.0,135,,1,,0.15,0.0,,,male,real,13
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2036,leaning back,1,1,2.94,2.94,0.0,1.0,148,,1,,0.33,0.0,,,female,real,15
+bib,gives way,2036,leaning back,1,1,2.99,2.99,0.0,1.0,147,,1,,0.35,0.0,,,female,real,11
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2037,leaning left,1,1,3.6,3.6,0.0,1.0,146,,1,,0.45,0.0,,,female,real,15
+bib,gives way,2037,leaning left,1,1,3.72,3.72,0.0,1.0,144,,1,,0.77,0.0,,,female,real,9
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2038,leaning right,1,1,4.54,4.54,0.0,1.0,146,,1,,0.26,0.0,,,female,real,15
+bib,gives way,2038,leaning right,1,1,4.44,4.44,0.0,1.0,145,,1,,0.31,0.0,,,female,real,13
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2039,head down,1,1,4.15,4.15,0.0,1.0,144,,1,,0.49,0.0,,,male,real,14
+bib,gives way,2039,head down,1,1,4.28,4.28,0.0,1.0,142,,1,,0.52,0.0,,,male,real,14
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2040,upright,1,1,6.62,6.62,0.0,1.0,146,,1,,0.5,0.0,,,male,real,14
+bib,gives way,2040,upright,1,1,7.46,7.46,0.0,1.0,145,,1,,0.65,0.0,,,male,real,15
+bib,gives way|stiff=590|slow=0.221|dead=2.22,2041,leaning forward,1,1,3.22,3.22,0.0,1.0,141,,1,,0.3,0.0,,,male,real,14
+bib,gives way,2041,leaning forward,1,1,3.32,3.32,0.0,1.0,140,,1,,0.18,0.0,,,male,real,14

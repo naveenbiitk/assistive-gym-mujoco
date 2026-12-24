@@ -1,0 +1,25 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+sleeve off,nothing,421007,"PR2, bent and low",0,0,0.78,0.78,0.0,9,240,,1,,,,0.78,0.86,,tubes,13
+sleeve off,fixed,421007,"PR2, bent and low",0,0,0.78,0.78,0.0,9,109,,1,,,,0.78,0.86,,tubes,9
+sleeve off,follows,421007,"PR2, bent and low",1,1,9.99,9.99,0.0,0,104,,1,,,,0.78,0.86,,tubes,9
+sleeve off,gives way,421007,"PR2, bent and low",1,1,8.35,8.35,0.0,0,104,,1,,,,0.78,0.86,,tubes,9
+sleeve off,script,421007,"PR2, bent and low",1,1,4.11,4.11,0.0,0,307,,1,,,,0.78,0.86,,tubes,17
+sleeve off,ideal,421007,"PR2, bent and low",1,1,1.73,1.73,0.0,0,283,,1,,,,0.78,0.86,,tubes,22
+sleeve off,nothing,421004,"Sawyer, same",0,0,0.75,0.75,0.0,9,240,,1,,,,0.75,0.93,,tubes,21
+sleeve off,fixed,421004,"Sawyer, same",0,1,10.42,10.42,0.0,0,115,,1,,,,0.75,0.93,,tubes,15
+sleeve off,follows,421004,"Sawyer, same",0,1,12.79,12.79,0.0,0,117,,1,,,,0.75,0.93,,tubes,12
+sleeve off,gives way,421004,"Sawyer, same",0,1,14.12,14.12,0.0,0,117,,1,,,,0.75,0.93,,tubes,10
+sleeve off,script,421004,"Sawyer, same",1,1,2.58,2.58,0.0,0,269,,1,,,,0.75,0.93,,tubes,13
+sleeve off,ideal,421004,"Sawyer, same",1,1,2.39,2.39,0.0,0,264,,1,,,,0.75,0.93,,tubes,13
+sleeve off,nothing,421005,"Baxter, bent",1,1,0.33,0.33,0.0,0,240,,0,,,,0.19,0.33,,tubes,22
+sleeve off,fixed,421005,"Baxter, bent",1,1,0.34,0.34,0.0,0,211,,0,,,,0.19,0.33,,tubes,20
+sleeve off,follows,421005,"Baxter, bent",1,1,7.84,7.84,0.0,0,93,,0,,,,0.19,0.33,,tubes,14
+sleeve off,gives way,421005,"Baxter, bent",1,1,8.01,8.01,0.0,0,93,,0,,,,0.19,0.33,,tubes,14
+sleeve off,script,421005,"Baxter, bent",0,1,26.05,1.42,25.85,0,323,,0,,,,0.19,0.33,,tubes,27
+sleeve off,ideal,421005,"Baxter, bent",1,1,8.17,8.17,0.0,0,237,,0,,,,0.19,0.33,,tubes,23
+sleeve off,nothing,421006,"Jaco, low",0,0,1.23,1.23,0.0,9,240,,1,,,,1.19,1.21,,tubes,28
+sleeve off,fixed,421006,"Jaco, low",0,1,11.0,11.0,0.0,0,116,,1,,,,1.19,1.21,,tubes,21
+sleeve off,follows,421006,"Jaco, low",0,1,20.03,20.03,0.0,0,124,,1,,,,1.19,1.21,,tubes,23
+sleeve off,gives way,421006,"Jaco, low",0,1,20.46,20.46,0.0,0,124,,1,,,,1.19,1.21,,tubes,23
+sleeve off,script,421006,"Jaco, low",1,1,1.43,1.43,0.0,0,329,,1,,,,1.19,1.21,,tubes,33
+sleeve off,ideal,421006,"Jaco, low",1,1,1.23,1.23,0.0,0,317,,1,,,,1.19,1.21,,tubes,31
