@@ -125,20 +125,23 @@ class Adam:
             E += a
 
 
-def train(runs, kind, seed=0, steps=30000, width=512, depth=3, size=512, lr=1e-3, decay=1e-4, keep=0.999, held=None, log=print, look=5000, says='noise', bend=0.2):
+def train(runs, kind, seed=0, steps=30000, width=512, depth=3, size=512, lr=1e-3, decay=1e-4, keep=0.999, held=None, log=print, look=5000, says='noise', bend=0.2, shake=0.0):
     rng, t = np.random.default_rng([393, seed]), time.time()
     pairs = sorted({r[0] for r in runs})
     n_obs, n_act, plan = max(r[2].shape[1] for r in runs), max(r[3].shape[1] for r in runs), 1 if kind == 'one' else PLAN
     n_in = n_obs + len(pairs) + (TIME + plan * n_act if kind == 'diffusion' else 0)
     shape = (n_in, width, depth, plan * n_act)
     body, left = Body(*shape, rng), schedule()
-    about = dict(kind=kind, pairs=pairs, n_obs=n_obs, n_act=n_act, plan=plan, shape=shape, seed=seed, steps=steps, runs=len(runs), size=size, lr=lr, says=says, bend=bend)
+    about = dict(kind=kind, pairs=pairs, n_obs=n_obs, n_act=n_act, plan=plan, shape=shape, seed=seed, steps=steps, runs=len(runs), size=size, lr=lr, says=says, bend=bend, shake=shake)
     net = Net(about, norm_of(runs, pairs), body)
     data = Data(runs, net)
     w, mean, seen = body.w, body.w.copy(), []
     adam = Adam(np.concatenate([np.full(int(np.prod(s)), len(s) == 2) for _, s in body.where.values()]).astype(np.float32) * decay)
     for k in range(1, steps + 1):
-        seen.append(loss_of(body, kind, *data.batch(rng, size), rng, left, says=says, bend=bend))
+        x, y, on = data.batch(rng, size)
+        if shake:
+            x[:, :n_obs] += shake * rng.normal(size=(len(x), n_obs)).astype(np.float32)
+        seen.append(loss_of(body, kind, x, y, on, rng, left, says=says, bend=bend))
         now = lr * min(1.0, k / 500) * (0.02 + 0.49 * (1 + np.cos(np.pi * k / steps)))
         adam.step(w, body.g, mean, now, min(keep, (k + 1) / (k + 10)))
         if k % look == 0 or k == steps:
@@ -164,6 +167,7 @@ def main():
     p.add_argument('--lr', type=float, default=1e-3)
     p.add_argument('--says', choices=('noise', 'plan'), default='noise', help='what the diffusion network predicts')
     p.add_argument('--bend', type=float, default=0.2, help='plain copying: squared error up to here, straight beyond; 9 is squared error only')
+    p.add_argument('--shake', type=float, default=0.0, help='noise on the senses while learning, in shares of their spread')
     p.add_argument('--held', type=int, required=True, help='from this person on nobody learns, only the distance is measured')
     p.add_argument('--out', required=True)
     a = p.parse_args()
@@ -172,7 +176,7 @@ def main():
     if a.good:
         assert len(runs) >= a.good, 'only %d good runs' % len(runs)
         runs = runs[:a.good]
-    train(runs, a.kind, a.seed, a.steps, a.width, size=a.size, lr=a.lr, held=held, says=a.says, bend=a.bend).save(a.out)
+    train(runs, a.kind, a.seed, a.steps, a.width, size=a.size, lr=a.lr, held=held, says=a.says, bend=a.bend, shake=a.shake).save(a.out)
 
 
 if __name__ == '__main__':
