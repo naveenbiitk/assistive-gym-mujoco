@@ -3,7 +3,7 @@
 Two changes to card 399's arm (``PullingArm``, both repairs on):
 
 * **The whole way is planned.** The old plan ended 3 cm in front of the lips, but the arm draws the spoon out straight for 16 cm. Those last 8 cm nobody had looked at, and there the arm's second
-  link came down on the hand on the armrest. Now the way out is in the plan, and the arm follows the planned postures along the way instead of being drawn towards one of two.
+  link came down on the hand on the armrest. Now the way out is in the plan that chooses the arm's first posture.
 * **It watches.** Before every step the change of the joints is altered as little as needed so that no link and no finger comes nearer than a margin to the person or the wheelchair, and the nearer
   it is the slower it may come. The joints that leave the spoon where it is give way first.
 
@@ -16,7 +16,7 @@ from scipy.spatial import cKDTree
 from tools.hard_bite.bite import Bite
 from tools.hard_bite.robot import HeldSpoon, PullingArm
 
-SETTINGS = dict(whole=1, watch=1, link=0.04, finger=0.012, chair=0.015, soft=0.3, live=1, draw=0.3, enough=0.025, pull=0, push=0, across=0, ring=0, give=4.0, wrist=0.03, settle=0.5, fault=0)
+SETTINGS = dict(whole=1, watch=1, link=0.04, finger=0.012, chair=0.015, soft=0.3, live=1, enough=0.025, pull=0, push=0, across=0, ring=0, give=4.0, wrist=0.03, settle=0.5, fault=0)
 
 
 def smallest(x0, H, A, b, give=1e-7, turns=60):
@@ -69,7 +69,7 @@ class ClearArm(PullingArm):
         self.is_finger, self.is_wrist = np.array(['finger' in n for n in name]), np.array([n.endswith('link_7') for n in name])
         self.furniture = np.array(sorted(env.furniture_geoms), dtype=int)
         self.people = np.array([g for g in env.human_geoms if m.geom_contype[g]], dtype=int)
-        self.chains, self.least, self.held_off, self.J1 = None, 1.0, 0, np.zeros((3, m.nv))
+        self.least, self.held_off, self.J1 = 1.0, 0, np.zeros((3, m.nv))
 
     # ------------------------------------------------------------------ the plan
     def start(self, face):
@@ -116,50 +116,24 @@ class ClearArm(PullingArm):
                     continue
                 score = least - 0.0004 * abs(yaw)
                 if best is None or score > best[0]:
-                    best = (score, least, [chains[0][0], chains[0][1], chains[1][-1]], yaw, chains, (out, to))
+                    best = (score, least, [chains[0][0], chains[0][1], chains[1][-1]], yaw)
                 if least >= self.set['enough'] and k >= 4:
                     break
             if best is not None and best[1] >= self.set['enough']:
                 break
         self.plan = best
         if best is not None:
-            out, to = best[5]
-            self.chains = ((np.array(out), np.array(best[4][0])), (np.array([out[1], *to]), np.array([best[4][0][1], *best[4][1]])))
             env.sim.data.qpos[env.robot_qadr] = best[2][-1]
             env.hold_initial_pose()
 
-    def wanted(self):
-        """The planned posture for where the spoon is now."""
-        P, Q = self.chains[1 if self.bite.state in ('comes', 'waits') else 0]
-        at, best = self.spoon()[0], None
-        for a, b, qa, qb in zip(P[:-1], P[1:], Q[:-1], Q[1:]):
-            t = float(np.clip((at - a) @ (b - a) / max((b - a) @ (b - a), 1e-9), 0, 1))
-            far = np.linalg.norm(a + t * (b - a) - at)
-            if best is None or far < best[0]:
-                best = far, qa + t * (qb - qa)
-        return best[1]
-
-    def drawn(self, q):
-        """What pulls the arm to the planned posture; the joints() of card 374 uses it where the spoon does not mind."""
-        return np.clip(self.set['draw'] * (self.wanted() - q), -0.03, 0.03)
-
     def joints(self, e, J):
-        if self.chains is None:
-            return super().joints(e, J)
-        plan, self.plan = self.plan, None                          # the way itself, without the old pull
+        """Card 374's arm is drawn towards one of two planned postures with what the way of the spoon leaves over. Here the watcher uses that: nothing else pulls (tried on 120 practice people: a pull
+        along the planned postures kept no better clear and fed no more)."""
+        plan, self.plan = self.plan, None
         try:
-            dq = super().joints(e, J)
+            return super().joints(e, J)
         finally:
             self.plan = plan
-        q = self.env.robot_joint_angles()
-        A = J @ J.T + 1e-4 * np.eye(6)
-        side = (np.eye(len(q)) - J.T @ np.linalg.solve(A, J)) @ self.drawn(q)
-        ends = ~self.free & ((q + dq + side < self.lower + self.EDGE) & (side < 0) | (q + dq + side > self.upper - self.EDGE) & (side > 0))
-        if ends.any():
-            return dq
-        room = (self.per_action - np.abs(dq).clip(max=self.per_action)) / np.maximum(np.abs(side), 1e-9)          # only with the speed that the way of the spoon leaves over
-        room = np.where(np.sign(dq) * np.sign(side) < 0, np.inf, room)
-        return dq + side * min(1.0, float(room.min()))
 
     # ------------------------------------------------------------------ the watcher
     def person_points(self):

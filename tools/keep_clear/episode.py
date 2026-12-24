@@ -21,7 +21,7 @@ from tools.hard_bite.run import DROP, WAYS
 from tools.keep_clear.holder import Holder, with_ring
 from tools.keep_clear.measure import Push
 
-NEW = 'clear|ring=1|pull=10|push=7|across=4'               # this card's robot
+NEW = 'clear|ring=1|pull=10|push=8|across=4'               # this card's robot
 LONG = 0.5                                                    # s: a force above the limit for longer than this at a time is a press and not a knock
 
 
@@ -35,6 +35,9 @@ def other_arms(seed):
     return {k: float(np.deg2rad(v)) for k, v in pose.items()}
 
 
+PROGRAMS = {'unrepaired': 'sight', 'half-repaired': 'sight-limits'}          # card 399's robot as it pressed on two of 800 people and on one of 200 others
+
+
 class Card:
     """What tools/hard_bite/robot.py asks for: which arm, which environment, which measure."""
     Push = Push
@@ -42,7 +45,8 @@ class Card:
     def __init__(self, name):
         head, *more = name.split('|')
         self.name, self.set = name, {k: float(v) for k, v in (x.split('=') for x in more)}
-        if head == 'before':                                  # card 399's robot with both repairs, only measured
+        self.way = WAYS[PROGRAMS.get(head, 'sight-repaired')][1]
+        if head != 'clear':                                   # card 399's robot with both repairs, only measured; or without them, to see what the holder alone does for a broken program
             self.kind = PullingArm
         else:
             from tools.keep_clear.arm import ClearArm
@@ -77,6 +81,8 @@ class Card:
         step = env.step
 
         def look(action):
+            if self.kind is PullingArm and self.holder.opened_at is not None:          # the switch stops the arm, the program does not know
+                action = np.zeros_like(action)
             out = step(action)
             push.look()
             return out
@@ -88,9 +94,10 @@ class Card:
 
 def one(job):
     name, seed, group, knows, more = job
-    who, way, options = WAYS['sight-repaired']
+    options = WAYS['sight-repaired'][2]
     try:
-        r = with_robot('Jaco', seed, way, group, card=Card(name), **{**options, 'spoon': DROP, 'knows': knows, **more})
+        card = Card(name)
+        r = with_robot('Jaco', seed, card.way, group, card=card, **{**options, 'spoon': DROP, 'knows': knows, **more})
     except Exception as e:                                    # noted, and counted as a miss
         import traceback
         r = dict(seed=seed, group=group, fed=0, error=repr(e)[:200], trace=traceback.format_exc()[-900:])
