@@ -3,6 +3,8 @@
     ASSISTIVE_FRICTION=true python -m tools.compare.rl --out DIR --steps 10000000 --workers 14
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --methods "script;rl=DIR/policy_10000000.npz" --people 441000-441149 --out rows.csv
 
+Started again with the same --out it goes on from the last saved state.
+
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
@@ -61,14 +63,17 @@ class Hand:
 
 
 class SleeveOn(gym.Env):
-    def __init__(self, number, first=PEOPLE):
-        self.robot, self.number, self.first, self.n = ROBOTS[number % 5], number, first, 0
+    def __init__(self, number, first=PEOPLE, n=0):
+        self.robot, self.number, self.first, self.n, self.cond = ROBOTS[number % 5], number, first, n, None
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (3,), np.float32), gym.spaces.Box(-np.inf, np.inf, (62,), np.float32)
 
     def reset(self, *, seed=None, options=None):
         for _ in range(20):
-            person, cond = self.first + 1000 * self.number + self.n, SIX[(self.number // 5 + self.n // 12) % 6]      # another kind of arm after 12 people: building the scene takes a while
+            person, cond = self.first + 1000 * self.number + self.n % 1000, SIX[(self.number // 5 + self.n // 12) % 6]      # another kind of arm after 12 people: building the scene takes a while
             self.n += 1
+            if cond != self.cond:
+                self.forget()
+                self.cond = cond
             try:
                 self.env, way, _ = start(self.robot, cond, person)
                 break
@@ -82,6 +87,19 @@ class SleeveOn(gym.Env):
         obs = self.senses.see()
         self.at, self.peak = self.along(), 0.0
         return obs, {}
+
+    @staticmethod
+    def forget():
+        """Lets go of the scenes and compiled models so far. The gym keeps every model: 50 MB more with each kind of arm, which stopped the first training after 80 minutes."""
+        import gc
+
+        from assistive_mujoco.envs.env import _MODEL_CACHE
+        from tools.tuned_script.run import _ENVS
+        for e in _ENVS.values():
+            e.close()
+        _ENVS.clear()
+        _MODEL_CACHE.clear()
+        gc.collect()
 
     def along(self):
         """How far the sleeve has come along the arm: m from the finger tips to where the arm goes through its opening, plus the same for its middle ring; before that, minus how far the opening
@@ -151,13 +169,22 @@ def main():
     from stable_baselines3.common.callbacks import BaseCallback
     from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
     torch.set_num_threads(a.threads)
-    os.makedirs(a.out)
-    envs = VecNormalize(SubprocVecEnv([lambda i=i: SleeveOn(i) for i in range(a.workers)], start_method='spawn'), norm_reward=True, clip_obs=10.0, gamma=0.99)
+    last, log = os.path.join(a.out, 'last.zip'), os.path.join(a.out, 'progress.jsonl')
+    again = json.loads(open(log).readlines()[-1]) if os.path.exists(last) else None
+    os.makedirs(a.out, exist_ok=again is not None)
+    first = again['runs'] // a.workers + 1 if again else 0
+    envs = SubprocVecEnv([lambda i=i: SleeveOn(i, n=first) for i in range(a.workers)], start_method='spawn')
+    envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=0.99)
 
     class Log(BaseCallback):
         def __init__(self):
             super().__init__()
-            self.ends, self.saved, self.t0 = [], 0, time.time()
+            self.ends, self.saved, self.kept, self.t0, self.runs = [], 0, 0, time.time(), again['runs'] if again else 0
+            if again:
+                self.t0 -= 3600 * again['hours']
+
+        def _on_training_start(self):
+            self.kept, self.saved = self.num_timesteps, self.num_timesteps // a.save * a.save
 
         def _on_step(self):
             self.ends += [i['done'] for i in self.locals['infos'] if 'done' in i]
@@ -165,23 +192,26 @@ def main():
 
         def _on_rollout_end(self):
             last, n = self.ends[-300:], self.num_timesteps
-            row = dict(steps=n, runs=len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
+            row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3))
-            with open(os.path.join(a.out, 'progress.jsonl'), 'a') as f:
+            with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
                 self.saved = n
                 save(self.model, envs, os.path.join(a.out, 'policy_%d.npz' % n))
-                self.model.save(os.path.join(a.out, 'last'))
+            if n >= self.kept + min(a.save, 100_000):
+                self.kept = n
                 envs.save(os.path.join(a.out, 'last_norm.pkl'))
+                self.model.save(os.path.join(a.out, 'last_new.zip'))
+                os.replace(os.path.join(a.out, 'last_new.zip'), os.path.join(a.out, 'last.zip'))
 
     def save(model, envs, path):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
         np.savez(path, mean=envs.obs_rms.mean, std=np.sqrt(envs.obs_rms.var + envs.epsilon), **v)
-    model = PPO('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = PPO.load(last, envs, device='cpu') if again else PPO('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
-    model.learn(a.steps, callback=Log())
+    model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
 
