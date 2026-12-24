@@ -21,7 +21,7 @@ class Around(PathTeacher):
     upper arm at which the sleeve's middle is far enough; turn: share of the arm's bend by which the grip turns with the arm at the elbow; before,
     after: it begins and ends to turn this far (m) from the elbow; careful: share of the speed while it turns; wrist: 0: the holder turns the bow by itself and the robot's
     wrist may stand as it likes (as the gym's grip always did, which never turned), 1: the bow is fixed to the gripper, so the robot's wrist has to turn it."""
-    V = dict(corner=0.06, up=0.02, up2=0.02, speed=0.01, soft=3.0, hard=7.0, beyond=0.03, done=0.66, front=0.05, slow=0.05, turn=1.0, before=0.06, after=0.06, careful=1.0, wrist=0.0, out=0.0)
+    V = dict(corner=0.03, up=0.0, up2=-0.02, out=0.01, speed=0.009, careful=0.85, soft=2.7, hard=7.0, beyond=0.04, done=0.63, front=0.05, slow=0.05, turn=1.0, before=0.07, after=0.11, wrist=0.0)
 
     def __init__(self, env, room=None, **v):
         super().__init__(env)
