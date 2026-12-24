@@ -58,7 +58,17 @@ class TwoGripSleeve(Sleeve):
         j = int(np.argmax(self.positions()[first:first + n] @ np.asarray(direction)))
         return [first + (j + i) % n for i in ((0,) if pinch else (-1, 0, 1))]
 
+    def within(self, points, fingers, reach):
+        """What the hand holds when it closes: the point of these points' edge nearest to the place between the fingers, and its neighbours, if it is within ``reach`` (m); else nothing (card 414)."""
+        n, p = self.N_AROUND, self.positions()
+        first = 0 if points[0] < n else len(self.vertices) - n
+        far = np.linalg.norm(p[first:first + n] - fingers, axis=1)
+        j = int(np.argmin(far))
+        return [first + (j + i) % n for i in ((0,) if len(points) == 1 else (-1, 0, 1))] if far[j] <= reach else []
+
     def hold(self, points, gripper):
+        if not points:
+            return
         d, m, p = self.sim.data, self.sim.model, self.positions()
         self._weigh(points, self.held[0])
         self.from_hand = p[points[len(points) // 2]] - gripper

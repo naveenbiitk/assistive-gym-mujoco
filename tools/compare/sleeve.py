@@ -4,7 +4,7 @@ A method is an object with ``action()``: one number for each joint of the robot,
 and the posture of its arm belong to the scene and not to the method. What a method may use:
 - shoulder, elbow and wrist, all wrong by the same 2 cm in a random direction
 - the robot's own joints and hand
-- the sleeve: its opening, its middle, how far up the arm it is
+- the sleeve: its opening, its middle, how far up the arm it is, judged by the arm that is 2 cm wrong
 - the force of the cloth, not that of the robot's own arm on the person
 - the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
@@ -86,7 +86,7 @@ def start(robot, cond, person, name='script'):
 
 
 def episode(job, watch=None):
-    from tools.dressing_path.ring import ring_up
+    from tools.dressing_path import ring
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
@@ -97,7 +97,9 @@ def episode(job, watch=None):
         u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
         m = method(name, u, way, person, robot)
         while True:
-            _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))
+            with ring.as_told(u):                                       # how far up the sleeve is: seen on the arm where the robot takes it to be (card 414)
+                act = m.action()
+            _, _, term, trunc, info = env.step(np.clip(act, -1, 1))
             steps += 1
             if info['total_force_on_human_newtons'] > peak:
                 peak, at = info['total_force_on_human_newtons'], steps
@@ -108,7 +110,7 @@ def episode(job, watch=None):
                 watch(u)
             if term or trunc:
                 break
-        row.update(up=round(ring_up(u)[0], 3), peak_n=round(peak, 2), steps=steps, cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
+        row.update(up=round(ring.ring_up(u)[0], 3), peak_n=round(peak, 2), steps=steps, cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])

@@ -1,0 +1,721 @@
+phase,task,method,person,scene,good,good15,place,peak_n,counts,error,score
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7000,on the back,0,1,1.0,10.51,1,,0.2974
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7000,on the back,0,1,1.0,10.28,1,,0.2986
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7000,on the back,0,1,1.0,10.72,1,,0.2964
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7000,on the back,0,1,1.0,10.91,1,,0.2954
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7000,on the back,0,0,1.0,10.59,1,,0.297
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7000,on the back,0,1,0.9995,11.27,1,,0.2936
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7000,on the back,1,1,1.0,9.56,1,,1.0044
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7000,on the back,0,0,1.0,10.67,1,,0.2966
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7005,one knee bent,0,1,0.9844,11.09,1,,0.2945
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7005,one knee bent,1,1,0.9815,8.85,1,,1.0115
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7005,one knee bent,0,1,0.9869,11.87,1,,0.2907
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7005,one knee bent,0,1,0.983,10.84,1,,0.2958
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7005,one knee bent,1,1,0.9781,9.37,1,,1.0063
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7005,one knee bent,0,0,1.0,9.1,1,,0.3
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7005,one knee bent,1,1,0.9871,8.45,1,,1.0155
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7005,one knee bent,1,1,0.9791,8.12,1,,1.0188
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7010,left side,1,1,0.9806,9.35,1,,1.0065
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7010,left side,0,1,0.9786,10.34,1,,0.2983
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7010,left side,1,1,0.9816,9.3,1,,1.007
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7010,left side,1,1,0.979,9.24,1,,1.0076
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7010,left side,1,1,0.9823,8.63,1,,1.0137
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7010,left side,0,1,0.9786,10.44,1,,0.2978
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7010,left side,0,1,0.9798,11.02,1,,0.2949
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7010,left side,0,1,0.9792,11.19,1,,0.294
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7001,arms apart,1,1,0.9621,9.56,1,,1.0044
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7001,arms apart,0,1,0.9867,10.19,1,,0.299
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7001,arms apart,1,1,0.9858,8.82,1,,1.0118
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7001,arms apart,1,1,0.9865,9.17,1,,1.0083
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7001,arms apart,1,1,0.995,9.61,1,,1.0039
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7001,arms apart,0,1,0.9789,10.3,1,,0.2985
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7001,arms apart,1,1,0.9884,8.28,1,,1.0172
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7001,arms apart,1,1,0.9605,8.44,1,,1.0156
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7006,curled up,0,1,0.9839,10.83,1,,0.2959
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7006,curled up,0,1,0.9593,10.75,1,,0.2963
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7006,curled up,1,1,0.9825,9.45,1,,1.0055
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7006,curled up,0,1,0.9823,10.24,1,,0.2988
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7006,curled up,0,1,0.9939,10.28,1,,0.2986
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7006,curled up,0,1,0.9833,10.47,1,,0.2976
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7006,curled up,0,1,0.9878,10.28,1,,0.2986
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7006,curled up,1,1,0.9831,9.56,1,,1.0044
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7011,right side,0,0,0.0,28.65,1,"stopped: stuck, cloth 29 N, robot on the bed 167 N",0.0
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7011,right side,0,0,0.0,20.97,1,"stopped: stuck, cloth 21 N, robot on the bed 191 N",0.0
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7011,right side,0,0,0.0,21.12,1,"stopped: stuck, cloth 21 N, robot on the bed 1107 N",0.0
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7011,right side,0,0,0.0,20.39,1,"stopped: stuck, cloth 20 N, robot on the bed 318 N",0.0
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7011,right side,0,0,0.0,21.23,1,"stopped: stuck, cloth 21 N, robot on the bed 173 N",0.0
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7011,right side,0,0,0.0,28.02,1,"stopped: stuck, cloth 28 N, robot on the bed 162 N",0.0
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7011,right side,0,0,0.0,28.11,1,"stopped: stuck, cloth 28 N, robot on the bed 152 N",0.0
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7011,right side,0,0,0.0,19.58,1,"stopped: stuck, cloth 20 N, robot on the bed 997 N",0.0
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7002,knees bent,0,0,1.0,8.95,1,,0.3
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7002,knees bent,1,1,0.9976,8.61,1,,1.0139
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7002,knees bent,1,1,0.9836,8.66,1,,1.0134
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7002,knees bent,1,1,0.987,8.4,1,,1.016
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7002,knees bent,1,1,1.0,7.56,1,,1.0244
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7002,knees bent,1,1,0.9937,7.5,1,,1.025
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7002,knees bent,0,0,1.0,8.74,1,,0.3
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7002,knees bent,1,1,0.9887,8.77,1,,1.0123
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7007,on the back,1,1,0.9731,9.56,1,,1.0044
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7007,on the back,1,1,0.9881,8.97,1,,1.0103
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7007,on the back,1,1,0.9943,8.75,1,,1.0125
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7007,on the back,1,1,0.9729,9.04,1,,1.0096
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7007,on the back,1,1,0.9803,7.55,1,,1.0245
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7007,on the back,1,1,0.9751,8.97,1,,1.0103
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7007,on the back,1,1,0.9784,9.25,1,,1.0075
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7007,on the back,0,1,0.9729,10.07,1,,0.2996
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7003,left side,1,1,0.99,9.43,1,,1.0057
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7003,left side,0,1,0.9881,10.29,1,,0.2985
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7003,left side,0,1,0.9922,10.03,1,,0.2999
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7003,left side,1,1,0.989,9.56,1,,1.0044
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7003,left side,0,1,0.9952,10.55,1,,0.2972
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7003,left side,1,1,0.9905,9.57,1,,1.0043
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7008,arms apart,0,1,0.9858,10.15,1,,0.2992
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7008,arms apart,0,0,1.0,9.01,1,,0.3
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7003,left side,0,0,0.9944,11.16,1,,0.2942
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7003,left side,1,1,0.989,9.43,1,,1.0057
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7008,arms apart,1,1,0.9986,8.97,1,,1.0103
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7008,arms apart,0,1,0.9846,10.79,1,,0.296
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7008,arms apart,0,0,1.0,9.78,1,,0.3
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7008,arms apart,0,1,0.993,10.56,1,,0.2972
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7004,right side,1,1,0.9948,9.99,1,,1.0001
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7004,right side,0,1,0.9987,10.11,1,,0.2994
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7004,right side,0,1,0.9898,10.29,1,,0.2985
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7004,right side,0,1,0.999,10.52,1,,0.2974
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7008,arms apart,0,1,0.9878,10.68,1,,0.2966
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7008,arms apart,0,1,0.9653,13.45,1,,0.2828
+round 0,blanket,"follows, looks|speed=0.2|taut=0.04342|lay=0.35|spread=0.01412|above=0.07144|before=-0.01194",7009,knees bent,1,1,1.0,9.5,1,,1.005
+round 0,blanket,"follows, looks|speed=0.164|taut=0.03948|lay=0.3306|spread=0.03474|above=0.05|before=-0.01019",7009,knees bent,1,1,1.0,9.77,1,,1.0023
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7004,right side,0,1,0.9987,10.45,1,,0.2978
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7004,right side,0,1,0.9987,10.68,1,,0.2966
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7004,right side,0,1,0.9987,10.72,1,,0.2964
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7004,right side,1,1,0.999,9.72,1,,1.0028
+round 0,blanket,"follows, looks|speed=0.1748|taut=0.01266|lay=0.2682|spread=0.007579|above=0.1151|before=0.02091",7009,knees bent,1,1,1.0,9.15,1,,1.0085
+round 0,blanket,"follows, looks|speed=0.1719|taut=0.02023|lay=0.2817|spread=0.06|above=0.09937|before=-0.004827",7009,knees bent,1,1,1.0,8.48,1,,1.0152
+round 0,blanket,"follows, looks|speed=0.2|taut=0.02238|lay=0.2957|spread=0.02347|above=0.05485|before=-0.00533",7009,knees bent,1,1,0.9998,9.09,1,,1.0091
+round 0,blanket,"follows, looks|speed=0.1603|taut=0.01218|lay=0.2702|spread=0.02548|above=0.05647|before=0.009735",7009,knees bent,1,1,0.9993,9.02,1,,1.0098
+round 0,blanket,"follows, looks|speed=0.1704|taut=0.009447|lay=0.35|spread=0.02588|above=0.05|before=-0.01087",7009,knees bent,1,1,1.0,9.66,1,,1.0034
+round 0,blanket,"follows, looks|speed=0.1174|taut=0.04093|lay=0.35|spread=0.01611|above=0.06405|before=-0.03597",7009,knees bent,1,1,0.9982,8.69,1,,1.0131
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7015,arms apart,1,1,0.9795,8.81,1,,1.0119
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7015,arms apart,1,1,0.9812,9.23,1,,1.0077
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7015,arms apart,1,1,0.9683,9.2,1,,1.008
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7015,arms apart,1,1,0.9683,9.84,1,,1.0016
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7015,arms apart,1,1,0.9767,8.76,1,,1.0124
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7015,arms apart,1,1,0.9854,9.68,1,,1.0032
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7015,arms apart,1,1,0.9795,9.41,1,,1.0059
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7015,arms apart,1,1,0.9632,9.46,1,,1.0054
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7020,curled up,1,1,0.9851,9.85,1,,1.0015
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7020,curled up,1,1,0.9949,9.46,1,,1.0054
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7020,curled up,1,1,0.9923,8.23,1,,1.0177
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7020,curled up,1,1,0.9932,7.91,1,,1.0209
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7020,curled up,1,1,0.9968,9.0,1,,1.01
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7020,curled up,1,1,0.9966,9.37,1,,1.0063
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7020,curled up,1,1,0.99,9.08,1,,1.0092
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7020,curled up,1,1,0.9945,8.5,1,,1.015
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7016,knees bent,1,1,0.984,9.36,1,,1.0064
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7016,knees bent,1,1,0.9895,9.07,1,,1.0093
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7016,knees bent,1,1,0.9777,7.69,1,,1.0231
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7016,knees bent,1,1,0.9756,8.15,1,,1.0185
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7016,knees bent,1,1,0.9895,9.87,1,,1.0013
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7016,knees bent,1,1,0.9803,9.51,1,,1.0049
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7016,knees bent,1,1,0.98,8.54,1,,1.0146
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7016,knees bent,1,1,0.9806,8.29,1,,1.0171
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7021,on the back,1,1,0.9907,7.09,1,,1.0291
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7021,on the back,0,1,0.981,10.32,1,,0.2984
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7021,on the back,1,1,0.9962,7.76,1,,1.0224
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7021,on the back,1,1,0.9832,9.64,1,,1.0036
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7021,on the back,1,1,0.9796,9.67,1,,1.0033
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7021,on the back,1,1,0.9991,8.82,1,,1.0118
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7021,on the back,1,1,0.9823,9.38,1,,1.0062
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7021,on the back,1,1,0.9956,8.54,1,,1.0146
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7012,one knee bent,1,1,0.9951,8.77,1,,1.0123
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7012,one knee bent,0,1,0.9958,10.15,1,,0.2992
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7012,one knee bent,1,1,0.9986,9.56,1,,1.0044
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7012,one knee bent,0,1,0.9931,10.13,1,,0.2994
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7012,one knee bent,1,1,0.9924,9.32,1,,1.0068
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7012,one knee bent,0,1,0.9996,10.0,1,,0.3
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7012,one knee bent,1,1,1.0,9.97,1,,1.0003
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7012,one knee bent,0,1,0.9972,10.42,1,,0.2979
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7017,left side,1,1,0.9813,8.74,1,,1.0126
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7017,left side,1,1,0.9799,9.46,1,,1.0054
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7017,left side,1,1,0.9787,9.06,1,,1.0094
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7017,left side,1,1,0.9713,8.98,1,,1.0102
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7017,left side,1,1,0.9757,9.46,1,,1.0054
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7017,left side,1,1,0.9767,8.59,1,,1.0141
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7017,left side,1,1,0.9789,9.52,1,,1.0048
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7017,left side,0,1,0.9829,10.79,1,,0.296
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7022,arms apart,0,1,0.9708,11.88,1,,0.2906
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7022,arms apart,0,1,0.9531,10.27,1,,0.2986
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7022,arms apart,1,1,0.9998,9.43,1,,1.0057
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7022,arms apart,0,1,0.9891,10.1,1,,0.2995
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7022,arms apart,0,1,0.9642,10.88,1,,0.2956
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7022,arms apart,1,1,0.9996,9.43,1,,1.0057
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7022,arms apart,1,1,0.9922,9.23,1,,1.0077
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7022,arms apart,0,1,1.0,10.31,1,,0.2984
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7013,curled up,0,0,0.0,21.57,1,"stopped: stuck, cloth 22 N, robot on the bed 79 N",0.0
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7013,curled up,0,0,0.0,22.28,1,"stopped: stuck, cloth 22 N, robot on the bed 69 N",0.0
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7013,curled up,0,0,0.0,21.38,1,"stopped: stuck, cloth 21 N, robot on the bed 70 N",0.0
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7013,curled up,0,0,0.0,21.25,1,"stopped: stuck, cloth 21 N, robot on the bed 118 N",0.0
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7013,curled up,0,0,0.0,21.37,1,"stopped: stuck, cloth 21 N, robot on the bed 160 N",0.0
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7013,curled up,0,0,0.0,21.95,1,"stopped: stuck, cloth 22 N, robot on the bed 68 N",0.0
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7013,curled up,0,1,0.993,12.91,1,,0.2854
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7013,curled up,0,0,0.0,19.94,1,"stopped: stuck, cloth 20 N, robot on the bed 73 N",0.0
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7018,right side,1,1,0.9858,8.08,1,,1.0192
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7018,right side,1,1,0.9793,8.25,1,,1.0175
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7018,right side,1,1,0.992,8.91,1,,1.0109
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7018,right side,0,1,0.9997,10.67,1,,0.2966
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7018,right side,1,1,0.9796,7.76,1,,1.0224
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7018,right side,1,1,0.9806,8.09,1,,1.0191
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7018,right side,1,1,0.9907,7.7,1,,1.023
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7018,right side,1,1,0.9747,8.09,1,,1.0191
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7023,knees bent,1,1,0.9983,8.28,1,,1.0172
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7023,knees bent,1,1,0.9983,8.49,1,,1.0151
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7023,knees bent,1,1,0.9961,8.04,1,,1.0196
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7023,knees bent,1,1,0.999,8.1,1,,1.019
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7023,knees bent,1,1,0.9976,7.55,1,,1.0245
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7023,knees bent,1,1,0.9983,8.16,1,,1.0184
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7023,knees bent,1,1,1.0,9.05,1,,1.0095
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7023,knees bent,1,1,1.0,9.88,1,,1.0012
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7014,on the back,1,1,0.9924,9.59,1,,1.0041
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7014,on the back,0,1,0.9852,11.05,1,,0.2948
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7014,on the back,0,1,0.9874,10.78,1,,0.2961
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7014,on the back,0,1,0.9928,11.29,1,,0.2935
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7014,on the back,0,1,0.9986,10.03,1,,0.2999
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7014,on the back,0,1,0.9924,10.74,1,,0.2963
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7014,on the back,0,1,0.9876,10.32,1,,0.2984
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7014,on the back,0,1,0.9876,10.44,1,,0.2978
+round 1,blanket,"follows, looks|speed=0.153|taut=0.004613|lay=0.2642|spread=0.01328|above=0.07912|before=0.01771",7019,one knee bent,1,1,0.987,9.56,1,,1.0044
+round 1,blanket,"follows, looks|speed=0.1993|taut=0.03246|lay=0.3227|spread=0|above=0.1349|before=-0.0114",7019,one knee bent,1,1,0.9967,9.13,1,,1.0087
+round 1,blanket,"follows, looks|speed=0.2|taut=0.0553|lay=0.2913|spread=0.04376|above=0.08978|before=0.02504",7019,one knee bent,0,0,1.0,9.46,1,,0.3
+round 1,blanket,"follows, looks|speed=0.1364|taut=0.03746|lay=0.35|spread=0.02709|above=0.1399|before=0.05434",7019,one knee bent,0,1,0.9921,10.55,1,,0.2972
+round 1,blanket,"follows, looks|speed=0.138|taut=0.02603|lay=0.312|spread=0.01779|above=0.06305|before=-0.04547",7019,one knee bent,0,0,1.0,9.56,1,,0.3
+round 1,blanket,"follows, looks|speed=0.1347|taut=0.003552|lay=0.3037|spread=0.01418|above=0.08151|before=-0.006697",7019,one knee bent,1,1,0.9852,9.49,1,,1.0051
+round 1,blanket,"follows, looks|speed=0.1674|taut=0.01656|lay=0.2956|spread=0.008164|above=0.05|before=-0.034",7019,one knee bent,1,1,0.9896,9.62,1,,1.0038
+round 1,blanket,"follows, looks|speed=0.1284|taut=0.02593|lay=0.3341|spread=0.01165|above=0.09292|before=-0.02431",7019,one knee bent,0,1,0.9887,10.23,1,,0.2989
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7025,right side,1,1,0.9856,7.95,1,,1.0205
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7025,right side,1,1,0.9789,7.76,1,,1.0224
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7025,right side,1,1,0.9847,7.28,1,,1.0272
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7025,right side,1,1,0.985,8.19,1,,1.0181
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7025,right side,1,1,0.9856,8.61,1,,1.0139
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7025,right side,1,1,0.9792,8.23,1,,1.0177
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7025,right side,1,1,0.9828,9.49,1,,1.0051
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7025,right side,1,1,0.981,7.58,1,,1.0242
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7030,knees bent,1,1,0.9991,9.39,1,,1.0061
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7030,knees bent,1,1,0.9968,8.48,1,,1.0152
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7030,knees bent,1,1,0.9934,8.22,1,,1.0178
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7030,knees bent,1,1,0.9994,8.31,1,,1.0169
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7030,knees bent,1,1,0.9976,8.82,1,,1.0118
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7030,knees bent,1,1,1.0,8.65,1,,1.0135
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7030,knees bent,1,1,0.9987,9.75,1,,1.0025
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7030,knees bent,1,1,0.9964,8.1,1,,1.019
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7035,on the back,0,1,0.9821,11.28,1,,0.2936
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7035,on the back,1,1,0.9905,9.47,1,,1.0053
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7035,on the back,1,1,0.9869,8.39,1,,1.0161
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7035,on the back,1,1,0.9858,8.37,1,,1.0163
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7035,on the back,1,1,0.9797,8.66,1,,1.0134
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7035,on the back,1,1,0.9834,8.12,1,,1.0188
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7035,on the back,1,1,0.9793,9.81,1,,1.0019
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7035,on the back,1,1,0.9789,9.09,1,,1.0091
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7026,one knee bent,1,1,0.9946,9.66,1,,1.0034
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7026,one knee bent,1,1,0.9894,9.41,1,,1.0059
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7026,one knee bent,1,1,0.9944,8.03,1,,1.0197
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7026,one knee bent,1,1,0.984,9.11,1,,1.0089
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7026,one knee bent,1,1,0.9992,8.73,1,,1.0127
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7026,one knee bent,1,1,0.9908,9.9,1,,1.001
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7026,one knee bent,0,1,0.992,10.02,1,,0.2999
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7026,one knee bent,1,1,0.9908,9.18,1,,1.0082
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7031,left side,1,1,0.9867,7.79,1,,1.0221
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7031,left side,1,1,0.9859,7.94,1,,1.0206
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7031,left side,1,1,0.9862,7.73,1,,1.0227
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7031,left side,1,1,0.9879,7.18,1,,1.0282
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7031,left side,1,1,0.9755,8.06,1,,1.0194
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7031,left side,1,1,0.9886,8.02,1,,1.0198
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7031,left side,1,1,0.9767,8.0,1,,1.02
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7031,left side,1,1,0.9854,9.07,1,,1.0093
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7027,curled up,1,1,0.9873,8.5,1,,1.015
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7027,curled up,1,1,0.989,8.84,1,,1.0116
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7027,curled up,1,1,0.9867,8.07,1,,1.0193
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7027,curled up,1,1,0.9886,9.19,1,,1.0081
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7027,curled up,1,1,0.9859,8.82,1,,1.0118
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7027,curled up,1,1,0.9873,8.61,1,,1.0139
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7027,curled up,1,1,0.9871,8.63,1,,1.0137
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7027,curled up,1,1,0.9896,8.09,1,,1.0191
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7032,right side,1,1,0.994,9.37,1,,1.0063
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7032,right side,0,1,0.9955,10.72,1,,0.2964
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7032,right side,1,1,0.9945,8.9,1,,1.011
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7032,right side,1,1,0.9964,9.13,1,,1.0087
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7032,right side,1,1,0.9929,9.46,1,,1.0054
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7032,right side,1,1,0.994,8.97,1,,1.0103
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7032,right side,1,1,0.9943,9.2,1,,1.008
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7032,right side,1,1,0.9936,8.5,1,,1.015
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7028,on the back,1,1,0.9913,9.23,1,,1.0077
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7028,on the back,1,1,0.9985,7.87,1,,1.0213
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7028,on the back,1,1,0.9873,9.33,1,,1.0067
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7028,on the back,1,1,0.9963,8.36,1,,1.0164
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7028,on the back,0,1,0.9866,10.15,1,,0.2992
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7028,on the back,1,1,0.9953,8.92,1,,1.0108
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7028,on the back,1,1,1.0,7.63,1,,1.0237
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7028,on the back,1,1,1.0,7.41,1,,1.0259
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7033,one knee bent,1,1,0.9996,8.55,1,,1.0145
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7033,one knee bent,1,1,1.0,9.55,1,,1.0045
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7033,one knee bent,1,1,0.9988,8.09,1,,1.0191
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7033,one knee bent,1,1,1.0,8.14,1,,1.0186
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7033,one knee bent,1,1,0.9985,8.4,1,,1.016
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7033,one knee bent,1,1,0.9998,8.47,1,,1.0153
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7033,one knee bent,1,1,0.9967,8.74,1,,1.0126
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7033,one knee bent,1,1,0.9964,8.03,1,,1.0197
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7024,left side,1,1,0.9944,8.8,1,,1.012
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7024,left side,1,1,0.9947,9.41,1,,1.0059
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7024,left side,1,1,0.9925,8.45,1,,1.0155
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7024,left side,1,1,0.9891,8.7,1,,1.013
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7024,left side,1,1,0.9944,9.81,1,,1.0019
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7024,left side,1,1,0.9746,9.1,1,,1.009
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7024,left side,1,1,0.9877,8.71,1,,1.0129
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7024,left side,1,1,0.9843,8.76,1,,1.0124
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7029,arms apart,1,1,0.9726,9.67,1,,1.0033
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7029,arms apart,1,1,0.9797,9.26,1,,1.0074
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7029,arms apart,0,1,0.9628,10.22,1,,0.2989
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7029,arms apart,0,1,0.9622,10.47,1,,0.2976
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7029,arms apart,1,1,0.9854,8.68,1,,1.0132
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7029,arms apart,0,1,0.9626,10.17,1,,0.2991
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7029,arms apart,0,1,0.9647,10.54,1,,0.2973
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7029,arms apart,1,1,0.9666,9.62,1,,1.0038
+round 2,blanket,"follows, looks|speed=0.1599|taut=0.004581|lay=0.2425|spread=0|above=0.05|before=-0.03372",7034,curled up,1,1,0.9937,8.22,1,,1.0178
+round 2,blanket,"follows, looks|speed=0.1655|taut=0.007861|lay=0.25|spread=0.006319|above=0.06812|before=0.02863",7034,curled up,1,1,0.9928,7.84,1,,1.0216
+round 2,blanket,"follows, looks|speed=0.1429|taut=0.01684|lay=0.2935|spread=0.000754|above=0.07765|before=-0.05489",7034,curled up,1,1,0.9909,7.95,1,,1.0205
+round 2,blanket,"follows, looks|speed=0.15|taut=0.02451|lay=0.2793|spread=0.02938|above=0.08759|before=0.00178",7034,curled up,1,1,0.9895,8.74,1,,1.0126
+round 2,blanket,"follows, looks|speed=0.1558|taut=0.003606|lay=0.2251|spread=0|above=0.05694|before=0.02966",7034,curled up,1,1,0.9951,8.47,1,,1.0153
+round 2,blanket,"follows, looks|speed=0.1719|taut=0.01121|lay=0.2414|spread=0.02893|above=0.1007|before=-0.0001211",7034,curled up,1,1,0.9912,8.36,1,,1.0164
+round 2,blanket,"follows, looks|speed=0.1404|taut=0.01212|lay=0.3231|spread=0.01911|above=0.05|before=0.04561",7034,curled up,1,1,0.9891,7.97,1,,1.0203
+round 2,blanket,"follows, looks|speed=0.1309|taut=0.02159|lay=0.2319|spread=0.002628|above=0.1168|before=0.0399",7034,curled up,1,1,0.9886,8.46,1,,1.0154
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7040,one knee bent,1,1,0.9896,7.97,1,,1.0203
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7040,one knee bent,1,1,0.9966,8.33,1,,1.0167
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7040,one knee bent,1,1,0.9944,9.83,1,,1.0017
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7040,one knee bent,1,1,0.9903,8.67,1,,1.0133
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7040,one knee bent,1,1,0.9906,8.86,1,,1.0114
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7040,one knee bent,1,1,0.9853,9.72,1,,1.0028
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7040,one knee bent,1,1,0.9843,8.49,1,,1.0151
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7040,one knee bent,0,1,0.9908,10.49,1,,0.2975
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7045,left side,1,1,0.9981,7.79,1,,1.0221
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7045,left side,1,1,0.9947,8.36,1,,1.0164
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7045,left side,1,1,0.9971,9.81,1,,1.0019
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7045,left side,1,1,0.9957,6.75,1,,1.0325
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7045,left side,1,1,1.0,8.62,1,,1.0138
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7045,left side,0,1,0.9997,10.81,1,,0.2959
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7045,left side,1,1,0.996,7.62,1,,1.0238
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7045,left side,1,1,0.9968,7.94,1,,1.0206
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7036,arms apart,1,1,0.9914,9.56,1,,1.0044
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7036,arms apart,0,1,0.9798,10.85,1,,0.2958
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7036,arms apart,0,1,0.9809,11.72,1,,0.2914
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7036,arms apart,0,1,0.9873,10.18,1,,0.2991
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7036,arms apart,0,1,0.9828,11.88,1,,0.2906
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7036,arms apart,0,1,0.9857,10.25,1,,0.2988
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7036,arms apart,1,1,0.9846,9.66,1,,1.0034
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7036,arms apart,0,1,0.9817,11.37,1,,0.2931
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7041,curled up,1,1,0.9851,8.26,1,,1.0174
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7041,curled up,1,1,0.9884,7.59,1,,1.0241
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7041,curled up,1,1,0.9895,7.54,1,,1.0246
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7041,curled up,1,1,0.9881,7.57,1,,1.0243
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7041,curled up,1,1,0.9845,7.41,1,,1.0259
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7041,curled up,1,1,0.9859,7.36,1,,1.0264
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7041,curled up,1,1,0.9903,7.6,1,,1.024
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7041,curled up,1,1,0.9865,7.94,1,,1.0206
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7046,right side,1,1,0.9901,8.68,1,,1.0132
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7046,right side,1,1,0.9955,7.94,1,,1.0206
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7046,right side,1,1,0.9895,7.76,1,,1.0224
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7046,right side,1,1,0.9862,7.81,1,,1.0219
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7046,right side,1,1,0.9847,9.01,1,,1.0099
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7046,right side,1,1,0.9952,8.47,1,,1.0153
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7046,right side,1,1,0.9915,7.9,1,,1.021
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7046,right side,1,1,0.991,8.58,1,,1.0142
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7037,knees bent,1,1,0.9988,9.55,1,,1.0045
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7037,knees bent,1,1,0.9947,9.88,1,,1.0012
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7037,knees bent,0,1,0.9988,10.91,1,,0.2954
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7037,knees bent,0,1,0.9824,11.0,1,,0.295
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7037,knees bent,1,1,1.0,9.11,1,,1.0089
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7037,knees bent,1,1,0.9977,9.36,1,,1.0064
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7037,knees bent,0,1,0.9979,10.41,1,,0.2979
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7037,knees bent,1,1,0.9998,9.48,1,,1.0052
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7042,on the back,1,1,0.9974,8.2,1,,1.018
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7042,on the back,1,1,0.9954,9.67,1,,1.0033
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7042,on the back,1,1,0.988,7.44,1,,1.0256
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7042,on the back,1,1,0.9926,7.3,1,,1.027
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7042,on the back,1,1,0.9892,8.78,1,,1.0122
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7042,on the back,0,1,0.9939,10.05,1,,0.2997
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7042,on the back,1,1,0.9962,9.29,1,,1.0071
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7042,on the back,1,1,0.9997,7.71,1,,1.0229
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7047,one knee bent,1,1,0.9872,9.68,1,,1.0032
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7047,one knee bent,1,1,0.9601,8.46,1,,1.0154
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7047,one knee bent,1,1,0.9867,7.62,1,,1.0238
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7047,one knee bent,0,1,0.9859,11.9,1,,0.2905
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7047,one knee bent,1,1,0.9787,8.22,1,,1.0178
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7047,one knee bent,1,1,0.9944,9.9,1,,1.001
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7047,one knee bent,1,1,0.9806,7.1,1,,1.029
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7047,one knee bent,1,1,0.9798,7.95,1,,1.0205
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7038,left side,0,1,0.995,10.67,1,,0.2966
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7038,left side,1,1,1.0,9.64,1,,1.0036
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7038,left side,1,1,1.0,8.84,1,,1.0116
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7038,left side,1,1,0.997,9.85,1,,1.0015
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7038,left side,0,1,0.9995,10.67,1,,0.2966
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7038,left side,0,1,1.0,10.48,1,,0.2976
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7038,left side,1,1,1.0,9.9,1,,1.001
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7038,left side,1,1,0.9995,9.44,1,,1.0056
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7043,arms apart,1,1,1.0,9.13,1,,1.0087
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7043,arms apart,1,1,1.0,9.1,1,,1.009
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7043,arms apart,0,1,1.0,10.99,1,,0.295
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7043,arms apart,1,1,0.9952,8.72,1,,1.0128
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7043,arms apart,1,1,1.0,9.11,1,,1.0089
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7043,arms apart,1,1,1.0,9.59,1,,1.0041
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7043,arms apart,1,1,0.995,9.53,1,,1.0047
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7043,arms apart,1,1,1.0,9.7,1,,1.003
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7039,right side,1,1,0.978,9.83,1,,1.0017
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7039,right side,1,1,0.97,8.54,1,,1.0146
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7039,right side,1,1,0.9916,8.86,1,,1.0114
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7039,right side,1,1,0.9815,9.02,1,,1.0098
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7039,right side,1,1,0.9801,9.47,1,,1.0053
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7039,right side,1,1,0.996,8.97,1,,1.0103
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7039,right side,1,1,0.9767,8.85,1,,1.0115
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7039,right side,1,1,0.978,9.27,1,,1.0073
+round 3,blanket,"follows, looks|speed=0.1463|taut=0|lay=0.3089|spread=0.03601|above=0.06858|before=0.03118",7044,knees bent,1,1,0.9938,9.25,1,,1.0075
+round 3,blanket,"follows, looks|speed=0.2|taut=0.006824|lay=0.3225|spread=0.02037|above=0.05|before=0.001235",7044,knees bent,1,1,0.9979,8.45,1,,1.0155
+round 3,blanket,"follows, looks|speed=0.1626|taut=0.02143|lay=0.35|spread=0.02369|above=0.05|before=0.01244",7044,knees bent,1,1,0.9979,8.52,1,,1.0148
+round 3,blanket,"follows, looks|speed=0.1509|taut=0.02054|lay=0.2643|spread=0|above=0.08212|before=-0.04666",7044,knees bent,1,1,0.9884,8.12,1,,1.0188
+round 3,blanket,"follows, looks|speed=0.1824|taut=0|lay=0.2196|spread=0.006472|above=0.05173|before=0.03402",7044,knees bent,1,1,0.9977,8.32,1,,1.0168
+round 3,blanket,"follows, looks|speed=0.1703|taut=0.003077|lay=0.2165|spread=0|above=0.05811|before=0.007978",7044,knees bent,1,1,0.9938,7.4,1,,1.026
+round 3,blanket,"follows, looks|speed=0.1483|taut=0|lay=0.2629|spread=0|above=0.05|before=0.02051",7044,knees bent,1,1,0.9942,7.88,1,,1.0212
+round 3,blanket,"follows, looks|speed=0.1235|taut=0.006765|lay=0.2894|spread=0|above=0.08569|before=-0.02384",7044,knees bent,1,1,0.9905,8.73,1,,1.0127
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7050,arms apart,1,1,0.9871,8.39,1,,1.0161
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7050,arms apart,0,1,0.9983,10.56,1,,0.2972
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7050,arms apart,0,1,0.9793,10.05,1,,0.2997
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7050,arms apart,1,1,0.9617,7.72,1,,1.0228
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7050,arms apart,1,1,0.9964,8.83,1,,1.0117
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7050,arms apart,1,1,0.9802,8.99,1,,1.0101
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7050,arms apart,1,1,0.965,8.87,1,,1.0113
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7050,arms apart,1,1,0.9964,9.96,1,,1.0004
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7055,curled up,0,0,0.0,19.59,1,"stopped: stuck, cloth 20 N, robot on the bed 168 N",0.0
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7055,curled up,0,0,0.0,21.19,1,"stopped: stuck, cloth 21 N, robot on the bed 174 N",0.0
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7055,curled up,0,0,0.0,20.09,1,"stopped: stuck, cloth 20 N, robot on the bed 173 N",0.0
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7055,curled up,0,0,0.0,19.14,1,"stopped: stuck, cloth 19 N, robot on the bed 143 N",0.0
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7055,curled up,0,0,0.0,20.51,1,"stopped: stuck, cloth 21 N, robot on the bed 147 N",0.0
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7055,curled up,0,0,0.0,19.34,1,"stopped: stuck, cloth 19 N, robot on the bed 159 N",0.0
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7055,curled up,0,0,0.0,21.16,1,"stopped: stuck, cloth 21 N, robot on the bed 150 N",0.0
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7055,curled up,0,0,0.0,18.31,1,"stopped: stuck, cloth 18 N, robot on the bed 70 N",0.0
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7051,knees bent,0,0,1.0,7.73,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7051,knees bent,0,0,0.9998,8.94,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7051,knees bent,1,1,0.9938,8.85,1,,1.0115
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7051,knees bent,1,1,0.9934,8.45,1,,1.0155
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7051,knees bent,1,1,0.9975,7.99,1,,1.0201
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7051,knees bent,0,0,0.9995,7.84,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7051,knees bent,1,1,0.9874,8.68,1,,1.0132
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7051,knees bent,1,1,0.9984,7.92,1,,1.0208
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7056,on the back,1,1,0.9998,7.97,1,,1.0203
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7056,on the back,0,0,1.0,8.37,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7056,on the back,1,1,1.0,8.82,1,,1.0118
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7056,on the back,1,1,0.9987,7.74,1,,1.0226
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7056,on the back,1,1,0.9965,7.46,1,,1.0254
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7056,on the back,1,1,1.0,9.06,1,,1.0094
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7056,on the back,1,1,0.9983,8.65,1,,1.0135
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7056,on the back,0,0,1.0,8.13,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7052,left side,1,1,0.9977,9.18,1,,1.0082
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7052,left side,1,1,0.9932,9.78,1,,1.0022
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7052,left side,1,1,1.0,8.88,1,,1.0112
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7052,left side,0,1,0.9972,11.02,1,,0.2949
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7052,left side,0,1,1.0,11.28,1,,0.2936
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7052,left side,1,1,1.0,8.98,1,,1.0102
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7052,left side,1,1,1.0,9.27,1,,1.0073
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7052,left side,0,1,1.0,11.09,1,,0.2945
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7057,arms apart,1,1,0.9912,9.18,1,,1.0082
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7057,arms apart,0,1,0.9963,10.16,1,,0.2992
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7057,arms apart,0,1,0.9957,10.09,1,,0.2995
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7057,arms apart,0,1,0.9933,10.23,1,,0.2989
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7057,arms apart,1,1,0.9933,7.97,1,,1.0203
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7057,arms apart,0,1,0.9901,10.37,1,,0.2981
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7057,arms apart,1,1,0.9973,9.06,1,,1.0094
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7057,arms apart,1,1,0.9904,8.07,1,,1.0193
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7048,curled up,1,1,0.9915,8.31,1,,1.0169
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7048,curled up,1,1,0.9922,8.67,1,,1.0133
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7048,curled up,1,1,0.9898,8.02,1,,1.0198
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7048,curled up,1,1,0.9872,9.23,1,,1.0077
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7048,curled up,1,1,0.9862,8.35,1,,1.0165
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7048,curled up,1,1,0.992,9.25,1,,1.0075
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7048,curled up,1,1,0.9908,8.83,1,,1.0117
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7048,curled up,1,1,0.9845,8.24,1,,1.0176
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7053,right side,0,0,1.0,8.55,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7053,right side,1,1,1.0,7.76,1,,1.0224
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7058,knees bent,1,1,0.9888,7.99,1,,1.0201
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7058,knees bent,1,1,0.9881,9.34,1,,1.0066
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7053,right side,1,1,1.0,7.45,1,,1.0255
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7053,right side,1,1,0.9853,9.11,1,,1.0089
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7053,right side,1,1,0.9859,7.98,1,,1.0202
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7053,right side,1,1,0.9915,8.13,1,,1.0187
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7053,right side,0,1,0.9331,10.8,1,,0.296
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7053,right side,1,1,0.9806,7.66,1,,1.0234
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7049,on the back,1,1,0.9988,9.01,1,,1.0099
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7049,on the back,1,1,0.9967,9.82,1,,1.0018
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7058,knees bent,1,1,0.9731,8.35,1,,1.0165
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7058,knees bent,1,1,0.974,9.05,1,,1.0095
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7058,knees bent,1,1,0.9881,8.77,1,,1.0123
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7058,knees bent,1,1,0.9585,9.11,1,,1.0089
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7058,knees bent,1,1,0.9886,8.37,1,,1.0163
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7058,knees bent,1,1,0.9806,7.06,1,,1.0294
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7049,on the back,1,1,0.9909,8.81,1,,1.0119
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7049,on the back,0,1,0.9963,10.19,1,,0.299
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7049,on the back,1,1,0.9961,9.0,1,,1.01
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7049,on the back,1,1,0.9957,8.68,1,,1.0132
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7054,one knee bent,0,0,1.0,8.42,1,,0.3
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7054,one knee bent,1,1,1.0,9.18,1,,1.0082
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7049,on the back,1,1,0.9965,9.81,1,,1.0019
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7049,on the back,1,1,0.9884,8.63,1,,1.0137
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7054,one knee bent,1,1,0.9991,9.06,1,,1.0094
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7054,one knee bent,1,1,0.9934,9.06,1,,1.0094
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7054,one knee bent,1,1,0.9977,8.59,1,,1.0141
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7054,one knee bent,1,1,0.9984,8.51,1,,1.0149
+round 4,blanket,"follows, looks|speed=0.1794|taut=0|lay=0.2439|spread=0.005765|above=0.0742|before=-0.01635",7059,left side,1,1,0.9906,9.27,1,,1.0073
+round 4,blanket,"follows, looks|speed=0.1745|taut=0|lay=0.2799|spread=0.03182|above=0.05|before=0.004016",7059,left side,0,1,0.9906,10.58,1,,0.2971
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7054,one knee bent,1,1,1.0,9.21,1,,1.0079
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7054,one knee bent,1,1,1.0,9.08,1,,1.0092
+round 4,blanket,"follows, looks|speed=0.1704|taut=0|lay=0.2818|spread=0.02812|above=0.1046|before=-0.0002673",7059,left side,1,1,0.9862,9.13,1,,1.0087
+round 4,blanket,"follows, looks|speed=0.1371|taut=0.009803|lay=0.2359|spread=0.008155|above=0.05|before=-0.01634",7059,left side,1,1,0.9908,9.69,1,,1.0031
+round 4,blanket,"follows, looks|speed=0.1575|taut=0.0001122|lay=0.2338|spread=0.01874|above=0.05|before=0.01032",7059,left side,1,1,0.987,8.82,1,,1.0118
+round 4,blanket,"follows, looks|speed=0.1364|taut=0.008031|lay=0.3216|spread=0|above=0.06493|before=0.05269",7059,left side,0,1,0.9949,10.02,1,,0.2999
+round 4,blanket,"follows, looks|speed=0.1635|taut=0.006675|lay=0.2466|spread=0.03035|above=0.05|before=0.02111",7059,left side,0,1,0.9908,10.3,1,,0.2985
+round 4,blanket,"follows, looks|speed=0.1368|taut=0|lay=0.162|spread=0.002982|above=0.06928|before=0.05956",7059,left side,0,1,0.9949,10.21,1,,0.2989
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2005,left side,0,0,0.0,27.94,1,"stopped: stuck, cloth 28 N, robot on the bed 169 N",0.0
+check,blanket,"follows, looks",2005,left side,0,0,0.0,27.4,1,"stopped: stuck, cloth 27 N, robot on the bed 74 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2000,one knee bent,1,1,0.9744,8.85,1,,1.0115
+check,blanket,"follows, looks",2000,one knee bent,1,1,0.9778,8.38,1,,1.0162
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2010,arms apart,1,1,0.9898,9.44,1,,1.0056
+check,blanket,"follows, looks",2010,arms apart,0,1,0.9746,10.19,1,,0.299
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2015,curled up,1,1,0.9638,6.7,1,,1.033
+check,blanket,"follows, looks",2015,curled up,1,1,0.9787,6.75,1,,1.0325
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2020,right side,1,1,0.9799,8.73,1,,1.0127
+check,blanket,"follows, looks",2020,right side,1,1,0.9876,8.93,1,,1.0107
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2030,on the back,1,1,0.989,8.43,1,,1.0157
+check,blanket,"follows, looks",2030,on the back,0,1,0.9453,10.86,1,,0.2957
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2025,knees bent,1,1,0.9792,8.54,1,,1.0146
+check,blanket,"follows, looks",2025,knees bent,0,1,0.9729,10.86,1,,0.2957
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2035,one knee bent,0,1,0.9804,10.65,1,,0.2968
+check,blanket,"follows, looks",2035,one knee bent,1,1,0.9848,8.49,1,,1.0151
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2040,left side,0,1,0.9963,10.3,1,,0.2985
+check,blanket,"follows, looks",2040,left side,0,1,0.9993,10.76,1,,0.2962
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2045,arms apart,0,1,0.9877,10.46,1,,0.2977
+check,blanket,"follows, looks",2045,arms apart,0,1,0.9429,11.85,1,,0.2908
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2050,curled up,1,1,0.9918,9.25,1,,1.0075
+check,blanket,"follows, looks",2050,curled up,1,1,0.9953,8.6,1,,1.014
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2055,right side,1,1,0.9921,9.01,1,,1.0099
+check,blanket,"follows, looks",2055,right side,1,1,0.9919,8.57,1,,1.0143
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2065,on the back,1,1,0.9909,8.65,1,,1.0135
+check,blanket,"follows, looks",2065,on the back,1,1,0.9737,9.52,1,,1.0048
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2060,knees bent,1,1,1.0,8.08,1,,1.0192
+check,blanket,"follows, looks",2060,knees bent,1,1,1.0,9.95,1,,1.0005
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2070,one knee bent,1,1,0.9848,9.15,1,,1.0085
+check,blanket,"follows, looks",2070,one knee bent,1,1,0.9914,7.48,1,,1.0252
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2075,left side,0,1,0.9741,10.02,1,,0.2999
+check,blanket,"follows, looks",2075,left side,1,1,0.9741,9.69,1,,1.0031
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2080,arms apart,0,1,0.974,10.15,1,,0.2992
+check,blanket,"follows, looks",2080,arms apart,1,1,0.9796,9.93,1,,1.0007
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2085,curled up,1,1,0.9864,8.46,1,,1.0154
+check,blanket,"follows, looks",2085,curled up,1,1,0.9518,7.11,1,,1.0289
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2090,right side,1,1,0.9934,9.43,1,,1.0057
+check,blanket,"follows, looks",2090,right side,0,0,1.0,10.77,1,,0.2961
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2095,knees bent,1,1,0.9891,7.31,1,,1.0269
+check,blanket,"follows, looks",2095,knees bent,1,1,0.9911,9.35,1,,1.0065
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2100,on the back,1,1,0.9956,8.18,1,,1.0182
+check,blanket,"follows, looks",2100,on the back,1,1,1.0,9.23,1,,1.0077
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2105,one knee bent,1,1,0.9903,9.38,1,,1.0062
+check,blanket,"follows, looks",2105,one knee bent,0,1,0.9903,10.1,1,,0.2995
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2110,left side,1,1,0.9935,8.77,1,,1.0123
+check,blanket,"follows, looks",2110,left side,1,1,0.9928,7.56,1,,1.0244
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2115,arms apart,1,1,0.9783,9.29,1,,1.0071
+check,blanket,"follows, looks",2115,arms apart,0,1,0.9865,10.7,1,,0.2965
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2001,curled up,1,1,0.9271,8.61,1,,1.0139
+check,blanket,"follows, looks",2001,curled up,1,1,0.9418,7.56,1,,1.0244
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2006,right side,1,1,0.9816,8.55,1,,1.0145
+check,blanket,"follows, looks",2006,right side,1,1,0.9788,8.13,1,,1.0187
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2016,on the back,1,1,0.9809,9.98,1,,1.0002
+check,blanket,"follows, looks",2016,on the back,0,0,0.9998,10.48,1,,0.2976
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2011,knees bent,1,1,0.9859,8.74,1,,1.0126
+check,blanket,"follows, looks",2011,knees bent,1,1,0.9767,9.54,1,,1.0046
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2021,one knee bent,1,1,0.9972,9.3,1,,1.007
+check,blanket,"follows, looks",2021,one knee bent,0,1,0.9972,10.0,1,,0.3
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2036,curled up,0,0,0.0,25.5,1,"stopped: stuck, cloth 25 N, robot on the bed 174 N",0.0
+check,blanket,"follows, looks",2036,curled up,0,0,0.0,25.93,1,"stopped: stuck, cloth 26 N, robot on the bed 148 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2026,left side,1,1,0.9788,9.68,1,,1.0032
+check,blanket,"follows, looks",2026,left side,1,1,0.9786,9.51,1,,1.0049
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2031,arms apart,0,1,0.9729,11.64,1,,0.2918
+check,blanket,"follows, looks",2031,arms apart,0,1,0.9729,10.82,1,,0.2959
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2041,right side,1,1,0.991,9.19,1,,1.0081
+check,blanket,"follows, looks",2041,right side,1,1,0.9912,9.44,1,,1.0056
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2046,knees bent,1,1,0.9957,7.44,1,,1.0256
+check,blanket,"follows, looks",2046,knees bent,1,1,0.9982,8.28,1,,1.0172
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2051,on the back,1,1,1.0,7.84,1,,1.0216
+check,blanket,"follows, looks",2051,on the back,1,1,0.9979,8.55,1,,1.0145
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2056,one knee bent,1,1,1.0,9.74,1,,1.0026
+check,blanket,"follows, looks",2056,one knee bent,0,1,0.9991,10.69,1,,0.2965
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2061,left side,0,1,0.98,10.18,1,,0.2991
+check,blanket,"follows, looks",2061,left side,0,1,0.9835,10.56,1,,0.2972
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2066,arms apart,0,1,0.9652,10.27,1,,0.2986
+check,blanket,"follows, looks",2066,arms apart,0,1,0.9937,10.98,1,,0.2951
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2071,curled up,1,1,0.9858,9.26,1,,1.0074
+check,blanket,"follows, looks",2071,curled up,1,1,0.9878,9.31,1,,1.0069
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2076,right side,1,1,0.9878,8.62,1,,1.0138
+check,blanket,"follows, looks",2076,right side,1,1,0.9944,7.77,1,,1.0223
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2081,knees bent,1,1,0.9837,8.69,1,,1.0131
+check,blanket,"follows, looks",2081,knees bent,1,1,0.9752,9.37,1,,1.0063
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2086,on the back,1,1,0.9981,7.25,1,,1.0275
+check,blanket,"follows, looks",2086,on the back,1,1,0.9934,8.99,1,,1.0101
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2091,one knee bent,1,1,0.9998,9.11,1,,1.0089
+check,blanket,"follows, looks",2091,one knee bent,1,1,0.9994,9.76,1,,1.0024
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2096,left side,1,1,0.9883,8.59,1,,1.0141
+check,blanket,"follows, looks",2096,left side,0,1,0.9907,10.49,1,,0.2975
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2111,right side,0,0,0.0,20.05,1,"stopped: stuck, cloth 20 N, robot on the bed 116 N",0.0
+check,blanket,"follows, looks",2111,right side,0,0,0.0,22.91,1,"stopped: stuck, cloth 23 N, robot on the bed 150 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2101,arms apart,1,1,1.0,8.38,1,,1.0162
+check,blanket,"follows, looks",2101,arms apart,1,1,1.0,9.06,1,,1.0094
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2106,curled up,1,1,0.9918,8.06,1,,1.0194
+check,blanket,"follows, looks",2106,curled up,1,1,0.9991,9.91,1,,1.0009
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2116,knees bent,1,1,1.0,7.62,1,,1.0238
+check,blanket,"follows, looks",2116,knees bent,1,1,0.9964,9.49,1,,1.0051
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2002,on the back,0,1,0.9913,10.51,1,,0.2974
+check,blanket,"follows, looks",2002,on the back,0,1,0.982,12.2,1,,0.289
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2007,one knee bent,0,1,0.9912,10.54,1,,0.2973
+check,blanket,"follows, looks",2007,one knee bent,0,1,0.9888,13.21,1,,0.2839
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2012,left side,1,1,0.9768,8.11,1,,1.0189
+check,blanket,"follows, looks",2012,left side,1,1,0.9798,9.98,1,,1.0002
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2017,arms apart,1,1,0.977,9.1,1,,1.009
+check,blanket,"follows, looks",2017,arms apart,1,1,0.9672,9.89,1,,1.0011
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2022,curled up,1,1,0.9889,8.61,1,,1.0139
+check,blanket,"follows, looks",2022,curled up,1,1,0.9889,7.97,1,,1.0203
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2027,right side,1,1,0.9912,9.61,1,,1.0039
+check,blanket,"follows, looks",2027,right side,1,1,0.9972,8.48,1,,1.0152
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2037,on the back,1,1,1.0,9.2,1,,1.008
+check,blanket,"follows, looks",2037,on the back,0,1,0.9965,11.31,1,,0.2934
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2032,knees bent,1,1,0.9968,6.6,1,,1.034
+check,blanket,"follows, looks",2032,knees bent,1,1,0.9955,8.2,1,,1.018
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2042,one knee bent,0,1,0.9845,10.07,1,,0.2996
+check,blanket,"follows, looks",2042,one knee bent,1,1,0.9958,7.75,1,,1.0225
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2047,left side,0,1,0.9854,11.04,1,,0.2948
+check,blanket,"follows, looks",2047,left side,0,1,0.983,10.13,1,,0.2994
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2052,arms apart,1,1,0.9971,8.04,1,,1.0196
+check,blanket,"follows, looks",2052,arms apart,1,1,0.9878,9.01,1,,1.0099
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2057,curled up,1,1,0.993,8.27,1,,1.0173
+check,blanket,"follows, looks",2057,curled up,1,1,0.9879,7.57,1,,1.0243
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2062,right side,1,1,0.995,9.59,1,,1.0041
+check,blanket,"follows, looks",2062,right side,1,1,0.9957,9.97,1,,1.0003
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2067,knees bent,1,1,0.985,8.9,1,,1.011
+check,blanket,"follows, looks",2067,knees bent,1,1,0.9791,9.78,1,,1.0022
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2072,on the back,0,0,1.0,8.6,1,,0.3
+check,blanket,"follows, looks",2072,on the back,0,1,0.9798,11.34,1,,0.2933
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2077,one knee bent,1,1,0.9792,9.87,1,,1.0013
+check,blanket,"follows, looks",2077,one knee bent,1,1,0.9873,9.67,1,,1.0033
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2082,left side,1,1,0.9983,9.41,1,,1.0059
+check,blanket,"follows, looks",2082,left side,1,1,1.0,8.77,1,,1.0123
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2087,arms apart,0,1,0.9579,10.2,1,,0.299
+check,blanket,"follows, looks",2087,arms apart,0,1,0.9583,10.18,1,,0.2991
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2092,curled up,0,1,0.9847,10.67,1,,0.2966
+check,blanket,"follows, looks",2092,curled up,1,1,0.9882,8.52,1,,1.0148
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2097,right side,1,1,0.9941,8.72,1,,1.0128
+check,blanket,"follows, looks",2097,right side,1,1,0.9992,9.76,1,,1.0024
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2102,knees bent,1,1,0.9788,7.95,1,,1.0205
+check,blanket,"follows, looks",2102,knees bent,1,1,0.9638,9.27,1,,1.0073
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2107,on the back,1,1,0.9922,8.85,1,,1.0115
+check,blanket,"follows, looks",2107,on the back,0,0,1.0,9.33,1,,0.3
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2112,one knee bent,1,1,0.9899,9.39,1,,1.0061
+check,blanket,"follows, looks",2112,one knee bent,0,1,0.9974,10.16,1,,0.2992
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2117,left side,1,1,0.992,8.34,1,,1.0166
+check,blanket,"follows, looks",2117,left side,1,1,0.9936,7.32,1,,1.0268
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2008,curled up,0,0,0.0,21.44,1,"stopped: stuck, cloth 21 N, robot on the bed 156 N",0.0
+check,blanket,"follows, looks",2008,curled up,0,0,0.0,21.51,1,"stopped: stuck, cloth 22 N, robot on the bed 99 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2003,arms apart,0,1,0.9866,10.39,1,,0.298
+check,blanket,"follows, looks",2003,arms apart,1,1,0.9863,9.33,1,,1.0067
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2013,right side,1,1,0.9846,8.48,1,,1.0152
+check,blanket,"follows, looks",2013,right side,1,1,1.0,9.91,1,,1.0009
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2018,knees bent,1,1,0.986,8.41,1,,1.0159
+check,blanket,"follows, looks",2018,knees bent,1,1,0.9806,8.9,1,,1.011
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2023,on the back,1,1,0.9826,7.78,1,,1.0222
+check,blanket,"follows, looks",2023,on the back,1,1,0.9788,8.64,1,,1.0136
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2028,one knee bent,1,1,0.9926,8.4,1,,1.016
+check,blanket,"follows, looks",2028,one knee bent,1,1,0.9893,9.2,1,,1.008
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2038,arms apart,0,1,0.9836,10.65,1,,0.2968
+check,blanket,"follows, looks",2038,arms apart,0,1,0.9831,11.5,1,,0.2925
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2033,left side,1,1,0.9806,8.7,1,,1.013
+check,blanket,"follows, looks",2033,left side,0,1,0.9798,11.48,1,,0.2926
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2043,curled up,1,1,0.9748,9.1,1,,1.009
+check,blanket,"follows, looks",2043,curled up,1,1,0.9794,7.42,1,,1.0258
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2048,right side,1,1,0.9775,9.97,1,,1.0003
+check,blanket,"follows, looks",2048,right side,0,1,0.9648,10.34,1,,0.2983
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2053,knees bent,1,1,1.0,8.91,1,,1.0109
+check,blanket,"follows, looks",2053,knees bent,1,1,0.9977,8.58,1,,1.0142
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2058,on the back,1,1,0.9836,9.86,1,,1.0014
+check,blanket,"follows, looks",2058,on the back,0,1,0.997,10.49,1,,0.2975
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2063,one knee bent,0,1,0.9695,10.33,1,,0.2984
+check,blanket,"follows, looks",2063,one knee bent,1,1,0.9674,8.2,1,,1.018
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2068,left side,1,1,1.0,9.05,1,,1.0095
+check,blanket,"follows, looks",2068,left side,1,1,0.9916,9.16,1,,1.0084
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2073,arms apart,1,1,0.9816,8.61,1,,1.0139
+check,blanket,"follows, looks",2073,arms apart,1,1,0.9788,9.75,1,,1.0025
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2078,curled up,0,1,0.9998,10.01,1,,0.2999
+check,blanket,"follows, looks",2078,curled up,1,1,0.9974,9.54,1,,1.0046
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2083,right side,0,1,0.9826,10.86,1,,0.2957
+check,blanket,"follows, looks",2083,right side,0,1,0.9869,10.46,1,,0.2977
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2088,knees bent,1,1,0.9911,8.83,1,,1.0117
+check,blanket,"follows, looks",2088,knees bent,1,1,0.9943,9.7,1,,1.003
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2093,on the back,1,1,1.0,9.31,1,,1.0069
+check,blanket,"follows, looks",2093,on the back,1,1,0.999,9.25,1,,1.0075
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2098,one knee bent,1,1,0.995,9.16,1,,1.0084
+check,blanket,"follows, looks",2098,one knee bent,1,1,0.991,7.97,1,,1.0203
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2103,left side,1,1,0.9774,8.37,1,,1.0163
+check,blanket,"follows, looks",2103,left side,0,0,0.0,15.86,1,"stopped: stuck, cloth 16 N, robot on the bed 147 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2108,arms apart,0,1,0.9368,11.88,1,,0.2906
+check,blanket,"follows, looks",2108,arms apart,1,1,0.9668,9.99,1,,1.0001
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2113,curled up,1,1,0.9831,9.51,1,,1.0049
+check,blanket,"follows, looks",2113,curled up,1,1,0.979,8.92,1,,1.0108
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2118,right side,1,1,0.9737,7.87,1,,1.0213
+check,blanket,"follows, looks",2118,right side,1,1,0.9776,8.0,1,,1.02
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2009,on the back,0,1,0.9808,10.7,1,,0.2965
+check,blanket,"follows, looks",2009,on the back,0,1,0.9767,10.48,1,,0.2976
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2004,knees bent,1,1,0.9948,9.17,1,,1.0083
+check,blanket,"follows, looks",2004,knees bent,1,1,0.9962,9.79,1,,1.0021
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2014,one knee bent,1,1,0.9815,9.74,1,,1.0026
+check,blanket,"follows, looks",2014,one knee bent,1,1,0.9931,9.47,1,,1.0053
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2019,left side,1,1,0.9808,8.64,1,,1.0136
+check,blanket,"follows, looks",2019,left side,1,1,0.9794,9.79,1,,1.0021
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2024,arms apart,1,1,0.9935,7.85,1,,1.0215
+check,blanket,"follows, looks",2024,arms apart,1,1,0.9797,9.63,1,,1.0037
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2029,curled up,0,0,0.0,27.92,1,"stopped: stuck, cloth 28 N, robot on the bed 157 N",0.0
+check,blanket,"follows, looks",2029,curled up,0,0,0.0,31.9,1,"stopped: stuck, cloth 32 N, robot on the bed 153 N",0.0
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2034,right side,1,1,0.9997,8.43,1,,1.0157
+check,blanket,"follows, looks",2034,right side,0,1,1.0,10.71,1,,0.2964
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2049,one knee bent,1,1,0.9951,9.16,1,,1.0084
+check,blanket,"follows, looks",2049,one knee bent,0,1,0.9974,10.15,1,,0.2992
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2039,knees bent,1,1,0.9835,9.72,1,,1.0028
+check,blanket,"follows, looks",2039,knees bent,1,1,0.9886,9.02,1,,1.0098
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2044,on the back,1,1,0.9648,8.95,1,,1.0105
+check,blanket,"follows, looks",2044,on the back,1,1,0.9759,8.64,1,,1.0136
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2054,left side,1,1,0.9912,7.82,1,,1.0218
+check,blanket,"follows, looks",2054,left side,1,1,0.9988,7.12,1,,1.0288
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2064,curled up,1,1,0.9857,9.66,1,,1.0034
+check,blanket,"follows, looks",2064,curled up,1,1,0.9788,9.23,1,,1.0077
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2059,arms apart,1,1,1.0,9.22,1,,1.0078
+check,blanket,"follows, looks",2059,arms apart,1,1,0.9946,9.98,1,,1.0002
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2069,right side,1,1,0.9841,9.41,1,,1.0059
+check,blanket,"follows, looks",2069,right side,1,1,0.9785,8.51,1,,1.0149
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2074,knees bent,1,1,0.9927,8.46,1,,1.0154
+check,blanket,"follows, looks",2074,knees bent,1,1,0.9994,8.99,1,,1.0101
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2079,on the back,1,1,0.9945,8.09,1,,1.0191
+check,blanket,"follows, looks",2079,on the back,1,1,0.9906,9.56,1,,1.0044
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2084,one knee bent,1,1,0.9954,8.96,1,,1.0104
+check,blanket,"follows, looks",2084,one knee bent,1,1,0.9986,9.85,1,,1.0015
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2089,left side,0,1,0.993,10.44,1,,0.2978
+check,blanket,"follows, looks",2089,left side,0,0,0.9992,17.85,1,,0.2607
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2094,arms apart,1,1,0.9921,9.97,1,,1.0003
+check,blanket,"follows, looks",2094,arms apart,0,1,0.9921,10.37,1,,0.2981
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2099,curled up,1,1,0.9885,8.49,1,,1.0151
+check,blanket,"follows, looks",2099,curled up,1,1,0.9888,9.46,1,,1.0054
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2104,right side,1,1,0.986,8.13,1,,1.0187
+check,blanket,"follows, looks",2104,right side,1,1,0.9844,7.91,1,,1.0209
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2109,knees bent,1,1,0.9798,8.3,1,,1.017
+check,blanket,"follows, looks",2109,knees bent,1,1,0.9945,9.27,1,,1.0073
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2114,on the back,1,1,1.0,8.75,1,,1.0125
+check,blanket,"follows, looks",2114,on the back,1,1,0.9901,9.76,1,,1.0024
+check,blanket,"follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",2119,one knee bent,1,1,1.0,8.01,1,,1.0199
+check,blanket,"follows, looks",2119,one knee bent,1,1,0.9993,9.24,1,,1.0076

@@ -5,19 +5,26 @@
 
 Each person once with every method; robots and kinds of arm in turn, so every method meets the same scenes. Good: the task's own rule, with at most 10 N on the person in every task; beside it the
 same runs with at most 15 N (``good15``; Naveen, 24 December: the paper shows both).
+
+Started again with the same --out it goes on where it stopped: nobody who has a row runs again. Beside the rows, OUT.csv.txt says which commit, machine, body and friction made them. ``raw`` keeps all the
+numbers of a run, so that another limit can be counted later without another run. ``--final`` also asks for the settings of the comparison and for committed code (card 414).
 """
 import argparse
 import csv
+import json
 import math
 import multiprocessing as mp
 import os
+import platform
+import subprocess
+import time
 from collections import Counter
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
-FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body')
+FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'raw')
 LOCKED = range(500000, 500300)                                          # for the one final test of all methods
 
 
@@ -35,6 +42,29 @@ def jobs_of(task, methods, people):
         scenes.setdefault((ROBOTS[p % 5], SIX[p // 5 % 6]), []).append(p)
     J = [[(*s, m, p) for p in P for m in methods] for s, P in scenes.items()]
     return [j[i:i + 12] for j in J for i in range(0, len(j), 12)]
+
+
+def made_by(task, final):
+    """What made the rows. The final test runs once, so it does not start with another physics, another body or code that is not committed."""
+    import mujoco
+
+    def git(*x):
+        return subprocess.run(('git', *x), capture_output=True, text=True).stdout.strip()
+    old = dict(x.split('=') for x in os.environ.get('FRICTION', '').split(',') if x)                     # tools/friction/friction.py
+    true = os.environ.get('ASSISTIVE_FRICTION') == 'true' or (old.get('cone'), old.get('impratio')) == ('1', '100')
+    r = dict(time=time.strftime('%Y-%m-%d %H:%M:%S %z'), commit=git('rev-parse', 'HEAD'), changed=git('status', '--porcelain', '--untracked-files=no').splitlines(), machine='%s, %s' % (platform.node(), platform.machine()),
+             mujoco=mujoco.__version__, friction='true' if true else 'old', body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes')
+    want = 'tubes' if task.startswith('sleeve') else 'real'
+    wrong = [x for x in ('MuJoCo is %s, not 4.2.0' % r['mujoco'] if r['mujoco'] != '4.2.0' else '', 'friction is not true: ASSISTIVE_FRICTION=true' if not true else '',
+                         'body is %s, not %s' % (r['body'], want) if r['body'] != want else '', 'code is not committed: %s' % r['changed'] if r['changed'] or not r['commit'] else '') if x]
+    assert not (final and wrong), 'not for the final test: ' + '; '.join(wrong)
+    for x in wrong:
+        print('note:', x)
+    return dict(r, not_as_the_comparison=wrong)
+
+
+def key_of(task, method, cond, person):
+    return method, cond if task == 'towel' else '', str(person)
 
 
 def sign(b, w):
@@ -57,8 +87,8 @@ def summarize(path, against='script'):
             b, w = (sum(G[m, p] > G[against, p] for p in P), sum(G[m, p] < G[against, p] for p in P))
             by = {b: [int(r['good']) for r in S if (r['robot'] or r['cond']) == b] for b in sorted({r['robot'] or r['cond'] for r in S})}
             more = [int(r['good15']) for r in S if r.get('good15')]                                      # rows from before 24 December do not have it
-            print('  %-28s good %3.0f %% (%d of %d) | with 15 N %s | over 10 N %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
-                m, 100 * n / len(S), n, len(S), '%.0f %% (%d of %d)' % (100 * sum(more) / len(more), sum(more), len(more)) if more else '-', sum(float(r['peak_n'] or 0) > 10 for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
+            print('  %-28s good %3.0f %% (%d of %d) | with 15 N %s | over 10 N %d, stopped or no start %d | against %s: better %d, worse %d, p = %.2g | %s' % (
+                m, 100 * n / len(S), n, len(S), '%.0f %% (%d of %d)' % (100 * sum(more) / len(more), sum(more), len(more)) if more else '-', sum(float(r['peak_n'] or 0) > 10 and not r['error'] for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
 
 
 def main():
@@ -76,10 +106,25 @@ def main():
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
     assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
-    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+    note, made, have = a.out + '.txt', made_by(a.task, a.final), set()
+    if os.path.exists(a.out):
+        with open(a.out, 'rb+') as f:                                   # a line that was cut off when it stopped is not a row
+            f.truncate(f.read().rfind(b'\n') + 1)
+        with open(a.out) as f:
+            R = csv.DictReader(f)
+            assert tuple(R.fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
+            have = {key_of(r['task'], r['method'], r['cond'], r['person']) for r in R if r['task'] == a.task}
+    before = json.load(open(note)) if os.path.exists(note) else []
+    assert not (a.final and before) or all(b[k] == made[k] for b in before for k in ('commit', 'machine', 'mujoco', 'friction', 'body')), 'the rows so far were made by other code or on another machine'
+    with open(note, 'w') as f:
+        json.dump([*before, dict(made, task=a.task, methods=a.methods, people=a.people, rows_before=len(have))], f, indent=1)
+    n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
+    jobs = [[j for j in some if key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1]) not in have] for some in jobs_of(a.task, a.methods.split(';'), people)]
+    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.DictWriter(f, FIELDS, restval='')
-        w.writeheader()
-        for some in pool.imap_unordered(several, jobs_of(a.task, a.methods.split(';'), people)):
+        if not f.tell():
+            w.writeheader()
+        for some in pool.imap_unordered(several, [j for j in jobs if j]):
             w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes') for r in some)
             f.flush()
     summarize(a.out)

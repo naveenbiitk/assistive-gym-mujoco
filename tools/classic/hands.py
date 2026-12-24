@@ -2,6 +2,8 @@
 import mujoco
 import numpy as np
 
+from tools.dressing_path.aside import aside
+from tools.dressing_path.damper import damped
 from tools.rl_teachers import _damped_pos_ik
 
 DT = 0.1                                                                # s, one control step
@@ -41,10 +43,12 @@ def pull_on_hand(sim, equalities, sign=1.0):
 
 
 class ArmHand:
-    """A robot arm's hand goes to a point: damped least squares, the textbook way. Nothing is done about the arm's other links."""
+    """A robot arm's hand goes to a point: damped least squares, the textbook way. ``room`` (m): the arm's links keep this far from the person where they can without moving the hand, by the same rule as for
+    the scripts and with the person as wrong as the hand's path has it (card 414); None: nothing is done about them."""
 
-    def __init__(self, u, slow=None):
-        self.u, self.jpos, self.jrot, self.slow = u, np.zeros((3, u.sim.model.nv)), np.zeros((3, u.sim.model.nv)), slow      # ``slow`` (m): with the velocity damper of card 428
+    def __init__(self, u, room=None, wrong=None, slow=None):
+        self.u, self.jpos, self.jrot = u, np.zeros((3, u.sim.model.nv)), np.zeros((3, u.sim.model.nv))
+        self.room, self.wrong, self.slow = room, wrong, slow            # ``slow`` (m): with the velocity damper of card 428 too
 
     def at(self):
         return self.u.sim.data.site_xpos[self.u.ee_site].copy()
@@ -52,11 +56,15 @@ class ArmHand:
     def toward(self, goal):
         u = self.u
         mujoco.mj_jacSite(u.sim.model, u.sim.data, self.jpos, self.jrot, u.ee_site)
-        J = self.jpos[:, u.robot_dofadr]
-        act = _damped_pos_ik(J, 2.5 * (goal - self.at()), u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale())
-        if self.slow:
-            from tools.dressing_path.damper import damped
-            act = damped(u, act, J, self.slow)
+        J, scale = self.jpos[:, u.robot_dofadr], u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        act = _damped_pos_ik(J, 2.5 * (goal - self.at()), scale).astype(np.float32)
+        if self.room or self.slow:
+            was, u.told_wrong = u.__dict__.get('told_wrong'), self.wrong      # both rules take the person to be where the path does, also in sleeve off, where the scene itself tells nothing
+            if self.room:
+                act = aside(u, act, J, scale, self.room, float(np.linalg.norm(goal - self.at())))
+            if self.slow:
+                act = damped(u, act, J, self.slow)
+            u.told_wrong = was
         return act.astype(np.float32)
 
 

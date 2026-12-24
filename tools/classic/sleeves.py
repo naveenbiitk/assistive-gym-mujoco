@@ -1,7 +1,7 @@
 """Sleeve on and sleeve off with classic control (card 390).
 
 The scene, the start, the robots and the rule are the tasks' own (cards 382, 385 and 354). The path is straight lines along the arm, at one speed, the same rule for every posture:
-nothing looks at how the sleeve comes along, and the robot's links are not taken aside.
+nothing looks at how the sleeve comes along. The robot's links go aside by the scripts' own rule since card 414 (``ROOM``), except on the fixed path, which knows nothing of the person.
 """
 import numpy as np
 
@@ -11,6 +11,8 @@ from tools.classic.numbers import MEAN, numbers
 from tools.sleeve_off import run as off
 
 WRONG, PALM = 0.02, 0.043                                               # m; the radius of a usual hand, for the fixed path
+ROOM = {'sleeve on': 0.08, 'sleeve off': 0.06}                            # m: the links keep this far from the person where they can, as the scripts' links
+GRIPS = 0.05                                                            # m: the fingers close on what is this near
 OFF_SCRIPT = "ours|moment=True|side='outer'|around=0.1"                 # card 354
 
 
@@ -65,7 +67,7 @@ class PullOn:
         self.u, self.v = u, v
         self.arm = Arm(u, person, MEAN['sleeve on'] if method == 'fixed' else None)
         soft = Compliance(v['stiff'], v['slow'], v['dead']) if method == 'gives way' else Stiff()
-        self.lines, self.start = Lines(ArmHand(u, v.get('damper')), v['speed'], soft), u.sim.data.site_xpos[u.ee_site].copy()
+        self.lines, self.start = Lines(ArmHand(u, None if method == 'fixed' else ROOM['sleeve on'], self.arm.wrong, v.get('damper')), v['speed'], soft), u.sim.data.site_xpos[u.ee_site].copy()
         self.offset = self.start - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)      # how it holds the sleeve, seen once
         self.ties = [u.sim.model.equality(u.sleeve.n('hold%d' % k)).id for k in u.sleeve.held]
 
@@ -130,7 +132,7 @@ def pull_off(u, t, go, person, v, method):
     away = np.array([0, 0, 0.07]) + 0.04 * along                        # as our script holds it: the hand is this far from the fabric between its fingers
     soft = Compliance(v['stiff'], v['slow'], v['dead']) if method == 'gives way' else Stiff()
     over = np.array([0, 0, v['over']])
-    hand = ArmHand(u, v.get('damper'))
+    hand = ArmHand(u, None if fixed else ROOM['sleeve off'], arm.wrong, v.get('damper'))
     t.phase, lines, start = 'reach', Lines(hand, 0.12, Stiff()), hand.at()
     for _ in range(150):
         go(lines.action([start, tip + away + over, place + away + over, place + away], np.zeros(3)))
@@ -142,7 +144,7 @@ def pull_off(u, t, go, person, v, method):
     near = np.linalg.norm(p[first:first + n] - (hand.at() - away), axis=1)
     j = int(np.argmin(near))
     sleeve.release()
-    points = [first + (j + i) % n for i in (-1, 0, 1)] if near[j] <= 0.05 else []      # the fingers close on what is within 5 cm; nothing there: nothing held
+    points = [first + (j + i) % n for i in (-1, 0, 1)] if near[j] <= GRIPS else []      # the fingers close on what is within 5 cm; nothing there: nothing held
     if points:
         sleeve.hold(points, hand.at())
     base = u.robot_base_frame()[0] - tip
