@@ -53,6 +53,12 @@ def method(name, u, way, person):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('foresee='):
+        from tools.foresee.method import Foresee                        # card 391
+        return Foresee(name[8:], u, way, person)
+    if name.startswith('posture='):
+        from tools.posture.method import Posture                        # card 413
+        return Posture(name[8:], u, way, person)
     raise ValueError('no such method: ' + name)
 
 
