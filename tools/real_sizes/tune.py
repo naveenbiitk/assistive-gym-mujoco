@@ -45,7 +45,7 @@ def main():
     old = {(r['method'], int(r['person'])): r for r in R}
 
     def take(r):
-        if not r['start']:                                              # a sleeve that was not on cannot come off
+        if not r.get('start'):                                              # a sleeve that was not on cannot come off
             S.setdefault(r['method'].partition('|')[2], []).append(points(a.task, r))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=12) as pool:
         w = csv.DictWriter(f, FIELDS, restval='', extrasaction='ignore')
