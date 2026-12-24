@@ -56,11 +56,18 @@ def settled_once(settle):
 
 class Senses:
     def __init__(self, scene, pair):
-        self.eyes, pairs = Eyes(scene), PAIRS[pair.split()[0]]
+        self.eyes, pairs, self.count = Eyes(scene), PAIRS[pair.split()[0]], 0
         self.which = [float(p == pair) for p in pairs] if len(pairs) > 1 else []
 
     def see(self):
         return np.concatenate([self.eyes.see(), self.which]).astype(np.float32)
+
+    def opening(self, act, on_end):
+        """The hands open when ``on_end`` orders on end say so (1: at once, as for the other methods). Meanwhile the policy sees how many it has said so far in place of its last seventh number."""
+        self.count = self.count + 1 if act[6] > 0 else 0
+        done = self.count >= on_end
+        self.eyes.act = act if on_end == 1 else np.r_[act[:6], 2 * min(self.count / on_end, 1) - 1]
+        return np.r_[act[:6], act[6] if on_end == 1 else 1.0 if done else -1.0]
 
 
 def sense_count(task):
@@ -118,10 +125,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, on_end=1):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.first, self.gain, self.loss, self.strict = first + self.block * number, gain, loss, strict
+        self.first, self.gain, self.loss, self.strict, self.on_end = first + self.block * number, gain, loss, strict, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task),), np.float32)
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
@@ -163,7 +170,7 @@ class TwoHands(gym.Env):
         return self.act
 
     def step(self, a):
-        self.senses.eyes.act = self.act = np.clip(np.asarray(a, float), -1, 1)
+        self.act = self.senses.opening(np.clip(np.asarray(a, float), -1, 1), self.on_end)
         self.steps += 1
         if self.steps >= LONGEST:
             self.act = np.r_[self.act[:6], 1.0]
@@ -216,5 +223,4 @@ class Policy:
         act = np.clip(layers(self.w, self.senses.see()), -1, 1)
         if self.n >= LONGEST:
             return None
-        self.senses.eyes.act = act
-        return act
+        return self.senses.opening(act, int(self.w.get('on_end', 1)))

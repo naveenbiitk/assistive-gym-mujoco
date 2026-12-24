@@ -209,6 +209,7 @@ def main():
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
     a.add_argument('--strict', action='store_true', help='two robots: whatever the rule of the task forbids ends the run, not only 10 N')
+    a.add_argument('--on-end', type=int, default=1, help='two robots: the hands open when so many orders on end say so; then a single chance try does not end the run')
     a.add_argument('--tame', type=float, default=0.0, help='cost of each order beyond what the hands can do (-1 to 1): without it the orders grow to where chance tries change nothing any more')
     a.add_argument('--batch', type=int, default=1024)
     a.add_argument('--epochs', type=int, default=8)
@@ -232,7 +233,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict) if a.task != 'sleeve on' else {}), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, on_end=a.on_end) if a.task != 'sleeve on' else {}), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -325,7 +326,7 @@ def main():
     def weights(model, envs):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
-        return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
+        return dict(v, on_end=a.on_end, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
 
     model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=3e-4, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
