@@ -1,0 +1,181 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+bib,,leaning right,"script, searched",553300,1,1,1.0,3.1279,,,3.1279,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,follows,553300,1,1,1.0,3.846864465754821,,,3.846864465754821,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,script,553300,1,1,1.0,3.9124,,,3.9124,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,follows,553301,1,1,1.0,4.5835521528223815,,,4.5835521528223815,0.0,male,,,,real,usual,,,,,,7
+bib,,head down,script,553301,1,1,1.0,4.41,,,4.41,0.0,male,,,,real,usual,,,,,,5
+bib,,upright,script,553302,1,1,1.0,3.7188,,,3.7188,0.0,female,,,,real,usual,,,,,,5
+bib,,head down,"script, searched",553301,1,1,1.0,2.8236,,,2.8236,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,"script, searched",553302,1,1,1.0,2.9386,,,2.9386,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning forward,script,553303,1,1,1.0,8.933,,,8.933,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning forward,follows,553303,1,1,1.0,5.824522531994003,,,5.824522531994003,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,follows,553302,1,1,1.0,2.9525274918578317,,,2.9525274918578317,0.0,female,,,,real,usual,,,,,,12
+bib,,leaning forward,"script, searched",553303,1,1,1.0,2.9263,,,2.9263,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning back,script,553304,1,1,1.0,3.6252,,,3.6252,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning back,follows,553304,1,1,1.0,3.0560550274866816,,,3.0560550274866816,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,"script, searched",553304,1,1,1.0,2.8323,,,2.8323,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,script,553305,1,1,0.9968,3.541,,,3.541,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning left,"script, searched",553305,1,1,0.9824,3.0347,,,3.0347,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning right,follows,553306,1,1,1.0,3.0942745108528635,,,3.0942745108528635,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,follows,553305,0,0,0.0016025641025641025,4.557600415461346,,,4.557600415461346,0.0,male,,,,real,usual,,,,,,10
+bib,,leaning right,script,553306,1,1,1.0,3.313,,,3.313,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,follows,553307,1,1,1.0,5.7244437860567485,,,5.7244437860567485,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,"script, searched",553306,1,1,1.0,3.0054,,,3.0054,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,script,553307,1,1,1.0,7.7141,,,7.7141,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,"script, searched",553307,1,1,1.0,2.7705,,,2.7705,0.0,female,,,,real,usual,,,,,,7
+bib,,upright,script,553308,1,1,1.0,3.6698,,,3.6698,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,follows,553308,1,1,1.0,3.7472535791910246,,,3.7472535791910246,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning forward,follows,553309,1,1,1.0,6.155951679072352,,,6.155951679072352,0.0,female,,,,real,usual,,,,,,5
+bib,,upright,"script, searched",553308,1,1,1.0,3.1471,,,3.1471,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning forward,script,553309,1,1,1.0,8.7268,,,8.7268,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning forward,"script, searched",553309,1,1,1.0,2.8969,,,2.8969,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning back,script,553310,1,1,1.0,4.773,,,4.773,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning back,follows,553310,1,1,1.0,4.014069910994314,,,4.014069910994314,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,follows,553311,1,1,1.0,3.899093043796405,,,3.899093043796405,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning back,"script, searched",553310,1,1,1.0,3.2865,,,3.2865,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning left,script,553311,1,1,1.0,3.5564,,,3.5564,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning left,"script, searched",553311,1,1,1.0,3.0025,,,3.0025,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning right,script,553312,1,1,1.0,5.9144,,,5.9144,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,follows,553312,1,1,1.0,3.811363528628479,,,3.811363528628479,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,"script, searched",553313,1,1,1.0,2.8864,,,2.8864,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning right,"script, searched",553312,1,1,1.0,2.9928,,,2.9928,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,script,553313,1,1,1.0,4.8786,,,4.8786,0.0,male,,,,real,usual,,,,,,7
+bib,,head down,follows,553313,1,1,1.0,4.022327044542359,,,4.022327044542359,0.0,male,,,,real,usual,,,,,,8
+bib,,upright,follows,553314,1,1,1.0,4.184382067643177,,,4.184382067643177,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,script,553314,1,1,1.0,7.142,,,7.142,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,"script, searched",553314,1,1,1.0,2.8154,,,2.8154,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553315,1,1,1.0,5.135339532581824,,,5.135339532581824,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning forward,script,553315,1,1,1.0,8.1655,,,8.1655,0.0,female,,,,real,usual,,,,,,5
+bib,,leaning forward,"script, searched",553315,1,1,1.0,2.8703,,,2.8703,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,follows,553316,1,1,1.0,3.167073758668746,,,3.167073758668746,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning back,script,553316,1,1,1.0,3.7876,,,3.7876,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning back,"script, searched",553316,1,1,1.0,3.4931,,,3.4931,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,script,553317,1,1,1.0,3.0932,,,3.0932,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553317,1,1,0.9911,2.8509,,,2.8509,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning left,follows,553317,0,0,0.0,3.7082746580908137,,,3.7082746580908137,0.0,male,,,,real,usual,,,,,,12
+bib,,leaning right,follows,553318,1,1,1.0,3.600589888463123,,,3.600589888463123,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning right,script,553318,1,1,1.0,3.232,,,3.232,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning right,"script, searched",553318,1,1,1.0,3.2975,,,3.2975,0.0,male,,,,real,usual,,,,,,6
+bib,,head down,follows,553319,1,1,1.0,3.187289566253159,,,3.187289566253159,0.0,male,,,,real,usual,,,,,,6
+bib,,head down,script,553319,1,1,1.0,3.1499,,,3.1499,0.0,male,,,,real,usual,,,,,,5
+bib,,head down,"script, searched",553319,1,1,1.0,2.9696,,,2.9696,0.0,male,,,,real,usual,,,,,,7
+bib,,upright,follows,553320,1,1,1.0,2.9782012410578234,,,2.9782012410578234,0.0,male,,,,real,usual,,,,,,5
+bib,,upright,script,553320,1,1,1.0,3.433,,,3.433,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,"script, searched",553320,1,1,1.0,3.1219,,,3.1219,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553321,1,1,1.0,4.104084933753974,,,4.104084933753974,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,script,553321,1,1,1.0,7.0155,,,7.0155,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning forward,"script, searched",553321,1,1,1.0,2.7505,,,2.7505,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning back,follows,553322,1,1,1.0,3.097190700647719,,,3.097190700647719,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning back,script,553322,1,1,1.0,2.962,,,2.962,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,follows,553323,1,1,1.0,4.030711325232672,,,4.030711325232672,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,"script, searched",553322,1,1,1.0,3.3696,,,3.3696,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553323,1,1,1.0,2.7199,,,2.7199,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,script,553323,0,0,0.0,6.6011,,,6.6011,0.0,female,,,,real,usual,,,,,,9
+bib,,leaning right,follows,553324,1,1,1.0,3.694258784879575,,,3.694258784879575,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning right,script,553324,1,1,1.0,3.9288,,,3.9288,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning right,"script, searched",553324,1,1,1.0,2.9497,,,2.9497,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,follows,553325,1,1,1.0,2.9474671970723487,,,2.9474671970723487,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,script,553325,1,1,1.0,3.0298,,,3.0298,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,"script, searched",553325,1,1,1.0,3.0829,,,3.0829,0.0,female,,,,real,usual,,,,,,7
+bib,,upright,script,553326,1,1,1.0,3.9837,,,3.9837,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,follows,553326,1,1,1.0,3.636183051657715,,,3.636183051657715,0.0,male,,,,real,usual,,,,,,7
+bib,,upright,"script, searched",553326,1,1,1.0,3.3,,,3.3,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning forward,follows,553327,1,1,1.0,4.9535146818002955,,,4.9535146818002955,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning forward,"script, searched",553327,1,1,1.0,2.7548,,,2.7548,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning forward,script,553327,0,0,0.0,6.9519,,,6.9519,0.0,female,,,,real,usual,,,,,,10
+bib,,leaning back,follows,553328,1,1,1.0,2.959378136179831,,,2.959378136179831,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning back,script,553328,1,1,1.0,4.0424,,,4.0424,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning back,"script, searched",553328,1,1,1.0,3.2444,,,3.2444,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,follows,553329,1,1,1.0,3.028447938935001,,,3.028447938935001,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,script,553329,1,1,0.9982,3.0574,,,3.0574,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,"script, searched",553329,1,1,1.0,3.1822,,,3.1822,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning right,follows,553330,1,1,1.0,3.026521301363288,,,3.026521301363288,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning right,script,553330,1,1,1.0,3.1264,,,3.1264,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,"script, searched",553330,1,1,1.0,3.1863,,,3.1863,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,follows,553331,1,1,1.0,3.0949982922417147,,,3.0949982922417147,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,script,553331,1,1,1.0,3.4192,,,3.4192,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,"script, searched",553331,1,1,1.0,3.0102,,,3.0102,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,follows,553332,1,1,1.0,2.9150923942954154,,,2.9150923942954154,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,script,553332,1,1,1.0,3.4725,,,3.4725,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553333,1,1,1.0,3.575683668883742,,,3.575683668883742,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,"script, searched",553332,1,1,1.0,2.8268,,,2.8268,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning forward,script,553333,1,1,1.0,3.2722,,,3.2722,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning forward,"script, searched",553333,1,1,1.0,2.8902,,,2.8902,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning back,follows,553334,1,1,1.0,4.2502871196403635,,,4.2502871196403635,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,script,553334,1,1,1.0,6.8316,,,6.8316,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning back,"script, searched",553334,1,1,1.0,3.6587,,,3.6587,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,follows,553335,1,1,1.0,3.837425596027216,,,3.837425596027216,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,script,553335,1,1,0.9931,3.1687,,,3.1687,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553335,1,1,1.0,2.9072,,,2.9072,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning right,follows,553336,1,1,1.0,4.133492483116451,,,4.133492483116451,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning right,script,553336,1,1,1.0,5.6475,,,5.6475,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning right,"script, searched",553336,1,1,1.0,2.8923,,,2.8923,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,follows,553337,1,1,1.0,2.906014421998045,,,2.906014421998045,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,script,553337,1,1,1.0,3.5937,,,3.5937,0.0,female,,,,real,usual,,,,,,6
+bib,,head down,"script, searched",553337,1,1,1.0,2.961,,,2.961,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,script,553338,1,1,1.0,3.1898,,,3.1898,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,follows,553338,1,1,1.0,3.071128965743476,,,3.071128965743476,0.0,male,,,,real,usual,,,,,,8
+bib,,upright,"script, searched",553338,1,1,1.0,3.2669,,,3.2669,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning forward,follows,553339,1,1,1.0,4.861887099663335,,,4.861887099663335,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,"script, searched",553339,1,1,1.0,3.0055,,,3.0055,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,script,553339,1,1,1.0,4.1369,,,4.1369,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning back,follows,553340,1,1,1.0,3.8166732150867038,,,3.8166732150867038,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning back,script,553340,1,1,1.0,5.5855,,,5.5855,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning back,"script, searched",553340,1,1,1.0,3.0784,,,3.0784,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning left,follows,553341,1,1,1.0,3.63989535470615,,,3.63989535470615,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,script,553341,1,1,1.0,3.332,,,3.332,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning left,"script, searched",553341,1,1,1.0,3.5649,,,3.5649,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning right,follows,553342,1,1,1.0,3.822345190850426,,,3.822345190850426,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning right,script,553342,1,1,1.0,3.3615,,,3.3615,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning right,"script, searched",553342,1,1,1.0,3.2175,,,3.2175,0.0,male,,,,real,usual,,,,,,7
+bib,,head down,follows,553343,1,1,1.0,4.277879495216246,,,4.277879495216246,0.0,male,,,,real,usual,,,,,,6
+bib,,head down,script,553343,1,1,1.0,4.3883,,,4.3883,0.0,male,,,,real,usual,,,,,,6
+bib,,head down,"script, searched",553343,1,1,1.0,2.9557,,,2.9557,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,follows,553344,1,1,1.0,5.910900020666008,,,5.910900020666008,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,script,553344,1,1,1.0,7.8455,,,7.8455,0.0,female,,,,real,usual,,,,,,6
+bib,,upright,"script, searched",553344,1,1,1.0,3.1246,,,3.1246,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553345,1,1,1.0,2.6707717272311404,,,2.6707717272311404,0.0,male,,,,real,usual,,,,,,5
+bib,,leaning forward,script,553345,1,1,1.0,2.9096,,,2.9096,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,"script, searched",553345,1,1,1.0,2.8051,,,2.8051,0.0,male,,,,real,usual,,,,,,5
+bib,,leaning back,script,553346,1,1,1.0,6.1417,,,6.1417,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,follows,553346,1,1,1.0,4.080043147519268,,,4.080043147519268,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,follows,553347,1,1,1.0,4.067664470065332,,,4.067664470065332,0.0,female,,,,real,usual,,,,,,6
+bib,,leaning back,"script, searched",553346,1,1,1.0,3.1157,,,3.1157,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553347,1,1,1.0,2.8116,,,2.8116,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning right,follows,553348,1,1,1.0,3.24845680089435,,,3.24845680089435,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning right,script,553348,1,1,1.0,3.1803,,,3.1803,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning left,script,553347,0,0,0.0039,5.2712,,,5.2712,0.0,female,,,,real,usual,,,,,,13
+bib,,leaning right,"script, searched",553348,1,1,1.0,3.2752,,,3.2752,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,script,553349,1,1,1.0,6.2894,,,6.2894,0.0,male,,,,real,usual,,,,,,6
+bib,,head down,follows,553349,1,1,1.0,4.962009427261159,,,4.962009427261159,0.0,male,,,,real,usual,,,,,,8
+bib,,head down,"script, searched",553349,1,1,1.0,3.1783,,,3.1783,0.0,male,,,,real,usual,,,,,,7
+bib,,upright,follows,553350,1,1,1.0,3.725265435605608,,,3.725265435605608,0.0,male,,,,real,usual,,,,,,6
+bib,,upright,script,553350,1,1,1.0,3.7513,,,3.7513,0.0,male,,,,real,usual,,,,,,7
+bib,,upright,"script, searched",553350,1,1,1.0,3.0139,,,3.0139,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553351,1,1,1.0,3.9096396172681187,,,3.9096396172681187,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,script,553351,1,1,1.0,3.5284,,,3.5284,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning forward,"script, searched",553351,1,1,1.0,2.8294,,,2.8294,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning back,follows,553352,1,1,1.0,3.0487562765673353,,,3.0487562765673353,0.0,female,,,,real,usual,,,,,,9
+bib,,leaning back,script,553352,1,1,1.0,4.4308,,,4.4308,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning back,"script, searched",553352,1,1,1.0,3.1606,,,3.1606,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning left,follows,553353,1,1,1.0,4.504566075819623,,,4.504566075819623,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning left,script,553353,1,1,1.0,3.2551,,,3.2551,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553353,1,1,1.0,3.157,,,3.157,0.0,male,,,,real,usual,,,,,,9
+bib,,leaning right,follows,553354,1,1,1.0,3.4148492004653574,,,3.4148492004653574,0.0,male,,,,real,usual,,,,,,9
+bib,,leaning right,script,553354,1,1,1.0,3.2359,,,3.2359,0.0,male,,,,real,usual,,,,,,10
+bib,,leaning right,"script, searched",553354,1,1,1.0,2.9663,,,2.9663,0.0,male,,,,real,usual,,,,,,8
+bib,,head down,follows,553355,1,1,1.0,3.658606971784807,,,3.658606971784807,0.0,female,,,,real,usual,,,,,,8
+bib,,head down,script,553355,1,1,1.0,4.0684,,,4.0684,0.0,female,,,,real,usual,,,,,,7
+bib,,upright,follows,553356,1,1,1.0,2.8638798716001936,,,2.8638798716001936,0.0,female,,,,real,usual,,,,,,7
+bib,,head down,"script, searched",553355,1,1,1.0,3.4472,,,3.4472,0.0,female,,,,real,usual,,,,,,7
+bib,,upright,script,553356,1,1,1.0,3.2247,,,3.2247,0.0,female,,,,real,usual,,,,,,8
+bib,,leaning forward,script,553357,1,1,1.0,4.806,,,4.806,0.0,male,,,,real,usual,,,,,,6
+bib,,leaning forward,follows,553357,1,1,1.0,3.4021961847487443,,,3.4021961847487443,0.0,male,,,,real,usual,,,,,,7
+bib,,upright,"script, searched",553356,1,1,1.0,2.9741,,,2.9741,0.0,female,,,,real,usual,,,,,,9
+bib,,leaning forward,"script, searched",553357,1,1,1.0,2.7458,,,2.7458,0.0,male,,,,real,usual,,,,,,5
+bib,,leaning back,script,553358,1,1,1.0,5.2128,,,5.2128,0.0,male,,,,real,usual,,,,,,7
+bib,,leaning back,follows,553358,1,1,1.0,4.164980389496272,,,4.164980389496272,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning back,"script, searched",553358,1,1,1.0,3.5239,,,3.5239,0.0,male,,,,real,usual,,,,,,8
+bib,,leaning left,follows,553359,1,1,1.0,3.3693005210359757,,,3.3693005210359757,0.0,female,,,,real,usual,,,,,,9
+bib,,leaning left,script,553359,1,1,1.0,4.852,,,4.852,0.0,female,,,,real,usual,,,,,,7
+bib,,leaning left,"script, searched",553359,1,1,1.0,2.8854,,,2.8854,0.0,female,,,,real,usual,,,,,,8

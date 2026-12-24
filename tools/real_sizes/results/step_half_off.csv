@@ -1,0 +1,61 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+sleeve off,Panda,same,script,446003,0,0,0,16.54,,,2.3,14.43,female,,,,real,real,,0.005,18,27.2,82.0,15
+sleeve off,Panda,same,"script, thick bodies",446003,0,0,0,16.54,,,2.3,14.43,female,,,,real,real,,0.005,18,27.2,82.0,15
+sleeve off,Jaco,same,script,446001,1,1,0,1.97,,,1.97,0.0,male,,,,real,real,,0.005,34,32.4,95.4,16
+sleeve off,Jaco,same,"script, thick bodies",446001,1,1,0,9.45,,,9.45,0.0,male,,,,real,real,,0.005,34,32.4,95.4,18
+sleeve off,PR2,same,script,446002,1,1,0,8.46,,,8.46,0.0,female,,,,real,real,,0.005,66,34.1,104.8,17
+sleeve off,PR2,same,"script, thick bodies",446002,1,1,0,2.3,,,2.3,0.0,female,,,,real,real,,0.005,66,34.1,104.8,20
+sleeve off,Baxter,same,script,446000,1,1,0,7.71,,,7.71,0.0,male,,,was not on,real,real,,0.005,42,33.2,98.4,18
+sleeve off,Baxter,same,"script, thick bodies",446000,1,1,0,7.71,,,7.71,0.0,male,,,was not on,real,real,,0.005,42,33.2,98.4,20
+sleeve off,Sawyer,same,script,446004,1,1,0,1.87,,,1.87,0.0,female,,,,real,real,,0.005,13,26.5,79.2,15
+sleeve off,Sawyer,same,"script, thick bodies",446004,1,1,0,7.91,,,7.91,0.0,female,,,,real,real,,0.005,13,26.5,79.2,17
+sleeve off,PR2,low,script,446007,1,1,0,4.6,,,4.6,0.0,female,,,,real,real,,0.005,44,30.8,93.7,15
+sleeve off,PR2,low,"script, thick bodies",446007,1,1,0,4.6,,,4.6,0.0,female,,,,real,real,,0.005,44,30.8,93.7,15
+sleeve off,Jaco,low,script,446006,1,1,0,1.99,,,1.99,0.0,female,,,,real,real,,0.005,28,28.6,86.8,22
+sleeve off,Jaco,low,"script, thick bodies",446006,1,1,0,3.5,,,3.5,0.0,female,,,,real,real,,0.005,28,28.6,86.8,26
+sleeve off,Panda,low,script,446008,1,1,0,7.16,,,7.16,0.0,male,,,was not on,real,real,,0.005,53,34.9,102.9,24
+sleeve off,Panda,low,"script, thick bodies",446008,1,1,0,7.16,,,7.16,0.0,male,,,was not on,real,real,,0.005,53,34.9,102.9,23
+sleeve off,Sawyer,low,script,446009,1,1,0,8.6,,,8.6,0.0,male,,,,real,real,,0.005,43,33.5,99.1,19
+sleeve off,Sawyer,low,"script, thick bodies",446009,1,1,0,8.6,,,8.6,0.0,male,,,,real,real,,0.005,43,33.5,99.1,26
+sleeve off,Baxter,low,script,446005,1,1,0,7.4,,,7.4,0.0,male,,,was not on,real,real,,0.005,81,38.4,115.8,44
+sleeve off,Baxter,low,"script, thick bodies",446005,1,1,0,7.4,,,7.4,0.0,male,,,was not on,real,real,,0.005,81,38.4,115.8,44
+sleeve off,PR2,bent,script,446012,0,1,0,10.06,,,10.06,0.0,female,,,,real,real,,0.005,27,28.6,86.1,16
+sleeve off,PR2,bent,"script, thick bodies",446012,1,1,0,4.18,,,4.18,0.0,female,,,,real,real,,0.005,27,28.6,86.1,20
+sleeve off,Jaco,bent,script,446011,1,1,0,6.89,,,6.89,0.0,male,,,was not on,real,real,,0.005,64,35.9,107.5,24
+sleeve off,Jaco,bent,"script, thick bodies",446011,1,1,0,6.89,,,6.89,0.0,male,,,was not on,real,real,,0.005,64,35.9,107.5,25
+sleeve off,Panda,bent,script,446013,0,1,0,13.22,,,13.22,0.0,male,,,,real,real,,0.005,64,35.9,107.5,19
+sleeve off,Panda,bent,"script, thick bodies",446013,0,1,0,12.67,,,12.67,0.0,male,,,,real,real,,0.005,64,35.9,107.5,23
+sleeve off,Baxter,bent,script,446010,1,1,0,7.06,,,7.06,0.0,male,,,was not on,real,real,,0.005,87,39.7,120.3,44
+sleeve off,Baxter,bent,"script, thick bodies",446010,1,1,0,7.06,,,7.06,0.0,male,,,was not on,real,real,,0.005,87,39.7,120.3,45
+sleeve off,Sawyer,bent,script,446014,0,1,0,10.46,,,10.46,0.0,male,,,,real,real,,0.005,11,29.4,84.0,19
+sleeve off,Sawyer,bent,"script, thick bodies",446014,1,1,0,4.41,,,4.41,0.0,male,,,,real,real,,0.005,11,29.4,84.0,22
+sleeve off,Baxter,bent and low,script,446015,1,1,0,7.46,,,7.46,0.0,male,,,,real,real,,0.005,22,30.8,90.1,21
+sleeve off,Baxter,bent and low,"script, thick bodies",446015,1,1,0,7.46,,,7.46,0.0,male,,,,real,real,,0.005,22,30.8,90.1,23
+sleeve off,PR2,bent and low,script,446017,1,1,0,9.64,,,9.64,0.0,female,,,,real,real,,0.005,28,28.8,86.8,17
+sleeve off,PR2,bent and low,"script, thick bodies",446017,1,1,0,4.91,,,4.91,0.0,female,,,,real,real,,0.005,28,28.8,86.8,22
+sleeve off,Jaco,bent and low,script,446016,1,1,0,7.3,,,7.3,0.0,female,,,was not on,real,real,,0.005,86,38.1,117.2,23
+sleeve off,Jaco,bent and low,"script, thick bodies",446016,1,1,0,7.3,,,7.3,0.0,female,,,was not on,real,real,,0.005,86,38.1,117.2,24
+sleeve off,Panda,bent and low,script,446018,0,0,0,47.81,,,47.81,0.0,male,,,,real,real,,0.005,46,34.0,99.9,21
+sleeve off,Panda,bent and low,"script, thick bodies",446018,0,0,0,47.81,,,47.81,0.0,male,,,,real,real,,0.005,46,34.0,99.9,26
+sleeve off,Baxter,same,script,446020,1,1,0,2.88,,,2.88,0.0,female,,,,real,real,,0.005,17,27.0,81.3,21
+sleeve off,Baxter,same,"script, thick bodies",446020,1,1,0,7.64,,,7.64,0.0,female,,,,real,real,,0.005,17,27.0,81.3,21
+sleeve off,Sawyer,bent and low,script,446019,0,1,0,12.88,,,12.88,0.0,male,,,,real,real,,0.005,41,33.2,98.4,27
+sleeve off,Sawyer,bent and low,"script, thick bodies",446019,0,1,0,10.88,,,10.88,0.0,male,,,,real,real,,0.005,41,33.2,98.4,28
+sleeve off,Jaco,same,script,446021,0,0,0,20.78,,,20.78,0.0,male,,,was not on,real,real,,0.005,89,40.3,122.6,33
+sleeve off,Jaco,same,"script, thick bodies",446021,0,1,0,12.81,,,12.81,0.0,male,,,was not on,real,real,,0.005,89,40.3,122.6,33
+sleeve off,Sawyer,same,script,446024,1,1,0,1.96,,,1.96,0.0,female,,,,real,real,,0.005,0,24.8,73.0,14
+sleeve off,Sawyer,same,"script, thick bodies",446024,1,1,0,4.51,,,4.51,0.0,female,,,,real,real,,0.005,0,24.8,73.0,17
+sleeve off,Panda,same,script,446023,1,1,0,7.94,,,7.94,0.0,female,,,,real,real,,0.005,41,30.3,92.3,17
+sleeve off,Panda,same,"script, thick bodies",446023,1,1,0,7.94,,,7.94,0.0,female,,,,real,real,,0.005,41,30.3,92.3,19
+sleeve off,Jaco,low,script,446026,1,1,0,3.11,,,3.11,0.0,male,,,,real,real,,0.005,26,31.3,92.3,19
+sleeve off,Jaco,low,"script, thick bodies",446026,1,1,0,3.11,,,3.11,0.0,male,,,,real,real,,0.005,26,31.3,92.3,19
+sleeve off,PR2,low,script,446027,1,1,0,6.59,,,6.59,0.0,male,,,,real,real,,0.005,45,33.8,99.9,25
+sleeve off,PR2,low,"script, thick bodies",446027,1,1,0,6.59,,,6.59,0.0,male,,,,real,real,,0.005,45,33.8,99.9,24
+sleeve off,Baxter,low,script,446025,1,1,0,7.45,,,7.45,0.0,female,,,was not on,real,real,,0.005,90,39.9,121.4,44
+sleeve off,Baxter,low,"script, thick bodies",446025,1,1,0,7.45,,,7.45,0.0,female,,,was not on,real,real,,0.005,90,39.9,121.4,43
+sleeve off,PR2,same,script,446022,1,1,0,7.17,,,7.17,0.0,female,,,was not on,real,real,,0.005,87,38.6,117.9,63
+sleeve off,PR2,same,"script, thick bodies",446022,0,1,0,13.11,,,13.11,0.0,female,,,was not on,real,real,,0.005,87,38.6,117.9,68
+sleeve off,Sawyer,low,script,446029,1,1,0,7.68,,,7.68,0.0,female,,,,real,real,,0.005,29,28.8,86.8,21
+sleeve off,Sawyer,low,"script, thick bodies",446029,1,1,0,7.68,,,7.68,0.0,female,,,,real,real,,0.005,29,28.8,86.8,21
+sleeve off,Panda,low,script,446028,0,0,0,22.69,,,8.92,22.35,female,,,was not on,real,real,,0.005,86,38.1,117.2,31
+sleeve off,Panda,low,"script, thick bodies",446028,0,0,0,22.69,,,8.92,22.35,female,,,was not on,real,real,,0.005,86,38.1,117.2,34
