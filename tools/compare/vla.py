@@ -149,14 +149,17 @@ def test_one(job):
 class Data:
     """All runs in memory: jpegs stay jpegs until they are used."""
 
-    def __init__(self, out, keep_back=20):
-        self.runs, self.index, self.kept = [], [], []
+    def __init__(self, out, keep_back=20, goes_on=False):
+        """``goes_on``: the model learned from the linked runs before, so only new ones, one in ten, are kept back to check it."""
+        self.runs, self.index, self.kept, new = [], [], [], 0
         for f in sorted(Path(out, 'runs').glob('*.npz')):
             z = np.load(f)
             r = dict(pair=str(z['pair']), S=z['S'], Y=z['Y'], at=z['at'], J=z['J'].tobytes())
             k = len(self.runs)
             self.runs.append(r)
-            (self.kept if k % keep_back == 7 else self.index).extend((k, i) for i in range(0, len(r['S']), EVERY))
+            new += not f.is_symlink()
+            back = (not f.is_symlink() and new % 10 == 7) if goes_on else k % keep_back == 7
+            (self.kept if back else self.index).extend((k, i) for i in range(0, len(r['S']), EVERY))
         S, Y = np.concatenate([r['S'] for r in self.runs]), np.concatenate([r['Y'] for r in self.runs])
         self.norm = dict(s_mean=S.mean(0), s_std=np.maximum(S.std(0), 1e-2), y_mean=Y.mean(0), y_std=np.maximum(Y.std(0), 5e-2))
 
@@ -198,7 +201,7 @@ def train(a):
     import torch
     from concurrent.futures import ThreadPoolExecutor
     torch.manual_seed(0)
-    data, m, t0 = Data(a.out), model_of(a.net), time.time()
+    data, m, t0 = Data(a.out, goes_on=bool(a.net)), model_of(a.net), time.time()
     names, tokens, masks = words(m)
     if a.net:                                                             # the model goes on with the scales it knows
         data.norm = dict(np.load(Path(a.net).parent / 'norm.npz'))
@@ -214,7 +217,7 @@ def train(a):
         P, S, Y, N = zip(*pool.map(data.one, items))
         return batch_of(torch, np.stack(P), np.stack(S), torch.tensor([names.index(n) for n in N], device='cuda'), tokens, masks) | dict(action=torch.as_tensor(np.stack(Y), device='cuda').float())
     draw = lambda: [by[n][rng.integers(len(by[n]))] for n in rng.choice(names_in, a.batch)]              # noqa: E731  every task the same share
-    kept = [data.kept[k] for k in np.linspace(0, len(data.kept) - 1, min(len(data.kept), 128)).astype(int)] if data.kept else []
+    kept = [data.kept[k] for k in np.linspace(0, len(data.kept) - 1, min(len(data.kept), 512 if a.net else 128)).astype(int)] if data.kept else []
 
     def check(pool):
         """Mean error of the first second of the plans on runs it never learned from, in the orders' own units, and how often it is right about letting go."""
@@ -230,6 +233,12 @@ def train(a):
         m.train()
         return float(np.mean(err)), float(np.mean(right))
     with ThreadPoolExecutor(4) as pool, ThreadPoolExecutor(1) as ahead:
+        if a.net and kept:                                                # what the old model does on the new runs, to compare with
+            e, r = check(pool)
+            row = dict(step=0, kept_back_error=round(e, 4), let_go_right=round(r, 4))
+            print(json.dumps(row), flush=True)
+            with open(Path(a.out, 'progress.jsonl'), 'a') as f:
+                f.write(json.dumps(row) + '\n')
         m.train()
         nxt, seen = ahead.submit(get, pool, draw()), []
         for k in range(1, a.steps + 1):
