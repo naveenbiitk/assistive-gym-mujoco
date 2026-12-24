@@ -10,6 +10,7 @@ A way for the one command and for tools/posture/off_run.py: ``plan|ask=0.04|want
 import mujoco
 import numpy as np
 
+from tools.dressing_path import aside
 from tools.dressing_path.starts import Ahead
 from tools.posture.method import SHARE, copy_on
 from tools.posture.plan import Arm, Planner
@@ -20,6 +21,7 @@ SCRIPT = "ours|moment=True|side='outer'|around=0.1"                      # cards
 WRONG = 0.02
 TRUE = dict(line=off.arm_line, rings=off.rings, toward=off.toward, Walk=off.Walk, undress=off.undress)
 EMPTY = (0, 3)                                                          # the script's walks with nothing in the hand: to the shoulder end, to the cuff
+aside.EXACT = aside.push
 HAND = 0.05                                                             # m: how far the gripper's room is looked at
 
 
@@ -311,6 +313,21 @@ def rising(M):
     return np.maximum.accumulate(M + 1e-9 * np.arange(len(M)))
 
 
+def told_push(wrong):
+    """The script's links go aside for the person where the robot is told (card 426). Until then they were told the exact place, though the path was not."""
+    def push(u, room, gain=4.0):
+        if hasattr(u, 'person'):                                        # the look ahead has the person there already
+            return aside.EXACT(u, room, gain)
+        X, H = u.sim.data.geom_xpos, list(u.human_geoms)
+        keep = X[H].copy()
+        X[H] = keep + wrong
+        try:
+            return aside.EXACT(u, room, gain)
+        finally:
+            X[H] = keep
+    return push
+
+
 def script_toward(u, t, goal):
     t.goal = goal
     return TRUE['toward'](u, t, goal)
@@ -381,14 +398,27 @@ def episode(robot, arm, name, person, watch=None):
     """The task's own episode; what is counted goes by the real arm. Beside the task's row: the largest force of the gripper and of the other links, and what the plan was."""
     made, most = [], dict(grip=0.0, link=0.0, at='')
     TwoGripSleeve.TIED_AT_THE_POINT = 'old ties' not in name
-    name = name.replace('|old ties', '')
+    exact = 'exact aside' in name                                       # as in cards 339 to 419
+    name = name.replace('|old ties', '').replace('|exact aside', '')
+    aside.push = aside.EXACT if exact else told_push(error_of(person))
 
     def undress(u, t, go, **kw):
-        m = Off(name, u, t, person)
+        if name.startswith('watch'):                                    # card 426
+            from tools.posture.watch import Watched
+        m = (Watched if name.startswith('watch') else Off)(name, u, t, person)
+        close = u.sleeve.hold
+
+        def hold(points, gripper):
+            m.log['far%d' % (1 + ('far1' in m.log))] = cm(np.linalg.norm(u.sleeve.positions()[points[len(points) // 2]] - gripper))
+            close(points, gripper)
+        u.sleeve.hold = hold
         made.append(m)
         off.Walk = Marked
         off.rings = true_rings
-        return m.undress(u, t, go, **kw)
+        try:
+            return m.undress(u, t, go, **kw)
+        finally:
+            del u.sleeve.hold
 
     def true_rings(u):
         told, off.arm_line = off.arm_line, TRUE['line']
@@ -414,6 +444,7 @@ def episode(robot, arm, name, person, watch=None):
     try:
         r = off.episode((robot, 'nominal', arm, SCRIPT, person), see)
     finally:
+        aside.push = aside.EXACT
         off.undress, off.arm_line, off.rings, off.toward, off.Walk = TRUE['undress'], TRUE['line'], TRUE['rings'], TRUE['toward'], TRUE['Walk']
         TwoGripSleeve.TIED_AT_THE_POINT = False
     r.update(way=name, grip_n=round(most['grip'], 2), link_n=round(most['link'], 2), touch=most['at'], **(made[0].log if made else {}))
