@@ -23,7 +23,7 @@ TASKS = {
         'simple path': 'first|wrong=0.02', 'script': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'script, exact': 'ours|chin=0.06', 'script, does not look': 'ours|chin=0.06|wrong=0.02'}),
 }
 SIMPLE = {'one path': 'fixed', 'follows': 'follows', 'gives way': 'gives way', 'ideal': 'ideal'}
-CAMERA = 'script, camera'
+CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
 
 
 def more_ways():
@@ -36,6 +36,9 @@ def more_ways():
 def split(task, name):
     """(simple path or None, its changed numbers, the way's text) of a method."""
     base, _, change = name.partition('|')
+    if base == TUNED:
+        from tools.real_sizes.numbers import FOLLOWS
+        return 'follows', '|'.join(x for x in (FOLLOWS[task], change) if x), ''
     if base in SIMPLE:
         return SIMPLE[base], change, ''
     ways = {**TASKS[task]['methods'], **more_ways().get(task, {})}
@@ -44,7 +47,7 @@ def split(task, name):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), *SIMPLE, *({CAMERA} if task == 'blanket' else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ())}
     for m in methods:
         assert m.partition('|')[0] in ways or '|' in m, '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':

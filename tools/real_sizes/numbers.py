@@ -1,0 +1,9 @@
+"""The simple path's numbers for people of real sizes: the best of tools/real_sizes/tune.py, on used people only (card 423)."""
+
+FOLLOWS = {
+    'sleeve on': '',
+    'sleeve off': '',
+    'bib': '',                                                          # not tuned again: card 390's numbers already do 24 of 24
+    'blanket': 'speed=0.129|taut=0.0285|lay=0.268|spread=0.045|above=0.18|before=0.00344',
+    'towel': 'speed=0.0997|taut=0.0904|lay=0.291|spread=0.0585|above=0.087|before=0.0318|chin=0.034',
+}

@@ -48,6 +48,9 @@ def method(name, u, way, person, robot=''):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
         return Nothing(u)
+    if name == 'follows, tuned for real sizes':                         # card 423
+        from tools.real_sizes.numbers import FOLLOWS
+        name = 'follows|' + FOLLOWS['sleeve on']
     if name.partition('|')[0] in ('one path', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
