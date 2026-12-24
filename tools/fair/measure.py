@@ -95,8 +95,9 @@ def main():
     pieces = [v[i:i + 8] for v in todo.values() for i in range(0, len(v), 8)]
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=4) as pool:
         w = csv.DictWriter(f, (*FIELDS, 'seconds', 'asked'), restval='', extrasaction='ignore')
-        if new:
+        if not f.tell():
             w.writeheader()
+            f.flush()
         for rows in pool.imap_unordered(several, pieces):
             w.writerows(dict(r, task=a.task, body=os.environ.get('ASSISTIVE_BODY') or 'tubes') for r in rows)
             f.flush()

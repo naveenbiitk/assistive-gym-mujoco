@@ -1,14 +1,14 @@
 # Is the comparison of the cloth methods fair? (card 414)
 
 **In short: no, it was not fair, and nearly always the simple controller lost by it.** It had about 200 runs of tuning and our scripts thousands, it lacked a rule that keeps the robot's arm off the person, it could not look at the
-blanket or the towel, and in the branch with all methods it crashed on every bib. With all of that put right it is level with our script when the sleeve goes on, which had been the script's one large win:
+blanket or the towel, and in the branch with all methods it crashed on every bib. With all of that put right it comes close to our script when the sleeve goes on, which had been the script's one large win:
 
 | Good at 10 N, used people | Classic controller, before → now | Script, before → now | The script's lead, before → now | Its lead at 15 N, now |
 |---|---:|---:|---:|---:|
 | Sleeve on (200) | 48 → **82 %** | 86 → 85 % | 37 → **2 points** | **1** |
 | Sleeve off (190) | 63 → 63 % | 85 → 83 % | 23 → **21** | **−8** |
 | Blanket (150; before: 70) | 67 → **72 %** | 84 → 79 % | 17 → **7** | 2 |
-| Towel @@TOWEL@@ |
+| Towel (70, three places) | 81 → **86 %** | 92 → 92 % | 10 → **6** | 5 |
 | Bib (70) | 0 (crash) → **100 %** | 94 → 94 % | 94 → **−6** | −4 |
 
 With the sleeve coming off the script is only gentler: ahead at 10 N, behind at 15 N (163 against 179 of 190).
@@ -23,7 +23,9 @@ With the sleeve coming off the script is only gentler: ahead at 10 N, behind at 
 
 `gives way` on the found path, without the damper: 81 % (122 of 150), with its old path 55 % (83).
 
-So the order is PPO, script, simple controller, with steps of about 6 points and not of 37. No line of this page is a test; the simple controller was still getting better when the search stopped.
+So with the sleeve on the order is PPO, script, simple controller, with steps of about 6 points and not of 37.
+
+Sleeve off with the damper, 95 used people: script 84 % (80), `follows` 65 % (62) at 10 N, 25 people worse and 7 better; at 15 N 89 % (85) and 93 % (88). The damper brings `follows` nothing in either task. No line of this page is a test; the simple controller was still getting better when the search stopped.
 
 **The final test can run once these are done:** the simple controller searched until it stops getting better, in every task and with the final versions of the scene; one branch with everything; the choice of the bodies; a second reader. See
 "What is still open".
@@ -49,7 +51,7 @@ Read in the code of the one command (`card-422-second`, 2af138c, then the only b
 | `foresee=` with its network | as the script | as the script | the same ★ | **the robot arm's own force too** ★ | | the same 5,100 |
 | `posture=plan` (413) | as the script, plans with the body's shape | as the script | the same ★ | the same | | about 1,100, 15 versions |
 | taught network `net=` (389) | as the script | as the script | the same ★ | cloth | | copies the script's runs |
-| PPO `rl=`, with planner `both=` (400, 422) | as the script | as the script | the same, as one of its inputs ★ | cloth; trained with the robot's force too | | one training of 2.2 million steps, repeats, 4 checks on 300 people |
+| PPO `rl=`, with planner `both=` (400, 422) | as the script | as the script | the same, as one of its inputs ★ | cloth; trained with the robot's force too | | one training of 2 million steps, two repeats, 4 saved states compared on 300 people |
 | by camera (394) | from its own depth pictures, its links too | as the script, but how far up from the **seen** arm | nothing of the place | cloth | | about 210 with the camera, on top of the script's |
 | SmolVLA (403) | pictures | pictures | nothing | nothing | | demonstrations of the script |
 
@@ -82,7 +84,7 @@ for 190), 70 for bib, blanket and towel (towel: 210 runs).
 | 4 | How far the sleeve is up the arm was read from the person's exact place | script, planner, networks, PPO; not `follows` | 0 (−1 to 2): it helped nobody | repaired: judged by the arm as told |
 | 5 | Sleeve off: the script's hand held its piece of cloth however far away it was; the simple hand only within 5 cm | script | 2 (0 to 4), 4 people of 190. The simple hand never needed it: 0 | repaired: 5 cm for all |
 | 6 | Blanket, towel: the script sees the cloth's edge (1 cm wrong) and stops by it, `follows` never looks | script | towel **5 (1 to 9)**, 15 better and 5 worse of 210; blanket 6 (−3 to 14), 7 and 3 of 70, and nothing at 15 N | a new row for both, `follows, looks`. It is the classic controller there |
-| 7 | Runs used for tuning: thousands for the scripts, about 200 for `follows` | script | **sleeve on: 14 (6 to 21) after 480 more runs, 26 (20 to 33) after 960**, on 200 people outside the search. Blanket 5 (−3 to 13) after 480 (150 people), sleeve off 2 (−6 to 10; 113 people), towel @@TT@@ | the found numbers are in `tools/classic/numbers.py`; the search is not at its end |
+| 7 | Runs used for tuning: thousands for the scripts, about 200 for `follows` | script | **sleeve on: 14 (6 to 21) after 480 more runs, 26 (20 to 33) after 960**, on 200 people outside the search. Blanket 5 (−3 to 13) after 480 (150 people), sleeve off 2 (−6 to 10; 113 people), towel 1 (−4 to 6; 120 people) | the found numbers of sleeve on and blanket are in `tools/classic/numbers.py`; the search is not at its end |
 | 8 | The exact force of the cloth on the person, which no robot can measure today. `gives way` feels only its own hand | script, planner, networks, PPO | the script loses 3 (0 to 5) without it (150 people, card 389) | a sentence |
 | 9 | The network of card 391 also feels what the robot's own arm presses | that network | not measured, its file is not on GitHub. The small controller of the same card does without and is as good | the network stays out |
 | 10 | The planner's thinking counts 2 s, it needs 4.5 s and up to 29 s | planner | none in the rate, the person holds still meanwhile | a sentence |
@@ -111,7 +113,7 @@ On `card-414-fair-check`, nobody else's branch was touched.
 
 | | What | Who |
 |---|---|---|
-| 0 | **Search on for the simple controller until it stops getting better,** in every task, on the final scenes. Each round of search moved the result here | next card, in the inbox |
+| 0 | **Search on for the simple controller until it stops getting better,** in every task, on the final scenes. Each round of search moved the result here | #433, in the inbox |
 | 1 | Merge the rest into this branch: cards 423, 416, 415 with 424 ([FINAL_TEST.md](FINAL_TEST.md)). The hand of card 418's thick way (`tools/sleeve_off/run.py`, third `hold` in card 423's branch) needs `within(..., grips)` too | laptop, card 389 |
 | 2 | The files of the taught networks on GitHub, with SHA-256, as the PPO of sleeve on has them now. Without them nobody can check or repeat those rows | laptop, cards 389, 401, 403; Duet, card 416 |
 | 3 | The taught networks of the sleeve learned with the exact "how far up" and get the told one now: run them on 100 used people. PPO was run here: 141 against 143 of 150, no reason to train it again | laptop, card 389 |
@@ -129,7 +131,7 @@ Every line is a sentence for the methods or limits part, in plain words. None ma
 2. Every method is told where the person is, 2 cm wrong in one direction for the whole body; the shape of the body is known exactly.
 3. The script, the planner and the learned methods also see the cloth and feel the exact force of the cloth on the person, which no real robot can measure today. The simple controller feels nothing and sees only the front edge of the blanket and the towel.
 4. Every method but the fixed path keeps the robot's links off the person by the same rule; in the sleeve tasks that rule is a large part of what a script gains (17 points for ours).
-5. Runs used for tuning: a few hundred for each simple controller, several thousand for each script, about 5,100 for the controller that foresees, 1,100 for the planner, 2.2 million steps for PPO. @@TUNEPAPER@@
+5. Runs used for tuning, counted for every method. Today: the simple controller about 1,200 (sleeve on), 700 (sleeve off, blanket, towel) and 180 (bib); each script several thousand; the small controller 5,100; the planner 1,100; PPO one training of 2 million steps and two repeats. The simple controller was still improving.
 6. The planner stands still for 2 s; in our program a plan takes 4.5 s usually and up to 29 s.
 7. The sleeve counts as on while the robot still holds it. Ten seconds after letting go it was in place for none of 100 people.
 8. Ways that see by camera get another table, because they are not told what the others are told.
@@ -155,6 +157,8 @@ Whether the paper's main table uses the usual body or US adults' sizes is Naveen
 - The numbers of `follows` were searched on one group of used people and compared on another. They were picked once from two rounds, and nobody has tested them on new people.
 - One change at a time, on `script` and `follows`. Two changes together were tried only where the table says so.
 
-Rows: `results/*.csv`. Again: `python -m tools.fair.measure --help`, `tools.fair.check`, `tools.fair.tune`; the changes are described in `changes.py`.
+**Tries:** 8,470 kept runs, all on used people: 3,180 to measure the differences, 800 with the damper, 3,480 for the search and its check, 1,010 to look at what it found on other people. About 150 more to try out the programs were not kept.
+
+Rows: `results/*.csv` (`measured`: with and without each difference; `search`: the search; `found`: its numbers on other people; `damper`). Again: `python -m tools.fair.measure --help`, `tools.fair.check`, `tools.fair.tune`; the changes are described in `changes.py`.
 
 Signed: Claude Duet (Anthropic), cloud

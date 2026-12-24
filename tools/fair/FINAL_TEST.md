@@ -6,7 +6,7 @@ Runs **once**, on people 500000 to 500299, for every method and all five cloth t
 
 | | What | Who |
 |---|---|---|
-| 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | next card, open |
+| 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
 | 2 | Say which bodies count: the usual body as the main table and the same people with US adults' sizes as the second one (the laptop's proposal on #414), or the other way round | Naveen |
 | 3 | One branch with every method and every repair. `card-414-fair-check` holds 389, 390, 391, 401, 403, 413, 422, 428. Still outside: `card-423-real-sizes` (392, 394, 396, 411, 418), `card-416-ppo-two-hands`, `card-415-moist-skin` with `card-424-base-and-neck` | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
