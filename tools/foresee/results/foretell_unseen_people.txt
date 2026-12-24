@@ -1,0 +1,30 @@
+learns from 1198 people, 68438 choices, 102381 moves tried, over 10 N 12354
+/home/claude/runs/data/unseen
+150 people, 7414 choices, 7414 moves tried; over 8 N follows in 12.1 %, over 10 N in 3.3 %
+  all                    over  8 N ( 899 of  7414) | average precision: network 0.96, as now 0.88, largest of the last second 0.74 | found with as many alarms as cases: 89 %, 80 %, 66 %
+  all                    over 10 N ( 242 of  7414) | average precision: network 0.87, as now 0.62, largest of the last second 0.07 | found with as many alarms as cases: 78 %, 59 %, 5 %
+  8 N or less now        over  8 N ( 345 of  6847) | average precision: network 0.82, as now 0.48, largest of the last second 0.44 | found with as many alarms as cases: 76 %, 50 %, 43 %
+  8 N or less now        over 10 N (  94 of  6847) | average precision: network 0.66, as now 0.02, largest of the last second 0.03 | found with as many alarms as cases: 65 %, 0 %, 3 %
+  the script's own move  over  8 N ( 899 of  7414) | average precision: network 0.96, as now 0.88, largest of the last second 0.74 | found with as many alarms as cases: 89 %, 80 %, 66 %
+  the script's own move  over 10 N ( 242 of  7414) | average precision: network 0.87, as now 0.62, largest of the last second 0.07 | found with as many alarms as cases: 78 %, 59 %, 5 %
+  under the foretold quantile: 0.5: 34.2 %, 0.75: 62.3 %, 0.9: 86.0 %, 0.95: 94.0 %
+  way of the sleeve: wrong by 11.7 mm in the mean (if one says none: 40.7)
+/home/claude/runs/data/unseen_all
+48 people, 1696 choices, 7492 moves tried; over 8 N follows in 45.6 %, over 10 N in 13.3 %
+  all                    over  8 N (3419 of  7492) | average precision: network 0.97, as now 0.88, largest of the last second 0.77 | found with as many alarms as cases: 90 %, 79 %, 65 %
+  all                    over 10 N ( 993 of  7492) | average precision: network 0.93, as now 0.69, largest of the last second 0.10 | found with as many alarms as cases: 86 %, 64 %, 8 %
+  8 N or less now        over  8 N (1460 of  5466) | average precision: network 0.86, as now 0.54, largest of the last second 0.50 | found with as many alarms as cases: 78 %, 53 %, 47 %
+  8 N or less now        over 10 N ( 335 of  5466) | average precision: network 0.78, as now 0.04, largest of the last second 0.04 | found with as many alarms as cases: 73 %, 3 %, 5 %
+  the script's own move  over  8 N ( 442 of  1696) | average precision: network 0.95, as now 0.87, largest of the last second 0.74 | found with as many alarms as cases: 88 %, 78 %, 63 %
+  the script's own move  over 10 N ( 135 of  1696) | average precision: network 0.88, as now 0.63, largest of the last second 0.09 | found with as many alarms as cases: 81 %, 59 %, 6 %
+  the other moves        over  8 N (2977 of  5796) | average precision: network 0.97, as now 0.89, largest of the last second 0.77 | found with as many alarms as cases: 90 %, 79 %, 65 %
+  the other moves        over 10 N ( 858 of  5796) | average precision: network 0.93, as now 0.69, largest of the last second 0.10 | found with as many alarms as cases: 87 %, 64 %, 9 %
+  under the foretold quantile: 0.5: 16.2 %, 0.75: 42.3 %, 0.9: 79.8 %, 0.95: 92.4 %
+  way of the sleeve: wrong by 11.5 mm in the mean (if one says none: 24.3)
+  script                   over 10 N  135 of 828, way 17.0 mm, other than the script 0 %
+  perfect foresight        over 10 N   77 of 828, way 17.5 mm, other than the script 17 %
+  network, risk 0.05       over 10 N   98 of 828, way 15.8 mm, other than the script 17 %
+  network, risk 0.1        over 10 N  102 of 828, way 16.3 mm, other than the script 15 %
+  network, risk 0.2        over 10 N  106 of 828, way 16.5 mm, other than the script 14 %
+  network, risk 0.3        over 10 N  108 of 828, way 16.5 mm, other than the script 13 %
+  network, risk 0.5        over 10 N  114 of 828, way 16.6 mm, other than the script 13 %
