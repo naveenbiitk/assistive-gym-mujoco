@@ -208,7 +208,9 @@ def main():
     a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
-    a.add_argument('--strict', action='store_true', help='two robots: whatever the rule of the task forbids ends the run, not only 10 N')
+    a.add_argument('--strict', action='store_true', help='two robots: whatever the rule of the task forbids ends the run, not only 10 N, and opening the hands too soon costs as much as pressing')
+    a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
+    a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
     a.add_argument('--on-end', type=int, default=1, help='two robots: the hands open when so many orders on end say so; then a single chance try does not end the run')
     a.add_argument('--tame', type=float, default=0.0, help='cost of each order beyond what the hands can do (-1 to 1): without it the orders grow to where chance tries change nothing any more')
     a.add_argument('--batch', type=int, default=1024)
@@ -307,6 +309,9 @@ def main():
             return True
 
         def _on_rollout_end(self):
+            if a.least:
+                with torch.no_grad():
+                    self.model.policy.log_std.clamp_(min=float(np.log(a.least)))
             last, n = self.ends[-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
@@ -330,6 +335,7 @@ def main():
 
     model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=3e-4, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    model.target_kl = a.brake
     if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
         with torch.no_grad():
             model.policy.action_net.bias[6] = a.open

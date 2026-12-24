@@ -179,7 +179,7 @@ class TwoHands(gym.Env):
             self.order.release()
             self.seen.acquire()
             self.thread.join()
-            return np.nan_to_num(self.last), -0.005, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
+            return np.nan_to_num(self.last), -0.005 - self.loss * self.strict, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
@@ -201,7 +201,7 @@ class TwoHands(gym.Env):
             at, f = self.near.now(), s.forces
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * hard
+        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.strict and over and not good)
         self.at = at
         done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
