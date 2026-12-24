@@ -37,6 +37,12 @@ def real():
     return os.environ.get('ASSISTIVE_SIZES') == 'real'
 
 
+def strain(f):
+    """What a force of f N costs in a step of the training; card 431: from ASSISTIVE_RL_GENTLE N on every newton costs much more, so that it keeps away from the 10 N at which a run is lost."""
+    gentle = float(os.environ.get('ASSISTIVE_RL_GENTLE') or 0)
+    return 0.02 * max(0.0, f - 5) + (0.5 * max(0.0, f - gentle) if gentle else 0.0)
+
+
 def see():
     """How many numbers it gets."""
     return 63 if real() else 62
@@ -167,7 +173,7 @@ class SleeveOn(gym.Env):
         self.senses.act, self.senses.force = np.clip(np.asarray(a, float), -1, 1), float(info['cloth_force_on_human_newtons']) if real() else f      # it feels the cloth only; the reward counts everything
         obs = self.senses.see()
         at, self.peak = self.along(), max(self.peak, f)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, f - 5) - 0.005
+        r = 10 * (at - self.at) - strain(f) - 0.005
         self.at, up, hard = at, self.senses.ring >= UP, f > 10 or not np.isfinite(obs).all()
         over = up or hard or term or trunc
         r += 5.0 * (up and not hard) - 3.0 * hard
@@ -241,11 +247,12 @@ def main():
     a.add_argument('--python', help='the Python of the processes with the simulation, where torch and MuJoCo 4.2.0 are not in the same one; needs PYTHONPATH=.')
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='card 417: bodies as thick as US adults have them')
     a.add_argument('--task', default='sleeve on', choices=('sleeve on', 'sleeve off'))
+    a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a = a.parse_args()
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
-    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'] = a.slow, a.task
+    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'] = a.slow, a.task, a.gentle
     scene, sees, does = task()
     assert a.task == 'sleeve on' or a.sizes == 'usual', 'sleeve off: not made for real sizes yet'
     import multiprocessing as mp

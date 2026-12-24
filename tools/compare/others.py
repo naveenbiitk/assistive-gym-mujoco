@@ -103,7 +103,7 @@ def episode(job):
             from tools.classic.numbers import numbers
             script, run.undress = run.undress, lambda u, t, go, **kw: _nothing(u, t, go, run.STEPS) if simple == 'nothing' else sleeves.pull_off(u, t, go, person, numbers(task, simple, change), simple)
             try:
-                r = run.episode((robot, 'nominal', cond, OFF, person))
+                r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))      # for its slow-down rule; its path has the same 2 cm by itself
             finally:
                 run.undress = script
         else:

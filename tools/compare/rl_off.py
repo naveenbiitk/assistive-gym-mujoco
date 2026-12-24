@@ -17,7 +17,7 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
-from tools.compare.rl import FAR, layers
+from tools.compare.rl import FAR, layers, strain
 from tools.dressing_path.run import ROBOTS
 
 SEES, DOES, PEOPLE, AGAIN = 71, 4, 570000, 8
@@ -185,7 +185,7 @@ class SleeveOff(gym.Env):
         s.act, s.force, s.k = np.clip(np.asarray(a, float), -1, 1), float(info['cloth_force_on_human_newtons']), s.k + 1      # it feels the cloth only; the reward counts everything
         obs, at = s.see(), self.worth()
         self.peak = max(self.peak, f)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, f - 5) - 0.005
+        r = 10 * (at - self.at) - strain(f) - 0.005
         self.at, off, hard, late = at, s.on == 0, f > 10 or not np.isfinite(obs).all(), s.k >= STEPS
         r += 5.0 * (off and not hard) - 3.0 * hard
         over = off or hard or late
