@@ -4,7 +4,7 @@ In hands.py the strap closes by itself as soon as the corners are within 20 cm, 
 the magnets then hold up to 6 N and open above that (the numbers of tools/bib_place). A tab lies in the clamp's line and reaches ``tab`` m beyond the corner while the clamp holds it. Once it is let go
 the two tabs are a chain round the neck, as long as both together; that they are stiff no longer counts then, and the cloth of the gown does not touch them.
 
-    python -m tools.gown.run --people 518000-518035 --ways "friction=true;friction=true,lock=1" --out rows.csv
+    python -m tools.gown.run --people 518000-518035 --ways "friction=true;friction=true,lock=1,calm=8,stop=13" --force 15 --out rows.csv
 """
 import numpy as np
 
@@ -60,6 +60,18 @@ class Locked:
         return super().press()
 
     # ---------------------------------------------------------------- the script
+    def aim(self, hand, tip, reach):
+        """The hand's place and the clamp's direction with the tip of its tab on ``tip``: where the clamp would come too near the person its outer end gives way, not the tip."""
+        for _ in range(6):
+            look = (tip - hand) / np.linalg.norm(tip - hand)
+            hand = tip - reach * look
+            clear = self.keep_clear(hand, look, reach)
+            if np.linalg.norm(clear - hand) < 0.002:
+                break
+            hand = clear
+        look = (tip - hand) / np.linalg.norm(tip - hand)
+        return tip - reach * look, look
+
     def over(self):
         """Over the shoulders as in hands.py, but the corners stop a tab's length from the middle; then the two tips go to one place behind the neck until the magnets catch."""
         w, self.phase = self.way, 'over the shoulders'
@@ -78,7 +90,7 @@ class Locked:
                 at = min(1.0, at + w['vover'] * 0.1 / far * self.pace())
             if self.g.neck_gap() < best - 0.005:
                 best, last = self.g.neck_gap(), self.t
-            if at >= 1 and behind() < 0.02 or self.t > last + 20 and self.behind_neck() or self.stuck():
+            if at >= 1 and behind() < 0.02 or self.t > last + 20 and self.behind_neck() or self.t > last + 30 or self.stuck():
                 break
         self.phase = 'lock'
         start, share, off = {s: self.tip(s) for s in SIDES}, 0.0, {s: np.zeros(3) for s in SIDES}
@@ -87,15 +99,15 @@ class Locked:
             for s in SIDES:
                 a, out = self.arm(s), 1 if s == 'left' else -1
                 want = start[s] + share * (meet + [out * TIP, 0, 0] - start[s])
-                top = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
-                aim = want + off[s] - top
-                self.look[s] = aim / np.linalg.norm(aim)
-                self.goal[s] = self.keep_clear(want + off[s] - (long[s] + tab) * self.look[s], self.look[s], long[s] + tab)
-                off[s] = off[s] + np.clip(0.3 * (want - self.tip(s)), -0.005, 0.005) if share >= 1 else off[s]                     # the last centimetre by what the clamps' own places say
-                off[s] = np.clip(off[s], -0.04, 0.04)
+                hand = a.shoulder + (w['base'] + give) * (a.elbow - a.shoulder) * [1, 1, 0] + [0, 0, w['above']]
+                self.goal[s], self.look[s] = self.aim(hand, want + off[s], long[s] + tab)
+                if share >= 1:                                                               # the last millimetres by what the clamps' own places say
+                    off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -0.02, 0.02)
             self.step()
             give = softer(give)
-            if behind() < 0.03:
+            if self.felt > w['stop']:                                                        # the gown pulls too hard: a little back
+                share = max(0.0, share - 0.02)
+            elif behind() < 0.03:
                 share = min(1.0, share + w['vlock'] * 0.1 / max(np.linalg.norm(start[s] - meet) for s in SIDES) * self.pace())
             if self.caught or self.stuck():
                 break

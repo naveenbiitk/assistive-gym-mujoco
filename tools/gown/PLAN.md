@@ -151,3 +151,20 @@ Practice with these settings: arms 15 of 16 good (13 of them people not used for
 | arms that do not stir | `robot=1,friction=true,stir=0` | the first 40 |
 
 **Marks, the same as in the fourth test:** the arms pass if at least 80 percent of the 120 are good, at least 90 percent stay within 10 N, and no part of an arm presses anyone with more than 10 N. They keep up with the ideal hands if they are good for at most 5 points fewer. Stirring counts as needed if the arms without it are worse on the same 40 people (two-sided sign test, p below 0.05).
+
+# The gown with the bib's lock (card 407)
+
+**Before:** the strap behind the neck closed by itself as soon as the corners were within 20 cm, at whatever length was left, and never opened. No robot had to close anything.
+
+**Now (`lock=1`, `lock.py`):** each upper back corner carries a 7 cm tab with a magnet. The hands bring the two tips together behind the neck. The magnets catch at 8 mm and hold up to 6 N each side, as on the bib.
+
+**Force limit: 15 N.** Naveen, 23 December, while this was being tuned: "Below 15 n is fine". It was 10 N. The script may now pull until 13 N presses on the person (`calm=8,stop=13`; before 4 and 9). With 9 N the hands stopped before the tips met on 3 of 7 people. The rate at 10 N is given beside it.
+
+**Step 1, ideal hands,** 36 practice people 518000-518035, true friction, Nano, all on the same people: the old strap as it was, the old strap with the same force allowed, the lock.
+**Step 2, two Sawyer arms,** the same people.
+
+Marks, fixed before step 1 is run (the first eight of the 36 people were used to build it):
+1. The lock closes and holds for at least 90 % of the people whose sleeves are up.
+2. Good = both sleeves at least 60 % up the upper arm while held, locked, both sleeves still above the elbow all the 10 s after letting go, never more than 15 N. Not more than 5 points under the old strap with the same force allowed.
+
+**Test:** the arms, once, on 120 new people 518100-518219, when both marks are met in step 2.
