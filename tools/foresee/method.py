@@ -2,6 +2,7 @@
 
 Name in the one command: ``foresee=FILE.npz|risk=0.2|gain=0.002`` (all but the file may be left out).
 ``risk``: the script's own move, unless its foretold chance to press over 10 N in the next second is higher than this; then the move with the best way of those below it, or the least risky.
+``grow``: it dares more the longer it has stood still: the allowed risk rises by this much for every 10 s, up to 0.5; else it can wait for ever where waiting changes nothing.
 ``gain`` (m): another move has to bring the sleeve this much further than the script's own.
 """
 import numpy as np
@@ -17,7 +18,7 @@ _NETS = {}
 class Foresee:
     def __init__(self, name, u, way, person):
         path, *more = name.split('|')
-        v = dict(risk=0.2, gain=0.002)
+        v = dict(risk=0.2, gain=0.002, grow=0.0)
         v.update((k, float(x)) for k, x in (m.split('=') for m in more))
         if path not in _NETS:
             _NETS[path] = Many.load(path)
@@ -30,7 +31,8 @@ class Foresee:
         if t.thread is None:
             if self.n % EVERY == 0 and not (self.u.iteration > 60 and not np.any(self.act)):
                 says = self.net(with_move(self.eyes.now()[None], len(MOVES)))
-                t.move = choose(says['over'][:, 1], says['way'], v['risk'], True, v['gain'])
+                dares = max(v['risk'], min(0.5, v['risk'] + v['grow'] * max(t.held, 0) / 100))
+                t.move = choose(says['over'][:, 1], says['way'], dares, True, v['gain'])
                 self.took.append(t.move)
             self.n += 1
         self.act = t.action()

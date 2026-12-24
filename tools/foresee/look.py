@@ -5,7 +5,8 @@
 Drive: ``script``; ``best``, the move that brings the sleeve furthest in the next second under the limit; ``careful``, the script unless it would press too hard; ``any``, moves by chance (for data).
 ``careful:9.5:way:-fast`` gives the limit (N), what decides among the others ("way", or "soft": the least force) and moves it may not take. A careful drive only tries the others when the
 script's own move would press too hard (``stuck``: or would not bring the sleeve 3 mm further); the .npz then holds nan for what was not tried.
-``any:5`` tries all moves where the script's own would press over 5 N, and goes on with one by chance. ``watch`` (the script) and ``mixed`` (a move by chance for every second) look
+``any:5`` tries all moves where the script's own would press over 5 N, and goes on with one by chance. ``net:0.1:FILE.npz`` the same, but the network
+chooses at that risk, so it learns where its own choices lead. ``watch`` (the script) and ``mixed`` (a move by chance for every second) look
 nowhere ahead: they keep what came of the move that was taken, a cheap run.
 Writes rows.csv, one line per run, and one .npz per run with the senses, the move, and what followed (cloth N, robot N, place m, for each of 10 steps).
 """
@@ -23,6 +24,10 @@ from tools.dressing_path.run import ROBOTS                                      
 
 FIELDS = ('robot', 'cond', 'drive', 'person', 'good', 'up', 'peak_n', 'cloth_n', 'robot_n', 'at', 'other', 'choices', 'seconds', 'error')
 LIMIT = 8.0
+
+
+def tag(drive):
+    return '_'.join(os.path.basename(k).replace('.npz', '') for k in drive.replace(',', ':').split(':'))
 
 
 def choose(peak, far, limit=LIMIT, careful=False, gain=0.002, soft=False):
@@ -85,10 +90,12 @@ def episode(job):
         return watched(job)
     from tools.compare import sleeve
     from tools.dressing_path.ring import ring_up
+    from tools.foresee.net import Many, with_move
     from tools.foresee.moves import EVERY, MOVES, NAMES, STEPS, Ahead, Senses, mover
     from tools.tuned_script import run as script
     robot, cond, drive, person, out = job
     kind, *more = drive.split(':')
+    net = Many.load(more[1]) if kind == 'net' else None
     limit, soft, without = float((more + [LIMIT])[0]), 'soft' in more, [m[1:] for m in more if m[0] == '-']
     row, t0 = dict(robot=robot, cond=cond, drive=drive, person=person, up=0.0, peak_n=99.0, good=0, error=''), time.time()
     try:
@@ -104,11 +111,16 @@ def episode(job):
                 ahead.keep()
                 f = np.full((len(MOVES), STEPS, 3), np.nan)
                 f[0] = ahead.follow(0)
+                if net:
+                    says = net(with_move(x[None], len(MOVES)))
+                    mine = choose(says['over'][:, 1], says['way'], limit, True)
                 stuck = 'stuck' in more and f[0, -1, 2] - eyes.past[-1]['place'] < 0.003 and np.any(t.last_err)
-                if kind == 'best' or f[0, :, :2].sum(1).max() > limit or stuck:
+                if kind == 'best' or f[0, :, :2].sum(1).max() > (5.0 if net else limit) or stuck or (net and mine):
                     for m in range(1, len(MOVES)):
                         f[m] = ahead.follow(m)
-                if kind == 'any':
+                if net:
+                    m = mine
+                elif kind == 'any':
                     m = int(rng.integers(len(MOVES))) if rng.random() < 0.5 else 0
                 else:
                     P = np.where([m in without for m in NAMES], np.inf, np.nan_to_num(f[:, :, :2].sum(2).max(1), nan=np.inf))
@@ -125,7 +137,7 @@ def episode(job):
             most = np.maximum(most, now)
         row.update(up=round(ring_up(u)[0], 3), peak_n=round(float(peak), 2), cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), at=at, other=other, choices=len(M))
         row['good'] = int(script.good(row['up'], row['peak_n']))
-        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (drive.replace(':', '_'), person)), X=np.array(X), F=np.array(F, np.float32), M=np.array(M), K=np.array(K))
+        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (tag(drive), person)), X=np.array(X), F=np.array(F, np.float32), M=np.array(M), K=np.array(K))
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
@@ -159,7 +171,7 @@ def main():
             hard = {int(r['person']) for r in csv.DictReader(f) if float(r['peak_n']) > a.above}
         people = [p for p in people if p in hard]
     jobs = [[(*j, a.out) for j in some[i:i + 3]] for some in jobs_of('sleeve on', a.drive.split(','), people) for i in range(0, len(some), 3)]
-    with open(os.path.join(a.out, 'rows_%s_%s.csv' % (a.drive.replace(',', '_').replace(':', '_'), a.people)), 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:
+    with open(os.path.join(a.out, 'rows_%s_%s.csv' % (tag(a.drive), a.people)), 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:
         w = csv.DictWriter(f, FIELDS, restval='')
         w.writeheader()
         for rows in pool.imap_unordered(several, jobs):
