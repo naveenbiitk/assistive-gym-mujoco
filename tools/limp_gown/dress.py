@@ -10,6 +10,7 @@ and tools press.
 import mujoco
 import numpy as np
 
+from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
 from assistive_mujoco.envs.human_creation import PREFIX
 from assistive_mujoco.envs.human_params import RIGHT_ARM_JOINTS
 from tools.cotton_gown.dress import TABS, V as GOWN, Dresser, about_z, unit
@@ -17,20 +18,30 @@ from tools.cotton_gown.scene import SIDES, UP, CottonGown, frame_of
 from tools.gown.lock import GRAMS
 from tools.gown.scene import up_the_arm
 from tools.limp_arm import hands, scene as limp, slim
+from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, lead=0.10, soft=5.0, hard=9.5, front=0.0, relax=0.0, bent_aside=1.3, bent_past=0.09)
-# front: how many times as wide as usual the gown's front is, 0: as many as the rest; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
-# the arms; lead: m, the limp arm's hoop is this far ahead of the other; bent_aside: rad that the limp side's clamp points outwards until the hoop is ``bent_past`` m past the elbow: pointing ahead it runs into the upper arm of a bent elbow
-MINE = dict(step=0.002, dress_step=0.005, late=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.48, long=0.60)
+GOWN = dict(GOWN, front=0.0, lead=0.10, soft=5.0, hard=9.5, relax=0.04, loose=0.12, tie=45.0, mu=0.0, inch=0.02, bite=0.06, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.02, sideways=1.3, turn_in=0.7)
+# front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
+# the arms; bite, inch, slow, tries: the two hoops take turns,
+# see ``dress``; loose: share of the way to the lock that the
+# tips go back when the gown presses too hard; out: rad that the clamps swing
+# outwards when the tools leave, away from the neck, and lift: m that they rise before; lead: m, the limp arm's hoop is this far ahead of the other; sideways: rad that the clamps point outwards on the way, up to the share ``turn_in`` of the upper arm: pointing ahead they
+# run into the upper arm of a bent elbow, and the gown's back hangs from them across the arm
+MINE = dict(step=0.002, dress_step=0.01, lay_step=0.01, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.48, long=0.60, cover=1)
 # s, the physics step while the slim hand takes, lifts or lays down the arm, and while the gown is drawn; late: 1: the gown comes on the slim hand's tube only when the arm is lifted (the taking and
-# lifting then goes without a gown in the simulation, forty times as fast); m, how far in front of the hand the slim hand starts; m, how high the good side's tool waits above the hand; see WAY
+# lifting then goes without a gown in the simulation, forty times as fast); m, how far in front of the hand the slim hand starts; m, how high the good side's tool waits above the hand; see WAY; fuse: 1: while the gown is drawn the
+# hand sits in the closed jaws as a ball in its socket, so that the step can be longer; how hard the bars press is read before and after; cover: 1: a thin smooth mitten
+# is over the jaws and the hand, so that the sleeve does not catch on the bars (carers put a plastic bag over the hand)
 
 
 def physics(step):
     """The limp arm's modules read their step from here."""
     hands.STEP = limp.STEP = step
+
+
+ALONE = ('let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the hand has opened: what the gown presses with now is the limp arm's own weight in it
 
 
 class Failed(Exception):
@@ -88,17 +99,22 @@ class Tools(Dresser):
 
     def goal_on_arm(self, s, at):
         """For the limp arm: along the slim hand's tube, over both hands, along the forearm, round the elbow and up."""
-        if s == 'right':
-            return super().goal_on_arm(s, at)
         v = self.v
+        if s == 'right':
+            p, R, _, far = super().goal_on_arm(s, at)
+            return p, R, self.swing_at(at, far), far
         P, far, a = self.path(s)
         on, x = float(np.interp(at, far[:3], [0, 0.5, 1])), float(np.interp(at, [far[3] - v['before'], far[3] + v['turn']], [0, 1]))
         look = unit((1 - on) * self.h.tube_at()[1][:, 1] + on * unit((1 - x) * unit(a.elbow - a.wrist) + x * unit(a.shoulder - a.elbow)))
         p, R = np.array([np.interp(at, far, P[:, k]) for k in range(3)]), frame_of(s, look)
         p = p - float(np.interp(at, [far[1], far[3], far[-1]], [0, v['inner'], v['end']])) * R[:, 0]
         c = float(np.interp(at, [far[3], far[-1]], [0, -v['back_turn']]))
-        swing = float(np.interp(at, [far[0], far[1], far[2], far[3] + v['bent_past'], far[3] + v['bent_past'] + 0.08, far[-1]], [0, 0, -v['bent_aside'], -v['bent_aside'], 0, v['inwards'] - v['back_turn']]))
+        swing = self.swing_at(at, far)
         return p, R @ about_z(c), swing, far
+
+    def swing_at(self, at, far):
+        v = self.v
+        return float(np.interp(at, [far[1], far[2] + 0.02, far[3] + v['turn_in'] * (far[-1] - far[3]), far[-1]], [0, -v['sideways'], -v['sideways'], v['inwards'] - v['back_turn']]))
 
     def wait_goal(self):
         """The good side's tool waits in front of the good hand, but no further from the other tool than the gown is wide."""
@@ -117,35 +133,55 @@ class Tools(Dresser):
         self.t += 1
         self.now = most
 
+    def ask(self, s, at):
+        """The tool of this side goes to ``at`` metres along its arm; how far that is from the end of its way."""
+        v = self.v
+        p, R, a, far = self.goal_on_arm(s, at)
+        if v['stir'] and far[2] + 0.12 < at < far[3] + 0.12:
+            c = 2 * np.pi * v['stir_hz'] * self.t / 10
+            p = p + v['stir'] * (np.cos(c) * R[:, 0] + np.sin(c) * R[:, 2])
+        self.goal[s] = (p, R, a)
+        return far[-1] - at
+
     def dress(self):
+        """The two hoops take turns: one goes ``bite`` further, or as far as the force allows, and then back by ``inch``, so that its sleeve no longer drags on the arm while the other one goes."""
         v, at = self.v, dict.fromkeys(SIDES, 0.0)
-        self.at = at
-        furthest, since, self.phase = -1.0, self.t, 'up the arms'
-        for _ in range(int(10 * v['limit'])):
-            if sum(at.values()) > furthest + 0.004:
-                furthest, since = sum(at.values()), self.t
-            if self.t > since + 10 * v['patience']:
+        self.at, self.phase, start = at, 'up the arms', self.t
+        most, idle, turns, last = dict.fromkeys(SIDES, 0.0), dict.fromkeys(SIDES, 0), dict.fromkeys(SIDES, 0), None
+        while self.t < start + 10 * v['limit']:
+            left = {k: self.ask(k, at[k]) for k in SIDES}
+            open_ = [k for k in SIDES if idle[k] < v['tries']]
+            if not open_:
                 break
-            left = {}
-            for s in SIDES:
-                p, R, a, far = self.goal_on_arm(s, at[s])
-                left[s] = far[-1] - at[s]
-                if v['stir'] and far[2] + 0.12 < at[s] < far[3] + 0.12:
-                    c = 2 * np.pi * v['stir_hz'] * self.t / 10
-                    p = p + v['stir'] * (np.cos(c) * R[:, 0] + np.sin(c) * R[:, 2])
-                self.goal[s] = (p, R, a)
-            pace, near = self.pace(), dict(left=left['left'] + v['lead'], right=left['right'])
-            for s in SIDES:
-                other = near['right' if s == 'left' else 'left']
+            s = min(open_, key=lambda k: (k == last and idle[k] > 0, -(left[k] + (v['lead'] if k == 'left' else 0))))      # who is behind goes, but not twice in vain
+            first, slow, last, turns[s] = at[s], 0, s, turns[s] + 1
+            while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > 0.003:
+                pace = self.pace()
                 if self.behind(s) < 0.05 or pace < 0:
-                    wait = max(0.0, 1 - max(0.0, other - near[s]) / v['together']) if pace > 0 and other > (v['lead'] if s == 'right' else 0) + 0.003 else 1
-                    at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace * wait, 0, at[s] + left[s]))
-            self.step()
-            if max(left.values()) < 0.003 and max(self.behind(s) for s in SIDES) < 0.02:
-                break
+                    at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace, 0, at[s] + left[s]))
+                slow = slow + 1 if pace < 0.2 else 0
+                left = {k: self.ask(k, at[k]) for k in SIDES}
+                self.step()
+            idle[s] = v['tries'] if left[s] <= 0.003 else 0 if at[s] > most[s] + 0.01 else idle[s] + 1
+            most[s] = max(most[s], at[s])
+            if at[s] > self.goal_on_arm(s, at[s])[3][2]:         # the hand is in the sleeve
+                goal = at[s] - v['inch']
+                while at[s] > goal + 1e-6:
+                    at[s] = max(goal, at[s] - v['speed'] * 0.1)
+                    for k in SIDES:
+                        self.ask(k, at[k])
+                    self.step()
+        self.row.update(turns=sum(turns.values()))
         self.row.update(held_l=up_the_arm(self.env, 'left', 'armhole'), held_r=up_the_arm(self.env, 'right', 'armhole'), mid_l=up_the_arm(self.env, 'left'), mid_r=up_the_arm(self.env, 'right'))
 
+    def way_out(self, s, p, R, a):
+        up = [0, 0, self.v['lift']]
+        first, *rest = super().way_out(s, p + up, R, a)
+        return [(first[0], first[1], a), (first[0], first[1], -self.v['out'])] + [(q, Q, -self.v['out']) for q, Q, _ in rest]
+
     def relax(self):
+        if self.v['mu']:                                     # only to find causes
+            self.m.flex_friction[:, 0] = self.v['mu']
         if self.v['relax']:
             self.phase = 'relax'
             for s in SIDES:
@@ -153,6 +189,34 @@ class Tools(Dresser):
                 self.goal[s] = self.goal_on_arm(s, self.at[s])[:3]
             for _ in range(10):
                 self.step()
+
+    def over(self):
+        """As card #425's: the tips go over the shoulders to one place behind the neck. Where the gown presses too hard they go back a little, so that the cloth can slide, and come again."""
+        v, self.phase = self.v, 'lock'
+        first, off, begin = {s: self.tip(s) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, self.t
+        share, slow, back, best, last = 0.0, 0, 0.0, 9.0, self.t
+        while self.t < begin + 10 * v['tie'] and not self.caught:
+            for s in SIDES:
+                *self.goal[s], want = self.lock_goal(s, self.at[s], share, first[s], off[s])
+                if share >= 1:
+                    off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -0.025, 0.025)
+            self.step()
+            pace, near = self.pace(), float(np.linalg.norm(self.tip('left') - self.tip('right')))
+            if back > 0:                                     # going back
+                share, back = max(0.0, share - v['vlock'] * 0.4), back - v['vlock'] * 0.4
+                continue
+            if max(self.behind(s) for s in SIDES) < 0.05 or pace < 0:
+                share = float(np.clip(share + v['vlock'] * 0.4 * pace, 0, 1))
+            slow = slow + 1 if pace < 0.15 else 0
+            if slow >= 10:
+                back, slow = v['loose'], 0
+            if near < best - 0.002:
+                best, last = near, self.t
+            if self.t > last + 100:
+                break
+        self.row.update(lock_s=self.t / 10, lock_l=up_the_arm(self.env, 'left'), lock_r=up_the_arm(self.env, 'right'), corners=self.g.neck_gap())
+        for _ in range(5):
+            self.step()
 
     def all(self):
         self.dress()
@@ -170,6 +234,7 @@ class ThreeHands(Hands):
     def __init__(self, who=None, watch=None, **way):
         mine = {k: way.pop(k, v) for k, v in MINE.items()}
         self.gownway = {k[2:]: way.pop(k) for k in list(way) if k.startswith('g_')}
+        self.worst, self.by_itself, self.fused = (0.0, '', ''), 0.0, False
         self.mine, self.asked, self.ready, self.holds = mine, dict(way, **mine), False, False
         physics(mine['step'])
         super().__init__(who, watch, **dict(dict(wrong=0.02, **{k: mine[k] for k in ('straight', 'below', 'raise_to', 'long')}), **way))
@@ -179,6 +244,34 @@ class ThreeHands(Hands):
         self.cloth = False                                   # card #369's own sleeve is not here
         super().build()
 
+    def fuse(self, yes):
+        """The hand sits in the closed jaws as a ball in its socket, where it is now, instead of between bars that touch it; or not any more."""
+        m, d = self.m, self.d
+        q, a, b = m.equality('slim_fuse').id, self.cup_body, self.W
+        if yes:
+            x = d.geom_xpos[self.gh]
+            m.eq_data[q, :6] = [*(d.xmat[a].reshape(3, 3).T @ (x - d.xpos[a])), *(d.xmat[b].reshape(3, 3).T @ (x - d.xpos[b]))]
+        d.eq_active[q] = yes
+        for g in np.flatnonzero(self.is_grip[:-1]):
+            if m.geom(g).name != 'slim_cover':
+                m.geom_contype[g] = CLOTH_CONTACT_BIT if yes else TOOL_BIT | CLOTH_CONTACT_BIT
+        i = int(m.joint('slim').dofadr[0])                   # the long steps need this damping inside the solver
+        m.dof_damping[i:i + 6] = [self.way['damp']] * 3 + [0.04 * self.way['twist']] * 3 if yes else 0.0
+        self.fused = bool(yes)
+
+    def wrench(self, goal, R):
+        if not self.fused:
+            return super().wrench(goal, R)
+        w, x, X = self.way, self.slim_at()[0], self.tube_at()[1]
+        fast = capped(goal - self.last, 0.5 * hands.STEP) / hands.STEP
+        self.last, self.smooth = goal.copy(), self.smooth + 0.1 * (fast - self.smooth)
+        f = w['spring'] * (goal - x) + w['damp'] * self.smooth
+        S, E, W, H = self.seen()
+        u = (E - W) / norm(E - W)
+        f = capped(f - max(0.0, float(f @ u) - w['push']) * u, w['strong'] * self.guess)
+        self.feel(f)
+        return f, capped(w['twist'] * hands.turn_between(X, R), w['wrist'])
+
     def pace_to(self, step):
         physics(step)
         self.m.opt.timestep = self.t.env.sim.timestep = step
@@ -187,7 +280,14 @@ class ThreeHands(Hands):
     def tools(self, spec):
         self.cup = slim.cup(float(spec.geom(PREFIX + 'left_hand').size[0]))
         self.add_slim(spec)
-        self.gown = CottonGown('cotton', self.gownway.get('wide') or size_for(float(spec.geom(PREFIX + 'left_upperarm').size[0])), self.gownway.get('front'))
+        if self.mine['cover']:
+            r = self.cup + 2 * slim.BAR + 0.002
+            spec.body('slim_cup').add_geom(name='slim_cover', type=mujoco.mjtGeom.mjGEOM_ELLIPSOID, size=[r, self.cup + slim.ROOT + 0.01, r], mass=0.0, contype=CLOTH_CONTACT_BIT, conaffinity=0, friction=[0.2, 0.005, 0.0001],
+                                           rgba=[0.75, 0.85, 0.95, 0.5])
+        q = spec.add_equality(name='slim_fuse', type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='slim_cup', name2=PREFIX + 'left_hand')
+        q.active, q.solref, q.solimp = False, [0.02, 1.0], [0.98, 0.99, 0.001, 0.5, 2]
+        wide, front = size_for(float(spec.geom(PREFIX + 'left_upperarm').size[0]))
+        self.gown = CottonGown('cotton', self.gownway.get('wide') or wide, self.gownway.get('front') or front)
         self.add_carriers(spec)
         add_gown(spec, self.gown)
         self.good = good_arm(self.who['person'])
@@ -247,7 +347,7 @@ class ThreeHands(Hands):
         for k in ('at', 'R', 'holds', 'give', 'felt_pull', 'turned', 'level', 'still', 'toward', 'sag', 'low', 'gives', 'last', 'smooth', 'hold_force', 'takes', 'tries', 'first', 'thought', 'frees', 'planned'):
             if hasattr(a, k):
                 setattr(self, k, getattr(a, k))
-        self.peak, self.log = a.peak, a.log
+        self.peak, self.log, self.worst = a.peak, a.log, a.worst
         mujoco.mj_forward(self.m, self.d)
 
     @staticmethod
@@ -275,6 +375,33 @@ class ThreeHands(Hands):
     def drag(self):
         return np.array([0, 0, max(self.gown.pull(s) for s in SIDES)])
 
+    def lay_down(self):
+        self.pace_to(self.mine['lay_step'])
+        self.pressed = 0.0
+        return super().lay_down()
+
+    def leave(self):
+        if self.fused:                                       # the jaws open round the hand, which then lies between them again
+            self.jaws.closing = False
+            if not self.go('open the jaws', 3.5, until=lambda: self.jaws.goal > self.jaws.wide - 0.01):
+                return False
+            self.pace_to(self.mine['step'])
+            self.fuse(False)
+        self.pace_to(self.mine['step'])
+        return super().leave()
+
+    def go(self, name, seconds, slim=None, clamp=None, until=None):
+        """As card #369's, but laying the arm down it stops before the gown is pressed too hard: the arm sinks the rest of the way by itself when the hand lets go."""
+        if name == 'lay the arm down' and slim is not None:
+            old, most = until, self.t.v['hard'] - 1.0
+
+            def until():
+                self.pressed += 0.02 * (self.now['all'] - self.pressed)
+                return self.pressed > most or old is not None and old()
+            if self.pressed > most:
+                return True
+        return super().go(name, seconds, slim, clamp, until)
+
     def with_arm(self, x0, R0):
         return self.cx, self.cR
 
@@ -286,7 +413,27 @@ class ThreeHands(Hands):
         out['cloth'] += s
         out['all'] += s
         self.t.magnets()
+        if self.stage in ALONE:
+            self.by_itself = max(self.by_itself, out['all'])
+        elif out['all'] > self.worst[0]:
+            self.worst = out['all'], self.stage, self.presses() if out['all'] > 8 else ''
         return out
+
+    def presses(self):
+        """What presses the person hardest now."""
+        m, d, f, best = self.m, self.d, np.zeros(6), (0.0, '')
+        for i in range(d.ncon):
+            c = d.contact[i]
+            g = [int(k) for k in c.geom if k >= 0]
+            mine = [k for k in g if self.is_person[k]]
+            if not mine or len(mine) == len(g) == 2 or any(self.is_grip[k] for k in g) and self.is_hand[mine[0]]:
+                continue
+            mujoco.mj_contactForce(m, d, i, f)
+            n = float(np.linalg.norm(f[:3]))
+            if n > best[0]:
+                other = [k for k in g if k not in mine]
+                best = n, '%s on %s' % (m.geom(other[0]).name.split('/')[-1] if other else 'cloth', m.geom(mine[0]).name.split('/')[-1])
+        return best[1]
 
     # ------------------------------------------------------------- the script
     def grasp(self):
@@ -298,14 +445,13 @@ class ThreeHands(Hands):
 
     def draw(self):
         self.rides = False
+        self.fuse(self.mine['fuse'])
         self.pace_to(self.mine['dress_step'])
         try:
             self.t.all()
         except Failed as e:
             self.why = str(e)
             return False
-        finally:
-            self.pace_to(self.mine['step'])
         return True
 
     def run(self):
@@ -332,7 +478,8 @@ class ThreeHands(Hands):
     def row(self):
         r, t = super().row(), self.t
         r.update({k: round(float(v), 3) for k, v in t.row.items()}, locked=int(t.caught and not t.gave), tips_mm=round(1000 * t.tips_apart, 1), low_l=round(self.low['left'], 3), low_r=round(self.low['right'], 3),
-                 after_l=round(self.after['left'], 3), after_r=round(self.after['right'], 3), magnet=round(t.magnet_n, 2), wide=t.wide, arm_r=round(100 * t.arm_r, 1))
+                 after_l=round(self.after['left'], 3), after_r=round(self.after['right'], 3), magnet=round(t.magnet_n, 2), wide=t.wide, round_cm=round(200 * np.pi * t.arm_r, 1),
+                 peak=self.worst[0], when=self.worst[1], what=self.worst[2], alone=self.by_itself, tries=getattr(self, 'tries', 0), takes=getattr(self, 'takes', 0))
         s = {}
         for (k, what), v in self.log.items():
             if what == 'all':
@@ -367,7 +514,10 @@ class Light(ThreeHands):
         return np.zeros(3)
 
     def read(self):
-        return Hands.read(self)
+        out = Hands.read(self)
+        if out['all'] > self.worst[0]:
+            self.worst = out['all'], self.stage, self.presses() if out['all'] > 8 else ''
+        return out
 
     def draw(self):
         self.ready = True

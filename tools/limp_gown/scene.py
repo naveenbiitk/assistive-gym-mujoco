@@ -18,8 +18,8 @@ from tools.cotton_gown.scene import APART, SIDES, UNDER, OVER, UP, CottonGown, f
 from tools.gown.people import SPREAD
 from tools.gown.scene import both_arms
 
-ROOM = 1.82                                                  # the armhole's radius over the arm's that is asked for (cards #421, #425)
-SIZES = (1.0, 1.2)                                           # times the usual armhole of 11 cm radius
+ROOM = 2.5                                                   # the armhole's radius over the arm's that is asked for: a bent elbow needs more than the straight arms of cards #421 and #425 (1.82)
+SIZES = ((1.0, 1.2), (1.2, 1.3), (1.4, 1.4))                 # the gown's sizes: armhole times the usual one of 11 cm radius, front times the usual 62 cm
 HOLDS = dict(shoulder=(40.0, 4.0), elbow=(20.0, 2.0), wrist=(4.0, 0.3))      # Nm/rad, Nm s/rad: how stiffly the person holds the good arm out
 TUBE, BACK, FRONT = 0.018, 0.40, 0.06                        # m: the slim hand's tube, and how much of it lies behind and before the hoop in the stored gown
 
@@ -43,7 +43,7 @@ def hold_out(spec, angles):
 
 
 def size_for(radius):
-    return next((s for s in SIZES if 0.11 * s >= ROOM * radius), SIZES[-1])
+    return next((s for s in SIZES if 0.11 * s[0] >= ROOM * radius), SIZES[-1])
 
 
 class Env:
@@ -127,4 +127,4 @@ def threaded(wide, front=None, seconds=4.0, hang=3.0, step=0.01, report=None):
 
 if __name__ == '__main__':
     for w in SIZES:
-        threaded(w, report=50)
+        threaded(*w, report=50)

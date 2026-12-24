@@ -52,7 +52,7 @@ if __name__ == '__main__':
             last[0] = h.d.time + 0.5
             t = h.t
             print('%5.1f s wall %4.0f %-22s all %5.1f cloth %5.1f robot %5.1f hold %5.1f pull %.2f raised %3.0f | at %s up %.2f %.2f tips %.0f hoop %s' % (h.d.time, time.time() - t0, h.stage, h.now['all'], h.now['cloth'], h.now['robot'], h.now['hold'], h.now['traction'] / h.arm_weight, h.now['raised'] * 57.3,
-                  {k[0]: round(v, 2) for k, v in getattr(t, 'at', {}).items()}, up_the_arm(t.env, 'left', 'armhole'), up_the_arm(t.env, 'right', 'armhole'), 1000 * t.tips_apart, h.d.xpos[t.g.hoop['left']].round(2)), touching(h)[:4], flush=True)
+                  {k[0]: round(v, 2) for k, v in getattr(t, 'at', {}).items()}, up_the_arm(t.env, 'left', 'armhole'), up_the_arm(t.env, 'right', 'armhole'), 1000 * t.tips_apart, h.d.xpos[t.g.hoop['left']].round(2)), 'tools %.1f %.1f' % (t.g.pull('left'), t.g.pull('right')) if t.phase != 'hang' and not t.gone else '', touching(h)[:4], flush=True)
     say.light = None
     if len(sys.argv) > 4:                                    # from the moment before ``where`` (relax, over, leave) on, each of the ways a=1|b=2;... goes on by itself, in a process of its own
         where, more = sys.argv[4].split(':')
