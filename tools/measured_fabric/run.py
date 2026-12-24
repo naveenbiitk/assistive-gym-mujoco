@@ -40,6 +40,48 @@ def around(u, name, person=None):
     return t
 
 
+def undress(robot, arm, way, person, on=''):
+    """The episode of sleeve off. ``on``: a way of ``around.py`` that puts the sleeve on first, by an ideal hand that knows the arm; with a bow, the bow is then taken away and
+    the same 11 cm of the edge stay with the upper arm as with the usual sleeve."""
+    from tools.dressing_path import teacher
+    from tools.sleeve_off import run as s
+    from tools.sleeve_off.grip import TwoGripSleeve
+    if not on:
+        return s.episode((robot, 'nominal', arm, way, person))
+    import numpy as np
+    import tools.measured_fabric.around                                # noqa: F401 before the teacher is replaced
+    from tools.measured_fabric.ideal import Ideal
+    usual, by_garment, walk, hands = teacher.PathTeacher, TwoGripSleeve.held_by_garment, s.Walk, []
+
+    def first(u, **k):                                                  # the script's own teacher, but an ideal hand acts until the sleeve is on
+        t = usual(u, **k)
+        t.offset = u.sim.data.site_xpos[u.ee_site] - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
+        hands.append(Ideal(u, around(u, on)))
+        t.action = hands[-1].action
+        return t
+
+    def held_by_garment(sleeve, place):
+        hands[-1].hand.restore()                                        # from here on the robot, which has not moved
+        hands[-1].hand.u.sim.forward()
+        extra = [i for i, k in enumerate(sleeve.held) if min(k, sleeve.N_AROUND - k) > sleeve.NEAR]
+        sleeve.sim.data.eq_active[[sleeve.top_eq[i] for i in extra]] = False
+        if extra:
+            sleeve._weigh([sleeve.held[i] for i in extra], sleeve.N_AROUND * sleeve.RING)
+        by_garment(sleeve, place)
+
+        def stay(u, t, pts, *a, **k):
+            s.Walk = walk
+            return walk(u, t, [u.sim.data.site_xpos[u.ee_site].copy()], *a, **k)
+        s.Walk = stay
+    teacher.PathTeacher, TwoGripSleeve.held_by_garment = first, held_by_garment
+    try:
+        return s.episode((robot, 'nominal', arm, way, person))
+    finally:
+        teacher.PathTeacher, TwoGripSleeve.held_by_garment, s.Walk = usual, by_garment, walk
+        for h in hands:
+            h.hand.restore()
+
+
 def ideal(robot, cond, method, person, watch=None):
     """As ``tools.compare.sleeve.episode``, with an ideal hand."""
     import numpy as np
@@ -78,9 +120,9 @@ def one(job):
         r = dict(zip(s.FIELDS, s.episode((robot, cond, ON395, person, tuple(s.HAND)))))
         r['good'] = int(not r['error'] and s.good(r['up'], r['peak_n']))
     else:
-        from tools.sleeve_off import run as s
         from tools.compare.others import TASKS
-        o = s.episode((robot, 'nominal', cond, TASKS['sleeve off']['methods'].get(method, method) if task == 'off' else 'ours', person))
+        off, _, on = method.partition('/')                              # 'script/around': taken off by the script, put on before that by ``around.py``
+        o = undress(robot, cond, TASKS['sleeve off']['methods'].get(off, off) if task == 'off' else 'ours', person, on)
         r = dict(counted=int(s.was_on(dict(o, up_moved=o.get('up_moved', '')))), good=0, up=o.get('rings_left', ''), peak_n=o.get('off_n', ''), cloth_n=o.get('off_cloth_n', ''), robot_n=o.get('off_robot_n', ''), steps=o.get('off_steps', ''), at=o.get('up_moved', ''), error=o['error'])
         r['good'] = int('off_n' in o and s.good(o))
     row.update({k: v for k, v in r.items() if k in FIELDS and k not in ('robot', 'cond', 'method', 'person')}, seconds=round(time.time() - t, 1))
@@ -122,14 +164,14 @@ def main():
     if a.table:
         return table(a.table)
     os.environ['ASSISTIVE_FRICTION'] = 'true'
-    lo, hi = map(int, a.people.split('-'))
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    people = [p for x in a.people.split(',') for p in range(int(x.split('-')[0]), int(x.split('-')[-1]) + 1)]
+    assert not set(people) & set(LOCKED), 'these people are locked for the final test'
     os.makedirs(a.out, exist_ok=True)
     for name in a.sleeves.split(';'):
         os.environ['ASSISTIVE_SLEEVE'] = name                           # read by the workers, which start afresh for each sleeve
         path = os.path.join(a.out, '%s.%s.csv' % (a.task, name.replace(' ', '_').replace(',', '.').replace('=', '')))
         old = {(r['method'], int(r['person'])) for r in csv.DictReader(open(path))} if os.path.exists(path) else set()
-        jobs = [(a.task, name, m, p) for p in range(lo, hi + 1) for m in a.methods.split(';') if (m, p) not in old]
+        jobs = [(a.task, name, m, p) for p in people for m in a.methods.split(';') if (m, p) not in old]
         jobs.sort(key=lambda j: scene(a.task, j[3]))                    # the same robot after itself: its scene is built once
         with open(path, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=40) as pool:
             w = csv.DictWriter(f, FIELDS, restval='')

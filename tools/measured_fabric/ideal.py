@@ -47,6 +47,7 @@ class Ideal:
             self.hand.goal = self.hand.hand + err
             return still
         teacher._move, teacher.room = move, None
+        self.step = teacher.action                                      # the teacher's own, also where its ``action`` is put aside for this one
 
     def action(self):
-        return self.teacher.action()
+        return self.step()
