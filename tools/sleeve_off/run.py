@@ -341,9 +341,32 @@ def put_on(u, person, watch=None):
     return teacher, trail, peak, k
 
 
-def episode(job, watch=None):
+def ready(u, arm, person, row, watch=None):
+    """From the scene's start to where the taking off begins: the sleeve goes on, the robot goes back, the person moves the arm. Returns the teacher; what happened stands in ``row``."""
     from tools.dressing_path.ring import ring_up
     from tools.dressing_path.teacher import bend, raised
+    teacher, trail, peak, k = put_on(u, person, watch)
+    row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
+    u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
+    home, peak = Walk(u, teacher, trail[::-1]), 0.0
+    for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
+        walked = home.done and k > 20
+        if not walked:
+            begin = k + 1
+        move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
+        _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
+        peak = max(peak, info['total_force_on_human_newtons'])
+        if watch:
+            watch(u)
+        if walked and k - begin >= 50:
+            break
+    s, e, w, _ = arm_line(u)
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
+    row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
+    return teacher
+
+
+def episode(job, watch=None):
     robot, cond, arm, way, person = job
     t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
     try:
@@ -351,24 +374,7 @@ def episode(job, watch=None):
         u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
         if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
             u.sleeve.hold_again()
-        teacher, trail, peak, k = put_on(u, person, watch)
-        row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
-        u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
-        home, peak = Walk(u, teacher, trail[::-1]), 0.0
-        for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
-            walked = home.done and k > 20
-            if not walked:
-                begin = k + 1
-            move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
-            _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
-            peak = max(peak, info['total_force_on_human_newtons'])
-            if watch:
-                watch(u)
-            if walked and k - begin >= 50:
-                break
-        s, e, w, _ = arm_line(u)
-        row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
-        row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
+        teacher = ready(u, arm, person, row, watch)
         most, least, steps, part = np.zeros(3), 9, 0, dict(down=0.0, reach=0.0, pull=0.0)
         teacher.phase = 'down'
 

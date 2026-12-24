@@ -42,6 +42,14 @@ def see():
     return 63 if real() else 62
 
 
+def task():
+    """(scene, how many numbers it sees, how many it says) of the task that this process and the ones it starts learn."""
+    if os.environ.get('ASSISTIVE_RL_TASK') == 'sleeve off':                # card 431
+        from tools.compare.rl_off import DOES, SEES, SleeveOff
+        return SleeveOff, SEES, DOES
+    return SleeveOn, see(), 3
+
+
 class Senses:
     """All from the robot's hand, in the room's directions: the arm as told, the sleeve, the hand's direction, how all this moved, the force, the time, which robot."""
 
@@ -176,14 +184,17 @@ def layers(w, seen):
 
 def runner(pipe, number, first):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
-    env = SleeveOn(number, n=first)
+    import mujoco
+    assert mujoco.__version__ == '4.2.0', 'the simulation runs on MuJoCo ' + mujoco.__version__
+    scene, sees, does = task()
+    env = scene(number, n=first)
     seen, new = env.reset()[0], True
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
-        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, see()), np.float32), np.zeros((n, 3), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
+        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, sees), np.float32), np.zeros((n, does), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
         for i in range(n):
-            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(3)
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(does)
             seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
             new = over or out
             if info:
@@ -227,13 +238,22 @@ def main():
     a.add_argument('--threads', type=int, default=4)
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--save', type=int, default=500_000)
+    a.add_argument('--python', help='the Python of the processes with the simulation, where torch and MuJoCo 4.2.0 are not in the same one; needs PYTHONPATH=.')
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='card 417: bodies as thick as US adults have them')
+    a.add_argument('--task', default='sleeve on', choices=('sleeve on', 'sleeve off'))
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a = a.parse_args()
     from tools.compare import sizes
-    sizes.choose('sleeve on', a.sizes)
-    os.environ['ASSISTIVE_RL_SLOW'] = a.slow
+    sizes.choose(a.task, a.sizes)
+    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'] = a.slow, a.task
+    scene, sees, does = task()
+    assert a.task == 'sleeve on' or a.sizes == 'usual', 'sleeve off: not made for real sizes yet'
     import multiprocessing as mp
+    if a.python:
+        from multiprocessing import spawn
+        spawn.set_executable(a.python)
+        usual = spawn.get_preparation_data
+        spawn.get_preparation_data = lambda name: {k: v for k, v in usual(name).items() if k != 'sys_path'}      # it finds its own packages
 
     import torch
     from stable_baselines3 import PPO
@@ -248,7 +268,7 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            space, self.pipes = SleeveOn(0), []
+            space, self.pipes = scene(0), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
                 mp.get_context('spawn').Process(target=runner, args=(there, i, first), daemon=True).start()
@@ -292,7 +312,7 @@ def main():
                 env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
             with torch.no_grad():
                 O = even(S)
-                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, see()), torch.as_tensor(A.reshape(-1, 3)))
+                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, sees), torch.as_tensor(A.reshape(-1, does)))
                 V, L, last = V.reshape(n, -1), L.reshape(n, -1), self.policy.predict_values(even(np.stack(seen)))
                 for k, c in enumerate(cut):                                                               # the time was out: what would still have come
                     for t, x in c:
@@ -300,7 +320,7 @@ def main():
             for t in range(n):
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
-            env.obs_rms.update(S.reshape(-1, see()))
+            env.obs_rms.update(S.reshape(-1, sees))
             self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps
