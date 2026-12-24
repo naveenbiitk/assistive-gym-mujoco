@@ -38,10 +38,13 @@ def changes_of(task):
 def setup(task, change):
     """In every worker, before the task's modules build a scene."""
     import mujoco
-    name, _, v = change.partition('=')
+    also = dict(c.split('=') for c in change.split('+')[1:])            # 'weight=2+stretch=0.5': two numbers, only for what was looked up after the table
+    name, _, v = change.split('+')[0].partition('=')
     v = float(v or 1)
     if name == 'nothing':
         name, v = 'friction', 1.001
+    stretch = float(also.get('stretch', v if name == 'stretch' else 0))
+    step = float(also.get('step', v if name == 'step' else 0))
     build = mujoco.MjSpec.compile
 
     def compile(self, *a, **k):
@@ -50,10 +53,10 @@ def setup(task, change):
             m.opt.cone, m.opt.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 100.0
             edge = [e for e in range(m.neq) if m.eq_type[e] == mujoco.mjtEq.mjEQ_FLEX]
             assert edge
-            if name == 'stretch':                                       # an edge gives (1-d)/d under a load, so this makes it v times as stiff at every time step
+            if stretch:                                                 # an edge gives (1-d)/d under a load, so this makes it v times as stiff at every time step
                 for e in edge:
                     d = m.eq_solimp[e, :2]
-                    m.eq_solimp[e, :2] = d / (d + (1 - d) / v)
+                    m.eq_solimp[e, :2] = d / (d + (1 - d) / stretch)
             SEEN.update(cloth_friction=round(float(m.flex_friction[0, 0]), 5), cloth_kg=round(float(sum(m.body_mass[b] for b in set(m.flex_vertbodyid.tolist()))), 5),
                         edge_d=round(float(m.eq_solimp[edge[0], 1]), 5), bend_n_per_m=round(float(m.tendon_stiffness.max()), 4) if m.ntendon else 0)
         return m
@@ -69,12 +72,12 @@ def setup(task, change):
                 setattr(self, attribute, getattr(type(self), attribute) * v)
                 usual(self)
             Sleeve.__init__ = init
-        if name == 'step':
-            DressingEnv.N_SUBSTEPS, DressingEnv.TIME_STEP = round(DressingEnv.N_SUBSTEPS / v), DressingEnv.TIME_STEP * v
-    elif name == 'step':
+        if step:
+            DressingEnv.N_SUBSTEPS, DressingEnv.TIME_STEP = round(DressingEnv.N_SUBSTEPS / step), DressingEnv.TIME_STEP * step
+    elif step:
         import importlib
         scene = importlib.import_module('tools.bib_place.scene' if task == 'bib' else 'tools.blanket_cover.scene')
-        scene.SUBSTEPS, scene.DT = round(scene.SUBSTEPS / v), scene.DT * v
+        scene.SUBSTEPS, scene.DT = round(scene.SUBSTEPS / step), scene.DT * step
     from assistive_mujoco.core.sim import Simulator
     init_sim = Simulator.__init__
 
@@ -86,7 +89,7 @@ def setup(task, change):
 
 
 def way_of(task, change):
-    name, _, v = change.partition('=')
+    name, _, v = change.split('+')[0].partition('=')
     if name == 'nothing':
         name, v = 'friction', 1.001
     key = dict(friction='friction', weight='density').get(name)

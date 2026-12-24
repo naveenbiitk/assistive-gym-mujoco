@@ -8,6 +8,8 @@ from math import comb
 
 NAMES = {'base': 'unchanged', 'nothing': 'nothing (friction times 1.001)', 'friction=0.5': 'friction, half', 'friction=1.5': 'friction, 1.5 times', 'weight=0.5': 'weight, half', 'weight=2': 'weight, double',
          'stretch=0.5': 'stretching, half as stiff', 'stretch=2': 'stretching, twice as stiff', 'bend=0.5': 'bending, half as stiff', 'bend=2': 'bending, twice as stiff', 'mattress=0.6': 'mattress 0.6', 'mattress=1.5': 'mattress 1.5', 'step=0.5': 'time step, half'}
+# looked up after the table, at values that were measured or to take two effects apart
+NAMES.update({'friction=1.25': 'friction, 1.25 times', 'weight=1.5': 'weight, 1.5 times', 'weight=1.3333': 'weight, 1.33 times', 'stretch=10': 'stretching, ten times as stiff', 'stretch=10+step=0.5': 'stretching, ten times as stiff, time step half', 'weight=2+stretch=0.5': 'weight, double, but as stretchy as before'})
 TASKS = ('sleeve on', 'sleeve off', 'bib', 'blanket', 'towel')
 
 
