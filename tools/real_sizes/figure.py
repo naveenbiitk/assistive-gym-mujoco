@@ -52,10 +52,7 @@ def main():
                     dot(X(p[s]), y + 3, c)
             if 'real' in p:                                              # the number of the real sizes, on the side where nothing is
                 side = -1 if p['real'] <= p.get('usual', 101) else 1
-                if side < 0 and p['real'] < 9:
-                    text(X(max(p.values())) + 12, y + 3, '%.0f' % p['real'], font(9), SOFT)
-                else:
-                    text(X(p['real']) + 12 * side, y + 3, '%.0f' % p['real'], font(9), SOFT, 'rm' if side < 0 else 'lm')
+                text(X(p['real']) + 12 * side, y + 3, '%.0f' % p['real'], font(9), SOFT, 'rm' if side < 0 else 'lm')
             y += ROW
     for v in (0, 25, 50, 75, 100):
         text(X(v), y + 8, '%d %%' % v, font(9), SOFT, 'mm')
