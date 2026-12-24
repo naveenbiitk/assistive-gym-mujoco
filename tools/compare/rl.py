@@ -231,7 +231,8 @@ def main():
         step_wait = close = set_attr = env_method = step_async
 
     class Apart(PPO):
-        def collect_rollouts(self, env, callback, buffer, n):
+        def collect_rollouts(self, env, callback, rollout_buffer, n_rollout_steps):
+            buffer, n = rollout_buffer, n_rollout_steps
             self.policy.set_training_mode(False)
             buffer.reset()
             callback.on_rollout_start()
