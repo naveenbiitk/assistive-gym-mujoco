@@ -10,7 +10,7 @@ Good: the whole middle ring at least 60 % up the upper arm at the end, never mor
 """
 import numpy as np
 
-from tools.tuned_script.run import FIELDS, HAND, WRONG, begin, good, teacher_with
+from tools.tuned_script.run import FIELDS, HAND, WRONG, good, teacher_with
 
 START = 'look=12|fit=0.08|thick=1|keep=1|longer=100'                    # of the scene, for all; keep: thick arms get the turn at the elbow like everybody else (card 411)
 OURS = 'hand|thread=0.08|by_length=1|climb=0.04|on=0.1|ring=1|shift=0.15|room=0.08|hold=8|sway=0.03|see=0.05|ease=0.05|' + START
@@ -76,7 +76,7 @@ def method(name, u, way, person, robot=''):
 def start(robot, cond, person, name='script'):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts."""
     from tools.compare import sizes
-    env, way, size = begin(robot, sizes.scene(robot, cond, person), OURS + sizes.start(), person, HAND)
+    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person), OURS, person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])

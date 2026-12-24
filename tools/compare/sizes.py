@@ -5,6 +5,8 @@ Every person of the comparison keeps their number, height, posture, robot and me
 """
 import os
 
+import numpy as np
+
 REAL = 'real'
 PARTS = ('arms', 'trunk', 'legs', 'neck', 'shoulders')
 BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'bib': 'real', 'blanket': 'real', 'towel': 'real'}      # the usual body of each task
@@ -55,6 +57,24 @@ def start():
     return '|settle=1' if chosen() == REAL else ''
 
 
+def begin(robot, cond, way, person, x):
+    """The scene's start for the sleeves. The sleeve hangs at a fixed place in the air, and a thick arm that comes to rest beside the trunk can reach there: then no posture keeps the gripper
+    5 cm away. For such a person it hangs 4, 8 ... or 20 cm further in front, for every method alike."""
+    from tools.tuned_script.run import begin as usual
+    if chosen() != REAL:
+        return usual(robot, cond, way, person, x)
+    from assistive_mujoco.envs.agents.robot import InitialPoseError
+    from tools.tuned_script.run import env_of
+    u = env_of(robot, cond).unwrapped
+    for k in range(6):
+        u.in_front = 0.04 * k
+        try:
+            return usual(robot, cond, way + start(), person, x)
+        except InitialPoseError:
+            if k == 5:
+                raise
+
+
 def finer(step):
     """Another physics step (s) for this process, before any scene is built; a control step stays 0.1 s."""
     if not step:
@@ -99,10 +119,13 @@ def _make(env_id, cond, person):
     def make_human(cls, *a, **k):
         h = base.make_human.__func__(cls, *a, **k)
         return Sized(h.live_joints, h.pose, BodySize(), delta)
+    def init_robot_pose(self, pos, quat, goals, *a, **k):
+        more = np.array([0.0, -getattr(self, 'in_front', 0.0), 0.0])
+        return base.init_robot_pose(self, pos + more, quat, [(goals[0][0] + more, goals[0][1]), *goals[1:]], *a, **k)
     name = '%s_real_%d_%s' % (base.__name__, person, 'moves' if cond is None else cond[0].replace('+', 'P').replace('-', 'M').replace(' ', '_'))
     for m in [m for m in cache if '_real_' in str(m[1])]:               # one person's model in memory
         del cache[m]
-    cls = type(name, (base,), dict(make_human=classmethod(make_human), __qualname__=name, __module__=__name__))
+    cls = type(name, (base,), dict(make_human=classmethod(make_human), init_robot_pose=init_robot_pose, __qualname__=name, __module__=__name__))
     if cond is not None:
         return gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
     usual = motion.base_class                                           # the elbow that bends during the pull
