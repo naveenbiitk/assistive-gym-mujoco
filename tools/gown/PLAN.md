@@ -170,3 +170,6 @@ Marks, fixed before step 1 is run (the first eight of the 36 people were used to
 2. Good = both sleeves at least 60 % up the upper arm while held, locked, both sleeves still above the elbow all the 10 s after letting go, never more than 15 N. Not more than 5 points under the old strap with the same force allowed.
 
 **Test:** the arms, once, on 120 new people 518100-518219, when both marks are met in step 2.
+
+**Step 2 again, 23 December, 22:25, before it was run.** With the arms, mark 1 was met and mark 2 missed (83 against 94 %). Two changes: the tips meet 3 cm higher, level with the corners (`meet_up=0.03`; on four of the people the force while locking fell by 1.1 to 1.6 N), and when the tips stop coming nearer for 3 s they go half way back and try again a little higher or lower.
+Run once on 72 new practice people 518300-518371, two Sawyer arms, beside the old strap with the same force allowed. The marks stay as they are. If both are met, the test follows on 518100-518219. If not, the result is recorded and the old strap stays.

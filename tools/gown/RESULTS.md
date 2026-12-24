@@ -165,3 +165,15 @@ True friction, tube body, MuJoCo 4.2.0, Nano, tabs of 7 cm, all three on the sam
 Both marks are met: the lock closes and holds for at least 90 % of those whose sleeves are up, and good is not more than 5 points under the old strap with the same force allowed (it is 11 points over, 5 people against 1, p = 0.22, so no proven gain).
 The magnets carried at most 1.6 N of the 6 N they hold and never opened. The old strap closes by itself, so it needs no pull at the end; the lock presses harder (median 9.2 against 6.9 N). At 10 N the lock would lose 9 people.
 The sleeves rest at the same height after 10 s (median 49 against 51 % of the upper arm).
+
+## Step 2: two Sawyer arms, the same 36 people
+
+Tabs of 9 cm, script stops at 13 N, otherwise as step 1. Rows: `results/lock_arms36.csv`, `results/lock_hands36_tab9.csv`.
+
+| | sleeves up while held | closed, of those up | good, limit 15 N | good, limit 10 N | most on anybody |
+|---|---|---|---|---|---|
+| old strap, two arms | 94 % (34/36) | 100 % (34/34) | 94 % (34/36) | 61 % (22/36) | 12.6 N |
+| lock, two arms | 89 % (32/36) | 94 % (30/32) | 83 % (30/36) | 58 % (21/36) | 12.9 N |
+| lock, ideal hands, 9 cm | 92 % (33/36) | 100 % (33/33) | 92 % (33/36) | 69 % (25/36) | 13.5 N |
+
+Mark 1 is met (94 %), mark 2 is not: good is 11 points under the old strap (6 more than allowed). Two people did not lock because the tips stopped 1 and 2 mm short of where the magnets catch; the other four did not get both sleeves up, before the lock begins.

@@ -13,7 +13,8 @@ from tools.gown.robots import ArmDresser
 from tools.gown.scene import SIDES
 
 TIP, CATCH, HOLD, GRAMS = 0.006, 0.008, 6.0, 12.0             # half the thickness of a tip (m), the gap at which the magnets catch (m), what they hold (N), the weight of a tab: as in tools/bib_place/scene.py
-LOCK = dict(tab=0.09, magnet=HOLD, short=0.02, vlock=0.05, lock_time=15.0, meet=0.02)     # length of a tab (m); how far from the middle the tips wait (m); their speed (m/s); s; how far behind the corners' place they meet (m)
+LOCK = dict(tab=0.09, magnet=HOLD, short=0.02, vlock=0.05, lock_time=25.0, meet=0.02, meet_up=0.03, again=3.0)
+# length of a tab (m); how far from the middle the tips wait (m); their speed (m/s); s; how far behind and above the corners' place they meet (m); after so long without coming nearer they go apart and try again (s)
 
 
 class Locked:
@@ -93,9 +94,9 @@ class Locked:
             if at >= 1 and behind() < 0.02 or self.t > last + 20 and self.behind_neck() or self.t > last + 30 or self.stuck():
                 break
         self.phase = 'lock'
-        start, share, off = {s: self.tip(s) for s in SIDES}, 0.0, {s: np.zeros(3) for s in SIDES}
+        start, share, off, best, last, up, self.locks = {s: self.tip(s) for s in SIDES}, 0.0, {s: np.zeros(3) for s in SIDES}, 1.0, self.t, w['meet_up'], 1
         for _ in range(int(w['lock_time'] * 10)):
-            meet = self.neck_at() + [0, w['back'] + w['meet'], w['high2']]
+            meet = self.neck_at() + [0, w['back'] + w['meet'], w['high2'] + up]
             for s in SIDES:
                 a, out = self.arm(s), 1 if s == 'left' else -1
                 want = start[s] + share * (meet + [out * TIP, 0, 0] - start[s])
@@ -111,6 +112,13 @@ class Locked:
                 share = min(1.0, share + w['vlock'] * 0.1 / max(np.linalg.norm(start[s] - meet) for s in SIDES) * self.pace())
             if self.caught or self.stuck():
                 break
+            near = float(np.linalg.norm(self.tip('left') - self.tip('right')))
+            if near < best - 0.002:
+                best, last = near, self.t
+            elif w['again'] and share > 0.7 and self.t > last + 10 * w['again']:             # it will not close here: half way back, and then a little higher or lower
+                self.locks += 1
+                share, best, last, up = 0.6, 1.0, self.t, w['meet_up'] + (0.015 if self.locks % 2 == 0 else -0.015)
+                off = {s: np.zeros(3) for s in SIDES}
         self.gap = self.g.neck_gap()
         for _ in range(5):
             self.step()
