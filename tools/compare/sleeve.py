@@ -5,7 +5,8 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - shoulder, elbow and wrist, all wrong by the same 2 cm in a random direction
 - the robot's own joints and hand
 - the sleeve: its opening, its middle, how far up the arm it is
-- the force of the cloth
+- the force of the cloth, not that of the robot's own arm on the person
+- the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
 """
 import numpy as np
@@ -91,7 +92,8 @@ def episode(job, watch=None):
     row = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error='')
     try:
         env, way, size = start(robot, cond, person, name)
-        u = env.unwrapped
+        u, e = env.unwrapped, np.random.default_rng([341, person]).normal(size=3)
+        u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
         m = method(name, u, way, person, robot)
         while True:
             _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))

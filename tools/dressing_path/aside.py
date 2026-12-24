@@ -9,11 +9,15 @@ import numpy as np
 
 def push(u, room, gain=4.0):
     """Joint movement (rad) that takes the arm's links away from the person where they are closer than ``room`` (m): the push of every
-    close pair, as the joints feel it. The hand's own geoms are left out: the hand has to be close."""
+    close pair, as the joints feel it. The hand's own geoms are left out: the hand has to be close.
+    ``u.told_wrong`` (m, three numbers), where it is set: the robot takes the person to be so far from where the person is (cards 389, 422)."""
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
     hand, seg, J, dq = m.site_bodyid[u.ee_site], np.zeros(6), np.zeros((3, m.nv)), np.zeros(len(dof))
     links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]] not in (0, m.body_weldid[hand])]
     H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
+    wrong = u.__dict__.get('told_wrong')
+    wrong = np.zeros(3) if wrong is None else wrong
+    d.geom_xpos[H] += wrong
     for g in links:
         near = H[np.linalg.norm(d.geom_xpos[H] - d.geom_xpos[g], axis=1) < m.geom_rbound[H] + m.geom_rbound[g] + room]
         best, at = room, None
@@ -29,6 +33,7 @@ def push(u, room, gain=4.0):
         mujoco.mj_jac(m, d, J, None, at[:3], m.geom_bodyid[g])
         Jn = (n / np.linalg.norm(n)) @ J[:, dof]
         dq += (room - best) * Jn / (Jn @ Jn + 0.02)
+    d.geom_xpos[H] -= wrong
     return gain * dq
 
 
