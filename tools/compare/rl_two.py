@@ -54,6 +54,14 @@ def settled_once(settle):
     return settled
 
 
+def looks_late(look):
+    """What the bib covers counts only after the hands have let go: before that nobody has to look."""
+    def late(self):
+        return (0.0, 0.0) if self.bib.sim.data.eq_active[self.bib.grips[0]] else look(self)
+    late.once = True
+    return late
+
+
 class Senses:
     def __init__(self, scene, pair):
         self.eyes, pairs, self.count = Eyes(scene), PAIRS[pair.split()[0]], 0
@@ -133,6 +141,7 @@ class TwoHands(gym.Env):
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
         bib.Forces = lying.Forces = QuickForces
+        bib.View.look = bib.View.look if hasattr(bib.View.look, 'once') else looks_late(bib.View.look)
         lying.settle = lying.settle if hasattr(lying.settle, 'once') else settled_once(lying.settle)
         self.order, self.seen = threading.Semaphore(0), threading.Semaphore(0)
 
