@@ -143,12 +143,14 @@ class TwoHands(gym.Env):
         bib.Forces = lying.Forces = QuickForces
         bib.View.look = bib.View.look if hasattr(bib.View.look, 'once') else looks_late(bib.View.look)
         lying.settle = lying.settle if hasattr(lying.settle, 'once') else settled_once(lying.settle)
+        self.lately, self.rng = dict.fromkeys(PAIRS[task], 0.0), np.random.default_rng([416, number, n])
         self.order, self.seen = threading.Semaphore(0), threading.Semaphore(0)
 
     def reset(self, *, seed=None, options=None, pair=None, person=None):
         assert self.thread is None or not self.thread.is_alive(), 'the last run is not over'
         pairs = PAIRS[self.task]
-        self.pair = pair or pairs[self.n % len(pairs)]
+        miss = np.array([1.1 - self.lately[p] for p in pairs])           # the place that goes worst is practised most
+        self.pair = pair or pairs[self.rng.choice(len(pairs), p=miss / miss.sum())]
         self.person = person or self.first + (self.n // len(pairs)) % self.block
         self.n += 1
         self.scene, self.row, self.steps, self.last = None, None, 0, None
@@ -212,6 +214,7 @@ class TwoHands(gym.Env):
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
         r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
         self.at = at
+        self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
         done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
 
