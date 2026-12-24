@@ -105,7 +105,8 @@ def _make(env_id, cond, person):
 
     class Sized(variants.VariantHuman):
         def _size(self, gender):
-            self.size = BodySize(shape='real', height_scale=height, **dict(zip(PARTS, body(person, gender))))
+            only = os.environ.get('ASSISTIVE_PARTS')                    # a check: only these parts of the sleeve's person are as thick as the tables say, e.g. 'arms'
+            self.size = BodySize(shape='real', height_scale=height, **{k: v for k, v in zip(PARTS, body(person, gender)) if not only or k in only.split(',')})
 
         def add_to_scene(self, spec, gender):
             self._size(gender)
