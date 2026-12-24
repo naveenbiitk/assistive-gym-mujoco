@@ -29,7 +29,7 @@ Runs **once**, on people 500000 to 500299, for every method and all five cloth t
 One machine for all of it, one commit, nothing else running on it. About 30 hours of one core for table A, 4 hours with 8 workers; twice that with both bodies. With US adults' sizes: the same commands with `--sizes real` (card 423), and `in_bed=True` for blanket and towel (card 424), or very thick people fall out of bed.
 
 ```
-export ASSISTIVE_FRICTION=true
+mkdir final; export ASSISTIVE_FRICTION=true
 python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve on"  --methods "$ON"  --out final/sleeve_on.csv
 python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve off" --methods "$OFF" --out final/sleeve_off.csv
 export ASSISTIVE_BODY=real

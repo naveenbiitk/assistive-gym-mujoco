@@ -113,8 +113,8 @@ Every line is a sentence for the methods or limits part, in plain words. None ma
 
 1. All methods start from the same scene, chosen by the script's own rule: where the robot stands, how its arm is folded and how the sleeve hangs.
 2. Every method is told where the person is, 2 cm wrong in one direction for the whole body; the shape of the body is known exactly.
-3. The script, the planner and the learned methods also see the cloth and feel the exact force of the cloth on the person, which no real robot can measure today. The simple controller does neither.
-4. The script and the learned methods keep the robot's links off the person; the simple controller only leads the hand.
+3. The script, the planner and the learned methods also see the cloth and feel the exact force of the cloth on the person, which no real robot can measure today. The simple controller feels nothing and sees only the front edge of the blanket and the towel.
+4. Every method but the fixed path keeps the robot's links off the person by the same rule; in the sleeve tasks that rule is a large part of what a script gains (17 points for ours).
 5. Runs used for tuning: a few hundred for each simple controller, several thousand for each script, about 5,100 for the controller that foresees, 1,100 for the planner, 2.2 million steps for PPO. @@TUNEPAPER@@
 6. The planner stands still for 2 s; in our program a plan takes 4.5 s usually and up to 29 s.
 7. The sleeve counts as on while the robot still holds it. Ten seconds after letting go it was in place for none of 100 people.
@@ -126,8 +126,8 @@ Every line is a sentence for the methods or limits part, in plain words. None ma
 Whether the paper's main table uses the usual body or US adults' sizes is Naveen's decision and stays open. What this check adds:
 
 - **On the usual body the comparison can be made fair now.** Every method was made and tuned on it.
-- **On real sizes it cannot yet.** Only the simple controller (its own search, card 423) and the scripts (cards 411, 418) were tuned there. PPO, the taught networks, the planner and the small controller never met such an arm. They
-  would lose for lack of practice, not because the idea is worse. As the main table it needs their training on real sizes first.
+- **On real sizes it cannot yet.** Only the simple controller (its own search, card 423) and the scripts (cards 411, 418) were tuned there. PPO, the taught networks, the planner and the small controller were not. If
+  one of them loses there, nobody can say whether the idea is worse or only the practice is missing. As the main table it needs their training or tuning on real sizes first.
 - **As a second table it is fine** with one sentence: "only the simple controller and the scripts were tuned on these bodies". Card 423's test on new people is running; its practice says that every method loses much there (sleeve on, 30
   people: simple 4, script 17, planner 19).
 - **Never pick the body after seeing the final numbers.** Both tables come from the same run order and are both printed.

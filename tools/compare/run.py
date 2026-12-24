@@ -108,9 +108,11 @@ def main():
     assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
     note, made, have = a.out + '.txt', made_by(a.task, a.final), set()
     if os.path.exists(a.out):
+        with open(a.out, 'rb+') as f:                                   # a line that was cut off when it stopped is not a row
+            f.truncate(f.read().rfind(b'\n') + 1)
         with open(a.out) as f:
             R = csv.DictReader(f)
-            assert tuple(R.fieldnames or ()) == FIELDS, '%s has other columns: another file, please' % a.out
+            assert tuple(R.fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
             have = {key_of(r['task'], r['method'], r['cond'], r['person']) for r in R if r['task'] == a.task}
     before = json.load(open(note)) if os.path.exists(note) else []
     assert not (a.final and before) or all(b[k] == made[k] for b in before for k in ('commit', 'machine', 'mujoco', 'friction', 'body')), 'the rows so far were made by other code or on another machine'
