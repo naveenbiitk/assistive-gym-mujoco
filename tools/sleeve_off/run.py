@@ -212,7 +212,8 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         side = (0, 0, 1)
         if along @ ua > 0.3 and ((cuff - e) @ ua).min() > -0.06:
             outer = np.cross(ua, along)
-            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
+            wrong = u.__dict__.get('told_wrong')
+            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos - (0 if wrong is None else wrong))) / np.linalg.norm(outer)      # the chest is where it is told too
             side = outer
         else:
             around = 0.0
