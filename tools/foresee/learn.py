@@ -10,31 +10,31 @@ import numpy as np
 
 from tools.foresee.net import QUANTILES, Many, Net, goals
 
-CLOTH, MOST, ROBOT, PLACE = 7, 14, 16, -13                             # columns of the senses: cloth N / 5 now, its largest in the last second, the robot's own arm N / 5, place * 5
+CLOTH, MOST, ROBOT, PLACE = 7, 14, 16, -19                             # columns of the senses: cloth N / 5 now, its largest in the last second, the robot's own arm N / 5, place * 5
 
 
 class Tried:
     """What was tried, one line for every move that was followed: senses, move, what came of it, which choice, which person."""
 
     def __init__(self, folders):
-        X, F, who = [], [], []
+        X, Q, F, who = [], [], [], []
         for f in sorted(p for d in folders.split(',') for p in glob.glob(os.path.join(d, '*.npz'))):
             z = np.load(f)
             if len(z['X']):
-                X.append(z['X']), F.append(z['F']), who.append(np.full(len(z['X']), int(f.split('_')[-1][:-4])))
-        self.X, F, who = np.concatenate(X), np.concatenate(F), np.concatenate(who)
+                X.append(z['X']), Q.append(z['Q']), F.append(z['F']), who.append(np.full(len(z['X']), int(f.split('_')[-1][:-4])))
+        self.X, Q, F, who = np.concatenate(X), np.concatenate(Q), np.concatenate(F), np.concatenate(who)
         self.choice, self.move = np.nonzero(np.isfinite(F[:, :, 0, 0]))
-        self.F, self.who, self.n = F[self.choice, self.move], who[self.choice], F.shape[1]
+        self.Q, self.F, self.who, self.n = Q[self.choice, self.move], F[self.choice, self.move], who[self.choice], F.shape[1]
         self.goal = goals(self.F, self.X[self.choice, PLACE] / 5)
         self.peak, self.way = np.expm1(self.goal[:, 0]), self.goal[:, -1] / 10
 
     def rows(self, k=slice(None)):
-        return np.concatenate([self.X[self.choice[k]], np.eye(self.n, dtype=np.float32)[self.move[k]]], 1)
+        return np.concatenate([self.X[self.choice[k]], np.eye(self.n, dtype=np.float32)[self.move[k]], 10 * self.Q[k]], 1)
 
     def few(self, some):
         import copy
         o = copy.copy(self)
-        for k in ('choice', 'move', 'F', 'who', 'goal', 'peak', 'way'):
+        for k in ('choice', 'move', 'Q', 'F', 'who', 'goal', 'peak', 'way'):
             setattr(o, k, getattr(self, k)[some])
         return o
 

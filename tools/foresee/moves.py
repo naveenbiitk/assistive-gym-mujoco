@@ -115,6 +115,34 @@ class Ahead:
         return out
 
 
+class Joints:
+    """Where the robot's own arm would go with each move: worked out from its joints alone, with the person where the robot is told the person is. No cloth, no forces, so a real robot can do it.
+    For every move the smallest distance (m, at most 15 cm) of its links from the person in the next second, and that at the end of it."""
+
+    def __init__(self, u, t):
+        self.u, self.t = u, t
+
+    def room(self, moves):
+        from tools.dressing_path.starts import Ahead as Kinematic
+        u, t, out = self.u, self.t, np.full((len(MOVES), 2), np.nan, np.float32)
+        q = u.sim.data.qpos[u.robot_qadr].copy()
+        a = Kinematic(u, q)
+        a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
+        for m in moves:
+            a.sim.data.qpos[u.robot_qadr] = q
+            a.iteration = u.iteration
+            a.now()
+            c = Mover.__new__(Mover)
+            c.__dict__.update({k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in t.__dict__.items()}, env=a, ring=False, move=m)
+            r = []
+            for k in range(STEPS):
+                a.go(c.action())
+                if k % 3 == 0:
+                    r.append(a.clear())
+            out[m] = min(r), r[-1]
+        return out
+
+
 class Senses:
     """What every method gets, as numbers in the arm's own directions, with a short memory. ``see`` after every step, ``now`` before a choice."""
 
@@ -134,8 +162,8 @@ class Senses:
         self.past = self.past[-14:] + [self.raw()]
 
     def room(self, most=0.15):
-        """Smallest distance (m) of the robot's links, without its hand, from the person where the robot is told the person is."""
-        u, m, d, x, seg = self.u, self.u.sim.model, self.u.sim.data, most, np.zeros(6)
+        """Smallest distance (m) of the robot's links, without its hand, from the person where the robot is told the person is; the way from there to the robot, and the place, from the hand."""
+        u, m, d, x, seg, at = self.u, self.u.sim.model, self.u.sim.data, most, np.zeros(6), None
         hand = m.body_weldid[m.site_bodyid[u.ee_site]]
         H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
         was = d.geom_xpos[H].copy()
@@ -143,9 +171,14 @@ class Senses:
         for g in u.robot_geoms:
             if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]] not in (0, hand):
                 for h in H[np.linalg.norm(d.geom_xpos[H] - d.geom_xpos[g], axis=1) < m.geom_rbound[H] + m.geom_rbound[g] + x]:
-                    x = min(x, mujoco.mj_geomDistance(m, d, int(g), int(h), x, seg))
+                    y = mujoco.mj_geomDistance(m, d, int(g), int(h), x, seg)
+                    if y < x:
+                        x, at = y, seg.copy()
         d.geom_xpos[H] = was
-        return x
+        if at is None:
+            return x, np.zeros(3), np.zeros(3)
+        n = (at[:3] - at[3:]) * (1 if x > 0 else -1)
+        return x, n / max(np.linalg.norm(n), 1e-6), at[:3] - d.site_xpos[u.ee_site]
 
     def now(self):
         from tools.dressing_path.ring import ring_up
@@ -154,6 +187,7 @@ class Senses:
         A = np.array(t.axes())
         x, bent = p[-1], bend(s, e, w)
         self.first = bent if self.first is None else self.first
+        room, away, near = self.room()
         ago = lambda k: p[max(0, len(p) - 1 - k)]                                                        # noqa: E731
         cloth = [q['cloth'] for q in p]
         v = [t.phase(), u.iteration / 100, t.held / 20, t.eased * 20, t.extra * 10, *(t.beside / SIDE),
@@ -162,6 +196,6 @@ class Senses:
              *(5 * A @ (x['ee'] - e)), *(5 * A @ (x['ee'] - w)), *(5 * A @ (x['ee'] - s)), *(5 * A @ (x['middle'] - e)),
              *(20 * A @ (x['ee'] - ago(3)['ee'])), *(20 * A @ (x['middle'] - ago(3)['middle'])), *(20 * A @ (x['ee'] - ago(10)['ee'])), *(20 * A @ (x['middle'] - ago(10)['middle'])),
              10 * A[0][2], bent / 50, (bent - self.first) / 10, raised(s, e) / 50, np.linalg.norm(e - w) * 5, np.linalg.norm(s - e) * 5, (t.size or 0.04) * 25,
-             x['place'] * 5, (x['place'] - ago(5)['place']) * 20, up_the_arm(u.sleeve_state), ring_up(u)[0], self.room() * 10, *(20 * A @ t.last_err),
+             x['place'] * 5, (x['place'] - ago(5)['place']) * 20, up_the_arm(u.sleeve_state), ring_up(u)[0], *(A @ away), *(3 * A @ near), room * 10, *(20 * A @ t.last_err),
              *[float(self.robot == r) for r in self.robots]]
         return np.array(v, np.float32)

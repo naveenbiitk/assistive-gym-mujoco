@@ -16,9 +16,9 @@ def goals(F, now, steps=10):
     return np.stack([np.log1p(peak), *[(peak > o).astype(float) for o in OVER], 10 * np.clip(F[..., steps - 1, 2] - now, -0.1, 0.2)], -1).astype(np.float32)
 
 
-def with_move(X, n):
-    """Every row of senses once with each of n moves: (rows * n, senses + n)."""
-    return np.concatenate([np.repeat(X, n, 0), np.tile(np.eye(n, dtype=np.float32), (len(X), 1))], 1)
+def with_move(x, q):
+    """One choice: the senses once with each move, and where the robot's own arm would go with it (moves, 2)."""
+    return np.concatenate([np.repeat(x[None], len(q), 0), np.eye(len(q), dtype=np.float32), 10 * q], 1)
 
 
 def relu(x):

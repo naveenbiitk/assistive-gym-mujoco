@@ -44,7 +44,7 @@ def choose(peak, far, limit=LIMIT, careful=False, gain=0.002, soft=False):
 def watched(job):
     from tools.compare import sleeve
     from tools.dressing_path.ring import ring_up
-    from tools.foresee.moves import MOVES, STEPS, Senses, mover, place
+    from tools.foresee.moves import MOVES, STEPS, Joints, Senses, mover, place
     from tools.tuned_script import run as script
     robot, cond, drive, person, out = job
     row, t0 = dict(robot=robot, cond=cond, drive=drive, person=person, up=0.0, peak_n=99.0, good=0, error=''), time.time()
@@ -52,7 +52,7 @@ def watched(job):
         env, way, _ = sleeve.start(robot, cond, person)
         u = env.unwrapped
         t = mover(u, way, person)
-        eyes, rng, X, M, K, all_ = Senses(u, t, ROBOTS), np.random.default_rng([391, person]), [], [], [], []
+        eyes, arm, rng, X, Q, M, K, all_ = Senses(u, t, ROBOTS), Joints(u, t), np.random.default_rng([391, person]), [], [], [], [], []
         eyes.see()
         n, other, act, every = 0, 0, np.ones(1), 3 if drive == 'watch' else STEPS
         for k in range(u.EPISODE_STEPS):
@@ -61,7 +61,7 @@ def watched(job):
                     if drive == 'mixed':
                         t.move = int(rng.integers(len(MOVES))) if rng.random() < 0.6 else 0
                     other += t.move > 0
-                    X.append(eyes.now()), M.append(t.move), K.append(k)
+                    X.append(eyes.now()), Q.append(arm.room([t.move])), M.append(t.move), K.append(k)
                 n += 1
             elif drive == 'mixed':
                 t.move = 0
@@ -77,7 +77,7 @@ def watched(job):
         s = A[:, :2].sum(1)
         row.update(up=round(ring_up(u)[0], 3), peak_n=round(float(s.max()), 2), cloth_n=round(float(A[:, 0].max()), 2), robot_n=round(float(A[:, 1].max()), 2), at=int(s.argmax()) + 1, other=other, choices=len(M))
         row['good'] = int(script.good(row['up'], row['peak_n']))
-        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (drive, person)), X=np.array(X)[keep], F=F, M=np.array(M)[keep], K=np.array(K)[keep])
+        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (drive, person)), X=np.array(X)[keep], Q=np.array(Q)[keep], F=F, M=np.array(M)[keep], K=np.array(K)[keep])
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
@@ -91,7 +91,7 @@ def episode(job):
     from tools.compare import sleeve
     from tools.dressing_path.ring import ring_up
     from tools.foresee.net import Many, with_move
-    from tools.foresee.moves import EVERY, MOVES, NAMES, STEPS, Ahead, Senses, mover
+    from tools.foresee.moves import EVERY, MOVES, NAMES, STEPS, Ahead, Joints, Senses, mover
     from tools.tuned_script import run as script
     robot, cond, drive, person, out = job
     kind, *more = drive.split(':')
@@ -102,17 +102,17 @@ def episode(job):
         env, way, _ = sleeve.start(robot, cond, person)
         u = env.unwrapped
         t = mover(u, way, person)
-        ahead, eyes, rng = Ahead(u, t), Senses(u, t, ROBOTS), np.random.default_rng([391, person])
-        X, F, M, K, most, peak, at, n, other, act = [], [], [], [], np.zeros(2), 0.0, 0, 0, 0, np.ones(1)
+        ahead, eyes, arm, rng = Ahead(u, t), Senses(u, t, ROBOTS), Joints(u, t), np.random.default_rng([391, person])
+        X, Q, F, M, K, most, peak, at, n, other, act = [], [], [], [], [], np.zeros(2), 0.0, 0, 0, 0, np.ones(1)
         eyes.see()
         for k in range(u.EPISODE_STEPS):
             if t.thread is None and n % EVERY == 0 and not (k > 60 and not np.any(act)):
-                x = eyes.now()
+                x, q = eyes.now(), arm.room(range(len(MOVES)))
                 ahead.keep()
                 f = np.full((len(MOVES), STEPS, 3), np.nan)
                 f[0] = ahead.follow(0)
                 if net:
-                    says = net(with_move(x[None], len(MOVES)))
+                    says = net(with_move(x, q))
                     mine = choose(says['over'][:, 1], says['way'], limit, True)
                 stuck = 'stuck' in more and f[0, -1, 2] - eyes.past[-1]['place'] < 0.003 and np.any(t.last_err)
                 if kind == 'best' or f[0, :, :2].sum(1).max() > (5.0 if net else limit) or stuck or (net and mine):
@@ -126,7 +126,7 @@ def episode(job):
                     P = np.where([m in without for m in NAMES], np.inf, np.nan_to_num(f[:, :, :2].sum(2).max(1), nan=np.inf))
                     m = 0 if drive == 'script' else choose(P, f[:, -1, 2], limit, kind == 'careful' and not stuck, soft=soft)
                 t.move, other = m, other + (m > 0)
-                X.append(x), F.append(f), M.append(m), K.append(k)
+                X.append(x), Q.append(q), F.append(f), M.append(m), K.append(k)
             n += t.thread is None
             act = np.clip(t.action(), -1, 1)
             u.step(act)
@@ -137,7 +137,7 @@ def episode(job):
             most = np.maximum(most, now)
         row.update(up=round(ring_up(u)[0], 3), peak_n=round(float(peak), 2), cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), at=at, other=other, choices=len(M))
         row['good'] = int(script.good(row['up'], row['peak_n']))
-        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (tag(drive), person)), X=np.array(X), F=np.array(F, np.float32), M=np.array(M), K=np.array(K))
+        np.savez_compressed(os.path.join(out, '%s_%d.npz' % (tag(drive), person)), X=np.array(X), Q=np.array(Q), F=np.array(F, np.float32), M=np.array(M), K=np.array(K))
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
