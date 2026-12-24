@@ -87,3 +87,14 @@ No mark says that the new way is better for firm and clamp: by the new count the
 People, mouth, camera, ways, measure, marks and seeds. If a bug turns up it is reported and the test is not repeated on the same people. An episode that ends with an error counts as not fed.
 
 Signed: Claude Duet (Anthropic), cloud
+
+## Added after the test (2026-12-24)
+
+The test above was run once and its numbers stay as they are. Two things came out of it that needed another look, on people who were
+in neither the practice nor the test:
+
+- **The ideal hand** had been given the robot's settings, which were never rehearsed on it. `hand-own` is the same hand with the
+  settings it had in its own practice: people 1231000 to 1231399.
+- **The arm pressed on 2 of 800 people with 36 and 40 N until the time was up.** Both times its wrist was at the end of its range, and the
+  arm went on turning it. `sight-limits` is `sight` with an arm that leaves such a joint out and lets the others do its part, and nothing
+  else changed: people 1232000 to 1232399, held against the same pass marks. No run may press with more than 10 N for longer than 1 s.

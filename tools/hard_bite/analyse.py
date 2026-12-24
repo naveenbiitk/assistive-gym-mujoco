@@ -9,7 +9,7 @@ import numpy as np
 from tools.feed_faces.analyse import num, paired, share
 from tools.hard_bite.people import GROUPS
 
-ORDER = ('hand', 'told', 'sight', 'old', 'no-drop', 'gym-motors', 'grip', 'off10')
+ORDER = ('hand', 'hand-own', 'told', 'sight', 'old', 'no-drop', 'gym-motors', 'grip', 'off10')
 
 
 def load(folder):
@@ -45,7 +45,7 @@ def main(folder):
                 if any(x.get('error') for x in r):
                     print('| | | %d with an error, counted as not fed | | | | | | |' % sum(bool(x.get('error')) for x in r))
     print('\nForces, N, middle / 90 % / most, and how long the added force was above 10 N (ms, middle and most of those that were)\n')
-    for w in ORDER[:4]:
+    for w in ORDER[:5]:
         for g in GROUPS:
             r = [x for x in d.get(w, {}).get(g, {}).values() if x.get('added')]
             if r:

@@ -21,8 +21,11 @@ NEW = Way(deep=0.042, speed_in=0.16, quick=1.5, insist=0.04, wait=1.5, pull=4.5,
 DROP, SHORT, OLD = 'shortdrop@40/100/400', 'short3n@40/100/400', 'flat@40/100/100'
 WAYS = {
     'hand': ('hand', NEW, dict(spoon='shortdrop')),                       # an ideal hand, no arm, told the mouth
+    'hand-own': ('hand', replace(NEW, deep=0.040, speed_in=0.12, quick=1.0, insist=0.0, wait=0.8, motor=1.0), dict(spoon='shortdrop')),          # added after the test: the hand with its own settings from the practice, on other people
     'told': ('Jaco', NEW, dict(spoon=DROP)),                              # the robot, told the mouth and when it is open
     'sight': ('Jaco', NEW, dict(spoon=DROP, knows='sight')),              # the robot with its own depth camera, told nothing about the person
+    'sight-limits': ('Jaco', replace(NEW, limits=True), dict(spoon=DROP, knows='sight')),          # added after the test: 'sight', and the arm reckons with the ends of its joints
+    'told-limits': ('Jaco', replace(NEW, limits=True), dict(spoon=DROP)),
     'old': ('Jaco', Way(), dict(spoon=OLD)),                              # card 374's spoon, holder and way, told the mouth
     'no-drop': ('Jaco', NEW, dict(spoon=SHORT)),                          # what the parts are worth: the same bowl, not drawn out to the handle
     'gym-motors': ('Jaco', replace(NEW, motor=1.0), dict(spoon=DROP)),    # ... the arm with the gym's 1 N m per joint

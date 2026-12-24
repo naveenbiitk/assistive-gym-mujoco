@@ -19,6 +19,7 @@ class Way(before.Way):
     grip: float = 0.0              # friction between teeth and spoon; 0: the gym's 0.25
     holds: float = 0.5             # s without moving until it takes it that the teeth hold the spoon
     pause: float = 1.0             # s that it then waits without pulling
+    limits: bool = False           # added after the test: the arm reckons with the ends of its joints
 
 
 class Bite(before.Bite):

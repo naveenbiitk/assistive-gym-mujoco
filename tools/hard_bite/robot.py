@@ -24,6 +24,7 @@ class PullingArm(SpoonArm):
     """The gym's motors are soft: a hand that is held back by 2 N stays 2 to 3 cm behind. So on the way out the arm aims further and
     further ahead until the holder's spring shows the wanted pull, and lets this go as soon as the spoon comes."""
     MOST, STEP = 0.12, 0.015                                  # m, m per action
+    EDGE = 0.03                                               # rad from the end of a joint's range
     ahead, came, aside = 0.0, 0.0, 0.0
 
     def error(self, d, pos, R, W=0.12, near=0.03, turn=0.25):
@@ -31,6 +32,20 @@ class PullingArm(SpoonArm):
             self.aside = float(np.clip(self.aside + 0.3 * (pos - self.spoon(d)[0]) @ R[:, 0], -0.04, 0.04))          # and it keeps its hand from being pushed aside
             pos, near = pos + self.ahead * R[:, 2] + self.aside * R[:, 0], near + self.ahead
         return super().error(d, pos, R, W, near, turn)
+
+    def joints(self, e, J):
+        """Added after the test (``Way.limits``): a joint that is at the end of its range is left out and the others do its part. Without
+        it the arm goes on turning a wrist that cannot turn, goes wrong, and pressed on two of 800 people until the time was up."""
+        dq = super().joints(e, J)
+        if self.bite.w.limits:
+            q, use = self.env.robot_joint_angles(), np.ones(len(dq), bool)
+            for _ in range(3):
+                ends = use & ~self.free & ((q + dq < self.lower + self.EDGE) & (dq < 0) | (q + dq > self.upper - self.EDGE) & (dq > 0))
+                if not ends.any():
+                    break
+                use &= ~ends
+                dq = super().joints(e, J * use) * use
+        return dq
 
     def action(self):
         b, now = self.bite, self.env.sim.data.time
