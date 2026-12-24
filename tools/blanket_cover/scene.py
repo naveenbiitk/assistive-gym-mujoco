@@ -29,6 +29,7 @@ CENTRE, START_Y = -0.15, -1.30             # the bed's middle line; where the fr
 DENSITY = 0.8 / (0.9 * 1.3)                # kg per square metre, Dot's blanket
 MATTRESS = 0.76                            # height of the mattress at the person's sides, m
 CLOTH_BIT = 4
+HIGHEST = 1.115                            # the highest a Stretch holds its hand here, m
 
 # name: (roll about the long axis of the bed, joint angles) in degrees; the first two are the plain and the spread-arm pose of PR 85
 POSES = {
@@ -72,6 +73,8 @@ class Way:
     give: Optional[float] = None           # the target of a hand that feels more pull than this, N, stops until the pull is smaller; the hand still creeps up to 9 cm further, the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+    bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
+    body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
 @dataclass(frozen=True)
@@ -150,6 +153,11 @@ class Forces:
 def resized(p, way):
     """The same person with the way's height and thickness, if it sets them."""
     return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
+
+
+def size_of(p, way):
+    parts = {} if way.body is None else dict(zip(('arms', 'trunk', 'legs', 'neck', 'shoulders'), way.body))
+    return BodySize(radius_scale=p.radius, height_scale=p.height, **parts)
 
 
 def shift(seed, far):
@@ -237,7 +245,7 @@ class Cover:
         scene.add_floor(s)
         s.worldbody.add_light(pos=[0, -1, 3], dir=[0, 0.3, -1], diffuse=[0.8, 0.8, 0.8])
         Bed.add_to_scene(s)
-        size = BodySize(radius_scale=p.radius, height_scale=p.height)
+        size = size_of(p, w)
         self.human = SizedLyingHuman(size)
         self.human.add_to_scene(s, p.gender)
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
@@ -283,7 +291,17 @@ class Cover:
             m.geom_friction[g, 0], m.geom_priority[g] = 0.2, 1
         self.sim = sim = Simulator(m, DT, [0, 0, -9.81], SUBSTEPS)
         self.human.bind(sim, p.gender)
-        self.human.lie(settle(p, size), 1.0, 'none', np.zeros(0))
+        lies = settle(p, size)
+        self.human.lie(lies, 1.0, 'none', np.zeros(0))
+        self.low = 0.0
+        if w.bed_down:
+            sim.forward()
+            top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
+            self.low = float(np.clip(top + (w.above_body or 0.0) - HIGHEST, 0.0, w.bed_down))
+            for b in range(1, m.nbody):
+                if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):
+                    m.body_pos[b, 2] -= self.low
+            self.human.lie(dict(lies, root_pos=lies['root_pos'] - [0, 0, self.low]), 1.0, 'none', np.zeros(0))
         for robot in self.robots:
             robot.bind(sim)
             for j, v in ((robot.lift_joint, 1.025), *((a, 0.05) for a in ARM_SEGMENTS), ('joint_wrist_yaw', 0)):
@@ -300,7 +318,8 @@ class Cover:
         """Before the first step: the blanket slopes from the tray up to the grippers, which hold its front corners."""
         m, d = self.sim.model, self.sim.data
         tips, old = np.array([b.tip() for b in self.bases]), d.flexvert_xpos.copy()
-        back, up = 0.745, float(tips[:, 2].mean()) - 0.745
+        back = 0.745 - self.low
+        up = float(tips[:, 2].mean()) - back
         run, front = math.sqrt(self.way.length ** 2 - up ** 2), float(tips[:, 1].mean())
         for i, x in enumerate(np.linspace(tips[0, 0] - self.way.inset, tips[1, 0] + self.way.inset, self.nx)):
             for j, t in enumerate(np.linspace(0, 1, self.ny)):
@@ -351,9 +370,9 @@ class Cover:
 
         head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
         end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
-        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95, 1.115))
+        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95 - self.low, HIGHEST))
         goal[:, 2] = high
-        ridge = highest(head_y) > high - 0.03
+        ridge = highest(head_y) > high - 0.03 or (self.low > 0 and highest(head_y) + self.low > HIGHEST - 0.03)      # a body this high over the mattress, also after the bed went down
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
@@ -377,7 +396,7 @@ class Cover:
                 step('back')
                 if max(b.tip()[1] for b in self.bases) < line + 0.02:
                     break
-        goal[:, 2] = 0.99 if lay is None else MATTRESS + lay
+        goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
         goal[:, 0] += np.array([-1, 1]) * w.spread
         for i in range(60):
             step('lay down')

@@ -186,7 +186,48 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
         go(walk.action())
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0):
+def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, speed=0.5, feel=None, back=0.0, least=-0.03):
+    """The hand takes the cuff at its side away from the trunk, a little behind, and brings it straight on along the upper arm until it is ``drop`` past the elbow,
+    then ``ahead`` along the forearm, and lets go. Else the cuff's back side stays hooked behind the elbow while its top is pulled along the forearm. Nothing to do if the
+    back side is already in front of the upper arm (``least``, m along the forearm)."""
+    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
+    s, e, w, tip = arm_line(u)
+    ua, along = (s - e) / np.linalg.norm(s - e), (tip - e) / np.linalg.norm(tip - e)
+    cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:] - e
+    if (cuff @ along).min() > least:
+        return
+    outer = np.cross(ua, along)
+    outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
+    side = outer - behind * along
+    side = side / np.linalg.norm(side)
+    points = u.sleeve.points('cuff', side)
+    held = lambda: u.sleeve.positions()[points[len(points) // 2]]                                        # noqa: E731
+    goal = held() + above * side
+    line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
+    near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
+    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over] + over * outer), goal + over * outer, goal])
+    for _ in range(150):
+        go(walk.action())
+        if walk.done:
+            break
+    rest(walk, go)
+    u.sleeve.release()
+    u.sleeve.hold(points, ee())
+    down = -max(0.0, float((held() - e) @ ua) + drop) * ua
+    walk = Walk(u, t, [ee() + down, ee() + down + ahead * along], speed, feel=feel, back=back)
+    for _ in range(120):
+        go(walk.action())
+        if walk.done:
+            break
+    u.sleeve.let_go()
+    walk = Walk(u, t, [ee() + over * outer, ee() + over * outer + [0, 0, 2 * over]])
+    for _ in range(25):
+        go(walk.action())
+        if walk.done:
+            break
+
+
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, heel=None):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     Returns how far it was behind its goal at the end."""
@@ -196,6 +237,8 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
+    if heel:                                                            # then bring the cuff's back side down past the tip of the elbow (card 418)
+        round_the_elbow(u, t, go, over, above, **heel)
     outer = np.array([0, 0, 1.0])
     ua = (s - e) / np.linalg.norm(s - e)
     if side == 'outer':                                                 # the cuff's side away from the trunk, across the plane of the arm, if its underside is not past the elbow yet; else its top (card 354)
@@ -268,27 +311,34 @@ def scene(robot, cond):
     return _SCENES[robot, cond]
 
 
+def put_on(u, person, watch=None):
+    """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
+    from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
+    u.reset(seed=person)
+    u.human.before = np.array(u.human.target_angles, float)
+    teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
+    teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
+    for k in range(200):
+        _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
+        trail.append(u.sim.data.site_xpos[u.ee_site].copy())
+        peak = max(peak, info['total_force_on_human_newtons'])
+        if watch:
+            watch(u)
+        if up_the_arm(u.sleeve_state) >= teacher.up:
+            break
+    return teacher, trail, peak, k
+
+
 def episode(job, watch=None):
     from tools.dressing_path.ring import ring_up
-    from tools.dressing_path.teacher import PATHS, PathTeacher, bend, raised, up_the_arm
+    from tools.dressing_path.teacher import bend, raised
     robot, cond, arm, way, person = job
     t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
     try:
         u = scene(robot, cond)
         if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
             u.sleeve.hold_again()
-        u.reset(seed=person)
-        u.human.before = np.array(u.human.target_angles, float)
-        teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
-        teacher.thread, teacher.room = 0.08, 0.06                       # cards 343 and 342
-        for k in range(200):
-            _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
-            trail.append(u.sim.data.site_xpos[u.ee_site].copy())
-            peak = max(peak, info['total_force_on_human_newtons'])
-            if watch:
-                watch(u)
-            if up_the_arm(u.sleeve_state) >= teacher.up:
-                break
+        teacher, trail, peak, k = put_on(u, person, watch)
         row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
         u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
         home, peak = Walk(u, teacher, trail[::-1]), 0.0

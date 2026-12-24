@@ -1,0 +1,142 @@
+"""Towel and bib on thick bodies: the common command's scripts with a change, with the robots or with ideal hands (card 418). Goes on where it stopped.
+
+    export ASSISTIVE_FRICTION=true ASSISTIVE_BODY=real
+    python -m tools.thick_bodies.run --task towel --targets chest --people 516000-516020 --bodies "usual;1.6;real" --ways "|;|chin=0.03;ideal|chin=0.03" --out rows.csv
+    python -m tools.thick_bodies.run --summarize rows.csv
+
+Bodies: 'usual' is the scene's own draw (0.92 to 1.12 times the gym's body), '1.6' that many times thicker all over as in card 396, '1.6 shaped' the same with a neck
+and shoulders that grow as real ones do, 'real' every part from the tables in sizes.py. A way is who moves the cloth ('' the two robots, 'ideal' ideal hands) and, after |, what changes in the script.
+"""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np                                                                                       # noqa: E402
+
+from tools.blanket_cover.run import people_of                                                            # noqa: E402
+from tools.thick_bodies.sizes import body, thicker, waist                                                # noqa: E402
+
+FIELDS = ('task', 'target', 'body', 'way', 'person', 'good', 'good15', 'share', 'peak_n', 'rest_n', 'neck_n', 'face', 'face_after', 'robot_person_n', 'robots_n', 'robot_scene_n', 'grip_n', 'magnet', 'pose', 'gender', 'trunk', 'waist_cm', 'why', 'seconds_task', 'seconds', 'error')
+NEW = range(545000, 545500)                                             # for the one test
+LOCKED = range(500000, 500300)
+
+
+def person_of(task, seed):
+    if task == 'bib':
+        from tools.bib_place.scene import person
+    else:
+        from tools.blanket_cover.scene import person
+    return person(seed)
+
+
+def of_body(name, seed, p):
+    """(text for the way, thickness of the trunk)."""
+    if name == 'usual':
+        return '', p.radius
+    if name == 'real':
+        b = body(seed, p.gender)
+        return '|body=%s' % (b,), b[1]
+    times, _, shaped = name.partition(' ')
+    return '|thick=%s' % times + ('|body=%s' % (thicker(float(times)),) if shaped else ''), float(times)
+
+
+def scene_of(task, target, name, way, seed):
+    from tools.compare.others import TASKS
+    who, _, extra = way.partition('|')
+    p = person_of(task, seed)
+    more, trunk = of_body(name, seed, p)
+    text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more
+    if task == 'towel':
+        from tools.towel import run
+        from tools.towel.scene import Lay, Way
+        w = run.way_of(text)
+        w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))
+        s = Lay(seed, target, Way(**w))
+    else:
+        from tools.bib_place import run
+        from tools.bib_place.scene import Bib, Way
+        s = Bib(seed, Way(**run.way_of(text)))
+    if who == 'ideal':
+        from tools.thick_bodies.hands import ideal
+        ideal(s, task)
+    return run, s, p, trunk
+
+
+def episode(job, watch=None):
+    task, target, name, way, seed = job
+    t = time.time()
+    row, s = dict(task=task, target=target, body=name, way=way, person=seed, error=''), None
+    try:
+        run, s, p, trunk = scene_of(task, target, name, way, seed)
+        row.update(pose=p.pose if task == 'towel' else p.posture, gender=p.gender, trunk=round(trunk, 3), waist_cm=round(waist(trunk, p.gender), 1))
+        r = dict(s.run(watch), error='')
+        r['target_min'] = r['cover_min']
+        row.update(good=int(run.good(r, force=10.0)), good15=int(run.good(r, force=15.0)), share=r['cover_min'], peak_n=r['cloth_n'], rest_n=r['cloth_rest_n'], face=r['head_max' if task == 'towel' else 'face_max'], face_after=r.get('head_after', ''),
+                   neck_n=r.get('neck_n', ''), robot_person_n=r['robot_person_n'], robots_n=r['robots_n'], robot_scene_n=r['robot_bed_n' if task == 'towel' else 'robot_chair_n'], grip_n=r['grip_n'], magnet=r.get('magnet', ''), seconds_task=r['seconds_task'])
+    except Exception as x:                                                                               # noqa: BLE001
+        row.update(good=0, good15=0, error='%s: %s' % (type(x).__name__, str(x)[:100]))
+        if s is not None:
+            row.update(peak_n=s.peak['cloth'], grip_n=s.peak['grip'])
+        return dict({k: round(float(v), 4) if isinstance(v, float) else v for k, v in row.items()}, why='stopped', seconds=round(time.time() - t))
+    face = r['head_max'] > 0.10 or r['head_after'] > 0.02 if task == 'towel' else r['face_max'] > 0.02
+    why = [w for w, x in (('too little covered', r['cover_min'] < 0.9), ('face covered', face), ('over 10 N', r['cloth_n'] > 10), ('over 2 N on the neck', task == 'bib' and r['neck_n'] > 2),
+                          ('robot on the person', r['robot_person_n'] > 1), ('robot on bed or chair', row['robot_scene_n'] > 5), ('robots touch', r['robots_n'] > 1), ('magnets did not hold', task == 'bib' and r.get('magnet', 2) < 2)) if x]
+    return dict({k: round(float(v), 4) if isinstance(v, (float, np.floating)) else v for k, v in row.items()}, why=', '.join(why), seconds=round(time.time() - t))
+
+
+def summarize(path, groups=('target', 'body', 'way')):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    keys = dict.fromkeys(tuple(r[k] for k in groups) for r in rows)
+    for key in sorted(keys, key=lambda k: (k[:-1], list(keys).index(k))):
+        v = [r for r in rows if tuple(r[k] for k in groups) == key]
+        z = [r for r in v if not r['error']]
+        a = lambda k: np.array([float(r[k]) for r in z] or [0])                                          # noqa: E731
+        n = {}
+        for r in v:
+            for w in r['why'].split(', '):
+                if w:
+                    n[w] = n.get(w, 0) + 1
+        print('%-34s %-8s good %3.0f %% (%d of %d), 15 N %d | covered %.0f %% | force median %.1f, most %.1f | %s' % (' '.join(key[:-1]).strip() + ' | ' + key[-1], '', 100 * np.mean([int(r['good']) for r in v]), sum(int(r['good']) for r in v), len(v), sum(int(r['good15']) for r in v),
+              100 * a('share').mean(), np.median(a('peak_n')), a('peak_n').max(), ', '.join('%s %d' % x for x in n.items())))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--task', choices=('towel', 'bib'))
+    a.add_argument('--targets', default='chest;middle;lower legs')
+    a.add_argument('--people')
+    a.add_argument('--bodies', default='usual;1.3;1.6;real')
+    a.add_argument('--ways', default='|')
+    a.add_argument('--workers', type=int, default=4)
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 545000 to 545499')
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a = a.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    people = people_of(a.people)
+    assert not set(people) & set(LOCKED), 'locked for the final test'
+    assert a.test or not set(people) & set(NEW), 'new people are for the one test'
+    assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
+    done, new = set(), not os.path.exists(a.out)
+    if not new:
+        with open(a.out) as f:
+            done = {(r['task'], r['target'], r['body'], r['way'], int(r['person'])) for r in csv.DictReader(f)}
+    jobs = [j for p in people for t in (a.targets.split(';') if a.task == 'towel' else ('',)) for b in a.bodies.split(';') for w in a.ways.split(';') for j in [(a.task, t, b, w, p)] if j not in done]
+    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
+        w = csv.DictWriter(f, FIELDS, restval='')
+        if new:
+            w.writeheader()
+        for r in pool.imap_unordered(episode, jobs):
+            w.writerow(r)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()
