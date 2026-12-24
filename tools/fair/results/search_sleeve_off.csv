@@ -1,0 +1,721 @@
+phase,task,method,person,scene,good,good15,place,peak_n,counts,error,score
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427000,"Baxter, same",0,1,0,13.59,1,,0.282
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427000,"Baxter, same",0,1,0,13.57,1,,0.2822
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427000,"Baxter, same",0,0,0,16.46,1,,0.2677
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427000,"Baxter, same",0,1,0,14.85,1,,0.2757
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427000,"Baxter, same",0,0,0,19.25,1,,0.2537
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427000,"Baxter, same",0,1,0,14.08,1,,0.2796
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427000,"Baxter, same",0,0,0,15.16,1,,0.2742
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427000,"Baxter, same",0,1,0,14.12,1,,0.2794
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427005,"Baxter, bent",0,1,0,11.01,1,,0.2949
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427005,"Baxter, bent",1,1,0,9.75,1,,1.0025
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427005,"Baxter, bent",0,1,0,10.93,1,,0.2954
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427005,"Baxter, bent",1,1,0,9.4,1,,1.006
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427005,"Baxter, bent",0,1,0,12.72,1,,0.2864
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427005,"Baxter, bent",0,1,0,10.2,1,,0.299
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427005,"Baxter, bent",0,1,0,10.28,1,,0.2986
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427005,"Baxter, bent",1,1,0,8.7,1,,1.013
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427010,"Baxter, low",1,1,0,8.78,1,,1.0122
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427010,"Baxter, low",1,1,0,8.66,1,,1.0134
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427010,"Baxter, low",1,1,0,8.59,1,,1.0141
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427010,"Baxter, low",1,1,0,8.31,1,,1.0169
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427010,"Baxter, low",1,1,0,9.7,1,,1.003
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427010,"Baxter, low",1,1,0,8.33,1,,1.0167
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427010,"Baxter, low",1,1,0,9.22,1,,1.0078
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427010,"Baxter, low",1,1,0,8.9,1,,1.011
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427001,"Jaco, bent",0,1,0,13.07,1,,0.2846
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427001,"Jaco, bent",1,1,0,9.9,1,,1.001
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427001,"Jaco, bent",0,1,0,11.02,1,,0.2949
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427001,"Jaco, bent",0,1,0,11.37,1,,0.2931
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427001,"Jaco, bent",0,1,0,10.92,1,,0.2954
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427001,"Jaco, bent",0,1,0,10.39,1,,0.298
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427001,"Jaco, bent",0,1,0,10.56,1,,0.2972
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427001,"Jaco, bent",0,1,0,10.4,1,,0.298
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427006,"Jaco, low",1,1,0,2.53,1,,1.0747
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427006,"Jaco, low",1,1,0,2.17,1,,1.0783
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427006,"Jaco, low",1,1,0,2.33,1,,1.0767
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427006,"Jaco, low",1,1,0,2.31,1,,1.0769
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427006,"Jaco, low",1,1,0,2.0,1,,1.08
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427006,"Jaco, low",1,1,0,8.22,1,,1.0178
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427006,"Jaco, low",1,1,0,2.49,1,,1.0751
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427006,"Jaco, low",1,1,0,7.79,1,,1.0221
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427011,"Jaco, bent and low",0,1,0,10.86,1,,0.2957
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427011,"Jaco, bent and low",0,1,0,12.35,1,,0.2883
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427011,"Jaco, bent and low",0,1,0,10.31,1,,0.2984
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427011,"Jaco, bent and low",0,1,0,10.04,1,,0.2998
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427011,"Jaco, bent and low",1,1,0,9.77,1,,1.0023
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427011,"Jaco, bent and low",0,1,0,11.33,1,,0.2933
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427011,"Jaco, bent and low",0,1,0,14.74,1,,0.2763
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427011,"Jaco, bent and low",0,1,0,14.09,1,,0.2795
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427002,"PR2, low",1,1,0,8.96,1,,1.0104
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427002,"PR2, low",1,1,0,9.1,1,,1.009
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427002,"PR2, low",1,1,0,9.48,1,,1.0052
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427002,"PR2, low",0,1,0,10.76,1,,0.2962
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427002,"PR2, low",1,1,0,8.79,1,,1.0121
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427002,"PR2, low",1,1,0,9.71,1,,1.0029
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427002,"PR2, low",0,1,0,11.28,1,,0.2936
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427002,"PR2, low",1,1,0,9.95,1,,1.0005
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427007,"PR2, bent and low",0,1,0,10.67,1,,0.2966
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427007,"PR2, bent and low",1,1,0,9.16,1,,1.0084
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427007,"PR2, bent and low",1,1,0,9.42,1,,1.0058
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427007,"PR2, bent and low",0,1,0,10.55,1,,0.2972
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427007,"PR2, bent and low",0,1,0,10.67,1,,0.2966
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427007,"PR2, bent and low",1,1,0,9.86,1,,1.0014
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427007,"PR2, bent and low",1,1,0,9.7,1,,1.003
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427007,"PR2, bent and low",1,1,0,8.67,1,,1.0133
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427003,"Panda, bent and low",1,1,0,7.28,1,,1.0272
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427003,"Panda, bent and low",1,1,0,7.54,1,,1.0246
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427003,"Panda, bent and low",1,1,0,8.0,1,,1.02
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427003,"Panda, bent and low",1,1,0,7.21,1,,1.0279
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427003,"Panda, bent and low",1,1,0,6.53,1,,1.0347
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427003,"Panda, bent and low",1,1,0,7.2,1,,1.028
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427003,"Panda, bent and low",1,1,0,8.27,1,,1.0173
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427003,"Panda, bent and low",1,1,0,7.46,1,,1.0254
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427008,"Panda, same",1,1,0,2.13,1,,1.0787
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427004,"Sawyer, same",0,1,0,10.87,1,,0.2956
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427004,"Sawyer, same",1,1,0,9.77,1,,1.0023
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427004,"Sawyer, same",1,1,0,9.41,1,,1.0059
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427004,"Sawyer, same",1,1,0,9.69,1,,1.0031
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427004,"Sawyer, same",0,1,0,10.98,1,,0.2951
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427004,"Sawyer, same",1,1,0,9.67,1,,1.0033
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427004,"Sawyer, same",1,1,0,8.83,1,,1.0117
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427004,"Sawyer, same",1,1,0,9.79,1,,1.0021
+round 0,sleeve off,follows|speed=0.1292|over=0.08533|high=0.06839,427009,"Sawyer, bent",1,1,0,7.24,1,,1.0276
+round 0,sleeve off,follows|speed=0.1103|over=0.08451|high=0.08,427009,"Sawyer, bent",1,1,0,6.13,1,,1.0387
+round 0,sleeve off,follows|speed=0.1255|over=0.08797|high=0.0668,427009,"Sawyer, bent",1,1,0,5.98,1,,1.0402
+round 0,sleeve off,follows|speed=0.1069|over=0.05228|high=0.07643,427009,"Sawyer, bent",1,1,0,6.73,1,,1.0327
+round 0,sleeve off,follows|speed=0.09377|over=0.0688|high=0.08,427009,"Sawyer, bent",1,1,0,6.23,1,,1.0377
+round 0,sleeve off,follows|speed=0.131|over=0.08567|high=0.0757,427009,"Sawyer, bent",1,1,0,5.83,1,,1.0417
+round 0,sleeve off,follows|speed=0.1228|over=0.04478|high=0.0493,427009,"Sawyer, bent",1,1,0,6.17,1,,1.0383
+round 0,sleeve off,follows|speed=0.1308|over=0.1|high=0.07427,427009,"Sawyer, bent",1,1,0,6.39,1,,1.0361
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427015,"Baxter, bent and low",1,1,0,7.04,1,,1.0296
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427015,"Baxter, bent and low",1,1,0,7.01,1,,1.0299
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427015,"Baxter, bent and low",1,1,0,7.56,1,,1.0244
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427015,"Baxter, bent and low",1,1,0,7.14,1,,1.0286
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427015,"Baxter, bent and low",1,1,0,6.31,1,,1.0369
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427015,"Baxter, bent and low",1,1,0,6.19,1,,1.0381
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427015,"Baxter, bent and low",1,1,0,8.49,1,,1.0151
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427015,"Baxter, bent and low",1,1,0,7.29,1,,1.0271
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427020,"Baxter, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427016,"Jaco, same",1,1,0,8.82,1,,1.0118
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427016,"Jaco, same",0,1,0,10.19,1,,0.299
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427016,"Jaco, same",1,1,0,8.86,1,,1.0114
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427016,"Jaco, same",1,1,0,9.74,1,,1.0026
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427016,"Jaco, same",0,1,0,11.39,1,,0.293
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427016,"Jaco, same",1,1,0,9.58,1,,1.0042
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427016,"Jaco, same",1,1,0,9.88,1,,1.0012
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427016,"Jaco, same",0,1,0,10.48,1,,0.2976
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427021,"Jaco, bent",1,1,0,8.08,1,,1.0192
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427021,"Jaco, bent",1,1,0,8.67,1,,1.0133
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427021,"Jaco, bent",1,1,0,8.06,1,,1.0194
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427021,"Jaco, bent",1,1,0,7.38,1,,1.0262
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427021,"Jaco, bent",1,1,0,9.08,1,,1.0092
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427021,"Jaco, bent",1,1,0,7.36,1,,1.0264
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427021,"Jaco, bent",1,1,0,7.86,1,,1.0214
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427021,"Jaco, bent",1,1,0,7.71,1,,1.0229
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427012,"PR2, same",0,0,0,15.23,1,,0.2738
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427012,"PR2, same",0,0,0,15.45,1,,0.2727
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427012,"PR2, same",0,1,0,14.49,1,,0.2775
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427012,"PR2, same",0,1,0,14.6,1,,0.277
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427012,"PR2, same",0,1,0,13.99,1,,0.28
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427012,"PR2, same",0,0,0,15.98,1,,0.2701
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427012,"PR2, same",0,1,0,13.62,1,,0.2819
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427012,"PR2, same",0,0,0,15.79,1,,0.2711
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427017,"PR2, bent",0,1,0,12.08,1,,0.2896
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427017,"PR2, bent",0,1,0,11.21,1,,0.2939
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427017,"PR2, bent",0,1,0,13.09,1,,0.2845
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427017,"PR2, bent",0,1,0,11.92,1,,0.2904
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427022,"PR2, low",1,1,0,8.58,1,,1.0142
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427022,"PR2, low",1,1,0,8.92,1,,1.0108
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427017,"PR2, bent",0,1,0,11.5,1,,0.2925
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427017,"PR2, bent",0,1,0,14.09,1,,0.2795
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427017,"PR2, bent",0,1,0,11.1,1,,0.2945
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427017,"PR2, bent",0,1,0,11.23,1,,0.2939
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427022,"PR2, low",1,1,0,7.78,1,,1.0222
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427022,"PR2, low",1,1,0,7.44,1,,1.0256
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427022,"PR2, low",1,1,0,8.15,1,,1.0185
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427022,"PR2, low",1,1,0,7.11,1,,1.0289
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427022,"PR2, low",1,1,0,8.61,1,,1.0139
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427022,"PR2, low",1,1,0,8.82,1,,1.0118
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427013,"Panda, bent",0,1,0,10.13,1,,0.2994
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427013,"Panda, bent",1,1,0,9.85,1,,1.0015
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427013,"Panda, bent",0,1,0,10.25,1,,0.2988
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427013,"Panda, bent",1,1,0,9.85,1,,1.0015
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427013,"Panda, bent",0,1,0,10.14,1,,0.2993
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427013,"Panda, bent",0,1,0,10.13,1,,0.2994
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427013,"Panda, bent",1,1,0,9.66,1,,1.0034
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427013,"Panda, bent",0,1,0,10.6,1,,0.297
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427018,"Panda, low",1,1,0,5.72,1,,1.0428
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427018,"Panda, low",1,1,0,5.92,1,,1.0408
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427018,"Panda, low",0,1,0,10.41,1,,0.2979
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427018,"Panda, low",1,1,0,6.63,1,,1.0337
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427018,"Panda, low",1,1,0,8.94,1,,1.0106
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427018,"Panda, low",1,1,0,5.61,1,,1.0439
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427018,"Panda, low",1,1,0,6.2,1,,1.038
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427018,"Panda, low",1,1,0,5.06,1,,1.0494
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427023,"Panda, bent and low",1,1,0,7.61,1,,1.0239
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427023,"Panda, bent and low",1,1,0,8.02,1,,1.0198
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427023,"Panda, bent and low",1,1,0,7.39,1,,1.0261
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427023,"Panda, bent and low",1,1,0,7.78,1,,1.0222
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427023,"Panda, bent and low",1,1,0,8.05,1,,1.0195
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427023,"Panda, bent and low",1,1,0,7.8,1,,1.022
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427023,"Panda, bent and low",1,1,0,7.87,1,,1.0213
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427023,"Panda, bent and low",1,1,0,6.26,1,,1.0374
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427014,"Sawyer, low",0,1,0,10.39,1,,0.298
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427014,"Sawyer, low",1,1,0,7.89,1,,1.0211
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427014,"Sawyer, low",1,1,0,8.96,1,,1.0104
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427014,"Sawyer, low",1,1,0,8.7,1,,1.013
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427014,"Sawyer, low",1,1,0,9.78,1,,1.0022
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427014,"Sawyer, low",1,1,0,8.77,1,,1.0123
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427014,"Sawyer, low",1,1,0,8.83,1,,1.0117
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427014,"Sawyer, low",1,1,0,8.9,1,,1.011
+round 1,sleeve off,follows|speed=0.1294|over=0.07356|high=0.07924,427019,"Sawyer, bent and low",1,1,0,7.2,1,,1.028
+round 1,sleeve off,follows|speed=0.12|over=0.07096|high=0.079,427019,"Sawyer, bent and low",1,1,0,6.43,1,,1.0357
+round 1,sleeve off,follows|speed=0.1155|over=0.07053|high=0.06944,427019,"Sawyer, bent and low",1,1,0,6.54,1,,1.0346
+round 1,sleeve off,follows|speed=0.15|over=0.08385|high=0.08,427019,"Sawyer, bent and low",0,0,9,1.06,1,,0.0
+round 1,sleeve off,follows|speed=0.09919|over=0.07363|high=0.06693,427019,"Sawyer, bent and low",1,1,0,6.11,1,,1.0389
+round 1,sleeve off,follows|speed=0.07433|over=0.09558|high=0.08,427019,"Sawyer, bent and low",1,1,0,5.94,1,,1.0406
+round 1,sleeve off,follows|speed=0.1092|over=0.07941|high=0.08,427019,"Sawyer, bent and low",0,0,9,1.06,1,,0.0
+round 1,sleeve off,follows|speed=0.1161|over=0.06376|high=0.08,427019,"Sawyer, bent and low",0,0,9,1.04,1,,0.0
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427025,"Baxter, bent",1,1,0,6.52,1,,1.0348
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427025,"Baxter, bent",1,1,0,6.07,1,,1.0393
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427025,"Baxter, bent",1,1,0,6.45,1,,1.0355
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427025,"Baxter, bent",1,1,0,5.99,1,,1.0401
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427025,"Baxter, bent",1,1,0,5.74,1,,1.0426
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427025,"Baxter, bent",1,1,0,6.46,1,,1.0354
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427025,"Baxter, bent",1,1,0,6.32,1,,1.0368
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427025,"Baxter, bent",1,1,0,6.23,1,,1.0377
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427030,"Baxter, low",1,1,0,8.54,1,,1.0146
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427030,"Baxter, low",0,1,0,10.01,1,,0.2999
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427030,"Baxter, low",1,1,0,8.6,1,,1.014
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427030,"Baxter, low",1,1,0,8.66,1,,1.0134
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427030,"Baxter, low",1,1,0,9.53,1,,1.0047
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427030,"Baxter, low",1,1,0,8.75,1,,1.0125
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427030,"Baxter, low",1,1,0,8.35,1,,1.0165
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427030,"Baxter, low",1,1,0,9.59,1,,1.0041
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427035,"Baxter, bent and low",0,1,0,15.0,1,,0.275
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427035,"Baxter, bent and low",0,1,0,11.3,1,,0.2935
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427035,"Baxter, bent and low",0,1,0,13.68,1,,0.2816
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427035,"Baxter, bent and low",0,1,0,11.63,1,,0.2918
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427035,"Baxter, bent and low",0,0,0,15.65,1,,0.2717
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427035,"Baxter, bent and low",0,1,0,13.95,1,,0.2802
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427035,"Baxter, bent and low",0,1,0,12.44,1,,0.2878
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427035,"Baxter, bent and low",0,1,0,11.81,1,,0.2909
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427026,"Jaco, low",0,0,0,40.38,1,,0.2
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427026,"Jaco, low",0,0,6,43.05,1,,0.0
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427026,"Jaco, low",0,0,0,42.09,1,,0.2
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427026,"Jaco, low",0,0,0,41.59,1,,0.2
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427026,"Jaco, low",0,0,0,40.95,1,,0.2
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427026,"Jaco, low",0,0,7,42.82,1,,-0.0333
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427026,"Jaco, low",0,0,0,40.98,1,,0.2
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427026,"Jaco, low",0,0,2,39.67,1,,0.1333
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427031,"Jaco, bent and low",1,1,0,9.91,1,,1.0009
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427031,"Jaco, bent and low",0,1,0,10.1,1,,0.2995
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427031,"Jaco, bent and low",1,1,0,9.91,1,,1.0009
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427031,"Jaco, bent and low",0,1,0,10.01,1,,0.2999
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427031,"Jaco, bent and low",1,1,0,9.94,1,,1.0006
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427031,"Jaco, bent and low",0,1,0,10.89,1,,0.2955
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427031,"Jaco, bent and low",1,1,0,9.91,1,,1.0009
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427031,"Jaco, bent and low",0,1,0,10.35,1,,0.2983
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427027,"PR2, bent and low",0,1,0,10.65,1,,0.2968
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427027,"PR2, bent and low",0,1,0,11.11,1,,0.2944
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427027,"PR2, bent and low",1,1,0,9.44,1,,1.0056
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427027,"PR2, bent and low",1,1,0,9.98,1,,1.0002
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427027,"PR2, bent and low",0,1,0,13.24,1,,0.2838
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427027,"PR2, bent and low",0,1,0,11.17,1,,0.2941
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427027,"PR2, bent and low",0,1,0,12.61,1,,0.2869
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427027,"PR2, bent and low",0,1,0,13.46,1,,0.2827
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427032,"PR2, same",1,1,0,8.78,1,,1.0122
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427032,"PR2, same",1,1,0,8.81,1,,1.0119
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427032,"PR2, same",1,1,0,8.16,1,,1.0184
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427032,"PR2, same",1,1,0,8.14,1,,1.0186
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427032,"PR2, same",1,1,0,8.94,1,,1.0106
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427032,"PR2, same",1,1,0,8.8,1,,1.012
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427032,"PR2, same",1,1,0,8.22,1,,1.0178
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427032,"PR2, same",1,1,0,8.9,1,,1.011
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427028,"Panda, same",0,1,0,11.95,0,,0.2903
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427028,"Panda, same",0,1,0,13.41,0,,0.2829
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427028,"Panda, same",0,1,0,12.76,0,,0.2862
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427028,"Panda, same",0,1,0,13.49,0,,0.2825
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427028,"Panda, same",0,1,0,12.99,0,,0.285
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427028,"Panda, same",0,1,0,11.95,0,,0.2903
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427028,"Panda, same",0,0,0,15.4,0,,0.273
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427028,"Panda, same",0,1,0,10.44,0,,0.2978
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427033,"Panda, bent",0,1,0,12.2,1,,0.289
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427033,"Panda, bent",1,1,0,9.94,1,,1.0006
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427033,"Panda, bent",0,1,0,14.48,1,,0.2776
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427033,"Panda, bent",0,1,0,10.97,1,,0.2951
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427033,"Panda, bent",0,1,0,10.07,1,,0.2996
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427033,"Panda, bent",0,1,0,10.09,1,,0.2995
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427033,"Panda, bent",0,1,0,11.06,1,,0.2947
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427033,"Panda, bent",0,1,0,14.78,1,,0.2761
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427024,"Sawyer, same",0,1,0,12.42,1,,0.2879
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427024,"Sawyer, same",0,1,0,10.64,1,,0.2968
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427024,"Sawyer, same",0,1,0,11.98,1,,0.2901
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427024,"Sawyer, same",0,1,0,11.65,1,,0.2918
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427024,"Sawyer, same",0,1,0,11.33,1,,0.2933
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427024,"Sawyer, same",0,1,0,10.76,1,,0.2962
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427024,"Sawyer, same",0,1,0,14.78,1,,0.2761
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427024,"Sawyer, same",0,1,0,10.8,1,,0.296
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427029,"Sawyer, bent",0,0,1,8.38,1,,0.2667
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427029,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 2,sleeve off,follows|speed=0.1118|over=0.0831|high=0.06263,427034,"Sawyer, low",1,1,0,8.24,1,,1.0176
+round 2,sleeve off,follows|speed=0.119|over=0.08984|high=0.07886,427034,"Sawyer, low",1,1,0,6.09,1,,1.0391
+round 2,sleeve off,follows|speed=0.1045|over=0.09524|high=0.07159,427034,"Sawyer, low",1,1,0,5.06,1,,1.0494
+round 2,sleeve off,follows|speed=0.08731|over=0.08245|high=0.06986,427034,"Sawyer, low",1,1,0,5.33,1,,1.0467
+round 2,sleeve off,follows|speed=0.1111|over=0.08602|high=0.0663,427034,"Sawyer, low",1,1,0,5.51,1,,1.0449
+round 2,sleeve off,follows|speed=0.1082|over=0.08181|high=0.08,427034,"Sawyer, low",1,1,0,4.93,1,,1.0507
+round 2,sleeve off,follows|speed=0.08467|over=0.07392|high=0.06554,427034,"Sawyer, low",1,1,0,5.73,1,,1.0427
+round 2,sleeve off,follows|speed=0.1206|over=0.07497|high=0.06648,427034,"Sawyer, low",1,1,0,6.55,1,,1.0345
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427040,"Baxter, same",0,0,0,18.12,1,,0.2594
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427040,"Baxter, same",0,1,0,14.26,1,,0.2787
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427040,"Baxter, same",0,0,0,17.46,1,,0.2627
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427040,"Baxter, same",0,0,0,16.62,1,,0.2669
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427040,"Baxter, same",0,0,0,16.46,1,,0.2677
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427040,"Baxter, same",0,0,0,16.5,1,,0.2675
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427040,"Baxter, same",0,0,0,16.87,1,,0.2656
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427040,"Baxter, same",0,1,0,14.86,1,,0.2757
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427045,"Baxter, bent",1,1,0,6.31,1,,1.0369
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427045,"Baxter, bent",1,1,0,5.88,1,,1.0412
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427045,"Baxter, bent",1,1,0,6.22,1,,1.0378
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427045,"Baxter, bent",1,1,0,7.67,1,,1.0233
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427045,"Baxter, bent",1,1,0,7.33,1,,1.0267
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427045,"Baxter, bent",1,1,0,6.05,1,,1.0395
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427045,"Baxter, bent",1,1,0,7.36,1,,1.0264
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427045,"Baxter, bent",1,1,0,6.21,1,,1.0379
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427036,"Jaco, same",0,1,0,11.87,1,,0.2907
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427036,"Jaco, same",0,1,0,10.44,1,,0.2978
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427036,"Jaco, same",1,1,0,8.6,1,,1.014
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427036,"Jaco, same",1,1,0,8.14,1,,1.0186
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427036,"Jaco, same",0,1,0,13.07,1,,0.2846
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427036,"Jaco, same",1,1,0,8.66,1,,1.0134
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427036,"Jaco, same",1,1,0,8.54,1,,1.0146
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427036,"Jaco, same",1,1,0,8.76,1,,1.0124
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427041,"Jaco, bent",1,1,0,7.95,1,,1.0205
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427041,"Jaco, bent",1,1,0,7.6,1,,1.024
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427041,"Jaco, bent",1,1,0,7.15,1,,1.0285
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427041,"Jaco, bent",1,1,0,7.38,1,,1.0262
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427041,"Jaco, bent",1,1,0,6.97,1,,1.0303
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427041,"Jaco, bent",1,1,0,8.03,1,,1.0197
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427041,"Jaco, bent",1,1,0,6.42,1,,1.0358
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427041,"Jaco, bent",1,1,0,7.29,1,,1.0271
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427046,"Jaco, low",1,1,0,9.93,1,,1.0007
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427046,"Jaco, low",1,1,0,10.0,1,,1.0
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427046,"Jaco, low",0,0,1,10.33,1,,0.265
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427046,"Jaco, low",0,1,0,10.14,1,,0.2993
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427046,"Jaco, low",0,0,1,9.52,1,,0.2667
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427046,"Jaco, low",1,1,0,9.47,1,,1.0053
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427046,"Jaco, low",1,1,0,9.75,1,,1.0025
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427046,"Jaco, low",0,1,0,11.63,1,,0.2918
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427037,"PR2, bent",1,1,0,6.78,1,,1.0322
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427037,"PR2, bent",1,1,0,6.63,1,,1.0337
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427037,"PR2, bent",0,0,1,6.19,1,,0.2667
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427037,"PR2, bent",1,1,0,6.36,1,,1.0364
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427037,"PR2, bent",1,1,0,5.79,1,,1.0421
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427037,"PR2, bent",1,1,0,7.79,1,,1.0221
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427037,"PR2, bent",1,1,0,7.65,1,,1.0235
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427037,"PR2, bent",1,1,0,6.76,1,,1.0324
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427042,"PR2, low",1,1,0,8.33,1,,1.0167
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427042,"PR2, low",0,1,0,10.47,1,,0.2976
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427042,"PR2, low",1,1,0,9.71,1,,1.0029
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427042,"PR2, low",1,1,0,9.29,1,,1.0071
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427042,"PR2, low",1,1,0,9.48,1,,1.0052
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427042,"PR2, low",1,1,0,9.33,1,,1.0067
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427042,"PR2, low",0,1,0,10.6,1,,0.297
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427042,"PR2, low",1,1,0,9.16,1,,1.0084
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427047,"PR2, bent and low",1,1,0,9.29,1,,1.0071
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427047,"PR2, bent and low",0,1,0,10.77,1,,0.2961
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427047,"PR2, bent and low",0,1,0,10.36,1,,0.2982
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427047,"PR2, bent and low",1,1,0,9.0,1,,1.01
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427047,"PR2, bent and low",0,1,0,10.55,1,,0.2972
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427047,"PR2, bent and low",1,1,0,9.17,1,,1.0083
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427047,"PR2, bent and low",1,1,0,9.42,1,,1.0058
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427047,"PR2, bent and low",0,1,0,13.19,1,,0.284
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427038,"Panda, low",0,1,0,10.36,1,,0.2982
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427038,"Panda, low",1,1,0,9.51,1,,1.0049
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427038,"Panda, low",0,1,0,13.39,1,,0.283
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427038,"Panda, low",0,1,0,12.13,1,,0.2893
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427038,"Panda, low",0,0,0,16.72,1,,0.2664
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427038,"Panda, low",1,1,0,9.57,1,,1.0043
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427038,"Panda, low",1,1,0,9.68,1,,1.0032
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427038,"Panda, low",1,1,0,9.58,1,,1.0042
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427043,"Panda, bent and low",1,1,0,8.87,1,,1.0113
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427043,"Panda, bent and low",0,1,0,10.14,1,,0.2993
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427043,"Panda, bent and low",1,1,0,8.29,1,,1.0171
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427043,"Panda, bent and low",1,1,0,9.29,1,,1.0071
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427043,"Panda, bent and low",1,1,0,9.49,1,,1.0051
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427043,"Panda, bent and low",1,1,0,8.03,1,,1.0197
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427043,"Panda, bent and low",1,1,0,8.24,1,,1.0176
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427043,"Panda, bent and low",1,1,0,8.78,1,,1.0122
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427039,"Sawyer, bent and low",1,1,0,9.62,1,,1.0038
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427039,"Sawyer, bent and low",0,1,0,10.64,1,,0.2968
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427039,"Sawyer, bent and low",1,1,0,9.08,1,,1.0092
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427039,"Sawyer, bent and low",1,1,0,8.61,1,,1.0139
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427039,"Sawyer, bent and low",1,1,0,9.42,1,,1.0058
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427039,"Sawyer, bent and low",0,1,0,10.62,1,,0.2969
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427039,"Sawyer, bent and low",0,1,0,10.87,1,,0.2956
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427039,"Sawyer, bent and low",0,1,0,10.18,1,,0.2991
+round 3,sleeve off,follows|speed=0.0888|over=0.07079|high=0.05508,427044,"Sawyer, same",0,1,0,14.18,1,,0.2791
+round 3,sleeve off,follows|speed=0.08882|over=0.08973|high=0.06093,427044,"Sawyer, same",0,1,0,13.79,1,,0.2811
+round 3,sleeve off,follows|speed=0.1088|over=0.07743|high=0.06534,427044,"Sawyer, same",0,1,0,13.87,1,,0.2807
+round 3,sleeve off,follows|speed=0.09923|over=0.09158|high=0.078,427044,"Sawyer, same",0,1,0,13.31,1,,0.2834
+round 3,sleeve off,follows|speed=0.08961|over=0.08449|high=0.05395,427044,"Sawyer, same",0,1,0,14.09,1,,0.2795
+round 3,sleeve off,follows|speed=0.09579|over=0.08933|high=0.07277,427044,"Sawyer, same",0,1,0,12.49,1,,0.2875
+round 3,sleeve off,follows|speed=0.1265|over=0.08743|high=0.06745,427044,"Sawyer, same",0,0,0,16.75,1,,0.2662
+round 3,sleeve off,follows|speed=0.09774|over=0.07679|high=0.0798,427044,"Sawyer, same",0,1,0,13.35,1,,0.2833
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427050,"Baxter, low",0,1,0,12.79,1,,0.286
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427050,"Baxter, low",0,1,0,12.64,1,,0.2868
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427050,"Baxter, low",0,1,0,11.1,1,,0.2945
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427050,"Baxter, low",0,1,0,11.56,1,,0.2922
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427050,"Baxter, low",0,1,0,11.25,1,,0.2938
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427050,"Baxter, low",0,1,0,11.5,1,,0.2925
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427050,"Baxter, low",0,1,0,10.56,1,,0.2972
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427050,"Baxter, low",0,1,0,11.11,1,,0.2944
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427055,"Baxter, bent and low",1,1,0,6.99,1,,1.0301
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427055,"Baxter, bent and low",1,1,0,6.69,1,,1.0331
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427055,"Baxter, bent and low",1,1,0,6.09,1,,1.0391
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427055,"Baxter, bent and low",1,1,0,6.73,1,,1.0327
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427055,"Baxter, bent and low",1,1,0,6.27,1,,1.0373
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427055,"Baxter, bent and low",1,1,0,6.1,1,,1.039
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427055,"Baxter, bent and low",1,1,0,6.21,1,,1.0379
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427055,"Baxter, bent and low",1,1,0,6.52,1,,1.0348
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427051,"Jaco, bent and low",1,1,0,8.76,1,,1.0124
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427051,"Jaco, bent and low",1,1,0,8.63,1,,1.0137
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427051,"Jaco, bent and low",0,1,0,10.56,1,,0.2972
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427051,"Jaco, bent and low",1,1,0,8.69,1,,1.0131
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427051,"Jaco, bent and low",1,1,0,7.58,1,,1.0242
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427051,"Jaco, bent and low",1,1,0,8.99,1,,1.0101
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427051,"Jaco, bent and low",1,1,0,7.67,1,,1.0233
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427051,"Jaco, bent and low",1,1,0,7.64,1,,1.0236
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427056,"Jaco, same",0,1,0,10.05,1,,0.2997
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427056,"Jaco, same",1,1,0,9.6,1,,1.004
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427056,"Jaco, same",0,1,0,10.52,1,,0.2974
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427056,"Jaco, same",1,1,0,9.74,1,,1.0026
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427056,"Jaco, same",0,1,0,10.68,1,,0.2966
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427056,"Jaco, same",0,1,0,10.33,1,,0.2984
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427056,"Jaco, same",1,1,0,9.24,1,,1.0076
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427056,"Jaco, same",0,1,0,10.66,1,,0.2967
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427052,"PR2, same",0,1,0,13.92,1,,0.2804
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427052,"PR2, same",0,1,0,14.9,1,,0.2755
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427052,"PR2, same",0,1,0,13.55,1,,0.2823
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427052,"PR2, same",0,1,0,13.6,1,,0.282
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427052,"PR2, same",0,1,0,12.95,1,,0.2853
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427052,"PR2, same",0,0,0,15.22,1,,0.2739
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427057,"PR2, bent",1,1,0,8.52,1,,1.0148
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427057,"PR2, bent",0,1,0,11.01,1,,0.2949
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427052,"PR2, same",0,1,0,13.19,1,,0.284
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427052,"PR2, same",0,0,0,19.84,1,,0.2508
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427057,"PR2, bent",1,1,0,9.7,1,,1.003
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427057,"PR2, bent",1,1,0,9.43,1,,1.0057
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427057,"PR2, bent",0,1,0,10.54,1,,0.2973
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427057,"PR2, bent",1,1,0,8.95,1,,1.0105
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427057,"PR2, bent",1,1,0,8.83,1,,1.0117
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427057,"PR2, bent",0,1,0,13.69,1,,0.2815
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427048,"Panda, same",1,1,0,4.16,0,,1.0584
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427048,"Panda, same",1,1,0,6.95,0,,1.0305
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427053,"Panda, bent",0,1,0,11.37,0,,0.2931
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427053,"Panda, bent",0,1,0,11.65,0,,0.2918
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427053,"Panda, bent",0,1,0,10.78,0,,0.2961
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427053,"Panda, bent",0,1,0,10.04,0,,0.2998
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427053,"Panda, bent",0,1,0,11.44,0,,0.2928
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427053,"Panda, bent",0,1,0,11.57,0,,0.2921
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427053,"Panda, bent",0,1,0,12.2,0,,0.289
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427053,"Panda, bent",1,1,0,7.09,0,,1.0291
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427058,"Panda, low",1,1,0,9.82,1,,1.0018
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427058,"Panda, low",1,1,0,8.06,1,,1.0194
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427058,"Panda, low",1,1,0,8.01,1,,1.0199
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427058,"Panda, low",1,1,0,6.84,1,,1.0316
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427058,"Panda, low",0,1,0,10.85,1,,0.2958
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427058,"Panda, low",1,1,0,7.78,1,,1.0222
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427058,"Panda, low",1,1,0,7.62,1,,1.0238
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427058,"Panda, low",0,1,0,10.96,1,,0.2952
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427049,"Sawyer, bent",1,1,0,7.64,1,,1.0236
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427049,"Sawyer, bent",1,1,0,8.26,1,,1.0174
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427049,"Sawyer, bent",1,1,0,8.45,1,,1.0155
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427049,"Sawyer, bent",1,1,0,8.92,1,,1.0108
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427049,"Sawyer, bent",1,1,0,8.65,1,,1.0135
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427049,"Sawyer, bent",1,1,0,9.3,1,,1.007
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427049,"Sawyer, bent",1,1,0,8.29,1,,1.0171
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427049,"Sawyer, bent",1,1,0,8.38,1,,1.0162
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427054,"Sawyer, low",0,0,8,21.07,1,,-0.022
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427054,"Sawyer, low",0,0,9,25.84,1,,-0.0792
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427054,"Sawyer, low",0,0,9,27.41,1,,-0.0871
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427054,"Sawyer, low",0,0,4,27.56,1,,0.0789
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427054,"Sawyer, low",0,0,5,26.84,1,,0.0491
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427054,"Sawyer, low",0,0,9,20.97,1,,-0.0549
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427054,"Sawyer, low",0,0,9,24.39,1,,-0.072
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427054,"Sawyer, low",0,0,5,30.38,1,,0.0333
+round 4,sleeve off,follows|speed=0.1062|over=0.08525|high=0.07858,427059,"Sawyer, bent and low",1,1,0,9.3,1,,1.007
+round 4,sleeve off,follows|speed=0.09479|over=0.07442|high=0.08,427059,"Sawyer, bent and low",1,1,0,8.72,1,,1.0128
+round 4,sleeve off,follows|speed=0.1036|over=0.09023|high=0.07306,427059,"Sawyer, bent and low",1,1,0,9.43,1,,1.0057
+round 4,sleeve off,follows|speed=0.107|over=0.08062|high=0.0686,427059,"Sawyer, bent and low",0,1,0,11.51,1,,0.2924
+round 4,sleeve off,follows|speed=0.1037|over=0.09118|high=0.0687,427059,"Sawyer, bent and low",0,1,0,11.36,1,,0.2932
+round 4,sleeve off,follows|speed=0.11|over=0.0821|high=0.08,427059,"Sawyer, bent and low",1,1,0,9.36,1,,1.0064
+round 4,sleeve off,follows|speed=0.09379|over=0.08449|high=0.07413,427059,"Sawyer, bent and low",0,1,0,10.79,1,,0.296
+round 4,sleeve off,follows|speed=0.1056|over=0.09574|high=0.05182,427059,"Sawyer, bent and low",0,1,0,11.48,1,,0.2926
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421005,"Baxter, bent",1,1,0,0.33,0,,1.0967
+check,sleeve off,follows,421005,"Baxter, bent",1,1,0,0.33,0,,1.0967
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421010,"Baxter, low",1,1,0,8.9,1,,1.011
+check,sleeve off,follows,421010,"Baxter, low",1,1,0,8.58,1,,1.0142
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421015,"Baxter, bent and low",0,0,0,15.75,1,,0.2712
+check,sleeve off,follows,421015,"Baxter, bent and low",0,0,0,16.39,1,,0.2681
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421020,"Baxter, same",0,1,0,11.66,1,,0.2917
+check,sleeve off,follows,421020,"Baxter, same",0,1,0,13.53,1,,0.2823
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421025,"Baxter, bent",1,1,0,7.34,1,,1.0266
+check,sleeve off,follows,421025,"Baxter, bent",1,1,0,7.34,1,,1.0266
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421035,"Baxter, bent and low",1,1,0,7.19,1,,1.0281
+check,sleeve off,follows,421035,"Baxter, bent and low",1,1,0,6.75,1,,1.0325
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421040,"Baxter, same",0,1,0,11.88,1,,0.2906
+check,sleeve off,follows,421040,"Baxter, same",0,1,0,10.38,1,,0.2981
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421030,"Baxter, low",0,1,0,10.26,1,,0.2987
+check,sleeve off,follows,421030,"Baxter, low",1,1,0,8.85,1,,1.0115
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421045,"Baxter, bent",0,1,0,11.4,1,,0.293
+check,sleeve off,follows,421045,"Baxter, bent",0,1,0,12.1,1,,0.2895
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421050,"Baxter, low",1,1,0,0.45,0,,1.0955
+check,sleeve off,follows,421050,"Baxter, low",1,1,0,0.46,0,,1.0954
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421055,"Baxter, bent and low",1,1,0,9.6,1,,1.004
+check,sleeve off,follows,421055,"Baxter, bent and low",0,1,0,12.25,1,,0.2888
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421065,"Baxter, bent",0,1,0,10.45,1,,0.2978
+check,sleeve off,follows,421065,"Baxter, bent",1,1,0,9.12,1,,1.0088
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421060,"Baxter, same",0,1,0,12.71,1,,0.2864
+check,sleeve off,follows,421060,"Baxter, same",0,1,0,11.93,1,,0.2903
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421070,"Baxter, low",1,1,0,8.21,1,,1.0179
+check,sleeve off,follows,421070,"Baxter, low",1,1,0,9.53,1,,1.0047
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421075,"Baxter, bent and low",1,1,0,9.0,1,,1.01
+check,sleeve off,follows,421075,"Baxter, bent and low",0,1,0,10.4,1,,0.298
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421080,"Baxter, same",0,1,0,12.94,1,,0.2853
+check,sleeve off,follows,421080,"Baxter, same",0,1,0,12.01,1,,0.2899
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421085,"Baxter, bent",0,1,0,10.96,1,,0.2952
+check,sleeve off,follows,421085,"Baxter, bent",0,1,0,10.34,1,,0.2983
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421095,"Baxter, bent and low",1,1,0,6.34,1,,1.0366
+check,sleeve off,follows,421095,"Baxter, bent and low",1,1,0,6.1,1,,1.039
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421090,"Baxter, low",0,1,0,12.47,1,,0.2876
+check,sleeve off,follows,421090,"Baxter, low",0,1,0,13.8,1,,0.281
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421100,"Baxter, same",0,1,0,14.34,1,,0.2783
+check,sleeve off,follows,421100,"Baxter, same",0,1,0,13.72,1,,0.2814
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421110,"Baxter, low",1,1,0,8.52,1,,1.0148
+check,sleeve off,follows,421110,"Baxter, low",1,1,0,8.87,1,,1.0113
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421105,"Baxter, bent",1,1,0,9.77,1,,1.0023
+check,sleeve off,follows,421105,"Baxter, bent",0,1,0,10.57,1,,0.2971
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421115,"Baxter, bent and low",0,1,0,13.12,1,,0.2844
+check,sleeve off,follows,421115,"Baxter, bent and low",0,1,0,12.28,1,,0.2886
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421011,"Jaco, bent and low",0,1,0,10.14,1,,0.2993
+check,sleeve off,follows,421011,"Jaco, bent and low",0,1,0,10.68,1,,0.2966
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421120,"Baxter, same",0,1,0,14.52,1,,0.2774
+check,sleeve off,follows,421120,"Baxter, same",0,1,0,11.98,1,,0.2901
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421006,"Jaco, low",0,1,0,12.81,1,,0.2859
+check,sleeve off,follows,421006,"Jaco, low",0,1,0,13.05,1,,0.2848
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421016,"Jaco, same",0,1,0,10.89,1,,0.2955
+check,sleeve off,follows,421016,"Jaco, same",0,1,0,10.91,1,,0.2954
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421021,"Jaco, bent",1,1,0,6.59,1,,1.0341
+check,sleeve off,follows,421021,"Jaco, bent",1,1,0,7.92,1,,1.0208
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421026,"Jaco, low",1,1,0,9.12,1,,1.0088
+check,sleeve off,follows,421026,"Jaco, low",1,1,0,9.7,1,,1.003
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421036,"Jaco, same",1,1,0,8.44,1,,1.0156
+check,sleeve off,follows,421036,"Jaco, same",0,1,0,10.35,1,,0.2983
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421031,"Jaco, bent and low",1,1,0,9.6,1,,1.004
+check,sleeve off,follows,421031,"Jaco, bent and low",1,1,0,9.83,1,,1.0017
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421041,"Jaco, bent",0,1,0,11.23,1,,0.2939
+check,sleeve off,follows,421041,"Jaco, bent",0,1,0,10.58,1,,0.2971
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421046,"Jaco, low",1,1,0,9.32,1,,1.0068
+check,sleeve off,follows,421046,"Jaco, low",0,1,0,10.3,1,,0.2985
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421051,"Jaco, bent and low",0,0,0,24.96,1,,0.2252
+check,sleeve off,follows,421051,"Jaco, bent and low",0,0,0,24.2,1,,0.229
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421056,"Jaco, same",0,1,0,10.41,1,,0.2979
+check,sleeve off,follows,421056,"Jaco, same",1,1,0,10.0,1,,1.0
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421076,"Jaco, same",1,1,0,9.77,1,,1.0023
+check,sleeve off,follows,421076,"Jaco, same",1,1,0,9.41,1,,1.0059
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421071,"Jaco, bent and low",1,1,0,6.59,1,,1.0341
+check,sleeve off,follows,421071,"Jaco, bent and low",1,1,0,6.83,1,,1.0317
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421061,"Jaco, bent",1,1,0,7.22,1,,1.0278
+check,sleeve off,follows,421061,"Jaco, bent",1,1,0,6.92,1,,1.0308
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421066,"Jaco, low",1,1,0,8.52,1,,1.0148
+check,sleeve off,follows,421066,"Jaco, low",1,1,0,8.53,1,,1.0147
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421081,"Jaco, bent",1,1,0,6.49,1,,1.0351
+check,sleeve off,follows,421081,"Jaco, bent",1,1,0,7.68,1,,1.0232
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421086,"Jaco, low",1,1,0,8.09,1,,1.0191
+check,sleeve off,follows,421086,"Jaco, low",1,1,0,8.45,1,,1.0155
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421096,"Jaco, same",0,1,0,10.81,1,,0.2959
+check,sleeve off,follows,421096,"Jaco, same",0,1,0,11.55,1,,0.2923
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421101,"Jaco, bent",1,1,0,7.29,1,,1.0271
+check,sleeve off,follows,421101,"Jaco, bent",1,1,0,6.39,1,,1.0361
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421091,"Jaco, bent and low",0,1,0,10.78,1,,0.2961
+check,sleeve off,follows,421091,"Jaco, bent and low",0,1,0,10.33,1,,0.2984
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421106,"Jaco, low",0,1,0,11.77,1,,0.2911
+check,sleeve off,follows,421106,"Jaco, low",0,1,0,12.94,1,,0.2853
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421111,"Jaco, bent and low",0,1,0,13.48,1,,0.2826
+check,sleeve off,follows,421111,"Jaco, bent and low",0,1,0,14.28,1,,0.2786
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421121,"Jaco, bent",1,1,0,7.69,1,,1.0231
+check,sleeve off,follows,421121,"Jaco, bent",1,1,0,6.99,1,,1.0301
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421007,"PR2, bent and low",1,1,0,6.92,1,,1.0308
+check,sleeve off,follows,421007,"PR2, bent and low",1,1,0,6.81,1,,1.0319
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421017,"PR2, bent",1,1,0,7.08,1,,1.0292
+check,sleeve off,follows,421017,"PR2, bent",1,1,0,6.27,1,,1.0373
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421012,"PR2, same",0,1,0,11.65,1,,0.2918
+check,sleeve off,follows,421012,"PR2, same",1,1,0,9.4,1,,1.006
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421116,"Jaco, same",1,1,0,8.93,1,,1.0107
+check,sleeve off,follows,421116,"Jaco, same",0,1,0,10.51,1,,0.2974
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421022,"PR2, low",0,1,0,10.98,1,,0.2951
+check,sleeve off,follows,421022,"PR2, low",0,1,0,13.2,1,,0.284
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421027,"PR2, bent and low",1,1,0,7.42,1,,1.0258
+check,sleeve off,follows,421027,"PR2, bent and low",1,1,0,5.9,1,,1.041
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421032,"PR2, same",0,1,0,11.18,1,,0.2941
+check,sleeve off,follows,421032,"PR2, same",0,1,0,12.11,1,,0.2894
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421042,"PR2, low",1,1,0,9.32,1,,1.0068
+check,sleeve off,follows,421042,"PR2, low",1,1,0,9.89,1,,1.0011
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421037,"PR2, bent",0,1,0,10.7,1,,0.2965
+check,sleeve off,follows,421037,"PR2, bent",1,1,0,9.76,1,,1.0024
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421047,"PR2, bent and low",0,1,0,14.01,1,,0.2799
+check,sleeve off,follows,421047,"PR2, bent and low",0,1,0,14.48,1,,0.2776
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421052,"PR2, same",0,0,4,15.2,1,,0.1407
+check,sleeve off,follows,421052,"PR2, same",0,1,0,13.24,1,,0.2838
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421067,"PR2, bent and low",1,1,0,6.73,1,,1.0327
+check,sleeve off,follows,421067,"PR2, bent and low",1,1,0,7.82,1,,1.0218
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421057,"PR2, bent",1,1,0,7.2,1,,1.028
+check,sleeve off,follows,421057,"PR2, bent",1,1,0,6.54,1,,1.0346
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421062,"PR2, low",1,1,0,8.81,1,,1.0119
+check,sleeve off,follows,421062,"PR2, low",1,1,0,8.55,1,,1.0145
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421077,"PR2, bent",0,1,0,10.64,1,,0.2968
+check,sleeve off,follows,421077,"PR2, bent",1,1,0,9.38,1,,1.0062
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421072,"PR2, same",1,1,0,9.73,1,,1.0027
+check,sleeve off,follows,421072,"PR2, same",1,1,0,9.73,1,,1.0027
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421082,"PR2, low",1,1,0,8.09,1,,1.0191
+check,sleeve off,follows,421082,"PR2, low",1,1,0,9.18,1,,1.0082
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421102,"PR2, low",1,1,0,8.06,1,,1.0194
+check,sleeve off,follows,421102,"PR2, low",1,1,0,8.12,1,,1.0188
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421092,"PR2, same",1,1,0,8.28,1,,1.0172
+check,sleeve off,follows,421092,"PR2, same",1,1,0,8.28,1,,1.0172
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421087,"PR2, bent and low",1,1,0,9.73,1,,1.0027
+check,sleeve off,follows,421087,"PR2, bent and low",0,1,0,13.19,1,,0.284
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421112,"PR2, same",0,1,0,10.58,1,,0.2971
+check,sleeve off,follows,421112,"PR2, same",0,1,0,10.74,1,,0.2963
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421107,"PR2, bent and low",1,1,0,6.42,1,,1.0358
+check,sleeve off,follows,421107,"PR2, bent and low",1,1,0,6.45,1,,1.0355
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421117,"PR2, bent",0,1,0,10.13,1,,0.2994
+check,sleeve off,follows,421117,"PR2, bent",1,1,0,8.86,1,,1.0114
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421097,"PR2, bent",0,0,8,10.16,1,,0.0325
+check,sleeve off,follows,421097,"PR2, bent",0,0,8,8.89,1,,0.0333
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421013,"Panda, bent",1,1,0,9.23,1,,1.0077
+check,sleeve off,follows,421013,"Panda, bent",1,1,0,9.1,1,,1.009
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421018,"Panda, low",1,1,0,1.7,0,,1.083
+check,sleeve off,follows,421018,"Panda, low",1,1,0,1.7,0,,1.083
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421008,"Panda, same",1,1,0,8.73,1,,1.0127
+check,sleeve off,follows,421008,"Panda, same",1,1,0,9.36,1,,1.0064
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421023,"Panda, bent and low",0,1,0,10.32,1,,0.2984
+check,sleeve off,follows,421023,"Panda, bent and low",0,1,0,10.33,1,,0.2984
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421122,"PR2, low",0,1,0,10.59,1,,0.297
+check,sleeve off,follows,421122,"PR2, low",0,1,0,10.72,1,,0.2964
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421028,"Panda, same",1,1,0,9.05,1,,1.0095
+check,sleeve off,follows,421028,"Panda, same",1,1,0,7.88,1,,1.0212
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421048,"Panda, same",1,1,0,9.84,1,,1.0016
+check,sleeve off,follows,421048,"Panda, same",1,1,0,9.17,1,,1.0083
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421033,"Panda, bent",1,1,0,5.74,0,,1.0426
+check,sleeve off,follows,421033,"Panda, bent",1,1,0,5.74,0,,1.0426
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421043,"Panda, bent and low",1,1,0,7.1,1,,1.029
+check,sleeve off,follows,421043,"Panda, bent and low",1,1,0,7.65,1,,1.0235
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421063,"Panda, bent and low",1,1,0,7.25,1,,1.0275
+check,sleeve off,follows,421063,"Panda, bent and low",1,1,0,7.51,1,,1.0249
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421038,"Panda, low",0,1,0,11.58,1,,0.2921
+check,sleeve off,follows,421038,"Panda, low",0,1,0,11.68,1,,0.2916
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421053,"Panda, bent",1,1,0,7.97,0,,1.0203
+check,sleeve off,follows,421053,"Panda, bent",0,1,0,10.67,0,,0.2966
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421068,"Panda, same",1,1,0,5.86,1,,1.0414
+check,sleeve off,follows,421068,"Panda, same",0,1,0,10.74,1,,0.2963
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421073,"Panda, bent",1,1,0,3.95,1,,1.0605
+check,sleeve off,follows,421073,"Panda, bent",1,1,0,3.99,1,,1.0601
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421058,"Panda, low",0,0,0,33.62,1,,0.2
+check,sleeve off,follows,421058,"Panda, low",0,0,0,34.73,1,,0.2
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421083,"Panda, bent and low",1,1,0,8.1,1,,1.019
+check,sleeve off,follows,421083,"Panda, bent and low",1,1,0,6.42,1,,1.0358
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421093,"Panda, bent",1,1,0,7.0,1,,1.03
+check,sleeve off,follows,421093,"Panda, bent",0,0,0,15.25,1,,0.2737
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421088,"Panda, same",0,1,0,10.89,1,,0.2955
+check,sleeve off,follows,421088,"Panda, same",0,1,0,11.66,1,,0.2917
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421078,"Panda, low",1,1,0,4.6,0,,1.054
+check,sleeve off,follows,421078,"Panda, low",1,1,0,4.6,0,,1.054
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421108,"Panda, same",1,1,0,9.33,1,,1.0067
+check,sleeve off,follows,421108,"Panda, same",1,1,0,9.39,1,,1.0061
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421103,"Panda, bent and low",1,1,0,7.04,1,,1.0296
+check,sleeve off,follows,421103,"Panda, bent and low",1,1,0,7.85,1,,1.0215
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421098,"Panda, low",1,1,0,7.89,1,,1.0211
+check,sleeve off,follows,421098,"Panda, low",1,1,0,7.86,1,,1.0214
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421113,"Panda, bent",0,1,0,10.81,1,,0.2959
+check,sleeve off,follows,421113,"Panda, bent",0,1,0,11.82,1,,0.2909
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421123,"Panda, bent and low",1,1,0,7.0,1,,1.03
+check,sleeve off,follows,421123,"Panda, bent and low",1,1,0,7.02,1,,1.0298
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421118,"Panda, low",0,1,0,11.65,1,,0.2918
+check,sleeve off,follows,421118,"Panda, low",0,1,0,11.94,1,,0.2903
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421004,"Sawyer, same",0,1,0,11.56,1,,0.2922
+check,sleeve off,follows,421004,"Sawyer, same",0,1,0,11.93,1,,0.2903
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421014,"Sawyer, low",1,1,0,8.55,1,,1.0145
+check,sleeve off,follows,421014,"Sawyer, low",1,1,0,8.34,1,,1.0166
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421024,"Sawyer, same",0,1,0,11.06,1,,0.2947
+check,sleeve off,follows,421024,"Sawyer, same",0,1,0,10.41,1,,0.2979
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421019,"Sawyer, bent and low",1,1,0,9.76,1,,1.0024
+check,sleeve off,follows,421019,"Sawyer, bent and low",1,1,0,9.9,1,,1.001
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421009,"Sawyer, bent",1,1,0,9.13,1,,1.0087
+check,sleeve off,follows,421009,"Sawyer, bent",1,1,0,7.42,1,,1.0258
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421029,"Sawyer, bent",1,1,0,8.57,1,,1.0143
+check,sleeve off,follows,421029,"Sawyer, bent",1,1,0,9.95,1,,1.0005
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421039,"Sawyer, bent and low",1,1,0,9.34,1,,1.0066
+check,sleeve off,follows,421039,"Sawyer, bent and low",1,1,0,9.51,1,,1.0049
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421034,"Sawyer, low",0,1,0,12.5,1,,0.2875
+check,sleeve off,follows,421034,"Sawyer, low",0,1,0,10.48,1,,0.2976
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421059,"Sawyer, bent and low",1,1,0,8.07,1,,1.0193
+check,sleeve off,follows,421059,"Sawyer, bent and low",1,1,0,7.1,1,,1.029
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421044,"Sawyer, same",0,1,0,12.25,1,,0.2888
+check,sleeve off,follows,421044,"Sawyer, same",0,1,0,11.77,1,,0.2911
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421054,"Sawyer, low",0,1,0,13.8,1,,0.281
+check,sleeve off,follows,421054,"Sawyer, low",0,1,0,11.12,1,,0.2944
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421049,"Sawyer, bent",1,1,0,8.85,1,,1.0115
+check,sleeve off,follows,421049,"Sawyer, bent",0,1,0,10.39,1,,0.298
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421074,"Sawyer, low",1,1,0,8.06,1,,1.0194
+check,sleeve off,follows,421074,"Sawyer, low",0,1,0,10.64,1,,0.2968
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421069,"Sawyer, bent",1,1,0,6.52,1,,1.0348
+check,sleeve off,follows,421069,"Sawyer, bent",1,1,0,6.22,1,,1.0378
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421079,"Sawyer, bent and low",0,1,0,12.65,1,,0.2868
+check,sleeve off,follows,421079,"Sawyer, bent and low",0,1,0,13.15,1,,0.2843
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421064,"Sawyer, same",1,1,0,7.91,1,,1.0209
+check,sleeve off,follows,421064,"Sawyer, same",1,1,0,7.91,1,,1.0209
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421089,"Sawyer, bent",0,1,0,11.49,1,,0.2925
+check,sleeve off,follows,421089,"Sawyer, bent",1,1,0,9.63,1,,1.0037
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421094,"Sawyer, low",0,1,0,10.06,1,,0.2997
+check,sleeve off,follows,421094,"Sawyer, low",1,1,0,9.89,1,,1.0011
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421099,"Sawyer, bent and low",1,1,0,8.72,1,,1.0128
+check,sleeve off,follows,421099,"Sawyer, bent and low",1,1,0,8.04,1,,1.0196
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421084,"Sawyer, same",1,1,0,9.56,1,,1.0044
+check,sleeve off,follows,421084,"Sawyer, same",1,1,0,9.84,1,,1.0016
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421104,"Sawyer, same",0,1,0,12.64,1,,0.2868
+check,sleeve off,follows,421104,"Sawyer, same",0,1,0,11.98,1,,0.2901
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421109,"Sawyer, bent",1,1,0,0.41,0,,1.0959
+check,sleeve off,follows,421109,"Sawyer, bent",1,1,0,0.41,0,,1.0959
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421114,"Sawyer, low",0,0,0,19.48,1,,0.2526
+check,sleeve off,follows,421114,"Sawyer, low",0,0,0,16.33,1,,0.2683
+check,sleeve off,follows|speed=0.09704|over=0.07905|high=0.07803,421119,"Sawyer, bent and low",1,1,0,9.26,1,,1.0074
+check,sleeve off,follows,421119,"Sawyer, bent and low",1,1,0,9.83,1,,1.0017
