@@ -30,6 +30,7 @@ DENSITY = 0.8 / (0.9 * 1.3)                # kg per square metre, Dot's blanket
 MATTRESS = 0.76                            # height of the mattress at the person's sides, m
 CLOTH_BIT = 4
 HIGHEST = 1.115                            # the highest a Stretch holds its hand here, m
+FAST, REACHES = 0.3, 0.1                  # another method's orders: the largest speed (m/s) and the largest way at once (m)
 
 # name: (roll about the long axis of the bed, joint angles) in degrees; the first two are the plain and the spread-arm pose of PR 85
 POSES = {
@@ -229,6 +230,27 @@ class Base:
         d.ctrl[r.actuators] = q
 
 
+class LetGo(Exception):
+    """Another method wants the hands to open now."""
+
+
+def orders(task, goal, along, drive, over=False, rod=0.0):
+    """The script's orders of this step as numbers from -1 to 1. For each hand: its speed along the bed (or towards the chair's back), and how far it shall go sideways and up; then 1 to let go."""
+    out = []
+    for b, g in zip(task.bases, goal - rod):
+        err = g - b.tip()
+        out += [np.clip(along + 1.1 * err[1], -FAST, FAST) / FAST if drive else 0.0, np.clip(err[0] / REACHES, -1, 1), np.clip(err[2] / REACHES, -1, 1)]
+    return np.array([*out, 1.0 if over else -1.0])
+
+
+def follow(task, order):
+    """Moves the hands as ordered, with the same motors and limits as the script's."""
+    if order is None or len(order) > 6 and order[6] > 0:
+        raise LetGo
+    for b, (along, side, up) in zip(task.bases, np.clip(np.asarray(order[:6], float), -1, 1).reshape(2, 3)):
+        b.command(b.tip() + [REACHES * side, 0.0, REACHES * up], FAST * along)
+
+
 class Cover:
     def __init__(self, seed: int, way: Way = Way()):
         self.way, self.person = way, resized(person(seed), way)
@@ -357,14 +379,18 @@ class Cover:
         k = np.argsort(V[:, 0])
         return float((self.area.chin + self.eye[1] - np.interp(self.area.chin_x + self.eye[0], V[k, 0], V[k, 1])).min())
 
-    def run(self, watch=None):
-        """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step."""
+    def run(self, watch=None, pilot=None):
+        """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step.
+        ``pilot(self, orders)``: another method moves the hands until they let go; it gets the script's orders and gives its own, or None to let go (card 401)."""
         w, tips = self.way, np.array([b.tip() for b in self.bases])
         goal, seen = tips.copy(), []
 
         def step(phase, along=0.0, drive=True):
-            for b, g in zip(self.bases, goal):
-                b.command(g, along, drive)
+            if pilot is None or phase == 'let go':
+                for b, g in zip(self.bases, goal):
+                    b.command(g, along, drive)
+            else:
+                follow(self, pilot(self, orders(self, goal, along, drive, phase == 'hold on')))
             self.sim.step()
             seen.append((phase, *self.area.look(head_only=phase != 'let go' and len(seen) % 5)))
             if watch:
@@ -381,36 +407,41 @@ class Cover:
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
             goal[:, 0] += float(np.clip(self.area.middle + self.off[0] - goal[:, 0].mean(), -0.12, 0.12))
-        for _ in range(10):
-            step('lift', drive=False)
-        for _ in range(400):
-            v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
-            go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
-            goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
-            step('carry', v if goal[0, 1] < end else 0.0)
-            if w.edge is not None and self.gap() <= w.edge + w.early:
-                goal[:, 1] = [b.tip()[1] for b in self.bases]
-                break
-            if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
-                break
-        if w.back:
-            line = min(head_y - w.edge, goal[0, 1])
-            for _ in range(60):
-                goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
-                step('back')
-                if max(b.tip()[1] for b in self.bases) < line + 0.02:
+        try:
+            for _ in range(10):
+                step('lift', drive=False)
+            for _ in range(400):
+                v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
+                go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
+                goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
+                step('carry', v if goal[0, 1] < end else 0.0)
+                if w.edge is not None and self.gap() <= w.edge + w.early:
+                    goal[:, 1] = [b.tip()[1] for b in self.bases]
                     break
-        goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
-        goal[:, 0] += np.array([-1, 1]) * w.spread
-        stop = goal[:, 1].copy()
-        for i in range(60):
-            if w.follow:
-                goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
-            step('lay down')
-            if w.feel is not None and self.pull > w.feel:
-                goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
-            if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001):
-                break
+                if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
+                    break
+            if w.back:
+                line = min(self.area.head_y + self.off[1] - w.edge, goal[0, 1])     # by now a camera may know better where the head is
+                for _ in range(60):
+                    goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
+                    step('back')
+                    if max(b.tip()[1] for b in self.bases) < line + 0.02:
+                        break
+            goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
+            goal[:, 0] += np.array([-1, 1]) * w.spread
+            stop = goal[:, 1].copy()
+            for i in range(60):
+                if w.follow:
+                    goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
+                step('lay down')
+                if w.feel is not None and self.pull > w.feel:
+                    goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
+                if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001):
+                    break
+            while pilot is not None:                                    # the script would let go now
+                step('hold on')
+        except LetGo:
+            goal[:] = [b.tip() for b in self.bases]
         self.sim.data.eq_active[self.grips] = False
         for i in range(40):
             if w.leave == 'out' and i < 12:

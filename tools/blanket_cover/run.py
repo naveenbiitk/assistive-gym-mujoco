@@ -32,7 +32,7 @@ def people_of(text):
     return [p for part in text.split(',') for lo, hi in [(part.split('-') * 2)[:2]] for p in range(int(lo), int(hi) + 1)]
 
 
-def episode(job, watch=None):
+def episode(job, watch=None, pilot=None):
     from tools.blanket_cover.scene import Cover, Way, person
     seed, way = job
     t, p = time.time(), person(seed)
@@ -40,7 +40,7 @@ def episode(job, watch=None):
     row = dict(person=seed, way=way, mattress=way_of(way).get('mattress', Way.mattress) or 2.5, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
         cover = Cover(seed, Way(**way_of(way)))
-        row.update({k: round(float(v), 4) for k, v in cover.run(watch).items()})
+        row.update({k: round(float(v), 4) for k, v in cover.run(watch, pilot).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
         if cover is not None:                                          # the largest forces until the stop

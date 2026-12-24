@@ -15,8 +15,10 @@ def two_grips(robot, cond, change=None):
     env = script._ENVS.get((robot, cond))
     if env is not None and getattr(env.unwrapped, 'two', None) == tag:
         return env
-    script._ENVS.clear()
-    base = type(script.env_of(robot, cond).unwrapped)
+    if env is None or hasattr(env.unwrapped, 'two'):                    # else somebody made this person's scene already (tools/compare/sizes.py)
+        script._ENVS.clear()
+        env = script.env_of(robot, cond)
+    base = type(env.unwrapped)
     name = '%s_two_%s' % (base.__name__, tag)
     cls = type(name, (base,), dict(sleeve_class=type(name + '_cloth', (TwoGripSleeve,), dict(change or {})), two=tag, __module__=__name__, __qualname__=name))
     script._ENVS.clear()

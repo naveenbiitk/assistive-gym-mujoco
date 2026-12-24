@@ -5,12 +5,13 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - shoulder, elbow and wrist, all wrong by the same 2 cm in a random direction
 - the robot's own joints and hand
 - the sleeve: its opening, its middle, how far up the arm it is
-- the force of the cloth
+- the force of the cloth, not that of the robot's own arm on the person
+- the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
 """
 import numpy as np
 
-from tools.tuned_script.run import FIELDS, HAND, WRONG, begin, good, teacher_with
+from tools.tuned_script.run import FIELDS, HAND, WRONG, good, teacher_with
 
 START = 'look=12|fit=0.08|thick=1|keep=1|longer=100'                    # of the scene, for all; keep: thick arms get the turn at the elbow like everybody else (card 411)
 OURS = 'hand|thread=0.08|by_length=1|climb=0.04|on=0.1|ring=1|shift=0.15|room=0.08|hold=8|sway=0.03|see=0.05|ease=0.05|' + START
@@ -43,22 +44,46 @@ def way_with(text):
     return '|'.join([base, *('%s=%s' % k for k in v.items())])
 
 
-def method(name, u, way, person):
+def method(name, u, way, person, robot=''):
     if name in SCRIPTS or name.startswith('script|'):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
         return Nothing(u)
+    if name == 'follows, tuned for real sizes':                         # card 423
+        from tools.real_sizes.numbers import FOLLOWS
+        name = 'follows|' + FOLLOWS['sleeve on']
+    if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
+        from tools.classic.numbers import numbers
+        from tools.classic.sleeves import PullOn
+        kind, _, change = name.partition('|')
+        return PullOn(u, person, numbers('sleeve on', kind, change), kind)
+    if name == 'ideal':                                                 # a hand in the air that knows the arm exactly: the ceiling, not a method (card 390)
+        from tools.classic.sleeves import Ceiling
+        return Ceiling(u, teacher_with(u, HAND, way + '|wrong=0', person))
     if name in ('straight', 'straight, waits'):
         return straight(u, person, 8.0 if 'waits' in name else None)
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('rl='):
+        from tools.compare.rl import Policy
+        return Policy(name[3:], u, person, way, robot)
+    if name.startswith('foresee='):
+        from tools.foresee.method import Foresee                        # card 391
+        return Foresee(name[8:], u, way, person)
+    if name.startswith('posture='):
+        from tools.posture.method import Posture                        # card 413
+        return Posture(name[8:], u, way, person)
+    if name.startswith('both='):
+        from tools.compare.both import Both                             # card 422
+        return Both(name[5:], u, way, person, robot)
     raise ValueError('no such method: ' + name)
 
 
 def start(robot, cond, person, name='script'):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts."""
-    env, way, size = begin(robot, cond, OURS, person, HAND)
+    from tools.compare import sizes
+    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person), OURS, person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])
@@ -72,11 +97,12 @@ def episode(job, watch=None):
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
-    row = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error='')
+    row, m = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error=''), None
     try:
         env, way, size = start(robot, cond, person, name)
-        u = env.unwrapped
-        m = method(name, u, way, person)
+        u, e = env.unwrapped, np.random.default_rng([341, person]).normal(size=3)
+        u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
+        m = method(name, u, way, person, robot)
         while True:
             _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))
             steps += 1
@@ -93,5 +119,8 @@ def episode(job, watch=None):
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
+    finally:
+        if name == 'ideal' and m is not None:
+            m.hand.restore()
     row['good'], row['good15'] = (int(not row['error'] and good(row['up'], row['peak_n'], most)) for most in (10.0, 15.0))
     return row

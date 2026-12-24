@@ -1,0 +1,337 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+blanket,,arms apart,follows,553400,0,1,0.9704843592330978,11.318773128983365,,,11.318773128983365,0.0,female,,,,real,usual,,,,,,9
+blanket,,arms apart,"follows, tuned for real sizes",553400,0,1,0.9825933400605449,10.783739596865388,,,10.783739596865388,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,script,553400,1,1,0.9816,9.5525,,,9.5525,0.0,female,,,,real,usual,,,,,,12
+blanket,,knees bent,follows,553401,1,1,0.9845741113346748,8.800220749093175,,,8.800220749093175,0.0,female,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553401,1,1,0.97719651240778,8.007425261233482,,,8.007425261233482,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,"script, camera",553400,1,1,0.9775,8.2085,,,8.2085,0.0,female,,,,real,usual,,,,,,21
+blanket,,knees bent,script,553401,1,1,0.981,6.8834,,,6.8834,0.0,female,,,,real,usual,,,,,,12
+blanket,,left side,follows,553402,0,1,0.919286094832179,11.143164016352273,,,11.143164016352273,0.0,male,,,,real,usual,,,,,,9
+blanket,,left side,"follows, tuned for real sizes",553402,0,1,0.9254128929142248,11.66341588391961,,,11.66341588391961,0.0,male,,,,real,usual,,,,,,10
+blanket,,left side,script,553402,0,1,0.9923,10.8865,,,10.8865,0.0,male,,,,real,usual,,,,,,13
+blanket,,knees bent,"script, camera",553401,1,1,0.9792,7.0473,,,7.0473,0.0,female,,,,real,usual,,,,,,21
+blanket,,right side,follows,553403,0,0,0.8901006711409396,9.375177787934886,,,9.375177787934886,0.0,male,,,,real,usual,,,,,,9
+blanket,,right side,"follows, tuned for real sizes",553403,0,0,0.8819211409395973,10.294082247595803,,,10.294082247595803,0.0,male,,,,real,usual,,,,,,10
+blanket,,left side,"script, camera",553402,0,1,0.9885,10.0949,,,10.0949,0.0,male,,,,real,usual,,,,,,24
+blanket,,right side,script,553403,1,1,0.9677,8.4672,,,8.4672,0.0,male,,,,real,usual,,,,,,13
+blanket,,one knee bent,follows,553404,1,1,0.9778034682080925,9.529176248321878,,,9.529176248321878,0.0,female,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553404,1,1,0.9743352601156069,9.536402180311406,,,9.536402180311406,0.0,female,,,,real,usual,,,,,,10
+blanket,,right side,"script, camera",553403,1,1,0.9631,9.7005,,,9.7005,0.0,male,,,,real,usual,,,,,,23
+blanket,,one knee bent,script,553404,1,1,0.9753,8.4238,,,8.4238,0.0,female,,,,real,usual,,,,,,11
+blanket,,curled up,follows,553405,1,1,0.9589670014347202,7.904572722003681,,,7.904572722003681,0.0,female,,,,real,usual,,,,,,9
+blanket,,curled up,"follows, tuned for real sizes",553405,1,1,0.9299856527977044,8.302119975231046,,,8.302119975231046,0.0,female,,,,real,usual,,,,,,10
+blanket,,curled up,script,553405,1,1,0.9816,8.2493,,,8.2493,0.0,female,,,,real,usual,,,,,,13
+blanket,,one knee bent,"script, camera",553404,1,1,0.9727,7.4337,,,7.4337,0.0,female,,,,real,usual,,,,,,21
+blanket,,on the back,follows,553406,0,1,0.9996246246246246,10.250902758158544,,,10.250902758158544,0.0,male,,,,real,usual,,,,,,8
+blanket,,on the back,"follows, tuned for real sizes",553406,1,1,1.0,9.713541258131665,,,9.713541258131665,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,script,553406,1,1,0.9884,8.419,,,8.419,0.0,male,,,,real,usual,,,,,,12
+blanket,,curled up,"script, camera",553405,1,1,0.9515,8.1145,,,8.1145,0.0,female,,,,real,usual,,,,,,23
+blanket,,arms apart,follows,553407,1,1,0.9909729187562688,9.942980827525664,,,9.942980827525664,0.0,female,,,,real,usual,,,,,,9
+blanket,,arms apart,"follows, tuned for real sizes",553407,1,1,0.995987963891675,9.534068788160802,,,9.534068788160802,0.0,female,,,,real,usual,,,,,,10
+blanket,,on the back,"script, camera",553406,1,1,0.9998,9.013,,,9.013,0.0,male,,,,real,usual,,,,,,22
+blanket,,arms apart,script,553407,1,1,0.984,8.4314,,,8.4314,0.0,female,,,,real,usual,,,,,,11
+blanket,,knees bent,follows,553408,1,1,0.9798437893675989,8.844901652313645,,,8.844901652313645,0.0,female,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553408,1,1,0.9896699420508944,8.54506519259913,,,8.54506519259913,0.0,female,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553407,1,1,0.994,8.8536,,,8.8536,0.0,female,,,,real,usual,,,,,,22
+blanket,,knees bent,script,553408,1,1,0.9841,7.8696,,,7.8696,0.0,female,,,,real,usual,,,,,,13
+blanket,,left side,follows,553409,0,1,0.9572085008615738,11.709482067404455,,,11.709482067404455,0.0,male,,,,real,usual,,,,,,11
+blanket,,left side,"follows, tuned for real sizes",553409,1,1,0.960080413555428,9.985923099940731,,,9.985923099940731,0.0,male,,,,real,usual,,,,,,10
+blanket,,knees bent,"script, camera",553408,1,1,0.9882,7.9946,,,7.9946,0.0,female,,,,real,usual,,,,,,23
+blanket,,left side,script,553409,0,1,0.9971,10.3903,,,10.3903,0.0,male,,,,real,usual,,,,,,13
+blanket,,right side,follows,553410,1,1,0.9428772919605077,8.81282745909169,,,8.81282745909169,0.0,female,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553410,1,1,0.938293370944993,8.09869705576912,,,8.09869705576912,0.0,female,,,,real,usual,,,,,,11
+blanket,,right side,script,553410,1,1,0.9838,7.0305,,,7.0305,0.0,female,,,,real,usual,,,,,,14
+blanket,,one knee bent,follows,553411,0,1,0.9970409051349,12.48388125575222,,,12.48388125575222,0.0,male,,,,real,usual,,,,,,9
+blanket,,left side,"script, camera",553409,1,1,0.9997,9.2313,,,9.2313,0.0,male,,,,real,usual,,,,,,25
+blanket,,one knee bent,"follows, tuned for real sizes",553411,0,1,0.999129677980853,10.871265927363108,,,10.871265927363108,0.0,male,,,,real,usual,,,,,,10
+blanket,,right side,"script, camera",553410,1,1,0.958,7.9917,,,7.9917,0.0,female,,,,real,usual,,,,,,23
+blanket,,one knee bent,script,553411,1,1,0.9941,8.7031,,,8.7031,0.0,male,,,,real,usual,,,,,,11
+blanket,,curled up,follows,553412,1,1,0.9506263817243921,7.517416689022118,,,7.517416689022118,0.0,female,,,,real,usual,,,,,,9
+blanket,,curled up,"follows, tuned for real sizes",553412,1,1,0.943502824858757,9.065132092356958,,,9.065132092356958,0.0,female,,,,real,usual,,,,,,11
+blanket,,one knee bent,"script, camera",553411,1,1,0.9958,8.9277,,,8.9277,0.0,male,,,,real,usual,,,,,,22
+blanket,,curled up,script,553412,1,1,0.9916,7.8024,,,7.8024,0.0,female,,,,real,usual,,,,,,13
+blanket,,on the back,follows,553413,0,1,0.9982837528604119,11.28490526244941,,,11.28490526244941,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553413,0,1,0.9982837528604119,10.68835643251201,,,10.68835643251201,0.0,male,,,,real,usual,,,,,,11
+blanket,,curled up,"script, camera",553412,1,1,0.9396,7.8405,,,7.8405,0.0,female,,,,real,usual,,,,,,23
+blanket,,on the back,script,553413,1,1,1.0,9.0085,,,9.0085,0.0,male,,,,real,usual,,,,,,13
+blanket,,arms apart,follows,553414,1,1,0.9869528619528619,9.823753688006734,,,9.823753688006734,0.0,male,,,,real,usual,,,,,,8
+blanket,,arms apart,"follows, tuned for real sizes",553414,0,1,0.9368686868686869,11.99771158535341,,,11.99771158535341,0.0,male,,,,real,usual,,,,,,10
+blanket,,arms apart,script,553414,0,1,0.9461,10.5734,,,10.5734,0.0,male,,,,real,usual,,,,,,12
+blanket,,on the back,"script, camera",553413,1,1,1.0,8.7809,,,8.7809,0.0,male,,,,real,usual,,,,,,23
+blanket,,knees bent,follows,553415,1,1,0.9992700729927008,8.976507616221818,,,8.976507616221818,0.0,female,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553415,1,1,0.9992700729927008,7.650645818608899,,,7.650645818608899,0.0,female,,,,real,usual,,,,,,11
+blanket,,knees bent,script,553415,1,1,0.9881,7.5895,,,7.5895,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,"script, camera",553414,0,1,0.9442,11.2308,,,11.2308,0.0,male,,,,real,usual,,,,,,22
+blanket,,left side,follows,553416,1,1,0.9723454213409862,9.467405941723593,,,9.467405941723593,0.0,female,,,,real,usual,,,,,,9
+blanket,,left side,"follows, tuned for real sizes",553416,1,1,0.9720845290894861,9.456706105743004,,,9.456706105743004,0.0,female,,,,real,usual,,,,,,11
+blanket,,left side,script,553416,1,1,0.9927,8.1769,,,8.1769,0.0,female,,,,real,usual,,,,,,14
+blanket,,knees bent,"script, camera",553415,1,1,1.0,7.4086,,,7.4086,0.0,female,,,,real,usual,,,,,,22
+blanket,,right side,follows,553417,0,0,,16.666683273167667,,"stopped: stuck, cloth 17 N, robot on the bed 161 N",16.666683273167667,0.0,female,,,,real,usual,,,,,,7
+blanket,,right side,"follows, tuned for real sizes",553417,0,0,,20.4616613571416,,"stopped: stuck, cloth 20 N, robot on the bed 148 N",20.4616613571416,0.0,female,,,,real,usual,,,,,,8
+blanket,,right side,script,553417,0,0,,28.351,,"RuntimeError: stopped: stuck, cloth 28 N, robot on the bed 148 N",28.351,0.0,female,,,,real,usual,,,,,,10
+blanket,,left side,"script, camera",553416,1,1,0.9997,8.2771,,,8.2771,0.0,female,,,,real,usual,,,,,,24
+blanket,,one knee bent,follows,553418,0,0,1.0,10.705460326729735,,,10.705460326729735,0.0,male,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553418,0,0,1.0,9.599116602031378,,,9.599116602031378,0.0,male,,,,real,usual,,,,,,12
+blanket,,right side,"script, camera",553417,0,0,,,,"RuntimeError: stopped: stuck, cloth 28 N, robot on the bed 151 N",,,female,,,,real,usual,,,,,,20
+blanket,,one knee bent,script,553418,1,1,1.0,8.471,,,8.471,0.0,male,,,,real,usual,,,,,,14
+blanket,,curled up,follows,553419,1,1,0.9803561593537727,9.675847176079488,,,9.675847176079488,0.0,male,,,,real,usual,,,,,,10
+blanket,,curled up,"follows, tuned for real sizes",553419,0,1,0.9761336515513126,10.019946235014507,,,10.019946235014507,0.0,male,,,,real,usual,,,,,,12
+blanket,,one knee bent,"script, camera",553418,1,1,0.9963,8.8412,,,8.8412,0.0,male,,,,real,usual,,,,,,23
+blanket,,curled up,script,553419,1,1,0.9928,9.7923,,,9.7923,0.0,male,,,,real,usual,,,,,,15
+blanket,,on the back,follows,553420,1,1,0.9986890976622241,8.742754613079505,,,8.742754613079505,0.0,female,,,,real,usual,,,,,,10
+blanket,,on the back,"follows, tuned for real sizes",553420,1,1,0.9857985580074284,8.831948026706264,,,8.831948026706264,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,follows,553421,0,1,0.9641741303895022,10.116420561197296,,,10.116420561197296,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,script,553420,1,1,0.9928,7.4014,,,7.4014,0.0,female,,,,real,usual,,,,,,15
+blanket,,curled up,"script, camera",553419,1,1,0.9818,9.485,,,9.485,0.0,male,,,,real,usual,,,,,,28
+blanket,,on the back,"script, camera",553420,1,1,0.9672,9.1571,,,9.1571,0.0,female,,,,real,usual,,,,,,24
+blanket,,arms apart,"follows, tuned for real sizes",553421,0,1,0.9647990002082899,10.270725915081746,,,10.270725915081746,0.0,male,,,,real,usual,,,,,,10
+blanket,,arms apart,script,553421,1,1,0.9561,9.9215,,,9.9215,0.0,male,,,,real,usual,,,,,,11
+blanket,,knees bent,follows,553422,0,1,0.9957191780821918,10.540706011286327,,,10.540706011286327,0.0,male,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553422,0,1,0.9965753424657534,10.682009641334147,,,10.682009641334147,0.0,male,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553421,1,1,0.9794,8.9055,,,8.9055,0.0,male,,,,real,usual,,,,,,21
+blanket,,knees bent,script,553422,1,1,0.9934,9.4197,,,9.4197,0.0,male,,,,real,usual,,,,,,12
+blanket,,left side,follows,553423,1,1,0.9615384615384616,9.074446838758684,,,9.074446838758684,0.0,male,,,,real,usual,,,,,,9
+blanket,,left side,"follows, tuned for real sizes",553423,1,1,0.9573626373626374,9.099886527242473,,,9.099886527242473,0.0,male,,,,real,usual,,,,,,11
+blanket,,left side,script,553423,1,1,0.9919,9.3441,,,9.3441,0.0,male,,,,real,usual,,,,,,13
+blanket,,knees bent,"script, camera",553422,1,1,0.9991,9.1133,,,9.1133,0.0,male,,,,real,usual,,,,,,22
+blanket,,right side,follows,553424,1,1,0.9430395913154533,9.55719712403579,,,9.55719712403579,0.0,male,,,,real,usual,,,,,,9
+blanket,,right side,"follows, tuned for real sizes",553424,0,1,0.9305236270753512,13.04161691008305,,,13.04161691008305,0.0,male,,,,real,usual,,,,,,10
+blanket,,right side,script,553424,1,1,0.9604,9.9332,,,9.9332,0.0,male,,,,real,usual,,,,,,13
+blanket,,left side,"script, camera",553423,1,1,0.9958,8.3014,,,8.3014,0.0,male,,,,real,usual,,,,,,24
+blanket,,one knee bent,follows,553425,1,1,0.9798850574712644,8.860104108179652,,,8.860104108179652,0.0,female,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553425,1,1,0.9817136886102403,9.527343521895723,,,9.527343521895723,0.0,female,,,,real,usual,,,,,,11
+blanket,,right side,"script, camera",553424,0,1,0.9696,10.0912,,,10.0912,0.0,male,,,,real,usual,,,,,,24
+blanket,,one knee bent,script,553425,1,1,0.9801,8.1326,,,8.1326,0.0,female,,,,real,usual,,,,,,14
+blanket,,curled up,follows,553426,0,1,0.9335992023928216,10.229097275793844,,,10.229097275793844,0.0,male,,,,real,usual,,,,,,10
+blanket,,curled up,"follows, tuned for real sizes",553426,0,1,0.9240279162512463,10.561321284898925,,,10.561321284898925,0.0,male,,,,real,usual,,,,,,11
+blanket,,one knee bent,"script, camera",553425,1,1,0.9838,8.216,,,8.216,0.0,female,,,,real,usual,,,,,,23
+blanket,,curled up,script,553426,1,1,0.9846,9.2275,,,9.2275,0.0,male,,,,real,usual,,,,,,14
+blanket,,on the back,follows,553427,1,1,0.9686973272333254,9.898251664410324,,,9.898251664410324,0.0,female,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553427,1,1,0.9790512882253792,8.247467659097213,,,8.247467659097213,0.0,female,,,,real,usual,,,,,,10
+blanket,,on the back,script,553427,1,1,0.9793,7.8454,,,7.8454,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,follows,553428,0,1,0.930401159980667,10.268136226597157,,,10.268136226597157,0.0,female,,,,real,usual,,,,,,9
+blanket,,curled up,"script, camera",553426,0,1,0.946,10.1158,,,10.1158,0.0,male,,,,real,usual,,,,,,25
+blanket,,arms apart,"follows, tuned for real sizes",553428,0,1,0.9306428226196231,10.144364006043912,,,10.144364006043912,0.0,female,,,,real,usual,,,,,,11
+blanket,,on the back,"script, camera",553427,1,1,0.9668,7.5183,,,7.5183,0.0,female,,,,real,usual,,,,,,23
+blanket,,arms apart,script,553428,1,1,0.9647,9.8677,,,9.8677,0.0,female,,,,real,usual,,,,,,13
+blanket,,knees bent,follows,553429,1,1,0.9745947253810792,9.30086853336011,,,9.30086853336011,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"follows, tuned for real sizes",553429,1,1,0.9639487055407694,8.896522514051105,,,8.896522514051105,0.0,female,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553428,1,1,0.9309,9.1931,,,9.1931,0.0,female,,,,real,usual,,,,,,23
+blanket,,knees bent,script,553429,1,1,0.9835,8.1141,,,8.1141,0.0,female,,,,real,usual,,,,,,14
+blanket,,left side,follows,553430,1,1,0.9416549789621318,8.293475661266294,,,8.293475661266294,0.0,female,,,,real,usual,,,,,,10
+blanket,,left side,"follows, tuned for real sizes",553430,1,1,0.9338008415147265,8.811408617367483,,,8.811408617367483,0.0,female,,,,real,usual,,,,,,12
+blanket,,knees bent,"script, camera",553429,1,1,0.9797,7.3579,,,7.3579,0.0,female,,,,real,usual,,,,,,24
+blanket,,left side,script,553430,1,1,0.9913,6.9946,,,6.9946,0.0,female,,,,real,usual,,,,,,16
+blanket,,right side,follows,553431,1,1,0.948051948051948,9.159743399218264,,,9.159743399218264,0.0,male,,,,real,usual,,,,,,9
+blanket,,right side,"follows, tuned for real sizes",553431,0,1,0.9429061504533203,11.0649778722979,,,11.0649778722979,0.0,male,,,,real,usual,,,,,,11
+blanket,,left side,"script, camera",553430,1,1,0.9705,7.6196,,,7.6196,0.0,female,,,,real,usual,,,,,,24
+blanket,,right side,script,553431,1,1,0.9735,9.9814,,,9.9814,0.0,male,,,,real,usual,,,,,,13
+blanket,,one knee bent,follows,553432,1,1,0.9723320158102767,9.542861131727625,,,9.542861131727625,0.0,female,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553432,1,1,0.95899209486166,8.726634793830081,,,8.726634793830081,0.0,female,,,,real,usual,,,,,,10
+blanket,,one knee bent,script,553432,1,1,0.9674,8.3861,,,8.3861,0.0,female,,,,real,usual,,,,,,14
+blanket,,right side,"script, camera",553431,0,1,0.9767,10.0659,,,10.0659,0.0,male,,,,real,usual,,,,,,25
+blanket,,curled up,follows,553433,1,1,0.9644644644644644,7.051386597264155,,,7.051386597264155,0.0,female,,,,real,usual,,,,,,11
+blanket,,curled up,"follows, tuned for real sizes",553433,1,1,0.9514514514514515,7.336845759237138,,,7.336845759237138,0.0,female,,,,real,usual,,,,,,11
+blanket,,one knee bent,"script, camera",553432,1,1,0.9723,8.5092,,,8.5092,0.0,female,,,,real,usual,,,,,,23
+blanket,,curled up,script,553433,1,1,0.9885,7.2092,,,7.2092,0.0,female,,,,real,usual,,,,,,14
+blanket,,on the back,follows,553434,0,1,1.0,10.929494174777483,,,10.929494174777483,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,"follows, tuned for real sizes",553434,1,1,0.9989447024060785,9.093563063032606,,,9.093563063032606,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,script,553434,1,1,0.9734,9.8784,,,9.8784,0.0,male,,,,real,usual,,,,,,12
+blanket,,curled up,"script, camera",553433,1,1,0.9414,6.9933,,,6.9933,0.0,female,,,,real,usual,,,,,,25
+blanket,,arms apart,follows,553435,1,1,0.9631402584968884,9.611132621572889,,,9.611132621572889,0.0,female,,,,real,usual,,,,,,9
+blanket,,arms apart,"follows, tuned for real sizes",553435,1,1,0.9763044518908569,9.109430525202098,,,9.109430525202098,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,script,553435,1,1,0.9816,8.5538,,,8.5538,0.0,female,,,,real,usual,,,,,,12
+blanket,,on the back,"script, camera",553434,0,1,0.954,10.8742,,,10.8742,0.0,male,,,,real,usual,,,,,,22
+blanket,,knees bent,follows,553436,1,1,0.9730538922155688,9.866147364759476,,,9.866147364759476,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"follows, tuned for real sizes",553436,0,1,0.9446107784431138,10.46190824270391,,,10.46190824270391,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,"script, camera",553435,1,1,0.9701,8.7745,,,8.7745,0.0,female,,,,real,usual,,,,,,23
+blanket,,knees bent,script,553436,1,1,0.9737,8.2498,,,8.2498,0.0,female,,,,real,usual,,,,,,14
+blanket,,left side,follows,553437,1,1,0.9210122699386503,9.157883104538223,,,9.157883104538223,0.0,male,,,,real,usual,,,,,,9
+blanket,,left side,"follows, tuned for real sizes",553437,0,1,0.9072085889570553,10.422679742933955,,,10.422679742933955,0.0,male,,,,real,usual,,,,,,12
+blanket,,knees bent,"script, camera",553436,1,1,0.9758,8.4371,,,8.4371,0.0,female,,,,real,usual,,,,,,24
+blanket,,left side,script,553437,1,1,0.9803,9.1692,,,9.1692,0.0,male,,,,real,usual,,,,,,14
+blanket,,right side,follows,553438,1,1,0.950154958677686,8.599868994548826,,,8.599868994548826,0.0,female,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553438,1,1,0.9535123966942148,9.355378797022805,,,9.355378797022805,0.0,female,,,,real,usual,,,,,,11
+blanket,,right side,script,553438,1,1,0.9879,8.7599,,,8.7599,0.0,female,,,,real,usual,,,,,,15
+blanket,,left side,"script, camera",553437,0,0,0.9638,15.2437,,,15.2437,0.0,male,,,,real,usual,,,,,,24
+blanket,,one knee bent,follows,553439,1,1,0.9896577197734548,8.003147173623722,,,8.003147173623722,0.0,female,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553439,1,1,0.9485348436345727,9.783916698273847,,,9.783916698273847,0.0,female,,,,real,usual,,,,,,11
+blanket,,one knee bent,script,553439,1,1,0.9835,7.0754,,,7.0754,0.0,female,,,,real,usual,,,,,,14
+blanket,,right side,"script, camera",553438,1,1,0.9615,8.46,,,8.46,0.0,female,,,,real,usual,,,,,,27
+blanket,,curled up,follows,553440,0,0,0.7055070517125588,16.733382020907776,,,16.733382020907776,0.0,female,,,,real,usual,,,,,,11
+blanket,,one knee bent,"script, camera",553439,1,1,0.9941,6.7714,,,6.7714,0.0,female,,,,real,usual,,,,,,24
+blanket,,curled up,"follows, tuned for real sizes",553440,1,1,0.9237743451981195,9.520348900889857,,,9.520348900889857,0.0,female,,,,real,usual,,,,,,12
+blanket,,curled up,script,553440,0,0,,20.3801,,"RuntimeError: stopped: stuck, cloth 20 N, robot on the bed 141 N",20.3801,0.0,female,,,,real,usual,,,,,,13
+blanket,,on the back,follows,553441,0,1,0.9965179542981502,10.696605907639887,,,10.696605907639887,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,"follows, tuned for real sizes",553441,1,1,1.0,9.484041593873787,,,9.484041593873787,0.0,male,,,,real,usual,,,,,,11
+blanket,,on the back,script,553441,1,1,0.9959,8.7694,,,8.7694,0.0,male,,,,real,usual,,,,,,12
+blanket,,curled up,"script, camera",553440,0,0,0.6954,17.7245,,,17.7245,0.0,female,,,,real,usual,,,,,,26
+blanket,,arms apart,follows,553442,1,1,0.9763313609467456,9.9676073340465,,,9.9676073340465,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,"follows, tuned for real sizes",553442,1,1,0.9834319526627219,8.950666051484294,,,8.950666051484294,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,script,553442,1,1,0.9804,7.9104,,,7.9104,0.0,female,,,,real,usual,,,,,,13
+blanket,,on the back,"script, camera",553441,1,1,1.0,7.816,,,7.816,0.0,male,,,,real,usual,,,,,,27
+blanket,,knees bent,follows,553443,0,1,0.9957134109001837,11.006589806868336,,,11.006589806868336,0.0,male,,,,real,usual,,,,,,11
+blanket,,knees bent,"follows, tuned for real sizes",553443,1,1,0.9951010410287814,9.776189762929615,,,9.776189762929615,0.0,male,,,,real,usual,,,,,,12
+blanket,,arms apart,"script, camera",553442,1,1,0.9699,7.6116,,,7.6116,0.0,female,,,,real,usual,,,,,,24
+blanket,,knees bent,script,553443,1,1,0.9898,8.2969,,,8.2969,0.0,male,,,,real,usual,,,,,,13
+blanket,,left side,follows,553444,1,1,0.9413935315823746,9.816384350070997,,,9.816384350070997,0.0,male,,,,real,usual,,,,,,10
+blanket,,left side,"follows, tuned for real sizes",553444,0,1,0.9261992619926199,10.106049785378982,,,10.106049785378982,0.0,male,,,,real,usual,,,,,,10
+blanket,,knees bent,"script, camera",553443,1,1,0.9882,7.3212,,,7.3212,0.0,male,,,,real,usual,,,,,,22
+blanket,,left side,script,553444,1,1,0.9824,8.6273,,,8.6273,0.0,male,,,,real,usual,,,,,,13
+blanket,,right side,follows,553445,1,1,0.9551189245087901,9.17410633021774,,,9.17410633021774,0.0,male,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553445,0,1,0.9447776628748707,10.245264018070378,,,10.245264018070378,0.0,male,,,,real,usual,,,,,,11
+blanket,,right side,script,553445,1,1,0.9564,8.766,,,8.766,0.0,male,,,,real,usual,,,,,,14
+blanket,,left side,"script, camera",553444,1,1,0.9985,8.9005,,,8.9005,0.0,male,,,,real,usual,,,,,,24
+blanket,,one knee bent,follows,553446,0,1,0.9968423130057233,10.759219433603876,,,10.759219433603876,0.0,male,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553446,0,1,0.9925004933885928,10.6351740518259,,,10.6351740518259,0.0,male,,,,real,usual,,,,,,11
+blanket,,right side,"script, camera",553445,1,1,0.9597,9.1896,,,9.1896,0.0,male,,,,real,usual,,,,,,25
+blanket,,one knee bent,script,553446,1,1,0.9822,8.6142,,,8.6142,0.0,male,,,,real,usual,,,,,,13
+blanket,,curled up,follows,553447,0,1,0.9665659236871931,10.500771939686276,,,10.500771939686276,0.0,male,,,,real,usual,,,,,,11
+blanket,,curled up,"follows, tuned for real sizes",553447,1,1,0.9557990177559501,9.982308718216443,,,9.982308718216443,0.0,male,,,,real,usual,,,,,,13
+blanket,,one knee bent,"script, camera",553446,1,1,0.9767,9.4547,,,9.4547,0.0,male,,,,real,usual,,,,,,25
+blanket,,curled up,script,553447,1,1,0.9826,8.4262,,,8.4262,0.0,male,,,,real,usual,,,,,,15
+blanket,,on the back,follows,553448,1,1,0.9880145909327774,9.66386957503231,,,9.66386957503231,0.0,female,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553448,1,1,0.9859301719645649,8.587131867086935,,,8.587131867086935,0.0,female,,,,real,usual,,,,,,11
+blanket,,on the back,script,553448,1,1,0.9971,7.2026,,,7.2026,0.0,female,,,,real,usual,,,,,,12
+blanket,,curled up,"script, camera",553447,1,1,0.9622,9.5915,,,9.5915,0.0,male,,,,real,usual,,,,,,26
+blanket,,arms apart,follows,553449,1,1,0.9538840937114673,9.464262612148012,,,9.464262612148012,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,"follows, tuned for real sizes",553449,1,1,0.9681874229346485,8.98764751675033,,,8.98764751675033,0.0,female,,,,real,usual,,,,,,10
+blanket,,on the back,"script, camera",553448,1,1,0.9943,8.6239,,,8.6239,0.0,female,,,,real,usual,,,,,,21
+blanket,,arms apart,script,553449,0,1,0.9596,10.3785,,,10.3785,0.0,female,,,,real,usual,,,,,,12
+blanket,,knees bent,follows,553450,1,1,0.99606962380685,9.536686732792557,,,9.536686732792557,0.0,female,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553450,1,1,0.9918585064570467,8.102810740726838,,,8.102810740726838,0.0,female,,,,real,usual,,,,,,11
+blanket,,knees bent,script,553450,1,1,0.9941,8.6055,,,8.6055,0.0,female,,,,real,usual,,,,,,12
+blanket,,arms apart,"script, camera",553449,1,1,0.9714,8.5552,,,8.5552,0.0,female,,,,real,usual,,,,,,22
+blanket,,left side,follows,553451,1,1,0.9642260911042213,8.646579412506233,,,8.646579412506233,0.0,female,,,,real,usual,,,,,,9
+blanket,,left side,"follows, tuned for real sizes",553451,1,1,0.9556403529692344,8.948063709392416,,,8.948063709392416,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"script, camera",553450,1,1,0.9961,6.1293,,,6.1293,0.0,female,,,,real,usual,,,,,,22
+blanket,,left side,script,553451,1,1,0.9857,8.1655,,,8.1655,0.0,female,,,,real,usual,,,,,,13
+blanket,,right side,follows,553452,1,1,0.9591571279916753,8.46626155191208,,,8.46626155191208,0.0,female,,,,real,usual,,,,,,9
+blanket,,right side,"follows, tuned for real sizes",553452,0,1,0.9752861602497399,11.061805670988198,,,11.061805670988198,0.0,female,,,,real,usual,,,,,,10
+blanket,,right side,script,553452,1,1,0.9828,6.9081,,,6.9081,0.0,female,,,,real,usual,,,,,,13
+blanket,,left side,"script, camera",553451,1,1,0.9432,8.4116,,,8.4116,0.0,female,,,,real,usual,,,,,,23
+blanket,,one knee bent,follows,553453,1,1,0.9911971830985915,8.250702567877353,,,8.250702567877353,0.0,male,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553453,1,1,0.9808538732394366,9.295624515851465,,,9.295624515851465,0.0,male,,,,real,usual,,,,,,12
+blanket,,right side,"script, camera",553452,1,1,0.9849,7.0492,,,7.0492,0.0,female,,,,real,usual,,,,,,25
+blanket,,one knee bent,script,553453,1,1,0.9809,9.2143,,,9.2143,0.0,male,,,,real,usual,,,,,,13
+blanket,,curled up,follows,553454,0,0,0.7301341589267286,19.629393338372108,,,19.629393338372108,0.0,male,,,,real,usual,,,,,,10
+blanket,,one knee bent,"script, camera",553453,1,1,0.9943,7.2168,,,7.2168,0.0,male,,,,real,usual,,,,,,23
+blanket,,curled up,"follows, tuned for real sizes",553454,0,0,0.7481940144478845,21.08330817782237,,,21.08330817782237,0.0,male,,,,real,usual,,,,,,12
+blanket,,curled up,script,553454,0,0,,21.2925,,"RuntimeError: stopped: stuck, cloth 21 N, robot on the bed 161 N",21.2925,0.0,male,,,,real,usual,,,,,,12
+blanket,,on the back,follows,553455,0,1,0.9993207675326881,10.772701267959835,,,10.772701267959835,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,"follows, tuned for real sizes",553455,0,1,0.999490575649516,10.627412295341898,,,10.627412295341898,0.0,male,,,,real,usual,,,,,,12
+blanket,,on the back,script,553455,1,1,0.9966,9.4003,,,9.4003,0.0,male,,,,real,usual,,,,,,13
+blanket,,curled up,"script, camera",553454,0,0,0.7554,21.4001,,,21.4001,0.0,male,,,,real,usual,,,,,,25
+blanket,,arms apart,follows,553456,0,1,0.9929545454545454,10.069027850983865,,,10.069027850983865,0.0,female,,,,real,usual,,,,,,10
+blanket,,arms apart,"follows, tuned for real sizes",553456,1,1,0.9743181818181819,9.25246070748438,,,9.25246070748438,0.0,female,,,,real,usual,,,,,,11
+blanket,,arms apart,script,553456,0,1,0.9586,10.5519,,,10.5519,0.0,female,,,,real,usual,,,,,,13
+blanket,,knees bent,follows,553457,1,1,0.9972161463511633,9.282654364054645,,,9.282654364054645,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"script, camera",553455,1,1,0.9941,9.5043,,,9.5043,0.0,male,,,,real,usual,,,,,,25
+blanket,,knees bent,"follows, tuned for real sizes",553457,1,1,0.9938357526347187,8.117238722358087,,,8.117238722358087,0.0,male,,,,real,usual,,,,,,12
+blanket,,arms apart,"script, camera",553456,1,1,0.9816,9.1067,,,9.1067,0.0,female,,,,real,usual,,,,,,25
+blanket,,knees bent,script,553457,1,1,0.9962,7.7074,,,7.7074,0.0,male,,,,real,usual,,,,,,13
+blanket,,left side,follows,553458,1,1,0.9618880093814131,8.128051971503565,,,8.128051971503565,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"script, camera",553457,1,1,0.9988,7.4422,,,7.4422,0.0,male,,,,real,usual,,,,,,24
+blanket,,left side,"follows, tuned for real sizes",553458,1,1,0.9654060392846673,7.994226541258407,,,7.994226541258407,0.0,female,,,,real,usual,,,,,,12
+blanket,,left side,script,553458,1,1,0.9848,8.3121,,,8.3121,0.0,female,,,,real,usual,,,,,,14
+blanket,,right side,follows,553459,1,1,0.9705409748259239,9.179710427863416,,,9.179710427863416,0.0,female,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553459,1,1,0.9775040171397965,7.449157913984997,,,7.449157913984997,0.0,female,,,,real,usual,,,,,,12
+blanket,,right side,script,553459,0,1,0.9989,13.5739,,,13.5739,0.0,female,,,,real,usual,,,,,,16
+blanket,,one knee bent,follows,553460,1,1,0.9757919134689673,8.029305614259902,,,8.029305614259902,0.0,female,,,,real,usual,,,,,,10
+blanket,,left side,"script, camera",553458,1,1,0.9856,8.4248,,,8.4248,0.0,female,,,,real,usual,,,,,,28
+blanket,,one knee bent,"follows, tuned for real sizes",553460,1,1,0.9585372134947205,8.74452390696964,,,8.74452390696964,0.0,female,,,,real,usual,,,,,,13
+blanket,,one knee bent,script,553460,1,1,0.9781,7.2904,,,7.2904,0.0,female,,,,real,usual,,,,,,14
+blanket,,right side,"script, camera",553459,1,1,0.9724,6.889,,,6.889,0.0,female,,,,real,usual,,,,,,28
+blanket,,curled up,follows,553461,0,1,0.9068934646374217,10.05673421194974,,,10.05673421194974,0.0,female,,,,real,usual,,,,,,10
+blanket,,one knee bent,"script, camera",553460,1,1,0.9797,7.2564,,,7.2564,0.0,female,,,,real,usual,,,,,,25
+blanket,,curled up,"follows, tuned for real sizes",553461,1,1,0.907191883019994,9.19683016575657,,,9.19683016575657,0.0,female,,,,real,usual,,,,,,12
+blanket,,curled up,script,553461,1,1,0.9896,7.8678,,,7.8678,0.0,female,,,,real,usual,,,,,,15
+blanket,,on the back,follows,553462,0,1,0.9943233839956052,13.144583666524046,,,13.144583666524046,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553462,0,1,0.9950558505768174,11.770227966952419,,,11.770227966952419,0.0,male,,,,real,usual,,,,,,10
+blanket,,on the back,script,553462,1,1,0.9844,9.3371,,,9.3371,0.0,male,,,,real,usual,,,,,,13
+blanket,,curled up,"script, camera",553461,1,1,0.903,8.3713,,,8.3713,0.0,female,,,,real,usual,,,,,,26
+blanket,,arms apart,follows,553463,1,1,0.9651022864019254,9.423108808206122,,,9.423108808206122,0.0,male,,,,real,usual,,,,,,10
+blanket,,arms apart,"follows, tuned for real sizes",553463,1,1,0.9532691536301645,9.360626088899721,,,9.360626088899721,0.0,male,,,,real,usual,,,,,,11
+blanket,,on the back,"script, camera",553462,0,1,0.9718,10.7586,,,10.7586,0.0,male,,,,real,usual,,,,,,23
+blanket,,arms apart,script,553463,1,1,0.9878,9.0038,,,9.0038,0.0,male,,,,real,usual,,,,,,12
+blanket,,knees bent,follows,553464,0,1,0.9826266804550156,10.901186490274313,,,10.901186490274313,0.0,male,,,,real,usual,,,,,,9
+blanket,,knees bent,"follows, tuned for real sizes",553464,0,1,0.9838676318510858,11.31931829920577,,,11.31931829920577,0.0,male,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553463,0,1,0.998,10.5525,,,10.5525,0.0,male,,,,real,usual,,,,,,25
+blanket,,knees bent,script,553464,1,1,0.9859,8.7323,,,8.7323,0.0,male,,,,real,usual,,,,,,15
+blanket,,left side,follows,553465,1,1,0.9507482993197279,9.571959282447741,,,9.571959282447741,0.0,female,,,,real,usual,,,,,,12
+blanket,,left side,"follows, tuned for real sizes",553465,1,1,0.9651700680272108,8.99936590833834,,,8.99936590833834,0.0,female,,,,real,usual,,,,,,12
+blanket,,left side,script,553465,1,1,0.9989,8.4728,,,8.4728,0.0,female,,,,real,usual,,,,,,17
+blanket,,knees bent,"script, camera",553464,1,1,0.9845,9.9264,,,9.9264,0.0,male,,,,real,usual,,,,,,28
+blanket,,right side,follows,553466,1,1,0.9805779251539555,8.862077819059758,,,8.862077819059758,0.0,female,,,,real,usual,,,,,,11
+blanket,,right side,"follows, tuned for real sizes",553466,1,1,0.982235907153008,9.106347093043707,,,9.106347093043707,0.0,female,,,,real,usual,,,,,,12
+blanket,,right side,script,553466,1,1,0.9834,8.6179,,,8.6179,0.0,female,,,,real,usual,,,,,,15
+blanket,,left side,"script, camera",553465,1,1,0.9984,8.9038,,,8.9038,0.0,female,,,,real,usual,,,,,,29
+blanket,,one knee bent,follows,553467,0,1,0.9274387313791447,11.572125688253234,,,11.572125688253234,0.0,female,,,,real,usual,,,,,,10
+blanket,,one knee bent,"follows, tuned for real sizes",553467,1,1,0.9399327246516098,8.638934311278998,,,8.638934311278998,0.0,female,,,,real,usual,,,,,,11
+blanket,,right side,"script, camera",553466,1,1,0.9571,8.9482,,,8.9482,0.0,female,,,,real,usual,,,,,,26
+blanket,,one knee bent,script,553467,1,1,0.9608,7.9056,,,7.9056,0.0,female,,,,real,usual,,,,,,13
+blanket,,curled up,follows,553468,1,1,0.9708981435022579,9.299792166765316,,,9.299792166765316,0.0,female,,,,real,usual,,,,,,9
+blanket,,curled up,"follows, tuned for real sizes",553468,1,1,0.9601103863522328,9.68691450574726,,,9.68691450574726,0.0,female,,,,real,usual,,,,,,11
+blanket,,one knee bent,"script, camera",553467,1,1,0.9205,8.0185,,,8.0185,0.0,female,,,,real,usual,,,,,,22
+blanket,,curled up,script,553468,1,1,0.9737,9.8128,,,9.8128,0.0,female,,,,real,usual,,,,,,14
+blanket,,on the back,follows,553469,1,1,0.9772511848341232,9.72203096487499,,,9.72203096487499,0.0,female,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553469,1,1,0.9786729857819905,9.30368601254576,,,9.30368601254576,0.0,female,,,,real,usual,,,,,,12
+blanket,,on the back,script,553469,1,1,0.9851,8.2038,,,8.2038,0.0,female,,,,real,usual,,,,,,13
+blanket,,curled up,"script, camera",553468,1,1,0.9431,9.051,,,9.051,0.0,female,,,,real,usual,,,,,,27
+blanket,,arms apart,follows,553470,0,1,0.9658486707566463,11.216264372365606,,,11.216264372365606,0.0,male,,,,real,usual,,,,,,11
+blanket,,arms apart,"follows, tuned for real sizes",553470,0,1,0.9732106339468303,10.58415129549187,,,10.58415129549187,0.0,male,,,,real,usual,,,,,,11
+blanket,,on the back,"script, camera",553469,1,1,0.9839,7.2119,,,7.2119,0.0,female,,,,real,usual,,,,,,25
+blanket,,arms apart,script,553470,1,1,0.9777,9.6393,,,9.6393,0.0,male,,,,real,usual,,,,,,14
+blanket,,knees bent,follows,553471,1,1,0.9854868913857678,9.94164395809717,,,9.94164395809717,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"follows, tuned for real sizes",553471,1,1,0.987125468164794,9.102199677601643,,,9.102199677601643,0.0,female,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553470,1,1,0.9843,9.3123,,,9.3123,0.0,male,,,,real,usual,,,,,,25
+blanket,,knees bent,script,553471,1,1,0.9897,8.4181,,,8.4181,0.0,female,,,,real,usual,,,,,,14
+blanket,,left side,follows,553472,1,1,0.9695736434108527,9.087282594010757,,,9.087282594010757,0.0,male,,,,real,usual,,,,,,10
+blanket,,knees bent,"script, camera",553471,1,1,0.9789,8.2597,,,8.2597,0.0,female,,,,real,usual,,,,,,22
+blanket,,left side,"follows, tuned for real sizes",553472,1,1,0.9699612403100775,9.368286446612997,,,9.368286446612997,0.0,male,,,,real,usual,,,,,,12
+blanket,,left side,script,553472,1,1,0.9847,8.4407,,,8.4407,0.0,male,,,,real,usual,,,,,,14
+blanket,,right side,follows,553473,1,1,0.9683777344596058,9.674538602743562,,,9.674538602743562,0.0,male,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553473,1,1,0.9711934156378601,7.999588067999834,,,7.999588067999834,0.0,male,,,,real,usual,,,,,,11
+blanket,,right side,script,553473,1,1,0.9786,8.1955,,,8.1955,0.0,male,,,,real,usual,,,,,,12
+blanket,,left side,"script, camera",553472,1,1,0.975,8.9161,,,8.9161,0.0,male,,,,real,usual,,,,,,23
+blanket,,one knee bent,follows,553474,1,1,0.9904742602351033,9.495141582287573,,,9.495141582287573,0.0,male,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553474,1,1,0.9912849614916903,9.192617073652553,,,9.192617073652553,0.0,male,,,,real,usual,,,,,,11
+blanket,,one knee bent,script,553474,1,1,0.9929,8.3644,,,8.3644,0.0,male,,,,real,usual,,,,,,12
+blanket,,right side,"script, camera",553473,1,1,0.9922,8.4781,,,8.4781,0.0,male,,,,real,usual,,,,,,26
+blanket,,curled up,follows,553475,1,1,0.9739824832560536,9.043657664432786,,,9.043657664432786,0.0,female,,,,real,usual,,,,,,10
+blanket,,curled up,"follows, tuned for real sizes",553475,1,1,0.9739824832560536,9.316008823824559,,,9.316008823824559,0.0,female,,,,real,usual,,,,,,12
+blanket,,one knee bent,"script, camera",553474,1,1,0.983,8.775,,,8.775,0.0,male,,,,real,usual,,,,,,22
+blanket,,curled up,script,553475,1,1,0.9876,9.3335,,,9.3335,0.0,female,,,,real,usual,,,,,,13
+blanket,,on the back,follows,553476,0,1,0.994899960768929,11.219582391690793,,,11.219582391690793,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553476,0,1,0.9978422910945469,10.426377740537465,,,10.426377740537465,0.0,male,,,,real,usual,,,,,,11
+blanket,,on the back,script,553476,0,1,0.9914,10.19,,,10.19,0.0,male,,,,real,usual,,,,,,13
+blanket,,curled up,"script, camera",553475,1,1,0.9129,9.1802,,,9.1802,0.0,female,,,,real,usual,,,,,,24
+blanket,,arms apart,follows,553477,1,1,0.9958192315349392,9.361985224527427,,,9.361985224527427,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"script, camera",553476,1,1,0.9955,8.9628,,,8.9628,0.0,male,,,,real,usual,,,,,,23
+blanket,,arms apart,"follows, tuned for real sizes",553477,1,1,0.9948238104718296,8.541853825147594,,,8.541853825147594,0.0,male,,,,real,usual,,,,,,12
+blanket,,arms apart,script,553477,1,1,0.9988,8.6477,,,8.6477,0.0,male,,,,real,usual,,,,,,15
+blanket,,knees bent,follows,553478,1,1,0.9861519093579522,9.638507848846062,,,9.638507848846062,0.0,female,,,,real,usual,,,,,,10
+blanket,,knees bent,"follows, tuned for real sizes",553478,1,1,0.9827947964750314,8.875549448487892,,,8.875549448487892,0.0,female,,,,real,usual,,,,,,11
+blanket,,arms apart,"script, camera",553477,1,1,0.9924,8.2247,,,8.2247,0.0,male,,,,real,usual,,,,,,24
+blanket,,knees bent,script,553478,1,1,0.9895,7.1647,,,7.1647,0.0,female,,,,real,usual,,,,,,15
+blanket,,left side,follows,553479,0,1,0.9482475355969332,11.338045391124695,,,11.338045391124695,0.0,female,,,,real,usual,,,,,,10
+blanket,,left side,"follows, tuned for real sizes",553479,0,1,0.9367469879518072,12.104630692711515,,,12.104630692711515,0.0,female,,,,real,usual,,,,,,11
+blanket,,left side,script,553479,1,1,0.986,9.7958,,,9.7958,0.0,female,,,,real,usual,,,,,,14
+blanket,,knees bent,"script, camera",553478,1,1,0.988,8.212,,,8.212,0.0,female,,,,real,usual,,,,,,24
+blanket,,right side,follows,553480,1,1,0.9413333333333334,9.611456932264502,,,9.611456932264502,0.0,male,,,,real,usual,,,,,,10
+blanket,,right side,"follows, tuned for real sizes",553480,1,1,0.9413333333333334,9.17374254579471,,,9.17374254579471,0.0,male,,,,real,usual,,,,,,10
+blanket,,left side,"script, camera",553479,0,1,0.957,10.0642,,,10.0642,0.0,female,,,,real,usual,,,,,,24
+blanket,,right side,script,553480,1,1,0.9905,8.0348,,,8.0348,0.0,male,,,,real,usual,,,,,,14
+blanket,,one knee bent,follows,553481,0,0,1.0,9.17976317408889,,,9.17976317408889,0.0,male,,,,real,usual,,,,,,9
+blanket,,one knee bent,"follows, tuned for real sizes",553481,0,0,1.0,9.247123914755798,,,9.247123914755798,0.0,male,,,,real,usual,,,,,,11
+blanket,,one knee bent,script,553481,1,1,0.991,9.2354,,,9.2354,0.0,male,,,,real,usual,,,,,,12
+blanket,,right side,"script, camera",553480,1,1,0.9842,8.1818,,,8.1818,0.0,male,,,,real,usual,,,,,,24
+blanket,,curled up,follows,553482,1,1,0.9198126205566272,9.319671723138907,,,9.319671723138907,0.0,female,,,,real,usual,,,,,,10
+blanket,,curled up,"follows, tuned for real sizes",553482,1,1,0.9239459906310278,7.672531055227401,,,7.672531055227401,0.0,female,,,,real,usual,,,,,,12
+blanket,,curled up,script,553482,1,1,0.9661,8.2941,,,8.2941,0.0,female,,,,real,usual,,,,,,14
+blanket,,one knee bent,"script, camera",553481,1,1,0.9963,9.6558,,,9.6558,0.0,male,,,,real,usual,,,,,,23
+blanket,,on the back,follows,553483,0,0,1.0,10.748908761314203,,,10.748908761314203,0.0,male,,,,real,usual,,,,,,9
+blanket,,on the back,"follows, tuned for real sizes",553483,0,1,1.0,10.618699127985927,,,10.618699127985927,0.0,male,,,,real,usual,,,,,,11
+blanket,,on the back,script,553483,1,1,0.9945,9.644,,,9.644,0.0,male,,,,real,usual,,,,,,12
+blanket,,curled up,"script, camera",553482,1,1,0.9413,8.9426,,,8.9426,0.0,female,,,,real,usual,,,,,,23
+blanket,,on the back,"script, camera",553483,0,0,1.0,10.8064,,,10.8064,0.0,male,,,,real,usual,,,,,,23

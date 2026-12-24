@@ -1,0 +1,166 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,7
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,7
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,7
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,9
+sleeve on,gives way,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,7
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,9
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446000,"Baxter, posture-",0,0,0.44,0.44,0.0,0.0,300,,1,,,,,,male,tubes,10
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446000,"Baxter, posture-",0,0,0.51,0.51,0.0,0.0,300,,1,,,,,,male,tubes,9
+sleeve on,gives way,446025,"Baxter, posture+",1,1,2.41,2.41,0.0,0.778,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446025,"Baxter, posture+",1,1,2.44,2.44,0.0,0.779,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446025,"Baxter, posture+",1,1,2.54,2.54,0.0,0.766,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446025,"Baxter, posture+",1,1,2.44,2.44,0.0,0.779,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446025,"Baxter, posture+",1,1,2.44,2.44,0.0,0.779,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446025,"Baxter, posture+",1,1,2.45,2.45,0.0,0.779,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446025,"Baxter, posture+",1,1,2.42,2.42,0.0,0.778,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446025,"Baxter, posture+",1,1,2.44,2.44,0.0,0.779,300,,1,,,,,,female,tubes,10
+sleeve on,gives way,446001,"Jaco, posture-",0,0,9.03,9.03,0.0,0.416,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446001,"Jaco, posture-",0,0,12.45,12.45,0.0,0.456,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446001,"Jaco, posture-",0,0,8.71,8.71,0.0,0.417,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446001,"Jaco, posture-",0,0,9.05,9.05,0.0,0.426,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446001,"Jaco, posture-",0,0,6.78,6.78,0.0,0.0,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446001,"Jaco, posture-",0,0,9.29,9.29,0.0,0.443,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446001,"Jaco, posture-",0,0,7.73,7.73,0.0,0.0,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446001,"Jaco, posture-",0,0,11.54,11.54,0.0,0.447,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446006,"Jaco, elbow bends mid-pull",0,0,4.64,4.64,0.0,0.514,300,,1,,,,,,female,tubes,17
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446006,"Jaco, elbow bends mid-pull",0,0,5.13,5.13,0.0,0.534,300,,1,,,,,,female,tubes,18
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446006,"Jaco, elbow bends mid-pull",0,0,4.0,4.0,0.0,0.481,300,,1,,,,,,female,tubes,18
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446006,"Jaco, elbow bends mid-pull",0,0,5.09,5.09,0.0,0.536,300,,1,,,,,,female,tubes,19
+sleeve on,gives way,446006,"Jaco, elbow bends mid-pull",0,0,4.7,4.7,0.0,0.517,300,,1,,,,,,female,tubes,19
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446006,"Jaco, elbow bends mid-pull",0,0,5.11,5.11,0.0,0.536,300,,1,,,,,,female,tubes,19
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446006,"Jaco, elbow bends mid-pull",0,0,4.87,4.87,0.0,0.527,300,,1,,,,,,female,tubes,19
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446006,"Jaco, elbow bends mid-pull",0,0,4.74,4.74,0.0,0.521,300,,1,,,,,,female,tubes,20
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446007,"PR2, elbow bends mid-pull",0,0,0.99,0.99,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446007,"PR2, elbow bends mid-pull",0,0,1.84,1.84,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way,446007,"PR2, elbow bends mid-pull",0,0,1.63,1.63,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446007,"PR2, elbow bends mid-pull",0,0,1.84,1.84,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446007,"PR2, elbow bends mid-pull",0,0,1.84,1.84,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446007,"PR2, elbow bends mid-pull",0,0,1.66,1.66,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446007,"PR2, elbow bends mid-pull",0,0,1.94,1.94,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446007,"PR2, elbow bends mid-pull",0,0,1.84,1.84,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446012,"PR2, nominal",1,1,3.02,3.02,0.0,0.652,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446012,"PR2, nominal",1,1,2.92,2.92,0.0,0.649,300,,1,,,,,,female,tubes,8
+sleeve on,gives way,446012,"PR2, nominal",1,1,2.9,2.9,0.0,0.646,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446012,"PR2, nominal",1,1,3.05,3.05,0.0,0.655,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446012,"PR2, nominal",0,0,2.48,2.48,0.0,0.456,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446012,"PR2, nominal",1,1,3.05,3.05,0.0,0.655,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446012,"PR2, nominal",1,1,2.87,2.87,0.0,0.647,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446012,"PR2, nominal",1,1,3.05,3.05,0.0,0.655,300,,1,,,,,,female,tubes,13
+sleeve on,gives way,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.665,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446013,"Panda, nominal",1,1,0.91,0.91,0.0,0.669,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446018,"Panda, small",0,0,2.75,2.75,0.0,0.393,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446018,"Panda, small",0,0,3.7,3.7,0.0,0.427,300,,1,,,,,,male,tubes,16
+sleeve on,gives way,446018,"Panda, small",0,0,3.28,3.28,0.0,0.416,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446018,"Panda, small",0,0,3.7,3.7,0.0,0.427,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446018,"Panda, small",0,0,3.51,3.51,0.0,0.423,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446018,"Panda, small",0,0,3.34,3.34,0.0,0.417,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446018,"Panda, small",0,0,3.31,3.31,0.0,0.416,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446018,"Panda, small",0,0,3.7,3.7,0.0,0.427,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446019,"Sawyer, small",0,0,4.78,4.78,0.0,0.43,300,,1,,,,,,male,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446019,"Sawyer, small",0,0,6.76,6.76,0.0,0.522,300,,1,,,,,,male,tubes,13
+sleeve on,gives way,446019,"Sawyer, small",0,0,5.21,5.21,0.0,0.507,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446019,"Sawyer, small",0,0,8.37,8.37,0.0,0.527,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446019,"Sawyer, small",0,0,5.06,5.06,0.0,0.521,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446019,"Sawyer, small",0,0,5.37,5.37,0.0,0.514,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446019,"Sawyer, small",0,0,4.88,4.88,0.0,0.505,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446019,"Sawyer, small",0,0,7.84,7.84,0.0,0.526,300,,1,,,,,,male,tubes,14
+sleeve on,gives way,446024,"Sawyer, large",0,0,9.28,9.28,0.0,0.442,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=574|slow=0.11|dead=2.34,446024,"Sawyer, large",0,0,14.13,14.13,0.0,0.467,300,,1,,,,,,female,tubes,8
+sleeve on,gives way|stiff=58.1|slow=0.289|dead=0.116,446024,"Sawyer, large",0,0,6.07,6.07,0.0,0.41,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446024,"Sawyer, large",0,0,11.31,11.31,0.0,0.458,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446024,"Sawyer, large",0,0,8.41,8.41,0.0,0.445,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446024,"Sawyer, large",0,0,9.57,9.57,0.0,0.45,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=73.8|slow=0.928|dead=1.07,446024,"Sawyer, large",0,0,8.1,8.1,0.0,0.424,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=327|slow=0.436|dead=2.63,446024,"Sawyer, large",0,0,13.0,13.0,0.0,0.466,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446020,"Baxter, large",1,1,1.97,1.97,0.0,0.737,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446020,"Baxter, large",1,1,1.97,1.97,0.0,0.737,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446015,"Baxter, small",0,0,4.37,4.37,0.0,0.493,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446015,"Baxter, small",0,0,4.22,4.22,0.0,0.486,300,,1,,,,,,male,tubes,8
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446010,"Baxter, nominal",1,1,1.88,1.88,0.0,0.704,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446015,"Baxter, small",0,0,4.69,4.69,0.0,0.503,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446010,"Baxter, nominal",1,1,1.86,1.86,0.0,0.705,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446010,"Baxter, nominal",1,1,1.86,1.86,0.0,0.705,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446016,"Jaco, small",1,1,2.88,2.88,0.0,0.848,300,,1,,,,,,female,tubes,8
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446016,"Jaco, small",1,1,2.66,2.66,0.0,0.849,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446020,"Baxter, large",1,1,1.91,1.91,0.0,0.736,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446016,"Jaco, small",1,1,2.82,2.82,0.0,0.847,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446021,"Jaco, large",0,1,75.87,9.37,68.95,0.697,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446026,"Jaco, posture+",0,1,78.86,1.21,78.02,0.798,300,,1,,,,,,male,tubes,17
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446021,"Jaco, large",0,1,71.67,9.16,67.95,0.678,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446021,"Jaco, large",0,1,75.85,9.36,67.77,0.674,300,,1,,,,,,male,tubes,21
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446002,"PR2, posture-",1,1,9.05,9.05,0.0,0.741,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446002,"PR2, posture-",0,0,6.2,6.2,0.0,0.515,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446026,"Jaco, posture+",0,1,78.86,1.21,78.02,0.798,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446026,"Jaco, posture+",0,1,78.86,1.21,78.02,0.798,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446022,"PR2, large",1,1,1.19,1.19,0.0,0.66,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446022,"PR2, large",1,1,1.19,1.19,0.0,0.659,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446002,"PR2, posture-",1,1,6.43,6.43,0.0,0.68,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446022,"PR2, large",1,1,1.19,1.19,0.0,0.66,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446027,"PR2, posture+",1,1,1.89,1.89,0.0,0.628,300,,1,,,,,,male,tubes,11
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446027,"PR2, posture+",1,1,1.89,1.89,0.0,0.628,300,,1,,,,,,male,tubes,11
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446027,"PR2, posture+",1,1,1.86,1.86,0.0,0.631,300,,1,,,,,,male,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446003,"Panda, posture-",0,0,8.91,8.91,0.0,0.0,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446028,"Panda, posture+",0,1,44.02,3.24,42.98,0.753,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446028,"Panda, posture+",0,1,42.67,3.15,41.63,0.756,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446003,"Panda, posture-",0,0,8.31,8.31,0.0,0.0,300,,1,,,,,,female,tubes,16
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446003,"Panda, posture-",0,0,8.54,8.54,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446008,"Panda, elbow bends mid-pull",0,0,8.94,8.94,0.0,0.515,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446028,"Panda, posture+",0,1,44.02,3.28,42.98,0.754,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446008,"Panda, elbow bends mid-pull",0,0,10.04,10.04,0.0,0.531,300,,1,,,,,,male,tubes,20
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446008,"Panda, elbow bends mid-pull",0,0,8.99,8.99,0.0,0.515,300,,1,,,,,,male,tubes,20
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446004,"Sawyer, posture-",0,0,5.9,5.9,0.0,0.0,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446009,"Sawyer, elbow bends mid-pull",0,1,10.62,10.62,0.0,0.789,300,,1,,,,,,male,tubes,9
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446009,"Sawyer, elbow bends mid-pull",1,1,6.81,6.81,0.0,0.78,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446009,"Sawyer, elbow bends mid-pull",1,1,8.7,8.7,0.0,0.784,300,,1,,,,,,male,tubes,8
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446004,"Sawyer, posture-",0,0,7.03,7.03,0.0,0.0,300,,1,,,,,,female,tubes,15
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446004,"Sawyer, posture-",0,0,5.87,5.87,0.0,0.0,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446014,"Sawyer, nominal",1,1,1.78,1.78,0.0,0.748,300,,1,,,,,,male,tubes,10
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446014,"Sawyer, nominal",1,1,1.86,1.86,0.0,0.748,300,,1,,,,,,male,tubes,10
+sleeve on,gives way|stiff=90.8|slow=0.244|dead=1.5,446014,"Sawyer, nominal",1,1,1.86,1.86,0.0,0.748,300,,1,,,,,,male,tubes,9
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446050,"Baxter, large",1,1,0.71,0.71,0.0,0.736,300,,1,,,,,,female,tubes,6
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446050,"Baxter, large",1,1,0.71,0.71,0.0,0.736,300,,1,,,,,,female,tubes,6
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446055,"Baxter, posture+",1,1,0.86,0.86,0.0,0.726,300,,1,,,,,,male,tubes,14
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446055,"Baxter, posture+",1,1,0.86,0.86,0.0,0.726,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446005,"Baxter, elbow bends mid-pull",0,0,9.95,9.95,0.0,0.476,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446005,"Baxter, elbow bends mid-pull",0,0,10.31,10.31,0.0,0.497,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446030,"Baxter, posture-",0,0,13.72,13.72,0.0,0.0,300,,1,,,,,,male,tubes,20
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446030,"Baxter, posture-",0,0,13.56,13.56,0.0,0.0,300,,1,,,,,,male,tubes,18
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446036,"Jaco, elbow bends mid-pull",1,1,1.7,1.7,0.0,0.734,300,,1,,,,,,male,tubes,8
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446036,"Jaco, elbow bends mid-pull",1,1,1.72,1.72,0.0,0.737,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446011,"Jaco, nominal",0,0,49.27,6.52,44.49,0.425,300,,1,,,,,,male,tubes,20
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446011,"Jaco, nominal",0,0,49.61,6.98,43.21,0.437,300,,1,,,,,,male,tubes,20
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446031,"Jaco, posture-",0,0,8.55,8.55,0.0,0.0,300,,1,,,,,,female,tubes,17
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446031,"Jaco, posture-",0,0,9.73,9.73,0.0,0.0,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446017,"PR2, small",1,1,0.7,0.7,0.0,0.719,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446017,"PR2, small",1,1,0.7,0.7,0.0,0.719,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446056,"Jaco, posture+",0,0,4.39,4.39,0.0,0.356,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446056,"Jaco, posture+",0,0,4.69,4.69,0.0,0.369,300,,1,,,,,,male,tubes,16
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446032,"PR2, posture-",0,0,6.0,6.0,0.0,0.0,300,,1,,,,,,female,tubes,14
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446032,"PR2, posture-",0,0,6.48,6.48,0.0,0.0,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446037,"PR2, elbow bends mid-pull",1,1,6.92,6.92,0.0,0.773,300,,1,,,,,,male,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446037,"PR2, elbow bends mid-pull",1,1,6.42,6.42,0.0,0.8,300,,1,,,,,,male,tubes,15
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446042,"PR2, nominal",1,1,0.96,0.96,0.0,0.815,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446042,"PR2, nominal",1,1,0.96,0.96,0.0,0.815,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446023,"Panda, large",1,1,4.31,4.31,0.0,0.704,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446023,"Panda, large",1,1,4.56,4.56,0.0,0.707,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446038,"Panda, elbow bends mid-pull",0,0,5.66,5.66,0.0,0.526,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446038,"Panda, elbow bends mid-pull",0,0,6.1,6.1,0.0,0.541,300,,1,,,,,,female,tubes,8
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446043,"Panda, nominal",1,1,0.82,0.82,0.0,0.698,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446043,"Panda, nominal",1,1,0.82,0.82,0.0,0.698,300,,1,,,,,,female,tubes,11
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446044,"Sawyer, nominal",1,1,3.15,3.15,0.0,0.724,300,,1,,,,,,female,tubes,6
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446044,"Sawyer, nominal",1,1,3.46,3.46,0.0,0.741,300,,1,,,,,,female,tubes,7
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446048,"Panda, small",0,1,63.1,1.77,62.31,0.699,300,,1,,,,,,male,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446048,"Panda, small",0,1,63.71,1.91,62.89,0.699,300,,1,,,,,,male,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446029,"Sawyer, posture+",0,1,48.72,1.03,48.15,0.763,300,,1,,,,,,female,tubes,13
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446029,"Sawyer, posture+",0,1,48.72,1.03,48.15,0.763,300,,1,,,,,,female,tubes,12
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446049,"Sawyer, small",1,1,1.31,1.31,0.0,0.764,300,,1,,,,,,male,tubes,9
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446049,"Sawyer, small",1,1,1.32,1.32,0.0,0.765,300,,1,,,,,,male,tubes,8
+sleeve on,gives way|stiff=176|slow=0.159|dead=0.583,446054,"Sawyer, large",1,1,0.78,0.78,0.0,0.687,300,,1,,,,,,female,tubes,9
+sleeve on,gives way|stiff=197|slow=0.685|dead=1.99,446054,"Sawyer, large",1,1,0.78,0.78,0.0,0.687,300,,1,,,,,,female,tubes,6

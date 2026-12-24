@@ -51,14 +51,21 @@ def scene_new(robot, cond):
     return two_grips(robot, cond).unwrapped
 
 
-def put_on_new(robot, cond):
+def teller(person):
+    from tools.other_people.run import error_of
+    return error_of(person)
+
+
+def put_on_new(robot, cond, told=False):
     def put_on(u, person, watch=None):
-        from tools.compare import sleeve
+        from tools.compare import sizes, sleeve
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
-        env, way, _ = script.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
+        env, way, _ = sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
         assert env.unwrapped is u
+        if told:                                                        # also the rule that keeps the robot's links away goes by the told place (card 422)
+            u.told_wrong = teller(person)
         u.human.before = np.array(u.human.target_angles, float)
         later, m, trail, peak = PathTeacher(u, **PATHS[ON]), script.teacher_with(u, script.HAND, way, person), [], 0.0
         later.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
@@ -76,7 +83,8 @@ def put_on_new(robot, cond):
     return put_on
 
 
-def episode(job, watch=None):
+def episode(job, watch=None, cond=None, text=None):
+    """``cond``, ``text``: the scene and the way of taking it off from the common command instead of the body's and the way's names (card 423)."""
     from tools.compare.others import ARMS, OFF
     from tools.dressing_path.run import ROBOTS
     from tools.other_people.run import error_of
@@ -86,7 +94,7 @@ def episode(job, watch=None):
     from tools.thick_arms.hand import IdealHand
     t0, (who, _, extra) = time.time(), way.replace('after', HEEL).partition('|')
     who, ideal = who.split(' ')[0], 'ideal' in who
-    robot, cond, arm, wrong = ROBOTS[person % 5], group_of(name, person), ARMS[person // 5 % 4], error_of(person)
+    robot, cond, arm, wrong = ROBOTS[person % 5], cond or group_of(name, person), ARMS[person // 5 % 4], error_of(person)
     row = dict(body=name, way=way, person=person, robot=robot, arm=arm, error='')
     keep = off.scene, off.put_on, off.undress, off.arm_line, off.rings, off.toward
     u = hand = None
@@ -97,7 +105,7 @@ def episode(job, watch=None):
             usual = type(u).reset
             u.reset = lambda *, seed=None, options=None: usual(u, seed=seed, options=script.other_arm(u, person, dict(healthy=1.0)))
         else:
-            off.put_on = put_on_new(robot, cond)
+            off.put_on = put_on_new(robot, cond, bool(text))
         off.scene = lambda *_: u
 
         def rings(u):                                                   # what is counted goes by the real arm
@@ -109,14 +117,14 @@ def episode(job, watch=None):
 
         def taking_off(u, t, go, **kw):
             nonlocal hand
-            off.rings, off.arm_line = rings, lambda u: tuple(x + wrong for x in keep[3](u))
+            off.rings, off.arm_line = rings, lambda u: tuple(x + (0 if text else wrong) for x in keep[3](u))      # with a text of the common command the 2 cm come from there
             if ideal:                                                   # from here on a point in the air, told the arm exactly
                 off.arm_line = keep[3]
                 hand = IdealHand(u)
                 off.toward = lambda u, t, goal: hand.toward(goal)
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
-        r = off.episode((robot, cond, arm, OFF + ('|' + extra if extra else ''), person), watch)
+        r = off.episode((robot, cond, arm, text or OFF + ('|' + extra if extra else ''), person), watch)
         row.update({k: v for k, v in r.items() if k in FIELDS and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])

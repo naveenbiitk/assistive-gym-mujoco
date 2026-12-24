@@ -1,0 +1,385 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+sleeve on,Panda,large,foresee=net_1.npz|risk=0.1,401293,0,0.695,45.39,300,,5.9,41.87,male,47.3,154,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.1,401293,0,0.695,45.39,300,,5.9,41.87,male,47.3,154,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2,401293,0,0.695,45.39,300,,5.9,41.87,male,47.3,154,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2|least=0.02,401293,1,0.705,5.9,300,,5.9,0.0,male,47.3,133,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2,401203,0,0.69,59.14,300,,5.45,56.98,male,47.3,152,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2|least=0.02,401203,0,0.553,5.29,300,,5.29,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02,401293,1,0.667,5.9,300,,5.9,0.0,male,47.3,133,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02|far=1,401293,1,0.678,5.9,300,,5.9,0.0,male,47.3,133,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02,451063,1,0.687,6.62,300,,6.62,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02|far=1,451063,1,0.684,6.62,300,,6.62,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=net_1.npz|risk=0.1,451063,0,0.678,51.24,300,,6.62,48.55,male,47.3,155,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.1,451063,0,0.677,66.0,300,,6.65,62.93,male,47.3,154,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02,401203,0,0.516,5.29,300,,5.29,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02|far=1,401203,0,0.526,5.29,300,,5.29,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=net_1.npz|risk=0.1,401203,1,0.691,5.45,300,,5.45,0.0,male,47.3,125,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.1,401203,1,0.691,5.45,300,,5.45,0.0,male,47.3,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,401208,0,0.669,27.37,300,,4.85,26.12,male,43.0,176,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,401208,0,0.665,26.99,300,,5.21,25.72,male,43.0,176,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,401208,0,0.582,24.84,300,,4.13,23.12,male,43.0,295,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,401208,0,0.585,4.13,300,,4.13,0.0,male,43.0,113,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2,451063,0,0.681,63.32,300,,6.65,58.26,male,47.3,144,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2|least=0.02,451063,1,0.671,6.62,300,,6.62,0.0,male,47.3,124,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02,451153,0,0.334,5.25,300,,5.25,0.0,male,47.3,113,,tubes
+sleeve on,Panda,large,foresee=joints|least=0.02|far=1,451153,0,0.668,34.57,300,,5.25,33.26,male,47.3,273,,tubes
+sleeve on,Panda,large,foresee=net_1.npz|risk=0.1,451153,0,0.665,51.42,300,,5.29,49.11,male,47.3,184,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.1,451153,0,0.681,51.42,300,,5.29,49.11,male,47.3,184,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2,451153,0,0.666,55.44,300,,5.25,53.0,male,47.3,233,,tubes
+sleeve on,Panda,large,foresee=net_2.npz|risk=0.2|least=0.02,451153,0,0.334,5.25,300,,5.25,0.0,male,47.3,113,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,401208,0,0.621,20.89,300,,4.13,19.96,male,43.0,158,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,401208,0,0.267,3.83,300,,3.83,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,401238,0,0.336,3.93,300,,3.93,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,401238,1,0.66,3.93,300,,3.93,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,401268,0,0.474,3.73,300,,3.73,0.0,female,35.5,134,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,401268,0,0.573,3.73,300,,3.73,0.0,female,35.5,134,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,401268,1,0.678,3.67,300,,3.67,0.0,female,35.5,135,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,401268,1,0.672,3.87,300,,3.87,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,401298,0,0.778,14.38,300,,3.61,10.89,female,35.5,114,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,401298,0,0.778,14.38,300,,3.61,10.89,female,35.5,114,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,401298,0,0.721,14.38,300,,3.83,10.89,female,35.5,114,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,401298,0,0.205,1.23,300,,1.23,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,401268,1,0.669,3.87,300,,3.87,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,401268,0,0.421,3.73,300,,3.73,0.0,female,35.5,134,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,401298,0,0.205,1.23,300,,1.23,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,401298,0,0.205,1.23,300,,1.23,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,401238,0,0.621,70.75,300,,5.5,69.5,male,43.0,294,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,401238,0,0.554,5.5,300,,5.5,0.0,male,43.0,123,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,401238,0,0.603,62.65,300,,5.5,61.05,male,43.0,174,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,401238,0,0.336,3.93,300,,3.93,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,401328,1,0.659,3.61,300,,3.61,0.0,female,35.5,112,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,401328,1,0.663,3.61,300,,3.61,0.0,female,35.5,112,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,401328,1,0.69,3.95,300,,3.95,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,401328,0,0.676,21.02,300,,3.95,18.98,female,35.5,149,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,401328,0,0.673,57.68,300,,3.95,56.21,female,35.5,143,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,401328,1,0.663,3.61,300,,3.61,0.0,female,35.5,112,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451038,1,0.631,3.69,300,,3.69,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451038,1,0.703,3.69,300,,3.69,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451068,0,0.464,4.32,300,,4.32,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451068,0,0.574,4.32,300,,4.32,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451068,1,0.662,3.72,300,,3.72,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451068,1,0.666,3.96,300,,3.96,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451038,1,0.604,3.69,300,,3.69,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451038,1,0.623,3.69,300,,3.69,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451038,0,0.61,30.24,300,,3.69,29.17,male,43.0,139,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451038,1,0.61,3.69,300,,3.69,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451068,1,0.669,3.96,300,,3.96,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451068,0,0.367,3.93,300,,3.93,0.0,female,35.5,115,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451098,0,0.284,4.03,300,,4.03,0.0,male,43.0,113,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451098,1,0.627,4.03,300,,4.03,0.0,male,43.0,113,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451128,0,0.677,22.55,300,,3.86,21.47,female,35.5,163,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451128,1,0.602,3.86,300,,3.86,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451158,0,0.405,4.57,300,,4.57,0.0,female,35.5,134,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451158,0,0.525,4.57,300,,4.57,0.0,female,35.5,134,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451098,0,0.557,23.78,300,,4.77,21.67,male,43.0,164,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451098,0,0.585,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451098,0,0.585,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451098,0,0.284,4.03,300,,4.03,0.0,male,43.0,113,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451128,1,0.602,3.86,300,,3.86,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451128,1,0.658,3.86,300,,3.86,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451128,0,0.603,12.31,300,,3.86,11.04,female,35.5,266,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451128,1,0.699,3.86,300,,3.86,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451158,0,0.545,3.34,300,,3.34,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451158,1,0.69,3.7,300,,3.7,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451158,1,0.664,3.7,300,,3.7,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451158,0,0.364,3.5,300,,3.5,0.0,female,35.5,143,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451218,0,0.623,32.73,300,,4.88,30.78,male,43.0,158,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451218,0,0.583,5.29,300,,5.29,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451218,0,0.58,5.29,300,,5.29,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451218,0,0.288,4.44,300,,4.44,0.0,male,43.0,273,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451188,0,0.325,4.85,300,,4.85,0.0,male,43.0,133,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451188,0,0.579,91.03,300,,4.32,87.86,male,43.0,236,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451188,0,0.508,4.92,300,,4.92,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451188,0,0.555,83.27,300,,4.92,80.79,male,43.0,234,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451188,0,0.573,94.25,300,,4.92,92.14,male,43.0,284,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451188,0,0.353,4.36,300,,4.36,0.0,male,43.0,147,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451218,0,0.284,4.38,300,,4.38,0.0,male,43.0,117,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451218,0,0.59,5.55,300,,5.55,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451248,0,0.356,4.02,300,,4.02,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451248,0,0.359,4.02,300,,4.02,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451248,0,0.444,4.44,300,,4.44,0.0,female,35.5,135,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451248,0,0.524,4.69,300,,4.69,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451248,0,0.669,38.48,300,,4.69,37.47,female,35.5,218,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451248,0,0.356,4.02,300,,4.02,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02,451278,1,0.679,3.15,300,,3.15,0.0,female,35.5,166,,tubes
+sleeve on,Panda,posture+,foresee=joints|least=0.02|far=1,451278,1,0.676,3.0,300,,3.0,0.0,female,35.5,152,,tubes
+sleeve on,Panda,posture+,foresee=net_1.npz|risk=0.1,451278,0,0.683,27.76,300,,3.52,24.24,female,35.5,123,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.1,451278,1,0.681,2.97,300,,2.97,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2,451278,1,0.681,3.0,300,,3.0,0.0,female,35.5,111,,tubes
+sleeve on,Panda,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451278,0,0.23,2.2,300,,2.2,0.0,female,35.5,106,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,401213,0,0.208,1.2,300,,1.2,0.0,male,43.0,77,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,401213,0,0.208,1.2,300,,1.2,0.0,male,43.0,77,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,401213,0,0.304,2.33,300,,2.33,0.0,male,43.0,94,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,401213,0,0.277,1.98,300,,1.98,0.0,male,43.0,118,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,401213,0,0.278,2.06,300,,2.06,0.0,male,43.0,90,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401213,0,0.208,1.2,300,,1.2,0.0,male,43.0,77,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401273,0,0.695,10.14,300,,10.14,0.0,male,43.0,114,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,401303,1,0.771,8.34,300,,8.34,0.0,female,35.5,143,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,401303,0,0.777,39.11,300,,8.14,33.28,female,35.5,116,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,401303,0,0.299,4.29,300,,4.29,0.0,female,35.5,297,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,401303,0,0.0,3.21,300,,3.21,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,401303,0,0.0,3.21,300,,3.21,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401303,0,0.0,3.21,300,,3.21,0.0,female,35.5,101,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,451193,0,0.0,1.82,300,,1.82,0.0,male,43.0,82,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,451193,0,0.0,1.82,300,,1.82,0.0,male,43.0,82,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,451193,0,0.262,2.96,300,,2.96,0.0,male,43.0,281,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,451193,0,0.0,1.82,300,,1.82,0.0,male,43.0,107,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,451193,0,0.0,1.82,300,,1.82,0.0,male,43.0,87,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451193,0,0.0,1.82,300,,1.82,0.0,male,43.0,87,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,451223,1,0.941,8.01,300,,8.01,0.0,female,35.5,144,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,451223,1,0.941,8.01,300,,8.01,0.0,female,35.5,144,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,451223,0,0.465,7.67,300,,7.67,0.0,female,35.5,266,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,451223,0,0.0,4.13,300,,4.13,0.0,female,35.5,132,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,451223,0,0.0,4.13,300,,4.13,0.0,female,35.5,132,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451223,0,0.0,4.13,300,,4.13,0.0,female,35.5,132,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02,451283,1,0.839,8.27,300,,8.27,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture-,foresee=joints|least=0.02|far=1,451283,1,0.839,8.27,300,,8.27,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02,401219,0,0.0,51.18,300,,0.57,51.05,male,43.0,81,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02|far=1,401219,0,0.0,51.18,300,,0.57,51.05,male,43.0,81,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,401219,0,0.0,0.6,300,,0.6,0.0,male,43.0,93,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,401219,0,0.0,17.78,300,,1.19,17.6,male,43.0,81,,tubes
+sleeve on,Panda,posture-,foresee=net_1.npz|risk=0.1,451283,0,0.569,8.39,300,,8.39,0.0,female,35.5,246,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.1,451283,0,0.0,3.2,300,,3.2,0.0,female,35.5,154,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2,451283,1,0.872,8.26,300,,8.26,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451283,1,0.872,8.26,300,,8.26,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,401219,0,0.0,17.78,300,,1.19,17.6,male,43.0,81,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,401219,0,0.0,1.23,300,,1.23,0.0,male,43.0,94,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02|far=1,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,401309,1,0.767,9.98,300,,9.98,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451079,1,0.742,9.69,300,,9.69,0.0,female,35.5,111,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2,401228,1,0.704,2.49,300,,2.49,0.0,male,38.7,122,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2|least=0.02,401228,1,0.704,2.49,300,,2.49,0.0,male,38.7,122,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02,401318,1,0.689,2.14,300,,2.14,0.0,male,38.7,125,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02|far=1,401318,1,0.689,2.14,300,,2.14,0.0,male,38.7,125,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02,401228,0,0.681,23.01,300,,2.78,20.58,male,38.7,116,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02|far=1,401228,0,0.681,23.01,300,,2.78,20.58,male,38.7,116,,tubes
+sleeve on,Panda,small,foresee=net_1.npz|risk=0.1,401228,1,0.698,2.87,300,,2.87,0.0,male,38.7,143,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.1,401228,1,0.702,2.25,300,,2.25,0.0,male,38.7,134,,tubes
+sleeve on,Panda,small,foresee=net_1.npz|risk=0.1,401318,1,0.689,2.22,300,,2.22,0.0,male,38.7,135,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.1,401318,1,0.689,2.22,300,,2.22,0.0,male,38.7,135,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2,401318,1,0.689,2.14,300,,2.14,0.0,male,38.7,125,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2|least=0.02,401318,1,0.689,2.14,300,,2.14,0.0,male,38.7,125,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02,451058,1,0.72,3.25,300,,3.25,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02|far=1,451058,1,0.72,3.25,300,,3.25,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=net_1.npz|risk=0.1,451058,1,0.673,3.44,300,,3.44,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.1,451058,1,0.673,3.44,300,,3.44,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=net_1.npz|risk=0.1,451238,1,0.66,2.93,300,,2.93,0.0,male,38.7,204,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.1,451238,1,0.691,2.8,300,,2.8,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2,451238,1,0.691,2.8,300,,2.8,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2|least=0.02,451238,1,0.686,2.85,300,,2.85,0.0,male,38.7,144,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2,451058,1,0.673,3.44,300,,3.44,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=net_2.npz|risk=0.2|least=0.02,451058,1,0.673,3.44,300,,3.44,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02,451238,1,0.689,2.73,300,,2.73,0.0,male,38.7,134,,tubes
+sleeve on,Panda,small,foresee=joints|least=0.02|far=1,451238,1,0.689,2.73,300,,2.73,0.0,male,38.7,134,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02|far=1,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=net_1.npz|risk=0.1,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.1,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401241,1,0.816,9.93,300,,9.93,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02,451071,0,0.0,0.09,300,,0.09,0.0,male,43.0,8,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02|far=1,451071,0,0.0,0.09,300,,0.09,0.0,male,43.0,8,,tubes
+sleeve on,Jaco,posture-,foresee=net_1.npz|risk=0.1,451071,0,0.699,60.25,300,,8.99,51.38,male,43.0,155,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.1,451071,0,0.604,37.8,300,,8.56,30.38,male,43.0,275,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2,451071,0,0.605,41.89,300,,8.96,33.84,male,43.0,225,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451071,0,0.0,0.09,300,,0.09,0.0,male,43.0,8,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2,451101,0,0.0,1.26,300,,1.26,0.0,male,43.0,182,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451101,0,0.0,0.06,300,,0.06,0.0,male,43.0,224,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02,451131,0,0.464,4.56,300,,4.56,0.0,male,43.0,220,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02|far=1,451131,0,0.189,0.77,300,,0.77,0.0,male,43.0,85,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02,451101,0,0.509,3.84,300,,3.84,0.0,male,43.0,77,,tubes
+sleeve on,Jaco,posture-,foresee=joints|least=0.02|far=1,451101,0,0.52,4.61,300,,4.61,0.0,male,43.0,102,,tubes
+sleeve on,Jaco,posture-,foresee=net_1.npz|risk=0.1,451101,0,0.593,37.02,300,,6.13,31.1,male,43.0,226,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.1,451101,0,0.0,2.28,300,,2.28,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,nominal,foresee=net_2.npz|risk=0.2,401254,0,0.669,19.72,300,,2.94,19.61,female,35.5,86,,tubes
+sleeve on,Sawyer,nominal,foresee=net_2.npz|risk=0.2|least=0.02,401254,0,0.7,23.08,300,,2.97,22.95,female,35.5,102,,tubes
+sleeve on,Sawyer,nominal,foresee=joints|least=0.02,401254,0,0.7,23.08,300,,2.97,22.95,female,35.5,102,,tubes
+sleeve on,Sawyer,nominal,foresee=joints|least=0.02|far=1,401254,0,0.688,21.02,300,,3.24,20.85,female,35.5,97,,tubes
+sleeve on,Sawyer,nominal,foresee=net_1.npz|risk=0.1,401254,0,0.699,26.43,300,,3.46,26.33,female,35.5,91,,tubes
+sleeve on,Sawyer,nominal,foresee=net_2.npz|risk=0.1,401254,0,0.712,19.72,300,,2.95,19.61,female,35.5,86,,tubes
+sleeve on,Jaco,posture-,foresee=net_1.npz|risk=0.1,451131,0,0.737,32.91,300,,8.64,25.59,male,43.0,148,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.1,451131,0,0.301,3.4,300,,3.4,0.0,male,43.0,92,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2,451131,0,0.438,3.71,300,,3.71,0.0,male,43.0,146,,tubes
+sleeve on,Jaco,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451131,0,0.0,0.08,300,,0.08,0.0,male,43.0,25,,tubes
+sleeve on,Baxter,large,foresee=net_2.npz|risk=0.2,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Baxter,large,foresee=net_2.npz|risk=0.2|least=0.02,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Baxter,large,foresee=joints|least=0.02,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Baxter,large,foresee=joints|least=0.02|far=1,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Baxter,large,foresee=net_1.npz|risk=0.1,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Baxter,large,foresee=net_2.npz|risk=0.1,401260,0,0.316,10.01,300,,10.01,0.0,male,47.3,165,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02|far=1,401336,1,0.737,9.51,300,,9.51,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02|far=1,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,401276,0,0.399,9.86,300,,9.86,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Baxter,posture-,foresee=joints|least=0.02,401300,0,0.733,11.74,300,,11.74,0.0,male,43.0,77,,tubes
+sleeve on,Baxter,posture-,foresee=joints|least=0.02|far=1,401300,0,0.733,11.74,300,,11.74,0.0,male,43.0,77,,tubes
+sleeve on,Baxter,posture-,foresee=net_1.npz|risk=0.1,401300,0,0.733,11.74,300,,11.74,0.0,male,43.0,77,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.1,401300,0,0.0,4.92,300,,4.92,0.0,male,43.0,159,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451286,0,0.535,9.31,300,,9.31,0.0,male,43.0,218,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451286,0,0.535,9.31,300,,9.31,0.0,male,43.0,218,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451286,1,0.752,9.72,300,,9.72,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451286,1,0.752,9.72,300,,9.72,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451226,0,0.453,9.65,300,,9.65,0.0,male,43.0,268,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02,451286,1,0.752,9.72,300,,9.72,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451286,1,0.752,9.72,300,,9.72,0.0,male,43.0,112,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.2,401300,1,0.782,9.17,300,,9.17,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401300,1,0.782,9.17,300,,9.17,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,posture-,foresee=joints|least=0.02,451280,1,0.681,8.12,300,,8.12,0.0,male,43.0,227,,tubes
+sleeve on,Baxter,posture-,foresee=joints|least=0.02|far=1,451280,1,0.721,7.38,300,,7.38,0.0,male,43.0,222,,tubes
+sleeve on,Baxter,posture-,foresee=net_1.npz|risk=0.1,451280,0,0.294,6.53,300,,6.53,0.0,male,43.0,236,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.1,451280,0,0.0,4.61,300,,4.61,0.0,male,43.0,90,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.2,451280,0,0.0,4.61,300,,4.61,0.0,male,43.0,90,,tubes
+sleeve on,Baxter,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451280,0,0.0,4.61,300,,4.61,0.0,male,43.0,90,,tubes
+sleeve on,PR2,posture-,foresee=joints|least=0.02,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=joints|least=0.02|far=1,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=net_1.npz|risk=0.1,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.1,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.2,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.2|least=0.02,401302,1,0.759,9.58,300,,9.58,0.0,male,43.0,128,,tubes
+sleeve on,PR2,posture-,foresee=joints|least=0.02,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,PR2,posture-,foresee=joints|least=0.02|far=1,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,Baxter,nominal,foresee=net_2.npz|risk=0.2,401310,0,0.688,10.65,300,,10.65,0.0,female,35.5,120,,tubes
+sleeve on,Baxter,nominal,foresee=net_2.npz|risk=0.2|least=0.02,401310,0,0.688,10.65,300,,10.65,0.0,female,35.5,120,,tubes
+sleeve on,PR2,posture-,foresee=net_1.npz|risk=0.1,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.1,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.2,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,PR2,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451222,1,0.738,9.65,300,,9.65,0.0,male,43.0,107,,tubes
+sleeve on,Baxter,nominal,foresee=joints|least=0.02,401310,0,0.0,19.5,300,,19.5,0.0,female,35.5,120,,tubes
+sleeve on,Baxter,nominal,foresee=joints|least=0.02|far=1,401310,0,0.0,19.5,300,,19.5,0.0,female,35.5,120,,tubes
+sleeve on,Baxter,nominal,foresee=net_1.npz|risk=0.1,401310,1,0.679,9.3,300,,9.3,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,nominal,foresee=net_2.npz|risk=0.1,401310,1,0.697,9.0,300,,9.0,0.0,female,35.5,96,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02,401345,0,0.0,11.8,300,,6.83,11.76,female,31.9,292,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02|far=1,401345,0,0.0,11.8,300,,6.83,11.76,female,31.9,292,,tubes
+sleeve on,Baxter,small,foresee=net_1.npz|risk=0.1,401345,0,0.0,1.72,300,,1.72,0.0,female,31.9,91,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.1,401345,0,0.0,12.84,300,,7.82,12.77,female,31.9,213,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2,451115,1,0.653,9.62,300,,9.62,0.0,male,38.7,183,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2|least=0.02,451115,1,0.653,9.62,300,,9.62,0.0,male,38.7,183,,tubes
+sleeve on,Baxter,small,foresee=net_1.npz|risk=0.1,451085,0,0.0,9.58,300,,9.58,0.0,male,38.7,235,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.1,451085,0,0.0,9.37,300,,9.37,0.0,male,38.7,202,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2,451085,0,0.0,9.78,300,,9.78,0.0,male,38.7,233,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2|least=0.02,451085,0,0.0,9.78,300,,9.78,0.0,male,38.7,233,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2,401345,0,0.0,11.64,300,,7.46,11.6,female,31.9,212,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.2|least=0.02,401345,0,0.0,11.64,300,,7.46,11.6,female,31.9,212,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02,451085,0,0.0,9.78,300,,9.78,0.0,male,38.7,233,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02|far=1,451085,0,0.0,9.78,300,,9.78,0.0,male,38.7,233,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02,451115,1,0.653,9.62,300,,9.62,0.0,male,38.7,183,,tubes
+sleeve on,Baxter,small,foresee=joints|least=0.02|far=1,451115,1,0.653,9.62,300,,9.62,0.0,male,38.7,183,,tubes
+sleeve on,Baxter,small,foresee=net_1.npz|risk=0.1,451115,1,0.663,9.65,300,,9.65,0.0,male,38.7,233,,tubes
+sleeve on,Baxter,small,foresee=net_2.npz|risk=0.1,451115,1,0.639,9.47,300,,9.47,0.0,male,38.7,204,,tubes
+sleeve on,Sawyer,posture+,foresee=net_1.npz|risk=0.1,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.1,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.2,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=joints|least=0.02,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=joints|least=0.02|far=1,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_1.npz|risk=0.1,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.1,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.2,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451009,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=joints|least=0.02,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Sawyer,posture+,foresee=joints|least=0.02|far=1,451189,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02,451018,0,0.0,0.36,300,,0.36,0.0,male,43.0,70,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451018,0,0.0,0.36,300,,0.36,0.0,male,43.0,70,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451018,0,0.0,0.36,300,,0.36,0.0,male,43.0,70,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451018,0,0.0,48.08,300,,0.36,48.05,male,43.0,265,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451018,0,0.0,31.6,300,,0.36,31.55,male,43.0,295,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451018,0,0.0,0.36,300,,0.36,0.0,male,43.0,70,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02,451048,0,0.394,8.08,300,,8.08,0.0,male,43.0,123,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451048,0,0.674,10.22,300,,10.22,0.0,male,43.0,108,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451048,1,0.709,9.41,300,,9.41,0.0,male,43.0,128,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451048,1,0.735,8.96,300,,8.96,0.0,male,43.0,131,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451048,1,0.733,9.12,300,,9.12,0.0,male,43.0,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451048,1,0.709,8.99,300,,8.99,0.0,male,43.0,125,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451108,1,0.628,9.87,300,,9.87,0.0,male,43.0,204,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02,451168,0,0.431,8.0,300,,8.0,0.0,male,43.0,104,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451168,0,0.431,8.0,300,,8.0,0.0,male,43.0,104,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451168,0,0.477,9.62,300,,9.62,0.0,male,43.0,185,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451168,0,0.477,9.62,300,,9.62,0.0,male,43.0,185,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451168,0,0.48,9.57,300,,9.57,0.0,male,43.0,150,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451168,0,0.43,8.0,300,,8.0,0.0,male,43.0,104,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451258,0,0.739,65.25,300,,9.64,56.8,male,43.0,123,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451258,0,0.423,7.42,300,,7.42,0.0,male,43.0,107,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02,451258,1,0.726,8.83,300,,8.83,0.0,male,43.0,154,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451258,1,0.757,8.94,300,,8.94,0.0,male,43.0,120,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451258,0,0.739,65.25,300,,9.64,56.8,male,43.0,123,,tubes
+sleeve on,Panda,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451258,0,0.742,65.25,300,,9.64,56.8,male,43.0,123,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02|far=1,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_1.npz|risk=0.1,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.1,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_1.npz|risk=0.1,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.1,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451037,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02|far=1,451157,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02|far=1,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_1.npz|risk=0.1,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.1,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451187,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=joints|least=0.02|far=1,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=joints|least=0.02,451045,0,0.785,10.71,300,,10.71,0.0,female,35.5,137,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451045,0,0.785,10.71,300,,10.71,0.0,female,35.5,137,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451045,1,0.765,9.2,300,,9.2,0.0,female,35.5,120,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451045,0,0.785,10.71,300,,10.71,0.0,female,35.5,137,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451045,0,0.785,10.71,300,,10.71,0.0,female,35.5,137,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451045,0,0.785,10.71,300,,10.71,0.0,female,35.5,137,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=joints|least=0.02,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,PR2,posture+,foresee=net_1.npz|risk=0.1,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.1,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,posture+,foresee=net_2.npz|risk=0.2|least=0.02,451217,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes
+sleeve on,Sawyer,posture-,foresee=joints|least=0.02,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Sawyer,posture-,foresee=joints|least=0.02|far=1,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Sawyer,posture-,foresee=net_1.npz|risk=0.1,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Sawyer,posture-,foresee=net_2.npz|risk=0.1,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Sawyer,posture-,foresee=net_2.npz|risk=0.2,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Sawyer,posture-,foresee=net_2.npz|risk=0.2|least=0.02,451254,0,0.0,9.57,300,,9.57,0.0,female,35.5,104,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.2,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,Baxter,elbow bends mid-pull,foresee=net_2.npz|risk=0.2|least=0.02,451075,0,0.419,9.82,300,,9.82,0.0,male,43.0,110,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=joints|least=0.02,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=joints|least=0.02|far=1,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=net_1.npz|risk=0.1,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes
+sleeve on,PR2,elbow bends mid-pull,foresee=net_2.npz|risk=0.1,451197,0,0.405,9.65,300,,9.65,0.0,male,43.0,196,,tubes

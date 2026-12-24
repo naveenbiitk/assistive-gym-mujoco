@@ -1,0 +1,43 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+bib,script,2000,leaning back,1,1,4.22,4.22,0.0,1.0,137,,1,,1.02,0.0,,,male,real,10
+bib,ideal,2000,leaning back,1,1,4.12,4.12,0.0,1.0,131,,1,,0.59,0.0,,,male,real,10
+bib,script,2002,leaning right,1,1,3.48,3.48,0.0,1.0,138,,1,,0.42,0.0,,,female,real,10
+bib,ideal,2002,leaning right,1,1,4.37,4.37,0.0,1.0,130,,1,,0.49,0.0,,,female,real,11
+bib,script,2001,leaning left,1,1,5.59,5.59,0.0,1.0,143,,1,,0.69,0.0,,,female,real,13
+bib,ideal,2001,leaning left,1,1,4.27,4.27,0.0,1.0,130,,1,,0.38,0.0,,,female,real,10
+bib,script,2003,head down,1,1,3.18,3.18,0.0,1.0,131,,1,,0.39,0.0,,,male,real,14
+bib,ideal,2003,head down,1,1,4.49,4.49,0.0,1.0,123,,1,,0.2,0.0,,,male,real,11
+bib,script,2004,upright,1,1,7.12,7.12,0.0,1.0,138,,1,,0.45,0.0,,,female,real,13
+bib,ideal,2004,upright,1,1,4.53,4.53,0.0,1.0,128,,1,,0.5,0.0,,,female,real,11
+bib,script,2005,leaning forward,1,1,7.34,7.34,0.0,1.0,130,,1,,0.0,0.0,,,female,real,12
+bib,ideal,2005,leaning forward,1,1,8.85,8.85,0.0,1.0,122,,1,,0.5,0.0,,,female,real,11
+bib,script,2006,leaning back,1,1,3.67,3.67,0.0,1.0,142,,1,,0.49,0.0,,,male,real,14
+bib,ideal,2006,leaning back,1,1,4.7,4.7,0.0,1.0,133,,1,,0.97,0.0,,,male,real,12
+bib,script,2007,leaning left,0,0,3.82,3.82,0.0,0.0,195,,1,,0.15,0.0,,,female,real,20
+bib,ideal,2007,leaning left,1,1,4.22,4.22,0.0,0.9784,132,,1,,0.0,0.0,,,female,real,10
+bib,script,2008,leaning right,1,1,3.72,3.72,0.0,1.0,136,,1,,0.72,0.0,,,male,real,13
+bib,ideal,2008,leaning right,1,1,3.71,3.71,0.0,1.0,130,,1,,0.52,0.0,,,male,real,7
+bib,script,2009,head down,1,1,4.05,4.05,0.0,1.0,134,,1,,0.52,0.0,,,male,real,12
+bib,ideal,2009,head down,1,1,3.8,3.8,0.0,1.0,127,,1,,0.31,0.0,,,male,real,10
+bib,script,2010,upright,1,1,7.45,7.45,0.0,1.0,133,,1,,0.44,0.0,,,female,real,12
+bib,ideal,2010,upright,1,1,4.62,4.62,0.0,1.0,126,,1,,0.28,0.0,,,female,real,9
+bib,script,2011,leaning forward,1,1,3.26,3.26,0.0,1.0,129,,1,,0.16,0.0,,,male,real,12
+bib,ideal,2011,leaning forward,1,1,4.63,4.63,0.0,1.0,122,,1,,0.0,0.0,,,male,real,10
+bib,script,2012,leaning back,1,1,3.8,3.8,0.0,1.0,134,,1,,0.62,0.0,,,male,real,11
+bib,ideal,2012,leaning back,1,1,4.14,4.14,0.0,1.0,129,,1,,0.42,0.0,,,male,real,7
+bib,script,2013,leaning left,1,1,3.22,3.22,0.0,1.0,138,,1,,0.5,0.0,,,female,real,9
+bib,ideal,2013,leaning left,1,1,4.04,4.04,0.0,1.0,130,,1,,0.51,0.0,,,female,real,11
+bib,script,2014,leaning right,1,1,3.86,3.86,0.0,1.0,142,,1,,0.73,0.0,,,male,real,11
+bib,ideal,2014,leaning right,1,1,3.4,3.4,0.0,1.0,131,,1,,0.48,0.0,,,male,real,11
+bib,script,2015,head down,1,1,6.31,6.31,0.0,1.0,132,,1,,0.26,0.0,,,female,real,13
+bib,ideal,2015,head down,1,1,5.06,5.06,0.0,1.0,126,,1,,0.15,0.0,,,female,real,8
+bib,script,2016,upright,1,1,8.46,8.46,0.0,1.0,135,,1,,0.4,0.0,,,female,real,13
+bib,ideal,2016,upright,1,1,5.29,5.29,0.0,1.0,125,,1,,0.18,0.0,,,female,real,10
+bib,script,2017,leaning forward,1,1,4.17,4.17,0.0,1.0,129,,1,,0.04,0.0,,,male,real,10
+bib,ideal,2017,leaning forward,1,1,3.49,3.49,0.0,1.0,121,,1,,0.16,0.0,,,male,real,9
+bib,script,2019,leaning left,1,1,2.94,2.94,0.0,0.9826,143,,1,,0.24,0.0,,,male,real,13
+bib,ideal,2019,leaning left,1,1,3.02,3.02,0.0,0.9826,132,,1,,0.06,0.0,,,male,real,7
+bib,script,2018,leaning back,1,1,4.29,4.29,0.0,1.0,138,,1,,0.64,0.0,,,male,real,13
+bib,ideal,2018,leaning back,1,1,4.43,4.43,0.0,1.0,132,,1,,0.85,0.0,,,male,real,12
+bib,script,2020,leaning right,1,1,3.25,3.25,0.0,1.0,138,,1,,0.6,0.0,,,female,real,13
+bib,ideal,2020,leaning right,1,1,3.72,3.72,0.0,1.0,132,,1,,0.66,0.0,,,female,real,11
