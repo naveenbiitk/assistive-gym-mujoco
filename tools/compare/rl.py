@@ -141,16 +141,16 @@ def layers(w, seen):
     return w['w2'] @ x + w['b2']
 
 
-def make(task, number, workers, n=0):
+def make(task, number, workers, n=0, **pay):
     if task == 'sleeve on':
         return SleeveOn(number, n=n)
     from tools.compare.rl_two import TwoHands
-    return TwoHands(task, number, workers, n)
+    return TwoHands(task, number, workers, n, **pay)
 
 
-def runner(pipe, number, first, task, workers, keep):
+def runner(pipe, number, first, task, workers, keep, pay):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
-    env = make(task, number, workers, first)
+    env = make(task, number, workers, first, **pay)
     sees, does = env.observation_space.shape[0], env.action_space.shape[0]
     seen, new, chance, k = env.reset()[0], True, np.zeros(does), np.where(np.arange(does) < 6, keep, 0.0)
     pipe.send(seen)
@@ -205,6 +205,8 @@ def main():
     a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
     a.add_argument('--gamma', type=float, default=0.99)
     a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
+    a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
+    a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
     a.add_argument('--batch', type=int, default=1024)
     a.add_argument('--epochs', type=int, default=8)
     a.add_argument('--open', type=float, default=-1.25, help='two robots: how far the seventh number starts from opening the hands')
@@ -227,7 +229,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, dict(gain=a.gain, loss=a.loss)), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)

@@ -103,10 +103,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.first = first + self.block * number
+        self.first, self.gain, self.loss = first + self.block * number, gain, loss
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task),), np.float32)
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
@@ -171,7 +171,7 @@ class TwoHands(gym.Env):
             at, f = self.near.now(), s.forces
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + 5.0 * good - 3.0 * hard
+        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * hard
         self.at = at
         done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
