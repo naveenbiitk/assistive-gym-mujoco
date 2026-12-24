@@ -56,6 +56,8 @@ class Simulator:
         self._servo_on = np.zeros(model.nu, dtype=bool)
         self._servo = None
         self._servo_rows = None
+        # the ``discrete`` integrator (card #408: cloth as an elastic sheet) ignores the reference of the servo rows
+        self._discrete = model.opt.integrator == mujoco.mjtIntegrator.mjINT_DISCRETE
         self.apply_settings()
 
     # ------------------------------------------------------------------ settings
@@ -95,6 +97,9 @@ class Simulator:
         self.apply_settings()
         self._clamp = None
         self.substep_hooks = []
+        if self._discrete and self._servo is not None:
+            self._at_limit[:] = 0
+            self._set_gains()
         self.model.jnt_margin[:] = self._jnt_margin0
         self.forward()
 
@@ -179,6 +184,8 @@ class Simulator:
         if np.any(force < 0):
             raise ValueError('force limits must be >= 0')
         dofs = m.jnt_dofadr[joints]
+        if self._discrete:
+            return self._set_gain_servos(ids, dofs, rate, force)
         m.actuator_gainprm[ids, 0] = 0.0
         m.actuator_biasprm[ids, :3] = 0.0
         m.actuator_forcerange[ids, 0] = -force
@@ -204,6 +211,58 @@ class Simulator:
                  and not np.any(m.tendon_frictionloss > 0))
         self._servo_rows = ((live, m.jnt_dofadr[ljnt].copy(), m.jnt_qposadr[ljnt].copy(),
                              self.servo_rate[live].copy()) if exact and len(live) else None)
+
+    # the gain servos' velocity gain, times the one that closes half the gap to the target velocity in one step
+    GAIN_SERVO = 1e4
+
+    def _set_gain_servos(self, ids, dofs, rate, force):
+        """The same motors for the ``discrete`` integrator (card #408), which solves actuator gains together with the constraints at the end of the step:
+        a very stiff velocity gain drives the joint to ``rate (q* - q)`` in one step. A motor that would need more than its limit gives exactly its limit
+        (:meth:`_gain_servo_step`). The integrator also takes the position at the end of the step, hence ``rate / (1 - rate dt)``."""
+        m = self.model
+        rate = np.broadcast_to(np.asarray(rate, dtype=np.float64), ids.shape)
+        if np.any(rate * self.timestep >= 0.9):
+            raise ValueError('a servo that closes over 90 % of its error in one step is not supported with the discrete integrator')
+        m.dof_frictionloss[dofs] = 0.0
+        # MuJoCo's own limits cut the force of the start of the step, which with this gain is nowhere near the force of its end
+        m.actuator_forcelimited[ids] = m.jnt_actfrclimited[m.actuator_trnid[ids, 0]] = False
+        m.actuator_forcerange[ids, 0], m.actuator_forcerange[ids, 1] = -force, force      # only a record of the limit
+        self.servo_rate[ids] = rate
+        self._servo_on[ids] = True
+        act = np.flatnonzero(self._servo_on)
+        jnt = m.actuator_trnid[act, 0]
+        dof = m.jnt_dofadr[jnt].copy()
+        self._servo = (act, dof, m.jnt_qposadr[jnt].copy(), None)
+        r = self.servo_rate[act]
+        limit = m.actuator_forcerange[act, 1].copy()
+        self._gain = np.where(limit > 0, self.GAIN_SERVO / (m.dof_invweight0[dof] * self.timestep), 0.0), r / (1 - r * self.timestep), limit
+        self._at_limit, self.servo_tries = np.zeros(len(act)), 0
+
+    def _gain_servo_step(self):
+        """One step with every motor either driving or at its limit. What a motor needs is known only after the step: if one needed more than its limit, or one at
+        its limit overshot what it wants, the step is taken again with that motor in its other state."""
+        m, d, (act, dof, qadr, _), (kv, rate, limit) = self.model, self.data, self._servo, self._gain
+        q, v, a, t = d.qpos.copy(), d.qvel.copy(), d.qacc_warmstart.copy(), d.time
+        for tries in range(60):
+            self._set_gains()
+            mujoco.mj_step(m, d)
+            wanted = rate * (d.ctrl[act] - d.qpos[qadr]) - d.qvel[dof]      # at the end of the step, as the integrator takes it
+            now = np.where(self._at_limit != 0, np.where(wanted * self._at_limit > 0, self._at_limit, 0.0), np.where(np.abs(kv * wanted) > limit * (1 + 1e-6), np.sign(wanted), 0.0))
+            off = np.flatnonzero(now != self._at_limit)
+            if not len(off) or tries == 59:
+                self.servo_tries = max(self.servo_tries, tries + 1)
+                return
+            off = off if tries < 3 else off[:1]                          # all at once is quick but can go round in circles; the first one alone cannot (Murty's rule)
+            self._at_limit[off] = now[off]
+            d.qpos[:], d.qvel[:], d.qacc_warmstart[:], d.time = q, v, a, t
+
+    def _set_gains(self):
+        m, act, (kv, rate, limit) = self.model, self._servo[0], self._gain
+        free = self._at_limit == 0
+        m.actuator_gainprm[act, 0] = np.where(free, kv * rate, 0.0)
+        m.actuator_biasprm[act, 0] = np.where(free, 0.0, self._at_limit * limit)
+        m.actuator_biasprm[act, 1] = np.where(free, -kv * rate, 0.0)
+        m.actuator_biasprm[act, 2] = np.where(free, -kv, 0.0)
 
     @property
     def has_servos(self) -> bool:
@@ -237,6 +296,9 @@ class Simulator:
         if self._servo is None:
             mujoco.mj_step(m, d)
             return
+        if self._discrete:
+            self._gain_servo_step()
+            return
         mujoco.mj_step1(m, d)
         self._servo_reference()
         mujoco.mj_step2(m, d)
@@ -246,7 +308,7 @@ class Simulator:
         the constraint forces of the state (contacts included) are those the next physics step
         applies with the current targets."""
         m, d = self.model, self.data
-        if self._servo is None:
+        if self._servo is None or self._discrete:
             mujoco.mj_forward(m, d)
             return
         # mj_forward's stages (engine_forward.c), with the servo reference set after the velocity stage
