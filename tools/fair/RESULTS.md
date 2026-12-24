@@ -138,6 +138,7 @@ Whether the paper's main table uses the usual body or US adults' sizes is Naveen
 - **I am the same kind of model as the makers of all these methods.** The card asked for another company's model for that reason. A second reader (Dot or Codex) should look at the two tables before the test.
 - 70 to 200 people for each number: a difference of 3 points can hardly be told from 0. The table says how much a difference could at most be worth, not that it is proven.
 - The trained networks could not be run: their files are not on GitHub. What they know was read in the code, and for PPO checked with a policy that was not trained.
+- Whether a method reads the exact place was tried out for sleeve on only. For the other tasks it was read in the code.
 - One change at a time, on `script` and `follows`. Two changes together were tried only where the table says so.
 
 Rows: `results/*.csv`. Again: `python -m tools.fair.measure --help`, `tools.fair.check`, `tools.fair.tune`; the changes are described in `changes.py`.

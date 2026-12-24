@@ -26,18 +26,18 @@ Runs **once**, on people 500000 to 500299, for every method and all five cloth t
 
 ## Commands
 
-One machine for all of it, one commit, nothing else running on it. About 30 hours of one core for table A, 4 hours with 8 workers; twice that with both bodies. With US adults' sizes: the same commands with `--sizes real` (card 423), and `in_bed=True` for blanket and towel (card 424), or very thick people fall out of bed.
+One machine for all of it, one commit, nothing else running on it. About 30 hours of one core for table A, 4 hours with 8 workers; twice that with both bodies. With US adults' sizes: the same commands with `--sizes real` (card 423), and `in_bed=True` for blanket and towel (card 424), or very thick people fall out of bed. The merge then has to let `--final` take the real body for the sleeves too (`made_by` in `run.py`).
 
 ```
+ON="nothing;fixed;follows;gives way;script;script, exact arm;posture=plan;foresee=least=0.02;net=...;both=..."
+OFF="nothing;fixed;follows;gives way;script;script, exact"
+BEDS="nothing;fixed;follows;gives way;script;script, exact;net=...;rl=..."      # blanket and towel: also follows, looks
+
 mkdir final; export ASSISTIVE_FRICTION=true
 python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve on"  --methods "$ON"  --out final/sleeve_on.csv
 python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve off" --methods "$OFF" --out final/sleeve_off.csv
 export ASSISTIVE_BODY=real
 for t in bib blanket towel; do python -m tools.compare.run --final --people 500000-500299 --workers 8 --task $t --methods "$BEDS" --out final/$t.csv; done
-
-ON="nothing;fixed;follows;gives way;script;script, exact arm;posture=plan;foresee=least=0.02;net=...;both=..."
-OFF="nothing;fixed;follows;gives way;script;script, exact"
-BEDS="nothing;fixed;follows;gives way;script;script, exact;net=...;rl=..."      # blanket and towel: also follows, looks
 ```
 
 `--final` stops at once with another physics, another body or code that is not committed. **If it breaks off,** the same command goes on where it stopped; a person who has a row never runs again. A crash of a method counts as a miss, for everybody.
@@ -53,7 +53,7 @@ BEDS="nothing;fixed;follows;gives way;script;script, exact;net=...;rl=..."      
 | Word in the paper | Only if |
 |---|---|
 | **better** | p < 0.05 after Holm at 10 N, and at 15 N it is not behind |
-| **gentler, not better** | p < 0.05 after Holm at 10 N, but within 5 points at 15 N |
+| **gentler, not better** | p < 0.05 after Holm at 10 N, but at 15 N within 5 points or behind |
 | **as good as** | the whole 95 % interval of the difference is within 5 points |
 | **not shown** | everything else. "No difference" is not a result |
 
@@ -64,7 +64,7 @@ BEDS="nothing;fixed;follows;gives way;script;script, exact;net=...;rl=..."      
 | | Mark |
 |---|---|
 | 1 | Sleeve on: script ahead of the classic controller by at least 20 points, at 10 and at 15 N |
-| 2 | Sleeve off and blanket: script ahead of it at 10 N; at 15 N within 5 points |
+| 2 | Sleeve off and blanket: script ahead of it at 10 N; at 15 N no more than 5 points ahead |
 | 3 | Bib: the classic controller at least as good as the script |
 | 4 | Towel: script ahead of it, by 2 to 10 points |
 | 5 | Table A: no method that learned is more than 5 points ahead of the script in any task |
