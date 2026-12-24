@@ -73,7 +73,8 @@ def episode(job):
         r = classic(task, robot, cond, name, person)
     else:
         r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way), **more)
-    row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
+    row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
+               cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))
