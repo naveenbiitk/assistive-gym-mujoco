@@ -1,0 +1,141 @@
+task,cond,method,person,good,good15,up,peak_n,gender,body,seconds
+bib,leaning back,follows,446000,1,1,1.0,5.391,male,real,6.9
+bib,leaning back,script,446000,1,1,1.0,5.8477,male,real,8.8
+bib,leaning left,follows,446001,1,1,0.9983,2.9261,male,real,7.4
+bib,leaning left,script,446001,1,1,0.9717,3.313,male,real,8.3
+bib,leaning right,follows,446002,1,1,1.0,4.8353,male,real,6.7
+bib,leaning right,script,446002,1,1,1.0,3.5479,male,real,7.9
+bib,head down,follows,446003,1,1,1.0,3.3078,male,real,6.3
+bib,head down,script,446003,1,1,1.0,4.2421,male,real,5.3
+bib,upright,follows,446004,1,1,1.0,3.4988,female,real,7.1
+bib,upright,script,446004,1,1,1.0,4.9132,female,real,7.0
+bib,leaning forward,follows,446005,1,1,1.0,3.7848,male,real,6.7
+bib,leaning forward,script,446005,1,1,1.0,3.1121,male,real,6.7
+bib,leaning back,follows,446006,1,1,1.0,3.2763,female,real,9.6
+bib,leaning back,script,446006,1,1,1.0,4.1976,female,real,6.8
+bib,leaning left,follows,446007,1,1,1.0,3.1528,male,real,8.5
+bib,leaning left,script,446007,1,1,0.9904,2.9288,male,real,6.6
+bib,leaning right,follows,446008,1,1,1.0,4.5761,male,real,6.1
+bib,leaning right,script,446008,1,1,1.0,3.9961,male,real,8.7
+bib,head down,follows,446009,1,1,1.0,6.8257,male,real,7.8
+bib,head down,script,446009,1,1,1.0,8.4784,male,real,5.3
+bib,upright,follows,446010,1,1,1.0,4.4578,female,real,6.6
+bib,upright,script,446010,1,1,1.0,5.7772,female,real,6.4
+bib,leaning forward,follows,446011,1,1,1.0,3.8421,male,real,8.6
+bib,leaning forward,script,446011,1,1,1.0,3.4124,male,real,5.5
+bib,leaning back,follows,446012,1,1,1.0,3.5245,female,real,7.4
+bib,leaning back,script,446012,1,1,1.0,4.8092,female,real,7.3
+bib,leaning left,follows,446013,1,1,1.0,3.1329,female,real,6.8
+bib,leaning left,script,446013,1,1,1.0,3.9064,female,real,7.1
+bib,leaning right,follows,446014,1,1,1.0,3.5691,male,real,6.0
+bib,leaning right,script,446014,1,1,1.0,3.027,male,real,8.3
+bib,head down,follows,446015,1,1,1.0,3.0863,male,real,8.0
+bib,head down,script,446015,1,1,1.0,3.0519,male,real,7.6
+bib,upright,follows,446016,1,1,1.0,4.2629,female,real,7.9
+bib,upright,script,446016,1,1,1.0,6.5899,female,real,7.9
+bib,leaning forward,follows,446017,1,1,1.0,7.5805,female,real,6.4
+bib,leaning forward,script,446017,1,1,1.0,8.1939,female,real,7.1
+bib,leaning back,follows,446018,1,1,1.0,3.9755,female,real,6.4
+bib,leaning back,script,446018,1,1,1.0,5.7285,female,real,7.7
+bib,leaning left,follows,446019,1,1,1.0,3.6614,male,real,8.1
+bib,leaning left,script,446019,1,1,0.9954,3.1481,male,real,8.2
+bib,leaning right,follows,446020,1,1,1.0,3.3926,male,real,8.1
+bib,leaning right,script,446020,1,1,1.0,2.8309,male,real,8.2
+bib,head down,follows,446021,1,1,1.0,3.7021,male,real,8.3
+bib,head down,script,446021,1,1,1.0,5.4378,male,real,7.0
+bib,upright,follows,446022,1,1,1.0,3.0912,male,real,9.0
+bib,upright,script,446022,1,1,1.0,2.985,male,real,8.0
+bib,leaning forward,follows,446023,1,1,1.0,6.7813,male,real,7.5
+bib,leaning forward,script,446023,1,1,1.0,5.918,male,real,7.2
+bib,leaning back,follows,446024,1,1,1.0,3.3369,female,real,7.2
+bib,leaning back,script,446024,1,1,1.0,3.223,female,real,6.5
+bib,leaning left,follows,446025,1,1,1.0,4.625,female,real,7.4
+bib,leaning left,script,446025,0,0,0.0,6.104,female,real,10.0
+bib,leaning right,follows,446026,1,1,1.0,3.5126,male,real,7.6
+bib,leaning right,script,446026,1,1,1.0,3.4843,male,real,6.2
+bib,head down,follows,446027,1,1,1.0,3.289,male,real,8.8
+bib,head down,script,446027,1,1,1.0,3.096,male,real,5.7
+bib,upright,follows,446028,1,1,1.0,6.1775,male,real,8.5
+bib,upright,script,446028,1,1,1.0,5.8584,male,real,7.1
+bib,leaning forward,follows,446029,1,1,1.0,2.9796,male,real,8.1
+bib,leaning forward,script,446029,1,1,1.0,2.9859,male,real,6.7
+bib,leaning back,follows,446030,1,1,1.0,3.6778,male,real,7.4
+bib,leaning back,script,446030,1,1,1.0,6.3536,male,real,8.1
+bib,leaning left,follows,446031,1,1,1.0,4.624,female,real,7.7
+bib,leaning left,script,446031,0,0,0.0053,5.8527,female,real,12.3
+bib,leaning right,follows,446032,1,1,1.0,3.4763,female,real,9.6
+bib,leaning right,script,446032,1,1,1.0,3.4168,female,real,6.4
+bib,head down,follows,446033,1,1,1.0,3.5171,female,real,7.9
+bib,head down,script,446033,1,1,1.0,3.5454,female,real,6.0
+bib,upright,follows,446034,1,1,1.0,2.8994,male,real,8.6
+bib,upright,script,446034,1,1,1.0,2.944,male,real,7.8
+bib,leaning forward,follows,446035,1,1,1.0,6.2073,male,real,5.6
+bib,leaning forward,script,446035,1,1,1.0,6.8453,male,real,6.6
+bib,leaning back,follows,446036,1,1,1.0,4.1666,male,real,12.0
+bib,leaning back,script,446036,1,1,1.0,3.9773,male,real,8.6
+bib,leaning left,follows,446037,1,1,1.0,3.1549,male,real,5.8
+bib,leaning left,script,446037,1,1,0.9931,2.8732,male,real,6.7
+bib,leaning right,follows,446038,1,1,1.0,5.6403,female,real,6.6
+bib,leaning right,script,446038,1,1,1.0,5.9492,female,real,7.3
+bib,head down,follows,446039,1,1,1.0,5.8282,female,real,7.1
+bib,head down,script,446039,1,1,1.0,7.5099,female,real,6.1
+bib,upright,follows,446040,1,1,1.0,2.9253,female,real,7.4
+bib,upright,script,446040,1,1,1.0,4.4214,female,real,6.6
+bib,leaning forward,follows,446041,1,1,1.0,3.4919,female,real,7.0
+bib,leaning forward,script,446041,1,1,1.0,6.2864,female,real,7.5
+bib,leaning back,follows,446042,1,1,1.0,3.8481,female,real,7.9
+bib,leaning back,script,446042,1,1,1.0,5.0882,female,real,7.7
+bib,leaning left,follows,446043,1,1,1.0,3.2484,male,real,5.5
+bib,leaning left,script,446043,1,1,1.0,3.1573,male,real,6.9
+bib,leaning right,follows,446044,1,1,1.0,5.3386,male,real,7.9
+bib,leaning right,script,446044,1,1,1.0,3.6912,male,real,5.6
+bib,head down,follows,446045,1,1,1.0,3.6246,female,real,6.2
+bib,head down,script,446045,1,1,1.0,4.9956,female,real,6.5
+bib,upright,follows,446046,1,1,1.0,5.3703,female,real,8.5
+bib,upright,script,446046,1,1,1.0,7.3781,female,real,7.8
+bib,leaning forward,follows,446047,1,1,1.0,5.1103,male,real,7.6
+bib,leaning forward,script,446047,1,1,1.0,4.6964,male,real,6.8
+bib,leaning back,follows,446048,1,1,1.0,3.3337,female,real,9.4
+bib,leaning back,script,446048,1,1,1.0,3.9185,female,real,8.9
+bib,leaning left,follows,446049,1,1,1.0,3.147,male,real,8.4
+bib,leaning left,script,446049,1,1,1.0,3.0889,male,real,7.8
+bib,leaning right,follows,446050,1,1,1.0,3.7052,female,real,9.1
+bib,leaning right,script,446050,1,1,1.0,4.262,female,real,7.0
+bib,head down,follows,446051,1,1,1.0,5.8154,female,real,8.4
+bib,head down,script,446051,1,1,1.0,6.6409,female,real,7.6
+bib,upright,follows,446052,1,1,1.0,5.6273,female,real,8.2
+bib,upright,script,446052,1,1,1.0,7.4215,female,real,5.9
+bib,leaning forward,follows,446053,1,1,1.0,6.7322,female,real,7.9
+bib,leaning forward,script,446053,0,1,1.0,10.2005,female,real,6.8
+bib,leaning back,follows,446054,1,1,1.0,2.9755,female,real,8.9
+bib,leaning back,script,446054,1,1,0.9962,3.7869,female,real,8.5
+bib,leaning left,follows,446055,1,1,1.0,3.4962,male,real,7.0
+bib,leaning left,script,446055,1,1,1.0,3.4596,male,real,8.2
+bib,leaning right,follows,446056,1,1,1.0,3.4501,male,real,9.0
+bib,leaning right,script,446056,1,1,1.0,3.1119,male,real,8.3
+bib,head down,follows,446057,1,1,1.0,3.4206,male,real,7.7
+bib,head down,script,446057,1,1,1.0,3.3062,male,real,8.4
+bib,upright,follows,446058,1,1,1.0,3.2118,female,real,8.3
+bib,upright,script,446058,1,1,1.0,2.9978,female,real,7.2
+bib,leaning forward,follows,446059,1,1,1.0,4.4939,male,real,7.8
+bib,leaning forward,script,446059,1,1,1.0,6.051,male,real,6.7
+bib,leaning back,follows,446060,1,1,1.0,2.9981,male,real,8.8
+bib,leaning back,script,446060,1,1,1.0,3.4372,male,real,8.0
+bib,leaning left,follows,446061,1,1,1.0,3.9179,female,real,7.9
+bib,leaning left,script,446061,0,0,0.0085,5.328,female,real,12.2
+bib,leaning right,follows,446062,1,1,1.0,3.9485,male,real,8.9
+bib,leaning right,script,446062,1,1,1.0,2.9831,male,real,7.8
+bib,head down,follows,446063,1,1,1.0,3.2134,female,real,8.3
+bib,head down,script,446063,1,1,1.0,5.7693,female,real,6.3
+bib,upright,follows,446064,1,1,1.0,3.0134,male,real,9.0
+bib,upright,script,446064,1,1,1.0,3.321,male,real,7.6
+bib,leaning forward,follows,446065,1,1,1.0,3.6167,female,real,7.5
+bib,leaning forward,script,446065,1,1,1.0,5.795,female,real,6.1
+bib,leaning back,follows,446066,1,1,1.0,3.4062,male,real,8.8
+bib,leaning back,script,446066,1,1,1.0,4.9829,male,real,8.2
+bib,leaning left,follows,446067,1,1,1.0,3.8787,female,real,7.7
+bib,leaning left,script,446067,1,1,1.0,6.2403,female,real,7.5
+bib,leaning right,follows,446068,1,1,1.0,4.3511,male,real,6.2
+bib,leaning right,script,446068,1,1,1.0,3.6152,male,real,8.3
+bib,head down,follows,446069,1,1,1.0,3.1459,male,real,8.3
+bib,head down,script,446069,1,1,1.0,3.0001,male,real,7.6

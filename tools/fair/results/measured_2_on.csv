@@ -1,0 +1,601 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,cloth_n,robot_n,gender,arm_mm,at,body,seconds
+sleeve on,Baxter,nominal,follows,446100,1,1,0.656,2.36,300,2.36,0.0,male,43.0,91,tubes,14.2
+sleeve on,Baxter,nominal,follows@a hair,446100,1,1,0.655,2.28,300,2.28,0.0,male,43.0,91,tubes,5.5
+sleeve on,Baxter,nominal,follows@links free,446100,1,1,0.656,2.36,300,2.36,0.0,male,43.0,91,tubes,6.7
+sleeve on,Baxter,nominal,follows@own start,446100,1,1,0.656,2.36,300,2.36,0.0,male,43.0,91,tubes,14.3
+sleeve on,Baxter,nominal,script,446100,1,1,0.671,5.69,300,5.69,0.0,male,43.0,113,tubes,14.6
+sleeve on,Baxter,nominal,script@a hair,446100,1,1,0.703,5.38,300,5.38,0.0,male,43.0,133,tubes,9.4
+sleeve on,Baxter,nominal,script@real up,446100,1,1,0.691,5.69,300,5.69,0.0,male,43.0,113,tubes,9.5
+sleeve on,Jaco,nominal,follows,446101,1,1,0.791,3.06,300,3.06,0.0,male,43.0,95,tubes,15.6
+sleeve on,Jaco,nominal,follows@a hair,446101,1,1,0.804,4.92,300,4.92,0.0,male,43.0,101,tubes,7.9
+sleeve on,Jaco,nominal,follows@links free,446101,1,1,0.791,3.14,300,3.14,0.0,male,43.0,95,tubes,8.6
+sleeve on,Jaco,nominal,follows@own start,446101,1,1,0.791,3.06,300,3.06,0.0,male,43.0,95,tubes,14.3
+sleeve on,Jaco,nominal,script,446101,1,1,0.687,4.9,300,4.9,0.0,male,43.0,134,tubes,22.1
+sleeve on,Jaco,nominal,script@a hair,446101,1,1,0.689,4.36,300,4.36,0.0,male,43.0,125,tubes,10.9
+sleeve on,Jaco,nominal,script@real up,446101,1,1,0.698,4.9,300,4.9,0.0,male,43.0,134,tubes,11.0
+sleeve on,PR2,nominal,follows,446102,0,0,0.451,5.03,300,5.03,0.0,male,43.0,132,tubes,21.9
+sleeve on,PR2,nominal,follows@a hair,446102,0,0,0.449,5.13,300,5.13,0.0,male,43.0,174,tubes,10.6
+sleeve on,PR2,nominal,follows@links free,446102,0,0,0.45,5.01,300,5.01,0.0,male,43.0,207,tubes,7.9
+sleeve on,PR2,nominal,follows@own start,446102,0,0,0.451,5.03,300,5.03,0.0,male,43.0,132,tubes,13.6
+sleeve on,PR2,nominal,script,446102,1,1,0.628,2.79,300,2.79,0.0,male,43.0,134,tubes,14.6
+sleeve on,PR2,nominal,script@a hair,446102,1,1,0.628,2.94,300,2.94,0.0,male,43.0,124,tubes,7.2
+sleeve on,PR2,nominal,script@real up,446102,1,1,0.7,2.79,300,2.79,0.0,male,43.0,134,tubes,6.0
+sleeve on,Panda,nominal,follows,446103,1,1,0.663,0.54,300,0.54,0.0,female,35.5,97,tubes,8.6
+sleeve on,Panda,nominal,follows@a hair,446103,1,1,0.663,0.54,300,0.54,0.0,female,35.5,97,tubes,8.1
+sleeve on,Panda,nominal,follows@links free,446103,1,1,0.662,0.57,300,0.57,0.0,female,35.5,98,tubes,6.9
+sleeve on,Panda,nominal,follows@own start,446103,1,1,0.663,0.54,300,0.54,0.0,female,35.5,97,tubes,8.0
+sleeve on,Panda,nominal,script,446103,0,0,0.598,1.57,300,1.57,0.0,female,35.5,113,tubes,9.4
+sleeve on,Panda,nominal,script@a hair,446103,0,0,0.598,1.55,300,1.55,0.0,female,35.5,113,tubes,10.0
+sleeve on,Panda,nominal,script@real up,446103,1,1,0.686,1.57,300,1.57,0.0,female,35.5,113,tubes,6.4
+sleeve on,Sawyer,nominal,follows,446104,0,0,0.475,4.13,300,4.13,0.0,female,35.5,190,tubes,8.4
+sleeve on,Sawyer,nominal,follows@a hair,446104,0,0,0.475,4.13,300,4.13,0.0,female,35.5,190,tubes,8.7
+sleeve on,Sawyer,nominal,follows@links free,446104,0,0,0.475,4.13,300,4.13,0.0,female,35.5,190,tubes,7.0
+sleeve on,Sawyer,nominal,follows@own start,446104,0,0,0.475,4.13,300,4.13,0.0,female,35.5,190,tubes,8.8
+sleeve on,Sawyer,nominal,script,446104,1,1,0.656,1.05,300,1.05,0.0,female,35.5,123,tubes,5.8
+sleeve on,Sawyer,nominal,script@a hair,446104,1,1,0.656,1.11,300,1.11,0.0,female,35.5,124,tubes,5.2
+sleeve on,Sawyer,nominal,script@real up,446104,1,1,0.668,1.05,300,1.05,0.0,female,35.5,123,tubes,5.0
+sleeve on,Baxter,small,follows,446105,0,0,0.455,6.93,300,6.93,0.0,male,38.7,141,tubes,12.6
+sleeve on,Baxter,small,follows@a hair,446105,0,0,0.455,6.76,300,6.76,0.0,male,38.7,185,tubes,8.9
+sleeve on,Baxter,small,follows@links free,446105,0,0,0.455,6.93,300,6.93,0.0,male,38.7,141,tubes,13.3
+sleeve on,Baxter,small,follows@own start,446105,0,0,0.455,6.93,300,6.93,0.0,male,38.7,141,tubes,12.4
+sleeve on,Baxter,small,script,446105,1,1,1.072,9.08,300,9.08,0.0,male,38.7,185,tubes,12.2
+sleeve on,Baxter,small,script@a hair,446105,1,1,0.933,9.44,300,9.44,0.0,male,38.7,185,tubes,8.3
+sleeve on,Baxter,small,script@real up,446105,1,1,1.057,9.08,300,9.08,0.0,male,38.7,185,tubes,13.6
+sleeve on,Jaco,small,follows,446106,1,1,0.632,2.93,300,2.93,0.0,male,38.7,103,tubes,9.2
+sleeve on,Jaco,small,follows@a hair,446106,1,1,0.632,2.73,300,2.73,0.0,male,38.7,101,tubes,8.7
+sleeve on,Jaco,small,follows@links free,446106,1,1,0.632,2.74,300,2.74,0.0,male,38.7,101,tubes,9.7
+sleeve on,Jaco,small,follows@own start,446106,1,1,0.632,2.44,300,2.44,0.0,male,38.7,97,tubes,7.5
+sleeve on,Jaco,small,script,446106,1,1,0.678,2.49,300,2.49,0.0,male,38.7,123,tubes,8.1
+sleeve on,Jaco,small,script@a hair,446106,1,1,0.63,2.38,300,2.38,0.0,male,38.7,123,tubes,7.8
+sleeve on,Jaco,small,script@real up,446106,1,1,0.696,2.49,300,2.49,0.0,male,38.7,123,tubes,9.6
+sleeve on,PR2,small,follows,446107,1,1,0.739,2.51,300,2.51,0.0,female,31.9,135,tubes,6.7
+sleeve on,PR2,small,follows@a hair,446107,1,1,0.738,2.51,300,2.51,0.0,female,31.9,134,tubes,4.8
+sleeve on,PR2,small,follows@links free,446107,1,1,0.739,2.51,300,2.51,0.0,female,31.9,135,tubes,5.0
+sleeve on,PR2,small,follows@own start,446107,1,1,0.739,2.51,300,2.51,0.0,female,31.9,135,tubes,6.0
+sleeve on,PR2,small,script,446107,1,1,0.762,1.12,300,1.12,0.0,female,31.9,143,tubes,6.3
+sleeve on,PR2,small,script@a hair,446107,1,1,0.763,1.16,300,1.16,0.0,female,31.9,143,tubes,5.3
+sleeve on,PR2,small,script@real up,446107,1,1,0.683,1.12,300,1.12,0.0,female,31.9,143,tubes,9.2
+sleeve on,Panda,small,follows,446108,1,1,0.735,1.0,300,1.0,0.0,male,38.7,97,tubes,6.3
+sleeve on,Panda,small,follows@a hair,446108,1,1,0.735,1.0,300,1.0,0.0,male,38.7,97,tubes,9.7
+sleeve on,Panda,small,follows@links free,446108,1,1,0.735,1.0,300,1.0,0.0,male,38.7,97,tubes,8.3
+sleeve on,Panda,small,follows@own start,446108,1,1,0.735,1.0,300,1.0,0.0,male,38.7,97,tubes,5.7
+sleeve on,Panda,small,script,446108,1,1,0.732,4.63,300,4.63,0.0,male,38.7,124,tubes,9.8
+sleeve on,Panda,small,script@a hair,446108,1,1,0.732,4.57,300,4.57,0.0,male,38.7,123,tubes,9.4
+sleeve on,Panda,small,script@real up,446108,1,1,0.71,4.63,300,4.63,0.0,male,38.7,124,tubes,8.1
+sleeve on,Sawyer,small,follows,446109,1,1,0.73,0.93,300,0.93,0.0,male,38.7,86,tubes,9.0
+sleeve on,Sawyer,small,follows@a hair,446109,1,1,0.733,0.96,300,0.96,0.0,male,38.7,98,tubes,10.7
+sleeve on,Sawyer,small,follows@links free,446109,1,1,0.73,0.93,300,0.93,0.0,male,38.7,86,tubes,7.7
+sleeve on,Sawyer,small,follows@own start,446109,1,1,0.73,0.93,300,0.93,0.0,male,38.7,86,tubes,9.0
+sleeve on,Sawyer,small,script,446109,1,1,0.641,4.16,300,4.16,0.0,male,38.7,124,tubes,10.2
+sleeve on,Sawyer,small,script@a hair,446109,1,1,0.663,4.22,300,4.22,0.0,male,38.7,114,tubes,6.1
+sleeve on,Sawyer,small,script@real up,446109,1,1,0.676,4.16,300,4.16,0.0,male,38.7,124,tubes,7.5
+sleeve on,Baxter,large,follows,446110,0,0,0.0,0.35,300,0.35,0.0,male,47.3,79,tubes,5.6
+sleeve on,Baxter,large,follows@a hair,446110,0,0,0.0,0.35,300,0.35,0.0,male,47.3,79,tubes,10.5
+sleeve on,Baxter,large,follows@links free,446110,0,0,0.0,0.35,300,0.35,0.0,male,47.3,79,tubes,6.1
+sleeve on,Baxter,large,follows@own start,446110,0,0,0.0,0.35,300,0.35,0.0,male,47.3,79,tubes,5.7
+sleeve on,Baxter,large,script,446110,1,1,0.834,9.18,300,9.18,0.0,male,47.3,214,tubes,8.5
+sleeve on,Baxter,large,script@a hair,446110,1,1,0.828,9.14,300,9.14,0.0,male,47.3,185,tubes,11.8
+sleeve on,Baxter,large,script@real up,446110,1,1,0.818,9.18,300,9.18,0.0,male,47.3,214,tubes,7.4
+sleeve on,Jaco,large,follows,446111,1,1,0.763,8.84,300,8.84,0.0,female,39.1,100,tubes,8.0
+sleeve on,Jaco,large,follows@a hair,446111,0,1,0.785,10.46,300,10.46,0.0,female,39.1,102,tubes,9.3
+sleeve on,Jaco,large,follows@links free,446111,1,1,0.764,9.19,300,9.19,0.0,female,39.1,100,tubes,9.0
+sleeve on,Jaco,large,follows@own start,446111,1,1,0.763,8.84,300,8.84,0.0,female,39.1,100,tubes,7.3
+sleeve on,Jaco,large,script,446111,1,1,0.684,1.42,300,1.42,0.0,female,39.1,114,tubes,7.5
+sleeve on,Jaco,large,script@a hair,446111,1,1,0.684,1.42,300,1.42,0.0,female,39.1,114,tubes,12.9
+sleeve on,Jaco,large,script@real up,446111,1,1,0.684,1.42,300,1.42,0.0,female,39.1,114,tubes,4.4
+sleeve on,PR2,large,follows,446112,0,0,0.463,5.95,300,5.95,0.0,female,39.1,226,tubes,9.7
+sleeve on,PR2,large,follows@a hair,446112,0,0,0.463,5.93,300,5.93,0.0,female,39.1,219,tubes,15.5
+sleeve on,PR2,large,follows@links free,446112,0,0,0.463,5.92,300,5.92,0.0,female,39.1,220,tubes,10.9
+sleeve on,PR2,large,follows@own start,446112,0,0,0.463,5.95,300,5.95,0.0,female,39.1,226,tubes,9.9
+sleeve on,PR2,large,script,446112,1,1,0.708,2.35,300,2.35,0.0,female,39.1,134,tubes,6.5
+sleeve on,PR2,large,script@a hair,446112,1,1,0.708,2.43,300,2.43,0.0,female,39.1,123,tubes,4.7
+sleeve on,PR2,large,script@real up,446112,1,1,0.686,2.35,300,2.35,0.0,female,39.1,134,tubes,4.5
+sleeve on,Panda,large,follows,446113,0,0,0.462,6.67,300,6.67,0.0,female,39.1,104,tubes,13.1
+sleeve on,Panda,large,follows@a hair,446113,0,0,0.462,6.88,300,6.88,0.0,female,39.1,103,tubes,23.1
+sleeve on,Panda,large,follows@links free,446113,0,0,0.438,8.39,300,8.39,0.0,female,39.1,281,tubes,11.8
+sleeve on,Panda,large,follows@own start,446113,0,0,0.463,6.56,300,6.56,0.0,female,39.1,103,tubes,10.6
+sleeve on,Panda,large,script,446113,1,1,0.661,1.14,300,1.14,0.0,female,39.1,111,tubes,8.0
+sleeve on,Panda,large,script@a hair,446113,1,1,0.622,1.14,300,1.14,0.0,female,39.1,111,tubes,7.9
+sleeve on,Panda,large,script@real up,446113,1,1,0.695,1.98,300,1.98,0.0,female,39.1,159,tubes,5.4
+sleeve on,Sawyer,large,follows,446114,0,0,0.435,8.31,300,8.31,0.0,male,47.3,144,tubes,12.3
+sleeve on,Sawyer,large,follows@a hair,446114,0,0,0.435,8.28,300,8.28,0.0,male,47.3,137,tubes,22.5
+sleeve on,Sawyer,large,follows@links free,446114,0,0,0.435,8.31,300,8.31,0.0,male,47.3,144,tubes,11.9
+sleeve on,Sawyer,large,follows@own start,446114,0,0,0.435,8.31,300,8.31,0.0,male,47.3,144,tubes,12.6
+sleeve on,Sawyer,large,script,446114,1,1,0.71,6.56,300,6.56,0.0,male,47.3,124,tubes,9.4
+sleeve on,Sawyer,large,script@a hair,446114,1,1,0.725,6.48,300,6.48,0.0,male,47.3,124,tubes,20.6
+sleeve on,Sawyer,large,script@real up,446114,1,1,0.759,6.56,300,6.56,0.0,male,47.3,124,tubes,5.8
+sleeve on,Baxter,posture+,follows,446115,0,0,0.762,54.33,300,5.61,53.13,male,43.0,217,tubes,8.1
+sleeve on,Baxter,posture+,follows@a hair,446115,0,0,0.751,54.35,300,5.73,53.15,male,43.0,217,tubes,15.3
+sleeve on,Baxter,posture+,follows@links free,446115,0,0,0.741,48.11,300,5.56,44.97,male,43.0,222,tubes,8.4
+sleeve on,Baxter,posture+,follows@own start,446115,0,0,0.762,54.33,300,5.61,53.13,male,43.0,217,tubes,8.5
+sleeve on,Baxter,posture+,script,446115,0,0,0.0,6.01,300,6.01,0.0,male,43.0,93,tubes,7.0
+sleeve on,Baxter,posture+,script@a hair,446115,0,0,0.0,6.64,300,6.64,0.0,male,43.0,93,tubes,12.8
+sleeve on,Baxter,posture+,script@real up,446115,0,0,0.0,6.01,300,6.01,0.0,male,43.0,93,tubes,4.1
+sleeve on,Jaco,posture+,follows,446116,1,1,0.63,1.08,300,1.08,0.0,male,43.0,89,tubes,7.6
+sleeve on,Jaco,posture+,follows@a hair,446116,1,1,0.63,1.08,300,1.08,0.0,male,43.0,89,tubes,17.2
+sleeve on,Jaco,posture+,follows@links free,446116,1,1,0.662,1.0,300,1.0,0.0,male,43.0,88,tubes,10.3
+sleeve on,Jaco,posture+,follows@own start,446116,1,1,0.653,1.04,300,1.04,0.0,male,43.0,88,tubes,8.3
+sleeve on,Jaco,posture+,script,446116,1,1,0.632,3.43,300,3.43,0.0,male,43.0,124,tubes,10.0
+sleeve on,Jaco,posture+,script@a hair,446116,1,1,0.633,3.58,300,3.58,0.0,male,43.0,124,tubes,14.9
+sleeve on,Jaco,posture+,script@real up,446116,1,1,0.706,3.43,300,3.43,0.0,male,43.0,124,tubes,6.8
+sleeve on,PR2,posture+,follows,446117,1,1,0.679,0.96,300,0.96,0.0,female,35.5,88,tubes,6.4
+sleeve on,PR2,posture+,follows@a hair,446117,1,1,0.679,0.96,300,0.96,0.0,female,35.5,88,tubes,13.7
+sleeve on,PR2,posture+,follows@links free,446117,1,1,0.679,0.96,300,0.96,0.0,female,35.5,88,tubes,6.8
+sleeve on,PR2,posture+,follows@own start,446117,1,1,0.679,0.96,300,0.96,0.0,female,35.5,88,tubes,5.9
+sleeve on,PR2,posture+,script,446117,1,1,0.688,4.45,300,4.45,0.0,female,35.5,124,tubes,6.6
+sleeve on,PR2,posture+,script@a hair,446117,1,1,0.688,4.49,300,4.49,0.0,female,35.5,123,tubes,14.4
+sleeve on,PR2,posture+,script@real up,446117,1,1,0.689,4.45,300,4.45,0.0,female,35.5,124,tubes,7.2
+sleeve on,Panda,posture+,follows,446118,1,1,0.61,1.29,300,1.29,0.0,female,35.5,97,tubes,6.9
+sleeve on,Panda,posture+,follows@a hair,446118,1,1,0.601,1.31,300,1.31,0.0,female,35.5,97,tubes,12.8
+sleeve on,Panda,posture+,follows@links free,446118,1,1,0.626,1.31,300,1.31,0.0,female,35.5,97,tubes,6.9
+sleeve on,Panda,posture+,follows@own start,446118,1,1,0.61,1.29,300,1.29,0.0,female,35.5,97,tubes,6.7
+sleeve on,Panda,posture+,script,446118,1,1,0.684,2.58,300,2.58,0.0,female,35.5,144,tubes,7.2
+sleeve on,Panda,posture+,script@a hair,446118,1,1,0.782,3.63,300,3.63,0.0,female,35.5,164,tubes,16.3
+sleeve on,Panda,posture+,script@real up,446118,1,1,0.682,2.58,300,2.58,0.0,female,35.5,144,tubes,5.9
+sleeve on,Sawyer,posture+,follows,446119,1,1,0.718,3.4,300,3.4,0.0,male,43.0,98,tubes,6.8
+sleeve on,Sawyer,posture+,follows@a hair,446119,1,1,0.695,2.37,300,2.37,0.0,male,43.0,94,tubes,10.0
+sleeve on,Sawyer,posture+,follows@links free,446119,1,1,0.723,3.48,300,3.48,0.0,male,43.0,98,tubes,6.2
+sleeve on,Sawyer,posture+,follows@own start,446119,1,1,0.718,3.4,300,3.4,0.0,male,43.0,98,tubes,6.9
+sleeve on,Sawyer,posture+,script,446119,1,1,0.746,4.44,300,4.44,0.0,male,43.0,123,tubes,8.0
+sleeve on,Sawyer,posture+,script@a hair,446119,1,1,0.743,4.33,300,4.33,0.0,male,43.0,124,tubes,14.6
+sleeve on,Sawyer,posture+,script@real up,446119,1,1,0.675,4.44,300,4.44,0.0,male,43.0,123,tubes,5.3
+sleeve on,Baxter,posture-,follows,446120,0,0,0.0,0.06,300,0.06,0.0,female,35.5,15,tubes,2.6
+sleeve on,Baxter,posture-,follows@a hair,446120,0,0,0.0,0.06,300,0.06,0.0,female,35.5,15,tubes,5.0
+sleeve on,Baxter,posture-,follows@links free,446120,0,0,0.0,0.06,300,0.06,0.0,female,35.5,15,tubes,4.1
+sleeve on,Baxter,posture-,follows@own start,446120,0,0,0.0,0.06,300,0.06,0.0,female,35.5,15,tubes,2.6
+sleeve on,Baxter,posture-,script,446120,0,0,0.0,5.03,300,5.03,0.0,female,35.5,78,tubes,3.1
+sleeve on,Baxter,posture-,script@a hair,446120,0,0,0.0,4.81,300,4.81,0.0,female,35.5,78,tubes,6.6
+sleeve on,Baxter,posture-,script@real up,446120,0,0,0.0,5.03,300,5.03,0.0,female,35.5,78,tubes,4.8
+sleeve on,Jaco,posture-,follows,446121,0,0,0.566,11.43,300,11.43,0.0,female,35.5,80,tubes,13.1
+sleeve on,Jaco,posture-,follows@a hair,446121,0,1,0.61,11.48,300,11.48,0.0,female,35.5,80,tubes,23.4
+sleeve on,Jaco,posture-,follows@links free,446121,0,0,0.566,11.43,300,11.43,0.0,female,35.5,80,tubes,13.0
+sleeve on,Jaco,posture-,follows@own start,446121,0,0,0.566,11.43,300,11.43,0.0,female,35.5,80,tubes,12.2
+sleeve on,Jaco,posture-,script,446121,1,1,0.734,9.02,300,9.02,0.0,female,35.5,111,tubes,13.1
+sleeve on,Jaco,posture-,script@a hair,446121,1,1,0.734,8.64,300,8.64,0.0,female,35.5,116,tubes,26.9
+sleeve on,Jaco,posture-,script@real up,446121,1,1,0.701,9.02,300,9.02,0.0,female,35.5,111,tubes,9.7
+sleeve on,PR2,posture-,follows,446122,0,0,0.0,6.51,300,6.51,0.0,male,43.0,282,tubes,10.6
+sleeve on,PR2,posture-,follows@a hair,446122,0,0,0.0,7.33,300,7.33,0.0,male,43.0,108,tubes,21.0
+sleeve on,PR2,posture-,follows@links free,446122,0,0,0.0,6.51,300,6.51,0.0,male,43.0,282,tubes,8.0
+sleeve on,PR2,posture-,follows@own start,446122,0,0,0.0,6.51,300,6.51,0.0,male,43.0,282,tubes,10.5
+sleeve on,PR2,posture-,script,446122,1,1,0.818,8.72,300,8.72,0.0,male,43.0,110,tubes,10.6
+sleeve on,PR2,posture-,script@a hair,446122,1,1,0.823,8.64,300,8.64,0.0,male,43.0,121,tubes,19.9
+sleeve on,PR2,posture-,script@real up,446122,1,1,0.818,8.72,300,8.72,0.0,male,43.0,110,tubes,10.9
+sleeve on,Panda,posture-,follows,446123,0,0,0.0,10.72,300,10.72,0.0,male,43.0,105,tubes,13.5
+sleeve on,Panda,posture-,follows@a hair,446123,0,0,0.0,10.72,300,10.72,0.0,male,43.0,105,tubes,28.3
+sleeve on,Panda,posture-,follows@links free,446123,0,0,0.0,10.71,300,10.71,0.0,male,43.0,105,tubes,14.0
+sleeve on,Panda,posture-,follows@own start,446123,0,0,0.0,10.72,300,10.72,0.0,male,43.0,105,tubes,12.6
+sleeve on,Panda,posture-,script,446123,1,1,0.679,9.09,300,9.09,0.0,male,43.0,114,tubes,12.1
+sleeve on,Panda,posture-,script@a hair,446123,1,1,0.645,9.81,300,9.81,0.0,male,43.0,107,tubes,23.9
+sleeve on,Panda,posture-,script@real up,446123,1,1,0.679,9.09,300,9.09,0.0,male,43.0,114,tubes,12.8
+sleeve on,Sawyer,posture-,follows,446124,0,0,0.0,1.37,300,1.37,0.0,male,43.0,99,tubes,5.1
+sleeve on,Sawyer,posture-,follows@a hair,446124,0,0,0.0,1.37,300,1.37,0.0,male,43.0,99,tubes,11.2
+sleeve on,Sawyer,posture-,follows@links free,446124,0,0,0.0,1.26,300,1.26,0.0,male,43.0,106,tubes,4.2
+sleeve on,Sawyer,posture-,follows@own start,446124,0,0,0.0,1.37,300,1.37,0.0,male,43.0,99,tubes,5.2
+sleeve on,Sawyer,posture-,script,446124,0,0,0.419,35.34,300,10.24,28.49,male,43.0,93,tubes,12.8
+sleeve on,Sawyer,posture-,script@a hair,446124,0,0,0.485,34.88,300,10.22,28.8,male,43.0,93,tubes,28.0
+sleeve on,Sawyer,posture-,script@real up,446124,0,0,0.419,35.34,300,10.24,28.49,male,43.0,93,tubes,11.8
+sleeve on,Baxter,elbow bends mid-pull,follows,446125,1,1,0.863,6.91,300,6.91,0.0,female,35.5,106,tubes,6.2
+sleeve on,Baxter,elbow bends mid-pull,follows@a hair,446125,1,1,0.863,6.91,300,6.91,0.0,female,35.5,106,tubes,12.6
+sleeve on,Baxter,elbow bends mid-pull,follows@links free,446125,1,1,0.863,6.91,300,6.91,0.0,female,35.5,106,tubes,5.5
+sleeve on,Baxter,elbow bends mid-pull,follows@own start,446125,1,1,0.863,6.91,300,6.91,0.0,female,35.5,106,tubes,6.5
+sleeve on,Baxter,elbow bends mid-pull,script,446125,1,1,0.769,6.63,300,6.63,0.0,female,35.5,113,tubes,10.1
+sleeve on,Baxter,elbow bends mid-pull,script@a hair,446125,1,1,0.768,7.35,300,7.35,0.0,female,35.5,107,tubes,20.2
+sleeve on,Baxter,elbow bends mid-pull,script@real up,446125,1,1,0.724,6.63,300,6.63,0.0,female,35.5,113,tubes,6.1
+sleeve on,Jaco,elbow bends mid-pull,follows,446126,1,1,0.869,9.72,300,9.72,0.0,male,43.0,115,tubes,10.5
+sleeve on,Jaco,elbow bends mid-pull,follows@a hair,446126,1,1,0.859,7.63,300,7.63,0.0,male,43.0,114,tubes,23.0
+sleeve on,Jaco,elbow bends mid-pull,follows@links free,446126,1,1,0.859,7.76,300,7.76,0.0,male,43.0,115,tubes,12.3
+sleeve on,Jaco,elbow bends mid-pull,follows@own start,446126,0,1,0.879,12.53,300,12.53,0.0,male,43.0,115,tubes,9.5
+sleeve on,Jaco,elbow bends mid-pull,script,446126,1,1,0.718,8.47,300,8.47,0.0,male,43.0,113,tubes,13.3
+sleeve on,Jaco,elbow bends mid-pull,script@a hair,446126,1,1,0.715,7.8,300,7.8,0.0,male,43.0,115,tubes,27.5
+sleeve on,Jaco,elbow bends mid-pull,script@real up,446126,1,1,0.765,8.47,300,8.47,0.0,male,43.0,113,tubes,12.6
+sleeve on,PR2,elbow bends mid-pull,follows,446127,1,1,0.848,2.72,300,2.72,0.0,female,35.5,109,tubes,6.6
+sleeve on,PR2,elbow bends mid-pull,follows@a hair,446127,1,1,0.848,2.72,300,2.72,0.0,female,35.5,109,tubes,11.3
+sleeve on,PR2,elbow bends mid-pull,follows@links free,446127,1,1,0.849,2.72,300,2.72,0.0,female,35.5,109,tubes,6.7
+sleeve on,PR2,elbow bends mid-pull,follows@own start,446127,1,1,0.848,2.72,300,2.72,0.0,female,35.5,109,tubes,6.0
+sleeve on,PR2,elbow bends mid-pull,script,446127,1,1,0.775,8.15,300,8.15,0.0,female,35.5,109,tubes,9.7
+sleeve on,PR2,elbow bends mid-pull,script@a hair,446127,1,1,0.774,8.23,300,8.23,0.0,female,35.5,114,tubes,19.0
+sleeve on,PR2,elbow bends mid-pull,script@real up,446127,1,1,0.726,8.15,300,8.15,0.0,female,35.5,109,tubes,6.5
+sleeve on,Panda,elbow bends mid-pull,follows,446128,1,1,0.779,2.03,300,2.03,0.0,male,43.0,102,tubes,8.7
+sleeve on,Panda,elbow bends mid-pull,follows@a hair,446128,1,1,0.779,2.07,300,2.07,0.0,male,43.0,102,tubes,10.3
+sleeve on,Panda,elbow bends mid-pull,follows@links free,446128,0,0,0.0,9.7,300,9.7,0.0,male,43.0,198,tubes,10.1
+sleeve on,Panda,elbow bends mid-pull,follows@own start,446128,1,1,0.779,2.03,300,2.03,0.0,male,43.0,102,tubes,7.7
+sleeve on,Panda,elbow bends mid-pull,script,446128,0,0,0.431,9.56,300,9.56,0.0,male,43.0,222,tubes,14.5
+sleeve on,Panda,elbow bends mid-pull,script@a hair,446128,0,0,0.412,9.82,300,9.82,0.0,male,43.0,254,tubes,21.9
+sleeve on,Panda,elbow bends mid-pull,script@real up,446128,0,0,0.431,9.56,300,9.56,0.0,male,43.0,222,tubes,13.9
+sleeve on,Sawyer,elbow bends mid-pull,follows,446129,0,0,0.901,15.17,300,15.17,0.0,female,35.5,90,tubes,7.9
+sleeve on,Sawyer,elbow bends mid-pull,follows@a hair,446129,0,0,0.901,15.15,300,15.15,0.0,female,35.5,90,tubes,12.3
+sleeve on,Sawyer,elbow bends mid-pull,follows@links free,446129,0,0,0.901,15.17,300,15.17,0.0,female,35.5,90,tubes,6.3
+sleeve on,Sawyer,elbow bends mid-pull,follows@own start,446129,0,0,0.901,15.17,300,15.17,0.0,female,35.5,90,tubes,7.9
+sleeve on,Sawyer,elbow bends mid-pull,script,446129,1,1,0.909,6.61,300,6.61,0.0,female,35.5,124,tubes,9.1
+sleeve on,Sawyer,elbow bends mid-pull,script@a hair,446129,1,1,0.91,6.45,300,6.45,0.0,female,35.5,124,tubes,15.9
+sleeve on,Sawyer,elbow bends mid-pull,script@real up,446129,1,1,0.907,6.61,300,6.61,0.0,female,35.5,124,tubes,8.8
+sleeve on,Baxter,nominal,follows,446130,1,1,0.634,2.71,300,2.71,0.0,male,43.0,92,tubes,14.6
+sleeve on,Baxter,nominal,follows@a hair,446130,1,1,0.65,2.71,300,2.71,0.0,male,43.0,92,tubes,4.6
+sleeve on,Baxter,nominal,follows@links free,446130,1,1,0.634,2.71,300,2.71,0.0,male,43.0,92,tubes,5.6
+sleeve on,Baxter,nominal,follows@own start,446130,1,1,0.634,2.71,300,2.71,0.0,male,43.0,92,tubes,15.3
+sleeve on,Baxter,nominal,script,446130,1,1,0.626,4.3,300,4.3,0.0,male,43.0,125,tubes,15.0
+sleeve on,Baxter,nominal,script@a hair,446130,1,1,0.627,4.39,300,4.39,0.0,male,43.0,123,tubes,6.6
+sleeve on,Baxter,nominal,script@real up,446130,1,1,0.675,4.3,300,4.3,0.0,male,43.0,125,tubes,5.9
+sleeve on,Jaco,nominal,follows,446131,1,1,0.689,3.87,300,3.87,0.0,female,35.5,107,tubes,22.7
+sleeve on,Jaco,nominal,follows@a hair,446131,1,1,0.689,3.8,300,3.8,0.0,female,35.5,113,tubes,10.2
+sleeve on,Jaco,nominal,follows@links free,446131,1,1,0.686,0.96,300,0.96,0.0,female,35.5,91,tubes,9.0
+sleeve on,Jaco,nominal,follows@own start,446131,1,1,0.656,4.06,300,4.06,0.0,female,35.5,135,tubes,17.5
+sleeve on,Jaco,nominal,script,446131,1,1,0.71,1.72,300,1.72,0.0,female,35.5,113,tubes,18.6
+sleeve on,Jaco,nominal,script@a hair,446131,1,1,0.661,1.9,300,1.9,0.0,female,35.5,123,tubes,9.5
+sleeve on,Jaco,nominal,script@real up,446131,1,1,0.71,1.72,300,1.72,0.0,female,35.5,113,tubes,8.6
+sleeve on,PR2,nominal,follows,446132,0,0,0.54,3.64,300,3.64,0.0,female,35.5,145,tubes,6.9
+sleeve on,PR2,nominal,follows@a hair,446132,0,0,0.542,3.63,300,3.63,0.0,female,35.5,159,tubes,8.4
+sleeve on,PR2,nominal,follows@links free,446132,0,0,0.54,3.64,300,3.64,0.0,female,35.5,145,tubes,6.8
+sleeve on,PR2,nominal,follows@own start,446132,0,0,0.54,3.64,300,3.64,0.0,female,35.5,145,tubes,5.9
+sleeve on,PR2,nominal,script,446132,1,1,0.677,1.26,300,1.26,0.0,female,35.5,123,tubes,5.5
+sleeve on,PR2,nominal,script@a hair,446132,1,1,0.694,1.21,300,1.21,0.0,female,35.5,123,tubes,6.3
+sleeve on,PR2,nominal,script@real up,446132,1,1,0.667,1.26,300,1.26,0.0,female,35.5,123,tubes,3.6
+sleeve on,Panda,nominal,follows,446133,0,0,0.404,4.16,300,4.16,0.0,male,43.0,115,tubes,13.3
+sleeve on,Panda,nominal,follows@a hair,446133,0,0,0.404,4.15,300,4.15,0.0,male,43.0,109,tubes,12.8
+sleeve on,Panda,nominal,follows@links free,446133,0,0,0.406,48.56,300,4.15,44.42,male,43.0,147,tubes,8.9
+sleeve on,Panda,nominal,follows@own start,446133,0,0,0.403,4.15,300,4.15,0.0,male,43.0,158,tubes,11.4
+sleeve on,Panda,nominal,script,446133,1,1,0.685,4.59,300,4.59,0.0,male,43.0,123,tubes,8.9
+sleeve on,Panda,nominal,script@a hair,446133,1,1,0.658,4.38,300,4.38,0.0,male,43.0,115,tubes,8.9
+sleeve on,Panda,nominal,script@real up,446133,1,1,0.686,4.59,300,4.59,0.0,male,43.0,123,tubes,5.5
+sleeve on,Sawyer,nominal,follows,446134,1,1,0.715,1.09,300,1.09,0.0,male,43.0,102,tubes,6.7
+sleeve on,Sawyer,nominal,follows@a hair,446134,1,1,0.715,1.09,300,1.09,0.0,male,43.0,102,tubes,6.7
+sleeve on,Sawyer,nominal,follows@links free,446134,1,1,0.715,1.09,300,1.09,0.0,male,43.0,102,tubes,4.4
+sleeve on,Sawyer,nominal,follows@own start,446134,1,1,0.715,1.09,300,1.09,0.0,male,43.0,102,tubes,6.0
+sleeve on,Sawyer,nominal,script,446134,1,1,0.661,5.41,300,5.41,0.0,male,43.0,125,tubes,9.5
+sleeve on,Sawyer,nominal,script@a hair,446134,1,1,0.661,5.18,300,5.18,0.0,male,43.0,114,tubes,7.9
+sleeve on,Sawyer,nominal,script@real up,446134,1,1,0.702,5.41,300,5.41,0.0,male,43.0,125,tubes,8.8
+sleeve on,Baxter,small,follows,446135,1,1,0.769,0.7,300,0.7,0.0,female,31.9,93,tubes,8.4
+sleeve on,Baxter,small,follows@a hair,446135,1,1,0.769,0.69,300,0.69,0.0,female,31.9,93,tubes,7.1
+sleeve on,Baxter,small,follows@links free,446135,1,1,0.769,0.7,300,0.7,0.0,female,31.9,93,tubes,6.9
+sleeve on,Baxter,small,follows@own start,446135,1,1,0.769,0.7,300,0.7,0.0,female,31.9,93,tubes,6.6
+sleeve on,Baxter,small,script,446135,1,1,0.672,2.34,300,2.34,0.0,female,31.9,113,tubes,7.5
+sleeve on,Baxter,small,script@a hair,446135,1,1,0.71,2.56,300,2.56,0.0,female,31.9,113,tubes,7.3
+sleeve on,Baxter,small,script@real up,446135,1,1,0.682,2.34,300,2.34,0.0,female,31.9,113,tubes,12.0
+sleeve on,Jaco,small,follows,446136,1,1,0.748,2.59,300,2.59,0.0,female,31.9,92,tubes,7.3
+sleeve on,Jaco,small,follows@a hair,446136,0,0,0.553,3.09,300,3.09,0.0,female,31.9,135,tubes,11.2
+sleeve on,Jaco,small,follows@links free,446136,0,0,0.534,3.16,300,3.16,0.0,female,31.9,109,tubes,8.9
+sleeve on,Jaco,small,follows@own start,446136,1,1,0.759,2.58,300,2.58,0.0,female,31.9,91,tubes,7.1
+sleeve on,Jaco,small,script,446136,1,1,0.656,2.17,300,2.17,0.0,female,31.9,114,tubes,7.3
+sleeve on,Jaco,small,script@a hair,446136,1,1,0.665,2.04,300,2.04,0.0,female,31.9,114,tubes,6.4
+sleeve on,Jaco,small,script@real up,446136,1,1,0.675,2.17,300,2.17,0.0,female,31.9,114,tubes,8.3
+sleeve on,PR2,small,follows,446137,1,1,0.648,1.84,300,1.84,0.0,female,31.9,113,tubes,6.3
+sleeve on,PR2,small,follows@a hair,446137,1,1,0.648,1.84,300,1.84,0.0,female,31.9,113,tubes,5.8
+sleeve on,PR2,small,follows@links free,446137,1,1,0.648,1.84,300,1.84,0.0,female,31.9,113,tubes,4.3
+sleeve on,PR2,small,follows@own start,446137,1,1,0.648,1.84,300,1.84,0.0,female,31.9,113,tubes,6.6
+sleeve on,PR2,small,script,446137,1,1,0.639,1.53,300,1.53,0.0,female,31.9,124,tubes,5.6
+sleeve on,PR2,small,script@a hair,446137,1,1,0.639,1.53,300,1.53,0.0,female,31.9,124,tubes,3.9
+sleeve on,PR2,small,script@real up,446137,1,1,0.694,1.53,300,1.53,0.0,female,31.9,124,tubes,5.1
+sleeve on,Panda,small,follows,446138,1,1,0.641,1.75,300,1.75,0.0,female,31.9,92,tubes,7.8
+sleeve on,Panda,small,follows@a hair,446138,1,1,0.641,1.75,300,1.75,0.0,female,31.9,92,tubes,7.6
+sleeve on,Panda,small,follows@links free,446138,1,1,0.641,1.63,300,1.63,0.0,female,31.9,132,tubes,7.9
+sleeve on,Panda,small,follows@own start,446138,1,1,0.641,1.63,300,1.63,0.0,female,31.9,132,tubes,6.9
+sleeve on,Panda,small,script,446138,1,1,0.624,1.74,300,1.74,0.0,female,31.9,112,tubes,7.7
+sleeve on,Panda,small,script@a hair,446138,1,1,0.625,1.74,300,1.74,0.0,female,31.9,112,tubes,13.5
+sleeve on,Panda,small,script@real up,446138,1,1,0.666,1.74,300,1.74,0.0,female,31.9,112,tubes,4.7
+sleeve on,Sawyer,small,follows,446139,1,1,0.755,3.56,300,3.56,0.0,male,38.7,91,tubes,7.2
+sleeve on,Sawyer,small,follows@a hair,446139,1,1,0.766,3.54,300,3.54,0.0,male,38.7,91,tubes,7.9
+sleeve on,Sawyer,small,follows@links free,446139,1,1,0.749,1.0,300,1.0,0.0,male,38.7,90,tubes,5.4
+sleeve on,Sawyer,small,follows@own start,446139,1,1,0.755,3.56,300,3.56,0.0,male,38.7,91,tubes,7.3
+sleeve on,Sawyer,small,script,446139,1,1,0.621,3.14,300,3.14,0.0,male,38.7,114,tubes,6.3
+sleeve on,Sawyer,small,script@a hair,446139,1,1,0.622,3.09,300,3.09,0.0,male,38.7,115,tubes,9.5
+sleeve on,Sawyer,small,script@real up,446139,1,1,0.708,3.14,300,3.14,0.0,male,38.7,114,tubes,5.8
+sleeve on,Baxter,large,follows,446140,1,1,0.73,2.89,300,2.89,0.0,female,39.1,84,tubes,8.0
+sleeve on,Baxter,large,follows@a hair,446140,1,1,0.749,2.89,300,2.89,0.0,female,39.1,84,tubes,7.3
+sleeve on,Baxter,large,follows@links free,446140,1,1,0.73,2.89,300,2.89,0.0,female,39.1,84,tubes,8.3
+sleeve on,Baxter,large,follows@own start,446140,1,1,0.73,2.89,300,2.89,0.0,female,39.1,84,tubes,8.0
+sleeve on,Baxter,large,script,446140,1,1,0.718,2.69,300,2.69,0.0,female,39.1,123,tubes,9.3
+sleeve on,Baxter,large,script@a hair,446140,1,1,0.707,2.5,300,2.5,0.0,female,39.1,124,tubes,10.4
+sleeve on,Baxter,large,script@real up,446140,1,1,0.694,2.69,300,2.69,0.0,female,39.1,123,tubes,7.6
+sleeve on,Jaco,large,follows,446141,1,1,0.755,7.33,300,7.33,0.0,male,47.3,59,tubes,11.7
+sleeve on,Jaco,large,follows@a hair,446141,1,1,0.755,7.33,300,7.33,0.0,male,47.3,59,tubes,25.4
+sleeve on,Jaco,large,follows@links free,446141,1,1,0.81,7.79,300,7.79,0.0,male,47.3,61,tubes,11.4
+sleeve on,Jaco,large,follows@own start,446141,1,1,0.755,7.33,300,7.33,0.0,male,47.3,59,tubes,11.0
+sleeve on,Jaco,large,script,446141,1,1,0.678,4.68,300,4.68,0.0,male,47.3,112,tubes,11.0
+sleeve on,Jaco,large,script@a hair,446141,1,1,0.681,5.0,300,5.0,0.0,male,47.3,123,tubes,9.4
+sleeve on,Jaco,large,script@real up,446141,1,1,0.678,4.68,300,4.68,0.0,male,47.3,112,tubes,7.4
+sleeve on,PR2,large,follows,446142,1,1,0.762,2.19,300,2.19,0.0,female,39.1,97,tubes,6.8
+sleeve on,PR2,large,follows@a hair,446142,1,1,0.736,2.19,300,2.19,0.0,female,39.1,97,tubes,13.1
+sleeve on,PR2,large,follows@links free,446142,1,1,0.762,2.19,300,2.19,0.0,female,39.1,97,tubes,6.6
+sleeve on,PR2,large,follows@own start,446142,1,1,0.762,2.19,300,2.19,0.0,female,39.1,97,tubes,6.6
+sleeve on,PR2,large,script,446142,1,1,0.743,2.3,300,2.3,0.0,female,39.1,124,tubes,6.5
+sleeve on,PR2,large,script@a hair,446142,1,1,0.745,2.13,300,2.13,0.0,female,39.1,134,tubes,13.2
+sleeve on,PR2,large,script@real up,446142,1,1,0.678,2.3,300,2.3,0.0,female,39.1,124,tubes,6.0
+sleeve on,Panda,large,follows,446143,1,1,0.703,4.84,300,4.84,0.0,female,39.1,112,tubes,11.2
+sleeve on,Panda,large,follows@a hair,446143,1,1,0.703,4.69,300,4.69,0.0,female,39.1,106,tubes,17.4
+sleeve on,Panda,large,follows@links free,446143,1,1,0.707,4.81,300,4.81,0.0,female,39.1,116,tubes,11.1
+sleeve on,Panda,large,follows@own start,446143,1,1,0.703,4.84,300,4.84,0.0,female,39.1,112,tubes,10.4
+sleeve on,Panda,large,script,446143,1,1,0.627,2.93,300,2.93,0.0,female,39.1,152,tubes,9.7
+sleeve on,Panda,large,script@a hair,446143,1,1,0.626,2.94,300,2.94,0.0,female,39.1,144,tubes,19.6
+sleeve on,Panda,large,script@real up,446143,1,1,0.683,2.93,300,2.93,0.0,female,39.1,152,tubes,6.6
+sleeve on,Sawyer,large,follows,446144,1,1,0.777,3.34,300,3.34,0.0,male,47.3,93,tubes,10.1
+sleeve on,Sawyer,large,follows@a hair,446144,1,1,0.743,3.2,300,3.2,0.0,male,47.3,92,tubes,16.4
+sleeve on,Sawyer,large,follows@links free,446144,1,1,0.777,3.34,300,3.34,0.0,male,47.3,93,tubes,10.5
+sleeve on,Sawyer,large,follows@own start,446144,1,1,0.777,3.34,300,3.34,0.0,male,47.3,93,tubes,10.6
+sleeve on,Sawyer,large,script,446144,1,1,0.787,6.39,300,6.39,0.0,male,47.3,125,tubes,10.8
+sleeve on,Sawyer,large,script@a hair,446144,1,1,0.785,6.77,300,6.77,0.0,male,47.3,123,tubes,20.4
+sleeve on,Sawyer,large,script@real up,446144,1,1,0.725,6.39,300,6.39,0.0,male,47.3,125,tubes,7.0
+sleeve on,Baxter,posture+,follows,446145,0,0,0.479,4.88,300,4.88,0.0,female,35.5,283,tubes,7.4
+sleeve on,Baxter,posture+,follows@a hair,446145,0,0,0.478,4.84,300,4.84,0.0,female,35.5,285,tubes,19.0
+sleeve on,Baxter,posture+,follows@links free,446145,0,0,0.473,32.86,300,4.8,30.53,female,35.5,152,tubes,6.9
+sleeve on,Baxter,posture+,follows@own start,446145,0,0,0.479,4.88,300,4.88,0.0,female,35.5,283,tubes,8.9
+sleeve on,Baxter,posture+,script,446145,1,1,0.732,7.48,300,7.48,0.0,female,35.5,117,tubes,6.5
+sleeve on,Baxter,posture+,script@a hair,446145,1,1,0.738,7.63,300,7.63,0.0,female,35.5,116,tubes,13.0
+sleeve on,Baxter,posture+,script@real up,446145,1,1,0.659,7.48,300,7.48,0.0,female,35.5,117,tubes,6.2
+sleeve on,Jaco,posture+,follows,446146,0,0,0.459,6.21,300,6.21,0.0,male,43.0,114,tubes,12.1
+sleeve on,Jaco,posture+,follows@a hair,446146,0,0,0.446,6.12,300,6.12,0.0,male,43.0,119,tubes,27.6
+sleeve on,Jaco,posture+,follows@links free,446146,0,0,0.443,20.8,300,6.28,20.78,male,43.0,40,tubes,10.8
+sleeve on,Jaco,posture+,follows@own start,446146,0,0,0.453,6.16,300,6.16,0.0,male,43.0,112,tubes,8.8
+sleeve on,Jaco,posture+,script,446146,1,1,0.71,4.97,300,4.97,0.0,male,43.0,145,tubes,12.7
+sleeve on,Jaco,posture+,script@a hair,446146,1,1,0.707,5.11,300,5.11,0.0,male,43.0,153,tubes,19.1
+sleeve on,Jaco,posture+,script@real up,446146,1,1,0.71,4.97,300,4.97,0.0,male,43.0,145,tubes,10.4
+sleeve on,PR2,posture+,follows,446147,1,1,0.731,0.56,300,0.56,0.0,female,35.5,93,tubes,4.9
+sleeve on,PR2,posture+,follows@a hair,446147,1,1,0.731,0.56,300,0.56,0.0,female,35.5,93,tubes,8.8
+sleeve on,PR2,posture+,follows@links free,446147,0,0,0.745,49.58,300,1.96,49.4,female,35.5,85,tubes,6.1
+sleeve on,PR2,posture+,follows@own start,446147,1,1,0.731,0.56,300,0.56,0.0,female,35.5,93,tubes,4.4
+sleeve on,PR2,posture+,script,446147,1,1,0.713,2.84,300,2.84,0.0,female,35.5,124,tubes,5.5
+sleeve on,PR2,posture+,script@a hair,446147,1,1,0.713,2.74,300,2.74,0.0,female,35.5,123,tubes,11.4
+sleeve on,PR2,posture+,script@real up,446147,1,1,0.672,2.84,300,2.84,0.0,female,35.5,124,tubes,6.3
+sleeve on,Panda,posture+,follows,446148,1,1,0.668,0.55,300,0.55,0.0,female,35.5,94,tubes,8.3
+sleeve on,Panda,posture+,follows@a hair,446148,1,1,0.668,0.55,300,0.55,0.0,female,35.5,94,tubes,17.5
+sleeve on,Panda,posture+,follows@links free,446148,0,0,0.677,35.32,300,0.54,35.01,female,35.5,95,tubes,10.5
+sleeve on,Panda,posture+,follows@own start,446148,1,1,0.674,0.52,300,0.52,0.0,female,35.5,94,tubes,7.9
+sleeve on,Panda,posture+,script,446148,0,0,0.627,93.76,300,4.31,92.8,female,35.5,153,tubes,11.1
+sleeve on,Panda,posture+,script@a hair,446148,0,0,0.648,95.74,300,4.8,94.77,female,35.5,153,tubes,22.5
+sleeve on,Panda,posture+,script@real up,446148,0,0,0.682,93.76,300,4.31,92.8,female,35.5,153,tubes,7.5
+sleeve on,Sawyer,posture+,follows,446149,1,1,0.7,1.42,300,1.42,0.0,male,43.0,95,tubes,10.2
+sleeve on,Sawyer,posture+,follows@a hair,446149,1,1,0.7,1.42,300,1.42,0.0,male,43.0,95,tubes,18.5
+sleeve on,Sawyer,posture+,follows@links free,446149,0,0,0.686,47.85,300,6.26,47.75,male,43.0,92,tubes,10.6
+sleeve on,Sawyer,posture+,follows@own start,446149,1,1,0.7,1.42,300,1.42,0.0,male,43.0,95,tubes,9.9
+sleeve on,Sawyer,posture+,script,446149,0,0,0.0,0.2,300,0.2,0.0,male,43.0,208,tubes,6.9
+sleeve on,Sawyer,posture+,script@a hair,446149,0,0,0.0,0.2,300,0.2,0.0,male,43.0,26,tubes,9.2
+sleeve on,Sawyer,posture+,script@real up,446149,0,0,0.0,0.2,300,0.2,0.0,male,43.0,208,tubes,5.8
+sleeve on,Baxter,posture-,follows,446150,0,0,0.0,8.83,300,8.83,0.0,female,35.5,79,tubes,9.8
+sleeve on,Baxter,posture-,follows@links free,446150,0,0,0.0,8.83,300,8.83,0.0,female,35.5,79,tubes,9.8
+sleeve on,Baxter,posture-,follows@own start,446150,0,0,0.0,8.83,300,8.83,0.0,female,35.5,79,tubes,9.8
+sleeve on,Baxter,posture-,script,446150,1,1,0.731,8.73,300,8.73,0.0,female,35.5,124,tubes,9.1
+sleeve on,Baxter,posture-,script@real up,446150,1,1,0.752,8.73,300,8.73,0.0,female,35.5,124,tubes,11.4
+sleeve on,Jaco,posture-,follows,446151,0,0,0.0,11.97,300,11.97,0.0,male,43.0,109,tubes,11.3
+sleeve on,Jaco,posture-,follows@links free,446151,0,0,0.0,11.97,300,11.97,0.0,male,43.0,109,tubes,11.3
+sleeve on,Jaco,posture-,follows@own start,446151,0,0,0.0,11.99,300,11.99,0.0,male,43.0,109,tubes,10.5
+sleeve on,Jaco,posture-,script,446151,1,1,0.779,7.93,300,7.93,0.0,male,43.0,108,tubes,11.2
+sleeve on,Jaco,posture-,script@real up,446151,1,1,0.779,7.93,300,7.93,0.0,male,43.0,108,tubes,10.3
+sleeve on,PR2,posture-,follows,446152,0,0,0.0,14.63,300,14.63,0.0,female,35.5,105,tubes,9.2
+sleeve on,PR2,posture-,follows@links free,446152,0,0,0.0,14.63,300,14.63,0.0,female,35.5,105,tubes,8.3
+sleeve on,PR2,posture-,follows@own start,446152,0,0,0.0,14.63,300,14.63,0.0,female,35.5,105,tubes,8.1
+sleeve on,PR2,posture-,script,446152,1,1,0.629,7.05,300,7.05,0.0,female,35.5,105,tubes,8.7
+sleeve on,PR2,posture-,script@real up,446152,1,1,0.68,7.05,300,7.05,0.0,female,35.5,105,tubes,8.7
+sleeve on,Panda,posture-,follows,446153,0,0,0.0,12.09,300,12.09,0.0,female,35.5,99,tubes,11.2
+sleeve on,Panda,posture-,follows@links free,446153,0,0,0.0,12.14,300,12.14,0.0,female,35.5,99,tubes,11.4
+sleeve on,Panda,posture-,follows@own start,446153,0,0,0.0,12.09,300,12.09,0.0,female,35.5,99,tubes,10.3
+sleeve on,Panda,posture-,script,446153,0,0,0.604,47.81,300,7.81,42.46,female,35.5,104,tubes,11.5
+sleeve on,Panda,posture-,script@real up,446153,0,0,0.706,47.81,300,7.81,42.46,female,35.5,104,tubes,7.2
+sleeve on,Sawyer,posture-,follows,446154,0,0,0.0,0.35,300,0.35,0.0,female,35.5,62,tubes,5.1
+sleeve on,Sawyer,posture-,follows@links free,446154,0,0,0.0,0.35,300,0.35,0.0,female,35.5,62,tubes,4.6
+sleeve on,Sawyer,posture-,follows@own start,446154,0,0,0.0,0.35,300,0.35,0.0,female,35.5,62,tubes,5.7
+sleeve on,Sawyer,posture-,script,446154,1,1,0.814,8.77,300,8.77,0.0,female,35.5,115,tubes,8.8
+sleeve on,Sawyer,posture-,script@real up,446154,1,1,0.814,8.77,300,8.77,0.0,female,35.5,115,tubes,8.9
+sleeve on,Baxter,elbow bends mid-pull,follows,446155,0,0,0.484,19.7,300,19.7,0.0,male,43.0,117,tubes,11.3
+sleeve on,Baxter,elbow bends mid-pull,follows@links free,446155,0,0,0.484,19.7,300,19.7,0.0,male,43.0,117,tubes,11.7
+sleeve on,Baxter,elbow bends mid-pull,follows@own start,446155,0,0,0.484,19.7,300,19.7,0.0,male,43.0,117,tubes,11.5
+sleeve on,Baxter,elbow bends mid-pull,script,446155,1,1,0.695,8.12,300,8.12,0.0,male,43.0,144,tubes,10.4
+sleeve on,Baxter,elbow bends mid-pull,script@real up,446155,1,1,0.695,8.12,300,8.12,0.0,male,43.0,144,tubes,8.9
+sleeve on,Jaco,elbow bends mid-pull,follows,446156,1,1,0.815,2.23,300,2.23,0.0,female,35.5,96,tubes,8.5
+sleeve on,Jaco,elbow bends mid-pull,follows@links free,446156,1,1,0.815,2.24,300,2.24,0.0,female,35.5,96,tubes,7.9
+sleeve on,Jaco,elbow bends mid-pull,follows@own start,446156,1,1,0.755,2.28,300,2.28,0.0,female,35.5,97,tubes,7.2
+sleeve on,Jaco,elbow bends mid-pull,script,446156,0,0,0.736,24.89,300,6.71,19.39,female,35.5,102,tubes,12.0
+sleeve on,Jaco,elbow bends mid-pull,script@real up,446156,0,0,0.773,25.33,300,7.38,19.39,female,35.5,104,tubes,8.1
+sleeve on,PR2,elbow bends mid-pull,follows,446157,1,1,0.818,9.4,300,9.4,0.0,male,43.0,117,tubes,8.3
+sleeve on,PR2,elbow bends mid-pull,follows@links free,446157,1,1,0.818,9.4,300,9.4,0.0,male,43.0,117,tubes,9.2
+sleeve on,PR2,elbow bends mid-pull,follows@own start,446157,1,1,0.818,9.4,300,9.4,0.0,male,43.0,117,tubes,8.9
+sleeve on,PR2,elbow bends mid-pull,script,446157,1,1,0.727,9.24,300,9.24,0.0,male,43.0,113,tubes,11.3
+sleeve on,PR2,elbow bends mid-pull,script@real up,446157,1,1,0.727,9.24,300,9.24,0.0,male,43.0,113,tubes,10.9
+sleeve on,Panda,elbow bends mid-pull,follows,446158,0,0,0.0,16.77,300,16.77,0.0,female,35.5,103,tubes,10.6
+sleeve on,Panda,elbow bends mid-pull,follows@links free,446158,0,0,0.0,16.77,300,16.77,0.0,female,35.5,103,tubes,7.5
+sleeve on,Panda,elbow bends mid-pull,follows@own start,446158,0,0,0.0,16.76,300,16.76,0.0,female,35.5,103,tubes,7.7
+sleeve on,Panda,elbow bends mid-pull,script,446158,0,0,0.954,41.73,300,7.61,36.13,female,35.5,133,tubes,12.2
+sleeve on,Panda,elbow bends mid-pull,script@real up,446158,0,0,0.954,41.73,300,7.61,36.13,female,35.5,133,tubes,10.5
+sleeve on,Sawyer,elbow bends mid-pull,follows,446159,1,1,0.857,9.92,300,9.92,0.0,female,35.5,102,tubes,5.5
+sleeve on,Sawyer,elbow bends mid-pull,follows@links free,446159,1,1,0.857,9.92,300,9.92,0.0,female,35.5,102,tubes,4.8
+sleeve on,Sawyer,elbow bends mid-pull,follows@own start,446159,1,1,0.857,9.92,300,9.92,0.0,female,35.5,102,tubes,4.5
+sleeve on,Sawyer,elbow bends mid-pull,script,446159,1,1,0.696,5.05,300,5.05,0.0,female,35.5,112,tubes,7.7
+sleeve on,Sawyer,elbow bends mid-pull,script@real up,446159,1,1,0.696,5.05,300,5.05,0.0,female,35.5,112,tubes,5.9
+sleeve on,Baxter,nominal,follows,446160,1,1,0.727,3.91,300,3.91,0.0,female,35.5,211,tubes,12.9
+sleeve on,Baxter,nominal,follows@links free,446160,1,1,0.727,3.91,300,3.91,0.0,female,35.5,211,tubes,9.6
+sleeve on,Baxter,nominal,follows@own start,446160,1,1,0.727,3.91,300,3.91,0.0,female,35.5,211,tubes,20.6
+sleeve on,Baxter,nominal,script,446160,1,1,0.737,1.6,300,1.6,0.0,female,35.5,124,tubes,14.6
+sleeve on,Baxter,nominal,script@real up,446160,1,1,0.676,1.6,300,1.6,0.0,female,35.5,124,tubes,6.5
+sleeve on,Jaco,nominal,follows,446161,1,1,0.765,2.17,300,2.17,0.0,female,35.5,99,tubes,7.7
+sleeve on,Jaco,nominal,follows@links free,446161,1,1,0.765,2.17,300,2.17,0.0,female,35.5,99,tubes,7.4
+sleeve on,Jaco,nominal,follows@own start,446161,1,1,0.765,2.17,300,2.17,0.0,female,35.5,99,tubes,16.2
+sleeve on,Jaco,nominal,script,446161,1,1,0.75,1.81,300,1.81,0.0,female,35.5,123,tubes,7.2
+sleeve on,Jaco,nominal,script@real up,446161,1,1,0.671,1.81,300,1.81,0.0,female,35.5,123,tubes,6.8
+sleeve on,PR2,nominal,follows,446162,1,1,0.766,1.03,300,1.03,0.0,female,35.5,110,tubes,8.5
+sleeve on,PR2,nominal,follows@links free,446162,1,1,0.766,1.03,300,1.03,0.0,female,35.5,110,tubes,7.9
+sleeve on,PR2,nominal,follows@own start,446162,1,1,0.766,1.03,300,1.03,0.0,female,35.5,110,tubes,18.0
+sleeve on,PR2,nominal,script,446162,1,1,0.738,1.4,300,1.4,0.0,female,35.5,124,tubes,6.8
+sleeve on,PR2,nominal,script@real up,446162,1,1,0.691,1.4,300,1.4,0.0,female,35.5,124,tubes,5.7
+sleeve on,Panda,nominal,follows,446163,0,0,0.461,8.66,300,8.66,0.0,male,43.0,157,tubes,15.0
+sleeve on,Panda,nominal,follows@links free,446163,0,0,0.462,25.84,300,9.59,20.48,male,43.0,98,tubes,13.9
+sleeve on,Panda,nominal,follows@own start,446163,0,0,0.456,8.7,300,8.7,0.0,male,43.0,109,tubes,14.1
+sleeve on,Panda,nominal,script,446163,1,1,0.75,3.7,300,3.7,0.0,male,43.0,114,tubes,9.4
+sleeve on,Panda,nominal,script@real up,446163,1,1,0.682,3.7,300,3.7,0.0,male,43.0,114,tubes,8.3
+sleeve on,Sawyer,nominal,follows,446164,1,1,0.739,2.21,300,2.21,0.0,male,43.0,92,tubes,4.5
+sleeve on,Sawyer,nominal,follows@links free,446164,1,1,0.739,2.16,300,2.16,0.0,male,43.0,92,tubes,4.4
+sleeve on,Sawyer,nominal,follows@own start,446164,1,1,0.739,2.21,300,2.21,0.0,male,43.0,92,tubes,6.8
+sleeve on,Sawyer,nominal,script,446164,1,1,0.631,3.46,300,3.46,0.0,male,43.0,124,tubes,4.9
+sleeve on,Sawyer,nominal,script@real up,446164,1,1,0.685,3.46,300,3.46,0.0,male,43.0,124,tubes,7.8
+sleeve on,Baxter,small,follows,446165,0,0,0.0,0.32,300,0.32,0.0,male,38.7,73,tubes,6.1
+sleeve on,Baxter,small,follows@links free,446165,0,0,0.0,0.32,300,0.32,0.0,male,38.7,73,tubes,4.5
+sleeve on,Baxter,small,follows@own start,446165,0,0,0.0,0.32,300,0.32,0.0,male,38.7,73,tubes,6.4
+sleeve on,Baxter,small,script,446165,1,1,0.792,1.47,300,1.47,0.0,male,38.7,156,tubes,5.0
+sleeve on,Baxter,small,script@real up,446165,1,1,0.688,1.4,300,1.4,0.0,male,38.7,153,tubes,11.5
+sleeve on,Jaco,small,follows,446166,1,1,0.625,1.32,300,1.32,0.0,female,31.9,97,tubes,7.0
+sleeve on,Jaco,small,follows@links free,446166,1,1,0.625,1.33,300,1.33,0.0,female,31.9,97,tubes,4.5
+sleeve on,Jaco,small,follows@own start,446166,1,1,0.625,1.32,300,1.32,0.0,female,31.9,97,tubes,6.6
+sleeve on,Jaco,small,script,446166,1,1,0.609,1.46,300,1.46,0.0,female,31.9,112,tubes,6.7
+sleeve on,Jaco,small,script@real up,446166,1,1,0.676,1.46,300,1.46,0.0,female,31.9,112,tubes,9.6
+sleeve on,PR2,small,follows,446167,1,1,0.748,2.53,300,2.53,0.0,female,31.9,103,tubes,6.2
+sleeve on,PR2,small,follows@links free,446167,1,1,0.748,2.53,300,2.53,0.0,female,31.9,103,tubes,4.0
+sleeve on,PR2,small,follows@own start,446167,1,1,0.748,2.53,300,2.53,0.0,female,31.9,103,tubes,6.3
+sleeve on,PR2,small,script,446167,1,1,0.757,1.2,300,1.2,0.0,female,31.9,143,tubes,5.6
+sleeve on,PR2,small,script@real up,446167,1,1,0.681,1.2,300,1.2,0.0,female,31.9,143,tubes,4.5
+sleeve on,Panda,small,follows,446168,1,1,0.642,1.12,300,1.12,0.0,male,38.7,102,tubes,10.6
+sleeve on,Panda,small,follows@links free,446168,1,1,0.711,0.75,300,0.75,0.0,male,38.7,98,tubes,9.6
+sleeve on,Panda,small,follows@own start,446168,1,1,0.697,0.79,300,0.79,0.0,male,38.7,98,tubes,9.8
+sleeve on,Panda,small,script,446168,1,1,0.643,1.53,300,1.53,0.0,male,38.7,114,tubes,10.3
+sleeve on,Panda,small,script@real up,446168,1,1,0.712,1.53,300,1.53,0.0,male,38.7,114,tubes,6.2
+sleeve on,Sawyer,small,follows,446169,1,1,0.724,1.25,300,1.25,0.0,female,31.9,89,tubes,7.2
+sleeve on,Sawyer,small,follows@links free,446169,1,1,0.724,1.25,300,1.25,0.0,female,31.9,89,tubes,7.4
+sleeve on,Sawyer,small,follows@own start,446169,1,1,0.724,1.25,300,1.25,0.0,female,31.9,89,tubes,7.6
+sleeve on,Sawyer,small,script,446169,1,1,0.698,1.27,300,1.27,0.0,female,31.9,123,tubes,7.7
+sleeve on,Sawyer,small,script@real up,446169,1,1,0.674,1.27,300,1.27,0.0,female,31.9,123,tubes,4.9
+sleeve on,Baxter,large,follows,446170,0,0,0.393,6.89,300,6.89,0.0,male,47.3,122,tubes,10.7
+sleeve on,Baxter,large,follows@links free,446170,0,0,0.393,6.89,300,6.89,0.0,male,47.3,122,tubes,11.5
+sleeve on,Baxter,large,follows@own start,446170,0,0,0.393,6.89,300,6.89,0.0,male,47.3,122,tubes,10.7
+sleeve on,Baxter,large,script,446170,1,1,0.778,5.96,300,5.96,0.0,male,47.3,153,tubes,7.2
+sleeve on,Baxter,large,script@real up,446170,1,1,0.778,5.96,300,5.96,0.0,male,47.3,153,tubes,4.8
+sleeve on,Jaco,large,follows,446171,0,0,0.0,0.39,300,0.39,0.0,female,39.1,47,tubes,7.0
+sleeve on,Jaco,large,follows@links free,446171,0,0,0.0,49.51,300,0.45,49.31,female,39.1,109,tubes,6.9
+sleeve on,Jaco,large,follows@own start,446171,0,0,0.0,0.46,300,0.46,0.0,female,39.1,48,tubes,7.3
+sleeve on,Jaco,large,script,446171,1,1,0.743,1.81,300,1.81,0.0,female,39.1,124,tubes,7.3
+sleeve on,Jaco,large,script@real up,446171,1,1,0.685,1.81,300,1.81,0.0,female,39.1,124,tubes,7.1
+sleeve on,PR2,large,follows,446172,1,1,0.751,8.15,300,8.15,0.0,male,47.3,105,tubes,11.7
+sleeve on,PR2,large,follows@links free,446172,1,1,0.764,7.79,300,7.79,0.0,male,47.3,107,tubes,11.3
+sleeve on,PR2,large,follows@own start,446172,1,1,0.751,8.15,300,8.15,0.0,male,47.3,105,tubes,12.3
+sleeve on,PR2,large,script,446172,1,1,0.779,8.85,300,8.85,0.0,male,47.3,133,tubes,10.5
+sleeve on,PR2,large,script@real up,446172,1,1,0.698,8.85,300,8.85,0.0,male,47.3,133,tubes,8.2
+sleeve on,Panda,large,follows,446173,1,1,0.751,5.59,300,5.59,0.0,male,47.3,110,tubes,9.8
+sleeve on,Panda,large,follows@links free,446173,0,0,0.759,38.53,300,6.12,35.77,male,47.3,91,tubes,10.4
+sleeve on,Panda,large,follows@own start,446173,1,1,0.751,5.69,300,5.69,0.0,male,47.3,110,tubes,8.4
+sleeve on,Panda,large,script,446173,1,1,0.678,5.41,300,5.41,0.0,male,47.3,124,tubes,8.1
+sleeve on,Panda,large,script@real up,446173,1,1,0.684,5.41,300,5.41,0.0,male,47.3,124,tubes,6.9
+sleeve on,Sawyer,large,follows,446174,1,1,0.664,1.73,300,1.73,0.0,male,47.3,105,tubes,9.9
+sleeve on,Sawyer,large,follows@links free,446174,1,1,0.664,1.73,300,1.73,0.0,male,47.3,105,tubes,10.6
+sleeve on,Sawyer,large,follows@own start,446174,1,1,0.664,1.73,300,1.73,0.0,male,47.3,105,tubes,11.1
+sleeve on,Sawyer,large,script,446174,1,1,0.733,6.87,300,6.87,0.0,male,47.3,125,tubes,10.2
+sleeve on,Sawyer,large,script@real up,446174,1,1,0.716,6.87,300,6.87,0.0,male,47.3,125,tubes,9.0
+sleeve on,Baxter,posture+,follows,446175,1,1,0.74,0.83,300,0.83,0.0,female,35.5,85,tubes,6.5
+sleeve on,Baxter,posture+,follows@links free,446175,1,1,0.74,0.83,300,0.83,0.0,female,35.5,85,tubes,6.1
+sleeve on,Baxter,posture+,follows@own start,446175,1,1,0.74,0.83,300,0.83,0.0,female,35.5,85,tubes,6.7
+sleeve on,Baxter,posture+,script,446175,1,1,0.756,4.26,300,4.26,0.0,female,35.5,124,tubes,7.9
+sleeve on,Baxter,posture+,script@real up,446175,1,1,0.679,4.26,300,4.26,0.0,female,35.5,124,tubes,6.1
+sleeve on,Jaco,posture+,follows,446176,1,1,0.625,2.82,300,2.82,0.0,male,43.0,107,tubes,6.6
+sleeve on,Jaco,posture+,follows@links free,446176,1,1,0.632,2.82,300,2.82,0.0,male,43.0,106,tubes,8.7
+sleeve on,Jaco,posture+,follows@own start,446176,1,1,0.632,2.82,300,2.82,0.0,male,43.0,107,tubes,8.5
+sleeve on,Jaco,posture+,script,446176,1,1,0.625,3.6,300,3.6,0.0,male,43.0,154,tubes,6.4
+sleeve on,Jaco,posture+,script@real up,446176,1,1,0.666,3.6,300,3.6,0.0,male,43.0,154,tubes,7.1
+sleeve on,PR2,posture+,follows,446177,1,1,0.737,2.97,300,2.97,0.0,male,43.0,97,tubes,4.3
+sleeve on,PR2,posture+,follows@links free,446177,1,1,0.739,3.07,300,3.07,0.0,male,43.0,96,tubes,5.8
+sleeve on,PR2,posture+,follows@own start,446177,1,1,0.737,2.97,300,2.97,0.0,male,43.0,97,tubes,7.2
+sleeve on,PR2,posture+,script,446177,1,1,0.732,5.7,300,5.7,0.0,male,43.0,115,tubes,5.9
+sleeve on,PR2,posture+,script@real up,446177,1,1,0.732,5.7,300,5.7,0.0,male,43.0,115,tubes,8.9
+sleeve on,Panda,posture+,follows,446178,1,1,0.696,7.34,300,1.32,6.48,male,43.0,102,tubes,11.1
+sleeve on,Panda,posture+,follows@links free,446178,1,1,0.685,6.34,300,1.65,6.01,male,43.0,64,tubes,10.4
+sleeve on,Panda,posture+,follows@own start,446178,1,1,0.696,7.34,300,1.32,6.48,male,43.0,102,tubes,7.6
+sleeve on,Panda,posture+,script,446178,0,0,0.679,16.63,300,5.13,13.51,male,43.0,153,tubes,11.8
+sleeve on,Panda,posture+,script@real up,446178,0,0,0.7,16.63,300,5.13,13.51,male,43.0,153,tubes,7.0
+sleeve on,Sawyer,posture+,follows,446179,1,1,0.687,2.5,300,2.5,0.0,male,43.0,90,tubes,9.5
+sleeve on,Sawyer,posture+,follows@links free,446179,1,1,0.687,2.5,300,2.5,0.0,male,43.0,90,tubes,9.4
+sleeve on,Sawyer,posture+,follows@own start,446179,1,1,0.687,2.5,300,2.5,0.0,male,43.0,90,tubes,6.4
+sleeve on,Sawyer,posture+,script,446179,1,1,0.66,3.96,300,3.96,0.0,male,43.0,123,tubes,8.7
+sleeve on,Sawyer,posture+,script@real up,446179,1,1,0.68,3.96,300,3.96,0.0,male,43.0,123,tubes,7.4
+sleeve on,Baxter,posture-,follows,446180,0,0,0.0,9.34,300,9.34,0.0,female,35.5,94,tubes,10.8
+sleeve on,Baxter,posture-,follows@links free,446180,0,0,0.0,9.34,300,9.34,0.0,female,35.5,94,tubes,10.1
+sleeve on,Baxter,posture-,follows@own start,446180,0,0,0.0,9.34,300,9.34,0.0,female,35.5,94,tubes,7.4
+sleeve on,Baxter,posture-,script,446180,1,1,0.761,8.32,300,8.32,0.0,female,35.5,114,tubes,11.3
+sleeve on,Baxter,posture-,script@real up,446180,1,1,0.782,8.67,300,8.67,0.0,female,35.5,118,tubes,12.4
+sleeve on,Jaco,posture-,follows,446181,0,0,0.82,49.21,300,13.64,43.27,male,43.0,81,tubes,11.7
+sleeve on,Jaco,posture-,follows@links free,446181,0,0,0.802,46.25,300,14.32,46.25,male,43.0,60,tubes,12.7
+sleeve on,Jaco,posture-,follows@own start,446181,0,0,0.8,49.27,300,13.05,43.3,male,43.0,81,tubes,8.4
+sleeve on,Jaco,posture-,script,446181,0,0,0.801,59.24,300,8.33,51.84,male,43.0,119,tubes,16.9
+sleeve on,Jaco,posture-,script@real up,446181,0,0,0.776,53.09,300,8.33,48.53,male,43.0,115,tubes,17.1
+sleeve on,PR2,posture-,follows,446182,0,0,0.0,11.14,300,11.14,0.0,female,35.5,102,tubes,7.9
+sleeve on,PR2,posture-,follows@links free,446182,0,0,0.0,11.15,300,11.15,0.0,female,35.5,102,tubes,8.1
+sleeve on,PR2,posture-,follows@own start,446182,0,0,0.0,11.14,300,11.14,0.0,female,35.5,102,tubes,9.1
+sleeve on,PR2,posture-,script,446182,1,1,0.759,8.46,300,8.46,0.0,female,35.5,113,tubes,8.3
+sleeve on,PR2,posture-,script@real up,446182,1,1,0.684,8.46,300,8.46,0.0,female,35.5,113,tubes,9.2
+sleeve on,Panda,posture-,follows,446183,0,0,0.0,11.41,300,11.41,0.0,male,43.0,95,tubes,7.6
+sleeve on,Panda,posture-,follows@links free,446183,0,0,0.0,11.43,300,11.43,0.0,male,43.0,95,tubes,7.8
+sleeve on,Panda,posture-,follows@own start,446183,0,0,0.0,12.63,300,12.63,0.0,male,43.0,95,tubes,7.2
+sleeve on,Panda,posture-,script,446183,1,1,0.732,8.5,300,8.5,0.0,male,43.0,113,tubes,11.8
+sleeve on,Panda,posture-,script@real up,446183,1,1,0.727,8.5,300,8.5,0.0,male,43.0,113,tubes,10.3
+sleeve on,Sawyer,posture-,follows,446184,1,1,0.733,9.12,300,9.12,0.0,male,43.0,63,tubes,7.1
+sleeve on,Sawyer,posture-,follows@links free,446184,1,1,0.733,9.12,300,9.12,0.0,male,43.0,63,tubes,6.6
+sleeve on,Sawyer,posture-,follows@own start,446184,1,1,0.733,9.12,300,9.12,0.0,male,43.0,63,tubes,6.9
+sleeve on,Sawyer,posture-,script,446184,0,1,0.692,10.28,300,10.28,0.0,male,43.0,164,tubes,10.2
+sleeve on,Sawyer,posture-,script@real up,446184,1,1,0.676,9.5,300,9.5,0.0,male,43.0,107,tubes,11.4
+sleeve on,Baxter,elbow bends mid-pull,follows,446185,1,1,0.739,3.96,300,3.96,0.0,female,35.5,121,tubes,5.9
+sleeve on,Baxter,elbow bends mid-pull,follows@links free,446185,1,1,0.739,3.96,300,3.96,0.0,female,35.5,121,tubes,8.6
+sleeve on,Baxter,elbow bends mid-pull,follows@own start,446185,1,1,0.739,3.96,300,3.96,0.0,female,35.5,121,tubes,9.2
+sleeve on,Baxter,elbow bends mid-pull,script,446185,1,1,0.934,8.12,300,8.12,0.0,female,35.5,191,tubes,8.2
+sleeve on,Baxter,elbow bends mid-pull,script@real up,446185,1,1,0.949,8.18,300,8.18,0.0,female,35.5,199,tubes,9.9
+sleeve on,Jaco,elbow bends mid-pull,follows,446186,1,1,0.851,6.01,300,6.01,0.0,female,35.5,106,tubes,7.2
+sleeve on,Jaco,elbow bends mid-pull,follows@links free,446186,1,1,0.865,6.69,300,6.69,0.0,female,35.5,105,tubes,7.7
+sleeve on,Jaco,elbow bends mid-pull,follows@own start,446186,1,1,0.851,6.01,300,6.01,0.0,female,35.5,106,tubes,6.9
+sleeve on,Jaco,elbow bends mid-pull,script,446186,1,1,0.674,6.27,300,6.27,0.0,female,35.5,108,tubes,9.6
+sleeve on,Jaco,elbow bends mid-pull,script@real up,446186,1,1,0.703,6.27,300,6.27,0.0,female,35.5,108,tubes,7.1
+sleeve on,PR2,elbow bends mid-pull,follows,446187,0,0,0.0,42.15,300,42.15,0.0,male,43.0,108,tubes,9.9
+sleeve on,PR2,elbow bends mid-pull,follows@links free,446187,0,0,0.0,42.15,300,42.15,0.0,male,43.0,108,tubes,6.5
+sleeve on,PR2,elbow bends mid-pull,follows@own start,446187,0,0,0.0,42.15,300,42.15,0.0,male,43.0,108,tubes,7.2
+sleeve on,PR2,elbow bends mid-pull,script,446187,0,0,0.554,8.9,300,8.9,0.0,male,43.0,204,tubes,12.0
+sleeve on,PR2,elbow bends mid-pull,script@real up,446187,0,0,0.554,8.9,300,8.9,0.0,male,43.0,204,tubes,7.7
+sleeve on,Panda,elbow bends mid-pull,follows,446188,1,1,0.814,4.61,300,4.61,0.0,female,35.5,101,tubes,5.3
+sleeve on,Panda,elbow bends mid-pull,follows@links free,446188,1,1,0.774,4.41,300,4.41,0.0,female,35.5,101,tubes,6.7
+sleeve on,Panda,elbow bends mid-pull,follows@own start,446188,1,1,0.831,4.23,300,4.23,0.0,female,35.5,99,tubes,7.7
+sleeve on,Panda,elbow bends mid-pull,script,446188,0,0,0.755,57.28,300,8.62,49.61,female,35.5,107,tubes,9.3
+sleeve on,Panda,elbow bends mid-pull,script@real up,446188,0,0,0.736,57.28,300,8.62,49.61,female,35.5,107,tubes,10.8
+sleeve on,Sawyer,elbow bends mid-pull,follows,446189,1,1,0.799,6.99,300,6.99,0.0,female,35.5,103,tubes,7.4
+sleeve on,Sawyer,elbow bends mid-pull,follows@links free,446189,1,1,0.799,6.99,300,6.99,0.0,female,35.5,103,tubes,8.7
+sleeve on,Sawyer,elbow bends mid-pull,follows@own start,446189,1,1,0.799,6.99,300,6.99,0.0,female,35.5,103,tubes,8.8
+sleeve on,Sawyer,elbow bends mid-pull,script,446189,1,1,0.692,7.03,300,7.03,0.0,female,35.5,124,tubes,7.6
+sleeve on,Sawyer,elbow bends mid-pull,script@real up,446189,1,1,0.72,7.03,300,7.03,0.0,female,35.5,124,tubes,10.1
+sleeve on,Baxter,nominal,follows,446190,1,1,0.763,4.58,300,4.58,0.0,female,35.5,102,tubes,19.5
+sleeve on,Baxter,nominal,follows@links free,446190,1,1,0.763,4.58,300,4.58,0.0,female,35.5,102,tubes,10.3
+sleeve on,Baxter,nominal,follows@own start,446190,1,1,0.763,4.58,300,4.58,0.0,female,35.5,102,tubes,20.5
+sleeve on,Baxter,nominal,script,446190,1,1,0.794,1.79,300,1.79,0.0,female,35.5,113,tubes,17.4
+sleeve on,Baxter,nominal,script@real up,446190,1,1,0.698,1.79,300,1.79,0.0,female,35.5,113,tubes,6.3
+sleeve on,Jaco,nominal,follows,446191,1,1,0.817,0.85,300,0.85,0.0,female,35.5,101,tubes,18.9
+sleeve on,Jaco,nominal,follows@links free,446191,1,1,0.817,0.85,300,0.85,0.0,female,35.5,101,tubes,9.3
+sleeve on,Jaco,nominal,follows@own start,446191,1,1,0.817,0.85,300,0.85,0.0,female,35.5,101,tubes,17.5
+sleeve on,Jaco,nominal,script,446191,1,1,0.739,1.55,300,1.55,0.0,female,35.5,123,tubes,13.2
+sleeve on,Jaco,nominal,script@real up,446191,1,1,0.677,1.55,300,1.55,0.0,female,35.5,123,tubes,8.1
+sleeve on,PR2,nominal,follows,446192,1,1,0.729,1.06,300,1.06,0.0,female,35.5,112,tubes,7.9
+sleeve on,PR2,nominal,follows@links free,446192,1,1,0.729,1.06,300,1.06,0.0,female,35.5,110,tubes,8.2
+sleeve on,PR2,nominal,follows@own start,446192,1,1,0.729,1.06,300,1.06,0.0,female,35.5,112,tubes,8.6
+sleeve on,PR2,nominal,script,446192,1,1,0.709,3.98,300,3.98,0.0,female,35.5,114,tubes,14.8
+sleeve on,PR2,nominal,script@real up,446192,1,1,0.709,3.98,300,3.98,0.0,female,35.5,114,tubes,6.5
+sleeve on,Panda,nominal,follows,446193,1,1,0.723,0.91,300,0.91,0.0,female,35.5,96,tubes,10.1
+sleeve on,Panda,nominal,follows@links free,446193,0,0,0.702,123.74,300,0.75,123.01,female,35.5,110,tubes,11.4
+sleeve on,Panda,nominal,follows@own start,446193,1,1,0.707,0.86,300,0.86,0.0,female,35.5,96,tubes,9.7
+sleeve on,Panda,nominal,script,446193,1,1,0.774,2.12,300,2.12,0.0,female,35.5,124,tubes,10.4
+sleeve on,Panda,nominal,script@real up,446193,1,1,0.701,2.12,300,2.12,0.0,female,35.5,124,tubes,10.6
+sleeve on,Sawyer,nominal,follows,446194,1,1,0.857,1.87,300,1.87,0.0,male,43.0,58,tubes,6.3
+sleeve on,Sawyer,nominal,follows@links free,446194,1,1,0.857,1.87,300,1.87,0.0,male,43.0,58,tubes,4.9
+sleeve on,Sawyer,nominal,follows@own start,446194,1,1,0.857,1.87,300,1.87,0.0,male,43.0,58,tubes,6.4
+sleeve on,Sawyer,nominal,script,446194,1,1,0.686,4.66,300,4.66,0.0,male,43.0,124,tubes,7.7
+sleeve on,Sawyer,nominal,script@real up,446194,1,1,0.695,4.66,300,4.66,0.0,male,43.0,124,tubes,10.5
+sleeve on,Baxter,small,follows,446195,1,1,0.733,6.35,300,6.35,0.0,male,38.7,97,tubes,8.8
+sleeve on,Baxter,small,follows@links free,446195,1,1,0.733,6.35,300,6.35,0.0,male,38.7,97,tubes,5.8
+sleeve on,Baxter,small,follows@own start,446195,1,1,0.733,6.35,300,6.35,0.0,male,38.7,97,tubes,8.6
+sleeve on,Baxter,small,script,446195,1,1,0.661,2.04,300,2.04,0.0,male,38.7,111,tubes,8.7
+sleeve on,Baxter,small,script@real up,446195,1,1,0.698,2.04,300,2.04,0.0,male,38.7,111,tubes,13.3
+sleeve on,Jaco,small,follows,446196,1,1,0.741,2.02,300,2.02,0.0,female,31.9,93,tubes,9.3
+sleeve on,Jaco,small,follows@links free,446196,1,1,0.741,2.05,300,2.05,0.0,female,31.9,93,tubes,7.5
+sleeve on,Jaco,small,follows@own start,446196,1,1,0.741,2.02,300,2.02,0.0,female,31.9,93,tubes,8.4
+sleeve on,Jaco,small,script,446196,1,1,0.768,1.37,300,1.37,0.0,female,31.9,123,tubes,9.1
+sleeve on,Jaco,small,script@real up,446196,1,1,0.703,1.37,300,1.37,0.0,female,31.9,123,tubes,9.6
+sleeve on,PR2,small,follows,446197,1,1,0.693,1.07,300,1.07,0.0,male,38.7,86,tubes,6.1
+sleeve on,PR2,small,follows@links free,446197,1,1,0.693,1.08,300,1.08,0.0,male,38.7,86,tubes,4.2
+sleeve on,PR2,small,follows@own start,446197,1,1,0.693,1.07,300,1.07,0.0,male,38.7,86,tubes,6.1
+sleeve on,PR2,small,script,446197,1,1,0.604,3.24,300,3.24,0.0,male,38.7,124,tubes,7.2
+sleeve on,PR2,small,script@real up,446197,1,1,0.687,3.24,300,3.24,0.0,male,38.7,124,tubes,4.9
+sleeve on,Panda,small,follows,446198,1,1,0.879,0.61,300,0.61,0.0,female,31.9,87,tubes,7.6
+sleeve on,Panda,small,follows@links free,446198,1,1,0.879,0.61,300,0.61,0.0,female,31.9,87,tubes,6.8
+sleeve on,Panda,small,follows@own start,446198,1,1,0.815,2.45,300,2.45,0.0,female,31.9,85,tubes,7.5
+sleeve on,Panda,small,script,446198,1,1,0.735,1.33,300,1.33,0.0,female,31.9,114,tubes,7.7
+sleeve on,Panda,small,script@real up,446198,1,1,0.671,1.33,300,1.33,0.0,female,31.9,114,tubes,4.4
+sleeve on,Sawyer,small,follows,446199,0,0,0.476,2.74,300,2.74,0.0,female,31.9,125,tubes,6.5
+sleeve on,Sawyer,small,follows@links free,446199,0,0,0.476,2.74,300,2.74,0.0,female,31.9,125,tubes,6.3
+sleeve on,Sawyer,small,follows@own start,446199,0,0,0.476,2.74,300,2.74,0.0,female,31.9,125,tubes,6.0
+sleeve on,Sawyer,small,script,446199,1,1,0.638,0.92,300,0.92,0.0,female,31.9,144,tubes,5.6
+sleeve on,Sawyer,small,script@real up,446199,1,1,0.678,0.92,300,0.92,0.0,female,31.9,144,tubes,3.5

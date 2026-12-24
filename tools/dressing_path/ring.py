@@ -4,6 +4,8 @@ through it or it does not (card 317).
 
     python -m tools.dressing_path.ring          # checks itself
 """
+from contextlib import contextmanager
+
 import numpy as np
 
 from assistive_mujoco.envs.human_params import human_params
@@ -25,10 +27,27 @@ def through(loop, line):
     return net, at
 
 
+@contextmanager
+def as_told(u):
+    """While this lasts, how far the sleeve is up the arm is judged by the arm as the robot is told it (``u.told_wrong``), not by the real one: ``ring_up`` and the benchmark's ``sleeve_state`` (card 414)."""
+    from assistive_mujoco.envs.util import sleeve_on_arm
+    wrong, was, r = u.__dict__.get('told_wrong'), u.sleeve_state, human_params(u.gender).hand_radius
+    if wrong is None:
+        yield
+        return
+    u.judged_wrong = wrong
+    try:
+        u.sleeve_state = sleeve_on_arm(*u.sleeve.triangle_points(), *(u.sim.data.xpos[i] + wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)), r, r, r)
+        yield
+    finally:
+        del u.judged_wrong
+        u.sleeve_state = was
+
+
 def ring_up(u):
     """(share of the upper arm that the sleeve's middle has passed, share by the place where the arm crosses the ring); 0, 0 when the arm does not go through the ring or does so below the elbow."""
     d, s = u.sim.data, u.sleeve
-    shoulder, elbow, wrist = (d.xpos[i] for i in (u.shoulder_id, u.elbow_id, u.wrist_id))
+    shoulder, elbow, wrist = (d.xpos[i] + u.__dict__.get('judged_wrong', 0.0) for i in (u.shoulder_id, u.elbow_id, u.wrist_id))
     tip = wrist + (wrist - elbow) / np.linalg.norm(wrist - elbow) * 2 * human_params(u.gender).hand_radius
     ring = s.positions().reshape(-1, 3)[s.RING * s.N_AROUND:(s.RING + 1) * s.N_AROUND]
     net, at = through(ring, np.array([shoulder, elbow, wrist, tip]))

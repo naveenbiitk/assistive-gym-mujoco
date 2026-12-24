@@ -1,0 +1,211 @@
+task,cond,method,person,good,good15,up,peak_n,gender,body,seconds
+blanket,knees bent,follows,446000,0,1,0.9911,10.8356,male,real,13.9
+blanket,knees bent,"follows, looks",446000,1,1,0.9938,9.6482,male,real,13.4
+blanket,knees bent,script,446000,1,1,0.9891,7.9236,male,real,18.0
+blanket,left side,follows,446001,1,1,0.9851,8.4876,female,real,14.6
+blanket,left side,"follows, looks",446001,1,1,0.9946,7.8994,female,real,11.1
+blanket,left side,script,446001,1,1,0.9969,7.5068,female,real,18.8
+blanket,right side,follows,446002,1,1,0.9424,9.3692,female,real,14.6
+blanket,right side,"follows, looks",446002,1,1,0.9892,7.9083,female,real,13.5
+blanket,right side,script,446002,1,1,0.9942,8.5227,female,real,20.2
+blanket,one knee bent,follows,446003,1,1,0.9928,9.0809,female,real,13.9
+blanket,one knee bent,"follows, looks",446003,1,1,0.9824,7.5882,female,real,10.0
+blanket,one knee bent,script,446003,0,1,0.9709,10.776,female,real,16.2
+blanket,curled up,follows,446004,1,1,0.9738,7.6894,female,real,14.1
+blanket,curled up,"follows, looks",446004,1,1,0.9913,7.2222,female,real,14.3
+blanket,curled up,script,446004,1,1,0.9934,6.9783,female,real,20.6
+blanket,on the back,follows,446005,0,1,0.9893,11.2648,male,real,13.5
+blanket,on the back,"follows, looks",446005,0,1,0.9912,10.2663,male,real,11.3
+blanket,on the back,script,446005,1,1,0.9959,8.8513,male,real,18.0
+blanket,arms apart,follows,446006,1,1,0.9897,9.2256,female,real,12.6
+blanket,arms apart,"follows, looks",446006,1,1,0.9907,9.5686,female,real,12.5
+blanket,arms apart,script,446006,1,1,0.9863,8.2666,female,real,17.8
+blanket,knees bent,follows,446007,0,1,0.9835,10.0954,female,real,14.4
+blanket,knees bent,"follows, looks",446007,0,1,0.9751,10.0174,female,real,11.9
+blanket,knees bent,script,446007,1,1,0.9766,9.2763,female,real,18.5
+blanket,left side,follows,446008,1,1,0.942,8.8026,male,real,13.2
+blanket,left side,"follows, looks",446008,1,1,0.9909,9.2843,male,real,10.5
+blanket,left side,script,446008,1,1,0.9899,9.13,male,real,20.1
+blanket,right side,follows,446009,1,1,0.9588,8.0804,female,real,12.8
+blanket,right side,"follows, looks",446009,1,1,0.9863,7.9844,female,real,10.8
+blanket,right side,script,446009,1,1,0.9988,7.7741,female,real,19.0
+blanket,one knee bent,follows,446010,0,1,0.9562,10.5989,female,real,13.7
+blanket,one knee bent,"follows, looks",446010,0,1,0.9936,10.9036,female,real,13.5
+blanket,one knee bent,script,446010,1,1,0.9589,8.1562,female,real,18.9
+blanket,curled up,follows,446011,1,1,0.9157,7.9088,male,real,14.6
+blanket,curled up,"follows, looks",446011,1,1,0.9846,8.261,male,real,12.7
+blanket,curled up,script,446011,1,1,0.9744,7.778,male,real,17.8
+blanket,on the back,follows,446012,0,1,0.9959,10.3884,male,real,14.0
+blanket,on the back,"follows, looks",446012,0,1,0.9988,10.5347,male,real,13.2
+blanket,on the back,script,446012,0,1,0.9675,11.6291,male,real,17.4
+blanket,arms apart,follows,446013,1,1,0.9884,9.4157,female,real,12.7
+blanket,arms apart,"follows, looks",446013,0,1,0.9975,10.178,female,real,11.2
+blanket,arms apart,script,446013,1,1,0.9903,8.6625,female,real,16.0
+blanket,knees bent,follows,446014,1,1,0.9901,8.856,female,real,12.7
+blanket,knees bent,"follows, looks",446014,1,1,0.9983,8.3032,female,real,10.9
+blanket,knees bent,script,446014,1,1,0.9868,6.7696,female,real,18.8
+blanket,left side,follows,446015,1,1,0.9547,9.5721,male,real,13.8
+blanket,left side,"follows, looks",446015,1,1,0.9708,8.9012,male,real,11.9
+blanket,left side,script,446015,1,1,0.9813,7.9761,male,real,20.1
+blanket,right side,follows,446016,1,1,0.9595,7.7159,female,real,12.9
+blanket,right side,"follows, looks",446016,1,1,0.9862,7.7159,female,real,9.8
+blanket,right side,script,446016,1,1,0.9736,7.7824,female,real,19.6
+blanket,one knee bent,follows,446017,0,1,0.9973,10.0913,male,real,11.8
+blanket,one knee bent,"follows, looks",446017,1,1,0.9985,9.8394,male,real,10.6
+blanket,one knee bent,script,446017,1,1,0.9869,9.1571,male,real,18.7
+blanket,curled up,follows,446018,1,1,0.9629,9.0876,male,real,11.6
+blanket,curled up,"follows, looks",446018,1,1,0.9924,9.7155,male,real,13.4
+blanket,curled up,script,446018,1,1,0.9824,9.402,male,real,19.1
+blanket,on the back,follows,446019,0,1,1.0,11.5672,male,real,12.5
+blanket,on the back,"follows, looks",446019,0,1,0.9989,11.9606,male,real,12.3
+blanket,on the back,script,446019,0,1,0.9995,10.2145,male,real,18.4
+blanket,arms apart,follows,446020,1,1,0.9689,8.9456,female,real,10.6
+blanket,arms apart,"follows, looks",446020,1,1,0.9852,9.0323,female,real,11.0
+blanket,arms apart,script,446020,0,1,0.9561,11.7762,female,real,16.2
+blanket,knees bent,follows,446021,1,1,0.9901,9.2935,male,real,11.9
+blanket,knees bent,"follows, looks",446021,1,1,0.9808,9.5483,male,real,12.1
+blanket,knees bent,script,446021,1,1,0.9918,7.6908,male,real,16.9
+blanket,left side,follows,446022,0,1,0.9802,10.2903,male,real,11.7
+blanket,left side,"follows, looks",446022,0,1,0.9838,10.5647,male,real,12.4
+blanket,left side,script,446022,1,1,0.9842,8.235,male,real,18.4
+blanket,right side,follows,446023,1,1,0.9401,8.0154,female,real,11.8
+blanket,right side,"follows, looks",446023,1,1,0.9823,8.5297,female,real,11.4
+blanket,right side,script,446023,1,1,0.967,7.0394,female,real,17.4
+blanket,one knee bent,follows,446024,1,1,0.9991,8.2573,female,real,12.0
+blanket,one knee bent,"follows, looks",446024,1,1,0.9979,7.9748,female,real,11.8
+blanket,one knee bent,script,446024,1,1,0.9926,7.3505,female,real,17.1
+blanket,curled up,follows,446025,0,1,0.97,10.8283,male,real,13.7
+blanket,curled up,"follows, looks",446025,0,1,0.9875,10.8283,male,real,12.1
+blanket,curled up,script,446025,1,1,0.9928,9.2261,male,real,18.4
+blanket,on the back,follows,446026,0,1,0.989,10.9114,male,real,13.5
+blanket,on the back,"follows, looks",446026,0,1,0.9772,14.3987,male,real,13.4
+blanket,on the back,script,446026,0,1,0.9861,10.2301,male,real,17.4
+blanket,arms apart,follows,446027,1,1,0.9775,9.4412,female,real,13.4
+blanket,arms apart,"follows, looks",446027,1,1,0.9712,8.6822,female,real,12.3
+blanket,arms apart,script,446027,1,1,0.9699,7.1996,female,real,15.2
+blanket,knees bent,follows,446028,0,1,0.9847,11.6501,male,real,11.9
+blanket,knees bent,"follows, looks",446028,0,1,0.9858,10.8432,male,real,12.6
+blanket,knees bent,script,446028,1,1,0.9922,9.5192,male,real,15.7
+blanket,left side,follows,446029,1,1,0.9458,8.2203,female,real,10.4
+blanket,left side,"follows, looks",446029,1,1,0.973,7.3584,female,real,14.3
+blanket,left side,script,446029,1,1,0.9747,6.8159,female,real,20.6
+blanket,right side,follows,446030,1,1,0.9733,9.1933,male,real,14.0
+blanket,right side,"follows, looks",446030,1,1,0.9824,9.3864,male,real,12.7
+blanket,right side,script,446030,1,1,0.9917,9.3199,male,real,17.3
+blanket,one knee bent,follows,446031,1,1,0.999,9.7463,male,real,13.6
+blanket,one knee bent,"follows, looks",446031,1,1,0.994,9.2219,male,real,14.1
+blanket,one knee bent,script,446031,1,1,0.9894,8.9897,male,real,18.5
+blanket,curled up,follows,446032,1,1,0.9628,6.8022,female,real,15.3
+blanket,curled up,"follows, looks",446032,1,1,0.989,6.9027,female,real,13.8
+blanket,curled up,script,446032,1,1,0.9938,6.514,female,real,21.3
+blanket,on the back,follows,446033,1,1,0.9855,9.6421,female,real,12.4
+blanket,on the back,"follows, looks",446033,1,1,0.9967,7.7342,female,real,12.9
+blanket,on the back,script,446033,1,1,0.9893,7.5017,female,real,19.0
+blanket,arms apart,follows,446034,1,1,0.9976,9.2897,female,real,13.3
+blanket,arms apart,"follows, looks",446034,1,1,0.9968,9.2586,female,real,12.4
+blanket,arms apart,script,446034,1,1,0.9989,8.7541,female,real,19.3
+blanket,knees bent,follows,446035,0,1,0.9901,11.6514,male,real,13.1
+blanket,knees bent,"follows, looks",446035,0,1,0.9901,10.9541,male,real,12.3
+blanket,knees bent,script,446035,1,1,0.9959,8.3035,male,real,18.4
+blanket,left side,follows,446036,1,1,0.9785,9.258,male,real,14.8
+blanket,left side,"follows, looks",446036,1,1,0.9834,8.8932,male,real,13.6
+blanket,left side,script,446036,1,1,0.9988,9.423,male,real,18.8
+blanket,right side,follows,446037,1,1,0.9948,9.2926,male,real,11.5
+blanket,right side,"follows, looks",446037,1,1,1.0,9.0974,male,real,13.6
+blanket,right side,script,446037,1,1,0.9975,8.0195,male,real,17.7
+blanket,one knee bent,follows,446038,1,1,0.9631,9.813,female,real,11.3
+blanket,one knee bent,"follows, looks",446038,1,1,0.9638,9.8581,female,real,13.2
+blanket,one knee bent,script,446038,1,1,0.9668,8.1237,female,real,18.4
+blanket,curled up,follows,446039,1,1,0.9537,9.0449,male,real,12.2
+blanket,curled up,"follows, looks",446039,1,1,0.9754,8.6861,male,real,13.4
+blanket,curled up,script,446039,1,1,0.9652,9.8272,male,real,21.2
+blanket,on the back,follows,446040,1,1,0.9989,9.3788,female,real,9.7
+blanket,on the back,"follows, looks",446040,1,1,0.9963,8.946,female,real,12.6
+blanket,on the back,script,446040,1,1,0.987,7.7739,female,real,16.8
+blanket,arms apart,follows,446041,1,1,0.9845,8.7865,female,real,11.3
+blanket,arms apart,"follows, looks",446041,1,1,0.9778,8.8137,female,real,12.0
+blanket,arms apart,script,446041,1,1,0.975,9.2929,female,real,16.9
+blanket,knees bent,follows,446042,1,1,1.0,9.0438,female,real,12.9
+blanket,knees bent,"follows, looks",446042,1,1,0.9843,8.8607,female,real,9.9
+blanket,knees bent,script,446042,1,1,0.9855,7.0578,female,real,18.1
+blanket,left side,follows,446043,1,1,0.9485,7.9188,female,real,14.6
+blanket,left side,"follows, looks",446043,1,1,0.9928,8.292,female,real,12.8
+blanket,left side,script,446043,1,1,0.9878,7.407,female,real,19.0
+blanket,right side,follows,446044,1,1,0.9802,9.0254,female,real,13.8
+blanket,right side,"follows, looks",446044,1,1,0.9991,8.9748,female,real,9.3
+blanket,right side,script,446044,0,1,0.9888,10.4095,female,real,18.4
+blanket,one knee bent,follows,446045,1,1,0.9939,8.866,male,real,13.6
+blanket,one knee bent,"follows, looks",446045,1,1,0.9885,7.7592,male,real,13.0
+blanket,one knee bent,script,446045,1,1,0.9815,9.0459,male,real,16.5
+blanket,curled up,follows,446046,1,1,0.9434,9.3286,male,real,14.4
+blanket,curled up,"follows, looks",446046,1,1,0.984,9.7392,male,real,11.8
+blanket,curled up,script,446046,1,1,0.9818,8.6453,male,real,20.3
+blanket,on the back,follows,446047,0,1,1.0,11.6421,male,real,14.4
+blanket,on the back,"follows, looks",446047,0,1,0.9807,11.6111,male,real,13.4
+blanket,on the back,script,446047,0,1,0.9716,12.0835,male,real,17.8
+blanket,arms apart,follows,446048,1,1,0.9933,8.7167,male,real,14.0
+blanket,arms apart,"follows, looks",446048,1,1,0.97,8.9872,male,real,12.6
+blanket,arms apart,script,446048,0,1,0.9602,10.527,male,real,18.9
+blanket,knees bent,follows,446049,1,1,0.9871,8.3975,female,real,14.6
+blanket,knees bent,"follows, looks",446049,1,1,0.9793,8.5667,female,real,11.3
+blanket,knees bent,script,446049,1,1,0.9747,7.9417,female,real,18.1
+blanket,left side,follows,446050,0,1,0.9517,10.7726,male,real,14.1
+blanket,left side,"follows, looks",446050,0,1,0.989,11.8757,male,real,13.6
+blanket,left side,script,446050,1,1,0.9822,9.4749,male,real,20.3
+blanket,right side,follows,446051,0,1,0.9982,10.1055,male,real,12.1
+blanket,right side,"follows, looks",446051,1,1,0.9998,8.578,male,real,13.7
+blanket,right side,script,446051,1,1,0.9978,9.643,male,real,18.5
+blanket,one knee bent,follows,446052,0,1,0.9948,10.8455,male,real,10.0
+blanket,one knee bent,"follows, looks",446052,1,1,0.9985,9.5222,male,real,13.1
+blanket,one knee bent,script,446052,1,1,0.9969,8.7147,male,real,18.2
+blanket,curled up,follows,446053,1,1,0.9161,8.5911,female,real,14.7
+blanket,curled up,"follows, looks",446053,1,1,0.9897,7.9639,female,real,11.0
+blanket,curled up,script,446053,1,1,0.985,8.1035,female,real,21.1
+blanket,on the back,follows,446054,0,1,0.9549,11.0341,female,real,11.4
+blanket,on the back,"follows, looks",446054,1,1,0.9628,9.7653,female,real,11.9
+blanket,on the back,script,446054,1,1,0.9707,8.2835,female,real,19.1
+blanket,arms apart,follows,446055,1,1,0.9877,9.8767,female,real,12.9
+blanket,arms apart,"follows, looks",446055,1,1,0.9869,9.6771,female,real,10.9
+blanket,arms apart,script,446055,1,1,0.9728,7.9363,female,real,17.3
+blanket,knees bent,follows,446056,1,1,0.9716,9.4441,female,real,13.3
+blanket,knees bent,"follows, looks",446056,1,1,0.9938,9.3052,female,real,21.3
+blanket,knees bent,script,446056,1,1,0.9794,7.8185,female,real,18.1
+blanket,left side,follows,446057,1,1,0.9694,8.9244,female,real,24.5
+blanket,left side,"follows, looks",446057,1,1,0.9889,8.1658,female,real,12.9
+blanket,left side,script,446057,1,1,0.9892,7.8916,female,real,20.6
+blanket,right side,follows,446058,1,1,0.9968,8.8664,male,real,21.7
+blanket,right side,"follows, looks",446058,1,1,1.0,8.8275,male,real,11.2
+blanket,right side,script,446058,1,1,0.9983,8.2452,male,real,24.9
+blanket,one knee bent,follows,446059,1,1,0.9782,9.7776,female,real,18.1
+blanket,one knee bent,"follows, looks",446059,1,1,0.9991,8.939,female,real,9.9
+blanket,one knee bent,script,446059,1,1,0.969,8.824,female,real,21.1
+blanket,curled up,follows,446060,1,1,0.9132,8.1363,female,real,11.3
+blanket,curled up,"follows, looks",446060,1,1,0.9556,8.0188,female,real,10.9
+blanket,curled up,script,446060,1,1,0.9671,7.087,female,real,23.3
+blanket,on the back,follows,446061,0,1,0.9793,11.2491,male,real,11.5
+blanket,on the back,"follows, looks",446061,0,1,0.9868,10.6536,male,real,8.2
+blanket,on the back,script,446061,0,1,0.9836,10.1308,male,real,12.5
+blanket,arms apart,follows,446062,0,1,0.9785,10.4861,male,real,9.3
+blanket,arms apart,"follows, looks",446062,0,1,0.9617,10.7423,male,real,7.9
+blanket,arms apart,script,446062,0,1,0.9597,10.6301,male,real,14.6
+blanket,knees bent,follows,446063,0,1,0.9792,10.8938,male,real,9.9
+blanket,knees bent,"follows, looks",446063,1,1,0.9952,8.9789,male,real,8.2
+blanket,knees bent,script,446063,1,1,0.9854,9.118,male,real,12.9
+blanket,left side,follows,446064,1,1,0.9319,9.8167,male,real,10.9
+blanket,left side,"follows, looks",446064,0,1,0.9923,10.3594,male,real,11.5
+blanket,left side,script,446064,1,1,0.9799,9.2863,male,real,14.0
+blanket,right side,follows,446065,0,1,0.9159,10.1627,female,real,12.2
+blanket,right side,"follows, looks",446065,1,1,0.9822,8.112,female,real,10.7
+blanket,right side,script,446065,0,0,1.0,8.3693,female,real,16.0
+blanket,one knee bent,follows,446066,0,1,0.9784,10.6611,male,real,9.8
+blanket,one knee bent,"follows, looks",446066,0,1,0.9862,10.6705,male,real,10.4
+blanket,one knee bent,script,446066,1,1,0.9868,9.4965,male,real,15.4
+blanket,curled up,follows,446067,1,1,0.9553,9.0146,male,real,9.3
+blanket,curled up,"follows, looks",446067,1,1,0.9892,9.5736,male,real,12.6
+blanket,curled up,script,446067,1,1,0.9696,9.0942,male,real,16.5
+blanket,on the back,follows,446068,0,1,1.0,11.6211,male,real,10.8
+blanket,on the back,"follows, looks",446068,0,1,1.0,11.7919,male,real,10.0
+blanket,on the back,script,446068,1,1,0.9981,9.2817,male,real,13.0
+blanket,arms apart,follows,446069,1,1,0.9892,9.8321,female,real,9.9
+blanket,arms apart,"follows, looks",446069,0,1,0.9897,10.756,female,real,8.3
+blanket,arms apart,script,446069,1,1,0.9869,9.6863,female,real,12.9

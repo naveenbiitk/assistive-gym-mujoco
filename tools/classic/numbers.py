@@ -35,7 +35,7 @@ BEST = {                                                                # (task,
 
 def numbers(task, method, change=None):
     """``change``: 'speed=0.08|past=0.1' for practice."""
-    v = dict(FIRST[task], **BEST.get((task, 'follows' if method == 'gives way' else method), {}))      # the hand that gives way goes the same path as 'follows'
+    v = dict(FIRST[task], **BEST.get((task, 'follows' if method in ('gives way', 'follows, looks') else method), {}))      # the hand that gives way goes the same path as 'follows'
     v.update(BEST.get((task, method), {}))
     for m in filter(None, (change or '').split('|')):
         k, x = m.split('=')

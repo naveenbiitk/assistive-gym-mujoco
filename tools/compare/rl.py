@@ -191,7 +191,7 @@ class Policy:
         return self.hand.joints(self.senses.act)
 
     def felt(self, info):
-        self.senses.force = float(info['total_force_on_human_newtons'])
+        self.senses.force = float(info['cloth_force_on_human_newtons'])      # it learned with the force of the robot's arm added; the script does not get that, so neither does the network
 
 
 def main():

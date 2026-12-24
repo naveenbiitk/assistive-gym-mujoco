@@ -1,7 +1,7 @@
 """Blanket, towel and bib with classic control (card 390).
 
 The scenes, the robots, the cloth and the rule of each task are the tasks' own. The path is the task's own row of straight lines (carry, together or back, lower, let go)
-without what our scripts added to it: nothing looks at the cloth and nothing is changed for a kind of posture.
+without what our scripts added to it: nothing looks at the cloth (but for 'follows, looks', which is 'follows' with the scripts' look at the front edge) and nothing is changed for a kind of posture.
 """
 import dataclasses
 
@@ -20,6 +20,7 @@ WRONG = 0.02
 SCRIPT = {'blanket': 'wide|wrong=0.02|sees=0.01', 'towel': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'bib': 'shut|straps=0.2|wrong=0.02'}      # as in tools/compare/others.py (card 389)
 IDEAL = {'blanket': 'wide', 'towel': 'ours|chin=0.06', 'bib': 'shut|straps=0.2'}
 TARGETS = tuple(towel.TARGETS)
+SIMPLE = ('fixed', 'follows', 'follows, looks', 'gives way')
 
 
 def target_of(person):
@@ -45,8 +46,11 @@ def change_hands(s, method, v):
 
 
 def bed_numbers(method, v):
-    """The path's numbers as the task's ``Way``: straight lines, no look at the cloth's edge, one height for every posture."""
-    return dict(speed=v['speed'], taut=v['taut'], lay=v['lay'], spread=v['spread'], above_body=v['above'], below_head=v['before'], edge=None, back=False, ridge=None, lay_ridge=None, centre=True, wrong=0.0 if method == 'fixed' else WRONG)
+    """The path's numbers as the task's ``Way``: straight lines, no look at the cloth's edge (but for 'follows, looks'), one height for every posture."""
+    way = dict(speed=v['speed'], taut=v['taut'], lay=v['lay'], spread=v['spread'], above_body=v['above'], below_head=v['before'], edge=None, back=False, ridge=None, lay_ridge=None, centre=True, wrong=0.0 if method == 'fixed' else WRONG)
+    if method == 'follows, looks':                                      # it sees the cloth's front edge as the script does, 1 cm wrong, and stops by it (card 414)
+        way.update(edge=0.05, sees=0.01, **(dict(chin=0.06) if 'chin' in v else {}))
+    return way
 
 
 def same_for_all(area, mean):
@@ -56,7 +60,7 @@ def same_for_all(area, mean):
 
 def make_blanket(method, person, v):
     way = blanket_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['blanket'])
-    if method in ('fixed', 'follows', 'gives way'):
+    if method in SIMPLE:
         way.update(bed_numbers(method, v))
     s = blanket.Cover(person, blanket.Way(**way))
     if method == 'fixed':
@@ -67,10 +71,10 @@ def make_blanket(method, person, v):
 def make_towel(method, person, v):
     target, way = target_of(person), towel_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['towel'])
     way['length'] = way.pop('lengths', {}).get(target, towel.Way.length)
-    if method in ('fixed', 'follows', 'gives way'):
-        way.update(bed_numbers(method, v), evenly=False)
+    if method in SIMPLE:
+        way.update(bed_numbers(method, v), evenly=method == 'follows, looks')
     s = towel.Lay(person, target, towel.Way(**way))
-    if method in ('fixed', 'follows', 'gives way'):                     # the hands stop where the towel's middle would be over the part's middle; before the chin if that is nearer
+    if method in SIMPLE:                     # the hands stop where the towel's middle would be over the part's middle; before the chin if that is nearer
         a = s.area
         low, high, chin = (a.low, a.top_end, float(a.face[1].min())) if method != 'fixed' else (MEAN['towel'][target][k] for k in ('low', 'high', 'chin'))
         if method == 'fixed':
@@ -90,10 +94,10 @@ class SeenNeck:
 
 def make_bib(method, person, v):
     way = bib_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['bib'])
-    if method in ('fixed', 'follows', 'gives way'):
+    if method in SIMPLE:
         way.update(speed=v['speed'], high=v['high'], pass_by=v['beside'], down=v['down'], corridor=0.0, wrong=0.0 if method == 'fixed' else WRONG)
     s = bib.Bib(person, bib.Way(**way))
-    if method in ('fixed', 'follows', 'gives way'):
+    if method in SIMPLE:
         s.simple = np.array(MEAN['bib']['neck']) if method == 'fixed' else s.view.neck + s.off
         s.behind = v['behind']
     return s
@@ -116,11 +120,11 @@ def run_bib(s):
     bib.Seen = lambda view, off: SeenNeck(neck, real.look)
     close = s._close
 
-    def _close(step, goal, v, seen, reach):
+    def _close(step, goal, v, reach):
         s.view, off, s.off = _Room(neck[1] + s.behind - bib.TAB), s.off, np.zeros(3)
         magnet, s._magnet = s._magnet, lambda: _with(s, real, magnet)
         try:
-            return close(step, goal, v, seen, reach)
+            return close(step, goal, v, reach)
         finally:
             s.view, s.off = real, off
     s._close, collar = _close, s.collar

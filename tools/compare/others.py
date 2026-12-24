@@ -4,9 +4,10 @@ Every method takes the person to be 2 cm from where the person is, except 'scrip
 'simple path' is the first version of each task, never tuned: a fixed path from the measured places, without looking at the cloth. The classic controller of the table is 'follows' (card 390).
 """
 import importlib
+import json
 
 ARMS = ('same', 'low', 'bent', 'bent and low')                          # what the person did with the arm before the sleeve comes off
-OFF = "ours|moment=True|side='outer'|around=0.1"                       # card 354; not worse than the one before: 88 against 87 % of 141 (24 December)
+OFF = "ours|moment=True|side='outer'|around=0.1|grips=0.05"            # card 354; not worse than the one before: 88 against 87 % of 141 (24 December). The hand holds only what is within 5 cm, like the simple controllers' (card 414)
 TASKS = {
     'sleeve off': dict(module='tools.sleeve_off.run', share='rings_left', force='off_n', methods={
         'simple path': 'top|wrong=0.02', 'along the forearm': 'cuff|wrong=0.02', 'script': OFF + '|wrong=0.02', 'script, exact': OFF, 'simple path, exact': 'top'}),
@@ -17,7 +18,7 @@ TASKS = {
     'towel': dict(module='tools.towel.run', share='target_min', force='cloth_n', conds=('chest', 'middle', 'lower legs'), methods={
         'simple path': 'first|wrong=0.02', 'script': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'script, exact': 'ours|chin=0.06', 'script, does not look': 'ours|chin=0.06|wrong=0.02'}),
 }
-CLASSIC = ('nothing', 'fixed', 'follows', 'gives way')                  # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table
+CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 
 
 def classic(task, robot, cond, name, person):
@@ -56,7 +57,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = TASKS[task]['methods']
     for m in methods:
-        assert m in ways or m in CLASSIC or '|' in m or m.startswith(('net=', 'rl=')) and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
+        assert m in ways or m in CLASSIC and (m != 'follows, looks' or task in ('blanket', 'towel')) or '|' in m or m.startswith(('net=', 'rl=')) and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -76,7 +77,7 @@ def episode(job):
         r = classic(task, robot, cond, name, person)
     else:
         r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way), **more)
-    row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
+    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))
