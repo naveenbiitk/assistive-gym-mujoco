@@ -1,4 +1,10 @@
 """A planned posture of the robot's arm before it takes a sleeve off, and the gripper watched (hub card #419)."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -26,13 +32,15 @@ def test_the_quick_rooms_are_the_exact_ones(robot):
         assert np.allclose(a[:-1], b[:-1]) and (a[-1] > 0) == (b[-1] > 0)
 
 
-def test_it_plans_where_the_arm_would_touch_and_presses_nobody(monkeypatch):
-    from tools.posture.off import episode
-    from tools.sleeve_off import run as off
-    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')                    # read when the scene is built
-    monkeypatch.setattr(off, '_SCENES', {})
-    r = episode('Panda', 'bent', 'plan', 510053)                        # a practice person: the script's arm presses with 43 N
-    assert not r['error'] and r['asked'] < 2 < r['room'] and r['off_robot_n'] == 0 and r['rings_left'] == 0
+def test_it_plans_where_the_arm_would_touch_and_presses_nobody():
+    """In a process of its own: the friction is read when a scene is built, and scenes that earlier tests built stay in memory with the old one."""
+    code = 'import json; from tools.posture.off import episode; print(json.dumps(episode("Panda", "bent", "plan", 510053)))'      # a practice person: the script's arm presses with 43 N
+    root = Path(__file__).parents[2]
+    out = subprocess.run([sys.executable, '-c', code], cwd=root, env=dict(os.environ, ASSISTIVE_FRICTION='true', PYTHONPATH=str(root)), capture_output=True, text=True, timeout=600)
+    assert out.returncode == 0, out.stderr
+    r = json.loads(out.stdout.splitlines()[-1])
+    assert not r['error'] and r['asked'] < 2 and r.get('found') == 1, r
+    assert r['room'] > 2 and r['off_robot_n'] == 0 and r['rings_left'] == 0, r
 
 
 def test_the_common_command_knows_it():
