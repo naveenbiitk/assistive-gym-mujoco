@@ -5,7 +5,7 @@
     python -m tools.thick_bodies.run --summarize rows.csv
 
 Bodies: 'usual' is the scene's own draw (0.92 to 1.12 times the gym's body), '1.6' that many times thicker all over as in card 396, '1.6 shaped' the same with a neck
-and shoulders that grow as real ones do, 'real' every part from the tables in sizes.py. A way is who moves the cloth ('' the two robots, 'ideal' ideal hands) and, after |, what changes in the script.
+and shoulders that grow as real ones do, 'real' every part from the tables in sizes.py. A way is who moves the cloth ('' the two robots, 'ideal' ideal hands, 'simple' the robots with card 390's simple control, bib and blanket only) and, after |, what changes in the script.
 """
 import argparse
 import csv
@@ -21,7 +21,7 @@ from tools.blanket_cover.run import people_of                                   
 from tools.thick_bodies.sizes import body, thicker, waist                                                # noqa: E402
 
 FIELDS = ('task', 'target', 'body', 'way', 'person', 'good', 'good15', 'share', 'peak_n', 'rest_n', 'neck_n', 'face', 'face_after', 'robot_person_n', 'robots_n', 'robot_scene_n', 'grip_n', 'magnet', 'pose', 'gender', 'trunk', 'waist_cm', 'why', 'seconds_task', 'seconds', 'error')
-NEW = range(555000, 555500)                                             # card 424's, for its one test; 545000 to 545499 were card 418's and are used now
+NEW = range(563000, 563500)                                             # card 415's, for its one test; 555000 to 555499 were card 424's and are used now
 LOCKED = range(500000, 500300)
 
 
@@ -32,6 +32,8 @@ TOWEL_2 = TOWEL + '|only_high=True'                                      # the s
 IN_BED = '|in_bed=True'                                                 # card 424: the person lies in the bed
 CLEAR = '|clear=0.06'                                                   # card 424: hands and bases stay clear of a wide body
 NECK = '|lay_ridge=0.25|yields=5|fit=0.98|least=0.03|chin=0.055'         # card 424, chest only: the hands go lower beside the body and give way when the towel pulls
+HIGHER = 'over=0.1'                                                     # card 415, the bib: the straps pass the shoulders 10 cm higher and go down behind the head; 'higher' stands for it
+SOFTER = '|spread=-0.08|taut=0.0|bed_down=0.12|above_body=0.25'                                                # card 415, the blanket: the hands come together while they go down; 'softer' stands for it with ``lies``
 CUT = '|notch=(0.10,0.1,0.3)'                                           # card 424, chest only: a cut-out for the neck, 10 cm deep, 20 to 60 cm wide
 
 
@@ -42,6 +44,10 @@ def words(way, target):
     full['cut2'] = full['clear2'] + (NECK + CUT if target == 'chest' else '')
     if target == 'blanket':                                             # the lighter blanket of card 411
         full = {'light': 'density=0.2', 'bed2': 'density=0.2' + IN_BED, 'clear2': 'density=0.2' + IN_BED + CLEAR, 'down2': 'density=0.2|bed_down=0.25|only_high=True' + IN_BED + CLEAR}
+    if target in ('bib', 'blanket'):                                    # card 415: friction of dry and of moist skin; the common script's own blanket of 0.32 kg per square metre
+        full.update(dry='friction=0.45', moist='friction=0.65', wet='friction=0.9', higher=HIGHER, lies=(IN_BED + CLEAR)[1:], softer=(IN_BED + CLEAR + SOFTER)[1:])
+        for k in ('dry', 'moist', 'wet', 'higher', 'lies', 'softer'):
+            way = way.replace(k, full[k])
     full['after'] = TOWEL
     for k in ('after2', 'bed2', 'clear2', 'low2', 'cut2', 'light', 'down2', 'after'):
         way = way.replace(k, full.get(k, k))
@@ -69,12 +75,37 @@ def of_body(name, seed, p):
     return '|thick=%s' % times + ('|body=%s' % (thicker(float(times)),) if shaped else ''), float(times)
 
 
+def simple_text():
+    """Card 390's tuned simple control for the blanket: straight lines through the measured places, no look at the cloth."""
+    from tools.classic.beds import bed_numbers
+    from tools.classic.numbers import numbers
+    v = bed_numbers('follows', numbers('blanket', 'follows'))
+    return ''.join('|%s=%r' % (k, x) for k, x in dict(v, sees=None).items())
+
+
+def simple_bib(seed, way):
+    """The same for the bib."""
+    from tools.bib_place.scene import Bib, Way
+    from tools.classic import beds
+    from tools.classic.numbers import numbers
+    v = numbers('bib', 'follows')
+    way.update(speed=v['speed'], high=v['high'], pass_by=v['beside'], down=v['down'], corridor=0.0, wrong=beds.WRONG)
+    s = Bib(seed, Way(**way))
+    s.simple, s.behind = s.view.neck + s.off, v['behind']
+
+    def run(watch=None):
+        del s.run                                                        # from here on the scene's own, which run_bib calls
+        return beds.run_bib(s)
+    s.run = run
+    return s
+
+
 def scene_of(task, target, name, way, seed):
     from tools.compare.others import TASKS
     who, _, extra = words(way, target or task).partition('|')
     p = person_of(task, seed)
     more, trunk = of_body(name, seed, p)
-    text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more
+    text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + (simple_text() if who == 'simple' and task == 'blanket' else '') + ('|' + extra if extra else '') + more
     if task == 'towel':
         from tools.towel import run
         from tools.towel.scene import Lay, Way
@@ -88,7 +119,7 @@ def scene_of(task, target, name, way, seed):
     else:
         from tools.bib_place import run
         from tools.bib_place.scene import Bib, Way
-        s = Bib(seed, Way(**run.way_of(text)))
+        s = Bib(seed, Way(**run.way_of(text))) if who != 'simple' else simple_bib(seed, run.way_of(text))
     if who == 'ideal':
         from tools.thick_bodies.hands import ideal
         ideal(s, 'towel' if task == 'blanket' else task)
@@ -142,7 +173,7 @@ def main():
     a.add_argument('--bodies', default='usual;1.3;1.6;real')
     a.add_argument('--ways', default='|')
     a.add_argument('--workers', type=int, default=4)
-    a.add_argument('--test', action='store_true', help='the one test: only this may run people 555000 to 555499')
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 563000 to 563499')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()
