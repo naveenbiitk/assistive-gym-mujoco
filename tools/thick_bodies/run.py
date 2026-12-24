@@ -28,6 +28,9 @@ LOCKED = range(500000, 500300)
 TOWEL = 'bed_down=0.25|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'      # the repair of the towel; 'after' stands for it
 
 
+TOWEL_2 = TOWEL + '|only_high=True'                                      # the second test's; 'after2' stands for it
+
+
 def person_of(task, seed):
     if task == 'bib':
         from tools.bib_place.scene import person
@@ -51,7 +54,7 @@ def of_body(name, seed, p):
 
 def scene_of(task, target, name, way, seed):
     from tools.compare.others import TASKS
-    who, _, extra = way.replace('after', TOWEL).partition('|')
+    who, _, extra = way.replace('after2', TOWEL_2).replace('after', TOWEL).partition('|')
     p = person_of(task, seed)
     more, trunk = of_body(name, seed, p)
     text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more

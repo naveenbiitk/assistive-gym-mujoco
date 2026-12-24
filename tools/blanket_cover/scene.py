@@ -76,6 +76,7 @@ class Way:
     follow: float = 0.0                    # it goes on looking at the cloth's edge while the hands go down, and they go on by up to this much (m) when the edge slides back from where it stopped (card 418)
     early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
+    only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
     body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
@@ -300,7 +301,7 @@ class Cover:
             sim.forward()
             top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
             missing = top + (w.above_body or 0.0) - HIGHEST
-            self.low = float(min(missing, w.bed_down)) if missing >= 0.05 else 0.0      # for less than 5 cm nobody moves a bed
+            self.low = float(min(missing, w.bed_down)) if (top > HIGHEST - 0.03 if w.only_high else missing >= 0.05) else 0.0      # for less than 5 cm nobody moves a bed
             for b in range(1, m.nbody):
                 if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):
                     m.body_pos[b, 2] -= self.low

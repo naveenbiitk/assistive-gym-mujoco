@@ -64,6 +64,8 @@ class Lay(Cover):
         if way.fit is not None and way.chin is not None:
             y, chin = np.broadcast_to(self.area.y, self.area.goal.shape)[self.area.goal], float(self.area.face[1].min())
             self.way = replace(self.way, chin=float(np.clip(chin - np.quantile(y, way.fit), 0.005, way.chin)))
+        if way.only_high and target == 'middle' and not self.low:       # the longest towel, no chin and no far end near: with the bed where it was, it goes as before
+            self.way = replace(self.way, follow=0.0, early=0.0)
         if way.evenly:                                                  # the same free piece of towel at both ends of the target
             self.way = replace(self.way, edge=-max(0.0, (way.length - (self.area.top_end - self.area.low)) / 2))
 
