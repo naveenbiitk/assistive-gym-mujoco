@@ -85,7 +85,7 @@ def episode(job, watch=None):
         return told.episode(job, watch)
     kept, made, old = {}, [], told.method
 
-    def method(_, u, way, p):
+    def method(_, u, way, p, robot=''):
         made.append(Seeing(u, old('script', u, way, p), p, **WAYS[name]))
         return made[0]
     told.method, told.SCRIPTS[name] = method, ''

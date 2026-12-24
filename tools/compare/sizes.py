@@ -48,6 +48,13 @@ def scene(robot, cond, person):
     return name
 
 
+def start():
+    """What the way of the sleeve's start gets behind it. The gym seats a thick person with the arm inside the trunk (up to 7 cm); in the first second the arm jumps out, up to 18 cm, after the
+    robot has taken its place for where the arm was (seen on card 421). With 'settle' the arm comes to rest
+    beside the trunk before the robot looks, and the person holds it there."""
+    return '|settle=1' if chosen() == REAL else ''
+
+
 def finer(step):
     """Another physics step (s) for this process, before any scene is built; a control step stays 0.1 s."""
     if not step:

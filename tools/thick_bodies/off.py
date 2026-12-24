@@ -53,11 +53,11 @@ def scene_new(robot, cond):
 
 def put_on_new(robot, cond):
     def put_on(u, person, watch=None):
-        from tools.compare import sleeve
+        from tools.compare import sizes, sleeve
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
-        env, way, _ = script.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
+        env, way, _ = script.begin(robot, cond, sleeve.OURS + '|healthy=1' + sizes.start(), person, script.HAND)
         assert env.unwrapped is u
         u.human.before = np.array(u.human.target_angles, float)
         later, m, trail, peak = PathTeacher(u, **PATHS[ON]), script.teacher_with(u, script.HAND, way, person), [], 0.0

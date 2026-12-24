@@ -75,8 +75,8 @@ def method(name, u, way, person, robot=''):
 
 def start(robot, cond, person, name='script'):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts."""
-    from tools.compare.sizes import scene
-    env, way, size = begin(robot, scene(robot, cond, person), OURS, person, HAND)
+    from tools.compare import sizes
+    env, way, size = begin(robot, sizes.scene(robot, cond, person), OURS + sizes.start(), person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])
