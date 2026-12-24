@@ -1,0 +1,1201 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+sleeve on,Baxter,posture-,posture=plan,590000,1,1,0.748,9.08,300,,9.08,0.0,female,47.6,108,,real,real,,,37,29.9,90.3,9
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590000,1,1,0.88,7.07,300,,7.07,0.0,female,47.6,26,,real,real,,,37,29.9,90.3,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590000,1,1,0.892,6.56,300,,6.56,0.0,female,47.6,36,,real,real,,,37,29.9,90.3,11
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590000,1,1,0.748,9.08,300,,9.08,0.0,female,47.6,108,,real,real,,,37,29.9,90.3,10
+sleeve on,Jaco,posture-,posture=plan,590001,1,1,0.721,9.96,300,,9.96,0.0,male,52.9,99,,real,real,,,40,33.2,97.6,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590001,1,1,0.766,7.85,300,,7.85,0.0,male,52.9,21,,real,real,,,40,33.2,97.6,11
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590001,1,1,0.877,8.39,300,,8.39,0.0,male,52.9,21,,real,real,,,40,33.2,97.6,13
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590001,1,1,0.702,9.96,300,,9.96,0.0,male,52.9,99,,real,real,,,40,33.2,97.6,9
+sleeve on,PR2,posture-,posture=plan,590002,1,1,0.901,9.1,300,,9.1,0.0,female,48.3,112,,real,real,,,41,30.3,92.3,10
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590002,1,1,0.841,6.06,300,,6.06,0.0,female,48.3,30,,real,real,,,41,30.3,92.3,8
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590002,1,1,0.879,6.56,300,,6.56,0.0,female,48.3,49,,real,real,,,41,30.3,92.3,12
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590002,1,1,0.877,9.1,300,,9.1,0.0,female,48.3,112,,real,real,,,41,30.3,92.3,10
+sleeve on,Panda,posture-,posture=plan,590003,0,0,0.0,0.12,300,,0.12,0.0,female,60.3,45,,real,real,,,85,37.9,116.5,36
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590003,0,0,0.0,5.84,300,,5.84,0.0,female,60.3,102,,real,real,,,85,37.9,116.5,18
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590003,0,0,0.0,5.73,300,,5.73,0.0,female,60.3,42,,real,real,,,85,37.9,116.5,8
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590003,0,0,0.0,9.9,300,,9.9,0.0,female,60.3,98,,real,real,,,85,37.9,116.5,15
+sleeve on,Sawyer,posture-,posture=plan,590004,1,1,0.707,9.33,300,,9.33,0.0,male,52.5,138,,real,real,,,39,33.0,97.6,9
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590004,1,1,0.833,6.01,300,,6.01,0.0,male,52.5,26,,real,real,,,39,33.0,97.6,9
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590004,1,1,0.806,6.8,300,,6.8,0.0,male,52.5,18,,real,real,,,39,33.0,97.6,11
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590004,1,1,0.694,9.33,300,,9.33,0.0,male,52.5,138,,real,real,,,39,33.0,97.6,9
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590005,0,0,0.0,15.9,300,,15.9,0.0,male,57.6,174,,real,real,,,66,36.2,108.2,52
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590005,0,0,0.0,0.14,300,,0.14,0.0,male,57.6,169,,real,real,,,66,36.2,108.2,55
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590005,0,0,0.0,0.18,300,,0.18,0.0,male,57.6,14,,real,real,,,66,36.2,108.2,52
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590005,0,0,0.0,15.85,300,,15.85,0.0,male,57.6,176,,real,real,,,66,36.2,108.2,130
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590006,0,0,0.587,9.33,300,,9.33,0.0,male,49.9,210,,real,real,,,24,31.3,91.6,12
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590006,1,1,0.756,2.23,300,,2.23,0.0,male,49.9,104,,real,real,,,24,31.3,91.6,9
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590006,1,1,0.87,3.87,300,,3.87,0.0,male,49.9,14,,real,real,,,24,31.3,91.6,10
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590006,0,0,0.406,9.39,300,,9.39,0.0,male,49.9,208,,real,real,,,24,31.3,91.6,13
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590007,1,1,0.729,9.25,300,,9.25,0.0,male,43.9,121,,real,real,,,5,27.6,77.9,20
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590007,1,1,0.764,1.98,300,,1.98,0.0,male,43.9,21,,real,real,,,5,27.6,77.9,5
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590007,1,1,0.705,1.65,300,,1.65,0.0,male,43.9,21,,real,real,,,5,27.6,77.9,6
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590007,1,1,0.707,9.4,300,,9.4,0.0,male,43.9,116,,real,real,,,5,27.6,77.9,8
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590008,0,0,0.393,9.69,300,,9.69,0.0,male,47.7,182,,real,real,,,16,30.0,86.3,21
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590008,1,1,0.765,1.89,300,,1.89,0.0,male,47.7,100,,real,real,,,16,30.0,86.3,7
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590008,1,1,0.73,2.85,300,,2.85,0.0,male,47.7,26,,real,real,,,16,30.0,86.3,8
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590008,0,0,0.386,9.68,300,,9.68,0.0,male,47.7,123,,real,real,,,16,30.0,86.3,11
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590009,1,1,0.708,6.78,300,,6.78,0.0,female,39.4,115,,real,real,,,1,24.8,73.0,7
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590009,1,1,0.769,7.45,300,,7.45,0.0,female,39.4,16,,real,real,,,1,24.8,73.0,6
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590009,1,1,0.872,4.94,300,,4.94,0.0,female,39.4,15,,real,real,,,1,24.8,73.0,6
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590009,1,1,0.701,6.56,300,,6.56,0.0,female,39.4,108,,real,real,,,1,24.8,73.0,6
+sleeve on,Baxter,nominal,posture=plan,590010,1,1,0.728,5.82,300,,5.82,0.0,female,47.9,112,,real,real,,,39,30.1,91.6,8
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590010,1,1,0.807,2.16,300,,2.16,0.0,female,47.9,60,,real,real,,,39,30.1,91.6,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590010,1,1,0.874,3.03,300,,3.03,0.0,female,47.9,22,,real,real,,,39,30.1,91.6,11
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590010,1,1,0.72,5.86,300,,5.86,0.0,female,47.9,116,,real,real,,,39,30.1,91.6,8
+sleeve on,Jaco,nominal,posture=plan,590011,1,1,0.676,4.43,300,,4.43,0.0,female,51.8,125,,real,real,,,56,32.6,99.3,12
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590011,1,1,0.799,2.23,300,,2.23,0.0,female,51.8,36,,real,real,,,56,32.6,99.3,7
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590011,1,1,0.832,1.86,300,,1.86,0.0,female,51.8,32,,real,real,,,56,32.6,99.3,8
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590011,1,1,0.69,4.01,300,,4.01,0.0,female,51.8,115,,real,real,,,56,32.6,99.3,7
+sleeve on,PR2,nominal,posture=plan,590012,1,1,0.71,7.49,300,,7.49,0.0,female,60.0,114,,real,real,,,84,37.7,116.5,14
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590012,1,1,0.857,9.1,300,,9.1,0.0,female,60.0,288,,real,real,,,84,37.7,116.5,15
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590012,1,1,0.775,4.87,300,,4.87,0.0,female,60.0,20,,real,real,,,84,37.7,116.5,18
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590012,1,1,0.717,7.24,300,,7.24,0.0,female,60.0,112,,real,real,,,84,37.7,116.5,14
+sleeve on,Panda,nominal,posture=plan,590013,1,1,0.9,7.85,300,,7.85,0.0,female,46.9,173,,real,real,,,34,29.4,88.9,13
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590013,1,1,0.697,3.47,300,,3.47,0.0,female,46.9,45,,real,real,,,34,29.4,88.9,6
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590013,1,1,0.73,3.23,300,,3.23,0.0,female,46.9,22,,real,real,,,34,29.4,88.9,9
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590013,1,1,0.879,8.1,300,,8.1,0.0,female,46.9,197,,real,real,,,34,29.4,88.9,10
+sleeve on,Sawyer,nominal,posture=plan,590014,1,1,0.693,4.75,300,,4.75,0.0,male,43.9,124,,real,real,,,4,27.6,77.9,11
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590014,1,1,0.808,2.86,300,,2.86,0.0,male,43.9,56,,real,real,,,4,27.6,77.9,12
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590014,1,1,0.827,2.37,300,,2.37,0.0,male,43.9,21,,real,real,,,4,27.6,77.9,9
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590014,1,1,0.7,4.34,300,,4.34,0.0,male,43.9,114,,real,real,,,4,27.6,77.9,7
+sleeve on,Baxter,small,posture=plan,590015,0,0,0.0,9.74,300,,9.74,0.0,female,65.3,275,,real,real,,,92,41.0,124.8,10
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590015,0,1,0.85,14.38,300,,14.38,0.0,female,65.3,290,,real,real,,,92,41.0,124.8,14
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590015,1,1,0.9,7.66,300,,7.66,0.0,female,65.3,292,,real,real,,,92,41.0,124.8,18
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590015,0,0,0.0,9.11,300,,9.11,0.0,female,65.3,223,,real,real,,,92,41.0,124.8,11
+sleeve on,Jaco,small,posture=plan,590016,1,1,0.87,5.1,300,,5.1,0.0,female,54.3,173,,real,real,,,67,34.1,104.8,8
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590016,1,1,0.738,5.91,300,,5.91,0.0,female,54.3,50,,real,real,,,67,34.1,104.8,21
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590016,1,1,0.737,2.09,300,,2.09,0.0,female,54.3,27,,real,real,,,67,34.1,104.8,6
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590016,1,1,0.705,5.13,300,,5.13,0.0,female,54.3,171,,real,real,,,67,34.1,104.8,13
+sleeve on,PR2,small,posture=plan,590017,1,1,0.925,7.79,300,,7.79,0.0,male,54.2,172,,real,real,,,47,34.0,100.7,9
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590017,1,1,0.788,4.65,300,,4.65,0.0,male,54.2,40,,real,real,,,47,34.0,100.7,11
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590017,1,1,0.79,4.17,300,,4.17,0.0,male,54.2,25,,real,real,,,47,34.0,100.7,13
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590017,1,1,0.83,8.0,300,,8.0,0.0,male,54.2,170,,real,real,,,47,34.0,100.7,8
+sleeve on,Panda,small,posture=plan,590018,0,0,0.224,18.9,300,,4.93,18.9,female,57.2,78,,real,real,,,77,35.9,110.3,99
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590018,0,0,0.297,3.29,300,,3.29,0.0,female,57.2,251,,real,real,,,77,35.9,110.3,10
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590018,1,1,0.714,4.04,300,,4.04,0.0,female,57.2,62,,real,real,,,77,35.9,110.3,10
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590018,0,0,0.32,4.48,300,,4.48,0.0,female,57.2,177,,real,real,,,77,35.9,110.3,9
+sleeve on,Sawyer,small,posture=plan,590019,1,1,0.914,9.03,300,,9.03,0.0,male,61.1,188,,real,real,,,80,38.4,115.8,28
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590019,1,1,0.879,5.66,300,,5.66,0.0,male,61.1,54,,real,real,,,80,38.4,115.8,51
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590019,1,1,0.799,3.48,300,,3.48,0.0,male,61.1,31,,real,real,,,80,38.4,115.8,31
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590019,0,0,0.385,6.97,300,,6.97,0.0,male,61.1,197,,real,real,,,80,38.4,115.8,40
+sleeve on,Baxter,large,posture=plan,590020,0,0,0.0,9.84,300,,9.84,0.0,female,67.1,285,,real,real,,,94,42.2,129.0,10
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590020,0,1,0.803,13.99,300,,13.99,0.0,female,67.1,293,,real,real,,,94,42.2,129.0,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590020,1,1,0.849,6.23,300,,6.23,0.0,female,67.1,27,,real,real,,,94,42.2,129.0,12
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590020,0,0,0.0,9.38,300,,9.38,0.0,female,67.1,155,,real,real,,,94,42.2,129.0,11
+sleeve on,Jaco,large,posture=plan,590021,1,1,0.669,3.05,300,,3.05,0.0,female,46.9,124,,real,real,,,34,29.4,89.6,5
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590021,1,1,0.788,3.43,300,,3.43,0.0,female,46.9,21,,real,real,,,34,29.4,89.6,6
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590021,1,1,0.751,5.0,300,,5.0,0.0,female,46.9,21,,real,real,,,34,29.4,89.6,7
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590021,1,1,0.671,2.74,300,,2.74,0.0,female,46.9,111,,real,real,,,34,29.4,89.6,5
+sleeve on,PR2,large,posture=plan,590022,1,1,0.682,4.45,300,,4.45,0.0,female,48.3,135,,real,real,,,41,30.3,92.3,6
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590022,0,1,0.749,10.16,300,,10.16,0.0,female,48.3,18,,real,real,,,41,30.3,92.3,7
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590022,1,1,0.823,5.44,300,,5.44,0.0,female,48.3,17,,real,real,,,41,30.3,92.3,6
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590022,1,1,0.687,4.4,300,,4.4,0.0,female,48.3,138,,real,real,,,41,30.3,92.3,7
+sleeve on,Panda,large,posture=plan,590023,1,1,0.714,8.33,300,,8.33,0.0,male,54.6,177,,real,real,,,50,34.3,101.4,36
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590023,1,1,0.696,3.96,300,,3.96,0.0,male,54.6,217,,real,real,,,50,34.3,101.4,10
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590023,1,1,0.72,2.9,300,,2.9,0.0,male,54.6,16,,real,real,,,50,34.3,101.4,13
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590023,1,1,0.724,8.22,300,,8.22,0.0,male,54.6,164,,real,real,,,50,34.3,101.4,13
+sleeve on,Sawyer,large,posture=plan,590024,0,0,0.0,12.07,300,,12.07,0.0,female,67.8,285,,real,real,,,99,42.6,129.7,69
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590024,0,0,0.941,16.49,300,,16.49,0.0,female,67.8,219,,real,real,,,99,42.6,129.7,65
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590024,0,1,0.964,10.74,300,,10.74,0.0,female,67.8,20,,real,real,,,99,42.6,129.7,67
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590024,0,0,0.0,10.93,300,,10.93,0.0,female,67.8,115,,real,real,,,99,42.6,129.7,66
+sleeve on,Baxter,posture+,posture=plan,590025,0,0,0.396,9.19,300,,9.19,0.0,female,60.3,204,,real,real,,,85,37.9,116.5,52
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590025,0,0,0.0,2.66,300,,2.66,0.0,female,60.3,42,,real,real,,,85,37.9,116.5,50
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590025,1,1,0.83,7.05,300,,7.05,0.0,female,60.3,34,,real,real,,,85,37.9,116.5,53
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590025,0,0,0.304,8.14,300,,8.14,0.0,female,60.3,250,,real,real,,,85,37.9,116.5,57
+sleeve on,Jaco,posture+,posture=plan,590026,1,1,0.67,6.28,300,,6.28,0.0,female,54.0,122,,real,real,,,65,33.9,104.1,28
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590026,0,0,0.501,10.13,300,,10.13,0.0,female,54.0,176,,real,real,,,65,33.9,104.1,19
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590026,0,0,0.526,2.86,300,,2.86,0.0,female,54.0,296,,real,real,,,65,33.9,104.1,14
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590026,1,1,0.721,5.55,300,,5.55,0.0,female,54.0,116,,real,real,,,65,33.9,104.1,18
+sleeve on,PR2,posture+,posture=plan,590027,1,1,0.678,4.21,300,,4.21,0.0,female,45.8,124,,real,real,,,28,28.8,86.8,5
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590027,1,1,0.715,2.39,300,,2.39,0.0,female,45.8,28,,real,real,,,28,28.8,86.8,5
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590027,1,1,0.735,1.87,300,,1.87,0.0,female,45.8,31,,real,real,,,28,28.8,86.8,13
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590027,1,1,0.681,3.84,300,,3.84,0.0,female,45.8,114,,real,real,,,28,28.8,86.8,6
+sleeve on,Panda,posture+,posture=plan,590028,1,1,0.671,2.73,300,,2.73,0.0,female,41.5,174,,real,real,,,11,26.1,77.8,18
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590028,1,1,0.755,1.16,300,,1.16,0.0,female,41.5,33,,real,real,,,11,26.1,77.8,6
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590028,1,1,0.753,2.12,300,,2.12,0.0,female,41.5,30,,real,real,,,11,26.1,77.8,7
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590028,1,1,0.677,3.0,300,,3.0,0.0,female,41.5,148,,real,real,,,11,26.1,77.8,7
+sleeve on,Sawyer,posture+,posture=plan,590029,1,1,0.759,9.88,300,,9.88,0.0,male,67.5,203,,real,real,,,94,42.4,130.9,11
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590029,0,0,0.0,16.64,300,,16.64,0.0,male,67.5,23,,real,real,,,94,42.4,130.9,5
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590029,0,0,0.0,7.43,300,,7.43,0.0,male,67.5,124,,real,real,,,94,42.4,130.9,5
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590029,0,0,0.265,9.08,300,,9.08,0.0,male,67.5,220,,real,real,,,94,42.4,130.9,11
+sleeve on,Baxter,posture-,posture=plan,590030,0,0,0.363,10.05,300,,10.05,0.0,female,57.5,243,,real,real,,,77,36.1,111.0,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590030,1,1,0.918,6.78,300,,6.78,0.0,female,57.5,39,,real,real,,,77,36.1,111.0,15
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590030,1,1,0.797,3.84,300,,3.84,0.0,female,57.5,19,,real,real,,,77,36.1,111.0,13
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590030,0,0,0.0,8.99,300,,8.99,0.0,female,57.5,162,,real,real,,,77,36.1,111.0,17
+sleeve on,Jaco,posture-,posture=plan,590031,1,1,0.701,9.17,300,,9.17,0.0,female,46.1,113,,real,real,,,30,29.0,87.5,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590031,1,1,0.808,4.57,300,,4.57,0.0,female,46.1,41,,real,real,,,30,29.0,87.5,9
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590031,1,1,0.774,5.99,300,,5.99,0.0,female,46.1,23,,real,real,,,30,29.0,87.5,6
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590031,1,1,0.702,9.17,300,,9.17,0.0,female,46.1,113,,real,real,,,30,29.0,87.5,9
+sleeve on,PR2,posture-,posture=plan,590032,1,1,0.715,9.14,300,,9.14,0.0,female,45.8,111,,real,real,,,28,28.8,86.8,8
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590032,1,1,0.808,9.41,300,,9.41,0.0,female,45.8,25,,real,real,,,28,28.8,86.8,12
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590032,0,1,0.874,11.1,300,,11.1,0.0,female,45.8,53,,real,real,,,28,28.8,86.8,14
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590032,1,1,0.708,9.14,300,,9.14,0.0,female,45.8,111,,real,real,,,28,28.8,86.8,9
+sleeve on,Panda,posture-,posture=plan,590033,0,0,0.0,1.33,300,,1.33,0.0,male,56.8,192,,real,real,,,61,35.7,106.0,19
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590033,0,0,0.0,4.25,300,,4.25,0.0,male,56.8,25,,real,real,,,61,35.7,106.0,9
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590033,0,0,0.0,5.38,300,,5.38,0.0,male,56.8,44,,real,real,,,61,35.7,106.0,9
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590033,0,0,0.0,9.54,300,,9.54,0.0,male,56.8,119,,real,real,,,61,35.7,106.0,13
+sleeve on,Sawyer,posture-,posture=plan,590034,0,0,0.236,9.79,300,,9.79,0.0,male,60.2,165,,real,real,,,78,37.8,114.3,11
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590034,1,1,0.839,6.49,300,,6.49,0.0,male,60.2,293,,real,real,,,78,37.8,114.3,12
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590034,1,1,0.847,7.57,300,,7.57,0.0,male,60.2,32,,real,real,,,78,37.8,114.3,15
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590034,0,0,0.244,10.21,300,,10.21,0.0,male,60.2,109,,real,real,,,78,37.8,114.3,12
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590035,0,0,0.0,80.12,300,,17.09,63.03,female,67.8,131,,real,real,,,100,42.6,129.7,8
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590035,0,0,0.0,65.68,300,,4.33,65.66,female,67.8,37,,real,real,,,100,42.6,129.7,3
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590035,0,0,0.0,97.1,300,,42.16,97.1,female,67.8,82,,real,real,,,100,42.6,129.7,5
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590035,0,0,0.0,60.1,300,,17.43,47.97,female,67.8,106,,real,real,,,100,42.6,129.7,5
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590036,1,1,0.734,9.08,300,,9.08,0.0,female,52.5,131,,real,real,,,60,33.0,101.3,11
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590036,1,1,0.864,2.72,300,,2.72,0.0,female,52.5,107,,real,real,,,60,33.0,101.3,12
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590036,1,1,0.792,2.12,300,,2.12,0.0,female,52.5,100,,real,real,,,60,33.0,101.3,9
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590036,1,1,0.705,8.9,300,,8.9,0.0,female,52.5,112,,real,real,,,60,33.0,101.3,11
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590037,1,1,0.691,4.55,300,,4.55,0.0,female,51.5,114,,real,real,,,55,32.3,99.3,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590037,1,1,0.855,6.11,300,,6.11,0.0,female,51.5,94,,real,real,,,55,32.3,99.3,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590037,1,1,0.754,5.72,300,,5.72,0.0,female,51.5,96,,real,real,,,55,32.3,99.3,9
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590037,1,1,0.722,4.27,300,,4.27,0.0,female,51.5,113,,real,real,,,55,32.3,99.3,15
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590038,0,0,0.0,9.16,300,,9.16,0.0,male,63.6,274,,real,real,,,87,40.0,121.1,45
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590038,0,0,0.0,30.85,300,,1.43,30.54,male,63.6,89,,real,real,,,87,40.0,121.1,18
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590038,1,1,0.628,5.55,300,,5.55,0.0,male,63.6,296,,real,real,,,87,40.0,121.1,19
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590038,0,0,0.0,7.39,300,,7.39,0.0,male,63.6,137,,real,real,,,87,40.0,121.1,13
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590039,1,1,0.757,9.23,300,,9.23,0.0,female,44.7,109,,real,real,,,24,28.1,84.7,9
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590039,1,1,0.744,4.44,300,,4.44,0.0,female,44.7,17,,real,real,,,24,28.1,84.7,10
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590039,1,1,0.834,6.8,300,,6.8,0.0,female,44.7,30,,real,real,,,24,28.1,84.7,6
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590039,1,1,0.749,9.23,300,,9.23,0.0,female,44.7,109,,real,real,,,24,28.1,84.7,8
+sleeve on,Baxter,nominal,posture=plan,590040,1,1,0.688,1.23,300,,1.23,0.0,female,39.4,111,,real,real,,,1,24.8,73.0,4
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590040,1,1,0.824,1.31,300,,1.31,0.0,female,39.4,26,,real,real,,,1,24.8,73.0,5
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590040,1,1,0.744,1.03,300,,1.03,0.0,female,39.4,25,,real,real,,,1,24.8,73.0,6
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590040,1,1,0.676,1.23,300,,1.23,0.0,female,39.4,111,,real,real,,,1,24.8,73.0,4
+sleeve on,Jaco,nominal,posture=plan,590041,1,1,0.766,8.46,300,,8.46,0.0,female,61.4,196,,real,real,,,87,38.6,118.6,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590041,0,0,0.557,6.88,300,,6.88,0.0,female,61.4,290,,real,real,,,87,38.6,118.6,16
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590041,1,1,0.847,3.51,300,,3.51,0.0,female,61.4,28,,real,real,,,87,38.6,118.6,25
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590041,1,1,0.735,8.82,300,,8.82,0.0,female,61.4,171,,real,real,,,87,38.6,118.6,23
+sleeve on,PR2,nominal,posture=plan,590042,1,1,0.691,5.24,300,,5.24,0.0,male,47.7,115,,real,real,,,15,30.0,86.3,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590042,1,1,0.769,2.25,300,,2.25,0.0,male,47.7,27,,real,real,,,15,30.0,86.3,11
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590042,1,1,0.753,1.58,300,,1.58,0.0,male,47.7,25,,real,real,,,15,30.0,86.3,7
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590042,1,1,0.686,5.39,300,,5.39,0.0,male,47.7,113,,real,real,,,15,30.0,86.3,6
+sleeve on,Panda,nominal,posture=plan,590043,1,1,0.78,6.51,300,,6.51,0.0,male,51.2,153,,real,real,,,33,32.2,94.6,23
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590043,1,1,0.741,5.86,300,,5.86,0.0,male,51.2,22,,real,real,,,33,32.2,94.6,8
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590043,1,1,0.817,4.68,300,,4.68,0.0,male,51.2,37,,real,real,,,33,32.2,94.6,11
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590043,1,1,0.707,4.06,300,,4.06,0.0,male,51.2,115,,real,real,,,33,32.2,94.6,7
+sleeve on,Sawyer,nominal,posture=plan,590044,0,0,0.501,13.72,300,,13.72,0.0,female,61.8,298,,real,real,,,87,38.8,118.6,10
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590044,1,1,0.827,8.01,300,,8.01,0.0,female,61.8,258,,real,real,,,87,38.8,118.6,11
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590044,1,1,0.789,5.71,300,,5.71,0.0,female,61.8,14,,real,real,,,87,38.8,118.6,11
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590044,0,0,0.362,9.03,300,,9.03,0.0,female,61.8,245,,real,real,,,87,38.8,118.6,9
+sleeve on,Baxter,small,posture=plan,590045,1,1,0.695,5.37,300,,5.37,0.0,female,47.9,123,,real,real,,,39,30.1,91.6,7
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590045,1,1,0.742,3.11,300,,3.11,0.0,female,47.9,19,,real,real,,,39,30.1,91.6,10
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590045,1,1,0.835,2.48,300,,2.48,0.0,female,47.9,18,,real,real,,,39,30.1,91.6,7
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590045,1,1,0.691,5.07,300,,5.07,0.0,female,47.9,113,,real,real,,,39,30.1,91.6,7
+sleeve on,Jaco,small,posture=plan,590046,1,1,0.814,5.72,300,,5.72,0.0,female,46.5,164,,real,real,,,32,29.2,88.9,8
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590046,1,1,0.797,3.74,300,,3.74,0.0,female,46.5,22,,real,real,,,32,29.2,88.9,14
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590046,1,1,0.735,1.37,300,,1.37,0.0,female,46.5,22,,real,real,,,32,29.2,88.9,11
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590046,1,1,0.768,5.78,300,,5.78,0.0,female,46.5,166,,real,real,,,32,29.2,88.9,10
+sleeve on,PR2,small,posture=plan,590047,0,0,0.475,10.35,300,,10.35,0.0,male,55.9,265,,real,real,,,57,35.1,104.4,40
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590047,1,1,0.823,4.64,300,,4.64,0.0,male,55.9,40,,real,real,,,57,35.1,104.4,42
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590047,1,1,0.843,5.11,300,,5.11,0.0,male,55.9,17,,real,real,,,57,35.1,104.4,45
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590047,0,0,0.419,9.4,300,,9.4,0.0,male,55.9,232,,real,real,,,57,35.1,104.4,41
+sleeve on,Panda,small,posture=plan,590048,1,1,0.679,5.68,300,,5.68,0.0,female,56.1,255,,real,real,,,74,35.2,108.2,41
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590048,0,0,0.435,6.43,300,,6.43,0.0,female,56.1,297,,real,real,,,74,35.2,108.2,12
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590048,1,1,0.71,3.19,300,,3.19,0.0,female,56.1,44,,real,real,,,74,35.2,108.2,11
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590048,1,1,0.643,6.56,300,,6.56,0.0,female,56.1,112,,real,real,,,74,35.2,108.2,8
+sleeve on,Sawyer,small,posture=plan,590049,1,1,0.694,5.88,300,,5.88,0.0,female,52.5,134,,real,real,,,59,33.0,101.3,8
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590049,1,1,0.821,4.7,300,,4.7,0.0,female,52.5,26,,real,real,,,59,33.0,101.3,9
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590049,1,1,0.862,5.13,300,,5.13,0.0,female,52.5,85,,real,real,,,59,33.0,101.3,10
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590049,1,1,0.682,5.79,300,,5.79,0.0,female,52.5,121,,real,real,,,59,33.0,101.3,8
+sleeve on,Baxter,large,posture=plan,590050,1,1,0.716,5.22,300,,5.22,0.0,female,42.6,134,,real,real,,,15,26.8,80.6,6
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590050,1,1,0.827,4.0,300,,4.0,0.0,female,42.6,26,,real,real,,,15,26.8,80.6,9
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590050,1,1,0.786,4.98,300,,4.98,0.0,female,42.6,24,,real,real,,,15,26.8,80.6,10
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590050,1,1,0.682,5.45,300,,5.45,0.0,female,42.6,153,,real,real,,,15,26.8,80.6,6
+sleeve on,Jaco,large,posture=plan,590051,1,1,0.682,5.56,300,,5.56,0.0,female,42.6,153,,real,real,,,14,26.8,79.9,8
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590051,1,1,0.756,1.94,300,,1.94,0.0,female,42.6,22,,real,real,,,14,26.8,79.9,6
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590051,1,1,0.761,1.45,300,,1.45,0.0,female,42.6,21,,real,real,,,14,26.8,79.9,8
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590051,1,1,0.741,6.0,300,,6.0,0.0,female,42.6,160,,real,real,,,14,26.8,79.9,8
+sleeve on,PR2,large,posture=plan,590052,1,1,0.664,3.24,300,,3.24,0.0,female,39.4,124,,real,real,,,2,24.8,73.0,4
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590052,1,1,0.765,4.84,300,,4.84,0.0,female,39.4,16,,real,real,,,2,24.8,73.0,5
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590052,1,1,0.749,6.9,300,,6.9,0.0,female,39.4,16,,real,real,,,2,24.8,73.0,5
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590052,1,1,0.678,2.84,300,,2.84,0.0,female,39.4,115,,real,real,,,2,24.8,73.0,4
+sleeve on,Panda,large,posture=plan,590053,0,0,0.488,8.91,300,,8.91,0.0,male,59.3,137,,real,real,,,73,37.3,111.3,112
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590053,1,1,0.777,3.27,300,,3.27,0.0,male,59.3,23,,real,real,,,73,37.3,111.3,11
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590053,1,1,0.721,2.42,300,,2.42,0.0,male,59.3,37,,real,real,,,73,37.3,111.3,10
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590053,1,1,0.696,7.7,300,,7.7,0.0,male,59.3,123,,real,real,,,73,37.3,111.3,9
+sleeve on,Sawyer,large,posture=plan,590054,1,1,0.664,8.75,300,,8.75,0.0,male,58.5,173,,real,real,,,71,36.7,110.5,7
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590054,1,1,0.827,6.11,300,,6.11,0.0,male,58.5,33,,real,real,,,71,36.7,110.5,9
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590054,1,1,0.8,4.86,300,,4.86,0.0,male,58.5,25,,real,real,,,71,36.7,110.5,10
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590054,1,1,0.689,8.62,300,,8.62,0.0,male,58.5,170,,real,real,,,71,36.7,110.5,6
+sleeve on,Baxter,posture+,posture=plan,590055,1,1,0.683,6.05,300,,6.05,0.0,male,51.2,125,,real,real,,,33,32.2,94.6,7
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590055,1,1,0.752,2.25,300,,2.25,0.0,male,51.2,37,,real,real,,,33,32.2,94.6,8
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590055,1,1,0.847,5.39,300,,5.39,0.0,male,51.2,24,,real,real,,,33,32.2,94.6,11
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590055,1,1,0.683,5.63,300,,5.63,0.0,male,51.2,117,,real,real,,,33,32.2,94.6,8
+sleeve on,Jaco,posture+,posture=plan,590056,1,1,0.736,6.01,300,,6.01,0.0,female,60.0,114,,real,real,,,84,37.7,116.5,17
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590056,0,0,0.0,5.19,300,,5.19,0.0,female,60.0,42,,real,real,,,84,37.7,116.5,17
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590056,1,1,0.789,5.85,300,,5.85,0.0,female,60.0,48,,real,real,,,84,37.7,116.5,20
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590056,1,1,0.678,5.56,300,,5.56,0.0,female,60.0,121,,real,real,,,84,37.7,116.5,18
+sleeve on,PR2,posture+,posture=plan,590057,1,1,0.636,0.82,300,,0.82,0.0,female,52.2,200,,real,real,,,58,32.8,100.6,30
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590057,1,1,0.601,3.36,300,,3.36,0.0,female,52.2,103,,real,real,,,58,32.8,100.6,49
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590057,0,0,0.588,4.82,300,,4.82,0.0,female,52.2,11,,real,real,,,58,32.8,100.6,35
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590057,1,1,0.615,0.56,300,,0.56,0.0,female,52.2,170,,real,real,,,58,32.8,100.6,31
+sleeve on,Panda,posture+,posture=plan,590058,0,0,0.0,0.26,300,,0.26,0.0,male,59.3,220,,real,real,,,74,37.3,111.3,65
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590058,0,0,0.0,0.44,300,,0.44,0.0,male,59.3,54,,real,real,,,74,37.3,111.3,23
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590058,0,0,0.0,23.84,300,,4.59,23.66,male,59.3,33,,real,real,,,74,37.3,111.3,33
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590058,0,0,0.0,0.28,300,,0.28,0.0,male,59.3,144,,real,real,,,74,37.3,111.3,26
+sleeve on,Sawyer,posture+,posture=plan,590059,1,1,0.727,4.88,300,,4.88,0.0,female,48.6,115,,real,real,,,42,30.6,93.0,7
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590059,1,1,0.812,4.24,300,,4.24,0.0,female,48.6,37,,real,real,,,42,30.6,93.0,9
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590059,1,1,0.857,3.27,300,,3.27,0.0,female,48.6,35,,real,real,,,42,30.6,93.0,12
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590059,1,1,0.708,4.28,300,,4.28,0.0,female,48.6,111,,real,real,,,42,30.6,93.0,11
+sleeve on,Baxter,posture-,posture=plan,590060,1,1,0.703,9.58,300,,9.58,0.0,female,41.5,115,,real,real,,,11,26.1,77.8,7
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590060,1,1,0.901,5.43,300,,5.43,0.0,female,41.5,40,,real,real,,,11,26.1,77.8,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590060,1,1,0.78,5.88,300,,5.88,0.0,female,41.5,31,,real,real,,,11,26.1,77.8,9
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590060,1,1,0.706,9.58,300,,9.58,0.0,female,41.5,115,,real,real,,,11,26.1,77.8,8
+sleeve on,Jaco,posture-,posture=plan,590061,1,1,0.745,8.65,300,,8.65,0.0,female,44.0,111,,real,real,,,21,27.7,83.4,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590061,1,1,0.832,4.66,300,,4.66,0.0,female,44.0,80,,real,real,,,21,27.7,83.4,11
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590061,1,1,0.844,6.86,300,,6.86,0.0,female,44.0,24,,real,real,,,21,27.7,83.4,10
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590061,1,1,0.749,8.93,300,,8.93,0.0,female,44.0,115,,real,real,,,21,27.7,83.4,9
+sleeve on,PR2,posture-,posture=plan,590062,1,1,0.698,9.06,300,,9.06,0.0,male,49.4,113,,real,real,,,23,31.1,90.8,9
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590062,1,1,0.771,6.46,300,,6.46,0.0,male,49.4,20,,real,real,,,23,31.1,90.8,6
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590062,0,1,0.875,10.65,300,,10.65,0.0,male,49.4,22,,real,real,,,23,31.1,90.8,13
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590062,1,1,0.711,9.06,300,,9.06,0.0,male,49.4,113,,real,real,,,23,31.1,90.8,9
+sleeve on,Panda,posture-,posture=plan,590063,1,1,0.753,9.22,300,,9.22,0.0,male,45.1,109,,real,real,,,7,28.4,80.2,10
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590063,1,1,0.744,5.09,300,,5.09,0.0,male,45.1,42,,real,real,,,7,28.4,80.2,9
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590063,1,1,0.755,6.47,300,,6.47,0.0,male,45.1,30,,real,real,,,7,28.4,80.2,10
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590063,1,1,0.806,9.22,300,,9.22,0.0,male,45.1,109,,real,real,,,7,28.4,80.2,9
+sleeve on,Sawyer,posture-,posture=plan,590064,1,1,0.951,9.07,300,,9.07,0.0,female,44.4,116,,real,real,,,22,27.9,84.0,9
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590064,1,1,0.84,5.11,300,,5.11,0.0,female,44.4,31,,real,real,,,22,27.9,84.0,9
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590064,1,1,0.872,6.91,300,,6.91,0.0,female,44.4,31,,real,real,,,22,27.9,84.0,9
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590064,1,1,0.96,9.07,300,,9.07,0.0,female,44.4,116,,real,real,,,22,27.9,84.0,9
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590065,0,0,0.385,9.98,300,,9.98,0.0,male,54.2,113,,real,real,,,47,34.0,100.7,11
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590065,1,1,0.822,5.14,300,,5.14,0.0,male,54.2,28,,real,real,,,47,34.0,100.7,8
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590065,1,1,0.883,4.26,300,,4.26,0.0,male,54.2,101,,real,real,,,47,34.0,100.7,11
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590065,0,0,0.385,9.98,300,,9.98,0.0,male,54.2,113,,real,real,,,47,34.0,100.7,9
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590066,0,0,0.296,9.61,300,,9.61,0.0,female,55.0,263,,real,real,,,70,34.6,106.9,47
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590066,1,1,0.804,6.88,300,,6.88,0.0,female,55.0,89,,real,real,,,70,34.6,106.9,23
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590066,1,1,0.798,3.21,300,,3.21,0.0,female,55.0,25,,real,real,,,70,34.6,106.9,14
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590066,0,0,0.312,9.9,300,,9.9,0.0,female,55.0,199,,real,real,,,70,34.6,106.9,14
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590067,1,1,0.7,9.32,300,,9.32,0.0,male,43.9,110,,real,real,,,1,27.6,77.9,9
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590067,1,1,0.815,2.02,300,,2.02,0.0,male,43.9,104,,real,real,,,1,27.6,77.9,8
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590067,1,1,0.826,1.88,300,,1.88,0.0,male,43.9,100,,real,real,,,1,27.6,77.9,9
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590067,1,1,0.688,9.32,300,,9.32,0.0,male,43.9,110,,real,real,,,1,27.6,77.9,10
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590068,1,1,0.739,9.33,300,,9.33,0.0,female,47.9,117,,real,real,,,39,30.1,91.6,20
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590068,1,1,0.739,2.05,300,,2.05,0.0,female,47.9,50,,real,real,,,39,30.1,91.6,7
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590068,1,1,0.734,4.77,300,,4.77,0.0,female,47.9,18,,real,real,,,39,30.1,91.6,14
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590068,1,1,0.743,8.76,300,,8.76,0.0,female,47.9,117,,real,real,,,39,30.1,91.6,14
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590069,1,1,0.949,9.49,300,,9.49,0.0,female,45.1,244,,real,real,,,25,28.3,85.4,21
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590069,0,1,0.818,10.19,300,,10.19,0.0,female,45.1,17,,real,real,,,25,28.3,85.4,15
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590069,1,1,0.87,4.87,300,,4.87,0.0,female,45.1,15,,real,real,,,25,28.3,85.4,12
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590069,1,1,0.607,9.27,300,,9.27,0.0,female,45.1,186,,real,real,,,25,28.3,85.4,13
+sleeve on,Baxter,nominal,posture=plan,590070,1,1,0.681,6.72,300,,6.72,0.0,male,47.3,134,,real,real,,,14,29.7,85.5,8
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590070,1,1,0.807,4.25,300,,4.25,0.0,male,47.3,113,,real,real,,,14,29.7,85.5,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590070,1,1,0.818,4.61,300,,4.61,0.0,male,47.3,60,,real,real,,,14,29.7,85.5,6
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590070,1,1,0.718,6.69,300,,6.69,0.0,male,47.3,144,,real,real,,,14,29.7,85.5,8
+sleeve on,Jaco,nominal,posture=plan,590071,1,1,0.706,6.57,300,,6.57,0.0,female,51.5,123,,real,real,,,55,32.3,99.3,9
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590071,1,1,0.728,2.95,300,,2.95,0.0,female,51.5,114,,real,real,,,55,32.3,99.3,10
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590071,1,1,0.842,2.94,300,,2.94,0.0,female,51.5,34,,real,real,,,55,32.3,99.3,11
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590071,1,1,0.695,6.35,300,,6.35,0.0,female,51.5,151,,real,real,,,55,32.3,99.3,10
+sleeve on,PR2,nominal,posture=plan,590072,0,0,0.442,10.05,300,,10.05,0.0,female,54.7,255,,real,real,,,67,34.4,105.5,80
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590072,1,1,0.852,4.99,300,,4.99,0.0,female,54.7,31,,real,real,,,67,34.4,105.5,60
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590072,1,1,0.845,3.71,300,,3.71,0.0,female,54.7,37,,real,real,,,67,34.4,105.5,57
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590072,0,0,0.366,8.07,300,,8.07,0.0,female,54.7,277,,real,real,,,67,34.4,105.5,66
+sleeve on,Panda,nominal,posture=plan,590073,0,0,0.485,7.79,300,,7.79,0.0,male,49.4,265,,real,real,,,24,31.1,91.6,30
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590073,1,1,0.72,1.97,300,,1.97,0.0,male,49.4,33,,real,real,,,24,31.1,91.6,7
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590073,1,1,0.712,3.76,300,,3.76,0.0,male,49.4,32,,real,real,,,24,31.1,91.6,10
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590073,1,1,0.74,7.46,300,,7.46,0.0,male,49.4,170,,real,real,,,24,31.1,91.6,8
+sleeve on,Sawyer,nominal,posture=plan,590074,1,1,0.681,4.66,300,,4.66,0.0,male,52.9,124,,real,real,,,41,33.2,98.4,7
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590074,1,1,0.851,4.62,300,,4.62,0.0,male,52.9,38,,real,real,,,41,33.2,98.4,11
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590074,1,1,0.87,4.01,300,,4.01,0.0,male,52.9,26,,real,real,,,41,33.2,98.4,12
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590074,1,1,0.689,4.94,300,,4.94,0.0,male,52.9,150,,real,real,,,41,33.2,98.4,7
+sleeve on,Baxter,small,posture=plan,590075,0,0,0.0,9.63,300,,9.63,0.0,male,57.6,225,,real,real,,,66,36.2,108.2,37
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590075,1,1,0.709,8.48,300,,8.48,0.0,male,57.6,161,,real,real,,,66,36.2,108.2,36
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590075,1,1,0.802,3.97,300,,3.97,0.0,male,57.6,80,,real,real,,,66,36.2,108.2,37
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590075,0,0,0.0,9.24,300,,9.24,0.0,male,57.6,208,,real,real,,,66,36.2,108.2,37
+sleeve on,Jaco,small,posture=plan,590076,1,1,0.69,6.85,300,,6.85,0.0,male,60.6,111,,real,real,,,79,38.1,114.3,13
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590076,1,1,0.795,5.98,300,,5.98,0.0,male,60.6,35,,real,real,,,79,38.1,114.3,17
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590076,1,1,0.818,3.65,300,,3.65,0.0,male,60.6,28,,real,real,,,79,38.1,114.3,21
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590076,1,1,0.762,6.91,300,,6.91,0.0,male,60.6,153,,real,real,,,79,38.1,114.3,21
+sleeve on,PR2,small,posture=plan,590077,0,0,0.412,10.42,300,,10.42,0.0,male,65.8,266,,real,real,,,91,41.3,126.4,47
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590077,1,1,0.87,5.8,300,,5.8,0.0,male,65.8,39,,real,real,,,91,41.3,126.4,60
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590077,1,1,0.864,5.48,300,,5.48,0.0,male,65.8,281,,real,real,,,91,41.3,126.4,49
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590077,0,0,0.316,9.32,300,,9.32,0.0,male,65.8,187,,real,real,,,91,41.3,126.4,53
+sleeve on,Panda,small,posture=plan,590078,1,1,0.717,5.17,300,,5.17,0.0,male,44.3,135,,real,real,,,6,27.8,78.7,16
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590078,1,1,0.828,2.26,300,,2.26,0.0,male,44.3,20,,real,real,,,6,27.8,78.7,8
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590078,1,1,0.833,2.62,300,,2.62,0.0,male,44.3,33,,real,real,,,6,27.8,78.7,10
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590078,1,1,0.84,7.0,300,,7.0,0.0,male,44.3,171,,real,real,,,6,27.8,78.7,9
+sleeve on,Sawyer,small,posture=plan,590079,0,0,0.576,9.88,300,,9.88,0.0,male,51.2,225,,real,real,,,31,32.2,93.8,9
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590079,1,1,0.789,3.23,300,,3.23,0.0,male,51.2,17,,real,real,,,31,32.2,93.8,7
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590079,1,1,0.831,2.44,300,,2.44,0.0,male,51.2,26,,real,real,,,31,32.2,93.8,11
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590079,0,0,0.431,7.72,300,,7.72,0.0,male,51.2,233,,real,real,,,31,32.2,93.8,9
+sleeve on,Baxter,large,posture=plan,590080,1,1,0.697,4.79,300,,4.79,0.0,male,47.3,124,,real,real,,,13,29.7,84.8,7
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590080,1,1,0.747,1.7,300,,1.7,0.0,male,47.3,21,,real,real,,,13,29.7,84.8,5
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590080,1,1,0.761,3.44,300,,3.44,0.0,male,47.3,18,,real,real,,,13,29.7,84.8,10
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590080,1,1,0.696,4.58,300,,4.58,0.0,male,47.3,123,,real,real,,,13,29.7,84.8,6
+sleeve on,Jaco,large,posture=plan,590081,1,1,0.694,9.19,300,,9.19,0.0,male,62.3,154,,real,real,,,85,39.2,118.8,16
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590081,1,1,0.793,5.57,300,,5.57,0.0,male,62.3,35,,real,real,,,85,39.2,118.8,10
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590081,1,1,0.789,5.04,300,,5.04,0.0,male,62.3,34,,real,real,,,85,39.2,118.8,11
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590081,1,1,0.698,8.46,300,,8.46,0.0,male,62.3,161,,real,real,,,85,39.2,118.8,9
+sleeve on,PR2,large,posture=plan,590082,1,1,0.7,6.01,300,,6.01,0.0,male,48.6,125,,real,real,,,20,30.5,88.5,6
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590082,1,1,0.8,5.05,300,,5.05,0.0,male,48.6,13,,real,real,,,20,30.5,88.5,9
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590082,1,1,0.792,3.14,300,,3.14,0.0,male,48.6,28,,real,real,,,20,30.5,88.5,10
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590082,1,1,0.685,5.19,300,,5.19,0.0,male,48.6,112,,real,real,,,20,30.5,88.5,6
+sleeve on,Panda,large,posture=plan,590083,1,1,0.68,7.11,300,,7.11,0.0,female,51.1,157,,real,real,,,54,32.1,98.6,109
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590083,1,1,0.69,1.51,300,,1.51,0.0,female,51.1,45,,real,real,,,54,32.1,98.6,7
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590083,1,1,0.695,2.29,300,,2.29,0.0,female,51.1,30,,real,real,,,54,32.1,98.6,7
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590083,1,1,0.827,8.32,300,,8.32,0.0,female,51.1,156,,real,real,,,54,32.1,98.6,7
+sleeve on,Sawyer,large,posture=plan,590084,1,1,0.705,8.02,300,,8.02,0.0,male,55.0,144,,real,real,,,51,34.6,102.2,8
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590084,1,1,0.837,4.0,300,,4.0,0.0,male,55.0,32,,real,real,,,51,34.6,102.2,9
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590084,1,1,0.834,4.8,300,,4.8,0.0,male,55.0,22,,real,real,,,51,34.6,102.2,10
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590084,1,1,0.671,8.76,300,,8.76,0.0,male,55.0,147,,real,real,,,51,34.6,102.2,8
+sleeve on,Baxter,posture+,posture=plan,590085,1,1,0.734,7.49,300,,7.49,0.0,male,60.6,172,,real,real,,,79,38.1,114.3,51
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590085,0,1,0.881,14.78,300,,14.78,0.0,male,60.6,86,,real,real,,,79,38.1,114.3,65
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590085,1,1,0.858,5.49,300,,5.49,0.0,male,60.6,41,,real,real,,,79,38.1,114.3,56
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590085,1,1,0.72,7.8,300,,7.8,0.0,male,60.6,176,,real,real,,,79,38.1,114.3,61
+sleeve on,Jaco,posture+,posture=plan,590086,1,1,0.73,4.79,300,,4.79,0.0,female,57.9,191,,real,real,,,79,36.4,111.7,16
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590086,0,0,0.0,0.39,300,,0.39,0.0,female,57.9,32,,real,real,,,79,36.4,111.7,5
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590086,0,0,0.435,10.11,300,,10.11,0.0,female,57.9,30,,real,real,,,79,36.4,111.7,12
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590086,0,0,0.228,3.18,300,,3.18,0.0,female,57.9,112,,real,real,,,79,36.4,111.7,9
+sleeve on,PR2,posture+,posture=plan,590087,1,1,0.668,4.74,300,,4.74,0.0,male,53.7,124,,real,real,,,45,33.8,99.9,9
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590087,1,1,0.837,7.23,300,,7.23,0.0,male,53.7,54,,real,real,,,45,33.8,99.9,9
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590087,1,1,0.758,3.82,300,,3.82,0.0,male,53.7,33,,real,real,,,45,33.8,99.9,10
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590087,1,1,0.68,4.09,300,,4.09,0.0,male,53.7,118,,real,real,,,45,33.8,99.9,7
+sleeve on,Panda,posture+,posture=plan,590088,0,0,0.681,38.39,300,,3.8,35.27,male,49.9,173,,real,real,,,26,31.3,92.3,24
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590088,0,0,0.276,4.06,300,,4.06,0.0,male,49.9,136,,real,real,,,26,31.3,92.3,8
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590088,1,1,0.685,2.85,300,,2.85,0.0,male,49.9,20,,real,real,,,26,31.3,92.3,10
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590088,0,0,0.371,2.95,300,,2.95,0.0,male,49.9,113,,real,real,,,26,31.3,92.3,8
+sleeve on,Sawyer,posture+,posture=plan,590089,1,1,0.695,5.26,300,,5.26,0.0,female,47.9,114,,real,real,,,39,30.1,91.6,10
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590089,1,1,0.709,2.88,300,,2.88,0.0,female,47.9,28,,real,real,,,39,30.1,91.6,9
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590089,1,1,0.793,3.99,300,,3.99,0.0,female,47.9,50,,real,real,,,39,30.1,91.6,13
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590089,1,1,0.723,5.12,300,,5.12,0.0,female,47.9,118,,real,real,,,39,30.1,91.6,8
+sleeve on,Baxter,posture-,posture=plan,590090,1,1,0.708,8.93,300,,8.93,0.0,female,41.5,114,,real,real,,,11,26.1,77.8,9
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590090,1,1,0.914,5.96,300,,5.96,0.0,female,41.5,42,,real,real,,,11,26.1,77.8,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590090,1,1,0.822,7.15,300,,7.15,0.0,female,41.5,30,,real,real,,,11,26.1,77.8,9
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590090,1,1,0.721,9.17,300,,9.17,0.0,female,41.5,112,,real,real,,,11,26.1,77.8,9
+sleeve on,Jaco,posture-,posture=plan,590091,1,1,0.693,7.2,300,,7.2,0.0,female,39.4,107,,real,real,,,2,24.8,73.0,8
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590091,1,1,0.699,4.21,300,,4.21,0.0,female,39.4,37,,real,real,,,2,24.8,73.0,7
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590091,1,1,0.73,6.05,300,,6.05,0.0,female,39.4,44,,real,real,,,2,24.8,73.0,10
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590091,1,1,0.678,7.28,300,,7.28,0.0,female,39.4,108,,real,real,,,2,24.8,73.0,7
+sleeve on,PR2,posture-,posture=plan,590092,0,1,0.671,10.21,300,,10.21,0.0,male,52.9,193,,real,real,,,41,33.2,98.4,10
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590092,1,1,0.929,8.07,300,,8.07,0.0,male,52.9,253,,real,real,,,41,33.2,98.4,12
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590092,1,1,0.882,7.86,300,,7.86,0.0,male,52.9,35,,real,real,,,41,33.2,98.4,16
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590092,0,1,0.664,10.21,300,,10.21,0.0,male,52.9,193,,real,real,,,41,33.2,98.4,15
+sleeve on,Panda,posture-,posture=plan,590093,0,0,0.229,9.55,300,,9.55,0.0,male,60.6,251,,real,real,,,78,38.1,114.3,66
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590093,1,1,0.757,4.36,300,,4.36,0.0,male,60.6,18,,real,real,,,78,38.1,114.3,10
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590093,1,1,0.828,6.38,300,,6.38,0.0,male,60.6,19,,real,real,,,78,38.1,114.3,8
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590093,0,0,0.257,9.79,300,,9.79,0.0,male,60.6,235,,real,real,,,78,38.1,114.3,12
+sleeve on,Sawyer,posture-,posture=plan,590094,0,0,0.184,9.56,300,,9.56,0.0,female,63.9,129,,real,real,,,90,40.1,122.1,13
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590094,1,1,0.891,9.89,300,,9.89,0.0,female,63.9,178,,real,real,,,90,40.1,122.1,13
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590094,0,0,0.0,4.85,300,,4.85,0.0,female,63.9,297,,real,real,,,90,40.1,122.1,3
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590094,0,0,0.184,9.56,300,,9.56,0.0,female,63.9,129,,real,real,,,90,40.1,122.1,10
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590095,0,0,0.546,9.39,300,,9.39,0.0,female,44.7,193,,real,real,,,23,28.1,84.0,10
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590095,1,1,0.904,2.79,300,,2.79,0.0,female,44.7,98,,real,real,,,23,28.1,84.0,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590095,1,1,0.911,4.18,300,,4.18,0.0,female,44.7,23,,real,real,,,23,28.1,84.0,10
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590095,0,0,0.477,9.33,300,,9.33,0.0,female,44.7,202,,real,real,,,23,28.1,84.0,9
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590096,0,0,0.384,9.25,300,,9.25,0.0,male,49.9,231,,real,real,,,24,31.3,91.6,10
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590096,1,1,0.714,2.49,300,,2.49,0.0,male,49.9,101,,real,real,,,24,31.3,91.6,9
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590096,1,1,0.744,2.19,300,,2.19,0.0,male,49.9,100,,real,real,,,24,31.3,91.6,9
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590096,0,0,0.384,9.25,300,,9.25,0.0,male,49.9,231,,real,real,,,24,31.3,91.6,11
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590097,0,0,0.342,9.51,300,,9.51,0.0,male,55.5,248,,real,real,,,54,34.9,103.7,12
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590097,1,1,0.835,5.36,300,,5.36,0.0,male,55.5,16,,real,real,,,54,34.9,103.7,10
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590097,1,1,0.864,8.71,300,,8.71,0.0,male,55.5,18,,real,real,,,54,34.9,103.7,9
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590097,0,0,0.342,9.51,300,,9.51,0.0,male,55.5,248,,real,real,,,54,34.9,103.7,10
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590098,1,1,0.684,9.23,300,,9.23,0.0,female,43.7,225,,real,real,,,19,27.4,82.7,11
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590098,1,1,0.772,1.83,300,,1.83,0.0,female,43.7,99,,real,real,,,19,27.4,82.7,6
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590098,1,1,0.775,1.79,300,,1.79,0.0,female,43.7,101,,real,real,,,19,27.4,82.7,9
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590098,1,1,0.617,9.23,300,,9.23,0.0,female,43.7,271,,real,real,,,19,27.4,82.7,10
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590099,1,1,0.726,8.5,300,,8.5,0.0,male,67.9,143,,real,real,,,99,42.7,132.5,30
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590099,1,1,0.847,9.98,300,,9.98,0.0,male,67.9,260,,real,real,,,99,42.7,132.5,38
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590099,1,1,0.882,7.41,300,,7.41,0.0,male,67.9,297,,real,real,,,99,42.7,132.5,48
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590099,1,1,0.745,8.86,300,,8.86,0.0,male,67.9,154,,real,real,,,99,42.7,132.5,31
+sleeve on,Baxter,nominal,posture=plan,590100,0,0,0.372,10.02,300,,10.02,0.0,female,56.4,284,,real,real,,,75,35.5,108.9,52
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590100,0,1,0.782,10.85,300,,10.85,0.0,female,56.4,85,,real,real,,,75,35.5,108.9,58
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590100,1,1,0.887,5.79,300,,5.79,0.0,female,56.4,40,,real,real,,,75,35.5,108.9,57
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590100,0,0,0.0,7.39,300,,7.39,0.0,female,56.4,282,,real,real,,,75,35.5,108.9,72
+sleeve on,Jaco,nominal,posture=plan,590101,1,1,0.695,4.74,300,,4.74,0.0,female,51.8,125,,real,real,,,57,32.6,99.9,8
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590101,1,1,0.771,2.17,300,,2.17,0.0,female,51.8,25,,real,real,,,57,32.6,99.9,10
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590101,1,1,0.808,1.6,300,,1.6,0.0,female,51.8,27,,real,real,,,57,32.6,99.9,9
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590101,1,1,0.677,4.45,300,,4.45,0.0,female,51.8,111,,real,real,,,57,32.6,99.9,7
+sleeve on,PR2,nominal,posture=plan,590102,1,1,0.747,6.99,300,,6.99,0.0,male,55.9,162,,real,real,,,56,35.1,104.4,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590102,1,1,0.837,4.78,300,,4.78,0.0,male,55.9,38,,real,real,,,56,35.1,104.4,11
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590102,1,1,0.773,4.3,300,,4.3,0.0,male,55.9,18,,real,real,,,56,35.1,104.4,11
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590102,1,1,0.695,6.82,300,,6.82,0.0,male,55.9,158,,real,real,,,56,35.1,104.4,8
+sleeve on,Panda,nominal,posture=plan,590103,1,1,0.683,4.72,300,,4.72,0.0,female,44.0,124,,real,real,,,21,27.7,83.4,8
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590103,1,1,0.739,1.02,300,,1.02,0.0,female,44.0,36,,real,real,,,21,27.7,83.4,6
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590103,1,1,0.783,3.4,300,,3.4,0.0,female,44.0,25,,real,real,,,21,27.7,83.4,9
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590103,1,1,0.69,4.36,300,,4.36,0.0,female,44.0,115,,real,real,,,21,27.7,83.4,8
+sleeve on,Sawyer,nominal,posture=plan,590104,1,1,0.891,9.27,300,,9.27,0.0,male,58.5,164,,real,real,,,69,36.7,109.7,13
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590104,1,1,0.82,5.06,300,,5.06,0.0,male,58.5,39,,real,real,,,69,36.7,109.7,14
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590104,1,1,0.845,4.86,300,,4.86,0.0,male,58.5,23,,real,real,,,69,36.7,109.7,11
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590104,1,1,0.802,9.04,300,,9.04,0.0,male,58.5,197,,real,real,,,69,36.7,109.7,12
+sleeve on,Baxter,small,posture=plan,590105,1,1,0.69,4.39,300,,4.39,0.0,male,55.9,124,,real,real,,,57,35.1,104.4,8
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590105,1,1,0.78,4.58,300,,4.58,0.0,male,55.9,24,,real,real,,,57,35.1,104.4,11
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590105,1,1,0.846,4.23,300,,4.23,0.0,male,55.9,23,,real,real,,,57,35.1,104.4,18
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590105,1,1,0.698,4.22,300,,4.22,0.0,male,55.9,128,,real,real,,,57,35.1,104.4,14
+sleeve on,Jaco,small,posture=plan,590106,1,1,0.701,4.93,300,,4.93,0.0,female,51.1,115,,real,real,,,53,32.1,97.9,8
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590106,1,1,0.792,3.11,300,,3.11,0.0,female,51.1,40,,real,real,,,53,32.1,97.9,11
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590106,1,1,0.788,2.97,300,,2.97,0.0,female,51.1,30,,real,real,,,53,32.1,97.9,10
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590106,1,1,0.717,4.72,300,,4.72,0.0,female,51.1,111,,real,real,,,53,32.1,97.9,8
+sleeve on,PR2,small,posture=plan,590107,0,0,0.494,9.64,300,,9.64,0.0,male,51.2,183,,real,real,,,31,32.2,94.6,9
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590107,1,1,0.87,4.06,300,,4.06,0.0,male,51.2,72,,real,real,,,31,32.2,94.6,10
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590107,1,1,0.769,3.93,300,,3.93,0.0,male,51.2,22,,real,real,,,31,32.2,94.6,13
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590107,0,0,0.45,9.05,300,,9.05,0.0,male,51.2,238,,real,real,,,31,32.2,94.6,16
+sleeve on,Panda,small,posture=plan,590108,0,0,0.379,5.02,300,,5.02,0.0,female,53.2,294,,real,real,,,62,33.5,102.7,45
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590108,1,1,0.729,3.35,300,,3.35,0.0,female,53.2,48,,real,real,,,62,33.5,102.7,9
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590108,1,1,0.677,2.81,300,,2.81,0.0,female,53.2,41,,real,real,,,62,33.5,102.7,8
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590108,0,0,0.398,5.86,300,,5.86,0.0,female,53.2,254,,real,real,,,62,33.5,102.7,10
+sleeve on,Sawyer,small,posture=plan,590109,0,0,0.0,10.87,300,,10.87,0.0,male,67.9,254,,real,real,,,100,42.7,132.5,65
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590109,0,0,0.997,16.48,300,,16.48,0.0,male,67.9,272,,real,real,,,100,42.7,132.5,24
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590109,0,1,0.979,11.36,300,,11.36,0.0,male,67.9,224,,real,real,,,100,42.7,132.5,22
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590109,0,0,0.0,9.08,300,,9.08,0.0,male,67.9,242,,real,real,,,100,42.7,132.5,19
+sleeve on,Baxter,large,posture=plan,590110,1,1,0.731,5.31,300,,5.31,0.0,female,42.2,134,,real,real,,,14,26.5,79.2,6
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590110,1,1,0.856,2.54,300,,2.54,0.0,female,42.2,27,,real,real,,,14,26.5,79.2,8
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590110,1,1,0.839,5.15,300,,5.15,0.0,female,42.2,22,,real,real,,,14,26.5,79.2,9
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590110,1,1,0.703,4.93,300,,4.93,0.0,female,42.2,143,,real,real,,,14,26.5,79.2,7
+sleeve on,Jaco,large,posture=plan,590111,1,1,0.737,6.25,300,,6.25,0.0,male,55.0,116,,real,real,,,52,34.6,102.9,10
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590111,1,1,0.797,5.28,300,,5.28,0.0,male,55.0,18,,real,real,,,52,34.6,102.9,10
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590111,1,1,0.789,2.95,300,,2.95,0.0,male,55.0,17,,real,real,,,52,34.6,102.9,11
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590111,1,1,0.73,6.23,300,,6.23,0.0,male,55.0,137,,real,real,,,52,34.6,102.9,9
+sleeve on,PR2,large,posture=plan,590112,1,1,0.709,7.25,300,,7.25,0.0,female,51.5,135,,real,real,,,55,32.3,99.3,11
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590112,1,1,0.824,4.33,300,,4.33,0.0,female,51.5,27,,real,real,,,55,32.3,99.3,10
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590112,1,1,0.812,4.26,300,,4.26,0.0,female,51.5,23,,real,real,,,55,32.3,99.3,10
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590112,1,1,0.798,7.53,300,,7.53,0.0,female,51.5,157,,real,real,,,55,32.3,99.3,7
+sleeve on,Panda,large,posture=plan,590113,1,1,0.666,4.02,300,,4.02,0.0,male,48.6,144,,real,real,,,20,30.5,88.5,19
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590113,1,1,0.74,4.4,300,,4.4,0.0,male,48.6,18,,real,real,,,20,30.5,88.5,6
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590113,1,1,0.769,1.75,300,,1.75,0.0,male,48.6,25,,real,real,,,20,30.5,88.5,7
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590113,1,1,0.686,5.21,300,,5.21,0.0,male,48.6,120,,real,real,,,20,30.5,88.5,6
+sleeve on,Sawyer,large,posture=plan,590114,1,1,0.688,9.33,300,,9.33,0.0,male,62.8,183,,real,real,,,86,39.4,119.6,70
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590114,0,1,0.791,10.42,300,,10.42,0.0,male,62.8,26,,real,real,,,86,39.4,119.6,60
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590114,0,1,0.774,10.28,300,,10.28,0.0,male,62.8,20,,real,real,,,86,39.4,119.6,58
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590114,1,1,0.702,9.5,300,,9.5,0.0,male,62.8,161,,real,real,,,86,39.4,119.6,51
+sleeve on,Baxter,posture+,posture=plan,590115,1,1,0.706,9.6,300,,9.6,0.0,male,67.9,243,,real,real,,,95,42.7,132.5,70
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590115,0,0,0.0,0.45,300,,0.45,0.0,male,67.9,297,,real,real,,,95,42.7,132.5,80
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590115,1,1,0.729,8.52,300,,8.52,0.0,male,67.9,209,,real,real,,,95,42.7,132.5,120
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590115,0,0,0.243,9.16,300,,9.16,0.0,male,67.9,209,,real,real,,,95,42.7,132.5,80
+sleeve on,Jaco,posture+,posture=plan,590116,1,1,0.669,3.97,300,,3.97,0.0,male,45.1,123,,real,real,,,8,28.4,80.2,8
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590116,1,1,0.698,1.03,300,,1.03,0.0,male,45.1,23,,real,real,,,8,28.4,80.2,7
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590116,1,1,0.672,0.99,300,,0.99,0.0,male,45.1,26,,real,real,,,8,28.4,80.2,10
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590116,1,1,0.671,3.55,300,,3.55,0.0,male,45.1,117,,real,real,,,8,28.4,80.2,10
+sleeve on,PR2,posture+,posture=plan,590117,1,1,0.672,5.49,300,,5.49,0.0,male,51.2,124,,real,real,,,32,32.2,94.6,7
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590117,1,1,0.775,6.95,300,,6.95,0.0,male,51.2,16,,real,real,,,32,32.2,94.6,5
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590117,1,1,0.785,3.68,300,,3.68,0.0,male,51.2,42,,real,real,,,32,32.2,94.6,11
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590117,1,1,0.702,4.92,300,,4.92,0.0,male,51.2,116,,real,real,,,32,32.2,94.6,6
+sleeve on,Panda,posture+,posture=plan,590118,0,0,0.539,9.22,300,,9.22,0.0,male,54.2,265,,real,real,,,47,34.0,100.7,25
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590118,0,0,0.239,5.95,300,,5.95,0.0,male,54.2,166,,real,real,,,47,34.0,100.7,11
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590118,0,0,0.427,4.23,300,,4.23,0.0,male,54.2,50,,real,real,,,47,34.0,100.7,8
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590118,0,0,0.222,5.15,300,,5.15,0.0,male,54.2,113,,real,real,,,47,34.0,100.7,9
+sleeve on,Sawyer,posture+,posture=plan,590119,1,1,0.689,3.56,300,,3.56,0.0,female,41.5,124,,real,real,,,11,26.1,77.8,6
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590119,1,1,0.745,1.35,300,,1.35,0.0,female,41.5,46,,real,real,,,11,26.1,77.8,8
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590119,1,1,0.786,4.34,300,,4.34,0.0,female,41.5,30,,real,real,,,11,26.1,77.8,10
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590119,1,1,0.691,3.76,300,,3.76,0.0,female,41.5,114,,real,real,,,11,26.1,77.8,7
+sleeve on,Baxter,posture-,posture=plan,590120,0,0,0.519,9.47,300,,9.47,0.0,female,49.0,234,,real,real,,,45,30.8,93.7,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590120,1,1,0.888,5.97,300,,5.97,0.0,female,49.0,32,,real,real,,,45,30.8,93.7,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590120,1,1,0.827,9.11,300,,9.11,0.0,female,49.0,16,,real,real,,,45,30.8,93.7,10
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590120,0,0,0.503,9.38,300,,9.38,0.0,female,49.0,106,,real,real,,,45,30.8,93.7,9
+sleeve on,Jaco,posture-,posture=plan,590121,1,1,0.728,9.1,300,,9.1,0.0,female,52.5,124,,real,real,,,58,33.0,100.6,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590121,1,1,0.834,4.34,300,,4.34,0.0,female,52.5,40,,real,real,,,58,33.0,100.6,11
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590121,1,1,0.777,6.58,300,,6.58,0.0,female,52.5,20,,real,real,,,58,33.0,100.6,12
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590121,1,1,0.723,9.31,300,,9.31,0.0,female,52.5,116,,real,real,,,58,33.0,100.6,9
+sleeve on,PR2,posture-,posture=plan,590122,1,1,0.709,7.93,300,,7.93,0.0,female,39.4,114,,real,real,,,5,24.8,73.7,8
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590122,1,1,0.759,3.82,300,,3.82,0.0,female,39.4,21,,real,real,,,5,24.8,73.7,9
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590122,0,1,0.97,10.43,300,,10.43,0.0,female,39.4,58,,real,real,,,5,24.8,73.7,10
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590122,1,1,0.814,8.08,300,,8.08,0.0,female,39.4,110,,real,real,,,5,24.8,73.7,8
+sleeve on,Panda,posture-,posture=plan,590123,1,1,0.677,9.42,300,,9.42,0.0,male,58.9,190,,real,real,,,71,37.0,110.5,13
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590123,1,1,0.794,8.06,300,,8.06,0.0,male,58.9,20,,real,real,,,71,37.0,110.5,12
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590123,0,1,0.79,12.32,300,,12.32,0.0,male,58.9,21,,real,real,,,71,37.0,110.5,8
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590123,1,1,0.68,9.42,300,,9.42,0.0,male,58.9,190,,real,real,,,71,37.0,110.5,10
+sleeve on,Sawyer,posture-,posture=plan,590124,1,1,0.736,9.25,300,,9.25,0.0,male,50.3,96,,real,real,,,28,31.6,93.1,10
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590124,1,1,0.786,5.74,300,,5.74,0.0,male,50.3,20,,real,real,,,28,31.6,93.1,12
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590124,1,1,0.778,8.64,300,,8.64,0.0,male,50.3,22,,real,real,,,28,31.6,93.1,20
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590124,1,1,0.705,9.1,300,,9.1,0.0,male,50.3,96,,real,real,,,28,31.6,93.1,18
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590125,1,1,0.712,9.33,300,,9.33,0.0,female,54.0,149,,real,real,,,65,33.9,104.1,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590125,1,1,0.796,3.48,300,,3.48,0.0,female,54.0,96,,real,real,,,65,33.9,104.1,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590125,1,1,0.885,4.24,300,,4.24,0.0,female,54.0,100,,real,real,,,65,33.9,104.1,10
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590125,1,1,0.707,9.21,300,,9.21,0.0,female,54.0,110,,real,real,,,65,33.9,104.1,10
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590126,1,1,0.861,9.24,300,,9.24,0.0,female,58.9,232,,real,real,,,81,37.0,113.8,15
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590126,1,1,0.821,7.47,300,,7.47,0.0,female,58.9,90,,real,real,,,81,37.0,113.8,18
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590126,1,1,0.79,2.62,300,,2.62,0.0,female,58.9,26,,real,real,,,81,37.0,113.8,28
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590126,0,0,0.425,9.38,300,,9.38,0.0,female,58.9,227,,real,real,,,81,37.0,113.8,20
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590127,1,1,0.74,8.91,300,,8.91,0.0,male,51.2,104,,real,real,,,32,32.2,94.6,10
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590127,1,1,0.813,2.84,300,,2.84,0.0,male,51.2,19,,real,real,,,32,32.2,94.6,10
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590127,1,1,0.891,3.23,300,,3.23,0.0,male,51.2,25,,real,real,,,32,32.2,94.6,10
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590127,1,1,0.715,8.91,300,,8.91,0.0,male,51.2,104,,real,real,,,32,32.2,94.6,9
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590128,0,0,0.0,9.63,300,,9.63,0.0,female,54.3,283,,real,real,,,67,34.1,104.8,44
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590128,0,0,0.0,1.2,300,,1.2,0.0,female,54.3,253,,real,real,,,67,34.1,104.8,13
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590128,0,0,0.0,0.2,300,,0.2,0.0,female,54.3,37,,real,real,,,67,34.1,104.8,18
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590128,0,0,0.285,9.41,300,,9.41,0.0,female,54.3,122,,real,real,,,67,34.1,104.8,33
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590129,0,0,0.0,12.18,300,,12.18,0.0,female,66.4,99,,real,real,,,93,41.7,126.9,8
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590129,0,0,0.0,19.27,300,,19.27,0.0,female,66.4,17,,real,real,,,93,41.7,126.9,5
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590129,0,0,0.0,12.52,300,,12.52,0.0,female,66.4,83,,real,real,,,93,41.7,126.9,8
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590129,0,0,0.0,12.0,300,,12.0,0.0,female,66.4,99,,real,real,,,93,41.7,126.9,8
+sleeve on,Baxter,nominal,posture=plan,590130,1,1,0.69,2.49,300,,2.49,0.0,female,42.2,124,,real,real,,,13,26.5,79.2,6
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590130,1,1,0.801,1.69,300,,1.69,0.0,female,42.2,26,,real,real,,,13,26.5,79.2,7
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590130,1,1,0.813,3.73,300,,3.73,0.0,female,42.2,23,,real,real,,,13,26.5,79.2,9
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590130,1,1,0.69,2.1,300,,2.1,0.0,female,42.2,111,,real,real,,,13,26.5,79.2,5
+sleeve on,Jaco,nominal,posture=plan,590131,1,1,0.671,4.32,300,,4.32,0.0,female,46.1,123,,real,real,,,31,29.0,88.2,61
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590131,1,1,0.694,6.23,300,,6.23,0.0,female,46.1,24,,real,real,,,31,29.0,88.2,7
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590131,1,1,0.695,4.22,300,,4.22,0.0,female,46.1,16,,real,real,,,31,29.0,88.2,8
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590131,0,0,0.566,4.13,300,,4.13,0.0,female,46.1,112,,real,real,,,31,29.0,88.2,7
+sleeve on,PR2,nominal,posture=plan,590132,1,1,0.72,7.11,300,,7.11,0.0,male,58.5,143,,real,real,,,69,36.7,109.7,12
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590132,1,1,0.759,4.33,300,,4.33,0.0,male,58.5,14,,real,real,,,69,36.7,109.7,13
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590132,1,1,0.827,3.95,300,,3.95,0.0,male,58.5,31,,real,real,,,69,36.7,109.7,10
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590132,1,1,0.736,6.47,300,,6.47,0.0,male,58.5,144,,real,real,,,69,36.7,109.7,7
+sleeve on,Panda,nominal,posture=plan,590133,1,1,0.709,1.52,300,,1.52,0.0,female,39.4,123,,real,real,,,4,24.8,73.0,8
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590133,1,1,0.731,0.97,300,,0.97,0.0,female,39.4,33,,real,real,,,4,24.8,73.0,9
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590133,1,1,0.734,1.79,300,,1.79,0.0,female,39.4,27,,real,real,,,4,24.8,73.0,8
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590133,1,1,0.698,1.27,300,,1.27,0.0,female,39.4,113,,real,real,,,4,24.8,73.0,7
+sleeve on,Sawyer,nominal,posture=plan,590134,1,1,0.683,6.39,300,,6.39,0.0,male,55.5,123,,real,real,,,54,34.9,102.9,11
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590134,1,1,0.852,5.3,300,,5.3,0.0,male,55.5,14,,real,real,,,54,34.9,102.9,18
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590134,1,1,0.863,4.87,300,,4.87,0.0,male,55.5,23,,real,real,,,54,34.9,102.9,15
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590134,1,1,0.693,6.13,300,,6.13,0.0,male,55.5,116,,real,real,,,54,34.9,102.9,13
+sleeve on,Baxter,small,posture=plan,590135,1,1,0.746,4.34,300,,4.34,0.0,female,45.4,163,,real,real,,,27,28.6,86.1,5
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590135,1,1,0.777,3.92,300,,3.92,0.0,female,45.4,24,,real,real,,,27,28.6,86.1,6
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590135,1,1,0.84,2.76,300,,2.76,0.0,female,45.4,24,,real,real,,,27,28.6,86.1,10
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590135,1,1,0.765,4.96,300,,4.96,0.0,female,45.4,169,,real,real,,,27,28.6,86.1,6
+sleeve on,Jaco,small,posture=plan,590136,0,0,0.595,10.81,300,,10.81,0.0,female,50.8,237,,real,real,,,52,31.9,97.2,9
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590136,1,1,0.767,4.92,300,,4.92,0.0,female,50.8,37,,real,real,,,52,31.9,97.2,10
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590136,1,1,0.903,2.83,300,,2.83,0.0,female,50.8,32,,real,real,,,52,31.9,97.2,10
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590136,0,0,0.406,5.47,300,,5.47,0.0,female,50.8,271,,real,real,,,52,31.9,97.2,9
+sleeve on,PR2,small,posture=plan,590137,1,1,0.672,3.85,300,,3.85,0.0,female,50.4,163,,real,real,,,50,31.7,96.5,14
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590137,0,0,0.0,9.06,300,,9.06,0.0,female,50.4,159,,real,real,,,50,31.7,96.5,6
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590137,0,0,0.371,8.19,300,,8.19,0.0,female,50.4,226,,real,real,,,50,31.7,96.5,10
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590137,0,0,0.0,23.77,300,,23.77,0.0,female,50.4,106,,real,real,,,50,31.7,96.5,5
+sleeve on,Panda,small,posture=plan,590138,1,1,0.723,7.94,300,,7.94,0.0,female,39.8,184,,real,real,,,6,25.0,74.4,9
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590138,1,1,0.867,3.04,300,,3.04,0.0,female,39.8,38,,real,real,,,6,25.0,74.4,5
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590138,1,1,0.858,1.78,300,,1.78,0.0,female,39.8,28,,real,real,,,6,25.0,74.4,6
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590138,0,0,0.538,5.31,300,,5.31,0.0,female,39.8,296,,real,real,,,6,25.0,74.4,8
+sleeve on,Sawyer,small,posture=plan,590139,1,1,0.896,9.65,300,,9.65,0.0,male,64.5,282,,real,real,,,89,40.5,123.4,41
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590139,0,1,0.902,13.45,300,,13.45,0.0,male,64.5,113,,real,real,,,89,40.5,123.4,44
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590139,1,1,0.866,5.03,300,,5.03,0.0,male,64.5,30,,real,real,,,89,40.5,123.4,41
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590139,0,0,0.299,7.59,300,,7.59,0.0,male,64.5,280,,real,real,,,89,40.5,123.4,42
+sleeve on,Baxter,large,posture=plan,590140,1,1,0.712,8.87,300,,8.87,0.0,male,56.8,134,,real,real,,,61,35.7,106.0,9
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590140,1,1,0.881,7.36,300,,7.36,0.0,male,56.8,245,,real,real,,,61,35.7,106.0,10
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590140,1,1,0.896,5.77,300,,5.77,0.0,male,56.8,24,,real,real,,,61,35.7,106.0,10
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590140,1,1,0.715,8.2,300,,8.2,0.0,male,56.8,147,,real,real,,,61,35.7,106.0,8
+sleeve on,Jaco,large,posture=plan,590141,1,1,0.672,9.04,300,,9.04,0.0,male,67.5,117,,real,real,,,94,42.4,130.9,28
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590141,0,0,0.503,5.7,300,,5.7,0.0,male,67.5,44,,real,real,,,94,42.4,130.9,18
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590141,1,1,0.778,4.47,300,,4.47,0.0,male,67.5,32,,real,real,,,94,42.4,130.9,19
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590141,0,0,0.486,9.24,300,,9.24,0.0,male,67.5,111,,real,real,,,94,42.4,130.9,18
+sleeve on,PR2,large,posture=plan,590142,1,1,0.704,7.59,300,,7.59,0.0,male,61.9,175,,real,real,,,82,38.9,116.6,53
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590142,0,0,0.0,0.44,300,,0.44,0.0,male,61.9,15,,real,real,,,82,38.9,116.6,38
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590142,0,0,0.0,0.52,300,,0.52,0.0,male,61.9,15,,real,real,,,82,38.9,116.6,42
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590142,0,0,0.38,72.01,300,,55.55,35.38,male,61.9,204,,real,real,,,82,38.9,116.6,45
+sleeve on,Panda,large,posture=plan,590143,0,0,0.504,4.52,300,,4.52,0.0,female,58.2,214,,real,real,,,80,36.6,113.1,119
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590143,0,0,0.0,0.03,300,,0.03,0.0,female,58.2,6,,real,real,,,80,36.6,113.1,11
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590143,0,0,0.16,4.14,300,,4.14,0.0,female,58.2,297,,real,real,,,80,36.6,113.1,17
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590143,0,0,0.0,2.79,300,,2.79,0.0,female,58.2,154,,real,real,,,80,36.6,113.1,11
+sleeve on,Sawyer,large,posture=plan,590144,1,1,0.686,6.91,300,,6.91,0.0,male,51.2,134,,real,real,,,32,32.2,94.6,6
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590144,1,1,0.842,2.93,300,,2.93,0.0,male,51.2,28,,real,real,,,32,32.2,94.6,7
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590144,1,1,0.776,3.11,300,,3.11,0.0,male,51.2,18,,real,real,,,32,32.2,94.6,11
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590144,1,1,0.694,7.2,300,,7.2,0.0,male,51.2,152,,real,real,,,32,32.2,94.6,7
+sleeve on,Baxter,posture+,posture=plan,590145,0,0,0.0,9.81,300,,9.81,0.0,female,55.7,289,,real,real,,,71,35.0,107.5,55
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590145,0,0,0.0,0.07,300,,0.07,0.0,female,55.7,42,,real,real,,,71,35.0,107.5,44
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590145,0,0,0.0,0.06,300,,0.06,0.0,female,55.7,21,,real,real,,,71,35.0,107.5,42
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590145,0,0,0.0,0.3,300,,0.3,0.0,female,55.7,213,,real,real,,,71,35.0,107.5,46
+sleeve on,Jaco,posture+,posture=plan,590146,1,1,0.692,3.76,300,,3.76,0.0,male,47.3,144,,real,real,,,14,29.7,85.5,17
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590146,1,1,0.779,2.16,300,,2.16,0.0,male,47.3,104,,real,real,,,14,29.7,85.5,11
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590146,0,0,0.0,2.0,300,,2.0,0.0,male,47.3,12,,real,real,,,14,29.7,85.5,6
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590146,1,1,0.683,2.93,300,,2.93,0.0,male,47.3,144,,real,real,,,14,29.7,85.5,7
+sleeve on,PR2,posture+,posture=plan,590147,1,1,0.763,5.46,300,,5.46,0.0,male,43.9,175,,real,real,,,1,27.6,77.9,18
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590147,1,1,0.719,1.25,300,,1.25,0.0,male,43.9,31,,real,real,,,1,27.6,77.9,6
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590147,1,1,0.709,2.03,300,,2.03,0.0,male,43.9,119,,real,real,,,1,27.6,77.9,9
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590147,1,1,0.695,4.18,300,,4.18,0.0,male,43.9,113,,real,real,,,1,27.6,77.9,7
+sleeve on,Panda,posture+,posture=plan,590148,0,0,0.0,2.2,300,,2.2,0.0,female,54.3,290,,real,real,,,66,34.1,104.8,47
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590148,0,0,0.0,0.47,300,,0.47,0.0,female,54.3,34,,real,real,,,66,34.1,104.8,15
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590148,1,1,0.706,5.06,300,,5.06,0.0,female,54.3,186,,real,real,,,66,34.1,104.8,22
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590148,0,0,0.36,7.26,300,,7.26,0.0,female,54.3,203,,real,real,,,66,34.1,104.8,19
+sleeve on,Sawyer,posture+,posture=plan,590149,1,1,0.767,6.44,300,,6.44,0.0,male,57.6,154,,real,real,,,64,36.2,107.5,35
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590149,0,0,0.0,8.01,300,,8.01,0.0,male,57.6,295,,real,real,,,64,36.2,107.5,32
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590149,1,1,0.763,4.0,300,,4.0,0.0,male,57.6,40,,real,real,,,64,36.2,107.5,57
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590149,1,1,0.813,6.54,300,,6.54,0.0,male,57.6,168,,real,real,,,64,36.2,107.5,42
+sleeve on,Baxter,posture-,posture=plan,590150,0,0,0.0,8.49,300,,8.49,0.0,male,52.9,75,,real,real,,,41,33.2,97.6,4
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590150,0,0,0.0,0.3,300,,0.3,0.0,male,52.9,22,,real,real,,,41,33.2,97.6,3
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590150,0,0,0.0,1.6,300,,1.6,0.0,male,52.9,88,,real,real,,,41,33.2,97.6,5
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590150,0,0,0.0,8.51,300,,8.51,0.0,male,52.9,75,,real,real,,,41,33.2,97.6,3
+sleeve on,Jaco,posture-,posture=plan,590151,0,0,0.191,9.84,300,,9.84,0.0,male,64.1,253,,real,real,,,89,40.3,122.6,13
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590151,1,1,0.743,7.19,300,,7.19,0.0,male,64.1,220,,real,real,,,89,40.3,122.6,16
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590151,1,1,0.848,6.08,300,,6.08,0.0,male,64.1,35,,real,real,,,89,40.3,122.6,15
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590151,0,0,0.191,9.84,300,,9.84,0.0,male,64.1,253,,real,real,,,89,40.3,122.6,13
+sleeve on,PR2,posture-,posture=plan,590152,0,1,0.717,10.13,300,,10.13,0.0,male,53.3,139,,real,real,,,43,33.5,99.1,11
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590152,1,1,0.857,6.57,300,,6.57,0.0,male,53.3,23,,real,real,,,43,33.5,99.1,13
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590152,0,1,0.863,11.35,300,,11.35,0.0,male,53.3,23,,real,real,,,43,33.5,99.1,13
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590152,0,1,0.695,10.19,300,,10.19,0.0,male,53.3,165,,real,real,,,43,33.5,99.1,9
+sleeve on,Panda,posture-,posture=plan,590153,0,0,0.223,9.39,300,,9.39,0.0,female,61.4,272,,real,real,,,87,38.6,118.6,38
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590153,1,1,0.753,6.64,300,,6.64,0.0,female,61.4,25,,real,real,,,87,38.6,118.6,10
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590153,1,1,0.761,5.87,300,,5.87,0.0,female,61.4,20,,real,real,,,87,38.6,118.6,10
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590153,0,0,0.214,9.34,300,,9.34,0.0,female,61.4,255,,real,real,,,87,38.6,118.6,11
+sleeve on,Sawyer,posture-,posture=plan,590154,0,0,0.0,9.38,300,,9.38,0.0,male,66.2,140,,real,real,,,92,41.6,127.9,12
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590154,1,1,0.844,7.99,300,,7.99,0.0,male,66.2,283,,real,real,,,92,41.6,127.9,13
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590154,1,1,0.813,8.85,300,,8.85,0.0,male,66.2,30,,real,real,,,92,41.6,127.9,17
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590154,0,0,0.0,9.38,300,,9.38,0.0,male,66.2,140,,real,real,,,92,41.6,127.9,11
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590155,0,0,0.0,5.29,300,,5.29,0.0,female,52.2,282,,real,real,,,58,32.8,99.9,45
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590155,0,0,0.0,0.1,300,,0.1,0.0,female,52.2,100,,real,real,,,58,32.8,99.9,47
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590155,0,0,0.0,1.14,300,,1.14,0.0,female,52.2,52,,real,real,,,58,32.8,99.9,49
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590155,0,0,0.0,2.66,300,,2.66,0.0,female,52.2,115,,real,real,,,58,32.8,99.9,49
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590156,0,0,0.27,9.47,300,,9.47,0.0,male,60.6,177,,real,real,,,79,38.1,114.3,15
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590156,1,1,0.739,5.01,300,,5.01,0.0,male,60.6,103,,real,real,,,79,38.1,114.3,20
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590156,1,1,0.755,4.44,300,,4.44,0.0,male,60.6,26,,real,real,,,79,38.1,114.3,14
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590156,0,0,0.27,9.47,300,,9.47,0.0,male,60.6,177,,real,real,,,79,38.1,114.3,15
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590157,1,1,0.705,9.6,300,,9.6,0.0,female,41.9,195,,real,real,,,12,26.3,78.5,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590157,1,1,0.783,2.59,300,,2.59,0.0,female,41.9,111,,real,real,,,12,26.3,78.5,9
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590157,1,1,0.897,3.61,300,,3.61,0.0,female,41.9,22,,real,real,,,12,26.3,78.5,8
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590157,0,0,0.507,9.28,300,,9.28,0.0,female,41.9,242,,real,real,,,12,26.3,78.5,10
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590158,1,1,0.685,9.41,300,,9.41,0.0,male,49.9,148,,real,real,,,26,31.3,92.3,22
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590158,1,1,0.764,4.6,300,,4.6,0.0,male,49.9,18,,real,real,,,26,31.3,92.3,7
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590158,0,1,0.763,11.47,300,,11.47,0.0,male,49.9,42,,real,real,,,26,31.3,92.3,9
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590158,1,1,0.714,9.71,300,,9.71,0.0,male,49.9,166,,real,real,,,26,31.3,92.3,10
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590159,0,0,0.17,9.68,300,,9.68,0.0,male,67.9,178,,real,real,,,96,42.7,132.5,49
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590159,0,1,0.867,10.32,300,,10.32,0.0,male,67.9,290,,real,real,,,96,42.7,132.5,45
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590159,1,1,0.96,8.56,300,,8.56,0.0,male,67.9,240,,real,real,,,96,42.7,132.5,66
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590159,0,0,0.171,10.08,300,,10.08,0.0,male,67.9,106,,real,real,,,96,42.7,132.5,43
+sleeve on,Baxter,nominal,posture=plan,590160,1,1,0.703,4.48,300,,4.48,0.0,female,43.7,133,,real,real,,,20,27.4,82.7,10
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590160,1,1,0.834,2.45,300,,2.45,0.0,female,43.7,39,,real,real,,,20,27.4,82.7,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590160,1,1,0.826,3.55,300,,3.55,0.0,female,43.7,21,,real,real,,,20,27.4,82.7,9
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590160,1,1,0.702,3.95,300,,3.95,0.0,female,43.7,111,,real,real,,,20,27.4,82.7,8
+sleeve on,Jaco,nominal,posture=plan,590161,1,1,0.662,3.67,300,,3.67,0.0,female,39.8,233,,real,real,,,6,25.0,74.4,29
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590161,1,1,0.683,1.04,300,,1.04,0.0,female,39.8,30,,real,real,,,6,25.0,74.4,11
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590161,1,1,0.669,0.87,300,,0.87,0.0,female,39.8,26,,real,real,,,6,25.0,74.4,7
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590161,0,0,0.546,3.82,300,,3.82,0.0,female,39.8,116,,real,real,,,6,25.0,74.4,9
+sleeve on,PR2,nominal,posture=plan,590162,1,1,0.818,8.3,300,,8.3,0.0,male,55.5,166,,real,real,,,55,34.9,103.7,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590162,1,1,0.845,3.89,300,,3.89,0.0,male,55.5,19,,real,real,,,55,34.9,103.7,10
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590162,1,1,0.81,5.8,300,,5.8,0.0,male,55.5,19,,real,real,,,55,34.9,103.7,10
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590162,1,1,0.866,8.43,300,,8.43,0.0,male,55.5,165,,real,real,,,55,34.9,103.7,11
+sleeve on,Panda,nominal,posture=plan,590163,1,1,0.691,6.16,300,,6.16,0.0,male,53.3,144,,real,real,,,43,33.5,99.1,17
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590163,1,1,0.739,2.96,300,,2.96,0.0,male,53.3,52,,real,real,,,43,33.5,99.1,7
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590163,1,1,0.768,3.78,300,,3.78,0.0,male,53.3,19,,real,real,,,43,33.5,99.1,7
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590163,1,1,0.836,8.67,300,,8.67,0.0,male,53.3,163,,real,real,,,43,33.5,99.1,9
+sleeve on,Sawyer,nominal,posture=plan,590164,0,0,0.454,9.73,300,,9.73,0.0,female,54.3,294,,real,real,,,67,34.1,104.8,10
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590164,1,1,0.98,5.9,300,,5.9,0.0,female,54.3,40,,real,real,,,67,34.1,104.8,10
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590164,1,1,0.805,3.92,300,,3.92,0.0,female,54.3,28,,real,real,,,67,34.1,104.8,10
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590164,0,0,0.396,7.86,300,,7.86,0.0,female,54.3,250,,real,real,,,67,34.1,104.8,8
+sleeve on,Baxter,small,posture=plan,590165,0,0,0.887,19.99,300,,19.99,0.0,female,67.8,279,,real,real,,,95,42.6,129.7,11
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590165,0,0,0.76,15.02,300,,15.02,0.0,female,67.8,277,,real,real,,,95,42.6,129.7,11
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590165,0,1,0.906,13.91,300,,13.91,0.0,female,67.8,39,,real,real,,,95,42.6,129.7,12
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590165,0,0,0.301,8.02,300,,8.02,0.0,female,67.8,218,,real,real,,,95,42.6,129.7,9
+sleeve on,Jaco,small,posture=plan,590166,1,1,0.897,5.21,300,,5.21,0.0,female,52.2,165,,real,real,,,57,32.8,99.9,8
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590166,1,1,0.8,2.33,300,,2.33,0.0,female,52.2,33,,real,real,,,57,32.8,99.9,9
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590166,1,1,0.784,2.49,300,,2.49,0.0,female,52.2,23,,real,real,,,57,32.8,99.9,7
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590166,1,1,0.852,6.32,300,,6.32,0.0,female,52.2,187,,real,real,,,57,32.8,99.9,8
+sleeve on,PR2,small,posture=plan,590167,1,1,0.677,6.58,300,,6.58,0.0,male,60.2,135,,real,real,,,77,37.8,113.5,17
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590167,0,0,0.809,18.16,300,,18.16,0.0,male,60.2,27,,real,real,,,77,37.8,113.5,11
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590167,0,1,0.808,14.54,300,,14.54,0.0,male,60.2,27,,real,real,,,77,37.8,113.5,9
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590167,0,0,0.0,17.93,300,,17.93,0.0,male,60.2,143,,real,real,,,77,37.8,113.5,6
+sleeve on,Panda,small,posture=plan,590168,1,1,0.681,1.83,300,,1.83,0.0,female,39.4,114,,real,real,,,3,24.8,73.0,7
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590168,1,1,0.78,1.96,300,,1.96,0.0,female,39.4,31,,real,real,,,3,24.8,73.0,6
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590168,1,1,0.748,1.03,300,,1.03,0.0,female,39.4,28,,real,real,,,3,24.8,73.0,7
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590168,1,1,0.715,1.76,300,,1.76,0.0,female,39.4,111,,real,real,,,3,24.8,73.0,6
+sleeve on,Sawyer,small,posture=plan,590169,0,0,0.594,9.03,300,,9.03,0.0,male,49.9,186,,real,real,,,26,31.3,91.6,8
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590169,1,1,0.866,3.08,300,,3.08,0.0,male,49.9,34,,real,real,,,26,31.3,91.6,8
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590169,1,1,0.853,4.14,300,,4.14,0.0,male,49.9,23,,real,real,,,26,31.3,91.6,11
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590169,0,0,0.519,8.61,300,,8.61,0.0,male,49.9,199,,real,real,,,26,31.3,91.6,8
+sleeve on,Baxter,large,posture=plan,590170,0,0,0.0,9.44,300,,9.44,0.0,male,67.9,236,,real,real,,,96,42.7,132.5,94
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590170,0,0,0.073,4.57,300,,4.57,0.0,male,67.9,139,,real,real,,,96,42.7,132.5,76
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590170,1,1,0.876,6.31,300,,6.31,0.0,male,67.9,48,,real,real,,,96,42.7,132.5,84
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590170,0,0,0.0,9.24,300,,9.24,0.0,male,67.9,215,,real,real,,,96,42.7,132.5,83
+sleeve on,Jaco,large,posture=plan,590171,1,1,0.673,5.97,300,,5.97,0.0,male,45.1,144,,real,real,,,7,28.4,80.2,9
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590171,1,1,0.789,3.1,300,,3.1,0.0,male,45.1,24,,real,real,,,7,28.4,80.2,9
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590171,1,1,0.76,2.11,300,,2.11,0.0,male,45.1,20,,real,real,,,7,28.4,80.2,15
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590171,1,1,0.705,5.97,300,,5.97,0.0,male,45.1,150,,real,real,,,7,28.4,80.2,9
+sleeve on,PR2,large,posture=plan,590172,1,1,0.697,6.77,300,,6.77,0.0,male,53.7,124,,real,real,,,45,33.8,99.9,7
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590172,1,1,0.774,4.62,300,,4.62,0.0,male,53.7,54,,real,real,,,45,33.8,99.9,11
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590172,1,1,0.727,2.84,300,,2.84,0.0,male,53.7,37,,real,real,,,45,33.8,99.9,12
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590172,1,1,0.706,6.62,300,,6.62,0.0,male,53.7,114,,real,real,,,45,33.8,99.9,10
+sleeve on,Panda,large,posture=plan,590173,1,1,0.698,6.15,300,,6.15,0.0,male,51.2,155,,real,real,,,32,32.2,94.6,16
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590173,1,1,0.734,3.34,300,,3.34,0.0,male,51.2,21,,real,real,,,32,32.2,94.6,7
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590173,1,1,0.735,4.56,300,,4.56,0.0,male,51.2,43,,real,real,,,32,32.2,94.6,8
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590173,1,1,0.809,8.93,300,,8.93,0.0,male,51.2,166,,real,real,,,32,32.2,94.6,10
+sleeve on,Sawyer,large,posture=plan,590174,1,1,0.685,7.5,300,,7.5,0.0,male,53.7,143,,real,real,,,45,33.8,99.9,8
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590174,1,1,0.775,8.32,300,,8.32,0.0,male,53.7,14,,real,real,,,45,33.8,99.9,8
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590174,1,1,0.823,4.98,300,,4.98,0.0,male,53.7,13,,real,real,,,45,33.8,99.9,6
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590174,1,1,0.734,8.45,300,,8.45,0.0,male,53.7,157,,real,real,,,45,33.8,99.9,8
+sleeve on,Baxter,posture+,posture=plan,590175,1,1,0.828,8.81,300,,8.81,0.0,male,61.9,173,,real,real,,,83,38.9,117.3,116
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590175,0,0,0.0,0.55,300,,0.55,0.0,male,61.9,298,,real,real,,,83,38.9,117.3,75
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590175,1,1,0.812,5.77,300,,5.77,0.0,male,61.9,63,,real,real,,,83,38.9,117.3,68
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590175,1,1,0.737,8.63,300,,8.63,0.0,male,61.9,171,,real,real,,,83,38.9,117.3,51
+sleeve on,Jaco,posture+,posture=plan,590176,1,1,0.679,6.33,300,,6.33,0.0,male,57.2,144,,real,real,,,62,35.9,106.7,50
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590176,1,1,0.684,2.0,300,,2.0,0.0,male,57.2,23,,real,real,,,62,35.9,106.7,10
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590176,1,1,0.716,2.57,300,,2.57,0.0,male,57.2,26,,real,real,,,62,35.9,106.7,10
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590176,1,1,0.691,5.9,300,,5.9,0.0,male,57.2,110,,real,real,,,62,35.9,106.7,8
+sleeve on,PR2,posture+,posture=plan,590177,1,1,0.863,9.92,300,,9.92,0.0,female,55.4,199,,real,real,,,70,34.8,106.9,37
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590177,0,0,0.261,13.73,300,,13.73,0.0,female,55.4,86,,real,real,,,70,34.8,106.9,39
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590177,1,1,0.901,8.39,300,,8.39,0.0,female,55.4,62,,real,real,,,70,34.8,106.9,39
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590177,0,0,0.309,5.61,300,,5.61,0.0,female,55.4,188,,real,real,,,70,34.8,106.9,34
+sleeve on,Panda,posture+,posture=plan,590178,1,1,1.003,9.02,300,,9.02,0.0,female,49.0,239,,real,real,,,44,30.8,93.7,42
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590178,1,1,0.755,3.64,300,,3.64,0.0,female,49.0,37,,real,real,,,44,30.8,93.7,11
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590178,1,1,0.698,4.09,300,,4.09,0.0,female,49.0,193,,real,real,,,44,30.8,93.7,12
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590178,0,0,0.623,69.6,300,,4.82,65.62,female,49.0,168,,real,real,,,44,30.8,93.7,11
+sleeve on,Sawyer,posture+,posture=plan,590179,1,1,0.661,4.82,300,,4.82,0.0,male,52.0,125,,real,real,,,35,32.7,96.1,5
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590179,1,1,0.689,1.25,300,,1.25,0.0,male,52.0,38,,real,real,,,35,32.7,96.1,5
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590179,1,1,0.701,3.82,300,,3.82,0.0,male,52.0,108,,real,real,,,35,32.7,96.1,8
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590179,1,1,0.759,4.82,300,,4.82,0.0,male,52.0,157,,real,real,,,35,32.7,96.1,5
+sleeve on,Baxter,posture-,posture=plan,590180,1,1,0.702,9.5,300,,9.5,0.0,male,56.3,137,,real,real,,,59,35.4,106.0,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590180,1,1,0.801,6.15,300,,6.15,0.0,male,56.3,276,,real,real,,,59,35.4,106.0,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590180,1,1,0.784,6.7,300,,6.7,0.0,male,56.3,17,,real,real,,,59,35.4,106.0,12
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590180,1,1,0.7,9.5,300,,9.5,0.0,male,56.3,137,,real,real,,,59,35.4,106.0,10
+sleeve on,Jaco,posture-,posture=plan,590181,0,0,0.0,5.52,300,,5.52,0.0,female,42.6,126,,real,real,,,15,26.8,80.6,101
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590181,0,0,0.0,0.0,300,,0.0,0.0,female,42.6,0,,real,real,,,15,26.8,80.6,5
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590181,0,0,0.0,0.0,300,,0.0,0.0,female,42.6,0,,real,real,,,15,26.8,80.6,6
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590181,0,0,0.0,0.01,300,,0.01,0.0,female,42.6,291,,real,real,,,15,26.8,80.6,6
+sleeve on,PR2,posture-,posture=plan,590182,1,1,0.761,9.15,300,,9.15,0.0,female,40.8,112,,real,real,,,9,25.7,76.4,8
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590182,1,1,0.739,2.8,300,,2.8,0.0,female,40.8,26,,real,real,,,9,25.7,76.4,6
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590182,1,1,0.96,8.85,300,,8.85,0.0,female,40.8,75,,real,real,,,9,25.7,76.4,10
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590182,1,1,0.675,9.15,300,,9.15,0.0,female,40.8,112,,real,real,,,9,25.7,76.4,7
+sleeve on,Panda,posture-,posture=plan,590183,0,0,0.285,9.52,300,,9.52,0.0,female,55.0,249,,real,real,,,70,34.6,106.2,26
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590183,1,1,0.686,3.86,300,,3.86,0.0,female,55.0,36,,real,real,,,70,34.6,106.2,11
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590183,0,0,0.353,6.78,300,,6.78,0.0,female,55.0,26,,real,real,,,70,34.6,106.2,10
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590183,0,0,0.3,9.58,300,,9.58,0.0,female,55.0,108,,real,real,,,70,34.6,106.2,11
+sleeve on,Sawyer,posture-,posture=plan,590184,0,0,0.0,9.27,300,,9.27,0.0,female,67.8,243,,real,real,,,95,42.6,129.7,21
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590184,0,1,0.768,14.3,300,,14.3,0.0,female,67.8,176,,real,real,,,95,42.6,129.7,16
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590184,0,0,0.0,26.44,300,,26.44,0.0,female,67.8,89,,real,real,,,95,42.6,129.7,6
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590184,0,0,0.156,9.76,300,,9.76,0.0,female,67.8,122,,real,real,,,95,42.6,129.7,15
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590185,0,0,0.687,23.34,300,,4.31,21.77,female,52.5,184,,real,real,,,59,33.0,101.3,12
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590185,1,1,0.821,3.25,300,,3.25,0.0,female,52.5,108,,real,real,,,59,33.0,101.3,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590185,0,0,0.175,3.65,300,,3.65,0.0,female,52.5,86,,real,real,,,59,33.0,101.3,7
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590185,1,1,0.694,3.86,300,,3.86,0.0,female,52.5,171,,real,real,,,59,33.0,101.3,8
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590186,0,0,0.187,9.77,300,,9.77,0.0,male,63.6,200,,real,real,,,88,40.0,121.9,32
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590186,1,1,0.758,7.81,300,,7.81,0.0,male,63.6,110,,real,real,,,88,40.0,121.9,21
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590186,1,1,0.82,4.47,300,,4.47,0.0,male,63.6,36,,real,real,,,88,40.0,121.9,20
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590186,0,0,0.214,10.92,300,,10.92,0.0,male,63.6,110,,real,real,,,88,40.0,121.9,18
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590187,0,0,0.405,9.94,300,,9.94,0.0,female,52.9,134,,real,real,,,60,33.2,101.3,18
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590187,1,1,0.918,6.33,300,,6.33,0.0,female,52.9,252,,real,real,,,60,33.2,101.3,15
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590187,1,1,0.804,4.31,300,,4.31,0.0,female,52.9,124,,real,real,,,60,33.2,101.3,17
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590187,0,0,0.393,9.94,300,,9.94,0.0,female,52.9,134,,real,real,,,60,33.2,101.3,18
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590188,0,0,0.367,9.54,300,,9.54,0.0,female,51.8,202,,real,real,,,56,32.6,99.3,61
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590188,1,1,0.798,2.07,300,,2.07,0.0,female,51.8,27,,real,real,,,56,32.6,99.3,7
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590188,1,1,0.815,3.49,300,,3.49,0.0,female,51.8,23,,real,real,,,56,32.6,99.3,9
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590188,0,0,0.428,9.91,300,,9.91,0.0,female,51.8,192,,real,real,,,56,32.6,99.3,10
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590189,1,1,0.932,8.5,300,,8.5,0.0,female,39.4,224,,real,real,,,5,24.8,73.0,8
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590189,1,1,0.817,1.34,300,,1.34,0.0,female,39.4,20,,real,real,,,5,24.8,73.0,5
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590189,1,1,0.823,3.4,300,,3.4,0.0,female,39.4,21,,real,real,,,5,24.8,73.0,11
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590189,1,1,0.879,9.16,300,,9.16,0.0,female,39.4,192,,real,real,,,5,24.8,73.0,8
+sleeve on,Baxter,nominal,posture=plan,590190,0,0,0.0,9.52,300,,9.52,0.0,female,47.9,193,,real,real,,,39,30.1,91.6,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590190,0,0,0.0,3.62,300,,3.62,0.0,female,47.9,64,,real,real,,,39,30.1,91.6,6
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590190,0,1,0.979,11.5,300,,11.5,0.0,female,47.9,60,,real,real,,,39,30.1,91.6,12
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590190,0,0,0.0,9.11,300,,9.11,0.0,female,47.9,172,,real,real,,,39,30.1,91.6,8
+sleeve on,Jaco,nominal,posture=plan,590191,1,1,0.841,9.95,300,,9.95,0.0,male,55.9,163,,real,real,,,56,35.1,104.4,11
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590191,1,1,0.799,6.01,300,,6.01,0.0,male,55.9,35,,real,real,,,56,35.1,104.4,15
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590191,1,1,0.793,5.1,300,,5.1,0.0,male,55.9,27,,real,real,,,56,35.1,104.4,12
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590191,1,1,0.866,9.15,300,,9.15,0.0,male,55.9,153,,real,real,,,56,35.1,104.4,10
+sleeve on,PR2,nominal,posture=plan,590192,1,1,0.715,5.22,300,,5.22,0.0,male,49.4,123,,real,real,,,23,31.1,90.8,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590192,1,1,0.821,5.98,300,,5.98,0.0,male,49.4,14,,real,real,,,23,31.1,90.8,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590192,1,1,0.816,5.08,300,,5.08,0.0,male,49.4,26,,real,real,,,23,31.1,90.8,9
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590192,1,1,0.725,4.94,300,,4.94,0.0,male,49.4,116,,real,real,,,23,31.1,90.8,8
+sleeve on,Panda,nominal,posture=plan,590193,1,1,0.698,6.78,300,,6.78,0.0,male,49.0,177,,real,real,,,21,30.8,90.1,17
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590193,1,1,0.742,1.78,300,,1.78,0.0,male,49.0,40,,real,real,,,21,30.8,90.1,7
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590193,1,1,0.739,4.64,300,,4.64,0.0,male,49.0,300,,real,real,,,21,30.8,90.1,9
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590193,0,0,0.463,7.94,300,,7.94,0.0,male,49.0,182,,real,real,,,21,30.8,90.1,10
+sleeve on,Sawyer,nominal,posture=plan,590194,0,0,0.442,9.51,300,,9.51,0.0,male,52.5,213,,real,real,,,39,33.0,97.6,10
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590194,1,1,0.91,4.73,300,,4.73,0.0,male,52.5,274,,real,real,,,39,33.0,97.6,11
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590194,1,1,0.802,4.41,300,,4.41,0.0,male,52.5,28,,real,real,,,39,33.0,97.6,10
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590194,0,0,0.385,9.27,300,,9.27,0.0,male,52.5,183,,real,real,,,39,33.0,97.6,8
+sleeve on,Baxter,small,posture=plan,590195,0,0,0.522,9.32,300,,9.32,0.0,male,43.9,212,,real,real,,,4,27.6,77.9,8
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590195,0,0,0.0,5.27,300,,5.27,0.0,male,43.9,105,,real,real,,,4,27.6,77.9,5
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590195,0,0,0.0,6.34,300,,6.34,0.0,male,43.9,50,,real,real,,,4,27.6,77.9,5
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590195,0,0,0.514,8.98,300,,8.98,0.0,male,43.9,214,,real,real,,,4,27.6,77.9,9
+sleeve on,Jaco,small,posture=plan,590196,0,0,0.0,9.44,300,,9.44,0.0,female,62.1,266,,real,real,,,88,39.0,119.3,11
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590196,1,1,0.819,7.37,300,,7.37,0.0,female,62.1,295,,real,real,,,88,39.0,119.3,12
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590196,1,1,0.781,3.56,300,,3.56,0.0,female,62.1,253,,real,real,,,88,39.0,119.3,11
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590196,0,0,0.0,9.27,300,,9.27,0.0,female,62.1,240,,real,real,,,88,39.0,119.3,12
+sleeve on,PR2,small,posture=plan,590197,0,0,0.58,11.98,300,,11.98,0.0,female,54.3,299,,real,real,,,66,34.1,104.1,54
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590197,1,1,0.781,5.28,300,,5.28,0.0,female,54.3,102,,real,real,,,66,34.1,104.1,33
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590197,1,1,0.745,6.89,300,,6.89,0.0,female,54.3,29,,real,real,,,66,34.1,104.1,29
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590197,1,1,0.716,8.65,300,,8.65,0.0,female,54.3,98,,real,real,,,66,34.1,104.1,28
+sleeve on,Panda,small,posture=plan,590198,0,0,0.144,7.32,300,,7.32,0.0,female,67.8,176,,real,real,,,99,42.6,129.7,116
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590198,0,0,0.073,4.39,300,,4.39,0.0,female,67.8,74,,real,real,,,99,42.6,129.7,13
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590198,0,0,0.306,3.99,300,,3.99,0.0,female,67.8,287,,real,real,,,99,42.6,129.7,11
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590198,0,0,0.0,5.43,300,,5.43,0.0,female,67.8,122,,real,real,,,99,42.6,129.7,11
+sleeve on,Sawyer,small,posture=plan,590199,0,0,0.286,9.63,300,,9.63,0.0,male,67.9,254,,real,real,,,98,42.7,132.5,45
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590199,0,0,0.0,12.01,300,,12.01,0.0,male,67.9,100,,real,real,,,98,42.7,132.5,35
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590199,1,1,0.829,6.2,300,,6.2,0.0,male,67.9,28,,real,real,,,98,42.7,132.5,44
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590199,0,0,0.0,9.16,300,,9.16,0.0,male,67.9,195,,real,real,,,98,42.7,132.5,42
+sleeve on,Baxter,large,posture=plan,590200,1,1,0.683,4.38,300,,4.38,0.0,female,44.7,124,,real,real,,,24,28.1,84.7,8
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590200,1,1,0.785,5.49,300,,5.49,0.0,female,44.7,14,,real,real,,,24,28.1,84.7,6
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590200,1,1,0.733,1.12,300,,1.12,0.0,female,44.7,18,,real,real,,,24,28.1,84.7,7
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590200,1,1,0.698,4.05,300,,4.05,0.0,female,44.7,115,,real,real,,,24,28.1,84.7,7
+sleeve on,Jaco,large,posture=plan,590201,1,1,0.694,3.63,300,,3.63,0.0,female,41.5,115,,real,real,,,11,26.1,77.8,9
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590201,1,1,0.805,2.06,300,,2.06,0.0,female,41.5,26,,real,real,,,11,26.1,77.8,10
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590201,1,1,0.764,3.12,300,,3.12,0.0,female,41.5,23,,real,real,,,11,26.1,77.8,11
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590201,1,1,0.705,3.45,300,,3.45,0.0,female,41.5,117,,real,real,,,11,26.1,77.8,7
+sleeve on,PR2,large,posture=plan,590202,1,1,0.728,3.48,300,,3.48,0.0,female,43.0,114,,real,real,,,16,27.0,80.6,6
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590202,1,1,0.834,1.09,300,,1.09,0.0,female,43.0,28,,real,real,,,16,27.0,80.6,8
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590202,1,1,0.754,4.33,300,,4.33,0.0,female,43.0,13,,real,real,,,16,27.0,80.6,12
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590202,1,1,0.713,3.48,300,,3.48,0.0,female,43.0,114,,real,real,,,16,27.0,80.6,9
+sleeve on,Panda,large,posture=plan,590203,1,1,0.707,6.32,300,,6.32,0.0,male,56.8,134,,real,real,,,59,35.7,106.0,8
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590203,1,1,0.71,7.03,300,,7.03,0.0,male,56.8,17,,real,real,,,59,35.7,106.0,7
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590203,1,1,0.722,5.56,300,,5.56,0.0,male,56.8,33,,real,real,,,59,35.7,106.0,10
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590203,1,1,0.703,6.26,300,,6.26,0.0,male,56.8,131,,real,real,,,59,35.7,106.0,9
+sleeve on,Sawyer,large,posture=plan,590204,1,1,0.925,8.87,300,,8.87,0.0,female,55.4,191,,real,real,,,70,34.8,106.9,55
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590204,1,1,0.79,3.73,300,,3.73,0.0,female,55.4,51,,real,real,,,70,34.8,106.9,59
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590204,1,1,0.813,5.01,300,,5.01,0.0,female,55.4,20,,real,real,,,70,34.8,106.9,59
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590204,1,1,0.723,8.41,300,,8.41,0.0,female,55.4,179,,real,real,,,70,34.8,106.9,54
+sleeve on,Baxter,posture+,posture=plan,590205,0,0,0.936,29.55,300,,9.96,28.77,female,55.0,162,,real,real,,,69,34.6,106.2,45
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590205,0,0,0.0,0.28,300,,0.28,0.0,female,55.0,74,,real,real,,,69,34.6,106.2,54
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590205,0,0,0.0,0.42,300,,0.42,0.0,female,55.0,60,,real,real,,,69,34.6,106.2,34
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590205,0,0,0.0,2.8,300,,2.8,0.0,female,55.0,128,,real,real,,,69,34.6,106.2,39
+sleeve on,Jaco,posture+,posture=plan,590206,1,1,0.686,4.96,300,,4.96,0.0,male,52.5,134,,real,real,,,38,33.0,96.9,26
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590206,1,1,0.693,2.7,300,,2.7,0.0,male,52.5,17,,real,real,,,38,33.0,96.9,9
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590206,1,1,0.704,1.92,300,,1.92,0.0,male,52.5,26,,real,real,,,38,33.0,96.9,7
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590206,1,1,0.689,4.65,300,,4.65,0.0,male,52.5,131,,real,real,,,38,33.0,96.9,7
+sleeve on,PR2,posture+,posture=plan,590207,1,1,0.703,6.55,300,,6.55,0.0,male,48.6,124,,real,real,,,20,30.5,88.5,8
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590207,1,1,0.703,3.16,300,,3.16,0.0,male,48.6,29,,real,real,,,20,30.5,88.5,7
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590207,1,1,0.817,5.35,300,,5.35,0.0,male,48.6,44,,real,real,,,20,30.5,88.5,10
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590207,1,1,0.696,6.22,300,,6.22,0.0,male,48.6,114,,real,real,,,20,30.5,88.5,8
+sleeve on,Panda,posture+,posture=plan,590208,0,0,0.196,5.91,300,,5.91,0.0,female,58.6,226,,real,real,,,80,36.8,113.1,31
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590208,0,0,0.0,4.74,300,,4.74,0.0,female,58.6,200,,real,real,,,80,36.8,113.1,16
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590208,0,0,0.313,3.72,300,,3.72,0.0,female,58.6,300,,real,real,,,80,36.8,113.1,17
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590208,0,0,0.0,3.84,300,,3.84,0.0,female,58.6,116,,real,real,,,80,36.8,113.1,16
+sleeve on,Sawyer,posture+,posture=plan,590209,1,1,0.666,3.34,300,,3.34,0.0,male,47.7,125,,real,real,,,16,30.0,86.3,7
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590209,1,1,0.783,3.24,300,,3.24,0.0,male,47.7,191,,real,real,,,16,30.0,86.3,10
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590209,1,1,0.786,2.78,300,,2.78,0.0,male,47.7,161,,real,real,,,16,30.0,86.3,10
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590209,1,1,0.679,3.05,300,,3.05,0.0,male,47.7,111,,real,real,,,16,30.0,86.3,7
+sleeve on,Baxter,posture-,posture=plan,590210,1,1,0.712,9.43,300,,9.43,0.0,female,49.7,110,,real,real,,,48,31.2,95.1,9
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590210,1,1,0.926,7.81,300,,7.81,0.0,female,49.7,282,,real,real,,,48,31.2,95.1,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590210,1,1,0.816,9.46,300,,9.46,0.0,female,49.7,32,,real,real,,,48,31.2,95.1,10
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590210,1,1,0.742,9.43,300,,9.43,0.0,female,49.7,110,,real,real,,,48,31.2,95.1,8
+sleeve on,Jaco,posture-,posture=plan,590211,0,0,0.397,23.15,300,,3.6,20.7,male,50.3,127,,real,real,,,27,31.6,92.3,116
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590211,0,0,0.0,20.42,300,,0.02,20.41,male,50.3,3,,real,real,,,27,31.6,92.3,6
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590211,0,0,0.0,20.41,300,,0.02,20.41,male,50.3,3,,real,real,,,27,31.6,92.3,7
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590211,0,0,0.0,20.82,300,,0.41,20.46,male,50.3,298,,real,real,,,27,31.6,92.3,7
+sleeve on,PR2,posture-,posture=plan,590212,0,0,0.284,9.74,300,,9.74,0.0,female,55.0,245,,real,real,,,69,34.6,106.2,26
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590212,1,1,0.859,4.31,300,,4.31,0.0,female,55.0,28,,real,real,,,69,34.6,106.2,15
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590212,1,1,0.88,5.71,300,,5.71,0.0,female,55.0,33,,real,real,,,69,34.6,106.2,16
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590212,0,0,0.271,9.58,300,,9.58,0.0,female,55.0,108,,real,real,,,69,34.6,106.2,20
+sleeve on,Panda,posture-,posture=plan,590213,0,0,0.454,10.11,300,,10.11,0.0,male,47.3,156,,real,real,,,13,29.7,84.8,28
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590213,1,1,0.859,5.21,300,,5.21,0.0,male,47.3,42,,real,real,,,13,29.7,84.8,13
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590213,1,1,0.868,5.2,300,,5.2,0.0,male,47.3,40,,real,real,,,13,29.7,84.8,13
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590213,1,1,0.701,9.49,300,,9.49,0.0,male,47.3,108,,real,real,,,13,29.7,84.8,11
+sleeve on,Sawyer,posture-,posture=plan,590214,1,1,0.746,8.36,300,,8.36,0.0,female,39.4,115,,real,real,,,1,24.8,73.0,10
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590214,1,1,0.776,5.42,300,,5.42,0.0,female,39.4,20,,real,real,,,1,24.8,73.0,9
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590214,0,0,0.0,18.33,300,,18.33,0.0,female,39.4,23,,real,real,,,1,24.8,73.0,5
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590214,1,1,0.865,7.82,300,,7.82,0.0,female,39.4,111,,real,real,,,1,24.8,73.0,9
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590215,0,0,0.436,9.33,300,,9.33,0.0,female,49.3,158,,real,real,,,45,31.0,93.7,12
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590215,1,1,0.882,6.49,300,,6.49,0.0,female,49.3,99,,real,real,,,45,31.0,93.7,11
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590215,1,1,0.914,4.49,300,,4.49,0.0,female,49.3,23,,real,real,,,45,31.0,93.7,9
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590215,0,0,0.431,9.33,300,,9.33,0.0,female,49.3,158,,real,real,,,45,31.0,93.7,10
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590216,1,1,0.788,8.06,300,,8.06,0.0,female,44.7,124,,real,real,,,24,28.1,84.7,11
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590216,1,1,0.784,4.71,300,,4.71,0.0,female,44.7,20,,real,real,,,24,28.1,84.7,10
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590216,1,1,0.894,6.12,300,,6.12,0.0,female,44.7,18,,real,real,,,24,28.1,84.7,11
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590216,1,1,0.731,8.24,300,,8.24,0.0,female,44.7,110,,real,real,,,24,28.1,84.7,11
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590217,0,0,0.546,9.56,300,,9.56,0.0,female,47.6,225,,real,real,,,37,29.9,91.0,10
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590217,1,1,0.869,4.59,300,,4.59,0.0,female,47.6,103,,real,real,,,37,29.9,91.0,10
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590217,1,1,0.826,3.86,300,,3.86,0.0,female,47.6,99,,real,real,,,37,29.9,91.0,13
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590217,0,0,0.529,9.16,300,,9.16,0.0,female,47.6,211,,real,real,,,37,29.9,91.0,10
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590218,0,0,0.429,9.49,300,,9.49,0.0,female,46.1,214,,real,real,,,31,29.0,87.5,11
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590218,1,1,0.813,3.04,300,,3.04,0.0,female,46.1,29,,real,real,,,31,29.0,87.5,10
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590218,1,1,0.786,2.16,300,,2.16,0.0,female,46.1,101,,real,real,,,31,29.0,87.5,7
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590218,0,0,0.47,9.37,300,,9.37,0.0,female,46.1,160,,real,real,,,31,29.0,87.5,10
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590219,1,1,0.713,9.19,300,,9.19,0.0,male,47.7,121,,real,real,,,16,30.0,86.3,9
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590219,1,1,0.784,4.21,300,,4.21,0.0,male,47.7,11,,real,real,,,16,30.0,86.3,9
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590219,1,1,0.814,2.33,300,,2.33,0.0,male,47.7,12,,real,real,,,16,30.0,86.3,6
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590219,1,1,0.703,9.19,300,,9.19,0.0,male,47.7,121,,real,real,,,16,30.0,86.3,9
+sleeve on,Baxter,nominal,posture=plan,590220,1,1,0.714,4.76,300,,4.76,0.0,male,51.6,124,,real,real,,,35,32.4,95.4,6
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590220,1,1,0.779,2.26,300,,2.26,0.0,male,51.6,27,,real,real,,,35,32.4,95.4,8
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590220,1,1,0.764,4.67,300,,4.67,0.0,male,51.6,27,,real,real,,,35,32.4,95.4,12
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590220,1,1,0.695,4.35,300,,4.35,0.0,male,51.6,119,,real,real,,,35,32.4,95.4,8
+sleeve on,Jaco,nominal,posture=plan,590221,1,1,0.678,8.91,300,,8.91,0.0,female,65.7,175,,real,real,,,93,41.3,125.5,25
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590221,1,1,0.616,7.87,300,,7.87,0.0,female,65.7,300,,real,real,,,93,41.3,125.5,18
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590221,1,1,0.829,4.86,300,,4.86,0.0,female,65.7,300,,real,real,,,93,41.3,125.5,16
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590221,1,1,0.704,9.25,300,,9.25,0.0,female,65.7,237,,real,real,,,93,41.3,125.5,16
+sleeve on,PR2,nominal,posture=plan,590222,1,1,0.721,4.92,300,,4.92,0.0,male,49.4,115,,real,real,,,23,31.1,90.1,7
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590222,1,1,0.828,3.06,300,,3.06,0.0,male,49.4,29,,real,real,,,23,31.1,90.1,10
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590222,1,1,0.756,2.15,300,,2.15,0.0,male,49.4,19,,real,real,,,23,31.1,90.1,12
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590222,1,1,0.729,4.56,300,,4.56,0.0,male,49.4,113,,real,real,,,23,31.1,90.1,7
+sleeve on,Panda,nominal,posture=plan,590223,1,1,0.692,6.45,300,,6.45,0.0,male,50.3,195,,real,real,,,28,31.6,93.1,80
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590223,1,1,0.729,2.65,300,,2.65,0.0,male,50.3,23,,real,real,,,28,31.6,93.1,8
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590223,1,1,0.752,6.8,300,,6.8,0.0,male,50.3,43,,real,real,,,28,31.6,93.1,9
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590223,1,1,0.748,5.42,300,,5.42,0.0,male,50.3,124,,real,real,,,28,31.6,93.1,9
+sleeve on,Sawyer,nominal,posture=plan,590224,1,1,0.712,9.24,300,,9.24,0.0,male,61.5,155,,real,real,,,81,38.6,115.8,65
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590224,1,1,0.822,8.23,300,,8.23,0.0,male,61.5,179,,real,real,,,81,38.6,115.8,36
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590224,1,1,0.945,6.41,300,,6.41,0.0,male,61.5,35,,real,real,,,81,38.6,115.8,45
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590224,1,1,0.742,9.21,300,,9.21,0.0,male,61.5,209,,real,real,,,81,38.6,115.8,33
+sleeve on,Baxter,small,posture=plan,590225,1,1,0.709,7.38,300,,7.38,0.0,male,58.5,119,,real,real,,,70,36.7,110.5,20
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590225,1,1,0.832,5.22,300,,5.22,0.0,male,58.5,100,,real,real,,,70,36.7,110.5,10
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590225,1,1,0.911,4.52,300,,4.52,0.0,male,58.5,24,,real,real,,,70,36.7,110.5,12
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590225,1,1,0.805,8.72,300,,8.72,0.0,male,58.5,164,,real,real,,,70,36.7,110.5,10
+sleeve on,Jaco,small,posture=plan,590226,1,1,0.618,9.44,300,,9.44,0.0,female,46.1,232,,real,real,,,30,29.0,87.5,9
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590226,1,1,0.779,2.02,300,,2.02,0.0,female,46.1,37,,real,real,,,30,29.0,87.5,10
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590226,1,1,0.782,3.3,300,,3.3,0.0,female,46.1,25,,real,real,,,30,29.0,87.5,9
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590226,0,0,0.481,7.49,300,,7.49,0.0,female,46.1,260,,real,real,,,30,29.0,87.5,9
+sleeve on,PR2,small,posture=plan,590227,1,1,0.883,8.33,300,,8.33,0.0,male,56.3,164,,real,real,,,57,35.4,105.2,29
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590227,1,1,0.851,5.4,300,,5.4,0.0,male,56.3,33,,real,real,,,57,35.4,105.2,23
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590227,1,1,0.833,4.74,300,,4.74,0.0,male,56.3,24,,real,real,,,57,35.4,105.2,21
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590227,1,1,0.854,8.95,300,,8.95,0.0,male,56.3,172,,real,real,,,57,35.4,105.2,20
+sleeve on,Panda,small,posture=plan,590228,1,1,0.677,7.89,300,,7.89,0.0,male,56.3,184,,real,real,,,57,35.4,104.4,22
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590228,1,1,0.72,3.03,300,,3.03,0.0,male,56.3,55,,real,real,,,57,35.4,104.4,12
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590228,1,1,0.76,2.42,300,,2.42,0.0,male,56.3,37,,real,real,,,57,35.4,104.4,15
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590228,1,1,0.804,9.06,300,,9.06,0.0,male,56.3,163,,real,real,,,57,35.4,104.4,15
+sleeve on,Sawyer,small,posture=plan,590229,1,1,0.784,6.52,300,,6.52,0.0,female,48.6,114,,real,real,,,41,30.6,92.3,8
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590229,1,1,0.853,5.82,300,,5.82,0.0,female,48.6,167,,real,real,,,41,30.6,92.3,11
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590229,1,1,0.881,5.88,300,,5.88,0.0,female,48.6,28,,real,real,,,41,30.6,92.3,11
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590229,1,1,0.845,6.44,300,,6.44,0.0,female,48.6,113,,real,real,,,41,30.6,92.3,8
+sleeve on,Baxter,large,posture=plan,590230,1,1,0.675,1.95,300,,1.95,0.0,female,46.5,123,,real,real,,,31,29.2,88.2,5
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590230,1,1,0.823,2.76,300,,2.76,0.0,female,46.5,23,,real,real,,,31,29.2,88.2,6
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590230,1,1,0.823,2.88,300,,2.88,0.0,female,46.5,16,,real,real,,,31,29.2,88.2,8
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590230,1,1,0.677,1.57,300,,1.57,0.0,female,46.5,122,,real,real,,,31,29.2,88.2,6
+sleeve on,Jaco,large,posture=plan,590231,1,1,0.676,8.16,300,,8.16,0.0,male,57.6,144,,real,real,,,65,36.2,108.2,13
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590231,1,1,0.728,3.35,300,,3.35,0.0,male,57.6,16,,real,real,,,65,36.2,108.2,9
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590231,1,1,0.728,4.99,300,,4.99,0.0,male,57.6,31,,real,real,,,65,36.2,108.2,18
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590231,1,1,0.696,8.19,300,,8.19,0.0,male,57.6,157,,real,real,,,65,36.2,108.2,9
+sleeve on,PR2,large,posture=plan,590232,1,1,0.777,7.49,300,,7.49,0.0,male,58.5,123,,real,real,,,70,36.7,109.7,10
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590232,1,1,0.804,6.1,300,,6.1,0.0,male,58.5,14,,real,real,,,70,36.7,109.7,14
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590232,0,1,0.816,13.24,300,,13.24,0.0,male,58.5,12,,real,real,,,70,36.7,109.7,16
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590232,1,1,0.732,7.11,300,,7.11,0.0,male,58.5,115,,real,real,,,70,36.7,109.7,16
+sleeve on,Panda,large,posture=plan,590233,0,0,0.0,0.5,300,,0.5,0.0,male,67.9,193,,real,real,,,100,42.7,132.5,60
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590233,0,0,0.0,70.52,300,,0.31,70.35,male,67.9,63,,real,real,,,100,42.7,132.5,18
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590233,0,0,0.066,5.86,300,,5.86,0.0,male,67.9,72,,real,real,,,100,42.7,132.5,21
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590233,0,0,0.0,5.88,300,,5.88,0.0,male,67.9,216,,real,real,,,100,42.7,132.5,17
+sleeve on,Sawyer,large,posture=plan,590234,1,1,0.679,1.97,300,,1.97,0.0,female,46.5,124,,real,real,,,32,29.2,88.2,5
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590234,1,1,0.744,2.29,300,,2.29,0.0,female,46.5,20,,real,real,,,32,29.2,88.2,5
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590234,1,1,0.845,5.19,300,,5.19,0.0,female,46.5,18,,real,real,,,32,29.2,88.2,9
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590234,1,1,0.682,1.85,300,,1.85,0.0,female,46.5,111,,real,real,,,32,29.2,88.2,5
+sleeve on,Baxter,posture+,posture=plan,590235,0,0,0.0,0.24,300,,0.24,0.0,female,42.6,71,,real,real,,,15,26.8,80.6,4
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590235,0,0,0.406,7.46,300,,7.46,0.0,female,42.6,163,,real,real,,,15,26.8,80.6,8
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590235,0,0,0.2,10.77,300,,10.77,0.0,female,42.6,18,,real,real,,,15,26.8,80.6,6
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590235,0,0,0.0,0.24,300,,0.24,0.0,female,42.6,71,,real,real,,,15,26.8,80.6,5
+sleeve on,Jaco,posture+,posture=plan,590236,1,1,0.675,3.64,300,,3.64,0.0,female,39.4,124,,real,real,,,4,24.8,73.0,6
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590236,1,1,0.788,2.72,300,,2.72,0.0,female,39.4,27,,real,real,,,4,24.8,73.0,7
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590236,1,1,0.831,1.65,300,,1.65,0.0,female,39.4,22,,real,real,,,4,24.8,73.0,6
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590236,1,1,0.673,3.06,300,,3.06,0.0,female,39.4,113,,real,real,,,4,24.8,73.0,6
+sleeve on,PR2,posture+,posture=plan,590237,1,1,0.705,4.73,300,,4.73,0.0,male,49.4,163,,real,real,,,23,31.1,90.8,5
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590237,0,0,0.0,0.49,300,,0.49,0.0,male,49.4,143,,real,real,,,23,31.1,90.8,4
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590237,0,0,0.0,7.95,300,,7.95,0.0,male,49.4,130,,real,real,,,23,31.1,90.8,5
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590237,1,1,0.751,5.83,300,,5.83,0.0,male,49.4,171,,real,real,,,23,31.1,90.8,6
+sleeve on,Panda,posture+,posture=plan,590238,1,1,0.661,4.37,300,,4.37,0.0,male,47.7,245,,real,real,,,15,30.0,86.3,33
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590238,0,0,0.0,4.87,300,,4.87,0.0,male,47.7,90,,real,real,,,15,30.0,86.3,15
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590238,1,1,0.753,2.82,300,,2.82,0.0,male,47.7,32,,real,real,,,15,30.0,86.3,18
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590238,1,1,0.687,4.67,300,,4.67,0.0,male,47.7,129,,real,real,,,15,30.0,86.3,16
+sleeve on,Sawyer,posture+,posture=plan,590239,1,1,0.679,5.94,300,,5.94,0.0,male,57.6,143,,real,real,,,64,36.2,107.5,27
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590239,0,0,0.0,0.8,300,,0.8,0.0,male,57.6,18,,real,real,,,64,36.2,107.5,25
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590239,1,1,0.784,4.45,300,,4.45,0.0,male,57.6,65,,real,real,,,64,36.2,107.5,43
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590239,1,1,0.699,6.18,300,,6.18,0.0,male,57.6,153,,real,real,,,64,36.2,107.5,29
+sleeve on,Baxter,posture-,posture=plan,590240,0,0,0.0,7.91,300,,7.91,0.0,female,63.5,194,,real,real,,,90,39.9,121.4,16
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590240,0,0,0.0,13.73,300,,13.73,0.0,female,63.5,38,,real,real,,,90,39.9,121.4,8
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590240,0,0,1.013,88.04,300,,15.42,72.62,female,63.5,24,,real,real,,,90,39.9,121.4,10
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590240,0,0,0.0,10.77,300,,10.77,0.0,female,63.5,252,,real,real,,,90,39.9,121.4,8
+sleeve on,Jaco,posture-,posture=plan,590241,1,1,0.768,9.3,300,,9.3,0.0,female,39.4,116,,real,real,,,3,24.8,73.0,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590241,1,1,0.773,4.15,300,,4.15,0.0,female,39.4,32,,real,real,,,3,24.8,73.0,8
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590241,1,1,0.816,4.2,300,,4.2,0.0,female,39.4,34,,real,real,,,3,24.8,73.0,11
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590241,1,1,0.777,9.3,300,,9.3,0.0,female,39.4,116,,real,real,,,3,24.8,73.0,8
+sleeve on,PR2,posture-,posture=plan,590242,0,0,0.345,9.74,300,,9.74,0.0,male,53.7,248,,real,real,,,44,33.8,99.9,23
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590242,1,1,0.863,7.01,300,,7.01,0.0,male,53.7,292,,real,real,,,44,33.8,99.9,11
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590242,1,1,0.793,9.11,300,,9.11,0.0,male,53.7,25,,real,real,,,44,33.8,99.9,13
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590242,0,0,0.391,9.91,300,,9.91,0.0,male,53.7,184,,real,real,,,44,33.8,99.9,11
+sleeve on,Panda,posture-,posture=plan,590243,1,1,0.716,8.8,300,,8.8,0.0,female,50.4,113,,real,real,,,50,31.7,96.5,11
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590243,1,1,0.794,5.21,300,,5.21,0.0,female,50.4,20,,real,real,,,50,31.7,96.5,7
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590243,0,1,0.772,10.22,300,,10.22,0.0,female,50.4,20,,real,real,,,50,31.7,96.5,8
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590243,1,1,0.731,8.8,300,,8.8,0.0,female,50.4,113,,real,real,,,50,31.7,96.5,11
+sleeve on,Sawyer,posture-,posture=plan,590244,1,1,0.708,5.93,300,,5.93,0.0,male,43.9,159,,real,real,,,1,27.6,77.9,10
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590244,1,1,0.842,9.5,300,,9.5,0.0,male,43.9,20,,real,real,,,1,27.6,77.9,11
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590244,0,0,0.0,8.78,300,,8.78,0.0,male,43.9,242,,real,real,,,1,27.6,77.9,9
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590244,1,1,0.828,7.14,300,,7.14,0.0,male,43.9,166,,real,real,,,1,27.6,77.9,8
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590245,0,0,0.371,9.45,300,,9.45,0.0,female,50.4,264,,real,real,,,50,31.7,96.5,11
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590245,1,1,0.834,4.93,300,,4.93,0.0,female,50.4,104,,real,real,,,50,31.7,96.5,10
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590245,1,1,0.858,5.16,300,,5.16,0.0,female,50.4,24,,real,real,,,50,31.7,96.5,11
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590245,0,0,0.349,8.89,300,,8.89,0.0,female,50.4,119,,real,real,,,50,31.7,96.5,14
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590246,1,1,0.722,9.59,300,,9.59,0.0,male,56.8,120,,real,real,,,60,35.7,106.0,14
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590246,1,1,0.773,3.29,300,,3.29,0.0,male,56.8,100,,real,real,,,60,35.7,106.0,8
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590246,1,1,0.83,4.04,300,,4.04,0.0,male,56.8,99,,real,real,,,60,35.7,106.0,10
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590246,1,1,0.733,9.18,300,,9.18,0.0,male,56.8,110,,real,real,,,60,35.7,106.0,12
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590247,0,0,0.148,9.43,300,,9.43,0.0,male,67.9,275,,real,real,,,96,42.7,132.5,76
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590247,0,0,0.786,45.49,300,,12.31,37.42,male,67.9,15,,real,real,,,96,42.7,132.5,64
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590247,0,0,0.0,44.96,300,,8.7,44.96,male,67.9,38,,real,real,,,96,42.7,132.5,56
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590247,0,0,0.148,64.24,300,,9.53,63.16,male,67.9,86,,real,real,,,96,42.7,132.5,60
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590248,0,0,0.265,9.44,300,,9.44,0.0,male,58.0,103,,real,real,,,67,36.5,109.0,58
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590248,1,1,0.746,4.07,300,,4.07,0.0,male,58.0,101,,real,real,,,67,36.5,109.0,12
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590248,1,1,0.77,3.78,300,,3.78,0.0,male,58.0,23,,real,real,,,67,36.5,109.0,8
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590248,0,0,0.293,9.84,300,,9.84,0.0,male,58.0,182,,real,real,,,67,36.5,109.0,11
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590249,0,0,0.294,9.72,300,,9.72,0.0,male,55.0,133,,real,real,,,51,34.6,102.2,18
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590249,1,1,0.852,5.93,300,,5.93,0.0,male,55.0,14,,real,real,,,51,34.6,102.2,17
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590249,1,1,0.818,4.16,300,,4.16,0.0,male,55.0,95,,real,real,,,51,34.6,102.2,10
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590249,0,0,0.294,9.72,300,,9.72,0.0,male,55.0,133,,real,real,,,51,34.6,102.2,10
+sleeve on,Baxter,nominal,posture=plan,590250,1,1,0.678,3.49,300,,3.49,0.0,female,40.5,123,,real,real,,,8,25.4,75.8,6
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590250,1,1,0.766,2.44,300,,2.44,0.0,female,40.5,33,,real,real,,,8,25.4,75.8,8
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590250,1,1,0.911,3.62,300,,3.62,0.0,female,40.5,31,,real,real,,,8,25.4,75.8,6
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590250,1,1,0.689,3.18,300,,3.18,0.0,female,40.5,112,,real,real,,,8,25.4,75.8,5
+sleeve on,Jaco,nominal,posture=plan,590251,1,1,0.681,6.26,300,,6.26,0.0,female,61.1,115,,real,real,,,86,38.4,117.9,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590251,1,1,0.742,5.35,300,,5.35,0.0,female,61.1,39,,real,real,,,86,38.4,117.9,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590251,1,1,0.792,3.71,300,,3.71,0.0,female,61.1,28,,real,real,,,86,38.4,117.9,14
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590251,1,1,0.712,6.36,300,,6.36,0.0,female,61.1,113,,real,real,,,86,38.4,117.9,11
+sleeve on,PR2,nominal,posture=plan,590252,1,1,0.678,2.61,300,,2.61,0.0,female,39.4,115,,real,real,,,1,24.8,73.0,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590252,1,1,0.744,1.56,300,,1.56,0.0,female,39.4,64,,real,real,,,1,24.8,73.0,8
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590252,1,1,0.886,3.91,300,,3.91,0.0,female,39.4,30,,real,real,,,1,24.8,73.0,6
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590252,1,1,0.679,2.46,300,,2.46,0.0,female,39.4,113,,real,real,,,1,24.8,73.0,6
+sleeve on,Panda,nominal,posture=plan,590253,0,0,0.0,1.65,300,,1.65,0.0,male,62.3,171,,real,real,,,85,39.2,118.1,40
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590253,0,0,0.0,22.43,300,,20.1,21.34,male,62.3,242,,real,real,,,85,39.2,118.1,15
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590253,0,0,0.0,0.11,300,,0.11,0.0,male,62.3,17,,real,real,,,85,39.2,118.1,25
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590253,0,0,0.0,0.16,300,,0.16,0.0,male,62.3,17,,real,real,,,85,39.2,118.1,11
+sleeve on,Sawyer,nominal,posture=plan,590254,0,0,0.0,9.35,300,,9.35,0.0,male,58.9,295,,real,real,,,72,37.0,111.3,170
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590254,0,0,0.173,7.67,300,,7.67,0.0,male,58.9,61,,real,real,,,72,37.0,111.3,12
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590254,1,1,0.918,6.73,300,,6.73,0.0,male,58.9,52,,real,real,,,72,37.0,111.3,11
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590254,1,1,0.702,8.94,300,,8.94,0.0,male,58.9,137,,real,real,,,72,37.0,111.3,8
+sleeve on,Baxter,small,posture=plan,590255,1,1,0.737,6.84,300,,6.84,0.0,female,52.9,124,,real,real,,,60,33.2,101.3,36
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590255,1,1,0.913,7.26,300,,7.26,0.0,female,52.9,74,,real,real,,,60,33.2,101.3,20
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590255,0,0,0.942,19.52,300,,19.52,0.0,female,52.9,43,,real,real,,,60,33.2,101.3,15
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590255,0,1,0.737,12.2,300,,12.2,0.0,female,52.9,95,,real,real,,,60,33.2,101.3,14
+sleeve on,Jaco,small,posture=plan,590256,1,1,0.708,9.0,300,,9.0,0.0,male,63.2,135,,real,real,,,86,39.7,120.3,21
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590256,0,0,0.419,6.9,300,,6.9,0.0,male,63.2,132,,real,real,,,86,39.7,120.3,13
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590256,1,1,0.684,4.23,300,,4.23,0.0,male,63.2,57,,real,real,,,86,39.7,120.3,12
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590256,0,0,0.0,9.31,300,,9.31,0.0,male,63.2,215,,real,real,,,86,39.7,120.3,11
+sleeve on,PR2,small,posture=plan,590257,1,1,0.893,9.63,300,,9.63,0.0,male,55.0,193,,real,real,,,51,34.6,102.2,8
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590257,1,1,0.77,4.77,300,,4.77,0.0,male,55.0,29,,real,real,,,51,34.6,102.2,9
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590257,1,1,0.835,4.19,300,,4.19,0.0,male,55.0,22,,real,real,,,51,34.6,102.2,10
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590257,0,0,0.476,9.06,300,,9.06,0.0,male,55.0,191,,real,real,,,51,34.6,102.2,10
+sleeve on,Panda,small,posture=plan,590258,0,0,0.266,9.42,300,,9.42,0.0,male,65.8,188,,real,real,,,91,41.3,126.4,31
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590258,0,0,0.201,4.42,300,,4.42,0.0,male,65.8,174,,real,real,,,91,41.3,126.4,18
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590258,0,0,0.369,4.5,300,,4.5,0.0,male,65.8,111,,real,real,,,91,41.3,126.4,16
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590258,0,0,0.0,7.25,300,,7.25,0.0,male,65.8,124,,real,real,,,91,41.3,126.4,18
+sleeve on,Sawyer,small,posture=plan,590259,1,1,0.92,7.73,300,,7.73,0.0,male,58.9,165,,real,real,,,73,37.0,111.3,43
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590259,1,1,0.917,8.83,300,,8.83,0.0,male,58.9,19,,real,real,,,73,37.0,111.3,45
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590259,1,1,0.818,6.2,300,,6.2,0.0,male,58.9,16,,real,real,,,73,37.0,111.3,45
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590259,1,1,0.836,8.07,300,,8.07,0.0,male,58.9,171,,real,real,,,73,37.0,111.3,42
+sleeve on,Baxter,large,posture=plan,590260,1,1,0.674,8.08,300,,8.08,0.0,male,55.5,124,,real,real,,,55,34.9,103.7,8
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590260,1,1,0.796,7.76,300,,7.76,0.0,male,55.5,13,,real,real,,,55,34.9,103.7,10
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590260,1,1,0.767,5.75,300,,5.75,0.0,male,55.5,26,,real,real,,,55,34.9,103.7,10
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590260,1,1,0.707,7.34,300,,7.34,0.0,male,55.5,113,,real,real,,,55,34.9,103.7,9
+sleeve on,Jaco,large,posture=plan,590261,1,1,0.683,4.36,300,,4.36,0.0,female,41.2,115,,real,real,,,10,25.9,77.1,8
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590261,1,1,0.829,1.63,300,,1.63,0.0,female,41.2,29,,real,real,,,10,25.9,77.1,8
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590261,1,1,0.828,2.97,300,,2.97,0.0,female,41.2,29,,real,real,,,10,25.9,77.1,8
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590261,1,1,0.721,4.02,300,,4.02,0.0,female,41.2,113,,real,real,,,10,25.9,77.1,7
+sleeve on,PR2,large,posture=plan,590262,1,1,0.664,4.61,300,,4.61,0.0,male,55.9,143,,real,real,,,57,35.1,104.4,6
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590262,1,1,0.743,8.63,300,,8.63,0.0,male,55.9,16,,real,real,,,57,35.1,104.4,9
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590262,0,0,0.0,7.59,300,,7.59,0.0,male,55.9,16,,real,real,,,57,35.1,104.4,6
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590262,1,1,0.67,4.93,300,,4.93,0.0,male,55.9,145,,real,real,,,57,35.1,104.4,5
+sleeve on,Panda,large,posture=plan,590263,0,0,0.0,26.31,300,,1.35,26.31,female,62.1,60,,real,real,,,88,39.0,119.3,68
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590263,1,1,0.812,6.9,300,,6.9,0.0,female,62.1,118,,real,real,,,88,39.0,119.3,22
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590263,0,0,0.547,6.81,300,,6.81,0.0,female,62.1,29,,real,real,,,88,39.0,119.3,23
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590263,0,0,0.0,4.78,300,,4.78,0.0,female,62.1,114,,real,real,,,88,39.0,119.3,18
+sleeve on,Sawyer,large,posture=plan,590264,1,1,0.682,3.35,300,,3.35,0.0,female,41.5,123,,real,real,,,11,26.1,77.8,5
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590264,1,1,0.767,3.68,300,,3.68,0.0,female,41.5,23,,real,real,,,11,26.1,77.8,5
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590264,1,1,0.79,2.74,300,,2.74,0.0,female,41.5,21,,real,real,,,11,26.1,77.8,14
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590264,1,1,0.689,2.99,300,,2.99,0.0,female,41.5,112,,real,real,,,11,26.1,77.8,8
+sleeve on,Baxter,posture+,posture=plan,590265,1,1,0.868,7.47,300,,7.47,0.0,male,56.8,172,,real,real,,,61,35.7,106.7,59
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590265,0,0,0.0,5.53,300,,5.53,0.0,male,56.8,83,,real,real,,,61,35.7,106.7,52
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590265,1,1,0.848,4.67,300,,4.67,0.0,male,56.8,30,,real,real,,,61,35.7,106.7,65
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590265,1,1,0.753,7.82,300,,7.82,0.0,male,56.8,175,,real,real,,,61,35.7,106.7,55
+sleeve on,Jaco,posture+,posture=plan,590266,1,1,0.678,4.34,300,,4.34,0.0,male,43.9,124,,real,real,,,1,27.6,77.9,16
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590266,1,1,0.694,1.05,300,,1.05,0.0,male,43.9,22,,real,real,,,1,27.6,77.9,6
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590266,1,1,0.701,1.68,300,,1.68,0.0,male,43.9,26,,real,real,,,1,27.6,77.9,7
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590266,1,1,0.683,3.63,300,,3.63,0.0,male,43.9,114,,real,real,,,1,27.6,77.9,6
+sleeve on,PR2,posture+,posture=plan,590267,1,1,0.749,6.61,300,,6.61,0.0,male,54.6,134,,real,real,,,49,34.3,101.4,8
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590267,0,0,0.0,3.18,300,,3.18,0.0,male,54.6,24,,real,real,,,49,34.3,101.4,4
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590267,1,1,0.695,4.34,300,,4.34,0.0,male,54.6,27,,real,real,,,49,34.3,101.4,5
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590267,1,1,0.757,6.15,300,,6.15,0.0,male,54.6,126,,real,real,,,49,34.3,101.4,9
+sleeve on,Panda,posture+,posture=plan,590268,0,0,0.33,8.14,300,,8.14,0.0,male,67.9,177,,real,real,,,98,42.7,132.5,91
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590268,0,0,0.0,5.03,300,,5.03,0.0,male,67.9,128,,real,real,,,98,42.7,132.5,12
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590268,0,0,0.21,4.76,300,,4.76,0.0,male,67.9,93,,real,real,,,98,42.7,132.5,13
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590268,0,0,0.171,7.42,300,,7.42,0.0,male,67.9,118,,real,real,,,98,42.7,132.5,11
+sleeve on,Sawyer,posture+,posture=plan,590269,1,1,0.69,6.04,300,,6.04,0.0,male,49.9,124,,real,real,,,26,31.3,91.6,7
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590269,1,1,0.916,5.15,300,,5.15,0.0,male,49.9,34,,real,real,,,26,31.3,91.6,10
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590269,1,1,0.818,5.28,300,,5.28,0.0,male,49.9,39,,real,real,,,26,31.3,91.6,13
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590269,1,1,0.697,5.78,300,,5.78,0.0,male,49.9,153,,real,real,,,26,31.3,91.6,8
+sleeve on,Baxter,posture-,posture=plan,590270,0,0,0.0,8.34,300,,8.34,0.0,female,43.3,100,,real,real,,,18,27.2,82.0,8
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590270,1,1,0.813,6.24,300,,6.24,0.0,female,43.3,53,,real,real,,,18,27.2,82.0,10
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590270,0,0,0.455,15.86,300,,15.86,0.0,female,43.3,251,,real,real,,,18,27.2,82.0,13
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,590270,0,0,0.0,8.34,300,,8.34,0.0,female,43.3,100,,real,real,,,18,27.2,82.0,4
+sleeve on,Jaco,posture-,posture=plan,590271,1,1,0.659,9.77,300,,9.77,0.0,male,51.6,100,,real,real,,,34,32.4,95.4,11
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590271,1,1,0.946,7.83,300,,7.83,0.0,male,51.6,34,,real,real,,,34,32.4,95.4,10
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590271,1,1,0.797,6.92,300,,6.92,0.0,male,51.6,24,,real,real,,,34,32.4,95.4,11
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,590271,1,1,0.691,9.77,300,,9.77,0.0,male,51.6,100,,real,real,,,34,32.4,95.4,10
+sleeve on,PR2,posture-,posture=plan,590272,0,0,0.547,10.36,300,,10.36,0.0,male,57.2,143,,real,real,,,62,35.9,106.7,14
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590272,1,1,0.861,6.8,300,,6.8,0.0,male,57.2,21,,real,real,,,62,35.9,106.7,11
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590272,1,1,0.889,9.14,300,,9.14,0.0,male,57.2,23,,real,real,,,62,35.9,106.7,13
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,590272,0,0,0.32,10.36,300,,10.36,0.0,male,57.2,143,,real,real,,,62,35.9,106.7,12
+sleeve on,Panda,posture-,posture=plan,590273,0,0,0.39,9.72,300,,9.72,0.0,male,55.0,208,,real,real,,,52,34.6,102.9,28
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590273,1,1,0.784,6.82,300,,6.82,0.0,male,55.0,20,,real,real,,,52,34.6,102.9,10
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590273,1,1,0.767,8.97,300,,8.97,0.0,male,55.0,42,,real,real,,,52,34.6,102.9,9
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,590273,1,1,0.709,9.36,300,,9.36,0.0,male,55.0,131,,real,real,,,52,34.6,102.9,11
+sleeve on,Sawyer,posture-,posture=plan,590274,1,1,0.754,9.17,300,,9.17,0.0,female,55.0,112,,real,real,,,69,34.6,106.2,11
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590274,1,1,0.903,5.29,300,,5.29,0.0,female,55.0,44,,real,real,,,69,34.6,106.2,15
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590274,1,1,0.858,6.2,300,,6.2,0.0,female,55.0,29,,real,real,,,69,34.6,106.2,12
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,590274,1,1,0.857,9.17,300,,9.17,0.0,female,55.0,112,,real,real,,,69,34.6,106.2,10
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,590275,1,1,0.717,9.11,300,,9.11,0.0,male,46.0,132,,real,real,,,9,28.9,81.7,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590275,1,1,0.912,7.25,300,,7.25,0.0,male,46.0,257,,real,real,,,9,28.9,81.7,15
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590275,1,1,0.92,3.42,300,,3.42,0.0,male,46.0,102,,real,real,,,9,28.9,81.7,11
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590275,1,1,0.705,9.11,300,,9.11,0.0,male,46.0,132,,real,real,,,9,28.9,81.7,12
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,590276,1,1,0.725,9.62,300,,9.62,0.0,male,47.7,105,,real,real,,,16,30.0,87.0,11
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590276,1,1,0.777,2.77,300,,2.77,0.0,male,47.7,299,,real,real,,,16,30.0,87.0,13
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590276,1,1,0.895,4.11,300,,4.11,0.0,male,47.7,29,,real,real,,,16,30.0,87.0,11
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590276,1,1,0.715,9.62,300,,9.62,0.0,male,47.7,105,,real,real,,,16,30.0,87.0,13
+sleeve on,PR2,elbow bends mid-pull,posture=plan,590277,1,1,0.694,8.29,300,,8.29,0.0,male,67.9,113,,real,real,,,97,42.7,132.5,12
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590277,0,1,0.849,10.67,300,,10.67,0.0,male,67.9,267,,real,real,,,97,42.7,132.5,25
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590277,1,1,0.815,7.29,300,,7.29,0.0,male,67.9,279,,real,real,,,97,42.7,132.5,14
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590277,1,1,0.671,8.55,300,,8.55,0.0,male,67.9,114,,real,real,,,97,42.7,132.5,11
+sleeve on,Panda,elbow bends mid-pull,posture=plan,590278,1,1,0.68,9.41,300,,9.41,0.0,female,51.1,126,,real,real,,,54,32.1,98.6,21
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590278,1,1,0.759,3.15,300,,3.15,0.0,female,51.1,21,,real,real,,,54,32.1,98.6,7
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590278,1,1,0.817,2.86,300,,2.86,0.0,female,51.1,31,,real,real,,,54,32.1,98.6,8
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590278,1,1,0.7,9.34,300,,9.34,0.0,female,51.1,113,,real,real,,,54,32.1,98.6,13
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,590279,1,1,0.71,9.84,300,,9.84,0.0,female,43.7,113,,real,real,,,20,27.4,82.7,18
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590279,1,1,0.826,3.52,300,,3.52,0.0,female,43.7,16,,real,real,,,20,27.4,82.7,6
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590279,1,1,0.883,4.89,300,,4.89,0.0,female,43.7,25,,real,real,,,20,27.4,82.7,6
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,590279,1,1,0.714,9.58,300,,9.58,0.0,female,43.7,115,,real,real,,,20,27.4,82.7,8
+sleeve on,Baxter,nominal,posture=plan,590280,1,1,0.673,5.21,300,,5.21,0.0,male,55.5,123,,real,real,,,54,34.9,103.7,6
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590280,1,1,0.861,6.07,300,,6.07,0.0,male,55.5,16,,real,real,,,54,34.9,103.7,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590280,1,1,0.885,4.38,300,,4.38,0.0,male,55.5,28,,real,real,,,54,34.9,103.7,13
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,590280,1,1,0.705,4.72,300,,4.72,0.0,male,55.5,111,,real,real,,,54,34.9,103.7,8
+sleeve on,Jaco,nominal,posture=plan,590281,1,1,0.675,3.31,300,,3.31,0.0,female,40.8,115,,real,real,,,9,25.7,76.4,6
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590281,1,1,0.717,2.41,300,,2.41,0.0,female,40.8,15,,real,real,,,9,25.7,76.4,7
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590281,1,1,0.782,0.86,300,,0.86,0.0,female,40.8,25,,real,real,,,9,25.7,76.4,8
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,590281,1,1,0.67,3.0,300,,3.0,0.0,female,40.8,114,,real,real,,,9,25.7,76.4,7
+sleeve on,PR2,nominal,posture=plan,590282,1,1,0.721,7.18,300,,7.18,0.0,male,58.5,124,,real,real,,,69,36.7,109.7,9
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590282,1,1,0.852,7.6,300,,7.6,0.0,male,58.5,15,,real,real,,,69,36.7,109.7,11
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590282,1,1,0.804,6.22,300,,6.22,0.0,male,58.5,17,,real,real,,,69,36.7,109.7,15
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,590282,1,1,0.696,6.84,300,,6.84,0.0,male,58.5,121,,real,real,,,69,36.7,109.7,8
+sleeve on,Panda,nominal,posture=plan,590283,1,1,0.675,6.18,300,,6.18,0.0,male,53.7,144,,real,real,,,45,33.8,99.9,14
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590283,1,1,0.733,3.04,300,,3.04,0.0,male,53.7,21,,real,real,,,45,33.8,99.9,7
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590283,0,1,0.722,10.62,300,,10.62,0.0,male,53.7,40,,real,real,,,45,33.8,99.9,8
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,590283,1,1,0.682,5.46,300,,5.46,0.0,male,53.7,135,,real,real,,,45,33.8,99.9,6
+sleeve on,Sawyer,nominal,posture=plan,590284,1,1,0.673,2.22,300,,2.22,0.0,female,43.0,124,,real,real,,,16,27.0,80.6,4
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590284,1,1,0.808,3.39,300,,3.39,0.0,female,43.0,14,,real,real,,,16,27.0,80.6,5
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590284,1,1,0.772,4.99,300,,4.99,0.0,female,43.0,15,,real,real,,,16,27.0,80.6,8
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,590284,1,1,0.695,1.91,300,,1.91,0.0,female,43.0,112,,real,real,,,16,27.0,80.6,4
+sleeve on,Baxter,small,posture=plan,590285,1,1,0.736,5.06,300,,5.06,0.0,male,49.9,124,,real,real,,,25,31.3,91.6,7
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590285,1,1,0.858,4.83,300,,4.83,0.0,male,49.9,279,,real,real,,,25,31.3,91.6,11
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590285,1,1,0.902,5.24,300,,5.24,0.0,male,49.9,18,,real,real,,,25,31.3,91.6,10
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,590285,1,1,0.747,4.88,300,,4.88,0.0,male,49.9,150,,real,real,,,25,31.3,91.6,8
+sleeve on,Jaco,small,posture=plan,590286,1,1,0.965,9.09,300,,9.09,0.0,male,46.4,194,,real,real,,,11,29.2,83.2,8
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590286,1,1,0.733,1.49,300,,1.49,0.0,male,46.4,28,,real,real,,,11,29.2,83.2,7
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590286,1,1,0.79,3.69,300,,3.69,0.0,male,46.4,25,,real,real,,,11,29.2,83.2,7
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,590286,0,0,0.524,8.08,300,,8.08,0.0,male,46.4,189,,real,real,,,11,29.2,83.2,10
+sleeve on,PR2,small,posture=plan,590287,0,0,0.0,9.52,300,,9.52,0.0,male,65.8,206,,real,real,,,91,41.3,126.4,76
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590287,0,1,0.791,12.25,300,,12.25,0.0,male,65.8,275,,real,real,,,91,41.3,126.4,71
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590287,0,1,0.947,11.46,300,,11.46,0.0,male,65.8,299,,real,real,,,91,41.3,126.4,68
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,590287,0,0,0.0,48.08,300,,12.45,38.28,male,65.8,107,,real,real,,,91,41.3,126.4,70
+sleeve on,Panda,small,posture=plan,590288,0,0,0.233,6.74,300,,6.74,0.0,male,58.0,284,,real,real,,,68,36.5,109.0,57
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590288,0,0,0.0,0.06,300,,0.06,0.0,male,58.0,38,,real,real,,,68,36.5,109.0,24
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590288,0,0,0.256,6.2,300,,6.2,0.0,male,58.0,290,,real,real,,,68,36.5,109.0,22
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,590288,0,0,0.0,3.34,300,,3.34,0.0,male,58.0,142,,real,real,,,68,36.5,109.0,17
+sleeve on,Sawyer,small,posture=plan,590289,0,0,0.0,9.66,300,,9.66,0.0,male,61.5,184,,real,real,,,82,38.6,116.6,56
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590289,0,1,0.937,12.32,300,,12.32,0.0,male,61.5,241,,real,real,,,82,38.6,116.6,47
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590289,1,1,0.885,4.28,300,,4.28,0.0,male,61.5,32,,real,real,,,82,38.6,116.6,62
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,590289,0,0,0.0,9.31,300,,9.31,0.0,male,61.5,285,,real,real,,,82,38.6,116.6,46
+sleeve on,Baxter,large,posture=plan,590290,0,0,0.704,15.84,300,,15.84,0.0,male,49.0,101,,real,real,,,21,30.8,89.3,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590290,0,0,0.787,22.39,300,,22.39,0.0,male,49.0,29,,real,real,,,21,30.8,89.3,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590290,0,0,0.909,18.95,300,,18.95,0.0,male,49.0,27,,real,real,,,21,30.8,89.3,13
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,590290,0,0,0.718,15.84,300,,15.84,0.0,male,49.0,101,,real,real,,,21,30.8,89.3,10
+sleeve on,Jaco,large,posture=plan,590291,1,1,0.674,4.3,300,,4.3,0.0,male,47.3,125,,real,real,,,14,29.7,85.5,7
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590291,1,1,0.738,5.04,300,,5.04,0.0,male,47.3,24,,real,real,,,14,29.7,85.5,7
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590291,1,1,0.783,2.39,300,,2.39,0.0,male,47.3,20,,real,real,,,14,29.7,85.5,13
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,590291,1,1,0.689,3.82,300,,3.82,0.0,male,47.3,130,,real,real,,,14,29.7,85.5,8
+sleeve on,PR2,large,posture=plan,590292,1,1,0.723,5.73,300,,5.73,0.0,female,52.5,123,,real,real,,,59,33.0,101.3,8
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590292,1,1,0.807,2.95,300,,2.95,0.0,female,52.5,22,,real,real,,,59,33.0,101.3,12
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590292,1,1,0.762,3.91,300,,3.91,0.0,female,52.5,15,,real,real,,,59,33.0,101.3,10
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,590292,1,1,0.705,5.19,300,,5.19,0.0,female,52.5,113,,real,real,,,59,33.0,101.3,9
+sleeve on,Panda,large,posture=plan,590293,1,1,0.687,5.24,300,,5.24,0.0,male,51.2,124,,real,real,,,32,32.2,94.6,16
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590293,1,1,0.728,4.58,300,,4.58,0.0,male,51.2,19,,real,real,,,32,32.2,94.6,8
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590293,1,1,0.71,9.92,300,,9.92,0.0,male,51.2,41,,real,real,,,32,32.2,94.6,8
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,590293,1,1,0.724,4.46,300,,4.46,0.0,male,51.2,115,,real,real,,,32,32.2,94.6,7
+sleeve on,Sawyer,large,posture=plan,590294,1,1,0.89,9.75,300,,9.75,0.0,female,54.0,234,,real,real,,,64,33.9,104.1,41
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590294,1,1,0.829,5.72,300,,5.72,0.0,female,54.0,49,,real,real,,,64,33.9,104.1,45
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590294,1,1,0.809,3.66,300,,3.66,0.0,female,54.0,29,,real,real,,,64,33.9,104.1,42
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,590294,0,0,0.436,9.12,300,,9.12,0.0,female,54.0,249,,real,real,,,64,33.9,104.1,39
+sleeve on,Baxter,posture+,posture=plan,590295,1,1,0.712,5.56,300,,5.56,0.0,female,46.9,116,,real,real,,,34,29.4,89.6,7
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590295,1,1,0.745,3.72,300,,3.72,0.0,female,46.9,22,,real,real,,,34,29.4,89.6,9
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590295,1,1,0.832,4.37,300,,4.37,0.0,female,46.9,22,,real,real,,,34,29.4,89.6,9
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,590295,1,1,0.718,5.09,300,,5.09,0.0,female,46.9,120,,real,real,,,34,29.4,89.6,8
+sleeve on,Jaco,posture+,posture=plan,590296,1,1,0.662,4.79,300,,4.79,0.0,female,53.6,135,,real,real,,,63,33.7,103.4,21
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590296,0,0,0.0,0.81,300,,0.81,0.0,female,53.6,267,,real,real,,,63,33.7,103.4,9
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590296,1,1,0.77,5.84,300,,5.84,0.0,female,53.6,15,,real,real,,,63,33.7,103.4,15
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,590296,1,1,0.638,4.62,300,,4.62,0.0,female,53.6,114,,real,real,,,63,33.7,103.4,11
+sleeve on,PR2,posture+,posture=plan,590297,1,1,0.798,7.08,300,,7.08,0.0,female,60.0,155,,real,real,,,84,37.7,115.8,33
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590297,0,0,0.0,0.5,300,,0.5,0.0,female,60.0,267,,real,real,,,84,37.7,115.8,33
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590297,1,1,0.895,8.75,300,,8.75,0.0,female,60.0,223,,real,real,,,84,37.7,115.8,39
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,590297,1,1,0.786,8.4,300,,8.4,0.0,female,60.0,163,,real,real,,,84,37.7,115.8,33
+sleeve on,Panda,posture+,posture=plan,590298,1,1,0.815,6.04,300,,6.04,0.0,male,47.3,232,,real,real,,,14,29.7,85.5,28
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590298,0,0,0.545,0.59,300,,0.59,0.0,male,47.3,171,,real,real,,,14,29.7,85.5,7
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590298,0,0,0.504,0.97,300,,0.97,0.0,male,47.3,28,,real,real,,,14,29.7,85.5,7
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,590298,0,0,0.261,26.58,300,,3.66,23.01,male,47.3,148,,real,real,,,14,29.7,85.5,8
+sleeve on,Sawyer,posture+,posture=plan,590299,0,0,0.0,4.51,300,,4.51,0.0,male,50.3,221,,real,real,,,28,31.6,93.1,6
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03,590299,0,0,0.0,3.64,300,,3.64,0.0,male,50.3,296,,real,real,,,28,31.6,93.1,5
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,590299,0,0,0.0,4.46,300,,4.46,0.0,male,50.3,239,,real,real,,,28,31.6,93.1,7
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,590299,0,0,0.0,3.19,300,,3.19,0.0,male,50.3,181,,real,real,,,28,31.6,93.1,6

@@ -10,6 +10,8 @@ from assistive_mujoco.envs.agents.sleeve import Sleeve
 
 
 class TwoGripSleeve(Sleeve):
+    TIED_AT_THE_POINT = False              # True: while the garment holds the shoulder end, its points turn about where they are. False, as until card 418: about places 1 m beside them (MjSpec's default data), found by card 408
+
     def edge_points(self):
         n = len(self.vertices)
         return [*range(self.N_AROUND), *range(n - self.N_AROUND, n)]
@@ -49,6 +51,8 @@ class TwoGripSleeve(Sleeve):
         m.body_mass[:], m.body_invweight0[:], m.dof_invweight0[:] = self.built
         if self.garment is not None:
             self.sim.data.mocap_quat[self.anchor_mocap] = self.quat_then
+        if getattr(self, 'ties_then', None) is not None:
+            m.eq_data[self.top_eq], self.ties_then = self.ties_then, None
         self.from_hand = self.garment = None
 
     def points(self, edge, direction, pinch=False):
@@ -82,6 +86,13 @@ class TwoGripSleeve(Sleeve):
         upper arm and the arm's direction (unit); the end turns with it."""
         d = self.sim.data
         self.garment, (at, self.arm_then) = place, place()
+        if self.TIED_AT_THE_POINT:
+            m, p = self.sim.model, self.positions()
+            self.ties_then = m.eq_data[self.top_eq].copy()
+            for k, e in zip(self.held, self.top_eq):
+                v, a = int(m.eq_obj1id[e]), int(m.eq_obj2id[e])
+                assert v == self.body_of[k] and m.body_mocapid[a] == self.anchor_mocap
+                m.eq_data[e, :3], m.eq_data[e, 3:6] = 0.0, d.xmat[a].reshape(3, 3).T @ (p[k] - d.xpos[a])
         self.from_garment, self.quat_then = d.mocap_pos[self.anchor_mocap] - at, d.mocap_quat[self.anchor_mocap].copy()
 
     def let_go(self):
