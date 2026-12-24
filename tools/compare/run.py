@@ -3,7 +3,8 @@
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve on" --methods "nothing;straight;script" --people 446000-446059 --workers 8 --out rows.csv
     python -m tools.compare.run --summarize rows.csv
 
-Each person once with every method; robots and kinds of arm in turn, so every method meets the same scenes. Good: the task's own rule, with at most 10 N on the person in every task.
+Each person once with every method; robots and kinds of arm in turn, so every method meets the same scenes. Good: the task's own rule, with at most 10 N on the person in every task; beside it the
+same runs with at most 15 N (``good15``; Naveen, 24 December: the paper shows both).
 """
 import argparse
 import csv
@@ -16,7 +17,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
-FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body')
+FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body')
 LOCKED = range(500000, 500300)                                          # for the one final test of all methods
 
 
@@ -55,8 +56,9 @@ def summarize(path, against='script'):
             n, P = sum(int(r['good']) for r in S), [key(r) for r in S if (against, key(r)) in G]
             b, w = (sum(G[m, p] > G[against, p] for p in P), sum(G[m, p] < G[against, p] for p in P))
             by = {b: [int(r['good']) for r in S if (r['robot'] or r['cond']) == b] for b in sorted({r['robot'] or r['cond'] for r in S})}
-            print('  %-28s good %3.0f %% (%d of %d) | over 10 N %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
-                m, 100 * n / len(S), n, len(S), sum(float(r['peak_n'] or 0) > 10 for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
+            more = [int(r['good15']) for r in S if r.get('good15')]                                      # rows from before 24 December do not have it
+            print('  %-28s good %3.0f %% (%d of %d) | with 15 N %s | over 10 N %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
+                m, 100 * n / len(S), n, len(S), '%.0f %% (%d of %d)' % (100 * sum(more) / len(more), sum(more), len(more)) if more else '-', sum(float(r['peak_n'] or 0) > 10 for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
 
 
 def main():

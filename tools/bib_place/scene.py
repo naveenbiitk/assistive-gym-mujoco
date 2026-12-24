@@ -20,8 +20,8 @@ from assistive_mujoco.core.transforms import quat_from_euler
 from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
-from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, Forces, raster, resized, shift
+from assistive_mujoco.envs.human_creation import SITTING_POSE, SeatedPoser, add_human
+from tools.blanket_cover.scene import Base, Forces, raster, resized, shift, size_of
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -73,6 +73,7 @@ class Way:
     friction: float = 0.9                  # of the bib on everything on everything; dry skin on a hospital fabric about 0.42
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+    body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
 @dataclass(frozen=True)
@@ -184,7 +185,7 @@ class Bib:
         scene.add_floor(s)
         s.worldbody.add_light(pos=[0, -2, 3], dir=[0, 0.3, -1], diffuse=[0.9, 0.9, 0.9])
         Wheelchair.add_to_scene(s, arm_mount=False)
-        self.human = Seated(BodySize(radius_scale=p.radius, height_scale=p.height))
+        self.human = Seated(size_of(p, w))
         self.human.add_to_scene(s, p.gender)
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
         for robot, sign in zip(self.robots, (1, -1)):

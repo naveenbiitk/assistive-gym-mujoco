@@ -319,8 +319,8 @@ def in_batches(jobs, size=14):
     return [g[i:i + size] for g in G.values() for i in range(0, len(g), size)]
 
 
-def good(up, n):
-    return up >= UP and n <= FORCE
+def good(up, n, force=FORCE):
+    return up >= UP and n <= force
 
 
 def score(up, n):
