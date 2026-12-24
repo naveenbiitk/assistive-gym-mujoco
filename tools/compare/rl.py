@@ -217,6 +217,7 @@ def main():
     a.add_argument('--tame', type=float, default=0.0, help='cost of each order beyond what the hands can do (-1 to 1): without it the orders grow to where chance tries change nothing any more')
     a.add_argument('--batch', type=int, default=1024)
     a.add_argument('--epochs', type=int, default=8)
+    a.add_argument('--warm', type=int, default=0, help='so many steps the policy stays as it is and only the guess of what is still to come learns: for a policy that comes from another task or another reward')
     a.add_argument('--open', type=float, default=-1.25, help='two robots: how far the seventh number starts from opening the hands')
     a = a.parse_args()
     import multiprocessing as mp
@@ -309,6 +310,11 @@ def main():
 
         def _on_step(self):
             return True
+
+        def _on_rollout_start(self):
+            p = self.model.policy
+            for x in [*p.mlp_extractor.policy_net.parameters(), *p.action_net.parameters(), p.log_std]:
+                x.requires_grad_(self.num_timesteps >= a.warm)
 
         def _on_rollout_end(self):
             if a.least:
