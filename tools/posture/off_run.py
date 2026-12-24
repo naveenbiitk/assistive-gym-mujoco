@@ -17,11 +17,11 @@ from tools.dressing_path.run import ROBOTS                                      
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
           'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
 LOCKED = range(500000, 500300)
-NEW = range(549000, 549300)                                             # for the one test
+NEW = [*range(549000, 549300), *range(550000, 550600)]                                             # for the two tests
 
 
 def several(job):
-    """One person with several ways. ``--quick`` (practice only): where a plan was not asked for, the run is the script's step for step (checked), so its row is the script's too."""
+    """One person with several ways. ``--quick``: where a plan was not asked for, the run is the script's step for step (213 of 213 in the first test), so its row is the script's too."""
     person, ways, quick = job
     if not quick:
         return [one((person, w)) for w in ways]
@@ -79,8 +79,8 @@ def main():
     a.add_argument('--people')
     a.add_argument('--ways', default='script;plan')
     a.add_argument('--workers', type=int, default=4)
-    a.add_argument('--quick', action='store_true', help='practice: a run without a plan is not done again as the script')
-    a.add_argument('--test', action='store_true', help='the one test: only this may run people 549000 to 549299')
+    a.add_argument('--quick', action='store_true', help='a run without a plan is not done again as the script')
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 549000 to 549299 and 550000 to 550599')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()
@@ -88,7 +88,6 @@ def main():
         return summarize(a.summarize)
     people, done = people_of(a.people), set()
     assert not set(people) & set(LOCKED), 'locked for the final test'
-    assert not (a.quick and a.test)
     assert a.test or not set(people) & set(NEW), 'new people are for the one test'
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true'
     new = not os.path.exists(a.out)

@@ -207,3 +207,395 @@ sleeve on,Baxter,large,posture=plan,549250,1,1,0.667,2.41,300,,2.41,0.0,female,3
 sleeve on,Baxter,large,posture=plan|grip=0.03,549250,1,1,0.667,2.41,300,,2.41,0.0,female,39.1,124,,tubes
 sleeve on,Baxter,large,posture=plan,549280,1,1,0.766,8.99,300,,8.99,0.0,male,47.3,114,,tubes
 sleeve on,Baxter,large,posture=plan|grip=0.03,549280,1,1,0.766,8.99,300,,8.99,0.0,male,47.3,114,,tubes
+sleeve on,Baxter,large,posture=plan,549010,1,1,0.672,3.43,300,,3.43,0.0,male,47.3,124,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549010,1,1,0.672,3.43,300,,3.43,0.0,male,47.3,124,,tubes
+sleeve on,Baxter,large,posture=plan,549040,1,1,0.676,2.52,300,,2.52,0.0,female,39.1,125,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549040,1,1,0.676,2.52,300,,2.52,0.0,female,39.1,125,,tubes
+sleeve on,Baxter,large,posture=plan,549070,1,1,0.731,8.3,300,,8.3,0.0,male,47.3,115,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549070,1,1,0.731,8.3,300,,8.3,0.0,male,47.3,115,,tubes
+sleeve on,Baxter,large,posture=plan,549100,1,1,0.734,6.09,300,,6.09,0.0,male,47.3,133,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549100,1,1,0.734,6.09,300,,6.09,0.0,male,47.3,133,,tubes
+sleeve on,Baxter,large,posture=plan,549130,1,1,0.685,3.15,300,,3.15,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549130,1,1,0.685,3.15,300,,3.15,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,posture=plan,549160,1,1,0.696,4.78,300,,4.78,0.0,male,47.3,124,,tubes
+sleeve on,Baxter,large,posture=plan|grip=0.03,549160,1,1,0.696,4.78,300,,4.78,0.0,male,47.3,124,,tubes
+sleeve on,PR2,large,posture=plan,549012,1,1,0.693,6.28,300,,6.28,0.0,male,47.3,154,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549012,1,1,0.693,6.28,300,,6.28,0.0,male,47.3,154,,tubes
+sleeve on,PR2,large,posture=plan,549042,1,1,0.701,2.91,300,,2.91,0.0,female,39.1,114,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549042,1,1,0.701,2.91,300,,2.91,0.0,female,39.1,114,,tubes
+sleeve on,PR2,large,posture=plan,549072,1,1,0.705,3.67,300,,3.67,0.0,female,39.1,144,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549072,1,1,0.705,3.67,300,,3.67,0.0,female,39.1,144,,tubes
+sleeve on,PR2,large,posture=plan,549102,1,1,0.698,1.41,300,,1.41,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549102,1,1,0.698,1.41,300,,1.41,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,posture=plan,549132,1,1,0.688,5.58,300,,5.58,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549132,1,1,0.688,5.58,300,,5.58,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,posture=plan,549162,1,1,0.726,6.99,300,,6.99,0.0,male,47.3,165,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549162,1,1,0.726,6.99,300,,6.99,0.0,male,47.3,165,,tubes
+sleeve on,PR2,large,posture=plan,549192,1,1,0.692,5.71,300,,5.71,0.0,male,47.3,125,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549192,1,1,0.692,5.71,300,,5.71,0.0,male,47.3,125,,tubes
+sleeve on,PR2,large,posture=plan,549222,1,1,0.665,3.08,300,,3.08,0.0,male,47.3,124,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549222,1,1,0.665,3.08,300,,3.08,0.0,male,47.3,124,,tubes
+sleeve on,PR2,large,posture=plan,549252,1,1,0.676,4.79,300,,4.79,0.0,female,39.1,125,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549252,1,1,0.676,4.79,300,,4.79,0.0,female,39.1,125,,tubes
+sleeve on,PR2,large,posture=plan,549282,1,1,0.687,4.18,300,,4.18,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,posture=plan|grip=0.03,549282,1,1,0.687,4.18,300,,4.18,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,posture=plan,549191,1,1,0.671,1.17,300,,1.17,0.0,female,39.1,123,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549191,1,1,0.671,1.17,300,,1.17,0.0,female,39.1,123,,tubes
+sleeve on,Jaco,large,posture=plan,549221,1,1,0.6,8.69,300,,8.69,0.0,male,47.3,173,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549221,1,1,0.6,8.69,300,,8.69,0.0,male,47.3,173,,tubes
+sleeve on,Jaco,large,posture=plan,549251,1,1,0.7,4.83,300,,4.83,0.0,female,39.1,125,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549251,1,1,0.7,4.83,300,,4.83,0.0,female,39.1,125,,tubes
+sleeve on,Jaco,large,posture=plan,549281,1,1,0.681,4.75,300,,4.75,0.0,female,39.1,134,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549281,1,1,0.681,4.75,300,,4.75,0.0,female,39.1,134,,tubes
+sleeve on,Jaco,large,posture=plan,549011,1,1,0.714,7.54,300,,7.54,0.0,male,47.3,116,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549011,1,1,0.714,7.54,300,,7.54,0.0,male,47.3,116,,tubes
+sleeve on,Jaco,large,posture=plan,549041,1,1,0.678,4.08,300,,4.08,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549041,1,1,0.678,4.08,300,,4.08,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,posture=plan,549071,1,1,0.678,4.2,300,,4.2,0.0,female,39.1,144,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549071,1,1,0.678,4.2,300,,4.2,0.0,female,39.1,144,,tubes
+sleeve on,Jaco,large,posture=plan,549101,1,1,0.683,3.9,300,,3.9,0.0,female,39.1,134,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549101,1,1,0.683,3.9,300,,3.9,0.0,female,39.1,134,,tubes
+sleeve on,Jaco,large,posture=plan,549131,1,1,0.673,6.25,300,,6.25,0.0,male,47.3,123,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549131,1,1,0.673,6.25,300,,6.25,0.0,male,47.3,123,,tubes
+sleeve on,Jaco,large,posture=plan,549161,1,1,0.766,5.65,300,,5.65,0.0,male,47.3,162,,tubes
+sleeve on,Jaco,large,posture=plan|grip=0.03,549161,1,1,0.766,5.65,300,,5.65,0.0,male,47.3,162,,tubes
+sleeve on,Sawyer,large,posture=plan,549014,1,1,0.68,3.95,300,,3.95,0.0,female,39.1,124,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549014,1,1,0.68,3.95,300,,3.95,0.0,female,39.1,124,,tubes
+sleeve on,Sawyer,large,posture=plan,549044,1,1,0.682,4.25,300,,4.25,0.0,female,39.1,114,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549044,1,1,0.682,4.25,300,,4.25,0.0,female,39.1,114,,tubes
+sleeve on,Sawyer,large,posture=plan,549074,1,1,0.67,4.6,300,,4.6,0.0,male,47.3,134,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549074,1,1,0.67,4.6,300,,4.6,0.0,male,47.3,134,,tubes
+sleeve on,Sawyer,large,posture=plan,549104,1,1,0.718,5.65,300,,5.65,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549104,1,1,0.718,5.65,300,,5.65,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,posture=plan,549134,1,1,0.709,6.89,300,,6.89,0.0,male,47.3,134,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549134,1,1,0.702,6.83,300,,6.83,0.0,male,47.3,134,,tubes
+sleeve on,Sawyer,large,posture=plan,549164,1,1,0.749,6.93,300,,6.93,0.0,male,47.3,153,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549164,1,1,0.749,6.93,300,,6.93,0.0,male,47.3,153,,tubes
+sleeve on,Sawyer,large,posture=plan,549194,1,1,0.658,2.93,300,,2.93,0.0,female,39.1,144,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549194,1,1,0.658,2.93,300,,2.93,0.0,female,39.1,144,,tubes
+sleeve on,Sawyer,large,posture=plan,549224,1,1,0.697,5.45,300,,5.45,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549224,1,1,0.697,5.45,300,,5.45,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,posture=plan,549254,1,1,0.749,6.7,300,,6.7,0.0,male,47.3,155,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549254,1,1,0.749,6.7,300,,6.7,0.0,male,47.3,155,,tubes
+sleeve on,Sawyer,large,posture=plan,549284,1,1,0.681,4.78,300,,4.78,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,posture=plan|grip=0.03,549284,1,1,0.681,4.78,300,,4.78,0.0,male,47.3,124,,tubes
+sleeve on,Baxter,posture+,posture=plan,549195,1,1,0.673,4.28,300,,4.28,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549195,1,1,0.673,4.28,300,,4.28,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan,549225,1,1,0.667,3.86,300,,3.86,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549225,1,1,0.667,3.86,300,,3.86,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan,549255,0,0,0.0,0.36,300,,0.36,0.0,male,43.0,22,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549255,0,0,0.0,0.36,300,,0.36,0.0,male,43.0,22,,tubes
+sleeve on,Baxter,posture+,posture=plan,549285,1,1,0.687,4.74,300,,4.74,0.0,male,43.0,145,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549285,1,1,0.683,3.92,300,,3.92,0.0,male,43.0,144,,tubes
+sleeve on,Baxter,posture+,posture=plan,549015,1,1,0.667,4.84,300,,4.84,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549015,1,1,0.667,4.84,300,,4.84,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,posture=plan,549045,1,1,0.662,3.54,300,,3.54,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549045,1,1,0.662,3.54,300,,3.54,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,posture=plan,549075,0,0,0.0,7.66,300,,7.66,0.0,male,43.0,95,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549075,0,0,0.0,7.66,300,,7.66,0.0,male,43.0,95,,tubes
+sleeve on,Baxter,posture+,posture=plan,549105,1,1,0.816,6.03,300,,6.03,0.0,male,43.0,173,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549105,1,1,0.816,6.03,300,,6.03,0.0,male,43.0,173,,tubes
+sleeve on,Baxter,posture+,posture=plan,549135,1,1,0.679,3.96,300,,3.96,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549135,1,1,0.679,3.96,300,,3.96,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,posture+,posture=plan,549165,0,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Baxter,posture+,posture=plan|grip=0.03,549165,0,0,0.0,99.0,0,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,,,,,,,tubes
+sleeve on,Panda,large,posture=plan,549193,1,1,0.685,2.17,300,,2.17,0.0,female,39.1,124,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549193,1,1,0.685,2.17,300,,2.17,0.0,female,39.1,124,,tubes
+sleeve on,Panda,large,posture=plan,549223,0,0,0.551,6.69,300,,6.69,0.0,male,47.3,175,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549223,0,0,0.551,6.69,300,,6.69,0.0,male,47.3,175,,tubes
+sleeve on,Panda,large,posture=plan,549253,1,1,0.697,5.03,300,,5.03,0.0,male,47.3,244,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549253,1,1,0.697,5.03,300,,5.03,0.0,male,47.3,244,,tubes
+sleeve on,Panda,large,posture=plan,549283,1,1,0.689,3.47,300,,3.47,0.0,male,47.3,173,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549283,1,1,0.673,3.5,300,,3.5,0.0,male,47.3,173,,tubes
+sleeve on,Panda,large,posture=plan,549013,1,1,0.668,1.15,300,,1.15,0.0,female,39.1,123,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549013,1,1,0.668,1.15,300,,1.15,0.0,female,39.1,123,,tubes
+sleeve on,Panda,large,posture=plan,549043,1,1,0.69,3.84,300,,3.84,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549043,1,1,0.69,3.84,300,,3.84,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,posture=plan,549073,1,1,0.694,4.43,300,,4.43,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549073,1,1,0.694,4.43,300,,4.43,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,posture=plan,549103,1,1,0.674,5.34,300,,5.34,0.0,male,47.3,204,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549103,1,1,0.674,5.34,300,,5.34,0.0,male,47.3,204,,tubes
+sleeve on,Panda,large,posture=plan,549133,1,1,0.788,6.97,300,,6.97,0.0,male,47.3,229,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549133,1,1,0.788,6.97,300,,6.97,0.0,male,47.3,229,,tubes
+sleeve on,Panda,large,posture=plan,549163,1,1,0.677,5.46,300,,5.46,0.0,male,47.3,205,,tubes
+sleeve on,Panda,large,posture=plan|grip=0.03,549163,1,1,0.677,5.46,300,,5.46,0.0,male,47.3,205,,tubes
+sleeve on,PR2,posture+,posture=plan,549197,1,1,0.686,4.5,300,,4.5,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549197,1,1,0.686,4.5,300,,4.5,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,posture=plan,549227,1,1,0.68,4.13,300,,4.13,0.0,female,35.5,116,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549227,1,1,0.68,4.13,300,,4.13,0.0,female,35.5,116,,tubes
+sleeve on,PR2,posture+,posture=plan,549257,1,1,0.679,3.24,300,,3.24,0.0,female,35.5,134,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549257,1,1,0.679,3.24,300,,3.24,0.0,female,35.5,134,,tubes
+sleeve on,PR2,posture+,posture=plan,549287,1,1,0.671,3.56,300,,3.56,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549287,1,1,0.671,3.56,300,,3.56,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549196,1,1,0.661,4.98,300,,4.98,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549196,1,1,0.661,4.98,300,,4.98,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549226,1,1,0.663,1.19,300,,1.19,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549226,1,1,0.663,1.19,300,,1.19,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549256,1,1,0.675,4.77,300,,4.77,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549256,1,1,0.675,4.77,300,,4.77,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549286,1,1,0.676,4.25,300,,4.25,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549286,1,1,0.676,4.25,300,,4.25,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,posture=plan,549017,1,1,0.67,3.32,300,,3.32,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549017,1,1,0.67,3.32,300,,3.32,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan,549047,1,1,0.683,2.53,300,,2.53,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549047,1,1,0.683,2.53,300,,2.53,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,posture=plan,549077,1,1,0.668,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549077,1,1,0.668,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan,549107,1,1,0.672,5.07,300,,5.07,0.0,female,35.5,125,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549107,1,1,0.672,5.07,300,,5.07,0.0,female,35.5,125,,tubes
+sleeve on,PR2,posture+,posture=plan,549137,1,1,0.68,3.59,300,,3.59,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549137,1,1,0.68,3.59,300,,3.59,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan,549167,1,1,0.683,4.08,300,,4.08,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,posture=plan|grip=0.03,549167,1,1,0.683,4.08,300,,4.08,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549016,1,1,0.707,4.8,300,,4.8,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549016,1,1,0.707,4.8,300,,4.8,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549046,1,1,0.674,4.62,300,,4.62,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549046,1,1,0.674,4.62,300,,4.62,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture+,posture=plan,549076,1,1,0.67,3.82,300,,3.82,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549076,1,1,0.67,3.82,300,,3.82,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,posture+,posture=plan,549106,1,1,0.665,2.68,300,,2.68,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549106,1,1,0.665,2.68,300,,2.68,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture+,posture=plan,549136,1,1,0.659,1.64,300,,1.64,0.0,male,43.0,134,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549136,1,1,0.659,1.64,300,,1.64,0.0,male,43.0,134,,tubes
+sleeve on,Jaco,posture+,posture=plan,549166,1,1,0.667,2.93,300,,2.93,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,posture+,posture=plan|grip=0.03,549166,1,1,0.667,2.93,300,,2.93,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549199,1,1,0.685,3.92,300,,3.92,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549199,1,1,0.685,3.92,300,,3.92,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549229,1,1,0.681,4.18,300,,4.18,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549229,1,1,0.681,4.18,300,,4.18,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549259,1,1,0.658,3.5,300,,3.5,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549259,1,1,0.658,3.5,300,,3.5,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549289,1,1,0.677,4.58,300,,4.58,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549289,1,1,0.677,4.58,300,,4.58,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549019,1,1,0.675,4.48,300,,4.48,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549019,1,1,0.665,5.13,300,,5.13,0.0,male,43.0,143,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549049,1,1,0.683,3.77,300,,3.77,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549049,1,1,0.683,3.77,300,,3.77,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549079,1,1,0.688,4.78,300,,4.78,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549079,1,1,0.688,4.78,300,,4.78,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549109,1,1,0.653,0.99,300,,0.99,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549109,1,1,0.653,0.99,300,,0.99,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549139,1,1,0.676,3.53,300,,3.53,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549139,1,1,0.676,3.53,300,,3.53,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,posture+,posture=plan,549169,1,1,0.719,2.15,300,,2.15,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,posture+,posture=plan|grip=0.03,549169,1,1,0.719,2.15,300,,2.15,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,posture=plan,549198,1,1,0.667,0.87,300,,0.87,0.0,female,35.5,194,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549198,1,1,0.667,0.87,300,,0.87,0.0,female,35.5,194,,tubes
+sleeve on,Panda,posture+,posture=plan,549228,1,1,0.679,1.57,300,,1.57,0.0,female,35.5,184,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549228,1,1,0.659,1.57,300,,1.57,0.0,female,35.5,184,,tubes
+sleeve on,Panda,posture+,posture=plan,549258,1,1,0.678,3.17,300,,3.17,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549258,1,1,0.678,3.17,300,,3.17,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,posture=plan,549288,1,1,0.668,1.69,300,,1.69,0.0,female,35.5,193,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549288,1,1,0.668,1.69,300,,1.69,0.0,female,35.5,193,,tubes
+sleeve on,Baxter,posture-,posture=plan,549200,1,1,0.746,8.84,300,,8.84,0.0,male,43.0,122,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549200,1,1,0.746,8.84,300,,8.84,0.0,male,43.0,122,,tubes
+sleeve on,Baxter,posture-,posture=plan,549230,1,1,0.745,9.44,300,,9.44,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549230,1,1,0.745,9.44,300,,9.44,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,posture=plan,549260,1,1,0.716,6.97,300,,6.97,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549260,1,1,0.716,6.97,300,,6.97,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,posture-,posture=plan,549290,1,1,0.802,8.76,300,,8.76,0.0,female,35.5,115,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549290,1,1,0.802,8.76,300,,8.76,0.0,female,35.5,115,,tubes
+sleeve on,Baxter,posture-,posture=plan,549020,1,1,0.953,9.02,300,,9.02,0.0,male,43.0,204,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549020,1,1,0.953,9.02,300,,9.02,0.0,male,43.0,204,,tubes
+sleeve on,Baxter,posture-,posture=plan,549050,1,1,0.92,7.97,300,,7.97,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549050,1,1,0.92,7.97,300,,7.97,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,posture-,posture=plan,549080,1,1,0.84,8.89,300,,8.89,0.0,female,35.5,109,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549080,1,1,0.84,8.89,300,,8.89,0.0,female,35.5,109,,tubes
+sleeve on,Baxter,posture-,posture=plan,549110,1,1,0.704,9.53,300,,9.53,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549110,1,1,0.704,9.53,300,,9.53,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,posture-,posture=plan,549140,1,1,0.758,7.29,300,,7.29,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549140,1,1,0.758,7.29,300,,7.29,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,posture-,posture=plan,549170,1,1,0.701,7.36,300,,7.36,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,posture-,posture=plan|grip=0.03,549170,1,1,0.701,7.36,300,,7.36,0.0,female,35.5,113,,tubes
+sleeve on,Panda,posture+,posture=plan,549018,1,1,0.848,4.23,300,,4.23,0.0,female,35.5,200,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549018,1,1,0.848,4.23,300,,4.23,0.0,female,35.5,200,,tubes
+sleeve on,Panda,posture+,posture=plan,549048,1,1,0.665,2.69,300,,2.69,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549048,1,1,0.665,2.69,300,,2.69,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,posture=plan,549078,1,1,0.676,4.19,300,,4.19,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549078,1,1,0.676,4.19,300,,4.19,0.0,female,35.5,125,,tubes
+sleeve on,Panda,posture+,posture=plan,549108,1,1,0.664,1.89,300,,1.89,0.0,female,35.5,194,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549108,1,1,0.662,1.89,300,,1.89,0.0,female,35.5,194,,tubes
+sleeve on,Panda,posture+,posture=plan,549138,1,1,0.681,2.18,300,,2.18,0.0,male,43.0,173,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549138,1,1,0.681,2.18,300,,2.18,0.0,male,43.0,173,,tubes
+sleeve on,Panda,posture+,posture=plan,549168,1,1,0.669,2.92,300,,2.92,0.0,female,35.5,184,,tubes
+sleeve on,Panda,posture+,posture=plan|grip=0.03,549168,1,1,0.669,2.92,300,,2.92,0.0,female,35.5,184,,tubes
+sleeve on,Jaco,posture-,posture=plan,549201,1,1,0.725,8.19,300,,8.19,0.0,female,35.5,106,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549201,1,1,0.725,8.19,300,,8.19,0.0,female,35.5,106,,tubes
+sleeve on,Jaco,posture-,posture=plan,549231,1,1,0.816,7.49,300,,7.49,0.0,female,35.5,215,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549231,1,1,0.816,7.49,300,,7.49,0.0,female,35.5,215,,tubes
+sleeve on,Jaco,posture-,posture=plan,549261,1,1,0.714,8.21,300,,8.21,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549261,1,1,0.714,8.21,300,,8.21,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,posture=plan,549291,1,1,0.931,7.59,300,,7.59,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549291,1,1,0.931,7.59,300,,7.59,0.0,female,35.5,109,,tubes
+sleeve on,PR2,posture-,posture=plan,549022,1,1,0.688,9.48,300,,9.48,0.0,male,43.0,109,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549022,1,1,0.688,9.48,300,,9.48,0.0,male,43.0,109,,tubes
+sleeve on,PR2,posture-,posture=plan,549052,1,1,0.707,8.0,300,,8.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549052,1,1,0.707,8.0,300,,8.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,posture-,posture=plan,549082,1,1,0.674,9.14,300,,9.14,0.0,male,43.0,114,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549082,1,1,0.674,9.14,300,,9.14,0.0,male,43.0,114,,tubes
+sleeve on,PR2,posture-,posture=plan,549112,1,1,0.695,8.41,300,,8.41,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549112,1,1,0.695,8.41,300,,8.41,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture-,posture=plan,549142,1,1,0.852,8.62,300,,8.62,0.0,male,43.0,125,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549142,1,1,0.852,8.62,300,,8.62,0.0,male,43.0,125,,tubes
+sleeve on,PR2,posture-,posture=plan,549172,1,1,0.769,7.25,300,,7.25,0.0,female,35.5,110,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549172,1,1,0.769,7.25,300,,7.25,0.0,female,35.5,110,,tubes
+sleeve on,PR2,posture-,posture=plan,549202,1,1,0.722,9.34,300,,9.34,0.0,male,43.0,113,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549202,1,1,0.722,9.34,300,,9.34,0.0,male,43.0,113,,tubes
+sleeve on,PR2,posture-,posture=plan,549232,1,1,0.772,7.73,300,,7.73,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549232,1,1,0.772,7.73,300,,7.73,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,posture=plan,549262,1,1,0.808,7.92,300,,7.92,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549262,1,1,0.808,7.92,300,,7.92,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,posture=plan,549292,1,1,0.895,9.31,300,,9.31,0.0,male,43.0,109,,tubes
+sleeve on,PR2,posture-,posture=plan|grip=0.03,549292,1,1,0.895,9.31,300,,9.31,0.0,male,43.0,109,,tubes
+sleeve on,Panda,posture-,posture=plan,549203,1,1,0.798,8.26,300,,8.26,0.0,male,43.0,146,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549203,1,1,0.798,8.26,300,,8.26,0.0,male,43.0,146,,tubes
+sleeve on,Panda,posture-,posture=plan,549233,1,1,0.69,6.92,300,,6.92,0.0,female,35.5,113,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549233,1,1,0.69,6.92,300,,6.92,0.0,female,35.5,113,,tubes
+sleeve on,Panda,posture-,posture=plan,549263,1,1,0.716,9.39,300,,9.39,0.0,male,43.0,150,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549263,1,1,0.716,9.39,300,,9.39,0.0,male,43.0,150,,tubes
+sleeve on,Panda,posture-,posture=plan,549293,1,1,0.823,9.12,300,,9.12,0.0,female,35.5,111,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549293,1,1,0.823,9.12,300,,9.12,0.0,female,35.5,111,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549024,1,1,0.854,8.08,300,,8.08,0.0,female,35.5,122,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549024,1,1,0.854,8.08,300,,8.08,0.0,female,35.5,122,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549054,0,0,0.451,10.88,300,,10.88,0.0,male,43.0,105,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549054,0,0,0.451,10.88,300,,10.88,0.0,male,43.0,105,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549084,1,1,0.734,6.93,300,,6.93,0.0,female,35.5,108,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549084,1,1,0.734,6.93,300,,6.93,0.0,female,35.5,108,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549114,1,1,0.72,9.33,300,,9.33,0.0,male,43.0,115,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549114,1,1,0.72,9.33,300,,9.33,0.0,male,43.0,115,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549144,1,1,0.622,7.57,300,,7.57,0.0,female,35.5,242,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549144,0,0,0.468,9.54,300,,9.54,0.0,female,35.5,176,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549174,1,1,0.753,8.84,300,,8.84,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549174,1,1,0.753,8.84,300,,8.84,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture-,posture=plan,549023,1,1,0.863,7.88,300,,7.88,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549023,1,1,0.863,7.88,300,,7.88,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,posture=plan,549053,1,1,0.68,9.59,300,,9.59,0.0,male,43.0,106,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549053,1,1,0.68,9.59,300,,9.59,0.0,male,43.0,106,,tubes
+sleeve on,Panda,posture-,posture=plan,549083,0,0,0.45,2.99,300,,2.99,0.0,male,43.0,133,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549083,0,0,0.337,3.23,300,,3.23,0.0,male,43.0,159,,tubes
+sleeve on,Panda,posture-,posture=plan,549113,1,1,0.731,7.63,300,,7.63,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549113,1,1,0.731,7.63,300,,7.63,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,posture=plan,549143,1,1,0.725,8.32,300,,8.32,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549143,1,1,0.725,8.32,300,,8.32,0.0,female,35.5,123,,tubes
+sleeve on,Panda,posture-,posture=plan,549173,1,1,0.717,8.46,300,,8.46,0.0,female,35.5,117,,tubes
+sleeve on,Panda,posture-,posture=plan|grip=0.03,549173,1,1,0.717,8.46,300,,8.46,0.0,female,35.5,117,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549204,0,0,0.0,0.17,300,,0.17,0.0,male,43.0,120,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549204,0,0,0.0,0.17,300,,0.17,0.0,male,43.0,120,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549234,1,1,0.695,9.19,300,,9.19,0.0,male,43.0,131,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549234,1,1,0.695,9.19,300,,9.19,0.0,male,43.0,131,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549264,1,1,0.718,9.28,300,,9.28,0.0,male,43.0,118,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549264,1,1,0.718,9.28,300,,9.28,0.0,male,43.0,118,,tubes
+sleeve on,Sawyer,posture-,posture=plan,549294,1,1,0.678,7.09,300,,7.09,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture-,posture=plan|grip=0.03,549294,1,1,0.678,7.09,300,,7.09,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,posture=plan,549021,1,1,0.736,6.86,300,,6.86,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549021,1,1,0.736,6.86,300,,6.86,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,posture-,posture=plan,549051,0,0,0.0,5.46,300,,5.46,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549051,0,0,0.0,5.46,300,,5.46,0.0,female,35.5,125,,tubes
+sleeve on,Jaco,posture-,posture=plan,549081,1,1,0.68,6.89,300,,6.89,0.0,female,35.5,108,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549081,1,1,0.68,6.89,300,,6.89,0.0,female,35.5,108,,tubes
+sleeve on,Jaco,posture-,posture=plan,549111,1,1,0.692,9.34,300,,9.34,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549111,1,1,0.692,9.34,300,,9.34,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,posture=plan,549141,1,1,0.879,8.31,300,,8.31,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549141,1,1,0.879,8.31,300,,8.31,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,posture-,posture=plan,549171,1,1,0.717,6.43,300,,6.43,0.0,female,35.5,107,,tubes
+sleeve on,Jaco,posture-,posture=plan|grip=0.03,549171,1,1,0.717,6.43,300,,6.43,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549205,1,1,0.744,8.99,300,,8.99,0.0,male,43.0,129,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549205,1,1,0.744,8.99,300,,8.99,0.0,male,43.0,129,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549235,1,1,0.765,5.28,300,,5.28,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549235,1,1,0.765,5.28,300,,5.28,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549265,0,0,0.509,14.65,300,,14.65,0.0,male,43.0,90,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549265,0,0,0.509,14.65,300,,14.65,0.0,male,43.0,90,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549295,1,1,0.675,5.23,300,,5.23,0.0,female,35.5,112,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549295,1,1,0.675,5.23,300,,5.23,0.0,female,35.5,112,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549025,1,1,0.742,9.25,300,,9.25,0.0,male,43.0,132,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549025,1,1,0.742,9.25,300,,9.25,0.0,male,43.0,132,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549055,1,1,0.719,9.17,300,,9.17,0.0,male,43.0,122,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549055,1,1,0.719,9.17,300,,9.17,0.0,male,43.0,122,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549085,1,1,0.698,7.69,300,,7.69,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549085,1,1,0.698,7.69,300,,7.69,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549115,1,1,0.767,6.13,300,,6.13,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549115,1,1,0.767,6.13,300,,6.13,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549145,1,1,0.727,8.3,300,,8.3,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549145,1,1,0.746,7.76,300,,7.76,0.0,male,43.0,152,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,549175,1,1,0.77,9.02,300,,9.02,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,elbow bends mid-pull,posture=plan|grip=0.03,549175,1,1,0.77,9.02,300,,9.02,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549026,1,1,0.669,4.51,300,,4.51,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549026,1,1,0.669,4.51,300,,4.51,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549056,1,1,0.716,7.08,300,,7.08,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549056,1,1,0.716,7.08,300,,7.08,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549086,1,1,0.784,8.41,300,,8.41,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549086,1,1,0.784,8.41,300,,8.41,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549116,1,1,0.765,8.11,300,,8.11,0.0,female,35.5,139,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549116,1,1,0.765,8.11,300,,8.11,0.0,female,35.5,139,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549146,1,1,0.71,5.97,300,,5.97,0.0,female,35.5,115,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549146,1,1,0.71,5.97,300,,5.97,0.0,female,35.5,115,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549176,0,0,0.389,9.8,300,,9.8,0.0,male,43.0,246,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549176,0,0,0.389,9.8,300,,9.8,0.0,male,43.0,246,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549207,0,1,0.744,10.12,300,,10.12,0.0,male,43.0,104,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549207,0,1,0.744,10.12,300,,10.12,0.0,male,43.0,104,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549237,1,1,0.735,9.37,300,,9.37,0.0,female,35.5,115,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549237,1,1,0.735,9.37,300,,9.37,0.0,female,35.5,115,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549267,1,1,0.753,8.82,300,,8.82,0.0,male,43.0,124,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549267,1,1,0.753,8.82,300,,8.82,0.0,male,43.0,124,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549297,0,0,0.422,9.9,300,,9.9,0.0,male,43.0,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549297,0,0,0.422,9.9,300,,9.9,0.0,male,43.0,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549027,1,1,0.736,8.77,300,,8.77,0.0,male,43.0,110,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549027,1,1,0.736,8.77,300,,8.77,0.0,male,43.0,110,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549057,1,1,0.884,6.13,300,,6.13,0.0,female,35.5,163,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549057,1,1,0.884,6.13,300,,6.13,0.0,female,35.5,163,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549087,0,0,0.0,10.55,300,,10.55,0.0,male,43.0,86,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549087,0,0,0.0,10.55,300,,10.55,0.0,male,43.0,86,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549117,1,1,0.711,5.82,300,,5.82,0.0,female,35.5,107,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549117,1,1,0.711,5.82,300,,5.82,0.0,female,35.5,107,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549147,1,1,0.697,7.08,300,,7.08,0.0,female,35.5,106,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549147,1,1,0.697,7.08,300,,7.08,0.0,female,35.5,106,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan,549177,1,1,0.674,4.76,300,,4.76,0.0,female,35.5,115,,tubes
+sleeve on,PR2,elbow bends mid-pull,posture=plan|grip=0.03,549177,1,1,0.674,4.76,300,,4.76,0.0,female,35.5,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549208,1,1,0.682,9.48,300,,9.48,0.0,male,43.0,157,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549208,1,1,0.682,9.48,300,,9.48,0.0,male,43.0,157,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549238,1,1,0.706,6.22,300,,6.22,0.0,female,35.5,135,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549238,1,1,0.706,6.22,300,,6.22,0.0,female,35.5,135,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549268,1,1,0.725,9.81,300,,9.81,0.0,male,43.0,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549268,1,1,0.725,9.81,300,,9.81,0.0,male,43.0,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549298,1,1,0.637,9.38,300,,9.38,0.0,male,43.0,175,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549298,1,1,0.637,9.38,300,,9.38,0.0,male,43.0,175,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549029,1,1,0.806,7.4,300,,7.4,0.0,female,35.5,259,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549029,1,1,0.806,7.4,300,,7.4,0.0,female,35.5,259,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549059,1,1,0.7,6.23,300,,6.23,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549059,1,1,0.7,6.23,300,,6.23,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549089,1,1,0.739,9.32,300,,9.32,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549089,1,1,0.739,9.32,300,,9.32,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549119,1,1,0.758,8.8,300,,8.8,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549119,1,1,0.758,8.8,300,,8.8,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549149,1,1,0.92,7.73,300,,7.73,0.0,female,35.5,207,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549149,1,1,0.92,7.73,300,,7.73,0.0,female,35.5,207,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549179,0,0,0.55,9.51,300,,9.51,0.0,male,43.0,272,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549179,0,0,0.55,9.51,300,,9.51,0.0,male,43.0,272,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549028,1,1,0.735,6.22,300,,6.22,0.0,female,35.5,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549028,1,1,0.735,6.22,300,,6.22,0.0,female,35.5,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549058,1,1,0.697,4.59,300,,4.59,0.0,female,35.5,112,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549058,1,1,0.697,4.59,300,,4.59,0.0,female,35.5,112,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549088,1,1,0.696,8.13,300,,8.13,0.0,female,35.5,210,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549088,1,1,0.683,8.18,300,,8.18,0.0,female,35.5,198,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549118,1,1,0.966,6.83,300,,6.83,0.0,female,35.5,166,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549118,1,1,0.966,6.83,300,,6.83,0.0,female,35.5,166,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549148,1,1,0.72,6.31,300,,6.31,0.0,female,35.5,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549148,1,1,0.72,6.31,300,,6.31,0.0,female,35.5,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan,549178,1,1,0.751,8.37,300,,8.37,0.0,male,43.0,107,,tubes
+sleeve on,Panda,elbow bends mid-pull,posture=plan|grip=0.03,549178,1,1,0.751,8.37,300,,8.37,0.0,male,43.0,107,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549206,1,1,0.708,9.02,300,,9.02,0.0,male,43.0,129,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549206,1,1,0.708,9.02,300,,9.02,0.0,male,43.0,129,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549236,1,1,0.947,7.67,300,,7.67,0.0,female,35.5,180,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549236,1,1,0.947,7.67,300,,7.67,0.0,female,35.5,180,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549266,0,0,0.454,3.19,300,,3.19,0.0,male,43.0,262,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549266,0,0,0.454,3.19,300,,3.19,0.0,male,43.0,262,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,549296,1,1,0.727,9.0,300,,9.0,0.0,male,43.0,119,,tubes
+sleeve on,Jaco,elbow bends mid-pull,posture=plan|grip=0.03,549296,1,1,0.727,9.0,300,,9.0,0.0,male,43.0,119,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549209,1,1,0.73,7.59,300,,7.59,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549209,1,1,0.73,7.59,300,,7.59,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549239,1,1,0.917,9.17,300,,9.17,0.0,male,43.0,173,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549239,1,1,0.917,9.17,300,,9.17,0.0,male,43.0,173,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549269,1,1,0.728,9.54,300,,9.54,0.0,male,43.0,222,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549269,1,1,0.728,9.54,300,,9.54,0.0,male,43.0,222,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,549299,0,0,0.453,9.41,300,,9.41,0.0,male,43.0,173,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,549299,0,0,0.453,9.41,300,,9.41,0.0,male,43.0,173,,tubes
