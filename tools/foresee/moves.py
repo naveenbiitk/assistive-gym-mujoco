@@ -12,6 +12,7 @@ SIDE = 0.03                                                             # m: how
 #         name      rate along the path (None: the script's own, with its waiting), place beside the path: to the side, up (None: stays)
 MOVES = (('script', None, (0.0, 0.0)), ('left', None, (-SIDE, 0.0)), ('right', None, (SIDE, 0.0)), ('higher', None, (0.0, SIDE)), ('lower', None, (0.0, -SIDE)),
          ('wait', 0, None), ('back', -1, None), ('fast', 2, None))
+FAR = tuple(('%+d %+d' % (100 * x, 100 * y), None, (x, y)) for x, y in ((-0.06, 0), (0.06, 0), (0, 0.06), (0, -0.06), (-0.04, 0.04), (0.04, 0.04), (-0.04, -0.04), (0.04, -0.04)))      # further aside, only for the small controller
 NAMES = tuple(m[0] for m in MOVES)
 STEPS = 10                                                              # it looks 1 s ahead
 EVERY = 5                                                               # and chooses again after 0.5 s
@@ -34,7 +35,7 @@ class Mover(PathTeacher):
         return float(np.interp(self.env.iteration - self.late - self.held, t, [0, 0, 1, 2, 2]))
 
     def action(self):
-        _, rate, to = MOVES[self.move]
+        _, rate, to = (MOVES + FAR)[self.move]
         if self.thread:                                                 # the opening is still being brought over the hand: nothing to choose yet
             return super().action()
         if to is not None:
@@ -124,7 +125,7 @@ class Joints:
 
     def room(self, moves):
         from tools.dressing_path.starts import Ahead as Kinematic
-        u, t, out = self.u, self.t, np.full((len(MOVES), 2), np.nan, np.float32)
+        u, t, out = self.u, self.t, np.full((max(len(MOVES), max(moves) + 1), 2), np.nan, np.float32)
         q = u.sim.data.qpos[u.robot_qadr].copy()
         a = Kinematic(u, q)
         a.wrong = np.broadcast_to(t.wrong, (3, 3))[0]
