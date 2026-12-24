@@ -3,7 +3,7 @@
     ASSISTIVE_FRICTION=true python -m tools.compare.rl --out DIR --steps 10000000 --workers 14
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --methods "script;rl=DIR/policy_10000000.npz" --people 441000-441149 --out rows.csv
 
-Started again with the same --out it goes on from the last saved state.
+Started again with the same --out it goes on from the last saved state. The workers still grow, about 2 GB an hour for 14 of them, so a long training is run in parts: --steps 500000, then --steps 1000000, ...
 
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
@@ -199,7 +199,7 @@ def main():
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
                 self.saved = n
                 save(self.model, envs, os.path.join(a.out, 'policy_%d.npz' % n))
-            if n >= self.kept + min(a.save, 100_000):
+            if n >= self.kept + min(a.save, 100_000) or n + self.model.n_steps * a.workers > a.steps:
                 self.kept = n
                 envs.save(os.path.join(a.out, 'last_norm.pkl'))
                 self.model.save(os.path.join(a.out, 'last_new.zip'))
