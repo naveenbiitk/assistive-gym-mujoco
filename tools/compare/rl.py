@@ -192,6 +192,8 @@ def runner(pipe, number, first):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
     import mujoco
     assert mujoco.__version__ == '4.2.0', 'the simulation runs on MuJoCo ' + mujoco.__version__
+    from tools.compare import sizes
+    sizes.finer(os.environ.get('ASSISTIVE_STEP'))                       # before any scene is built
     scene, sees, does = task()
     env = scene(number, n=first)
     seen, new = env.reset()[0], True
@@ -247,12 +249,13 @@ def main():
     a.add_argument('--python', help='the Python of the processes with the simulation, where torch and MuJoCo 4.2.0 are not in the same one; needs PYTHONPATH=.')
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='card 417: bodies as thick as US adults have them')
     a.add_argument('--task', default='sleeve on', choices=('sleeve on', 'sleeve off'))
+    a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a = a.parse_args()
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
-    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'] = a.slow, a.task, a.gentle
+    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
     scene, sees, does = task()
     assert a.task == 'sleeve on' or a.sizes == 'usual', 'sleeve off: not made for real sizes yet'
     import multiprocessing as mp
