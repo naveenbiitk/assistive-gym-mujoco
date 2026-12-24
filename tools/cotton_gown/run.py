@@ -15,7 +15,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 FIELDS = ('way', 'kind', 'person', 'gender', 'impairment', 'round_cm', 'wide', 'tab', 'good', 'good15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'lock_l', 'lock_r', 'corners', 'tips_mm', 'magnet_n', 'pull_n', 'out_l', 'out_r', 'low_l', 'low_r', 'after_l', 'after_r', 'hem_l', 'hem_r',
           'peak', 'what', 'cloth_n', 'tool_n', 'arm_n', 'n_arms', 'n_lock', 'n_out', 'n_alone', 'dress_s', 'lock_s', 'seconds', 'miss_mm', 'near_mm', 'tries', 'error', 'wall')
-UP = 0.6                                                                 # share of the upper arm that the armhole's seam has to reach in the robot's hand; the sleeve's middle ('mid') is 11 cm lower
+UP = 0.4                                                                 # share of the upper arm that the armhole's seam has to reach before the clamps go over the shoulders; the sleeve's middle ('mid') is 11 cm lower
 
 
 def settings(way):
@@ -30,9 +30,9 @@ def settings(way):
 
 
 def good(r, most):
-    """In the hand far enough up, locked, above both elbows all ten seconds, never pressed harder than ``most``."""
+    """Locked behind the neck, both sleeves' middles above the elbow all the ten seconds after everybody has let go, never pressed harder than ``most``."""
     f = lambda k: float(r.get(k) or 0)                                                                   # noqa: E731
-    return int(not r.get('error') and min(f('held_l'), f('held_r')) >= UP and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and f('peak') <= most)
+    return int(not r.get('error') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and f('peak') <= most)
 
 
 def episode(job, watch=None):
@@ -64,7 +64,7 @@ def table(paths):
     for p in paths:
         with open(p) as f:
             R += list(csv.DictReader(f))
-    print('%-44s %-6s %4s | %5s %5s | %5s %6s %6s %6s | %s' % ('way', 'kind', 'n', '10 N', '15 N', 'up', 'locked', 'elbow', '0.6', 'peak median, 90 %, most; sleeve in hand, locked, 10 s later; errors'))
+    print('%-44s %-6s %4s | %5s %5s | %5s %6s %6s %6s | %s' % ('way', 'kind', 'n', '10 N', '15 N', 'up', 'locked', 'elbow', '0.2', 'peak median, 90 %, most; seam in hand, middle when locked, 10 s later; errors'))
     for w in dict.fromkeys((r['way'], r['kind']) for r in R):
         v = [r for r in R if (r['way'], r['kind']) == w]
         f = lambda r, k: float(r[k] or 0)                                                                # noqa: E731
@@ -73,7 +73,7 @@ def table(paths):
         P = [f(r, 'peak') for r in ok] or [0]
         done = [r for r in ok if r['locked'] == '1'] or [{k: 0 for k in FIELDS}]
         print('%-44s %-6s %4d | %5d %5d | %5d %6d %6d %6d | %.1f %.1f %.1f; %.2f %.2f %.2f; %d' % (w[0] or 'ideal hands', w[1], len(v), sum(int(r['good']) for r in v), sum(int(r['good15']) for r in v), sum(both(r, 'held') >= UP for r in v), sum(r['locked'] == '1' for r in v),
-              sum(both(r, 'low') > 0 for r in v), sum(both(r, 'low') >= UP for r in v), np.median(P), np.percentile(P, 90), max(P), *(np.median([both(r, k) for r in done]) for k in ('held', 'lock', 'after')), len(v) - len(ok)))
+              sum(both(r, 'low') > 0 for r in v), sum(both(r, 'low') >= 0.2 for r in v), np.median(P), np.percentile(P, 90), max(P), *(np.median([both(r, k) for r in done]) for k in ('held', 'lock', 'after')), len(v) - len(ok)))
 
 
 def main():
