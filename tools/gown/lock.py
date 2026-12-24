@@ -13,7 +13,7 @@ from tools.gown.robots import ArmDresser
 from tools.gown.scene import SIDES
 
 TIP, CATCH, HOLD, GRAMS = 0.006, 0.008, 6.0, 12.0             # half the thickness of a tip (m), the gap at which the magnets catch (m), what they hold (N), the weight of a tab: as in tools/bib_place/scene.py
-LOCK = dict(tab=0.07, magnet=HOLD, short=0.02, vlock=0.05, lock_time=15.0, meet=0.02)     # length of a tab (m); how far from the middle the tips wait (m); their speed (m/s); s; how far behind the corners' place they meet (m)
+LOCK = dict(tab=0.09, magnet=HOLD, short=0.02, vlock=0.05, lock_time=15.0, meet=0.02)     # length of a tab (m); how far from the middle the tips wait (m); their speed (m/s); s; how far behind the corners' place they meet (m)
 
 
 class Locked:

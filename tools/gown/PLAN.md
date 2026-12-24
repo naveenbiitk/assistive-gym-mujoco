@@ -156,12 +156,14 @@ Practice with these settings: arms 15 of 16 good (13 of them people not used for
 
 **Before:** the strap behind the neck closed by itself as soon as the corners were within 20 cm, at whatever length was left, and never opened. No robot had to close anything.
 
-**Now (`lock=1`, `lock.py`):** each upper back corner carries a 7 cm tab with a magnet. The hands bring the two tips together behind the neck. The magnets catch at 8 mm and hold up to 6 N each side, as on the bib.
+**Now (`lock=1`, `lock.py`):** each upper back corner carries a 9 cm tab (7 cm in step 1) with a magnet. The hands bring the two tips together behind the neck. The magnets catch at 8 mm and hold up to 6 N each side, as on the bib.
 
 **Force limit: 15 N.** Naveen, 23 December, while this was being tuned: "Below 15 n is fine". It was 10 N. The script may now pull until 13 N presses on the person (`calm=8,stop=13`; before 4 and 9). With 9 N the hands stopped before the tips met on 3 of 7 people. The rate at 10 N is given beside it.
 
 **Step 1, ideal hands,** 36 practice people 518000-518035, true friction, Nano, all on the same people: the old strap as it was, the old strap with the same force allowed, the lock.
 **Step 2, two Sawyer arms,** the same people.
+
+**Tabs of 9 cm from step 2 on** (`tab=0.09`), 23 December, before step 2 was run: with the arms and 7 cm the tips stopped 10 and 12 mm apart on 2 of 7 people; with 9 cm both lock. The ideal hands are run with 9 cm as well.
 
 Marks, fixed before step 1 is run (the first eight of the 36 people were used to build it):
 1. The lock closes and holds for at least 90 % of the people whose sleeves are up.
