@@ -17,7 +17,7 @@ from tools.dressing_path.run import ROBOTS                                      
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
           'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
 LOCKED = range(500000, 500300)
-NEW = range(547000, 547300)                                             # for the one test
+NEW = range(549000, 549300)                                             # for the one test
 
 
 def several(job):
@@ -80,7 +80,7 @@ def main():
     a.add_argument('--ways', default='script;plan')
     a.add_argument('--workers', type=int, default=4)
     a.add_argument('--quick', action='store_true', help='practice: a run without a plan is not done again as the script')
-    a.add_argument('--test', action='store_true', help='the one test: only this may run people 547000 to 547299')
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 549000 to 549299')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()

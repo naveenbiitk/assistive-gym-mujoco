@@ -33,12 +33,13 @@ hard presses of card 413 the script's own path already leads the gripper into th
 
 ## The test
 
-People 547000 to 547299, never used, once, on this cloud computer.
+People 549000 to 549299, never used, once, on this cloud computer. (This plan first named 547000 to 547299. Card 420 had reserved those, which I saw a minute after the start: I stopped after 18 runs on nine people, 547000 to 547040 in steps of five,
+looked at no result and count none of them. Method and marks are the same.)
 
 ```
 export ASSISTIVE_FRICTION=true
-python -m tools.posture.off_run --test --people 547000-547299 --ways "script;plan" --out tools/posture/results/test_off.csv
-python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve on" --people 547000-547299 --workers 4 --methods "posture=plan;posture=plan|grip=0.03" --out tools/posture/results/test_on_gripper.csv
+python -m tools.posture.off_run --test --people 549000-549299 --ways "script;plan" --out tools/posture/results/test_off.csv
+python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve on" --people 549000-549299 --workers 4 --methods "posture=plan;posture=plan|grip=0.03" --out tools/posture/results/test_on_gripper.csv
 ```
 
 People whose sleeve was not on at the start are left out for both methods, as in cards 339 and 390.
