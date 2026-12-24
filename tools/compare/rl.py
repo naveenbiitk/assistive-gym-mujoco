@@ -208,7 +208,8 @@ def main():
     a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
-    a.add_argument('--strict', action='store_true', help='two robots: whatever the rule of the task forbids ends the run, not only 10 N, and opening the hands too soon costs as much as pressing')
+    a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
+    a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
     a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
     a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
@@ -236,7 +237,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, on_end=a.on_end) if a.task != 'sleeve on' else {}), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end) if a.task != 'sleeve on' else {}), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
