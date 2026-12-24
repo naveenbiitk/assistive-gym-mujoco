@@ -71,7 +71,7 @@ def straight_tube_mesh(n_around: int, n_along: int, length: float, base_radius: 
 def sleeve_setting():
     """``ASSISTIVE_SLEEVE`` (card #408): '' the usual sleeve; 'cotton' a measured fabric of ``woven.py``; more, with commas between: 'fine=2' twice as many
     vertices each way, 'hoop=90' held open by a bow that
-    reaches 90 degrees to both sides of the top, 'side' the bow comes from the side, 'friction=0.6' on the person, 'discrete' the usual sleeve with the measured one's integrator and motors."""
+    reaches 90 degrees to both sides of the top, 'side' the bow comes from the side, 'holder=wrist' (or swivel, motor, hand) the bow is a body that a robot holds (``holder.py``, card #420), 'friction=0.6' on the person, 'discrete' the usual sleeve with the measured one's integrator and motors."""
     name, *more = os.environ.get('ASSISTIVE_SLEEVE', 'usual').split(',')
     return ('' if name in ('', 'usual') else name), dict((m.split('=') + ['1'])[:2] for m in more)
 
@@ -138,6 +138,10 @@ class Sleeve(Agent):
             self.N_AROUND, self.N_ALONG, self.LENGTH, self.BASE_RADIUS, self.CUFF_RADIUS)
         self.held = tuple(self.HELD)          # ring 0: vertex index = index around
         self.free = np.array([k for k in range(len(self.vertices)) if k not in self.held])
+        self.holder = None
+        if 'holder' in self.more:                                              # a holder that is a body (card #420)
+            from .holder import Holder
+            self.holder = Holder(self, self.more['holder'])
         self.triangle_vertices = tuple(np.array([self.RING * self.N_AROUND + j for j in t]) for t in self.TRIANGLES)
 
     # ------------------------------------------------------------------ model
@@ -171,6 +175,9 @@ class Sleeve(Agent):
         world = spec.worldbody
         positions = self.vertices - self.top + self.REFERENCE
         anchor = world.add_body(name=self.n('anchor'), mocap=True, pos=list(self.REFERENCE))
+        if self.holder:                                                        # the edge is tied to it, and the anchor only shows where it is
+            self.holder.add_to_scene(spec)
+        tied_to = self.n('holder') if self.holder else anchor.name
         names = []
         vertex_mass = self.mass / len(positions)
         for k, pos in enumerate(positions):
@@ -193,7 +200,7 @@ class Sleeve(Agent):
                 offsets[k] = positions[k] - self.REFERENCE
             else:
                 hold = spec.add_equality(name=self.n('hold%d' % k), type=mujoco.mjtEq.mjEQ_CONNECT,
-                                         objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k], name2=anchor.name)
+                                         objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k], name2=tied_to)
                 hold.solref = list(self.EDGE_SOLREF)
                 hold.solimp = list(self.EDGE_SOLIMP)
                 if self.fabric:              # tied at the point itself: the default place, 1 m beside it, moves the point when the anchor turns
@@ -266,6 +273,8 @@ class Sleeve(Agent):
         self.qadr, self.dofadr = m.jnt_qposadr[joints], m.jnt_dofadr[joints]
         adr, num = int(m.flex_vertadr[self.flex_id]), int(m.flex_vertnum[self.flex_id])
         self.vertex_slice = slice(adr, adr + num)
+        if self.holder:
+            self.holder.bind(sim)
 
     def place(self, gripper: np.ndarray):
         """Put the undeformed sleeve at rest with the top of its armhole at :attr:`HOLD_OFFSET`
@@ -273,12 +282,23 @@ class Sleeve(Agent):
         d = self.sim.data
         held_point = gripper + np.array(self.HOLD_OFFSET)
         positions = self.vertices - self.top + held_point
-        d.mocap_pos[self.anchor_mocap] = held_point
+        if self.holder:
+            self.holder.start()
+            at, R = self.holder.pose()
+            positions = at + (self.vertices - self.top + self.HOLD_OFFSET) @ R.T
+            self.move_anchor(gripper)
+        else:
+            d.mocap_pos[self.anchor_mocap] = held_point
         d.qpos[self.qadr] = positions[self.moving] - (self.vertices[self.moving] - self.top + self.REFERENCE)
         d.qvel[self.dofadr] = 0.0
 
     def move_anchor(self, gripper: np.ndarray):
         """Take the anchor to its place by a gripper whose end effector is at ``gripper``."""
+        if self.holder:
+            at, R = self.holder.pose()
+            self.sim.data.mocap_pos[self.anchor_mocap] = at + R @ np.array(self.HOLD_OFFSET)
+            mujoco.mju_mat2Quat(self.sim.data.mocap_quat[self.anchor_mocap], R.ravel())
+            return
         self.sim.data.mocap_pos[self.anchor_mocap] = gripper + np.array(self.HOLD_OFFSET)
 
     def set_gravity_scale(self, scale: float):
