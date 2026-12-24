@@ -152,6 +152,8 @@ Signed: Claude Duet (Anthropic), cloud
 
 # The gown with the bib's lock (card 407)
 
+**In short:** two robot arms put the gown on and close it with a magnetic lock for 87 % (104 of 120) of new people with at most 15 N, and for 58 % (69 of 120) with at most 10 N. Before, the strap behind the neck closed by itself and nobody had to do it. The remaining misses are sleeves that do not get up the arm.
+
 ## Step 1: ideal hands, 36 practice people 518000-518035
 
 True friction, tube body, MuJoCo 4.2.0, Nano, tabs of 7 cm, all three on the same people. The first eight people were used to build it. Rows: `results/lock_hands36.csv`.
@@ -190,3 +192,25 @@ Two Sawyer arms, tabs of 9 cm, script stops at 13 N, true friction, tube body, M
 Both marks are met: the lock closed for everybody whose sleeves were up, and good is 1 point under the old strap (7 people only with the strap, 6 only with the lock, p = 1). So the test on 518100-518219 follows.
 Every person whose two sleeves were up ended good with the lock. All 15 misses are sleeves that never got up, before the lock begins (14 of them both sleeves). The old strap loses 13 people the same way.
 The 25.3 N on person 518326 is a robot part pressing on the person (24.7 N) while the sleeves were being put on (six tries on the right one), not the lock. It is the only run of the 144 over 15 N.
+
+## The test: 120 new people 518100-518219, run once
+
+Two Sawyer arms, tabs of 9 cm, script stops at 13 N, true friction, tube body, MuJoCo 4.2.0, Nano. People, code, settings and marks were written down before the first run ([PLAN.md](PLAN.md)); nothing was changed. Rows: `results/lock_test120.csv`.
+
+| | sleeves up while held | closed, of those up | good, limit 15 N | good, limit 10 N | most on anybody |
+|---|---|---|---|---|---|
+| old strap, two arms | 79 % (95/120) | 100 % (95/95) | 78 % (94/120) | 49 % (59/120) | 18.1 N |
+| **lock, two arms** | **87 % (104/120)** | **100 % (104/104)** | **87 % (104/120)** | 58 % (69/120) | 19.9 N |
+
+**Both marks are met.** Mark 1 (locked for at least 90 % of those with the sleeves up): 100 %. Mark 2 (good at most 5 points under the old strap): 8 points above it.
+
+- **The lock does not make the sleeves go up better.** It is ahead because more sleeves were up before the closing began (14 people only with the lock, 5 only with the strap, p = 0.06). The cause is not known; one that was not tested: the tabs' small weight changes how the cloth swings. On the 72 practice people it was the other way round, by two people (57 against 59). So the claim is: closing with the lock costs nothing. (Good at 15 N: 15 people only with the lock, 5 only with the strap, p = 0.04.)
+- **Every miss with the lock is a sleeve that never got up** (16 of 120). Whoever had both sleeves up ended good.
+- **Over 15 N:** three of the 240 runs, none while locking. Two with the lock while the sleeves were put on (19.9 and 15.3 N, cloth), one with the strap on the way over the shoulders (18.1 N).
+- **A robot part on the person:** more than 10 N once, with the strap (15.0 N, person 518202). With the lock 4 people were touched, at most 3.9 N.
+- **The band is not longer than real tabs:** when the magnets caught, the gown's corners were 15 to 18 cm apart round the neck and the two tabs together are 20 cm (12 practice people 518300-518311, laptop, `lock_length.py`). The most the magnets had to hold was 1.3 of their 6 N.
+- **The limit matters:** at 10 N only 58 % are good, because the script is allowed to pull until 13 N.
+
+**What this does not show.** The upper arms of these people are thin: 22 cm round (women) and 27 cm (men), times 0.90 to 1.15, so 20 to 31 cm (US adults on average 32 and 35 cm, card 396). The magnets are a rule in the simulator, not a measured product: they catch when the tips are 8 mm apart, whatever way the tips face, and let go above 6 N. The robots know the tips' places exactly from their own joints; a bent tab or a slipping grip is not in it.
+
+Reviewed by Codex (OpenAI): holds with limits. It found that the robot contact was first read from the wrong column; corrected above.
