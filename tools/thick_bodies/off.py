@@ -4,7 +4,8 @@
 
 A way: who puts the sleeve on ('old': the script of card 317, as card 396 used it; 'new': the common script with the repair of card 411; 'new2': the same, and the garment
 holds the shoulder end where it is, see TIED_AT_THE_POINT in tools/sleeve_off/grip.py; with ' ideal' behind it an ideal hand takes it off, told the arm exactly), and after | what changes in the way of taking it off.
-In all of them the robot takes the arm to be 2 cm from where it is, as in card 396. Bodies: 'usual', so many times thicker, 'real': the arm of card 411's draw from the CDC's table.
+In all of them the robot takes the arm to be 2 cm from where it is, as in card 396. Bodies: 'usual', so many times thicker, 'real': the arm of card 411's draw from the CDC's table
+(the whole person grows with it), 'real all': every part from its own table, with ASSISTIVE_BODY=real.
 """
 import argparse
 import csv
@@ -29,6 +30,14 @@ def group_of(name, person):
     """The scene's name for this body."""
     from tools.dressing_path.run import CONDS
     from tools.thick_arms.real_sizes import size
+    if name == 'real all':                                              # each part of the body from its own table, not only the arm (needs ASSISTIVE_BODY=real)
+        from assistive_mujoco.envs.human_creation import BodySize
+        from tools.generalization import variants
+        from tools.thick_bodies.sizes import body
+        g = 'real all %d' % person
+        CONDS[g] = (g, 1.0, 1.0 + 1e-6 * (person % 1000 + 1), {})       # a scene of its own
+        variants._GenderSizedHuman._size = lambda self, gender: BodySize(shape='real', **dict(zip(('arms', 'trunk', 'legs', 'neck', 'shoulders'), body(person, gender))))
+        return g
     k = 1.0 if name == 'usual' else size(person)[0] if name == 'real' else float(name)
     if k == 1:
         return 'nominal'
@@ -163,7 +172,7 @@ def main():
     people = people_of(a.people)
     assert not set(people) & set(LOCKED), 'locked for the final test'
     assert a.test or not set(people) & set(NEW), 'new people are for the one test'
-    assert os.environ.get('ASSISTIVE_BODY') == 'tubes' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
+    assert os.environ.get('ASSISTIVE_BODY') == ('real' if a.bodies == 'real all' else 'tubes') and os.environ.get('ASSISTIVE_FRICTION') == 'true'
     done, new = set(), not os.path.exists(a.out)
     if not new:
         with open(a.out) as f:
@@ -173,7 +182,7 @@ def main():
         for b in a.bodies.split(';'):
             for w in a.ways.split(';'):
                 if (b, w, p) not in done:
-                    scenes.setdefault((p % 5, w[:3], group_of(b, p), p if b == 'real' else 0), []).append((b, w, p))
+                    scenes.setdefault((p % 5, w[:3], group_of(b, p), p if b.startswith('real') else 0), []).append((b, w, p))
     jobs = [v[i:i + 6] for v in scenes.values() for i in range(0, len(v), 6)]
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=4) as pool:
         w = csv.DictWriter(f, FIELDS, restval='')

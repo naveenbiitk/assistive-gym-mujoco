@@ -51,8 +51,9 @@ def main():
     print('TOWEL')
     for body in ('real', 'usual', '1.3', '1.6', '1.3 shaped', '1.6 shaped', 'short'):
         for target in (None, 'chest', 'middle', 'lower legs'):
-            if pick('towel', body, '|', target) and pick('towel', body, '|after', target):
-                pair(pick('towel', body, '|', target), pick('towel', body, '|after', target), '%s, %s' % (body, target or 'all three'))
+            for way in ('|after', '|after2'):
+                if pick('towel', body, '|', target) and pick('towel', body, way, target):
+                    pair(pick('towel', body, '|', target), pick('towel', body, way, target), '%s, %s, %s' % (body, target or 'all three', way[1:]))
     print('BIB, script unchanged')
     for body in ('real', 'usual', '1.3', '1.6', '1.3 shaped', '1.6 shaped'):
         v = pick('bib', body, '|')
