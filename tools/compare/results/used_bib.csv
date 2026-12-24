@@ -1,0 +1,289 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+bib,,leaning back,simple path,2000,0,0.7917,9.2721,,,,,male,,,,real
+bib,,leaning left,simple path,2001,1,1.0,8.7065,,,,,female,,,,real
+bib,,leaning left,"script, exact",2001,1,1.0,4.3038,,,,,female,,,,real
+bib,,leaning back,script,2000,1,1.0,4.2164,,,,,male,,,,real
+bib,,leaning left,script,2001,1,1.0,5.5773,,,,,female,,,,real
+bib,,leaning back,"script, exact",2000,1,1.0,4.1751,,,,,male,,,,real
+bib,,leaning right,simple path,2002,1,0.9807,9.4884,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2001,1,1.0,6.2963,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2000,1,1.0,3.9993,,,,,male,,,,real
+bib,,head down,simple path,2003,0,0.003,17.5863,,,,,male,,,,real
+bib,,leaning right,"script, exact",2002,1,1.0,3.9587,,,,,female,,,,real
+bib,,upright,simple path,2004,0,0.5,7.8202,,,,,female,,,,real
+bib,,head down,"script, not closed",2003,1,1.0,9.097,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2002,0,0.9317,9.4964,,,,,female,,,,real
+bib,,head down,script,2003,1,1.0,3.1726,,,,,male,,,,real
+bib,,head down,"script, exact",2003,1,1.0,4.6462,,,,,male,,,,real
+bib,,leaning right,script,2002,1,1.0,3.591,,,,,female,,,,real
+bib,,leaning forward,simple path,2005,0,0.3168,16.506,,,,,female,,,,real
+bib,,upright,script,2004,1,1.0,7.1287,,,,,female,,,,real
+bib,,upright,"script, exact",2004,1,1.0,4.3627,,,,,female,,,,real
+bib,,leaning forward,script,2005,1,1.0,7.3606,,,,,female,,,,real
+bib,,upright,"script, not closed",2004,0,1.0,13.083,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2005,1,1.0,8.7668,,,,,female,,,,real
+bib,,leaning back,simple path,2006,0,0.0533,9.2156,,,,,male,,,,real
+bib,,leaning forward,"script, not closed",2005,0,1.0,12.0044,,,,,female,,,,real
+bib,,leaning left,simple path,2007,0,1.0,13.205,,,,,female,,,,real
+bib,,leaning back,script,2006,1,1.0,3.6869,,,,,male,,,,real
+bib,,leaning back,"script, exact",2006,1,1.0,4.6552,,,,,male,,,,real
+bib,,leaning back,"script, not closed",2006,1,1.0,3.9261,,,,,male,,,,real
+bib,,leaning right,simple path,2008,0,0.9615,11.2917,,,,,male,,,,real
+bib,,leaning left,"script, exact",2007,1,1.0,4.1081,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2007,0,1.0,10.6442,,,,,female,,,,real
+bib,,leaning left,script,2007,0,0.0,3.8105,,,,,female,,,,real
+bib,,head down,simple path,2009,0,0.0,14.0944,,,,,male,,,,real
+bib,,leaning right,"script, exact",2008,1,1.0,3.4315,,,,,male,,,,real
+bib,,leaning right,script,2008,1,1.0,3.6558,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2008,0,0.9872,10.1732,,,,,male,,,,real
+bib,,head down,script,2009,1,1.0,4.0554,,,,,male,,,,real
+bib,,head down,"script, exact",2009,1,1.0,3.4882,,,,,male,,,,real
+bib,,upright,simple path,2010,0,0.7668,9.3792,,,,,female,,,,real
+bib,,head down,"script, not closed",2009,1,1.0,7.0654,,,,,male,,,,real
+bib,,leaning forward,simple path,2011,0,0.0295,17.2404,,,,,male,,,,real
+bib,,upright,script,2010,1,1.0,7.4518,,,,,female,,,,real
+bib,,upright,"script, not closed",2010,0,1.0,10.9954,,,,,female,,,,real
+bib,,upright,"script, exact",2010,1,1.0,4.7077,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2011,0,1.0,10.2928,,,,,male,,,,real
+bib,,leaning forward,"script, exact",2011,1,1.0,4.7597,,,,,male,,,,real
+bib,,leaning forward,script,2011,1,1.0,3.2542,,,,,male,,,,real
+bib,,leaning back,simple path,2012,0,0.8,8.3299,,,,,male,,,,real
+bib,,leaning left,simple path,2013,1,0.9894,9.2323,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2012,1,1.0,4.8576,,,,,male,,,,real
+bib,,leaning back,script,2012,1,1.0,3.8035,,,,,male,,,,real
+bib,,leaning back,"script, exact",2012,1,1.0,4.4874,,,,,male,,,,real
+bib,,leaning right,simple path,2014,0,0.9519,10.2169,,,,,male,,,,real
+bib,,leaning left,script,2013,1,1.0,3.2058,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2013,1,1.0,5.9148,,,,,female,,,,real
+bib,,head down,simple path,2015,0,0.858,11.3338,,,,,female,,,,real
+bib,,leaning left,"script, exact",2013,1,0.9877,3.9045,,,,,female,,,,real
+bib,,leaning right,"script, not closed",2014,0,0.9487,8.3921,,,,,male,,,,real
+bib,,leaning right,"script, exact",2014,1,1.0,3.5179,,,,,male,,,,real
+bib,,head down,script,2015,1,1.0,6.3012,,,,,female,,,,real
+bib,,upright,simple path,2016,0,0.1524,10.7686,,,,,female,,,,real
+bib,,head down,"script, exact",2015,1,1.0,4.8276,,,,,female,,,,real
+bib,,head down,"script, not closed",2015,0,1.0,11.208,,,,,female,,,,real
+bib,,leaning right,script,2014,1,1.0,3.7965,,,,,male,,,,real
+bib,,upright,script,2016,1,1.0,8.4585,,,,,female,,,,real
+bib,,leaning forward,simple path,2017,0,0.0223,21.7413,,,,,male,,,,real
+bib,,upright,"script, exact",2016,1,1.0,5.5402,,,,,female,,,,real
+bib,,upright,"script, not closed",2016,0,0.9982,13.8668,,,,,female,,,,real
+bib,,leaning forward,script,2017,1,1.0,4.1741,,,,,male,,,,real
+bib,,leaning forward,"script, not closed",2017,1,1.0,7.5494,,,,,male,,,,real
+bib,,leaning forward,"script, exact",2017,1,1.0,3.3236,,,,,male,,,,real
+bib,,leaning back,simple path,2018,0,0.8889,6.8429,,,,,male,,,,real
+bib,,leaning left,simple path,2019,0,1.0,12.9306,,,,,male,,,,real
+bib,,leaning back,script,2018,1,1.0,4.3931,,,,,male,,,,real
+bib,,leaning back,"script, exact",2018,1,1.0,4.7164,,,,,male,,,,real
+bib,,leaning back,"script, not closed",2018,1,1.0,4.5451,,,,,male,,,,real
+bib,,leaning right,simple path,2020,0,1.0,8.9915,,,,,female,,,,real
+bib,,leaning left,"script, exact",2019,1,0.9983,2.6971,,,,,male,,,,real
+bib,,leaning left,script,2019,1,0.9826,2.9428,,,,,male,,,,real
+bib,,head down,simple path,2021,0,0.1017,15.237,,,,,male,,,,real
+bib,,leaning right,script,2020,1,1.0,3.3121,,,,,female,,,,real
+bib,,leaning right,"script, not closed",2020,1,0.9982,6.6877,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2019,1,1.0,7.9872,,,,,male,,,,real
+bib,,leaning right,"script, exact",2020,1,1.0,3.4337,,,,,female,,,,real
+bib,,upright,simple path,2022,0,0.7273,12.9809,,,,,male,,,,real
+bib,,head down,"script, not closed",2021,1,1.0,9.3731,,,,,male,,,,real
+bib,,head down,script,2021,1,1.0,3.0716,,,,,male,,,,real
+bib,,head down,"script, exact",2021,1,1.0,3.4855,,,,,male,,,,real
+bib,,upright,script,2022,1,1.0,4.4938,,,,,male,,,,real
+bib,,upright,"script, exact",2022,1,1.0,3.3657,,,,,male,,,,real
+bib,,upright,"script, not closed",2022,1,1.0,7.1311,,,,,male,,,,real
+bib,,leaning back,simple path,2024,0,0.7587,6.6797,,,,,male,,,,real
+bib,,leaning forward,simple path,2023,0,0.0634,19.2552,,,,,male,,,,real
+bib,,leaning forward,script,2023,1,1.0,3.3145,,,,,male,,,,real
+bib,,leaning forward,"script, exact",2023,1,1.0,3.2126,,,,,male,,,,real
+bib,,leaning forward,"script, not closed",2023,1,0.942,8.0294,,,,,male,,,,real
+bib,,leaning left,simple path,2025,0,0.9981,11.033,,,,,female,,,,real
+bib,,leaning back,script,2024,1,1.0,4.2705,,,,,male,,,,real
+bib,,leaning back,"script, exact",2024,1,1.0,4.6767,,,,,male,,,,real
+bib,,leaning right,simple path,2026,0,0.9017,10.3268,,,,,male,,,,real
+bib,,leaning left,script,2025,1,1.0,3.4243,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2024,1,1.0,4.5238,,,,,male,,,,real
+bib,,leaning left,"script, not closed",2025,1,1.0,7.3356,,,,,female,,,,real
+bib,,leaning left,"script, exact",2025,1,1.0,4.1004,,,,,female,,,,real
+bib,,leaning right,"script, not closed",2026,1,0.9917,8.135,,,,,male,,,,real
+bib,,leaning right,script,2026,1,1.0,3.4315,,,,,male,,,,real
+bib,,leaning right,"script, exact",2026,1,1.0,3.1023,,,,,male,,,,real
+bib,,head down,simple path,2027,0,0.6049,11.1516,,,,,female,,,,real
+bib,,head down,script,2027,1,1.0,4.8778,,,,,female,,,,real
+bib,,upright,simple path,2028,0,0.7548,9.924,,,,,female,,,,real
+bib,,head down,"script, exact",2027,1,1.0,5.0805,,,,,female,,,,real
+bib,,head down,"script, not closed",2027,1,1.0,9.0375,,,,,female,,,,real
+bib,,leaning forward,simple path,2029,0,0.9226,15.0152,,,,,female,,,,real
+bib,,upright,"script, exact",2028,1,1.0,4.8579,,,,,female,,,,real
+bib,,leaning back,simple path,2030,0,0.8307,8.5895,,,,,female,,,,real
+bib,,upright,script,2028,1,1.0,3.8771,,,,,female,,,,real
+bib,,upright,"script, not closed",2028,0,1.0,10.679,,,,,female,,,,real
+bib,,leaning forward,script,2029,1,1.0,7.1339,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2029,1,0.9643,8.7522,,,,,female,,,,real
+bib,,leaning left,simple path,2031,0,1.0,10.5353,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2030,1,1.0,7.4978,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2029,1,1.0,6.7075,,,,,female,,,,real
+bib,,leaning back,script,2030,1,1.0,4.6816,,,,,female,,,,real
+bib,,leaning back,"script, exact",2030,1,1.0,5.2223,,,,,female,,,,real
+bib,,leaning left,script,2031,1,1.0,4.7754,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2031,1,1.0,5.9911,,,,,female,,,,real
+bib,,leaning right,simple path,2032,1,1.0,8.0413,,,,,female,,,,real
+bib,,leaning left,"script, exact",2031,1,1.0,3.4046,,,,,female,,,,real
+bib,,head down,simple path,2033,0,0.1675,10.8774,,,,,female,,,,real
+bib,,upright,simple path,2034,0,0.6275,12.2494,,,,,male,,,,real
+bib,,leaning right,script,2032,1,1.0,5.129,,,,,female,,,,real
+bib,,leaning right,"script, not closed",2032,0,0.925,8.3661,,,,,female,,,,real
+bib,,leaning right,"script, exact",2032,1,1.0,4.0896,,,,,female,,,,real
+bib,,head down,script,2033,1,1.0,3.2943,,,,,female,,,,real
+bib,,head down,"script, exact",2033,1,1.0,5.2562,,,,,female,,,,real
+bib,,head down,"script, not closed",2033,1,1.0,8.6044,,,,,female,,,,real
+bib,,leaning forward,simple path,2035,0,0.0035,18.682,,,,,male,,,,real
+bib,,upright,script,2034,1,1.0,3.1215,,,,,male,,,,real
+bib,,upright,"script, not closed",2034,1,1.0,7.9411,,,,,male,,,,real
+bib,,leaning forward,"script, not closed",2035,1,0.9184,7.7566,,,,,male,,,,real
+bib,,upright,"script, exact",2034,1,1.0,3.5736,,,,,male,,,,real
+bib,,leaning forward,script,2035,1,1.0,4.5577,,,,,male,,,,real
+bib,,leaning back,simple path,2036,0,0.7949,10.0572,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2035,1,1.0,3.6635,,,,,male,,,,real
+bib,,leaning back,script,2036,1,1.0,4.0734,,,,,female,,,,real
+bib,,leaning left,simple path,2037,0,1.0,10.3461,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2036,1,1.0,9.685,,,,,female,,,,real
+bib,,leaning right,simple path,2038,1,0.9981,8.6319,,,,,female,,,,real
+bib,,leaning back,"script, exact",2036,1,1.0,4.1853,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2037,0,1.0,7.1715,,,,,female,,,,real
+bib,,leaning left,"script, exact",2037,1,1.0,3.2934,,,,,female,,,,real
+bib,,head down,simple path,2039,0,0.0864,14.6405,,,,,male,,,,real
+bib,,leaning left,script,2037,0,0.0119,4.4955,,,,,female,,,,real
+bib,,head down,script,2039,1,1.0,4.2224,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2038,0,0.1335,15.4835,,,,,female,,,,real
+bib,,leaning right,"script, exact",2038,1,1.0,3.9484,,,,,female,,,,real
+bib,,upright,simple path,2040,0,0.0043,11.4459,,,,,male,,,,real
+bib,,leaning right,script,2038,0,0.0,5.1193,,,,,female,,,,real
+bib,,head down,"script, exact",2039,1,1.0,3.5089,,,,,male,,,,real
+bib,,leaning forward,simple path,2041,0,0.5087,16.5965,,,,,male,,,,real
+bib,,head down,"script, not closed",2039,1,1.0,8.8844,,,,,male,,,,real
+bib,,upright,script,2040,1,1.0,7.6077,,,,,male,,,,real
+bib,,upright,"script, not closed",2040,1,1.0,8.1168,,,,,male,,,,real
+bib,,upright,"script, exact",2040,1,1.0,4.8596,,,,,male,,,,real
+bib,,leaning back,simple path,2042,0,0.9008,10.0451,,,,,female,,,,real
+bib,,leaning forward,script,2041,1,1.0,3.9963,,,,,male,,,,real
+bib,,leaning left,simple path,2043,0,1.0,10.7808,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2041,0,0.9583,10.1711,,,,,male,,,,real
+bib,,leaning forward,"script, exact",2041,1,1.0,4.0818,,,,,male,,,,real
+bib,,leaning back,script,2042,1,1.0,3.228,,,,,female,,,,real
+bib,,leaning back,"script, exact",2042,1,1.0,3.1406,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2042,1,1.0,4.6736,,,,,female,,,,real
+bib,,leaning right,simple path,2044,0,0.9867,10.3829,,,,,male,,,,real
+bib,,leaning left,"script, exact",2043,1,1.0,4.2222,,,,,female,,,,real
+bib,,leaning left,script,2043,0,0.0227,4.497,,,,,female,,,,real
+bib,,leaning right,script,2044,1,1.0,4.1839,,,,,male,,,,real
+bib,,head down,simple path,2045,0,0.0463,18.0622,,,,,male,,,,real
+bib,,leaning left,"script, not closed",2043,0,1.0,9.8077,,,,,female,,,,real
+bib,,leaning right,"script, exact",2044,1,1.0,3.5152,,,,,male,,,,real
+bib,,upright,simple path,2046,0,0.8067,8.9086,,,,,female,,,,real
+bib,,head down,"script, not closed",2045,0,0.7423,7.827,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2044,1,1.0,8.9004,,,,,male,,,,real
+bib,,head down,script,2045,1,1.0,4.3987,,,,,male,,,,real
+bib,,head down,"script, exact",2045,1,1.0,3.7979,,,,,male,,,,real
+bib,,leaning forward,simple path,2047,0,0.017,19.4979,,,,,male,,,,real
+bib,,upright,"script, not closed",2046,0,0.2151,15.6032,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2047,1,1.0,8.1128,,,,,male,,,,real
+bib,,leaning back,simple path,2048,0,0.8571,8.026,,,,,female,,,,real
+bib,,upright,script,2046,1,1.0,7.5354,,,,,female,,,,real
+bib,,upright,"script, exact",2046,1,1.0,4.3162,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2047,1,1.0,3.8098,,,,,male,,,,real
+bib,,leaning left,simple path,2049,0,,8.0489,,"RuntimeError: stopped: cloth 8 N, robot on the chair 0 N, on the person 23 N",,,male,,,,real
+bib,,leaning forward,script,2047,1,1.0,3.2349,,,,,male,,,,real
+bib,,leaning back,script,2048,1,1.0,4.4327,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2048,1,1.0,5.5661,,,,,female,,,,real
+bib,,leaning back,"script, exact",2048,1,1.0,3.0674,,,,,female,,,,real
+bib,,leaning right,simple path,2050,0,,5.8918,,"RuntimeError: stopped: cloth 6 N, robot on the chair 0 N, on the person 27 N",,,male,,,,real
+bib,,leaning left,script,2049,1,0.9888,2.9643,,,,,male,,,,real
+bib,,leaning left,"script, exact",2049,1,0.992,2.848,,,,,male,,,,real
+bib,,head down,simple path,2051,0,0.6691,10.1919,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2049,1,1.0,6.2884,,,,,male,,,,real
+bib,,leaning right,"script, exact",2050,1,1.0,2.9437,,,,,male,,,,real
+bib,,head down,script,2051,1,1.0,4.8256,,,,,female,,,,real
+bib,,head down,"script, not closed",2051,1,1.0,9.3321,,,,,female,,,,real
+bib,,leaning right,script,2050,1,1.0,3.1467,,,,,male,,,,real
+bib,,head down,"script, exact",2051,1,1.0,5.4447,,,,,female,,,,real
+bib,,upright,simple path,2052,0,0.5609,13.7708,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2050,1,0.9633,7.7602,,,,,male,,,,real
+bib,,upright,"script, not closed",2052,1,1.0,8.006,,,,,male,,,,real
+bib,,leaning forward,simple path,2053,0,0.5593,16.3463,,,,,female,,,,real
+bib,,upright,"script, exact",2052,1,1.0,3.8167,,,,,male,,,,real
+bib,,upright,script,2052,1,1.0,3.2682,,,,,male,,,,real
+bib,,leaning forward,"script, exact",2053,1,1.0,7.6101,,,,,female,,,,real
+bib,,leaning forward,script,2053,1,1.0,8.3845,,,,,female,,,,real
+bib,,leaning back,simple path,2054,0,0.0,7.8878,,,,,male,,,,real
+bib,,leaning left,simple path,2055,0,,7.3514,,"RuntimeError: stopped: cloth 7 N, robot on the chair 0 N, on the person 21 N",,,male,,,,real
+bib,,leaning right,simple path,2056,0,,6.6452,,"RuntimeError: stopped: cloth 7 N, robot on the chair 0 N, on the person 23 N",,,male,,,,real
+bib,,leaning forward,"script, not closed",2053,0,0.1239,15.2478,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2054,1,1.0,4.6167,,,,,male,,,,real
+bib,,leaning back,"script, exact",2054,1,1.0,4.7821,,,,,male,,,,real
+bib,,leaning left,"script, exact",2055,1,0.9907,2.9403,,,,,male,,,,real
+bib,,leaning left,"script, not closed",2055,1,0.9969,7.543,,,,,male,,,,real
+bib,,leaning left,script,2055,1,0.9707,3.3227,,,,,male,,,,real
+bib,,leaning back,script,2054,1,1.0,5.2747,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2056,1,1.0,8.5365,,,,,male,,,,real
+bib,,head down,simple path,2057,0,0.8811,10.7986,,,,,female,,,,real
+bib,,leaning right,script,2056,1,1.0,2.9669,,,,,male,,,,real
+bib,,head down,script,2057,1,1.0,3.3126,,,,,female,,,,real
+bib,,upright,simple path,2058,0,0.6883,10.878,,,,,male,,,,real
+bib,,head down,"script, exact",2057,1,1.0,4.9427,,,,,female,,,,real
+bib,,head down,"script, not closed",2057,0,1.0,11.2472,,,,,female,,,,real
+bib,,upright,script,2058,1,1.0,2.8671,,,,,male,,,,real
+bib,,leaning right,"script, exact",2056,1,1.0,2.9815,,,,,male,,,,real
+bib,,leaning forward,simple path,2059,0,0.0417,17.4447,,,,,male,,,,real
+bib,,upright,"script, not closed",2058,1,1.0,5.9151,,,,,male,,,,real
+bib,,upright,"script, exact",2058,1,1.0,3.4059,,,,,male,,,,real
+bib,,leaning forward,script,2059,1,1.0,3.1723,,,,,male,,,,real
+bib,,leaning forward,"script, not closed",2059,1,1.0,8.8716,,,,,male,,,,real
+bib,,leaning back,simple path,2060,1,0.9349,7.8898,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2059,1,1.0,4.353,,,,,male,,,,real
+bib,,leaning left,simple path,2061,0,0.9811,12.0923,,,,,female,,,,real
+bib,,leaning back,script,2060,1,1.0,4.5043,,,,,female,,,,real
+bib,,leaning right,simple path,2062,1,0.9679,9.971,,,,,male,,,,real
+bib,,leaning back,"script, not closed",2060,1,1.0,5.0288,,,,,female,,,,real
+bib,,leaning back,"script, exact",2060,1,1.0,3.6444,,,,,female,,,,real
+bib,,leaning left,"script, exact",2061,1,1.0,4.2035,,,,,female,,,,real
+bib,,leaning left,script,2061,1,0.9914,3.0359,,,,,female,,,,real
+bib,,leaning left,"script, not closed",2061,0,1.0,5.909,,,,,female,,,,real
+bib,,head down,simple path,2063,0,0.7303,11.1128,,,,,female,,,,real
+bib,,leaning right,script,2062,1,1.0,3.2401,,,,,male,,,,real
+bib,,leaning right,"script, exact",2062,1,1.0,3.2617,,,,,male,,,,real
+bib,,leaning right,"script, not closed",2062,1,1.0,5.8446,,,,,male,,,,real
+bib,,upright,simple path,2064,0,0.5843,9.0765,,,,,female,,,,real
+bib,,head down,"script, not closed",2063,1,1.0,8.5786,,,,,female,,,,real
+bib,,head down,"script, exact",2063,1,1.0,4.4983,,,,,female,,,,real
+bib,,head down,script,2063,1,1.0,4.5888,,,,,female,,,,real
+bib,,leaning forward,simple path,2065,0,0.7626,14.5276,,,,,female,,,,real
+bib,,upright,"script, exact",2064,1,1.0,4.7806,,,,,female,,,,real
+bib,,upright,"script, not closed",2064,0,0.0661,15.6925,,,,,female,,,,real
+bib,,upright,script,2064,1,1.0,6.0926,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2065,1,1.0,7.5841,,,,,female,,,,real
+bib,,leaning forward,script,2065,0,1.0,10.5751,,,,,female,,,,real
+bib,,leaning back,simple path,2066,1,0.9415,9.4306,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2065,0,0.3239,17.0478,,,,,female,,,,real
+bib,,leaning left,simple path,2067,0,0.9904,12.8936,,,,,male,,,,real
+bib,,leaning back,script,2066,1,1.0,3.6678,,,,,female,,,,real
+bib,,leaning back,"script, not closed",2066,1,1.0,4.2347,,,,,female,,,,real
+bib,,leaning back,"script, exact",2066,1,1.0,3.5408,,,,,female,,,,real
+bib,,leaning right,simple path,2068,1,0.9946,8.4547,,,,,female,,,,real
+bib,,leaning left,script,2067,1,0.9503,3.0759,,,,,male,,,,real
+bib,,leaning left,"script, exact",2067,1,0.9952,2.892,,,,,male,,,,real
+bib,,leaning left,"script, not closed",2067,0,0.992,8.7461,,,,,male,,,,real
+bib,,head down,simple path,2069,0,0.271,11.092,,,,,female,,,,real
+bib,,leaning right,script,2068,1,1.0,4.1713,,,,,female,,,,real
+bib,,upright,simple path,2070,1,0.979,9.495,,,,,female,,,,real
+bib,,leaning right,"script, exact",2068,1,1.0,4.4215,,,,,female,,,,real
+bib,,head down,script,2069,1,1.0,5.9322,,,,,female,,,,real
+bib,,head down,"script, exact",2069,1,1.0,6.9986,,,,,female,,,,real
+bib,,head down,"script, not closed",2069,0,0.1832,15.2188,,,,,female,,,,real
+bib,,leaning right,"script, not closed",2068,1,0.9746,7.1327,,,,,female,,,,real
+bib,,leaning forward,simple path,2071,0,0.4823,18.1952,,,,,male,,,,real
+bib,,upright,script,2070,1,1.0,2.9879,,,,,female,,,,real
+bib,,upright,"script, not closed",2070,1,1.0,5.9959,,,,,female,,,,real
+bib,,leaning forward,"script, not closed",2071,0,1.0,10.3328,,,,,male,,,,real
+bib,,leaning forward,script,2071,1,1.0,8.149,,,,,male,,,,real
+bib,,upright,"script, exact",2070,1,1.0,4.3188,,,,,female,,,,real
+bib,,leaning forward,"script, exact",2071,1,1.0,4.1947,,,,,male,,,,real

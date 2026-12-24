@@ -1,0 +1,841 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+towel,,middle,simple path,9000,1,0.9425,6.2064,,,,,male,,,,real
+towel,,chest,simple path,9000,0,1.0,4.0326,,,,,male,,,,real
+towel,,chest,script,9000,0,0.9744,18.217,,,,,male,,,,real
+towel,,chest,"script, exact",9000,1,0.9898,4.6891,,,,,male,,,,real
+towel,,chest,"script, does not look",9000,0,0.9744,18.217,,,,,male,,,,real
+towel,,lower legs,simple path,9000,1,1.0,4.2911,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9000,0,1.0,18.217,,,,,male,,,,real
+towel,,lower legs,"script, exact",9000,1,0.9953,3.9571,,,,,male,,,,real
+towel,,middle,script,9000,1,1.0,8.3639,,,,,male,,,,real
+towel,,chest,simple path,9001,0,0.9843,5.2306,,,,,female,,,,real
+towel,,lower legs,script,9000,0,1.0,18.217,,,,,male,,,,real
+towel,,chest,"script, does not look",9001,0,0.8261,5.6793,,,,,female,,,,real
+towel,,chest,script,9001,0,0.8261,5.6793,,,,,female,,,,real
+towel,,middle,simple path,9001,1,0.9728,6.825,,,,,female,,,,real
+towel,,chest,"script, exact",9001,1,0.9235,6.1114,,,,,female,,,,real
+towel,,middle,"script, does not look",9000,1,1.0,9.5297,,,,,male,,,,real
+towel,,middle,"script, does not look",9001,1,1.0,6.8313,,,,,female,,,,real
+towel,,middle,script,9001,1,1.0,6.6131,,,,,female,,,,real
+towel,,lower legs,simple path,9001,1,1.0,4.5121,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9001,1,1.0,4.4288,,,,,female,,,,real
+towel,,lower legs,script,9001,1,0.9958,4.2728,,,,,female,,,,real
+towel,,chest,simple path,9002,0,1.0,4.1831,,,,,female,,,,real
+towel,,chest,"script, does not look",9002,1,0.9847,4.928,,,,,female,,,,real
+towel,,lower legs,"script, exact",9001,1,0.9958,4.4784,,,,,female,,,,real
+towel,,chest,"script, exact",9002,1,0.9305,4.7451,,,,,female,,,,real
+towel,,chest,script,9002,1,0.9847,4.928,,,,,female,,,,real
+towel,,middle,simple path,9002,1,0.9614,5.0348,,,,,female,,,,real
+towel,,lower legs,simple path,9002,1,1.0,4.1123,,,,,female,,,,real
+towel,,middle,script,9002,1,1.0,8.2662,,,,,female,,,,real
+towel,,middle,"script, exact",9002,1,1.0,6.72,,,,,female,,,,real
+towel,,lower legs,script,9002,1,0.9989,3.8891,,,,,female,,,,real
+towel,,middle,"script, does not look",9002,1,1.0,8.2662,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9002,1,0.9989,3.8891,,,,,female,,,,real
+towel,,lower legs,"script, exact",9002,1,1.0,3.748,,,,,female,,,,real
+towel,,chest,script,9003,1,0.9783,4.4328,,,,,female,,,,real
+towel,,chest,simple path,9003,0,1.0,4.5646,,,,,female,,,,real
+towel,,middle,simple path,9003,1,0.9495,5.7061,,,,,female,,,,real
+towel,,chest,"script, does not look",9003,1,0.9783,4.4328,,,,,female,,,,real
+towel,,chest,"script, exact",9003,1,0.9555,5.1266,,,,,female,,,,real
+towel,,middle,"script, does not look",9003,1,1.0,6.8787,,,,,female,,,,real
+towel,,lower legs,simple path,9003,1,1.0,3.8866,,,,,female,,,,real
+towel,,middle,script,9003,1,1.0,6.8725,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9003,1,1.0,3.7829,,,,,female,,,,real
+towel,,middle,"script, exact",9003,1,1.0,6.6637,,,,,female,,,,real
+towel,,lower legs,script,9003,1,1.0,3.7258,,,,,female,,,,real
+towel,,lower legs,"script, exact",9003,1,1.0,3.8731,,,,,female,,,,real
+towel,,chest,simple path,9004,0,1.0,4.6455,,,,,male,,,,real
+towel,,chest,"script, does not look",9004,0,0.8989,4.5136,,,,,male,,,,real
+towel,,middle,"script, exact",9000,1,1.0,7.9242,,,,,male,,,,real
+towel,,chest,"script, exact",9004,1,0.9256,5.0029,,,,,male,,,,real
+towel,,middle,simple path,9004,1,0.9898,5.2101,,,,,male,,,,real
+towel,,middle,"script, exact",9001,1,1.0,6.7934,,,,,female,,,,real
+towel,,chest,script,9004,0,0.8989,4.5136,,,,,male,,,,real
+towel,,middle,"script, does not look",9004,1,1.0,5.6153,,,,,male,,,,real
+towel,,lower legs,script,9004,1,0.9657,4.7036,,,,,male,,,,real
+towel,,middle,"script, exact",9004,1,1.0,6.1367,,,,,male,,,,real
+towel,,lower legs,"script, exact",9004,1,0.9533,4.5663,,,,,male,,,,real
+towel,,middle,script,9004,1,1.0,6.0963,,,,,male,,,,real
+towel,,chest,simple path,9005,0,1.0,4.7664,,,,,female,,,,real
+towel,,chest,"script, does not look",9005,0,0.8006,5.6458,,,,,female,,,,real
+towel,,chest,"script, exact",9005,0,0.8006,5.6458,,,,,female,,,,real
+towel,,middle,simple path,9005,1,1.0,5.6673,,,,,female,,,,real
+towel,,middle,"script, does not look",9005,1,1.0,6.6561,,,,,female,,,,real
+towel,,lower legs,simple path,9005,1,1.0,2.8729,,,,,female,,,,real
+towel,,middle,script,9005,1,1.0,6.7967,,,,,female,,,,real
+towel,,middle,"script, exact",9005,1,1.0,6.5066,,,,,female,,,,real
+towel,,chest,script,9005,0,0.8006,5.6458,,,,,female,,,,real
+towel,,lower legs,simple path,9004,1,1.0,3.4786,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9005,1,1.0,4.1931,,,,,female,,,,real
+towel,,lower legs,"script, exact",9005,1,1.0,4.0829,,,,,female,,,,real
+towel,,lower legs,script,9005,1,1.0,3.7901,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9004,1,0.9657,4.7036,,,,,male,,,,real
+towel,,chest,simple path,9006,0,1.0,4.2953,,,,,female,,,,real
+towel,,chest,script,9006,1,0.9077,4.6784,,,,,female,,,,real
+towel,,chest,"script, does not look",9006,1,0.9077,4.6784,,,,,female,,,,real
+towel,,middle,simple path,9006,1,0.9909,4.9453,,,,,female,,,,real
+towel,,middle,"script, does not look",9006,1,1.0,4.9194,,,,,female,,,,real
+towel,,middle,script,9006,1,1.0,4.9194,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9006,1,1.0,3.7174,,,,,female,,,,real
+towel,,lower legs,script,9006,1,1.0,3.7174,,,,,female,,,,real
+towel,,lower legs,"script, exact",9006,1,1.0,4.2692,,,,,female,,,,real
+towel,,middle,"script, exact",9006,1,1.0,7.203,,,,,female,,,,real
+towel,,chest,"script, exact",9006,1,0.9077,6.3812,,,,,female,,,,real
+towel,,chest,simple path,9007,0,1.0,3.4062,,,,,female,,,,real
+towel,,chest,script,9007,1,1.0,4.3948,,,,,female,,,,real
+towel,,chest,"script, does not look",9007,1,1.0,4.3948,,,,,female,,,,real
+towel,,chest,"script, exact",9007,1,1.0,5.2956,,,,,female,,,,real
+towel,,lower legs,simple path,9006,1,1.0,4.2889,,,,,female,,,,real
+towel,,middle,simple path,9007,0,0.8931,4.4984,,,,,female,,,,real
+towel,,lower legs,simple path,9007,1,1.0,6.0544,,,,,female,,,,real
+towel,,middle,"script, does not look",9007,1,1.0,5.1653,,,,,female,,,,real
+towel,,lower legs,script,9007,1,1.0,5.0925,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9007,1,1.0,5.0566,,,,,female,,,,real
+towel,,lower legs,"script, exact",9007,1,1.0,5.3792,,,,,female,,,,real
+towel,,middle,script,9007,1,1.0,6.3191,,,,,female,,,,real
+towel,,middle,"script, exact",9007,1,1.0,6.2574,,,,,female,,,,real
+towel,,chest,simple path,9008,0,1.0,5.9677,,,,,female,,,,real
+towel,,chest,"script, exact",9008,0,0.7748,4.9818,,,,,female,,,,real
+towel,,chest,"script, does not look",9008,0,0.8288,6.9488,,,,,female,,,,real
+towel,,middle,simple path,9008,1,0.9767,6.9016,,,,,female,,,,real
+towel,,chest,script,9008,0,0.8288,6.9488,,,,,female,,,,real
+towel,,middle,script,9008,1,1.0,6.9685,,,,,female,,,,real
+towel,,lower legs,simple path,9008,1,1.0,4.2491,,,,,female,,,,real
+towel,,middle,"script, exact",9008,1,1.0,5.6996,,,,,female,,,,real
+towel,,middle,"script, does not look",9008,1,1.0,6.9685,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9008,1,0.9976,5.1983,,,,,female,,,,real
+towel,,lower legs,"script, exact",9008,1,1.0,4.8931,,,,,female,,,,real
+towel,,chest,simple path,9009,0,1.0,5.935,,,,,male,,,,real
+towel,,chest,script,9009,1,0.9271,6.2901,,,,,male,,,,real
+towel,,chest,"script, does not look",9009,1,0.9271,6.2901,,,,,male,,,,real
+towel,,middle,simple path,9009,1,0.9332,5.6471,,,,,male,,,,real
+towel,,chest,"script, exact",9009,1,0.964,5.3375,,,,,male,,,,real
+towel,,middle,"script, does not look",9009,1,1.0,6.7104,,,,,male,,,,real
+towel,,lower legs,simple path,9009,1,1.0,5.6471,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9009,1,0.9363,4.4276,,,,,male,,,,real
+towel,,middle,script,9009,1,1.0,6.897,,,,,male,,,,real
+towel,,middle,"script, exact",9009,1,1.0,7.8642,,,,,male,,,,real
+towel,,lower legs,"script, exact",9009,1,0.9614,3.9681,,,,,male,,,,real
+towel,,lower legs,script,9009,1,0.9363,4.4276,,,,,male,,,,real
+towel,,chest,"script, does not look",9010,1,0.9976,4.4442,,,,,male,,,,real
+towel,,chest,simple path,9010,0,1.0,4.5625,,,,,male,,,,real
+towel,,chest,script,9010,1,0.9976,4.4442,,,,,male,,,,real
+towel,,middle,simple path,9010,0,0.894,8.1389,,,,,male,,,,real
+towel,,lower legs,script,9008,1,0.9976,5.1983,,,,,female,,,,real
+towel,,lower legs,simple path,9010,1,1.0,5.0474,,,,,male,,,,real
+towel,,lower legs,script,9010,0,0.8497,4.2118,,,,,male,,,,real
+towel,,middle,"script, does not look",9010,1,1.0,8.7967,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9010,0,0.8497,4.2118,,,,,male,,,,real
+towel,,middle,script,9010,1,1.0,8.7967,,,,,male,,,,real
+towel,,middle,"script, exact",9010,1,1.0,8.3286,,,,,male,,,,real
+towel,,chest,"script, exact",9010,1,0.9992,5.049,,,,,male,,,,real
+towel,,chest,simple path,9011,0,1.0,3.5396,,,,,female,,,,real
+towel,,chest,"script, exact",9011,1,0.9397,3.2227,,,,,female,,,,real
+towel,,chest,"script, does not look",9011,1,0.9374,3.3999,,,,,female,,,,real
+towel,,chest,script,9011,1,0.9374,3.3999,,,,,female,,,,real
+towel,,middle,simple path,9011,1,1.0,3.982,,,,,female,,,,real
+towel,,middle,"script, does not look",9011,1,1.0,4.8836,,,,,female,,,,real
+towel,,lower legs,simple path,9011,1,1.0,5.2083,,,,,female,,,,real
+towel,,lower legs,script,9011,1,1.0,3.9563,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9011,1,1.0,3.9518,,,,,female,,,,real
+towel,,lower legs,"script, exact",9011,1,1.0,3.9039,,,,,female,,,,real
+towel,,middle,"script, exact",9011,1,1.0,4.9851,,,,,female,,,,real
+towel,,chest,simple path,9012,0,1.0,3.5726,,,,,female,,,,real
+towel,,chest,"script, does not look",9012,1,0.9854,4.66,,,,,female,,,,real
+towel,,middle,script,9011,1,1.0,4.8028,,,,,female,,,,real
+towel,,chest,"script, exact",9012,1,0.9653,4.775,,,,,female,,,,real
+towel,,middle,simple path,9012,1,0.9788,4.7421,,,,,female,,,,real
+towel,,middle,"script, does not look",9012,1,1.0,6.2359,,,,,female,,,,real
+towel,,lower legs,simple path,9012,1,1.0,3.5862,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9012,1,0.9643,4.0666,,,,,female,,,,real
+towel,,lower legs,script,9012,1,0.9643,4.0666,,,,,female,,,,real
+towel,,middle,script,9012,1,1.0,6.2359,,,,,female,,,,real
+towel,,middle,"script, exact",9012,1,1.0,5.9413,,,,,female,,,,real
+towel,,lower legs,"script, exact",9010,0,0.8461,4.3164,,,,,male,,,,real
+towel,,lower legs,"script, exact",9012,1,0.9959,3.9507,,,,,female,,,,real
+towel,,chest,script,9012,1,0.9854,4.66,,,,,female,,,,real
+towel,,chest,"script, does not look",9013,1,0.9912,4.6424,,,,,male,,,,real
+towel,,chest,simple path,9013,0,1.0,3.4818,,,,,male,,,,real
+towel,,chest,script,9013,1,0.9912,4.6424,,,,,male,,,,real
+towel,,chest,"script, exact",9013,1,0.9784,5.2852,,,,,male,,,,real
+towel,,lower legs,simple path,9013,1,0.9323,3.7272,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9013,1,0.9043,4.4391,,,,,male,,,,real
+towel,,middle,script,9013,0,1.0,11.256,,,,,male,,,,real
+towel,,middle,"script, exact",9013,1,1.0,9.0336,,,,,male,,,,real
+towel,,lower legs,script,9013,1,0.9222,4.443,,,,,male,,,,real
+towel,,lower legs,"script, exact",9013,1,0.9253,4.7573,,,,,male,,,,real
+towel,,chest,simple path,9014,0,1.0,3.39,,,,,female,,,,real
+towel,,middle,simple path,9013,0,0.8748,5.6087,,,,,male,,,,real
+towel,,chest,"script, does not look",9014,1,0.9886,3.8571,,,,,female,,,,real
+towel,,chest,script,9014,1,0.9886,3.8571,,,,,female,,,,real
+towel,,chest,"script, exact",9014,1,1.0,3.9532,,,,,female,,,,real
+towel,,middle,"script, does not look",9014,1,1.0,7.4672,,,,,female,,,,real
+towel,,lower legs,simple path,9014,1,1.0,4.2138,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9014,1,1.0,4.0295,,,,,female,,,,real
+towel,,lower legs,script,9014,1,1.0,3.6833,,,,,female,,,,real
+towel,,middle,"script, exact",9014,1,1.0,5.2997,,,,,female,,,,real
+towel,,middle,script,9014,1,1.0,7.2599,,,,,female,,,,real
+towel,,lower legs,"script, exact",9014,1,0.9955,3.7798,,,,,female,,,,real
+towel,,chest,simple path,9015,0,,18.9965,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 152 N",,,male,,,,real
+towel,,chest,"script, does not look",9015,1,0.9445,5.7629,,,,,male,,,,real
+towel,,chest,script,9015,1,0.9445,5.7629,,,,,male,,,,real
+towel,,chest,"script, exact",9015,1,0.9144,5.6745,,,,,male,,,,real
+towel,,middle,simple path,9015,1,0.978,7.5045,,,,,male,,,,real
+towel,,lower legs,simple path,9015,1,0.9852,4.6513,,,,,male,,,,real
+towel,,middle,"script, does not look",9015,1,1.0,7.0464,,,,,male,,,,real
+towel,,middle,script,9015,1,1.0,7.0464,,,,,male,,,,real
+towel,,middle,simple path,9014,1,0.9402,4.0746,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9015,1,0.9852,4.372,,,,,male,,,,real
+towel,,middle,"script, exact",9015,1,1.0,6.8298,,,,,male,,,,real
+towel,,lower legs,script,9015,1,0.9852,4.4418,,,,,male,,,,real
+towel,,lower legs,"script, exact",9015,1,0.977,4.4815,,,,,male,,,,real
+towel,,chest,simple path,9016,0,1.0,5.1198,,,,,male,,,,real
+towel,,chest,script,9016,1,0.9992,5.3905,,,,,male,,,,real
+towel,,chest,"script, does not look",9016,1,0.9992,5.3905,,,,,male,,,,real
+towel,,chest,"script, exact",9016,1,0.9992,5.7522,,,,,male,,,,real
+towel,,lower legs,simple path,9016,1,1.0,5.3614,,,,,male,,,,real
+towel,,lower legs,script,9016,0,0.8756,4.6813,,,,,male,,,,real
+towel,,middle,simple path,9016,1,0.9061,6.0982,,,,,male,,,,real
+towel,,middle,"script, does not look",9016,1,1.0,7.9669,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9016,0,0.8691,4.6813,,,,,male,,,,real
+towel,,middle,script,9016,1,1.0,7.9669,,,,,male,,,,real
+towel,,middle,"script, exact",9016,0,1.0,10.9018,,,,,male,,,,real
+towel,,lower legs,"script, exact",9016,0,0.87,4.5615,,,,,male,,,,real
+towel,,chest,"script, does not look",9017,1,1.0,4.8796,,,,,female,,,,real
+towel,,chest,simple path,9017,0,1.0,5.1343,,,,,female,,,,real
+towel,,chest,script,9017,1,1.0,4.8796,,,,,female,,,,real
+towel,,chest,"script, exact",9017,1,0.9919,5.8748,,,,,female,,,,real
+towel,,middle,simple path,9017,1,0.9172,4.5726,,,,,female,,,,real
+towel,,middle,"script, does not look",9017,1,1.0,6.8489,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9017,0,0.8627,14.9846,,,,,female,,,,real
+towel,,middle,script,9017,1,1.0,8.4371,,,,,female,,,,real
+towel,,lower legs,script,9017,0,0.9125,14.9846,,,,,female,,,,real
+towel,,middle,"script, exact",9017,1,1.0,8.7471,,,,,female,,,,real
+towel,,lower legs,"script, exact",9017,1,1.0,4.1823,,,,,female,,,,real
+towel,,middle,"script, does not look",9013,0,1.0,11.256,,,,,male,,,,real
+towel,,chest,simple path,9018,0,1.0,3.796,,,,,female,,,,real
+towel,,chest,"script, does not look",9018,1,0.9955,4.3636,,,,,female,,,,real
+towel,,chest,script,9018,1,0.9955,4.3636,,,,,female,,,,real
+towel,,chest,"script, exact",9018,1,0.9966,4.0721,,,,,female,,,,real
+towel,,lower legs,simple path,9018,0,1.0,13.5576,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9018,1,0.9911,4.0701,,,,,female,,,,real
+towel,,middle,simple path,9018,0,0.9627,13.5576,,,,,female,,,,real
+towel,,middle,"script, does not look",9018,1,1.0,5.4241,,,,,female,,,,real
+towel,,lower legs,script,9018,1,0.9911,4.0701,,,,,female,,,,real
+towel,,lower legs,"script, exact",9018,1,1.0,4.4394,,,,,female,,,,real
+towel,,middle,script,9018,1,1.0,4.8833,,,,,female,,,,real
+towel,,chest,simple path,9019,0,1.0,5.6018,,,,,male,,,,real
+towel,,chest,script,9019,1,0.9932,5.9711,,,,,male,,,,real
+towel,,chest,"script, exact",9019,1,1.0,5.796,,,,,male,,,,real
+towel,,middle,simple path,9019,1,0.9813,7.3611,,,,,male,,,,real
+towel,,chest,"script, does not look",9019,1,0.9932,5.9711,,,,,male,,,,real
+towel,,lower legs,simple path,9019,1,0.9959,4.7771,,,,,male,,,,real
+towel,,middle,script,9019,1,1.0,7.3146,,,,,male,,,,real
+towel,,middle,"script, does not look",9019,1,1.0,7.3146,,,,,male,,,,real
+towel,,lower legs,simple path,9017,1,1.0,4.3698,,,,,female,,,,real
+towel,,middle,"script, exact",9019,1,1.0,7.771,,,,,male,,,,real
+towel,,lower legs,script,9019,1,0.991,5.1973,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9019,1,0.991,5.1973,,,,,male,,,,real
+towel,,lower legs,"script, exact",9019,1,0.991,5.1973,,,,,male,,,,real
+towel,,chest,simple path,9020,0,1.0,5.0502,,,,,female,,,,real
+towel,,chest,"script, exact",9020,0,0.8956,6.1012,,,,,female,,,,real
+towel,,chest,"script, does not look",9020,0,0.8577,5.715,,,,,female,,,,real
+towel,,lower legs,simple path,9020,1,1.0,3.1114,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9020,1,1.0,4.2353,,,,,female,,,,real
+towel,,middle,simple path,9020,1,1.0,5.4028,,,,,female,,,,real
+towel,,middle,"script, does not look",9020,1,1.0,6.5117,,,,,female,,,,real
+towel,,middle,script,9020,1,1.0,6.5117,,,,,female,,,,real
+towel,,middle,"script, exact",9020,1,1.0,6.6571,,,,,female,,,,real
+towel,,lower legs,script,9020,1,1.0,5.773,,,,,female,,,,real
+towel,,lower legs,"script, exact",9020,1,1.0,4.8848,,,,,female,,,,real
+towel,,chest,simple path,9021,0,1.0,3.153,,,,,female,,,,real
+towel,,chest,"script, does not look",9021,1,0.9568,3.7507,,,,,female,,,,real
+towel,,chest,script,9021,1,0.9568,3.7507,,,,,female,,,,real
+towel,,chest,"script, exact",9021,1,1.0,3.0055,,,,,female,,,,real
+towel,,middle,simple path,9021,1,1.0,3.77,,,,,female,,,,real
+towel,,middle,"script, does not look",9021,1,1.0,4.9817,,,,,female,,,,real
+towel,,lower legs,simple path,9021,1,0.9633,4.1514,,,,,female,,,,real
+towel,,middle,script,9021,1,1.0,4.8214,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9021,1,1.0,4.6136,,,,,female,,,,real
+towel,,middle,"script, exact",9021,1,1.0,4.6794,,,,,female,,,,real
+towel,,lower legs,script,9021,1,1.0,4.6097,,,,,female,,,,real
+towel,,lower legs,"script, exact",9021,1,1.0,4.5137,,,,,female,,,,real
+towel,,chest,simple path,9022,0,1.0,5.3889,,,,,male,,,,real
+towel,,chest,"script, does not look",9022,0,0.8925,5.5849,,,,,male,,,,real
+towel,,chest,script,9022,0,0.8925,5.5849,,,,,male,,,,real
+towel,,chest,"script, exact",9022,1,0.9598,5.798,,,,,male,,,,real
+towel,,middle,simple path,9022,1,1.0,5.8655,,,,,male,,,,real
+towel,,lower legs,simple path,9022,1,1.0,5.1067,,,,,male,,,,real
+towel,,middle,"script, does not look",9022,1,1.0,9.2938,,,,,male,,,,real
+towel,,middle,script,9022,1,1.0,7.7898,,,,,male,,,,real
+towel,,middle,"script, exact",9022,1,1.0,7.3017,,,,,male,,,,real
+towel,,lower legs,script,9022,1,0.9892,5.077,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9022,1,0.9973,4.7223,,,,,male,,,,real
+towel,,middle,"script, exact",9018,1,1.0,5.0151,,,,,female,,,,real
+towel,,chest,script,9020,0,0.8577,5.715,,,,,female,,,,real
+towel,,lower legs,"script, exact",9022,1,0.991,5.0889,,,,,male,,,,real
+towel,,chest,simple path,9023,0,1.0,4.5395,,,,,female,,,,real
+towel,,chest,"script, does not look",9023,1,0.9576,3.9031,,,,,female,,,,real
+towel,,chest,"script, exact",9023,1,0.9717,3.7655,,,,,female,,,,real
+towel,,middle,script,9023,1,1.0,5.8496,,,,,female,,,,real
+towel,,middle,"script, does not look",9023,1,1.0,5.8496,,,,,female,,,,real
+towel,,middle,simple path,9023,1,0.9994,4.2057,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9023,1,1.0,5.1832,,,,,female,,,,real
+towel,,lower legs,script,9023,1,1.0,5.1832,,,,,female,,,,real
+towel,,lower legs,simple path,9023,1,1.0,4.1419,,,,,female,,,,real
+towel,,middle,"script, exact",9023,1,1.0,5.9582,,,,,female,,,,real
+towel,,chest,"script, does not look",9024,1,0.996,5.538,,,,,female,,,,real
+towel,,chest,simple path,9024,0,1.0,4.7444,,,,,female,,,,real
+towel,,lower legs,"script, exact",9023,1,1.0,4.0883,,,,,female,,,,real
+towel,,chest,script,9024,1,0.996,5.538,,,,,female,,,,real
+towel,,chest,"script, exact",9024,1,0.9811,4.3994,,,,,female,,,,real
+towel,,middle,simple path,9024,1,0.9384,6.048,,,,,female,,,,real
+towel,,lower legs,simple path,9024,1,1.0,4.6857,,,,,female,,,,real
+towel,,middle,"script, does not look",9024,1,1.0,7.1613,,,,,female,,,,real
+towel,,lower legs,script,9024,1,0.9337,3.978,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9024,1,0.9337,3.978,,,,,female,,,,real
+towel,,middle,"script, exact",9024,1,1.0,7.2525,,,,,female,,,,real
+towel,,lower legs,"script, exact",9024,1,1.0,3.812,,,,,female,,,,real
+towel,,middle,script,9024,1,1.0,7.1613,,,,,female,,,,real
+towel,,chest,simple path,9025,0,1.0,3.8415,,,,,female,,,,real
+towel,,chest,"script, does not look",9025,0,0.8165,3.5233,,,,,female,,,,real
+towel,,chest,script,9023,1,0.9576,3.9031,,,,,female,,,,real
+towel,,chest,script,9025,0,0.8165,3.5233,,,,,female,,,,real
+towel,,middle,simple path,9025,1,1.0,4.5209,,,,,female,,,,real
+towel,,chest,"script, exact",9025,1,0.9188,3.527,,,,,female,,,,real
+towel,,middle,"script, does not look",9025,1,1.0,5.9321,,,,,female,,,,real
+towel,,lower legs,simple path,9025,1,1.0,4.153,,,,,female,,,,real
+towel,,middle,script,9025,1,1.0,5.4899,,,,,female,,,,real
+towel,,lower legs,"script, exact",9025,1,1.0,4.1608,,,,,female,,,,real
+towel,,lower legs,script,9025,1,1.0,4.5705,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9025,1,1.0,5.4279,,,,,female,,,,real
+towel,,middle,"script, exact",9025,1,1.0,5.4584,,,,,female,,,,real
+towel,,chest,simple path,9026,0,1.0,4.7002,,,,,male,,,,real
+towel,,chest,"script, does not look",9026,1,0.9448,4.8262,,,,,male,,,,real
+towel,,chest,script,9026,1,0.9448,4.8262,,,,,male,,,,real
+towel,,middle,simple path,9026,1,0.9844,6.5145,,,,,male,,,,real
+towel,,lower legs,simple path,9026,1,1.0,3.6263,,,,,male,,,,real
+towel,,middle,"script, does not look",9026,1,1.0,5.9449,,,,,male,,,,real
+towel,,chest,"script, exact",9026,1,0.9479,4.7888,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9026,1,1.0,4.2851,,,,,male,,,,real
+towel,,middle,"script, exact",9026,1,1.0,6.4221,,,,,male,,,,real
+towel,,lower legs,script,9026,1,1.0,4.2851,,,,,male,,,,real
+towel,,middle,script,9026,1,1.0,5.9449,,,,,male,,,,real
+towel,,lower legs,"script, exact",9026,1,1.0,4.3383,,,,,male,,,,real
+towel,,chest,simple path,9027,0,1.0,5.6008,,,,,male,,,,real
+towel,,middle,simple path,9027,0,0.8871,7.1502,,,,,male,,,,real
+towel,,chest,script,9027,1,0.9641,6.3039,,,,,male,,,,real
+towel,,chest,"script, exact",9027,1,0.9517,6.1054,,,,,male,,,,real
+towel,,chest,"script, does not look",9027,1,0.9641,6.3039,,,,,male,,,,real
+towel,,middle,script,9027,1,1.0,6.3958,,,,,male,,,,real
+towel,,lower legs,simple path,9027,1,0.9387,4.154,,,,,male,,,,real
+towel,,middle,"script, does not look",9027,1,1.0,6.852,,,,,male,,,,real
+towel,,middle,"script, exact",9027,1,1.0,6.3004,,,,,male,,,,real
+towel,,lower legs,script,9027,1,0.9634,4.6178,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9027,1,0.9215,4.7427,,,,,male,,,,real
+towel,,lower legs,"script, exact",9027,1,0.9656,4.848,,,,,male,,,,real
+towel,,chest,simple path,9028,0,1.0,3.5059,,,,,female,,,,real
+towel,,chest,"script, does not look",9028,0,0.9747,3.8689,,,,,female,,,,real
+towel,,chest,script,9028,0,0.9747,3.8689,,,,,female,,,,real
+towel,,middle,simple path,9028,1,0.9747,4.2896,,,,,female,,,,real
+towel,,middle,"script, does not look",9028,1,1.0,5.7869,,,,,female,,,,real
+towel,,chest,"script, exact",9028,0,0.9434,4.7484,,,,,female,,,,real
+towel,,middle,script,9028,1,1.0,5.7869,,,,,female,,,,real
+towel,,middle,"script, exact",9028,1,1.0,6.4529,,,,,female,,,,real
+towel,,lower legs,script,9028,1,1.0,5.3329,,,,,female,,,,real
+towel,,lower legs,simple path,9028,1,1.0,4.5842,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9028,1,1.0,5.4088,,,,,female,,,,real
+towel,,lower legs,"script, exact",9028,1,1.0,5.4183,,,,,female,,,,real
+towel,,chest,simple path,9029,0,1.0,4.9945,,,,,male,,,,real
+towel,,middle,simple path,9029,1,0.9902,6.9794,,,,,male,,,,real
+towel,,chest,"script, does not look",9029,1,0.9752,6.2733,,,,,male,,,,real
+towel,,chest,"script, exact",9029,1,0.9638,6.3394,,,,,male,,,,real
+towel,,chest,script,9029,1,0.9752,6.2733,,,,,male,,,,real
+towel,,middle,script,9029,1,1.0,9.6638,,,,,male,,,,real
+towel,,middle,"script, exact",9029,1,1.0,9.217,,,,,male,,,,real
+towel,,lower legs,simple path,9029,1,0.9763,4.5893,,,,,male,,,,real
+towel,,lower legs,"script, exact",9029,1,0.9681,4.1201,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9029,1,0.9653,3.7928,,,,,male,,,,real
+towel,,lower legs,script,9029,1,0.9653,3.7928,,,,,male,,,,real
+towel,,chest,simple path,9030,0,1.0,5.2214,,,,,male,,,,real
+towel,,middle,"script, does not look",9029,1,1.0,9.6638,,,,,male,,,,real
+towel,,chest,"script, does not look",9030,1,0.9387,4.6761,,,,,male,,,,real
+towel,,chest,script,9030,1,0.9387,4.6761,,,,,male,,,,real
+towel,,chest,"script, exact",9030,1,0.979,4.9708,,,,,male,,,,real
+towel,,lower legs,simple path,9030,1,0.9964,5.13,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9030,1,0.9093,3.8553,,,,,male,,,,real
+towel,,lower legs,script,9030,0,0.8684,4.5687,,,,,male,,,,real
+towel,,middle,"script, does not look",9030,1,1.0,9.3295,,,,,male,,,,real
+towel,,middle,script,9030,1,1.0,9.3295,,,,,male,,,,real
+towel,,middle,"script, exact",9030,1,1.0,9.2913,,,,,male,,,,real
+towel,,middle,simple path,9030,1,0.9027,4.6424,,,,,male,,,,real
+towel,,lower legs,"script, exact",9030,0,0.8729,4.049,,,,,male,,,,real
+towel,,chest,simple path,9031,0,1.0,4.0795,,,,,female,,,,real
+towel,,chest,"script, does not look",9031,1,0.9532,5.3712,,,,,female,,,,real
+towel,,chest,script,9031,1,0.9532,5.3712,,,,,female,,,,real
+towel,,chest,"script, exact",9031,1,0.9182,5.7266,,,,,female,,,,real
+towel,,middle,simple path,9031,1,0.9802,5.5445,,,,,female,,,,real
+towel,,middle,"script, does not look",9031,1,1.0,7.3726,,,,,female,,,,real
+towel,,lower legs,simple path,9031,1,1.0,3.7844,,,,,female,,,,real
+towel,,middle,script,9031,1,1.0,7.9534,,,,,female,,,,real
+towel,,lower legs,"script, exact",9031,1,1.0,3.8843,,,,,female,,,,real
+towel,,lower legs,script,9031,1,1.0,4.1534,,,,,female,,,,real
+towel,,middle,"script, exact",9031,1,1.0,7.9532,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9031,1,0.9699,3.4523,,,,,female,,,,real
+towel,,chest,"script, does not look",9032,1,0.9942,7.6019,,,,,female,,,,real
+towel,,chest,simple path,9032,0,1.0,3.203,,,,,female,,,,real
+towel,,chest,script,9032,1,0.9942,7.6019,,,,,female,,,,real
+towel,,chest,"script, exact",9032,1,0.9919,3.9289,,,,,female,,,,real
+towel,,middle,simple path,9032,1,0.9659,4.1135,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9032,1,1.0,3.258,,,,,female,,,,real
+towel,,middle,script,9032,1,1.0,4.8089,,,,,female,,,,real
+towel,,lower legs,"script, exact",9032,1,1.0,3.4401,,,,,female,,,,real
+towel,,middle,"script, exact",9032,1,1.0,4.6523,,,,,female,,,,real
+towel,,lower legs,script,9032,1,1.0,3.2718,,,,,female,,,,real
+towel,,lower legs,simple path,9032,1,1.0,3.3307,,,,,female,,,,real
+towel,,middle,"script, does not look",9032,1,1.0,6.0297,,,,,female,,,,real
+towel,,chest,simple path,9033,0,1.0,4.6798,,,,,female,,,,real
+towel,,chest,"script, does not look",9033,1,0.9337,4.9811,,,,,female,,,,real
+towel,,chest,script,9033,1,0.9337,4.9811,,,,,female,,,,real
+towel,,chest,"script, exact",9033,1,0.9983,4.6898,,,,,female,,,,real
+towel,,middle,simple path,9033,1,1.0,5.7837,,,,,female,,,,real
+towel,,lower legs,simple path,9033,1,1.0,3.6912,,,,,female,,,,real
+towel,,middle,"script, does not look",9033,1,1.0,6.2397,,,,,female,,,,real
+towel,,lower legs,script,9033,1,1.0,4.4105,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9033,1,1.0,4.4676,,,,,female,,,,real
+towel,,lower legs,"script, exact",9033,1,1.0,4.5856,,,,,female,,,,real
+towel,,middle,"script, exact",9033,1,1.0,6.2738,,,,,female,,,,real
+towel,,chest,simple path,9034,0,1.0,6.11,,,,,female,,,,real
+towel,,chest,"script, does not look",9034,1,0.9951,5.5586,,,,,female,,,,real
+towel,,middle,script,9033,1,1.0,5.8605,,,,,female,,,,real
+towel,,chest,script,9034,1,0.9951,5.5586,,,,,female,,,,real
+towel,,chest,"script, exact",9034,1,1.0,6.2429,,,,,female,,,,real
+towel,,middle,simple path,9034,1,0.9962,6.1655,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9034,1,0.9958,4.2386,,,,,female,,,,real
+towel,,middle,script,9034,1,1.0,8.0705,,,,,female,,,,real
+towel,,middle,"script, exact",9034,1,1.0,6.7098,,,,,female,,,,real
+towel,,lower legs,script,9034,1,0.9958,4.2386,,,,,female,,,,real
+towel,,lower legs,simple path,9034,1,1.0,3.2911,,,,,female,,,,real
+towel,,middle,"script, does not look",9034,1,1.0,6.5688,,,,,female,,,,real
+towel,,lower legs,"script, exact",9034,1,0.9968,4.4135,,,,,female,,,,real
+towel,,chest,simple path,9035,0,1.0,3.9255,,,,,male,,,,real
+towel,,chest,"script, does not look",9035,1,1.0,3.9118,,,,,male,,,,real
+towel,,chest,script,9035,1,1.0,3.9118,,,,,male,,,,real
+towel,,chest,"script, exact",9035,1,1.0,4.9073,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9035,1,0.9868,3.9624,,,,,male,,,,real
+towel,,middle,simple path,9035,0,0.8639,5.322,,,,,male,,,,real
+towel,,middle,"script, does not look",9035,1,1.0,7.5606,,,,,male,,,,real
+towel,,middle,script,9035,1,1.0,6.6923,,,,,male,,,,real
+towel,,lower legs,script,9035,1,0.9614,3.9484,,,,,male,,,,real
+towel,,lower legs,"script, exact",9035,1,0.9755,3.9378,,,,,male,,,,real
+towel,,lower legs,simple path,9035,1,0.9962,3.5541,,,,,male,,,,real
+towel,,middle,"script, exact",9035,1,1.0,7.1466,,,,,male,,,,real
+towel,,chest,script,9036,1,0.974,7.1757,,,,,female,,,,real
+towel,,chest,"script, exact",9036,1,0.9616,7.5983,,,,,female,,,,real
+towel,,chest,"script, does not look",9036,1,0.974,7.1757,,,,,female,,,,real
+towel,,chest,simple path,9036,0,1.0,4.227,,,,,female,,,,real
+towel,,middle,"script, does not look",9036,0,,18.8586,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 127 N",,,female,,,,real
+towel,,middle,script,9036,0,,18.8586,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 127 N",,,female,,,,real
+towel,,middle,"script, exact",9036,1,1.0,6.5948,,,,,female,,,,real
+towel,,middle,simple path,9036,1,1.0,5.3868,,,,,female,,,,real
+towel,,lower legs,simple path,9036,1,1.0,4.4879,,,,,female,,,,real
+towel,,lower legs,script,9036,1,1.0,5.882,,,,,female,,,,real
+towel,,lower legs,"script, exact",9036,1,1.0,6.0941,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9036,1,1.0,5.9453,,,,,female,,,,real
+towel,,chest,simple path,9037,0,1.0,4.2089,,,,,male,,,,real
+towel,,chest,"script, does not look",9037,1,0.9721,3.8772,,,,,male,,,,real
+towel,,middle,simple path,9037,0,0.8894,4.9599,,,,,male,,,,real
+towel,,chest,"script, exact",9037,1,1.0,4.4622,,,,,male,,,,real
+towel,,lower legs,simple path,9037,1,0.9981,5.2226,,,,,male,,,,real
+towel,,chest,script,9037,1,0.9721,3.8772,,,,,male,,,,real
+towel,,middle,"script, does not look",9037,1,1.0,5.3312,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9037,0,0.8377,3.6115,,,,,male,,,,real
+towel,,middle,script,9037,1,1.0,5.67,,,,,male,,,,real
+towel,,middle,"script, exact",9037,1,1.0,5.5383,,,,,male,,,,real
+towel,,lower legs,"script, exact",9037,0,0.8763,4.3178,,,,,male,,,,real
+towel,,lower legs,script,9037,0,0.829,4.0526,,,,,male,,,,real
+towel,,chest,"script, does not look",9038,1,0.9615,5.4842,,,,,female,,,,real
+towel,,chest,simple path,9038,0,1.0,4.7144,,,,,female,,,,real
+towel,,chest,script,9038,1,0.9615,5.4842,,,,,female,,,,real
+towel,,middle,simple path,9038,1,0.9983,5.7889,,,,,female,,,,real
+towel,,chest,"script, exact",9038,1,0.9468,4.7128,,,,,female,,,,real
+towel,,middle,"script, does not look",9038,1,1.0,7.299,,,,,female,,,,real
+towel,,lower legs,simple path,9038,1,1.0,3.8772,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9038,1,1.0,4.4207,,,,,female,,,,real
+towel,,lower legs,script,9038,1,1.0,4.1696,,,,,female,,,,real
+towel,,middle,script,9038,1,1.0,7.299,,,,,female,,,,real
+towel,,lower legs,"script, exact",9038,1,1.0,3.6776,,,,,female,,,,real
+towel,,middle,"script, exact",9038,1,1.0,7.8829,,,,,female,,,,real
+towel,,chest,"script, does not look",9039,1,0.9597,4.0527,,,,,female,,,,real
+towel,,chest,script,9039,1,0.9597,4.0527,,,,,female,,,,real
+towel,,chest,"script, exact",9039,1,0.9336,3.0102,,,,,female,,,,real
+towel,,middle,simple path,9039,1,1.0,4.0823,,,,,female,,,,real
+towel,,chest,simple path,9039,0,1.0,3.2115,,,,,female,,,,real
+towel,,middle,"script, does not look",9039,1,1.0,5.03,,,,,female,,,,real
+towel,,lower legs,simple path,9039,1,1.0,3.9304,,,,,female,,,,real
+towel,,middle,script,9039,1,1.0,5.03,,,,,female,,,,real
+towel,,lower legs,script,9039,1,1.0,3.9627,,,,,female,,,,real
+towel,,middle,"script, exact",9039,1,1.0,4.6224,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9039,1,1.0,4.7518,,,,,female,,,,real
+towel,,lower legs,"script, exact",9039,1,1.0,4.0643,,,,,female,,,,real
+towel,,chest,"script, does not look",9040,1,0.9217,6.3848,,,,,male,,,,real
+towel,,chest,simple path,9040,0,1.0,6.3424,,,,,male,,,,real
+towel,,chest,script,9040,1,0.9217,6.3848,,,,,male,,,,real
+towel,,chest,"script, exact",9040,1,0.9217,6.3848,,,,,male,,,,real
+towel,,middle,simple path,9040,1,1.0,6.6201,,,,,male,,,,real
+towel,,middle,"script, does not look",9040,1,1.0,7.0404,,,,,male,,,,real
+towel,,lower legs,simple path,9040,1,1.0,4.9326,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9040,1,1.0,6.2067,,,,,male,,,,real
+towel,,middle,script,9040,1,1.0,6.7706,,,,,male,,,,real
+towel,,lower legs,"script, exact",9040,1,0.9988,6.3271,,,,,male,,,,real
+towel,,lower legs,script,9040,1,1.0,6.5184,,,,,male,,,,real
+towel,,chest,simple path,9041,0,1.0,4.4685,,,,,female,,,,real
+towel,,middle,"script, exact",9040,1,1.0,7.2228,,,,,male,,,,real
+towel,,chest,"script, does not look",9041,1,0.978,5.6876,,,,,female,,,,real
+towel,,chest,script,9041,1,0.978,5.6876,,,,,female,,,,real
+towel,,middle,simple path,9041,1,1.0,6.3668,,,,,female,,,,real
+towel,,chest,"script, exact",9041,1,0.915,6.663,,,,,female,,,,real
+towel,,middle,"script, does not look",9041,1,1.0,6.685,,,,,female,,,,real
+towel,,middle,script,9041,1,1.0,8.1625,,,,,female,,,,real
+towel,,middle,"script, exact",9041,1,1.0,7.6493,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9041,1,0.98,6.2612,,,,,female,,,,real
+towel,,lower legs,script,9041,1,0.9973,6.0144,,,,,female,,,,real
+towel,,lower legs,"script, exact",9041,1,0.9813,6.1109,,,,,female,,,,real
+towel,,lower legs,simple path,9041,1,1.0,5.034,,,,,female,,,,real
+towel,,chest,simple path,9042,0,1.0,3.6853,,,,,female,,,,real
+towel,,chest,"script, does not look",9042,1,0.9314,3.8646,,,,,female,,,,real
+towel,,chest,script,9042,1,0.9314,3.8646,,,,,female,,,,real
+towel,,middle,simple path,9042,1,1.0,4.1717,,,,,female,,,,real
+towel,,chest,"script, exact",9042,1,0.9336,3.7747,,,,,female,,,,real
+towel,,lower legs,simple path,9042,1,1.0,5.4087,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9042,1,1.0,6.6125,,,,,female,,,,real
+towel,,middle,script,9042,1,1.0,5.9471,,,,,female,,,,real
+towel,,middle,"script, does not look",9042,1,1.0,5.9471,,,,,female,,,,real
+towel,,middle,"script, exact",9042,1,1.0,5.3711,,,,,female,,,,real
+towel,,lower legs,script,9042,1,1.0,6.7311,,,,,female,,,,real
+towel,,chest,simple path,9043,0,,22.2363,,"RuntimeError: stopped: stuck, cloth 22 N, robot on the bed 150 N",,,male,,,,real
+towel,,chest,"script, does not look",9043,0,,18.5776,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 510 N",,,male,,,,real
+towel,,lower legs,"script, exact",9042,1,1.0,6.6458,,,,,female,,,,real
+towel,,chest,script,9043,0,,18.5776,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 510 N",,,male,,,,real
+towel,,chest,"script, exact",9043,0,,18.5173,,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 378 N",,,male,,,,real
+towel,,middle,simple path,9043,1,0.9886,7.8985,,,,,male,,,,real
+towel,,lower legs,simple path,9043,1,0.9981,5.9669,,,,,male,,,,real
+towel,,lower legs,script,9043,1,0.9916,4.7647,,,,,male,,,,real
+towel,,middle,"script, does not look",9043,0,0.9832,14.3052,,,,,male,,,,real
+towel,,middle,script,9043,0,0.9832,14.3052,,,,,male,,,,real
+towel,,lower legs,"script, exact",9043,1,0.9898,5.2115,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9043,1,0.9851,5.272,,,,,male,,,,real
+towel,,chest,simple path,9044,0,1.0,4.8463,,,,,male,,,,real
+towel,,middle,"script, exact",9043,0,0.9796,14.578,,,,,male,,,,real
+towel,,chest,"script, does not look",9044,1,0.9882,4.267,,,,,male,,,,real
+towel,,chest,script,9044,1,0.9882,4.267,,,,,male,,,,real
+towel,,chest,"script, exact",9044,1,0.9536,4.2049,,,,,male,,,,real
+towel,,middle,simple path,9044,1,0.9378,4.8482,,,,,male,,,,real
+towel,,lower legs,simple path,9044,1,1.0,4.4804,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9044,1,1.0,3.918,,,,,male,,,,real
+towel,,middle,"script, does not look",9044,1,1.0,6.1671,,,,,male,,,,real
+towel,,lower legs,script,9044,1,1.0,3.918,,,,,male,,,,real
+towel,,middle,"script, exact",9044,1,1.0,5.6643,,,,,male,,,,real
+towel,,lower legs,"script, exact",9044,1,1.0,3.9145,,,,,male,,,,real
+towel,,middle,script,9044,1,1.0,6.1671,,,,,male,,,,real
+towel,,chest,simple path,9045,0,1.0,5.2322,,,,,male,,,,real
+towel,,chest,"script, does not look",9045,1,0.9599,6.474,,,,,male,,,,real
+towel,,chest,script,9045,1,0.9599,6.474,,,,,male,,,,real
+towel,,middle,simple path,9045,1,0.9598,5.4823,,,,,male,,,,real
+towel,,chest,"script, exact",9045,1,0.9736,6.2275,,,,,male,,,,real
+towel,,middle,"script, does not look",9045,1,1.0,8.176,,,,,male,,,,real
+towel,,middle,script,9045,1,1.0,8.176,,,,,male,,,,real
+towel,,lower legs,simple path,9045,1,1.0,5.0014,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9045,1,1.0,4.2954,,,,,male,,,,real
+towel,,lower legs,script,9045,1,1.0,4.2954,,,,,male,,,,real
+towel,,lower legs,"script, exact",9045,1,1.0,3.8982,,,,,male,,,,real
+towel,,middle,"script, exact",9045,1,1.0,7.4868,,,,,male,,,,real
+towel,,chest,"script, does not look",9046,1,1.0,4.1186,,,,,male,,,,real
+towel,,middle,simple path,9046,0,0.882,4.4513,,,,,male,,,,real
+towel,,chest,script,9046,1,1.0,4.1186,,,,,male,,,,real
+towel,,chest,simple path,9046,0,1.0,4.933,,,,,male,,,,real
+towel,,chest,"script, exact",9046,1,1.0,4.8691,,,,,male,,,,real
+towel,,middle,"script, does not look",9046,1,1.0,5.3581,,,,,male,,,,real
+towel,,middle,"script, exact",9046,1,1.0,5.5274,,,,,male,,,,real
+towel,,lower legs,simple path,9046,1,0.9052,5.1689,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9046,0,0.8635,4.9103,,,,,male,,,,real
+towel,,lower legs,"script, exact",9046,0,0.8853,4.7164,,,,,male,,,,real
+towel,,middle,script,9046,1,1.0,5.3581,,,,,male,,,,real
+towel,,lower legs,script,9046,0,0.8635,4.9103,,,,,male,,,,real
+towel,,chest,simple path,9047,0,1.0,5.6068,,,,,female,,,,real
+towel,,chest,"script, does not look",9047,0,0.8939,6.9764,,,,,female,,,,real
+towel,,chest,script,9047,0,0.8939,6.9764,,,,,female,,,,real
+towel,,middle,simple path,9047,1,1.0,5.6327,,,,,female,,,,real
+towel,,middle,"script, does not look",9047,1,1.0,6.9186,,,,,female,,,,real
+towel,,lower legs,simple path,9047,1,1.0,3.6235,,,,,female,,,,real
+towel,,middle,script,9047,1,1.0,6.9186,,,,,female,,,,real
+towel,,chest,"script, exact",9047,1,0.9053,6.6161,,,,,female,,,,real
+towel,,middle,"script, exact",9047,1,1.0,6.3658,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9047,1,1.0,4.3448,,,,,female,,,,real
+towel,,lower legs,script,9047,1,1.0,4.3448,,,,,female,,,,real
+towel,,lower legs,"script, exact",9047,1,1.0,4.6013,,,,,female,,,,real
+towel,,chest,simple path,9048,1,1.0,3.4958,,,,,female,,,,real
+towel,,chest,script,9048,1,0.9938,4.4124,,,,,female,,,,real
+towel,,chest,"script, does not look",9048,1,0.9938,4.4124,,,,,female,,,,real
+towel,,middle,simple path,9048,1,0.9398,5.5252,,,,,female,,,,real
+towel,,middle,script,9048,1,1.0,6.3236,,,,,female,,,,real
+towel,,chest,"script, exact",9048,1,0.9828,5.7039,,,,,female,,,,real
+towel,,middle,"script, exact",9048,1,1.0,6.1258,,,,,female,,,,real
+towel,,lower legs,simple path,9048,1,1.0,3.8231,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9048,1,0.9973,4.484,,,,,female,,,,real
+towel,,lower legs,"script, exact",9048,1,0.9608,4.4142,,,,,female,,,,real
+towel,,lower legs,script,9048,1,0.9617,5.8245,,,,,female,,,,real
+towel,,middle,"script, does not look",9048,1,1.0,7.3553,,,,,female,,,,real
+towel,,chest,script,9049,1,1.0,3.5295,,,,,female,,,,real
+towel,,chest,simple path,9049,0,1.0,3.1168,,,,,female,,,,real
+towel,,chest,"script, does not look",9049,1,1.0,3.5295,,,,,female,,,,real
+towel,,chest,"script, exact",9049,1,0.996,3.9785,,,,,female,,,,real
+towel,,middle,"script, does not look",9049,1,1.0,4.0919,,,,,female,,,,real
+towel,,middle,simple path,9049,1,0.9202,3.2262,,,,,female,,,,real
+towel,,middle,script,9049,1,1.0,4.092,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9049,1,1.0,5.3931,,,,,female,,,,real
+towel,,lower legs,simple path,9049,1,1.0,4.5144,,,,,female,,,,real
+towel,,lower legs,script,9049,1,1.0,4.9754,,,,,female,,,,real
+towel,,lower legs,"script, exact",9049,1,1.0,5.1901,,,,,female,,,,real
+towel,,middle,"script, exact",9049,1,1.0,4.7013,,,,,female,,,,real
+towel,,chest,"script, does not look",9050,1,0.9587,6.0329,,,,,female,,,,real
+towel,,chest,simple path,9050,0,1.0,3.8955,,,,,female,,,,real
+towel,,chest,script,9050,1,0.9587,6.0329,,,,,female,,,,real
+towel,,middle,"script, does not look",9050,1,1.0,7.2529,,,,,female,,,,real
+towel,,middle,simple path,9050,1,1.0,6.3938,,,,,female,,,,real
+towel,,middle,script,9050,1,1.0,7.6089,,,,,female,,,,real
+towel,,middle,"script, exact",9050,1,1.0,7.8091,,,,,female,,,,real
+towel,,chest,"script, exact",9050,1,0.9622,6.7244,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9050,1,1.0,5.3839,,,,,female,,,,real
+towel,,lower legs,script,9050,1,1.0,5.3839,,,,,female,,,,real
+towel,,lower legs,simple path,9050,1,1.0,5.0104,,,,,female,,,,real
+towel,,lower legs,"script, exact",9050,1,1.0,5.3839,,,,,female,,,,real
+towel,,chest,"script, does not look",9051,1,0.9984,4.971,,,,,male,,,,real
+towel,,chest,simple path,9051,0,1.0,4.4491,,,,,male,,,,real
+towel,,chest,script,9051,1,0.9984,4.971,,,,,male,,,,real
+towel,,middle,simple path,9051,0,0.8863,5.2878,,,,,male,,,,real
+towel,,lower legs,simple path,9051,1,1.0,5.3282,,,,,male,,,,real
+towel,,chest,"script, exact",9051,1,0.9929,4.7993,,,,,male,,,,real
+towel,,middle,"script, does not look",9051,1,1.0,7.979,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9051,0,0.8126,4.4385,,,,,male,,,,real
+towel,,middle,"script, exact",9051,1,1.0,9.8383,,,,,male,,,,real
+towel,,lower legs,script,9051,0,0.8364,4.3757,,,,,male,,,,real
+towel,,lower legs,"script, exact",9051,0,0.8859,4.4489,,,,,male,,,,real
+towel,,middle,script,9051,1,1.0,7.979,,,,,male,,,,real
+towel,,chest,"script, does not look",9052,1,0.9216,5.554,,,,,female,,,,real
+towel,,middle,simple path,9052,1,1.0,5.0239,,,,,female,,,,real
+towel,,chest,script,9052,1,0.9216,5.554,,,,,female,,,,real
+towel,,chest,"script, exact",9052,0,0.8886,5.7652,,,,,female,,,,real
+towel,,chest,simple path,9052,0,1.0,4.8196,,,,,female,,,,real
+towel,,middle,"script, does not look",9052,1,1.0,6.3345,,,,,female,,,,real
+towel,,lower legs,simple path,9052,1,1.0,3.9109,,,,,female,,,,real
+towel,,middle,script,9052,1,1.0,6.3345,,,,,female,,,,real
+towel,,middle,"script, exact",9052,1,1.0,7.2446,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9052,1,1.0,3.9088,,,,,female,,,,real
+towel,,lower legs,script,9052,1,1.0,3.9088,,,,,female,,,,real
+towel,,lower legs,"script, exact",9052,1,1.0,3.7683,,,,,female,,,,real
+towel,,chest,simple path,9053,0,1.0,3.826,,,,,male,,,,real
+towel,,chest,"script, does not look",9053,1,0.9857,4.6341,,,,,male,,,,real
+towel,,chest,script,9053,1,0.9857,4.6341,,,,,male,,,,real
+towel,,middle,simple path,9053,1,0.9393,5.7731,,,,,male,,,,real
+towel,,chest,"script, exact",9053,1,0.9675,4.2042,,,,,male,,,,real
+towel,,lower legs,simple path,9053,1,1.0,4.0163,,,,,male,,,,real
+towel,,middle,"script, does not look",9053,1,1.0,6.0594,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9053,1,0.9226,4.0747,,,,,male,,,,real
+towel,,lower legs,script,9053,1,0.9825,4.5294,,,,,male,,,,real
+towel,,middle,"script, exact",9053,1,1.0,7.8201,,,,,male,,,,real
+towel,,lower legs,"script, exact",9053,1,0.9298,3.8635,,,,,male,,,,real
+towel,,chest,simple path,9054,0,1.0,5.0052,,,,,female,,,,real
+towel,,middle,script,9053,1,1.0,6.0995,,,,,male,,,,real
+towel,,chest,"script, does not look",9054,1,0.9511,4.7235,,,,,female,,,,real
+towel,,chest,script,9054,1,0.9511,4.7235,,,,,female,,,,real
+towel,,chest,"script, exact",9054,1,0.9221,4.6546,,,,,female,,,,real
+towel,,middle,simple path,9054,1,0.9988,7.962,,,,,female,,,,real
+towel,,middle,"script, does not look",9054,1,1.0,5.827,,,,,female,,,,real
+towel,,lower legs,simple path,9054,1,1.0,3.6623,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9054,1,1.0,4.7908,,,,,female,,,,real
+towel,,middle,script,9054,1,1.0,5.8039,,,,,female,,,,real
+towel,,lower legs,script,9054,1,1.0,4.5898,,,,,female,,,,real
+towel,,lower legs,"script, exact",9054,1,1.0,4.8037,,,,,female,,,,real
+towel,,chest,"script, does not look",9055,0,0.8608,6.054,,,,,female,,,,real
+towel,,chest,script,9055,0,0.8608,6.054,,,,,female,,,,real
+towel,,chest,simple path,9055,0,1.0,4.459,,,,,female,,,,real
+towel,,chest,"script, exact",9055,1,0.9284,5.5074,,,,,female,,,,real
+towel,,middle,"script, exact",9054,1,1.0,6.2928,,,,,female,,,,real
+towel,,middle,simple path,9055,1,1.0,4.92,,,,,female,,,,real
+towel,,middle,"script, does not look",9055,1,1.0,6.88,,,,,female,,,,real
+towel,,middle,script,9055,1,1.0,6.8086,,,,,female,,,,real
+towel,,lower legs,script,9055,1,1.0,4.6669,,,,,female,,,,real
+towel,,lower legs,simple path,9055,1,1.0,3.9145,,,,,female,,,,real
+towel,,lower legs,"script, exact",9055,1,1.0,4.7354,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9055,1,1.0,4.3043,,,,,female,,,,real
+towel,,middle,"script, exact",9055,1,1.0,6.9543,,,,,female,,,,real
+towel,,chest,script,9056,1,1.0,5.373,,,,,male,,,,real
+towel,,chest,simple path,9056,0,1.0,3.844,,,,,male,,,,real
+towel,,middle,simple path,9056,1,0.9416,5.7547,,,,,male,,,,real
+towel,,chest,"script, does not look",9056,1,1.0,5.373,,,,,male,,,,real
+towel,,middle,"script, does not look",9056,1,1.0,6.7242,,,,,male,,,,real
+towel,,middle,script,9056,1,1.0,6.5886,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9056,1,1.0,4.4374,,,,,male,,,,real
+towel,,middle,"script, exact",9056,1,1.0,6.7156,,,,,male,,,,real
+towel,,lower legs,simple path,9056,1,1.0,3.6875,,,,,male,,,,real
+towel,,chest,"script, exact",9056,1,0.9653,4.3811,,,,,male,,,,real
+towel,,lower legs,script,9056,1,1.0,4.0861,,,,,male,,,,real
+towel,,lower legs,"script, exact",9056,1,1.0,4.1163,,,,,male,,,,real
+towel,,chest,"script, does not look",9057,1,0.9642,6.6344,,,,,female,,,,real
+towel,,chest,simple path,9057,0,1.0,4.4259,,,,,female,,,,real
+towel,,chest,"script, exact",9057,1,0.9642,5.4731,,,,,female,,,,real
+towel,,middle,simple path,9057,1,1.0,5.6301,,,,,female,,,,real
+towel,,middle,script,9057,1,1.0,6.9167,,,,,female,,,,real
+towel,,chest,script,9057,1,0.9642,6.6344,,,,,female,,,,real
+towel,,lower legs,simple path,9057,1,1.0,4.5702,,,,,female,,,,real
+towel,,middle,"script, exact",9057,1,1.0,7.8354,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9057,1,1.0,5.2761,,,,,female,,,,real
+towel,,lower legs,script,9057,1,1.0,5.2761,,,,,female,,,,real
+towel,,middle,"script, does not look",9057,1,1.0,6.9167,,,,,female,,,,real
+towel,,chest,simple path,9058,0,1.0,3.4496,,,,,female,,,,real
+towel,,chest,script,9058,1,0.9926,4.2242,,,,,female,,,,real
+towel,,lower legs,"script, exact",9057,1,1.0,5.2761,,,,,female,,,,real
+towel,,chest,"script, exact",9058,1,0.9975,5.46,,,,,female,,,,real
+towel,,middle,simple path,9058,1,0.9803,4.2426,,,,,female,,,,real
+towel,,chest,"script, does not look",9058,1,0.9926,4.2242,,,,,female,,,,real
+towel,,lower legs,simple path,9058,1,1.0,4.5113,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9058,1,1.0,3.9906,,,,,female,,,,real
+towel,,lower legs,script,9058,1,1.0,4.27,,,,,female,,,,real
+towel,,middle,"script, does not look",9058,1,1.0,4.945,,,,,female,,,,real
+towel,,lower legs,"script, exact",9058,1,1.0,3.7138,,,,,female,,,,real
+towel,,middle,script,9058,1,1.0,5.0708,,,,,female,,,,real
+towel,,chest,"script, does not look",9059,1,0.9355,5.0278,,,,,male,,,,real
+towel,,chest,script,9059,1,0.9355,5.0278,,,,,male,,,,real
+towel,,middle,simple path,9059,1,0.9588,5.9304,,,,,male,,,,real
+towel,,chest,"script, exact",9059,1,0.9286,5.4001,,,,,male,,,,real
+towel,,middle,"script, exact",9058,1,1.0,5.2971,,,,,female,,,,real
+towel,,chest,simple path,9059,0,1.0,5.8348,,,,,male,,,,real
+towel,,middle,script,9059,1,1.0,9.0141,,,,,male,,,,real
+towel,,middle,"script, does not look",9059,1,1.0,9.0141,,,,,male,,,,real
+towel,,lower legs,simple path,9059,1,1.0,5.9304,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9059,1,1.0,4.8149,,,,,male,,,,real
+towel,,lower legs,script,9059,1,1.0,4.8149,,,,,male,,,,real
+towel,,middle,"script, exact",9059,1,1.0,7.7121,,,,,male,,,,real
+towel,,lower legs,"script, exact",9059,1,1.0,6.2957,,,,,male,,,,real
+towel,,chest,"script, does not look",9060,0,0.8391,4.1915,,,,,female,,,,real
+towel,,chest,script,9060,0,0.8391,4.1915,,,,,female,,,,real
+towel,,chest,"script, exact",9060,0,0.9333,3.8746,,,,,female,,,,real
+towel,,middle,simple path,9060,1,0.9477,4.7217,,,,,female,,,,real
+towel,,chest,simple path,9060,0,1.0,3.3818,,,,,female,,,,real
+towel,,lower legs,simple path,9060,1,1.0,3.6452,,,,,female,,,,real
+towel,,middle,"script, does not look",9060,1,1.0,4.8764,,,,,female,,,,real
+towel,,middle,script,9060,1,1.0,5.2265,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9060,1,1.0,3.4292,,,,,female,,,,real
+towel,,lower legs,script,9060,1,1.0,3.4292,,,,,female,,,,real
+towel,,lower legs,"script, exact",9060,1,0.961,4.1049,,,,,female,,,,real
+towel,,chest,script,9061,1,0.9828,5.3537,,,,,female,,,,real
+towel,,chest,"script, does not look",9061,1,0.9828,5.3537,,,,,female,,,,real
+towel,,chest,"script, exact",9061,1,0.9561,4.9385,,,,,female,,,,real
+towel,,middle,"script, exact",9060,1,1.0,4.6339,,,,,female,,,,real
+towel,,chest,simple path,9061,0,1.0,5.5066,,,,,female,,,,real
+towel,,middle,simple path,9061,1,0.9597,7.8661,,,,,female,,,,real
+towel,,middle,script,9061,1,1.0,6.0953,,,,,female,,,,real
+towel,,lower legs,simple path,9061,1,1.0,3.5851,,,,,female,,,,real
+towel,,middle,"script, does not look",9061,1,1.0,5.8236,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9061,1,0.9866,4.7186,,,,,female,,,,real
+towel,,lower legs,"script, exact",9061,1,0.9964,4.2999,,,,,female,,,,real
+towel,,lower legs,script,9061,1,0.9964,4.9936,,,,,female,,,,real
+towel,,chest,simple path,9062,0,1.0,5.9881,,,,,female,,,,real
+towel,,chest,"script, does not look",9062,1,0.9704,7.1527,,,,,female,,,,real
+towel,,chest,"script, exact",9062,1,0.9789,4.8309,,,,,female,,,,real
+towel,,middle,simple path,9062,1,0.9994,6.1562,,,,,female,,,,real
+towel,,middle,"script, exact",9061,1,1.0,6.3697,,,,,female,,,,real
+towel,,chest,script,9062,1,0.9704,7.1527,,,,,female,,,,real
+towel,,lower legs,simple path,9062,1,1.0,4.9929,,,,,female,,,,real
+towel,,middle,"script, exact",9062,1,1.0,6.9679,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9062,1,1.0,5.7902,,,,,female,,,,real
+towel,,middle,script,9062,1,1.0,6.6034,,,,,female,,,,real
+towel,,middle,"script, does not look",9062,1,1.0,6.5709,,,,,female,,,,real
+towel,,lower legs,script,9062,1,1.0,5.9783,,,,,female,,,,real
+towel,,lower legs,"script, exact",9062,1,1.0,5.7902,,,,,female,,,,real
+towel,,chest,simple path,9063,0,1.0,3.5091,,,,,male,,,,real
+towel,,chest,"script, exact",9063,1,1.0,3.9728,,,,,male,,,,real
+towel,,chest,"script, does not look",9063,0,1.0,4.6092,,,,,male,,,,real
+towel,,lower legs,simple path,9063,1,1.0,4.3975,,,,,male,,,,real
+towel,,middle,"script, does not look",9063,1,1.0,6.7173,,,,,male,,,,real
+towel,,middle,simple path,9063,0,0.8935,5.7469,,,,,male,,,,real
+towel,,chest,script,9063,0,1.0,4.6092,,,,,male,,,,real
+towel,,middle,script,9063,1,1.0,5.9143,,,,,male,,,,real
+towel,,middle,"script, exact",9063,1,1.0,6.2068,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9063,1,0.981,4.1139,,,,,male,,,,real
+towel,,lower legs,script,9063,1,1.0,3.987,,,,,male,,,,real
+towel,,lower legs,"script, exact",9063,1,1.0,4.3083,,,,,male,,,,real
+towel,,chest,"script, does not look",9064,1,0.9569,7.5065,,,,,male,,,,real
+towel,,chest,script,9064,1,0.9569,7.5065,,,,,male,,,,real
+towel,,middle,simple path,9064,0,0.9286,12.1509,,,,,male,,,,real
+towel,,chest,"script, exact",9064,0,0.9898,12.1216,,,,,male,,,,real
+towel,,chest,simple path,9064,0,1.0,18.0528,,,,,male,,,,real
+towel,,lower legs,simple path,9064,1,0.9087,4.7745,,,,,male,,,,real
+towel,,middle,"script, does not look",9064,0,0.9995,11.5538,,,,,male,,,,real
+towel,,lower legs,script,9064,1,0.9559,5.0621,,,,,male,,,,real
+towel,,middle,script,9064,0,1.0,11.227,,,,,male,,,,real
+towel,,lower legs,"script, exact",9064,1,0.9536,5.344,,,,,male,,,,real
+towel,,middle,"script, exact",9064,0,1.0,10.738,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9064,1,0.9444,4.5325,,,,,male,,,,real
+towel,,chest,simple path,9065,0,1.0,4.4759,,,,,male,,,,real
+towel,,chest,"script, does not look",9065,1,0.9948,4.199,,,,,male,,,,real
+towel,,middle,simple path,9065,0,0.8937,5.0651,,,,,male,,,,real
+towel,,chest,"script, exact",9065,1,0.9672,4.4538,,,,,male,,,,real
+towel,,chest,script,9065,1,0.9948,4.199,,,,,male,,,,real
+towel,,middle,"script, does not look",9065,1,1.0,8.1291,,,,,male,,,,real
+towel,,middle,script,9065,1,1.0,6.9163,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9065,0,0.8936,4.2283,,,,,male,,,,real
+towel,,lower legs,script,9065,1,0.9914,4.245,,,,,male,,,,real
+towel,,lower legs,simple path,9065,1,1.0,4.2171,,,,,male,,,,real
+towel,,middle,"script, exact",9065,1,1.0,7.4691,,,,,male,,,,real
+towel,,lower legs,"script, exact",9065,1,0.9664,4.8938,,,,,male,,,,real
+towel,,chest,simple path,9066,0,1.0,3.7772,,,,,female,,,,real
+towel,,chest,"script, exact",9066,1,0.9751,5.655,,,,,female,,,,real
+towel,,middle,simple path,9066,1,0.9509,5.8408,,,,,female,,,,real
+towel,,chest,script,9066,1,0.9955,6.0933,,,,,female,,,,real
+towel,,chest,"script, does not look",9066,1,0.9955,6.0933,,,,,female,,,,real
+towel,,middle,"script, does not look",9066,1,1.0,8.1447,,,,,female,,,,real
+towel,,lower legs,simple path,9066,1,1.0,4.0792,,,,,female,,,,real
+towel,,middle,script,9066,1,1.0,7.3923,,,,,female,,,,real
+towel,,lower legs,script,9066,1,1.0,3.8707,,,,,female,,,,real
+towel,,middle,"script, exact",9066,1,1.0,7.4239,,,,,female,,,,real
+towel,,lower legs,"script, exact",9066,1,1.0,3.9303,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9066,1,0.9117,3.6118,,,,,female,,,,real
+towel,,chest,"script, does not look",9067,1,0.9976,4.9844,,,,,female,,,,real
+towel,,chest,script,9067,1,0.9976,4.9844,,,,,female,,,,real
+towel,,chest,"script, exact",9067,1,1.0,4.3345,,,,,female,,,,real
+towel,,middle,simple path,9067,1,0.9738,3.8783,,,,,female,,,,real
+towel,,chest,simple path,9067,0,1.0,3.3315,,,,,female,,,,real
+towel,,middle,script,9067,1,1.0,5.5582,,,,,female,,,,real
+towel,,lower legs,simple path,9067,1,1.0,3.3583,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9067,1,1.0,3.4764,,,,,female,,,,real
+towel,,middle,"script, exact",9067,1,1.0,4.9291,,,,,female,,,,real
+towel,,middle,"script, does not look",9067,1,1.0,5.9694,,,,,female,,,,real
+towel,,lower legs,"script, exact",9067,1,1.0,3.3444,,,,,female,,,,real
+towel,,lower legs,script,9067,1,0.9642,3.5708,,,,,female,,,,real
+towel,,chest,script,9068,1,0.9501,5.5293,,,,,male,,,,real
+towel,,chest,"script, exact",9068,1,0.9516,5.6295,,,,,male,,,,real
+towel,,middle,simple path,9068,1,0.9929,6.4372,,,,,male,,,,real
+towel,,chest,simple path,9068,0,1.0,5.2634,,,,,male,,,,real
+towel,,middle,"script, does not look",9068,1,1.0,5.8941,,,,,male,,,,real
+towel,,chest,"script, does not look",9068,1,0.9501,5.5293,,,,,male,,,,real
+towel,,lower legs,simple path,9068,1,1.0,4.6206,,,,,male,,,,real
+towel,,middle,"script, exact",9068,1,1.0,6.7865,,,,,male,,,,real
+towel,,lower legs,"script, does not look",9068,1,0.993,4.4114,,,,,male,,,,real
+towel,,lower legs,script,9068,1,0.993,4.4114,,,,,male,,,,real
+towel,,middle,script,9068,1,1.0,5.8941,,,,,male,,,,real
+towel,,lower legs,"script, exact",9068,1,0.993,4.4522,,,,,male,,,,real
+towel,,chest,simple path,9069,0,1.0,4.9103,,,,,female,,,,real
+towel,,chest,"script, exact",9069,1,0.9251,5.6683,,,,,female,,,,real
+towel,,chest,script,9069,0,0.8761,6.3123,,,,,female,,,,real
+towel,,middle,simple path,9069,1,1.0,6.7803,,,,,female,,,,real
+towel,,middle,"script, does not look",9069,1,1.0,6.8828,,,,,female,,,,real
+towel,,chest,"script, does not look",9069,0,0.8761,6.3123,,,,,female,,,,real
+towel,,middle,script,9069,1,1.0,7.1039,,,,,female,,,,real
+towel,,middle,"script, exact",9069,1,1.0,6.5706,,,,,female,,,,real
+towel,,lower legs,"script, does not look",9069,1,1.0,5.0551,,,,,female,,,,real
+towel,,lower legs,simple path,9069,1,1.0,4.1072,,,,,female,,,,real
+towel,,lower legs,script,9069,1,1.0,5.0883,,,,,female,,,,real
+towel,,lower legs,"script, exact",9069,1,1.0,5.2081,,,,,female,,,,real
