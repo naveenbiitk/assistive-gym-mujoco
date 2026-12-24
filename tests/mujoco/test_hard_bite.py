@@ -9,6 +9,14 @@ pytest.importorskip('mujoco')
 os.environ.setdefault('MUJOCO_GL', 'egl')
 
 
+@pytest.fixture(autouse=True)
+def only_here(monkeypatch):
+    """tools/hard_bite chooses body and friction by environment variables; other tests must not get them."""
+    monkeypatch.setenv('MOUTH_FRICTION', 'true')
+    monkeypatch.setenv('ASSISTIVE_BODY', 'real')
+    monkeypatch.setenv('OMP_NUM_THREADS', '1')
+
+
 def test_groups_are_as_said():
     from tools.hard_bite.people import biter
     ways = {g: [biter(s, g) for s in range(300)] for g in ('usual', 'firm', 'clamp', 'early')}
@@ -31,19 +39,14 @@ def test_a_clamped_spoon_is_the_persons_own_force_and_comes_out():
     assert row['out_mm'] > 10
 
 
-def test_nothing_changes_for_card_374():
+def test_nothing_changes_for_card_374(monkeypatch):
     """Without the switch the mouth has the friction of card 374."""
     import mujoco
     from tools.feed_faces import mouth
     m = mujoco.MjModel.from_xml_string('<mujoco><worldbody><geom name="a" size="1"/></worldbody></mujoco>')
-    before = os.environ.pop('MOUTH_FRICTION', None)
-    try:
-        mouth.finalize(m)
-        assert m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL and m.opt.impratio == 1
-        os.environ['MOUTH_FRICTION'] = 'true'
-        mouth.finalize(m)
-        assert m.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC and m.opt.impratio == 100
-    finally:
-        os.environ.pop('MOUTH_FRICTION')
-        if before:
-            os.environ['MOUTH_FRICTION'] = before
+    monkeypatch.delenv('MOUTH_FRICTION')
+    mouth.finalize(m)
+    assert m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL and m.opt.impratio == 1
+    monkeypatch.setenv('MOUTH_FRICTION', 'true')
+    mouth.finalize(m)
+    assert m.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC and m.opt.impratio == 100
