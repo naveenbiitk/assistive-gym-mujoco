@@ -6,7 +6,7 @@
 Each person once with every method; robots and kinds of arm in turn, so every method meets the same scenes. Good: the task's own rule, with at most 10 N on the person in every task; beside it the
 same runs with at most 15 N (``good15``; Naveen, 24 December: the paper shows both).
 
-Started again with the same --out it goes on where it stopped: nobody who has a row runs again. Beside the rows, OUT.json says which commit, machine, body and friction made them. ``raw`` keeps all the
+Started again with the same --out it goes on where it stopped: nobody who has a row runs again. Beside the rows, OUT.csv.txt says which commit, machine, body and friction made them. ``raw`` keeps all the
 numbers of a run, so that another limit can be counted later without another run. ``--final`` also asks for the settings of the comparison and for committed code (card 414).
 """
 import argparse
@@ -106,7 +106,7 @@ def main():
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
     assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
-    note, made, have = a.out + '.json', made_by(a.task, a.final), set()
+    note, made, have = a.out + '.txt', made_by(a.task, a.final), set()
     if os.path.exists(a.out):
         with open(a.out) as f:
             R = csv.DictReader(f)

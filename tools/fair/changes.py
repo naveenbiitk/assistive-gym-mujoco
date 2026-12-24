@@ -4,7 +4,7 @@ A method's name in tools.fair.measure may end with ``@`` and changes with ``+`` 
 treatment is worth. Each change is put in place for one run and taken away again.
 
 Sleeve on, sleeve off
-    links      the simple controller gets the script's rule that keeps the robot's links off the person (tools/dressing_path/aside.py), told 2 cm wrong like the script
+    links free the simple controller goes without the script's rule that keeps the robot's links off the person (tools/dressing_path/aside.py), as in every row from before this card
     exact      that rule knows the person's exact place, as in every row from before 24 December
 Sleeve on
     real up    how far the sleeve is up the arm is judged by the real arm, not by the one the robot is told (2 cm wrong), as in every row from before this card
@@ -18,6 +18,7 @@ Blanket, towel
     edge       the simple controller sees the cloth's front edge as the script does (1 cm wrong) and stops by it
 All
     half step  the physics in steps half as long
+    a hair     every order of the robot is wrong by at most a millionth of the largest one: how much of a difference between two rows is nothing but rounding
 """
 import contextlib
 
@@ -35,20 +36,9 @@ def put(place, name, new):
 
 
 @contextlib.contextmanager
-def links(room):
-    """ArmHand.toward with the script's rule behind it, and the person told as wrong as for the hand's path."""
-    from tools.classic import hands, sleeves
-    from tools.dressing_path.aside import aside
-    plain, begin = hands.ArmHand.toward, sleeves.Arm.__init__
-
-    def toward(self, goal):
-        u, act = self.u, plain(self, goal)
-        return aside(u, act, self.jpos[:, u.robot_dofadr], u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale(), room, float(np.linalg.norm(goal - self.at()))).astype(np.float32)
-
-    def arm(self, u, person, mean=None):
-        begin(self, u, person, mean)
-        u.told_wrong = self.wrong
-    with put(hands.ArmHand, 'toward', toward), put(sleeves.Arm, '__init__', arm):
+def links_free():
+    from tools.classic import sleeves
+    with put(sleeves, 'ROOM', dict.fromkeys(sleeves.ROOM)):
         yield
 
 
@@ -197,10 +187,25 @@ def half_step(task):
 
 
 @contextlib.contextmanager
+def a_hair(task):
+    r = np.random.default_rng(414)
+    if task.startswith('sleeve'):
+        from assistive_mujoco.envs.dressing import DressingEnv as place
+        name, step = 'step', place.step
+        new = lambda self, action, *a, **kw: step(self, np.asarray(action, float) + r.uniform(-1e-6, 1e-6, np.shape(action)), *a, **kw)      # noqa: E731
+    else:
+        from tools.blanket_cover.scene import Base as place
+        name, order = 'command', place.command
+        new = lambda self, goal, *a, **kw: order(self, np.asarray(goal, float) + r.uniform(-1e-6, 1e-6, np.shape(goal)), *a, **kw)      # noqa: E731
+    with put(place, name, new):
+        yield
+
+
+@contextlib.contextmanager
 def changed(task, names):
     """All these changes for one run."""
-    has = {'links': lambda: links(0.08 if task == 'sleeve on' else 0.06), 'exact': exact, 'real up': real_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'any': any_piece, 'far': far,
-           'edge': edge, 'half step': lambda: half_step(task)}
+    has = {'links free': links_free, 'exact': exact, 'real up': real_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'any': any_piece, 'far': far,
+           'edge': edge, 'half step': lambda: half_step(task), 'a hair': lambda: a_hair(task)}
     with contextlib.ExitStack() as all_of:
         for n in filter(None, names):
             all_of.enter_context(has[n]())
