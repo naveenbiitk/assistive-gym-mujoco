@@ -5,6 +5,8 @@
     PY_WITH_LEROBOT -m tools.compare.vla train --out DIR --steps 20000
     PY_WITH_LEROBOT -m tools.compare.vla serve --out DIR --net DIR/net_20000 &       # answers on DIR/policy.sock
     $R test --out DIR --people 441000-441019 --workers 6 --rows rows.csv
+    $R record --out DIR2 --sock DIR/policy.sock --people 462100-462159         # the model drives, the script says what it would have ordered; every run is kept
+    PY_WITH_LEROBOT -m tools.compare.vla train --out DIR2 --net DIR/net_20000.pt --steps 10000        # goes on from there; put DIR's runs beside the new ones first
 """
 import argparse
 import csv
@@ -63,10 +65,11 @@ def senses(scene, act, n):
 
 
 def record_one(job):
-    """One run of the script, or of the model with the script beside it (``sock``), kept as one file: jpegs, senses and the script's orders."""
+    """One run, kept as one file: jpegs, senses and the script's orders. The script drives, with some noise, and only good runs are kept; or the model drives (``sock``), and every run is kept."""
     from tools.compare.two_hands import job_of, parts
-    pair, person, out, noise = job
+    pair, person, out, noise, sock = job
     task, cond, t, run = parts(pair)
+    model = Remote(sock, pair, 1000 * (person % 1000)) if sock else None
     rng, drift, S, Y, J, state = np.random.default_rng([403, person]), np.zeros(6), [], [], [], dict(act=np.r_[np.zeros(6), -1.0], held=0)
 
     def pilot(scene, order):
@@ -77,10 +80,17 @@ def record_one(job):
         Y.append(order.astype(np.float32))
         if len(S) % EVERY == 1:
             J.extend(jpeg(p) for p in s['pic'].take())
+        if model:
+            model.pic = s['pic']
+            got = model(scene, order)
+            s['act'] = s['act'] if got is None else got
+            return got
         s['held'] += order[6] > 0
         drift[:] = 0.9 * drift + noise * rng.normal(size=6)
         s['act'] = np.r_[np.clip(order[:6] + drift, -1, 1), 1.0 if s['held'] > 8 else -1.0]
         return s['act']
+    if model:                                                            # the teacher knows the place exactly: a picture cannot show the 2 cm by which the script is told wrong
+        t = dict(t, methods=dict(t['methods'], script=t['methods']['script, exact']))
     row = run.episode(*job_of(task, cond, t, person), pilot=pilot)
     if state.get('pic'):
         state['pic'].close()
@@ -89,7 +99,9 @@ def record_one(job):
         ok = bool(run.good({**dict.fromkeys(run.FIELDS, ''), **row}, force=10.0))
     except (ValueError, KeyError, TypeError):
         pass
-    if ok:                                                               # it learns only from runs that ended well
+    if model:
+        model.c.close()
+    if ok or model and len(S) > 20:                                      # from the script it learns only what ended well
         at = np.cumsum([0] + [len(j) for j in J])
         np.savez(Path(out, 'runs', '%s_%d.npz' % (pair.replace(' ', '-'), person)), pair=pair, S=np.array(S), Y=np.array(Y), at=at, J=np.frombuffer(b''.join(J), np.uint8))
     return dict(pair=pair, person=person, good=int(ok), steps=len(S), error=row.get('error', ''))
@@ -188,6 +200,8 @@ def train(a):
     torch.manual_seed(0)
     data, m, t0 = Data(a.out), model_of(a.net), time.time()
     names, tokens, masks = words(m)
+    if a.net:                                                             # the model goes on with the scales it knows
+        data.norm = dict(np.load(Path(a.net).parent / 'norm.npz'))
     np.savez(Path(a.out, 'norm.npz'), **data.norm)
     learn = [p for p in m.parameters() if p.requires_grad]
     print('%d runs, %d moments, %d kept back, %.0f million numbers learn' % (len(data.runs), len(data.index), len(data.kept), sum(p.numel() for p in learn) / 1e6), flush=True)
@@ -277,6 +291,7 @@ def main():
     p.add_argument('--tasks', default=';'.join(SAYS))
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--net')
+    p.add_argument('--sock', help='record: the server of a model that drives')
     p.add_argument('--steps', type=int, default=20000)
     p.add_argument('--batch', type=int, default=16)
     p.add_argument('--log', type=int, default=500)
@@ -291,7 +306,7 @@ def main():
     Path_.mkdir(parents=True, exist_ok=True)
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:
         if a.what == 'record':
-            rows = list(pool.imap_unordered(record_one, [(t, p, a.out, 0.05 if p % 2 else 0.0) for p in range(lo, hi + 1) for t in tasks]))
+            rows = list(pool.imap_unordered(record_one, [(t, p, a.out, 0.05 if p % 2 and not a.sock else 0.0, a.sock) for p in range(lo, hi + 1) for t in tasks]))
         else:
             rows = list(pool.imap_unordered(test_one, [(t, p, str(Path(a.out, 'policy.sock'))) for p in range(lo, hi + 1) for t in tasks]))
     with open(a.rows or Path(a.out, 'recorded.csv'), 'a', newline='') as f:
