@@ -36,8 +36,8 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0):
-        self.data = pattern.make(wide)
+    def __init__(self, fabric='cotton', wide=1.0, front=None):
+        self.data, self.front = pattern.make(wide, front), front or wide
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
         self.mass = np.zeros(len(self.vertices))

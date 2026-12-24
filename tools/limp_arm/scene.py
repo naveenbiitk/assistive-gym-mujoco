@@ -96,6 +96,8 @@ class WideSleeve(Sleeve):
 class Scene:
     """The chair, the person and the sleeve. Subclasses add what holds the hand and what holds the sleeve (``tools``) and move them (``control``)."""
 
+    MORE, POSE, INTEGRATOR = (), SITTING_POSE, mujoco.mjtIntegrator.mjINT_IMPLICITFAST      # joints beside the limp arm's that can move; how the person sits
+
     def __init__(self, who=None, cloth=True):
         self.who, self.cloth = {**USUAL, **(who or {})}, cloth
         self.build()
@@ -119,13 +121,13 @@ class Scene:
     # ------------------------------------------------------------- the model
     def build(self):
         w = self.who
-        s = self.spec = new_world(STEP, (0, 0, -9.81), name='limp_arm', integrator=mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
+        s = self.spec = new_world(STEP, (0, 0, -9.81), name='limp_arm', integrator=self.INTEGRATOR)
         s.option.cone, s.option.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, w['impratio']      # without 100 here, cloth that is pressed creeps as if it were oiled (card #381)
         s.visual.global_.offwidth, s.visual.global_.offheight = 1280, 960
         add_floor(s)
         Wheelchair.add_to_scene(s, arm_mount=False)
         size = BodySize(DEFAULT_MASS[w['gender']] * w['thickness'] ** 1.5 * w['height'], w['thickness'], w['height'], shape=w['body'])
-        add_human(s, w['gender'], JOINTS, pose=SITTING_POSE, gravcomp=0.0, size=size, servos=False)
+        add_human(s, w['gender'], JOINTS + self.MORE, pose=self.POSE, gravcomp=0.0, size=size, servos=False)
         for j in JOINTS:
             q = s.joint(PREFIX + j)
             q.damping, q.solref_limit = [0.2 if 'wrist' in j or 'forearm' in j else 0.8, 0, 0], [0.02, 1]
