@@ -93,5 +93,5 @@ def episode(job, watch=None):
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
-    row['good'] = int(not row['error'] and good(row['up'], row['peak_n']))
+    row['good'], row['good15'] = (int(not row['error'] and good(row['up'], row['peak_n'], most)) for most in (10.0, 15.0))
     return row

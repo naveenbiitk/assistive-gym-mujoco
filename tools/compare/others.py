@@ -35,8 +35,9 @@ def episode(job):
     r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way))
     row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
     try:
-        row['good'] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=10.0)))
+        for k, most in (('good', 10.0), ('good15', 15.0)):
+            row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))
         row['start'] = '' if task != 'sleeve off' or run.was_on(r) else 'was not on'
     except (ValueError, KeyError, TypeError) as x:                      # a stopped run without its numbers is not good
-        row.update(good=0, error=row['error'] or 'no numbers: %s' % x)
+        row.update(good=0, good15=0, error=row['error'] or 'no numbers: %s' % x)
     return row
