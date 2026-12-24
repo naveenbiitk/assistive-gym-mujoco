@@ -6,9 +6,10 @@ Every method takes the person to be 2 cm from where the person is, except 'scrip
 import importlib
 
 ARMS = ('same', 'low', 'bent', 'bent and low')                          # what the person did with the arm before the sleeve comes off
-OFF = "ours|moment=True"
+OFF = "ours|moment=True|side='outer'|around=0.1"                       # card 354; not worse than the one before: 88 against 87 % of 141 (24 December)
 TASKS = {
-    'sleeve off': dict(module='tools.sleeve_off.run', share='rings_left', force='off_n', methods={'simple path': 'top', 'along the forearm': 'cuff', 'script': OFF}),
+    'sleeve off': dict(module='tools.sleeve_off.run', share='rings_left', force='off_n', methods={
+        'simple path': 'top|wrong=0.02', 'along the forearm': 'cuff|wrong=0.02', 'script': OFF + '|wrong=0.02', 'script, exact': OFF, 'simple path, exact': 'top'}),
     'bib': dict(module='tools.bib_place.run', share='cover_min', force='cloth_n', methods={
         'simple path': 'dot|wrong=0.02', 'script': 'shut|straps=0.2|wrong=0.02', 'script, exact': 'shut|straps=0.2', 'script, not closed': 'ours|density=0.42|friction=0.45|wrong=0.02'}),
     'blanket': dict(module='tools.blanket_cover.run', share='cover_min', force='cloth_n', methods={

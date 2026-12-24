@@ -50,6 +50,12 @@ def arm_line(u):
     return s, e, w, w + (w - e) / np.linalg.norm(w - e) * 2 * human_params(u.gender).hand_radius
 
 
+def told_line(u):
+    """The arm's line as the robot is told it: every point wrong by the same way (way ``wrong=0.02``: 2 cm in a random direction, as in the other tasks of card 389)."""
+    wrong = u.__dict__.get('told_wrong')
+    return arm_line(u) if wrong is None else tuple(x + wrong for x in arm_line(u))
+
+
 def rings(u):
     """How many of the sleeve's rings still have the arm in them."""
     from tools.dressing_path.ring import through
@@ -145,10 +151,10 @@ def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
     seen = []
     for _ in range(look):
         go(walk.action())
-        seen.append((u.sleeve.positions()[point].copy(), arm_line(u)[:3]))
+        seen.append((u.sleeve.positions()[point].copy(), told_line(u)[:3]))
     best = seen[int(np.argmax([min(far(p, arm) for _, arm in seen) for p, _ in seen]))][1]
     for _ in range(look):
-        if max(np.linalg.norm(a - b) for a, b in zip(arm_line(u)[1:3], best[1:])) < close:
+        if max(np.linalg.norm(a - b) for a, b in zip(told_line(u)[1:3], best[1:])) < close:
             break
         go(walk.action())
 
@@ -156,7 +162,7 @@ def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
 def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, moment=False):
     """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
-    s, e, w, tip = arm_line(u)
+    s, e, w, tip = told_line(u)
     line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
     base = u.robot_base_frame()[0] - s
     points = u.sleeve.points('top', (*(out * base[:2] / np.linalg.norm(base[:2])), 1), pinch)      # the top, more on the robot's side than on the body's
@@ -165,7 +171,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
     walk, seen = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal]), []
     for _ in range(150):
         go(walk.action())
-        seen.append(np.concatenate(arm_line(u)[1:3]))
+        seen.append(np.concatenate(told_line(u)[1:3]))
         if walk.done:
             break
     rest(walk, go)
@@ -235,7 +241,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     Returns how far it was behind its goal at the end."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     t.room, t.gain = room, gain
-    s, e, w, tip = arm_line(u)
+    s, e, w, tip = told_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
@@ -262,7 +268,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     t.phase = 'reach'
     for _ in range(150):
         go(walk.action())
-        seen.append(np.concatenate(arm_line(u)[1:3]))
+        seen.append(np.concatenate(told_line(u)[1:3]))
         if walk.done:
             break
     rest(walk, go)
@@ -370,7 +376,10 @@ def episode(job, watch=None):
                 watch(u)
             least = min(least, rings(u))
 
-        miss = undress(u, teacher, go, **way_of(way))
+        taking = way_of(way)
+        off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)
+        u.told_wrong = off * z / np.linalg.norm(z) if off else None
+        miss = undress(u, teacher, go, **taking)
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
