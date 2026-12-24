@@ -16,7 +16,7 @@ import mujoco
 import numpy as np
 
 from assistive_mujoco.core import contact, scene
-from assistive_mujoco.core.sim import Simulator
+from assistive_mujoco.core.sim import SimulationUnstable, Simulator
 from assistive_mujoco.core.transforms import quat_from_euler
 from assistive_mujoco.envs.agents.furniture import Bed
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
@@ -77,6 +77,7 @@ class Way:
     early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
     only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
+    in_bed: bool = False                   # the person starts above the mattress and lies in the middle of the bed; without it a very thick person can fall out of it (card 424)
     body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
@@ -169,9 +170,36 @@ def shift(seed, far):
     return far * e / np.linalg.norm(e)
 
 
-def settle(p: Person, size: BodySize):
-    """The body comes to rest on the mattress with weak springs that hold its pose and a weak support of its roll (Dot's five-pose settle)."""
-    s = BedSettler(p.gender, size)
+BED_MIDDLE, FLAT = -0.11, (-0.52, 0.32)     # the mattress itself (measured, card 424): its middle line, and the flat part between its rounded edges
+
+
+def settle(p: Person, size: BodySize, in_bed: bool = False):
+    """The body comes to rest on the mattress with weak springs that hold its pose and a weak support of its roll (Dot's five-pose settle).
+
+    ``in_bed``: it starts just above the mattress whatever its thickness, and is laid again further to one side until it lies in the middle of the bed, as a nurse would
+    do. Without that every body starts with its chest at 1.06 m: a very thick one then starts up to 13 cm inside the mattress, is thrown up, and some fall out of bed (card 424)."""
+    if not in_bed:
+        return _settle(BedSettler(p.gender, size), p)
+    x, hold, best = 0.0, 1.0, None
+    for _ in range(8):
+        try:
+            r, off, bad = _settle(BedSettler(p.gender, size, timestep=0.01), p, x, hold)
+        except SimulationUnstable:
+            x += 0.01
+            continue
+        if best is None or bad + abs(off) < best[0]:
+            best = bad + abs(off), r
+        if bad and hold < 4:
+            hold += 1.0                                                  # a pillow behind a heavy back
+        elif abs(off) >= 0.03:
+            x += float(np.clip(off, -0.25, 0.25))
+        else:
+            break
+    return best[1]
+
+
+def _settle(s, p, aside=0.0, above=0.0):
+    """``above``: how strongly the back is held, and start above the mattress; 0: as before card 424."""
     m, d = s.model, s.sim.data
     s.sim.reset()
     q = np.zeros(len(s.hinge_names))
@@ -186,14 +214,51 @@ def settle(p: Person, size: BodySize):
     want = np.zeros(4)
     mujoco.mju_mulQuat(want, quat_from_euler([0, math.radians(p.roll), 0]), quat_from_euler([-np.pi / 2, 0, 0]))
     d.qpos[s.free_qadr:s.free_qadr + 7] = [CENTRE + p.place[0], 0.2 + p.place[1], 1.06, *want]
+    if above:
+        d.qpos[s.free_qadr] += BED_MIDDLE - CENTRE + aside
+        bed = np.array([m.geom(g).name.startswith('furniture/bed') for g in range(m.ngeom)])
+        for _ in range(60):
+            mujoco.mj_forward(m, d)
+            g = d.contact.geom[:d.ncon]
+            if not len(g) or not (bed[g].any(axis=1) & (d.contact.dist[:d.ncon] < 0)).any():
+                break
+            d.qpos[s.free_qadr + 2] += 0.01
     mujoco.mj_forward(m, d)
     free, err = m.jnt_dofadr[m.joint('human/base').id], np.zeros(3)
-    for _ in range(1000):
+    hold = above or 1.0
+    n, start = round(20.0 / m.opt.timestep), d.xpos[s.root_body].copy()
+    for i in range(n):
         mujoco.mju_subQuat(err, want, d.xquat[s.root_body])
-        d.xfrc_applied[s.root_body, 3:] = np.clip(12 * d.xmat[s.root_body].reshape(3, 3) @ err - 4 * d.qvel[free + 3:free + 6], -8, 8)
+        if above:                                                       # helpers keep the body from sliding away while it sinks in, and then let go
+            d.xfrc_applied[s.root_body, :2] = np.clip(200 * (start - d.xpos[s.root_body]) - 40 * d.qvel[free:free + 3], -40, 40)[:2] if i < n // 2 else 0.0
+        d.xfrc_applied[s.root_body, 3:] = np.clip(hold * (12 * d.xmat[s.root_body].reshape(3, 3) @ err - 4 * d.qvel[free + 3:free + 6]), -8 * hold, 8 * hold)
         s.sim.step()
     mujoco.mj_forward(m, d)
-    return dict(root_pos=d.xpos[s.root_body].copy(), root_quat=d.xquat[s.root_body].copy(), q=dict(zip(s.hinge_names, np.clip(d.qpos[adr], s.range0[:, 0], s.range0[:, 1]))))
+    r = dict(root_pos=d.xpos[s.root_body].copy(), root_quat=d.xquat[s.root_body].copy(), q=dict(zip(s.hinge_names, np.clip(d.qpos[adr], s.range0[:, 0], s.range0[:, 1]))))
+    if not above:
+        return r
+    lo, hi, heavy, low, side = {}, {}, 0.0, 0.0, 0.0
+    for b in range(1, m.nbody):
+        name = m.body(b).name.split('/')
+        if name[0] != 'human':
+            continue
+        heavy, low, side = heavy + m.body_mass[b], low + m.body_mass[b] * (d.xipos[b, 2] < 0.65), side + m.body_mass[b] * (d.xipos[b, 0] - BED_MIDDLE)
+        part = 'trunk' if name[1] in TRUNK else 'legs' if name[1].endswith(('thigh', 'shin', 'foot')) else 'other'
+        for g in np.flatnonzero((m.geom_bodyid == b) & (m.geom_contype > 0)):
+            R = d.geom_xmat[g].reshape(3, 3)
+            at, half = d.geom_xpos[g, 0] + R[0] @ m.geom_aabb[g, :3], np.abs(R[0]) @ m.geom_aabb[g, 3:]
+            lo[part], hi[part] = min(lo.get(part, 9), at - half), max(hi.get(part, -9), at + half)
+    a, b = min(lo['trunk'], lo['legs']), max(hi['trunk'], hi['legs'])
+    want_quat = want
+    want = BED_MIDDLE + p.place[0] - (a + b) / 2                         # trunk and legs together in the middle, but the trunk stays on the flat part where it can
+    room = FLAT[0] - lo['trunk'], FLAT[1] - hi['trunk']
+    want = float(np.clip(want, *room)) if room[0] <= room[1] else sum(room) / 2
+    mujoco.mju_subQuat(err, want_quat, np.array(r['root_quat']))
+    return r, want, float(low / heavy > 0.03) + float(np.linalg.norm(err) > ROLLED) + float(abs(side / heavy) > 0.25)
+
+
+ROLLED = math.radians(30)
+TRUNK = ('chest', 'waist', 'hips', 'neck', 'right_pecs', 'left_pecs')
 
 
 class Base:
@@ -294,7 +359,7 @@ class Cover:
             m.geom_friction[g, 0], m.geom_priority[g] = 0.2, 1
         self.sim = sim = Simulator(m, DT, [0, 0, -9.81], SUBSTEPS)
         self.human.bind(sim, p.gender)
-        lies = settle(p, size)
+        lies = settle(p, size, w.in_bed)
         self.human.lie(lies, 1.0, 'none', np.zeros(0))
         self.low = 0.0
         if w.bed_down:

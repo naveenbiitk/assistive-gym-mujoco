@@ -21,7 +21,7 @@ from tools.blanket_cover.run import people_of                                   
 from tools.thick_bodies.sizes import body, thicker, waist                                                # noqa: E402
 
 FIELDS = ('task', 'target', 'body', 'way', 'person', 'good', 'good15', 'share', 'peak_n', 'rest_n', 'neck_n', 'face', 'face_after', 'robot_person_n', 'robots_n', 'robot_scene_n', 'grip_n', 'magnet', 'pose', 'gender', 'trunk', 'waist_cm', 'why', 'seconds_task', 'seconds', 'error')
-NEW = range(545000, 545500)                                             # for the one test
+NEW = range(555000, 555500)                                             # card 424's, for its one test; 545000 to 545499 were card 418's and are used now
 LOCKED = range(500000, 500300)
 
 
@@ -54,7 +54,7 @@ def of_body(name, seed, p):
 
 def scene_of(task, target, name, way, seed):
     from tools.compare.others import TASKS
-    who, _, extra = way.replace('after2', TOWEL_2).replace('after', TOWEL).partition('|')
+    who, _, extra = way.replace('after2', TOWEL_2).replace('after', TOWEL).replace('bed2', TOWEL_2 + '|in_bed=True').partition('|')
     p = person_of(task, seed)
     more, trunk = of_body(name, seed, p)
     text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more
@@ -121,7 +121,7 @@ def main():
     a.add_argument('--bodies', default='usual;1.3;1.6;real')
     a.add_argument('--ways', default='|')
     a.add_argument('--workers', type=int, default=4)
-    a.add_argument('--test', action='store_true', help='the one test: only this may run people 545000 to 545499')
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 555000 to 555499')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()
