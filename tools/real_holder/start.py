@@ -75,9 +75,7 @@ class Look:
 def places(u, wrong, v, count=12):
     d = u.sim.data
     W = Way(*(d.xpos[i] + wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)), human_params(u.gender).hand_radius, v)
-    from assistive_mujoco.envs.agents.holder import STEM
-    out = np.array([STEM + u.sleeve.BASE_RADIUS, 0, 0])
-    return [(W.middle(a) + W.axes(a) @ out, W.axes(a)) for a in np.linspace(0, W.far[-1], count)]
+    return [(W.middle(a) + W.axes(a) @ u.sleeve.holder.out, W.axes(a)) for a in np.linspace(0, W.far[-1], count)]
 
 
 def choose(u, person, robot, wrong, v, tries=60, enough=1.0):
@@ -153,6 +151,9 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
         u.stand = dict(found[4], score=round(found[0], 2))
         u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached = True, 0, 1, None
         mujoco.mj_kinematics(u.sim.model, u.sim.data)
+        if u.sleeve.holder.joint >= 0:
+            u.sleeve.holder.turn_to(places(u, wrong, dict(Drive.V, **v))[0][1][:, 1])
+            mujoco.mj_kinematics(u.sim.model, u.sim.data)
         u.init_human_clearance = u.sim.min_distance(u.robot_geoms, u.human_geoms, 1.0)
     u.init_robot_pose = init
     try:

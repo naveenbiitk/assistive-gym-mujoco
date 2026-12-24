@@ -38,7 +38,10 @@ class Holder:
     def __init__(self, sleeve, kind):
         assert kind in ('wrist', 'swivel', 'motor', 'hand'), kind
         self.sleeve, self.kind = sleeve, kind
+        self.ends = [np.radians(float(sleeve.more.get(k, sleeve.more['hoop']))) for k in ('hoop', 'front')]      # below and above the stem at the start; the upper end comes to the chest
         self.points = sleeve.vertices[list(sleeve.held)] - sleeve.top + np.array(sleeve.HOLD_OFFSET)      # where the edge is tied
+
+        self.out = np.array([STEM + sleeve.BASE_RADIUS, 0, 0])            # from the hoop's middle to the finger tips
 
     # ------------------------------------------------------------------ model
     def add_to_scene(self, spec):
@@ -65,7 +68,7 @@ class Holder:
         hoop = body.add_body(name=s.n('holder'))
         j = hoop.add_joint(name=s.n('holder_turn'), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[1.0, 0, 0])
         if self.kind == 'swivel':
-            j.damping, j.frictionloss = SWIVEL_DAMPING, SWIVEL_NM
+            j.damping, j.frictionloss, j.armature = [SWIVEL_DAMPING, 0, 0], SWIVEL_NM, 1e-5
         else:
             j.armature = 1e-3
             act = spec.add_actuator(name=s.n('servo'), target=j.name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
@@ -81,11 +84,11 @@ class Holder:
         if servo:
             body.add_geom(name=self.sleeve.n('servo_box'), type=mujoco.mjtGeom.mjGEOM_BOX, pos=[-0.03, 0, 0], size=list(SERVO_BOX), mass=SERVO_KG, **look)
         if hoop:
-            a = np.linspace(-np.pi / 2, np.pi / 2, PIECES + 1)
+            a = np.linspace(-self.ends[0], self.ends[1], PIECES + 1)
             r = self.sleeve.BASE_RADIUS
             P = np.array([-STEM - r + r * np.cos(a), 0 * a, r * np.sin(a)]).T
             for k in range(PIECES):
-                body.add_geom(name=self.sleeve.n('hoop%d' % k), type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG / PIECES, **look)
+                body.add_geom(name=self.sleeve.n('hoop%d' % k), type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG * sum(self.ends) / np.pi / PIECES, **look)
 
     # ------------------------------------------------------------------ state
     def bind(self, sim):
@@ -118,6 +121,11 @@ class Holder:
         if self.servo >= 0:
             self.sim.data.ctrl[self.servo] = self.angle()
             self.sim.set_servos([self.servo], SERVO_RATE, SERVO_NM)
+
+    def turn_to(self, look):
+        """Before the start: the hoop on its joint looks as nearly as it can this way."""
+        R = self.pose()[1]
+        self.sim.data.qpos[self.sim.model.jnt_qposadr[self.joint]] += np.arctan2(look @ R[:, 2], look @ R[:, 1])
 
     def angle(self):
         return float(self.sim.data.qpos[self.sim.model.jnt_qposadr[self.joint]])

@@ -130,7 +130,8 @@ class Sleeve(Agent):
                 self.MIDDLE = 6 * n if 'side' in self.more else 0             # its middle at the side away from the person, or at the top
                 if self.MIDDLE:
                     self.HOLD_OFFSET = (-0.08, 0.0, 0.0)                      # on a stem of 8 cm, so that the gripper stays clear of the arm
-                self.HELD = tuple(j % (24 * n) for j in range(self.MIDDLE - k, self.MIDDLE + k + 1))
+                first = round(float(self.more.get('front', self.more['hoop'])) / 360 * 24 * n)      # 'front=60': shorter at the end that comes to the chest (card #420)
+                self.HELD = tuple(j % (24 * n) for j in range(self.MIDDLE - first, self.MIDDLE + k + 1))
             self.HOLD_MASS = 3 * type(self).HOLD_MASS / (4 * n + 1)
             self.N_AROUND, self.N_ALONG, self.RING = 24 * n, 8 * n + 1, 4 * n      # squares of about 2.5 cm
             self.TRIANGLES = tuple(tuple(2 * n * j for j in t) for t in type(self).TRIANGLES)

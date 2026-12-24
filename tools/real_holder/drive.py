@@ -56,8 +56,8 @@ def told(u, person, wrong=0.02):
 
 
 class Drive(Around):
-    """``Around`` with a holder that is a body. ``stiff``: how much a turn of 1 rad counts against 1 m for the arm's joints; ``room``: the links keep this far from the person."""
-    V = dict(Around.V, stiff=0.15)
+    """``Around`` with a holder that is a body. ``stiff``: how much a turn of 1 rad counts against 1 m for the arm's joints; own: 1: the middle of the hoop itself goes along the way, 0: the middle of the cloth's edge as it hangs; ``room``: the links keep this far from the person."""
+    V = dict(Around.V, stiff=0.15, own=1.0)
 
     def __init__(self, env, wrong, **v):
         room = v.pop('room', 0.08)
@@ -83,12 +83,16 @@ class Drive(Around):
         if self.finished or (self.at > W.far[2] and ring_up(b)[0] >= v['done']):
             self.finished = True
             return None
-        pace = float(np.clip((v['hard'] - b.cloth_force_newtons) / (v['hard'] - v['soft']), -0.5, 1))
+        self.felt = b.cloth_force_newtons + sum(f for _, _, _, f in b.sim.contacts(self.holder.geoms, b.human_geoms))      # what a force sensor in the wrist feels: cloth and holder
+        pace = float(np.clip((v['hard'] - self.felt) / (v['hard'] - v['soft']), -0.5, 1))
         if 0 < W.share(self.at) < 1:
             pace *= v['careful'] if pace > 0 else 1
         to = W.axes(self.at)
-        place = W.middle(self.at) + to @ self.hang
-        miss, turn = float(np.linalg.norm(place - p)), float(np.linalg.norm(rotvec(to @ R.T)))
+        place = W.middle(self.at) + to @ (v['own'] * self.holder.out + (1 - v['own']) * self.hang)
+        r = rotvec(to @ R.T)
+        if self.holder.kind == 'swivel':                                 # it turns about the stem as cloth and arm make it
+            self.behind, r = max(getattr(self, 'behind', 0.0), abs(float(r @ R[:, 0]))), r - (r @ R[:, 0]) * R[:, 0]
+        miss, turn = float(np.linalg.norm(place - p)), float(np.linalg.norm(r))
         self.worst = np.maximum(self.worst, (miss, turn))
         if (miss < 0.04 and turn < 0.35) or pace < 0:
             self.at = float(np.clip(self.at + v['speed'] * pace, 0, W.far[-1]))
