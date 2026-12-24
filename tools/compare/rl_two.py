@@ -110,7 +110,7 @@ class Sitting:
     def __init__(self, scene):
         v = scene.view
         self.s, self.side, self.middle = scene, np.array(v.head_x) + [-0.02, 0.02], float(v.neck[0])
-        self.face = -float(v.front[v.face].max()) - 0.05
+        self.face, self.neck = -float(v.front[v.face].max()) - 0.05, float(v.neck[1])
         self.high = float(v.neck[2]) + np.arange(0, 0.26, 0.03)
         self.back = [v.room(z)[0] for z in self.high]                    # behind the neck and head, at these heights
 
@@ -123,7 +123,7 @@ class Sitting:
         for sign, side, (x, y, z) in zip((-1, 1), self.side, tips):
             wide, back = abs(side - self.middle), float(np.interp(z, self.high, self.back))
             in_front = max(0.0, wide - sign * (x - self.middle))
-            out += in_front + back - (min(y, self.face) if in_front > 0.01 else y) + wide if y < back else abs(x - self.middle)
+            out += in_front + back - (min(y, self.face) if in_front > 0.01 and y < self.neck else y) + wide if y < back else abs(x - self.middle)
             past = past and y >= back
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
         return -max(out / 2, together) - 0.1
