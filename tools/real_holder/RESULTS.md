@@ -40,7 +40,7 @@ Good: at least 60 % of the upper arm covered at the end and never more than 10 N
 
 Five of 100, own wrist:
 - **Three times the hoop's front end presses on the person** with 13 to 24 N, once on the chest and twice on the upper arm just past the elbow. The robot is told the arm 2 cm wrong, and between hoop and arm there are about 4 to 7 cm.
-- **Once the hand slips past the sleeve** instead of into it (also the one miss in practice).
+- **Once the hand ends up beside the sleeve** instead of in it, and the robot goes on with the empty sleeve (also the one miss in practice). It could notice this and start again; it does not yet.
 - **Once a Jaco falls 6.5 cm behind** and the sleeve stops at 57 % of the upper arm.
 
 Four of the five have the arm posture that the gym calls "posture-" or a large body.
@@ -74,7 +74,7 @@ The four and two misses on thicker people are the hoop's end pressing: the hoop 
 
 ## Tries counted
 
-746 runs in rounds and about 75 single ones (loads, films, forces between the steps, looking at misses), all on used people except three misses of the test that were run again to see what touched. One test. Rows: `results/`.
+746 runs in rounds and about 80 single ones (loads, films, forces between the steps, looking at misses), all on used people except four misses of the test that were run again to see what happened. One test. Rows: `results/`.
 
     python -m tools.real_holder.results                                     # the counts above
     python -m tools.real_holder.run --table tools/real_holder/results/practice
