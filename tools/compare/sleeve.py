@@ -48,6 +48,10 @@ def method(name, u, way, person):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
         return Nothing(u)
+    if name in ('fixed', 'follows', 'gives way'):                       # card 390: the simple controllers, tuned
+        from tools.classic.numbers import numbers
+        from tools.classic.sleeves import PullOn
+        return PullOn(u, person, numbers('sleeve on', name), name)
     if name in ('straight', 'straight, waits'):
         return straight(u, person, 8.0 if 'waits' in name else None)
     if name.startswith('net='):
