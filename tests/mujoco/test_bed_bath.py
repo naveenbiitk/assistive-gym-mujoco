@@ -22,11 +22,12 @@ def path(monkeypatch):
 def test_table_says_what_the_data_say(path):
     """Every row of the main table in RESULTS.md is counted again from the committed lines."""
     import summary
-    rows = re.findall(r'^\|.*?`([\w:.=]+)`.*?\| *(\d+) of (\d+) *\| *([\d.]+) % *\| *([\d.]+) N *\|', open(os.path.join(HERE, 'RESULTS.md')).read(), re.M)
+    rows = re.findall(r'^\|.*?`([\w:.=]+)`.*?\| *(\d+) of (\d+) \(([\d.]+) %\) *\| *([\d.]+) % *\| *([\d.]+) N *\|', open(os.path.join(HERE, 'RESULTS.md')).read(), re.M)
     assert len(rows) >= 5
-    for way, good, people, washed, most in rows:
+    for way, good, people, share, washed, most in rows:
         c = summary.count(list(summary.load(way).values()))
         assert (c['good'], c['people']) == (int(good), int(people)), way
+        assert abs(100 * c['good'] / c['people'] - float(share)) < 0.051
         assert abs(c['washed'] - float(washed)) < 0.051 and abs(c['most'] - float(most)) < 0.051, way
 
 
