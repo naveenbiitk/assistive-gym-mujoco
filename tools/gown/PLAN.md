@@ -151,3 +151,36 @@ Practice with these settings: arms 15 of 16 good (13 of them people not used for
 | arms that do not stir | `robot=1,friction=true,stir=0` | the first 40 |
 
 **Marks, the same as in the fourth test:** the arms pass if at least 80 percent of the 120 are good, at least 90 percent stay within 10 N, and no part of an arm presses anyone with more than 10 N. They keep up with the ideal hands if they are good for at most 5 points fewer. Stirring counts as needed if the arms without it are worse on the same 40 people (two-sided sign test, p below 0.05).
+
+# The gown with the bib's lock (card 407)
+
+**Before:** the strap behind the neck closed by itself as soon as the corners were within 20 cm, at whatever length was left, and never opened. No robot had to close anything.
+
+**Now (`lock=1`, `lock.py`):** each upper back corner carries a 9 cm tab (7 cm in step 1) with a magnet. The hands bring the two tips together behind the neck. The magnets catch at 8 mm and hold up to 6 N each side, as on the bib.
+
+**Force limit: 15 N.** Naveen, 23 December, while this was being tuned: "Below 15 n is fine". It was 10 N. The script may now pull until 13 N presses on the person (`calm=8,stop=13`; before 4 and 9). With 9 N the hands stopped before the tips met on 3 of 7 people. The rate at 10 N is given beside it.
+
+**Step 1, ideal hands,** 36 practice people 518000-518035, true friction, Nano, all on the same people: the old strap as it was, the old strap with the same force allowed, the lock.
+**Step 2, two Sawyer arms,** the same people.
+
+**Tabs of 9 cm from step 2 on** (`tab=0.09`), 23 December, before step 2 was run: with the arms and 7 cm the tips stopped 10 and 12 mm apart on 2 of 7 people; with 9 cm both lock. The ideal hands are run with 9 cm as well.
+
+Marks, fixed before step 1 is run (the first eight of the 36 people were used to build it):
+1. The lock closes and holds for at least 90 % of the people whose sleeves are up.
+2. Good = both sleeves at least 60 % up the upper arm while held, locked, both sleeves still above the elbow all the 10 s after letting go, never more than 15 N. Not more than 5 points under the old strap with the same force allowed.
+
+**Test:** the arms, once, on 120 new people 518100-518219, when both marks are met in step 2.
+
+**Step 2 again, 23 December, 22:25, before it was run.** With the arms, mark 1 was met and mark 2 missed (83 against 94 %). Two changes: the tips meet 3 cm higher, level with the corners (`meet_up=0.03`; on four of the people the force while locking fell by 1.1 to 1.6 N), and when the tips stop coming nearer for 3 s they go half way back and try again a little higher or lower.
+Run once on 72 new practice people 518300-518371, two Sawyer arms, beside the old strap with the same force allowed. The marks stay as they are. If both are met, the test follows on 518100-518219. If not, the result is recorded and the old strap stays.
+
+## The test of the lock (written on 24 December, 00:35, before any run on these people)
+
+Step 2 on 72 people met both marks (100 % locked of those with the sleeves up; good 79 against 81 %). So the lock is tested once, with exactly this code and `robot=1,lock=1,calm=8,stop=13`, beside the old strap with the same force allowed (`robot=1,calm=8,stop=13`), true friction, two Sawyer arms.
+
+**People:** 518100-518219, 120 people nobody has run, Nano, run once.
+
+**Marks, as above:** 1. locked for at least 90 % of the people whose sleeves are up. 2. Good (limit 15 N) at most 5 points under the old strap.
+**Also reported, without a mark:** good at 10 N, how often the sleeves are not up, and every run in which a robot part presses with more than 10 N.
+
+No change to the code or the settings after this; the result is reported whatever it is.
