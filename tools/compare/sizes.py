@@ -1,6 +1,6 @@
 """People with the body sizes of real US adults in the one command: ``--sizes real`` (card 423). Without it everything is as before.
 
-Every person of the comparison keeps their number, posture, robot and measuring error; only the thickness of arms, trunk, legs, neck and shoulders changes, each to its own table
+Every person of the comparison keeps their number, height, posture, robot and measuring error; only the thickness of arms, trunk, legs, neck and shoulders changes, each to its own table
 (tools/thick_bodies/sizes.py, card 418). The body has the real shape in every task then (ASSISTIVE_BODY=real), also for the sleeves, whose usual body is made of tubes.
 """
 import os
@@ -48,6 +48,18 @@ def scene(robot, cond, person):
     return name
 
 
+def finer(step):
+    """Another physics step (s) for this process, before any scene is built; a control step stays 0.1 s."""
+    if not step:
+        return
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.bib_place import scene as bib
+    from tools.blanket_cover import scene as bed
+    DressingEnv.TIME_STEP, DressingEnv.N_SUBSTEPS = float(step), round(0.1 / float(step))
+    for s in (bib, bed):
+        s.DT, s.SUBSTEPS = float(step), round(0.1 / float(step))
+
+
 def about(person, gender):
     """What a row says about the body: how thick the person is (percentile), upper arm and waist (cm round)."""
     if chosen() != REAL or not gender:
@@ -66,7 +78,7 @@ def _make(env_id, cond, person):
 
     class Sized(variants.VariantHuman):
         def _size(self, gender):
-            self.size = BodySize(shape='real', **dict(zip(PARTS, body(person, gender))))
+            self.size = BodySize(shape='real', height_scale=height, **dict(zip(PARTS, body(person, gender))))
 
         def add_to_scene(self, spec, gender):
             self._size(gender)
@@ -75,7 +87,7 @@ def _make(env_id, cond, person):
         def bind(self, sim, gender):
             self._size(gender)
             super().bind(sim, gender)
-    base, delta = variants.base_class(env_id), {} if cond is None else cond[3]
+    base, delta, height = variants.base_class(env_id), {} if cond is None else cond[3], 1.0 if cond is None else cond[1]
 
     def make_human(cls, *a, **k):
         h = base.make_human.__func__(cls, *a, **k)

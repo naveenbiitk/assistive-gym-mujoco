@@ -21,13 +21,14 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
-FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'percentile', 'arm_cm', 'waist_cm', 'seconds')
+FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds')
 LOCKED = range(500000, 500300)                                          # for the one final test of all methods
 
 
 def one(job):
     from tools.compare import others, sizes, sleeve
     t = time.time()
+    sizes.finer(os.environ.get('ASSISTIVE_STEP'))
     if job[0] in others.TASKS:
         r = others.episode(job)
     elif job[2] == others.CAMERA:
@@ -87,6 +88,7 @@ def main():
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'")
+    a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
     a.add_argument('--out')
     a.add_argument('--summarize')
@@ -98,12 +100,12 @@ def main():
     assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
-    os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'] = a.start, '|' + a.more if a.more else ''
+    os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
     done, new = set(), not os.path.exists(a.out)
     if not new:
         with open(a.out) as f:
             R = list(csv.DictReader(f))
-        assert all((r['task'], r['sizes'], r['more']) == (a.task, a.sizes, a.more) for r in R), 'the rows in this file are of something else'
+        assert all((r['task'], r['sizes'], r['more'], r['step']) == (a.task, a.sizes, a.more, a.step) for r in R), 'the rows in this file are of something else'
         done = {(r['method'], int(r['person']), r['cond'] if a.task == 'towel' else '') for r in R}
     key = lambda j: (j[2], j[3], '') if a.task == 'sleeve on' else (j[3], j[4], j[2] if a.task == 'towel' else '')      # noqa: E731
     J = [[j for j in some if key(j) not in done and (not a.conds or j[2] in a.conds.split(';'))] for some in jobs_of(a.task, a.methods.split(';'), people)]
@@ -117,7 +119,7 @@ def main():
         if new:
             w.writeheader()
         for some in pool.imap_unordered(several, [j for j in J if j]):
-            w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes', sizes=a.sizes, more=a.more) for r in some)
+            w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes', sizes=a.sizes, more=a.more, step=a.step) for r in some)
             f.flush()
     summarize(a.out)
 
