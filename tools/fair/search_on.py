@@ -89,7 +89,7 @@ def go(a, pool, phase, methods, people):
         for r in pool.imap_unordered(run, todo, chunksize=4 if a.task.startswith('sleeve') else 1):
             w.writerow(r)
             f.flush()
-            rows.append({k: str(v) for k, v in r.items()})
+            rows.append({k: str(r.get(k, '')) for k in FIELDS})
     return rows
 
 
