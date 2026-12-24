@@ -216,7 +216,8 @@ class DressingEnv(AssistiveMujocoEnv):
         self.cloth_forces = counted_cloth_forces(contacts, d.site_xpos[self.ee_site][2])
         self.cloth_force_sum = float(np.linalg.norm(self.cloth_forces, axis=-1).sum())
         self.cloth_force_newtons = float(sum(np.linalg.norm(f) for _, _, f, _ in contacts))
-        self.robot_force_newtons = float(sum(f for _, _, _, f in self.sim.contacts(self.robot_geoms, self.human_geoms)))
+        own = self.robot_geoms if self.sleeve.holder is None else set(self.robot_geoms) | set(self.sleeve.holder.geoms)      # what it holds presses too (card #420)
+        self.robot_force_newtons = float(sum(f for _, _, _, f in self.sim.contacts(own, self.human_geoms)))
         # Bullet's reading under numSubSteps, as upstream's get_contact_points returns it
         self.robot_force_on_human = self.robot_force_newtons / self.BULLET_SUBSTEPS
         self.total_force_on_human = self.robot_force_on_human + self.cloth_force_sum

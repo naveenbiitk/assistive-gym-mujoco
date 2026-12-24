@@ -1,0 +1,31 @@
+holder,person,robot,cond,good,good15,up,peak_n,cloth_n,own_n,chair_n,steps,at,miss_mm,turn_deg,elbow_deg,gender,arm_mm,stand,error,seconds
+"wrist,front=75|stand=0",446025,Baxter,posture+,1,1,0.647,2.04,2.04,0.0,0.0,300,59,11,4,75,female,35.5,"{'room': [0.1, 0.02, 0.03], 'miss': [0.001, 0.019], 'margin': 0.23, 'stand': [0.73, -0.47, 0.92], 'tried': 33, 'score': 3.75}",,10.4
+"wrist,front=75|stand=0",446005,Baxter,elbow bends mid-pull,0,0,0.0,99.0,,,,,,,,,,,,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,11.2
+"wrist,front=75|stand=0",446020,Baxter,large,0,0,0.0,99.0,,,,,,,,,,,,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,11.6
+"wrist,front=75|stand=0",446006,Jaco,elbow bends mid-pull,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,5.5
+"wrist,front=75|stand=0",446010,Baxter,nominal,1,1,0.639,2.94,2.94,0.0,0.0,300,58,30,6,90,male,43.0,"{'room': [0.1, 0.015, 0.03], 'miss': [0.001, 0.019], 'margin': 0.18, 'stand': [0.92, -0.46, 0.92], 'tried': 16, 'score': 3.58}",,20.7
+"wrist,front=75|stand=0",446000,Baxter,posture-,0,0,0.0,99.0,,,,,,,,,,,,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,11.6
+"wrist,front=75|stand=0",446021,Jaco,large,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,5.4
+"wrist,front=75|stand=0",446015,Baxter,small,0,0,0.0,99.0,,,,,,,,,,,,InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle,11.4
+"wrist,front=75|stand=0",446001,Jaco,posture-,0,0,0.0,99.0,,,,,,,,,,,,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.2
+"wrist,front=75|stand=0",446011,Jaco,nominal,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,5.6
+"wrist,front=75|stand=0",446026,Jaco,posture+,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,5.5
+"wrist,front=75|stand=0",446016,Jaco,small,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,5.5
+"wrist,front=75|stand=0",446022,PR2,large,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,6.2
+"wrist,front=75|stand=0",446027,PR2,posture+,0,0,0.0,0.08,0.08,0.0,0.0,300,21,48,19,75,male,43.0,"{'room': [0.1, 0.023, 0.03], 'miss': [0.023, 0.18], 'margin': 0.0, 'stand': [0.78, 0.25, 0.0], 'tried': 15, 'score': np.float64(2.22)}",,8.6
+"wrist,front=75|stand=0",446007,PR2,elbow bends mid-pull,1,1,0.684,2.03,2.03,0.0,0.0,300,188,12,5,105,female,35.5,"{'room': [0.1, 0.016, 0.03], 'miss': [0.001, 0.019], 'margin': 0.05, 'stand': [0.98, 0.08, 0.0], 'tried': 28, 'score': 3.17}",,14.2
+"wrist,front=75|stand=0",446008,Panda,elbow bends mid-pull,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,0.8
+"wrist,front=75|stand=0",446023,Panda,large,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,0.5
+"wrist,front=75|stand=0",446012,PR2,nominal,1,1,0.642,2.56,2.56,0.0,0.0,300,51,15,4,71,female,35.5,"{'room': [0.1, 0.03, 0.03], 'miss': [0.001, 0.026], 'margin': 0.09, 'stand': [0.94, 0.31, 0.0], 'tried': 10, 'score': 3.29}",,11.1
+"wrist,front=75|stand=0",446013,Panda,nominal,0,0,0.0,99.0,,,,,,,,,,,,RuntimeError: no stand from which the way is in reach,0.4
+"wrist,front=75|stand=0",446002,PR2,posture-,1,1,0.634,2.94,2.94,0.0,0.0,300,52,11,5,97,female,35.5,"{'room': [0.1, 0.014, 0.01], 'miss': [0.007, 0.051], 'margin': 0.0, 'stand': [0.8, 0.48, 0.0], 'tried': 36, 'score': np.float64(2.43)}",,11.9
+"wrist,front=75|stand=0",446017,PR2,small,1,1,0.653,0.91,0.91,0.0,0.0,300,47,12,4,77,female,31.9,"{'room': [0.1, 0.023, 0.026], 'miss': [0.001, 0.019], 'margin': 0.31, 'stand': [1.28, -0.62, 0.0], 'tried': 8, 'score': 4.0}",,9.7
+"wrist,front=75|stand=0",446028,Panda,posture+,0,0,0.654,34.39,1.02,34.17,0.0,300,76,23,9,75,female,35.5,"{'room': [-0.019, -0.016, 0.03], 'miss': [0.029, 0.281], 'margin': 0.5, 'stand': [0.89, -0.5, 0.66], 'tried': 49, 'score': np.float64(-0.62)}",,11.7
+"wrist,front=75|stand=0",446003,Panda,posture-,1,1,0.65,6.0,6.0,0.0,0.0,300,64,13,6,105,female,35.5,"{'room': [0.055, 0.016, 0.002], 'miss': [0.002, 0.019], 'margin': 0.41, 'stand': [0.64, 0.03, 0.56], 'tried': 56, 'score': np.float64(2.77)}",,11.8
+"wrist,front=75|stand=0",446018,Panda,small,1,1,0.647,1.46,1.46,0.0,0.0,300,56,17,5,90,male,38.7,"{'room': [-0.015, -0.0, 0.03], 'miss': [0.016, 0.153], 'margin': 0.32, 'stand': [0.63, -0.71, 0.42], 'tried': 1, 'score': np.float64(1.25)}",,9.7
+"wrist,front=75|stand=0",446024,Sawyer,large,1,1,0.65,1.51,1.51,0.0,0.0,300,50,11,5,90,female,39.1,"{'room': [0.1, 0.013, 0.03], 'miss': [0.001, 0.02], 'margin': 0.38, 'stand': [0.86, -0.68, 0.98], 'tried': 21, 'score': np.float64(3.87)}",,9.1
+"wrist,front=75|stand=0",446014,Sawyer,nominal,1,1,0.651,1.66,1.66,0.0,0.0,300,67,13,6,90,male,43.0,"{'room': [0.1, 0.002, 0.03], 'miss': [0.003, 0.051], 'margin': 0.25, 'stand': [0.68, 0.25, 0.98], 'tried': 45, 'score': np.float64(2.95)}",,11.3
+"wrist,front=75|stand=0",446009,Sawyer,elbow bends mid-pull,1,1,0.672,3.89,3.89,0.0,0.0,300,53,21,6,105,male,43.0,"{'room': [0.1, 0.018, 0.03], 'miss': [0.001, 0.019], 'margin': 0.56, 'stand': [0.77, -0.98, 0.98], 'tried': 2, 'score': 4.0}",,20.6
+"wrist,front=75|stand=0",446004,Sawyer,posture-,1,1,0.64,5.04,5.04,0.0,0.0,300,51,11,5,105,female,35.5,"{'room': [0.1, 0.03, 0.025], 'miss': [0.001, 0.018], 'margin': 0.44, 'stand': [1.39, -0.54, 0.98], 'tried': 1, 'score': 4.0}",,10.6
+"wrist,front=75|stand=0",446019,Sawyer,small,1,1,0.639,1.56,1.56,0.0,0.0,300,51,11,5,90,male,38.7,"{'room': [0.1, 0.013, 0.03], 'miss': [0.002, 0.019], 'margin': 0.6, 'stand': [1.28, 0.12, 0.98], 'tried': 24, 'score': np.float64(3.88)}",,10.4
+"wrist,front=75|stand=0",446029,Sawyer,posture+,1,1,0.652,1.92,1.92,0.0,0.0,300,62,48,5,75,female,35.5,"{'room': [0.1, 0.029, 0.03], 'miss': [0.001, 0.021], 'margin': 0.67, 'stand': [0.81, -0.13, 0.98], 'tried': 6, 'score': 4.0}",,18.5
