@@ -197,7 +197,7 @@ def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, sp
     then ``ahead`` along the forearm, and lets go. Else the cuff's back side stays hooked behind the elbow while its top is pulled along the forearm. Nothing to do if the
     back side is already past the elbow (``past``, m along the upper arm)."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
-    s, e, w, tip = arm_line(u)
+    s, e, w, tip = told_line(u)
     ua, along = (s - e) / np.linalg.norm(s - e), (tip - e) / np.linalg.norm(tip - e)
     cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:] - e
     front = along - (along @ ua) * ua                                    # in the plane of the arm, square to the upper arm: the elbow's inside

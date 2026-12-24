@@ -54,8 +54,8 @@ def same_for_all(area, mean):
     area.head_y, area.middle, area.highest = mean['head_y'], mean['middle'], lambda before: mean['highest']
 
 
-def make_blanket(method, person, v):
-    way = blanket_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['blanket'])
+def make_blanket(method, person, v, target=None, more=''):
+    way = blanket_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['blanket'] + more)
     if method in ('fixed', 'follows', 'gives way'):
         way.update(bed_numbers(method, v))
     s = blanket.Cover(person, blanket.Way(**way))
@@ -64,8 +64,8 @@ def make_blanket(method, person, v):
     return s
 
 
-def make_towel(method, person, v):
-    target, way = target_of(person), towel_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['towel'])
+def make_towel(method, person, v, target=None, more=''):
+    target, way = target or target_of(person), towel_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['towel'] + more)
     way['length'] = way.pop('lengths', {}).get(target, towel.Way.length)
     if method in ('fixed', 'follows', 'gives way'):
         way.update(bed_numbers(method, v), evenly=False)
@@ -88,8 +88,8 @@ class SeenNeck:
         self.top = lambda x: -9.0
 
 
-def make_bib(method, person, v):
-    way = bib_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['bib'])
+def make_bib(method, person, v, target=None, more=''):
+    way = bib_run.way_of({'script': SCRIPT, 'ideal': IDEAL}.get(method, SCRIPT)['bib'] + more)
     if method in ('fixed', 'follows', 'gives way'):
         way.update(speed=v['speed'], high=v['high'], pass_by=v['beside'], down=v['down'], corridor=0.0, wrong=0.0 if method == 'fixed' else WRONG)
     s = bib.Bib(person, bib.Way(**way))
@@ -158,17 +158,20 @@ def hold_and_let_go(s, seconds=20):
     return dict(r, cover_min=min(x[0] for x in seen), head_max=max(x[1] for x in seen), head_after=max(x[1] for x in seen))
 
 
-def episode(task, method, person, change=None):
+def episode(task, method, person, change=None, target=None, more='', raw=False):
+    """``target``: the part of the body for the towel; ``more``: what the way's text gets behind it for every method, e.g. another body; ``raw``: the task's own numbers (card 423)."""
     v = numbers(task, method, change)
-    s = dict(blanket=make_blanket, towel=make_towel, bib=make_bib)[task](method, person, v)
+    s = dict(blanket=make_blanket, towel=make_towel, bib=make_bib)[task](method, person, v, target, more)
     p = s.person
-    row = dict(scene='%s, %s' % (p.posture if task == 'bib' else p.pose, target_of(person)) if task == 'towel' else p.posture if task == 'bib' else p.pose, gender=p.gender)
+    row = dict(scene='%s, %s' % (p.posture if task == 'bib' else p.pose, target or target_of(person)) if task == 'towel' else p.posture if task == 'bib' else p.pose, gender=p.gender)
     change_hands(s, method, v)
     try:
         r = hold_and_let_go(s) if method == 'nothing' else run_bib(s) if task == 'bib' else s.run()
     except RuntimeError as x:                                           # the task stops a run in which a robot is stuck
         r = dict({k + '_n': n for k, n in s.peak.items()}, error=str(x)[:120])
     r = dict(dict(error='', target_min=r.get('cover_min', 0.0)), **r)
+    if raw:
+        return dict(r, gender=p.gender, posture=row['scene'].split(',')[0])
     row.update(error=r['error'], peak_n=round(float(r['cloth_n']) + float(r['robot_person_n']), 2), cloth_n=round(float(r['cloth_n']), 2), robot_n=round(float(r['robot_person_n']), 2), place=round(float(r.get('cover_min', 0.0)), 4))
     if task == 'bib':
         row.update(good=int(bib_run.good(r, force=10.0)), neck_n=round(float(r['neck_n']), 2), face=round(float(r.get('face_max', 0.0)), 4))

@@ -48,6 +48,14 @@ def method(name, u, way, person, robot=''):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
         return Nothing(u)
+    if name.partition('|')[0] in ('one path', 'follows', 'gives way'):      # card 390
+        from tools.classic.numbers import numbers
+        from tools.classic.sleeves import PullOn
+        kind, _, change = name.replace('one path', 'fixed').partition('|')
+        return PullOn(u, person, numbers('sleeve on', kind, change), kind)
+    if name == 'ideal':                                                 # a hand in the air that knows the arm exactly: the ceiling, not a method (card 390)
+        from tools.classic.sleeves import Ceiling
+        return Ceiling(u, teacher_with(u, HAND, way + '|wrong=0', person))
     if name in ('straight', 'straight, waits'):
         return straight(u, person, 8.0 if 'waits' in name else None)
     if name.startswith('net='):
@@ -67,7 +75,8 @@ def method(name, u, way, person, robot=''):
 
 def start(robot, cond, person, name='script'):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts."""
-    env, way, size = begin(robot, cond, OURS, person, HAND)
+    from tools.compare.sizes import scene
+    env, way, size = begin(robot, scene(robot, cond, person), OURS, person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])
@@ -81,7 +90,7 @@ def episode(job, watch=None):
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
-    row = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error='')
+    row, m = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error=''), None
     try:
         env, way, size = start(robot, cond, person, name)
         u = env.unwrapped
@@ -102,5 +111,8 @@ def episode(job, watch=None):
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
+    finally:
+        if name == 'ideal' and m is not None:
+            m.hand.restore()
     row['good'], row['good15'] = (int(not row['error'] and good(row['up'], row['peak_n'], most)) for most in (10.0, 15.0))
     return row

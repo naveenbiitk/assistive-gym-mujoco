@@ -1,0 +1,96 @@
+"""People with the body sizes of real US adults in the one command: ``--sizes real`` (card 423). Without it everything is as before.
+
+Every person of the comparison keeps their number, posture, robot and measuring error; only the thickness of arms, trunk, legs, neck and shoulders changes, each to its own table
+(tools/thick_bodies/sizes.py, card 418). The body has the real shape in every task then (ASSISTIVE_BODY=real), also for the sleeves, whose usual body is made of tubes.
+"""
+import os
+
+REAL = 'real'
+PARTS = ('arms', 'trunk', 'legs', 'neck', 'shoulders')
+BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'bib': 'real', 'blanket': 'real', 'towel': 'real'}      # the usual body of each task
+
+
+def chosen():
+    return os.environ.get('ASSISTIVE_SIZES', 'usual')
+
+
+def choose(task, name):
+    """For this process and the workers it starts."""
+    assert name in ('usual', REAL)
+    os.environ['ASSISTIVE_SIZES'] = name
+    if name == REAL:
+        os.environ['ASSISTIVE_BODY'] = 'real'
+
+
+def text(task, person):
+    """What a way of the bib, the blanket or the towel gets behind it."""
+    if chosen() != REAL:
+        return ''
+    from tools.thick_bodies.sizes import body
+    if task == 'bib':
+        from tools.bib_place.scene import person as drawn
+    else:
+        from tools.blanket_cover.scene import person as drawn
+    return '|body=%s' % (body(person, drawn(person).gender),)
+
+
+def scene(robot, cond, person):
+    """The name under which the dressing scene of this person can be asked for: the posture ``cond`` as before, the body from the tables."""
+    if chosen() != REAL:
+        return cond
+    from tools.dressing_path.run import CONDS
+    from tools.tuned_script import run as script
+    name = '%s, real size %d' % (cond, person)
+    if (robot, name) not in script._ENVS:
+        CONDS[name] = (name, 'made here only', 1.0, {})                 # no other place can make this scene: it would get the usual body
+        script._ENVS.clear()
+        script._ENVS[robot, name] = _make('assistive_mujoco/Dressing%s-v0' % robot, CONDS[cond], person)
+    return name
+
+
+def about(person, gender):
+    """What a row says about the body: how thick the person is (percentile), upper arm and waist (cm round)."""
+    if chosen() != REAL or not gender:
+        return {}
+    from tools.thick_bodies.sizes import ARM, body, percentile, waist
+    b = body(person, gender)
+    return dict(percentile=round(percentile(person)), arm_cm=round(b[0] * ARM[gender], 1), waist_cm=round(waist(b[1], gender), 1))
+
+
+def _make(env_id, cond, person):
+    import gymnasium as gym
+    from assistive_mujoco.envs.env import _MODEL_CACHE as cache
+    from assistive_mujoco.envs.human_creation import BodySize
+    from tools.generalization import motion, variants
+    from tools.thick_bodies.sizes import body
+
+    class Sized(variants.VariantHuman):
+        def _size(self, gender):
+            self.size = BodySize(shape='real', **dict(zip(PARTS, body(person, gender))))
+
+        def add_to_scene(self, spec, gender):
+            self._size(gender)
+            super().add_to_scene(spec, gender)
+
+        def bind(self, sim, gender):
+            self._size(gender)
+            super().bind(sim, gender)
+    base, delta = variants.base_class(env_id), {} if cond is None else cond[3]
+
+    def make_human(cls, *a, **k):
+        h = base.make_human.__func__(cls, *a, **k)
+        return Sized(h.live_joints, h.pose, BodySize(), delta)
+    name = '%s_real_%d_%s' % (base.__name__, person, 'moves' if cond is None else cond[0].replace('+', 'P').replace('-', 'M').replace(' ', '_'))
+    for m in [m for m in cache if '_real_' in str(m[1])]:               # one person's model in memory
+        del cache[m]
+    cls = type(name, (base,), dict(make_human=classmethod(make_human), __qualname__=name, __module__=__name__))
+    if cond is not None:
+        return gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
+    usual = motion.base_class                                           # the elbow that bends during the pull
+    motion.base_class = lambda _: cls
+    try:
+        motion._CLASSES.pop((name, 'move-'), None)
+        return gym.wrappers.TimeLimit(motion.motion_class(name, 'move-')(), max_episode_steps=200)
+    finally:
+        motion.base_class = usual
+        motion._CLASSES.pop((name, 'move-'), None)

@@ -76,7 +76,8 @@ def put_on_new(robot, cond):
     return put_on
 
 
-def episode(job, watch=None):
+def episode(job, watch=None, cond=None, text=None):
+    """``cond``, ``text``: the scene and the way of taking it off from the common command instead of the body's and the way's names (card 423)."""
     from tools.compare.others import ARMS, OFF
     from tools.dressing_path.run import ROBOTS
     from tools.other_people.run import error_of
@@ -86,7 +87,7 @@ def episode(job, watch=None):
     from tools.thick_arms.hand import IdealHand
     t0, (who, _, extra) = time.time(), way.replace('after', HEEL).partition('|')
     who, ideal = who.split(' ')[0], 'ideal' in who
-    robot, cond, arm, wrong = ROBOTS[person % 5], group_of(name, person), ARMS[person // 5 % 4], error_of(person)
+    robot, cond, arm, wrong = ROBOTS[person % 5], cond or group_of(name, person), ARMS[person // 5 % 4], error_of(person)
     row = dict(body=name, way=way, person=person, robot=robot, arm=arm, error='')
     keep = off.scene, off.put_on, off.undress, off.arm_line, off.rings, off.toward
     u = hand = None
@@ -116,7 +117,7 @@ def episode(job, watch=None):
                 off.toward = lambda u, t, goal: hand.toward(goal)
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
-        r = off.episode((robot, cond, arm, OFF + ('|' + extra if extra else ''), person), watch)
+        r = off.episode((robot, cond, arm, text or OFF + ('|' + extra if extra else ''), person), watch)
         row.update({k: v for k, v in r.items() if k in FIELDS and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])

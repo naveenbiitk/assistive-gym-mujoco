@@ -2,8 +2,13 @@
 
 Every method takes the person to be 2 cm from where the person is, except 'script, exact'. Good is the task's own rule with at most 10 N on the person.
 'simple path' is the first version of each task: a fixed path from the measured places, without looking at the cloth.
+
+Card 423 adds: the simple paths of card 390 ('one path', 'follows', 'gives way') and its ideal hands ('ideal', the ceiling, not a method); the scripts repaired for thick bodies in card 418
+('script, thick bodies'); the bib's numbers from the search of card 392 ('script, searched'); the blanket by the robots' own cameras of card 394 ('script, camera'). Behind any method
+'|name=number' changes one of its numbers. Sleeve off, 'start=today' (``--start today``): today's script puts the sleeve on, for every method alike, and the garment holds it where it is.
 """
 import importlib
+import os
 
 ARMS = ('same', 'low', 'bent', 'bent and low')                          # what the person did with the arm before the sleeve comes off
 OFF = "ours|moment=True|side='outer'|around=0.1"                       # card 354; not worse than the one before: 88 against 87 % of 141 (24 December)
@@ -17,24 +22,75 @@ TASKS = {
     'towel': dict(module='tools.towel.run', share='target_min', force='cloth_n', conds=('chest', 'middle', 'lower legs'), methods={
         'simple path': 'first|wrong=0.02', 'script': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'script, exact': 'ours|chin=0.06', 'script, does not look': 'ours|chin=0.06|wrong=0.02'}),
 }
+SIMPLE = {'one path': 'fixed', 'follows': 'follows', 'gives way': 'gives way', 'ideal': 'ideal'}
+CAMERA = 'script, camera'
+
+
+def more_ways():
+    from tools.thick_bodies.off import HEEL
+    from tools.thick_bodies.run import TOWEL_2
+    return {'sleeve off': {'script, thick bodies': OFF + '|wrong=0.02|' + HEEL}, 'towel': {'script, thick bodies': TASKS['towel']['methods']['script'] + '|' + TOWEL_2},
+            'bib': {'script, searched': 'shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134'}}
+
+
+def split(task, name):
+    """(simple path or None, its changed numbers, the way's text) of a method."""
+    base, _, change = name.partition('|')
+    if base in SIMPLE:
+        return SIMPLE[base], change, ''
+    ways = {**TASKS[task]['methods'], **more_ways().get(task, {})}
+    return None, '', ways[base] + ('|' + change if change else '') if base in ways else name
 
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = TASKS[task]['methods']
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), *SIMPLE, *({CAMERA} if task == 'blanket' else ())}
     for m in methods:
-        assert m in ways or '|' in m, '%s has no method %s, only %s' % (task, m, ', '.join(ways))
+        assert m.partition('|')[0] in ways or '|' in m, '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
 
 
+def sleeve_off(robot, arm, name, person):
+    """One run with today's start (``--start today``), for the script and the simple paths alike."""
+    from tools.classic import sleeves
+    from tools.classic.numbers import numbers
+    from tools.compare.sizes import scene
+    from tools.sleeve_off import run as off
+    from tools.thick_bodies import off as thick
+    simple, change, way = split('sleeve off', name)
+    script, cond = off.undress, scene(robot, 'nominal', person)
+    if simple in ('fixed', 'follows', 'gives way'):
+        off.undress = lambda u, t, go, **kw: sleeves.pull_off(u, t, go, person, numbers('sleeve off', simple, change), simple)
+    try:
+        return thick.episode((None, 'new2 ideal|' if simple == 'ideal' else 'new2|', person), cond=cond, text=way.replace('|wrong=0.02', '') or OFF)      # the wrong place comes with this start
+    finally:
+        off.undress = script
+
+
 def episode(job):
+    from tools.compare.sizes import text
     task, robot, cond, name, person = job
-    t = TASKS[task]
-    run, way = importlib.import_module(t['module']), t['methods'].get(name, name)
-    r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way))
-    row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
+    t, more = TASKS[task], '' if task == 'sleeve off' else text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
+    run, (simple, change, way) = importlib.import_module(t['module']), split(task, name)
+    if task == 'sleeve off':
+        r = sleeve_off(robot, cond, name, person) if os.environ.get('ASSISTIVE_START') == 'today' else run.episode((robot, 'nominal', cond, way, person))
+        if r.get('start') == 'stopped':
+            r.setdefault('up_moved', '')
+    elif simple:
+        from tools.classic import beds
+        try:
+            r = beds.episode(task, simple, person, change, target=cond or None, more=more, raw=True)
+        except Exception as x:                                                                           # noqa: BLE001
+            r = dict(error='%s: %s' % (type(x).__name__, str(x)[:100]))
+    elif name == CAMERA:
+        from tools.by_sight import blanket
+        r = blanket.episode(('', '', 'camera', person), more=more)
+    else:
+        r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more))
+    row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
+               cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))

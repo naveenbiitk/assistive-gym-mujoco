@@ -87,7 +87,8 @@ class SeenArea:
         return self.now
 
 
-def episode(job, watch=None):
+def episode(job, watch=None, more=''):
+    """``more``: put behind the way's text, e.g. another body (card 423)."""
     from tools.blanket_cover import run
     from tools.blanket_cover.scene import Cover, Way, person as drawn
     _, _, name, seed = job
@@ -95,7 +96,7 @@ def episode(job, watch=None):
     p, cover, area = drawn(seed), None, None
     row = dict(robot='', cond=p.pose, method=name, person=seed, gender=p.gender, pose=p.pose, error='', good=0)
     try:
-        cover = Cover(seed, Way(**run.way_of(way)))
+        cover = Cover(seed, Way(**run.way_of(way + more)))
         if WAYS[name] is not None:
             area = cover.area = SeenArea(cover)
             real = area.real
