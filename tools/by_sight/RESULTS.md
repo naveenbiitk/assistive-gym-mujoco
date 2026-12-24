@@ -27,7 +27,7 @@ In brackets the 95 % range (Wilson). Cloth: sleeve 0.146 kg/m2, friction 0.39; b
 | Sleeve, exact / 2 cm / **camera** | 4.7 / 5.0 / **5.3 N** | 9.7 / 9.7 / **9.6** | 94 / 98 / **52** | 7 / 9 / **9** |
 | Blanket, exact / 2 cm / **camera** | 8.8 / 8.4 / **8.6 N** | 9.9 / 10.1 / **9.7** | 19 / 12 / **23** | 8 / 10 / **6** |
 
-*Without runs that never started (sleeve 2 in every way) or were stopped because a robot was stuck on the bed (blanket 1, 2, 1). The stopped blanket run by camera had 26 N. With 20 N allowed the blanket is good for 98, 98 and 97 people.*
+*Without runs that never started (sleeve 2 in every way) or were stopped because a robot was stuck on the bed (blanket 1, 2, 1). With the stopped blanket runs the highest are 23, 21 and 26 N. With 20 N allowed the blanket is good for 98, 98 and 97 people.*
 
 ## How far off the camera is
 
