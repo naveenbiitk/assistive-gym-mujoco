@@ -1,6 +1,6 @@
 """Two KUKA LBR iiwa 14 arms beside the bed take the place of the ideal hands (card #362).
 
-Same plan, same gripper, same cuff as in ``hands.py``. What changes: the gripper and the cuff sit on the flanges of two real arms, which have their real reach, joint
+Same washing, same hook, same cuff as with the ideal hands of ``hands.py``. What changes: the hook and the cuff sit on the flanges of two real arms, which have their real reach, joint
 ranges, joint speeds and motor torques, stand on the floor, and must not press on the person with any of their links. Why this arm: holding a limp arm up takes 40 to 60 N
 at the hand, more than a Franka Panda (3 kg) or a Sawyer (4 kg) may carry; this one carries 14 kg, reaches 0.82 m, feels the load in every joint, and there is a version
 of it for medical use.
@@ -21,13 +21,13 @@ STIFF = np.array([4000, 4000, 3000, 3000, 2000, 1000, 1000.0])         # Nm/rad:
 INERTIA = np.array([4.0, 4.0, 1.5, 1.5, 0.3, 0.15, 0.05])              # kg m2, roughly what each joint moves
 ROTOR = 0.05                                                           # kg m2
 CAREFUL = 0.8                                                          # of the joints' top speeds
-PAYLOAD = 1.2                                                          # kg: the gripper's motor, force sensor and mount; and the cuff's
+PAYLOAD = 1.2                                                          # kg: the hook, force sensor and mount; and the cuff's
 WASH = dict(base=(-0.879, 0.478, 1.026), long=0.075, approach=0.080, clock=1.392, turns=1, rest=(0, -0.73, 0, -1.5, 0, 0.7, 0),
             start=(1.85, -1.50, 0.53, 1.35, -0.23, -1.85, -1.15), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))
 WIDE = dict(base=(-1.066, 0.307, 1.071), long=0.18, start=(2.05, -1.48, 0.55, 1.2, -0.1, -1.8, -1.5), home=(1.0, -1.63, 0.5, 1.1, -0.2, -1.8, -1.6))           # beside a very broad person its stand is wheeled further out
 HOLD = dict(base=(-0.712, 0.775, 0.664), long=(0.22, 0.16), down=(-0.196, -0.970, -1.0), rest=(0, 0.20, 0, -1.5, 0, 0.7, 0),
             home=(-0.315, 0.712, -0.201, -1.002, -0.108, 0.392, 0.0))          # long: of the stem between flange and hand, and beside a very broad person
-UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the gripper on the flange: its y (towards the limb) is the flange's z
+UPRIGHT = np.array([[0, 0, 1], [1, 0, 0], [0, 1.0, 0]])                # the hook on the flange: its y (towards the limb) is the flange's z
 
 
 class Robot:
