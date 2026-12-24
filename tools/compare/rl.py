@@ -141,16 +141,24 @@ def layers(w, seen):
     return w['w2'] @ x + w['b2']
 
 
-def runner(pipe, number, first):
+def make(task, number, workers, n=0):
+    if task == 'sleeve on':
+        return SleeveOn(number, n=n)
+    from tools.compare.rl_two import TwoHands
+    return TwoHands(task, number, workers, n)
+
+
+def runner(pipe, number, first, task, workers):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
-    env = SleeveOn(number, n=first)
+    env = make(task, number, workers, first)
+    sees, does = env.observation_space.shape[0], env.action_space.shape[0]
     seen, new = env.reset()[0], True
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
-        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, 62), np.float32), np.zeros((n, 3), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
+        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, sees), np.float32), np.zeros((n, does), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
         for i in range(n):
-            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(3)
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(does)
             seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
             new = over or out
             if info:
@@ -192,6 +200,8 @@ def main():
     a.add_argument('--threads', type=int, default=4)
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--save', type=int, default=500_000)
+    a.add_argument('--task', default='sleeve on', help='or towel, blanket, bib: rl_two.py')
+    a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
     a = a.parse_args()
     import multiprocessing as mp
 
@@ -208,10 +218,10 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            space, self.pipes = SleeveOn(0), []
+            space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -252,7 +262,7 @@ def main():
                 env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
             with torch.no_grad():
                 O = even(S)
-                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, 62), torch.as_tensor(A.reshape(-1, 3)))
+                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, O.shape[-1]), torch.as_tensor(A.reshape(-1, A.shape[-1])))
                 V, L, last = V.reshape(n, -1), L.reshape(n, -1), self.policy.predict_values(even(np.stack(seen)))
                 for k, c in enumerate(cut):                                                               # the time was out: what would still have come
                     for t, x in c:
@@ -260,7 +270,7 @@ def main():
             for t in range(n):
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
-            env.obs_rms.update(S.reshape(-1, 62))
+            env.obs_rms.update(S.reshape(-1, S.shape[-1]))
             self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps
@@ -304,8 +314,11 @@ def main():
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
         return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
 
-    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start by chance after some 16 s
+        with torch.no_grad():
+            model.policy.action_net.bias[6] = -1.25
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
