@@ -59,6 +59,9 @@ def method(name, u, way, person):
     if name.startswith('posture='):
         from tools.posture.method import Posture                        # card 413
         return Posture(name[8:], u, way, person)
+    if name.startswith('watch='):
+        from tools.posture.watch import SleeveOn                        # card 426
+        return SleeveOn(name[6:], u, way, person)
     raise ValueError('no such method: ' + name)
 
 

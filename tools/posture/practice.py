@@ -9,7 +9,7 @@ import os
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-NEW = ('plans', 'asked', 'room', 'waits', 'asides', 'air', 'before', 'there', 'fit', 'plan_s')
+NEW = ('plans', 'asked', 'room', 'waits', 'asides', 'air', 'before', 'there', 'fit', 'plan_s', 'near', 'near_hand', 'held')
 
 
 def one(job):

@@ -150,7 +150,7 @@ class Watched(base.Off):
                 self.think(self.step, kw, '3', 1.0 + w.number)
                 self.does = does
                 if self.way is not None:                                # the walk begins again from where the hand is now, as in the plan
-                    w.pts[0] = u.sim.data.site_xpos[u.ee_site]
+                    w.pts[0] = self.u.sim.data.site_xpos[self.u.ee_site]
                     w.far, w.at = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(w.pts, axis=0), axis=1))]), 0.0
                 else:
                     self.way = way
@@ -158,6 +158,13 @@ class Watched(base.Off):
                 self.t.walks, self.t.walk = walks, walk
             finally:
                 self.busy = False
+
+    def plan(self, kw, name, mark):
+        air = super().plan(kw, name, mark)
+        if name == '3' and self.way is not None and (self.closest[0] < 0.01 or self.closest[1] < 0):      # nothing better is there: it does not go there
+            self.way = None
+            return None
+        return air
 
     def closes(self):
         """The hand closes only where the edge is: else it goes on for a while, and if it still is not there it gives up."""
@@ -202,3 +209,30 @@ class Watched(base.Off):
             return 1.0
         finally:
             del u.sleeve.release
+
+
+class SleeveOn:
+    """The same watcher over the script that puts a sleeve on. Name in the one command: ``watch=script|link=0.035|hand=0.025``. The script's clock stands while the hand is held back more than 6 cm from its path."""
+
+    def __init__(self, name, u, way, person):
+        from tools.foresee.moves import mover
+        v = dict(link=0.035, hand=0.025, soft=0.25)
+        v.update((k, float(x)) for k, x in (m.split('=') for m in name.split('|')[1:]))
+        self.u, self.t, self.log = u, mover(u, way, person), {}
+        wrong = np.broadcast_to(self.t.wrong, (3, 3))[0]
+        a = base.QuickArm(u, wrong)
+        self.watch, self.push = Watch(u, a.links, a.hand, a.person, wrong, v['link'], v['hand'], v['soft']), base.told_push(wrong)
+
+    def action(self):
+        from tools.dressing_path import aside
+        t, aside.push = self.t, self.push                               # the links go aside for the person where the robot is told, too
+        try:
+            act = t.action()
+        finally:
+            aside.push = aside.EXACT
+        act, w = self.watch(act), self.watch
+        if t.thread is None and w.changed > 0.001 and np.linalg.norm(t.last_err) > 0.06:
+            t.held += 1
+            self.log['waits'] = self.log.get('waits', 0) + 1
+        self.log.update(near=base.cm(w.least), near_hand=base.cm(w.least_hand), held=self.log.get('held', 0) + int(w.changed > 0.001))
+        return act
