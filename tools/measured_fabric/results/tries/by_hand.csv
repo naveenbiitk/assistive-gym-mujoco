@@ -1,0 +1,909 @@
+step_of_work,task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+ideal,ideal,cotton,script,446025,Baxter,posture+,1,0,0.0,9.44,9.44,0.0,300,104,female,35.5,,14.4
+ideal,ideal,cotton,script,446005,Baxter,elbow bends mid-pull,1,0,0.0,15.2,15.2,0.0,300,93,male,43.0,,16.9
+ideal,ideal,cotton,script,446020,Baxter,large,1,0,0.263,9.35,9.35,0.0,300,219,female,39.1,,18.5
+ideal,ideal,cotton,script,446010,Baxter,nominal,1,0,0.0,10.39,10.39,0.0,300,108,male,43.0,,19.4
+ideal,ideal,cotton,script,446000,Baxter,posture-,1,0,0.0,9.11,9.11,0.0,300,88,male,43.0,,15.0
+ideal,ideal,cotton,script,446015,Baxter,small,1,0,0.0,9.72,9.72,0.0,300,102,male,38.7,,16.5
+ideal,ideal,cotton,script,446006,Jaco,elbow bends mid-pull,1,0,0.0,12.08,12.08,0.0,300,91,female,35.5,,16.9
+ideal,ideal,cotton,script,446011,Jaco,nominal,1,0,0.0,1.61,1.61,0.0,300,70,male,43.0,,12.7
+ideal,ideal,cotton,script,446021,Jaco,large,1,0,0.0,10.52,10.52,0.0,300,94,male,47.3,,24.4
+ideal,ideal,cotton,script,446001,Jaco,posture-,1,0,0.0,9.37,9.37,0.0,300,163,male,43.0,,18.0
+ideal,ideal,cotton,script,446016,Jaco,small,1,0,0.0,4.0,4.0,0.0,300,108,female,31.9,,12.8
+ideal,ideal,cotton,script,446007,PR2,elbow bends mid-pull,1,0,0.0,10.82,10.82,0.0,300,87,female,35.5,,12.7
+ideal,ideal,cotton,script,446022,PR2,large,1,0,0.0,9.53,9.53,0.0,300,114,female,39.1,,13.3
+ideal,ideal,cotton,script,446012,PR2,nominal,1,0,0.675,10.01,10.01,0.0,300,153,female,35.5,,15.9
+ideal,ideal,cotton,script,446027,PR2,posture+,1,0,0.195,9.45,9.45,0.0,300,103,male,43.0,,16.7
+ideal,ideal,cotton,script,446026,Jaco,posture+,1,0,0.25,10.11,10.11,0.0,300,294,male,43.0,,40.4
+ideal,ideal,cotton,script,446002,PR2,posture-,1,0,0.0,2.99,2.99,0.0,300,58,female,35.5,,10.9
+ideal,ideal,cotton,script,446017,PR2,small,1,0,0.706,10.91,10.91,0.0,300,153,female,31.9,,15.4
+ideal,ideal,cotton,script,446008,Panda,elbow bends mid-pull,1,0,0.0,12.8,12.8,0.0,300,91,male,43.0,,15.8
+ideal,ideal,cotton,script,446023,Panda,large,1,0,0.257,9.54,9.54,0.0,300,128,female,39.1,,18.0
+ideal,ideal,cotton,script,446028,Panda,posture+,1,0,0.0,8.2,8.2,0.0,300,105,female,35.5,,12.8
+ideal,ideal,cotton,script,446003,Panda,posture-,1,0,0.0,9.15,9.15,0.0,300,78,female,35.5,,16.7
+ideal,ideal,cotton,script,446018,Panda,small,1,0,0.258,9.3,9.3,0.0,300,189,male,38.7,,17.8
+ideal,ideal,cotton,script,446013,Panda,nominal,1,0,0.234,11.25,11.25,0.0,300,206,male,43.0,,36.7
+ideal,ideal,cotton,script,446024,Sawyer,large,1,0,0.0,8.13,8.13,0.0,300,101,female,39.1,,13.0
+ideal,ideal,cotton,script,446009,Sawyer,elbow bends mid-pull,1,0,0.0,15.54,15.54,0.0,300,89,male,43.0,,21.1
+ideal,ideal,cotton,script,446014,Sawyer,nominal,1,0,0.0,9.74,9.74,0.0,300,124,male,43.0,,17.4
+ideal,ideal,cotton,script,446004,Sawyer,posture-,1,0,0.0,9.36,9.36,0.0,300,76,female,35.5,,13.5
+ideal,ideal,cotton,script,446019,Sawyer,small,1,0,0.328,10.04,10.04,0.0,300,115,male,38.7,,17.8
+ideal,ideal,cotton,script,446029,Sawyer,posture+,1,0,0.677,11.72,11.72,0.0,300,110,female,35.5,,30.3
+ideal,ideal,"cotton,fine=2",script,446016,Jaco,small,1,0,0.0,6.27,6.27,0.0,300,110,female,31.9,,99.1
+ideal,ideal,"cotton,fine=2",script,446015,Baxter,small,1,0,0.0,8.36,8.36,0.0,300,151,male,38.7,,102.2
+ideal,ideal,"cotton,fine=2",script,446011,Jaco,nominal,1,0,0.668,11.01,11.01,0.0,300,153,male,43.0,,116.9
+ideal,ideal,"cotton,fine=2",script,446012,PR2,nominal,1,0,0.0,8.2,8.2,0.0,300,110,female,35.5,,97.9
+ideal,ideal,usual,script,446020,Baxter,large,1,1,0.695,4.36,4.36,0.0,300,123,female,39.1,,5.9
+ideal,ideal,usual,script,446025,Baxter,posture+,1,1,0.662,3.93,3.93,0.0,300,123,female,35.5,,5.9
+ideal,ideal,usual,script,446010,Baxter,nominal,1,1,0.701,5.3,5.3,0.0,300,124,male,43.0,,7.0
+ideal,ideal,usual,script,446005,Baxter,elbow bends mid-pull,1,1,0.715,8.15,8.15,0.0,300,113,male,43.0,,7.7
+ideal,ideal,usual,script,446015,Baxter,small,1,1,0.671,1.75,1.75,0.0,300,123,male,38.7,,4.0
+ideal,ideal,usual,script,446000,Baxter,posture-,1,1,0.818,9.03,9.03,0.0,300,110,male,43.0,,7.6
+ideal,ideal,usual,script,446006,Jaco,elbow bends mid-pull,1,1,0.725,7.7,7.7,0.0,300,107,female,35.5,,7.1
+ideal,ideal,usual,script,446011,Jaco,nominal,1,1,0.669,1.99,1.99,0.0,300,114,male,43.0,,4.5
+ideal,ideal,usual,script,446021,Jaco,large,1,1,0.72,7.56,7.56,0.0,300,124,male,47.3,,7.8
+ideal,ideal,usual,script,446016,Jaco,small,1,1,0.67,1.16,1.16,0.0,300,143,female,31.9,,4.6
+ideal,ideal,usual,script,446001,Jaco,posture-,1,1,0.672,9.42,9.42,0.0,300,111,male,43.0,,6.7
+ideal,ideal,usual,script,446026,Jaco,posture+,1,1,0.685,4.76,4.76,0.0,300,124,male,43.0,,7.5
+ideal,ideal,usual,script,446007,PR2,elbow bends mid-pull,1,1,0.715,6.88,6.88,0.0,300,108,female,35.5,,6.4
+ideal,ideal,usual,script,446022,PR2,large,1,1,0.657,3.85,3.85,0.0,300,143,female,39.1,,4.9
+ideal,ideal,usual,script,446027,PR2,posture+,1,1,0.684,4.69,4.69,0.0,300,143,male,43.0,,5.3
+ideal,ideal,usual,script,446012,PR2,nominal,1,1,0.687,2.61,2.61,0.0,300,124,female,35.5,,5.7
+ideal,ideal,usual,script,446002,PR2,posture-,1,1,0.712,7.72,7.72,0.0,300,109,female,35.5,,6.5
+ideal,ideal,usual,script,446017,PR2,small,1,1,0.696,2.78,2.78,0.0,300,114,female,31.9,,4.9
+ideal,ideal,usual,script,446008,Panda,elbow bends mid-pull,1,1,0.71,8.85,8.85,0.0,300,109,male,43.0,,7.0
+ideal,ideal,usual,script,446023,Panda,large,1,1,0.68,3.64,3.64,0.0,300,114,female,39.1,,6.7
+ideal,ideal,usual,script,446013,Panda,nominal,1,1,0.683,4.15,4.15,0.0,300,144,male,43.0,,6.3
+ideal,ideal,usual,script,446028,Panda,posture+,1,1,0.668,4.5,4.5,0.0,300,124,female,35.5,,6.2
+ideal,ideal,usual,script,446018,Panda,small,1,1,0.682,1.55,1.55,0.0,300,123,male,38.7,,5.3
+ideal,ideal,usual,script,446024,Sawyer,large,1,1,0.681,1.3,1.3,0.0,300,123,female,39.1,,4.0
+ideal,ideal,usual,script,446003,Panda,posture-,1,1,0.734,7.36,7.36,0.0,300,110,female,35.5,,7.7
+ideal,ideal,usual,script,446014,Sawyer,nominal,1,1,0.703,4.99,4.99,0.0,300,124,male,43.0,,4.4
+ideal,ideal,usual,script,446009,Sawyer,elbow bends mid-pull,1,1,0.736,9.44,9.44,0.0,300,121,male,43.0,,9.0
+ideal,ideal,usual,script,446029,Sawyer,posture+,1,1,0.671,3.05,3.05,0.0,300,124,female,35.5,,5.0
+ideal,ideal,usual,script,446004,Sawyer,posture-,1,1,0.707,7.78,7.78,0.0,300,107,female,35.5,,5.9
+ideal,ideal,usual,script,446019,Sawyer,small,1,1,0.669,1.42,1.42,0.0,300,123,male,38.7,,4.2
+ideal,ideal,"usual,discrete",script,446025,Baxter,posture+,1,1,0.721,5.32,5.32,0.0,300,123,female,35.5,,5.9
+ideal,ideal,"usual,discrete",script,446020,Baxter,large,1,1,0.698,7.62,7.62,0.0,300,124,female,39.1,,5.9
+ideal,ideal,"usual,discrete",script,446015,Baxter,small,1,1,0.667,5.47,5.47,0.0,300,154,male,38.7,,5.3
+ideal,ideal,"usual,discrete",script,446005,Baxter,elbow bends mid-pull,1,0,0.278,9.47,9.47,0.0,300,98,male,43.0,,11.8
+ideal,ideal,"usual,discrete",script,446010,Baxter,nominal,1,1,0.727,6.3,6.3,0.0,300,124,male,43.0,,12.1
+ideal,ideal,"usual,discrete",script,446000,Baxter,posture-,1,0,0.265,9.17,9.17,0.0,300,161,male,43.0,,10.5
+ideal,ideal,"usual,discrete",script,446011,Jaco,nominal,1,1,0.706,4.37,4.37,0.0,300,134,male,43.0,,6.7
+ideal,ideal,"usual,discrete",script,446006,Jaco,elbow bends mid-pull,1,0,0.393,9.77,9.77,0.0,300,189,female,35.5,,10.3
+ideal,ideal,"usual,discrete",script,446016,Jaco,small,1,1,0.671,2.96,2.96,0.0,300,123,female,31.9,,5.4
+ideal,ideal,"usual,discrete",script,446021,Jaco,large,1,0,0.276,10.36,10.36,0.0,300,106,male,47.3,,16.0
+ideal,ideal,"usual,discrete",script,446001,Jaco,posture-,1,0,0.293,9.33,9.33,0.0,300,93,male,43.0,,10.4
+ideal,ideal,"usual,discrete",script,446026,Jaco,posture+,1,1,0.681,7.35,7.35,0.0,300,116,male,43.0,,13.8
+ideal,ideal,"usual,discrete",script,446022,PR2,large,1,1,0.677,6.19,6.19,0.0,300,144,female,39.1,,6.3
+ideal,ideal,"usual,discrete",script,446012,PR2,nominal,1,1,0.696,5.0,5.0,0.0,300,124,female,35.5,,5.2
+ideal,ideal,"usual,discrete",script,446007,PR2,elbow bends mid-pull,1,0,0.338,9.19,9.19,0.0,300,154,female,35.5,,10.3
+ideal,ideal,"usual,discrete",script,446027,PR2,posture+,1,1,0.683,7.64,7.64,0.0,300,133,male,43.0,,9.0
+ideal,ideal,"usual,discrete",script,446017,PR2,small,1,1,0.679,4.96,4.96,0.0,300,123,female,31.9,,5.5
+ideal,ideal,"usual,discrete",script,446002,PR2,posture-,1,0,0.46,9.51,9.51,0.0,300,287,female,35.5,,10.4
+ideal,ideal,"usual,discrete",script,446023,Panda,large,1,1,0.664,5.97,5.97,0.0,300,124,female,39.1,,10.1
+ideal,ideal,"usual,discrete",script,446008,Panda,elbow bends mid-pull,1,0,0.252,9.15,9.15,0.0,300,95,male,43.0,,12.4
+ideal,ideal,"usual,discrete",script,446028,Panda,posture+,1,1,0.673,6.27,6.27,0.0,300,124,female,35.5,,7.3
+ideal,ideal,"usual,discrete",script,446013,Panda,nominal,1,1,0.683,7.94,7.94,0.0,300,144,male,43.0,,14.8
+ideal,ideal,"usual,discrete",script,446018,Panda,small,1,1,0.822,6.45,6.45,0.0,300,162,male,38.7,,7.3
+ideal,ideal,"usual,discrete",script,446024,Sawyer,large,1,1,0.72,3.4,3.4,0.0,300,124,female,39.1,,5.0
+ideal,ideal,"usual,discrete",script,446003,Panda,posture-,1,0,0.388,10.22,10.22,0.0,300,125,female,35.5,,12.6
+ideal,ideal,"usual,discrete",script,446014,Sawyer,nominal,1,1,0.716,5.2,5.2,0.0,300,134,male,43.0,,5.3
+ideal,ideal,"usual,discrete",script,446009,Sawyer,elbow bends mid-pull,1,0,0.285,9.91,9.91,0.0,300,93,male,43.0,,15.2
+ideal,ideal,"usual,discrete",script,446019,Sawyer,small,1,1,0.671,5.74,5.74,0.0,300,124,male,38.7,,6.8
+ideal,ideal,"usual,discrete",script,446029,Sawyer,posture+,1,1,0.654,5.12,5.12,0.0,300,124,female,35.5,,11.2
+ideal,ideal,"usual,discrete",script,446004,Sawyer,posture-,1,0,0.385,9.43,9.43,0.0,300,283,female,35.5,,9.7
+paths_a,ideal,cotton,script|shift=0.25|higher=0.06,446010,Baxter,nominal,1,0,0.0,11.94,11.94,0.0,300,98,male,43.0,,23.8
+paths_a,ideal,cotton,script|shift=0.25,446010,Baxter,nominal,1,0,0.268,10.98,10.98,0.0,300,134,male,43.0,,28.4
+paths_a,ideal,cotton,script|hold=9.5|ease=0,446010,Baxter,nominal,1,0,0.0,11.63,11.63,0.0,300,118,male,43.0,,18.7
+paths,ideal,cotton,script|shift=-0.2,446010,Baxter,nominal,1,0,0.0,14.02,14.02,0.0,300,142,male,43.0,,34.3
+paths,ideal,cotton,script|shift=-0.1,446010,Baxter,nominal,1,0,0.0,15.76,15.76,0.0,300,142,male,43.0,,36.3
+paths,ideal,cotton,script|shift=0,446010,Baxter,nominal,1,0,0.688,13.25,13.25,0.0,300,142,male,43.0,,41.0
+paths,ideal,cotton,script|shift=0,446015,Baxter,small,1,0,0.362,13.1,13.1,0.0,300,274,male,38.7,,23.1
+paths,ideal,cotton,script|shift=-0.1,446015,Baxter,small,1,0,0.0,13.04,13.04,0.0,300,142,male,38.7,,23.2
+paths,ideal,cotton,script|shift=-0.2|higher=0.05,446010,Baxter,nominal,1,0,0.0,13.29,13.29,0.0,300,134,male,43.0,,31.0
+paths,ideal,cotton,script|shift=-0.2|higher=0.05,446015,Baxter,small,1,0,0.0,10.11,10.11,0.0,300,142,male,38.7,,18.5
+paths,ideal,cotton,script|shift=-0.2,446015,Baxter,small,1,0,0.0,10.46,10.46,0.0,300,142,male,38.7,,23.3
+paths,ideal,cotton,script|shift=0,446011,Jaco,nominal,1,0,0.0,1.18,1.18,0.0,300,74,male,43.0,,20.2
+paths,ideal,cotton,script|shift=-0.2,446011,Jaco,nominal,1,0,0.0,0.84,0.84,0.0,300,77,male,43.0,,20.8
+paths,ideal,cotton,script|shift=-0.1,446011,Jaco,nominal,1,0,0.0,1.04,1.04,0.0,300,73,male,43.0,,21.2
+paths,ideal,cotton,script|shift=-0.2|higher=0.05,446011,Jaco,nominal,1,0,0.0,0.49,0.49,0.0,300,66,male,43.0,,18.8
+paths,ideal,cotton,script|shift=0,446012,PR2,nominal,1,1,0.668,4.77,4.77,0.0,300,154,female,35.5,,19.1
+paths,ideal,cotton,script|shift=-0.1,446012,PR2,nominal,1,0,0.684,10.36,10.36,0.0,300,172,female,35.5,,18.8
+paths,ideal,cotton,script|shift=-0.2,446012,PR2,nominal,1,0,0.4,9.8,9.8,0.0,300,212,female,35.5,,20.6
+paths,ideal,cotton,script|shift=-0.2|higher=0.05,446012,PR2,nominal,1,0,0.0,9.61,9.61,0.0,300,197,female,35.5,,22.9
+paths,ideal,cotton,script|shift=0,446013,Panda,nominal,1,0,0.528,12.79,12.79,0.0,300,203,male,43.0,,43.1
+paths,ideal,cotton,script|shift=-0.1,446013,Panda,nominal,1,0,0.0,12.34,12.34,0.0,300,142,male,43.0,,46.3
+a1,ideal,cotton,around,446015,Baxter,small,1,0,0.0,8.96,8.96,0.0,300,68,male,38.7,,33.2
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446010,Baxter,nominal,1,0,0.0,15.54,15.54,0.0,300,70,male,43.0,,42.9
+a1,ideal,cotton,around,446010,Baxter,nominal,1,0,0.0,14.02,14.02,0.0,300,66,male,43.0,,49.0
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446015,Baxter,small,1,0,0.0,9.73,9.73,0.0,300,160,male,38.7,,23.6
+a1,ideal,cotton,around,446011,Jaco,nominal,1,0,0.0,7.73,7.73,0.0,300,76,male,43.0,,31.1
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446011,Jaco,nominal,1,0,0.0,9.83,9.83,0.0,300,130,male,43.0,,26.4
+a1,ideal,cotton,around,446012,PR2,nominal,1,0,0.0,7.75,7.75,0.0,300,60,female,35.5,,22.3
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446012,PR2,nominal,1,0,0.0,8.28,8.28,0.0,300,62,female,35.5,,24.7
+a1,ideal,cotton,around,446014,Sawyer,nominal,1,0,0.0,9.85,9.85,0.0,300,203,male,43.0,,23.6
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446013,Panda,nominal,1,0,0.0,10.01,10.01,0.0,300,117,male,43.0,,48.0
+a1,ideal,cotton,around,446013,Panda,nominal,1,0,0.0,9.56,9.56,0.0,300,61,male,43.0,,58.1
+a1,ideal,cotton,around|corner=0.02|up=0.04|up2=0.0,446014,Sawyer,nominal,1,0,0.0,11.47,11.47,0.0,300,146,male,43.0,,20.9
+a1,ideal,"cotton,hoop=90",around,446015,Baxter,small,1,0,0.0,10.07,10.07,0.0,300,79,male,38.7,,26.1
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446010,Baxter,nominal,1,0,0.0,18.83,18.83,0.0,300,250,male,43.0,,26.8
+a1,ideal,"cotton,hoop=90",around,446010,Baxter,nominal,1,0,0.0,16.42,16.42,0.0,300,190,male,43.0,,29.1
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446015,Baxter,small,1,0,0.0,16.83,16.83,0.0,300,78,male,38.7,,27.7
+a1,ideal,"cotton,hoop=90",around,446011,Jaco,nominal,1,0,0.0,10.2,10.2,0.0,300,135,male,43.0,,27.1
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446011,Jaco,nominal,1,0,0.0,10.21,10.21,0.0,300,300,male,43.0,,26.8
+a1,ideal,"cotton,hoop=90",around,446012,PR2,nominal,1,0,0.0,8.45,8.45,0.0,300,73,female,35.5,,27.6
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446012,PR2,nominal,1,0,0.0,10.58,10.58,0.0,300,67,female,35.5,,28.6
+a1,ideal,"cotton,hoop=90",around,446013,Panda,nominal,1,0,0.0,13.76,13.76,0.0,300,152,male,43.0,,36.6
+a1,ideal,"cotton,hoop=90",around,446014,Sawyer,nominal,1,0,0.0,10.21,10.21,0.0,300,104,male,43.0,,24.5
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446014,Sawyer,nominal,1,0,0.0,14.8,14.8,0.0,300,71,male,43.0,,23.2
+a1,ideal,"cotton,hoop=90",around|corner=0.02|up=0.04|up2=0.0,446013,Panda,nominal,1,0,0.0,15.33,15.33,0.0,300,120,male,43.0,,38.0
+a2,ideal,cotton,around,446015,Baxter,small,1,0,0.0,8.98,8.98,0.0,300,75,male,38.7,,27.9
+a2,ideal,cotton,around,446012,PR2,nominal,1,0,0.0,9.55,9.55,0.0,300,66,female,35.5,,29.1
+a2,ideal,cotton,around,446011,Jaco,nominal,1,0,0.0,32.82,32.82,0.0,300,220,male,43.0,,37.1
+a2,ideal,cotton,around,446010,Baxter,nominal,1,0,0.0,14.05,14.05,0.0,300,74,male,43.0,,44.8
+a2,ideal,cotton,around,446014,Sawyer,nominal,1,0,0.0,9.41,9.41,0.0,300,70,male,43.0,,16.5
+a2,ideal,cotton,around,446013,Panda,nominal,1,0,0.0,11.92,11.92,0.0,300,69,male,43.0,,41.2
+a2,ideal,"cotton,hoop=90",around,446015,Baxter,small,1,1,0.673,5.6,5.6,0.0,300,90,male,38.7,,12.9
+a2,ideal,"cotton,hoop=90",around,446012,PR2,nominal,1,1,0.688,3.5,3.5,0.0,300,51,female,35.5,,13.5
+a2,ideal,"cotton,hoop=90",around,446011,Jaco,nominal,1,0,0.0,7.64,7.64,0.0,300,67,male,43.0,,16.3
+a2,ideal,"cotton,hoop=90",around,446010,Baxter,nominal,1,1,0.682,7.37,7.37,0.0,300,64,male,43.0,,23.0
+a2,ideal,"cotton,hoop=90",around,446014,Sawyer,nominal,1,1,0.697,4.81,4.81,0.0,300,52,male,43.0,,14.0
+a2,ideal,"cotton,hoop=90",around,446013,Panda,nominal,1,1,0.668,6.42,6.42,0.0,300,79,male,43.0,,33.8
+a3,ideal,"cotton,hoop=90",around,446025,Baxter,posture+,1,1,0.671,2.64,2.64,0.0,300,45,female,35.5,,13.8
+a3,ideal,"cotton,hoop=90",around,446020,Baxter,large,1,0,0.292,7.64,7.64,0.0,300,64,female,39.1,,15.8
+a3,ideal,"cotton,hoop=90",around,446005,Baxter,elbow bends mid-pull,1,0,0.0,7.32,7.32,0.0,300,240,male,43.0,,16.6
+a3,ideal,"cotton,hoop=90",around,446015,Baxter,small,1,1,0.673,5.6,5.6,0.0,300,90,male,38.7,,12.4
+a3,ideal,"cotton,hoop=90",around,446010,Baxter,nominal,1,1,0.682,7.37,7.37,0.0,300,64,male,43.0,,30.6
+a3,ideal,"cotton,hoop=90",around,446000,Baxter,posture-,1,0,0.0,7.97,7.97,0.0,300,76,male,43.0,,17.4
+a3,ideal,"cotton,hoop=90",around,446006,Jaco,elbow bends mid-pull,1,1,0.701,3.65,3.65,0.0,300,101,female,35.5,,18.3
+a3,ideal,"cotton,hoop=90",around,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,18.9
+a3,ideal,"cotton,hoop=90",around,446011,Jaco,nominal,1,0,0.0,7.64,7.64,0.0,300,67,male,43.0,,21.4
+a3,ideal,"cotton,hoop=90",around,446001,Jaco,posture-,1,0,0.0,7.82,7.82,0.0,300,67,male,43.0,,18.3
+a3,ideal,"cotton,hoop=90",around,446021,Jaco,large,1,1,0.727,8.24,8.24,0.0,300,93,male,47.3,,37.2
+a3,ideal,"cotton,hoop=90",around,446016,Jaco,small,1,1,0.698,3.04,3.04,0.0,300,46,female,31.9,,16.9
+a3,ideal,"cotton,hoop=90",around,446007,PR2,elbow bends mid-pull,1,1,0.703,3.1,3.1,0.0,300,47,female,35.5,,16.0
+a3,ideal,"cotton,hoop=90",around,446022,PR2,large,1,1,0.68,7.63,7.63,0.0,300,73,female,39.1,,14.8
+a3,ideal,"cotton,hoop=90",around,446027,PR2,posture+,1,1,0.676,5.64,5.64,0.0,300,53,male,43.0,,9.8
+a3,ideal,"cotton,hoop=90",around,446012,PR2,nominal,1,1,0.688,3.5,3.5,0.0,300,51,female,35.5,,11.7
+a3,ideal,"cotton,hoop=90",around,446017,PR2,small,1,1,0.683,2.65,2.65,0.0,300,69,female,31.9,,11.6
+a3,ideal,"cotton,hoop=90",around,446002,PR2,posture-,1,0,0.0,10.73,10.73,0.0,300,296,female,35.5,,18.9
+a3,ideal,"cotton,hoop=90",around,446023,Panda,large,1,1,0.69,6.66,6.66,0.0,300,60,female,39.1,,13.6
+a3,ideal,"cotton,hoop=90",around,446028,Panda,posture+,1,1,0.7,2.02,2.02,0.0,300,44,female,35.5,,13.7
+a3,ideal,"cotton,hoop=90",around,446008,Panda,elbow bends mid-pull,1,0,0.0,7.36,7.36,0.0,300,65,male,43.0,,24.5
+a3,ideal,"cotton,hoop=90",around,446003,Panda,posture-,1,1,0.606,7.46,7.46,0.0,300,124,female,35.5,,16.4
+a3,ideal,"cotton,hoop=90",around,446013,Panda,nominal,1,1,0.668,6.42,6.42,0.0,300,79,male,43.0,,32.8
+a3,ideal,"cotton,hoop=90",around,446018,Panda,small,1,1,0.689,4.94,4.94,0.0,300,53,male,38.7,,16.4
+a3,ideal,"cotton,hoop=90",around,446014,Sawyer,nominal,1,1,0.697,4.81,4.81,0.0,300,52,male,43.0,,11.8
+a3,ideal,"cotton,hoop=90",around,446024,Sawyer,large,1,0,0.0,7.63,7.63,0.0,300,64,female,39.1,,17.5
+a3,ideal,"cotton,hoop=90",around,446009,Sawyer,elbow bends mid-pull,1,0,0.587,7.52,7.52,0.0,300,109,male,43.0,,32.7
+a3,ideal,"cotton,hoop=90",around,446029,Sawyer,posture+,1,1,0.684,5.34,5.34,0.0,300,48,female,35.5,,21.4
+a3,ideal,"cotton,hoop=90",around,446019,Sawyer,small,1,1,0.684,5.07,5.07,0.0,300,51,male,38.7,,15.2
+a3,ideal,"cotton,hoop=90",around,446004,Sawyer,posture-,1,1,0.679,6.64,6.64,0.0,300,90,female,35.5,,17.5
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446020,Baxter,large,1,1,0.692,7.12,7.12,0.0,300,58,female,39.1,,13.0
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446005,Baxter,elbow bends mid-pull,1,0,0.577,14.42,14.42,0.0,300,57,male,43.0,,15.7
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446005,Baxter,elbow bends mid-pull,1,0,0.507,11.53,11.53,0.0,300,118,male,43.0,,18.7
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446005,Baxter,elbow bends mid-pull,1,0,0.632,12.92,12.92,0.0,300,58,male,43.0,,20.1
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446020,Baxter,large,1,0,0.58,10.2,10.2,0.0,300,57,female,39.1,,17.9
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446020,Baxter,large,1,1,0.673,8.43,8.43,0.0,300,86,female,39.1,,18.1
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446000,Baxter,posture-,1,0,0.519,15.65,15.65,0.0,300,69,male,43.0,,20.9
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446000,Baxter,posture-,1,0,0.515,13.2,13.2,0.0,300,69,male,43.0,,21.7
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446000,Baxter,posture-,1,0,0.673,15.95,15.95,0.0,300,67,male,43.0,,23.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446011,Jaco,nominal,1,0,0.695,13.26,13.26,0.0,300,55,male,43.0,,23.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446011,Jaco,nominal,1,0,0.634,14.32,14.32,0.0,300,63,male,43.0,,19.1
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446011,Jaco,nominal,1,0,0.678,12.95,12.95,0.0,300,62,male,43.0,,17.0
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,14.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,12.6
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,15.8
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446001,Jaco,posture-,1,0,0.0,14.23,14.23,0.0,300,62,male,43.0,,17.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446001,Jaco,posture-,1,0,0.545,12.49,12.49,0.0,300,64,male,43.0,,20.1
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446001,Jaco,posture-,1,0,0.598,10.71,10.71,0.0,300,61,male,43.0,,20.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446002,PR2,posture-,1,0,0.521,11.93,11.93,0.0,300,298,female,35.5,,18.2
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446002,PR2,posture-,1,0,0.477,10.99,10.99,0.0,300,68,female,35.5,,16.7
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446008,Panda,elbow bends mid-pull,1,0,0.0,22.45,22.45,0.0,300,282,male,43.0,,19.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446008,Panda,elbow bends mid-pull,1,0,0.525,12.02,12.02,0.0,300,58,male,43.0,,18.5
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446008,Panda,elbow bends mid-pull,1,0,0.549,15.49,15.49,0.0,300,56,male,43.0,,21.2
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446002,PR2,posture-,1,0,0.468,17.36,17.36,0.0,300,219,female,35.5,,26.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446024,Sawyer,large,1,0,0.273,12.59,12.59,0.0,300,55,female,39.1,,16.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0,446009,Sawyer,elbow bends mid-pull,1,0,0.571,18.25,18.25,0.0,300,99,male,43.0,,27.3
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446009,Sawyer,elbow bends mid-pull,1,0,0.0,14.62,14.62,0.0,300,65,male,43.0,,31.5
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446009,Sawyer,elbow bends mid-pull,1,0,0.526,12.57,12.57,0.0,300,55,male,43.0,,29.1
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=-0.02|up2=-0.02,446024,Sawyer,large,1,1,0.69,7.95,7.95,0.0,300,62,female,39.1,,14.6
+a4,ideal,"cotton,hoop=90",around|corner=0.02|up=0|up2=0|soft=5|hard=9,446024,Sawyer,large,1,0,0.678,11.06,11.06,0.0,300,55,female,39.1,,16.1
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446025,Baxter,posture+,1,0,0.646,10.34,10.34,0.0,300,94,female,35.5,,12.5
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446005,Baxter,elbow bends mid-pull,1,1,0.674,6.24,6.24,0.0,300,101,male,43.0,,16.0
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446020,Baxter,large,1,1,0.668,7.37,7.37,0.0,300,235,female,39.1,,16.3
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446010,Baxter,nominal,1,0,0.591,8.33,8.33,0.0,300,124,male,43.0,,23.1
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446000,Baxter,posture-,1,1,0.671,5.77,5.77,0.0,300,106,male,43.0,,12.1
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446015,Baxter,small,1,1,0.626,8.41,8.41,0.0,300,84,male,38.7,,16.3
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446006,Jaco,elbow bends mid-pull,1,1,0.676,8.79,8.79,0.0,300,89,female,35.5,,16.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446011,Jaco,nominal,1,1,0.661,7.55,7.55,0.0,300,103,male,43.0,,18.0
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446021,Jaco,large,1,0,0.683,10.67,10.67,0.0,300,141,male,47.3,,30.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446001,Jaco,posture-,1,1,0.673,7.12,7.12,0.0,300,97,male,43.0,,21.8
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446026,Jaco,posture+,1,0,0.649,11.14,11.14,0.0,300,180,male,43.0,,28.8
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446016,Jaco,small,1,0,0.556,11.43,11.43,0.0,300,209,female,31.9,,19.2
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446022,PR2,large,1,1,0.617,8.84,8.84,0.0,300,93,female,39.1,,14.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446007,PR2,elbow bends mid-pull,1,1,0.665,8.77,8.77,0.0,300,88,female,35.5,,18.0
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446027,PR2,posture+,1,1,0.656,8.55,8.55,0.0,300,101,male,43.0,,12.3
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446012,PR2,nominal,1,1,0.623,8.36,8.36,0.0,300,228,female,35.5,,14.9
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446002,PR2,posture-,1,1,0.67,5.95,5.95,0.0,300,186,female,35.5,,16.1
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446017,PR2,small,1,0,0.528,10.83,10.83,0.0,300,90,female,31.9,,18.5
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446023,Panda,large,1,1,0.667,6.52,6.52,0.0,300,94,female,39.1,,16.1
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446008,Panda,elbow bends mid-pull,1,1,0.669,7.08,7.08,0.0,300,202,male,43.0,,20.6
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446028,Panda,posture+,1,0,0.645,11.13,11.13,0.0,300,95,female,35.5,,15.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446003,Panda,posture-,1,1,0.651,8.48,8.48,0.0,300,91,female,35.5,,14.6
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446018,Panda,small,1,1,0.611,7.59,7.59,0.0,300,233,male,38.7,,18.5
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446013,Panda,nominal,1,0,0.589,9.68,9.68,0.0,300,287,male,43.0,,33.0
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446024,Sawyer,large,1,1,0.678,6.72,6.72,0.0,300,98,female,39.1,,14.2
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446014,Sawyer,nominal,1,1,0.611,7.87,7.87,0.0,300,97,male,43.0,,17.5
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446009,Sawyer,elbow bends mid-pull,1,1,0.673,6.66,6.66,0.0,300,97,male,43.0,,29.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446004,Sawyer,posture-,1,1,0.68,5.74,5.74,0.0,300,97,female,35.5,,14.6
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446029,Sawyer,posture+,1,0,0.606,14.8,14.8,0.0,300,91,female,35.5,,23.4
+b1,ideal,"cotton,hoop=90,side",around|corner=0.03|up=0.0|up2=0.0|before=0.07|after=0.11|turn=1.0|speed=0.009|careful=0.85|soft=2.7|beyond=0.023,446019,Sawyer,small,1,1,0.64,7.99,7.99,0.0,300,93,male,38.7,,17.4
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446010,Baxter,nominal,1,1,0.618,8.23,8.23,0.0,300,69,male,43.0,,23.4
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446010,Baxter,nominal,1,0,0.591,8.26,8.26,0.0,300,220,male,43.0,,24.0
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446010,Baxter,nominal,1,1,0.65,6.27,6.27,0.0,300,98,male,43.0,,24.1
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446010,Baxter,nominal,1,1,0.644,6.03,6.03,0.0,300,94,male,43.0,,28.5
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446025,Baxter,posture+,1,1,0.622,9.16,9.16,0.0,300,91,female,35.5,,11.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446025,Baxter,posture+,1,1,0.609,4.37,4.37,0.0,300,92,female,35.5,,14.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446025,Baxter,posture+,1,1,0.63,7.58,7.58,0.0,300,98,female,35.5,,15.3
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446025,Baxter,posture+,1,1,0.623,1.12,1.12,0.0,300,95,female,35.5,,13.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446021,Jaco,large,1,0,0.636,10.01,10.01,0.0,300,123,male,47.3,,31.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446021,Jaco,large,1,0,0.603,13.3,13.3,0.0,300,141,male,47.3,,31.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446021,Jaco,large,1,1,0.696,7.49,7.49,0.0,300,8,male,47.3,,30.8
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446021,Jaco,large,1,1,0.712,8.04,8.04,0.0,300,6,male,47.3,,36.9
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446026,Jaco,posture+,1,0,0.588,4.93,4.93,0.0,300,178,male,43.0,,24.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446026,Jaco,posture+,1,0,0.547,4.61,4.61,0.0,300,176,male,43.0,,23.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446026,Jaco,posture+,1,0,0.575,13.07,13.07,0.0,300,176,male,43.0,,23.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446026,Jaco,posture+,1,0,0.59,2.34,2.34,0.0,300,236,male,43.0,,24.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446016,Jaco,small,1,0,0.584,4.21,4.21,0.0,300,107,female,31.9,,12.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446016,Jaco,small,1,0,0.576,11.41,11.41,0.0,300,191,female,31.9,,19.9
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446016,Jaco,small,1,1,0.634,1.98,1.98,0.0,300,64,female,31.9,,14.9
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446016,Jaco,small,1,0,0.532,9.86,9.86,0.0,300,79,female,31.9,,19.0
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446017,PR2,small,1,1,0.623,5.96,5.96,0.0,300,220,female,31.9,,15.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446017,PR2,small,1,0,0.528,10.83,10.83,0.0,300,90,female,31.9,,21.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446017,PR2,small,1,1,0.661,1.1,1.1,0.0,300,65,female,31.9,,13.4
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446017,PR2,small,1,0,0.488,9.68,9.68,0.0,300,85,female,31.9,,16.0
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446013,Panda,nominal,1,1,0.701,5.99,5.99,0.0,300,93,male,43.0,,33.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446013,Panda,nominal,1,0,0.564,9.43,9.43,0.0,300,107,male,43.0,,32.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446013,Panda,nominal,1,1,0.645,8.93,8.93,0.0,300,95,male,43.0,,34.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446028,Panda,posture+,1,1,0.612,4.82,4.82,0.0,300,93,female,35.5,,15.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446028,Panda,posture+,1,1,0.622,7.73,7.73,0.0,300,96,female,35.5,,15.6
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446028,Panda,posture+,1,1,0.628,7.63,7.63,0.0,300,154,female,35.5,,17.2
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446013,Panda,nominal,1,1,0.688,6.18,6.18,0.0,300,95,male,43.0,,47.1
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446028,Panda,posture+,1,1,0.628,0.85,0.85,0.0,300,96,female,35.5,,15.4
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0,446029,Sawyer,posture+,1,0,0.591,10.15,10.15,0.0,300,89,female,35.5,,24.5
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0|beyond=0|out=0.02,446029,Sawyer,posture+,1,0,0.576,5.93,5.93,0.0,300,89,female,35.5,,24.7
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=0.02|beyond=0|out=0.01,446029,Sawyer,posture+,1,0,0.579,10.57,10.57,0.0,300,91,female,35.5,,27.1
+b2,ideal,"cotton,hoop=90,side",around|corner=0.03|before=0.07|after=0.11|speed=0.009|careful=0.85|soft=2.7|done=0.63|up=0|up2=-0.02|beyond=0|out=0.01,446029,Sawyer,posture+,1,0,0.596,1.88,1.88,0.0,300,91,female,35.5,,22.7
+b3,ideal,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.671,1.62,1.62,0.0,300,90,female,39.1,,14.2
+b3,ideal,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,1,0.668,4.23,4.23,0.0,300,97,female,35.5,,15.0
+b3,ideal,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.647,3.34,3.34,0.0,300,73,male,43.0,,17.8
+b3,ideal,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,1,0.647,4.17,4.17,0.0,300,78,male,43.0,,12.8
+b3,ideal,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.668,5.8,5.8,0.0,300,87,male,38.7,,12.1
+b3,ideal,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.654,6.86,6.86,0.0,300,104,male,43.0,,33.9
+b3,ideal,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.654,2.17,2.17,0.0,300,71,female,35.5,,17.6
+b3,ideal,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.65,3.51,3.51,0.0,300,93,male,43.0,,15.2
+b3,ideal,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.645,4.65,4.65,0.0,300,76,male,43.0,,16.6
+b3,ideal,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.69,2.53,2.53,0.0,300,85,female,31.9,,16.2
+b3,ideal,"cotton,hoop=90,side",around,446021,Jaco,large,1,1,0.634,7.49,7.49,0.0,300,8,male,47.3,,32.9
+b3,ideal,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,1,0.622,6.84,6.84,0.0,300,182,male,43.0,,28.2
+b3,ideal,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.643,3.06,3.06,0.0,300,77,female,35.5,,17.7
+b3,ideal,"cotton,hoop=90,side",around,446022,PR2,large,1,1,0.643,2.22,2.22,0.0,300,2,female,39.1,,13.4
+b3,ideal,"cotton,hoop=90,side",around,446027,PR2,posture+,1,1,0.657,5.74,5.74,0.0,300,105,male,43.0,,10.9
+b3,ideal,"cotton,hoop=90,side",around,446012,PR2,nominal,1,1,0.653,2.99,2.99,0.0,300,102,female,35.5,,13.9
+b3,ideal,"cotton,hoop=90,side",around,446002,PR2,posture-,1,1,0.672,2.39,2.39,0.0,300,67,female,35.5,,14.6
+b3,ideal,"cotton,hoop=90,side",around,446017,PR2,small,1,1,0.661,1.1,1.1,0.0,300,65,female,31.9,,15.0
+b3,ideal,"cotton,hoop=90,side",around,446023,Panda,large,1,1,0.656,2.42,2.42,0.0,300,93,female,39.1,,13.4
+b3,ideal,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.65,3.25,3.25,0.0,300,91,male,43.0,,16.6
+b3,ideal,"cotton,hoop=90,side",around,446028,Panda,posture+,1,1,0.656,2.92,2.92,0.0,300,97,female,35.5,,15.5
+b3,ideal,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.648,2.91,2.91,0.0,300,63,female,35.5,,15.8
+b3,ideal,"cotton,hoop=90,side",around,446018,Panda,small,1,1,0.678,6.65,6.65,0.0,300,222,male,38.7,,18.7
+b3,ideal,"cotton,hoop=90,side",around,446024,Sawyer,large,1,1,0.649,1.81,1.81,0.0,300,96,female,39.1,,13.0
+b3,ideal,"cotton,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.673,4.53,4.53,0.0,300,96,male,43.0,,19.6
+b3,ideal,"cotton,hoop=90,side",around,446013,Panda,nominal,1,1,0.684,6.54,6.54,0.0,300,95,male,43.0,,44.5
+b3,ideal,"cotton,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.635,3.3,3.3,0.0,300,73,male,43.0,,32.2
+b3,ideal,"cotton,hoop=90,side",around,446029,Sawyer,posture+,1,1,0.649,4.23,4.23,0.0,300,91,female,35.5,,23.8
+b3,ideal,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.667,3.09,3.09,0.0,300,81,female,35.5,,14.8
+b3,ideal,"cotton,hoop=90,side",around,446019,Sawyer,small,1,1,0.674,3.89,3.89,0.0,300,91,male,38.7,,15.0
+r1,on,"cotton,hoop=90,side",around|wrist=1,446020,Baxter,large,1,0,0.676,17.67,17.67,0.0,300,76,female,39.1,,13.5
+r1,on,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.652,6.85,6.85,0.0,300,110,male,43.0,,14.3
+r1,on,"cotton,hoop=90,side",around|wrist=1,446005,Baxter,elbow bends mid-pull,1,0,0.0,26.55,26.55,0.0,300,45,male,43.0,,17.0
+r1,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.676,1.82,1.82,0.0,300,93,female,39.1,,18.4
+r1,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,1,0.652,3.71,3.71,0.0,300,91,female,35.5,,12.7
+r1,on,"cotton,hoop=90,side",around|wrist=1,446025,Baxter,posture+,1,0,0.656,18.09,18.09,0.0,300,70,female,35.5,,13.6
+r1,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.681,3.26,3.26,0.0,300,78,male,43.0,,28.0
+r1,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.0,9.91,9.91,0.0,300,125,male,43.0,,18.1
+r1,on,"cotton,hoop=90,side",around|wrist=1,446010,Baxter,nominal,1,1,0.69,5.63,5.63,0.0,300,62,male,43.0,,34.9
+r1,on,"cotton,hoop=90,side",around|wrist=1,446000,Baxter,posture-,1,0,0.701,26.27,26.27,0.0,300,101,male,43.0,,20.8
+r1,on,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.673,6.26,6.26,0.0,300,84,male,38.7,,13.1
+r1,on,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.649,1.8,1.8,0.0,300,71,female,35.5,,12.7
+r1,on,"cotton,hoop=90,side",around|wrist=1,446015,Baxter,small,1,1,0.667,2.12,2.12,0.0,300,88,male,38.7,,17.5
+r1,on,"cotton,hoop=90,side",around|wrist=1,446006,Jaco,elbow bends mid-pull,1,1,0.652,5.67,5.67,0.0,300,73,female,35.5,,18.2
+r1,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.676,5.45,5.45,0.0,300,93,male,43.0,,19.5
+r1,on,"cotton,hoop=90,side",around|wrist=1,446011,Jaco,nominal,1,0,0.0,12.25,12.25,0.0,300,59,male,43.0,,20.8
+r1,on,"cotton,hoop=90,side",around,446021,Jaco,large,1,1,0.652,8.03,8.03,0.0,300,8,male,47.3,,40.8
+r1,on,"cotton,hoop=90,side",around|wrist=1,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,16.2
+r1,on,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,1,0.637,6.77,6.77,0.0,300,237,male,43.0,,23.5
+r1,on,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.675,3.22,3.22,0.0,300,95,male,43.0,,19.0
+r1,on,"cotton,hoop=90,side",around|wrist=1,446021,Jaco,large,1,0,0.526,1057.21,7.7,1051.45,300,135,male,47.3,,53.1
+r1,on,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.667,5.09,5.09,0.0,300,82,female,31.9,,15.2
+r1,on,"cotton,hoop=90,side",around|wrist=1,446001,Jaco,posture-,1,0,0.668,55.12,5.3,52.9,300,90,male,43.0,,18.3
+r1,on,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.65,1.53,1.53,0.0,300,66,female,35.5,,13.3
+r1,on,"cotton,hoop=90,side",around|wrist=1,446016,Jaco,small,1,1,0.629,8.54,8.54,0.0,300,89,female,31.9,,17.9
+r1,on,"cotton,hoop=90,side",around|wrist=1,446022,PR2,large,1,1,0.672,2.91,2.91,0.0,300,2,female,39.1,,12.7
+r1,on,"cotton,hoop=90,side",around|wrist=1,446007,PR2,elbow bends mid-pull,1,1,0.666,2.14,2.14,0.0,300,70,female,35.5,,17.6
+r1,on,"cotton,hoop=90,side",around,446022,PR2,large,1,1,0.666,2.92,2.92,0.0,300,74,female,39.1,,17.3
+r1,on,"cotton,hoop=90,side",around,446012,PR2,nominal,1,1,0.675,3.03,3.03,0.0,300,106,female,35.5,,14.0
+r1,on,"cotton,hoop=90,side",around,446027,PR2,posture+,1,1,0.657,5.43,5.43,0.0,300,107,male,43.0,,14.6
+r1,on,"cotton,hoop=90,side",around|wrist=1,446012,PR2,nominal,1,1,0.674,6.6,6.6,0.0,300,92,female,35.5,,17.3
+r1,on,"cotton,hoop=90,side",around|wrist=1,446027,PR2,posture+,1,1,0.657,5.13,5.13,0.0,300,105,male,43.0,,15.7
+r1,on,"cotton,hoop=90,side",around,446002,PR2,posture-,1,1,0.656,2.93,2.93,0.0,300,88,female,35.5,,14.1
+r1,on,"cotton,hoop=90,side",around|wrist=1,446002,PR2,posture-,1,1,0.666,3.29,3.29,0.0,300,88,female,35.5,,14.7
+r1,on,"cotton,hoop=90,side",around,446017,PR2,small,1,1,0.65,1.61,1.61,0.0,300,71,female,31.9,,12.6
+r1,on,"cotton,hoop=90,side",around|wrist=1,446017,PR2,small,1,1,0.67,1.84,1.84,0.0,300,77,female,31.9,,14.0
+r1,on,"cotton,hoop=90,side",around,446023,Panda,large,1,1,0.651,7.13,7.13,0.0,300,95,female,39.1,,18.0
+r1,on,"cotton,hoop=90,side",around|wrist=1,446008,Panda,elbow bends mid-pull,1,0,0.361,52.68,15.09,50.77,300,100,male,43.0,,23.2
+r1,on,"cotton,hoop=90,side",around|wrist=1,446023,Panda,large,1,0,0.653,62.58,5.77,60.15,300,76,female,39.1,,25.2
+r1,on,"cotton,hoop=90,side",around,446013,Panda,nominal,1,1,0.663,2.78,2.78,0.0,300,77,male,43.0,,43.1
+r1,on,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,0,0.393,3.47,3.47,0.0,300,87,male,43.0,,86.8
+r1,on,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.674,1.86,1.86,0.0,300,63,female,35.5,,16.1
+r1,on,"cotton,hoop=90,side",around|wrist=1,446013,Panda,nominal,1,0,0.102,184.69,17.54,168.81,300,100,male,43.0,,83.0
+r1,on,"cotton,hoop=90,side",around|wrist=1,446003,Panda,posture-,1,1,0.671,3.29,3.29,0.0,300,68,female,35.5,,19.6
+r1,on,"cotton,hoop=90,side",around|wrist=1,446028,Panda,posture+,1,0,0.0,3587.35,4.35,3586.58,300,71,female,35.5,,51.0
+r1,on,"cotton,hoop=90,side",around,446018,Panda,small,1,1,0.648,5.79,5.79,0.0,300,93,male,38.7,,17.8
+r2,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.663,5.95,5.95,0.0,300,8,female,39.1,,35.0
+r2,on,"cotton,hoop=90,side",around,446035,Baxter,elbow bends mid-pull,1,1,0.669,6.17,6.17,0.0,300,85,female,35.5,,37.3
+r2,on,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.665,6.44,6.44,0.0,300,105,male,43.0,,46.3
+r2,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.668,3.0,3.0,0.0,300,80,male,43.0,,50.7
+r2,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,1,0.66,5.18,5.18,0.0,300,103,female,35.5,,17.7
+r2,on,"cotton,hoop=90,side",around,446040,Baxter,nominal,1,1,0.666,7.45,7.45,0.0,300,103,male,43.0,,25.8
+r2,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.0,6.54,6.54,0.0,300,99,male,43.0,,16.7
+r2,on,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.683,5.47,5.47,0.0,300,91,male,38.7,,21.2
+r2,on,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.684,4.85,4.85,0.0,300,92,male,43.0,,23.6
+r2,on,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.659,5.43,5.43,0.0,300,72,female,35.5,,21.8
+r2,on,"cotton,hoop=90,side",around,446030,Baxter,posture-,1,0,0.655,10.05,10.05,0.0,300,108,male,43.0,,38.3
+r2,on,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.702,5.19,5.19,0.0,300,97,female,35.5,,17.0
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446020,Baxter,large,1,1,0.64,6.2,6.2,0.0,300,8,female,39.1,,18.3
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446020,Baxter,large,1,1,0.675,5.95,5.95,0.0,300,8,female,39.1,,18.7
+r3,on,"cotton,hoop=90,side",around|done=0.61,446020,Baxter,large,1,1,0.638,5.95,5.95,0.0,300,8,female,39.1,,19.2
+r3,on,"cotton,hoop=90,side",around|done=0.61,446010,Baxter,nominal,1,1,0.638,3.0,3.0,0.0,300,80,male,43.0,,36.0
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446010,Baxter,nominal,1,1,0.65,3.23,3.23,0.0,300,88,male,43.0,,32.0
+r3,on,"cotton,hoop=90,side",around|done=0.61,446030,Baxter,posture-,1,1,0.634,7.33,7.33,0.0,300,106,male,43.0,,33.0
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446010,Baxter,nominal,1,1,0.68,3.13,3.13,0.0,300,146,male,43.0,,34.0
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446030,Baxter,posture-,1,0,0.564,8.14,8.14,0.0,300,186,male,43.0,,27.4
+r3,on,"cotton,hoop=90,side",around|done=0.61,446000,Baxter,posture-,1,0,0.0,6.54,6.54,0.0,300,99,male,43.0,,12.7
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446000,Baxter,posture-,1,0,0.153,6.54,6.54,0.0,300,99,male,43.0,,16.4
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446030,Baxter,posture-,1,1,0.606,7.88,7.88,0.0,300,120,male,43.0,,27.3
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446000,Baxter,posture-,1,0,0.164,6.17,6.17,0.0,300,129,male,43.0,,15.7
+r3,on,"cotton,hoop=90,side",around|done=0.61,446011,Jaco,nominal,1,1,0.664,3.79,3.79,0.0,300,58,male,43.0,,16.2
+r3,on,"cotton,hoop=90,side",around|done=0.61,446021,Jaco,large,1,0,0.635,13.51,13.51,0.0,300,16,male,47.3,,31.3
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446021,Jaco,large,1,0,0.665,13.38,13.38,0.0,300,16,male,47.3,,27.6
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446021,Jaco,large,1,0,0.0,13.55,13.55,0.0,300,16,male,47.3,,26.4
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446011,Jaco,nominal,1,1,0.658,3.76,3.76,0.0,300,59,male,43.0,,13.4
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446011,Jaco,nominal,1,1,0.652,6.12,6.12,0.0,300,142,male,43.0,,17.0
+r3,on,"cotton,hoop=90,side",around|done=0.61,446041,Jaco,nominal,1,1,0.608,6.22,6.22,0.0,300,101,female,35.5,,22.9
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446041,Jaco,nominal,1,1,0.64,7.16,7.16,0.0,300,103,female,35.5,,23.3
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446041,Jaco,nominal,1,1,0.614,8.2,8.2,0.0,300,105,female,35.5,,27.2
+r3,on,"cotton,hoop=90,side",around|done=0.61,446026,Jaco,posture+,1,0,0.622,11.52,11.52,0.0,300,56,male,43.0,,30.0
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446026,Jaco,posture+,1,0,0.634,12.75,12.75,0.0,300,60,male,43.0,,27.0
+r3,on,"cotton,hoop=90,side",around|done=0.61,446016,Jaco,small,1,1,0.69,4.88,4.88,0.0,300,93,female,31.9,,16.1
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446026,Jaco,posture+,1,0,0.633,12.99,12.99,0.0,300,60,male,43.0,,26.7
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446016,Jaco,small,1,1,0.685,4.8,4.8,0.0,300,93,female,31.9,,15.6
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446016,Jaco,small,1,1,0.633,4.31,4.31,0.0,300,115,female,31.9,,17.6
+r3,on,"cotton,hoop=90,side",around|done=0.61,446028,Panda,posture+,1,0,0.657,10.33,10.33,0.0,300,106,female,35.5,,15.4
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446028,Panda,posture+,1,1,0.652,9.57,9.57,0.0,300,106,female,35.5,,14.8
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446028,Panda,posture+,1,1,0.656,8.37,8.37,0.0,300,107,female,35.5,,15.8
+r3,on,"cotton,hoop=90,side",around|done=0.61,446018,Panda,small,1,1,0.675,6.29,6.29,0.0,300,105,male,38.7,,16.6
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446018,Panda,small,1,1,0.649,3.22,3.22,0.0,300,105,male,38.7,,15.3
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446018,Panda,small,1,1,0.681,6.4,6.4,0.0,300,124,male,38.7,,19.1
+r3,on,"cotton,hoop=90,side",around|done=0.61,446024,Sawyer,large,1,0,0.63,61.03,21.53,58.28,300,217,female,39.1,,18.2
+r3,on,"cotton,hoop=90,side",around|soft=2|hard=5.5,446024,Sawyer,large,1,0,0.659,126.97,22.18,125.58,300,258,female,39.1,,14.7
+r3,on,"cotton,hoop=90,side",around|done=0.61|out=0.02|soft=2|hard=6,446024,Sawyer,large,1,0,0.671,154.45,19.16,154.01,300,222,female,39.1,,15.7
+r4,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.671,2.21,2.21,0.0,300,94,female,39.1,,14.4
+r4,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.176,9.35,9.35,0.0,300,111,male,43.0,,20.4
+r4,on,"cotton,hoop=90,side",around,446030,Baxter,posture-,1,1,0.648,8.55,8.55,0.0,300,114,male,43.0,,27.4
+r4,on,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.66,7.32,7.32,0.0,300,82,female,35.5,,14.1
+r4,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.696,2.85,2.85,0.0,300,120,male,43.0,,31.2
+r4,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.661,3.91,3.91,0.0,300,123,male,43.0,,16.9
+r4,on,"cotton,hoop=90,side",around,446041,Jaco,nominal,1,1,0.648,4.77,4.77,0.0,300,163,female,35.5,,19.8
+r4,on,"cotton,hoop=90,side",around,446021,Jaco,large,1,1,0.68,3.85,3.85,0.0,300,142,male,47.3,,36.1
+r4,on,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,1,0.619,6.78,6.78,0.0,300,145,male,43.0,,26.1
+r4,on,"cotton,hoop=90,side",around,446031,Jaco,posture-,1,1,0.651,2.6,2.6,0.0,300,77,female,35.5,,15.9
+r4,on,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.668,5.07,5.07,0.0,300,118,male,43.0,,15.8
+r4,on,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.708,5.21,5.21,0.0,300,107,female,31.9,,13.7
+r4,on,"cotton,hoop=90,side",around,446028,Panda,posture+,1,0,0.662,10.14,10.14,0.0,300,122,female,35.5,,14.0
+r4,on,"cotton,hoop=90,side",around,446018,Panda,small,1,1,0.655,5.24,5.24,0.0,300,123,male,38.7,,17.7
+r4,on,"cotton,hoop=90,side",around,446024,Sawyer,large,1,0,0.648,3376.01,19.97,3374.45,300,270,female,39.1,,20.6
+g1,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,0,0.644,29.47,7.11,22.36,300,117,female,35.5,,13.0
+g1,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.671,2.21,2.21,0.0,300,94,female,39.1,,16.9
+g1,on,"cotton,hoop=90,side",around,446028,Panda,posture+,1,0,0.596,10.14,10.14,0.0,300,122,female,35.5,,10.1
+g1,on,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.638,4.33,4.33,0.0,300,101,male,43.0,,18.8
+g1,on,"cotton,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.68,4.82,4.82,0.0,300,125,male,43.0,,17.5
+g1,on,"cotton,hoop=90,side",around,446024,Sawyer,large,1,0,0.0,57.46,19.79,56.23,300,251,female,39.1,,26.2
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446025,Baxter,posture+,1,0,0.644,29.47,7.11,22.36,300,117,female,35.5,,23.6
+g1,on,"cotton,hoop=90,side",around|done=0.57,446025,Baxter,posture+,1,0,0.595,0.7,0.7,0.0,300,101,female,35.5,,26.3
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446025,Baxter,posture+,1,0,0.595,0.7,0.7,0.0,300,101,female,35.5,,26.4
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446011,Jaco,nominal,1,1,0.604,3.92,3.92,0.0,300,74,male,43.0,,24.4
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446011,Jaco,nominal,1,1,0.647,4.27,4.27,0.0,300,124,male,43.0,,24.7
+g1,on,"cotton,hoop=90,side",around|done=0.57,446011,Jaco,nominal,1,1,0.604,3.84,3.84,0.0,300,74,male,43.0,,28.2
+g1,on,"cotton,hoop=90,side",around|done=0.57,446007,PR2,elbow bends mid-pull,1,0,0.564,3.1,3.1,0.0,300,82,female,35.5,,22.3
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446007,PR2,elbow bends mid-pull,1,0,0.592,3.1,3.1,0.0,300,82,female,35.5,,24.1
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446007,PR2,elbow bends mid-pull,1,1,0.675,3.1,3.1,0.0,300,82,female,35.5,,27.3
+g1,on,"cotton,hoop=90,side",around|done=0.57,446028,Panda,posture+,1,0,0.596,9.0,9.0,0.0,300,121,female,35.5,,22.7
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446028,Panda,posture+,1,0,0.597,7.54,7.54,0.0,300,122,female,35.5,,24.8
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446028,Panda,posture+,1,0,0.581,9.0,9.0,0.0,300,121,female,35.5,,22.9
+g1,on,"cotton,hoop=90,side",around|done=0.57,446003,Panda,posture-,1,1,0.616,2.35,2.35,0.0,300,81,female,35.5,,24.7
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446003,Panda,posture-,1,1,0.613,2.35,2.35,0.0,300,81,female,35.5,,22.7
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446003,Panda,posture-,1,1,0.65,2.35,2.35,0.0,300,81,female,35.5,,27.3
+g1,on,"cotton,hoop=90,side",around|done=0.57,446024,Sawyer,large,1,0,0.0,57.46,19.79,56.23,300,251,female,39.1,,32.4
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446024,Sawyer,large,1,0,0.0,57.46,19.79,56.23,300,251,female,39.1,,29.7
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446024,Sawyer,large,1,0,0.0,68.99,19.71,67.42,300,265,female,39.1,,43.5
+g1,on,"cotton,hoop=90,side",around|beyond=0.0,446029,Sawyer,posture+,1,0,0.58,6.86,6.86,0.0,300,109,female,35.5,,41.7
+g1,on,"cotton,hoop=90,side",around|done=0.57,446029,Sawyer,posture+,1,0,0.561,6.05,6.05,0.0,300,109,female,35.5,,43.2
+g1,on,"cotton,hoop=90,side",around|done=0.57|beyond=0.02|soft=2,446029,Sawyer,posture+,1,0,0.551,5.61,5.61,0.0,300,109,female,35.5,,32.0
+g2,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,0,0.644,29.47,7.11,22.36,300,117,female,35.5,,20.3
+g2,on,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.638,3.1,3.1,0.0,300,82,female,35.5,,21.3
+g2,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.637,5.38,5.38,0.0,300,124,male,43.0,,25.7
+g2,on,"cotton,hoop=90,side",around,446023,Panda,large,1,0,0.597,7.2,7.2,0.0,300,118,female,39.1,,23.0
+g2,on,"cotton,hoop=90,side",around,446028,Panda,posture+,1,0,0.595,10.14,10.14,0.0,300,122,female,35.5,,23.3
+g2,on,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.65,2.35,2.35,0.0,300,81,female,35.5,,26.9
+g2,on,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.606,4.84,4.84,0.0,300,108,female,35.5,,24.5
+g2,on,"cotton,hoop=90,side",around,446024,Sawyer,large,1,0,0.0,57.46,19.79,56.23,300,251,female,39.1,,35.7
+g2,on,"cotton,hoop=90,side",around,446029,Sawyer,posture+,1,0,0.586,7.39,7.39,0.0,300,109,female,35.5,,40.7
+steps,ideal,"usual,discrete,step=0.0025",script,446005,Baxter,elbow bends mid-pull,1,0,0.306,8.58,8.58,0.0,300,272,male,43.0,,33.8
+steps,ideal,"usual,discrete,step=0.0025",script,446006,Jaco,elbow bends mid-pull,1,0,0.397,9.02,9.02,0.0,300,162,female,35.5,,34.7
+steps,ideal,"usual,discrete,step=0.0025",script,446000,Baxter,posture-,1,0,0.0,8.43,8.43,0.0,300,114,male,43.0,,34.9
+steps,ideal,"usual,discrete,step=0.0025",script,446001,Jaco,posture-,1,0,0.299,8.37,8.37,0.0,300,98,male,43.0,,36.8
+steps,ideal,"usual,discrete,step=0.0025",script,446007,PR2,elbow bends mid-pull,1,0,0.395,8.91,8.91,0.0,300,300,female,35.5,,25.1
+steps,ideal,"usual,discrete,step=0.0025",script,446002,PR2,posture-,1,0,0.43,8.26,8.26,0.0,300,111,female,35.5,,25.5
+steps,ideal,"usual,discrete,step=0.0025",script,446008,Panda,elbow bends mid-pull,1,0,0.286,8.54,8.54,0.0,300,254,male,43.0,,26.1
+steps,ideal,"usual,discrete,step=0.0025",script,446003,Panda,posture-,1,0,0.383,8.79,8.79,0.0,300,300,female,35.5,,28.7
+steps,ideal,"usual,discrete,step=0.0025",script,446004,Sawyer,posture-,1,0,0.383,8.78,8.78,0.0,300,300,female,35.5,,18.2
+steps,ideal,"usual,discrete,step=0.0025",script,446009,Sawyer,elbow bends mid-pull,1,0,0.313,8.94,8.94,0.0,300,99,male,43.0,,33.3
+steps,ideal,"usual,discrete,step=0.005",script,446001,Jaco,posture-,1,0,0.0,8.48,8.48,0.0,300,252,male,43.0,,14.6
+steps,ideal,"usual,discrete,step=0.005",script,446000,Baxter,posture-,1,0,0.0,8.38,8.38,0.0,300,174,male,43.0,,15.8
+steps,ideal,"usual,discrete,step=0.005",script,446005,Baxter,elbow bends mid-pull,1,0,0.274,8.64,8.64,0.0,300,97,male,43.0,,16.5
+steps,ideal,"usual,discrete,step=0.005",script,446006,Jaco,elbow bends mid-pull,1,0,0.37,8.71,8.71,0.0,300,237,female,35.5,,17.1
+steps,ideal,"usual,discrete,step=0.005",script,446007,PR2,elbow bends mid-pull,1,0,0.403,9.03,9.03,0.0,300,229,female,35.5,,16.4
+steps,ideal,"usual,discrete,step=0.005",script,446003,Panda,posture-,1,0,0.335,8.41,8.41,0.0,300,98,female,35.5,,14.7
+steps,ideal,"usual,discrete,step=0.005",script,446008,Panda,elbow bends mid-pull,1,0,0.0,9.0,9.0,0.0,300,134,male,43.0,,15.7
+steps,ideal,"usual,discrete,step=0.005",script,446002,PR2,posture-,1,0,0.39,8.55,8.55,0.0,300,108,female,35.5,,17.4
+steps,ideal,"usual,discrete,step=0.005",script,446004,Sawyer,posture-,1,0,0.335,8.43,8.43,0.0,300,98,female,35.5,,12.3
+steps,ideal,"usual,discrete,step=0.005",script,446009,Sawyer,elbow bends mid-pull,1,0,0.282,9.48,9.48,0.0,300,95,male,43.0,,17.0
+steps,ideal,"usual,step=0.0025",script,446006,Jaco,elbow bends mid-pull,1,0,0.463,9.8,9.8,0.0,300,200,female,35.5,,28.7
+steps,ideal,"usual,step=0.0025",script,446005,Baxter,elbow bends mid-pull,1,0,0.331,8.27,8.27,0.0,300,101,male,43.0,,29.4
+steps,ideal,"usual,step=0.0025",script,446000,Baxter,posture-,1,0,0.0,8.36,8.36,0.0,300,217,male,43.0,,32.5
+steps,ideal,"usual,step=0.0025",script,446001,Jaco,posture-,1,0,0.322,8.44,8.44,0.0,300,101,male,43.0,,33.3
+steps,ideal,"usual,step=0.0025",script,446007,PR2,elbow bends mid-pull,1,1,0.688,7.68,7.68,0.0,300,114,female,35.5,,24.3
+steps,ideal,"usual,step=0.0025",script,446002,PR2,posture-,1,0,0.439,8.33,8.33,0.0,300,243,female,35.5,,28.3
+steps,ideal,"usual,step=0.0025",script,446003,Panda,posture-,1,1,0.893,8.42,8.42,0.0,300,104,female,35.5,,32.7
+steps,ideal,"usual,step=0.0025",script,446008,Panda,elbow bends mid-pull,1,0,0.0,8.58,8.58,0.0,300,273,male,43.0,,33.7
+steps,ideal,"usual,step=0.0025",script,446004,Sawyer,posture-,1,1,0.893,8.42,8.42,0.0,300,112,female,35.5,,18.1
+steps,ideal,"usual,step=0.0025",script,446009,Sawyer,elbow bends mid-pull,1,0,0.332,8.9,8.9,0.0,300,101,male,43.0,,23.5
+steps,ideal,"usual,step=0.005",script,446006,Jaco,elbow bends mid-pull,1,0,0.451,8.81,8.81,0.0,300,254,female,35.5,,8.3
+steps,ideal,"usual,step=0.005",script,446005,Baxter,elbow bends mid-pull,1,0,0.334,8.26,8.26,0.0,300,198,male,43.0,,8.9
+steps,ideal,"usual,step=0.005",script,446001,Jaco,posture-,1,0,0.323,8.47,8.47,0.0,300,101,male,43.0,,9.7
+steps,ideal,"usual,step=0.005",script,446000,Baxter,posture-,1,0,0.0,8.4,8.4,0.0,300,218,male,43.0,,10.3
+steps,ideal,"usual,step=0.005",script,446007,PR2,elbow bends mid-pull,1,0,0.455,9.0,9.0,0.0,300,281,female,35.5,,8.5
+steps,ideal,"usual,step=0.005",script,446002,PR2,posture-,1,0,0.442,8.34,8.34,0.0,300,245,female,35.5,,9.0
+steps,ideal,"usual,step=0.005",script,446008,Panda,elbow bends mid-pull,1,0,0.0,8.25,8.25,0.0,300,163,male,43.0,,9.9
+steps,ideal,"usual,step=0.005",script,446003,Panda,posture-,1,1,0.881,8.45,8.45,0.0,300,104,female,35.5,,10.1
+steps,ideal,"usual,step=0.005",script,446004,Sawyer,posture-,1,1,0.882,8.45,8.45,0.0,300,104,female,35.5,,7.7
+steps,ideal,"usual,step=0.005",script,446009,Sawyer,elbow bends mid-pull,1,0,0.331,8.92,8.92,0.0,300,101,male,43.0,,10.1
+steps_on,on,usual,script,446005,Baxter,elbow bends mid-pull,1,1,0.718,8.37,8.37,0.0,300,105,male,43.0,,8.2
+steps_on,on,usual,script,446000,Baxter,posture-,1,0,0.0,10.94,10.94,0.0,300,101,male,43.0,,8.9
+steps_on,on,usual,script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.29,0.29,0.0,300,71,female,35.5,,4.1
+steps_on,on,usual,script,446001,Jaco,posture-,1,1,0.752,8.87,8.87,0.0,300,105,male,43.0,,7.7
+steps_on,on,usual,script,446007,PR2,elbow bends mid-pull,1,1,0.728,8.16,8.16,0.0,300,125,female,35.5,,7.4
+steps_on,on,usual,script,446002,PR2,posture-,1,1,0.713,7.57,7.57,0.0,300,114,female,35.5,,7.8
+steps_on,on,usual,script,446008,Panda,elbow bends mid-pull,1,1,0.737,8.76,8.76,0.0,300,110,male,43.0,,9.5
+steps_on,on,usual,script,446003,Panda,posture-,1,1,0.71,7.3,7.3,0.0,300,107,female,35.5,,8.3
+steps_on,on,usual,script,446009,Sawyer,elbow bends mid-pull,1,0,0.668,12.96,12.96,0.0,300,190,male,43.0,,8.2
+steps_on,on,usual,script,446004,Sawyer,posture-,1,1,0.915,7.4,7.4,0.0,300,186,female,35.5,,9.4
+steps_on,on,usual,script,446035,Baxter,elbow bends mid-pull,1,0,0.0,6.94,6.94,0.0,300,97,female,35.5,,4.0
+steps_on,on,usual,script,446020,Baxter,large,1,1,0.691,4.84,4.84,0.0,300,125,female,39.1,,6.6
+steps_on,on,usual,script,446050,Baxter,large,1,1,0.662,3.68,3.68,0.0,300,134,female,39.1,,5.2
+steps_on,on,usual,script,446010,Baxter,nominal,1,1,0.708,5.8,5.8,0.0,300,125,male,43.0,,6.7
+steps_on,on,usual,script,446040,Baxter,nominal,1,1,0.685,4.01,4.01,0.0,300,123,male,43.0,,6.0
+steps_on,on,usual,script,446025,Baxter,posture+,1,1,0.686,3.99,3.99,0.0,300,124,female,35.5,,5.9
+steps_on,on,usual,script,446055,Baxter,posture+,1,1,0.674,4.57,4.57,0.0,300,124,male,43.0,,6.4
+steps_on,on,usual,script,446015,Baxter,small,1,1,0.917,9.32,9.32,0.0,300,202,male,38.7,,9.7
+steps_on,on,usual,script,446030,Baxter,posture-,1,1,0.697,7.86,7.86,0.0,300,123,male,43.0,,12.3
+steps_on,on,usual,script,446045,Baxter,small,1,1,0.68,1.5,1.5,0.0,300,124,female,31.9,,6.4
+steps_on,on,usual,script,446036,Jaco,elbow bends mid-pull,1,0,0.429,9.53,9.53,0.0,300,107,male,43.0,,11.3
+steps_on,on,usual,script,446021,Jaco,large,1,1,0.714,6.81,6.81,0.0,300,114,male,47.3,,8.9
+steps_on,on,usual,script,446051,Jaco,large,1,1,0.677,2.32,2.32,0.0,300,124,female,39.1,,7.2
+steps_on,on,usual,script,446011,Jaco,nominal,1,1,0.683,2.36,2.36,0.0,300,124,male,43.0,,5.1
+steps_on,on,usual,script,446041,Jaco,nominal,1,1,0.686,1.7,1.7,0.0,300,123,female,35.5,,7.6
+steps_on,on,usual,script,446026,Jaco,posture+,1,1,0.693,4.34,4.34,0.0,300,124,male,43.0,,11.2
+steps_on,on,usual,script,446056,Jaco,posture+,1,1,0.675,1.61,1.61,0.0,300,123,male,43.0,,8.0
+steps_on,on,usual,script,446016,Jaco,small,1,1,0.683,1.18,1.18,0.0,300,123,female,31.9,,7.8
+steps_on,on,usual,script,446031,Jaco,posture-,1,1,0.688,6.92,6.92,0.0,300,114,female,35.5,,10.9
+steps_on,on,usual,script,446046,Jaco,small,1,1,0.69,3.32,3.32,0.0,300,153,male,38.7,,9.6
+steps_on,on,usual,script,446037,PR2,elbow bends mid-pull,1,1,0.791,9.35,9.35,0.0,300,114,male,43.0,,13.1
+steps_on,on,usual,script,446022,PR2,large,1,1,0.69,4.33,4.33,0.0,300,153,female,39.1,,5.3
+steps_on,on,usual,script,446052,PR2,large,1,1,0.679,1.41,1.41,0.0,300,123,female,39.1,,5.2
+steps_on,on,usual,script,446012,PR2,nominal,1,1,0.67,3.25,3.25,0.0,300,125,female,35.5,,5.2
+steps_on,on,usual,script,446027,PR2,posture+,1,1,0.702,3.91,3.91,0.0,300,112,male,43.0,,5.4
+steps_on,on,usual,script,446042,PR2,nominal,1,1,0.691,4.08,4.08,0.0,300,124,female,35.5,,7.4
+steps_on,on,usual,script,446032,PR2,posture-,1,0,0.0,6.97,6.97,0.0,300,106,female,35.5,,3.7
+steps_on,on,usual,script,446057,PR2,posture+,1,1,0.688,4.91,4.91,0.0,300,125,male,43.0,,7.8
+steps_on,on,usual,script,446017,PR2,small,1,1,0.675,2.74,2.74,0.0,300,125,female,31.9,,4.9
+steps_on,on,usual,script,446047,PR2,small,1,1,0.668,1.63,1.63,0.0,300,113,female,31.9,,4.6
+steps_on,on,usual,script,446038,Panda,elbow bends mid-pull,1,0,0.939,14.76,8.1,9.73,300,105,female,35.5,,7.8
+steps_on,on,usual,script,446023,Panda,large,1,1,0.704,2.74,2.74,0.0,300,124,female,39.1,,7.1
+steps_on,on,usual,script,446053,Panda,large,1,1,0.7,1.55,1.55,0.0,300,112,female,39.1,,9.3
+steps_on,on,usual,script,446013,Panda,nominal,1,1,0.698,3.43,3.43,0.0,300,124,male,43.0,,8.2
+steps_on,on,usual,script,446043,Panda,nominal,1,1,0.674,2.19,2.19,0.0,300,124,female,35.5,,7.6
+steps_on,on,usual,script,446028,Panda,posture+,1,0,0.68,35.96,3.32,34.92,300,156,female,35.5,,6.5
+steps_on,on,usual,script,446058,Panda,posture+,1,1,0.679,4.04,4.04,0.0,300,117,male,43.0,,7.3
+steps_on,on,usual,script,446033,Panda,posture-,1,1,0.807,8.99,8.99,0.0,300,115,male,43.0,,9.1
+steps_on,on,usual,script,446018,Panda,small,1,1,0.683,2.04,2.04,0.0,300,154,male,38.7,,6.4
+steps_on,on,usual,script,446048,Panda,small,1,0,0.662,78.36,1.62,77.04,300,111,male,38.7,,6.2
+steps_on,on,usual,script,446024,Sawyer,large,1,1,0.683,8.87,8.87,0.0,300,159,female,39.1,,4.2
+steps_on,on,usual,script,446039,Sawyer,elbow bends mid-pull,1,1,0.856,6.63,6.63,0.0,300,114,female,35.5,,8.7
+steps_on,on,usual,script,446054,Sawyer,large,1,0,0.684,17.61,3.01,16.67,300,113,female,39.1,,4.0
+steps_on,on,usual,script,446014,Sawyer,nominal,1,1,0.711,4.48,4.48,0.0,300,125,male,43.0,,6.1
+steps_on,on,usual,script,446044,Sawyer,nominal,1,1,0.677,1.55,1.55,0.0,300,124,female,35.5,,5.4
+steps_on,on,usual,script,446029,Sawyer,posture+,1,1,0.679,3.81,3.81,0.0,300,124,female,35.5,,6.0
+steps_on,on,usual,script,446059,Sawyer,posture+,1,1,0.693,4.41,4.41,0.0,300,124,male,43.0,,8.2
+steps_on,on,usual,script,446019,Sawyer,small,1,1,0.658,1.54,1.54,0.0,300,113,male,38.7,,3.8
+steps_on,on,usual,script,446034,Sawyer,posture-,1,1,0.907,7.57,7.57,0.0,300,115,female,35.5,,7.7
+steps_on,on,usual,script,446049,Sawyer,small,1,1,0.676,2.51,2.51,0.0,300,123,male,38.7,,5.6
+steps_on,on,"usual,step=0.0025",script,446035,Baxter,elbow bends mid-pull,1,0,0.0,7.75,7.75,0.0,300,97,female,35.5,,11.2
+steps_on,on,"usual,step=0.0025",script,446005,Baxter,elbow bends mid-pull,1,0,0.363,8.8,8.8,0.0,300,251,male,43.0,,17.6
+steps_on,on,"usual,step=0.0025",script,446020,Baxter,large,1,1,0.697,5.76,5.76,0.0,300,124,female,39.1,,14.0
+steps_on,on,"usual,step=0.0025",script,446050,Baxter,large,1,1,0.665,3.97,3.97,0.0,300,124,female,39.1,,14.9
+steps_on,on,"usual,step=0.0025",script,446010,Baxter,nominal,1,1,0.714,7.5,7.5,0.0,300,124,male,43.0,,19.1
+steps_on,on,"usual,step=0.0025",script,446040,Baxter,nominal,1,1,0.673,4.21,4.21,0.0,300,124,male,43.0,,14.0
+steps_on,on,"usual,step=0.0025",script,446025,Baxter,posture+,1,1,0.67,4.58,4.58,0.0,300,124,female,35.5,,15.5
+steps_on,on,"usual,step=0.0025",script,446055,Baxter,posture+,1,1,0.664,5.27,5.27,0.0,300,124,male,43.0,,16.0
+steps_on,on,"usual,step=0.0025",script,446000,Baxter,posture-,1,0,0.0,12.17,12.17,0.0,300,103,male,43.0,,9.5
+steps_on,on,"usual,step=0.0025",script,446030,Baxter,posture-,1,1,0.812,9.01,9.01,0.0,300,105,male,43.0,,15.8
+steps_on,on,"usual,step=0.0025",script,446015,Baxter,small,1,1,0.718,8.82,8.82,0.0,300,274,male,38.7,,13.3
+steps_on,on,"usual,step=0.0025",script,446045,Baxter,small,1,1,0.681,0.92,0.92,0.0,300,144,female,31.9,,11.2
+steps_on,on,"usual,step=0.0025",script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.29,0.29,0.0,300,70,female,35.5,,11.6
+steps_on,on,"usual,step=0.0025",script,446036,Jaco,elbow bends mid-pull,1,0,0.299,8.4,8.4,0.0,300,294,male,43.0,,20.0
+steps_on,on,"usual,step=0.0025",script,446021,Jaco,large,1,1,0.738,8.72,8.72,0.0,300,114,male,47.3,,21.8
+steps_on,on,"usual,step=0.0025",script,446051,Jaco,large,1,1,0.68,2.31,2.31,0.0,300,124,female,39.1,,19.8
+steps_on,on,"usual,step=0.0025",script,446011,Jaco,nominal,1,1,0.679,1.94,1.94,0.0,300,124,male,43.0,,13.7
+steps_on,on,"usual,step=0.0025",script,446041,Jaco,nominal,1,1,0.683,1.18,1.18,0.0,300,114,female,35.5,,14.7
+steps_on,on,"usual,step=0.0025",script,446026,Jaco,posture+,1,1,0.7,5.18,5.18,0.0,300,124,male,43.0,,16.7
+steps_on,on,"usual,step=0.0025",script,446056,Jaco,posture+,1,1,0.674,1.64,1.64,0.0,300,124,male,43.0,,12.7
+steps_on,on,"usual,step=0.0025",script,446001,Jaco,posture-,1,0,0.336,8.43,8.43,0.0,300,233,male,43.0,,17.6
+steps_on,on,"usual,step=0.0025",script,446031,Jaco,posture-,1,1,0.785,8.31,8.31,0.0,300,115,female,35.5,,17.5
+steps_on,on,"usual,step=0.0025",script,446016,Jaco,small,1,1,0.672,1.5,1.5,0.0,300,124,female,31.9,,12.6
+steps_on,on,"usual,step=0.0025",script,446046,Jaco,small,1,1,0.677,3.66,3.66,0.0,300,153,male,38.7,,12.6
+steps_on,on,"usual,step=0.0025",script,446007,PR2,elbow bends mid-pull,1,0,0.411,9.0,9.0,0.0,300,211,female,35.5,,13.0
+steps_on,on,"usual,step=0.0025",script,446022,PR2,large,1,1,0.7,4.63,4.63,0.0,300,154,female,39.1,,14.8
+steps_on,on,"usual,step=0.0025",script,446037,PR2,elbow bends mid-pull,1,0,0.385,9.0,9.0,0.0,300,203,male,43.0,,17.8
+steps_on,on,"usual,step=0.0025",script,446012,PR2,nominal,1,1,0.662,3.59,3.59,0.0,300,124,female,35.5,,13.8
+steps_on,on,"usual,step=0.0025",script,446052,PR2,large,1,1,0.666,1.42,1.42,0.0,300,123,female,39.1,,17.4
+steps_on,on,"usual,step=0.0025",script,446042,PR2,nominal,1,1,0.678,4.81,4.81,0.0,300,125,female,35.5,,21.8
+steps_on,on,"usual,step=0.0025",script,446027,PR2,posture+,1,1,0.677,4.56,4.56,0.0,300,124,male,43.0,,19.3
+steps_on,on,"usual,step=0.0025",script,446057,PR2,posture+,1,1,0.678,5.77,5.77,0.0,300,123,male,43.0,,19.7
+steps_on,on,"usual,step=0.0025",script,446002,PR2,posture-,1,1,0.683,8.49,8.49,0.0,300,106,female,35.5,,19.5
+steps_on,on,"usual,step=0.0025",script,446032,PR2,posture-,1,0,0.0,6.99,6.99,0.0,300,96,female,35.5,,12.4
+steps_on,on,"usual,step=0.0025",script,446017,PR2,small,1,1,0.66,2.91,2.91,0.0,300,124,female,31.9,,14.9
+steps_on,on,"usual,step=0.0025",script,446047,PR2,small,1,1,0.667,1.66,1.66,0.0,300,124,female,31.9,,14.3
+steps_on,on,"usual,step=0.0025",script,446008,Panda,elbow bends mid-pull,1,0,0.294,8.6,8.6,0.0,300,218,male,43.0,,17.8
+steps_on,on,"usual,step=0.0025",script,446038,Panda,elbow bends mid-pull,1,0,0.656,14.04,8.88,7.97,300,106,female,35.5,,17.2
+steps_on,on,"usual,step=0.0025",script,446023,Panda,large,1,1,0.67,3.02,3.02,0.0,300,124,female,39.1,,15.2
+steps_on,on,"usual,step=0.0025",script,446053,Panda,large,1,1,0.684,1.44,1.44,0.0,300,114,female,39.1,,23.1
+steps_on,on,"usual,step=0.0025",script,446013,Panda,nominal,1,1,0.704,3.52,3.52,0.0,300,124,male,43.0,,19.7
+steps_on,on,"usual,step=0.0025",script,446043,Panda,nominal,1,1,0.691,2.14,2.14,0.0,300,113,female,35.5,,16.0
+steps_on,on,"usual,step=0.0025",script,446028,Panda,posture+,1,0,0.669,37.15,3.57,36.37,300,151,female,35.5,,15.9
+steps_on,on,"usual,step=0.0025",script,446003,Panda,posture-,1,1,0.81,8.54,8.54,0.0,300,117,female,35.5,,15.2
+steps_on,on,"usual,step=0.0025",script,446058,Panda,posture+,1,1,0.719,5.02,5.02,0.0,300,123,male,43.0,,18.5
+steps_on,on,"usual,step=0.0025",script,446033,Panda,posture-,1,0,0.0,8.83,8.83,0.0,300,254,male,43.0,,13.9
+steps_on,on,"usual,step=0.0025",script,446018,Panda,small,1,1,0.677,1.16,1.16,0.0,300,143,male,38.7,,12.8
+steps_on,on,"usual,step=0.0025",script,446009,Sawyer,elbow bends mid-pull,1,0,0.391,9.01,9.01,0.0,300,121,male,43.0,,14.8
+steps_on,on,"usual,step=0.0025",script,446048,Panda,small,1,1,0.699,1.72,1.72,0.0,300,115,male,38.7,,16.2
+steps_on,on,"usual,step=0.0025",script,446039,Sawyer,elbow bends mid-pull,1,1,0.775,8.58,8.58,0.0,300,198,female,35.5,,12.0
+steps_on,on,"usual,step=0.0025",script,446024,Sawyer,large,1,1,0.677,8.57,8.57,0.0,300,159,female,39.1,,13.4
+steps_on,on,"usual,step=0.0025",script,446054,Sawyer,large,1,0,0.664,17.12,2.99,16.44,300,119,female,39.1,,12.8
+steps_on,on,"usual,step=0.0025",script,446014,Sawyer,nominal,1,1,0.675,4.82,4.82,0.0,300,125,male,43.0,,16.5
+steps_on,on,"usual,step=0.0025",script,446044,Sawyer,nominal,1,1,0.687,1.54,1.54,0.0,300,124,female,35.5,,13.1
+steps_on,on,"usual,step=0.0025",script,446029,Sawyer,posture+,1,1,0.679,3.77,3.77,0.0,300,124,female,35.5,,12.6
+steps_on,on,"usual,step=0.0025",script,446059,Sawyer,posture+,1,1,0.674,4.76,4.76,0.0,300,124,male,43.0,,15.3
+steps_on,on,"usual,step=0.0025",script,446004,Sawyer,posture-,1,1,0.776,8.47,8.47,0.0,300,116,female,35.5,,14.5
+steps_on,on,"usual,step=0.0025",script,446034,Sawyer,posture-,1,1,0.765,8.33,8.33,0.0,300,114,female,35.5,,13.5
+steps_on,on,"usual,step=0.0025",script,446019,Sawyer,small,1,1,0.673,0.95,0.95,0.0,300,113,male,38.7,,10.2
+steps_on,on,"usual,step=0.0025",script,446049,Sawyer,small,1,1,0.694,2.95,2.95,0.0,300,144,male,38.7,,10.4
+steps_on,on,"usual,step=0.005",script,446000,Baxter,posture-,1,0,0.0,11.65,11.65,0.0,300,102,male,43.0,,5.6
+steps_on,on,"usual,step=0.005",script,446005,Baxter,elbow bends mid-pull,1,0,0.354,8.36,8.36,0.0,300,288,male,43.0,,8.9
+steps_on,on,"usual,step=0.005",script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.31,0.31,0.0,300,72,female,35.5,,5.4
+steps_on,on,"usual,step=0.005",script,446007,PR2,elbow bends mid-pull,1,0,0.404,9.04,9.04,0.0,300,261,female,35.5,,8.0
+steps_on,on,"usual,step=0.005",script,446001,Jaco,posture-,1,0,0.337,8.45,8.45,0.0,300,280,male,43.0,,10.3
+steps_on,on,"usual,step=0.005",script,446002,PR2,posture-,1,1,0.684,8.45,8.45,0.0,300,109,female,35.5,,9.6
+steps_on,on,"usual,step=0.005",script,446008,Panda,elbow bends mid-pull,1,0,0.295,8.68,8.68,0.0,300,287,male,43.0,,10.3
+steps_on,on,"usual,step=0.005",script,446003,Panda,posture-,1,1,0.682,8.49,8.49,0.0,300,117,female,35.5,,10.3
+steps_on,on,"usual,step=0.005",script,446009,Sawyer,elbow bends mid-pull,1,0,0.385,9.1,9.1,0.0,300,188,male,43.0,,9.8
+steps_on,on,"usual,step=0.005",script,446004,Sawyer,posture-,1,1,0.69,8.51,8.51,0.0,300,116,female,35.5,,8.1
+steps_on,on,"usual,step=0.005",script,446035,Baxter,elbow bends mid-pull,1,0,0.0,7.73,7.73,0.0,300,97,female,35.5,,6.1
+steps_on,on,"usual,step=0.005",script,446020,Baxter,large,1,1,0.693,5.84,5.84,0.0,300,124,female,39.1,,8.8
+steps_on,on,"usual,step=0.005",script,446050,Baxter,large,1,1,0.657,3.95,3.95,0.0,300,124,female,39.1,,8.3
+steps_on,on,"usual,step=0.005",script,446010,Baxter,nominal,1,1,0.714,7.44,7.44,0.0,300,124,male,43.0,,11.9
+steps_on,on,"usual,step=0.005",script,446040,Baxter,nominal,1,1,0.684,4.25,4.25,0.0,300,124,male,43.0,,7.1
+steps_on,on,"usual,step=0.005",script,446025,Baxter,posture+,1,1,0.67,4.6,4.6,0.0,300,124,female,35.5,,8.2
+steps_on,on,"usual,step=0.005",script,446055,Baxter,posture+,1,1,0.663,5.32,5.32,0.0,300,124,male,43.0,,7.8
+steps_on,on,"usual,step=0.005",script,446015,Baxter,small,1,1,0.718,8.81,8.81,0.0,300,273,male,38.7,,8.5
+steps_on,on,"usual,step=0.005",script,446030,Baxter,posture-,1,1,0.863,9.01,9.01,0.0,300,107,male,43.0,,12.1
+steps_on,on,"usual,step=0.005",script,446045,Baxter,small,1,1,0.682,0.93,0.93,0.0,300,144,female,31.9,,8.5
+steps_on,on,"usual,step=0.005",script,446036,Jaco,elbow bends mid-pull,1,0,0.301,8.44,8.44,0.0,300,251,male,43.0,,12.7
+steps_on,on,"usual,step=0.005",script,446021,Jaco,large,1,1,0.687,8.58,8.58,0.0,300,122,male,47.3,,17.2
+steps_on,on,"usual,step=0.005",script,446051,Jaco,large,1,1,0.708,2.56,2.56,0.0,300,124,female,39.1,,17.5
+steps_on,on,"usual,step=0.005",script,446011,Jaco,nominal,1,1,0.671,2.02,2.02,0.0,300,124,male,43.0,,11.9
+steps_on,on,"usual,step=0.005",script,446041,Jaco,nominal,1,1,0.684,1.66,1.66,0.0,300,123,female,35.5,,14.9
+steps_on,on,"usual,step=0.005",script,446026,Jaco,posture+,1,1,0.701,5.2,5.2,0.0,300,124,male,43.0,,14.6
+steps_on,on,"usual,step=0.005",script,446056,Jaco,posture+,1,1,0.675,1.67,1.67,0.0,300,124,male,43.0,,8.5
+steps_on,on,"usual,step=0.005",script,446031,Jaco,posture-,1,1,0.678,7.47,7.47,0.0,300,106,female,35.5,,8.0
+steps_on,on,"usual,step=0.005",script,446016,Jaco,small,1,1,0.691,1.11,1.11,0.0,300,124,female,31.9,,7.7
+steps_on,on,"usual,step=0.005",script,446046,Jaco,small,1,1,0.939,7.36,7.36,0.0,300,174,male,38.7,,8.5
+steps_on,on,"usual,step=0.005",script,446037,PR2,elbow bends mid-pull,1,0,0.397,9.01,9.01,0.0,300,117,male,43.0,,12.2
+steps_on,on,"usual,step=0.005",script,446022,PR2,large,1,1,0.7,4.61,4.61,0.0,300,154,female,39.1,,7.9
+steps_on,on,"usual,step=0.005",script,446052,PR2,large,1,1,0.665,1.43,1.43,0.0,300,123,female,39.1,,7.1
+steps_on,on,"usual,step=0.005",script,446012,PR2,nominal,1,1,0.67,3.56,3.56,0.0,300,124,female,35.5,,7.0
+steps_on,on,"usual,step=0.005",script,446027,PR2,posture+,1,1,0.677,4.63,4.63,0.0,300,124,male,43.0,,9.0
+steps_on,on,"usual,step=0.005",script,446042,PR2,nominal,1,1,0.681,4.45,4.45,0.0,300,125,female,35.5,,12.2
+steps_on,on,"usual,step=0.005",script,446032,PR2,posture-,1,0,0.0,8.32,8.32,0.0,300,100,female,35.5,,5.2
+steps_on,on,"usual,step=0.005",script,446057,PR2,posture+,1,1,0.699,5.8,5.8,0.0,300,143,male,43.0,,11.3
+steps_on,on,"usual,step=0.005",script,446017,PR2,small,1,1,0.676,3.04,3.04,0.0,300,124,female,31.9,,7.3
+steps_on,on,"usual,step=0.005",script,446047,PR2,small,1,1,0.667,1.68,1.68,0.0,300,124,female,31.9,,8.6
+steps_on,on,"usual,step=0.005",script,446038,Panda,elbow bends mid-pull,1,0,0.578,15.92,8.85,9.91,300,105,female,35.5,,10.2
+steps_on,on,"usual,step=0.005",script,446023,Panda,large,1,1,0.67,3.01,3.01,0.0,300,124,female,39.1,,11.2
+steps_on,on,"usual,step=0.005",script,446053,Panda,large,1,1,0.68,1.7,1.7,0.0,300,124,female,39.1,,10.0
+steps_on,on,"usual,step=0.005",script,446013,Panda,nominal,1,1,0.698,3.33,3.33,0.0,300,124,male,43.0,,11.6
+steps_on,on,"usual,step=0.005",script,446043,Panda,nominal,1,1,0.665,2.33,2.33,0.0,300,144,female,35.5,,12.9
+steps_on,on,"usual,step=0.005",script,446028,Panda,posture+,1,0,0.669,39.36,3.58,38.63,300,151,female,35.5,,9.0
+steps_on,on,"usual,step=0.005",script,446058,Panda,posture+,1,1,0.69,4.7,4.7,0.0,300,113,male,43.0,,11.9
+steps_on,on,"usual,step=0.005",script,446033,Panda,posture-,1,0,0.0,8.88,8.88,0.0,300,246,male,43.0,,10.5
+steps_on,on,"usual,step=0.005",script,446018,Panda,small,1,1,0.679,1.85,1.85,0.0,300,153,male,38.7,,7.6
+steps_on,on,"usual,step=0.005",script,446048,Panda,small,1,1,0.668,1.95,1.95,0.0,300,113,male,38.7,,9.9
+steps_on,on,"usual,step=0.005",script,446039,Sawyer,elbow bends mid-pull,1,1,0.775,8.6,8.6,0.0,300,198,female,35.5,,6.9
+steps_on,on,"usual,step=0.005",script,446024,Sawyer,large,1,1,0.655,6.99,6.99,0.0,300,157,female,39.1,,7.1
+steps_on,on,"usual,step=0.005",script,446054,Sawyer,large,1,0,0.691,31.32,3.04,30.3,300,127,female,39.1,,9.1
+steps_on,on,"usual,step=0.005",script,446014,Sawyer,nominal,1,1,0.684,4.53,4.53,0.0,300,125,male,43.0,,9.0
+steps_on,on,"usual,step=0.005",script,446044,Sawyer,nominal,1,1,0.687,1.56,1.56,0.0,300,124,female,35.5,,6.8
+steps_on,on,"usual,step=0.005",script,446029,Sawyer,posture+,1,1,0.679,3.78,3.78,0.0,300,124,female,35.5,,8.8
+steps_on,on,"usual,step=0.005",script,446059,Sawyer,posture+,1,1,0.674,4.97,4.97,0.0,300,124,male,43.0,,10.3
+steps_on,on,"usual,step=0.005",script,446034,Sawyer,posture-,1,1,0.77,8.37,8.37,0.0,300,114,female,35.5,,8.4
+steps_on,on,"usual,step=0.005",script,446019,Sawyer,small,1,1,0.677,1.62,1.62,0.0,300,134,male,38.7,,7.6
+steps_on,on,"usual,step=0.005",script,446049,Sawyer,small,1,1,0.693,2.95,2.95,0.0,300,144,male,38.7,,7.1
+steps_on395,on395,usual,script,448003,Jaco,narrow sleeve,1,1,0.683,4.92,4.92,0.0,300,125,male,43.0,,6.9
+steps_on395,on395,usual,script,448007,Jaco,long sleeve,1,0,0.354,9.88,9.88,0.0,300,193,male,43.0,,9.1
+steps_on395,on395,usual,script,448011,Jaco,rough sleeve,1,1,0.667,1.4,1.4,0.0,300,144,female,35.5,,5.8
+steps_on395,on395,usual,script,448009,Jaco,slippery sleeve,1,1,0.665,1.52,1.52,0.0,300,113,female,35.5,,3.9
+steps_on395,on395,usual,script,448001,Jaco,usual sleeve,1,1,0.668,1.71,1.71,0.0,300,123,male,43.0,,4.4
+steps_on395,on395,usual,script,448005,Jaco,wide sleeve,1,1,0.662,1.04,1.04,0.0,300,123,male,43.0,,4.5
+steps_on395,on395,usual,script,448006,Panda,long sleeve,1,1,0.741,2.56,2.56,0.0,300,159,male,43.0,,5.3
+steps_on395,on395,usual,script,448002,Panda,narrow sleeve,1,1,0.691,2.56,2.56,0.0,300,144,female,35.5,,5.6
+steps_on395,on395,usual,script,448008,Panda,slippery sleeve,1,1,0.666,0.68,0.68,0.0,300,111,female,35.5,,5.5
+steps_on395,on395,usual,script,448010,Panda,rough sleeve,1,1,0.673,3.64,3.64,0.0,300,112,female,35.5,,7.9
+steps_on395,on395,usual,script,448000,Panda,usual sleeve,1,1,0.679,1.77,1.77,0.0,300,124,male,43.0,,5.9
+steps_on395,on395,usual,script,448004,Panda,wide sleeve,1,1,0.707,3.33,3.33,0.0,300,124,male,43.0,,5.3
+steps_on395,on395,"usual,step=0.005",script,448003,Jaco,narrow sleeve,1,1,0.68,6.15,6.15,0.0,300,134,male,43.0,,11.1
+steps_on395,on395,"usual,step=0.005",script,448007,Jaco,long sleeve,1,0,0.312,9.4,9.4,0.0,300,115,male,43.0,,11.8
+steps_on395,on395,"usual,step=0.005",script,448011,Jaco,rough sleeve,1,1,0.737,2.09,2.09,0.0,300,124,female,35.5,,8.2
+steps_on395,on395,"usual,step=0.005",script,448009,Jaco,slippery sleeve,1,1,0.664,1.55,1.55,0.0,300,114,female,35.5,,8.7
+steps_on395,on395,"usual,step=0.005",script,448001,Jaco,usual sleeve,1,1,0.686,1.73,1.73,0.0,300,124,male,43.0,,7.4
+steps_on395,on395,"usual,step=0.005",script,448005,Jaco,wide sleeve,1,1,0.666,1.86,1.86,0.0,300,143,male,43.0,,7.3
+steps_on395,on395,"usual,step=0.005",script,448006,Panda,long sleeve,1,1,0.687,2.65,2.65,0.0,300,159,male,43.0,,7.5
+steps_on395,on395,"usual,step=0.005",script,448002,Panda,narrow sleeve,1,1,0.96,7.75,7.75,0.0,300,175,female,35.5,,9.0
+steps_on395,on395,"usual,step=0.005",script,448008,Panda,slippery sleeve,1,1,0.666,0.67,0.67,0.0,300,112,female,35.5,,7.2
+steps_on395,on395,"usual,step=0.005",script,448010,Panda,rough sleeve,1,1,0.679,4.47,4.47,0.0,300,124,female,35.5,,10.6
+steps_on395,on395,"usual,step=0.005",script,448000,Panda,usual sleeve,1,1,0.681,1.82,1.82,0.0,300,124,male,43.0,,7.9
+steps_on395,on395,"usual,step=0.005",script,448004,Panda,wide sleeve,1,1,0.696,3.29,3.29,0.0,300,124,male,43.0,,7.8
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.652,6.85,6.85,0.0,300,110,male,43.0,,14.5
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446050,Baxter,large,1,1,0.662,5.94,5.94,0.0,300,91,female,39.1,,15.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.676,1.82,1.82,0.0,300,93,female,39.1,,17.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,1,0.652,3.71,3.71,0.0,300,91,female,35.5,,19.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446040,Baxter,nominal,1,1,0.666,7.15,7.15,0.0,300,93,male,43.0,,23.6
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.681,3.26,3.26,0.0,300,78,male,43.0,,34.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446055,Baxter,posture+,1,1,0.653,1.8,1.8,0.0,300,81,male,43.0,,17.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.0,9.91,9.91,0.0,300,125,male,43.0,,20.6
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.673,6.26,6.26,0.0,300,84,male,38.7,,15.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446045,Baxter,small,1,1,0.671,2.72,2.72,0.0,300,67,female,31.9,,17.2
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446030,Baxter,posture-,1,1,0.674,7.45,7.45,0.0,300,106,male,43.0,,30.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.649,1.8,1.8,0.0,300,71,female,35.5,,17.0
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446036,Jaco,elbow bends mid-pull,1,1,0.663,2.22,2.22,0.0,300,70,male,43.0,,14.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.676,5.45,5.45,0.0,300,93,male,43.0,,17.5
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446051,Jaco,large,1,1,0.665,2.78,2.78,0.0,300,66,female,39.1,,30.8
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446021,Jaco,large,1,1,0.652,8.03,8.03,0.0,300,8,male,47.3,,38.0
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446056,Jaco,posture+,1,1,0.636,7.69,7.69,0.0,300,115,male,43.0,,14.5
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,1,0.637,6.77,6.77,0.0,300,237,male,43.0,,18.2
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446041,Jaco,nominal,1,1,0.629,6.93,6.93,0.0,300,107,female,35.5,,27.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446035,Baxter,elbow bends mid-pull,1,0,0.688,43.07,4.44,41.16,300,274,female,35.5,,137.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.667,5.09,5.09,0.0,300,82,female,31.9,,14.9
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446031,Jaco,posture-,1,1,0.662,4.35,4.35,0.0,300,75,female,35.5,,16.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.675,3.22,3.22,0.0,300,95,male,43.0,,21.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446046,Jaco,small,1,1,0.653,7.02,7.02,0.0,300,86,male,38.7,,17.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.65,1.53,1.53,0.0,300,66,female,35.5,,14.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446022,PR2,large,1,1,0.666,2.92,2.92,0.0,300,74,female,39.1,,13.8
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446052,PR2,large,1,1,0.674,6.48,6.48,0.0,300,93,female,39.1,,16.0
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446037,PR2,elbow bends mid-pull,1,1,0.662,9.09,9.09,0.0,300,63,male,43.0,,27.9
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446012,PR2,nominal,1,1,0.675,3.03,3.03,0.0,300,106,female,35.5,,14.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446027,PR2,posture+,1,1,0.657,5.43,5.43,0.0,300,107,male,43.0,,12.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446042,PR2,nominal,1,1,0.685,2.24,2.24,0.0,300,65,female,35.5,,29.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446002,PR2,posture-,1,1,0.656,2.93,2.93,0.0,300,88,female,35.5,,18.5
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446032,PR2,posture-,1,1,0.656,2.73,2.73,0.0,300,74,female,35.5,,16.7
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446017,PR2,small,1,1,0.65,1.61,1.61,0.0,300,71,female,31.9,,16.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446047,PR2,small,1,1,0.664,1.33,1.33,0.0,300,69,female,31.9,,17.8
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446057,PR2,posture+,1,1,0.68,7.06,7.06,0.0,300,9,male,43.0,,41.4
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446038,Panda,elbow bends mid-pull,1,1,0.636,2.47,2.47,0.0,300,54,female,35.5,,20.3
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446023,Panda,large,1,1,0.651,7.13,7.13,0.0,300,95,female,39.1,,22.0
+old/p_on_stem0,on,"cotton,hoop=90,side",around,446053,Panda,large,1,1,0.676,7.42,7.42,0.0,300,104,female,39.1,,42.6
+old/p_on_front05,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.663,5.95,5.95,0.0,300,8,female,39.1,,18.6
+old/p_on_front05,on,"cotton,hoop=90,side",around,446035,Baxter,elbow bends mid-pull,1,1,0.669,6.17,6.17,0.0,300,85,female,35.5,,21.0
+old/p_on_front05,on,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.665,6.44,6.44,0.0,300,105,male,43.0,,22.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.668,3.0,3.0,0.0,300,80,male,43.0,,30.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,1,0.66,5.18,5.18,0.0,300,103,female,35.5,,13.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446040,Baxter,nominal,1,1,0.666,7.45,7.45,0.0,300,103,male,43.0,,20.8
+old/p_on_front05,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.0,6.54,6.54,0.0,300,99,male,43.0,,18.9
+old/p_on_front05,on,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.683,5.47,5.47,0.0,300,91,male,38.7,,18.1
+old/p_on_front05,on,"cotton,hoop=90,side",around,446036,Jaco,elbow bends mid-pull,1,1,0.656,3.92,3.92,0.0,300,15,male,43.0,,16.0
+old/p_on_front05,on,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.673,2.48,2.48,0.0,300,99,female,35.5,,18.2
+old/p_on_front05,on,"cotton,hoop=90,side",around,446030,Baxter,posture-,1,0,0.655,10.05,10.05,0.0,300,108,male,43.0,,35.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.664,3.79,3.79,0.0,300,58,male,43.0,,15.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446041,Jaco,nominal,1,1,0.66,7.04,7.04,0.0,300,102,female,35.5,,30.3
+old/p_on_front05,on,"cotton,hoop=90,side",around,446021,Jaco,large,1,0,0.635,13.51,13.51,0.0,300,16,male,47.3,,39.8
+old/p_on_front05,on,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.679,3.64,3.64,0.0,300,82,male,43.0,,19.6
+old/p_on_front05,on,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,0,0.622,11.52,11.52,0.0,300,56,male,43.0,,35.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446031,Jaco,posture-,1,1,0.674,3.3,3.3,0.0,300,75,female,35.5,,21.6
+old/p_on_front05,on,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.684,1.73,1.73,0.0,300,74,female,35.5,,20.6
+old/p_on_front05,on,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.69,4.88,4.88,0.0,300,93,female,31.9,,23.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446012,PR2,nominal,1,1,0.669,2.54,2.54,0.0,300,60,female,35.5,,15.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446022,PR2,large,1,1,0.662,6.97,6.97,0.0,300,99,female,39.1,,20.1
+old/p_on_front05,on,"cotton,hoop=90,side",around,446037,PR2,elbow bends mid-pull,1,1,0.64,8.9,8.9,0.0,300,104,male,43.0,,33.3
+old/p_on_front05,on,"cotton,hoop=90,side",around,446027,PR2,posture+,1,1,0.667,6.14,6.14,0.0,300,121,male,43.0,,12.9
+old/p_on_front05,on,"cotton,hoop=90,side",around,446002,PR2,posture-,1,1,0.653,2.77,2.77,0.0,300,89,female,35.5,,18.9
+old/p_on_front05,on,"cotton,hoop=90,side",around,446032,PR2,posture-,1,1,0.654,2.71,2.71,0.0,300,80,female,35.5,,14.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446042,PR2,nominal,1,1,0.661,2.33,2.33,0.0,300,69,female,35.5,,35.9
+old/p_on_front05,on,"cotton,hoop=90,side",around,446017,PR2,small,1,1,0.655,1.56,1.56,0.0,300,78,female,31.9,,13.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446038,Panda,elbow bends mid-pull,1,1,0.672,2.89,2.89,0.0,300,77,female,35.5,,15.1
+old/p_on_front05,on,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.684,4.85,4.85,0.0,300,92,male,43.0,,19.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446023,Panda,large,1,1,0.654,7.2,7.2,0.0,300,106,female,39.1,,18.2
+old/p_on_front05,on,"cotton,hoop=90,side",around,446028,Panda,posture+,1,0,0.657,10.33,10.33,0.0,300,106,female,35.5,,13.3
+old/p_on_front05,on,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.659,5.43,5.43,0.0,300,72,female,35.5,,15.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446013,Panda,nominal,1,1,0.693,5.06,5.06,0.0,300,109,male,43.0,,34.2
+old/p_on_front05,on,"cotton,hoop=90,side",around,446043,Panda,nominal,1,1,0.674,1.86,1.86,0.0,300,73,female,35.5,,24.8
+old/p_on_front05,on,"cotton,hoop=90,side",around,446033,Panda,posture-,1,1,0.666,5.4,5.4,0.0,300,83,male,43.0,,15.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446039,Sawyer,elbow bends mid-pull,1,1,0.665,2.18,2.18,0.0,300,91,female,35.5,,12.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446018,Panda,small,1,1,0.675,6.29,6.29,0.0,300,105,male,38.7,,18.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446024,Sawyer,large,1,0,0.654,61.03,21.53,58.28,300,217,female,39.1,,18.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.666,5.47,5.47,0.0,300,110,male,43.0,,14.2
+old/p_on_front05,on,"cotton,hoop=90,side",around,446044,Sawyer,nominal,1,1,0.661,1.44,1.44,0.0,300,74,female,35.5,,12.7
+old/p_on_front05,on,"cotton,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.666,7.69,7.69,0.0,300,219,male,43.0,,28.4
+old/p_on_front05,on,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.702,5.19,5.19,0.0,300,97,female,35.5,,15.5
+old/p_on_front05,on,"cotton,hoop=90,side",around,446019,Sawyer,small,1,1,0.658,4.37,4.37,0.0,300,109,male,38.7,,14.2
+old/p_on_front05,on,"cotton,hoop=90,side",around,446029,Sawyer,posture+,1,1,0.655,6.69,6.69,0.0,300,139,female,35.5,,26.9
+old/p_on,on,cotton,script,446020,Baxter,large,1,0,0.191,9.54,9.54,0.0,300,115,female,39.1,,20.9
+old/p_on,on,cotton,script,446005,Baxter,elbow bends mid-pull,1,0,0.0,11.51,11.51,0.0,300,89,male,43.0,,23.2
+old/p_on,on,cotton,script,446025,Baxter,posture+,1,0,0.402,12.26,12.26,0.0,300,223,female,35.5,,23.8
+old/p_on,on,cotton,script,446010,Baxter,nominal,1,0,0.0,10.15,10.15,0.0,300,98,male,43.0,,25.1
+old/p_on,on,cotton,script,446000,Baxter,posture-,1,0,0.0,12.19,12.19,0.0,300,75,male,43.0,,17.3
+old/p_on,on,cotton,script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.65,0.65,0.0,300,14,female,35.5,,16.9
+old/p_on,on,cotton,script,446015,Baxter,small,1,0,0.0,9.25,9.25,0.0,300,101,male,38.7,,21.7
+old/p_on,on,cotton,script,446011,Jaco,nominal,1,0,0.201,9.74,9.74,0.0,300,124,male,43.0,,17.2
+old/p_on,on,cotton,script,446001,Jaco,posture-,1,0,0.0,9.7,9.7,0.0,300,96,male,43.0,,20.8
+old/p_on,on,cotton,script,446016,Jaco,small,1,0,0.0,9.14,9.14,0.0,300,103,female,31.9,,17.1
+old/p_on,on,cotton,script,446021,Jaco,large,1,0,0.142,10.6,10.6,0.0,300,140,male,47.3,,48.8
+old/p_on,on,cotton,script,446026,Jaco,posture+,1,0,0.0,10.46,10.46,0.0,300,108,male,43.0,,36.6
+old/p_on,on,cotton,script,446007,PR2,elbow bends mid-pull,1,0,0.0,9.34,9.34,0.0,300,87,female,35.5,,17.6
+old/p_on,on,cotton,script,446012,PR2,nominal,1,0,0.0,0.46,0.46,0.0,300,25,female,35.5,,16.0
+old/p_on,on,cotton,script,446022,PR2,large,1,0,0.0,10.11,10.11,0.0,300,131,female,39.1,,19.0
+old/p_on,on,cotton,script,446027,PR2,posture+,1,0,0.23,9.68,9.68,0.0,300,133,male,43.0,,22.7
+old/p_on,on,cotton,script,446002,PR2,posture-,1,0,0.0,3.23,3.23,0.0,300,63,female,35.5,,18.2
+old/p_on,on,cotton,script,446017,PR2,small,1,0,0.0,10.43,10.43,0.0,300,122,female,31.9,,18.0
+old/p_on,on,cotton,script,446008,Panda,elbow bends mid-pull,1,0,0.0,12.29,12.29,0.0,300,90,male,43.0,,27.5
+old/p_on,on,cotton,script,446023,Panda,large,1,0,0.245,9.41,9.41,0.0,300,158,female,39.1,,28.8
+old/p_on,on,cotton,script,446028,Panda,posture+,1,0,0.673,29.7,10.09,24.22,300,204,female,35.5,,23.6
+old/p_on,on,cotton,script,446003,Panda,posture-,1,0,0.0,9.2,9.2,0.0,300,103,female,35.5,,27.7
+old/p_on,on,cotton,script,446013,Panda,nominal,1,0,0.267,11.91,11.91,0.0,300,120,male,43.0,,48.6
+old/p_on,on,cotton,script,446018,Panda,small,1,0,0.291,9.46,9.46,0.0,300,258,male,38.7,,22.5
+old/p_on,on,cotton,script,446024,Sawyer,large,1,0,0.245,9.32,9.32,0.0,300,119,female,39.1,,22.0
+old/p_on,on,cotton,script,446009,Sawyer,elbow bends mid-pull,1,0,0.0,14.74,14.74,0.0,300,91,male,43.0,,37.7
+old/p_on,on,cotton,script,446014,Sawyer,nominal,1,0,0.238,9.91,9.91,0.0,300,107,male,43.0,,24.1
+old/p_on,on,cotton,script,446019,Sawyer,small,1,0,0.0,9.36,9.36,0.0,300,101,male,38.7,,19.9
+old/p_on,on,cotton,script,446004,Sawyer,posture-,1,0,0.0,9.33,9.33,0.0,300,104,female,35.5,,20.5
+old/p_on,on,cotton,script,446029,Sawyer,posture+,1,0,0.34,11.59,11.59,0.0,300,274,female,35.5,,42.8
+old/p_on,on,"cotton,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.678,8.31,8.31,0.0,300,122,male,43.0,,15.1
+old/p_on,on,"cotton,hoop=90,side",around,446020,Baxter,large,1,1,0.671,2.21,2.21,0.0,300,94,female,39.1,,15.3
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446005,Baxter,elbow bends mid-pull,1,0,0.678,39.52,39.52,0.0,300,101,male,43.0,,17.0
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446020,Baxter,large,1,0,0.0,21.03,21.03,0.0,300,110,female,39.1,,17.6
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446025,Baxter,posture+,1,1,0.688,6.73,6.73,0.0,300,95,female,35.5,,12.2
+old/p_on,on,"cotton,hoop=90,side",around,446010,Baxter,nominal,1,1,0.696,2.85,2.85,0.0,300,120,male,43.0,,24.2
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446010,Baxter,nominal,1,0,0.244,6.75,6.75,0.0,300,93,male,43.0,,25.0
+old/p_on,on,"cotton,hoop=90,side",around,446000,Baxter,posture-,1,0,0.176,9.35,9.35,0.0,300,111,male,43.0,,15.5
+old/p_on,on,"cotton,hoop=90,side",around,446015,Baxter,small,1,1,0.686,6.17,6.17,0.0,300,102,male,38.7,,12.6
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446000,Baxter,posture-,1,0,0.0,9.72,9.72,0.0,300,205,male,43.0,,17.8
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446015,Baxter,small,1,0,0.69,40.32,40.32,0.0,300,72,male,38.7,,14.7
+old/p_on,on,"cotton,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.66,7.32,7.32,0.0,300,82,female,35.5,,12.4
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446006,Jaco,elbow bends mid-pull,1,1,0.683,7.44,7.44,0.0,300,83,female,35.5,,14.4
+old/p_on,on,"cotton,hoop=90,side",around,446025,Baxter,posture+,1,0,0.655,21.88,4.03,17.97,300,300,female,35.5,,65.5
+old/p_on,on,"cotton,hoop=90,side",around,446021,Jaco,large,1,1,0.681,3.83,3.83,0.0,300,142,male,47.3,,25.6
+old/p_on,on,"cotton,hoop=90,side",around,446011,Jaco,nominal,1,1,0.661,3.91,3.91,0.0,300,123,male,43.0,,15.9
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446011,Jaco,nominal,1,0,0.385,6.67,6.67,0.0,300,100,male,43.0,,15.2
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446021,Jaco,large,1,0,0.0,12.06,12.06,0.0,300,134,male,47.3,,33.5
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,16.8
+old/p_on,on,"cotton,hoop=90,side",around,446026,Jaco,posture+,1,1,0.619,6.78,6.78,0.0,300,145,male,43.0,,27.8
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446001,Jaco,posture-,1,0,0.198,8.21,8.21,0.0,300,111,male,43.0,,24.2
+old/p_on,on,"cotton,hoop=90,side",around,446001,Jaco,posture-,1,1,0.668,5.07,5.07,0.0,300,118,male,43.0,,25.5
+old/p_on,on,"cotton,hoop=90,side",around,446016,Jaco,small,1,1,0.708,5.21,5.21,0.0,300,107,female,31.9,,24.1
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446016,Jaco,small,1,1,0.657,4.95,4.95,0.0,300,94,female,31.9,,19.0
+old/p_on,on,"cotton,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.675,3.1,3.1,0.0,300,82,female,35.5,,15.5
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446007,PR2,elbow bends mid-pull,1,0,0.0,8.75,8.75,0.0,300,84,female,35.5,,21.9
+old/p_on,on,"cotton,hoop=90,side",around,446022,PR2,large,1,1,0.674,7.0,7.0,0.0,300,118,female,39.1,,22.4
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446022,PR2,large,1,0,0.072,7.14,7.14,0.0,300,231,female,39.1,,18.6
+old/p_on,on,"cotton,hoop=90,side",around,446012,PR2,nominal,1,1,0.677,1.19,1.19,0.0,300,135,female,35.5,,16.6
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446027,PR2,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,10.9
+old/p_on,on,"cotton,hoop=90,side",around,446027,PR2,posture+,1,0,0.0,0.06,0.06,0.0,300,74,male,43.0,,11.9
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446012,PR2,nominal,1,1,0.69,2.85,2.85,0.0,300,143,female,35.5,,17.6
+old/p_on,on,"cotton,hoop=90,side",around,446002,PR2,posture-,1,1,0.657,2.86,2.86,0.0,300,77,female,35.5,,19.5
+old/p_on,on,"cotton,hoop=90,side",around,446017,PR2,small,1,1,0.639,1.85,1.85,0.0,300,90,female,31.9,,12.3
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446017,PR2,small,1,1,0.67,1.96,1.96,0.0,300,98,female,31.9,,15.2
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446002,PR2,posture-,1,0,0.59,2.96,2.96,0.0,300,76,female,35.5,,17.7
+old/p_on,on,"cotton,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.677,3.65,3.65,0.0,300,80,male,43.0,,16.8
+old/p_on,on,"cotton,hoop=90,side",around,446023,Panda,large,1,1,0.654,7.2,7.2,0.0,300,118,female,39.1,,14.4
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446008,Panda,elbow bends mid-pull,1,1,0.669,7.59,7.59,0.0,300,88,male,43.0,,18.9
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446023,Panda,large,1,0,0.627,82.77,6.31,76.75,300,101,female,39.1,,21.8
+old/p_on,on,"cotton,hoop=90,side",around,446028,Panda,posture+,1,0,0.662,10.14,10.14,0.0,300,122,female,35.5,,13.1
+old/p_on,on,"cotton,hoop=90,side",around,446003,Panda,posture-,1,1,0.65,2.35,2.35,0.0,300,81,female,35.5,,13.9
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446028,Panda,posture+,1,0,0.274,56.88,4.76,52.66,300,102,female,35.5,,20.0
+old/p_on,on,"cotton,hoop=90,side",around,446013,Panda,nominal,1,1,0.653,4.46,4.46,0.0,300,123,male,43.0,,34.4
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446013,Panda,nominal,1,0,0.225,12.03,12.03,0.0,300,120,male,43.0,,37.9
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446003,Panda,posture-,1,1,0.691,5.1,5.1,0.0,300,86,female,35.5,,20.9
+old/p_on,on,"cotton,hoop=90,side",around,446018,Panda,small,1,1,0.655,5.24,5.24,0.0,300,123,male,38.7,,20.1
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446018,Panda,small,1,0,0.66,70.37,6.35,66.92,300,156,male,38.7,,19.0
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446024,Sawyer,large,1,0,0.0,4.9,4.9,0.0,300,75,female,39.1,,19.5
+old/p_on,on,"cotton,hoop=90,side",around,446024,Sawyer,large,1,0,0.639,60.58,19.79,58.06,300,235,female,39.1,,23.6
+old/p_on,on,"cotton,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.658,8.53,8.53,0.0,300,279,male,43.0,,38.5
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446009,Sawyer,elbow bends mid-pull,1,1,0.667,7.17,7.17,0.0,300,111,male,43.0,,31.6
+old/p_on,on,"cotton,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.659,3.47,3.47,0.0,300,123,male,43.0,,14.2
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446014,Sawyer,nominal,1,0,0.0,2.34,2.34,0.0,300,91,male,43.0,,22.1
+old/p_on,on,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.668,4.84,4.84,0.0,300,108,female,35.5,,12.9
+old/p_on,on,"cotton,hoop=90,side",around,446029,Sawyer,posture+,1,1,0.671,7.5,7.5,0.0,300,123,female,35.5,,25.8
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446004,Sawyer,posture-,1,0,0.0,0.0,0.0,0.0,300,0,female,35.5,,8.5
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446029,Sawyer,posture+,1,0,0.0,14.45,14.45,0.0,300,81,female,35.5,,29.4
+old/p_on,on,"cotton,hoop=90,side",around,446019,Sawyer,small,1,1,0.67,6.48,6.48,0.0,300,126,male,38.7,,16.8
+old/p_on,on,"cotton,hoop=90,side",around|wrist=1,446019,Sawyer,small,1,0,0.673,22.59,22.59,0.0,300,88,male,38.7,,21.6
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446015,Baxter,small,1,1,0.674,4.02,4.02,0.0,300,79,male,38.7,,20.8
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446000,Baxter,posture-,1,0,0.206,6.92,6.92,0.0,300,111,male,43.0,,20.8
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446005,Baxter,elbow bends mid-pull,1,1,0.655,7.62,7.62,0.0,300,122,male,43.0,,26.8
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446010,Baxter,nominal,1,1,0.667,3.3,3.3,0.0,300,92,male,43.0,,49.8
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446006,Jaco,elbow bends mid-pull,1,1,0.697,7.15,7.15,0.0,300,85,female,35.5,,44.0
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446011,Jaco,nominal,1,1,0.638,6.95,6.95,0.0,300,151,male,43.0,,44.1
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446001,Jaco,posture-,1,1,0.657,4.35,4.35,0.0,300,95,male,43.0,,39.6
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446016,Jaco,small,1,1,0.688,5.47,5.47,0.0,300,106,female,31.9,,36.9
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446012,PR2,nominal,1,1,0.683,2.91,2.91,0.0,300,137,female,35.5,,32.9
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446007,PR2,elbow bends mid-pull,1,1,0.625,3.39,3.39,0.0,300,86,female,35.5,,33.2
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446002,PR2,posture-,1,1,0.68,3.39,3.39,0.0,300,95,female,35.5,,38.5
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446017,PR2,small,1,1,0.682,1.57,1.57,0.0,300,93,female,31.9,,32.4
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446008,Panda,elbow bends mid-pull,1,1,0.657,7.62,7.62,0.0,300,84,male,43.0,,41.4
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446003,Panda,posture-,1,1,0.672,2.32,2.32,0.0,300,81,female,35.5,,40.7
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446018,Panda,small,1,1,0.672,6.36,6.36,0.0,300,119,male,38.7,,41.9
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446013,Panda,nominal,1,1,0.669,5.26,5.26,0.0,300,125,male,43.0,,84.5
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446004,Sawyer,posture-,1,1,0.652,3.33,3.33,0.0,300,89,female,35.5,,28.4
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446014,Sawyer,nominal,1,1,0.673,5.05,5.05,0.0,300,122,male,43.0,,45.8
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446009,Sawyer,elbow bends mid-pull,1,1,0.657,6.85,6.85,0.0,300,115,male,43.0,,60.9
+old/p_on,on,"cotton,hoop=90,side,friction=0.6",around,446019,Sawyer,small,1,1,0.665,6.84,6.84,0.0,300,125,male,38.7,,21.2
+old/p_on,on,"gown weight,hoop=90,side",around,446015,Baxter,small,1,1,0.602,6.23,6.23,0.0,300,102,male,38.7,,29.0
+old/p_on,on,"gown weight,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.603,6.17,6.17,0.0,300,116,male,43.0,,34.7
+old/p_on,on,"gown weight,hoop=90,side",around,446000,Baxter,posture-,1,0,0.292,6.41,6.41,0.0,300,110,male,43.0,,45.7
+old/p_on,on,"gown weight,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.665,4.24,4.24,0.0,300,83,female,35.5,,33.4
+old/p_on,on,"gown weight,hoop=90,side",around,446010,Baxter,nominal,1,1,0.667,4.5,4.5,0.0,300,122,male,43.0,,62.9
+old/p_on,on,"gown weight,hoop=90,side",around,446011,Jaco,nominal,1,1,0.662,4.59,4.59,0.0,300,120,male,43.0,,31.5
+old/p_on,on,"gown weight,hoop=90,side",around,446001,Jaco,posture-,1,1,0.666,3.57,3.57,0.0,300,96,male,43.0,,31.8
+old/p_on,on,"gown weight,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.654,2.53,2.53,0.0,300,84,female,35.5,,16.6
+old/p_on,on,"gown weight,hoop=90,side",around,446016,Jaco,small,1,1,0.641,4.58,4.58,0.0,300,107,female,31.9,,24.9
+old/p_on,on,"gown weight,hoop=90,side",around,446012,PR2,nominal,1,1,0.674,2.22,2.22,0.0,300,138,female,35.5,,21.7
+old/p_on,on,"gown weight,hoop=90,side",around,446017,PR2,small,1,1,0.67,1.04,1.04,0.0,300,91,female,31.9,,24.9
+old/p_on,on,"gown weight,hoop=90,side",around,446002,PR2,posture-,1,1,0.65,2.15,2.15,0.0,300,77,female,35.5,,29.6
+old/p_on,on,"gown weight,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.676,2.53,2.53,0.0,300,99,male,43.0,,39.3
+old/p_on,on,"gown weight,hoop=90,side",around,446018,Panda,small,1,0,0.588,8.87,8.87,0.0,300,122,male,38.7,,28.0
+old/p_on,on,"gown weight,hoop=90,side",around,446003,Panda,posture-,1,1,0.658,1.98,1.98,0.0,300,100,female,35.5,,36.6
+old/p_on,on,"gown weight,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.656,2.45,2.45,0.0,300,96,male,43.0,,28.6
+old/p_on,on,"gown weight,hoop=90,side",around,446013,Panda,nominal,1,1,0.656,1.85,1.85,0.0,300,102,male,43.0,,78.9
+old/p_on,on,"gown weight,hoop=90,side",around,446004,Sawyer,posture-,1,0,0.592,6.22,6.22,0.0,300,107,female,35.5,,26.9
+old/p_on,on,"gown weight,hoop=90,side",around,446019,Sawyer,small,1,1,0.676,2.53,2.53,0.0,300,125,male,38.7,,13.6
