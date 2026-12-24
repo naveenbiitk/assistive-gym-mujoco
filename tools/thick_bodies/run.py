@@ -1,4 +1,4 @@
-"""Towel and bib on thick bodies: the common command's scripts with a change, with the robots or with ideal hands (card 418). Goes on where it stopped.
+"""Towel, bib and blanket on thick bodies: the common command's scripts with a change, with the robots or with ideal hands (card 418). Goes on where it stopped.
 
     export ASSISTIVE_FRICTION=true ASSISTIVE_BODY=real
     python -m tools.thick_bodies.run --task towel --targets chest --people 516000-516020 --bodies "usual;1.6;real" --ways "|;|chin=0.03;ideal|chin=0.03" --out rows.csv
@@ -29,6 +29,23 @@ TOWEL = 'bed_down=0.25|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'  
 
 
 TOWEL_2 = TOWEL + '|only_high=True'                                      # the second test's; 'after2' stands for it
+IN_BED = '|in_bed=True'                                                 # card 424: the person lies in the bed
+CLEAR = '|clear=0.06'                                                   # card 424: hands and bases stay clear of a wide body
+NECK = '|lay_ridge=0.25|yields=5|fit=0.98|least=0.03|chin=0.055'         # card 424, chest only: the hands go lower beside the body and give way when the towel pulls
+CUT = '|notch=(0.10,0.1,0.3)'                                           # card 424, chest only: a cut-out for the neck, 10 cm deep, 20 to 60 cm wide
+
+
+def words(way, target):
+    """The short names of the ways: 'after' and 'after2' (card 418), then each with one thing more: 'bed2', 'clear2', 'low2' (hands lower, straight towel), 'cut2' (all of card 424)."""
+    full = {'after2': TOWEL_2, 'bed2': TOWEL_2 + IN_BED, 'clear2': TOWEL_2 + IN_BED + CLEAR}
+    full['low2'] = full['clear2'] + (NECK if target == 'chest' else '')
+    full['cut2'] = full['clear2'] + (NECK + CUT if target == 'chest' else '')
+    if target == 'blanket':                                             # the lighter blanket of card 411
+        full = {'light': 'density=0.2', 'bed2': 'density=0.2' + IN_BED, 'clear2': 'density=0.2' + IN_BED + CLEAR, 'down2': 'density=0.2|bed_down=0.25|only_high=True' + IN_BED + CLEAR}
+    full['after'] = TOWEL
+    for k in ('after2', 'bed2', 'clear2', 'low2', 'cut2', 'light', 'down2', 'after'):
+        way = way.replace(k, full.get(k, k))
+    return way
 
 
 def person_of(task, seed):
@@ -54,7 +71,7 @@ def of_body(name, seed, p):
 
 def scene_of(task, target, name, way, seed):
     from tools.compare.others import TASKS
-    who, _, extra = way.replace('after2', TOWEL_2).replace('after', TOWEL).replace('bed2', TOWEL_2 + '|in_bed=True').partition('|')
+    who, _, extra = words(way, target or task).partition('|')
     p = person_of(task, seed)
     more, trunk = of_body(name, seed, p)
     text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more
@@ -64,13 +81,17 @@ def scene_of(task, target, name, way, seed):
         w = run.way_of(text)
         w['length'] = w.pop('lengths', {}).get(target, w.get('length', Way.length))
         s = Lay(seed, target, Way(**w))
+    elif task == 'blanket':
+        from tools.blanket_cover import run
+        from tools.blanket_cover.scene import Cover, Way
+        s = Cover(seed, Way(**run.way_of(text)))
     else:
         from tools.bib_place import run
         from tools.bib_place.scene import Bib, Way
         s = Bib(seed, Way(**run.way_of(text)))
     if who == 'ideal':
         from tools.thick_bodies.hands import ideal
-        ideal(s, task)
+        ideal(s, 'towel' if task == 'blanket' else task)
     return run, s, p, trunk
 
 
@@ -80,17 +101,17 @@ def episode(job, watch=None):
     row, s = dict(task=task, target=target, body=name, way=way, person=seed, error=''), None
     try:
         run, s, p, trunk = scene_of(task, target, name, way, seed)
-        row.update(pose=p.pose if task == 'towel' else p.posture, gender=p.gender, trunk=round(trunk, 3), waist_cm=round(waist(trunk, p.gender), 1))
+        row.update(pose=p.pose if task != 'bib' else p.posture, gender=p.gender, trunk=round(trunk, 3), waist_cm=round(waist(trunk, p.gender), 1))
         r = dict(s.run(watch), error='')
         r['target_min'] = r['cover_min']
-        row.update(good=int(run.good(r, force=10.0)), good15=int(run.good(r, force=15.0)), share=r['cover_min'], peak_n=r['cloth_n'], rest_n=r['cloth_rest_n'], face=r['head_max' if task == 'towel' else 'face_max'], face_after=r.get('head_after', ''),
-                   neck_n=r.get('neck_n', ''), robot_person_n=r['robot_person_n'], robots_n=r['robots_n'], robot_scene_n=r['robot_bed_n' if task == 'towel' else 'robot_chair_n'], grip_n=r['grip_n'], magnet=r.get('magnet', ''), seconds_task=r['seconds_task'])
+        row.update(good=int(run.good(r, force=10.0)), good15=int(run.good(r, force=15.0)), share=r['cover_min'], peak_n=r['cloth_n'], rest_n=r['cloth_rest_n'], face=r['head_max' if task != 'bib' else 'face_max'], face_after=r.get('head_after', ''),
+                   neck_n=r.get('neck_n', ''), robot_person_n=r['robot_person_n'], robots_n=r['robots_n'], robot_scene_n=r['robot_bed_n' if task != 'bib' else 'robot_chair_n'], grip_n=r['grip_n'], magnet=r.get('magnet', ''), seconds_task=r['seconds_task'])
     except Exception as x:                                                                               # noqa: BLE001
         row.update(good=0, good15=0, error='%s: %s' % (type(x).__name__, str(x)[:100]))
         if s is not None:
-            row.update(peak_n=s.peak['cloth'], grip_n=s.peak['grip'])
+            row.update(peak_n=s.peak['cloth'], grip_n=s.peak['grip'], robot_person_n=s.peak.get('robot_person', ''))
         return dict({k: round(float(v), 4) if isinstance(v, float) else v for k, v in row.items()}, why='stopped', seconds=round(time.time() - t))
-    face = r['head_max'] > 0.10 or r['head_after'] > 0.02 if task == 'towel' else r['face_max'] > 0.02
+    face = r['head_max'] > 0.10 or r['head_after'] > 0.02 if task != 'bib' else r['face_max'] > 0.02
     why = [w for w, x in (('too little covered', r['cover_min'] < 0.9), ('face covered', face), ('over 10 N', r['cloth_n'] > 10), ('over 2 N on the neck', task == 'bib' and r['neck_n'] > 2),
                           ('robot on the person', r['robot_person_n'] > 1), ('robot on bed or chair', row['robot_scene_n'] > 5), ('robots touch', r['robots_n'] > 1), ('magnets did not hold', task == 'bib' and r.get('magnet', 2) < 2)) if x]
     return dict({k: round(float(v), 4) if isinstance(v, (float, np.floating)) else v for k, v in row.items()}, why=', '.join(why), seconds=round(time.time() - t))
@@ -115,7 +136,7 @@ def summarize(path, groups=('target', 'body', 'way')):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--task', choices=('towel', 'bib'))
+    a.add_argument('--task', choices=('towel', 'bib', 'blanket'))
     a.add_argument('--targets', default='chest;middle;lower legs')
     a.add_argument('--people')
     a.add_argument('--bodies', default='usual;1.3;1.6;real')

@@ -78,6 +78,9 @@ class Way:
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
     only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
     in_bed: bool = False                   # the person starts above the mattress and lies in the middle of the bed; without it a very thick person can fall out of it (card 424)
+    yields: Optional[float] = None         # while they go down: a hand that feels more pull than this, N, goes no further, and 5 mm back up; both hands stop going on towards the head (card 424)
+    notch: tuple = ()                      # a cut-out for the neck in the middle of the front edge: (depth, half its width at the bottom, half its width at the mouth), m (card 424)
+    clear: Optional[float] = None          # the robots stay clear of a wide body: a hand goes down only to this far (m) above what lies under it and under its arm, the bases drive further out where the body reaches over the edge, and a robot that touches the person stops (card 424)
     body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
@@ -180,16 +183,18 @@ def settle(p: Person, size: BodySize, in_bed: bool = False):
     do. Without that every body starts with its chest at 1.06 m: a very thick one then starts up to 13 cm inside the mattress, is thrown up, and some fall out of bed (card 424)."""
     if not in_bed:
         return _settle(BedSettler(p.gender, size), p)
-    x, hold, best = 0.0, 1.0, None
-    for _ in range(8):
+    x, hold, arm, best = 0.0, 1.0, False, None
+    for _ in range(10):
         try:
-            r, off, bad = _settle(BedSettler(p.gender, size, timestep=0.01), p, x, hold)
+            r, off, bad, props = _settle(BedSettler(p.gender, size, timestep=0.01), p, x, hold, arm)
         except SimulationUnstable:
             x += 0.01
             continue
         if best is None or bad + abs(off) < best[0]:
             best = bad + abs(off), r
-        if bad and hold < 4:
+        if props and not arm:
+            arm = True                                                   # the trunk hangs on the arm under it: that arm goes to the front first
+        elif bad and hold < 4:
             hold += 1.0                                                  # a pillow behind a heavy back
         elif abs(off) >= 0.03:
             x += float(np.clip(off, -0.25, 0.25))
@@ -198,7 +203,7 @@ def settle(p: Person, size: BodySize, in_bed: bool = False):
     return best[1]
 
 
-def _settle(s, p, aside=0.0, above=0.0):
+def _settle(s, p, aside=0.0, above=0.0, arm=False):
     """``above``: how strongly the back is held, and start above the mattress; 0: as before card 424."""
     m, d = s.model, s.sim.data
     s.sim.reset()
@@ -211,6 +216,10 @@ def _settle(s, p, aside=0.0, above=0.0):
     m.jnt_stiffness[s.hinge_ids], m.dof_damping[dof] = 2.0, 1.0
     if abs(p.roll) > 45:                    # on the side: no springs in the arms, so that they come to rest on the body and the bed
         m.jnt_stiffness[[j for j, n in zip(s.hinge_ids, s.hinge_names) if any(k in n for k in ('shoulder', 'elbow', 'forearm', 'wrist', 'pecs'))]] = 0.0
+    if arm and abs(p.roll) > 45:
+        k = s.hinge_names.index('j_%s_shoulder_y' % ('left' if p.roll > 0 else 'right'))
+        d.qpos[adr[k]] = m.qpos_spring[adr[k]] = -math.radians(75)
+        m.jnt_stiffness[s.hinge_ids[k]] = 5.0
     want = np.zeros(4)
     mujoco.mju_mulQuat(want, quat_from_euler([0, math.radians(p.roll), 0]), quat_from_euler([-np.pi / 2, 0, 0]))
     d.qpos[s.free_qadr:s.free_qadr + 7] = [CENTRE + p.place[0], 0.2 + p.place[1], 1.06, *want]
@@ -254,10 +263,12 @@ def _settle(s, p, aside=0.0, above=0.0):
     room = FLAT[0] - lo['trunk'], FLAT[1] - hi['trunk']
     want = float(np.clip(want, *room)) if room[0] <= room[1] else sum(room) / 2
     mujoco.mju_subQuat(err, want_quat, np.array(r['root_quat']))
-    return r, want, float(low / heavy > 0.03) + float(np.linalg.norm(err) > ROLLED) + float(abs(side / heavy) > 0.25)
+    trunk = [g for g in range(m.ngeom) if m.geom_contype[g] and m.body(int(m.geom_bodyid[g])).name in ('human/chest', 'human/waist', 'human/hips')]
+    props = min(mujoco.mj_geomDistance(m, d, g, h, 0.3, None) for g in trunk for h in np.flatnonzero(bed) if m.geom_contype[h]) > PROPPED
+    return r, want, float(low / heavy > 0.03) + float(np.linalg.norm(err) > ROLLED) + float(abs(side / heavy) > 0.25) + float(props), props
 
 
-ROLLED = math.radians(30)
+ROLLED, PROPPED = math.radians(30), 0.04     # further than this from how the person should lie, m of air under the whole trunk: laid again
 TRUNK = ('chest', 'waist', 'hips', 'neck', 'right_pecs', 'left_pecs')
 
 
@@ -334,9 +345,19 @@ class Cover:
                 for g in [g for g in b.geoms if g.name.startswith('furniture/bed_collision')]:
                     g.contype &= ~CLOTH_BIT
                     b.add_geom(name=g.name.replace('bed_collision', 'cloth_bed'), type=g.type, meshname=g.meshname, pos=g.pos, quat=g.quat, group=3, contype=CLOTH_BIT, conaffinity=0, density=0)
-        xml = ('<mujoco><worldbody><flexcomp name="sheet" type="grid" count="%d %d 1" spacing="0.1 0.1 0.1" pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
+        kind, mass = 'type="grid" count="%d %d 1" spacing="0.1 0.1 0.1"' % (self.nx, self.ny), w.density * w.width * w.length
+        self.short = np.zeros(self.nx)                                  # how much shorter each strip of the sheet is
+        if w.notch:                                                     # the same net, its strips in the middle shorter: a clean edge and no thin triangles
+            deep, bottom, mouth = w.notch
+            across, along = np.linspace(-w.width / 2, w.width / 2, self.nx), np.linspace(-w.length / 2, w.length / 2, self.ny)
+            self.short = np.interp(np.abs(across), [bottom, mouth], [deep, 0.0])
+            points = [(x, -w.length / 2 + (y + w.length / 2) * (1 - c / w.length), 0.0) for x, c in zip(across, self.short) for y in along]
+            cells = [c for i in range(self.nx - 1) for j in range(self.ny - 1) for a in [i * self.ny + j] for c in ((a, a + self.ny, a + self.ny + 1), (a, a + self.ny + 1, a + 1))]
+            kind = 'type="direct" point="%s" element="%s"' % (' '.join('%g' % v for q in points for v in q), ' '.join('%d' % v for c in cells for v in c))
+            mass *= 1 - float(np.trapezoid(self.short, across)) / (w.width * w.length)
+        xml = ('<mujoco><worldbody><flexcomp name="sheet" %s pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
                '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
-               % (self.nx, self.ny, CENTRE, START_Y - w.length / 2, w.density * w.width * w.length, CLOTH_BIT, w.friction))
+               % (kind, CENTRE, START_Y - w.length / 2, mass, CLOTH_BIT, w.friction))
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='blanket/')
         tray = s.worldbody.add_body(name='tray', pos=[CENTRE, START_Y - 0.05 - w.length / 2, 0.70])
         tray.add_geom(name='tray', type=mujoco.mjtGeom.mjGEOM_BOX, size=[w.width / 2 + 0.02, w.length / 2 - 0.01, 0.035], rgba=[0.45, 0.48, 0.5, 1], contype=1 | CLOTH_BIT, conaffinity=1)
@@ -377,6 +398,16 @@ class Cover:
                 sim.data.qpos[m.jnt_qposadr[m.joint(robot.n(j)).id]] = v
             robot.set_floor_friction(0.8)
         sim.forward()
+        self.aside = np.zeros(2)
+        if w.clear is not None:                                         # the arm is let out as far as the base stands further out, so the hand is where it was
+            shape = Area(self)
+            for i, (robot, sign) in enumerate(zip(self.robots, (1, -1))):
+                reach = float((sign * (CENTRE - shape.x[(shape.top > 0).any(axis=1)])).max())
+                self.aside[i] = np.clip(reach + 0.10 - (w.width / 2 - w.inset + 0.55 - 0.17), 0.0, 0.24)      # 17 cm: from the base's middle to its side
+                sim.data.qpos[robot.base_free_qadr] -= sign * self.aside[i]
+                for a in ARM_SEGMENTS:
+                    sim.data.qpos[m.jnt_qposadr[m.joint(robot.n(a)).id]] += self.aside[i] / 4
+            sim.forward()
         self.bases = [Base(sim, robot, sign) for robot, sign in zip(self.robots, (1, -1))]
         self.grips = [m.equality('grip%d' % i).id for i in range(2)]
         self.triangles = np.array([t for i in range(self.nx - 1) for j in range(self.ny - 1) for a in [i * self.ny + j] for t in ((a, a + self.ny, a + self.ny + 1), (a, a + self.ny + 1, a + 1))])
@@ -394,7 +425,8 @@ class Cover:
             for j, t in enumerate(np.linspace(0, 1, self.ny)):
                 k = i * self.ny + j
                 a = m.jnt_qposadr[m.body_jntadr[int(m.flex_vertbodyid[k])]]
-                d.qpos[a:a + 3] += np.array([x, front - run * (1 - t), back + up * t]) - old[k]
+                q = t * (1 - self.short[i] / self.way.length)       # a shorter strip ends before the hands' line
+                d.qpos[a:a + 3] += np.array([x, front - run * (1 - q), back + up * q]) - old[k]
         self.sim.forward()
         for robot, e, v in zip(self.robots, self.grips, self.corners):
             b = m.body(robot.n(robot.end_effector_body)).id
@@ -416,6 +448,13 @@ class Cover:
         """The force on each robot's hand from the blanket, N."""
         return np.array([self.forces.grip([e]) for e in self.grips])
 
+    def under(self, b, tip):
+        """The highest point of the person under a robot's hand and arm, where the robot takes the person to be; -9 where there is none."""
+        a = self.area
+        across, along = b.sign * (tip[0] - a.x - self.off[0]), a.y + self.off[1] - tip[1]
+        z = a.top[(across > -0.10) & (across < 0.60)][:, np.abs(along) < 0.13]
+        return float(z.max() + self.off[2]) if z.size and z.max() > 0 else -9.0
+
     def gap(self):
         """The smallest distance (m, along the bed) from the blanket's front edge to the head, over the head's whole width; below 0: under or past its chin."""
         V = self.sim.data.flexvert_xpos[self.ny - 1::self.ny]
@@ -428,8 +467,10 @@ class Cover:
         goal, seen = tips.copy(), []
 
         def step(phase, along=0.0, drive=True):
+            if w.clear is not None and self.peak['robot_person'] > 2:
+                raise RuntimeError('stopped: a robot touched the person, %.0f N' % self.peak['robot_person'])
             for b, g in zip(self.bases, goal):
-                b.command(g, along, drive)
+                b.command(g if w.clear is None else [g[0], g[1], max(g[2], min(self.under(b, b.tip()) + w.clear, HIGHEST))], along, drive)
             self.sim.step()
             seen.append((phase, *self.area.look(head_only=phase != 'let go' and len(seen) % 5)))
             if watch:
@@ -446,6 +487,11 @@ class Cover:
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
             goal[:, 0] += float(np.clip(self.area.middle + self.off[0] - goal[:, 0].mean(), -0.12, 0.12))
+        if w.clear is not None:
+            for b, x in zip(self.bases, goal[:, 0]):
+                over = max(self.under(b, np.array([x, y, 0.0])) for y in np.arange(tips[0, 1], min(end, head_y) + 0.01, 0.05))
+                if over > HIGHEST - 0.02:
+                    raise RuntimeError('not started: the person lies higher than a hand goes, %.2f m' % over)
         for _ in range(10):
             step('lift', drive=False)
         for _ in range(400):
@@ -469,12 +515,15 @@ class Cover:
         goal[:, 0] += np.array([-1, 1]) * w.spread
         stop = goal[:, 1].copy()
         for i in range(60):
-            if w.follow:
+            tight = self.pulls() > w.yields if w.yields else np.zeros(2, bool)
+            if tight.any():
+                goal[tight, 2] = [b.tip()[2] + 0.005 for b, x in zip(self.bases, tight) if x]
+            elif w.follow:
                 goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
             step('lay down')
             if w.feel is not None and self.pull > w.feel:
                 goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
-            if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001):
+            if i >= 14 and (tight.any() and i >= 25 or max(np.abs(b.tip() - (g if w.clear is None else [g[0], g[1], max(g[2], min(self.under(b, b.tip()) + w.clear, HIGHEST))]))[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001)):
                 break
         self.sim.data.eq_active[self.grips] = False
         for i in range(40):
