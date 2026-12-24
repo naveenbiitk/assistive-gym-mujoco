@@ -1,0 +1,301 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441000,1,1,0.829,2.17,300,,2.17,0.0,female,35.5,19,,tubes,usual,,,,,,13
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441001,1,1,0.735,6.23,300,,6.23,0.0,male,43.0,68,,tubes,usual,,,,,,23
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441002,1,1,0.789,1.34,300,,1.34,0.0,female,35.5,60,,tubes,usual,,,,,,19
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441003,1,1,0.797,1.0,300,,1.0,0.0,female,35.5,29,,tubes,usual,,,,,,17
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441004,1,1,0.817,4.02,300,,4.02,0.0,female,35.5,30,,tubes,usual,,,,,,18
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441005,1,1,0.767,1.2,300,,1.2,0.0,female,31.9,21,,tubes,usual,,,,,,13
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441006,1,1,0.725,2.87,300,,2.87,0.0,male,38.7,24,,tubes,usual,,,,,,16
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441007,1,1,0.818,4.14,300,,4.14,0.0,male,38.7,27,,tubes,usual,,,,,,20
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441008,1,1,0.716,0.88,300,,0.88,0.0,male,38.7,75,,tubes,usual,,,,,,19
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441009,1,1,0.799,1.28,300,,1.28,0.0,female,31.9,21,,tubes,usual,,,,,,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441010,1,1,0.794,3.53,300,,3.53,0.0,female,39.1,24,,tubes,usual,,,,,,18
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441011,1,1,0.782,3.13,300,,3.13,0.0,female,39.1,24,,tubes,usual,,,,,,21
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441012,1,1,0.767,5.38,300,,5.38,0.0,male,47.3,14,,tubes,usual,,,,,,22
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441013,1,1,0.749,2.55,300,,2.55,0.0,male,47.3,26,,tubes,usual,,,,,,21
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441014,1,1,0.806,1.39,300,,1.39,0.0,female,39.1,33,,tubes,usual,,,,,,22
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441015,1,1,0.826,8.77,300,,8.77,0.0,female,35.5,21,,tubes,usual,,,,,,17
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441016,1,1,0.754,3.37,300,,3.37,0.0,male,43.0,27,,tubes,usual,,,,,,23
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441017,1,1,0.774,2.37,300,,2.37,0.0,male,43.0,53,,tubes,usual,,,,,,24
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441018,0,0,0.572,2.73,300,,2.73,0.0,male,43.0,199,,tubes,usual,,,,,,24
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441019,1,1,0.742,1.16,300,,1.16,0.0,female,35.5,20,,tubes,usual,,,,,,13
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441020,1,1,0.843,9.64,300,,9.64,0.0,female,35.5,48,,tubes,usual,,,,,,25
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441021,1,1,0.777,6.86,300,,6.86,0.0,female,35.5,44,,tubes,usual,,,,,,21
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441022,1,1,1.041,9.84,300,,9.84,0.0,female,35.5,51,,tubes,usual,,,,,,25
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441023,1,1,0.981,9.93,300,,9.93,0.0,female,35.5,194,,tubes,usual,,,,,,26
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441024,1,1,0.816,7.54,300,,7.54,0.0,male,43.0,31,,tubes,usual,,,,,,22
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441025,1,1,0.798,2.71,300,,2.71,0.0,male,43.0,105,,tubes,usual,,,,,,16
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441026,1,1,0.8,1.06,300,,1.06,0.0,female,35.5,24,,tubes,usual,,,,,,19
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441027,1,1,0.77,3.45,300,,3.45,0.0,female,35.5,29,,tubes,usual,,,,,,17
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441028,1,1,0.806,1.43,300,,1.43,0.0,female,35.5,99,,tubes,usual,,,,,,16
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441029,1,1,0.824,3.76,300,,3.76,0.0,male,43.0,20,,tubes,usual,,,,,,19
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441030,1,1,0.832,2.44,300,,2.44,0.0,male,43.0,36,,tubes,usual,,,,,,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441031,1,1,0.8,2.59,300,,2.59,0.0,male,43.0,21,,tubes,usual,,,,,,23
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441032,1,1,0.805,5.25,300,,5.25,0.0,male,43.0,27,,tubes,usual,,,,,,15
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441033,1,1,0.84,4.45,300,,4.45,0.0,female,35.5,23,,tubes,usual,,,,,,16
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441034,1,1,0.858,1.1,300,,1.1,0.0,female,35.5,25,,tubes,usual,,,,,,17
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441035,0,0,0.0,9.21,300,,9.21,0.0,female,31.9,74,,tubes,usual,,,,,,10
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441036,1,1,0.809,1.14,300,,1.14,0.0,male,38.7,27,,tubes,usual,,,,,,24
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441037,1,1,0.7,1.89,300,,1.89,0.0,male,38.7,39,,tubes,usual,,,,,,17
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441038,1,1,0.806,1.56,300,,1.56,0.0,male,38.7,24,,tubes,usual,,,,,,17
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441039,1,1,0.729,1.6,300,,1.6,0.0,male,38.7,26,,tubes,usual,,,,,,18
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441040,1,1,0.842,4.55,300,,4.55,0.0,female,39.1,20,,tubes,usual,,,,,,20
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441041,0,0,0.411,5.99,300,,5.99,0.0,female,39.1,77,,tubes,usual,,,,,,19
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441042,1,1,0.753,1.31,300,,1.31,0.0,female,39.1,270,,tubes,usual,,,,,,19
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441043,1,1,0.759,9.72,300,,9.72,0.0,male,47.3,40,,tubes,usual,,,,,,19
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441044,1,1,0.751,4.24,300,,4.24,0.0,male,47.3,23,,tubes,usual,,,,,,21
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441045,1,1,0.788,2.1,300,,2.1,0.0,female,35.5,22,,tubes,usual,,,,,,16
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441046,1,1,0.754,1.05,300,,1.05,0.0,female,35.5,24,,tubes,usual,,,,,,21
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441047,1,1,0.718,0.9,300,,0.9,0.0,female,35.5,26,,tubes,usual,,,,,,13
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441048,0,0,0.501,0.84,300,,0.84,0.0,male,43.0,281,,tubes,usual,,,,,,16
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441049,1,1,0.764,3.32,300,,3.32,0.0,male,43.0,21,,tubes,usual,,,,,,21
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441050,0,1,0.854,10.09,300,,10.09,0.0,female,35.5,20,,tubes,usual,,,,,,24
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441051,0,0,0.0,0.01,300,,0.01,0.0,female,35.5,148,,tubes,usual,,,,,,18
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441052,0,0,0.0,21.91,300,,21.91,0.0,female,35.5,18,,tubes,usual,,,,,,14
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441053,1,1,0.888,8.81,300,,8.81,0.0,female,35.5,112,,tubes,usual,,,,,,26
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441054,1,1,0.87,8.5,300,,8.5,0.0,female,35.5,108,,tubes,usual,,,,,,23
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441055,1,1,0.787,3.98,300,,3.98,0.0,male,43.0,32,,tubes,usual,,,,,,22
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441056,1,1,0.819,2.55,300,,2.55,0.0,female,35.5,23,,tubes,usual,,,,,,22
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441057,1,1,0.974,5.59,300,,5.59,0.0,female,35.5,30,,tubes,usual,,,,,,17
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441058,1,1,0.8,1.92,300,,1.92,0.0,male,43.0,99,,tubes,usual,,,,,,24
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441059,1,1,0.846,3.47,300,,3.47,0.0,male,43.0,100,,tubes,usual,,,,,,20
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441060,1,1,0.834,2.95,300,,2.95,0.0,male,43.0,22,,tubes,usual,,,,,,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441061,1,1,0.743,1.75,300,,1.75,0.0,male,43.0,20,,tubes,usual,,,,,,16
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441062,1,1,0.749,1.51,300,,1.51,0.0,male,43.0,22,,tubes,usual,,,,,,15
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441063,1,1,0.709,0.63,300,,0.63,0.0,female,35.5,18,,tubes,usual,,,,,,16
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441064,1,1,0.753,4.83,300,,4.83,0.0,female,35.5,18,,tubes,usual,,,,,,13
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441065,1,1,0.764,1.45,300,,1.45,0.0,male,38.7,59,,tubes,usual,,,,,,20
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441066,1,1,0.889,1.11,300,,1.11,0.0,female,31.9,26,,tubes,usual,,,,,,18
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441067,1,1,0.715,0.95,300,,0.95,0.0,male,38.7,25,,tubes,usual,,,,,,19
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441068,1,1,0.782,1.11,300,,1.11,0.0,female,31.9,30,,tubes,usual,,,,,,22
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441069,1,1,0.832,3.62,300,,3.62,0.0,female,31.9,27,,tubes,usual,,,,,,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441070,1,1,0.895,3.01,300,,3.01,0.0,male,47.3,20,,tubes,usual,,,,,,27
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441071,1,1,0.735,2.45,300,,2.45,0.0,male,47.3,20,,tubes,usual,,,,,,17
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441072,1,1,0.827,1.66,300,,1.66,0.0,female,39.1,21,,tubes,usual,,,,,,13
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441073,1,1,0.781,4.43,300,,4.43,0.0,male,47.3,31,,tubes,usual,,,,,,18
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441074,1,1,0.758,5.47,300,,5.47,0.0,female,39.1,12,,tubes,usual,,,,,,22
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441075,1,1,0.754,2.34,300,,2.34,0.0,male,43.0,28,,tubes,usual,,,,,,22
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441076,1,1,0.751,1.44,300,,1.44,0.0,female,35.5,23,,tubes,usual,,,,,,19
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441077,1,1,0.753,1.41,300,,1.41,0.0,male,43.0,34,,tubes,usual,,,,,,16
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441078,0,0,0.0,1.04,300,,1.04,0.0,male,43.0,22,,tubes,usual,,,,,,42
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441079,0,1,0.764,10.45,300,,10.45,0.0,male,43.0,83,,tubes,usual,,,,,,16
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441080,0,0,0.0,0.33,300,,0.33,0.0,male,43.0,14,,tubes,usual,,,,,,11
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441081,1,1,0.821,5.15,300,,5.15,0.0,male,43.0,20,,tubes,usual,,,,,,26
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441082,0,1,1.015,12.71,300,,12.71,0.0,female,35.5,49,,tubes,usual,,,,,,23
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441083,0,0,0.0,8.22,300,,8.22,0.0,female,35.5,26,,tubes,usual,,,,,,20
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441084,1,1,0.757,7.69,300,,7.69,0.0,male,43.0,17,,tubes,usual,,,,,,22
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441085,1,1,0.796,2.0,300,,2.0,0.0,male,43.0,92,,tubes,usual,,,,,,21
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441086,1,1,0.768,3.91,300,,3.91,0.0,male,43.0,30,,tubes,usual,,,,,,19
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441087,1,1,0.81,1.37,300,,1.37,0.0,female,35.5,26,,tubes,usual,,,,,,14
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441088,1,1,0.789,6.21,300,,6.21,0.0,female,35.5,19,,tubes,usual,,,,,,23
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441089,1,1,0.812,3.64,300,,3.64,0.0,female,35.5,24,,tubes,usual,,,,,,12
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441090,1,1,0.809,3.95,300,,3.95,0.0,male,43.0,34,,tubes,usual,,,,,,20
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441091,1,1,0.737,3.41,300,,3.41,0.0,male,43.0,18,,tubes,usual,,,,,,19
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441092,1,1,0.787,2.17,300,,2.17,0.0,male,43.0,23,,tubes,usual,,,,,,13
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441093,1,1,0.798,8.26,300,,8.26,0.0,male,43.0,17,,tubes,usual,,,,,,21
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441094,1,1,0.759,2.08,300,,2.08,0.0,female,35.5,24,,tubes,usual,,,,,,13
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441095,1,1,0.873,1.37,300,,1.37,0.0,female,31.9,21,,tubes,usual,,,,,,14
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441096,1,1,0.744,1.03,300,,1.03,0.0,male,38.7,27,,tubes,usual,,,,,,21
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441097,1,1,0.764,0.97,300,,0.97,0.0,female,31.9,103,,tubes,usual,,,,,,16
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441098,1,1,0.783,0.84,300,,0.84,0.0,female,31.9,29,,tubes,usual,,,,,,16
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441099,1,1,0.779,6.85,300,,6.85,0.0,female,31.9,17,,tubes,usual,,,,,,16
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441100,1,1,0.833,4.15,300,,4.15,0.0,female,39.1,19,,tubes,usual,,,,,,14
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441101,1,1,0.694,1.72,300,,1.72,0.0,male,47.3,12,,tubes,usual,,,,,,17
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441102,1,1,0.773,2.16,300,,2.16,0.0,male,47.3,28,,tubes,usual,,,,,,21
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441103,1,1,0.795,3.49,300,,3.49,0.0,male,47.3,31,,tubes,usual,,,,,,20
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441104,1,1,0.825,4.22,300,,4.22,0.0,male,47.3,19,,tubes,usual,,,,,,23
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441105,1,1,0.77,3.2,300,,3.2,0.0,female,35.5,117,,tubes,usual,,,,,,21
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441106,1,1,0.744,1.25,300,,1.25,0.0,female,35.5,21,,tubes,usual,,,,,,13
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441107,1,1,0.745,3.59,300,,3.59,0.0,male,43.0,24,,tubes,usual,,,,,,17
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441108,1,1,0.68,3.16,300,,3.16,0.0,male,43.0,118,,tubes,usual,,,,,,24
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441109,1,1,0.729,2.7,300,,2.7,0.0,male,43.0,33,,tubes,usual,,,,,,20
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441110,0,0,0.489,14.93,300,,14.93,0.0,female,35.5,98,,tubes,usual,,,,,,19
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441111,1,1,0.806,6.37,300,,6.37,0.0,female,35.5,43,,tubes,usual,,,,,,21
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441112,1,1,0.827,6.08,300,,6.08,0.0,male,43.0,37,,tubes,usual,,,,,,24
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441113,0,0,0.0,12.93,300,,12.93,0.0,female,35.5,294,,tubes,usual,,,,,,23
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441114,0,1,0.895,10.39,300,,10.39,0.0,female,35.5,19,,tubes,usual,,,,,,22
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441115,1,1,1.078,7.16,300,,7.16,0.0,female,35.5,43,,tubes,usual,,,,,,22
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441116,1,1,0.805,2.11,300,,2.11,0.0,male,43.0,100,,tubes,usual,,,,,,17
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441117,1,1,0.84,5.41,300,,5.41,0.0,female,35.5,20,,tubes,usual,,,,,,12
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441118,1,1,0.786,3.19,300,,3.19,0.0,male,43.0,27,,tubes,usual,,,,,,16
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441119,1,1,0.814,1.63,300,,1.63,0.0,female,35.5,15,,tubes,usual,,,,,,11
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441120,1,1,0.736,2.79,300,,2.79,0.0,female,35.5,19,,tubes,usual,,,,,,14
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441121,1,1,0.716,1.5,300,,1.5,0.0,male,43.0,28,,tubes,usual,,,,,,16
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441122,1,1,0.807,4.5,300,,4.5,0.0,male,43.0,26,,tubes,usual,,,,,,17
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441123,1,1,0.773,1.75,300,,1.75,0.0,male,43.0,31,,tubes,usual,,,,,,20
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441124,1,1,0.83,4.49,300,,4.49,0.0,female,35.5,28,,tubes,usual,,,,,,20
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441125,1,1,0.775,1.68,300,,1.68,0.0,female,31.9,21,,tubes,usual,,,,,,12
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441126,1,1,0.8,2.11,300,,2.11,0.0,male,38.7,28,,tubes,usual,,,,,,20
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441127,1,1,0.71,0.88,300,,0.88,0.0,male,38.7,27,,tubes,usual,,,,,,19
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441128,1,1,0.746,0.85,300,,0.85,0.0,male,38.7,32,,tubes,usual,,,,,,16
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441129,1,1,0.962,3.89,300,,3.89,0.0,female,31.9,18,,tubes,usual,,,,,,13
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441130,1,1,0.781,2.45,300,,2.45,0.0,male,47.3,19,,tubes,usual,,,,,,14
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441131,1,1,0.71,2.09,300,,2.09,0.0,male,47.3,21,,tubes,usual,,,,,,16
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441132,1,1,0.783,1.95,300,,1.95,0.0,female,39.1,21,,tubes,usual,,,,,,19
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441133,1,1,0.828,8.85,300,,8.85,0.0,male,47.3,30,,tubes,usual,,,,,,24
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441134,1,1,0.832,4.73,300,,4.73,0.0,female,39.1,25,,tubes,usual,,,,,,23
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441135,1,1,0.803,2.85,300,,2.85,0.0,male,43.0,23,,tubes,usual,,,,,,22
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441136,1,1,0.743,0.95,300,,0.95,0.0,female,35.5,22,,tubes,usual,,,,,,11
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441137,1,1,0.744,1.89,300,,1.89,0.0,female,35.5,22,,tubes,usual,,,,,,15
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441138,0,0,0.51,4.68,300,,4.68,0.0,female,35.5,90,,tubes,usual,,,,,,25
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441139,1,1,0.772,3.3,300,,3.3,0.0,male,43.0,51,,tubes,usual,,,,,,19
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441140,1,1,0.937,7.59,300,,7.59,0.0,female,35.5,35,,tubes,usual,,,,,,24
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441141,1,1,0.907,7.97,300,,7.97,0.0,female,35.5,47,,tubes,usual,,,,,,24
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441142,1,1,0.749,8.46,300,,8.46,0.0,male,43.0,47,,tubes,usual,,,,,,22
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441143,0,0,0.0,14.18,300,,14.18,0.0,female,35.5,228,,tubes,usual,,,,,,16
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441144,1,1,0.795,7.39,300,,7.39,0.0,female,35.5,20,,tubes,usual,,,,,,13
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441145,1,1,0.977,5.62,300,,5.62,0.0,female,35.5,29,,tubes,usual,,,,,,22
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441146,1,1,0.821,1.53,300,,1.53,0.0,male,43.0,101,,tubes,usual,,,,,,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441147,1,1,0.848,2.93,300,,2.93,0.0,male,43.0,21,,tubes,usual,,,,,,15
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441148,1,1,0.758,3.49,300,,3.49,0.0,female,35.5,28,,tubes,usual,,,,,,15
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,441149,1,1,0.805,4.44,300,,4.44,0.0,male,43.0,24,,tubes,usual,,,,,,20
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446150,1,1,0.874,7.0,300,,7.0,0.0,female,35.5,32,,tubes,usual,,,,,,25
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446151,1,1,0.762,5.23,300,,5.23,0.0,male,43.0,22,,tubes,usual,,,,,,18
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446152,1,1,0.759,5.78,300,,5.78,0.0,female,35.5,31,,tubes,usual,,,,,,18
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446153,0,1,0.863,11.52,300,,11.52,0.0,female,35.5,24,,tubes,usual,,,,,,27
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446154,1,1,0.936,6.89,300,,6.89,0.0,female,35.5,39,,tubes,usual,,,,,,19
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446155,1,1,0.767,2.69,300,,2.69,0.0,male,43.0,25,,tubes,usual,,,,,,14
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446156,1,1,0.842,1.85,300,,1.85,0.0,female,35.5,95,,tubes,usual,,,,,,19
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446157,1,1,0.799,4.5,300,,4.5,0.0,male,43.0,27,,tubes,usual,,,,,,21
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446158,1,1,0.803,1.69,300,,1.69,0.0,female,35.5,21,,tubes,usual,,,,,,17
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446159,1,1,0.846,0.88,300,,0.88,0.0,female,35.5,23,,tubes,usual,,,,,,11
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446160,1,1,0.881,4.52,300,,4.52,0.0,female,35.5,31,,tubes,usual,,,,,,22
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446161,1,1,0.778,2.68,300,,2.68,0.0,female,35.5,30,,tubes,usual,,,,,,21
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446162,1,1,0.741,0.99,300,,0.99,0.0,female,35.5,23,,tubes,usual,,,,,,15
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446163,1,1,0.788,6.9,300,,6.9,0.0,male,43.0,39,,tubes,usual,,,,,,20
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446164,1,1,0.813,6.25,300,,6.25,0.0,male,43.0,33,,tubes,usual,,,,,,14
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446165,1,1,0.773,3.44,300,,3.44,0.0,male,38.7,32,,tubes,usual,,,,,,20
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446166,1,1,0.785,0.65,300,,0.65,0.0,female,31.9,28,,tubes,usual,,,,,,14
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446167,1,1,0.981,5.07,300,,5.07,0.0,female,31.9,32,,tubes,usual,,,,,,18
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446168,1,1,0.737,1.93,300,,1.93,0.0,male,38.7,120,,tubes,usual,,,,,,27
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446169,1,1,0.951,3.7,300,,3.7,0.0,female,31.9,25,,tubes,usual,,,,,,20
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446170,1,1,0.766,3.44,300,,3.44,0.0,male,47.3,21,,tubes,usual,,,,,,24
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446171,1,1,0.743,2.61,300,,2.61,0.0,female,39.1,23,,tubes,usual,,,,,,17
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446172,1,1,0.817,2.27,300,,2.27,0.0,male,47.3,18,,tubes,usual,,,,,,22
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446173,1,1,0.723,2.89,300,,2.89,0.0,male,47.3,30,,tubes,usual,,,,,,18
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446174,1,1,0.859,5.29,300,,5.29,0.0,male,47.3,20,,tubes,usual,,,,,,22
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446175,1,1,0.787,2.87,300,,2.87,0.0,female,35.5,24,,tubes,usual,,,,,,16
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446176,1,1,0.811,3.6,300,,3.6,0.0,male,43.0,52,,tubes,usual,,,,,,28
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446177,1,1,0.786,4.9,300,,4.9,0.0,male,43.0,45,,tubes,usual,,,,,,22
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446178,0,0,0.594,3.56,300,,3.56,0.0,male,43.0,290,,tubes,usual,,,,,,26
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446179,1,1,0.695,1.11,300,,1.11,0.0,male,43.0,32,,tubes,usual,,,,,,18
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446180,0,1,0.814,10.16,300,,10.16,0.0,female,35.5,15,,tubes,usual,,,,,,21
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446181,0,1,0.765,10.1,300,,10.1,0.0,male,43.0,46,,tubes,usual,,,,,,26
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446182,1,1,0.889,7.69,300,,7.69,0.0,female,35.5,38,,tubes,usual,,,,,,22
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446183,0,1,0.796,14.17,300,,14.17,0.0,male,43.0,38,,tubes,usual,,,,,,20
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446184,1,1,0.821,3.22,300,,3.22,0.0,male,43.0,20,,tubes,usual,,,,,,14
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446185,1,1,0.792,1.83,300,,1.83,0.0,female,35.5,99,,tubes,usual,,,,,,22
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446186,1,1,0.792,1.25,300,,1.25,0.0,female,35.5,26,,tubes,usual,,,,,,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446187,1,1,0.828,1.98,300,,1.98,0.0,male,43.0,100,,tubes,usual,,,,,,14
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446188,1,1,0.848,2.33,300,,2.33,0.0,female,35.5,26,,tubes,usual,,,,,,17
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446189,1,1,0.849,5.32,300,,5.32,0.0,female,35.5,13,,tubes,usual,,,,,,19
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446190,1,1,0.754,2.78,300,,2.78,0.0,female,35.5,24,,tubes,usual,,,,,,22
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446191,1,1,0.884,3.3,300,,3.3,0.0,female,35.5,28,,tubes,usual,,,,,,24
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446192,1,1,0.76,1.17,300,,1.17,0.0,female,35.5,24,,tubes,usual,,,,,,18
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446193,1,1,0.85,3.22,300,,3.22,0.0,female,35.5,26,,tubes,usual,,,,,,23
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446194,1,1,0.855,6.08,300,,6.08,0.0,male,43.0,25,,tubes,usual,,,,,,20
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446195,0,1,0.712,14.08,300,,14.08,0.0,male,38.7,32,,tubes,usual,,,,,,19
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446196,1,1,0.799,1.76,300,,1.76,0.0,female,31.9,29,,tubes,usual,,,,,,19
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446197,1,1,0.783,1.15,300,,1.15,0.0,male,38.7,167,,tubes,usual,,,,,,18
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446198,0,0,0.0,3.52,300,,3.52,0.0,female,31.9,48,,tubes,usual,,,,,,17
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446199,1,1,0.868,2.29,300,,2.29,0.0,female,31.9,24,,tubes,usual,,,,,,12
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446200,1,1,0.814,6.44,300,,6.44,0.0,female,39.1,29,,tubes,usual,,,,,,20
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446201,1,1,0.678,8.15,300,,8.15,0.0,female,39.1,23,,tubes,usual,,,,,,23
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446202,1,1,0.796,1.23,300,,1.23,0.0,female,39.1,79,,tubes,usual,,,,,,18
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446203,1,1,0.754,4.13,300,,4.13,0.0,male,47.3,40,,tubes,usual,,,,,,18
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446204,1,1,0.812,3.81,300,,3.81,0.0,female,39.1,21,,tubes,usual,,,,,,22
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446205,1,1,0.789,3.2,300,,3.2,0.0,male,43.0,23,,tubes,usual,,,,,,19
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446206,1,1,0.709,1.47,300,,1.47,0.0,female,35.5,24,,tubes,usual,,,,,,19
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446207,1,1,0.768,2.35,300,,2.35,0.0,male,43.0,31,,tubes,usual,,,,,,21
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446208,1,1,0.607,0.74,300,,0.74,0.0,male,43.0,35,,tubes,usual,,,,,,16
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446209,1,1,0.75,1.86,300,,1.86,0.0,female,35.5,109,,tubes,usual,,,,,,17
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446210,1,1,0.852,5.6,300,,5.6,0.0,male,43.0,31,,tubes,usual,,,,,,25
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446211,1,1,0.955,9.54,300,,9.54,0.0,female,35.5,64,,tubes,usual,,,,,,25
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446212,1,1,0.856,7.07,300,,7.07,0.0,female,35.5,38,,tubes,usual,,,,,,22
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446213,0,0,0.0,6.32,300,,6.32,0.0,male,43.0,22,,tubes,usual,,,,,,40
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446214,0,1,0.82,10.11,300,,10.11,0.0,female,35.5,18,,tubes,usual,,,,,,17
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446215,0,0,0.0,8.78,300,,8.78,0.0,male,43.0,86,,tubes,usual,,,,,,15
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446216,1,1,0.713,1.68,300,,1.68,0.0,male,43.0,22,,tubes,usual,,,,,,17
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446217,1,1,0.788,1.49,300,,1.49,0.0,female,35.5,116,,tubes,usual,,,,,,21
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446218,1,1,0.794,2.9,300,,2.9,0.0,female,35.5,16,,tubes,usual,,,,,,17
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446219,0,0,0.0,12.37,300,,12.37,0.0,female,35.5,300,,tubes,usual,,,,,,9
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446220,0,0,0.0,0.57,300,,0.57,0.0,male,43.0,128,,tubes,usual,,,,,,12
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446221,1,1,0.702,1.04,300,,1.04,0.0,female,35.5,24,,tubes,usual,,,,,,15
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446222,1,1,0.73,1.36,300,,1.36,0.0,male,43.0,22,,tubes,usual,,,,,,15
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446223,1,1,0.729,0.73,300,,0.73,0.0,female,35.5,29,,tubes,usual,,,,,,21
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446224,1,1,0.822,4.06,300,,4.06,0.0,male,43.0,22,,tubes,usual,,,,,,19
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446225,1,1,0.845,1.02,300,,1.02,0.0,female,31.9,25,,tubes,usual,,,,,,14
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446226,1,1,0.757,0.71,300,,0.71,0.0,female,31.9,22,,tubes,usual,,,,,,18
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446227,1,1,0.748,0.76,300,,0.76,0.0,female,31.9,41,,tubes,usual,,,,,,17
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446228,1,1,0.788,1.07,300,,1.07,0.0,female,31.9,30,,tubes,usual,,,,,,17
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446229,1,1,0.83,1.18,300,,1.18,0.0,female,31.9,23,,tubes,usual,,,,,,17
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446230,1,1,0.864,6.35,300,,6.35,0.0,female,39.1,25,,tubes,usual,,,,,,22
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446231,0,0,0.0,5.15,300,,5.15,0.0,male,47.3,295,,tubes,usual,,,,,,18
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446232,1,1,0.684,2.51,300,,2.51,0.0,male,47.3,20,,tubes,usual,,,,,,17
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446233,1,1,0.795,8.42,300,,8.42,0.0,male,47.3,32,,tubes,usual,,,,,,27
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446234,1,1,0.794,2.9,300,,2.9,0.0,female,39.1,91,,tubes,usual,,,,,,14
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446235,1,1,0.735,3.65,300,,3.65,0.0,male,43.0,46,,tubes,usual,,,,,,18
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446236,1,1,0.731,1.28,300,,1.28,0.0,female,35.5,24,,tubes,usual,,,,,,15
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446237,1,1,0.738,1.88,300,,1.88,0.0,female,35.5,27,,tubes,usual,,,,,,13
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446238,0,0,0.197,3.02,300,,3.02,0.0,female,35.5,46,,tubes,usual,,,,,,18
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446239,1,1,0.8,2.15,300,,2.15,0.0,female,35.5,23,,tubes,usual,,,,,,12
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446240,1,1,0.981,8.41,300,,8.41,0.0,female,35.5,53,,tubes,usual,,,,,,25
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446241,0,0,0.0,0.02,300,,0.02,0.0,male,43.0,62,,tubes,usual,,,,,,19
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446242,0,1,1.039,11.78,300,,11.78,0.0,female,35.5,48,,tubes,usual,,,,,,23
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446243,0,0,0.0,4.52,300,,4.52,0.0,male,43.0,211,,tubes,usual,,,,,,35
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446244,1,1,0.837,7.74,300,,7.74,0.0,female,35.5,43,,tubes,usual,,,,,,23
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446245,0,0,0.794,21.23,300,,21.23,0.0,male,43.0,42,,tubes,usual,,,,,,18
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446246,1,1,0.765,2.26,300,,2.26,0.0,male,43.0,23,,tubes,usual,,,,,,16
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446247,1,1,0.824,2.3,300,,2.3,0.0,male,43.0,97,,tubes,usual,,,,,,16
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446248,1,1,0.808,4.3,300,,4.3,0.0,female,35.5,36,,tubes,usual,,,,,,17
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446249,1,1,0.788,2.82,300,,2.82,0.0,female,35.5,16,,tubes,usual,,,,,,18
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446250,1,1,0.761,1.14,300,,1.14,0.0,female,35.5,161,,tubes,usual,,,,,,12
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446251,1,1,0.753,1.74,300,,1.74,0.0,female,35.5,17,,tubes,usual,,,,,,14
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446252,1,1,0.798,1.34,300,,1.34,0.0,female,35.5,28,,tubes,usual,,,,,,18
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446253,1,1,0.791,3.02,300,,3.02,0.0,male,43.0,29,,tubes,usual,,,,,,24
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446254,1,1,0.843,3.97,300,,3.97,0.0,male,43.0,21,,tubes,usual,,,,,,20
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446255,1,1,0.786,1.04,300,,1.04,0.0,female,31.9,23,,tubes,usual,,,,,,16
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446256,1,1,0.786,1.17,300,,1.17,0.0,female,31.9,32,,tubes,usual,,,,,,20
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446257,1,1,0.797,2.26,300,,2.26,0.0,male,38.7,35,,tubes,usual,,,,,,13
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446258,1,1,0.738,2.13,300,,2.13,0.0,male,38.7,37,,tubes,usual,,,,,,22
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446259,1,1,0.885,1.84,300,,1.84,0.0,female,31.9,31,,tubes,usual,,,,,,18
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446260,1,1,0.822,4.27,300,,4.27,0.0,male,47.3,27,,tubes,usual,,,,,,24
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446261,1,1,0.706,1.95,300,,1.95,0.0,female,39.1,17,,tubes,usual,,,,,,17
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446262,1,1,0.727,0.89,300,,0.89,0.0,female,39.1,23,,tubes,usual,,,,,,14
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446263,1,1,0.687,0.56,300,,0.56,0.0,female,39.1,28,,tubes,usual,,,,,,19
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446264,1,1,0.75,3.78,300,,3.78,0.0,female,39.1,26,,tubes,usual,,,,,,18
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446265,1,1,0.772,3.09,300,,3.09,0.0,female,35.5,26,,tubes,usual,,,,,,18
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446266,1,1,0.775,1.3,300,,1.3,0.0,female,35.5,26,,tubes,usual,,,,,,21
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446267,1,1,0.765,2.84,300,,2.84,0.0,female,35.5,24,,tubes,usual,,,,,,16
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446268,1,1,0.665,0.45,300,,0.45,0.0,female,35.5,209,,tubes,usual,,,,,,15
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446269,1,1,0.888,4.79,300,,4.79,0.0,male,43.0,88,,tubes,usual,,,,,,15
+sleeve on,Baxter,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446270,0,0,0.0,7.31,300,,7.31,0.0,male,43.0,70,,tubes,usual,,,,,,12
+sleeve on,Jaco,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446271,1,1,0.866,6.19,300,,6.19,0.0,female,35.5,38,,tubes,usual,,,,,,23
+sleeve on,PR2,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446272,1,1,0.721,5.95,300,,5.95,0.0,male,43.0,41,,tubes,usual,,,,,,22
+sleeve on,Panda,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446273,0,0,0.742,42.01,300,,42.01,0.0,female,35.5,22,,tubes,usual,,,,,,25
+sleeve on,Sawyer,posture-,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446274,0,0,0.0,8.39,300,,8.39,0.0,female,35.5,238,,tubes,usual,,,,,,9
+sleeve on,Baxter,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446275,1,1,0.856,1.64,300,,1.64,0.0,female,35.5,98,,tubes,usual,,,,,,17
+sleeve on,Jaco,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446276,1,1,0.743,2.69,300,,2.69,0.0,female,35.5,25,,tubes,usual,,,,,,15
+sleeve on,PR2,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446277,1,1,0.739,2.75,300,,2.75,0.0,female,35.5,25,,tubes,usual,,,,,,20
+sleeve on,Panda,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446278,1,1,0.844,1.22,300,,1.22,0.0,female,35.5,30,,tubes,usual,,,,,,16
+sleeve on,Sawyer,elbow bends mid-pull,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446279,1,1,0.74,5.33,300,,5.33,0.0,female,35.5,25,,tubes,usual,,,,,,12
+sleeve on,Baxter,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446280,1,1,0.814,1.65,300,,1.65,0.0,female,35.5,23,,tubes,usual,,,,,,20
+sleeve on,Jaco,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446281,1,1,0.819,2.2,300,,2.2,0.0,male,43.0,28,,tubes,usual,,,,,,16
+sleeve on,PR2,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446282,1,1,0.736,3.86,300,,3.86,0.0,male,43.0,26,,tubes,usual,,,,,,18
+sleeve on,Panda,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446283,1,1,0.731,0.73,300,,0.73,0.0,female,35.5,18,,tubes,usual,,,,,,13
+sleeve on,Sawyer,nominal,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446284,1,1,0.752,3.17,300,,3.17,0.0,female,35.5,17,,tubes,usual,,,,,,16
+sleeve on,Baxter,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446285,1,1,0.849,3.68,300,,3.68,0.0,male,38.7,15,,tubes,usual,,,,,,17
+sleeve on,Jaco,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446286,1,1,0.725,0.91,300,,0.91,0.0,male,38.7,23,,tubes,usual,,,,,,16
+sleeve on,PR2,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446287,1,1,0.796,0.92,300,,0.92,0.0,female,31.9,29,,tubes,usual,,,,,,17
+sleeve on,Panda,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446288,1,1,0.846,1.25,300,,1.25,0.0,female,31.9,29,,tubes,usual,,,,,,16
+sleeve on,Sawyer,small,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446289,1,1,0.823,1.03,300,,1.03,0.0,female,31.9,28,,tubes,usual,,,,,,16
+sleeve on,Baxter,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446290,0,0,0.0,0.33,300,,0.33,0.0,female,39.1,44,,tubes,usual,,,,,,11
+sleeve on,Jaco,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446291,1,1,0.743,2.0,300,,2.0,0.0,female,39.1,14,,tubes,usual,,,,,,17
+sleeve on,PR2,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446292,1,1,0.75,4.03,300,,4.03,0.0,male,47.3,25,,tubes,usual,,,,,,14
+sleeve on,Panda,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446293,1,1,0.821,4.31,300,,4.31,0.0,female,39.1,29,,tubes,usual,,,,,,25
+sleeve on,Sawyer,large,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446294,0,0,0.0,3.14,300,,3.14,0.0,male,47.3,83,,tubes,usual,,,,,,9
+sleeve on,Baxter,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446295,1,1,0.9,6.23,300,,6.23,0.0,female,35.5,46,,tubes,usual,,,,,,22
+sleeve on,Jaco,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446296,1,1,0.841,1.63,300,,1.63,0.0,female,35.5,24,,tubes,usual,,,,,,13
+sleeve on,PR2,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446297,1,1,0.775,4.12,300,,4.12,0.0,female,35.5,32,,tubes,usual,,,,,,19
+sleeve on,Panda,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446298,1,1,0.723,5.61,300,,5.61,0.0,male,43.0,22,,tubes,usual,,,,,,21
+sleeve on,Sawyer,posture+,rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03,446299,1,1,0.729,1.92,300,,1.92,0.0,female,35.5,21,,tubes,usual,,,,,,14
