@@ -20,6 +20,9 @@ TINE = dict(wide=0.030, thick=0.003, tip=WIDTH / 2)                       # they
 BACK = -WIDTH / 2 - THICK - 0.006                                          # the bar's middle, from the towel's middle
 EE = np.array([-0.195, 0.0, 0.060])                                        # the gripper's middle, from the middle of the tray's underside
 GENTLE, LAG = 2.0, 0.004                                                  # under the leg: most push of the arm (N); this far behind its goal (m) it has touched something
+FEEL, OUT_SPEED = np.array([0.7, 1.0]), 0.15                                # N, back and down: more than that on the tray under a lifted leg, and the towel is held back; m/s, how fast it then leaves
+ENOUGH = 0.020                                                            # m: a leg that is seen to come up by less than this is too low for a towel of 24 mm on a tray of 3 mm (the heel is round, so a little less is enough)
+CALM, ENOUGH_SHAKING, SHORT = 0.006, 0.030, 0.03                             # m: a leg that goes up and down by more than this shakes, and has to be this high; so far short of its place the towel still lies well under the heel
 SMOOTH = 0.2                                                              # friction of the polished tines on cloth (assumed)
 BOARD, RIB = np.array([-0.24, -1.45]), dict(wide=0.005, high=0.014)          # the board with the towel stands at the foot end of the bed
 
@@ -88,6 +91,28 @@ class Tray(Scene):
     def follow(self, goal):
         self.d.ctrl[self.drive] = goal - self.tray_home()
 
+    def forces(self):
+        """Also what a force sensor in the gripper feels: how hard towel and leg press the tray back (x) and down (z), N, over about 0.03 s, less the towel's weight."""
+        out = super().forces()
+        if self.stage == 'leg up':
+            self.rise.append(float(self.d.geom_xpos[self.foot_g][2] - self.foot0[2]))
+        if self.feels:
+            m, d, f, F, all_ = self.m, self.d, np.zeros(6), np.zeros(3), np.zeros(3)
+            for i in np.flatnonzero(self.is_tool[d.contact.geom[:d.ncon]].any(axis=1)):
+                g = d.contact.geom[i]
+                other = int(g[0] if self.is_tool[g[1]] else g[1])
+                if other >= 0 and not self.is_human[other]:             # the board or the mattress: the arm's own business
+                    continue
+                mujoco.mj_contactForce(m, d, i, f)
+                mujoco.mju_mulMatTVec(F, d.contact.frame[i].reshape(3, 3), f[:3])
+                all_ += F if self.is_tool[g[1]] else -F                 # on the tray
+            self.halt = self.halt or bool((self.felt > FEEL).any())
+            self.felt += m.opt.timestep / 0.03 * (np.array([-all_[0], -all_[2] - 0.74]) - self.felt)
+        return out
+
+    rise, seen_up = [], 0.0
+    feels, felt, halt, touchy = False, np.zeros(2), False, False
+
     def goto(self, name, seconds, goal, gentle=False, **k):
         """The tray goes softly to ``goal``. ``gentle``: with little force, and it stays where something holds it up."""
         a, b, held = self.goal.copy(), np.array(goal, dtype=float), []
@@ -102,6 +127,8 @@ class Tray(Scene):
             self.follow(self.goal)
         if not self.move(name, seconds, guide=guide, **k):
             return False
+        if self.halt:
+            return True
         for _ in range(20):                                                # a robot may still be on its way
             if np.abs(self.tray_at() - b).max() < 0.004:
                 break
@@ -160,6 +187,7 @@ class StretchTray(Tray):
         self.trayb, self.slide = m.body('tray').id, [m.jnt_dofadr[m.joint(r.n(j)).id] for j in (r.lift_joint, *ARM_SEGMENTS)]
         self.motor = m.jnt_qposadr[m.actuator_trnid[r.actuators, 0]]
         self.tool = [g for g in range(m.ngeom) if m.body(int(m.geom_bodyid[g])).name.startswith(('robot/', 'tray')) and m.geom_contype[g]]
+        self.rise = []
         self.pad, self.hold, self.goal, self.was, self.n = [], np.zeros(0, int), self.tray_home(), self.tray_home(), 0
         self.park(self.BASE)
 
@@ -217,11 +245,43 @@ def place(s, off, more, still, watch):
         return False
     if not s.goto('back', 1.2, [wait[0], BOARD[1], BED + 0.06], watch=watch) or not s.goto('along the bed', more.get('drive', 4.0), [*wait, BED + 0.06], watch=watch):
         return False
-    if not s.goto('low beside the leg', 1.2, [*wait, low], watch=watch) or not s.goto('leg up', 1.8, [*wait, low], leg=None if still else s.raised, watch=watch):
+    if not s.goto('low beside the leg', 1.2, [*wait, low], watch=watch):
         return False
-    if not s.goto('under the leg', max(1.8, (at[0] - wait[0]) / 0.105), [*at, low], gentle=True, watch=watch):
+    s.touchy, s.see_up = bool(more.get('touchy')), float(np.random.default_rng([373, int(1e6 * s.foot0[1]) % 2 ** 31]).uniform(-0.005, 0.005))
+
+    def again():
+        if not s.goto('leg down again', 1.8, [*wait, low], leg=None if still else s.down, watch=watch):
+            return False
+        s.sunk, s.rise = 0.0, []
+        return s.goto('leg rests between', more.get('rest', 3.0), [*wait, low], watch=watch)
+    for s.tries in range(1, 1 + int(more.get('tries', 3) if s.touchy else 1)):
+        if not s.goto('leg up', 1.8, [*wait, low], leg=None if still else s.raised, watch=watch):
+            return False
+        # the camera may see the leg in a wrong place, but how far it has come up it sees to 5 mm: the lowest of the last 0.3 s, so that a shaking leg counts where it is lowest
+        end = s.rise[-int(0.3 / s.m.opt.timestep):]
+        s.seen_up, s.swing = min(end) + s.see_up, max(end) - min(end)
+        s.halt, s.feels, s.felt = s.touchy and s.seen_up < (ENOUGH if s.swing < CALM else ENOUGH_SHAKING), s.touchy, np.zeros(2)
+        if s.halt:                                                         # too low for the towel: the robot does not go in, the leg may come down and rest
+            s.halt = False
+            if not again():
+                return False
+            continue
+        ok = s.goto('under the leg', max(1.8, (at[0] - wait[0]) / 0.105), [*at, low], gentle=True, watch=watch)
+        s.feels = False
+        if not ok:
+            return False
+        if not s.halt or at[0] - s.tray_at()[0] < SHORT:                   # nothing held it back, or it is far enough in: it stays there
+            s.halt, s.goal = False, s.tray_at() if s.halt else s.goal
+            break
+        # something holds the towel back: out again with it at once, while the leg is still up; then the leg may come down and rest
+        s.halt, s.goal = False, s.tray_at()
+        if not s.goto('back out', max(0.5, (s.goal[0] - wait[0]) / OUT_SPEED), [*wait, low], watch=watch) or not again():
+            return False
+    else:
+        s.why = 'the leg is too low, the robot took the towel out again'
         return False
     x = s.goal[0]                                                          # where the tray has come to
+    s.short = at[0] - x
     if not s.goto('down', 0.2, [x, at[1], down], watch=watch):
         return False
     s.resting = True

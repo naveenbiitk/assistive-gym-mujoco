@@ -26,11 +26,11 @@ TOOL, PAD = 0.012, 0.009                                               # radius 
 TOWEL_AT = np.array([-0.86, -0.876])                                   # where it lies on the table (Dot's place)
 CORNERS = [0, NX - 1, (NY - 1) * NX, NY * NX - 1]                      # near toe, far toe, near knee, far knee (near = the robot's side)
 OUT = np.array([-1.0, -1.0, 1.0, 1.0])                                 # which way along the leg each corner looks
-USUAL = dict(group='usual', gender='female', height=1.0, thickness=1.0, lift=0.0937, shake=0.0, hz=5.0, tired=0.0, noise=None, firm=True, aside=0.0)      # Dot's person
+USUAL = dict(group='usual', gender='female', height=1.0, thickness=1.0, lift=0.0937, shake=0.0, hz=5.0, tired=0.0, noise=None, firm=True, aside=0.0, rules=0.0, skin=0.45, mattress=1.0, seen=0.0)      # Dot's person
 GROUPS = ('usual', 'lifts little', 'leg shakes', 'leg gets tired', 'very broad')
 KP, KV, TONE = 90.0, 9.0, 0.1                                          # the leg's muscles; TONE is what is left of them at rest
 NEAR = 0.12                                                            # what lies this near the ankle's joint is heel or ankle; the calf may lie on the mattress
-KEYS = ('tool', 'towel', 'floor')
+KEYS = ('tool', 'towel', 'floor', 'person')                             # person: robot and towel together, the towel only until the leg comes down on it
 
 
 def surface(m, d, g):
@@ -68,6 +68,7 @@ class Scene:
         self.build()
         self.taking, self.resting = False, False
         self.peak, self.stage, self.why = dict.fromkeys(KEYS, 0.0), '', ''
+        self.at_peak, self.touch, self.over, self.drag = ('', ''), '', 0.0, 0.0
         self.lifted, self.up_time, self.muscle = 0.0, 0.0, 1.0
         self.anchor = np.zeros((4, 3))
 
@@ -127,6 +128,8 @@ class Scene:
         self.act = np.array([m.actuator(servo_name(k)).id for k in self.joints])
         d.ctrl[self.act] = self.rest
         self.exact()
+        if w['rules']:
+            self.friction()
         self.bind_carrier()
         n = m.ngeom + 1                                                # the last place is for contacts with a cloth (geom -1)
         self.is_human, self.is_leg, self.is_tool, self.is_pad = (np.zeros(n, bool) for _ in range(4))
@@ -271,6 +274,7 @@ class Scene:
         g, dist = d.contact.geom[:n], d.contact.dist[:n]
         cloth = (d.contact.flex[:n] >= 0).any(axis=1) | self.is_pad[g].any(axis=1)
         human, out = self.is_human[g].any(axis=1), dict(tool=0.0, towel=0.0, floor=0.0, leg_bed=0.0)
+        most, pull, F = 0.0, np.zeros(3), np.zeros(3)
         self.on_towel = []                                             # (force, place) of every contact between the leg and the towel
         for i in np.flatnonzero(human | (cloth & (g == self.floor).any(axis=1))):
             mujoco.mj_contactForce(m, d, i, f)
@@ -279,12 +283,19 @@ class Scene:
                 out['floor'] += x
             elif self.is_tool[g[i]].any():
                 out['tool'] += x
+                if x > most:
+                    most, self.touch = x, '%s on %s' % tuple(m.geom(int(k)).name for k in sorted(g[i], key=lambda k: self.is_human[k]))
             elif cloth[i]:
                 out['towel'] += x
+                if x > most:
+                    most, self.touch = x, 'towel'
+                mujoco.mju_mulMatTVec(F, d.contact.frame[i].reshape(3, 3), f[:3])
+                pull += F if g[i][1] >= 0 and self.is_human[g[i][1]] else -F
                 if self.is_leg[g[i]].any() and x > 0:
                     self.on_towel.append((x, *d.contact.pos[i]))
             elif (g[i] == self.bed).any() and self.is_leg[g[i]].any() and np.linalg.norm(d.contact.pos[i] - self.ankle()) < NEAR:
                 out['leg_bed'] += x
+        out['drag'] = float(np.linalg.norm(pull[:2]))
         if self.taking:
             for i, e in enumerate(self.hold):
                 pair = {self.tool[i], self.pad[i]}
@@ -313,6 +324,15 @@ class Scene:
         """With the solver settings of Dot's scene (CG, pyramidal friction) a light touch flickers and lets the towel creep; so all ways use these."""
         o = self.m.opt
         o.solver, o.iterations, o.cone = mujoco.mjtSolver.mjSOL_NEWTON, 30, mujoco.mjtCone.mjCONE_ELLIPTIC
+
+    def friction(self):
+        """Friction as in our cloth tasks (hub cards 381, 384, 395): really held (elliptic, ``impratio`` 100), 0.45 between towel and dry skin, 1.0 between towel and mattress. Before,
+        the leg's own 1.0 counted, because MuJoCo takes the larger of the two, and a pressed towel could creep."""
+        m = self.m
+        m.opt.impratio = 100
+        m.flex_friction[:, 0] = min(self.who['skin'], self.who['mattress'])
+        m.geom_friction[[g for g in range(m.ngeom) if m.geom(g).name.startswith(PREFIX)], 0] = self.who['skin']
+        m.geom_friction[m.geom('bed').id, 0] = self.who['mattress']
 
     def relax(self, share):
         """What share of the leg's muscles works: at 0 the leg is limp but for its tone and has its whole weight."""
@@ -352,11 +372,24 @@ class Scene:
             out, up = self.forces(), float(d.geom_xpos[self.foot_g][2] - self.foot0[2])
             self.lifted = max(self.lifted, up)
             self.up_time += m.opt.timestep * (up > 0.5 * self.who['lift'] and self.muscle == 1)
+            out['person'] = out['tool'] + (0.0 if self.resting else out['towel'])
+            if out['person'] > self.peak['person']:
+                self.at_peak = name, self.touch
             for q in KEYS:
                 if q != 'towel' or not self.resting:
                     self.peak[q] = max(self.peak[q], out[q])
+            self.over += m.opt.timestep * (out['person'] > 10)
+            if self.resting and self.muscle == 1:                      # how hard the towel pulls the heel along while the tray slides out
+                self.drag = max(self.drag, out['drag'])
             if watch is not None and k % 50 == 0:
                 watch(self)
+            if self.who['rules']:                                      # every run goes on to its end and keeps its highest force; only a towel on the floor ends it
+                if self.peak['floor'] > 0.01:
+                    self.why = 'the towel falls down'
+                    return False
+                if getattr(self, 'halt', False):                       # the robot felt that something holds the towel back
+                    break
+                continue
             if self.peak['tool'] > 1 or self.peak['towel'] > 10 or self.peak['floor'] > 0.01:
                 self.why = 'a hand touches the person' if self.peak['tool'] > 1 else 'the towel presses before the leg comes down' if self.peak['towel'] > 10 else 'the towel falls down'
                 return False

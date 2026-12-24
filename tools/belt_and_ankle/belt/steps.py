@@ -24,7 +24,7 @@ def finish(s, z, watch=None, tight=30.0, pull=150.0):
         return None
     away = s.off() if s.d.eq_active[s.hold].any() else None
     s.let_go()
-    if not s.move('hands away', 1.0, away, watch=watch) or not s.move('stays on', 2.0, watch=watch):
+    if not s.move('hands away', 1.0, away, watch=watch) or not s.move('stays on', 4.0 if s.who['rules'] else 2.0, watch=watch):
         return None
     r = dict(before=s.looks(), during=None, after=None, snug=dict(s.now, tension=s.tension), short=s.short)
     if pull and len(s.handle):

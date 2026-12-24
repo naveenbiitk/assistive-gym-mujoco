@@ -8,6 +8,8 @@ Four ideal hands: 'fixed', the numbers of Dot's scene, whoever lies there; 'look
 'stretch': a Stretch robot with a thin smooth tray (``tray.py``); 'tray': the same tray with no robot. After a bar: 'wrong=0.03', the legs seem to be 3 cm from the real
 place (another direction for each person); 'lift=0.03', the foot comes up only 3 cm; 'still=1', it is not lifted; 'smooth=0.35', friction of the tray; 'early=1', the leg
 rests with its whole weight before the tray is out.
+Card 372 (../PLAN.md): 'rules=1', friction and counting as in our cloth tasks, no run is stopped for a force; 'touchy=1', the robot looks whether the leg is high enough, feels when the
+towel is held back, and goes out again.
 """
 import argparse
 import csv
@@ -21,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import numpy as np                                                                                       # noqa: E402
 
-FIELDS = ('person', 'way', 'group', 'gender', 'height', 'thickness', 'lift', 'shake', 'tired', 'good', 'placed', 'stage', 'why', 'edge_mm', 'on_towel_n', 'on_bed_n', 'towel_n', 'tool_n', 'floor_n', 'lifted_mm', 'up_s', 'moved_mm', 'time', 'seconds', 'error')
+FIELDS = ('person', 'way', 'group', 'gender', 'height', 'thickness', 'lift', 'shake', 'tired', 'good', 'placed', 'stage', 'why', 'edge_mm', 'on_towel_n', 'on_bed_n', 'towel_n', 'tool_n', 'floor_n', 'person_n', 'good15', 'at_peak', 'touch', 'over_s', 'drag_n', 'tries', 'seen_up_mm', 'short_mm', 'shift_mm', 'lifted_mm', 'up_s', 'moved_mm', 'time', 'seconds', 'error')
 DOT_FOOT = np.array([-0.2416, -0.8966])                                  # where the foot of Dot's person is
 DOT_TOWEL = np.array([-0.242, -0.876])                                   # and where the towel goes for it
 
@@ -120,7 +122,7 @@ def episode(job, watch=None):
     more, row = {k: float(v) for k, v in (x.split('=') for x in more)}, dict(person=person, way=way, good=0, error='')
     try:
         from tray import StretchTray, Tray, place
-        s = dict(tray=Tray, stretch=StretchTray).get(base, Scene)({**(draw(person) if person >= 0 else {}), **{k: more[k] for k in ('lift', 'aside') if k in more}})
+        s = dict(tray=Tray, stretch=StretchTray).get(base, Scene)({**(draw(person) if person >= 0 else {}), **{k: more[k] for k in ('lift', 'aside', 'rules', 'skin', 'mattress') if k in more}})
         still, a = bool(more.get('still')), np.random.default_rng([92, person + 1]).uniform(0, 2 * np.pi)
         off = more.get('wrong', 0.0) * np.array([np.cos(a), np.sin(a)])
         if base in ('tray', 'stretch'):
@@ -137,6 +139,12 @@ def episode(job, watch=None):
             row.update(edge_mm=round(1000 * e['edge']), on_towel_n=round(e['on_towel'], 1), on_bed_n=round(e['on_bed'], 1), moved_mm=round(1000 * e['moved'], 1))
             if not row['good']:
                 row.update(stage='end', why='the ankle is not on the towel' if e['on_towel'] <= 1 else 'the heel lies on the mattress' if e['on_bed'] >= 0.5 else 'less than 3 cm from an edge')
+        if w['rules']:                                                   # the counting rule of our cloth tasks: at the end all is as it should be, and the highest force of the whole run
+            end = good(e)
+            row.update(good=int(end and s.peak['person'] <= 10), good15=int(end and s.peak['person'] <= 15), at_peak=s.at_peak[0], touch=s.at_peak[1], over_s=round(s.over, 2), drag_n=round(s.drag, 2),
+                       tries=getattr(s, 'tries', 1), short_mm=round(1000 * getattr(s, 'short', 0)), seen_up_mm=round(1000 * getattr(s, 'seen_up', 0)), shift_mm=round(1000 * s.shift))
+            if end and not row['good']:
+                row.update(stage=s.at_peak[0], why='over 10 N')
         row.update({k + '_n': round(v, 2) for k, v in s.peak.items()}, lifted_mm=round(1000 * s.lifted), up_s=round(s.up_time, 1), time=round(float(s.d.time), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:150])
@@ -182,11 +190,16 @@ def main():
         for w in a.ways.split(';'):
             print({k: v for k, v in episode((-1, w)).items() if v != ''}, flush=True)
         return
-    lo, hi = map(int, a.people.split('-'))
-    jobs = [(p, w) for p in range(lo, hi + 1) for w in a.ways.split(';')]
-    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+    people = [int(x) for x in a.people.split(',')] if ',' in a.people else list(range(int(a.people.split('-')[0]), int(a.people.split('-')[-1]) + 1))
+    done = set()
+    if os.path.exists(a.out):                                              # go on where it stopped
+        with open(a.out) as f:
+            done = {(int(r['person']), r['way']) for r in csv.DictReader(f)}
+    jobs = [j for j in ((p, w) for p in people for w in a.ways.split(';')) if j not in done]
+    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
         w = csv.DictWriter(f, FIELDS)
-        w.writeheader()
+        if not done:
+            w.writeheader()
         for r in pool.imap_unordered(episode, jobs):
             w.writerow(r)
             f.flush()

@@ -31,7 +31,7 @@ SEAT = tuple(PREFIX + k for k in ('hips', 'right_buttock', 'left_buttock'))
 FRICTION = float(os.environ.get('BELT_FRICTION', '100'))                # MuJoCo's impratio: 100 is true friction (assistive-gym-mujoco PR 98); 10 was used in the tests before it, where pressed cloth still slid a little
 SEAT_LOW, SEAT_BACK = 0.4412, 0.0852                                   # where the hips of Dot's person touch the seat (z) and end at the back (y)
 BELT = dict(length=0.88, width=0.10, strap=0.05, mass=0.40, handles=True)      # padded and wide at the back and the sides, a narrow strap in front
-USUAL = dict(group='usual', gender='female', height=1.0, thickness=1.0, lean=15.0, forward=0.0, reach=0.0, sway=0.0, hz=0.4)      # Dot's person
+USUAL = dict(group='usual', gender='female', height=1.0, thickness=1.0, lean=15.0, forward=0.0, reach=0.0, sway=0.0, hz=0.4, rules=0.0, skin=0.45, place=None)      # Dot's person
 GROUPS = ('usual', 'leans little', 'sways')
 KEYS = ('belt', 'hard', 'chair', 'floor')
 
@@ -84,9 +84,10 @@ class Scene:
     def __init__(self, who=None, belt=None):
         self.who, self.belt = {**USUAL, **(who or {})}, {**BELT, **(belt or {})}
         self.taking = self.closing = self.pulling = False
-        self.loose = True
+        self.loose, self.pace = True, 1.0
         self.peak, self.stage, self.why, self.tension = dict.fromkeys(KEYS, 0.0), '', '', 0.0
         self.near_person, self.near_chair, self.short = 9.0, 9.0, 0.0
+        self.person, self.at_peak, self.touch, self.over, self.shut_n = 0.0, ('', ''), '', 0.0, 0.0
         self.build()
 
     # ------------------------------------------------------------- the scene
@@ -163,6 +164,8 @@ class Scene:
         mujoco.mj_forward(m, d)
         seat = np.vstack([surface(m, d, g) for g in range(m.ngeom) if m.geom(g).name in SEAT])      # onto the seat, as far back as Dot's person
         move = np.array([0, SEAT_BACK - w['forward'] - seat[:, 1].max(), SEAT_LOW - seat[:, 2].min()])
+        if w['place'] is not None:                                     # a person told wrong: the middle of the waist is to be there
+            move = move + self.shift_to(m, d, move, w['place'])
         chest.pos = np.asarray(chest.pos) + move
         fist = np.mean([d.geom_xpos[m.geom(PREFIX + k + '_hand').id] for k in ('left', 'right')], axis=0) + move
         y, z = fist[1] - m.geom_size[m.geom(PREFIX + 'left_hand').id][0] - 0.022, fist[2]
@@ -203,8 +206,20 @@ class Scene:
         self.trunk = ids(m.geom, [PREFIX + k for k in ('chest', 'waist', 'hips')] + [n for n in SEAT[1:] if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, n) >= 0])
         self.flesh = {int(g): surface(m, d, g) for g in self.trunk if m.geom_type[g] not in (2, 3)}
         self.hulls = {int(g): hull(m, d, g) for g in {*self.trunk, *self.limbs} if m.geom_type[g] not in (2, 3)}
+        if w['rules']:
+            m.flex_friction[:, 0] = w['skin']
+            m.geom_friction[np.flatnonzero(self.is_human[:-1] | self.is_hard[:-1]), 0] = w['skin']      # MuJoCo takes the larger of the two; the body's own number was 1.0
         self.offset = np.array([0, 0, 0.015])                          # from the belt to a hand's middle, before the hands turn
         self.measure()
+
+    def shift_to(self, m, d, move, place):
+        """How much further the body has to go for the middle of its waist (y, z) to be at ``place`` = (x, y, z)."""
+        q = Scene.__new__(Scene)
+        q.m, q.d, q.belt = m, d, self.belt
+        q.trunk = np.array([m.geom(PREFIX + k).id for k in ('chest', 'waist', 'hips')] + [m.geom(n).id for n in SEAT[1:] if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, n) >= 0])
+        q.flesh = {int(g): surface(m, d, g) for g in q.trunk if m.geom_type[g] not in (2, 3)}
+        q.measure()
+        return np.asarray(place) - (np.array([0.0, q.mid[1], q.waist_z]) + move)
 
     def section(self, z):
         """The points of the trunk at height ``z``, seen from above."""
@@ -293,10 +308,13 @@ class Scene:
         g, dist = d.contact.geom[:n], d.contact.dist[:n]
         cloth = (d.contact.flex[:n] >= 0).any(axis=1)
         hard, human, chair = self.is_hard[g].any(axis=1), self.is_human[g].any(axis=1), self.is_chair[g].any(axis=1)
-        out, up = dict.fromkeys(KEYS, 0.0), 0.0
+        out, most = dict.fromkeys(KEYS, 0.0), 0.0
+        self.touch = ''
         for i in np.flatnonzero((cloth | hard) & (human | chair | (g == self.floor).any(axis=1))):
             mujoco.mj_contactForce(m, d, i, f)
             x = float(np.linalg.norm(f[:3]))
+            if human[i] and x > most:
+                most, self.touch = x, ('belt' if cloth[i] else 'handle') + ' on ' + next((m.geom(int(k)).name for k in g[i] if k >= 0 and self.is_human[k]), '')
             out['chair' if chair[i] else 'belt' if human[i] and cloth[i] else 'hard' if human[i] else 'floor'] += x
         if self.taking:
             meet = {frozenset(map(int, p)) for p, q in zip(g, dist) if q <= 0.0005}
@@ -324,7 +342,7 @@ class Scene:
         self.before = d.geom_xpos[self.ball].copy()
         if d.eq_active[self.buckle]:
             self.tension = float(np.linalg.norm(d.efc_force[(d.efc_type == 0) & np.isin(d.efc_id, self.plate)].reshape(-1, 3).sum(axis=0)))
-        self.now = out
+        self.now, self.most_touch = out, most
         return out
 
     def clearances(self):
@@ -359,8 +377,12 @@ class Scene:
         p0, n0 = getattr(self, 'at', None) or (None, None) if self.robot else getattr(self, 'at', None) or (d.mocap_pos[self.hand] - self.offset, np.tile([0, 0, 1.0], (len(HELD), 1)))
         p1, n1 = to if to is not None and not callable(to) else (p0, n0)
         self.stage = name
-        for k in range(n):
-            u = (k + 1) / n
+        k, done, waited = -1, 0.0, 0.0                                 # done: how many of the n steps; as many as k + 1 unless the gripper feels a touch and slows down
+        while done < n - 1e-6:
+            k, done, waited = k + 1, done + self.pace, waited + 1 - self.pace
+            if waited * m.opt.timestep > 3:                            # it does not wait for ever
+                self.pace = 1.0
+            u = min(done / n, 1.0)
             u = u * u * (3 - 2 * u)
             if self.robot:
                 p, look = self.steer(u, to)
@@ -387,7 +409,12 @@ class Scene:
                 self.clearances()
             if watch is not None and k % 50 == 0:
                 watch(self)
-            if not self.pulling:
+            if self.who['rules']:                                      # every run goes on to its end and keeps its highest force
+                self.count(out)
+                if self.peak['floor'] > 0.1:
+                    self.why = 'the belt falls down'
+                    return False
+            elif not self.pulling:
                 bad = ('a hand goes into the person' if self.near_person < -0.001 else 'a hand goes into the chair' if self.near_chair < -0.001 else
                        'belt and handles press over 10 N' if self.loose and self.peak['belt'] + self.peak['hard'] > 10 else 'the belt catches on the chair' if self.peak['chair'] > 10 else 'the belt falls down' if self.peak['floor'] > 0.1 else '')
                 if not bad and self.robot:
@@ -399,6 +426,15 @@ class Scene:
                 break
         self.at = (p, look)
         return True
+
+    def count(self, out):
+        """Robot, belt and handles on the person until the buckle is shut; from then on the belt is meant to press, and only the robot counts."""
+        x = out.get('robot', 0.0) + (out['belt'] + out['hard'] if self.loose else 0.0)
+        self.over += self.m.opt.timestep * (x > 10)
+        if x > self.person:
+            self.person, self.at_peak = x, (self.stage, self.touch)
+        if not self.loose and not self.pulling:
+            self.shut_n = max(self.shut_n, out['belt'] + out['hard'])
 
     def let_go(self):
         self.d.eq_active[np.r_[self.hold, self.wide]] = False

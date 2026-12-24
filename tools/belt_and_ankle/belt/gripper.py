@@ -1,5 +1,7 @@
 """The wrap gripper: eight straight links in a chain, like two long fingers that start behind the back and bend round the waist. The belt is clipped to all of them.
 A boom goes from the middle joint to the side, where the robot holds it. Here are its shape and the search for its way round the person."""
+import math
+
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
@@ -49,31 +51,39 @@ def chain(s, a):
     return np.r_[p[:0:-1] * [-1, 1], p], np.r_[n[:0:-1] * [-1, 1], n]
 
 
+BARS, ALONG = np.linspace(-0.036, 0.036, 4), np.linspace(0, 1, 6)[:, None]
+BOOM_LINE = np.array([[-u, BEHIND] for u in np.linspace(0, REACH, 14)])
+OF_THE_CLIPS = [(i, j, c, 0) if side == 0 else (24 - i, 24 - j, 24 - c, 1) for side in (0, 1) for (i, j), c in zip(COLS, CLIP)]
+
+
 def solid(s, q, x=0.0):
     """Points and radii of everything that has to pass: belt, handles, links, clips, boom."""
     (*a, tilt, y, z), half = q, s.belt['width'] / 2
     line, look = chain(s, a)
-    P, R = [np.array([[*q, w] for q, c in zip(line, s.across) for w in c])], [np.full(3 * len(line), -0.002)]
-    for k in s.handle_rows:
-        c, n = (line[k] + line[k + 1]) / 2, (look[k] + look[k + 1]) / 2
-        g = np.array([[*(c + 0.045 * n), h] for h in np.linspace(-0.036, 0.036, 4)])
-        P.append(np.vstack([g, g[[0, -1]] - np.r_[0.022 * n, 0]]))
-        R.append(np.full(6, 0.0065))
-    for side in (0, 1):
-        for (i, j), c in zip(COLS, CLIP):
-            i, j, c = (i, j, c) if side == 0 else (24 - i, 24 - j, 24 - c)
-            a, b = line[i], line[j]
-            n = np.array([-(b - a)[1], (b - a)[0]]) * (-1 if side == 0 else 1)
-            n = n / np.linalg.norm(n)
-            t = np.linspace(0, 1, 6)[:, None]
-            P.append(np.c_[a + (b - a) * t + BEHIND * n, np.full(6, half + ABOVE)])
-            R.append(np.full(6, BAR))
-            f = a + (b - a) * (c - i) / (j - i) + BEHIND * n
-            P.append(np.array([[*f, h] for h in np.linspace(-half, half, 5)]))
-            R.append(np.full(5, PRONG))
-    P.append(np.array([[-u, BEHIND, half + ABOVE + BOOM_UP] for u in np.linspace(0, REACH, 14)]))
-    R.append(np.full(14, BOOM))
-    return turned(np.vstack(P), tilt) + [x, y, z], np.concatenate(R)
+    if getattr(s, 'fixed_for', None) != (s.belt['length'], s.belt['width']):      # what is the same for every place: heights and radii
+        s.fixed_for, n = (s.belt['length'], s.belt['width']), len(line)
+        s.wide = np.array([w for c in s.across for w in c])
+        s.clip_heights = np.linspace(-half, half, 5)
+        s.radii = np.concatenate([np.full(3 * n, -0.002)] + [np.full(6, 0.0065)] * len(s.handle_rows) + [np.r_[np.full(6, BAR), np.full(5, PRONG)]] * len(OF_THE_CLIPS) + [np.full(14, BOOM)])
+    P = np.empty((len(s.radii), 3))
+    k = 3 * len(line)
+    P[:k, :2], P[:k, 2] = np.repeat(line, 3, axis=0), s.wide
+    for h in s.handle_rows:
+        c, n = (line[h] + line[h + 1]) / 2, (look[h] + look[h + 1]) / 2
+        P[k:k + 4, :2], P[k:k + 4, 2] = c + 0.045 * n, BARS
+        P[k + 4], P[k + 5] = P[k], P[k + 3]
+        P[k + 4:k + 6, :2] -= 0.022 * n
+        k += 6
+    for i, j, c, side in OF_THE_CLIPS:
+        a, b = line[i], line[j]
+        d = b - a
+        n = np.array([-d[1], d[0]]) * (-1 if side == 0 else 1)
+        n = n / math.sqrt(n[0] * n[0] + n[1] * n[1])
+        P[k:k + 6, :2], P[k:k + 6, 2] = a + d * ALONG + BEHIND * n, half + ABOVE
+        P[k + 6:k + 11, :2], P[k + 6:k + 11, 2] = a + d * (c - i) / (j - i) + BEHIND * n, s.clip_heights
+        k += 11
+    P[k:, :2], P[k:, 2] = BOOM_LINE, half + ABOVE + BOOM_UP
+    return turned(P, tilt) + [x, y, z], s.radii
 
 
 def way(s, tries=3, more=25, watch=False):

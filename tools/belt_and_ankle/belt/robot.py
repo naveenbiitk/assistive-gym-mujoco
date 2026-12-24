@@ -45,6 +45,7 @@ class RobotScene(Scene):
 
     def __init__(self, who, belt, P, base=None):
         self.P, self.base = P, {**BASE, **(base or {})}
+        self.far = self.base.get('far', FAR)
         super().__init__(who, belt)
         far = np.abs(np.diff(P, axis=0) * [0.4, 0.3, 0.2, 0.1, 0.5, 1, 1]).sum(axis=1) + 0.002      # about how far things move in each step, m: the same speed all the way
         self.clock = np.r_[0, np.cumsum(far)] / far.sum()
@@ -56,7 +57,7 @@ class RobotScene(Scene):
         *_, tilt, y, z = self.P[0]
         self.turned = tuple(times(turn(tilt, (1, 0, 0)), turn(-np.pi / 2, (1, 0, 0))))
         v = np.array([[u, 0, -w] for u, q in zip(self.along, self.across) for w in q])
-        return G.turned(v, tilt) + [-FAR, y, z]
+        return G.turned(v, tilt) + [-self.far, y, z]
 
     def fit(self, s):
         T, A = mujoco.mjtGeom, s.worldbody
@@ -153,6 +154,8 @@ class RobotScene(Scene):
         self.most, self.touched = np.zeros(7), set()
         self.peak = dict.fromkeys(KEYS + ('robot', 'robot_chair'), 0.0)
         self.most_hinge = 0.0
+        self.feel, self.force, self.felt, self.give, self.most_give = False, np.zeros(3), np.zeros(3), np.zeros(3), 0.0      # what the coupling's force sensor feels, and how far the gripper has given way, m
+        self.rng = np.random.default_rng([372, int(1e6 * self.waist)])
 
     # ------------------------------------------------------------- where the arm has to be
     def where(self, q, x):
@@ -181,11 +184,11 @@ class RobotScene(Scene):
         return q, float(np.abs(e).max())
 
     def table(self, n=90):
-        """The arm's joints for the way in (x from -FAR to 0) and round the waist."""
+        """The arm's joints for the way in (x from -far to 0) and round the waist."""
         self.k = mujoco.MjData(self.m)
         self.k.qpos[:] = self.d.qpos
         self.k.mocap_pos[:], self.k.mocap_quat[:] = self.d.mocap_pos, self.d.mocap_quat
-        self.X = np.r_[np.linspace(-FAR, 0, 25), np.zeros(n)]
+        self.X = np.r_[np.linspace(-self.far, 0, 25), np.zeros(n)]
         self.U = np.r_[np.zeros(25), np.linspace(0, 1, n)]
         rest = np.array(self.base['q'])
         self.off_by, out = 0.0, {}
@@ -221,12 +224,36 @@ class RobotScene(Scene):
             Jp, Jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
             mujoco.mj_jacBody(m, d, Jp, Jr, self.grip)
             J = np.vstack([Jp, Jr])[:, self.av]
-            self.across_to_joints = (J.T @ np.linalg.inv(J @ J.T + 1e-4 * np.eye(6)))[:, :2]
+            self.across_to_joints = (J.T @ np.linalg.inv(J @ J.T + 1e-4 * np.eye(6)))[:, :3]
+        if self.k_feel and len(self.seen) % 5 == 1:
+            self.yield_()
         d.ctrl[:] = self.want
         k = max(len(self.seen) - 1 - int(LATE / m.opt.timestep), 0)
         now, before = self.seen[k], self.seen[max(k - 25, 0)]          # where the trunk was, and 0.05 s before that: where will it be when the arm gets there?
-        d.ctrl[:7] += self.gain * self.across_to_joints @ (now + (now - before) / (25 * m.opt.timestep) * (LATE + LAG))
+        d.ctrl[:7] += self.across_to_joints @ self.give
+        d.ctrl[:7] += self.gain * self.across_to_joints[:, :2] @ (now + (now - before) / (25 * m.opt.timestep) * (LATE + LAG))
         return None, None
+
+    k_feel, magnet, lets, most_far = False, MAGNET, 1.0, 0.05
+    GIVES_WAY = ('in behind the back', 'round the waist', 'close the buckle', 'open', 'back round the waist', 'out')
+
+    def yield_(self, step=0.01):
+        """As in card 376: the gripper touches the person, a force sensor in its coupling feels it (error 1 N), and it goes on more slowly and moves away from the touch until that is gone."""
+        if self.stage not in self.GIVES_WAY:
+            self.pace, self.felt[:] = 1.0, 0
+            self.give = self.give * (1.0 if self.stage in ('tighten', 'down to the waist') else 0.98)
+            return
+        self.felt += 0.2 * (self.force + self.rng.normal(size=3) - self.felt)      # over about 0.05 s
+        f = float(np.linalg.norm(self.felt))
+        self.pace = float(np.clip(1 - (f - 2.0) / 4.0, 0, 1))
+        if f > 2.0:
+            self.give = self.give + self.felt / f * min(0.04 * (f - 2.0), 0.10) * step
+            self.give = self.give * min(1.0, self.most_far / np.linalg.norm(self.give))
+        else:
+            self.give = self.give * self.keep
+        self.most_give = max(self.most_give, float(np.linalg.norm(self.give)))
+
+    keep = 1.0
 
     # ------------------------------------------------------------- what is measured
     def forces(self):
@@ -235,9 +262,19 @@ class RobotScene(Scene):
         g = d.contact.geom[:n]
         mine, human, chair = self.mine[g].any(axis=1), self.is_human[g].any(axis=1), (self.is_chair[g] | (g == self.floor)).any(axis=1)
         x = [0.0, 0.0]
+        if self.k_feel:                                                # all that the person and the chair do to the gripper and to the belt it carries
+            held, F, total = d.eq_active[self.hold].any(), np.zeros(3), np.zeros(3)
+            ours = mine | held & ((d.contact.flex[:n] >= 0).any(axis=1) | self.is_hard[g].any(axis=1))
+            for i in np.flatnonzero(ours & (human | chair)):
+                mujoco.mj_contactForce(m, d, i, f)
+                mujoco.mju_mulMatTVec(F, d.contact.frame[i].reshape(3, 3), f[:3])
+                total += F if g[i][0] >= 0 and (self.is_human | self.is_chair)[g[i][0]] else -F
+            self.force = total
         for i in np.flatnonzero(mine & (human | chair)):
             mujoco.mj_contactForce(m, d, i, f)
             x[int(chair[i])] += float(np.linalg.norm(f[:3]))
+            if not chair[i] and np.linalg.norm(f[:3]) > self.most_touch:
+                self.most_touch, self.touch = float(np.linalg.norm(f[:3])), ' on '.join(m.geom(int(k)).name if k >= 0 else 'belt' for k in sorted(g[i], key=lambda k: self.is_human[k]))
             if np.linalg.norm(f[:3]) > 3 and len(self.touched) < 6:
                 self.touched.add((self.stage, *(m.geom(k).name if k >= 0 else 'belt' for k in g[i])))
         out['robot'], out['robot_chair'] = x
@@ -246,7 +283,7 @@ class RobotScene(Scene):
             ids, F = d.efc_id[row], d.efc_force[row]
             pull = np.array([np.linalg.norm(F[np.isin(ids, e)].reshape(-1, 3).sum(axis=0)) for e in self.grips])
             self.pull += 0.1 * (pull - self.pull)                      # over about 0.02 s
-            for e in self.grips[self.pull > MAGNET]:
+            for e in self.grips[self.pull > self.magnet]:
                 d.eq_active[e] = False
         self.most = np.maximum(self.most, np.abs(d.qfrc_actuator[self.av]))
         self.most_hinge = max(self.most_hinge, float(np.abs(d.qfrc_actuator[self.hv]).max()))
@@ -279,7 +316,7 @@ class RobotScene(Scene):
             force += 0.4 * (self.tension - force)
             on = [i for i in range(len(STATIONS)) if d.eq_active[self.hold[2 * i]]]
             off = [i for i in on if d.qpos[self.slides[i]] > 0.03]
-            if on and force > LET.get(len(on), 28.0) and d.time - last > 0.25:
+            if on and force > self.lets * LET.get(len(on), 28.0) and d.time - last > 0.25:
                 off += [on[0], on[-1]]
                 last = d.time
             for i in off:
@@ -303,6 +340,10 @@ class RobotScene(Scene):
 
 def robotic(s, more=None, watch=None):
     more, last = more or {}, s.clock[-5]
+    s.k_feel = bool(more.get('feel'))
+    s.magnet, s.lets, s.most_far = more.get('magnet', MAGNET), more.get('lets', 1.0), more.get('far', 0.05)
+    if s.k_feel:
+        s.soften(0.5)
     if not s.move('settle', 0.5, watch=watch) or not s.move('in behind the back', more.get('in', 5.0), lambda u: s.goal(x=u), watch=watch):
         return None
     s.follow = 0.5                                                     # half of it, so that it stays as far from the chair as from the person
@@ -327,11 +368,12 @@ def robotic(s, more=None, watch=None):
     if at[0] < 0.98 and not s.move('down to the waist', 1.5, lambda u: np.r_[s.goal(u=last + (1 - last) * (at[0] + (1 - at[0]) * u))[:7], held[7:]], watch=watch):
         return None
     s.soften(more.get('soft', 0.5))
-    if not s.tighten(more.get('tight', 30.0), watch=watch):
+    snug = more.get('snug')                                            # N: only so tight while the gripper is there; the motor in the buckle does the rest when the robot has gone
+    if not s.tighten(snug or more.get('tight', 30.0), watch=watch):
         return None
     s.let_go()
     s.want[:7] += s.d.qpos[s.aq] - s.d.ctrl[:7]                                      # stiff again, from where it is now
-    s.soften(1)
+    s.soften(0.5 if s.k_feel else 1)
     s.m.actuator_forcerange[7:] = -HINGE, HINGE
     c = s.want.copy()
     if not s.move('let go', 0.5, watch=watch) or not s.move('open', 1.5, lambda u: c + (s.goal(u=1) - c) * u, watch=watch):
@@ -341,6 +383,8 @@ def robotic(s, more=None, watch=None):
         return None
     s.follow = 0.0
     if not s.move('out', 4.0, lambda u: s.goal(x=1 - u), watch=watch):
+        return None
+    if snug and not s.tighten(more.get('tight', 30.0), watch=watch):
         return None
     from steps import finish
     return finish(s, None, watch, 0.0, more.get('pull', 150.0))
