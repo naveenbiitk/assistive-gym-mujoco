@@ -1,6 +1,6 @@
 """The moving picture in RESULTS.md: the same people fed the old way (top) and the new way (bottom), seen from close by.
 
-``python -m tools.hard_bite.gif --people firm:1230100,clamp:1230200,early:1230300 --out tools/hard_bite/bite.gif`` (``--stills 7,9,12``: a quick look, seconds)
+``python -m tools.hard_bite.gif --people firm:1230100,clamp:1230201,early:1230300 --out tools/hard_bite/bite.gif`` (``--stills 7,9,12``: a quick look, seconds)
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -12,7 +12,7 @@ from PIL import Image
 
 from tools.feed_faces.gif import Film, label, view
 
-NAMES = dict(usual='usual', firm='bites firmly', clamp='clamps, then lets go', early='closes early')
+NAMES = dict(usual='usual', firm='bites firmly', clamp='clamps', early='closes early')
 NEAR = dict(azimuth=60, distance=0.30, elevation=-3, up=0.010, back=0.0)
 
 
@@ -26,11 +26,11 @@ def one(job):
             films.append(Film(env, (size, size), view(env, **NEAR)))
         if env.iteration % every == 0:
             e = env.eater
-            now = 'bite %2.0f N  ' % e.now_bites if e.bites_on else 'mouth closes  ' if e.state == 'closed' else ''
-            shots.append(np.array(label(films[0].shoot(), '%4.1f s  %sin the mouth %d of 8' % (env.iteration * env.control_dt, now, env.task_success))))
+            now = 'bite %2.0f N  ' % e.now_bites if e.bites_on else 'mouth closed  ' if e.state == 'closed' else ''
+            shots.append(np.array(label(films[0].shoot(), '%4.1f s  %s%d of 8 inside' % (env.iteration * env.control_dt, now, env.task_success))))
     who, w, options = WAYS[way]
     row = with_robot(who, seed, w, group, on_step=on, **options)
-    title = ('card 374, told the mouth' if way == 'old' else 'new, by its own camera') + ': ' + NAMES[group]
+    title = ('old, told the mouth' if way == 'old' else 'new, by its camera') + ': ' + NAMES[group]
     return row, [np.array(label(Image.fromarray(s), title, top=True)) for s in shots]
 
 

@@ -1,0 +1,12 @@
+{
+ "way": "hand-own",
+ "group": "firm",
+ "body": "real",
+ "friction": "elliptic cone, impratio 100",
+ "first": 1231100,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 5.3,
+ "commit": "a2e29e5e4869a14ed01feecb4d6182dcb6654fe1",
+ "changed": ""
+}

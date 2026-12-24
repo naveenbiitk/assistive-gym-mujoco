@@ -1,0 +1,12 @@
+{
+ "way": "hand-own",
+ "group": "usual",
+ "body": "real",
+ "friction": "elliptic cone, impratio 100",
+ "first": 1231000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 3.5,
+ "commit": "8aa233a567c344113e771ce8eaf966ac0a3a1841",
+ "changed": "M tools/hard_bite/analyse.py\n M tools/hard_bite/run.py"
+}

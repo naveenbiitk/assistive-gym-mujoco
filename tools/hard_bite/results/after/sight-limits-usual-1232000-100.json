@@ -1,0 +1,12 @@
+{
+ "way": "sight-limits",
+ "group": "usual",
+ "body": "real",
+ "friction": "elliptic cone, impratio 100",
+ "first": 1232000,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 26.3,
+ "commit": "a2e29e5e4869a14ed01feecb4d6182dcb6654fe1",
+ "changed": "M tools/hard_bite/analyse.py\n M tools/hard_bite/gif.py"
+}
