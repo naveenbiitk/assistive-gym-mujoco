@@ -202,6 +202,9 @@ def main():
     a.add_argument('--save', type=int, default=500_000)
     a.add_argument('--task', default='sleeve on', help='or towel, blanket, bib: rl_two.py')
     a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
+    a.add_argument('--batch', type=int, default=1024)
+    a.add_argument('--epochs', type=int, default=8)
+    a.add_argument('--open', type=float, default=-1.25, help='two robots: how far the seventh number starts from opening the hands')
     a = a.parse_args()
     import multiprocessing as mp
 
@@ -315,11 +318,11 @@ def main():
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
         return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
 
-    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
-    if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start by chance after some 16 s
+    if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
         with torch.no_grad():
-            model.policy.action_net.bias[6] = -1.25
+            model.policy.action_net.bias[6] = a.open
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
