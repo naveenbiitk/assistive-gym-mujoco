@@ -19,7 +19,7 @@ from tools.gown.people import SPREAD
 from tools.gown.scene import both_arms
 
 ROOM = 2.5                                                   # the armhole's radius over the arm's that is asked for: a bent elbow needs more than the straight arms of cards #421 and #425 (1.82)
-SIZES = ((1.0, 1.2), (1.2, 1.3), (1.4, 1.4))                 # the gown's sizes: armhole times the usual one of 11 cm radius, front times the usual 62 cm
+SIZES = ((1.0, 1.2), (1.2, 1.3), (1.4, 1.7))                 # the gown's sizes: armhole times the usual one of 11 cm radius, front times the usual 62 cm
 HOLDS = dict(shoulder=(40.0, 4.0), elbow=(20.0, 2.0), wrist=(4.0, 0.3))      # Nm/rad, Nm s/rad: how stiffly the person holds the good arm out
 TUBE, BACK, FRONT = 0.018, 0.40, 0.06                        # m: the slim hand's tube, and how much of it lies behind and before the hoop in the stored gown
 
