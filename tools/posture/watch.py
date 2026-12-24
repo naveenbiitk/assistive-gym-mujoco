@@ -122,15 +122,16 @@ class Watched(base.Off):
         super().__init__('|'.join(['plan' if mine['plan'] else 'script', *('='.join(m) for m in more if m[0] not in mine)]), u, t, person)
         self.w, a = mine, self.arm
         self.watch = Watch(u, a.links, a.hand, a.person, 0 * self.wrong if mine['exact'] else self.wrong, mine['link'], mine['hand'], mine['soft'])
-        self.trail, self.still, self.last, self.busy, self.replans, self.steps = [], 0, None, False, 0, 0
+        self.trail, self.still, self.last, self.busy, self.replans, self.steps, self.other = [], 0, None, False, 0, 0, 0
 
     # ---------------------------------------------------------------- every step
     def step(self, act):
-        u = self.u
-        self.go(self.watch(act))
-        self.steps += 1
+        u, same = self.u, np.clip(act, -1, 1).astype(np.float32)
+        act = self.watch(act)
+        self.go(act)
+        self.steps, self.other = self.steps + 1, self.other + int(not np.array_equal(act, same))
         self.trail.append(u.sim.data.qpos[u.robot_qadr].copy())
-        self.log.update(near=base.cm(self.watch.least), near_hand=base.cm(self.watch.least_hand), held=self.log.get('held', 0) + int(self.watch.changed > 0.001))
+        self.log.update(other=self.other, near=base.cm(self.watch.least), near_hand=base.cm(self.watch.least_hand), held=self.log.get('held', 0) + int(self.watch.changed > 0.001))
         self.stuck()
 
     def stuck(self):
@@ -164,6 +165,7 @@ class Watched(base.Off):
         for _ in range(int(self.w['late'])):
             if w is None or w.done or (w.at >= w.far[-1] and w.miss < 0.04):
                 return
+            self.other += 1
             self.step(w.action())
         self.log['late'] = round(100 * w.miss, 1)
         raise GiveUp
@@ -184,9 +186,10 @@ class Watched(base.Off):
             self.closes()
             release()
         for _ in range(15):                                             # before anything it takes the arm away from the person where that is too near
-            self.step(np.zeros(len(self.watch.dof)))
+            act = self.watch(np.zeros(len(self.watch.dof)))
             if self.watch.changed < 0.0005:
                 break
+            self.step(act)
         if min(self.watch.now) < self.w['begin']:                       # a mount against the person: no movement of the arm helps
             self.log['stays'] = 1
             return 1.0

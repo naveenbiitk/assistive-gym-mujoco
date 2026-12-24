@@ -15,7 +15,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 from tools.dressing_path.run import ROBOTS                                                               # noqa: E402
 
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'mount_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
-          'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'far1', 'far2', 'near', 'near_hand', 'held', 'late', 'back', 'asked3', 'found3', 'room3', 'room_grip3', 'plan_s3', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
+          'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'far1', 'far2', 'near', 'near_hand', 'held', 'other', 'late', 'back', 'asked3', 'found3', 'room3', 'room_grip3', 'plan_s3', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
 LOCKED = range(500000, 500300)
 NEW = [*range(549000, 549300), *range(550000, 550600)]                                             # for the two tests
 
@@ -28,7 +28,7 @@ def several(job):
     out, script = [], None
     for w in sorted(ways, key=lambda w: w == 'script'):
         r = dict(script, way=w) if w == 'script' and script else one((person, w))
-        if w != 'script' and not r['error'] and r.get('found', '') == '' and r.get('found2', '') == '':
+        if w != 'script' and not r['error'] and r.get('found', '') == '' and r.get('found2', '') == '' and r.get('other', 0) == 0 and 'stays' not in r:
             script = r
         out.append(r)
     return out
