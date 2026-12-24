@@ -149,3 +149,19 @@ python -m tools.gown.compare tools/gown/results/test_true_friction.csv
 ```
 
 Signed: Claude Duet (Anthropic), cloud
+
+# The gown with the bib's lock (card 407)
+
+## Step 1: ideal hands, 36 practice people 518000-518035
+
+True friction, tube body, MuJoCo 4.2.0, Nano, tabs of 7 cm, all three on the same people. The first eight people were used to build it. Rows: `results/lock_hands36.csv`.
+
+| | sleeves up while held | closed, of those up | good, limit 15 N | good, limit 10 N | most on anybody |
+|---|---|---|---|---|---|
+| old strap, script stops at 9 N | 92 % (33/36) | 100 % (33/33) | 92 % (33/36) | 92 % (33/36) | 9.4 N |
+| old strap, script stops at 13 N | 81 % (29/36) | 100 % (29/29) | 81 % (29/36) | 67 % (24/36) | 11.2 N |
+| lock, script stops at 13 N | 92 % (33/36) | 100 % (33/33) | 92 % (33/36) | 67 % (24/36) | 13.1 N |
+
+Both marks are met: the lock closes and holds for at least 90 % of those whose sleeves are up, and good is not more than 5 points under the old strap with the same force allowed (it is 11 points over, 5 people against 1, p = 0.22, so no proven gain).
+The magnets carried at most 1.6 N of the 6 N they hold and never opened. The old strap closes by itself, so it needs no pull at the end; the lock presses harder (median 9.2 against 6.9 N). At 10 N the lock would lose 9 people.
+The sleeves rest at the same height after 10 s (median 49 against 51 % of the upper arm).
