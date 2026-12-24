@@ -80,6 +80,8 @@ def summarize(path, against='script'):
             b, w = sum(good(g[p]) > good(S[against][p]) for p in P), sum(good(g[p]) < good(S[against][p]) for p in P)
             print('%-44s good %3.0f %% (%d of %d) | cloth in place %3d | over 10 N %3.0f %% (%d) | median force %5.1f N | stopped or error %d | against %s +%d -%d p %.2g' % (
                 m, 100 * sum(map(good, v)) / len(v), sum(map(good, v)), len(v), sum(int(r['done']) for r in v), 100 * np.mean(F > 10), (F > 10).sum(), np.median(F), sum(bool(r['error']) for r in v), against, b, w, sign(b, w)))
+            if t == 'blanket':
+                print('%44s with 20 N allowed: %.0f %% (%d)' % ('', 100 * np.mean([int(r['good20'] or 0) for r in v]), sum(int(r['good20'] or 0) for r in v)))
 
 
 def main():
