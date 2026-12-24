@@ -42,6 +42,7 @@ degrees), a trembling arm, a stiff shoulder. The body is the gym's newer one wit
 | A hugging gripper with a motor finger, ideal hands, `gripper` | 25 of 40 (62.5 %) | 94.2 % | 47.9 N |
 | A flat sponge, the arm stays on the bed (the gym's way), ideal hand, `lying` | 0 of 100 (0 %) | 54.8 % | 127.3 N |
 | Robots told shoulder, elbow and wrist 2 cm wrong, `robots:wrong=0.02` | 37 of 40 (92.5 %) | 96.1 % | 10.6 N |
+| Robots told 4 cm wrong, `robots:wrong=0.04` | 16 of 40 (40 %) | 82.8 % | 120.3 N |
 | Robots, very slippery skin, `robots:rub=0.2` | 40 of 40 (100 %) | 98.6 % | 8.2 N |
 | Robots, very sticky skin, `robots:rub=0.9` | 38 of 40 (95 %) | 96.1 % | 10.5 N |
 
@@ -61,7 +62,7 @@ Good people by group:
 
 ## What the comparison says
 
-- **Lifting the arm is the key, not the tool.** With the arm on the bed even an ideal hand washes only 54.8 % of the skin: 88 % of the skin that looks up, 83 % of the outer side, 44 % of the inner side and 7 % of the underside (first 20 people, `sides.py`).
+- **Lifting the arm is the key, not the tool.** With the arm on the bed even an ideal hand washes only 54.8 % of the skin: 88 % of the skin that looks up, 83 % of the outer side, 44 % of the inner side and 7 % of the underside (first 20 people, `sides.py`). The robots wash 97, 99, 98 and 97 % on the same people.
 - **The robots lose almost nothing against ideal hands:** 97 instead of 98 of 100. They need 222 s instead of 163 s from the first to the last movement.
 - **A plain flat sponge does as well as the hook when an ideal hand leads it** (98 of 100), but only because an ideal hand can go anywhere. With the same flat sponge at its wrist, the washing robot could reach about
   61 % of the lifted arm (`reach.py`, geometry only, 40 people). The hook lets it stay on one side of the arm, and it has no motor.
@@ -95,6 +96,9 @@ After each the robots were improved on practice people only, a new plan was push
 
 **Told where the arm is wrong by 2 cm, three of 40:** 88.5 % on the same broad man, and there the two robots touched each other (13.6 N); 10.6 N on another very broad man; 86.1 % on a trembling arm.
 
+**Told where the arm is wrong by 4 cm it does not hold: only 16 of 40 are good.** 17 of 40 people feel more than 10 N, and two are bumped by a robot with 113 and 116 N. On one more the two robots hit each other (185 N), and
+three are refused because no plan has enough room. So the place of shoulder, elbow and wrist has to be known to about 2 cm, and a robot that is less sure must not start.
+
 **On very sticky skin, two of 40:** an upper arm twisted 6.4 degrees beyond its range while the arm was laid down; 84.9 % and 10.5 N on the same trembling arm.
 
 **Close to a limit, but not over it:** at 9.4 N the hardest press leaves little room below 10. And very tall and very broad men at once are at the edge of the robots' reach: one of them in the second test, 1.07 times the usual height and
@@ -102,7 +106,7 @@ After each the robots were improved on practice people only, a new plan was push
 
 ## Not simulated, or known too well
 
-- The robots are told the person's body shape and where shoulder, elbow, wrist and hand are, and see the arm move. The lines with 2 and 4 cm of error show what that is worth.
+- The robots are told the person's body shape and where shoulder, elbow, wrist and hand are, and see the arm move. Nothing finds the arm by itself yet, and 4 cm of error is too much.
 - How the cuff is closed round the hand: once there, it holds. Its stem (22 cm, beside a stout person 16) meets the other robot and the hook but not the person: a straight one would touch a bent or thick
   forearm, so a real one has to be bent.
 - Skin is rigid; soap, water and a wet cloth are only a friction number (0.4, with 0.2 and 0.9 as side tests; wet skin measures about 0.4 to 0.95).
