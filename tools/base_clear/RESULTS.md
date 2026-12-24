@@ -71,7 +71,7 @@ With the person in the bed the bases met nobody, but hands still pressed arms an
 ## What is left
 
 - **Towel, real sizes, 28 of 300:** 8 too little covered (0.86 to 0.90), 7 a strip of 2 to 8 % of the head covered, 10 over 10 N with the cloth itself (most 17.5 N, over the lower legs of people with their arms apart), 2 not started, 1 stopped because a robot pressed **the bed** with 169 N (555001).
-- **The blanket is too small for thick people.** All 25 that ran and missed were covered too little: 29 of 29 good with a waist under 95 cm, 12 of 21 up to 110 cm, 3 of 20 above. Card 411 guessed so. The force is no longer the reason (most 8.6 N, before 37).
+- **The blanket is too small for thick people** (next: hub card #429). All 25 that ran and missed were covered too little: 29 of 29 good with a waist under 95 cm, 12 of 21 up to 110 cm, 3 of 20 above. Card 411 guessed so. The force is no longer the reason (most 8.6 N, before 37).
 - Ideal hands on the same path do no better at 1.6 times (14 of 21 used people, the robots 15), so what is left there is the path.
 
 ## What the paper can say
