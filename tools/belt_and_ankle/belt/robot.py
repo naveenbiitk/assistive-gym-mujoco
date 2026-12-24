@@ -10,7 +10,7 @@ from scipy.interpolate import PchipInterpolator
 
 import gripper as G
 from assistive_mujoco.core.scene import load_asset_spec
-from scene import HELD, KEYS, NEXT, NX, NY, STATIONS, Scene, TOOL, unit
+from scene import FINER, HELD, KEYS, NEXT, NX, NY, STATIONS, Scene, TOOL, unit
 
 LINK, PRONG_KG, BOOM_KG, HINGE = 0.085, 0.010, 0.16, 3.0               # kg of a link with its motor, of a sprung prong, of the boom; N m
 FAR = 0.90                                                             # it comes in from this far to the side, m
@@ -220,18 +220,18 @@ class RobotScene(Scene):
             self.want = to(u)
         self.seen.append((d.mocap_pos[self.root] - self.root0)[:2].copy())
         self.gain += np.clip(self.follow - self.gain, -m.opt.timestep, m.opt.timestep)
-        if len(self.seen) % 10 == 1:
+        if len(self.seen) % (10 * FINER) == 1:
             Jp, Jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
             mujoco.mj_jacBody(m, d, Jp, Jr, self.grip)
             J = np.vstack([Jp, Jr])[:, self.av]
             self.across_to_joints = (J.T @ np.linalg.inv(J @ J.T + 1e-4 * np.eye(6)))[:, :3]
-        if self.k_feel and len(self.seen) % 5 == 1:
+        if self.k_feel and len(self.seen) % (5 * FINER) == 1:
             self.yield_()
         d.ctrl[:] = self.want
         k = max(len(self.seen) - 1 - int(LATE / m.opt.timestep), 0)
-        now, before = self.seen[k], self.seen[max(k - 25, 0)]          # where the trunk was, and 0.05 s before that: where will it be when the arm gets there?
+        now, before = self.seen[k], self.seen[max(k - 25 * FINER, 0)]          # where the trunk was, and 0.05 s before that: where will it be when the arm gets there?
         d.ctrl[:7] += self.across_to_joints @ self.give
-        d.ctrl[:7] += self.gain * self.across_to_joints[:, :2] @ (now + (now - before) / (25 * m.opt.timestep) * (LATE + LAG))
+        d.ctrl[:7] += self.gain * self.across_to_joints[:, :2] @ (now + (now - before) / (25 * FINER * m.opt.timestep) * (LATE + LAG))
         return None, None
 
     k_feel, magnet, lets, most_far = False, MAGNET, 1.0, 0.05
@@ -282,7 +282,7 @@ class RobotScene(Scene):
             row = np.isin(d.efc_type, 0) & np.isin(d.efc_id, self.grips.ravel())
             ids, F = d.efc_id[row], d.efc_force[row]
             pull = np.array([np.linalg.norm(F[np.isin(ids, e)].reshape(-1, 3).sum(axis=0)) for e in self.grips])
-            self.pull += 0.1 * (pull - self.pull)                      # over about 0.02 s
+            self.pull += 0.1 / FINER * (pull - self.pull)                      # over about 0.02 s
             for e in self.grips[self.pull > self.magnet]:
                 d.eq_active[e] = False
         self.most = np.maximum(self.most, np.abs(d.qfrc_actuator[self.av]))

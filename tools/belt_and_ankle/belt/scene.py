@@ -20,6 +20,7 @@ from assistive_mujoco.envs.human_params import SITTING_POSE
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
+FINER = int(os.environ.get('FINER', 1))                               # 2: half the time step, to see whether the result hangs on it
 NX, NY = 25, 3                                                         # points of the belt along and across
 STATIONS = (0, 3, 7, 10, 14, 17, 21, 24)                               # the eight places where it is held, at both edges (Dot: seven); the side handles are held, so that they do not press into the waist
 HELD = [k * NY + j for k in STATIONS for j in (0, NY - 1)]
@@ -159,6 +160,7 @@ class Scene:
                 g.rgba = [0.80, 0.62, 0.50, 1]
             if g.name == 'furniture/wheelchair_visual':
                 g.rgba = [0.30, 0.33, 0.37, 1]
+        s.option.timestep = 0.002 / FINER
         m = s.compile()
         d = mujoco.MjData(m)
         mujoco.mj_forward(m, d)
@@ -405,7 +407,7 @@ class Scene:
             if not self.pulling and self.loose:                        # once it is closed it is meant to press
                 for q, x in out.items():
                     self.peak[q] = max(self.peak[q], x)
-            if k % 10 == 0:
+            if k % (10 * FINER) == 0:
                 self.clearances()
             if watch is not None and k % 50 == 0:
                 watch(self)

@@ -1,6 +1,7 @@
 """The wrap gripper: eight straight links in a chain, like two long fingers that start behind the back and bend round the waist. The belt is clipped to all of them.
 A boom goes from the middle joint to the side, where the robot holds it. Here are its shape and the search for its way round the person."""
 import math
+import os
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -10,7 +11,7 @@ from plan import ROOM, SOFT, TIGHT, Room
 COLS = ((12, 9), (9, 6), (6, 3), (3, 0))                               # belt points spanned by each link of the right finger (the left one is its mirror image)
 CLIP = (10.4, 7.4, 3.5, 0.5)                                           # where on the link its clip goes down to the belt's lower edge, clear of the handles
 BAR, PRONG, BOOM = 0.008, 0.004, 0.012                                 # radii, m
-ABOVE, BEHIND, BOOM_UP, REACH = 0.012, 0.012, 0.028, 0.62              # links run this far above the belt's edge and behind it; the boom above them; its length
+ABOVE, BEHIND, BOOM_UP, REACH = 0.012, 0.012, 0.028, float(os.environ.get('BELT_BOOM', 0.62))              # links run this far above the belt's edge and behind it; the boom above them; its length
 BENDS = (*np.linspace(0, 2.95, 27).round(3), None)                     # None: closed
 HOOKS, TILTS = (0.0, 0.33, 0.67, 1.0), (0.0, 0.13, 0.26)
 

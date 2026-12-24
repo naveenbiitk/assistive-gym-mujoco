@@ -8,6 +8,7 @@ A hand takes a corner only on touch. Everything is let go before the leg comes d
 rest of the body does not move, the towel is a sheet with a 24 mm thick skin and cannot be pressed flat.
 """
 import math
+import os
 
 import mujoco
 import numpy as np
@@ -19,6 +20,7 @@ from assistive_mujoco.envs.human_setups import BedSettler
 
 assert mujoco.__version__ == '4.2.0', 'this experiment is for MuJoCo 4.2.0 only, not %s' % mujoco.__version__
 
+FINER = int(os.environ.get('FINER', 1))                               # 2: half the time step, to see whether the result hangs on it
 BED = TABLE = 0.720                                                    # height of the mattress and of the table, m
 NX = NY = 7
 WIDTH, LENGTH, THICK = 0.18, 0.22, 0.012                               # towel; THICK is the radius of its skin: 24 mm in all
@@ -108,6 +110,7 @@ class Scene:
         self.rest = np.array([pose[k] for k in self.joints])
 
         def compiled():
+            s.option.timestep = 0.002 / FINER
             self.m = s.compile()
             self.d = mujoco.MjData(self.m)
             self.adr = np.array([self.m.jnt_qposadr[self.m.joint(PREFIX + k).id] for k in self.joints])
@@ -255,11 +258,11 @@ class Scene:
                 k.qpos[:], k.ctrl[:], see = self.d.qpos, self.d.ctrl, []
                 k.qpos[self.adr], k.ctrl[self.act] = q, q
                 k.mocap_pos[:] = self.d.mocap_pos
-                for n in range(700):
+                for n in range(700 * FINER):
                     for j, push in self.push:
-                        k.qfrc_applied[int(j)] = push * min(1, n / 200) * math.sin(2 * math.pi * self.who['hz'] * k.time + j)
+                        k.qfrc_applied[int(j)] = push * min(1, n / FINER / 200) * math.sin(2 * math.pi * self.who['hz'] * k.time + j)
                     mujoco.mj_step(m, k)
-                    if n > 400:
+                    if n > 400 * FINER:
                         see.append(k.geom_xpos[self.foot_g].copy())
                 swing = np.std(see, axis=0) * math.sqrt(2)
                 self.push[:, 1] *= self.who['shake'] / np.maximum(swing[[2, 0]], 1e-4)

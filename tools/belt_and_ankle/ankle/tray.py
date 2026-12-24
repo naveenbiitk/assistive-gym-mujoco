@@ -12,7 +12,7 @@ import numpy as np
 from assistive_mujoco.core.transforms import quat_from_euler
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
 from assistive_mujoco.core.sim import Simulator
-from scene import BED, LENGTH, NEAR, THICK, WIDTH, Scene                                                 # noqa: F401
+from scene import BED, FINER, LENGTH, NEAR, THICK, WIDTH, Scene                                                 # noqa: F401
 
 PITCH = 0.044
 TINES = np.arange(-2, 3) * PITCH                                           # where the tray's fingers are along the leg
@@ -215,10 +215,10 @@ class StretchTray(Tray):
     def follow(self, goal):
         """A hundred times a second: the wheels follow the goal along the bed and keep the robot parallel to it, the arm across, the lift up and down."""
         self.n += 1
-        if self.n % 5:
+        if self.n % (5 * FINER):
             return
         m, d, r, T = self.m, self.d, self.robot, self.TOP
-        (across, along, up), self.was = (goal - self.was) / (5 * m.opt.timestep), goal.copy()
+        (across, along, up), self.was = (goal - self.was) / (5 * FINER * m.opt.timestep), goal.copy()
         (x, _, _), w = r.base_pose()
         yaw, err = math.atan2(2 * (w[0] * w[3] + w[1] * w[2]), 1 - 2 * (w[2] ** 2 + w[3] ** 2)), goal - self.tray_at()
         turn = math.pi / 2 + float(np.clip((x - self.base_x) * 2, -0.12, 0.12)) * (abs(along) > 0.02) - yaw
