@@ -1,0 +1,946 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+towel,,chest,script,441000,1,0.9241,4.052,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441000,1,0.9679,4.3761,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441000,0,1.0,5.5054,,,,,female,,,,real
+towel,,middle,script,441000,1,1.0,6.9851,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441000,1,1.0,6.5689,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441000,1,1.0,6.9981,,,,,female,,,,real
+towel,,lower legs,script,441000,1,1.0,4.7218,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441000,1,1.0,3.9921,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441000,0,0.8277,4.7341,,,,,female,,,,real
+towel,,chest,script,441001,0,0.9634,13.1494,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441001,0,1.0,4.7411,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441001,1,1.0,5.2385,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441001,1,1.0,6.7511,,,,,female,,,,real
+towel,,middle,script,441001,1,1.0,6.4428,,,,,female,,,,real
+towel,,lower legs,script,441001,1,1.0,3.8026,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441001,1,0.962,3.5766,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441001,1,1.0,6.6267,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441001,0,0.8043,5.2912,,,,,female,,,,real
+towel,,chest,script,441002,0,1.0,3.516,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441002,0,1.0,4.1021,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441002,0,1.0,3.5635,,,,,female,,,,real
+towel,,middle,script,441002,1,1.0,5.4274,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441002,0,0.0,9.0931,,,,,female,,,,real
+towel,,lower legs,script,441002,1,1.0,3.7793,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441002,1,1.0,5.3842,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441002,1,1.0,5.2986,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441002,1,0.9399,4.2372,,,,,female,,,,real
+towel,,chest,script,441003,1,0.9822,4.4166,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441003,0,1.0,5.2155,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441003,1,1.0,5.5512,,,,,female,,,,real
+towel,,middle,script,441003,1,1.0,6.0371,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441003,1,1.0,5.8636,,,,,female,,,,real
+towel,,lower legs,script,441003,1,1.0,6.1901,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441003,1,1.0,6.6127,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441003,0,0.8554,6.1047,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441003,1,1.0,6.0695,,,,,female,,,,real
+towel,,chest,script,441004,1,0.9392,4.2536,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441004,0,1.0,5.4035,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441004,0,1.0,4.9175,,,,,male,,,,real
+towel,,middle,script,441004,1,0.9971,9.3665,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441004,1,0.9994,8.1649,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441004,1,1.0,6.9845,,,,,male,,,,real
+towel,,lower legs,script,441004,1,0.9979,5.2118,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441004,1,0.9842,5.0827,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441004,1,0.9842,5.5663,,,,,male,,,,real
+towel,,chest,script,441005,1,0.9943,5.6053,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441005,0,1.0,5.5469,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441005,0,1.0,5.0165,,,,,male,,,,real
+towel,,middle,script,441005,1,1.0,9.2856,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441005,1,1.0,7.6738,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441005,1,1.0,7.8991,,,,,male,,,,real
+towel,,lower legs,script,441005,1,0.9955,4.8329,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441005,1,0.9955,5.14,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441005,1,0.9284,7.1133,,,,,male,,,,real
+towel,,chest,script,441006,0,0.8221,7.9094,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441006,0,0.9987,6.0794,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441006,0,1.0,6.383,,,,,male,,,,real
+towel,,middle,script,441006,0,1.0,11.444,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441006,0,1.0,11.8442,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441006,0,0.9944,14.5897,,,,,male,,,,real
+towel,,lower legs,script,441006,1,0.9973,5.35,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441006,1,1.0,4.4823,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441006,1,0.911,7.0126,,,,,male,,,,real
+towel,,chest,script,441007,0,0.8674,4.1449,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441007,0,1.0,4.2326,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441007,0,1.0,4.7086,,,,,male,,,,real
+towel,,middle,script,441007,1,1.0,5.5522,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441007,1,0.9622,5.5044,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441007,1,1.0,6.8462,,,,,male,,,,real
+towel,,lower legs,script,441007,0,0.8797,5.2797,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441007,1,0.9302,6.4435,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441007,1,0.9979,7.2156,,,,,male,,,,real
+towel,,chest,script,441008,1,1.0,5.0858,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441008,0,1.0,5.5053,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441008,1,0.9853,5.2378,,,,,male,,,,real
+towel,,middle,script,441008,1,1.0,7.4023,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441008,1,0.9729,6.7656,,,,,male,,,,real
+towel,,lower legs,script,441008,0,0.8984,4.8403,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441008,1,1.0,7.748,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441008,0,0.8351,4.3871,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441008,0,0.8159,4.6192,,,,,male,,,,real
+towel,,chest,script,441009,1,1.0,4.2719,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441009,0,1.0,3.6835,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441009,0,1.0,4.7382,,,,,female,,,,real
+towel,,middle,script,441009,1,1.0,4.205,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441009,1,0.9659,5.9728,,,,,female,,,,real
+towel,,lower legs,script,441009,1,0.9751,4.319,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441009,1,1.0,6.3213,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441009,1,0.9905,4.1358,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441009,0,1.0,11.1001,,,,,female,,,,real
+towel,,chest,script,441010,1,0.974,9.7585,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441010,0,1.0,4.2015,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441010,0,0.8523,5.68,,,,,female,,,,real
+towel,,middle,script,441010,1,1.0,7.0416,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441010,1,0.9982,6.323,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441010,1,0.9388,7.3704,,,,,female,,,,real
+towel,,lower legs,script,441010,1,1.0,4.407,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441010,1,1.0,3.9859,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441010,1,1.0,4.1867,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441011,1,1.0,6.7645,,,,,male,,,,real
+towel,,chest,script,441011,1,0.9572,5.9312,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441011,1,1.0,6.9871,,,,,male,,,,real
+towel,,middle,script,441011,1,1.0,7.6102,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441011,1,1.0,7.485,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441011,1,1.0,9.1728,,,,,male,,,,real
+towel,,lower legs,script,441011,1,0.9725,4.987,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441011,0,0.8413,5.8317,,,,,male,,,,real
+towel,,chest,script,441012,1,0.9451,4.2926,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441011,1,0.9976,4.9257,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441012,0,1.0,4.0498,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441012,1,0.9054,5.5902,,,,,male,,,,real
+towel,,middle,script,441012,1,1.0,8.1088,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441012,1,1.0,6.2997,,,,,male,,,,real
+towel,,lower legs,script,441012,1,1.0,4.3891,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441012,1,1.0,3.7235,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441012,1,1.0,6.1051,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441012,1,1.0,4.1985,,,,,male,,,,real
+towel,,chest,script,441013,1,0.9774,6.6145,,,,,male,,,,real
+towel,,chest,dp=t200_one.npz,441013,0,1.0,6.2906,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz,441013,1,0.9791,6.83,,,,,male,,,,real
+towel,,middle,script,441013,1,1.0,7.9189,,,,,male,,,,real
+towel,,middle,dp=t200_one.npz,441013,1,1.0,7.9724,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz,441013,1,1.0,8.1802,,,,,male,,,,real
+towel,,lower legs,script,441013,1,0.9702,4.7339,,,,,male,,,,real
+towel,,lower legs,dp=t200_one.npz,441013,0,0.8923,5.5186,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441013,1,0.9503,4.6469,,,,,male,,,,real
+towel,,chest,script,441014,1,0.9901,4.1561,,,,,female,,,,real
+towel,,chest,dp=t200_one.npz,441014,0,1.0,7.8071,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz,441014,1,0.9975,4.1854,,,,,female,,,,real
+towel,,middle,script,441014,1,1.0,4.9011,,,,,female,,,,real
+towel,,middle,dp=t200_one.npz,441014,1,0.9073,5.9037,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz,441014,1,1.0,4.9228,,,,,female,,,,real
+towel,,lower legs,script,441014,1,1.0,4.1535,,,,,female,,,,real
+towel,,lower legs,dp=t200_one.npz,441014,1,1.0,4.689,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz,441014,0,0.8144,3.8644,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441000,0,0.4513,5.5664,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441000,0,0.8663,4.1499,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441000,1,0.9765,5.1399,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441000,1,1.0,7.8823,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441000,1,1.0,5.1888,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441000,1,1.0,6.1415,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441000,1,1.0,6.4211,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441000,0,0.8863,6.4393,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441000,1,1.0,4.6982,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441001,1,0.9483,4.3,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441001,0,0.4876,6.3207,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441001,1,0.9322,4.854,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441001,1,1.0,6.3493,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441001,1,1.0,7.256,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441001,1,1.0,6.4612,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441001,1,1.0,6.8614,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441001,1,1.0,3.4242,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441001,1,1.0,3.7486,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441002,0,0.9701,5.0348,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441002,0,1.0,3.8431,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441002,0,1.0,3.6855,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441002,1,1.0,8.0356,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441002,1,1.0,5.5855,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441002,1,1.0,5.3735,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441002,1,0.9052,4.9275,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441002,1,1.0,5.3472,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441002,0,0.9688,11.9183,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441003,1,0.9498,5.3818,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441003,0,1.0,4.0946,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441003,1,0.9724,4.7714,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441003,1,1.0,4.4528,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441003,1,0.9726,8.1998,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441003,1,1.0,5.6897,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441003,1,1.0,6.5796,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441003,1,1.0,5.3251,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441003,1,1.0,5.3789,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441004,0,1.0,9.6928,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441004,1,0.9635,4.9052,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441004,1,0.9544,5.0812,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441004,1,0.9745,8.7744,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441004,1,0.9937,5.0642,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441004,1,1.0,6.1426,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441004,1,1.0,7.7024,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441004,1,1.0,5.4502,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441004,1,0.9947,5.0404,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441005,1,0.9911,5.6393,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441005,0,0.6732,7.4259,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441005,1,0.9829,5.2527,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441005,1,1.0,8.8274,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441005,0,0.8479,4.6768,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441005,1,1.0,8.0807,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441005,1,1.0,8.8206,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441005,1,0.9955,6.4189,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441005,1,0.9955,5.5249,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441006,0,0.7726,6.6459,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441006,0,0.8704,8.5859,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441006,1,0.9517,7.7049,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441006,1,1.0,8.423,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441006,1,1.0,7.904,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441006,0,1.0,11.0004,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441006,1,0.9755,8.6189,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441006,1,1.0,4.2645,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441006,1,1.0,3.8569,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441007,0,0.5615,6.3051,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441007,1,0.9216,4.7444,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441007,1,0.9167,4.5631,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441007,1,1.0,5.3786,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441007,1,1.0,5.5746,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441007,1,1.0,7.7624,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441007,1,1.0,8.9312,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441007,1,1.0,6.3379,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441007,1,1.0,5.0956,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441008,0,0.8507,6.5486,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441008,1,1.0,5.4362,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441008,1,0.9965,5.368,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441008,1,1.0,9.3058,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441008,1,0.9808,6.095,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441008,1,1.0,8.158,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441008,1,1.0,7.7157,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441008,1,1.0,5.1837,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441009,0,0.0,5.1417,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441008,0,0.8552,4.6513,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441009,1,1.0,3.792,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441009,1,1.0,3.9235,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441009,0,0.7006,6.4087,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441009,1,1.0,8.5853,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441009,1,1.0,5.2587,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441009,1,1.0,4.7519,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441009,1,1.0,5.5485,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441009,1,1.0,3.5477,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441010,1,0.9603,6.2147,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441010,1,0.985,6.4726,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441010,1,0.9685,5.8491,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441010,1,1.0,7.8485,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441010,1,0.9709,5.3454,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441010,1,1.0,6.2876,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441010,1,1.0,6.3229,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441010,1,0.9991,4.2067,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441010,1,1.0,4.6757,,,,,female,,,,real
+towel,,chest,dp=t200_dp.npz,441011,0,1.0,5.2947,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441011,1,0.9986,6.4382,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441011,1,1.0,6.513,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441011,1,0.9895,8.9441,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441011,1,1.0,6.3359,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441011,1,0.9798,6.379,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441011,1,1.0,6.9128,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441011,1,0.9903,5.1125,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441011,1,0.9903,5.7797,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441012,0,0.0,7.5999,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441012,0,1.0,4.4193,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441012,0,0.8515,5.7031,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441012,0,0.5168,6.6631,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441012,1,1.0,5.8185,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441012,0,0.8136,7.0773,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441012,1,1.0,4.7859,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441012,1,1.0,6.0132,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441012,1,1.0,5.4116,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441013,0,0.0,7.6416,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz,441013,1,0.9861,6.5325,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441013,1,0.9747,6.7664,,,,,male,,,,real
+towel,,middle,dp=t200_dp.npz,441013,0,0.7142,10.3174,,,,,male,,,,real
+towel,,lower legs,dp=t200_dp.npz,441013,1,0.9321,5.3678,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz,441013,1,1.0,8.5857,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441013,1,1.0,9.3236,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441013,1,0.9503,4.765,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441013,1,0.9395,5.0539,,,,,male,,,,real
+towel,,chest,dp=t200_dp.npz,441014,1,0.937,4.2456,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|every=4,441014,1,1.0,3.6236,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz,441014,1,0.9975,3.4746,,,,,female,,,,real
+towel,,lower legs,dp=t200_dp.npz,441014,0,0.88,4.3275,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz,441014,1,1.0,5.8752,,,,,female,,,,real
+towel,,middle,dp=t200_dp.npz,441014,1,0.9859,5.5804,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|every=4,441014,1,1.0,4.736,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz,441014,1,1.0,4.7327,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|every=4,441014,1,1.0,4.7786,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441000,0,1.0,4.9843,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441000,1,1.0,5.9208,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441000,1,1.0,4.3392,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441001,0,1.0,4.163,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441001,1,1.0,6.412,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441001,0,0.8199,5.1528,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441002,0,1.0,3.6135,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441002,1,1.0,5.6104,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441002,1,0.9272,4.3591,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441003,1,0.9271,5.3782,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441003,1,1.0,5.1014,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441003,1,1.0,6.5291,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441004,1,0.9711,5.4862,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441004,1,1.0,6.8969,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441004,1,0.9433,4.894,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441005,0,1.0,5.0908,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441005,0,0.8578,6.0664,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441005,1,1.0,7.8214,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441006,0,1.0,6.5154,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441006,0,1.0,12.4552,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441006,1,1.0,4.3545,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441007,0,0.9971,4.8323,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441007,1,0.9843,5.8582,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441007,1,1.0,4.052,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441008,0,1.0,5.5504,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441008,1,1.0,7.7997,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441008,0,0.8102,5.1172,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441009,1,1.0,4.0219,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441009,1,1.0,4.5084,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441009,1,1.0,4.2812,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441010,0,1.0,4.9586,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441010,1,1.0,6.6625,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441010,1,1.0,3.7645,,,,,female,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441011,1,0.9766,6.5628,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441011,1,0.9328,6.0153,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441011,1,1.0,7.3964,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441012,0,1.0,4.5397,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441012,1,1.0,5.806,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441012,1,1.0,4.1693,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441013,1,1.0,6.312,,,,,male,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441013,1,1.0,7.9069,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441013,0,0.8409,5.8942,,,,,male,,,,real
+towel,,chest,dp=t200_chunk.npz|every=4,441014,0,1.0,4.5085,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk.npz|every=4,441014,0,0.7921,4.6003,,,,,female,,,,real
+towel,,middle,dp=t200_chunk.npz|every=4,441014,1,0.9789,5.0195,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441000,1,0.984,3.9435,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441000,0,1.0,3.9073,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441000,0,0.9401,10.4825,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441000,1,1.0,6.7169,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441000,0,0.8514,5.1978,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441000,1,1.0,7.0403,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441000,1,0.9099,5.8913,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441000,1,1.0,5.4395,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441000,1,1.0,6.6185,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441001,1,0.9989,4.4537,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441001,0,1.0,5.3853,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441001,1,0.916,4.7885,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441001,1,1.0,6.3984,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441001,0,0.8881,3.7034,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441001,1,1.0,7.09,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441001,1,1.0,8.1278,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441001,1,0.9072,3.484,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441001,1,1.0,3.5433,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441002,0,1.0,3.7517,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441002,0,1.0,3.9705,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441002,0,1.0,3.7212,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441002,1,1.0,4.8736,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441002,1,0.9279,5.5893,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441002,0,0.8624,5.2933,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441002,1,1.0,4.795,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441002,1,0.9965,4.1995,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441002,1,0.9052,5.1648,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441003,0,1.0,4.5566,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441003,1,0.9919,6.9192,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441003,1,0.9271,5.2261,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441003,1,1.0,7.8614,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441003,1,1.0,5.9462,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441003,1,1.0,6.4816,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441003,1,1.0,5.5709,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441003,1,1.0,5.2453,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441003,1,1.0,6.262,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441004,1,0.9544,5.8288,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441004,1,0.9726,6.3049,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441004,1,0.9711,4.7558,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441004,1,1.0,7.446,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441004,1,1.0,8.34,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441004,1,1.0,6.382,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441004,1,0.9989,5.4468,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441004,1,0.9002,6.3848,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441004,1,1.0,5.3566,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441005,1,0.9748,4.9632,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441005,1,1.0,5.8536,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441005,1,0.9699,4.567,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441005,1,1.0,6.8742,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441005,1,1.0,8.2553,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441005,0,0.864,6.8807,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441005,1,1.0,7.7312,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441005,0,0.8381,7.4072,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441005,1,0.958,6.7946,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441006,0,1.0,8.7114,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441006,0,1.0,5.9202,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441006,0,0.8653,8.6818,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441006,0,0.9989,12.7138,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441006,1,0.9137,7.6503,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441006,0,0.9769,11.6757,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441006,0,0.9989,11.2794,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441006,1,0.9292,6.5013,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441006,1,1.0,4.9106,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441007,0,1.0,7.3497,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441007,1,0.9787,4.2294,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441007,0,0.8964,3.9568,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441007,1,1.0,4.033,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441007,1,0.9785,5.7032,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441007,1,1.0,6.4449,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441007,1,1.0,6.1102,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441007,0,0.8314,6.325,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441007,1,1.0,4.7733,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441008,1,0.9974,4.7288,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441008,1,0.981,4.9495,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441008,0,1.0,5.1187,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441008,1,1.0,8.4439,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441008,0,0.8514,4.4465,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441008,0,0.8169,4.6572,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441008,1,1.0,7.9843,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441008,1,1.0,8.5676,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441008,1,0.9406,4.4644,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441009,1,0.9641,4.0293,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441009,0,1.0,3.3849,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441009,0,1.0,4.8042,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441009,1,1.0,5.8465,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441009,1,1.0,3.5734,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441009,1,1.0,4.7253,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441009,1,1.0,5.0814,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441009,1,1.0,4.5804,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441009,1,1.0,4.4478,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441010,0,0.186,5.6241,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441010,1,0.9986,6.3418,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441010,1,0.9617,5.8221,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441010,0,0.8746,8.8956,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441010,1,0.9412,9.2116,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441010,1,1.0,6.3546,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441010,1,1.0,4.0233,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441010,1,1.0,4.1738,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441010,1,1.0,4.5345,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441011,0,1.0,5.995,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441011,0,1.0,5.7294,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441011,1,1.0,5.666,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441011,1,0.98,9.6124,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441011,1,1.0,7.0121,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441011,1,0.9676,4.9432,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441011,1,1.0,7.0437,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441011,1,0.9895,5.8196,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441011,1,1.0,5.9475,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441012,0,1.0,5.9023,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441012,0,1.0,4.5081,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441012,0,0.8464,5.0757,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441012,1,1.0,6.2357,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441012,1,1.0,5.908,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441012,1,1.0,5.9178,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441012,0,0.8817,6.0728,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441012,1,1.0,3.6149,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441012,0,0.8616,5.3715,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441013,1,0.9791,8.1648,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441013,1,0.993,7.5145,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441013,1,0.9878,7.7212,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441013,1,1.0,7.403,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441013,1,1.0,8.2218,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441013,1,1.0,8.1889,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441013,0,0.85,7.2599,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441013,1,0.971,5.0337,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441013,1,0.9611,5.1391,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_short.npz,441014,0,1.0,4.4431,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_sq.npz,441014,0,1.0,4.1863,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan.npz|clean=1,441014,1,0.9951,3.5014,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_sq.npz,441014,0,0.8057,3.4755,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_sq.npz,441014,1,1.0,6.4971,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_short.npz,441014,1,1.0,5.7997,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan.npz|clean=1,441014,1,1.0,5.6652,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan.npz|clean=1,441014,1,1.0,4.9524,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_short.npz,441014,1,0.9295,4.2223,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441000,1,0.9743,5.3253,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441000,0,0.8631,5.6315,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441000,1,1.0,6.5786,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441000,1,1.0,5.8372,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441000,0,0.866,4.4653,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441000,1,1.0,5.2585,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441001,0,0.8181,6.1303,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441001,0,0.8342,5.4928,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441001,1,1.0,7.0237,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441001,1,1.0,8.0295,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441001,1,1.0,5.1367,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441001,1,1.0,3.8305,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441002,0,1.0,3.7157,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441002,1,1.0,3.6698,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441002,1,1.0,5.9058,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441002,1,1.0,5.8971,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441002,0,0.2844,12.6203,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441002,1,0.9931,4.6652,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441003,1,0.9919,8.6761,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441003,1,0.9935,4.3871,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441003,1,1.0,7.1144,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441003,1,1.0,6.0229,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441003,1,1.0,6.2389,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441003,1,1.0,5.3673,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441004,1,0.9362,5.3498,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441004,1,0.9498,4.8561,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441004,1,1.0,7.2853,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441004,1,0.9842,4.831,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441004,0,0.9467,28.1488,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441004,1,0.9926,5.4657,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441005,1,0.9561,5.5476,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441005,0,0.8911,6.283,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441005,1,1.0,9.0759,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441005,1,0.9776,4.9805,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441005,1,1.0,7.8492,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441005,1,0.9893,5.4505,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441006,0,0.9581,7.0972,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441006,0,0.9695,6.2817,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441006,1,0.9904,7.6476,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441006,0,0.9595,11.0658,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441006,1,0.9873,6.0554,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441006,1,1.0,5.9881,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441007,1,0.9864,4.139,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441007,0,0.848,4.1224,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441007,1,1.0,3.9389,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441007,1,1.0,7.0905,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441007,1,1.0,6.469,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441007,1,1.0,4.7449,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441008,0,0.8007,9.6625,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441008,0,1.0,5.3255,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441008,1,1.0,7.9333,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441008,0,0.7958,5.7318,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441008,1,1.0,8.5771,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441008,1,0.9396,4.6164,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441009,0,1.0,4.6608,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441009,1,0.9128,3.7925,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441009,1,1.0,5.9607,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441009,1,1.0,5.2622,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441009,1,1.0,4.8289,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441009,1,1.0,2.9204,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441010,0,0.8974,6.567,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441010,1,0.9494,5.8064,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441010,1,1.0,7.3907,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441010,1,1.0,6.6099,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441010,1,1.0,4.6497,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441010,1,0.9991,4.0083,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441011,1,0.9393,6.9336,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441011,0,0.8262,7.458,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441011,1,0.98,7.8144,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441011,1,0.987,5.2209,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441011,1,1.0,7.5488,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441011,1,0.9004,4.8111,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441012,1,0.9369,6.5174,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441012,0,0.8657,4.7783,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441012,1,1.0,6.1233,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441012,1,1.0,6.4437,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441012,1,1.0,3.5465,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441012,1,1.0,4.1738,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441013,1,0.9948,7.4606,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441013,0,0.8807,7.233,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441013,1,1.0,8.8471,,,,,male,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441013,1,1.0,8.8746,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441013,1,0.9685,5.2233,,,,,male,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441013,1,0.9362,5.2717,,,,,male,,,,real
+towel,,chest,dp=t200_chunk_shake1.npz,441014,1,1.0,4.1076,,,,,female,,,,real
+towel,,chest,dp=t200_chunk_shake3.npz,441014,1,0.9234,7.9352,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake1.npz,441014,1,1.0,4.6829,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake1.npz,441014,1,1.0,5.5918,,,,,female,,,,real
+towel,,middle,dp=t200_chunk_shake3.npz,441014,1,1.0,5.4905,,,,,female,,,,real
+towel,,lower legs,dp=t200_chunk_shake3.npz,441014,1,1.0,4.0549,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441000,1,0.9718,4.3037,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441001,1,1.0,9.9855,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441000,1,0.9679,5.7708,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441000,1,1.0,5.7643,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441001,1,1.0,3.7783,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441001,1,1.0,6.9084,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441002,0,,19.5798,,"RuntimeError: stopped: stuck, cloth 20 N, robot on the bed 81 N",,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441002,0,1.0,3.9917,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441002,0,1.0,13.3129,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441003,0,0.7844,6.2771,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441003,1,1.0,5.6334,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441003,1,1.0,7.2549,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441004,1,0.9802,5.8232,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441004,1,1.0,5.2354,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441004,1,1.0,6.606,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441005,1,0.9829,5.0801,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441005,1,1.0,5.1728,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441005,1,1.0,7.4231,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441006,0,1.0,8.3237,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441006,1,1.0,4.5395,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441007,0,1.0,4.3933,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441006,0,0.9966,11.6264,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441007,1,1.0,6.3105,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441008,0,1.0,4.9766,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441007,1,1.0,7.2401,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441008,1,0.9358,5.7112,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441008,1,1.0,8.7873,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441009,1,1.0,4.6859,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441009,0,1.0,4.0406,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441009,1,1.0,4.8814,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441010,1,1.0,5.1343,,,,,female,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441010,1,0.9735,4.4457,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441010,1,1.0,7.6258,,,,,female,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441011,1,0.9807,6.9429,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441011,1,0.9846,5.4835,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441011,1,1.0,6.5625,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441012,1,0.9766,5.0893,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441012,1,1.0,3.4342,,,,,male,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441012,1,1.0,6.3752,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441013,1,1.0,5.9185,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441013,1,0.9602,5.0166,,,,,male,,,,real
+towel,,chest,dp=t200_dpplan_shake1.npz,441014,0,0.8517,3.4669,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441013,1,1.0,9.0306,,,,,male,,,,real
+towel,,lower legs,dp=t200_dpplan_shake1.npz,441014,1,1.0,4.3008,,,,,female,,,,real
+towel,,middle,dp=t200_dpplan_shake1.npz,441014,1,1.0,5.1149,,,,,female,,,,real
+towel,,chest,script,441015,1,0.9874,5.6908,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441015,0,1.0,4.8774,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441015,0,1.0,4.871,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441015,0,1.0,4.5976,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441015,1,0.9883,5.4607,,,,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441015,1,0.9946,5.665,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441015,1,0.9883,5.0267,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441015,1,1.0,4.975,,,,,male,,,,real
+towel,,middle,script,441015,1,1.0,8.0103,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441015,1,1.0,6.4826,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441015,1,1.0,7.4761,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441015,1,1.0,8.2453,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441015,1,1.0,7.0557,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441015,1,1.0,8.4533,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441015,1,1.0,6.8232,,,,,male,,,,real
+towel,,lower legs,script,441015,1,1.0,3.9734,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441015,1,1.0,7.6511,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441015,1,1.0,3.9283,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441015,0,0.885,3.9872,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441015,1,1.0,3.5942,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441015,1,1.0,3.8579,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441015,1,1.0,3.9953,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441015,1,1.0,3.4914,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441015,1,1.0,7.8071,,,,,male,,,,real
+towel,,chest,script,441016,1,0.9921,3.551,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441016,1,0.996,4.2243,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441016,1,0.9782,4.1648,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441016,1,0.9891,4.5346,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441016,1,0.9743,4.4075,,,,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441016,1,0.9763,4.3651,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441016,1,0.999,3.918,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441016,1,0.9871,5.1143,,,,,male,,,,real
+towel,,middle,script,441016,1,1.0,6.3298,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441016,1,1.0,5.72,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441016,0,1.0,11.1483,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441016,1,1.0,6.7041,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441016,1,1.0,8.0143,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441016,1,1.0,8.3167,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441016,1,1.0,6.334,,,,,male,,,,real
+towel,,lower legs,script,441016,0,0.8928,4.93,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441016,1,1.0,5.6269,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441016,1,0.9009,4.2108,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441016,0,0.8099,3.8859,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441016,0,0.8392,3.9055,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441016,0,0.8918,4.5069,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441016,1,0.9454,4.0512,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441016,1,0.9535,3.8781,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441016,0,0.8625,5.0795,,,,,male,,,,real
+towel,,chest,script,441017,0,,24.6869,,"RuntimeError: stopped: stuck, cloth 25 N, robot on the bed 154 N",,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441017,0,,27.7712,,"RuntimeError: stopped: stuck, cloth 28 N, robot on the bed 81 N",,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441017,0,,22.3521,,"RuntimeError: stopped: stuck, cloth 22 N, robot on the bed 141 N",,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441017,0,,27.1305,,"RuntimeError: stopped: stuck, cloth 27 N, robot on the bed 118 N",,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441017,0,,26.0686,,"RuntimeError: stopped: stuck, cloth 26 N, robot on the bed 118 N",,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441017,0,0.8507,36.4383,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441017,0,,30.5401,,"RuntimeError: stopped: stuck, cloth 31 N, robot on the bed 132 N",,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441017,0,,27.8537,,"RuntimeError: stopped: stuck, cloth 28 N, robot on the bed 109 N",,,male,,,,real
+towel,,middle,script,441017,0,,30.4777,,"RuntimeError: stopped: stuck, cloth 30 N, robot on the bed 213 N",,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441017,0,,33.527,,"RuntimeError: stopped: stuck, cloth 34 N, robot on the bed 104 N",,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441017,0,,31.0161,,"RuntimeError: stopped: stuck, cloth 31 N, robot on the bed 131 N",,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441017,0,1.0,35.1409,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441017,0,,24.4428,,"RuntimeError: stopped: stuck, cloth 24 N, robot on the bed 235 N",,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441017,0,,46.7178,,"RuntimeError: stopped: stuck, cloth 47 N, robot on the bed 394 N",,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441017,0,1.0,35.3967,,,,,male,,,,real
+towel,,lower legs,script,441017,1,0.9719,4.2506,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441017,0,0.9846,25.0286,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441017,1,1.0,8.0569,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441017,1,0.9872,4.6645,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441017,1,0.9949,5.9076,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441017,1,0.9932,4.5339,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441017,1,0.9787,4.7676,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441017,1,0.9915,4.9305,,,,,male,,,,real
+towel,,chest,script,441018,1,0.9446,5.6587,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441017,1,0.9932,6.3949,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441018,0,1.0,4.6548,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441018,1,1.0,5.7008,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441018,1,1.0,5.8352,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441018,0,1.0,6.2155,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441018,1,0.9748,6.109,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441018,1,0.9681,5.6094,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441018,1,1.0,6.2473,,,,,female,,,,real
+towel,,middle,script,441018,1,1.0,6.9005,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441018,1,1.0,6.2559,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441018,1,1.0,6.4124,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441018,1,1.0,6.7641,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441018,1,1.0,6.3555,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441018,1,1.0,7.2147,,,,,female,,,,real
+towel,,lower legs,script,441018,1,1.0,5.0218,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441018,1,1.0,7.5899,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441018,1,1.0,6.4296,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441018,1,1.0,5.2513,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441018,1,1.0,5.4254,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441018,1,1.0,5.5235,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441018,1,1.0,5.0823,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441018,1,1.0,5.4146,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441018,1,1.0,4.901,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441018,1,1.0,5.6574,,,,,female,,,,real
+towel,,chest,script,441019,1,0.9882,4.3215,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441019,1,0.9973,4.7394,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441019,1,0.9448,5.0927,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441019,1,0.972,5.2986,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441019,0,0.9729,10.4194,,,,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441019,1,0.9684,4.9363,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441019,1,0.9991,4.316,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441019,1,0.9756,4.3995,,,,,male,,,,real
+towel,,middle,script,441019,1,1.0,5.8732,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441019,1,1.0,6.5819,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441019,1,1.0,6.7112,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441019,1,1.0,5.5444,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441019,1,1.0,6.927,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441019,1,1.0,6.8105,,,,,male,,,,real
+towel,,lower legs,script,441019,1,0.9939,3.8959,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441019,1,1.0,6.1702,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441019,1,1.0,5.5615,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441019,1,1.0,3.776,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441019,1,1.0,3.8017,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441019,1,0.9176,4.1564,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441019,1,1.0,3.9706,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441019,1,1.0,4.4419,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441019,1,0.9491,3.8185,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441019,1,1.0,3.9301,,,,,male,,,,real
+towel,,chest,script,441020,1,0.9501,6.2691,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441020,1,1.0,5.7257,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441020,0,1.0,6.4877,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441020,1,0.9664,7.0297,,,,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441020,1,0.9501,6.5498,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441020,1,0.9918,5.6088,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441020,1,0.9399,6.8108,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441020,1,0.9735,5.0804,,,,,male,,,,real
+towel,,middle,script,441020,1,1.0,8.7627,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441020,1,1.0,7.418,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441020,1,1.0,6.7853,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441020,1,1.0,7.439,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441020,1,1.0,6.6829,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441020,1,1.0,8.5471,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441020,1,1.0,7.4689,,,,,male,,,,real
+towel,,lower legs,script,441020,1,0.9583,4.4169,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441020,0,1.0,10.4023,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441020,1,0.9778,5.1871,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441020,1,0.9893,4.5957,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441020,1,0.9671,5.0256,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441020,1,0.9671,4.494,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441020,1,0.9778,3.7723,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441020,1,0.9654,4.2401,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441020,1,0.9609,5.0562,,,,,male,,,,real
+towel,,chest,script,441021,1,1.0,5.4544,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441021,0,1.0,4.9877,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441021,0,1.0,5.6389,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441021,0,0.8859,5.5288,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441021,0,1.0,3.8794,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441021,1,1.0,5.6702,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441021,1,0.9603,5.5497,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441021,0,0.8449,5.3972,,,,,female,,,,real
+towel,,middle,script,441021,1,1.0,6.2406,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441021,1,1.0,5.9468,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441021,1,0.9977,7.4994,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441021,1,1.0,5.1316,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441021,1,1.0,6.1184,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441021,1,1.0,5.7693,,,,,female,,,,real
+towel,,lower legs,script,441021,1,0.9705,3.8689,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441021,1,1.0,5.4798,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441021,1,1.0,6.8774,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441021,1,0.9484,4.0945,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441021,0,0.8366,5.154,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441021,0,0.817,4.1104,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441021,1,0.9251,3.9733,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441021,1,1.0,3.5278,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441021,1,0.9165,3.7515,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441021,0,0.8305,3.7384,,,,,female,,,,real
+towel,,chest,script,441022,1,0.9241,5.1535,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441022,0,1.0,6.2413,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441022,0,0.8392,6.519,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441022,1,0.9332,5.1592,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441022,0,0.8754,5.6827,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441022,1,0.9332,5.5076,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441022,1,0.94,5.1032,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441022,1,0.9524,5.1699,,,,,female,,,,real
+towel,,middle,script,441022,1,1.0,6.3535,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441022,1,1.0,7.2213,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441022,1,1.0,7.1227,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441022,1,1.0,7.3209,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441022,1,1.0,6.5718,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441022,1,1.0,6.2931,,,,,female,,,,real
+towel,,lower legs,script,441022,1,1.0,3.8238,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441022,1,1.0,6.6356,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441022,1,1.0,7.1235,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441022,1,1.0,4.2025,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441022,0,1.0,13.6303,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441022,1,1.0,4.0785,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441022,1,1.0,4.3797,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441022,1,1.0,4.6779,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441022,1,1.0,4.4721,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441022,1,1.0,4.3436,,,,,female,,,,real
+towel,,chest,script,441023,1,0.9209,4.8827,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441023,1,0.9116,6.5688,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441023,0,0.8814,5.2112,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441023,1,0.9386,4.1381,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441023,1,0.9886,4.2081,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441023,1,0.9376,5.114,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441023,1,0.9501,4.0292,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441023,1,0.9448,4.4681,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441023,1,1.0,6.5687,,,,,female,,,,real
+towel,,middle,script,441023,1,1.0,6.9064,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441023,1,1.0,6.1605,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441023,1,1.0,6.195,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441023,1,1.0,6.441,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441023,1,1.0,6.8315,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441023,1,1.0,6.9655,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441023,1,1.0,6.3894,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441023,1,1.0,4.0989,,,,,female,,,,real
+towel,,lower legs,script,441023,1,1.0,4.1953,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441023,1,1.0,4.6622,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441023,1,1.0,3.4681,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441023,1,1.0,3.6074,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441023,1,1.0,3.7279,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441023,1,1.0,3.9789,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441023,1,0.9596,3.9413,,,,,female,,,,real
+towel,,chest,script,441024,1,0.9726,5.1497,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441024,1,0.9694,5.5947,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441024,1,0.9775,5.5136,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441024,1,0.9742,5.0393,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441024,1,0.9614,5.331,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441024,1,0.9581,5.2171,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441024,1,0.9614,5.3194,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441024,1,0.9775,5.3194,,,,,female,,,,real
+towel,,middle,script,441024,1,1.0,6.53,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441024,1,1.0,6.7051,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441024,1,1.0,7.3436,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441024,1,1.0,6.5612,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441024,1,1.0,6.5836,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441024,1,1.0,5.9312,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441024,1,1.0,7.2744,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441024,0,1.0,11.5109,,,,,female,,,,real
+towel,,lower legs,script,441024,1,1.0,4.6199,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441024,1,0.9991,4.7823,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441024,1,0.9982,4.6531,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441024,1,1.0,4.8666,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441024,1,1.0,4.6847,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441024,1,1.0,4.2146,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441024,1,0.9991,4.616,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441024,1,1.0,4.3509,,,,,female,,,,real
+towel,,chest,script,441025,1,0.9358,6.5347,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441025,1,0.9807,6.3061,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441025,1,0.9743,6.2729,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441025,0,0.8347,4.904,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441025,0,0.8668,5.0995,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441025,1,0.9342,6.9024,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441025,1,1.0,5.8188,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441025,0,0.8571,5.0001,,,,,female,,,,real
+towel,,middle,script,441025,1,1.0,9.2382,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441025,1,1.0,6.5491,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441025,1,1.0,6.7986,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441025,1,1.0,6.6278,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441025,1,1.0,6.8255,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441025,1,1.0,6.2847,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441025,1,1.0,6.8491,,,,,female,,,,real
+towel,,lower legs,script,441025,1,1.0,5.4543,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441025,1,1.0,6.1807,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441025,1,1.0,6.0461,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441025,1,1.0,5.2669,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441025,1,1.0,5.5243,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441025,1,1.0,4.9176,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441025,1,1.0,4.8651,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441025,1,1.0,5.5809,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441025,1,1.0,5.4195,,,,,female,,,,real
+towel,,chest,script,441026,1,0.9402,3.946,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441026,1,0.9541,4.5818,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441026,0,0.8506,5.5651,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441026,1,0.9765,4.5061,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441026,1,0.9776,5.0159,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441026,1,0.9157,5.5452,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441026,1,0.937,5.3067,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441026,1,0.9755,6.9351,,,,,female,,,,real
+towel,,middle,script,441026,1,1.0,5.4205,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441026,1,1.0,6.2681,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441026,1,1.0,7.5342,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441026,1,1.0,4.9425,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441026,1,1.0,5.3695,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441026,1,1.0,5.571,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441026,1,1.0,6.5502,,,,,female,,,,real
+towel,,lower legs,script,441026,1,1.0,5.1077,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441026,1,1.0,5.328,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441026,1,1.0,5.8949,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441026,1,1.0,5.3209,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441026,1,1.0,5.768,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441026,1,1.0,5.7955,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441026,1,1.0,5.8866,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441026,1,1.0,6.4215,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441026,1,1.0,7.0359,,,,,female,,,,real
+towel,,chest,script,441027,1,0.9656,6.137,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441027,1,0.9058,6.8107,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441027,0,0.8803,5.4494,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441027,0,0.8969,8.0149,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441027,0,0.8958,7.2125,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441027,1,0.9412,6.2609,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441027,1,0.969,5.982,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441027,1,0.9501,6.2767,,,,,female,,,,real
+towel,,middle,script,441027,1,1.0,5.9484,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441027,1,1.0,6.9885,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441027,1,1.0,9.1074,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441027,1,1.0,6.651,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441027,1,1.0,5.9604,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441027,1,1.0,6.0633,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441027,0,1.0,12.8213,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441027,1,1.0,6.2238,,,,,female,,,,real
+towel,,lower legs,script,441027,1,0.9932,5.543,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441027,1,1.0,4.9595,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441027,1,0.9825,6.237,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441027,1,1.0,5.1089,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441027,1,1.0,5.5837,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441027,1,1.0,6.0804,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441027,1,0.999,5.3733,,,,,female,,,,real
+towel,,chest,script,441028,1,0.9982,4.2414,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441027,1,1.0,4.9168,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441028,1,0.9876,4.1218,,,,,male,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441028,1,0.992,4.6346,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441028,1,0.9956,3.833,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441028,1,0.9938,4.2466,,,,,male,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441028,1,1.0,4.5515,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441028,1,0.9982,4.605,,,,,male,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441028,1,0.9831,4.3946,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441028,1,1.0,8.1676,,,,,male,,,,real
+towel,,middle,script,441028,1,1.0,7.9807,,,,,male,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441028,1,1.0,6.4716,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441028,1,1.0,7.352,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441028,1,1.0,6.8693,,,,,male,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441028,1,1.0,7.7761,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441028,1,1.0,8.7617,,,,,male,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441028,1,1.0,7.2301,,,,,male,,,,real
+towel,,lower legs,script,441028,0,0.8461,3.9822,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441028,0,0.8083,4.7504,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441028,0,0.8025,4.2408,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441028,0,0.8664,4.5474,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441028,0,0.8035,7.5056,,,,,male,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441028,0,0.8316,4.4732,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441028,0,0.8112,5.0754,,,,,male,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441028,0,0.7977,3.7467,,,,,male,,,,real
+towel,,chest,script,441029,1,1.0,5.9809,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s1.npz,441029,0,0.8843,5.7256,,,,,female,,,,real
+towel,,chest,dp=towel_copy_200_s2.npz,441029,1,0.9681,5.7803,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz,441029,1,0.9209,5.7634,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s2.npz,441029,1,0.9492,6.1501,,,,,female,,,,real
+towel,,chest,dp=towel_copy_all_s0.npz,441029,1,1.0,4.3335,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_all_s0.npz,441029,1,0.9976,5.443,,,,,female,,,,real
+towel,,chest,dp=towel_diffusion_200_s1.npz|clean=1,441029,1,0.9115,5.0055,,,,,female,,,,real
+towel,,middle,script,441029,1,1.0,7.1212,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s1.npz,441029,1,1.0,5.455,,,,,female,,,,real
+towel,,middle,dp=towel_copy_200_s2.npz,441029,1,1.0,6.2199,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s2.npz,441029,1,1.0,6.0265,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz,441029,1,1.0,6.5643,,,,,female,,,,real
+towel,,middle,dp=towel_copy_all_s0.npz,441029,1,1.0,6.862,,,,,female,,,,real
+towel,,lower legs,script,441029,1,1.0,3.1851,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_200_s1.npz|clean=1,441029,1,1.0,7.2183,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s1.npz,441029,1,1.0,3.1908,,,,,female,,,,real
+towel,,middle,dp=towel_diffusion_all_s0.npz,441029,1,1.0,7.7089,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_200_s2.npz,441029,1,1.0,3.9864,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz,441029,1,1.0,3.6033,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s2.npz,441029,1,1.0,3.141,,,,,female,,,,real
+towel,,lower legs,dp=towel_copy_all_s0.npz,441029,1,1.0,3.0645,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_200_s1.npz|clean=1,441029,1,1.0,3.9898,,,,,female,,,,real
+towel,,lower legs,dp=towel_diffusion_all_s0.npz,441029,1,1.0,3.4563,,,,,female,,,,real
