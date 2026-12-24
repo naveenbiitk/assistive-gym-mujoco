@@ -12,7 +12,7 @@ import json
 import os
 import re
 
-SAME = ('commit', 'machine', 'mujoco', 'friction', 'body', 'task', 'sizes', 'step', 'more', 'start', 'methods', 'people', 'plan', 'files')
+SAME = ('commit', 'machine', 'mujoco', 'friction', 'body', 'task', 'sizes', 'step', 'scene', 'more', 'start', 'methods', 'people', 'plan', 'files')
 
 
 class NotThePlan(Exception):
@@ -35,7 +35,7 @@ def read(path, part, final=False):
         plan = json.load(f)
     if part not in plan['parts']:
         raise NotThePlan('no part %r, only %s' % (part, ', '.join(plan['parts'])))
-    p = dict(dict(sizes='usual', step='', more='', start=''), **plan['parts'][part])
+    p = dict(dict(sizes='usual', step='', scene='', more='', start=''), **plan['parts'][part])
     if len(set(p['methods'])) != len(p['methods']):
         raise NotThePlan('a method stands twice in ' + part)
     if final and not plan.get('frozen'):

@@ -117,6 +117,7 @@ def main():
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
+    a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: only 'wrong=0.04', every method is told the arm this far off (m), from the same start")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
@@ -131,10 +132,10 @@ def main():
     assert a.plan or not a.final, 'the final test runs only from its plan: --plan FILE --part NAME'
     if a.plan:                                                          # nothing of the runs comes from the command line but the people of a practice
         from tools.compare import plan, sizes
-        said = [x for x in ('task', 'methods', 'sizes', 'step', 'more', 'start', 'conds') if getattr(a, x) != p.get_default(x)]
+        said = [x for x in ('task', 'methods', 'sizes', 'step', 'scene', 'more', 'start', 'conds') if getattr(a, x) != p.get_default(x)]
         assert not said and not (a.final and a.people), 'the plan says this, not the command line: ' + ', '.join(said or ['people'])
         fixed = plan.read(a.plan, a.part, a.final)
-        a.task, a.sizes, a.step, a.more, a.start, a.methods = *(fixed[k] for k in ('task', 'sizes', 'step', 'more', 'start')), ';'.join(fixed['methods'])
+        a.task, a.sizes, a.step, a.scene, a.more, a.start, a.methods = *(fixed[k] for k in ('task', 'sizes', 'step', 'scene', 'more', 'start')), ';'.join(fixed['methods'])
         a.people = fixed['people'] if a.final else a.people
         os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
@@ -143,6 +144,7 @@ def main():
     from tools.compare import plan, sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
+    os.environ['ASSISTIVE_SCENE'] = a.scene
     methods = a.methods.split(';')
     assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only wrong=, and not for the simple controllers'
     os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' else ''
@@ -151,7 +153,7 @@ def main():
     key = lambda j: key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1])                    # noqa: E731
     of_row = lambda r: key_of(r['task'], r['method'], r['cond'], r['person'])                             # noqa: E731
     expected = [key(j) for some in J for j in some]
-    made = dict(made_by(a.task, a.sizes, a.final), task=a.task, sizes=a.sizes, step=a.step, more=a.more, start=a.start, methods=a.methods, people=a.people, plan=fixed.get('plan', ''), files=fixed.get('files', {}))
+    made = dict(made_by(a.task, a.sizes, a.final), task=a.task, sizes=a.sizes, step=a.step, scene=a.scene, more=a.more, start=a.start, methods=a.methods, people=a.people, plan=fixed.get('plan', ''), files=fixed.get('files', {}))
     note, have = a.out + '.txt', set()
     if fixed:
         have = plan.may_go_on(a.out, made, expected, of_row)
@@ -165,6 +167,7 @@ def main():
         with open(a.out) as f:
             assert tuple(csv.DictReader(f).fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
     before = json.load(open(note)) if os.path.exists(note) else []
+    assert all(b.get('scene', '') == a.scene for b in before), 'the rows so far were made in another scene'
     with open(note, 'w') as f:
         json.dump([*before, dict(made, rows_before=len(have))], f, indent=1)
     J = [[j for j in some if key(j) not in have] for some in J]
