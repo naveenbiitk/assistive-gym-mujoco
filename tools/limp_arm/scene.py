@@ -97,6 +97,7 @@ class Scene:
     """The chair, the person and the sleeve. Subclasses add what holds the hand and what holds the sleeve (``tools``) and move them (``control``)."""
 
     MORE, POSE, INTEGRATOR = (), SITTING_POSE, mujoco.mjtIntegrator.mjINT_IMPLICITFAST      # joints beside the limp arm's that can move; how the person sits
+    WIDE = 0.26                                               # m, half the cushion's width; its left edge stays where it is
 
     def __init__(self, who=None, cloth=True):
         self.who, self.cloth = {**USUAL, **(who or {})}, cloth
@@ -162,7 +163,7 @@ class Scene:
         t = s.body(PREFIX + 'left_thigh')                        # a flat cushion on the lap, as carers put it under a weak arm
         front = -float(np.array(thigh(w['gender'], 1.0, w['thickness'], w['height']))[:, 1].min()) if w['body'] == 'real' else float(s.geom(PREFIX + 'left_thigh').size[0])
         half, long = 0.5 * float(np.linalg.norm(np.array(t.pos) - np.array(s.body(PREFIX + 'right_thigh').pos))), float(s.body(PREFIX + 'left_shin').pos[2])
-        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.26, CUSHION, 0.21], pos=[-half, -(front + CUSHION), 0.5 * long - 0.06], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
+        t.add_geom(name=PREFIX + 'cushion', type=mujoco.mjtGeom.mjGEOM_BOX, size=[self.WIDE, CUSHION, 0.21], pos=[-half + 0.26 - self.WIDE, -(front + CUSHION), 0.5 * long - 0.06], mass=0.0, rgba=[0.45, 0.55, 0.75, 1],
                    friction=[0.6, 0.005, 0.0001], solref=[0.03, 1], conaffinity=1 | TOOL_BIT)
         s.body(PREFIX + 'left_upperarm').add_site(name='shoulder', group=4)
         s.add_sensor(name='shoulder', type=mujoco.mjtSensor.mjSENS_FORCE, objtype=mujoco.mjtObj.mjOBJ_SITE, objname='shoulder')

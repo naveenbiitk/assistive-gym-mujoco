@@ -77,7 +77,7 @@ def threaded(wide, front=None, seconds=4.0, hang=3.0, step=0.01, report=None):
     f = FILE % (wide, front or wide)
     if os.path.exists(f):
         return np.load(f).astype(float)
-    gown = CottonGown('cotton', wide, front)
+    gown = CottonGown('cotton', wide, front, True)
     spec = mujoco.MjSpec()
     spec.option.timestep = step
     gown.add_hands(spec)

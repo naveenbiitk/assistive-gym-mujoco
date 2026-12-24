@@ -19,15 +19,15 @@ from tools.gown.lock import GRAMS
 from tools.gown.scene import up_the_arm
 from tools.limp_arm import hands, scene as limp, slim
 from tools.limp_arm.scene import TOOL_BIT
-from tools.limp_arm.hands import Hands, Reach, ahead, capped, norm
+from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, lead=0.10, soft=5.0, hard=9.5, relax=0.04, loose=0.12, tie=45.0, mu=0.0, inch=0.02, bite=0.06, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.02, sideways=1.3, turn_in=0.7)
+GOWN = dict(GOWN, front=0.0, lead=0.10, soft=5.0, hard=9.5, relax=0.04, loose=0.12, tie=45.0, mu=0.0, inch=0.02, bite=0.06, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.10, sideways=1.3, turn_in=0.7)
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
 # see ``dress``; loose: share of the way to the lock that the
 # tips go back when the gown presses too hard; out: rad that the clamps swing
-# outwards when the tools leave, away from the neck, and lift: m that they rise before; lead: m, the limp arm's hoop is this far ahead of the other; sideways: rad that the clamps point outwards on the way, up to the share ``turn_in`` of the upper arm: pointing ahead they
+# outwards when the tools leave, away from the neck, after they have risen by ``lift`` (m) and gone back along themselves by ``draw_back``; lead: m, the limp arm's hoop is this far ahead of the other; sideways: rad that the clamps point outwards on the way, up to the share ``turn_in`` of the upper arm: pointing ahead they
 # run into the upper arm of a bent elbow, and the gown's back hangs from them across the arm
 MINE = dict(step=0.002, dress_step=0.01, lay_step=0.01, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.48, long=0.60, cover=1)
 # s, the physics step while the slim hand takes, lifts or lays down the arm, and while the gown is drawn; late: 1: the gown comes on the slim hand's tube only when the arm is lifted (the taking and
@@ -44,11 +44,19 @@ def physics(step):
 ALONE = ('let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the hand has opened: what the gown presses with now is the limp arm's own weight in it
 
 
+CUSHION = 0.17                                               # m, half the lap cushion's width: under the limp arm only, as the gown's right back half catches on the corner of one that goes over both thighs
+
+
+class Room(Reach):
+    WIDE = CUSHION
+
+
 class Failed(Exception):
     pass
 
 
 class Bare(limp.Scene):
+    WIDE = CUSHION
     """The person alone, to see where the arm falls."""
 
 
@@ -70,7 +78,7 @@ class Tools(Dresser):
         self.t, self.now, self.phase = 0, 0.0, 'hang'
         self.caught = self.gave = False
         self.tips_apart, self.magnet_n, self.pull, self.row = 9.0, 0.0, dict.fromkeys(SIDES, 0.0), {}
-        self.p, self.R, self.swing, self.goal, self.gone = {}, {}, {}, {}, False
+        self.p, self.R, self.swing, self.goal, self.gone, self.backing = {}, {}, {}, {}, False, False
 
     def hang(self, p, R):
         """The left hoop is at ``p``, turned by ``R``; the other one beside it."""
@@ -157,6 +165,7 @@ class Tools(Dresser):
             first, slow, last, turns[s] = at[s], 0, s, turns[s] + 1
             while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > 0.003:
                 pace = self.pace()
+                self.backing = pace < 0
                 if self.behind(s) < 0.05 or pace < 0:
                     at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace, 0, at[s] + left[s]))
                 slow = slow + 1 if pace < 0.2 else 0
@@ -165,7 +174,7 @@ class Tools(Dresser):
             idle[s] = v['tries'] if left[s] <= 0.003 else 0 if at[s] > most[s] + 0.01 else idle[s] + 1
             most[s] = max(most[s], at[s])
             if at[s] > self.goal_on_arm(s, at[s])[3][2]:         # the hand is in the sleeve
-                goal = at[s] - v['inch']
+                goal, self.backing = at[s] - v['inch'], True
                 while at[s] > goal + 1e-6:
                     at[s] = max(goal, at[s] - v['speed'] * 0.1)
                     for k in SIDES:
@@ -174,10 +183,19 @@ class Tools(Dresser):
         self.row.update(turns=sum(turns.values()))
         self.row.update(held_l=up_the_arm(self.env, 'left', 'armhole'), held_r=up_the_arm(self.env, 'right', 'armhole'), mid_l=up_the_arm(self.env, 'left'), mid_r=up_the_arm(self.env, 'right'))
 
+    def move(self):
+        """Between two looks the tools stand still as soon as the gown presses too hard, unless they are going back."""
+        if self.phase in ('up the arms', 'lock') and not self.backing and self.h.now['all'] > self.v['hard']:
+            for s in SIDES:
+                self.d.ctrl[self.g.motor[s]] = self.swing[s]
+            return self.drive()
+        super().move()
+
     def way_out(self, s, p, R, a):
-        up = [0, 0, self.v['lift']]
-        first, *rest = super().way_out(s, p + up, R, a)
-        return [(first[0], first[1], a), (first[0], first[1], -self.v['out'])] + [(q, Q, -self.v['out']) for q, Q, _ in rest]
+        u = np.cos(a) * R[:, 1] - np.sin(a) * R[:, 0]          # first back along the clamp, away from the neck, and only a little up: the head is above it
+        first, *rest = super().way_out(s, p + [0, 0, self.v['lift']], R, a)
+        back = p - self.v['draw_back'] * u + [0, 0, self.v['lift']]
+        return [(p + [0, 0, self.v['lift']], R, a), (back, R, a), (back, R, -self.v['out']), (first[0], first[1], -self.v['out'])] + [(q, Q, -self.v['out']) for q, Q, _ in rest]
 
     def relax(self):
         if self.v['mu']:                                     # only to find causes
@@ -202,6 +220,7 @@ class Tools(Dresser):
                     off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -0.025, 0.025)
             self.step()
             pace, near = self.pace(), float(np.linalg.norm(self.tip('left') - self.tip('right')))
+            self.backing = back > 0 or pace < 0
             if back > 0:                                     # going back
                 share, back = max(0.0, share - v['vlock'] * 0.4), back - v['vlock'] * 0.4
                 continue
@@ -229,12 +248,14 @@ class Tools(Dresser):
 
 
 class ThreeHands(Hands):
+    WIDE = CUSHION
     TITLE, MORE, INTEGRATOR = 'three ideal hands', tuple(RIGHT_ARM_JOINTS), mujoco.mjtIntegrator.mjINT_DISCRETE
 
     def __init__(self, who=None, watch=None, **way):
         mine = {k: way.pop(k, v) for k, v in MINE.items()}
         self.gownway = {k[2:]: way.pop(k) for k in list(way) if k.startswith('g_')}
         self.worst, self.by_itself, self.fused = (0.0, '', ''), 0.0, False
+        self.damped, self.first, self.thought = False, (0, 0, 0), (0, 0, 0)
         self.mine, self.asked, self.ready, self.holds = mine, dict(way, **mine), False, False
         physics(mine['step'])
         super().__init__(who, watch, **dict(dict(wrong=0.02, **{k: mine[k] for k in ('straight', 'below', 'raise_to', 'long')}), **way))
@@ -255,17 +276,25 @@ class ThreeHands(Hands):
         for g in np.flatnonzero(self.is_grip[:-1]):
             if m.geom(g).name != 'slim_cover':
                 m.geom_contype[g] = CLOTH_CONTACT_BIT if yes else TOOL_BIT | CLOTH_CONTACT_BIT
-        i = int(m.joint('slim').dofadr[0])                   # the long steps need this damping inside the solver
-        m.dof_damping[i:i + 6] = [self.way['damp']] * 3 + [0.04 * self.way['twist']] * 3 if yes else 0.0
+            m.geom_priority[g], m.geom_solref[g] = 0 if yes else 2, [0.01, 1] if yes else [0.06, 1]      # where the forearm has turned into a bar meanwhile, it comes out gently
+        self.damp_inside(yes)
         self.fused = bool(yes)
 
+    def damp_inside(self, yes):
+        """Long steps need the slim hand's damping inside the solver."""
+        i = int(self.m.joint('slim').dofadr[0])
+        self.m.dof_damping[i:i + 6] = [self.way['damp']] * 3 + [0.04 * self.way['twist']] * 3 if yes else 0.0
+        self.damped = bool(yes)
+
     def wrench(self, goal, R):
-        if not self.fused:
+        if not self.damped:
             return super().wrench(goal, R)
         w, x, X = self.way, self.slim_at()[0], self.tube_at()[1]
         fast = capped(goal - self.last, 0.5 * hands.STEP) / hands.STEP
         self.last, self.smooth = goal.copy(), self.smooth + 0.1 * (fast - self.smooth)
         f = w['spring'] * (goal - x) + w['damp'] * self.smooth
+        if not self.fused:
+            return capped(f, 25.0), capped(w['twist'] * hands.turn_between(X, R), w['wrist'])
         S, E, W, H = self.seen()
         u = (E - W) / norm(E - W)
         f = capped(f - max(0.0, float(f @ u) - w['push']) * u, w['strong'] * self.guess)
@@ -287,7 +316,7 @@ class ThreeHands(Hands):
         q = spec.add_equality(name='slim_fuse', type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1='slim_cup', name2=PREFIX + 'left_hand')
         q.active, q.solref, q.solimp = False, [0.02, 1.0], [0.98, 0.99, 0.001, 0.5, 2]
         wide, front = size_for(float(spec.geom(PREFIX + 'left_upperarm').size[0]))
-        self.gown = CottonGown('cotton', self.gownway.get('wide') or wide, self.gownway.get('front') or front)
+        self.gown = CottonGown('cotton', self.gownway.get('wide') or wide, self.gownway.get('front') or front, True)
         self.add_carriers(spec)
         add_gown(spec, self.gown)
         self.good = good_arm(self.who['person'])
@@ -312,7 +341,7 @@ class ThreeHands(Hands):
         d.qpos[self.adr] = still.d.qpos[still.adr]
         mujoco.mj_forward(m, d)
         self.home = self.arm()[3]
-        self.R, self.jaws.want, self.room = Reach({**self.who, 'tube': self.way['tube'], 'long': self.way['long']}, cloth=False).best(d.qpos[self.adr])
+        self.R, self.jaws.want, self.room = Room({**self.who, 'tube': self.way['tube'], 'long': self.way['long']}, cloth=False).best(d.qpos[self.adr])
         self.near = self.seen()[3] - 0.12 * ahead(self.R, self.jaws.want)
         self.at = self.near - self.mine['back'] * self.R[:, 1]
         self.last, self.smooth = self.at.copy(), np.zeros(3)
@@ -374,6 +403,19 @@ class ThreeHands(Hands):
 
     def drag(self):
         return np.array([0, 0, max(self.gown.pull(s) for s in SIDES)])
+
+    def lap(self):
+        x = super().lap()
+        edge = self.d.geom_xpos[self.m.geom(PREFIX + 'cushion').id][0] + self.wrong[0] + CUSHION
+        x[0] = min(self.seen()[0][0] + 0.02, edge - 0.07)
+        return x
+
+    def think(self, goal, legs=(None,)):
+        Hold.WIDE = CUSHION                                  # the simulation in which the ways are tried has the same cushion
+        try:
+            return super().think(goal, legs)
+        finally:
+            Hold.WIDE = limp.Scene.WIDE
 
     def lay_down(self):
         self.pace_to(self.mine['lay_step'])
@@ -445,7 +487,8 @@ class ThreeHands(Hands):
 
     def draw(self):
         self.rides = False
-        self.fuse(self.mine['fuse'])
+        if self.mine['fuse'] and not self.fused:
+            self.fuse(True)
         self.pace_to(self.mine['dress_step'])
         try:
             self.t.all()
@@ -460,6 +503,9 @@ class ThreeHands(Hands):
         elif self.ready:
             self.held = self.end = self.loose = -2.0
             self.steps, self.hardest, self.d.time = 0, 0.0, self.light.d.time
+            if self.mine['fuse']:
+                self.fuse(True)
+                self.pace_to(self.mine['dress_step'])
             ok = self.go('wait', 1.0, clamp=self.riding) and self.draw()
             ok = ok and self.lay_down() and self.leave()
             self.end = self.loose = self.up() if ok else -2.0
@@ -467,6 +513,7 @@ class ThreeHands(Hands):
             self.held, self.end, self.loose, self.steps, self.hardest = -2.0, -2.0, -2.0, 0, 0.0
         t, self.low = self.t, dict.fromkeys(SIDES, 9.0)
         if t.gone and not self.why:
+            self.damp_inside(True)
             self.pace_to(self.mine['dress_step'])
             for _ in range(20):
                 if not self.go('alone', 0.5):

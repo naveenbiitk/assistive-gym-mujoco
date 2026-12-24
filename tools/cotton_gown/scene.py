@@ -21,6 +21,7 @@ STEM, ROD, GAP, OUT = 0.08, 0.005, 0.006, 0.011              # m: stem from the 
 OPEN = 0.015                                                 # m: before and behind the seam when the gripper has opened
 PIECES = 10
 OVER, UNDER = 3, 1                                           # points of the armhole (15 degrees each) that the hoop reaches over its top to the front, and under the armpit
+HOOKED = (16, 20)                                             # rows of the gown's points that the hook carries: 62 and 90 cm below the shoulder
 HOOP_KG, STEM_KG, CLAMP_KG, MOTOR_KG = 0.110, 0.050, 0.060, 0.077      # as in cards #359, #420, #421
 SWING_NM, SWING_KP, SWING_KV = 3.0, 30.0, 1.5
 UP = {'left': 1.0, 'right': -1.0}
@@ -36,7 +37,7 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0, front=None):
+    def __init__(self, fabric='cotton', wide=1.0, front=None, gathered=False):
         self.data, self.front = pattern.make(wide, front), front or wide
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
@@ -51,6 +52,15 @@ class CottonGown(Gown):
             x = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.vertices[top], axis=0), axis=1))])
             self.on_clamp[s] = {int(k): float(d) for k, d in zip(top[1:], x[1:])}
             self.long = float(x[-1])
+        self.on_hook = {s: {} for s in SIDES}                 # gathered (card #405): a hook on the stem and one at the hoop's lower end carry the lower part of the back half and of the side seam, as carers gather a gown up
+        if gathered:
+            at = {w: k for k, w in enumerate(self.data['what'])}
+            for s in SIDES:
+                for i in HOOKED:
+                    d = 0.01 * (i == HOOKED[0])
+                    self.on_hook[s][at['%s back %d 6' % (s, i)]] = np.array([self.r + OUT + 0.6 * STEM, 0.03, -d * UP[s]])
+                    self.on_hook[s][at['%s back %d 3' % (s, i)]] = np.array([self.r + OUT + 0.6 * STEM, 0.0, -d * UP[s]])
+                    self.on_hook[s][at['%s seam %d' % (s, i)]] = np.array([0.01, -0.02, -UP[s] * (self.r + OUT + 0.02 + d)])      # the seam at the hoop's lower end: the front between the two sides stays slack
 
     def corner(self, side):
         return int(self.data['top_' + side][-1])
@@ -58,7 +68,7 @@ class CottonGown(Gown):
     # ---------------------------------------------------------------- model
     def add_cloth(self, spec):
         world, names = spec.worldbody, []
-        held = {k: s for s in SIDES for k in (*self.on_hoop[s], *self.on_clamp[s])}
+        held = {k: s for s in SIDES for k in (*self.on_hoop[s], *self.on_clamp[s], *self.on_hook[s])}
         for k, p in enumerate(self.vertices + FAR):
             b = world.add_body(name=self.n('v%d' % k), pos=list(p))
             b.explicitinertial, b.mass, b.inertia = True, 0.6 * Sleeve.HOLD_MASS if k in held else float(self.mass[k]), [1e-8] * 3
@@ -76,7 +86,7 @@ class CottonGown(Gown):
         f.elemtexcoord = np.arange(len(uv)).tolist()
         for k, s in held.items():
             q = spec.add_equality(name=self.n('hold_%s_%d' % (s, k)), type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k],
-                                  name2=self.n(('hoop_' if k in self.on_hoop[s] else 'clamp_') + s))
+                                  name2=self.n(('clamp_' if k in self.on_clamp[s] else 'hoop_') + s))
             q.solref, q.solimp, q.data = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP), np.zeros(len(q.data))
         spec.option.integrator = mujoco.mjtIntegrator.mjINT_DISCRETE
         spec.memory = max(spec.memory, 2 ** 30)
@@ -147,8 +157,8 @@ class CottonGown(Gown):
             self.rods[s] = [ident(obj.mjOBJ_BODY, 'rod_%s_%s' % (k, s)) for k in ('front', 'rear')]
             mine = {self.hoop[s], self.clamp[s], *self.rods[s]}
             self.geoms[s] = [g for g in range(m.ngeom) if int(m.geom_bodyid[g]) in mine and m.geom(g).name.startswith(self.prefix)]
-            self.hold[s] = {k: ident(obj.mjOBJ_EQUALITY, 'hold_%s_%d' % (s, k)) for k in (*self.on_hoop[s], *self.on_clamp[s])}
-            for k, p in self.on_hoop[s].items():
+            self.hold[s] = {k: ident(obj.mjOBJ_EQUALITY, 'hold_%s_%d' % (s, k)) for k in (*self.on_hoop[s], *self.on_clamp[s], *self.on_hook[s])}
+            for k, p in (*self.on_hoop[s].items(), *self.on_hook[s].items()):
                 m.eq_data[self.hold[s][k], :6] = [0, 0, 0, *p]
             for k, x in self.on_clamp[s].items():
                 m.eq_data[self.hold[s][k], :6] = [0, 0, 0, 0, x, 0]

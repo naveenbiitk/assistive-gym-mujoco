@@ -17,7 +17,7 @@ from tools.cotton_gown.run import people, settings                              
 
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
-FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'after_l', 'after_r',
+FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'after_l', 'after_r',
           'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'stages', 'why', 'wall')
 
 
@@ -45,7 +45,8 @@ def episode(job, watch=None):
         if os.environ.get('LOUD'):
             raise
         row['why'] = '%s: %s' % (type(err).__name__, str(err)[:120])
-    row.update(good=judge(row, 10), good15=judge(row, 15), wall=time.time() - t0)
+    late = dict(row, peak=max(float(row.get('peak') or 0), float(row.get('alone') or 0)))                 # strict: also what presses once everybody has let go, the limp arm's own weight in the gown
+    row.update(good=judge(row, 10), good15=judge(row, 15), strict=judge(late, 10), strict15=judge(late, 15), wall=time.time() - t0)
     return {k: (round(x, 3) if isinstance(x, float) else x) for k, x in ((k, row.get(k, '')) for k in FIELDS)}
 
 
@@ -60,8 +61,8 @@ def table(paths):
         v = [r for r in R if r['way'] == w]
         done = [r for r in v if r['locked'] == '1']
         P = [f(r, 'peak') for r in v if r['peak']] or [0]
-        print('%s: %d people; good %d at 10 N, %d at 15 N; locked %d; still on after 10 s %d; peak median %.1f, 90 %% %.1f, most %.1f; pull over 1.2: %d; hold median %.0f, most %.0f' % (
-            w or 'ideal hands', len(v), sum(int(r['good']) for r in v), sum(int(r['good15']) for r in v), len(done), sum(0 < min(f(r, 'low_l'), f(r, 'low_r')) < 9 for r in v), np.median(P), np.percentile(P, 90), max(P),
+        print('%s: %d people; good %d at 10 N, %d at 15 N; (strict %d, %d); locked %d; still on after 10 s %d; peak median %.1f, 90 %% %.1f, most %.1f; pull over 1.2: %d; hold median %.0f, most %.0f' % (
+            w or 'ideal hands', len(v), sum(int(r['good']) for r in v), sum(int(r['good15']) for r in v), sum(int(r['strict']) for r in v), sum(int(r['strict15']) for r in v), len(done), sum(0 < min(f(r, 'low_l'), f(r, 'low_r')) < 9 for r in v), np.median(P), np.percentile(P, 90), max(P),
             sum(f(r, 'traction') > PULL for r in v), np.median([f(r, 'hold') for r in v]), max(f(r, 'hold') for r in v)))
         if done:
             print('   locked: armhole in the hand %.2f / %.2f, middle in the hand %.2f / %.2f, middle 10 s later %.2f / %.2f (limp / good arm, medians)' % tuple(np.median([f(r, k) for r in done]) for k in ('held_l', 'held_r', 'mid_l', 'mid_r', 'after_l', 'after_r')))
