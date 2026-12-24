@@ -71,7 +71,7 @@ def straight_tube_mesh(n_around: int, n_along: int, length: float, base_radius: 
 def sleeve_setting():
     """``ASSISTIVE_SLEEVE`` (card #408): '' the usual sleeve; 'cotton' a measured fabric of ``woven.py``; more, with commas between: 'fine=2' twice as many
     vertices each way, 'hoop=90' held open by a bow that
-    reaches 90 degrees to both sides of the top, 'side' the bow comes from the side, 'discrete' the usual sleeve with the measured one's integrator and motors."""
+    reaches 90 degrees to both sides of the top, 'side' the bow comes from the side, 'friction=0.6' on the person, 'discrete' the usual sleeve with the measured one's integrator and motors."""
     name, *more = os.environ.get('ASSISTIVE_SLEEVE', 'usual').split(',')
     return ('' if name in ('', 'usual') else name), dict((m.split('=') + ['1'])[:2] for m in more)
 
@@ -117,6 +117,7 @@ class Sleeve(Agent):
 
     def __init__(self):
         self.fabric, self.more = sleeve_setting()
+        self.FRICTION = float(self.more.get('friction', type(self).FRICTION))
         self.NEAR = 1                        # neighbours on each side that a hand holds with a point of the edge
         if self.fabric:                      # another cloth, on a mesh along its threads
             from .woven import FABRICS
@@ -127,6 +128,8 @@ class Sleeve(Agent):
             if 'hoop' in self.more:                                           # held open by a bow in the gripper, this many degrees to both sides of the top
                 k = round(float(self.more['hoop']) / 360 * 24 * n)
                 self.MIDDLE = 6 * n if 'side' in self.more else 0             # its middle at the side away from the person, or at the top
+                if self.MIDDLE:
+                    self.HOLD_OFFSET = (-0.08, 0.0, 0.0)                      # on a stem of 8 cm, so that the gripper stays clear of the arm
                 self.HELD = tuple(j % (24 * n) for j in range(self.MIDDLE - k, self.MIDDLE + k + 1))
             self.HOLD_MASS = 3 * type(self).HOLD_MASS / (4 * n + 1)
             self.N_AROUND, self.N_ALONG, self.RING = 24 * n, 8 * n + 1, 4 * n      # squares of about 2.5 cm
