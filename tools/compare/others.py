@@ -24,7 +24,11 @@ def classic(task, robot, cond, name, person):
     """One run of card 390's controllers with this command's people, scenes and rule."""
     from tools.classic import beds, sleeves
     from tools.classic.numbers import numbers
+    name, _, slow = name.partition('|slow=')
     v = numbers(task, name)
+    if slow:                                                            # card 428: the simple controller with the velocity damper too
+        assert task == 'sleeve off', 'the damper is for one arm'
+        v['damper'] = float(slow)
     if task == 'sleeve off':
         from tools.sleeve_off import run as off
 
@@ -69,7 +73,7 @@ def episode(job):
     if name.startswith('net='):                                         # a trained network moves the hands (two_hands.py), with the script's cloth and senses
         from tools.compare.two_hands import Pilot
         way, more = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
-    if name in CLASSIC:
+    if name.split('|')[0] in CLASSIC:
         r = classic(task, robot, cond, name, person)
     else:
         r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way), **more)

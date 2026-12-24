@@ -2,7 +2,7 @@
 
 Hub card #428. MuJoCo 4.2.0, simulation only, true friction, tube body, 24 December 2026.
 
-**Result: all four marks pass.** On 600 new people a task the sleeve goes on for 87 instead of 84 %, and comes off for 92 instead of 87 %, with at most 10 N. The robot's own arm presses 7 people instead of 52 when the sleeve goes on, and 11 instead of 42 when it comes off. Nothing is learned or planned. Three people are pressed harder than before.
+**Result: all four marks pass.** On 600 new people a task the sleeve goes on for 87 instead of 84 %, and comes off for 92 instead of 87 %, with at most 10 N. The robot's own arm presses 7 people instead of 52 when the sleeve goes on, and 11 instead of 42 when it comes off. Nothing is learned or planned. In sleeve off a few people who were already pressed are pressed harder, three of them much harder, up to 105 N.
 
 ## The problem
 
@@ -49,7 +49,7 @@ In sleeve off 28 of the 600 did not have the sleeve on at the start; they are le
 
 ## What does not work
 
-- **Three people are pressed harder, all sleeve off with the Jaco and a low arm:** 31 to 82 N, 27 to 105 N, 22 to 38 N. They failed before as well. In runs like these looked at in practice, the robot's base already touches the person's hand before it begins. Why the press grows is not worked out.
+- **Some presses over 10 N get harder in sleeve off:** 11 of 572 people, 8 of them by less than 6 N. Three with the Jaco and a low arm get much harder: 31 to 82 N, 27 to 105 N, 22 to 38 N. None of the 11 had been good before (at 10 N). In runs like the three looked at in practice, the robot's base already touches the person's hand before it begins; the damper cannot move a base. Why the press grows is not worked out. The marks count people who succeed, so they do not show this.
 - **What is left in sleeve on (80 misses):** 58 times the sleeve does not get up and nobody is pressed, 19 times somebody is pressed over 10 N (16 by the cloth, 7 by the robot, 4 of them by both), 3 never found a start.
 - **What is left in sleeve off (47 misses):** 36 times somebody is pressed over 10 N (29 by the cloth, 11 by the robot, 4 of them by both), 11 times the sleeve stays on and nobody is pressed.
 - **Four people get worse in sleeve on:** with the damper the sleeve does not get all the way up.
@@ -58,10 +58,14 @@ In sleeve off 28 of the 600 did not have the sleeve on at the start; they are le
 
 - Thin arms: 22 cm round for women and 27 cm for men, thinner than 95 % of US adults (card 411). Not tried on real sizes.
 - One size of error (2 cm) and a known body shape. A robot would need a sensor for the distance or a good body model.
+- The damper does not promise the 3 cm: where two limits contradict each other, or a movement is cut to what the joints may do, a part can come closer.
+- One thing was known exactly in both methods: the side of the arm on which the chest is, when the robot chooses where to take the cuff. Repaired after the test; it only decides between two sides.
 - "Slowly" holds for the movement that is asked for; the servos are taken to make a third of it in a step.
 
 ## Tries
 
 Practice on 300 used people a task (446000 to 446299): 85 to 89 % and 86 to 91 %. Before that 16 people picked because the robot had pressed them. Limits tried: 1.5, 2 and 3 cm. 1.5 cm is less than the robot's own error of 2 cm and still touched. The gripper was left out at first. Test size was raised from 300 to 600 before anybody was opened. All rows: `results/card428/`.
+
+Checked by Codex (gpt-6.3-astra): recounted all numbers, none wrong; its remarks are in this text.
 
 Signed: Claude (Anthropic), on Naveen's laptop
