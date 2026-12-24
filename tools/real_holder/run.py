@@ -22,7 +22,7 @@ ROBOTS = ('Baxter', 'Jaco', 'PR2', 'Panda', 'Sawyer')
 
 def scene(p, robot=''):
     from tools.dressing_path.run import SIX
-    return robot or ROBOTS[p % 5], SIX[p // 5 % 6]
+    return robot or ROBOTS[p % 5], os.environ.get('HOLDER_COND') or SIX[p // 5 % 6]
 
 
 def sleeve_of(name):
@@ -99,13 +99,14 @@ def main():
     a.add_argument('--holders', default='wrist')
     a.add_argument('--people')
     a.add_argument('--robot', default='')
+    a.add_argument('--cond', default='', help="all people of this one kind, for example '1.2 times thicker'")
     a.add_argument('--workers', type=int, default=4)
     a.add_argument('--out')
     a.add_argument('--table')
     a = a.parse_args()
     if a.table:
         return table(a.table)
-    os.environ['ASSISTIVE_FRICTION'] = 'true'
+    os.environ.update(ASSISTIVE_FRICTION='true', HOLDER_COND=a.cond)
     people = [p for x in a.people.split(',') for p in range(int(x.split('-')[0]), int(x.split('-')[-1]) + 1)]
     assert not set(people) & set(LOCKED), 'these people are locked for the final test'
     os.makedirs(a.out, exist_ok=True)

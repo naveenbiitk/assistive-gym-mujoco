@@ -72,6 +72,13 @@ class Look:
         return self.distance(self.links, self.person, 0.10), self.distance(self.tip, self.person, 0.03), self.distance(self.links + self.tip, self.chair, 0.03)
 
 
+    def folded(self):
+        """Whether the robot or what it holds touches itself (Jaco, Panda, Sawyer; the gym lets the links of the other two pass through each other)."""
+        mujoco.mj_collision(self.m, self.d)
+        own = self.u.robot.geom_set
+        return any(c.dist < 0 and int(c.geom1) in own and int(c.geom2) in own for c in self.d.contact)
+
+
 def places(u, wrong, v, count=12):
     d = u.sim.data
     W = Way(*(d.xpos[i] + wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)), human_params(u.gender).hand_radius, v)
@@ -108,14 +115,14 @@ def choose(u, person, robot, wrong, v, tries=60, stay=False):
                 miss, room = np.maximum(miss, left), np.minimum(room, L.clear())
                 q[i] = L.d.qpos[u.robot_qadr].copy()
                 margin = min(margin, float(np.minimum(q[i] - L.lo, L.hi - q[i]).min()))
-                if miss[0] > 0.08 or miss[1] > 0.5 or room.min() < -0.02:
+                if miss[0] > 0.08 or miss[1] > 0.5 or room.min() < -0.02 or L.folded():
                     stop = True
                     break
             if stop:
                 break
         if stop:
             continue
-        score = min(room[0], 0.08) / 0.08 + min(room[1], 0.015) / 0.015 + min(room[2], 0.02) / 0.02 + min(margin, 0.15) / 0.15 - 20 * max(0, miss[0] - 0.01) - 4 * max(0, miss[1] - 0.05)
+        score = min(room[0], 0.08) / 0.08 + min(room[1], 0.015) / 0.015 + min(room[2], 0.02) / 0.02 + min(margin, 0.3) / 0.3 - 20 * max(0, miss[0] - 0.01) - 4 * max(0, miss[1] - 0.05)
         if best is None or score > best[0]:
             best = (score, pos, quat, q[0], dict(room=room.round(3).tolist(), miss=miss.round(3).tolist(), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count))
         if best[0] >= 4 - 1e-6:
