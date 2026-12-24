@@ -248,6 +248,8 @@ class Simulator:
             mujoco.mj_step(m, d)
             wanted = rate * (d.ctrl[act] - d.qpos[qadr]) - d.qvel[dof]      # at the end of the step, as the integrator takes it
             now = np.where(self._at_limit != 0, np.where(wanted * self._at_limit > 0, self._at_limit, 0.0), np.where(np.abs(kv * wanted) > limit * (1 + 1e-6), np.sign(wanted), 0.0))
+            if tries >= 12:                                              # MuJoCo makes a joint's stop softer when its motor is at its limit, so the two can disagree
+                now = np.where(self._at_limit != 0, self._at_limit, now)    # for ever: then a motor that has been at its limit stays there
             off = np.flatnonzero(now != self._at_limit)
             if not len(off) or tries == 59:
                 self.servo_tries = max(self.servo_tries, tries + 1)
@@ -308,8 +310,17 @@ class Simulator:
         the constraint forces of the state (contacts included) are those the next physics step
         applies with the current targets."""
         m, d = self.model, self.data
-        if self._servo is None or self._discrete:
+        if self._servo is None:
             mujoco.mj_forward(m, d)
+            return
+        if self._discrete:
+            # what these motors give is known only with the step that they are solved in: take it, and put the state back
+            state = [(x, x.copy()) for x in (d.qpos, d.qvel, d.qacc_warmstart)]
+            t = d.time
+            self._gain_servo_step()
+            for x, was in state:
+                x[:] = was
+            d.time = t
             return
         # mj_forward's stages (engine_forward.c), with the servo reference set after the velocity stage
         mujoco.mj_fwdPosition(m, d)

@@ -21,7 +21,7 @@ class Around(PathTeacher):
     upper arm at which the sleeve's middle is far enough; turn: share of the arm's bend by which the grip turns with the arm at the elbow; before,
     after: it begins and ends to turn this far (m) from the elbow; careful: share of the speed while it turns; wrist: 0: the holder turns the bow by itself and the robot's
     wrist may stand as it likes (as the gym's grip always did, which never turned), 1: the bow is fixed to the gripper, so the robot's wrist has to turn it."""
-    V = dict(corner=0.03, up=0.0, up2=-0.02, out=0.01, speed=0.009, careful=0.85, soft=2.7, hard=7.0, beyond=0.04, done=0.63, front=0.05, slow=0.05, turn=1.0, before=0.07, after=0.11, wrist=0.0)
+    V = dict(corner=0.03, up=0.0, up2=-0.02, out=0.01, speed=0.009, careful=0.85, soft=2.7, hard=7.0, beyond=0.04, done=0.63, front=0.08, slow=0.05, turn=1.0, before=0.07, after=0.11, wrist=0.0)
 
     def __init__(self, env, room=None, **v):
         super().__init__(env)
@@ -67,13 +67,14 @@ class Around(PathTeacher):
             self.hang, self.first, self.quat = held - middle, middle, np.array([1.0, 0, 0, 0])      # hang: from the opening's middle to the held point
         frame = np.array([turned(d.mocap_quat[sleeve.anchor_mocap], a) for a in np.eye(3)]).T
         self.hang = self.hang + v['slow'] * (frame.T @ (held - middle) - self.hang)      # as seen from the grip
-        P = np.array([self.first, *P])
+        clear = P[1] - v['front'] * inward                       # an opening beside the fingers first goes back until it is in front of them
+        P = np.array([self.first, self.first - max(0.0, float((self.first - clear) @ inward)) * inward, *P])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-        self.finished = self.finished or (self.at > far[3] and ring_up(b)[0] >= v['done'])      # not before the elbow
+        self.finished = self.finished or (self.at > far[4] and ring_up(b)[0] >= v['done'])      # not before the elbow
         if self.finished:
             return np.zeros(b.action_robot_len, np.float32)
         pace = float(np.clip((v['hard'] - b.cloth_force_newtons) / (v['hard'] - v['soft']), -0.5, 1))
-        elbow = (far[3] + far[4]) / 2
+        elbow = (far[4] + far[5]) / 2
         share = float(np.interp(self.at, [elbow - v['before'], elbow + v['after']], [0, 1]))
         angle = np.arccos(np.clip(inward @ upper, -1, 1))
         across = unit(upper - (upper @ inward) * inward)
