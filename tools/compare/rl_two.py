@@ -105,11 +105,12 @@ class Lying:
 
 class Sitting:
     """How near the bib is to its place. Its straps end in two stiff tabs with magnets that catch each other behind the neck: minus the way (m, mean of the two) that the tabs' tips still have to go
-    round the head, out beside it, back past the neck and in again until they meet; caught, it is 0. In the end the share of the chest that is covered, less for a covered face."""
+    round the head, out beside it, back past the neck and in again until they meet; caught, it is 0. Before a tip is beside the head, going back counts only up to 5 cm in front of the face. In the end the share of the chest that is covered, less for a covered face."""
 
     def __init__(self, scene):
         v = scene.view
         self.s, self.side, self.middle = scene, np.array(v.head_x) + [-0.02, 0.02], float(v.neck[0])
+        self.face = -float(v.front[v.face].max()) - 0.05
         self.high = float(v.neck[2]) + np.arange(0, 0.26, 0.03)
         self.back = [v.room(z)[0] for z in self.high]                    # behind the neck and head, at these heights
 
@@ -121,7 +122,8 @@ class Sitting:
         tips, out, past = self.s.tab_tips(), 0.0, True
         for sign, side, (x, y, z) in zip((-1, 1), self.side, tips):
             wide, back = abs(side - self.middle), float(np.interp(z, self.high, self.back))
-            out += max(0.0, wide - sign * (x - self.middle)) + back - y + wide if y < back else abs(x - self.middle)
+            in_front = max(0.0, wide - sign * (x - self.middle))
+            out += in_front + back - (min(y, self.face) if in_front > 0.01 else y) + wide if y < back else abs(x - self.middle)
             past = past and y >= back
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
         return -max(out / 2, together) - 0.1
