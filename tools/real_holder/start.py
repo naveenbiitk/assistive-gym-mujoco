@@ -79,15 +79,19 @@ class Look:
         return any(c.dist < 0 and int(c.geom1) in own and int(c.geom2) in own for c in self.d.contact)
 
 
-def places(u, wrong, v, count=12):
+def places(u, wrong, v, count=12, other=False):
     d = u.sim.data
+    u.stem_side = None
     W = Way(*(d.xpos[i] + wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)), human_params(u.gender).hand_radius, v)
+    if other:                                                            # the stem from the other side of the arm (card #421)
+        W = Way(*(d.xpos[i] + wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)), human_params(u.gender).hand_radius, v, -W.n)
+    u.stem_side = W.n
     return [(W.middle(a) + W.axes(a) @ u.sleeve.holder.out, W.axes(a)) for a in np.linspace(0, W.far[-1], count)]
 
 
-def choose(u, person, robot, wrong, v, tries=60, stay=False):
+def choose(u, person, robot, wrong, v, tries=60, stay=False, other=False):
     """The best of ``tries`` stands and postures; ``stay``: only of postures, the robot stands where the gym has put it. Returns (score, base place, base turn, joints, what it is like)."""
-    L, G, rng, best = Look(u), places(u, wrong, v), np.random.default_rng([420, person]), None
+    L, G, rng, best = Look(u), places(u, wrong, v, other=other), np.random.default_rng([420, person]), None
     xs, ys, zs, away = STANDS[robot]
     base = u.robot.base_pose()[0]
     height = base[2]
@@ -130,7 +134,7 @@ def choose(u, person, robot, wrong, v, tries=60, stay=False):
     return best
 
 
-def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
+def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60, driver=None, settle=False):
     """The scene with the holder at the beginning of its way. ``drive``: numbers for ``Drive``. Returns the environment and the driver."""
     from tools.real_holder.drive import Drive, told
     from tools.tuned_script import run as script
@@ -142,10 +146,22 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
     hand = u.sleeve.holder.kind == 'hand'
     wrong = told(u, person) if wrong is None else wrong
 
+    lies = {}
+
+    def away(*a, **k):                                                   # card #421: the person alone, the robot 5 m off
+        if lies:
+            u.sim.data.qpos[lies['adr']] = lies['q']
+        u.sim.model.body_pos[u.robot.base_id] = u.sim.model.body_pos[u.robot.base_id] + [5.0, 0, 0]
+        u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached, u.init_human_clearance = True, 0, 1, None, 1.0
+        mujoco.mj_kinematics(u.sim.model, u.sim.data)
+
     def init(*a, **k):
+        if lies:
+            u.sim.data.qpos[lies['adr']] = lies['q']
+            mujoco.mj_kinematics(u.sim.model, u.sim.data)
         if hand:
             type(u).init_robot_pose(u, *a, **k)
-            p, R = places(u, wrong, dict(Drive.V, **v))[0]
+            p, R = places(u, wrong, dict((driver or Drive).V, **v))[0]
             u.sleeve.holder.put(p, R)
             u.stand = {}
             mujoco.mj_kinematics(u.sim.model, u.sim.data)
@@ -153,7 +169,10 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
         if stay:
             type(u).init_robot_pose(u, *a, **k)
         was = u.sim.model.body_pos[u.robot.base_id].copy(), u.sim.model.body_quat[u.robot.base_id].copy()
-        found = choose(u, person, robot, wrong, dict(Drive.V, **v), tries, stay)
+        found = choose(u, person, robot, wrong, dict((driver or Drive).V, **v), tries, stay)
+        if found is None and settle:
+            u.sim.data.qpos[lies['adr']] = lies['q']
+            found = choose(u, person, robot, wrong, dict((driver or Drive).V, **v), tries, stay, other=True)
         if found is None:
             u.sim.model.body_pos[u.robot.base_id], u.sim.model.body_quat[u.robot.base_id] = was
             raise RuntimeError('no stand from which the way is in reach')
@@ -163,11 +182,20 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
         u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached = True, 0, 1, None
         mujoco.mj_kinematics(u.sim.model, u.sim.data)
         if u.sleeve.holder.joint >= 0:
-            u.sleeve.holder.turn_to(places(u, wrong, dict(Drive.V, **v))[0][1][:, 1])
+            u.sleeve.holder.turn_to(places(u, wrong, dict((driver or Drive).V, **v))[0][1][:, 1])
             mujoco.mj_kinematics(u.sim.model, u.sim.data)
         u.init_human_clearance = u.sim.min_distance(u.robot_geoms, u.human_geoms, 1.0)
-    u.init_robot_pose = init
     try:
+        if settle:                                                       # a thick person's arm comes to rest beside the trunk, not in it: the robot looks at it there
+            u.init_robot_pose = away
+            for _ in range(5):
+                env.reset(seed=person)
+                m, before = u.sim.model, lies.get('q')
+                lies['adr'] = [int(m.jnt_qposadr[j]) for j in range(m.njnt) if m.joint(j).name.startswith('human/')]
+                lies['q'] = u.sim.data.qpos[lies['adr']].copy()
+                if before is not None and np.abs(lies['q'] - before).max() < 0.02:      # rad in the last second
+                    break
+        u.init_robot_pose = init
         env.reset(seed=person)
     finally:
         u.__dict__.pop('init_robot_pose', None)
@@ -176,7 +204,7 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
         if hasattr(e, '_max_episode_steps'):
             e._max_episode_steps = u.EPISODE_STEPS
         e = e.env
-    t = Drive(u, wrong, **drive)
+    t = (driver or Drive)(u, wrong, **drive)
     if hand:
         t.draw()
     return env, t

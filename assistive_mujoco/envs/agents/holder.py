@@ -4,6 +4,7 @@
     ...,holder=swivel                                        # the hoop turns freely about the stem
     ...,holder=motor                                         # a small servo turns it about the stem
     ...,holder=hand                                          # no robot: a body of the same weight and size, drawn by a hand that gives a little
+    ...,clip                                                 # two thin rods, one on each finger of the gripper, pinch the edge between them; the gripper opens and the edge is free (card #421)
 
 Card #408's bow had none of this: it was a rule that put the sleeve's edge where it should be. Here the edge is tied to a body, so the cloth pulls on the robot,
 and rod, stem and servo touch the person, the chair and the robot. The cloth does not feel the holder's rod itself.
@@ -21,6 +22,9 @@ SERVO_KG, SERVO_BOX = 0.0772, (0.017, 0.01425, 0.02325)      # one servo with it
 SERVO_NM, SERVO_RATE = 1.0, 4.0  # N m that it may give; 1/s
 SWIVEL_NM, SWIVEL_DAMPING = 0.005, 0.002
 PIECES = 8
+CLOTH_BIT = 4                                   # as in sleeve.py
+CLIP_ROD, CLIP_GAP, CLIP_OUT, CLIP_KG = 0.005, 0.006, 0.011, 0.110      # m: radius of each padded rod; its middle this far before and behind the edge; so far outside the edge, as thick as the gym's cloth asks for; kg for half a circle of both
+CLIP_OPEN = 0.015               # m: before and behind the edge when the gripper has opened
 
 
 def frame_in_site(robot_name):
@@ -39,9 +43,11 @@ class Holder:
         assert kind in ('wrist', 'swivel', 'motor', 'hand'), kind
         self.sleeve, self.kind = sleeve, kind
         self.ends = [np.radians(float(sleeve.more.get(k, sleeve.more['hoop']))) for k in ('hoop', 'front')]      # below and above the stem at the start; the upper end comes to the chest
+        self.clip = 'clip' in sleeve.more
         self.points = sleeve.vertices[list(sleeve.held)] - sleeve.top + np.array(sleeve.HOLD_OFFSET)      # where the edge is tied
-
-        self.out = np.array([STEM + sleeve.BASE_RADIUS, 0, 0])            # from the hoop's middle to the finger tips
+        self.radius = sleeve.BASE_RADIUS + CLIP_OUT * self.clip
+        self.points[:, 0] -= CLIP_OUT * self.clip
+        self.out = np.array([STEM + self.radius, 0, 0])            # from the hoop's middle to the finger tips
 
     # ------------------------------------------------------------------ model
     def add_to_scene(self, spec):
@@ -85,8 +91,15 @@ class Holder:
             body.add_geom(name=self.sleeve.n('servo_box'), type=mujoco.mjtGeom.mjGEOM_BOX, pos=[-0.03, 0, 0], size=list(SERVO_BOX), mass=SERVO_KG, **look)
         if hoop:
             a = np.linspace(-self.ends[0], self.ends[1], PIECES + 1)
-            r = self.sleeve.BASE_RADIUS
+            r = self.radius
             P = np.array([-STEM - r + r * np.cos(a), 0 * a, r * np.sin(a)]).T
+            if self.clip:
+                look['contype'] |= CLOTH_BIT                             # the cloth feels these rods
+                for side, y in (('front', CLIP_GAP), ('rear', -CLIP_GAP)):
+                    finger = body.add_body(name=self.sleeve.n('holder_' + side), pos=[0, y, 0], gravcomp=1.0)
+                    for k in range(PIECES):
+                        finger.add_geom(name=self.sleeve.n('%s%d' % (side, k)), type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*P[k], *P[k + 1]], size=[CLIP_ROD, 0, 0], mass=CLIP_KG * sum(self.ends) / np.pi / PIECES / 2, **look)
+                return
             for k in range(PIECES):
                 body.add_geom(name=self.sleeve.n('hoop%d' % k), type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG * sum(self.ends) / np.pi / PIECES, **look)
 
@@ -96,7 +109,7 @@ class Holder:
         self.sim = sim
         ident = lambda t, n: mujoco.mj_name2id(m, t, s.n(n))             # noqa: E731
         self.body = ident(mujoco.mjtObj.mjOBJ_BODY, 'holder')
-        self.geoms = [g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name in (s.n('holder'), s.n('holder_base'))]
+        self.geoms = [g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name in [s.n('holder' + k) for k in ('', '_base', '_front', '_rear')]]
         for k, p in zip(s.held, self.points):                            # tied to the hoop's own places, wherever the parts stood when the model was made
             e = ident(mujoco.mjtObj.mjOBJ_EQUALITY, 'hold%d' % k)
             m.eq_data[e, :3], m.eq_data[e, 3:6] = 0.0, p
@@ -105,6 +118,11 @@ class Holder:
         if self.kind == 'hand':
             self.mocap = int(m.body_mocapid[ident(mujoco.mjtObj.mjOBJ_BODY, 'hand')])
             self.free = int(m.jnt_qposadr[ident(mujoco.mjtObj.mjOBJ_JOINT, 'holder_free')])
+
+    def open(self, share):
+        """The two rods of the clip are apart by this share (0 to 1) of the gripper's way."""
+        for side, way in ('front', 1), ('rear', -1):
+            self.sim.model.body(self.sleeve.n('holder_' + side)).pos[1] = way * (CLIP_GAP + share * (CLIP_OPEN - CLIP_GAP))
 
     def pose(self):
         d = self.sim.data

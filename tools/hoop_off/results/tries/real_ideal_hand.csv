@@ -1,0 +1,61 @@
+way,kind,person,robot,cond,gender,round_cm,wide,good,good15,let_go,let_go15,up,peak_n,cloth_n,own_n,chair_n,steps,at,on_what,slope,out_n,out_cloth_n,out_own_n,out_miss_mm,out_up,up_1s,up_2s,up_5s,up_10s,said_empty,was_empty,tries,elbow_deg,stand,error,seconds
+"hand,front=75,clip,wide=1|keep=1",real,446015,Baxter,elbow bends mid-pull,male,30.8,1.0,1,1,,,0.672,3.699,3.699,0.0,0.0,94,66,cloth,,,,,,,,,,,,,1,103,{},,15.558
+"hand,front=75,clip,wide=1|keep=1",real,446005,Baxter,posture+,male,38.4,1.0,1,1,,,0.633,4.279,4.279,0.0,0.0,104,69,cloth,,,,,,,,,,,,,1,75,{},,16.298
+"hand,front=75,clip,wide=1|keep=1",real,446000,Baxter,nominal,male,33.2,1.0,1,1,,,0.651,4.072,4.072,0.0,0.0,97,73,cloth,,,,,,,,,,,,,1,90,{},,16.887
+"hand,front=75,clip,wide=1|keep=1",real,446011,Jaco,posture-,male,35.9,1.0,1,1,,,0.657,5.013,5.013,0.0,0.0,104,72,cloth,,,,,,,,,,,,,1,90,{},,17.578
+"hand,front=75,clip,wide=1|keep=1",real,446001,Jaco,nominal,male,32.4,1.0,1,1,,,0.651,5.312,5.312,0.0,0.0,106,72,cloth,,,,,,,,,,,,,1,90,{},,18.357
+"hand,front=75,clip,wide=1|keep=1",real,446006,Jaco,posture+,female,28.6,1.0,1,1,,,0.65,1.569,1.569,0.0,0.0,88,62,cloth,,,,,,,,,,,,,1,75,{},,9.639
+"hand,front=75,clip,wide=1|keep=1",real,446012,PR2,posture-,female,28.6,1.0,1,1,,,0.659,2.957,2.957,0.0,0.0,89,51,cloth,,,,,,,,,,,,,1,71,{},,11.721
+"hand,front=75,clip,wide=1|keep=1",real,446017,PR2,elbow bends mid-pull,female,28.8,1.0,1,1,,,0.646,2.017,2.017,0.0,0.0,88,88,cloth,,,,,,,,,,,,,1,77,{},,7.799
+"hand,front=75,clip,wide=1|keep=1",real,446002,PR2,nominal,female,34.1,1.0,1,1,,,0.65,4.005,4.005,0.0,0.0,98,59,cloth,,,,,,,,,,,,,1,90,{},,6.728
+"hand,front=75,clip,wide=1|keep=1",real,446007,PR2,posture+,female,30.8,1.0,1,1,,,0.645,2.05,2.05,0.0,0.0,87,55,cloth,,,,,,,,,,,,,1,75,{},,5.395
+"hand,front=75,clip,wide=1|keep=1",real,446016,Jaco,elbow bends mid-pull,female,38.1,1.0,0,0,,,0.158,7.937,7.937,0.0,0.0,300,90,cloth,,,,,,,,,,,,,1,105,{},,40.302
+"hand,front=75,clip,wide=1|keep=1",real,446003,Panda,nominal,female,27.2,1.0,1,1,,,0.655,2.202,2.202,0.0,0.0,87,58,cloth,,,,,,,,,,,,,1,90,{},,5.447
+"hand,front=75,clip,wide=1|keep=1",real,446018,Panda,elbow bends mid-pull,male,34.0,1.0,1,1,,,0.642,5.103,5.103,0.0,0.0,102,67,cloth,,,,,,,,,,,,,1,105,{},,8.814
+"hand,front=75,clip,wide=1|keep=1",real,446008,Panda,posture+,male,34.9,1.0,1,1,,,0.653,4.569,4.569,0.0,0.0,95,69,cloth,,,,,,,,,,,,,1,75,{},,5.218
+"hand,front=75,clip,wide=1|keep=1",real,446014,Sawyer,posture-,male,29.4,1.0,1,1,,,0.662,3.189,3.189,0.0,0.0,93,67,cloth,,,,,,,,,,,,,1,97,{},,6.852
+"hand,front=75,clip,wide=1|keep=1",real,446010,Baxter,posture-,male,39.7,1.0,0,0,,,0.0,7.189,7.189,4.394,0.0,300,113,cloth,,,,,,,,,,,,,1,105,{},,73.179
+"hand,front=75,clip,wide=1|keep=1",real,446019,Sawyer,elbow bends mid-pull,male,33.2,1.0,1,1,,,0.644,4.552,4.552,0.0,0.0,97,74,cloth,,,,,,,,,,,,,1,104,{},,7.402
+"hand,front=75,clip,wide=1|keep=1",real,446004,Sawyer,nominal,female,26.5,1.0,1,1,,,0.668,2.351,2.351,0.0,0.0,87,59,cloth,,,,,,,,,,,,,1,90,{},,5.75
+"hand,front=75,clip,wide=1|keep=1",real,446009,Sawyer,posture+,male,33.5,1.0,1,1,,,0.647,2.415,2.415,0.0,0.0,92,61,cloth,,,,,,,,,,,,,1,75,{},,9.137
+"hand,front=75,clip,wide=1.2|keep=1",real,446015,Baxter,elbow bends mid-pull,male,30.8,1.0,1,1,,,0.679,3.287,3.287,0.0,0.0,93,68,cloth,,,,,,,,,,,,,1,103,{},,6.438
+"hand,front=75,clip,wide=1.2|keep=1",real,446010,Baxter,posture-,male,39.7,1.0,1,1,,,0.624,6.136,6.136,4.671,0.0,113,76,cloth,,,,,,,,,,,,,1,105,{},,12.298
+"hand,front=75,clip,wide=1.2|keep=1",real,446000,Baxter,nominal,male,33.2,1.0,1,1,,,0.651,2.711,2.711,0.0,0.0,93,65,cloth,,,,,,,,,,,,,1,90,{},,5.954
+"hand,front=75,clip,wide=1.2|keep=1",real,446005,Baxter,posture+,male,38.4,1.0,1,1,,,0.641,3.736,3.736,0.0,0.0,99,76,cloth,,,,,,,,,,,,,1,75,{},,6.148
+"hand,front=75,clip,wide=1.2|keep=1",real,446011,Jaco,posture-,male,35.9,1.0,1,1,,,0.653,3.741,3.741,0.0,0.0,97,65,cloth,,,,,,,,,,,,,1,90,{},,6.514
+"hand,front=75,clip,wide=1.2|keep=1",real,446016,Jaco,elbow bends mid-pull,female,38.1,1.0,1,1,,,0.649,4.004,4.004,0.0,0.0,97,74,cloth,,,,,,,,,,,,,1,104,{},,5.987
+"hand,front=75,clip,wide=1.2|keep=1",real,446001,Jaco,nominal,male,32.4,1.0,1,1,,,0.649,2.236,2.236,0.0,0.0,93,66,cloth,,,,,,,,,,,,,1,90,{},,5.299
+"hand,front=75,clip,wide=1.2|keep=1",real,446006,Jaco,posture+,female,28.6,1.0,1,1,,,0.661,1.153,1.153,0.0,0.0,88,52,cloth,,,,,,,,,,,,,1,75,{},,4.537
+"hand,front=75,clip,wide=1|keep=1",real,446013,Panda,posture-,male,35.9,1.0,1,1,,,0.644,7.163,7.163,4.269,0.0,289,153,cloth,,,,,,,,,,,,,1,105,{},,44.363
+"hand,front=75,clip,wide=1.2|keep=1",real,446012,PR2,posture-,female,28.6,1.0,1,1,,,0.657,4.529,4.529,0.0,0.0,91,56,cloth,,,,,,,,,,,,,1,71,{},,6.354
+"hand,front=75,clip,wide=1.2|keep=1",real,446017,PR2,elbow bends mid-pull,female,28.8,1.0,1,1,,,0.65,1.852,1.852,0.0,0.0,88,88,cloth,,,,,,,,,,,,,1,77,{},,5.307
+"hand,front=75,clip,wide=1.2|keep=1",real,446007,PR2,posture+,female,30.8,1.0,1,1,,,0.661,1.433,1.433,0.0,0.0,91,55,cloth,,,,,,,,,,,,,1,75,{},,5.609
+"hand,front=75,clip,wide=1.2|keep=1",real,446002,PR2,nominal,female,34.1,1.0,1,1,,,0.662,3.703,3.703,0.0,0.0,93,69,cloth,,,,,,,,,,,,,1,90,{},,5.695
+"hand,front=75,clip,wide=1.2|keep=1",real,446018,Panda,elbow bends mid-pull,male,34.0,1.0,1,1,,,0.654,4.185,4.185,0.0,0.0,95,69,cloth,,,,,,,,,,,,,1,104,{},,5.986
+"hand,front=75,clip,wide=1.2|keep=1",real,446003,Panda,nominal,female,27.2,1.0,1,1,,,0.657,2.18,2.18,0.0,0.0,88,53,cloth,,,,,,,,,,,,,1,90,{},,4.854
+"hand,front=75,clip,wide=1.2|keep=1",real,446008,Panda,posture+,male,34.9,1.0,1,1,,,0.644,1.974,1.974,0.0,0.0,92,63,cloth,,,,,,,,,,,,,1,75,{},,4.929
+"hand,front=75,clip,wide=1.2|keep=1",real,446013,Panda,posture-,male,35.9,1.0,1,1,,,0.655,5.061,5.061,3.841,0.0,101,70,cloth,,,,,,,,,,,,,1,105,{},,13.971
+"hand,front=75,clip,wide=1.2|keep=1",real,446014,Sawyer,posture-,male,29.4,1.0,1,1,,,0.657,3.212,3.212,0.0,0.0,92,65,cloth,,,,,,,,,,,,,1,97,{},,8.271
+"hand,front=75,clip,wide=1.2|keep=1",real,446019,Sawyer,elbow bends mid-pull,male,33.2,1.0,1,1,,,0.657,2.789,2.789,0.0,0.0,93,65,cloth,,,,,,,,,,,,,1,103,{},,7.054
+"hand,front=75,clip,wide=1.2|keep=1",real,446004,Sawyer,nominal,female,26.5,1.0,1,1,,,0.64,2.392,2.392,0.0,0.0,86,54,cloth,,,,,,,,,,,,,1,90,{},,8.037
+"hand,front=75,clip,wide=1.4|keep=1",real,446015,Baxter,elbow bends mid-pull,male,30.8,1.0,1,1,,,0.649,1.141,1.141,0.0,0.0,93,90,cloth,,,,,,,,,,,,,1,103,{},,6.677
+"hand,front=75,clip,wide=1.4|keep=1",real,446000,Baxter,nominal,male,33.2,1.0,1,1,,,0.649,1.988,1.988,0.0,0.0,94,68,cloth,,,,,,,,,,,,,1,90,{},,6.675
+"hand,front=75,clip,wide=1.2|keep=1",real,446009,Sawyer,posture+,male,33.5,1.0,1,1,,,0.66,2.258,2.258,0.0,0.0,94,69,cloth,,,,,,,,,,,,,1,75,{},,9.559
+"hand,front=75,clip,wide=1.4|keep=1",real,446010,Baxter,posture-,male,39.7,1.0,1,1,,,0.664,4.74,2.89,4.524,0.0,100,50,holder_front on left_upperarm,,,,,,,,,,,,,1,105,{},,10.143
+"hand,front=75,clip,wide=1.4|keep=1",real,446005,Baxter,posture+,male,38.4,1.0,1,1,,,0.645,1.378,1.378,0.0,0.0,98,74,cloth,,,,,,,,,,,,,1,75,{},,6.274
+"hand,front=75,clip,wide=1.4|keep=1",real,446011,Jaco,posture-,male,35.9,1.0,1,1,,,0.659,2.59,2.59,0.0,0.0,97,76,cloth,,,,,,,,,,,,,1,90,{},,6.039
+"hand,front=75,clip,wide=1.4|keep=1",real,446016,Jaco,elbow bends mid-pull,female,38.1,1.0,1,1,,,0.655,3.082,3.082,0.0,0.0,96,71,cloth,,,,,,,,,,,,,1,104,{},,5.895
+"hand,front=75,clip,wide=1.4|keep=1",real,446001,Jaco,nominal,male,32.4,1.0,1,1,,,0.641,1.073,1.073,0.0,0.0,92,59,cloth,,,,,,,,,,,,,1,90,{},,5.579
+"hand,front=75,clip,wide=1.4|keep=1",real,446006,Jaco,posture+,female,28.6,1.0,1,1,,,0.649,1.373,1.373,0.0,2.142,88,54,cloth,,,,,,,,,,,,,1,75,{},,4.98
+"hand,front=75,clip,wide=1.4|keep=1",real,446002,PR2,nominal,female,34.1,1.0,1,1,,,0.625,1.252,1.252,0.0,0.0,93,70,cloth,,,,,,,,,,,,,1,90,{},,6.916
+"hand,front=75,clip,wide=1.4|keep=1",real,446007,PR2,posture+,female,30.8,1.0,1,1,,,0.644,1.293,1.293,0.0,0.0,90,65,cloth,,,,,,,,,,,,,1,75,{},,6.61
+"hand,front=75,clip,wide=1.4|keep=1",real,446018,Panda,elbow bends mid-pull,male,34.0,1.0,1,1,,,0.651,2.689,2.689,0.0,0.0,94,94,cloth,,,,,,,,,,,,,1,103,{},,5.767
+"hand,front=75,clip,wide=1.4|keep=1",real,446017,PR2,elbow bends mid-pull,female,28.8,1.0,1,1,,,0.609,1.68,1.68,0.0,11.288,300,53,cloth,,,,,,,,,,,,,1,77,{},,19.741
+"hand,front=75,clip,wide=1.4|keep=1",real,446013,Panda,posture-,male,35.9,1.0,1,1,,,0.671,3.265,3.143,2.999,0.0,95,46,holder_front on left_upperarm,,,,,,,,,,,,,1,105,{},,12.0
+"hand,front=75,clip,wide=1.4|keep=1",real,446008,Panda,posture+,male,34.9,1.0,1,1,,,0.645,1.344,1.344,0.0,0.0,94,58,cloth,,,,,,,,,,,,,1,75,{},,5.276
+"hand,front=75,clip,wide=1.4|keep=1",real,446014,Sawyer,posture-,male,29.4,1.0,1,1,,,0.635,2.389,2.389,0.0,0.0,90,67,cloth,,,,,,,,,,,,,1,97,{},,6.186
+"hand,front=75,clip,wide=1.4|keep=1",real,446012,PR2,posture-,female,28.6,1.0,0,0,,,0.0,7.384,7.384,0.0,0.0,300,201,cloth,,,,,,,,,,,,,1,71,{},,27.53
+"hand,front=75,clip,wide=1.4|keep=1",real,446003,Panda,nominal,female,27.2,1.0,1,1,,,0.618,2.22,2.22,0.0,10.586,300,52,cloth,,,,,,,,,,,,,1,90,{},,13.03
+"hand,front=75,clip,wide=1.4|keep=1",real,446019,Sawyer,elbow bends mid-pull,male,33.2,1.0,1,1,,,0.618,2.161,2.161,0.0,0.0,92,68,cloth,,,,,,,,,,,,,1,103,{},,6.797
+"hand,front=75,clip,wide=1.4|keep=1",real,446004,Sawyer,nominal,female,26.5,1.0,1,1,,,0.639,1.919,1.919,0.0,9.732,90,63,cloth,,,,,,,,,,,,,1,90,{},,6.052
+"hand,front=75,clip,wide=1.4|keep=1",real,446009,Sawyer,posture+,male,33.5,1.0,1,1,,,0.631,2.141,2.141,0.0,0.0,93,63,cloth,,,,,,,,,,,,,1,75,{},,8.181
