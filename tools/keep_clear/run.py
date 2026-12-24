@@ -15,8 +15,8 @@ FIRST = {'seated': 1240000, 'arms': 1242000, 'broken': 1244000}
 FAULTS = {1: 'further in', 2: 'to one side', 3: 'to the other side', 4: 'up', 5: 'down', 6: 'out'}
 
 
-def jobs(part, n):
-    """(way, person, group, what the robot knows, ...). ``n`` people a group; in 'broken' ``n`` people a fault."""
+def jobs(part, n, before):
+    """(way, person, group, what the robot knows, ...). ``n`` people a group, the first ``before`` of them also with card 399's robot; in 'broken' ``n`` people a fault."""
     out, first = [], FIRST[part]
     if part == 'broken':                                      # told the mouth: the fault does not ask what the robot sees, and it is quicker
         for k, fault in enumerate(FAULTS):
@@ -26,16 +26,16 @@ def jobs(part, n):
                 out += [(w + '|fault=%d' % fault, who, GROUPS[i % 4], 'told', {}) for w in (free, NEW)]
         return out
     more = '|arms=1' if part == 'arms' else ''
-    for k, group in enumerate(GROUPS):
-        for i in range(n):
-            out += [(w + more, first + 500 * k + i, group, 'sight', {}) for w in ('before', NEW)]
+    for i in range(n):                                        # every group in turn, so that a test that is cut short still has all of them
+        for k, group in enumerate(GROUPS):
+            out += [(w + more, first + 500 * k + i, group, 'sight', {}) for w in (('before', NEW) if i < before else (NEW,))]
     return out
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--part', required=True); p.add_argument('--n', type=int, required=True); p.add_argument('--out', required=True); p.add_argument('--workers', type=int, default=4)
-    p.add_argument('--first', type=int)
+    p.add_argument('--first', type=int); p.add_argument('--before', type=int, default=0)
     a = p.parse_args()
     if a.first:
         FIRST[a.part] = a.first                              # a rehearsal on used people
@@ -44,7 +44,7 @@ def main():
     if os.path.exists(file):
         rows = list(csv.DictReader(open(file)))
     done = {(r['who'], int(r['seed'])) for r in rows}
-    todo = [j for j in jobs(a.part, a.n) if (j[0], j[1]) not in done]
+    todo = [j for j in jobs(a.part, a.n, a.before) if (j[0], j[1]) not in done]
     t = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=get_context('spawn'), max_tasks_per_child=20) as pool:
         for k, f in enumerate(as_completed([pool.submit(one, j) for j in todo])):

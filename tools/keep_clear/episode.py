@@ -25,13 +25,33 @@ NEW = 'clear|ring=1|pull=10|push=8|across=4'               # this card's robot
 LONG = 0.5                                                    # s: a force above the limit for longer than this at a time is a press and not a knock
 
 
+def turn(axis, degrees):
+    c, s, (i, j) = np.cos(np.radians(degrees)), np.sin(np.radians(degrees)), {'x': (1, 2), 'y': (2, 0), 'z': (0, 1)}[axis]
+    R = np.eye(3)
+    R[i, i], R[i, j], R[j, i], R[j, j] = c, -s, s, c
+    return R
+
+
+def hand(side, x, y, z, elbow):
+    """Where the hand's middle then is (m, world; within 1 cm for the man's arm)."""
+    return np.array([side * -0.179, 0.03, 1.032]) + turn('y', x) @ turn('x', y) @ turn('z', z) @ (np.array([0, 0, -0.278]) + turn('x', elbow) @ [0, 0, -0.333])
+
+
+ROBOT = np.array([-0.35, -0.30])                              # where the arm stands beside the wheelchair, seen from above
+
+
 def other_arms(seed):
-    """The gym's person always has both forearms on the armrests. This one has every arm somewhere else, each drawn on its own: from the outside of the armrest to in front of the belly, up to 25 cm higher."""
+    """The gym's person always has both forearms on the armrests. This one has every arm somewhere else, each drawn on its own: from the outside of the armrest to in front of the belly, up to 25 cm higher.
+    Drawn again when a hand would be where the robot stands (nearer than 16 cm to its axis) or higher than 10 cm below the mouth, where the spoon comes."""
     rng = np.random.default_rng([410, 1, seed])
     pose = {}
-    for side, s in (('right', 1), ('left', -1)):
-        x, y, z, elbow = rng.uniform(-5, 20), rng.uniform(-20, 5), rng.uniform(-15, 35), rng.uniform(-115, -75)
-        pose.update({'j_%s_shoulder_x' % side: s * x, 'j_%s_shoulder_y' % side: y, 'j_%s_shoulder_z' % side: s * z, 'j_%s_elbow' % side: elbow})
+    for name, s in (('right', 1), ('left', -1)):
+        while True:
+            x, y, z, elbow = rng.uniform(-5, 20), rng.uniform(-20, 5), rng.uniform(-15, 35), rng.uniform(-115, -75)
+            at = hand(s, s * x, y, s * z, elbow)
+            if np.linalg.norm(at[:2] - ROBOT) > 0.16 and at[2] < 1.05:
+                break
+        pose.update({'j_%s_shoulder_x' % name: s * x, 'j_%s_shoulder_y' % name: y, 'j_%s_shoulder_z' % name: s * z, 'j_%s_elbow' % name: elbow})
     return {k: float(np.deg2rad(v)) for k, v in pose.items()}
 
 
