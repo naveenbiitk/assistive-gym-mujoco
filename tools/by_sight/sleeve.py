@@ -27,7 +27,7 @@ class Seeing:
         self.arm, self.x = Arm(), None
         self.geoms = np.array(list(u.human_geoms))
         self.part = np.array([ARM.get(m.body(m.geom_bodyid[g]).name.split('/')[-1], 2) for g in self.geoms])
-        self.eye = Eye(m, d, self.geoms, np.random.default_rng([394, person]), HOLDER, AT, perfect=perfect)
+        self.eye = Eye(m, d, np.random.default_rng([394, person]), HOLDER, AT, perfect=perfect)
         self.log = []                                                   # mm: shoulder, elbow, wrist off; points on the elbow
 
     def joints(self):
@@ -64,7 +64,7 @@ class Seeing:
     def action(self):
         d = self.u.sim.data
         if self.x is None or (self.steps % self.every == 0 and not self.once):
-            P, C, _ = self.eye.look(d)
+            P, C = self.eye.look(d)
             self.x = self.arm.look(P, C, self.eye)
         self.steps += 1
         self.log.append([*(1000 * np.linalg.norm(self.x - d.xpos[self.joints()], axis=1)), self.arm.seen['elbow'], self.arm.seen['upper'], self.arm.seen['fore'] + self.arm.seen['hand']])

@@ -371,7 +371,7 @@ class Cover:
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
         if w.back:
-            line = min(head_y - w.edge, goal[0, 1])
+            line = min(self.area.head_y + self.off[1] - w.edge, goal[0, 1])     # by now a camera may know better where the head is
             for _ in range(60):
                 goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                 step('back')

@@ -8,6 +8,7 @@ import numpy as np
 UPPER, FORE = 0.272, 0.276                                               # m: average person, shoulder to elbow, elbow to wrist
 R_UPPER, R_FORE, R_HAND = 0.0395, 0.030, 0.0395
 SEAT = np.array([[0.169, 0.03, 1.01], [0.36, 0.03, 0.82], [0.37, -0.245, 0.82]])      # where these are on an average person in this wheelchair, the arm half raised
+USUAL = np.array([0.03, 0.08, 0.10])                                     # m: how far from there shoulder, elbow, wrist of a person may be, roughly
 def _starts():
     """Arms of a seated person to begin the search with: upper arm 25 to 75 degrees out from hanging down, forearm to the front, up to 30 degrees up, down, in or out."""
     out = []
@@ -20,8 +21,10 @@ def _starts():
 
 
 TRUNK = ((np.array([-0.265, 0.0, 0.0]), np.array([-0.074, 0.0, 0.0]), 0.099), (np.array([-0.19, 0.0, -0.137]), np.array([-0.155, 0.0, -0.137]), 0.127))      # shoulder girdle and chest of the average person, from the left shoulder: two bars that say where the shoulder is
+THIGH = np.array([0.09, 0.03, 0.57]), np.array([0.09, -0.38, 0.57]), 0.08, 0.02      # the left leg on the seat: its points are not an arm's
 POINT, SHARE = 0.004, 0.02                                               # m, and which share of the points counts as independent
 BONE, SIZE = 0.008, 0.07                                                 # m: how far a bone is from what the size says; the spread of sizes
+JUMP = np.array([0.02, 0.04, 0.05])                                      # m: the same when it looks everywhere again
 STEP = np.array([0.004, 0.010, 0.012])                                    # m: how far shoulder, elbow, wrist may have moved since the last picture
 
 
@@ -70,7 +73,7 @@ class Arm:
         J[trunk, :3], J[trunk, 9] = -n[trunk], -np.array([0.099, 0.127])[h[trunk]]
         return r, J, who, (t1, t2)
 
-    def fit(self, P, cloth, x, before, gates):
+    def fit(self, P, cloth, x, before, gates, step=STEP):
         """``before``: the last picture's x, or None for the first."""
         for gate in gates:
             r, J, who, t = self.parts(P, x)
@@ -93,10 +96,10 @@ class Arm:
             add(np.eye(10)[9], x[9], SIZE)
             if before is None:
                 for i in range(9):
-                    add(np.eye(10)[i], x[i] - SEAT.ravel()[i], (0.03, 0.10, 0.15)[i // 3])
+                    add(np.eye(10)[i], x[i] - SEAT.ravel()[i], USUAL[i // 3])
             else:
                 for i in range(9):
-                    add(np.eye(10)[i], x[i] - before[i], STEP[i // 3])
+                    add(np.eye(10)[i], x[i] - before[i], step[i // 3])
                 add(np.eye(10)[9], x[9] - before[9], 0.003)
             x = x + np.clip(np.linalg.solve(H, b), -0.05, 0.05)
         r, J, who, t = self.parts(P, x)
@@ -128,13 +131,14 @@ class Arm:
         S = SEAT if self.x is None else self.x[:9].reshape(3, 3)
         box = ((P > S.min(0) - 0.2) & (P < S.max(0) + 0.2)).all(1)
         P = P[box]
+        P = P[_bar(P, *THIGH[:2])[2] > THIGH[2] + THIGH[3]]
         thin = len(P) // 4000 + 1
         P = P[::thin]
         cloth = cloth[::max(1, len(cloth) // 800)]
         def worth(f):
             a, no = self.agrees(eye, f[0])
-            far = (f[0][:9] - SEAT.ravel()) / np.repeat((0.03, 0.10, 0.15), 3)
-            return f[1].sum() * thin + 15.0 * a - 15.0 * (far @ far), no
+            far = (f[0][:9] - SEAT.ravel()) / np.repeat(USUAL, 3) if self.x is None else (f[0][:9] - self.x[:9]) / np.repeat(JUMP, 3)
+            return f[1].sum() * thin + 15.0 * a - 25.0 * (far @ far), no
         best = None
         if self.x is not None:
             best = self.fit(P, cloth, self.x, self.x, (0.03, 0.025, 0.02, 0.02))
@@ -142,7 +146,7 @@ class Arm:
             for slide in (-0.05, 0.05):                                  # the hand's ball laid into the forearm, or the other way round: try the wrist further in and out
                 x = best[0].copy()
                 x[6:9] += slide * (x[6:9] - x[3:6]) / np.linalg.norm(x[6:9] - x[3:6])
-                f = self.fit(P, cloth, x, None, (0.03, 0.025, 0.02, 0.02))
+                f = self.fit(P, cloth, x, self.x, (0.03, 0.025, 0.02, 0.02), JUMP)
                 a, n = worth(f)
                 if a > top + 40:
                     best, top, no = f, a, n
