@@ -60,13 +60,11 @@ class Lying:
     def __init__(self, scene):
         self.s, a = scene, scene.area
         on = getattr(a, 'goal', a.body)
-        self.low, self.x = float(a.y[on.any(axis=0)].min()), a.x[on.any(axis=1)]
+        self.low = float(a.y[on.any(axis=0)].min())
 
     def far(self):
-        """How far the front edge still is from the target's near end, m."""
-        V = self.s.sim.data.flexvert_xpos[self.s.ny - 1::self.s.ny]
-        k = np.argsort(V[:, 0])
-        return max(0.0, self.low - float(np.interp(self.x, V[k, 0], V[k, 1]).mean()))
+        """How far the front edge, from one corner to the other, still is from the target's near end, m."""
+        return float(np.maximum(0.0, self.low - self.s.sim.data.flexvert_xpos[self.s.ny - 1::self.s.ny, 1]).mean())
 
     def now(self):
         share, head = self.s.area.look()

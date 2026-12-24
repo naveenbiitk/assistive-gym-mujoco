@@ -148,17 +148,18 @@ def make(task, number, workers, n=0):
     return TwoHands(task, number, workers, n)
 
 
-def runner(pipe, number, first, task, workers):
+def runner(pipe, number, first, task, workers, keep):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
     env = make(task, number, workers, first)
     sees, does = env.observation_space.shape[0], env.action_space.shape[0]
-    seen, new = env.reset()[0], True
+    seen, new, chance, k = env.reset()[0], True, np.zeros(does), np.where(np.arange(does) < 6, keep, 0.0)
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
         rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, sees), np.float32), np.zeros((n, does), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
         for i in range(n):
-            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(does)
+            chance = rng.standard_normal(does) if new else k * chance + np.sqrt(1 - k ** 2) * rng.standard_normal(does)
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * chance
             seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
             new = over or out
             if info:
@@ -202,6 +203,8 @@ def main():
     a.add_argument('--save', type=int, default=500_000)
     a.add_argument('--task', default='sleeve on', help='or towel, blanket, bib: rl_two.py')
     a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
+    a.add_argument('--gamma', type=float, default=0.99)
+    a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
     a.add_argument('--batch', type=int, default=1024)
     a.add_argument('--epochs', type=int, default=8)
     a.add_argument('--open', type=float, default=-1.25, help='two robots: how far the seventh number starts from opening the hands')
@@ -224,7 +227,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -282,7 +285,7 @@ def main():
             return True
 
     envs = Processes()
-    envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=0.99)
+    envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=a.gamma)
 
     class Log(BaseCallback):
         def __init__(self):
@@ -301,6 +304,7 @@ def main():
             last, n = self.ends[-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
+                       now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
                        length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
@@ -318,7 +322,7 @@ def main():
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
         return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
 
-    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=3e-4, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
     if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
         with torch.no_grad():
