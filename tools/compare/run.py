@@ -116,6 +116,7 @@ def main():
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
+    a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: only 'wrong=0.04', every method is told the arm this far off (m), from the same start")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
@@ -130,6 +131,7 @@ def main():
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
+    os.environ['ASSISTIVE_SCENE'] = a.scene
     assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in a.methods.split(';')), 'sleeve on: only wrong=, and not for the simple controllers'
     os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' else ''
     note, made, have = a.out + '.txt', made_by(a.task, a.final, a.sizes), set()
@@ -143,9 +145,9 @@ def main():
         assert all((r['task'], r['sizes'], r['more'], r['step']) == (a.task, a.sizes, a.more, a.step) for r in R), 'the rows in this file are of something else'
         have = {key_of(r['task'], r['method'], r['cond'], r['person']) for r in R}
     before = json.load(open(note)) if os.path.exists(note) else []
-    assert not (a.final and before) or all(b[k] == made[k] for b in before for k in ('commit', 'machine', 'mujoco', 'friction', 'body')), 'the rows so far were made by other code or on another machine'
+    assert not (a.final and before) or all(b[k] == made[k] for b in before for k in ('commit', 'machine', 'mujoco', 'friction', 'body')) and all(b.get('scene', '') == a.scene for b in before), 'the rows so far were made by other code or on another machine'
     with open(note, 'w') as f:
-        json.dump([*before, dict(made, task=a.task, methods=a.methods, people=a.people, sizes=a.sizes, start=a.start, more=a.more, step=a.step, rows_before=len(have))], f, indent=1)
+        json.dump([*before, dict(made, task=a.task, methods=a.methods, people=a.people, sizes=a.sizes, start=a.start, scene=a.scene, more=a.more, step=a.step, rows_before=len(have))], f, indent=1)
     n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
     J = [[j for j in some if key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1]) not in have and (not a.conds or j[2] in a.conds.split(';'))] for some in jobs_of(a.task, a.methods.split(';'), people)]
     if a.sizes == 'real' and a.task.startswith('sleeve'):               # every person is a scene of their own: all methods of a person together
