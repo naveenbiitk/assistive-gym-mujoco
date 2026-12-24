@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"stiffest askew,hoop=90,side",around,446015,Baxter,small,1,1,0.649,5.71,5.71,0.0,300,103,male,38.7,,13.8
+on,"stiffest askew,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.647,7.51,7.51,0.0,300,123,male,43.0,,17.1
+on,"stiffest askew,hoop=90,side",around,446000,Baxter,posture-,1,0,0.281,7.27,7.27,0.0,300,129,male,43.0,,18.4
+on,"stiffest askew,hoop=90,side",around,446010,Baxter,nominal,1,1,0.683,6.16,6.16,0.0,300,104,male,43.0,,25.9
+on,"stiffest askew,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.675,3.39,3.39,0.0,300,83,female,35.5,,15.0
+on,"stiffest askew,hoop=90,side",around,446011,Jaco,nominal,1,1,0.646,5.29,5.29,0.0,300,123,male,43.0,,13.9
+on,"stiffest askew,hoop=90,side",around,446001,Jaco,posture-,1,1,0.66,4.86,4.86,0.0,300,107,male,43.0,,18.1
+on,"stiffest askew,hoop=90,side",around,446012,PR2,nominal,1,1,0.653,1.44,1.44,0.0,300,135,female,35.5,,11.7
+on,"stiffest askew,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.669,2.78,2.78,0.0,300,87,female,35.5,,15.9
+on,"stiffest askew,hoop=90,side",around,446016,Jaco,small,1,1,0.676,4.77,4.77,0.0,300,109,female,31.9,,21.8
+on,"stiffest askew,hoop=90,side",around,446002,PR2,posture-,1,1,0.668,3.23,3.23,0.0,300,109,female,35.5,,17.4
+on,"stiffest askew,hoop=90,side",around,446017,PR2,small,1,1,0.655,2.21,2.21,0.0,300,97,female,31.9,,15.6
+on,"stiffest askew,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.683,4.33,4.33,0.0,300,84,male,43.0,,18.7
+on,"stiffest askew,hoop=90,side",around,446003,Panda,posture-,1,1,0.655,3.86,3.86,0.0,300,112,female,35.5,,18.2
+on,"stiffest askew,hoop=90,side",around,446018,Panda,small,1,1,0.661,7.3,7.3,0.0,300,131,male,38.7,,18.7
+on,"stiffest askew,hoop=90,side",around,446013,Panda,nominal,1,1,0.712,3.87,3.87,0.0,300,121,male,43.0,,37.8
+on,"stiffest askew,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.669,4.64,4.64,0.0,300,126,male,43.0,,13.9
+on,"stiffest askew,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.646,7.34,7.34,0.0,300,165,male,43.0,,26.0
+on,"stiffest askew,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.691,4.22,4.22,0.0,300,108,female,35.5,,14.8
+on,"stiffest askew,hoop=90,side",around,446019,Sawyer,small,1,1,0.677,4.21,4.21,0.0,300,126,male,38.7,,11.8

@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"cotton,hoop=90,side,friction=0.6",around,446015,Baxter,small,1,1,0.674,4.02,4.02,0.0,300,79,male,38.7,,20.8
+on,"cotton,hoop=90,side,friction=0.6",around,446000,Baxter,posture-,1,0,0.206,6.92,6.92,0.0,300,111,male,43.0,,20.8
+on,"cotton,hoop=90,side,friction=0.6",around,446005,Baxter,elbow bends mid-pull,1,1,0.655,7.62,7.62,0.0,300,122,male,43.0,,26.8
+on,"cotton,hoop=90,side,friction=0.6",around,446010,Baxter,nominal,1,1,0.667,3.3,3.3,0.0,300,92,male,43.0,,49.8
+on,"cotton,hoop=90,side,friction=0.6",around,446006,Jaco,elbow bends mid-pull,1,1,0.697,7.15,7.15,0.0,300,85,female,35.5,,44.0
+on,"cotton,hoop=90,side,friction=0.6",around,446011,Jaco,nominal,1,1,0.638,6.95,6.95,0.0,300,151,male,43.0,,44.1
+on,"cotton,hoop=90,side,friction=0.6",around,446001,Jaco,posture-,1,1,0.657,4.35,4.35,0.0,300,95,male,43.0,,39.6
+on,"cotton,hoop=90,side,friction=0.6",around,446016,Jaco,small,1,1,0.688,5.47,5.47,0.0,300,106,female,31.9,,36.9
+on,"cotton,hoop=90,side,friction=0.6",around,446012,PR2,nominal,1,1,0.683,2.91,2.91,0.0,300,137,female,35.5,,32.9
+on,"cotton,hoop=90,side,friction=0.6",around,446007,PR2,elbow bends mid-pull,1,1,0.625,3.39,3.39,0.0,300,86,female,35.5,,33.2
+on,"cotton,hoop=90,side,friction=0.6",around,446002,PR2,posture-,1,1,0.68,3.39,3.39,0.0,300,95,female,35.5,,38.5
+on,"cotton,hoop=90,side,friction=0.6",around,446017,PR2,small,1,1,0.682,1.57,1.57,0.0,300,93,female,31.9,,32.4
+on,"cotton,hoop=90,side,friction=0.6",around,446008,Panda,elbow bends mid-pull,1,1,0.657,7.62,7.62,0.0,300,84,male,43.0,,41.4
+on,"cotton,hoop=90,side,friction=0.6",around,446003,Panda,posture-,1,1,0.672,2.32,2.32,0.0,300,81,female,35.5,,40.7
+on,"cotton,hoop=90,side,friction=0.6",around,446018,Panda,small,1,1,0.672,6.36,6.36,0.0,300,119,male,38.7,,41.9
+on,"cotton,hoop=90,side,friction=0.6",around,446013,Panda,nominal,1,1,0.669,5.26,5.26,0.0,300,125,male,43.0,,84.5
+on,"cotton,hoop=90,side,friction=0.6",around,446004,Sawyer,posture-,1,1,0.652,3.33,3.33,0.0,300,89,female,35.5,,28.4
+on,"cotton,hoop=90,side,friction=0.6",around,446014,Sawyer,nominal,1,1,0.673,5.05,5.05,0.0,300,122,male,43.0,,45.8
+on,"cotton,hoop=90,side,friction=0.6",around,446009,Sawyer,elbow bends mid-pull,1,1,0.657,6.85,6.85,0.0,300,115,male,43.0,,60.9
+on,"cotton,hoop=90,side,friction=0.6",around,446019,Sawyer,small,1,1,0.665,6.84,6.84,0.0,300,125,male,38.7,,21.2

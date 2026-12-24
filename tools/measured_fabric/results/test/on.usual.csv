@@ -1,0 +1,101 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,usual,script,518035,Baxter,elbow bends mid-pull,1,0,0.718,11.35,11.35,0.0,300,110,male,43.0,,11.7
+on,usual,script,518095,Baxter,elbow bends mid-pull,1,1,0.749,9.02,9.02,0.0,300,123,female,35.5,,13.0
+on,usual,script,518005,Baxter,elbow bends mid-pull,1,0,0.454,9.6,9.6,0.0,300,136,male,43.0,,13.1
+on,usual,script,518065,Baxter,elbow bends mid-pull,1,1,0.757,9.76,9.76,0.0,300,110,male,43.0,,13.8
+on,usual,script,518020,Baxter,large,1,1,0.7,6.27,6.27,0.0,300,125,male,47.3,,7.9
+on,usual,script,518010,Baxter,nominal,1,1,0.704,4.28,4.28,0.0,300,124,male,43.0,,6.0
+on,usual,script,518050,Baxter,large,1,1,0.692,4.78,4.78,0.0,300,135,male,47.3,,7.1
+on,usual,script,518080,Baxter,large,1,1,0.714,6.0,6.0,0.0,300,144,male,47.3,,9.8
+on,usual,script,518070,Baxter,nominal,1,1,0.704,5.28,5.28,0.0,300,162,male,43.0,,6.4
+on,usual,script,518040,Baxter,nominal,1,0,0.0,44.85,8.96,42.36,300,137,female,35.5,,6.8
+on,usual,script,518025,Baxter,posture+,1,1,0.684,4.45,4.45,0.0,300,123,female,35.5,,7.5
+on,usual,script,518055,Baxter,posture+,1,1,0.683,3.91,3.91,0.0,300,124,female,35.5,,6.7
+on,usual,script,518085,Baxter,posture+,1,1,0.681,4.46,4.46,0.0,300,125,female,35.5,,8.2
+on,usual,script,518030,Baxter,posture-,1,1,0.711,9.9,9.9,0.0,300,109,male,43.0,,9.6
+on,usual,script,518000,Baxter,posture-,1,1,0.909,9.14,9.14,0.0,300,113,male,43.0,,12.3
+on,usual,script,518060,Baxter,posture-,1,1,0.777,9.82,9.82,0.0,300,111,male,43.0,,11.8
+on,usual,script,518015,Baxter,small,1,1,0.679,1.18,1.18,0.0,300,124,female,31.9,,4.9
+on,usual,script,518045,Baxter,small,1,1,0.682,1.19,1.19,0.0,300,143,female,31.9,,4.9
+on,usual,script,518090,Baxter,posture-,1,1,0.732,6.93,6.93,0.0,300,108,female,35.5,,10.3
+on,usual,script,518075,Baxter,small,1,1,0.681,1.89,1.89,0.0,300,124,female,31.9,,5.6
+on,usual,script,518006,Jaco,elbow bends mid-pull,1,1,0.724,8.67,8.67,0.0,300,110,male,43.0,,12.3
+on,usual,script,518066,Jaco,elbow bends mid-pull,1,1,0.714,7.79,7.79,0.0,300,113,female,35.5,,10.4
+on,usual,script,518036,Jaco,elbow bends mid-pull,1,1,0.738,8.49,8.49,0.0,300,110,male,43.0,,11.4
+on,usual,script,518096,Jaco,elbow bends mid-pull,1,1,0.677,5.63,5.63,0.0,300,124,female,35.5,,11.6
+on,usual,script,518051,Jaco,large,1,1,0.687,3.08,3.08,0.0,300,143,female,39.1,,7.4
+on,usual,script,518011,Jaco,nominal,1,1,0.675,2.73,2.73,0.0,300,123,female,35.5,,7.7
+on,usual,script,518081,Jaco,large,1,0,0.722,10.04,10.04,0.0,300,112,male,47.3,,11.8
+on,usual,script,518021,Jaco,large,1,1,0.673,4.63,4.63,0.0,300,125,male,47.3,,13.1
+on,usual,script,518041,Jaco,nominal,1,1,0.687,4.17,4.17,0.0,300,115,male,43.0,,10.5
+on,usual,script,518071,Jaco,nominal,1,1,0.682,1.81,1.81,0.0,300,124,female,35.5,,7.4
+on,usual,script,518056,Jaco,posture+,1,1,0.674,1.66,1.66,0.0,300,112,female,35.5,,7.1
+on,usual,script,518026,Jaco,posture+,1,1,0.664,3.61,3.61,0.0,300,113,male,43.0,,8.1
+on,usual,script,518086,Jaco,posture+,1,1,0.788,5.2,5.2,0.0,300,171,male,43.0,,9.3
+on,usual,script,518031,Jaco,posture-,1,1,0.913,6.99,6.99,0.0,300,106,female,35.5,,11.3
+on,usual,script,518061,Jaco,posture-,1,1,0.758,8.32,8.32,0.0,300,115,female,35.5,,13.2
+on,usual,script,518001,Jaco,posture-,1,0,0.718,58.9,9.11,50.43,300,108,male,43.0,,15.3
+on,usual,script,518091,Jaco,posture-,1,1,0.736,7.9,7.9,0.0,300,114,female,35.5,,10.5
+on,usual,script,518016,Jaco,small,1,1,0.707,2.0,2.0,0.0,300,114,female,31.9,,7.6
+on,usual,script,518046,Jaco,small,1,1,0.667,1.25,1.25,0.0,300,124,female,31.9,,7.7
+on,usual,script,518076,Jaco,small,1,1,0.677,0.81,0.81,0.0,300,111,female,31.9,,7.8
+on,usual,script,518097,PR2,elbow bends mid-pull,1,1,0.81,5.26,5.26,0.0,300,112,female,35.5,,7.3
+on,usual,script,518007,PR2,elbow bends mid-pull,1,1,0.716,5.8,5.8,0.0,300,112,female,35.5,,12.1
+on,usual,script,518067,PR2,elbow bends mid-pull,1,1,0.744,8.68,8.68,0.0,300,114,male,43.0,,9.6
+on,usual,script,518037,PR2,elbow bends mid-pull,1,1,0.703,7.69,7.69,0.0,300,115,male,43.0,,12.6
+on,usual,script,518022,PR2,large,1,1,0.684,4.57,4.57,0.0,300,134,male,47.3,,7.4
+on,usual,script,518012,PR2,nominal,1,1,0.691,1.05,1.05,0.0,300,114,female,35.5,,6.8
+on,usual,script,518052,PR2,large,1,1,0.715,7.94,7.94,0.0,300,134,male,47.3,,8.4
+on,usual,script,518082,PR2,large,1,1,0.755,7.68,7.68,0.0,300,153,male,47.3,,9.0
+on,usual,script,518072,PR2,nominal,1,1,0.668,1.28,1.28,0.0,300,124,female,35.5,,6.6
+on,usual,script,518057,PR2,posture+,1,1,0.68,3.49,3.49,0.0,300,124,female,35.5,,6.1
+on,usual,script,518027,PR2,posture+,1,1,0.668,5.76,5.76,0.0,300,124,male,43.0,,8.5
+on,usual,script,518042,PR2,nominal,1,1,0.686,3.79,3.79,0.0,300,125,female,35.5,,11.3
+on,usual,script,518087,PR2,posture+,1,1,0.668,2.79,2.79,0.0,300,125,male,43.0,,6.2
+on,usual,script,518062,PR2,posture-,1,1,0.732,8.97,8.97,0.0,300,112,male,43.0,,8.1
+on,usual,script,518002,PR2,posture-,1,1,0.773,8.79,8.79,0.0,300,208,male,43.0,,10.7
+on,usual,script,518032,PR2,posture-,1,1,0.706,8.94,8.94,0.0,300,109,male,43.0,,9.9
+on,usual,script,518092,PR2,posture-,1,1,0.745,9.41,9.41,0.0,300,112,female,35.5,,10.5
+on,usual,script,518017,PR2,small,1,1,0.686,1.39,1.39,0.0,300,124,male,38.7,,6.3
+on,usual,script,518077,PR2,small,1,1,0.657,2.89,2.89,0.0,300,134,male,38.7,,5.7
+on,usual,script,518047,PR2,small,1,1,0.699,2.93,2.93,0.0,300,125,male,38.7,,6.7
+on,usual,script,518068,Panda,elbow bends mid-pull,1,1,0.716,7.26,7.26,0.0,300,109,male,43.0,,10.5
+on,usual,script,518008,Panda,elbow bends mid-pull,1,1,0.739,8.51,8.51,0.0,300,116,male,43.0,,12.1
+on,usual,script,518038,Panda,elbow bends mid-pull,1,0,0.383,9.66,9.66,0.0,300,155,male,43.0,,13.1
+on,usual,script,518098,Panda,elbow bends mid-pull,1,1,0.732,8.92,8.92,0.0,300,114,male,43.0,,13.9
+on,usual,script,518053,Panda,large,1,1,0.662,4.02,4.02,0.0,300,124,female,39.1,,8.3
+on,usual,script,518023,Panda,large,1,1,0.673,4.22,4.22,0.0,300,134,male,47.3,,9.9
+on,usual,script,518013,Panda,nominal,1,1,0.718,2.85,2.85,0.0,300,123,female,35.5,,6.0
+on,usual,script,518083,Panda,large,1,1,0.686,2.04,2.04,0.0,300,124,female,39.1,,8.0
+on,usual,script,518073,Panda,nominal,1,1,0.677,3.73,3.73,0.0,300,143,female,35.5,,8.5
+on,usual,script,518043,Panda,nominal,1,1,0.712,4.15,4.15,0.0,300,124,male,43.0,,10.8
+on,usual,script,518028,Panda,posture+,1,0,0.666,26.56,2.68,25.69,300,163,male,43.0,,10.6
+on,usual,script,518058,Panda,posture+,1,0,0.279,39.88,5.6,35.16,300,144,male,43.0,,11.5
+on,usual,script,518088,Panda,posture+,1,0,0.666,92.49,4.12,91.86,300,203,male,43.0,,9.7
+on,usual,script,518003,Panda,posture-,1,1,0.704,8.45,8.45,0.0,300,114,male,43.0,,11.7
+on,usual,script,518033,Panda,posture-,1,0,0.71,65.65,7.02,59.17,300,128,female,35.5,,10.9
+on,usual,script,518063,Panda,posture-,1,1,0.731,9.01,9.01,0.0,300,107,male,43.0,,10.4
+on,usual,script,518048,Panda,small,1,1,0.679,1.49,1.49,0.0,300,124,female,31.9,,6.2
+on,usual,script,518093,Panda,posture-,1,0,0.717,46.64,10.11,39.27,300,106,female,35.5,,9.9
+on,usual,script,518018,Panda,small,1,1,0.672,2.41,2.41,0.0,300,124,male,38.7,,8.2
+on,usual,script,518078,Panda,small,1,1,0.693,1.72,1.72,0.0,300,124,male,38.7,,7.9
+on,usual,script,518009,Sawyer,elbow bends mid-pull,1,0,0.234,7.66,7.66,0.0,300,149,male,43.0,,7.2
+on,usual,script,518039,Sawyer,elbow bends mid-pull,1,1,0.667,8.05,8.05,0.0,300,112,male,43.0,,11.0
+on,usual,script,518099,Sawyer,elbow bends mid-pull,1,1,0.745,7.08,7.08,0.0,300,113,female,35.5,,9.6
+on,usual,script,518069,Sawyer,elbow bends mid-pull,1,0,0.456,9.49,9.49,0.0,300,251,male,43.0,,12.2
+on,usual,script,518024,Sawyer,large,1,1,0.716,4.88,4.88,0.0,300,123,male,47.3,,9.4
+on,usual,script,518084,Sawyer,large,1,0,0.679,24.88,5.53,20.63,300,123,male,47.3,,6.6
+on,usual,script,518014,Sawyer,nominal,1,1,0.686,0.76,0.76,0.0,300,153,female,35.5,,5.1
+on,usual,script,518054,Sawyer,large,1,1,0.675,3.08,3.08,0.0,300,113,female,39.1,,8.3
+on,usual,script,518044,Sawyer,nominal,1,1,0.709,4.57,4.57,0.0,300,124,male,43.0,,7.5
+on,usual,script,518029,Sawyer,posture+,1,1,0.698,4.12,4.12,0.0,300,125,female,35.5,,6.9
+on,usual,script,518059,Sawyer,posture+,1,1,0.682,4.25,4.25,0.0,300,134,female,35.5,,6.9
+on,usual,script,518074,Sawyer,nominal,1,1,0.61,9.58,9.58,0.0,300,213,male,43.0,,8.2
+on,usual,script,518034,Sawyer,posture-,1,1,0.697,8.0,8.0,0.0,300,111,male,43.0,,9.2
+on,usual,script,518004,Sawyer,posture-,1,1,0.716,9.16,9.16,0.0,300,120,male,43.0,,9.8
+on,usual,script,518064,Sawyer,posture-,1,1,0.75,9.51,9.51,0.0,300,111,male,43.0,,9.9
+on,usual,script,518089,Sawyer,posture+,1,1,0.669,4.9,4.9,0.0,300,134,male,43.0,,18.0
+on,usual,script,518094,Sawyer,posture-,1,1,0.842,6.3,6.3,0.0,300,115,female,35.5,,7.0
+on,usual,script,518019,Sawyer,small,1,1,0.689,2.68,2.68,0.0,300,124,male,38.7,,8.6
+on,usual,script,518049,Sawyer,small,1,1,0.694,1.85,1.85,0.0,300,124,female,31.9,,8.7
+on,usual,script,518079,Sawyer,small,1,1,0.697,2.02,2.02,0.0,300,114,male,38.7,,5.4

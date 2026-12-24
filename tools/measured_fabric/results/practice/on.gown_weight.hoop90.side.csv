@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"gown weight,hoop=90,side",around,446015,Baxter,small,1,1,0.602,6.23,6.23,0.0,300,102,male,38.7,,29.0
+on,"gown weight,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.603,6.17,6.17,0.0,300,116,male,43.0,,34.7
+on,"gown weight,hoop=90,side",around,446000,Baxter,posture-,1,0,0.292,6.41,6.41,0.0,300,110,male,43.0,,45.7
+on,"gown weight,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.665,4.24,4.24,0.0,300,83,female,35.5,,33.4
+on,"gown weight,hoop=90,side",around,446010,Baxter,nominal,1,1,0.667,4.5,4.5,0.0,300,122,male,43.0,,62.9
+on,"gown weight,hoop=90,side",around,446011,Jaco,nominal,1,1,0.662,4.59,4.59,0.0,300,120,male,43.0,,31.5
+on,"gown weight,hoop=90,side",around,446001,Jaco,posture-,1,1,0.666,3.57,3.57,0.0,300,96,male,43.0,,31.8
+on,"gown weight,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.654,2.53,2.53,0.0,300,84,female,35.5,,16.6
+on,"gown weight,hoop=90,side",around,446016,Jaco,small,1,1,0.641,4.58,4.58,0.0,300,107,female,31.9,,24.9
+on,"gown weight,hoop=90,side",around,446012,PR2,nominal,1,1,0.674,2.22,2.22,0.0,300,138,female,35.5,,21.7
+on,"gown weight,hoop=90,side",around,446017,PR2,small,1,1,0.67,1.04,1.04,0.0,300,91,female,31.9,,24.9
+on,"gown weight,hoop=90,side",around,446002,PR2,posture-,1,1,0.65,2.15,2.15,0.0,300,77,female,35.5,,29.6
+on,"gown weight,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.676,2.53,2.53,0.0,300,99,male,43.0,,39.3
+on,"gown weight,hoop=90,side",around,446018,Panda,small,1,0,0.588,8.87,8.87,0.0,300,122,male,38.7,,28.0
+on,"gown weight,hoop=90,side",around,446003,Panda,posture-,1,1,0.658,1.98,1.98,0.0,300,100,female,35.5,,36.6
+on,"gown weight,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.656,2.45,2.45,0.0,300,96,male,43.0,,28.6
+on,"gown weight,hoop=90,side",around,446013,Panda,nominal,1,1,0.656,1.85,1.85,0.0,300,102,male,43.0,,78.9
+on,"gown weight,hoop=90,side",around,446004,Sawyer,posture-,1,0,0.592,6.22,6.22,0.0,300,107,female,35.5,,26.9
+on,"gown weight,hoop=90,side",around,446019,Sawyer,small,1,1,0.676,2.53,2.53,0.0,300,125,male,38.7,,13.6
+on,"gown weight,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.638,7.04,7.04,0.0,300,155,male,43.0,,26.1

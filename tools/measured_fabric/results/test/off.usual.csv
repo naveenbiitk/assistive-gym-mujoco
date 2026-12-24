@@ -1,0 +1,101 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+off,usual,script,518010,Baxter,bent,1,1,0,1.07,1.07,0.0,274,0.693,,,,11.0
+off,usual,script,518050,Baxter,bent,1,1,0,3.11,3.11,0.0,289,0.678,,,,12.8
+off,usual,script,518030,Baxter,bent,1,1,0,2.71,2.71,0.0,273,0.707,,,,13.2
+off,usual,script,518070,Baxter,bent,1,1,0,9.69,9.69,0.0,344,0.77,,,,19.2
+off,usual,script,518015,Baxter,bent and low,1,1,0,1.08,1.08,0.0,235,0.689,,,,11.4
+off,usual,script,518035,Baxter,bent and low,0,1,0,0.36,0.36,0.0,370,0.0,,,,12.9
+off,usual,script,518090,Baxter,bent,1,1,0,1.37,1.37,0.0,335,0.827,,,,15.1
+off,usual,script,518055,Baxter,bent and low,1,1,0,5.85,5.85,0.0,285,0.805,,,,14.4
+off,usual,script,518095,Baxter,bent and low,1,1,0,6.97,6.97,0.0,274,0.676,,,,11.0
+off,usual,script,518075,Baxter,bent and low,1,1,0,4.44,4.44,0.0,304,0.75,,,,13.9
+off,usual,script,518025,Baxter,low,1,1,0,7.06,7.06,0.0,258,0.746,,,,10.8
+off,usual,script,518005,Baxter,low,1,1,0,2.63,2.63,0.0,312,0.778,,,,23.1
+off,usual,script,518045,Baxter,low,1,1,0,2.27,2.27,0.0,278,0.818,,,,12.4
+off,usual,script,518085,Baxter,low,1,1,0,4.62,4.62,0.0,266,0.674,,,,12.0
+off,usual,script,518065,Baxter,low,1,1,0,1.89,1.89,0.0,267,0.737,,,,22.3
+off,usual,script,518020,Baxter,same,1,1,0,1.34,1.34,0.0,260,0.678,,,,11.0
+off,usual,script,518000,Baxter,same,1,1,0,1.96,1.96,0.0,279,0.743,,,,16.1
+off,usual,script,518060,Baxter,same,1,1,0,1.53,1.53,0.0,233,0.798,,,,11.7
+off,usual,script,518080,Baxter,same,1,1,0,1.58,1.58,0.0,274,0.672,,,,13.0
+off,usual,script,518011,Jaco,bent,1,1,0,2.07,2.07,0.0,226,0.676,,,,9.7
+off,usual,script,518040,Baxter,same,1,0,0,13.68,13.68,0.0,371,0.608,,,,24.9
+off,usual,script,518051,Jaco,bent,1,1,0,1.35,1.35,0.0,258,0.669,,,,9.5
+off,usual,script,518031,Jaco,bent,1,0,0,10.15,10.15,0.0,281,0.679,,,,12.2
+off,usual,script,518071,Jaco,bent,1,1,0,2.04,2.04,0.0,275,0.702,,,,10.1
+off,usual,script,518016,Jaco,bent and low,1,1,0,1.15,1.15,0.0,265,0.668,,,,11.1
+off,usual,script,518056,Jaco,bent and low,1,1,0,5.28,5.28,0.0,287,0.709,,,,10.5
+off,usual,script,518091,Jaco,bent,1,1,0,0.79,0.79,0.0,274,0.663,,,,14.7
+off,usual,script,518036,Jaco,bent and low,1,1,0,3.76,3.76,0.0,294,0.521,,,,14.4
+off,usual,script,518026,Jaco,low,1,1,0,1.3,1.3,0.0,258,0.699,,,,8.6
+off,usual,script,518006,Jaco,low,1,1,0,2.38,2.38,0.0,315,0.794,,,,11.7
+off,usual,script,518096,Jaco,bent and low,1,1,0,6.0,6.0,0.0,276,0.686,,,,12.9
+off,usual,script,518076,Jaco,bent and low,1,1,0,6.98,6.98,0.0,295,0.63,,,,16.4
+off,usual,script,518046,Jaco,low,1,1,0,1.76,1.76,0.0,255,0.674,,,,10.2
+off,usual,script,518086,Jaco,low,1,1,0,1.73,1.73,0.0,297,0.674,,,,10.1
+off,usual,script,518066,Jaco,low,1,1,0,2.47,2.47,0.0,257,0.69,,,,10.9
+off,usual,script,518001,Jaco,same,1,1,0,0.98,0.98,0.0,233,0.696,,,,9.6
+off,usual,script,518021,Jaco,same,1,1,0,0.92,0.92,0.0,245,0.697,,,,8.9
+off,usual,script,518061,Jaco,same,1,1,0,0.65,0.65,0.0,238,0.714,,,,11.5
+off,usual,script,518041,Jaco,same,1,1,0,0.98,0.98,0.0,248,0.728,,,,13.9
+off,usual,script,518081,Jaco,same,1,1,0,1.94,1.94,0.0,300,0.791,,,,16.3
+off,usual,script,518012,PR2,bent,1,1,0,0.68,0.68,0.0,276,0.647,,,,10.7
+off,usual,script,518032,PR2,bent,1,0,2,1.27,1.27,0.0,432,0.699,,,,12.4
+off,usual,script,518052,PR2,bent,1,1,0,0.59,0.59,0.0,243,0.501,,,,12.2
+off,usual,script,518072,PR2,bent,1,1,0,0.8,0.8,0.0,273,0.633,,,,14.0
+off,usual,script,518092,PR2,bent,1,1,0,2.0,2.0,0.0,287,0.752,,,,17.9
+off,usual,script,518017,PR2,bent and low,1,1,0,1.04,1.04,0.0,290,0.699,,,,12.8
+off,usual,script,518037,PR2,bent and low,1,1,0,1.15,1.15,0.0,282,0.553,,,,14.8
+off,usual,script,518057,PR2,bent and low,1,1,0,5.23,5.23,0.0,268,0.693,,,,10.7
+off,usual,script,518077,PR2,bent and low,1,1,0,3.08,3.08,0.0,292,0.913,,,,11.9
+off,usual,script,518097,PR2,bent and low,1,1,0,7.32,7.32,0.0,312,0.75,,,,14.5
+off,usual,script,518007,PR2,low,1,1,0,3.4,3.4,0.0,262,0.79,,,,13.5
+off,usual,script,518027,PR2,low,1,1,0,3.06,3.06,0.0,317,0.822,,,,17.9
+off,usual,script,518047,PR2,low,1,0,4,2.1,2.1,0.0,416,0.681,,,,15.4
+off,usual,script,518067,PR2,low,1,1,0,1.13,1.13,0.0,240,0.696,,,,18.8
+off,usual,script,518002,PR2,same,1,1,0,1.33,1.33,0.0,241,0.727,,,,9.9
+off,usual,script,518022,PR2,same,1,1,0,2.32,2.32,0.0,262,0.673,,,,10.7
+off,usual,script,518087,PR2,low,1,0,9,8.85,8.85,0.0,473,0.487,,,,21.8
+off,usual,script,518042,PR2,same,1,1,0,0.91,0.91,0.0,199,0.753,,,,9.1
+off,usual,script,518082,PR2,same,1,1,0,2.3,2.3,0.0,269,0.67,,,,10.0
+off,usual,script,518013,Panda,bent,1,1,0,2.06,2.06,0.0,252,0.432,,,,10.4
+off,usual,script,518033,Panda,bent,1,1,0,2.02,2.02,0.0,252,0.675,,,,8.2
+off,usual,script,518062,PR2,same,1,1,0,2.47,2.47,0.0,281,0.749,,,,18.7
+off,usual,script,518093,Panda,bent,1,1,0,1.73,1.73,0.0,262,0.676,,,,8.7
+off,usual,script,518073,Panda,bent,1,1,0,1.43,1.43,0.0,280,0.682,,,,9.7
+off,usual,script,518053,Panda,bent,1,1,0,4.45,4.45,0.0,372,0.542,,,,12.3
+off,usual,script,518018,Panda,bent and low,1,1,0,1.35,1.35,0.0,316,0.697,,,,11.1
+off,usual,script,518078,Panda,bent and low,1,1,0,7.42,7.42,0.0,263,0.669,,,,12.1
+off,usual,script,518058,Panda,bent and low,0,1,0,4.75,4.75,0.0,224,0.373,,,,12.7
+off,usual,script,518038,Panda,bent and low,0,1,0,5.76,5.76,0.0,264,0.386,,,,15.4
+off,usual,script,518098,Panda,bent and low,1,1,0,1.59,1.59,0.0,293,0.697,,,,17.1
+off,usual,script,518028,Panda,low,1,1,0,1.62,1.62,0.0,252,0.677,,,,9.5
+off,usual,script,518008,Panda,low,1,1,0,1.55,1.55,0.0,307,0.695,,,,10.6
+off,usual,script,518048,Panda,low,1,1,0,1.68,1.68,0.0,290,0.682,,,,9.5
+off,usual,script,518068,Panda,low,1,1,0,2.02,2.02,0.0,264,0.692,,,,9.2
+off,usual,script,518003,Panda,same,0,1,0,2.51,2.51,0.0,227,0.398,,,,14.5
+off,usual,script,518023,Panda,same,1,0,0,19.74,7.54,16.72,271,0.716,,,,14.1
+off,usual,script,518088,Panda,low,1,0,0,49.85,3.23,49.57,418,0.851,,,,20.3
+off,usual,script,518043,Panda,same,1,1,0,9.44,9.44,0.0,237,0.686,,,,12.9
+off,usual,script,518063,Panda,same,1,1,0,3.31,3.31,0.0,245,0.706,,,,12.1
+off,usual,script,518083,Panda,same,1,1,0,3.31,3.31,0.0,262,0.442,,,,13.9
+off,usual,script,518014,Sawyer,bent,1,1,0,2.77,2.77,0.0,318,0.773,,,,10.3
+off,usual,script,518034,Sawyer,bent,1,1,0,7.99,7.99,0.0,310,0.492,,,,14.7
+off,usual,script,518094,Sawyer,bent,1,1,0,1.75,1.75,0.0,269,0.681,,,,8.2
+off,usual,script,518054,Sawyer,bent,1,1,0,1.09,1.09,0.0,278,0.782,,,,13.8
+off,usual,script,518019,Sawyer,bent and low,1,0,0,17.26,17.26,0.0,273,0.782,,,,16.5
+off,usual,script,518039,Sawyer,bent and low,1,1,0,3.03,3.03,0.0,287,0.83,,,,14.1
+off,usual,script,518074,Sawyer,bent,1,1,0,9.76,9.76,0.0,332,0.514,,,,22.6
+off,usual,script,518059,Sawyer,bent and low,1,1,0,6.59,6.59,0.0,274,0.589,,,,17.0
+off,usual,script,518099,Sawyer,bent and low,1,1,0,1.22,1.22,0.0,265,0.753,,,,10.4
+off,usual,script,518079,Sawyer,bent and low,1,1,0,2.57,2.57,0.0,286,0.779,,,,16.2
+off,usual,script,518009,Sawyer,low,0,0,9,9.67,9.67,0.0,560,0.0,,,,19.7
+off,usual,script,518029,Sawyer,low,1,1,0,2.5,2.5,0.0,264,0.745,,,,15.2
+off,usual,script,518049,Sawyer,low,1,1,0,1.45,1.45,0.0,287,0.734,,,,13.4
+off,usual,script,518069,Sawyer,low,1,1,0,1.66,1.66,0.0,250,0.664,,,,10.5
+off,usual,script,518004,Sawyer,same,1,1,0,0.71,0.71,0.0,232,0.702,,,,14.3
+off,usual,script,518044,Sawyer,same,1,1,0,0.82,0.82,0.0,244,0.677,,,,11.4
+off,usual,script,518024,Sawyer,same,1,1,0,1.15,1.15,0.0,258,0.73,,,,13.6
+off,usual,script,518089,Sawyer,low,0,0,0,46.39,11.5,36.36,452,0.0,,,,23.5
+off,usual,script,518084,Sawyer,same,1,1,0,2.61,2.61,0.0,253,0.69,,,,9.8
+off,usual,script,518064,Sawyer,same,1,1,0,0.99,0.99,0.0,243,0.682,,,,12.4

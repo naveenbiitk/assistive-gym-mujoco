@@ -44,3 +44,43 @@ on,"cotton,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.668,4.84,4.84,0.0,3
 on,"cotton,hoop=90,side",around,446029,Sawyer,posture+,1,1,0.671,7.5,7.5,0.0,300,123,female,35.5,,21.0
 on,"cotton,hoop=90,side",around,446034,Sawyer,posture-,1,1,0.653,3.14,3.14,0.0,300,98,female,35.5,,14.8
 on,"cotton,hoop=90,side",around,446019,Sawyer,small,1,1,0.67,6.48,6.48,0.0,300,126,male,38.7,,14.5
+on,"cotton,hoop=90,side",around|wrist=1,446005,Baxter,elbow bends mid-pull,1,0,0.678,39.52,39.52,0.0,300,101,male,43.0,,17.0
+on,"cotton,hoop=90,side",around|wrist=1,446020,Baxter,large,1,0,0.0,21.03,21.03,0.0,300,110,female,39.1,,17.6
+on,"cotton,hoop=90,side",around|wrist=1,446025,Baxter,posture+,1,1,0.688,6.73,6.73,0.0,300,95,female,35.5,,12.2
+on,"cotton,hoop=90,side",around|wrist=1,446010,Baxter,nominal,1,0,0.244,6.75,6.75,0.0,300,93,male,43.0,,25.0
+on,"cotton,hoop=90,side",around|wrist=1,446000,Baxter,posture-,1,0,0.0,9.72,9.72,0.0,300,205,male,43.0,,17.8
+on,"cotton,hoop=90,side",around|wrist=1,446015,Baxter,small,1,0,0.69,40.32,40.32,0.0,300,72,male,38.7,,14.7
+on,"cotton,hoop=90,side",around|wrist=1,446006,Jaco,elbow bends mid-pull,1,1,0.683,7.44,7.44,0.0,300,83,female,35.5,,14.4
+on,"cotton,hoop=90,side",around|wrist=1,446011,Jaco,nominal,1,0,0.385,6.67,6.67,0.0,300,100,male,43.0,,15.2
+on,"cotton,hoop=90,side",around|wrist=1,446021,Jaco,large,1,0,0.0,12.06,12.06,0.0,300,134,male,47.3,,33.5
+on,"cotton,hoop=90,side",around|wrist=1,446026,Jaco,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,16.8
+on,"cotton,hoop=90,side",around|wrist=1,446001,Jaco,posture-,1,0,0.198,8.21,8.21,0.0,300,111,male,43.0,,24.2
+on,"cotton,hoop=90,side",around|wrist=1,446016,Jaco,small,1,1,0.657,4.95,4.95,0.0,300,94,female,31.9,,19.0
+on,"cotton,hoop=90,side",around|wrist=1,446007,PR2,elbow bends mid-pull,1,0,0.0,8.75,8.75,0.0,300,84,female,35.5,,21.9
+on,"cotton,hoop=90,side",around|wrist=1,446022,PR2,large,1,0,0.072,7.14,7.14,0.0,300,231,female,39.1,,18.6
+on,"cotton,hoop=90,side",around|wrist=1,446027,PR2,posture+,1,0,0.0,0.0,0.0,0.0,300,0,male,43.0,,10.9
+on,"cotton,hoop=90,side",around|wrist=1,446012,PR2,nominal,1,1,0.69,2.85,2.85,0.0,300,143,female,35.5,,17.6
+on,"cotton,hoop=90,side",around|wrist=1,446017,PR2,small,1,1,0.67,1.96,1.96,0.0,300,98,female,31.9,,15.2
+on,"cotton,hoop=90,side",around|wrist=1,446002,PR2,posture-,1,0,0.59,2.96,2.96,0.0,300,76,female,35.5,,17.7
+on,"cotton,hoop=90,side",around|wrist=1,446008,Panda,elbow bends mid-pull,1,1,0.669,7.59,7.59,0.0,300,88,male,43.0,,18.9
+on,"cotton,hoop=90,side",around|wrist=1,446023,Panda,large,1,0,0.627,82.77,6.31,76.75,300,101,female,39.1,,21.8
+on,"cotton,hoop=90,side",around|wrist=1,446028,Panda,posture+,1,0,0.274,56.88,4.76,52.66,300,102,female,35.5,,20.0
+on,"cotton,hoop=90,side",around|wrist=1,446013,Panda,nominal,1,0,0.225,12.03,12.03,0.0,300,120,male,43.0,,37.9
+on,"cotton,hoop=90,side",around|wrist=1,446003,Panda,posture-,1,1,0.691,5.1,5.1,0.0,300,86,female,35.5,,20.9
+on,"cotton,hoop=90,side",around|wrist=1,446018,Panda,small,1,0,0.66,70.37,6.35,66.92,300,156,male,38.7,,19.0
+on,"cotton,hoop=90,side",around|wrist=1,446024,Sawyer,large,1,0,0.0,4.9,4.9,0.0,300,75,female,39.1,,19.5
+on,"cotton,hoop=90,side",around|wrist=1,446009,Sawyer,elbow bends mid-pull,1,1,0.667,7.17,7.17,0.0,300,111,male,43.0,,31.6
+on,"cotton,hoop=90,side",around|wrist=1,446014,Sawyer,nominal,1,0,0.0,2.34,2.34,0.0,300,91,male,43.0,,22.1
+on,"cotton,hoop=90,side",around|wrist=1,446004,Sawyer,posture-,1,0,0.0,0.0,0.0,0.0,300,0,female,35.5,,8.5
+on,"cotton,hoop=90,side",around|wrist=1,446029,Sawyer,posture+,1,0,0.0,14.45,14.45,0.0,300,81,female,35.5,,29.4
+on,"cotton,hoop=90,side",around|wrist=1,446019,Sawyer,small,1,0,0.673,22.59,22.59,0.0,300,88,male,38.7,,21.6
+on,"cotton,hoop=90,side",script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.92,0.92,0.0,300,68,female,35.5,,10.8
+on,"cotton,hoop=90,side",script,446001,Jaco,posture-,1,0,0.0,5.96,5.96,0.0,300,72,male,43.0,,13.8
+on,"cotton,hoop=90,side",script,446005,Baxter,elbow bends mid-pull,1,0,0.0,8.46,8.46,0.0,300,87,male,43.0,,15.7
+on,"cotton,hoop=90,side",script,446000,Baxter,posture-,1,0,0.0,33.38,14.99,33.04,300,204,male,43.0,,18.6
+on,"cotton,hoop=90,side",script,446007,PR2,elbow bends mid-pull,1,0,0.0,5.19,5.19,0.0,300,85,female,35.5,,12.3
+on,"cotton,hoop=90,side",script,446002,PR2,posture-,1,0,0.0,7.36,7.36,0.0,300,71,female,35.5,,14.7
+on,"cotton,hoop=90,side",script,446008,Panda,elbow bends mid-pull,1,0,0.0,10.61,10.61,0.0,300,85,male,43.0,,15.8
+on,"cotton,hoop=90,side",script,446003,Panda,posture-,1,0,0.0,6.95,6.95,0.0,300,72,female,35.5,,17.0
+on,"cotton,hoop=90,side",script,446004,Sawyer,posture-,1,0,0.0,6.51,6.51,0.0,300,74,female,35.5,,13.3
+on,"cotton,hoop=90,side",script,446009,Sawyer,elbow bends mid-pull,1,0,0.0,9.32,9.32,0.0,300,38,male,43.0,,53.7
