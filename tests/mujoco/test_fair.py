@@ -7,15 +7,15 @@ from tools.compare import run as command
 from tools.fair import changes, check, measure
 
 
-@pytest.mark.parametrize('task,names', [('sleeve on', ['links free', 'real up', 'stop', 'own start']), ('sleeve off', ['any', 'far', 'exact']), ('sleeve on', ['a hair']), ('towel', ['edge', 'a hair']), ('blanket', ['edge', 'half step'])])
+@pytest.mark.parametrize('task,names', [('sleeve on', ['links free', 'real up', 'stop', 'own start']), ('sleeve off', ['any', 'far', 'exact']), ('sleeve on', ['a hair']), ('towel', ['a hair']), ('blanket', ['half step'])])
 def test_a_change_is_taken_away_again(task, names):
     from assistive_mujoco.envs.dressing import DressingEnv
     from tools.blanket_cover import scene as bed
-    from tools.classic import beds, sleeves
+    from tools.classic import sleeves
     from tools.compare import sleeve
     from tools.dressing_path import aside, ring, starts
     from tools.sleeve_off import grip
-    places = [(DressingEnv, 'TIME_STEP'), (DressingEnv, 'step'), (bed, 'DT'), (bed.Base, 'command'), (beds, 'bed_numbers'), (beds.towel, 'Way'), (sleeves, 'ROOM'), (sleeves, 'GRIPS'), (sleeve, 'method'), (aside, 'push'),
+    places = [(DressingEnv, 'TIME_STEP'), (DressingEnv, 'step'), (bed, 'DT'), (bed.Base, 'command'), (sleeves, 'ROOM'), (sleeves, 'GRIPS'), (sleeve, 'method'), (aside, 'push'),
               (ring, 'as_told'), (starts, 'best_start'), (starts, 'look_along'), (grip.TwoGripSleeve, 'within')]
     before = [getattr(*p) for p in places]
     with changes.changed(task, names):

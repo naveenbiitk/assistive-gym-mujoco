@@ -1,4 +1,4 @@
-"""The same search for the simple controller as the scripts got (card 414): CMA-ES over the numbers of ``follows``.
+"""The same search for the simple controller as the scripts got (card 414): CMA-ES over the numbers of ``follows`` (blanket and towel: ``follows, looks``).
 
     ASSISTIVE_FRICTION=true python -m tools.fair.tune --task "sleeve off" --out DIR --workers 4
     python -m tools.fair.tune --tell DIR
@@ -75,8 +75,9 @@ def main():
     Path(a.out).mkdir(parents=True, exist_ok=True)
     R = {k: v for k, v in RANGE[a.task].items() if k != 'cuff'}          # which end of the sleeve is settled: the cuff
     lo, hi = np.array(list(R.values())).T
-    now = numbers(a.task, 'follows')
-    text = lambda x: 'follows|' + '|'.join('%s=%.4g' % (k, v) for k, v in zip(R, lo + (hi - lo) * np.clip(x, 0, 1)))      # noqa: E731
+    base = 'follows, looks' if a.task in ('blanket', 'towel') else 'follows'
+    now = numbers(a.task, base)
+    text = lambda x: base + '|' + '|'.join('%s=%.4g' % (k, v) for k, v in zip(R, lo + (hi - lo) * np.clip(x, 0, 1)))      # noqa: E731
     state, first, other = Path(a.out, 'state.pkl'), *PEOPLE[a.task]
     es, done = pickle.loads(state.read_bytes()) if state.exists() else (CMAES((np.array([now[k] for k in R]) - lo) / (hi - lo), 0.2, np.random.default_rng([414, len(a.task)]), SETTINGS), 0)
     assert not set(range(first, first + 200)) & set(LOCKED)
@@ -90,8 +91,8 @@ def main():
             state.write_bytes(pickle.dumps((es, r + 1)))
             print('%s round %d: score %.3f on average, best %.3f, step %.3f' % (a.task, r, np.mean(S), max(S), es.sigma), flush=True)
         found = text(es.mean)
-        go(a, pool, 'check', [found, 'follows'], range(other, other + CHECK))
-    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, found=found, runs=ROUNDS * SETTINGS * SCENES)))
+        go(a, pool, 'check', [found, base], range(other, other + CHECK))
+    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, base=base, found=found, runs=ROUNDS * SETTINGS * SCENES)))
     tell(a.out)
 
 
@@ -99,9 +100,9 @@ def tell(folder):
     I = json.loads(Path(folder, 'found.json').read_text())
     R = [r for r in csv.DictReader(open(Path(folder, 'runs.csv'))) if r['phase'] == 'check' and r['counts'] != '0']
     G = {(r['method'], r['person']): r for r in R}
-    P = [p for m, p in G if m == 'follows' and (I['found'], p) in G]
+    P = [p for m, p in G if m == I['base'] and (I['found'], p) in G]
     for c in ('good', 'good15'):
-        x, y = [int(G[I['found'], p][c]) for p in P], [int(G['follows', p][c]) for p in P]
+        x, y = [int(G[I['found'], p][c]) for p in P], [int(G[I['base'], p][c]) for p in P]
         b, w = sum(i > j for i, j in zip(x, y)), sum(i < j for i, j in zip(x, y))
         print('%s, %s: found %d of %d, card 390 %d: %+.1f points (%d better, %d worse, p %.2g)' % (I['task'], '10 N' if c == 'good' else '15 N', sum(x), len(P), sum(y), 100 * (b - w) / len(P), b, w, sign(b, w)))
     print('  ', I['found'])

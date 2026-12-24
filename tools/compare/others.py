@@ -18,7 +18,7 @@ TASKS = {
     'towel': dict(module='tools.towel.run', share='target_min', force='cloth_n', conds=('chest', 'middle', 'lower legs'), methods={
         'simple path': 'first|wrong=0.02', 'script': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'script, exact': 'ours|chin=0.06', 'script, does not look': 'ours|chin=0.06|wrong=0.02'}),
 }
-CLASSIC = ('nothing', 'fixed', 'follows', 'gives way')                  # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table
+CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 
 
 def classic(task, robot, cond, name, person):
@@ -57,7 +57,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = TASKS[task]['methods']
     for m in methods:
-        assert m in ways or m in CLASSIC or '|' in m or m.startswith('net=') and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
+        assert m in ways or m in CLASSIC and (m != 'follows, looks' or task in ('blanket', 'towel')) or '|' in m or m.startswith('net=') and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]

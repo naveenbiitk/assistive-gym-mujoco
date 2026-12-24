@@ -25,7 +25,7 @@ LOCKED, TEST = range(500000, 500300), range(510000, 510100)
 def one(job):
     task, method, person = job
     name, _, change = method.partition('|')
-    assert name in METHODS and os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY') == BODY[task]
+    assert name in (*METHODS, 'follows, looks') and os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY') == BODY[task]
     t, row = time.time(), dict(task=task, method=method, person=person, counts=1, body=BODY[task])
     from tools.dressing_path.run import ROBOTS, SIX
     try:

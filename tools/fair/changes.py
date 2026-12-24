@@ -14,8 +14,6 @@ Sleeve on
 Sleeve off
     any        the script's hand holds the piece it went for however far that is, as in every row from before this card
     far        the simple controller's hand holds the nearest piece of the edge however far it is, as the script's
-Blanket, towel
-    edge       the simple controller sees the cloth's front edge as the script does (1 cm wrong) and stops by it
 All
     half step  the physics in steps half as long
     a hair     every order of the robot is wrong by at most a millionth of the largest one: how much of a difference between two rows is nothing but rounding
@@ -158,22 +156,6 @@ def far():
 
 
 @contextlib.contextmanager
-def edge():
-    from tools.classic import beds
-    plain, Way = beds.bed_numbers, beds.towel.Way
-
-    def sees(method, v):
-        out = dict(plain(method, v), edge=0.05, sees=0.01)
-        return dict(out, chin=0.06) if 'chin' in v else out
-
-    def evenly(**kw):                                                   # the towel's middle over the part's middle, measured at its edge, as the script
-        return Way(**dict(kw, evenly=True))
-    evenly.length = Way.length
-    with put(beds, 'bed_numbers', sees), put(beds.towel, 'Way', evenly):
-        yield
-
-
-@contextlib.contextmanager
 def half_step(task):
     if task.startswith('sleeve'):
         from assistive_mujoco.envs.dressing import DressingEnv
@@ -205,7 +187,7 @@ def a_hair(task):
 def changed(task, names):
     """All these changes for one run."""
     has = {'links free': links_free, 'exact': exact, 'real up': real_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'any': any_piece, 'far': far,
-           'edge': edge, 'half step': lambda: half_step(task), 'a hair': lambda: a_hair(task)}
+           'half step': lambda: half_step(task), 'a hair': lambda: a_hair(task)}
     with contextlib.ExitStack() as all_of:
         for n in filter(None, names):
             all_of.enter_context(has[n]())
