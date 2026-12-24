@@ -4,6 +4,8 @@ MuJoCo 4.2.0, simulation only. Plans and marks were pushed before each test ([PL
 
 **Two robot arms put the gown on both arms, closed and gently, for 98 of 120 new simulated people (82 percent), with cloth that grips as it should.** Ideal hands with the same script managed 100 of the same 120 (83 percent). With the arms 118 of 120 people (98 percent) never felt more than 10 N.
 
+**Not yet a rate for real fabric.** The gown is made of the same simulated cloth as the gym's sleeve: the same weight per area, the same friction and the same settings for how far it gives. That cloth stretches far more than real fabric. In [card 395](https://github.com/naveenbiitk/research-hub/issues/395) a strip of the sleeve got 28 percent longer at 25 N/m, a measured polyester fabric 2.3 percent at 490 N/m, and with cloth ten times as stiff a sleeve went on for 1 of 50 people instead of 48. That stiffness has not been tried with the gown, so neither the 82 percent nor the 98 percent within 10 N should be quoted for real fabric. A sleeve from measured fabric is [card 408](https://github.com/naveenbiitk/research-hub/issues/408).
+
 **What makes the difference: the clamps move in small circles while they pull.** With the circles the arms were good for 33 of 40 people, without them for 16 of the same 40; 17 people better, none worse (p = 0.00002). Cloth that already slides sideways holds much less along the arm.
 
 **The 92 percent reported here earlier does not hold.** It was made with cloth that slid too easily, a flaw in how the simulator was set (found by Claude on the laptop, card 381). With cloth that grips, that same script is good for 14 of 40 people with the arms instead of 38, and for 25 with ideal hands instead of 37.
@@ -136,7 +138,8 @@ Second test, the two arms, the same 40 people, 39 good with the arms as they wer
 - The arms are told where the person's arms are (2 cm wrong) and see the gown's sleeves exactly, except in the 40 runs above.
 - The next steps: hold the cuff open while the hand goes through (a third finger or a ring), and plan the way back after a miss so that the arm stays off the head.
 - One gown, one size. For all ten seconds after letting go the sleeves stay at a third of the upper arm or more on both sides for 98 of the 120 people with the arms and 91 with the ideal hands, and at 60 percent, the card's first wish, for almost nobody. That is where a gown of this size hangs.
-- The friction, 0.39, is the original simulator's number, not measured on skin. The person has the gym's old body, without real legs.
+- **The cloth stretches far too easily** (see the top). The gown's points are a little closer together than the strip's in card 395 (4.4 against 5 cm), and in MuJoCo lighter points make softer edges, so the gown should stretch at least as much. That is worked out, not measured.
+- The friction, 0.39, is the original simulator's number. Card 395 finds that it fits dry skin; moist skin has 0.53 to 0.61, not tried with the gown. The person has the gym's old body, without real legs.
 - The cloth does not touch itself or the robot's links (it stays 20 cm from them). The person does not move apart from tremor. No real robot.
 
 ## Files
