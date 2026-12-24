@@ -173,3 +173,14 @@ Marks, fixed before step 1 is run (the first eight of the 36 people were used to
 
 **Step 2 again, 23 December, 22:25, before it was run.** With the arms, mark 1 was met and mark 2 missed (83 against 94 %). Two changes: the tips meet 3 cm higher, level with the corners (`meet_up=0.03`; on four of the people the force while locking fell by 1.1 to 1.6 N), and when the tips stop coming nearer for 3 s they go half way back and try again a little higher or lower.
 Run once on 72 new practice people 518300-518371, two Sawyer arms, beside the old strap with the same force allowed. The marks stay as they are. If both are met, the test follows on 518100-518219. If not, the result is recorded and the old strap stays.
+
+## The test of the lock (written on 24 December, 00:35, before any run on these people)
+
+Step 2 on 72 people met both marks (100 % locked of those with the sleeves up; good 79 against 81 %). So the lock is tested once, with exactly this code and `robot=1,lock=1,calm=8,stop=13`, beside the old strap with the same force allowed (`robot=1,calm=8,stop=13`), true friction, two Sawyer arms.
+
+**People:** 518100-518219, 120 people nobody has run, Nano, run once.
+
+**Marks, as above:** 1. locked for at least 90 % of the people whose sleeves are up. 2. Good (limit 15 N) at most 5 points under the old strap.
+**Also reported, without a mark:** good at 10 N, how often the sleeves are not up, and every run in which a robot part presses with more than 10 N.
+
+No change to the code or the settings after this; the result is reported whatever it is.

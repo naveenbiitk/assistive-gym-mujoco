@@ -177,3 +177,16 @@ Tabs of 9 cm, script stops at 13 N, otherwise as step 1. Rows: `results/lock_arm
 | lock, ideal hands, 9 cm | 92 % (33/36) | 100 % (33/33) | 92 % (33/36) | 69 % (25/36) | 13.5 N |
 
 Mark 1 is met (94 %), mark 2 is not: good is 11 points under the old strap (6 more than allowed). Two people did not lock because the tips stopped 1 and 2 mm short of where the magnets catch; the other four did not get both sleeves up, before the lock begins.
+
+## Step 2 again: tips meet higher and try again, 72 new practice people 518300-518371
+
+Two Sawyer arms, tabs of 9 cm, script stops at 13 N, true friction, tube body, MuJoCo 4.2.0, Nano, both ways on the same people, run once. Rows: `results/lock_arms72.csv`.
+
+| | sleeves up while held | closed, of those up | good, limit 15 N | good, limit 10 N | most on anybody |
+|---|---|---|---|---|---|
+| old strap, two arms | 82 % (59/72) | 98 % (58/59) | 81 % (58/72) | 57 % (41/72) | 12.3 N |
+| lock, two arms | 79 % (57/72) | 100 % (57/57) | 79 % (57/72) | 57 % (41/72) | 25.3 N |
+
+Both marks are met: the lock closed for everybody whose sleeves were up, and good is 1 point under the old strap (7 people only with the strap, 6 only with the lock, p = 1). So the test on 518100-518219 follows.
+Every person whose two sleeves were up ended good with the lock. All 15 misses are sleeves that never got up, before the lock begins (14 of them both sleeves). The old strap loses 13 people the same way.
+The 25.3 N on person 518326 is a robot part pressing on the person (24.7 N) while the sleeves were being put on (six tries on the right one), not the lock. It is the only run of the 144 over 15 N.
