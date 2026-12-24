@@ -1,0 +1,9 @@
+group,way,person,good,share,peak_n,steps,at,phase_at,round_n,cuff_past,bend,raised,gender,size_mm,seconds,error
+1.6 times thicker,script,446001,0,0.0,12.99,500,124,,0.0,-0.192,90,51,male,68.8,14,
+1.6 times thicker,round,446001,0,0.341,12.99,500,124,on,9.51,0.04,90,51,male,68.8,15,
+1.6 times thicker,round,446000,0,0.484,13.41,500,288,up,11.57,0.03,90,51,male,68.8,16,
+1.6 times thicker,round,446002,0,0.373,12.88,500,149,up,6.37,0.068,90,51,female,56.8,13,
+1.6 times thicker,script,446003,1,0.795,6.88,500,133,,0.0,0.129,90,51,female,56.8,15,
+1.6 times thicker,script,446000,1,0.765,9.1,500,114,,0.0,0.126,90,51,male,68.8,32,
+1.6 times thicker,script,446002,1,0.729,6.94,500,135,,0.0,0.103,90,51,female,56.8,19,
+1.6 times thicker,round,446003,0,0.633,12.19,500,396,up,5.23,0.106,90,51,female,56.8,13,
