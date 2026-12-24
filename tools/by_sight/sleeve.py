@@ -16,18 +16,18 @@ from tools.compare import sleeve as told
 HOLDER, AT = (0.75, -0.75, 1.15), (0.3, -0.12, 0.93)                     # where the camera stands, in front of the person's left hand, and what it looks at, m
 EVERY = 2                                                               # one picture in so many steps of 0.1 s
 ARM = {'left_upperarm': 0, 'left_shoulder': 0, 'left_elbow': 1, 'left_forearm': 1, 'left_wrist': 1, 'left_hand': 1}
-WAYS = {'script, exact arm': None, 'script': None, 'camera': {}, 'camera, one look': dict(once=True), 'camera without faults': dict(perfect=True)}
+WAYS = {'script, exact arm': None, 'script': None, 'camera': {}, 'camera, one look': dict(once=True)}
 
 
 class Seeing:
-    def __init__(self, u, teacher, person, once=False, perfect=False, every=EVERY):
+    def __init__(self, u, teacher, person, once=False, every=EVERY):
         m, d = u.sim.model, u.sim.data
         self.u, self.t, self.once, self.every, self.steps = u, teacher, once, every, 0
         self.t.wrong = np.zeros(3)
         self.arm, self.x = Arm(), None
         self.geoms = np.array(list(u.human_geoms))
         self.part = np.array([ARM.get(m.body(m.geom_bodyid[g]).name.split('/')[-1], 2) for g in self.geoms])
-        self.eye = Eye(m, d, np.random.default_rng([394, person]), HOLDER, AT, perfect=perfect)
+        self.eye = Eye(m, d, np.random.default_rng([394, person]), HOLDER, AT)
         self.log = []                                                   # mm: shoulder, elbow, wrist off; points on the elbow
 
     def joints(self):

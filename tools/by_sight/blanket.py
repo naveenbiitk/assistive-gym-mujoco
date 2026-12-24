@@ -11,24 +11,25 @@ from tools.by_sight.camera import Eye
 from tools.compare.others import TASKS
 
 USUAL, LAG, HALF = 0.46, 0.03, 0.04                                      # m: the chin of an average person in this bed; how far the edge hangs behind the hands until it is seen; half the width of the chin line
+TOP = 0.017                                                             # m: the body's top is this much higher than the highest points it is sure of (practice people)
 LAST = 5                                                                # the person lies still: the middle of so many pictures
 BED, FAR_SIDE = -0.15, 0.08                                              # m: the bed's middle line; how far the middle of what is seen lies too near to the camera (practice people)
 EVERY = 2                                                               # one picture in so many steps of 0.1 s
 PILLOW, MIDDLE = (-0.15, 0.5, 0.92), (-0.15, -0.15, 0.95)                # what the head looks at, m: the pillow; before the start also the middle of the bed
 SCRIPT = TASKS['blanket']['methods']
-WAYS = {'script, exact': None, 'script': None, 'camera': {}, 'camera, one look': dict(once=True), 'camera without faults': dict(perfect=True)}
+WAYS = {'script, exact': None, 'script': None, 'camera': {}}
 FIELDS = ('pose', 'cover_min', 'head_max', 'head_after', 'cloth_rest_n', 'grip_n', 'good20', 'chin_first', 'chin_mm', 'gap_mm', 'gap_far', 'gap_stop', 'high_mm', 'middle_mm', 'chin_seen', 'edge_seen')
 
 
 class SeenArea:
     """The body as the robot sees it, for the script; everything else is the real one, for the measuring."""
 
-    def __init__(self, cover, once=False, perfect=False):
+    def __init__(self, cover):
         c = self.cover = cover
         m, d = c.sim.model, c.sim.data
-        self.real, self.once = c.area, once
+        self.real = c.area
         body = [m.body(r.n('camera_depth_frame')).id for r in c.robots]
-        self.eye, self.other = (Eye(m, d, np.random.default_rng([394, k, c.person.seed]), d.xpos[b] + [0, 0, 0.03], MIDDLE, body=b, perfect=perfect) for k, b in enumerate(body))
+        self.eye, self.other = (Eye(m, d, np.random.default_rng([394, k, c.person.seed]), d.xpos[b] + [0, 0, 0.03], MIDDLE, body=b) for k, b in enumerate(body))
         P = self.person(MIDDLE)
         Q = self.person(PILLOW)
         self.heads = []
@@ -57,12 +58,12 @@ class SeenArea:
 
     def highest(self, before):
         z = self.body[self.body[:, 1] < before, 2]
-        return float(np.percentile(z, 99.5))
+        return float(np.percentile(z, 99.5)) + TOP
 
     def gap(self):
         """In place of ``Cover.gap``: the smallest distance from the blanket's edge to the chin that the camera sees."""
         t = self.cover.sim.data.time
-        if self.now is not None and (t < self.time + 0.1 * EVERY - 1e-6 or self.once):
+        if self.now is not None and t < self.time + 0.1 * EVERY - 1e-6:
             return self.now
         self.time = t
         P, y0 = self.person(PILLOW), self.eye.at[0][1]
@@ -96,7 +97,7 @@ def episode(job, watch=None):
     try:
         cover = Cover(seed, Way(**run.way_of(way)))
         if WAYS[name] is not None:
-            area = cover.area = SeenArea(cover, **WAYS[name])
+            area = cover.area = SeenArea(cover)
             real = area.real
             cover.gap = area.gap
             y = min(real.head_y, 0.95)

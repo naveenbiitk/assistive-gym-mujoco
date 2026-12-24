@@ -17,10 +17,10 @@ __all__ = ('FOCAL', 'HEIGHT', 'WIDTH', 'Eye', 'look_at')
 class Eye(DepthCamera):
     """``body`` 0: on a holder that stands in the room; else fixed to that body, ``place`` in the world, now, and looking at ``target``."""
 
-    def __init__(self, model, data, rng, place, target, body=0, perfect=False):
+    def __init__(self, model, data, rng, place, target, body=0):
         R = data.xmat[body].reshape(3, 3)
         self.person = np.array([g for g in range(model.ngeom) if model.body(model.geom_bodyid[g]).name.startswith('human/')])      # the robot does not expect to see these
-        super().__init__(model, body, R.T @ (np.asarray(place, float) - data.xpos[body]), R.T @ look_at(place, np.asarray(target, float)), rng, perfect=perfect)
+        super().__init__(model, body, R.T @ (np.asarray(place, float) - data.xpos[body]), R.T @ look_at(place, np.asarray(target, float)), rng)
 
     def aim(self, data, target):
         """Turns to look at ``target`` (a head that pans and tilts). The mounting error stays."""
@@ -53,7 +53,7 @@ class Eye(DepthCamera):
         z = self._seen(data, *real, 'all')
         cloth = self._seen(data, *real, 'cloth')
         known = self._seen(data, place, axes, 'known') if person else np.zeros_like(z)
-        z = np.where(z < 3.0, z, 0.0) if self.perfect else self.spoil(z)
+        z = self.spoil(z)
         there = z > 0
         new = there & ~cloth & (z < minimum_filter(known, 5) - 0.02)
         self.picture = z, cloth, new

@@ -17,7 +17,7 @@ import numpy as np                                                              
 from tools.compare.run import FIELDS as COMMON, LOCKED, sign                                             # noqa: E402
 
 TASKS = {'sleeve on': 'tools.by_sight.sleeve', 'blanket': 'tools.by_sight.blanket'}
-WAYS = {'sleeve on': 'script, exact arm;script;camera', 'blanket': 'script, exact;script;camera'}
+WAYS = {'sleeve on': 'script, exact arm;script;camera;camera, one look', 'blanket': 'script, exact;script;camera'}
 
 
 def fields(task):
