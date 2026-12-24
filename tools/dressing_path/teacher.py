@@ -34,12 +34,17 @@ class PathTeacher(DressingTeacher):
         self.ramp = ramp
         self.past, self.lift, self.reach, self.steps = past, np.array([0, 0, lift]), reach, steps
 
+    def arm(self):
+        """Shoulder, elbow and wrist as the script is told them: the simulator's own (tools/arm_error gives wrong ones)."""
+        b = self.env
+        return [b.sim.data.xpos[i].copy() for i in (b.shoulder_id, b.elbow_id, b.wrist_id)]
+
     def action(self):
         b = self.env
         if b.task_success >= b.config('task_success_threshold'):
             return np.zeros(b.action_robot_len, dtype=np.float32)
         d = b.sim.data
-        shoulder, elbow, wrist = (d.xpos[i].copy() for i in (b.shoulder_id, b.elbow_id, b.wrist_id))
+        shoulder, elbow, wrist = self.arm()
         centre = np.concatenate(b.sleeve.triangle_points()).mean(axis=0)
         ee = d.site_xpos[b.ee_site].copy()
         if self.offset is None:
