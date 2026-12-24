@@ -62,6 +62,9 @@ def method(name, u, way, person, robot=''):
     if name.startswith('posture='):
         from tools.posture.method import Posture                        # card 413
         return Posture(name[8:], u, way, person)
+    if name.startswith('both='):
+        from tools.compare.both import Both                             # card 422
+        return Both(name[5:], u, way, person, robot)
     raise ValueError('no such method: ' + name)
 
 
