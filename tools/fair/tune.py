@@ -47,13 +47,15 @@ def run(job):
 
 def go(a, pool, phase, methods, people):
     path = Path(a.out, 'runs.csv')
-    rows = [r for r in csv.DictReader(open(path)) if r['phase'] == phase] if path.exists() else []
-    have, new = {(r['method'], int(r['person'])) for r in rows}, not path.exists()
+    new = not path.exists() or not path.stat().st_size                  # stopped before the first line was written
+    rows = [] if new else [r for r in csv.DictReader(open(path)) if r['phase'] == phase]
+    have = {(r['method'], int(r['person'])) for r in rows}
     todo = [(phase, a.task, m, p) for p in sorted(people, key=lambda p: (p % 5, p)) for m in methods if (m, p) not in have]
     with open(path, 'a', newline='') as f:
         w = csv.DictWriter(f, FIELDS, restval='', extrasaction='ignore')
         if new:
             w.writeheader()
+            f.flush()
         for r in pool.imap_unordered(run, todo, chunksize=2):
             w.writerow(r)
             f.flush()

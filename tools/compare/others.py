@@ -70,7 +70,8 @@ def jobs(task, methods, people):
 def episode(job):
     task, robot, cond, name, person = job
     t = TASKS[task]
-    run, way, more = importlib.import_module(t['module']), t['methods'].get(name, name), {}
+    base, _, change = name.partition('|')                               # 'script|slow=0.03': the script with this changed or added (card 414)
+    run, way, more = importlib.import_module(t['module']), t['methods'].get(name) or ('%s|%s' % (t['methods'][base], change) if base in t['methods'] else name), {}
     if name.startswith('net='):                                         # a trained network moves the hands (two_hands.py), with the script's cloth and senses
         from tools.compare.two_hands import Pilot
         way, more = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))

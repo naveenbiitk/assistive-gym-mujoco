@@ -35,11 +35,13 @@ def compare(R, task, one, other):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('files', nargs='*', default=sorted(glob.glob(str(HERE / 'measured_*.csv'))))
-    R = rows(a.parse_args().files)
+    a.add_argument('--against', default='script', help='all methods without a change are set against this one')
+    a = a.parse_args()
+    R = rows(a.files)
     print('| Task | Changed | Against | Runs | Good at 10 N | Points at 10 N (95 %) | Better, worse | Points at 15 N (95 %) |\n|---|---|---|---:|---:|---:|---:|---:|')
     for task in dict.fromkeys(r['task'] for r in R):
         names = list(dict.fromkeys(r['method'] for r in R if r['task'] == task))
-        pairs = [(m, m.rpartition('+')[0] or m.split('@')[0]) for m in names if '@' in m] + [('follows, looks', 'follows')] * ('follows, looks' in names) + [(m, 'script') for m in names if '@' not in m and m != 'script']
+        pairs = [(m, m.rpartition('+')[0] or m.split('@')[0]) for m in names if '@' in m] + [('follows, looks', 'follows')] * ('follows, looks' in names) + [(m, a.against) for m in names if '@' not in m and m != a.against]
         for m, base in pairs:
             P, (x, y, x15, y15) = compare(R, task, m, base)
             if P:
