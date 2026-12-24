@@ -1,0 +1,12 @@
+{
+ "way": "sight-repaired",
+ "group": "early",
+ "body": "real",
+ "friction": "elliptic cone, impratio 100",
+ "first": 1233300,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 8.4,
+ "commit": "3aeffe18a81bd363e922ec8d9f90d51eccde7748",
+ "changed": ""
+}

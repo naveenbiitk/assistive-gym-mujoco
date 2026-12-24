@@ -1,10 +1,10 @@
 """Records the runs behind the README's cloth GIFs; tools/film.py then films them.
 
-    python tools/film_cloth_tasks.py baxter|two|gown <person>|ask|bent|blanket|stretch      # writes runs/film/<name>.{mjb,npz,json}
+    ASSISTIVE_BODY=real python tools/film_cloth_tasks.py baxter|two|gown 1002|ask 305210|bent 186007|blanket 9202|stretch 110      # the README's people; writes runs/film/<name>.{mjb,npz,json}
 
-Most scenes are still on branches. Run it from a checkout of that branch, with this repository's tools/film.py on PYTHONPATH:
-baxter: card-318-baxter-two-sleeves; two, gown (person 1022): card-263-two-robot-sleeves; ask: card-316-second-try;
-blanket: card-264-blanket-two-grips; bent, stretch: main. It prints each run's result, which must match the stored row.
+Most scenes are still on branches: take tools/ from that branch and assistive_mujoco/ and tools/film.py from main, where the body with real legs is.
+baxter: card-320-baxter-further; two, gown: card-263-two-robot-sleeves; ask: card-316-second-try; bent, stretch: card-318-baxter-two-sleeves;
+blanket: card-264-blanket-two-grips, with its changes to assistive_mujoco/ too. It prints each run's result.
 """
 import os, sys
 sys.path[:0] = [os.getcwd()]; sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -67,7 +67,7 @@ if which=='ask':
         finally: del u.step
         shot(True); takes.append(t); return row
     whole.run=watched
-    for r in whole.scene((305269,[whole.OLD+', joints apart',whole.NEW+', joints apart'],'usual')): print(dict(zip(whole.FIELDS,r)))
+    for r in whole.scene((int(sys.argv[2]),[whole.OLD+', joints apart',whole.NEW+', joints apart'],'usual')): print(dict(zip(whole.FIELDS,r)))
     for t,n in zip(takes,('ask_old','ask_new')): t.save(F+n)
 if which=='bent':
     import assistive_mujoco
@@ -76,7 +76,7 @@ if which=='bent':
     from tools.generalization import variants
     from tools.dressing_path.ring import ring_up
     for path,title,out in (('old','Old path','bent_old'),('adaptive','New path','bent_new')):
-        env=variants.make('assistive_mujoco/DressingSawyer-v0',*R.CONDS['posture-'][1:]); env.reset(seed=186001); u=env.unwrapped; tch,t,peak,won=PathTeacher(u,**PATHS[path]),Take(),0.,None
+        env=variants.make('assistive_mujoco/DressingSawyer-v0',*R.CONDS['posture-'][1:]); env.reset(seed=int(sys.argv[2])); u=env.unwrapped; tch,t,peak,won=PathTeacher(u,**PATHS[path]),Take(),0.,None
         for i in range(201):
             if i%3==0 or i==200:
                 d=u.sim.data; up=ring_up(u)[0]; good=won is not None
@@ -100,13 +100,13 @@ if which=='blanket':
         def frame(env):
             if env.iteration==1: print({env.sim.model.body(env.sim.model.geom_bodyid[g]).name for g in env.human_geoms})
             if env.iteration%4!=1 and env.iteration<env.EPISODE_STEPS: return
-            a,b=env.exposed[:2]; last=env.iteration+4>env.EPISODE_STEPS; good=a>=.8 and b<=.1
-            t.add(env.sim.model,env.sim.data,bed(env,None),title+(': worked' if good and last else ': bared too much' if last else ''),'good' if good and last else 'bad' if last else 'plain','forearm bare %s   rest bare %s   %.0f s'%(pct(a),pct(b),env.iteration/10))
-        print(dict(zip(FIELDS,episode((method,params,9200,250),frame)))); t.save(F+out)
+            a,b=env.exposed[:2]; last=env.iteration+4>env.EPISODE_STEPS; free=a>=.8 and b<=.1; good=free and env.grasped is None
+            t.add(env.sim.model,env.sim.data,bed(env,None),title+(': worked' if good and last else ': still holds the blanket' if last and free else ': bared too much' if last else ''),'good' if good and last else 'bad' if last else 'plain','forearm bare %s   rest bare %s   %.0f s'%(pct(a),pct(b),env.iteration/10))
+        print(dict(zip(FIELDS,episode((method,params,int(sys.argv[2]),250),frame)))); t.save(F+out)
 if which=='stretch':
     sys.path.insert(0,os.path.join(os.getcwd(),'tools/blanket_benchmark'))
     from stretch_closer_stance import CloserParkedStretch,FartherRelease
-    e=CloserParkedStretch(); e.reset(seed=103); p=FartherRelease(); p.reset(e); t=Take(); row=dict(target_exposed=0,unintended_exposed=0)
+    e=CloserParkedStretch(); e.reset(seed=int(sys.argv[2])); p=FartherRelease(); p.reset(e); t=Take(); row=dict(target_exposed=0,unintended_exposed=0)
     for i in range(261):
         if i%4==0:
             a,b=row['target_exposed'],row['unintended_exposed']; last=i==260

@@ -180,17 +180,22 @@ class SpoonArm:
         self.bite.yaw = 0 if self.plan is None else self.plan[3]
         self.path = Smooth(*self.spoon(), self.env.BITE.gentle)
 
+    def joints(self, e, J):
+        """How far every joint turns: towards the goal, and with what is left over towards the planned posture."""
+        A = J @ J.T + 1e-4 * np.eye(6)
+        dq = J.T @ np.linalg.solve(A, e)
+        if self.plan is not None:
+            q = self.env.robot_joint_angles()
+            end = self.plan[2][0 if self.bite.state in ('in', 'rests') else 1]
+            dq += (np.eye(len(q)) - J.T @ np.linalg.solve(A, J)) @ np.clip(0.1 * (end - q), -0.03, 0.03)
+        return dq
+
     def action(self):
         env = self.env
         self.bite.held_back = self.stretched()
         goal, speed, R, *_ = steer(self.bite, self.path, env.sim.data.time, env.control_dt, self.spoon()[0], self.env.BITE.follow * self.bent())
         e, J = self.error(env.sim.data, goal, R)
-        A = J @ J.T + 1e-4 * np.eye(6)
-        dq = J.T @ np.linalg.solve(A, e)
-        if self.plan is not None:
-            q = env.robot_joint_angles()
-            end = self.plan[2][0 if self.bite.state in ('in', 'rests') else 1]
-            dq += (np.eye(len(q)) - J.T @ np.linalg.solve(A, J)) @ np.clip(0.1 * (end - q), -0.03, 0.03)
+        dq = self.joints(e, J)
         a = dq / self.per_action
         return (a / max(1.0, np.abs(a).max())).astype(np.float32)
 

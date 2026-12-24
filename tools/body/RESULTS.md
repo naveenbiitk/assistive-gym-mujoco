@@ -27,11 +27,12 @@ The 30 compare with the original gym's own body: its weights, its tubes, poses r
 | Task | Runs | Old body | New body | Better, worse | |
 |---|---:|---:|---:|---:|---|
 | Sleeves on | 120 | 95 % (114) | 95 % (114) | 1, 1 | same |
-| One sleeve off | 116 | 87 % (101) | 84 % (97) | 4, 8 | no clear difference (p = 0.39) |
+| One sleeve off | 116 | 82 % (95) | 84 % (97) | 7, 5 | same (p = 0.77) |
 | Blanket over the body | 70 | 97 % (68) | 97 % (68) | 2, 2 | same |
 | Bib on and shut | 72 | 100 % (72) | 100 % (72) | 0, 0 | same |
 | Towel under the ankle, ideal hands | 60 | 100 % (60) | 97 % (58) | 0, 2 | no clear difference (p = 0.5) |
 | Towel under the ankle, Stretch robot | 60 | 100 % (60) | 95 % (57) | 0, 3 | no clear difference (p = 0.25) |
+| Gait belt, put on by the robot | 45 | 93 % (42) | 91 % (41) | 3, 4 | same |
 | Towel over one part of the body | 105 | 96 % (101) | **87 % (91)** | 0, 10 | **worse** (p = 0.002) |
 | Brief, exact measures | 40 | 88 % (35) | **45 % (18)** | 2, 19 | **much worse** (p = 0.0002) |
 | Brief, 2 cm wrong, touches first | 40 | 90 % (36) | **52 % (21)** | 4, 19 | **much worse** (p = 0.003) |
@@ -42,7 +43,8 @@ The 30 compare with the original gym's own body: its weights, its tubes, poses r
 
 **So:** what happens on arms, chest and neck does not depend on the legs, and those results stay valid. What touches the legs or the seat has to be tuned and tested on the new body.
 
-**Limits.** The rows of the old body come from the tasks' own tests, partly from another computer; ten to fifteen of them were run again here for each task, and 9 of 10, 10 of 10, 10 of 10 and 15 of 15 ended the same (sleeve off: 9 of 12). The brief's 40 people are practice people. Arms and trunk have the old shape. The surface is hard: real thighs give way.
+**Limits.** The rows of the old body come from the tasks' own tests, partly from another computer; ten to fifteen of them were run again here for each task, and 9 of 10, 10 of 10, 10 of 10 and 15 of 15 ended the same.
+Sleeve off is different: 12 of 116 runs of the same body and people end differently on the laptop (87 %, 101) and on the Nano (82 %, 95). So its table row has both bodies on the Nano. The brief's 40 people are practice people. Arms and trunk have the old shape. The surface is hard: real thighs give way.
 
 Rows: `tools/body/results/`. Old body: the rows in each task's own branch. The towel under the ankle and the gait belt are not in this repository yet; copies of them that can measure any body shape were run beside it.
 
