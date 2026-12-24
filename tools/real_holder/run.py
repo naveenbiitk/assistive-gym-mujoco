@@ -15,7 +15,7 @@ import time
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-FIELDS = ('holder', 'person', 'robot', 'cond', 'good', 'good15', 'up', 'peak_n', 'cloth_n', 'own_n', 'steps', 'at', 'miss_mm', 'turn_deg', 'elbow_deg', 'gender', 'arm_mm', 'stand', 'error', 'seconds')
+FIELDS = ('holder', 'person', 'robot', 'cond', 'good', 'good15', 'up', 'peak_n', 'cloth_n', 'own_n', 'chair_n', 'steps', 'at', 'miss_mm', 'turn_deg', 'elbow_deg', 'gender', 'arm_mm', 'stand', 'error', 'seconds')
 LOCKED = range(500000, 500300)
 ROBOTS = ('Baxter', 'Jaco', 'PR2', 'Panda', 'Sawyer')
 
@@ -42,18 +42,19 @@ def episode(name, person, robot='', watch=None):
     v = {k: float(x) for k, x in (m.split('=') for m in more)}
     try:
         env, t = begin(robot, cond, person, drive=v.items(), wrong=np.zeros(3) if kind.startswith('hand') else None)
-        u, most, peak, steps, at = env.unwrapped, np.zeros(2), 0.0, 0, 0
+        u, most, peak, steps, at, chair = env.unwrapped, np.zeros(2), 0.0, 0, 0, 0.0
         while True:
             _, _, term, trunc, info = env.step(np.clip(t.action(), -1, 1))
             steps += 1
             if info['total_force_on_human_newtons'] > peak:
                 peak, at = info['total_force_on_human_newtons'], steps
             most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
+            chair = max(chair, sum(f for _, _, _, f in u.sim.contacts(set(u.robot_geoms) | set(u.sleeve.holder.geoms), u.furniture_geoms)))
             if watch:
                 watch(u, t)
             if term or trunc:
                 break
-        row.update(up=round(ring_up(u)[0], 3), peak_n=round(peak, 2), cloth_n=round(float(most[0]), 2), own_n=round(float(most[1]), 2), steps=steps, at=at, gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1),
+        row.update(up=round(ring_up(u)[0], 3), peak_n=round(peak, 2), cloth_n=round(float(most[0]), 2), own_n=round(float(most[1]), 2), chair_n=round(float(chair), 1), steps=steps, at=at, gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1),
                    miss_mm=round(1000 * t.worst[0]), turn_deg=round(np.degrees(t.worst[1])), elbow_deg=round(np.degrees(t.way().angle)), stand=str(getattr(u, 'stand', '')))
     except Exception as err:                                                                             # noqa: BLE001
         if os.environ.get('LOUD'):

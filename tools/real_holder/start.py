@@ -78,21 +78,21 @@ def places(u, wrong, v, count=12):
     return [(W.middle(a) + W.axes(a) @ u.sleeve.holder.out, W.axes(a)) for a in np.linspace(0, W.far[-1], count)]
 
 
-def choose(u, person, robot, wrong, v, tries=60, enough=1.0):
-    """The best of ``tries`` stands and postures. Returns (score, base place, base turn, joints, what it is like)."""
+def choose(u, person, robot, wrong, v, tries=60, stay=False):
+    """The best of ``tries`` stands and postures; ``stay``: only of postures, the robot stands where the gym has put it. Returns (score, base place, base turn, joints, what it is like)."""
     L, G, rng, best = Look(u), places(u, wrong, v), np.random.default_rng([420, person]), None
     xs, ys, zs, away = STANDS[robot]
     base = u.robot.base_pose()[0]
     height = base[2]
     lo, hi = np.maximum(L.lo, -np.pi), np.minimum(L.hi, np.pi)
     mid = np.mean([p for p, _ in G], axis=0)
-    count = 0
+    count, usual = 0, (L.m.body_pos[u.robot.base_id].copy(), L.m.body_quat[u.robot.base_id].copy())
     for k in range(40 * tries):
         if count >= tries:
             break
         p = np.array([rng.uniform(*xs), rng.uniform(*ys), height if zs is None else rng.uniform(*zs)])
         yaw = np.arctan2(*(mid - p)[[1, 0]]) + rng.uniform(-away, away)
-        pos, quat = u.robot.root_pose(p, quat_from_euler([0, 0, yaw]), offset=u.robot.base_offset)
+        pos, quat = usual if stay else u.robot.root_pose(p, quat_from_euler([0, 0, yaw]), offset=u.robot.base_offset)
         L.m.body_pos[u.robot.base_id], L.m.body_quat[u.robot.base_id] = pos, quat
         L.d.qpos[u.robot_qadr] = rng.uniform(lo, hi)
         left = L.reach(*G[len(G) // 2], 40)                              # the turn at the elbow first: who cannot do that is out
@@ -118,18 +118,20 @@ def choose(u, person, robot, wrong, v, tries=60, enough=1.0):
         score = min(room[0], 0.08) / 0.08 + min(room[1], 0.015) / 0.015 + min(room[2], 0.02) / 0.02 + min(margin, 0.15) / 0.15 - 20 * max(0, miss[0] - 0.01) - 4 * max(0, miss[1] - 0.05)
         if best is None or score > best[0]:
             best = (score, pos, quat, q[0], dict(room=room.round(3).tolist(), miss=miss.round(3).tolist(), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count))
-        if best[0] >= 4 * enough - 1e-6:
+        if best[0] >= 4 - 1e-6:
             break
     return best
 
 
 def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
-    """The scene with the holder at the beginning of its way. Returns the environment and the driver."""
+    """The scene with the holder at the beginning of its way. ``drive``: numbers for ``Drive``. Returns the environment and the driver."""
     from tools.real_holder.drive import Drive, told
     from tools.tuned_script import run as script
     env = script.env_of(robot, cond)
     u = env.unwrapped
-    v = {k: x for k, x in dict(drive).items() if k != 'room'}
+    drive = dict(drive)
+    stay = not drive.pop('stand', 1)                                     # 'stand=0': the robot stands where the gym puts it
+    v = {k: x for k, x in drive.items() if k != 'room'}
     hand = u.sleeve.holder.kind == 'hand'
     wrong = told(u, person) if wrong is None else wrong
 
@@ -141,8 +143,10 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
             u.stand = {}
             mujoco.mj_kinematics(u.sim.model, u.sim.data)
             return
+        if stay:
+            type(u).init_robot_pose(u, *a, **k)
         was = u.sim.model.body_pos[u.robot.base_id].copy(), u.sim.model.body_quat[u.robot.base_id].copy()
-        found = choose(u, person, robot, wrong, dict(Drive.V, **v), tries)
+        found = choose(u, person, robot, wrong, dict(Drive.V, **v), tries, stay)
         if found is None:
             u.sim.model.body_pos[u.robot.base_id], u.sim.model.body_quat[u.robot.base_id] = was
             raise RuntimeError('no stand from which the way is in reach')
@@ -165,7 +169,7 @@ def begin(robot, cond, person, longer=100, drive=(), wrong=None, tries=60):
         if hasattr(e, '_max_episode_steps'):
             e._max_episode_steps = u.EPISODE_STEPS
         e = e.env
-    t = Drive(u, wrong, **dict(drive))
+    t = Drive(u, wrong, **drive)
     if hand:
         t.draw()
     return env, t
