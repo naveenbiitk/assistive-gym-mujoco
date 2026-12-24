@@ -44,7 +44,7 @@ def way_with(text):
     return '|'.join([base, *('%s=%s' % k for k in v.items())])
 
 
-def method(name, u, way, person):
+def method(name, u, way, person, robot=''):
     if name in SCRIPTS or name.startswith('script|'):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
@@ -59,6 +59,18 @@ def method(name, u, way, person):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('rl='):
+        from tools.compare.rl import Policy
+        return Policy(name[3:], u, person, way, robot)
+    if name.startswith('foresee='):
+        from tools.foresee.method import Foresee                        # card 391
+        return Foresee(name[8:], u, way, person)
+    if name.startswith('posture='):
+        from tools.posture.method import Posture                        # card 413
+        return Posture(name[8:], u, way, person)
+    if name.startswith('both='):
+        from tools.compare.both import Both                             # card 422
+        return Both(name[5:], u, way, person, robot)
     raise ValueError('no such method: ' + name)
 
 
@@ -83,7 +95,7 @@ def episode(job, watch=None):
         env, way, size = start(robot, cond, person, name)
         u, e = env.unwrapped, np.random.default_rng([341, person]).normal(size=3)
         u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
-        m = method(name, u, way, person)
+        m = method(name, u, way, person, robot)
         while True:
             _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))
             steps += 1
