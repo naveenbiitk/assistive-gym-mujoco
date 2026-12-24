@@ -12,6 +12,8 @@ Two robot arms can put a sleeve on a person whose arm hangs limp. They take the 
 
 The robots are as good as two ideal hands with the same script: 133 of 150 each, 6 people where only the robots succeed and 6 where only the hands do.
 
+These rates hold for the simulated cloth only. It stretches far more than real fabric, so they cannot be quoted for real fabric yet (see the weak points).
+
 One failure is dangerous: a wedged arm sprang free and a robot hit the person's foot. See the misses below.
 
 ## The four tests
@@ -80,6 +82,7 @@ With slippery cloth (test 1, first 50 people; the full script 44 good) the arm n
 - **The sleeve does not stay up by itself.** When the clamp lets go it slides from 73 % to 41 % of the upper arm (middle values); it stays above the elbow in 141 of 142. A whole gown hangs from the shoulders; that is the next card.
 - **The arm's place.** It has to be known to about 1 cm: 80 % good with 1 cm of error, 64 % with 2 cm.
 - **Not simulated:** threading the sleeve onto the gripper, fastening, a camera (the arm's place is given), fingers (the hand is a ball), skin and pain. A carer puts the lap cushion there. The robots' links do not touch the sleeve, only the slim gripper does. The clamp and the gripper can catch on each other, and there is no check for that.
+- **The cloth stretches far more than real fabric, so no rate here can be quoted for real fabric yet.** It is the sleeve of card #395, setting for setting (edges 0.98 to 0.99, 0.146 kg/m²): a strip 20 cm wide gets 28 % longer when pulled with 5 N, also at the 2 ms step used here, while a measured polyester fabric gets 2.3 % longer under a load 20 times as large. With cloth ten times as stiff another sleeve task fell from 48 to 1 of 50 people (96 to 2 %; `tools/physics_numbers/RESULTS.md` in #114). The limp arm has not been run with stiffer cloth. Hub card #408 covers a sleeve made from measured fabric.
 - **The friction of 0.39** is the original simulator's value, not a measurement on skin.
 
 ## Files
