@@ -105,7 +105,7 @@ class Lying:
 
 class Sitting:
     """How near the bib is to its place. Its straps end in two stiff tabs with magnets that catch each other behind the neck: minus the way (m, mean of the two) that the tabs' tips still have to go
-    round the head, out beside it, back past the neck and in again until they meet; caught, it is 0. Before a tip is beside the head, going back counts only up to 5 cm in front of the face. In the end the share of the chest that is covered, less for a covered face."""
+    round the head, out beside it, back past the neck and in again until they meet, and how far they are too low (on the shoulders, under 5 cm above the neck's middle); caught, it is 0. Before a tip is beside the head, going back counts only up to 5 cm in front of the face. In the end the share of the chest that is covered, less for a covered face."""
 
     def __init__(self, scene):
         v = scene.view
@@ -124,6 +124,7 @@ class Sitting:
             wide, back = abs(side - self.middle), float(np.interp(z, self.high, self.back))
             in_front = max(0.0, wide - sign * (x - self.middle))
             out += in_front + back - (min(y, self.face) if in_front > 0.01 and y < self.neck else y) + wide if y < back else abs(x - self.middle)
+            out += max(0.0, self.high[0] + 0.05 - z)
             past = past and y >= back
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
         return -max(out / 2, together) - 0.1
