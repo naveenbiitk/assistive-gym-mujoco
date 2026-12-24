@@ -1,0 +1,261 @@
+cloth,seed,friction,t,rest_lost,max_move,mean_move,target_lost,parts
+fine,4000,,0,0.0,0.0,0.0,0,
+fine,4000,,5,0.115,0.111,0.0155,0,right_foot:5 right_upperarm:1
+fine,4000,,10,0.115,0.076,0.014,0,right_foot:5 right_upperarm:1
+fine,4000,,15,0.135,0.024,0.0062,0,left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,20,0.135,0.051,0.0099,0,left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,25,0.135,0.024,0.0065,0,left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,30,0.231,0.021,0.0046,0,chest:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,35,0.231,0.037,0.0043,0,chest:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,40,0.231,0.081,0.005,0,chest:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,45,0.231,0.028,0.005,0,chest:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,50,0.231,0.023,0.0052,0,chest:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4000,,55,0.25,0.077,0.0083,0,chest:5 left_upperarm:2 right_foot:5 right_upperarm:1
+fine,4000,,60,0.25,0.034,0.0063,0,chest:5 left_upperarm:2 right_foot:5 right_upperarm:1
+fine,4001,,0,0.0,0.0,0.0,0,
+fine,4001,,5,0.043,0.176,0.0193,0,left_upperarm:1 right_upperarm:1
+fine,4001,,10,0.043,0.034,0.0076,0,left_upperarm:1 right_upperarm:1
+fine,4001,,15,0.149,0.042,0.0069,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,20,0.149,0.044,0.0047,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,25,0.149,0.006,0.0027,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,30,0.149,0.021,0.0024,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,35,0.149,0.058,0.0028,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,40,0.149,0.017,0.0017,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,45,0.149,0.019,0.0013,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,50,0.149,0.067,0.0031,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,55,0.149,0.015,0.0022,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4001,,60,0.149,0.027,0.0011,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4002,,0,0.0,0.0,0.0,0,
+fine,4002,,5,0.167,0.129,0.0235,0,left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4002,,10,0.148,0.107,0.0117,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,15,0.148,0.027,0.0041,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,20,0.148,0.013,0.0031,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,25,0.148,0.039,0.0039,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,30,0.148,0.013,0.0044,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,35,0.148,0.012,0.0035,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,40,0.148,0.011,0.003,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,45,0.148,0.035,0.0029,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,50,0.148,0.04,0.0056,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,55,0.148,0.065,0.0076,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4002,,60,0.148,0.042,0.0038,0,left_foot:2 left_upperarm:1 right_foot:5
+fine,4003,,0,0.0,0.0,0.0,0,
+fine,4003,,5,0.105,0.089,0.0149,0,left_foot:5 right_upperarm:1
+fine,4003,,10,0.105,0.015,0.0063,0,left_foot:5 right_upperarm:1
+fine,4003,,15,0.105,0.012,0.0049,0,left_foot:5 right_upperarm:1
+fine,4003,,20,0.211,0.019,0.0052,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,25,0.211,0.019,0.0044,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,30,0.211,0.008,0.0036,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,35,0.211,0.008,0.0031,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,40,0.211,0.007,0.0029,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,45,0.211,0.005,0.0018,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,50,0.211,0.009,0.0016,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,55,0.211,0.011,0.002,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4003,,60,0.211,0.008,0.0018,0,chest:5 left_foot:5 left_upperarm:1 right_upperarm:1
+fine,4004,,0,0.0,0.0,0.0,0,
+fine,4004,,5,0.021,0.07,0.0079,0,right_upperarm:1
+fine,4004,,10,0.043,0.024,0.0041,0,left_upperarm:1 right_upperarm:1
+fine,4004,,15,0.043,0.02,0.0047,0,left_upperarm:1 right_upperarm:1
+fine,4004,,20,0.043,0.021,0.0056,0,left_upperarm:1 right_upperarm:1
+fine,4004,,25,0.043,0.032,0.0066,0,left_upperarm:1 right_upperarm:1
+fine,4004,,30,0.149,0.029,0.0081,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4004,,35,0.17,0.02,0.0057,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4004,,40,0.17,0.031,0.0047,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4004,,45,0.17,0.023,0.0047,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4004,,50,0.17,0.021,0.0032,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4004,,55,0.17,0.012,0.0025,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4004,,60,0.17,0.033,0.0045,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4005,,0,0.0,0.0,0.0,0,
+fine,4005,,5,0.0,0.074,0.0128,0,
+fine,4005,,10,0.0,0.025,0.0097,0,
+fine,4005,,15,0.021,0.053,0.0112,0,left_upperarm:1
+fine,4005,,20,0.149,0.034,0.0108,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,25,0.149,0.024,0.008,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,30,0.149,0.029,0.0071,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,35,0.149,0.018,0.0056,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,40,0.149,0.037,0.005,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,45,0.149,0.05,0.0049,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,50,0.149,0.037,0.0053,0,chest:5 left_upperarm:1 right_upperarm:1
+fine,4005,,55,0.17,0.013,0.0034,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4005,,60,0.17,0.032,0.0036,0,chest:5 left_upperarm:1 right_upperarm:2
+fine,4006,,0,0.0,0.0,0.0,0,
+fine,4006,,5,0.0,0.085,0.0102,0,
+fine,4006,,10,0.0,0.052,0.0039,0,
+fine,4006,,15,0.0,0.011,0.0013,0,
+fine,4006,,20,0.0,0.017,0.0007,0,
+fine,4006,,25,0.0,0.004,0.0005,0,
+fine,4006,,30,0.0,0.002,0.0003,0,
+fine,4006,,35,0.0,0.001,0.0002,0,
+fine,4006,,40,0.0,0.001,0.0002,0,
+fine,4006,,45,0.0,0.028,0.0009,0,
+fine,4006,,50,0.0,0.002,0.0005,0,
+fine,4006,,55,0.0,0.001,0.0003,0,
+fine,4006,,60,0.0,0.001,0.0002,0,
+fine,4007,,0,0.0,0.0,0.0,0,
+fine,4007,,5,0.193,0.129,0.026,0,left_foot:5 left_upperarm:1 right_foot:5
+fine,4007,,10,0.211,0.102,0.0086,0,left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,15,0.211,0.011,0.0047,0,left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,20,0.211,0.015,0.0039,0,left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,25,0.211,0.007,0.003,0,left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,30,0.211,0.026,0.0024,0,left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,35,0.298,0.016,0.0026,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,40,0.298,0.01,0.0023,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,45,0.298,0.005,0.0014,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,50,0.298,0.003,0.0009,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,55,0.298,0.03,0.0015,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4007,,60,0.298,0.009,0.0006,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4008,,0,0.0,0.0,0.0,0,
+fine,4008,,5,0.021,0.208,0.0266,0,left_foot:1
+fine,4008,,10,0.021,0.052,0.0067,0,left_foot:1
+fine,4008,,15,0.021,0.029,0.0044,0,left_foot:1
+fine,4008,,20,0.021,0.041,0.0052,0,left_foot:1
+fine,4008,,25,0.021,0.024,0.0068,0,left_foot:1
+fine,4008,,30,0.149,0.022,0.0054,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,35,0.149,0.009,0.0031,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,40,0.149,0.014,0.002,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,45,0.149,0.003,0.001,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,50,0.149,0.019,0.0011,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,55,0.149,0.002,0.0008,0,chest:5 left_foot:1 right_upperarm:1
+fine,4008,,60,0.149,0.001,0.0004,0,chest:5 left_foot:1 right_upperarm:1
+fine,4009,,0,0.0,0.0,0.0,0,
+fine,4009,,5,0.021,0.066,0.0105,0,left_upperarm:1
+fine,4009,,10,0.021,0.07,0.0038,0,left_upperarm:1
+fine,4009,,15,0.021,0.016,0.0026,0,left_upperarm:1
+fine,4009,,20,0.021,0.037,0.0037,0,left_upperarm:1
+fine,4009,,25,0.021,0.014,0.0024,0,left_upperarm:1
+fine,4009,,30,0.021,0.04,0.0039,0,left_upperarm:1
+fine,4009,,35,0.043,0.01,0.003,0,left_upperarm:1 right_upperarm:1
+fine,4009,,40,0.043,0.022,0.0023,0,left_upperarm:1 right_upperarm:1
+fine,4009,,45,0.043,0.013,0.0019,0,left_upperarm:1 right_upperarm:1
+fine,4009,,50,0.043,0.008,0.0014,0,left_upperarm:1 right_upperarm:1
+fine,4009,,55,0.043,0.005,0.0009,0,left_upperarm:1 right_upperarm:1
+fine,4009,,60,0.043,0.003,0.0006,0,left_upperarm:1 right_upperarm:1
+fine,4010,,0,0.0,0.0,0.0,0,
+fine,4010,,5,0.13,0.265,0.0333,0,left_foot:2 right_foot:5
+fine,4010,,10,0.167,0.028,0.0057,0,left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,15,0.167,0.019,0.006,0,left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,20,0.167,0.097,0.014,0,left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,25,0.259,0.114,0.0179,0,chest:5 left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,30,0.259,0.027,0.0086,0,chest:5 left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,35,0.259,0.06,0.0076,0,chest:5 left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,40,0.259,0.031,0.0047,0,chest:5 left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,45,0.259,0.064,0.0164,0,chest:5 left_foot:2 left_upperarm:1 right_foot:5 right_upperarm:1
+fine,4010,,50,0.278,0.061,0.0151,0,chest:5 left_foot:2 left_upperarm:2 right_foot:5 right_upperarm:1
+fine,4010,,55,0.296,0.059,0.0127,0,chest:5 left_foot:2 left_upperarm:2 right_foot:5 right_upperarm:2
+fine,4010,,60,0.296,0.044,0.0106,0,chest:5 left_foot:2 left_upperarm:2 right_foot:5 right_upperarm:2
+fine,4011,,0,0.0,0.0,0.0,0,
+fine,4011,,5,0.0,0.064,0.0097,0,
+fine,4011,,10,0.0,0.025,0.0028,0,
+fine,4011,,15,0.0,0.008,0.0015,0,
+fine,4011,,20,0.0,0.004,0.0008,0,
+fine,4011,,25,0.0,0.002,0.0004,0,
+fine,4011,,30,0.0,0.003,0.0003,0,
+fine,4011,,35,0.0,0.01,0.0005,0,
+fine,4011,,40,0.0,0.036,0.0016,0,
+fine,4011,,45,0.0,0.005,0.0008,0,
+fine,4011,,50,0.0,0.003,0.0007,0,
+fine,4011,,55,0.0,0.004,0.0006,0,
+fine,4011,,60,0.0,0.018,0.0005,0,
+fine,4012,,0,0.0,0.0,0.0,0,
+fine,4012,,5,0.0,0.04,0.0055,0,
+fine,4012,,10,0.0,0.019,0.002,0,
+fine,4012,,15,0.0,0.007,0.0013,0,
+fine,4012,,20,0.0,0.005,0.001,0,
+fine,4012,,25,0.0,0.018,0.001,0,
+fine,4012,,30,0.0,0.047,0.0009,0,
+fine,4012,,35,0.0,0.02,0.0011,0,
+fine,4012,,40,0.0,0.01,0.0015,0,
+fine,4012,,45,0.0,0.011,0.0021,0,
+fine,4012,,50,0.0,0.012,0.0023,0,
+fine,4012,,55,0.0,0.023,0.0023,0,
+fine,4012,,60,0.043,0.036,0.0036,0,left_upperarm:1 right_upperarm:1
+fine,4013,,0,0.0,0.0,0.0,0,
+fine,4013,,5,0.175,0.339,0.0365,0,left_foot:5 right_foot:5
+fine,4013,,10,0.175,0.064,0.0112,0,left_foot:5 right_foot:5
+fine,4013,,15,0.175,0.046,0.0121,0,left_foot:5 right_foot:5
+fine,4013,,20,0.193,0.134,0.0132,0,left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,25,0.193,0.124,0.0112,0,left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,30,0.281,0.094,0.006,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,35,0.281,0.013,0.0026,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,40,0.281,0.004,0.0012,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,45,0.281,0.045,0.0023,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,50,0.281,0.026,0.002,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,55,0.281,0.01,0.0019,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4013,,60,0.281,0.022,0.0022,0,chest:5 left_foot:5 left_upperarm:1 right_foot:5
+fine,4014,,0,0.0,0.0,0.0,0,
+fine,4014,,5,0.0,0.051,0.0088,0,
+fine,4014,,10,0.0,0.027,0.0041,0,
+fine,4014,,15,0.0,0.025,0.0023,0,
+fine,4014,,20,0.0,0.02,0.0018,0,
+fine,4014,,25,0.0,0.002,0.0009,0,
+fine,4014,,30,0.0,0.001,0.0006,0,
+fine,4014,,35,0.0,0.011,0.0007,0,
+fine,4014,,40,0.0,0.001,0.0005,0,
+fine,4014,,45,0.0,0.006,0.0005,0,
+fine,4014,,50,0.0,0.001,0.0003,0,
+fine,4014,,55,0.0,0.001,0.0002,0,
+fine,4014,,60,0.0,0.001,0.0001,0,
+fine,4015,,0,0.0,0.0,0.0,0,
+fine,4015,,5,0.0,0.057,0.009,0,
+fine,4015,,10,0.0,0.119,0.0087,0,
+fine,4015,,15,0.0,0.043,0.0044,0,
+fine,4015,,20,0.0,0.007,0.0024,0,
+fine,4015,,25,0.0,0.008,0.0016,0,
+fine,4015,,30,0.0,0.009,0.0013,0,
+fine,4015,,35,0.0,0.012,0.0026,0,
+fine,4015,,40,0.0,0.022,0.0025,0,
+fine,4015,,45,0.0,0.009,0.0012,0,
+fine,4015,,50,0.0,0.021,0.0016,0,
+fine,4015,,55,0.0,0.002,0.0004,0,
+fine,4015,,60,0.0,0.001,0.0002,0,
+fine,4016,,0,0.0,0.0,0.0,0,
+fine,4016,,5,0.021,0.043,0.0061,0,left_upperarm:1
+fine,4016,,10,0.021,0.06,0.0045,0,left_upperarm:1
+fine,4016,,15,0.021,0.015,0.0026,0,left_upperarm:1
+fine,4016,,20,0.043,0.012,0.0021,0,left_upperarm:1 right_upperarm:1
+fine,4016,,25,0.043,0.007,0.0017,0,left_upperarm:1 right_upperarm:1
+fine,4016,,30,0.043,0.007,0.0018,0,left_upperarm:1 right_upperarm:1
+fine,4016,,35,0.043,0.006,0.0016,0,left_upperarm:1 right_upperarm:1
+fine,4016,,40,0.043,0.004,0.0013,0,left_upperarm:1 right_upperarm:1
+fine,4016,,45,0.043,0.003,0.0012,0,left_upperarm:1 right_upperarm:1
+fine,4016,,50,0.043,0.002,0.0011,0,left_upperarm:1 right_upperarm:1
+fine,4016,,55,0.043,0.008,0.0014,0,left_upperarm:1 right_upperarm:1
+fine,4016,,60,0.043,0.023,0.002,0,left_upperarm:1 right_upperarm:1
+fine,4017,,0,0.0,0.0,0.0,0,
+fine,4017,,5,0.0,0.053,0.0074,0,
+fine,4017,,10,0.0,0.02,0.0056,0,
+fine,4017,,15,0.0,0.026,0.0051,0,
+fine,4017,,20,0.0,0.008,0.003,0,
+fine,4017,,25,0.0,0.021,0.0044,0,
+fine,4017,,30,0.0,0.011,0.0033,0,
+fine,4017,,35,0.0,0.01,0.0023,0,
+fine,4017,,40,0.0,0.013,0.0019,0,
+fine,4017,,45,0.0,0.009,0.0009,0,
+fine,4017,,50,0.0,0.005,0.0008,0,
+fine,4017,,55,0.0,0.008,0.0005,0,
+fine,4017,,60,0.0,0.014,0.0007,0,
+fine,4018,,0,0.0,0.0,0.0,0,
+fine,4018,,5,0.0,0.312,0.0183,0,
+fine,4018,,10,0.0,0.029,0.0071,0,
+fine,4018,,15,0.0,0.059,0.005,0,
+fine,4018,,20,0.0,0.06,0.0045,0,
+fine,4018,,25,0.0,0.015,0.003,0,
+fine,4018,,30,0.0,0.006,0.0019,0,
+fine,4018,,35,0.021,0.009,0.0018,0,left_upperarm:1
+fine,4018,,40,0.021,0.006,0.0015,0,left_upperarm:1
+fine,4018,,45,0.021,0.003,0.001,0,left_upperarm:1
+fine,4018,,50,0.021,0.006,0.0015,0,left_upperarm:1
+fine,4018,,55,0.021,0.014,0.002,0,left_upperarm:1
+fine,4018,,60,0.021,0.007,0.002,0,left_upperarm:1
+fine,4019,,0,0.0,0.0,0.0,0,
+fine,4019,,5,0.022,0.153,0.0215,0,left_upperarm:1
+fine,4019,,10,0.022,0.054,0.0083,0,left_upperarm:1
+fine,4019,,15,0.022,0.087,0.0069,0,left_upperarm:1
+fine,4019,,20,0.022,0.002,0.0008,0,left_upperarm:1
+fine,4019,,25,0.022,0.002,0.0005,0,left_upperarm:1
+fine,4019,,30,0.022,0.001,0.0004,0,left_upperarm:1
+fine,4019,,35,0.022,0.006,0.0004,0,left_upperarm:1
+fine,4019,,40,0.022,0.004,0.0004,0,left_upperarm:1
+fine,4019,,45,0.022,0.002,0.0003,0,left_upperarm:1
+fine,4019,,50,0.022,0.003,0.0003,0,left_upperarm:1
+fine,4019,,55,0.022,0.002,0.0003,0,left_upperarm:1
+fine,4019,,60,0.022,0.002,0.0004,0,left_upperarm:1
