@@ -5,6 +5,7 @@ The robot works the script's whole path out beforehand with its joints alone, th
 
 A way for the one command and for tools/posture/off_run.py: ``plan|ask=0.04|want=0.05|grip=0.03`` or ``script``.
 ``ask``: it plans when on the script's path a link would come closer than this (m) or the gripper closer than ``ask_grip``. ``want``: the room it looks for, for the links; ``grip``: for the gripper.
+``dare`` (m): it does not begin where the best it finds comes closer than this to where it is told the person is.
 """
 import mujoco
 import numpy as np
@@ -36,8 +37,28 @@ class QuickArm(Arm):
         self.n = len(self.links)
         self.reach_p = m.geom_rbound[self.all][:, None] + m.geom_rbound[self.person][None]
         self.reach_t = m.geom_rbound[self.all][:, None] + m.geom_rbound[self.things][None] if len(self.things) else None
+        stands = [g for g in u.robot_geoms if m.geom_contype[g] and not self._joints(m.geom_bodyid[g])]      # its own pedestal, trunk, base: a link can get stuck on them too
+        self.own = self.can_meet(self.links + self.hand + stands)
         self.pairs = np.array(self.own, int).reshape(-1, 2)
         self.reach_o = m.geom_rbound[self.pairs].sum(1)
+
+    def can_meet(self, parts, tries=15):
+        """The pairs of the robot's own parts that the simulator lets press each other. Pairs that touch in more than half of some postures by chance are shapes that overlap: left out.
+        (Arm._pairs leaves out what touches now; but the arm may rest against its own pedestal now.)"""
+        m, weld, rng = self.m, lambda g: self.m.body_weldid[self.m.geom_bodyid[g]], np.random.default_rng(419)       # noqa: E731
+        apart, up = {(int(x) >> 16, int(x) & 0xffff) for x in m.exclude_signature}, lambda b: m.body_weldid[m.body_parentid[b]]        # noqa: E731
+        out = []
+        for i, a in enumerate(parts):
+            for b in parts[i + 1:]:
+                x, y, p, q = weld(a), weld(b), int(m.geom_bodyid[a]), int(m.geom_bodyid[b])
+                if x != y and up(x) != y and up(y) != x and (m.geom_contype[a] & m.geom_conaffinity[b] or m.geom_contype[b] & m.geom_conaffinity[a]) and (p, q) not in apart and (q, p) not in apart:
+                    out.append((int(a), int(b)))
+        lo, hi, free = np.maximum(self.lo, -np.pi), np.minimum(self.hi, np.pi), np.zeros(len(out))
+        for _ in range(tries):
+            self.set(rng.uniform(lo, hi))
+            free += [mujoco.mj_geomDistance(m, self.d, a, b, 0.01, None) > 0 for a, b in out]
+        self.see()
+        return [x for x, n in zip(out, free) if n >= tries / 2]
 
     def gaps(self, others, reach, shift=0.0):
         d = self.d.geom_xpos[self.all][:, None] - (self.d.geom_xpos[others] + shift)[None]
@@ -114,40 +135,46 @@ class Marked(TRUE['Walk']):
     def action(self):
         step, self.step = self.step, 0.0 if self.t.lag > self.t.wait else self.step
         try:
-            return super().action()
+            act, at = super().action(), self.at
         finally:
             self.step = step
+        if self.t.free and self.miss >= 0.06:                           # in the look ahead the path goes on where this arm cannot follow: another posture may reach it
+            self.at = min(at + self.step, self.far[-1])
+        return act
+
+    @property
+    def done(self):
+        return self.at >= self.far[-1] and (self.miss < 0.03 or self.t.free)
 
 
 class Off:
     """One taking off: the script, or the script with a chain of postures for the arm."""
 
     def __init__(self, name, u, t, person):
-        v = dict(ask=0.04, ask_grip=0.01, want=0.05, least=0.02, grip=0.03, wait=0.35, pull=2.5, seconds=1, fit=1, only=0)
+        v = dict(ask=0.04, ask_grip=0.03, want=0.05, least=0.02, grip=0.045, wait=0.35, pull=2.5, effort=20000, dare=0.0)
         base, *more = name.split('|')
         v.update((k, float(x)) for k, x in (m.split('=') for m in more))
-        self.v, self.u, self.t, self.wrong, self.log, self.chain = v, u, t, error_of(person), {}, None
+        self.v, self.u, self.t, self.wrong, self.log, self.way = v, u, t, error_of(person), {}, None
         self.does = base != 'script'
         self.arm = QuickArm(u, self.wrong)
         self.planner = GripPlanner(self.arm, person, want=v['want'], least=v['least'])
         self.planner.grip = v['grip']
-        t.walks, t.walk, t.begins, t.lag, t.wait = 0, None, None, 0.0, v['wait']
+        t.walks, t.walk, t.begins, t.lag, t.wait, t.free = 0, None, None, 0.0, v['wait'], False
 
     # ---------------------------------------------------------------- what the script would do
     def ahead(self, kw, q=None):
-        """The script run on the joints alone from here: the hand's places (where the arm does not follow, those it gets to) and the script's mark at every step, and the arm's postures."""
+        """The script run on the joints alone from here: the hand's places and the script's mark at every step, and the arm's postures."""
         u = self.u
         a = Ahead(u, u.sim.data.qpos[u.robot_qadr].copy() if q is None else q)
         a.wrong, a.share, a.sleeve = self.wrong, SHARE, Still(u.sleeve)
         a.now()
         t = copy_on(self.t, a)
-        t.begins, t.lag = None, 0.0
+        t.begins, t.lag, t.free = None, 0.0, True
         H, M, Q = [a.sim.data.site_xpos[u.ee_site].copy()], [float(t.walks)], [a.sim.data.qpos[u.robot_qadr].copy()]
 
         def go(act):
             a.go(np.clip(act, -1, 1))
-            at = a.sim.data.site_xpos[u.ee_site]
-            H.append((t.goal if np.linalg.norm(t.goal - at) < 0.03 else at).copy()), M.append(max(t.walk.mark(), M[-1])), Q.append(a.sim.data.qpos[u.robot_qadr].copy())
+            H.append(t.goal.copy()), M.append(max(t.walk.mark(), M[-1])), Q.append(a.sim.data.qpos[u.robot_qadr].copy())
         toward, off.toward = off.toward, script_toward
         rings, off.rings = off.rings, lambda u: 9
         try:
@@ -163,53 +190,48 @@ class Off:
             out.append(self.arm.room(hand=HAND))
         return np.array(out)
 
+    closest = 1.0
+
     # ---------------------------------------------------------------- the plan
-    def path(self, H, M, Q=None, step=0.05):
-        """The same path in even steps; with ``Q`` the postures too."""
+    def path(self, H, M, Q, step=0.05):
+        """The same path in even steps."""
         s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(H, axis=0), axis=1))])
         x = np.linspace(0, s[-1], max(2, int(np.ceil(s[-1] / step)) + 1))
         keep = np.concatenate([[True], np.diff(s) > 1e-9])
         at = lambda Y: np.array([np.interp(x, s[keep], y) for y in Y[keep].T]).T                         # noqa: E731
-        return (at(H), np.interp(x, s[keep], M[keep])) + (() if Q is None else (at(Q),))
+        return at(H), np.interp(x, s[keep], M[keep]), at(Q)
 
-    def plan(self, kw):
+    def plan(self, kw, name, mark):
+        """Looks along the rest of the script's path with the postures as they would come now, and looks for a chain of others if one of them comes too close.
+        ``mark``: the place on the path from which it searches. Returns the way through the air to the chain's first posture, or None: go on as now."""
         import time
-        began, arm, P = time.time(), self.arm, self.planner
+        began, arm, v = time.time(), self.arm, self.v
         arm.see()
         count, q = arm.count, self.u.sim.data.qpos[self.u.robot_qadr].copy()
-        H, M, Q = self.ahead(kw)
-        R = self.rooms(Q[::5])
-        self.log.update(asked=cm(R[:, :-2].min()), asked_grip=cm(R[:, -2].min()), now=cm(R[0, :-2].min()))
-        if not self.does or (R[:, :-2].min() >= self.v['ask'] and R[:, -2].min() >= self.v['ask_grip']):
-            return None
-        H, M, Q = self.path(H, M, Q)
-        k = int(np.argmin(np.abs(M - 1.0)))                             # at the shoulder: the fewest postures have room there
-        found = P.both_ways(q, H, k, Q)
-        self.log.update(plan_s=round(time.time() - began, 1), looked=arm.count - count, found=int(found is not None))
-        if found is None:
-            return None
-        air, way, rooms = found
-        self.log.update(room=cm(rooms[:, :-2].min()), room_grip=cm(rooms[:, -2].min()))
-        self.way, self.marks = way, np.maximum.accumulate(M + 1e-9 * np.arange(len(M)))
-        return list(air[1:])
+        H, M, Q = self.path(*self.ahead(kw))
+        if self.way is not None:                                        # the chain it has, for the path as it is now
+            Q = np.array([self.posture(m) for m in M])
+            to = [arm.to(x, h, turns=6) for x, h in zip(Q, H)]
+            Q, R = self.planner.relax(np.array([x if y is None else y for x, y in zip(Q, to)]), H, q)
+            self.way, self.marks = Q, rising(M)
+        else:
+            R = self.rooms(Q)
+        log = {'asked' + name: cm(R[:, :-2].min()), 'asked_grip' + name: cm(R[:, -2].min())}
+        if self.does and (R[:, :-2].min() < v['ask'] or R[:, -2].min() < v['ask_grip']):
+            found = self.planner.both_ways(q, H, int(np.argmin(np.abs(M - mark))), Q, most=v['effort'])
+            log.update({'found' + name: int(found is not None), 'looked' + name: arm.count - count, 'plan_s' + name: round(time.time() - began, 1)})
+            if found is not None:
+                air, way, rooms = found
+                log.update({'room' + name: cm(rooms[:, :-2].min()), 'room_grip' + name: cm(rooms[:, -2].min())})
+                self.log.update(log)
+                self.closest = rooms[:, :-1].min()
+                self.way, self.marks = way, rising(M)
+                return list(air[1:])
+        self.log.update(log)
+        return None
 
     def posture(self, mark):
         return np.array([np.interp(mark, self.marks, self.way[:, k]) for k in range(self.way.shape[1])])
-
-    def fit(self, kw):
-        """The same chain once the hand is at the elbow and the robot sees where the cuff is now."""
-        u, arm = self.u, self.arm
-        arm.see()
-        H, M, _ = self.ahead(kw)
-        H, M = self.path(H, M)
-        Q = []
-        for h, m in zip(H, M):
-            q = self.posture(m)
-            x = arm.to(q, h, turns=6)
-            Q.append(q if x is None else x)
-        way, rooms = self.planner.relax(np.array(Q), H, u.sim.data.qpos[u.robot_qadr].copy())
-        self.way, self.marks = way, np.maximum.accumulate(M + 1e-9 * np.arange(len(M)))
-        self.log.update(fit=cm(rooms[:, :-2].min()), fit_grip=cm(rooms[:, -2].min()))
 
     # ---------------------------------------------------------------- the moves
     def toward(self, u, t, goal):
@@ -240,31 +262,41 @@ class Off:
             act = 2.5 * d / (u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale())
             go(act / max(1.0, np.abs(act).max()))
             spent += 1
-        self.log['air'] = spent
+        self.log['air'] = self.log.get('air', 0) + spent
+
+    def stand(self, go, q, steps):
+        u = self.u
+        for _ in range(int(np.ceil(steps))):
+            go(np.clip(2.5 * (q - u.sim.data.qpos[u.robot_qadr]) / (u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()), -1, 1))
+
+    def think(self, go, kw, name, mark):
+        """A plan, the time it takes, and the way to its first posture."""
+        air = self.plan(kw, name, mark)
+        self.stand(go, self.u.sim.data.qpos[self.u.robot_qadr].copy(), self.log.get('looked' + name, 0) * 0.0004 / 0.1)      # 0.4 ms for every posture it looks at
+        if air:
+            self.through_the_air(air, go)
+        off.toward = script_toward if self.way is None else self.toward
 
     def undress(self, u, t, go, **kw):
         off.arm_line = lambda u: tuple(x + self.wrong for x in TRUE['line'](u))
-        t.phase, t.room, t.gain = 'down', kw.get('room'), 4.0
-        air = self.plan(kw)
-        if self.log.get('looked') and self.v['seconds']:                # it stands still while it plans: 0.25 ms for a posture
-            q = u.sim.data.qpos[u.robot_qadr].copy()
-            for _ in range(int(np.ceil(self.log['looked'] * 0.00025 / 0.1))):
-                go(np.clip(2.5 * (q - u.sim.data.qpos[u.robot_qadr]) / (u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()), -1, 1))
-        if air is not None:
-            self.through_the_air(air, go)
-            off.toward = self.toward
-            if self.v['fit']:
-                t.begins = lambda walk: walk.number == 3 and self.refit(t, kw)
-        else:
-            off.toward = script_toward
+        t.phase = 'down'
+        self.think(go, kw, '', 1.0)
+        if self.closest < self.v['dare']:
+            self.log['stays'] = 1
+            return 1.0
+        if self.does:
+            t.begins = lambda walk: walk.number == 3 and self.again(t, go, kw)
         return TRUE['undress'](u, t, go, **kw)
 
-    def refit(self, t, kw):
-        t.begins = None
-        walks, walk = t.walks, t.walk
-        t.walks = 3
-        self.fit(dict(kw, first_down=False))
+    def again(self, t, go, kw):
+        """The hand is empty over the elbow and the robot sees where the cuff is now: it looks again."""
+        t.begins, walks, walk, t.walks = None, t.walks, t.walk, 3
+        self.think(go, dict(kw, first_down=False), '2', 4.0)
         t.walks, t.walk = walks, walk
+
+
+def rising(M):
+    return np.maximum.accumulate(M + 1e-9 * np.arange(len(M)))
 
 
 def script_toward(u, t, goal):
@@ -283,47 +315,54 @@ class GripPlanner(Planner):
         room = self.arm.room(hand=HAND) if room is None else room
         a, b, c = room[:-2], room[-2], room[-1]
         return float((np.maximum(0.0, self.want - a) ** 2).sum() / self.want ** 2 + 4 * np.maximum(0.0, (self.least - a) / 0.01).sum() + 40 * (a <= 0).sum()
-                     + (max(0.0, self.grip - b) / self.grip) ** 2 + 2 * max(0.0, (0.01 - b) / 0.01) + 20 * (b <= 0) + 3 * max(0.0, (0.015 - c) / 0.015) + 20 * (c <= 0))
+                     + 4 * (max(0.0, self.grip - b) / self.grip) ** 2 + 2 * max(0.0, (0.01 - b) / 0.01) + 20 * (b <= 0) + 3 * max(0.0, (0.015 - c) / 0.015) + 20 * (c <= 0))
 
-    def both_ways(self, q, H, k, own=None, enough=(0.04, 0.02)):
+    def both_ways(self, q, H, k, own, enough=(0.04, 0.035), most=20000):
         """A chain found from place ``k`` of the path, where the fewest postures have room, on to its end and back to its start, that the arm can get to; rather one close to the arm's posture ``q``.
         First it tries whether the script's own postures ``own`` get enough room by small changes; then no way through the air is needed.
-        The first with ``enough`` room for links and gripper, else the best of all. (way through the air, postures, rooms) or None."""
-        best, most, good = None, np.inf, lambda R: R[:, :-2].min() >= enough[0] and R[:, -2].min() >= enough[1] and R[:, -1].min() > 0        # noqa: E731
-        if own is not None:
-            way = [self.arm.to(x, h, turns=8) for x, h in zip(own, H)]
-            if all(x is not None for x in way):
-                way, rooms = self.relax(np.array(way), H, q)
-                best, most = (np.array([q]), way, rooms), float(np.sum([self.price(None, r) for r in rooms]))
-                if good(rooms):
-                    return best
+        The first with ``enough`` room for links and gripper, else the best after ``most`` postures. (way through the air, postures, rooms) or None."""
+        begun, best, least, good = self.arm.count, None, np.inf, lambda R: R[:, :-2].min() >= enough[0] and R[:, -2].min() >= enough[1] and R[:, -1].min() > 0        # noqa: E731
+        own = [self.arm.to(x, h, turns=8) for x, h in zip(own, H)]
+        n = next((k for k, x in enumerate(own) if x is None), len(own))      # so far the arm reaches along the path
+        if n > max(k, len(H) / 2):
+            way, rooms = self.relax(np.array(own[:n]), H[:n], q)
+            best, least = (np.array([q]), stretched(way, len(H)), rooms), self.sum(rooms, len(H) - n)
+            if n == len(H) and good(rooms):
+                return best
         for keep, many in ((10, 8), (30, 16)):                          # quick first, then with more care
             T, self.keep = self.anywhere(H[k]), keep
             if not len(T):
                 continue
             C = np.array([self.price(None, (self.arm.set(x), self.arm.room())[1]) for x in T]) + 0.05 * np.linalg.norm(T - q, axis=1)
             for i in self.thin(T, C, many, apart=0.8):
-                way, back = (self.chain(q, x, T[i]) for x in (H[k:], H[k::-1]))
-                if way is None or back is None:
+                if self.arm.count - begun > most:
+                    return best
+                way, back = (self.search(q, x, among=T[i][None])[0][2] for x in (H[k:], H[k::-1]))
+                n = k + len(way)
+                if len(back) < k + 1 or n <= len(H) / 2:
                     continue
-                way, rooms = self.relax(np.concatenate([back[:0:-1], way]), H)
-                cost = float(np.sum([self.price(None, r) for r in rooms]))
-                if cost >= most:
+                way, rooms = self.relax(np.concatenate([back[:0:-1], way]), H[:n])
+                cost = self.sum(rooms, len(H) - n)
+                if cost >= least:
                     continue
                 air = self.connect(q, way[0], 0.8, tries=3000, clear=0.05)
                 if air is None:
                     continue
-                best, most = (air, way, rooms), cost
-                if good(rooms):
+                best, least = (air, stretched(way, len(H)), rooms), cost
+                if n == len(H) and good(rooms):
                     return best
-            if best is not None and best[2][:, :-2].min() >= 0.03 and best[2][:, -2].min() >= 0.015:
+            if best is not None and best[2][:, :-2].min() >= 0.03 and best[2][:, -2].min() >= 0.025:
                 return best
         return best
 
-    def chain(self, q, H, start):
-        """The best chain along ``H`` from this posture, or None if the arm does not reach the end."""
-        found = self.search(q, H, among=start[None])
-        return found[0][2] if len(found[0][2]) == len(H) else None
+    def sum(self, rooms, missing):
+        """What a chain costs; every place at the end of the path that it does not reach, a little."""
+        return float(np.sum([self.price(None, r) for r in rooms])) + 0.3 * missing
+
+
+def stretched(way, n):
+    """The last posture again for the places the arm does not reach."""
+    return np.concatenate([way, np.repeat(way[-1:], n - len(way), axis=0)])
 
 
 def episode(robot, arm, name, person, watch=None):

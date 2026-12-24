@@ -15,7 +15,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 from tools.dressing_path.run import ROBOTS                                                               # noqa: E402
 
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
-          'now', 'asked', 'asked_grip', 'found', 'room', 'room_grip', 'fit', 'fit_grip', 'looked', 'plan_s', 'air', 'own', 'any', 'reach', 'own_grip', 'any_grip', 'reach_grip', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
+          'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
 LOCKED = range(500000, 500300)
 NEW = range(547000, 547300)                                             # for the one test
 
@@ -28,7 +28,7 @@ def several(job):
     out, script = [], None
     for w in sorted(ways, key=lambda w: w == 'script'):
         r = dict(script, way=w) if w == 'script' and script else one((person, w))
-        if w != 'script' and not r['error'] and r.get('found', '') == '':
+        if w != 'script' and not r['error'] and r.get('found', '') == '' and r.get('found2', '') == '':
             script = r
         out.append(r)
     return out
@@ -71,7 +71,7 @@ def summarize(path, against='script'):
             b, c = (sum(int(G[w, p][k]) > int(G[against, p][k]) for p in P), sum(int(G[w, p][k]) < int(G[against, p][k]) for p in P))
             line += ' | %d N: good %d (%.0f %%), %d better %d worse p=%.2g, over %d (robot %d: links %d, gripper %d)' % (
                 lim, sum(int(r[k]) for r in S), 100 * sum(int(r[k]) for r in S) / len(S), b, c, sign(b, c), sum(x('off_n', r) > lim for r in S), sum(x('off_robot_n', r) > lim for r in S), sum(x('link_n', r) > lim for r in S), sum(x('grip_n', r) > lim for r in S))
-        print(line + ' | not off %d, errors %d, most %.0f N, planned %d' % (sum(x('rings_left', r) > 0 for r in S), sum(bool(r['error']) for r in S), max(x('off_n', r) for r in S), sum(r['found'] not in ('',) for r in S)))
+        print(line + ' | not off %d, errors %d, most %.0f N, planned %d' % (sum(x('rings_left', r) > 0 for r in S), sum(bool(r['error']) for r in S), max(x('off_n', r) for r in S), sum(r['found'] + r['found2'] != '' for r in S)))
 
 
 def main():
