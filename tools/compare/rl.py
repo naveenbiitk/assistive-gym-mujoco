@@ -297,7 +297,8 @@ def main():
         def _on_rollout_end(self):
             last, n = self.ends[-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
-                       at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3))
+                       at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
+                       length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:

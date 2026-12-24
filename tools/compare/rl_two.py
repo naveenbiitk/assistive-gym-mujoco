@@ -5,8 +5,8 @@
 
 Nobody shows it anything. Its senses are those of the taught networks (``Eyes`` in two_hands.py): the person 2 cm from where the person is, the cloth's edge, the pull on each hand, the time;
 beside them which part of the body the towel is for. Ten times a second it says seven numbers: for each hand its speed along the bed and how far it shall go sideways and up, and whether to let go.
-After letting go the hands move away as in every method. Reward, in training only: how much nearer the cloth has come to its place, less for more than 5 N; over a limit of the task's own rule
-(10 N for the cloth) the run ends with a loss, with a good end it ends with a gain.
+After letting go the hands move away as in every method. Reward, in training only: how much nearer the cloth has come to its place, less for more than 5 N and while a robot touches the person,
+the bed or the other robot; over 10 N the run ends with a loss, with a good end (the task's own rule) it ends with a gain.
 """
 import threading
 
@@ -19,7 +19,8 @@ from tools.compare.two_hands import LONGEST, Eyes, job_of, parts
 PAIRS = dict(towel=('towel chest', 'towel middle', 'towel lower legs'), blanket=('blanket',), bib=('bib',))
 PEOPLE = dict(towel=(484000, 5000), blanket=(489000, 5000), bib=(494000, 4000))                            # training people, card 416: first one and how many
 SENSES = dict(towel=108, blanket=108, bib=56)
-LIMITS = dict(cloth=10.0, robot_person=1.0, robots=1.0, robot_bed=5.0, robot_chair=5.0, neck=2.0)          # each task's own rule, with 10 N for the cloth
+HARD = 10.0                                                                                                # N, cloth on the person: over it the training run ends, as for the sleeve
+TOUCH = dict(robot_person=('both', 'person', 1.0), robots=('one', 'two', 1.0), robot_bed=('both', 'bed', 5.0), robot_chair=('both', 'chair', 5.0))      # the other limits of the tasks' rules, N
 
 
 class Stop(Exception):
@@ -71,8 +72,9 @@ class Lying:
         share, head = self.s.area.look()
         return share - head - self.far()
 
-    def end(self, r):
-        return (r['target_min'] if 'target_min' in r else r['cover_min']) - r['head_after'] - self.far()
+    def end(self, r, at):
+        """After letting go: what is covered then. Where it still was too far away nothing more is lost, else opening the hands by chance early in the training costs more than all the rest."""
+        return (r['target_min'] if 'target_min' in r else r['cover_min']) - r['head_after'] + min(0.0, at)
 
 
 class Sitting:
@@ -96,8 +98,8 @@ class Sitting:
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
         return -max(out / 2, together) - 0.1
 
-    def end(self, r):
-        return self.now() + r['cover_min'] - r['face_max']
+    def end(self, r, at):
+        return min(0.0, max(at, self.now())) + r['cover_min'] - r['face_max']
 
 
 class TwoHands(gym.Env):
@@ -154,8 +156,7 @@ class TwoHands(gym.Env):
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
-        peak = dict(s.peak)
-        hard = any(peak.get(k, 0) > v for k, v in LIMITS.items()) or not np.isfinite(self.last).all() or bool(over and self.row['error'])
+        hard = s.peak['cloth'] > HARD or not np.isfinite(self.last).all() or bool(over and self.row['error'])
         good = False
         if hard and not over:
             self.act = None
@@ -163,14 +164,18 @@ class TwoHands(gym.Env):
             self.seen.acquire()
         if self.row is not None:
             self.thread.join()
+        touch = 0.0
         if over and not hard:
-            r = self.row
-            at, good = self.near.end(r), bool(parts(self.pair)[3].good(r, force=LIMITS['cloth']))
+            at, good = self.near.end(self.row, self.at), bool(parts(self.pair)[3].good(self.row, force=HARD))
+        elif hard:
+            at = self.at
         else:
-            at = self.at if hard else self.near.now()
-        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.005 + 5.0 * good - 3.0 * hard
+            at, f = self.near.now(), s.forces
+            f.read()                                                     # the contacts as they are now
+            touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
+        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + 5.0 * good - 3.0 * hard
         self.at = at
-        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps)
+        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
 
 
