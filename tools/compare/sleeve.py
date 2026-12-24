@@ -53,6 +53,9 @@ def method(name, u, way, person, robot=''):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('dp='):
+        from tools.diffusion.drive import Sleeve
+        return Sleeve(name[3:], u, person, teacher_with(u, HAND, way, person), robot)
     if name.startswith('rl='):
         from tools.compare.rl import Policy
         return Policy(name[3:], u, person, way, robot)
