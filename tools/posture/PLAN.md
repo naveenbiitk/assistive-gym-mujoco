@@ -19,8 +19,8 @@ For every plan the robot stands still for 2 s. The plan itself takes 4.5 s in th
 
 ## What practice showed (used people only)
 
-- **Another posture nearly always exists, but not next to the one the arm is in.** A plan that goes forward from the arm's posture finds, for 11 of the 12 hardest people, chains that end at 2 cm or less from the person. Planned back
-  from the shoulder, 11 of the 12 have a chain with 3 to 5 cm all the way. The exceptions I saw are arms that rest right beside the robot's base.
+- **Another posture nearly always exists, but not next to the one the arm is in.** A plan that goes forward from the arm's posture finds, for all of 12 very hard people (Panda), only chains that come 2 cm or closer to the person. Planned back
+  from the shoulder, 11 of the 12 have a chain with 3 cm or more all the way. The exceptions I saw are arms that rest right beside the robot's base.
 - **41 people with a Panda or a Jaco whom the script presses hard** (of 450): small controller 16 good; first versions, planning forward, 19 to 25; planning from the shoulder 27, before the last repairs.
 - **The 300 people of card 391's test, now used:** 282 good, over 10 N 2 (the last 24 of them ran with a slightly later version); there the script had 268 and 20, the small controller 273 and 2. These people helped to choose the method, so this is not a test.
 - **150 people 446000 to 446149, the version as it is now:** 136 good, script 129, small controller 133. Over 10 N 3, 11 and 3; in none of the 3 does the robot's own arm press.
