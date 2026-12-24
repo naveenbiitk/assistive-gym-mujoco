@@ -87,7 +87,7 @@ def main():
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
-    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'")
+    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: only 'wrong=0.04', every method is told the arm this far off (m), from the same start")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
     a.add_argument('--out')
@@ -101,6 +101,8 @@ def main():
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
+    assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in a.methods.split(';')), 'sleeve on: only wrong=, and not for the simple controllers'
+    os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' else ''
     done, new = set(), not os.path.exists(a.out)
     if not new:
         with open(a.out) as f:

@@ -9,6 +9,8 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
 """
+import os
+
 import numpy as np
 
 from tools.tuned_script.run import FIELDS, HAND, WRONG, good, teacher_with
@@ -90,6 +92,8 @@ def start(robot, cond, person, name='script', body_of=None):
         v = dict(m.split('=') for m in way.split('|')[1:])
         v.update(m.split('=') for m in extra.split('|') if m)
         way = '|'.join(['hand', *('%s=%s' % k for k in v.items())])
+    if os.environ.get('ASSISTIVE_WRONG'):                               # another measuring error, after the start is made: the start stays the same (card 417)
+        way += '|wrong=' + os.environ['ASSISTIVE_WRONG']
     return env, way, size
 
 
