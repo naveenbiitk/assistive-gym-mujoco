@@ -283,6 +283,7 @@ def episode(job, watch=None):
         u = scene(robot, cond)
         if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
             u.sleeve.hold_again()
+        u.told_wrong = None                                             # the robot's error from the last run too: else the sleeve goes on differently for every method and order of runs (card 414)
         u.reset(seed=person)
         u.human.before = np.array(u.human.target_angles, float)
         teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0

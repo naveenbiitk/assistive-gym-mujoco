@@ -116,11 +116,11 @@ def run_bib(s):
     bib.Seen = lambda view, off: SeenNeck(neck, real.look)
     close = s._close
 
-    def _close(step, goal, v, seen, reach):
+    def _close(step, goal, v, reach):
         s.view, off, s.off = _Room(neck[1] + s.behind - bib.TAB), s.off, np.zeros(3)
         magnet, s._magnet = s._magnet, lambda: _with(s, real, magnet)
         try:
-            return close(step, goal, v, seen, reach)
+            return close(step, goal, v, reach)
         finally:
             s.view, s.off = real, off
     s._close, collar = _close, s.collar

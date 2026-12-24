@@ -11,6 +11,7 @@ from tools.classic.numbers import MEAN, numbers
 from tools.sleeve_off import run as off
 
 WRONG, PALM = 0.02, 0.043                                               # m; the radius of a usual hand, for the fixed path
+GRIPS = 0.05                                                            # m: the fingers close on what is this near
 OFF_SCRIPT = "ours|moment=True|side='outer'|around=0.1"                 # card 354
 
 
@@ -142,7 +143,7 @@ def pull_off(u, t, go, person, v, method):
     near = np.linalg.norm(p[first:first + n] - (hand.at() - away), axis=1)
     j = int(np.argmin(near))
     sleeve.release()
-    points = [first + (j + i) % n for i in (-1, 0, 1)] if near[j] <= 0.05 else []      # the fingers close on what is within 5 cm; nothing there: nothing held
+    points = [first + (j + i) % n for i in (-1, 0, 1)] if near[j] <= GRIPS else []      # the fingers close on what is within 5 cm; nothing there: nothing held
     if points:
         sleeve.hold(points, hand.at())
     base = u.robot_base_frame()[0] - tip
