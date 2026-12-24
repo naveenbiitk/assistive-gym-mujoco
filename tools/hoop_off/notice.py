@@ -2,7 +2,7 @@
 
 It uses what every method of card #389 is given: the arm as it is told (2 cm wrong), and where the sleeve's opening is. When the opening has passed the finger tips by ``AFTER`` m, the told
 forearm has to go through it. If it is more than ``OUTSIDE`` m beside the opening for three looks in a row, more than what it is told wrong, the sleeve is empty: back the way it came, let the cloth hang still, and once more with the hoop moved towards the side on
-which the arm was. The same when it has not come further for ``STUCK`` steps, because the hoop or the cloth presses: once more, and it begins to turn at the elbow ``EARLIER`` m sooner.
+which the arm was. The same when it has not come further for ``STUCK`` steps, because the hoop or the cloth presses: once more, and it begins to turn at the elbow ``EARLIER`` m sooner. And when it is at the end of its way and the sleeve is not up: once more with the hoop aside.
 """
 import os
 
@@ -20,7 +20,7 @@ class Notice(Drive):
 
     def __init__(self, env, wrong, **v):
         super().__init__(env, wrong, **v)
-        self.furthest, self.since, self.stuck = 0.0, 0, 0
+        self.furthest, self.since, self.stuck, self.off = 0.0, 0, 0, np.zeros(2)
         self.tries, self.seen, self.back, self.wait, self.said, self.aside = 1, 0, False, 0, [], np.array([-self.v['first'], self.v['firstup']])
 
     def way(self):
@@ -51,6 +51,9 @@ class Notice(Drive):
         turns = np.arctan2(v[:, 0] * u[:, 1] - v[:, 1] * u[:, 0], np.einsum('ij,ij->i', v, u)).sum()
         return d if abs(turns) > np.pi else -d
 
+    def move_aside(self):
+        self.aside = self.aside - self.v['aside'] * self.off / max(float(np.linalg.norm(self.off)), 1e-6)
+
     def again(self):
         self.back, self.since, self.furthest = True, 0, 0.0
 
@@ -58,17 +61,22 @@ class Notice(Drive):
         """Whether it is stuck on the way."""
         self.since = 0 if self.at > self.furthest + 0.003 else self.since + 1
         self.furthest = max(self.furthest, self.at) if self.since == 0 else self.furthest
-        return self.since >= STUCK and self.at < W.far[-1] - 0.01 and not self.finished
+        return self.since >= STUCK and not self.finished
 
     def look(self, W):
         if self.v['stuck'] and not self.back and self.tries < TRIES and self.no_further(W):
             self.stuck += 1
-            self.v['before'], self.v['early'] = self.v['before'] + EARLIER, self.v['early'] + EARLIER
+            if self.at < W.far[-1] - 0.01:
+                self.v['before'], self.v['early'] = self.v['before'] + EARLIER, self.v['early'] + EARLIER
+            else:                                                        # at the end of the way, and the sleeve is not up
+                self.move_aside()
             return self.again()
         past = self.at - W.far[1]
         if self.back or not AFTER <= past <= W.far[2] - W.far[1]:
             self.seen = 0
             return
+        off = self.env.sleeve.positions()[:self.env.sleeve.N_AROUND].mean(axis=0) - (W.middle(self.at) - W.shift_at(self.at))
+        self.off = np.array([off @ W.n, off @ W.across0])                # from the told arm to the opening's middle
         gap = self.gap(W)
         if os.environ.get('LOOKS'):
             print('LOOK', self.tries, round(past, 3), int(self.inside(W, np.zeros(3))), round(100 * gap, 1), round(self.env.cloth_force_newtons, 2), flush=True)
@@ -79,9 +87,7 @@ class Notice(Drive):
             return
         self.said.append((self.tries, self.env.iteration, not self.inside(W, np.zeros(3))))      # the last: whether that is true; only for counting
         if self.v['notice'] and self.tries < TRIES:
-            off = self.env.sleeve.positions()[:self.env.sleeve.N_AROUND].mean(axis=0) - (W.middle(self.at) - W.shift_at(self.at))
-            off = np.array([off @ W.n, off @ W.across0])
-            self.aside = self.aside - self.v['aside'] * off / max(float(np.linalg.norm(off)), 1e-6)
+            self.move_aside()
             self.again()
 
     def goal(self):

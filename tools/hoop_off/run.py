@@ -18,7 +18,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 FIELDS = ('way', 'kind', 'person', 'robot', 'cond', 'gender', 'round_cm', 'wide', 'good', 'good15', 'let_go', 'let_go15', 'up', 'peak_n', 'cloth_n', 'own_n', 'chair_n', 'steps', 'at', 'on_what', 'slope', 'out_n', 'out_cloth_n', 'out_own_n', 'out_miss_mm', 'out_up',
           'up_1s', 'up_2s', 'up_5s', 'up_10s', 'said_empty', 'was_empty', 'stuck', 'tries', 'elbow_deg', 'stand', 'error', 'seconds')
 LOCKED = range(500000, 500300)
-SIZES, ROOM = (1.0, 1.2, 1.4), 1.9                                      # times the usual opening of 11 cm radius; the opening's radius over the arm's that is asked for
+SIZES, ROOM = (1.0, 1.2), 1.82                                           # times the usual opening of 11 cm radius; the opening's radius over the arm's that is asked for: arms over 38 cm around get the wide one
 OWN = ('keep', 'thick', 'wrong')                                         # numbers of a way that are for this file, not for drive.py
 
 
@@ -78,7 +78,7 @@ def episode(job, watch=None):
             chair = max(chair, sum(f for _, _, _, f in u.sim.contacts(hoop, u.furniture_geoms)))
             if watch:
                 watch(u, t)
-        while steps < 300 + 250 * (t.tries - 1) and still < 5:
+        while steps < 300 + 250 * (t.tries - 1 + t.back) and still < 5:
             step(t.action())
             steps += 1
             now = u.robot_force_newtons + u.cloth_force_newtons
