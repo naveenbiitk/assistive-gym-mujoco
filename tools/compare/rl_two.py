@@ -8,6 +8,7 @@ beside them which part of the body the towel is for. Ten times a second it says 
 After letting go the hands move away as in every method. Reward, in training only: how much nearer the cloth has come to its place, less for more than 5 N and while a robot touches the person,
 the bed or the other robot; over 10 N the run ends with a loss, with a good end (the task's own rule) it ends with a gain.
 """
+import copy
 import threading
 
 import gymnasium as gym
@@ -39,6 +40,18 @@ class QuickForces(Forces):
         self.size[on] = abs(self.normal[on])
         on &= dim >= 3
         self.size[on] = np.sqrt((d.efc_force[start[on, None] + np.arange(3)] ** 2).sum(axis=1))
+
+
+def settled_once(settle):
+    """The towel meets each person three times in a row: the body has to come to rest only the first time."""
+    kept = {}
+
+    def settled(p, size):
+        if kept.get('who') != (p, size):
+            kept.update(who=(p, size), at=settle(p, size))
+        return copy.deepcopy(kept['at'])
+    settled.once = True
+    return settled
 
 
 class Senses:
@@ -111,6 +124,7 @@ class TwoHands(gym.Env):
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
         bib.Forces = lying.Forces = QuickForces
+        lying.settle = lying.settle if hasattr(lying.settle, 'once') else settled_once(lying.settle)
         self.order, self.seen = threading.Semaphore(0), threading.Semaphore(0)
 
     def reset(self, *, seed=None, options=None, pair=None, person=None):
@@ -151,6 +165,12 @@ class TwoHands(gym.Env):
         self.steps += 1
         if self.steps >= LONGEST:
             self.act = np.r_[self.act[:6], 1.0]
+        if self.act[6] > 0 and self.at < 0 and self.task != 'bib':       # opened before the cloth is over its place: nothing is covered then, no need to watch it fall
+            self.act = None
+            self.order.release()
+            self.seen.acquire()
+            self.thread.join()
+            return np.nan_to_num(self.last), -0.005, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
