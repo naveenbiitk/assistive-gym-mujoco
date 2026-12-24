@@ -1,0 +1,201 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+bib,,leaning back,script,512000,1,1.0,3.7895,,,,,male,,,,real
+bib,,leaning left,script,512001,1,0.9985,3.288,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512000,1,1.0,3.3195,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512001,1,0.9985,3.1791,,,,,male,,,,real
+bib,,leaning right,script,512002,1,1.0,3.1024,,,,,male,,,,real
+bib,,head down,script,512003,1,1.0,4.7962,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512002,1,1.0,2.9997,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512003,1,1.0,3.3034,,,,,male,,,,real
+bib,,upright,script,512004,1,1.0,3.2182,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512004,1,1.0,3.1676,,,,,male,,,,real
+bib,,leaning forward,script,512005,1,1.0,5.3062,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512005,1,1.0,2.8438,,,,,female,,,,real
+bib,,leaning back,script,512006,1,1.0,5.8435,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512006,1,1.0,3.8177,,,,,male,,,,real
+bib,,leaning left,script,512007,1,1.0,4.8829,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512007,1,1.0,3.0511,,,,,female,,,,real
+bib,,head down,script,512009,1,1.0,6.8098,,,,,male,,,,real
+bib,,leaning right,script,512008,1,1.0,3.6381,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512009,1,1.0,2.8217,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512008,1,1.0,3.129,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512010,1,1.0,3.0078,,,,,male,,,,real
+bib,,upright,script,512010,1,1.0,4.7941,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512011,1,1.0,2.9935,,,,,male,,,,real
+bib,,leaning forward,script,512011,1,1.0,3.6858,,,,,male,,,,real
+bib,,leaning back,script,512012,1,1.0,3.254,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512013,1,1.0,3.6433,,,,,female,,,,real
+bib,,leaning left,script,512013,1,1.0,3.2041,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512012,1,1.0,3.2424,,,,,female,,,,real
+bib,,leaning right,script,512014,1,1.0,3.3364,,,,,female,,,,real
+bib,,head down,script,512015,1,1.0,3.9721,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512014,1,1.0,3.3325,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512015,1,1.0,3.0043,,,,,female,,,,real
+bib,,upright,script,512016,1,1.0,3.3444,,,,,male,,,,real
+bib,,leaning forward,script,512017,1,1.0,3.4588,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512017,1,1.0,3.359,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512016,1,1.0,2.9653,,,,,male,,,,real
+bib,,leaning back,script,512018,1,1.0,4.965,,,,,male,,,,real
+bib,,leaning left,script,512019,1,0.9856,3.3685,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512018,1,1.0,3.8181,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512019,1,0.9696,3.0295,,,,,male,,,,real
+bib,,head down,script,512021,1,1.0,4.5483,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512020,1,1.0,3.0505,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512021,1,1.0,2.8672,,,,,male,,,,real
+bib,,leaning right,script,512020,0,0.0497,5.3949,,,,,female,,,,real
+bib,,upright,script,512022,1,1.0,4.7849,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512022,1,1.0,3.1598,,,,,male,,,,real
+bib,,leaning forward,script,512023,1,1.0,9.7231,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512023,1,1.0,2.952,,,,,female,,,,real
+bib,,leaning back,script,512024,1,1.0,5.6081,,,,,female,,,,real
+bib,,leaning left,script,512025,1,0.9967,2.9081,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512024,1,1.0,2.8812,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512025,1,0.9967,2.7469,,,,,male,,,,real
+bib,,leaning right,script,512026,1,1.0,3.8202,,,,,female,,,,real
+bib,,head down,script,512027,1,1.0,5.1705,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512026,1,1.0,3.2932,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512027,1,1.0,3.0862,,,,,male,,,,real
+bib,,upright,script,512028,1,1.0,3.3517,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512028,1,1.0,2.9616,,,,,female,,,,real
+bib,,leaning forward,script,512029,1,1.0,3.6197,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512029,1,1.0,3.1761,,,,,male,,,,real
+bib,,leaning back,script,512030,1,1.0,3.9867,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512030,1,1.0,3.4483,,,,,female,,,,real
+bib,,leaning left,script,512031,1,1.0,2.9389,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512031,1,1.0,3.0833,,,,,male,,,,real
+bib,,leaning right,script,512032,1,1.0,4.4286,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512032,1,1.0,3.17,,,,,male,,,,real
+bib,,head down,script,512033,1,1.0,3.5505,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512033,1,1.0,2.8263,,,,,male,,,,real
+bib,,upright,script,512034,1,1.0,4.8031,,,,,female,,,,real
+bib,,leaning forward,script,512035,1,1.0,4.3205,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512034,1,1.0,2.9141,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512035,1,1.0,3.0167,,,,,female,,,,real
+bib,,leaning back,script,512036,1,1.0,3.6027,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512036,1,1.0,3.2397,,,,,female,,,,real
+bib,,leaning left,script,512037,1,0.9633,3.3311,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512037,1,0.9867,2.9683,,,,,male,,,,real
+bib,,head down,script,512039,1,1.0,7.8156,,,,,male,,,,real
+bib,,leaning right,script,512038,1,1.0,3.1773,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512039,1,1.0,2.747,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512038,1,1.0,3.4073,,,,,female,,,,real
+bib,,upright,script,512040,1,1.0,3.9617,,,,,male,,,,real
+bib,,leaning forward,script,512041,1,1.0,6.7602,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512040,1,1.0,3.1304,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512041,1,1.0,2.7616,,,,,male,,,,real
+bib,,leaning back,script,512042,1,1.0,2.9229,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512042,1,1.0,3.3162,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512043,1,0.9873,2.7525,,,,,female,,,,real
+bib,,leaning left,script,512043,0,0.0018,4.3933,,,,,female,,,,real
+bib,,leaning right,script,512044,1,1.0,3.0029,,,,,male,,,,real
+bib,,head down,script,512045,1,1.0,3.0038,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512044,1,1.0,2.9351,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512045,1,1.0,2.9625,,,,,female,,,,real
+bib,,leaning forward,script,512047,1,1.0,4.1596,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512046,1,1.0,2.8554,,,,,male,,,,real
+bib,,upright,script,512046,1,1.0,3.8185,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512047,1,1.0,3.517,,,,,female,,,,real
+bib,,leaning back,script,512048,1,1.0,6.3563,,,,,female,,,,real
+bib,,leaning left,script,512049,1,0.9968,2.9936,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512049,1,0.9952,3.0271,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512048,1,1.0,2.8978,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512050,1,1.0,3.3867,,,,,female,,,,real
+bib,,leaning right,script,512050,1,1.0,3.2673,,,,,female,,,,real
+bib,,head down,script,512051,1,1.0,4.4765,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512051,1,1.0,3.2258,,,,,male,,,,real
+bib,,leaning forward,script,512053,1,1.0,6.6582,,,,,female,,,,real
+bib,,upright,script,512052,1,1.0,4.0784,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512052,1,1.0,2.8485,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512053,1,1.0,2.8503,,,,,female,,,,real
+bib,,leaning left,script,512055,1,1.0,3.4909,,,,,male,,,,real
+bib,,leaning back,script,512054,1,1.0,5.6613,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512054,1,1.0,2.8448,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512055,1,1.0,3.1448,,,,,male,,,,real
+bib,,leaning right,script,512056,1,1.0,4.498,,,,,female,,,,real
+bib,,head down,script,512057,1,1.0,4.4846,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512056,1,1.0,3.2838,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512057,1,1.0,3.0781,,,,,male,,,,real
+bib,,upright,script,512058,1,1.0,4.3089,,,,,male,,,,real
+bib,,leaning forward,script,512059,1,1.0,4.7108,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512058,1,1.0,3.1356,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512059,1,1.0,3.2912,,,,,female,,,,real
+bib,,leaning back,script,512060,1,1.0,6.0087,,,,,female,,,,real
+bib,,leaning left,script,512061,1,1.0,4.3104,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512060,1,1.0,3.0878,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512061,1,1.0,3.0083,,,,,female,,,,real
+bib,,head down,script,512063,1,1.0,8.3566,,,,,female,,,,real
+bib,,leaning right,script,512062,1,1.0,4.2759,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512062,1,1.0,2.9103,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512063,1,1.0,2.9654,,,,,female,,,,real
+bib,,upright,script,512064,1,1.0,3.6399,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512064,1,1.0,3.1399,,,,,male,,,,real
+bib,,leaning forward,script,512065,1,1.0,3.2967,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512065,1,1.0,3.1199,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512066,1,1.0,3.8822,,,,,female,,,,real
+bib,,leaning back,script,512066,1,1.0,7.4158,,,,,female,,,,real
+bib,,leaning left,script,512067,1,1.0,4.3854,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512067,1,1.0,2.9788,,,,,female,,,,real
+bib,,head down,script,512069,1,1.0,5.2586,,,,,male,,,,real
+bib,,leaning right,script,512068,1,1.0,3.1243,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512068,1,1.0,3.0705,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512069,1,1.0,3.1223,,,,,male,,,,real
+bib,,upright,script,512070,1,1.0,3.5001,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512070,1,1.0,3.1931,,,,,male,,,,real
+bib,,leaning forward,script,512071,1,1.0,8.3942,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512071,1,1.0,2.666,,,,,female,,,,real
+bib,,leaning back,script,512072,1,1.0,4.0904,,,,,male,,,,real
+bib,,leaning left,script,512073,1,1.0,3.8148,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512072,1,1.0,3.4175,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512073,1,1.0,2.961,,,,,female,,,,real
+bib,,leaning right,script,512074,1,1.0,7.7277,,,,,female,,,,real
+bib,,head down,script,512075,1,1.0,4.4354,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512074,1,1.0,3.0803,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512075,1,1.0,2.9702,,,,,female,,,,real
+bib,,upright,script,512076,1,1.0,6.4234,,,,,female,,,,real
+bib,,leaning forward,script,512077,1,1.0,6.6325,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512076,1,1.0,3.0919,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512077,1,1.0,3.0645,,,,,female,,,,real
+bib,,leaning back,script,512078,1,1.0,3.8856,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512078,1,1.0,3.2774,,,,,male,,,,real
+bib,,leaning left,script,512079,0,0.0,4.2312,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512079,1,0.9884,3.1202,,,,,female,,,,real
+bib,,leaning right,script,512080,1,1.0,3.3101,,,,,male,,,,real
+bib,,head down,script,512081,1,1.0,7.5948,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512080,1,1.0,3.1781,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512081,1,1.0,3.0338,,,,,male,,,,real
+bib,,upright,script,512082,1,1.0,3.0219,,,,,female,,,,real
+bib,,leaning forward,script,512083,1,1.0,3.338,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512082,1,1.0,3.4287,,,,,female,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512083,1,1.0,3.0605,,,,,male,,,,real
+bib,,leaning back,script,512084,1,1.0,5.755,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512084,1,1.0,3.2095,,,,,female,,,,real
+bib,,leaning left,script,512085,1,1.0,5.3576,,,,,female,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512085,1,1.0,3.0054,,,,,female,,,,real
+bib,,leaning right,script,512086,1,1.0,4.9656,,,,,female,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512086,1,1.0,3.1263,,,,,female,,,,real
+bib,,head down,script,512087,1,1.0,6.1144,,,,,female,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512087,1,1.0,3.0332,,,,,female,,,,real
+bib,,upright,script,512088,1,1.0,4.6127,,,,,male,,,,real
+bib,,leaning forward,script,512089,1,1.0,4.321,,,,,female,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512088,1,1.0,3.1905,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512089,1,1.0,2.8865,,,,,female,,,,real
+bib,,leaning back,script,512090,1,1.0,5.5749,,,,,male,,,,real
+bib,,leaning left,script,512091,1,0.9681,3.3839,,,,,female,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512090,1,1.0,3.3498,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512091,1,0.9815,2.9749,,,,,female,,,,real
+bib,,leaning right,script,512092,1,1.0,3.4226,,,,,male,,,,real
+bib,,head down,script,512093,1,1.0,2.9883,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512092,1,1.0,3.4056,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512093,1,1.0,3.0283,,,,,male,,,,real
+bib,,upright,script,512094,1,1.0,3.6654,,,,,male,,,,real
+bib,,upright,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512094,1,1.0,3.2951,,,,,male,,,,real
+bib,,leaning forward,script,512095,1,1.0,3.4592,,,,,male,,,,real
+bib,,leaning forward,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512095,1,1.0,3.0218,,,,,male,,,,real
+bib,,leaning back,script,512096,1,1.0,3.3687,,,,,male,,,,real
+bib,,leaning left,script,512097,1,1.0,2.8673,,,,,male,,,,real
+bib,,leaning back,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512096,1,1.0,3.3194,,,,,male,,,,real
+bib,,leaning left,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512097,1,1.0,3.2047,,,,,male,,,,real
+bib,,leaning right,script,512098,1,1.0,4.0542,,,,,male,,,,real
+bib,,leaning right,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512098,1,1.0,3.3242,,,,,male,,,,real
+bib,,head down,shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134,512099,1,1.0,3.1571,,,,,female,,,,real
+bib,,head down,script,512099,1,1.0,3.1343,,,,,female,,,,real
