@@ -2,7 +2,7 @@
 
     python -m tools.fair.table                                          # tools/fair/results/measured_*.csv
 
-A line: the method with the change against the same method without it, on the same people. The interval is the 95 % one for paired yes-or-no answers (Agresti and Min 2005: half a person is added to each
+A line: the method with one change (the last one of its name) against the same method without it, on the same people. The interval is the 95 % one for paired yes-or-no answers (Agresti and Min 2005: half a person is added to each
 of the four kinds of pairs), so it is not zero wide when nobody changed. Towel: the three places of a person are taken as three; good enough for a check, not for the test.
 """
 import argparse
@@ -39,7 +39,7 @@ def main():
     print('| Task | Changed | Against | Runs | Good at 10 N | Points at 10 N (95 %) | Better, worse | Points at 15 N (95 %) |\n|---|---|---|---:|---:|---:|---:|---:|')
     for task in dict.fromkeys(r['task'] for r in R):
         names = list(dict.fromkeys(r['method'] for r in R if r['task'] == task))
-        pairs = [(m, m.split('@')[0]) for m in names if '@' in m] + [(m, 'script') for m in names if '@' not in m and m != 'script']
+        pairs = [(m, m.rpartition('+')[0] or m.split('@')[0]) for m in names if '@' in m] + [('follows, looks', 'follows')] * ('follows, looks' in names) + [(m, 'script') for m in names if '@' not in m and m != 'script']
         for m, base in pairs:
             P, (x, y, x15, y15) = compare(R, task, m, base)
             if P:

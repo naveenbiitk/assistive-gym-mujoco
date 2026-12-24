@@ -1,0 +1,501 @@
+task,robot,cond,method,person,good,good15,up,peak_n,start,body,seconds
+sleeve off,Baxter,same,follows,446000,1,1,0,0.3,was not on,tubes,10.1
+sleeve off,Baxter,same,follows@links free,446000,1,1,0,0.3,was not on,tubes,10.0
+sleeve off,Baxter,same,follows@links free+far,446000,1,1,0,0.3,was not on,tubes,10.0
+sleeve off,Baxter,same,script,446000,0,0,0,23.51,was not on,tubes,12.4
+sleeve off,Baxter,same,script@any,446000,0,0,0,21.72,was not on,tubes,10.3
+sleeve off,Jaco,same,follows,446001,0,1,0,11.77,,tubes,9.3
+sleeve off,Jaco,same,follows@links free,446001,0,1,0,11.77,,tubes,9.3
+sleeve off,Jaco,same,follows@links free+far,446001,0,1,0,11.77,,tubes,7.0
+sleeve off,Jaco,same,script,446001,0,1,0,14.9,,tubes,12.4
+sleeve off,Jaco,same,script@any,446001,0,1,0,14.9,,tubes,8.9
+sleeve off,PR2,same,follows,446002,1,1,0,9.7,,tubes,9.5
+sleeve off,PR2,same,follows@links free,446002,1,1,0,9.7,,tubes,16.5
+sleeve off,PR2,same,follows@links free+far,446002,1,1,0,9.7,,tubes,14.8
+sleeve off,PR2,same,script,446002,1,1,0,2.65,,tubes,17.5
+sleeve off,PR2,same,script@any,446002,1,1,0,2.65,,tubes,9.7
+sleeve off,Panda,same,follows,446003,1,1,0,8.92,,tubes,8.6
+sleeve off,Panda,same,follows@links free,446003,1,1,0,8.92,,tubes,9.5
+sleeve off,Panda,same,follows@links free+far,446003,1,1,0,8.92,,tubes,8.1
+sleeve off,Panda,same,script,446003,1,1,0,2.72,,tubes,12.4
+sleeve off,Panda,same,script@any,446003,1,1,0,2.72,,tubes,11.8
+sleeve off,Sawyer,same,follows,446004,1,1,0,8.59,,tubes,8.8
+sleeve off,Sawyer,same,follows@links free,446004,1,1,0,8.59,,tubes,9.0
+sleeve off,Sawyer,same,follows@links free+far,446004,1,1,0,8.59,,tubes,9.0
+sleeve off,Sawyer,same,script,446004,1,1,0,2.77,,tubes,13.9
+sleeve off,Sawyer,same,script@any,446004,1,1,0,2.77,,tubes,13.7
+sleeve off,Baxter,low,follows,446005,0,1,0,11.84,,tubes,16.2
+sleeve off,Baxter,low,follows@links free,446005,0,1,0,11.84,,tubes,15.9
+sleeve off,Baxter,low,follows@links free+far,446005,0,1,0,11.84,,tubes,17.1
+sleeve off,Baxter,low,script,446005,1,1,0,3.33,,tubes,21.3
+sleeve off,Baxter,low,script@any,446005,1,1,0,3.33,,tubes,23.1
+sleeve off,Jaco,low,follows,446006,1,1,0,7.62,,tubes,9.1
+sleeve off,Jaco,low,follows@links free,446006,1,1,0,9.24,,tubes,8.5
+sleeve off,Jaco,low,follows@links free+far,446006,1,1,0,9.24,,tubes,9.1
+sleeve off,Jaco,low,script,446006,1,1,0,2.3,,tubes,13.8
+sleeve off,Jaco,low,script@any,446006,1,1,0,2.3,,tubes,14.2
+sleeve off,PR2,low,follows,446007,1,1,0,8.07,,tubes,10.4
+sleeve off,PR2,low,follows@links free,446007,1,1,0,8.07,,tubes,8.8
+sleeve off,PR2,low,follows@links free+far,446007,1,1,0,8.07,,tubes,9.7
+sleeve off,PR2,low,script,446007,1,1,0,6.52,,tubes,15.4
+sleeve off,PR2,low,script@any,446007,1,1,0,6.52,,tubes,13.4
+sleeve off,Panda,low,follows,446008,0,1,0,12.7,,tubes,12.3
+sleeve off,Panda,low,follows@links free,446008,0,1,0,12.7,,tubes,15.5
+sleeve off,Panda,low,follows@links free+far,446008,0,1,0,12.7,,tubes,8.7
+sleeve off,Panda,low,script,446008,1,1,0,1.37,,tubes,16.3
+sleeve off,Panda,low,script@any,446008,1,1,0,1.37,,tubes,11.3
+sleeve off,Sawyer,low,follows,446009,0,0,0,18.9,,tubes,13.2
+sleeve off,Sawyer,low,follows@links free,446009,0,0,0,18.9,,tubes,31.7
+sleeve off,Sawyer,low,follows@links free+far,446009,0,0,0,18.9,,tubes,12.9
+sleeve off,Sawyer,low,script,446009,1,1,0,6.76,,tubes,44.8
+sleeve off,Sawyer,low,script@any,446009,1,1,0,6.76,,tubes,44.5
+sleeve off,Baxter,bent,follows,446010,0,1,0,10.44,,tubes,14.7
+sleeve off,Baxter,bent,follows@links free,446010,0,1,0,10.44,,tubes,12.6
+sleeve off,Baxter,bent,follows@links free+far,446010,0,1,0,10.44,,tubes,12.4
+sleeve off,Baxter,bent,script,446010,0,0,0,15.86,,tubes,20.1
+sleeve off,Baxter,bent,script@any,446010,0,0,0,15.86,,tubes,16.8
+sleeve off,Jaco,bent,follows,446011,0,1,0,10.02,,tubes,8.9
+sleeve off,Jaco,bent,follows@links free,446011,0,1,0,10.02,,tubes,7.9
+sleeve off,Jaco,bent,follows@links free+far,446011,0,1,0,10.02,,tubes,7.3
+sleeve off,Jaco,bent,script,446011,1,1,0,2.57,,tubes,9.3
+sleeve off,Jaco,bent,script@any,446011,1,1,0,2.57,,tubes,11.1
+sleeve off,PR2,bent,follows,446012,1,1,0,7.94,,tubes,8.7
+sleeve off,PR2,bent,follows@links free,446012,1,1,0,7.94,,tubes,11.4
+sleeve off,PR2,bent,follows@links free+far,446012,1,1,0,7.94,,tubes,12.3
+sleeve off,PR2,bent,script,446012,1,1,0,0.96,,tubes,12.7
+sleeve off,PR2,bent,script@any,446012,1,1,0,0.96,,tubes,10.9
+sleeve off,Panda,bent,follows,446013,0,1,0,10.97,,tubes,14.0
+sleeve off,Panda,bent,follows@links free,446013,0,1,0,10.97,,tubes,12.7
+sleeve off,Panda,bent,follows@links free+far,446013,0,1,0,10.97,,tubes,12.5
+sleeve off,Panda,bent,script,446013,1,1,0,1.18,,tubes,20.9
+sleeve off,Panda,bent,script@any,446013,1,1,0,1.18,,tubes,26.0
+sleeve off,Sawyer,bent,follows,446014,0,1,0,13.52,,tubes,11.3
+sleeve off,Sawyer,bent,follows@links free,446014,0,1,0,13.52,,tubes,9.5
+sleeve off,Sawyer,bent,follows@links free+far,446014,0,1,0,13.52,,tubes,11.7
+sleeve off,Sawyer,bent,script,446014,1,1,0,2.48,,tubes,14.7
+sleeve off,Sawyer,bent,script@any,446014,1,1,0,2.48,,tubes,17.3
+sleeve off,Baxter,bent and low,follows,446015,1,1,0,8.79,,tubes,7.2
+sleeve off,Baxter,bent and low,follows@links free,446015,1,1,0,8.79,,tubes,9.2
+sleeve off,Baxter,bent and low,follows@links free+far,446015,1,1,0,8.79,,tubes,10.1
+sleeve off,Baxter,bent and low,script,446015,1,1,0,3.15,,tubes,13.9
+sleeve off,Baxter,bent and low,script@any,446015,1,1,0,3.15,,tubes,14.1
+sleeve off,Jaco,bent and low,follows,446016,1,1,0,6.72,,tubes,8.7
+sleeve off,Jaco,bent and low,follows@links free,446016,1,1,0,6.72,,tubes,8.7
+sleeve off,Jaco,bent and low,follows@links free+far,446016,1,1,0,6.72,,tubes,7.6
+sleeve off,Jaco,bent and low,script,446016,1,1,0,8.52,,tubes,13.2
+sleeve off,Jaco,bent and low,script@any,446016,1,1,0,8.52,,tubes,10.9
+sleeve off,PR2,bent and low,follows,446017,0,1,0,14.39,,tubes,8.7
+sleeve off,PR2,bent and low,follows@links free,446017,0,1,0,14.39,,tubes,9.8
+sleeve off,PR2,bent and low,follows@links free+far,446017,0,1,0,14.39,,tubes,5.9
+sleeve off,PR2,bent and low,script,446017,1,1,0,1.7,,tubes,12.5
+sleeve off,PR2,bent and low,script@any,446017,1,1,0,1.7,,tubes,10.6
+sleeve off,Panda,bent and low,follows,446018,1,1,0,6.62,was not on,tubes,16.0
+sleeve off,Panda,bent and low,follows@links free,446018,0,0,0,35.06,was not on,tubes,15.2
+sleeve off,Panda,bent and low,follows@links free+far,446018,0,0,0,35.06,was not on,tubes,14.3
+sleeve off,Panda,bent and low,script,446018,1,1,0,6.62,was not on,tubes,21.7
+sleeve off,Panda,bent and low,script@any,446018,1,1,0,6.62,was not on,tubes,21.7
+sleeve off,Sawyer,bent and low,follows,446019,1,1,0,9.85,,tubes,15.9
+sleeve off,Sawyer,bent and low,follows@links free,446019,1,1,0,9.85,,tubes,13.8
+sleeve off,Sawyer,bent and low,follows@links free+far,446019,1,1,0,9.85,,tubes,16.2
+sleeve off,Sawyer,bent and low,script,446019,1,1,0,9.04,,tubes,17.4
+sleeve off,Sawyer,bent and low,script@any,446019,1,1,0,9.04,,tubes,19.4
+sleeve off,Baxter,same,follows,446020,1,1,0,10.0,,tubes,6.3
+sleeve off,Baxter,same,follows@links free,446020,1,1,0,10.0,,tubes,13.4
+sleeve off,Baxter,same,follows@links free+far,446020,1,1,0,10.0,,tubes,6.4
+sleeve off,Baxter,same,script,446020,1,1,0,2.37,,tubes,10.4
+sleeve off,Baxter,same,script@any,446020,1,1,0,2.37,,tubes,9.1
+sleeve off,Jaco,same,follows,446021,0,0,0,16.28,,tubes,23.0
+sleeve off,Jaco,same,follows@links free,446021,0,0,0,16.98,,tubes,12.8
+sleeve off,Jaco,same,follows@links free+far,446021,0,0,0,16.98,,tubes,13.6
+sleeve off,Jaco,same,script,446021,0,0,9,34.69,,tubes,31.0
+sleeve off,Jaco,same,script@any,446021,0,0,0,34.69,,tubes,13.1
+sleeve off,PR2,same,follows,446022,0,1,0,10.17,,tubes,6.2
+sleeve off,PR2,same,follows@links free,446022,0,1,0,10.17,,tubes,11.2
+sleeve off,PR2,same,follows@links free+far,446022,0,1,0,10.17,,tubes,11.1
+sleeve off,PR2,same,script,446022,1,1,0,2.75,,tubes,24.9
+sleeve off,PR2,same,script@any,446022,1,1,0,2.75,,tubes,23.8
+sleeve off,Panda,same,follows,446023,1,1,0,8.87,,tubes,8.4
+sleeve off,Panda,same,follows@links free,446023,1,1,0,8.87,,tubes,8.5
+sleeve off,Panda,same,follows@links free+far,446023,1,1,0,8.87,,tubes,7.1
+sleeve off,Panda,same,script,446023,1,1,0,0.83,,tubes,12.8
+sleeve off,Panda,same,script@any,446023,1,1,0,0.83,,tubes,10.5
+sleeve off,Sawyer,same,follows,446024,1,1,0,8.66,,tubes,8.4
+sleeve off,Sawyer,same,follows@links free,446024,1,1,0,8.66,,tubes,10.6
+sleeve off,Sawyer,same,follows@links free+far,446024,1,1,0,8.66,,tubes,9.8
+sleeve off,Sawyer,same,script,446024,1,1,0,2.72,,tubes,14.6
+sleeve off,Sawyer,same,script@any,446024,1,1,0,2.72,,tubes,14.7
+sleeve off,Baxter,low,follows,446025,1,1,0,7.43,,tubes,9.6
+sleeve off,Baxter,low,follows@links free,446025,1,1,0,7.43,,tubes,9.1
+sleeve off,Baxter,low,follows@links free+far,446025,1,1,0,7.43,,tubes,7.3
+sleeve off,Baxter,low,script,446025,1,1,0,3.1,,tubes,14.8
+sleeve off,Baxter,low,script@any,446025,1,1,0,3.1,,tubes,14.0
+sleeve off,Jaco,low,follows,446026,0,1,0,13.06,,tubes,16.1
+sleeve off,Jaco,low,follows@links free,446026,0,1,0,13.06,,tubes,16.9
+sleeve off,Jaco,low,follows@links free+far,446026,0,1,0,13.06,,tubes,17.4
+sleeve off,Jaco,low,script,446026,0,0,0,41.83,,tubes,23.2
+sleeve off,Jaco,low,script@any,446026,0,0,0,41.74,,tubes,22.6
+sleeve off,PR2,low,follows,446027,0,1,0,11.91,,tubes,10.8
+sleeve off,PR2,low,follows@links free,446027,0,1,0,11.91,,tubes,9.4
+sleeve off,PR2,low,follows@links free+far,446027,0,1,0,11.91,,tubes,11.1
+sleeve off,PR2,low,script,446027,1,1,0,1.63,,tubes,13.9
+sleeve off,PR2,low,script@any,446027,1,1,0,1.63,,tubes,15.6
+sleeve off,Panda,low,follows,446028,1,1,0,7.6,,tubes,15.3
+sleeve off,Panda,low,follows@links free,446028,0,0,1,7.25,,tubes,26.8
+sleeve off,Panda,low,follows@links free+far,446028,0,0,1,7.25,,tubes,23.6
+sleeve off,Panda,low,script,446028,1,1,0,7.45,,tubes,22.0
+sleeve off,Panda,low,script@any,446028,1,1,0,7.45,,tubes,17.1
+sleeve off,Sawyer,low,follows,446029,1,1,0,8.43,,tubes,24.0
+sleeve off,Sawyer,low,follows@links free,446029,1,1,0,8.43,,tubes,8.4
+sleeve off,Sawyer,low,follows@links free+far,446029,1,1,0,8.43,,tubes,24.3
+sleeve off,Sawyer,low,script,446029,1,1,0,1.44,,tubes,13.3
+sleeve off,Sawyer,low,script@any,446029,1,1,0,1.73,,tubes,14.0
+sleeve off,Baxter,bent,follows,446030,1,1,0,8.95,,tubes,12.6
+sleeve off,Baxter,bent,follows@links free,446030,1,1,0,8.95,,tubes,12.6
+sleeve off,Baxter,bent,follows@links free+far,446030,1,1,0,8.95,,tubes,11.5
+sleeve off,Baxter,bent,script,446030,1,1,0,1.11,,tubes,18.6
+sleeve off,Baxter,bent,script@any,446030,1,1,0,1.11,,tubes,19.9
+sleeve off,Jaco,bent,follows,446031,1,1,0,7.45,,tubes,6.1
+sleeve off,Jaco,bent,follows@links free,446031,1,1,0,7.45,,tubes,6.5
+sleeve off,Jaco,bent,follows@links free+far,446031,1,1,0,7.45,,tubes,7.0
+sleeve off,Jaco,bent,script,446031,1,1,0,2.11,,tubes,9.5
+sleeve off,Jaco,bent,script@any,446031,1,1,0,2.11,,tubes,10.6
+sleeve off,PR2,bent,follows,446032,0,1,0,10.04,,tubes,8.2
+sleeve off,PR2,bent,follows@links free,446032,0,1,0,10.04,,tubes,12.9
+sleeve off,PR2,bent,follows@links free+far,446032,0,1,0,10.04,,tubes,9.0
+sleeve off,PR2,bent,script,446032,1,1,0,2.63,,tubes,15.4
+sleeve off,PR2,bent,script@any,446032,1,1,0,2.63,,tubes,14.2
+sleeve off,Panda,bent,follows,446033,1,1,0,9.63,,tubes,16.2
+sleeve off,Panda,bent,follows@links free,446033,1,1,0,9.55,,tubes,12.9
+sleeve off,Panda,bent,follows@links free+far,446033,1,1,0,9.55,,tubes,13.6
+sleeve off,Panda,bent,script,446033,0,0,9,4.61,,tubes,23.6
+sleeve off,Panda,bent,script@any,446033,1,1,0,5.63,,tubes,24.5
+sleeve off,Sawyer,bent,follows,446034,1,1,0,6.93,,tubes,8.7
+sleeve off,Sawyer,bent,follows@links free,446034,1,1,0,6.93,,tubes,6.7
+sleeve off,Sawyer,bent,follows@links free+far,446034,1,1,0,6.93,,tubes,8.4
+sleeve off,Sawyer,bent,script,446034,1,1,0,2.05,,tubes,11.9
+sleeve off,Sawyer,bent,script@any,446034,1,1,0,2.05,,tubes,12.6
+sleeve off,Baxter,bent and low,follows,446035,1,1,0,0.23,was not on,tubes,7.5
+sleeve off,Baxter,bent and low,follows@links free,446035,1,1,0,0.23,was not on,tubes,9.2
+sleeve off,Baxter,bent and low,follows@links free+far,446035,1,1,0,0.23,was not on,tubes,8.9
+sleeve off,Baxter,bent and low,script,446035,1,1,0,0.11,was not on,tubes,14.2
+sleeve off,Baxter,bent and low,script@any,446035,1,1,0,0.11,was not on,tubes,14.1
+sleeve off,Jaco,bent and low,follows,446036,1,1,0,9.6,,tubes,9.3
+sleeve off,Jaco,bent and low,follows@links free,446036,1,1,0,9.6,,tubes,8.5
+sleeve off,Jaco,bent and low,follows@links free+far,446036,1,1,0,9.6,,tubes,8.6
+sleeve off,Jaco,bent and low,script,446036,1,1,0,1.66,,tubes,11.3
+sleeve off,Jaco,bent and low,script@any,446036,1,1,0,1.66,,tubes,9.5
+sleeve off,PR2,bent and low,follows,446037,0,1,0,10.9,,tubes,11.0
+sleeve off,PR2,bent and low,follows@links free,446037,0,1,0,10.9,,tubes,13.2
+sleeve off,PR2,bent and low,follows@links free+far,446037,0,1,0,10.9,,tubes,11.4
+sleeve off,PR2,bent and low,script,446037,1,1,0,1.64,,tubes,13.2
+sleeve off,PR2,bent and low,script@any,446037,1,1,0,1.64,,tubes,18.0
+sleeve off,Panda,bent and low,follows,446038,1,1,0,5.81,was not on,tubes,13.0
+sleeve off,Panda,bent and low,follows@links free,446038,1,1,0,5.87,was not on,tubes,10.6
+sleeve off,Panda,bent and low,follows@links free+far,446038,1,1,0,5.87,was not on,tubes,12.4
+sleeve off,Panda,bent and low,script,446038,1,1,0,3.55,was not on,tubes,20.2
+sleeve off,Panda,bent and low,script@any,446038,1,1,0,3.55,was not on,tubes,19.6
+sleeve off,Sawyer,bent and low,follows,446039,1,1,0,3.91,,tubes,11.0
+sleeve off,Sawyer,bent and low,follows@links free,446039,1,1,0,3.91,,tubes,13.8
+sleeve off,Sawyer,bent and low,follows@links free+far,446039,1,1,0,3.91,,tubes,12.8
+sleeve off,Sawyer,bent and low,script,446039,1,1,0,8.19,,tubes,18.8
+sleeve off,Sawyer,bent and low,script@any,446039,1,1,0,8.19,,tubes,16.0
+sleeve off,Baxter,same,follows,446040,0,1,0,13.02,,tubes,13.3
+sleeve off,Baxter,same,follows@links free,446040,0,1,0,13.02,,tubes,9.0
+sleeve off,Baxter,same,follows@links free+far,446040,0,1,0,13.02,,tubes,13.4
+sleeve off,Baxter,same,script,446040,1,1,0,1.71,,tubes,11.7
+sleeve off,Baxter,same,script@any,446040,1,1,0,1.71,,tubes,12.8
+sleeve off,Jaco,same,follows,446041,1,1,0,7.94,,tubes,20.0
+sleeve off,Jaco,same,follows@links free,446041,1,1,0,7.94,,tubes,15.7
+sleeve off,Jaco,same,follows@links free+far,446041,1,1,0,7.94,,tubes,21.1
+sleeve off,Jaco,same,script,446041,1,1,0,0.51,,tubes,24.8
+sleeve off,Jaco,same,script@any,446041,1,1,0,0.51,,tubes,17.9
+sleeve off,PR2,same,follows,446042,1,1,0,9.41,,tubes,19.8
+sleeve off,PR2,same,follows@links free,446042,1,1,0,9.41,,tubes,21.0
+sleeve off,PR2,same,follows@links free+far,446042,1,1,0,9.41,,tubes,20.2
+sleeve off,PR2,same,script,446042,0,0,6,0.68,,tubes,20.1
+sleeve off,PR2,same,script@any,446042,1,1,0,0.68,,tubes,20.6
+sleeve off,Panda,same,follows,446043,1,1,0,8.65,,tubes,10.0
+sleeve off,Panda,same,follows@links free,446043,1,1,0,8.51,,tubes,10.1
+sleeve off,Panda,same,follows@links free+far,446043,1,1,0,8.51,,tubes,10.4
+sleeve off,Panda,same,script,446043,1,1,0,1.59,,tubes,14.6
+sleeve off,Panda,same,script@any,446043,1,1,0,0.78,,tubes,13.5
+sleeve off,Sawyer,same,follows,446044,1,1,0,7.92,,tubes,9.4
+sleeve off,Sawyer,same,follows@links free,446044,1,1,0,7.92,,tubes,7.7
+sleeve off,Sawyer,same,follows@links free+far,446044,1,1,0,7.92,,tubes,8.6
+sleeve off,Sawyer,same,script,446044,1,1,0,2.41,,tubes,12.2
+sleeve off,Sawyer,same,script@any,446044,1,1,0,2.41,,tubes,11.4
+sleeve off,Baxter,low,follows,446045,0,1,0,10.65,,tubes,9.6
+sleeve off,Baxter,low,follows@links free,446045,0,1,0,10.65,,tubes,10.3
+sleeve off,Baxter,low,follows@links free+far,446045,0,1,0,10.65,,tubes,10.0
+sleeve off,Baxter,low,script,446045,0,1,0,13.82,,tubes,14.7
+sleeve off,Baxter,low,script@any,446045,0,1,0,13.82,,tubes,13.7
+sleeve off,Jaco,low,follows,446046,0,1,0,10.61,,tubes,9.1
+sleeve off,Jaco,low,follows@links free,446046,0,1,0,10.61,,tubes,8.2
+sleeve off,Jaco,low,follows@links free+far,446046,0,1,0,10.61,,tubes,8.4
+sleeve off,Jaco,low,script,446046,1,1,0,1.51,,tubes,14.4
+sleeve off,Jaco,low,script@any,446046,1,1,0,1.51,,tubes,14.0
+sleeve off,PR2,low,follows,446047,1,1,0,9.47,,tubes,11.3
+sleeve off,PR2,low,follows@links free,446047,1,1,0,9.47,,tubes,12.3
+sleeve off,PR2,low,follows@links free+far,446047,1,1,0,9.47,,tubes,12.5
+sleeve off,PR2,low,script,446047,1,1,0,6.79,,tubes,14.9
+sleeve off,PR2,low,script@any,446047,1,1,0,6.79,,tubes,15.8
+sleeve off,Panda,low,follows,446048,0,1,0,12.4,,tubes,28.3
+sleeve off,Panda,low,follows@links free,446048,0,1,0,12.4,,tubes,25.9
+sleeve off,Panda,low,follows@links free+far,446048,0,1,0,12.4,,tubes,24.9
+sleeve off,Panda,low,script,446048,0,0,0,26.09,,tubes,24.0
+sleeve off,Panda,low,script@any,446048,0,0,0,25.33,,tubes,21.0
+sleeve off,Sawyer,low,follows,446049,0,1,0,11.51,,tubes,10.9
+sleeve off,Sawyer,low,follows@links free,446049,0,1,0,11.51,,tubes,8.9
+sleeve off,Sawyer,low,follows@links free+far,446049,0,1,0,11.51,,tubes,9.4
+sleeve off,Sawyer,low,script,446049,1,1,0,1.41,,tubes,27.7
+sleeve off,Sawyer,low,script@any,446049,1,1,0,1.41,,tubes,31.0
+sleeve off,Baxter,bent,follows,446050,1,1,0,5.98,,tubes,6.2
+sleeve off,Baxter,bent,follows@links free,446050,1,1,0,5.98,,tubes,6.2
+sleeve off,Baxter,bent,follows@links free+far,446050,1,1,0,5.98,,tubes,6.7
+sleeve off,Baxter,bent,script,446050,1,1,0,1.36,,tubes,9.8
+sleeve off,Baxter,bent,script@any,446050,1,1,0,1.36,,tubes,10.9
+sleeve off,Jaco,bent,follows,446051,1,1,0,7.18,,tubes,9.5
+sleeve off,Jaco,bent,follows@links free,446051,1,1,0,7.18,,tubes,10.0
+sleeve off,Jaco,bent,follows@links free+far,446051,1,1,0,7.18,,tubes,10.7
+sleeve off,Jaco,bent,script,446051,1,1,0,0.83,,tubes,13.9
+sleeve off,Jaco,bent,script@any,446051,1,1,0,0.83,,tubes,12.2
+sleeve off,PR2,bent,follows,446052,1,1,0,6.32,,tubes,12.2
+sleeve off,PR2,bent,follows@links free,446052,1,1,0,6.32,,tubes,12.2
+sleeve off,PR2,bent,follows@links free+far,446052,1,1,0,6.32,,tubes,14.5
+sleeve off,PR2,bent,script,446052,1,1,0,2.7,,tubes,16.8
+sleeve off,PR2,bent,script@any,446052,1,1,0,2.7,,tubes,14.4
+sleeve off,Panda,bent,follows,446053,1,1,0,8.65,,tubes,11.1
+sleeve off,Panda,bent,follows@links free,446053,1,1,0,8.65,,tubes,10.2
+sleeve off,Panda,bent,follows@links free+far,446053,1,1,0,8.65,,tubes,10.4
+sleeve off,Panda,bent,script,446053,1,1,0,1.18,,tubes,20.4
+sleeve off,Panda,bent,script@any,446053,1,1,0,1.18,,tubes,18.9
+sleeve off,Sawyer,bent,follows,446054,1,1,0,6.36,,tubes,8.0
+sleeve off,Sawyer,bent,follows@links free,446054,1,1,0,6.36,,tubes,8.3
+sleeve off,Sawyer,bent,follows@links free+far,446054,1,1,0,6.36,,tubes,5.6
+sleeve off,Sawyer,bent,script,446054,1,1,0,0.7,,tubes,11.5
+sleeve off,Sawyer,bent,script@any,446054,1,1,0,0.7,,tubes,14.0
+sleeve off,Baxter,bent and low,follows,446055,1,1,0,0.23,was not on,tubes,10.3
+sleeve off,Baxter,bent and low,follows@links free,446055,1,1,0,0.23,was not on,tubes,9.8
+sleeve off,Baxter,bent and low,follows@links free+far,446055,1,1,0,0.23,was not on,tubes,8.9
+sleeve off,Baxter,bent and low,script,446055,0,1,0,10.81,was not on,tubes,17.3
+sleeve off,Baxter,bent and low,script@any,446055,1,1,0,0.26,was not on,tubes,13.9
+sleeve off,Jaco,bent and low,follows,446056,0,0,0,37.87,,tubes,9.5
+sleeve off,Jaco,bent and low,follows@links free,446056,0,0,0,34.79,,tubes,10.4
+sleeve off,Jaco,bent and low,follows@links free+far,446056,0,0,0,34.79,,tubes,12.0
+sleeve off,Jaco,bent and low,script,446056,0,0,0,28.26,,tubes,15.1
+sleeve off,Jaco,bent and low,script@any,446056,0,0,0,28.26,,tubes,14.8
+sleeve off,PR2,bent and low,follows,446057,1,1,0,9.75,,tubes,14.2
+sleeve off,PR2,bent and low,follows@links free,446057,1,1,0,9.75,,tubes,9.7
+sleeve off,PR2,bent and low,follows@links free+far,446057,1,1,0,9.75,,tubes,14.7
+sleeve off,PR2,bent and low,script,446057,1,1,0,1.76,,tubes,16.8
+sleeve off,PR2,bent and low,script@any,446057,1,1,0,1.76,,tubes,23.5
+sleeve off,Panda,bent and low,follows,446058,0,1,0,13.21,,tubes,18.9
+sleeve off,Panda,bent and low,follows@links free,446058,0,1,0,11.76,,tubes,22.7
+sleeve off,Panda,bent and low,follows@links free+far,446058,0,1,0,11.76,,tubes,18.0
+sleeve off,Panda,bent and low,script,446058,0,0,9,25.58,,tubes,19.6
+sleeve off,Panda,bent and low,script@any,446058,0,0,0,25.58,,tubes,18.6
+sleeve off,Sawyer,bent and low,follows,446059,1,1,0,9.98,,tubes,16.8
+sleeve off,Sawyer,bent and low,follows@links free,446059,1,1,0,9.98,,tubes,15.3
+sleeve off,Sawyer,bent and low,follows@links free+far,446059,1,1,0,9.98,,tubes,12.3
+sleeve off,Sawyer,bent and low,script,446059,1,1,0,1.6,,tubes,19.8
+sleeve off,Sawyer,bent and low,script@any,446059,1,1,0,1.6,,tubes,16.8
+sleeve off,Baxter,same,follows,446060,1,1,0,9.18,,tubes,10.2
+sleeve off,Baxter,same,follows@links free,446060,1,1,0,9.18,,tubes,9.4
+sleeve off,Baxter,same,follows@links free+far,446060,1,1,0,9.18,,tubes,9.1
+sleeve off,Baxter,same,script,446060,0,1,0,13.14,,tubes,12.3
+sleeve off,Baxter,same,script@any,446060,0,1,0,13.14,,tubes,31.9
+sleeve off,Jaco,same,follows,446061,1,1,0,9.32,,tubes,5.5
+sleeve off,Jaco,same,follows@links free,446061,1,1,0,9.32,,tubes,6.0
+sleeve off,Jaco,same,follows@links free+far,446061,1,1,0,9.32,,tubes,8.6
+sleeve off,Jaco,same,script,446061,0,0,0,18.53,,tubes,8.9
+sleeve off,Jaco,same,script@any,446061,0,0,0,18.53,,tubes,19.0
+sleeve off,PR2,same,follows,446062,1,1,0,9.89,,tubes,9.7
+sleeve off,PR2,same,follows@links free,446062,1,1,0,9.89,,tubes,15.5
+sleeve off,PR2,same,follows@links free+far,446062,1,1,0,9.89,,tubes,10.0
+sleeve off,PR2,same,script,446062,1,1,0,1.96,,tubes,23.4
+sleeve off,PR2,same,script@any,446062,1,1,0,1.96,,tubes,12.0
+sleeve off,Panda,same,follows,446063,1,1,0,2.05,,tubes,13.8
+sleeve off,Panda,same,follows@links free,446063,1,1,0,2.05,,tubes,13.8
+sleeve off,Panda,same,follows@links free+far,446063,1,1,0,2.05,,tubes,12.2
+sleeve off,Panda,same,script,446063,1,1,0,2.05,,tubes,14.1
+sleeve off,Panda,same,script@any,446063,1,1,0,2.05,,tubes,13.8
+sleeve off,Sawyer,same,follows,446064,1,1,0,8.55,,tubes,6.6
+sleeve off,Sawyer,same,follows@links free,446064,1,1,0,8.99,,tubes,8.7
+sleeve off,Sawyer,same,follows@links free+far,446064,1,1,0,8.99,,tubes,8.1
+sleeve off,Sawyer,same,script,446064,1,1,0,1.17,,tubes,11.8
+sleeve off,Sawyer,same,script@any,446064,1,1,0,1.17,,tubes,12.6
+sleeve off,Baxter,low,follows,446065,1,1,0,8.02,,tubes,10.9
+sleeve off,Baxter,low,follows@links free,446065,1,1,0,8.02,,tubes,10.5
+sleeve off,Baxter,low,follows@links free+far,446065,1,1,0,8.02,,tubes,8.8
+sleeve off,Baxter,low,script,446065,1,1,0,4.3,,tubes,15.6
+sleeve off,Baxter,low,script@any,446065,1,1,0,4.3,,tubes,15.0
+sleeve off,Jaco,low,follows,446066,1,1,0,7.77,,tubes,8.3
+sleeve off,Jaco,low,follows@links free,446066,1,1,0,7.77,,tubes,7.1
+sleeve off,Jaco,low,follows@links free+far,446066,1,1,0,7.77,,tubes,9.1
+sleeve off,Jaco,low,script,446066,1,1,0,7.8,,tubes,14.3
+sleeve off,Jaco,low,script@any,446066,1,1,0,7.8,,tubes,15.3
+sleeve off,PR2,low,follows,446067,1,1,0,9.41,,tubes,17.5
+sleeve off,PR2,low,follows@links free,446067,1,1,0,9.41,,tubes,12.4
+sleeve off,PR2,low,follows@links free+far,446067,1,1,0,9.41,,tubes,20.7
+sleeve off,PR2,low,script,446067,0,0,9,3.51,,tubes,23.5
+sleeve off,PR2,low,script@any,446067,0,0,9,3.51,,tubes,35.5
+sleeve off,Panda,low,follows,446068,1,1,0,9.89,,tubes,11.3
+sleeve off,Panda,low,follows@links free,446068,1,1,0,9.89,,tubes,14.1
+sleeve off,Panda,low,follows@links free+far,446068,1,1,0,9.89,,tubes,23.2
+sleeve off,Panda,low,script,446068,1,1,0,1.42,,tubes,16.9
+sleeve off,Panda,low,script@any,446068,1,1,0,1.42,,tubes,39.4
+sleeve off,Sawyer,low,follows,446069,0,1,0,12.77,,tubes,9.8
+sleeve off,Sawyer,low,follows@links free,446069,0,1,0,12.77,,tubes,20.5
+sleeve off,Sawyer,low,follows@links free+far,446069,0,1,0,12.77,,tubes,10.8
+sleeve off,Sawyer,low,script,446069,1,1,0,2.47,,tubes,30.7
+sleeve off,Sawyer,low,script@any,446069,1,1,0,2.47,,tubes,14.4
+sleeve off,Baxter,bent,follows,446070,0,0,0,16.95,,tubes,6.3
+sleeve off,Baxter,bent,follows@links free,446070,0,0,0,16.95,,tubes,7.4
+sleeve off,Baxter,bent,follows@links free+far,446070,0,0,0,16.95,,tubes,6.5
+sleeve off,Baxter,bent,script,446070,1,1,0,0.79,,tubes,11.6
+sleeve off,Baxter,bent,script@any,446070,1,1,0,0.79,,tubes,10.4
+sleeve off,Jaco,bent,follows,446071,1,1,0,7.11,,tubes,8.6
+sleeve off,Jaco,bent,follows@links free,446071,1,1,0,7.11,,tubes,8.7
+sleeve off,Jaco,bent,follows@links free+far,446071,1,1,0,7.11,,tubes,6.5
+sleeve off,Jaco,bent,script,446071,0,1,0,11.49,,tubes,16.1
+sleeve off,Jaco,bent,script@any,446071,0,1,0,11.49,,tubes,21.7
+sleeve off,PR2,bent,follows,446072,1,1,0,5.91,,tubes,10.9
+sleeve off,PR2,bent,follows@links free,446072,1,1,0,5.91,,tubes,11.5
+sleeve off,PR2,bent,follows@links free+far,446072,1,1,0,5.91,,tubes,9.0
+sleeve off,PR2,bent,script,446072,1,1,0,1.25,,tubes,22.5
+sleeve off,PR2,bent,script@any,446072,1,1,0,1.25,,tubes,17.3
+sleeve off,Panda,bent,follows,446073,1,1,0,9.21,,tubes,8.5
+sleeve off,Panda,bent,follows@links free,446073,1,1,0,9.21,,tubes,8.5
+sleeve off,Panda,bent,follows@links free+far,446073,1,1,0,9.21,,tubes,9.6
+sleeve off,Panda,bent,script,446073,1,1,0,1.41,,tubes,14.8
+sleeve off,Panda,bent,script@any,446073,1,1,0,1.41,,tubes,14.1
+sleeve off,Sawyer,bent,follows,446074,1,1,0,6.26,,tubes,8.1
+sleeve off,Sawyer,bent,follows@links free,446074,1,1,0,6.26,,tubes,8.9
+sleeve off,Sawyer,bent,follows@links free+far,446074,1,1,0,6.26,,tubes,8.7
+sleeve off,Sawyer,bent,script,446074,1,1,0,2.67,,tubes,13.4
+sleeve off,Sawyer,bent,script@any,446074,1,1,0,2.67,,tubes,11.2
+sleeve off,Baxter,bent and low,follows,446075,0,1,0,10.39,,tubes,11.5
+sleeve off,Baxter,bent and low,follows@links free,446075,0,1,0,10.39,,tubes,11.2
+sleeve off,Baxter,bent and low,follows@links free+far,446075,0,1,0,10.39,,tubes,9.4
+sleeve off,Baxter,bent and low,script,446075,1,1,0,9.59,,tubes,15.1
+sleeve off,Baxter,bent and low,script@any,446075,1,1,0,9.59,,tubes,13.8
+sleeve off,Jaco,bent and low,follows,446076,1,1,0,7.11,,tubes,8.4
+sleeve off,Jaco,bent and low,follows@links free,446076,1,1,0,7.11,,tubes,8.9
+sleeve off,Jaco,bent and low,follows@links free+far,446076,1,1,0,7.11,,tubes,8.7
+sleeve off,Jaco,bent and low,script,446076,1,1,0,7.79,,tubes,14.0
+sleeve off,Jaco,bent and low,script@any,446076,1,1,0,7.79,,tubes,9.8
+sleeve off,PR2,bent and low,follows,446077,0,0,0,16.94,,tubes,15.3
+sleeve off,PR2,bent and low,follows@links free,446077,0,0,0,16.94,,tubes,15.0
+sleeve off,PR2,bent and low,follows@links free+far,446077,0,0,0,16.94,,tubes,14.0
+sleeve off,PR2,bent and low,script,446077,0,1,0,10.33,,tubes,19.9
+sleeve off,PR2,bent and low,script@any,446077,0,1,0,10.33,,tubes,21.4
+sleeve off,Panda,bent and low,follows,446078,1,1,0,9.48,,tubes,10.1
+sleeve off,Panda,bent and low,follows@links free,446078,1,1,0,9.48,,tubes,10.1
+sleeve off,Panda,bent and low,follows@links free+far,446078,1,1,0,9.48,,tubes,9.2
+sleeve off,Panda,bent and low,script,446078,1,1,0,4.19,,tubes,11.1
+sleeve off,Panda,bent and low,script@any,446078,1,1,0,4.19,,tubes,12.8
+sleeve off,Sawyer,bent and low,follows,446079,1,1,0,6.37,,tubes,14.0
+sleeve off,Sawyer,bent and low,follows@links free,446079,1,1,0,6.37,,tubes,14.6
+sleeve off,Sawyer,bent and low,follows@links free+far,446079,1,1,0,6.37,,tubes,12.5
+sleeve off,Sawyer,bent and low,script,446079,1,1,0,4.78,,tubes,19.4
+sleeve off,Sawyer,bent and low,script@any,446079,1,1,0,4.78,,tubes,14.7
+sleeve off,Baxter,same,follows,446080,1,1,0,9.35,,tubes,16.1
+sleeve off,Baxter,same,follows@links free,446080,1,1,0,9.35,,tubes,20.8
+sleeve off,Baxter,same,follows@links free+far,446080,1,1,0,9.35,,tubes,10.6
+sleeve off,Baxter,same,script,446080,1,1,0,1.02,,tubes,17.2
+sleeve off,Baxter,same,script@any,446080,1,1,0,1.02,,tubes,15.3
+sleeve off,Jaco,same,follows,446081,0,1,0,11.06,,tubes,16.2
+sleeve off,Jaco,same,follows@links free,446081,0,1,0,11.06,,tubes,16.3
+sleeve off,Jaco,same,follows@links free+far,446081,0,1,0,11.06,,tubes,6.7
+sleeve off,Jaco,same,script,446081,1,1,0,1.32,,tubes,12.0
+sleeve off,Jaco,same,script@any,446081,1,1,0,1.32,,tubes,22.8
+sleeve off,PR2,same,follows,446082,1,1,0,8.46,,tubes,16.6
+sleeve off,PR2,same,follows@links free,446082,1,1,0,8.46,,tubes,16.6
+sleeve off,PR2,same,follows@links free+far,446082,1,1,0,8.46,,tubes,16.0
+sleeve off,PR2,same,script,446082,1,1,0,8.46,,tubes,22.9
+sleeve off,PR2,same,script@any,446082,1,1,0,8.46,,tubes,25.1
+sleeve off,Panda,same,follows,446083,0,0,0,15.24,,tubes,13.0
+sleeve off,Panda,same,follows@links free,446083,0,0,0,15.24,,tubes,13.1
+sleeve off,Panda,same,follows@links free+far,446083,0,0,0,15.24,,tubes,13.7
+sleeve off,Panda,same,script,446083,1,1,0,8.34,,tubes,13.2
+sleeve off,Panda,same,script@any,446083,1,1,0,8.34,,tubes,15.2
+sleeve off,Sawyer,same,follows,446084,1,1,0,9.82,,tubes,11.3
+sleeve off,Sawyer,same,follows@links free,446084,1,1,0,9.82,,tubes,13.9
+sleeve off,Sawyer,same,follows@links free+far,446084,1,1,0,9.82,,tubes,10.1
+sleeve off,Sawyer,same,script,446084,1,1,0,0.78,,tubes,17.8
+sleeve off,Sawyer,same,script@any,446084,1,1,0,0.78,,tubes,14.6
+sleeve off,Baxter,low,follows,446085,0,1,0,14.96,,tubes,11.9
+sleeve off,Baxter,low,follows@links free,446085,0,1,0,14.96,,tubes,10.2
+sleeve off,Baxter,low,follows@links free+far,446085,0,1,0,14.96,,tubes,12.4
+sleeve off,Baxter,low,script,446085,1,1,0,1.71,,tubes,15.8
+sleeve off,Baxter,low,script@any,446085,1,1,0,1.71,,tubes,16.0
+sleeve off,Jaco,low,follows,446086,0,1,0,13.07,,tubes,17.3
+sleeve off,Jaco,low,follows@links free,446086,0,0,0,35.49,,tubes,14.8
+sleeve off,Jaco,low,follows@links free+far,446086,0,0,0,35.49,,tubes,17.0
+sleeve off,Jaco,low,script,446086,0,0,9,2.72,,tubes,20.1
+sleeve off,Jaco,low,script@any,446086,1,1,0,5.69,,tubes,19.6
+sleeve off,PR2,low,follows,446087,1,1,0,8.3,,tubes,25.7
+sleeve off,PR2,low,follows@links free,446087,1,1,0,8.3,,tubes,23.8
+sleeve off,PR2,low,follows@links free+far,446087,1,1,0,8.3,,tubes,12.9
+sleeve off,PR2,low,script,446087,0,0,9,2.25,,tubes,22.7
+sleeve off,PR2,low,script@any,446087,0,0,9,2.25,,tubes,20.0
+sleeve off,Panda,low,follows,446088,1,1,0,4.49,,tubes,27.8
+sleeve off,Panda,low,follows@links free,446088,1,1,0,4.49,,tubes,31.3
+sleeve off,Panda,low,follows@links free+far,446088,1,1,0,4.49,,tubes,28.8
+sleeve off,Panda,low,script,446088,1,1,0,3.48,,tubes,38.8
+sleeve off,Panda,low,script@any,446088,1,1,0,3.48,,tubes,37.2
+sleeve off,Sawyer,low,follows,446089,1,1,0,9.31,,tubes,10.4
+sleeve off,Sawyer,low,follows@links free,446089,1,1,0,9.31,,tubes,7.7
+sleeve off,Sawyer,low,follows@links free+far,446089,1,1,0,9.31,,tubes,15.0
+sleeve off,Sawyer,low,script,446089,1,1,0,3.47,,tubes,14.6
+sleeve off,Sawyer,low,script@any,446089,1,1,0,3.47,,tubes,13.0
+sleeve off,Baxter,bent,follows,446090,1,1,0,8.37,,tubes,9.9
+sleeve off,Baxter,bent,follows@links free,446090,1,1,0,8.37,,tubes,8.5
+sleeve off,Baxter,bent,follows@links free+far,446090,1,1,0,8.37,,tubes,9.5
+sleeve off,Baxter,bent,script,446090,1,1,0,3.46,,tubes,15.0
+sleeve off,Baxter,bent,script@any,446090,1,1,0,3.46,,tubes,15.1
+sleeve off,Jaco,bent,follows,446091,1,1,0,9.51,,tubes,12.2
+sleeve off,Jaco,bent,follows@links free,446091,1,1,0,9.51,,tubes,11.4
+sleeve off,Jaco,bent,follows@links free+far,446091,1,1,0,9.51,,tubes,7.5
+sleeve off,Jaco,bent,script,446091,1,1,0,2.95,,tubes,14.8
+sleeve off,Jaco,bent,script@any,446091,1,1,0,2.95,,tubes,12.4
+sleeve off,PR2,bent,follows,446092,0,1,0,11.06,,tubes,10.3
+sleeve off,PR2,bent,follows@links free,446092,1,1,0,8.71,,tubes,10.2
+sleeve off,PR2,bent,follows@links free+far,446092,1,1,0,8.71,,tubes,12.4
+sleeve off,PR2,bent,script,446092,1,1,0,1.48,,tubes,14.7
+sleeve off,PR2,bent,script@any,446092,1,1,0,1.48,,tubes,13.3
+sleeve off,Panda,bent,follows,446093,1,1,0,9.2,,tubes,9.4
+sleeve off,Panda,bent,follows@links free,446093,1,1,0,9.61,,tubes,9.1
+sleeve off,Panda,bent,follows@links free+far,446093,1,1,0,9.61,,tubes,9.2
+sleeve off,Panda,bent,script,446093,1,1,0,0.98,,tubes,12.8
+sleeve off,Panda,bent,script@any,446093,1,1,0,0.98,,tubes,14.3
+sleeve off,Sawyer,bent,follows,446094,0,1,0,11.29,,tubes,16.3
+sleeve off,Sawyer,bent,follows@links free,446094,0,1,0,11.29,,tubes,16.5
+sleeve off,Sawyer,bent,follows@links free+far,446094,0,1,0,11.29,,tubes,14.1
+sleeve off,Sawyer,bent,script,446094,1,1,0,7.77,,tubes,23.5
+sleeve off,Sawyer,bent,script@any,446094,1,1,0,7.77,,tubes,21.3
+sleeve off,Baxter,bent and low,follows,446095,1,1,0,6.47,,tubes,12.1
+sleeve off,Baxter,bent and low,follows@links free,446095,1,1,0,6.47,,tubes,12.6
+sleeve off,Baxter,bent and low,follows@links free+far,446095,1,1,0,6.47,,tubes,12.2
+sleeve off,Baxter,bent and low,script,446095,1,1,0,4.11,,tubes,18.2
+sleeve off,Baxter,bent and low,script@any,446095,1,1,0,4.11,,tubes,20.1
+sleeve off,Jaco,bent and low,follows,446096,1,1,0,6.87,,tubes,9.9
+sleeve off,Jaco,bent and low,follows@links free,446096,1,1,0,6.87,,tubes,8.4
+sleeve off,Jaco,bent and low,follows@links free+far,446096,1,1,0,6.87,,tubes,9.1
+sleeve off,Jaco,bent and low,script,446096,0,0,0,18.78,,tubes,14.9
+sleeve off,Jaco,bent and low,script@any,446096,0,0,0,18.78,,tubes,18.1
+sleeve off,PR2,bent and low,follows,446097,1,1,0,5.67,,tubes,15.6
+sleeve off,PR2,bent and low,follows@links free,446097,1,1,0,5.67,,tubes,10.8
+sleeve off,PR2,bent and low,follows@links free+far,446097,1,1,0,5.67,,tubes,11.9
+sleeve off,PR2,bent and low,script,446097,1,1,0,5.67,,tubes,20.2
+sleeve off,PR2,bent and low,script@any,446097,1,1,0,5.67,,tubes,14.7
+sleeve off,Panda,bent and low,follows,446098,1,1,0,9.53,,tubes,8.2
+sleeve off,Panda,bent and low,follows@links free,446098,1,1,0,9.53,,tubes,8.1
+sleeve off,Panda,bent and low,follows@links free+far,446098,1,1,0,9.53,,tubes,9.4
+sleeve off,Panda,bent and low,script,446098,1,1,0,0.98,,tubes,10.3
+sleeve off,Panda,bent and low,script@any,446098,1,1,0,0.98,,tubes,13.1
+sleeve off,Sawyer,bent and low,follows,446099,0,1,0,10.01,,tubes,15.1
+sleeve off,Sawyer,bent and low,follows@links free,446099,0,1,0,10.01,,tubes,15.0
+sleeve off,Sawyer,bent and low,follows@links free+far,446099,0,1,0,10.01,,tubes,13.7
+sleeve off,Sawyer,bent and low,script,446099,1,1,0,2.88,,tubes,18.2
+sleeve off,Sawyer,bent and low,script@any,446099,1,1,0,2.88,,tubes,16.6

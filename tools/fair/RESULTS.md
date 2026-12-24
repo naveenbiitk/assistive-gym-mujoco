@@ -1,6 +1,19 @@
 # Is the comparison of the cloth methods fair? (card 414)
 
-@@SHORT@@
+**In short: no, it was not fair, and mostly not to the simple controller that our scripts are measured against.** In the branch with all methods it crashed on every bib, it lacked a rule that keeps the robot's arm off the
+person, and it could not look at the blanket or the towel. That is repaired on this branch, and so are two things that only our scripts and the learned methods had. The scripts stay ahead in four of five tasks, but by less:
+
+| Good at 10 N, used people | Classic controller, before → now | Script, before → now | The script's lead, before → now |
+|---|---:|---:|---:|
+| Sleeve on (100) | 39 → **47 %** | 84 → 85 % | 45 → **38 points** |
+| Sleeve off (95) | 65 → 65 % | 84 → 81 % | 19 → **16** |
+| Blanket (70) | 67 → **73 %** | 84 → 84 % | 17 → **11** |
+| Towel (70, three places) | 81 → **86 %** | 92 → 92 % | 10 → **6** |
+| Bib (70) | 0 (crash) → **100 %** | 94 → 94 % | 94 → **−6** |
+
+At 15 N the classic controller is level or ahead in sleeve off, blanket and bib, before and now. **Sleeve on is the one task where the script's lead is large at both limits.**
+
+**The final test can run once these are done:** one branch with all repairs, the files of the trained networks on GitHub, the choice of the bodies, and a second reader. See "What is still open".
 
 Simulation only, MuJoCo 4.2.0, `ASSISTIVE_FRICTION=true`, 24 December 2026, one cloud computer. Used people only (446000 and up, and the practice people of card 390). Nobody from 500000 to 500299 was run. This is a check
 and not a test: no marks, and every number here is a practice number.
@@ -16,7 +29,7 @@ Read in the code of the one command (`card-422-second`, 2af138c, the only branch
 | Method | Told of the person | Sees of the sleeve | Knows what only the simulator knows | Feels | Holds the sleeve (off) | Runs to tune it |
 |---|---|---|---|---|---|---:|
 | `fixed` | nothing, one path for all | nothing | nothing | nothing | within 5 cm ★ | about 200 a task |
-| `follows` | arm, 2 cm wrong | its edge, once | nothing | nothing | within 5 cm ★ | 168 to 260 a task ★ |
+| `follows` | arm, 2 cm wrong; its links go where they go ★ | its edge, once | nothing | nothing | within 5 cm ★ | 168 to 260 a task ★ |
 | `gives way` | the same | the same | nothing | the pull at its hand | within 5 cm ★ | the same + 132 to 165 |
 | `script` | the same, and it keeps its links aside ★ | opening, middle, all the time | how far the sleeve is up the **real** arm ★ | exact force of the cloth on the person ★ | always ★ | on: about 15,000 kept, off: 5,800 ★ |
 | `foresee=least` (391, small controller) | as the script | as the script | the same ★ | the same | | about 5,100, 22 versions |
@@ -45,7 +58,24 @@ impratio 100, the task's step, 1.0 between cloth and mattress), the 2 cm (the sa
 
 ## What each difference is worth
 
-@@TABLE@@
+Points of the good rate at 10 N, the same people with and without the difference, in brackets what fits the data (95 %). One change at a time on the code as it was; 100 people for each sleeve line (95 for sleeve off), 70 for bib,
+blanket and towel (towel: 210 runs).
+
+| | Difference | Whom it favoured | Worth, points at 10 N | Now |
+|---|---|---|---|---|
+| 1 | The simple controllers crash on every bib | script | **100 for `follows`** | repaired |
+| 2 | Only the script's kind keeps the robot's links off the person | script, planner, networks, PPO | **sleeve on: 8 (2 to 14) for `follows`**, 9 people better, 1 worse. Sleeve off: 0 (−3 to 3). The script itself lives on it: 17 (11 to 23) | repaired: `follows` and `gives way` have the rule too |
+| 3 | The robot's starting posture (Jaco and Panda) is the one with the most room along the **script's** path, for every method | script | the script loses 9 (3 to 15) without it. `follows` with a posture for its own path: @@OWN@@ | stays: one start for all. A sentence |
+| 4 | How far the sleeve is up the arm was read from the person's exact place | script, planner, networks, PPO; not `follows` | −1 (−4 to 2): it helped nobody | repaired: judged by the arm as told |
+| 5 | Sleeve off: the script's hand held its piece of cloth however far away it was; the simple hand only within 5 cm | script | 3 (−1 to 7), 3 people of 95. The simple hand never needed it: 0 | repaired: 5 cm for all |
+| 6 | Blanket, towel: the script sees the cloth's edge (1 cm wrong) and stops by it, `follows` never looks | script | towel **5 (1 to 9)**, 15 better and 5 worse of 210; blanket 6 (−3 to 14), 7 and 3 of 70, and nothing at 15 N | a new row for both, `follows, looks`. It is the classic controller there |
+| 7 | Runs used for tuning: thousands for the scripts, about 200 for `follows` | script | @@TUNE@@ | a sentence |
+| 8 | The exact force of the cloth on the person, which no robot can measure today. `gives way` feels only its own hand | script, planner, networks, PPO | the script loses 3 (0 to 5) without it (150 people, card 389) | a sentence |
+| 9 | The network of card 391 also feels what the robot's own arm presses | that network | not measured, its file is not on GitHub. The small controller of the same card does without and is as good | the network stays out |
+| 10 | The planner's thinking counts 2 s, it needs 4.5 s and up to 29 s | planner | none in the rate, the person holds still meanwhile | a sentence |
+| 11 | The limit: 10 N or 15 N | script at 10 N | sleeve off: script ahead of `follows` by 19 at 10 N, behind by 2 at 15 N. Blanket the same way | Naveen decided on 24 December: both side by side |
+| 12 | The error of the last run is still set in sleeve off | nobody | 0 of 9 people changed | repaired |
+| 13 | Nothing but rounding: the same run with every order a millionth different | nobody | @@HAIR@@ | all methods on one machine |
 
 ## What is repaired, and where
 
@@ -58,19 +88,49 @@ On `card-414-fair-check`, nobody else's branch was touched.
 - **The one command goes on where it stopped.** Before, a break in the final test would have meant to run people twice. It also writes down commit, machine and settings, keeps all numbers of a run, and `--final` refuses old
   friction, the wrong body and code that is not committed.
 - **A check for the last day:** `tools.fair.check` runs methods on used people and says whether they start alike and whether one of them reads the person's exact place. It found the ★ of "how far up".
-@@REPAIRS@@
+- **How far up the sleeve is** is judged by the arm as the robot is told it, for every method (`as_told`, `tools/dressing_path/ring.py`). After that the check finds no method of sleeve on that reads the exact place: `follows`,
+  `script`, `foresee=least`, `posture=plan` and PPO's senses.
+- **The hand of sleeve off** closes on what is within 5 cm or on nothing, for the script too (`grips=0.05`).
+- **The simple controllers' links** keep off the person by the scripts' rule, told 2 cm wrong (`ROOM`, `tools/classic/sleeves.py`). The fixed path stays without: it knows nothing of the person.
+- **`follows, looks`:** the simple controller of blanket and towel with the script's look at the front edge.
 
 ## What is still open, and who has it
 
-@@OPEN@@
+| | What | Who |
+|---|---|---|
+| 1 | Merge this branch into the branch of the final test. The hand of card 418's thick way (`tools/sleeve_off/run.py`, third `hold` in card 423's branch) needs `within(..., grips)` too | laptop, card 389 |
+| 2 | The files of all trained networks on GitHub, with SHA-256. Without them nobody can check or repeat those rows | laptop, cards 389, 401, 403; Duet, card 416 |
+| 3 | PPO and the taught networks of the sleeve learned with the exact "how far up" and get the told one now. Run them on 100 used people with this branch; if they lose 3 points or more they need practice with it | laptop, cards 389, 422 |
+| 4 | PPO for bib, blanket and towel: nothing in its senses has to change (this check does not touch the beds) | Duet, card 416 |
+| 5 | The damper of card 428 brings the script 3 and 5 points on new people. It goes into the script, so `follows` and `gives way` get it too (the laptop is trying that). In sleeve off it still knew the person's exact place there, told on card 428 | laptop, card 428 |
+| 6 | Which bodies the main table uses | Naveen |
+| 7 | A second reader from another company | laptop asks Dot or Codex |
+| 8 | Whether the 300 people stay, though the gown (card 359) met 500000 to 500132 once. Proposed: they stay, with the sentence below | laptop, card 389 |
 
 ## What the paper has to say
 
-@@PAPER@@
+Every line is a sentence for the methods or limits part, in plain words. None may be left out while it is true.
+
+1. All methods start from the same scene, chosen by the script's own rule: where the robot stands, how its arm is folded and how the sleeve hangs.
+2. Every method is told where the person is, 2 cm wrong in one direction for the whole body; the shape of the body is known exactly.
+3. The script, the planner and the learned methods also see the cloth and feel the exact force of the cloth on the person, which no real robot can measure today. The simple controller does neither.
+4. The script and the learned methods keep the robot's links off the person; the simple controller only leads the hand.
+5. Runs used for tuning: a few hundred for each simple controller, several thousand for each script, about 5,100 for the controller that foresees, 1,100 for the planner, 2.2 million steps for PPO. @@TUNEPAPER@@
+6. The planner stands still for 2 s; in our program a plan takes 4.5 s usually and up to 29 s.
+7. The sleeve counts as on while the robot still holds it. Ten seconds after letting go it was in place for none of 100 people.
+8. Ways that see by camera get another table, because they are not told what the others are told.
+9. The first 133 of the 300 people were met once before, by the gown (card 359), another task and another robot path. No method of this comparison was tuned on them.
 
 ## Bodies: what this says about the open question
 
-@@BODIES@@
+Whether the paper's main table uses the usual body or US adults' sizes is Naveen's decision and stays open. What this check adds:
+
+- **On the usual body the comparison can be made fair now.** Every method was made and tuned on it.
+- **On real sizes it cannot yet.** Only the simple controller (its own search, card 423) and the scripts (cards 411, 418) were tuned there. PPO, the taught networks, the planner and the small controller never met such an arm. They
+  would lose for lack of practice, not because the idea is worse. As the main table it needs their training on real sizes first.
+- **As a second table it is fine** with one sentence: "only the simple controller and the scripts were tuned on these bodies". Card 423's test on new people is running; its practice says that every method loses much there (sleeve on, 30
+  people: simple 4, script 17, planner 19).
+- **Never pick the body after seeing the final numbers.** Both tables come from the same run order and are both printed.
 
 ## Limits
 

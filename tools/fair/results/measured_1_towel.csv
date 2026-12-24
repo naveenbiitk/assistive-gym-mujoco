@@ -1,0 +1,631 @@
+task,cond,method,person,good,good15,up,peak_n,gender,body,seconds
+towel,chest,follows,446000,1,1,0.903,5.5728,male,real,5.8
+towel,chest,"follows, looks",446000,1,1,0.9088,5.1906,male,real,5.8
+towel,chest,script,446000,1,1,0.9845,4.5449,male,real,4.7
+towel,lower legs,follows,446000,0,0,0.8897,4.6136,male,real,3.7
+towel,lower legs,"follows, looks",446000,0,0,0.8897,4.6136,male,real,4.3
+towel,lower legs,script,446000,1,1,0.9505,5.1671,male,real,4.0
+towel,middle,follows,446000,1,1,1.0,5.9349,male,real,7.4
+towel,middle,"follows, looks",446000,1,1,1.0,6.0661,male,real,6.7
+towel,middle,script,446000,0,1,1.0,13.1752,male,real,5.4
+towel,chest,follows,446001,1,1,0.9948,5.0785,female,real,4.8
+towel,chest,"follows, looks",446001,1,1,1.0,5.034,female,real,5.6
+towel,chest,script,446001,1,1,1.0,5.3517,female,real,5.5
+towel,lower legs,follows,446001,1,1,0.9943,4.4557,female,real,3.0
+towel,lower legs,"follows, looks",446001,1,1,1.0,4.3392,female,real,3.5
+towel,lower legs,script,446001,1,1,0.9914,4.1811,female,real,3.8
+towel,middle,follows,446001,1,1,1.0,6.2035,female,real,6.1
+towel,middle,"follows, looks",446001,1,1,1.0,5.7816,female,real,7.1
+towel,middle,script,446001,1,1,1.0,6.5998,female,real,5.8
+towel,chest,follows,446002,0,0,0.8881,6.4121,female,real,5.5
+towel,chest,"follows, looks",446002,1,1,0.9153,5.9822,female,real,4.9
+towel,chest,script,446002,0,0,0.8881,5.8045,female,real,4.1
+towel,lower legs,follows,446002,1,1,1.0,5.7434,female,real,4.3
+towel,lower legs,"follows, looks",446002,1,1,1.0,5.8514,female,real,4.4
+towel,lower legs,script,446002,1,1,1.0,4.3837,female,real,3.0
+towel,middle,follows,446002,1,1,1.0,6.0018,female,real,7.2
+towel,middle,"follows, looks",446002,1,1,1.0,5.9319,female,real,7.4
+towel,middle,script,446002,1,1,1.0,5.9082,female,real,5.4
+towel,chest,follows,446003,0,0,0.964,3.8507,female,real,6.2
+towel,chest,"follows, looks",446003,0,0,0.964,4.2176,female,real,6.1
+towel,chest,script,446003,0,0,0.9801,8.3779,female,real,5.0
+towel,lower legs,follows,446003,1,1,1.0,3.9507,female,real,4.3
+towel,lower legs,"follows, looks",446003,1,1,1.0,4.4449,female,real,4.2
+towel,lower legs,script,446003,1,1,1.0,4.9114,female,real,4.1
+towel,middle,follows,446003,1,1,1.0,7.1868,female,real,7.3
+towel,middle,"follows, looks",446003,1,1,1.0,5.7694,female,real,7.4
+towel,middle,script,446003,1,1,1.0,5.3559,female,real,6.3
+towel,chest,follows,446004,1,1,0.9809,5.9805,female,real,6.3
+towel,chest,"follows, looks",446004,1,1,0.9881,6.8952,female,real,6.4
+towel,chest,script,446004,1,1,0.9857,6.0602,female,real,5.9
+towel,lower legs,follows,446004,1,1,1.0,5.9824,female,real,5.3
+towel,lower legs,"follows, looks",446004,1,1,1.0,5.6561,female,real,4.3
+towel,lower legs,script,446004,1,1,1.0,5.2187,female,real,4.8
+towel,middle,follows,446004,1,1,1.0,9.1337,female,real,7.3
+towel,middle,"follows, looks",446004,1,1,1.0,6.59,female,real,6.6
+towel,middle,script,446004,1,1,1.0,6.3931,female,real,6.9
+towel,chest,follows,446005,0,0,0.8556,5.7049,male,real,5.4
+towel,chest,"follows, looks",446005,0,0,0.8666,5.9593,male,real,6.1
+towel,chest,script,446005,1,1,0.9649,4.7554,male,real,5.4
+towel,lower legs,follows,446005,1,1,1.0,4.0754,male,real,3.7
+towel,lower legs,"follows, looks",446005,0,0,0.8472,3.9984,male,real,3.9
+towel,lower legs,script,446005,0,0,0.8835,3.9787,male,real,3.5
+towel,middle,follows,446005,1,1,1.0,7.3589,male,real,7.5
+towel,middle,"follows, looks",446005,1,1,1.0,8.2965,male,real,8.0
+towel,middle,script,446005,1,1,1.0,6.4647,male,real,5.1
+towel,chest,follows,446006,0,0,0.8793,5.7998,female,real,6.9
+towel,chest,"follows, looks",446006,1,1,0.9467,5.2503,female,real,7.1
+towel,chest,script,446006,1,1,0.9385,5.0094,female,real,5.5
+towel,lower legs,follows,446006,1,1,1.0,5.3986,female,real,4.0
+towel,lower legs,"follows, looks",446006,1,1,1.0,5.6045,female,real,8.8
+towel,lower legs,script,446006,1,1,1.0,4.3701,female,real,5.2
+towel,middle,follows,446006,1,1,1.0,7.0475,female,real,8.0
+towel,middle,"follows, looks",446006,1,1,1.0,7.275,female,real,13.6
+towel,middle,script,446006,1,1,1.0,6.8364,female,real,7.2
+towel,chest,follows,446007,0,0,0.971,12.5363,female,real,12.0
+towel,chest,"follows, looks",446007,0,0,0.9831,12.5363,female,real,12.8
+towel,chest,script,446007,1,1,0.9915,3.8045,female,real,5.0
+towel,lower legs,follows,446007,1,1,1.0,4.9231,female,real,9.9
+towel,lower legs,"follows, looks",446007,1,1,1.0,4.9559,female,real,9.3
+towel,lower legs,script,446007,1,1,1.0,3.8207,female,real,9.2
+towel,middle,follows,446007,1,1,1.0,8.4868,female,real,17.4
+towel,middle,"follows, looks",446007,1,1,1.0,7.4039,female,real,13.7
+towel,middle,script,446007,1,1,1.0,4.8622,female,real,15.4
+towel,chest,follows,446008,1,1,0.9,6.1155,male,real,13.0
+towel,chest,"follows, looks",446008,1,1,0.9848,5.5629,male,real,9.0
+towel,chest,script,446008,1,1,0.9636,6.2243,male,real,11.8
+towel,lower legs,follows,446008,1,1,1.0,5.3482,male,real,6.4
+towel,lower legs,"follows, looks",446008,1,1,1.0,5.2978,male,real,3.6
+towel,lower legs,script,446008,1,1,1.0,5.6013,male,real,7.0
+towel,middle,follows,446008,1,1,1.0,7.1525,male,real,11.9
+towel,middle,"follows, looks",446008,1,1,1.0,7.4233,male,real,10.0
+towel,middle,script,446008,1,1,1.0,7.5792,male,real,16.5
+towel,chest,follows,446009,0,0,0.8924,5.0524,female,real,4.6
+towel,chest,"follows, looks",446009,1,1,0.9499,4.551,female,real,11.4
+towel,chest,script,446009,1,1,0.961,5.8022,female,real,6.0
+towel,lower legs,follows,446009,1,1,1.0,4.6409,female,real,10.8
+towel,lower legs,"follows, looks",446009,1,1,1.0,4.6696,female,real,4.5
+towel,lower legs,script,446009,1,1,1.0,4.21,female,real,6.1
+towel,middle,follows,446009,1,1,1.0,6.8176,female,real,13.3
+towel,middle,"follows, looks",446009,1,1,1.0,6.1765,female,real,8.6
+towel,middle,script,446009,1,1,1.0,7.7754,female,real,6.3
+towel,chest,follows,446010,1,1,0.9383,4.5961,female,real,6.0
+towel,chest,"follows, looks",446010,1,1,0.9383,4.6277,female,real,5.2
+towel,chest,script,446010,1,1,0.9403,4.3948,female,real,11.2
+towel,lower legs,follows,446010,0,0,0.9579,18.6547,female,real,4.5
+towel,lower legs,"follows, looks",446010,0,0,0.9556,18.5281,female,real,4.5
+towel,lower legs,script,446010,1,1,1.0,6.6511,female,real,4.4
+towel,middle,follows,446010,1,1,1.0,5.978,female,real,7.0
+towel,middle,"follows, looks",446010,1,1,1.0,6.8306,female,real,6.1
+towel,middle,script,446010,1,1,1.0,6.419,female,real,8.7
+towel,chest,follows,446011,0,0,0.8796,6.4028,male,real,5.1
+towel,chest,"follows, looks",446011,0,0,0.8931,5.9974,male,real,4.5
+towel,chest,script,446011,1,1,0.9084,6.0632,male,real,5.0
+towel,lower legs,follows,446011,1,1,1.0,4.6982,male,real,8.9
+towel,lower legs,"follows, looks",446011,1,1,1.0,4.8804,male,real,10.5
+towel,lower legs,script,446011,1,1,1.0,5.773,male,real,6.0
+towel,middle,follows,446011,1,1,1.0,8.2425,male,real,10.7
+towel,middle,"follows, looks",446011,1,1,1.0,6.8304,male,real,15.6
+towel,middle,script,446011,1,1,1.0,6.6623,male,real,7.1
+towel,chest,follows,446012,0,0,0.8969,8.5452,male,real,11.0
+towel,chest,"follows, looks",446012,1,1,0.9109,7.4329,male,real,11.3
+towel,chest,script,446012,1,1,0.9656,5.2483,male,real,5.8
+towel,lower legs,follows,446012,1,1,0.9161,5.2668,male,real,8.3
+towel,lower legs,"follows, looks",446012,1,1,0.9171,5.3086,male,real,7.8
+towel,lower legs,script,446012,1,1,1.0,4.1633,male,real,5.3
+towel,middle,follows,446012,1,1,1.0,7.5229,male,real,13.5
+towel,middle,"follows, looks",446012,1,1,1.0,6.547,male,real,12.5
+towel,middle,script,446012,1,1,1.0,7.4466,male,real,12.4
+towel,chest,follows,446013,0,0,0.8657,6.6482,female,real,9.0
+towel,chest,"follows, looks",446013,1,1,0.9245,6.4433,female,real,6.0
+towel,chest,script,446013,1,1,0.9365,5.0607,female,real,7.7
+towel,lower legs,follows,446013,1,1,1.0,6.7287,female,real,4.9
+towel,lower legs,"follows, looks",446013,1,1,1.0,4.1719,female,real,4.3
+towel,lower legs,script,446013,1,1,1.0,3.7744,female,real,4.6
+towel,middle,follows,446013,1,1,1.0,8.078,female,real,11.0
+towel,middle,"follows, looks",446013,1,1,1.0,7.9296,female,real,6.9
+towel,middle,script,446013,1,1,1.0,7.4882,female,real,10.0
+towel,chest,follows,446014,1,1,0.9212,3.8813,female,real,5.8
+towel,chest,"follows, looks",446014,1,1,0.9212,5.191,female,real,5.1
+towel,chest,script,446014,1,1,0.9676,3.2108,female,real,5.3
+towel,lower legs,follows,446014,1,1,1.0,4.5754,female,real,4.2
+towel,lower legs,"follows, looks",446014,1,1,1.0,5.7179,female,real,4.2
+towel,lower legs,script,446014,1,1,1.0,4.7982,female,real,3.7
+towel,middle,follows,446014,1,1,1.0,8.1156,female,real,6.7
+towel,middle,"follows, looks",446014,1,1,1.0,7.1195,female,real,7.1
+towel,middle,script,446014,1,1,1.0,5.0366,female,real,6.7
+towel,chest,follows,446015,1,1,0.9538,6.831,male,real,5.0
+towel,chest,"follows, looks",446015,1,1,0.9676,7.3302,male,real,5.4
+towel,chest,script,446015,1,1,0.943,6.7765,male,real,5.0
+towel,lower legs,follows,446015,1,1,0.976,5.3625,male,real,4.4
+towel,lower legs,"follows, looks",446015,1,1,0.9592,6.3914,male,real,4.3
+towel,lower legs,script,446015,0,0,0.8969,4.3913,male,real,5.4
+towel,middle,follows,446015,1,1,1.0,7.4827,male,real,7.0
+towel,middle,"follows, looks",446015,1,1,1.0,8.2706,male,real,6.6
+towel,middle,script,446015,1,1,1.0,8.0643,male,real,5.9
+towel,chest,follows,446016,1,1,0.9255,5.8576,female,real,5.7
+towel,chest,"follows, looks",446016,1,1,0.9635,5.7883,female,real,6.2
+towel,chest,script,446016,1,1,0.9556,5.6307,female,real,5.7
+towel,lower legs,follows,446016,1,1,1.0,5.8467,female,real,4.7
+towel,lower legs,"follows, looks",446016,1,1,1.0,6.2755,female,real,4.3
+towel,lower legs,script,446016,1,1,1.0,4.9481,female,real,4.5
+towel,middle,follows,446016,1,1,1.0,6.4407,female,real,7.1
+towel,middle,"follows, looks",446016,1,1,1.0,5.9349,female,real,7.4
+towel,middle,script,446016,1,1,1.0,6.6158,female,real,6.8
+towel,chest,follows,446017,1,1,0.9478,6.8908,male,real,5.7
+towel,chest,"follows, looks",446017,1,1,0.9503,6.7225,male,real,5.9
+towel,chest,script,446017,1,1,0.9756,4.5257,male,real,5.6
+towel,lower legs,follows,446017,1,1,0.9672,3.9131,male,real,3.8
+towel,lower legs,"follows, looks",446017,1,1,0.9745,4.1982,male,real,4.0
+towel,lower legs,script,446017,1,1,0.9726,3.5013,male,real,3.9
+towel,middle,follows,446017,1,1,1.0,8.4584,male,real,6.9
+towel,middle,"follows, looks",446017,1,1,1.0,8.553,male,real,6.6
+towel,middle,script,446017,1,1,1.0,6.9146,male,real,6.8
+towel,chest,follows,446018,1,1,0.9024,6.1997,male,real,6.1
+towel,chest,"follows, looks",446018,1,1,0.9272,5.9653,male,real,5.6
+towel,chest,script,446018,1,1,0.9352,5.7775,male,real,5.6
+towel,lower legs,follows,446018,1,1,0.9889,6.0245,male,real,4.7
+towel,lower legs,"follows, looks",446018,1,1,0.969,5.6429,male,real,4.4
+towel,lower legs,script,446018,1,1,0.9682,4.901,male,real,5.4
+towel,middle,follows,446018,1,1,1.0,9.1805,male,real,7.6
+towel,middle,"follows, looks",446018,1,1,1.0,9.0043,male,real,7.1
+towel,middle,script,446018,0,1,1.0,12.4942,male,real,6.8
+towel,chest,follows,446019,1,1,0.9864,6.7496,male,real,5.5
+towel,chest,"follows, looks",446019,1,1,0.9864,5.7019,male,real,6.0
+towel,chest,script,446019,1,1,0.9992,4.0854,male,real,5.9
+towel,lower legs,follows,446019,0,0,0.8307,4.4593,male,real,3.3
+towel,lower legs,"follows, looks",446019,0,0,0.8464,4.2238,male,real,4.1
+towel,lower legs,script,446019,0,0,0.8871,4.1684,male,real,3.1
+towel,middle,follows,446019,1,1,1.0,6.3912,male,real,7.1
+towel,middle,"follows, looks",446019,1,1,1.0,7.1653,male,real,5.3
+towel,middle,script,446019,1,1,1.0,8.2366,male,real,6.8
+towel,chest,follows,446020,0,0,0.8814,5.926,female,real,4.9
+towel,chest,"follows, looks",446020,1,1,0.9389,6.6154,female,real,5.0
+towel,chest,script,446020,1,1,0.9018,4.6853,female,real,4.4
+towel,lower legs,follows,446020,1,1,1.0,6.1433,female,real,4.1
+towel,lower legs,"follows, looks",446020,1,1,1.0,4.7737,female,real,4.1
+towel,lower legs,script,446020,1,1,1.0,4.1441,female,real,4.2
+towel,middle,follows,446020,1,1,1.0,6.3336,female,real,7.0
+towel,middle,"follows, looks",446020,1,1,1.0,7.1327,female,real,6.3
+towel,middle,script,446020,1,1,1.0,5.9678,female,real,6.9
+towel,chest,follows,446021,0,0,0.8436,7.1039,male,real,5.8
+towel,chest,"follows, looks",446021,0,0,0.8586,7.0168,male,real,4.5
+towel,chest,script,446021,1,1,0.9143,4.1288,male,real,5.2
+towel,lower legs,follows,446021,1,1,0.9866,4.7619,male,real,3.5
+towel,lower legs,"follows, looks",446021,0,0,0.8935,4.0569,male,real,3.8
+towel,lower legs,script,446021,1,1,0.9866,5.6054,male,real,4.4
+towel,middle,follows,446021,1,1,1.0,7.9959,male,real,6.7
+towel,middle,"follows, looks",446021,1,1,1.0,7.5578,male,real,6.4
+towel,middle,script,446021,1,1,1.0,8.1496,male,real,7.0
+towel,chest,follows,446022,1,1,0.9911,6.4007,male,real,5.5
+towel,chest,"follows, looks",446022,1,1,1.0,5.7662,male,real,6.0
+towel,chest,script,446022,1,1,0.9911,6.5267,male,real,5.4
+towel,lower legs,follows,446022,1,1,0.9528,4.8667,male,real,4.2
+towel,lower legs,"follows, looks",446022,1,1,0.9596,4.9024,male,real,3.7
+towel,lower legs,script,446022,1,1,0.933,4.6062,male,real,5.5
+towel,middle,follows,446022,1,1,1.0,7.6014,male,real,7.2
+towel,middle,"follows, looks",446022,1,1,1.0,7.3461,male,real,6.4
+towel,middle,script,446022,1,1,1.0,7.7483,male,real,6.5
+towel,chest,follows,446023,1,1,0.9389,4.9467,female,real,5.8
+towel,chest,"follows, looks",446023,1,1,0.9389,6.1883,female,real,4.5
+towel,chest,script,446023,1,1,0.9444,5.4602,female,real,5.0
+towel,lower legs,follows,446023,1,1,1.0,4.8191,female,real,4.6
+towel,lower legs,"follows, looks",446023,1,1,1.0,5.1966,female,real,4.6
+towel,lower legs,script,446023,1,1,1.0,4.9003,female,real,4.2
+towel,middle,follows,446023,1,1,1.0,6.7976,female,real,7.0
+towel,middle,"follows, looks",446023,1,1,1.0,7.0122,female,real,6.8
+towel,middle,script,446023,1,1,1.0,7.0672,female,real,6.4
+towel,chest,follows,446024,1,1,0.9747,5.2937,female,real,5.8
+towel,chest,"follows, looks",446024,1,1,0.9816,4.4989,female,real,5.4
+towel,chest,script,446024,1,1,1.0,4.0529,female,real,5.0
+towel,lower legs,follows,446024,1,1,1.0,5.3771,female,real,3.1
+towel,lower legs,"follows, looks",446024,1,1,1.0,4.9794,female,real,4.0
+towel,lower legs,script,446024,1,1,1.0,5.1989,female,real,3.2
+towel,middle,follows,446024,1,1,1.0,8.6748,female,real,6.2
+towel,middle,"follows, looks",446024,1,1,1.0,8.4192,female,real,6.6
+towel,middle,script,446024,1,1,1.0,5.0214,female,real,6.6
+towel,chest,follows,446025,1,1,0.9775,6.9016,male,real,5.6
+towel,chest,"follows, looks",446025,1,1,0.9931,8.0628,male,real,6.1
+towel,chest,script,446025,1,1,0.9775,6.9836,male,real,6.0
+towel,lower legs,follows,446025,1,1,0.9462,6.4584,male,real,4.6
+towel,lower legs,"follows, looks",446025,1,1,0.9754,5.5607,male,real,4.7
+towel,lower legs,script,446025,1,1,0.9516,4.9324,male,real,5.1
+towel,middle,follows,446025,1,1,1.0,8.5047,male,real,6.8
+towel,middle,"follows, looks",446025,1,1,1.0,8.4191,male,real,7.3
+towel,middle,script,446025,1,1,1.0,8.3174,male,real,6.8
+towel,chest,follows,446026,1,1,0.9668,7.4045,male,real,5.8
+towel,chest,"follows, looks",446026,1,1,0.9838,6.1115,male,real,5.8
+towel,chest,script,446026,1,1,0.991,4.4258,male,real,3.8
+towel,lower legs,follows,446026,0,0,0.8594,6.0358,male,real,4.3
+towel,lower legs,"follows, looks",446026,0,0,0.8624,6.0358,male,real,3.0
+towel,lower legs,script,446026,0,0,0.8663,4.9446,male,real,4.1
+towel,middle,follows,446026,1,1,1.0,7.6806,male,real,7.3
+towel,middle,"follows, looks",446026,1,1,1.0,6.9878,male,real,6.9
+towel,middle,script,446026,1,1,1.0,8.5058,male,real,7.2
+towel,chest,follows,446027,1,1,0.9098,6.9324,female,real,5.4
+towel,chest,"follows, looks",446027,1,1,0.958,6.7166,female,real,5.5
+towel,chest,script,446027,1,1,0.9454,4.8356,female,real,5.7
+towel,lower legs,follows,446027,1,1,0.9353,4.4732,female,real,4.2
+towel,lower legs,"follows, looks",446027,1,1,1.0,5.203,female,real,4.3
+towel,lower legs,script,446027,1,1,1.0,4.3615,female,real,4.1
+towel,middle,follows,446027,1,1,1.0,8.0253,female,real,5.8
+towel,middle,"follows, looks",446027,1,1,1.0,8.689,female,real,7.6
+towel,middle,script,446027,1,1,1.0,7.0761,female,real,6.3
+towel,chest,follows,446028,1,1,0.9209,4.5451,male,real,6.2
+towel,chest,"follows, looks",446028,1,1,0.9209,5.3856,male,real,5.9
+towel,chest,script,446028,1,1,1.0,4.2402,male,real,5.8
+towel,lower legs,follows,446028,1,1,0.9116,4.2513,male,real,3.6
+towel,lower legs,"follows, looks",446028,1,1,0.9116,4.4478,male,real,4.2
+towel,lower legs,script,446028,1,1,0.9116,3.8243,male,real,4.3
+towel,middle,follows,446028,1,1,1.0,8.8572,male,real,6.7
+towel,middle,"follows, looks",446028,1,1,1.0,8.5403,male,real,7.4
+towel,middle,script,446028,1,1,1.0,5.6445,male,real,7.2
+towel,chest,follows,446029,0,0,0.8852,6.6886,female,real,6.4
+towel,chest,"follows, looks",446029,1,1,0.9182,7.9823,female,real,4.8
+towel,chest,script,446029,0,0,0.8737,4.9472,female,real,6.0
+towel,lower legs,follows,446029,1,1,1.0,4.2653,female,real,4.5
+towel,lower legs,"follows, looks",446029,1,1,1.0,4.0265,female,real,3.3
+towel,lower legs,script,446029,1,1,1.0,3.7906,female,real,4.5
+towel,middle,follows,446029,1,1,1.0,6.4826,female,real,5.9
+towel,middle,"follows, looks",446029,1,1,1.0,7.2067,female,real,7.5
+towel,middle,script,446029,1,1,1.0,6.6292,female,real,6.6
+towel,chest,follows,446030,0,0,0.842,7.4624,male,real,5.4
+towel,chest,"follows, looks",446030,1,1,0.9236,6.4337,male,real,5.8
+towel,chest,script,446030,1,1,0.9185,6.3275,male,real,5.1
+towel,lower legs,follows,446030,1,1,0.94,5.6091,male,real,4.5
+towel,lower legs,"follows, looks",446030,1,1,0.9226,6.7616,male,real,4.4
+towel,lower legs,script,446030,1,1,0.9423,5.6688,male,real,4.3
+towel,middle,follows,446030,1,1,1.0,8.9425,male,real,7.0
+towel,middle,"follows, looks",446030,1,1,1.0,8.9425,male,real,7.2
+towel,middle,script,446030,1,1,1.0,7.8672,male,real,5.4
+towel,chest,follows,446031,1,1,0.9683,7.1233,male,real,5.5
+towel,chest,"follows, looks",446031,1,1,0.9692,7.394,male,real,5.9
+towel,chest,script,446031,1,1,0.9991,3.7952,male,real,5.9
+towel,lower legs,follows,446031,1,1,0.9452,4.5241,male,real,4.2
+towel,lower legs,"follows, looks",446031,1,1,0.9554,4.2884,male,real,3.4
+towel,lower legs,script,446031,1,1,0.9405,3.5405,male,real,4.2
+towel,middle,follows,446031,1,1,1.0,8.8376,male,real,7.0
+towel,middle,"follows, looks",446031,1,1,1.0,8.3782,male,real,7.2
+towel,middle,script,446031,1,1,1.0,7.4346,male,real,7.4
+towel,chest,follows,446032,1,1,0.9741,5.05,female,real,5.6
+towel,chest,"follows, looks",446032,1,1,0.9877,4.3722,female,real,6.2
+towel,chest,script,446032,1,1,0.9716,4.5316,female,real,5.5
+towel,lower legs,follows,446032,1,1,1.0,6.4265,female,real,4.0
+towel,lower legs,"follows, looks",446032,1,1,1.0,4.3179,female,real,4.8
+towel,lower legs,script,446032,1,1,1.0,5.2402,female,real,4.6
+towel,middle,follows,446032,1,1,1.0,7.3329,female,real,6.6
+towel,middle,"follows, looks",446032,1,1,1.0,7.9932,female,real,7.7
+towel,middle,script,446032,1,1,1.0,7.1493,female,real,7.3
+towel,chest,follows,446033,0,1,0.9729,12.1396,female,real,6.3
+towel,chest,"follows, looks",446033,0,1,0.9894,12.1396,female,real,5.8
+towel,chest,script,446033,1,1,0.9988,3.9775,female,real,4.5
+towel,lower legs,follows,446033,1,1,1.0,4.1973,female,real,4.4
+towel,lower legs,"follows, looks",446033,1,1,1.0,4.9143,female,real,4.7
+towel,lower legs,script,446033,1,1,1.0,3.3044,female,real,4.3
+towel,middle,follows,446033,1,1,1.0,7.4068,female,real,6.4
+towel,middle,"follows, looks",446033,1,1,1.0,7.6583,female,real,7.6
+towel,middle,script,446033,1,1,1.0,5.7536,female,real,7.2
+towel,chest,follows,446034,1,1,0.939,5.7254,female,real,5.8
+towel,chest,"follows, looks",446034,1,1,0.97,5.7115,female,real,5.9
+towel,chest,script,446034,1,1,0.9545,4.7432,female,real,4.8
+towel,lower legs,follows,446034,1,1,1.0,4.2907,female,real,4.0
+towel,lower legs,"follows, looks",446034,0,0,0.8992,4.2592,female,real,4.4
+towel,lower legs,script,446034,1,1,1.0,3.5445,female,real,3.5
+towel,middle,follows,446034,1,1,1.0,7.6874,female,real,6.6
+towel,middle,"follows, looks",446034,1,1,1.0,9.8216,female,real,6.5
+towel,middle,script,446034,1,1,1.0,6.233,female,real,6.9
+towel,chest,follows,446035,0,0,0.8946,6.4941,male,real,5.6
+towel,chest,"follows, looks",446035,0,0,0.8926,6.3733,male,real,5.8
+towel,chest,script,446035,1,1,0.9828,4.6671,male,real,5.2
+towel,lower legs,follows,446035,0,0,0.8766,5.1236,male,real,4.2
+towel,lower legs,"follows, looks",446035,0,0,0.8651,5.1236,male,real,4.5
+towel,lower legs,script,446035,1,1,0.9523,4.7575,male,real,3.4
+towel,middle,follows,446035,1,1,1.0,7.7811,male,real,6.7
+towel,middle,"follows, looks",446035,1,1,1.0,7.8466,male,real,7.1
+towel,middle,script,446035,1,1,1.0,6.2631,male,real,6.5
+towel,chest,follows,446036,1,1,0.963,5.6381,male,real,6.3
+towel,chest,"follows, looks",446036,1,1,1.0,7.0725,male,real,5.5
+towel,chest,script,446036,1,1,1.0,6.5241,male,real,5.5
+towel,lower legs,follows,446036,1,1,0.9747,5.5001,male,real,4.4
+towel,lower legs,"follows, looks",446036,1,1,0.9973,4.8964,male,real,4.2
+towel,lower legs,script,446036,1,1,0.9874,4.7108,male,real,4.6
+towel,middle,follows,446036,1,1,1.0,6.2912,male,real,7.4
+towel,middle,"follows, looks",446036,1,1,1.0,6.3233,male,real,5.6
+towel,middle,script,446036,1,1,1.0,6.6552,male,real,5.6
+towel,chest,follows,446037,1,1,0.9674,6.4457,male,real,5.6
+towel,chest,"follows, looks",446037,1,1,0.9967,6.0995,male,real,6.2
+towel,chest,script,446037,1,1,0.9935,5.3465,male,real,5.0
+towel,lower legs,follows,446037,1,1,0.9663,5.3173,male,real,4.3
+towel,lower legs,"follows, looks",446037,1,1,0.9706,5.3271,male,real,4.0
+towel,lower legs,script,446037,1,1,0.9594,4.0669,male,real,4.3
+towel,middle,follows,446037,1,1,1.0,6.5503,male,real,7.8
+towel,middle,"follows, looks",446037,1,1,1.0,6.0843,male,real,7.1
+towel,middle,script,446037,1,1,1.0,5.8337,male,real,7.2
+towel,chest,follows,446038,0,0,0.9625,3.4424,female,real,5.5
+towel,chest,"follows, looks",446038,0,0,0.9743,4.0773,female,real,5.7
+towel,chest,script,446038,1,1,0.9946,4.095,female,real,5.4
+towel,lower legs,follows,446038,1,1,1.0,5.3005,female,real,4.4
+towel,lower legs,"follows, looks",446038,1,1,1.0,5.6373,female,real,4.3
+towel,lower legs,script,446038,1,1,1.0,6.4982,female,real,4.2
+towel,middle,follows,446038,1,1,1.0,6.0213,female,real,5.4
+towel,middle,"follows, looks",446038,1,1,1.0,6.7553,female,real,6.9
+towel,middle,script,446038,1,1,1.0,6.0958,female,real,7.5
+towel,chest,follows,446039,1,1,0.9116,5.978,male,real,5.4
+towel,chest,"follows, looks",446039,1,1,0.9192,5.3633,male,real,4.2
+towel,chest,script,446039,1,1,0.9175,5.7754,male,real,4.7
+towel,lower legs,follows,446039,1,1,0.9846,5.3032,male,real,3.6
+towel,lower legs,"follows, looks",446039,1,1,0.988,5.6176,male,real,3.7
+towel,lower legs,script,446039,1,1,0.9829,5.564,male,real,3.6
+towel,middle,follows,446039,1,1,1.0,6.9801,male,real,6.8
+towel,middle,"follows, looks",446039,1,1,1.0,7.0681,male,real,6.1
+towel,middle,script,446039,1,1,1.0,6.9697,male,real,5.9
+towel,chest,follows,446040,1,1,0.9619,4.4911,female,real,5.1
+towel,chest,"follows, looks",446040,1,1,0.9841,5.0316,female,real,4.8
+towel,chest,script,446040,1,1,0.9757,4.1512,female,real,3.6
+towel,lower legs,follows,446040,1,1,0.9409,4.1512,female,real,3.0
+towel,lower legs,"follows, looks",446040,1,1,1.0,4.3328,female,real,2.9
+towel,lower legs,script,446040,1,1,0.9628,3.7795,female,real,3.1
+towel,middle,follows,446040,1,1,1.0,7.2509,female,real,6.2
+towel,middle,"follows, looks",446040,1,1,1.0,6.5701,female,real,5.0
+towel,middle,script,446040,1,1,1.0,5.8831,female,real,5.4
+towel,chest,follows,446041,1,1,0.9633,6.9463,female,real,4.0
+towel,chest,"follows, looks",446041,1,1,0.99,7.1512,female,real,3.7
+towel,chest,script,446041,1,1,0.9822,4.7635,female,real,4.0
+towel,lower legs,follows,446041,1,1,0.9075,4.5031,female,real,3.9
+towel,lower legs,"follows, looks",446041,1,1,0.9075,4.1422,female,real,3.0
+towel,lower legs,script,446041,1,1,0.9304,4.4558,female,real,4.0
+towel,middle,follows,446041,1,1,1.0,9.4256,female,real,7.2
+towel,middle,"follows, looks",446041,0,1,1.0,10.1264,female,real,7.1
+towel,middle,script,446041,1,1,1.0,9.0511,female,real,5.9
+towel,chest,follows,446042,1,1,0.9066,7.0996,female,real,5.8
+towel,chest,"follows, looks",446042,0,0,0.871,5.3476,female,real,4.9
+towel,chest,script,446042,1,1,1.0,5.2465,female,real,5.1
+towel,lower legs,follows,446042,1,1,1.0,5.1497,female,real,4.2
+towel,lower legs,"follows, looks",446042,1,1,0.9921,5.3898,female,real,3.9
+towel,lower legs,script,446042,1,1,0.9978,3.722,female,real,2.9
+towel,middle,follows,446042,1,1,1.0,7.6673,female,real,6.1
+towel,middle,"follows, looks",446042,1,1,1.0,7.8593,female,real,6.9
+towel,middle,script,446042,1,1,1.0,7.8527,female,real,6.0
+towel,chest,follows,446043,0,0,0.8431,6.1741,female,real,5.4
+towel,chest,"follows, looks",446043,0,0,0.8819,6.8959,female,real,5.0
+towel,chest,script,446043,0,0,0.8819,6.9995,female,real,4.1
+towel,lower legs,follows,446043,0,1,1.0,10.645,female,real,4.1
+towel,lower legs,"follows, looks",446043,0,1,1.0,10.645,female,real,4.3
+towel,lower legs,script,446043,1,1,0.9971,4.0583,female,real,3.5
+towel,middle,follows,446043,1,1,1.0,6.5188,female,real,7.5
+towel,middle,"follows, looks",446043,1,1,1.0,5.8281,female,real,7.0
+towel,middle,script,446043,1,1,1.0,6.1981,female,real,5.4
+towel,chest,follows,446044,1,1,0.9558,6.1849,female,real,5.8
+towel,chest,"follows, looks",446044,1,1,0.9811,5.9211,female,real,5.3
+towel,chest,script,446044,1,1,0.9732,4.3877,female,real,5.0
+towel,lower legs,follows,446044,1,1,0.9988,5.9897,female,real,3.2
+towel,lower legs,"follows, looks",446044,1,1,0.9977,5.3517,female,real,3.2
+towel,lower legs,script,446044,1,1,0.9965,5.0948,female,real,4.8
+towel,middle,follows,446044,1,1,1.0,6.604,female,real,5.3
+towel,middle,"follows, looks",446044,1,1,1.0,6.2607,female,real,4.9
+towel,middle,script,446044,1,1,1.0,5.515,female,real,6.1
+towel,chest,follows,446045,0,0,0.9438,6.0664,male,real,3.8
+towel,chest,"follows, looks",446045,0,0,0.9418,5.5848,male,real,3.8
+towel,chest,script,446045,0,0,1.0,4.6094,male,real,4.9
+towel,lower legs,follows,446045,1,1,1.0,4.5277,male,real,2.8
+towel,lower legs,"follows, looks",446045,1,1,1.0,4.3411,male,real,2.6
+towel,lower legs,script,446045,1,1,1.0,4.3778,male,real,2.5
+towel,middle,follows,446045,1,1,1.0,6.7873,male,real,6.3
+towel,middle,"follows, looks",446045,1,1,1.0,6.6517,male,real,4.8
+towel,middle,script,446045,1,1,1.0,5.621,male,real,5.4
+towel,chest,follows,446046,1,1,0.9295,7.3988,male,real,4.7
+towel,chest,"follows, looks",446046,1,1,0.9452,6.7686,male,real,3.9
+towel,chest,script,446046,1,1,0.9315,7.5478,male,real,3.9
+towel,lower legs,follows,446046,1,1,1.0,5.5754,male,real,3.7
+towel,lower legs,"follows, looks",446046,1,1,1.0,5.4137,male,real,3.2
+towel,lower legs,script,446046,1,1,0.9901,4.8224,male,real,4.1
+towel,middle,follows,446046,1,1,1.0,9.3546,male,real,6.5
+towel,middle,"follows, looks",446046,1,1,1.0,8.9984,male,real,5.2
+towel,middle,script,446046,0,1,1.0,10.8095,male,real,4.9
+towel,chest,follows,446047,1,1,0.9805,6.1431,male,real,3.8
+towel,chest,"follows, looks",446047,1,1,0.9854,6.3444,male,real,3.8
+towel,chest,script,446047,1,1,0.9862,4.6628,male,real,4.8
+towel,lower legs,follows,446047,0,0,0.8649,5.0414,male,real,2.7
+towel,lower legs,"follows, looks",446047,0,0,0.8853,5.0414,male,real,2.6
+towel,lower legs,script,446047,1,1,1.0,3.9984,male,real,2.7
+towel,middle,follows,446047,1,1,1.0,8.2539,male,real,4.8
+towel,middle,"follows, looks",446047,1,1,1.0,8.493,male,real,5.2
+towel,middle,script,446047,1,1,1.0,8.3562,male,real,4.6
+towel,chest,follows,446048,1,1,0.9347,8.1393,male,real,3.9
+towel,chest,"follows, looks",446048,1,1,0.9632,7.104,male,real,4.1
+towel,chest,script,446048,0,0,0.989,19.4767,male,real,3.8
+towel,lower legs,follows,446048,0,0,0.8671,4.2215,male,real,3.3
+towel,lower legs,"follows, looks",446048,0,0,0.8819,3.8175,male,real,2.9
+towel,lower legs,script,446048,1,1,0.9916,4.9202,male,real,2.6
+towel,middle,follows,446048,1,1,1.0,8.562,male,real,5.1
+towel,middle,"follows, looks",446048,1,1,1.0,8.6666,male,real,5.0
+towel,middle,script,446048,1,1,1.0,8.0846,male,real,4.4
+towel,chest,follows,446049,1,1,0.9253,3.9258,female,real,3.8
+towel,chest,"follows, looks",446049,1,1,0.9285,4.2818,female,real,3.9
+towel,chest,script,446049,1,1,0.9779,3.337,female,real,3.7
+towel,lower legs,follows,446049,1,1,1.0,4.6948,female,real,2.7
+towel,lower legs,"follows, looks",446049,1,1,1.0,4.6363,female,real,3.0
+towel,lower legs,script,446049,1,1,0.9947,3.9285,female,real,2.6
+towel,middle,follows,446049,1,1,1.0,5.9797,female,real,5.9
+towel,middle,"follows, looks",446049,1,1,1.0,6.5922,female,real,6.6
+towel,middle,script,446049,1,1,1.0,6.0463,female,real,5.1
+towel,chest,follows,446050,1,1,0.9297,7.4751,male,real,4.8
+towel,chest,"follows, looks",446050,1,1,0.9632,7.2288,male,real,5.0
+towel,chest,script,446050,1,1,0.9297,7.3269,male,real,3.5
+towel,lower legs,follows,446050,1,1,0.9973,5.7182,male,real,3.8
+towel,lower legs,"follows, looks",446050,1,1,0.9899,5.0201,male,real,3.0
+towel,lower legs,script,446050,1,1,0.989,5.4284,male,real,3.0
+towel,middle,follows,446050,1,1,1.0,8.107,male,real,4.9
+towel,middle,"follows, looks",446050,1,1,1.0,7.4006,male,real,5.9
+towel,middle,script,446050,1,1,1.0,7.6851,male,real,5.0
+towel,chest,follows,446051,1,1,0.9925,6.5071,male,real,4.0
+towel,chest,"follows, looks",446051,1,1,1.0,5.4536,male,real,4.5
+towel,chest,script,446051,1,1,1.0,6.3892,male,real,5.3
+towel,lower legs,follows,446051,1,1,0.935,5.5674,male,real,3.1
+towel,lower legs,"follows, looks",446051,1,1,0.9516,5.4749,male,real,4.0
+towel,lower legs,script,446051,1,1,0.958,4.4569,male,real,3.8
+towel,middle,follows,446051,1,1,1.0,6.6395,male,real,5.0
+towel,middle,"follows, looks",446051,1,1,1.0,7.0404,male,real,6.6
+towel,middle,script,446051,1,1,1.0,7.3338,male,real,5.5
+towel,chest,follows,446052,1,1,0.9396,6.8006,male,real,5.6
+towel,chest,"follows, looks",446052,1,1,0.9511,6.6629,male,real,4.8
+towel,chest,script,446052,1,1,1.0,4.6868,male,real,4.8
+towel,lower legs,follows,446052,1,1,1.0,4.0896,male,real,3.1
+towel,lower legs,"follows, looks",446052,1,1,0.9952,4.0284,male,real,2.5
+towel,lower legs,script,446052,1,1,0.9885,4.4229,male,real,3.2
+towel,middle,follows,446052,1,1,1.0,8.0509,male,real,6.4
+towel,middle,"follows, looks",446052,1,1,1.0,8.5661,male,real,5.1
+towel,middle,script,446052,1,1,1.0,8.3956,male,real,5.8
+towel,chest,follows,446053,0,0,0.8921,5.8043,female,real,5.7
+towel,chest,"follows, looks",446053,1,1,0.9701,7.1729,female,real,4.2
+towel,chest,script,446053,1,1,0.9001,7.3397,female,real,3.7
+towel,lower legs,follows,446053,1,1,1.0,5.0617,female,real,3.2
+towel,lower legs,"follows, looks",446053,1,1,1.0,4.8298,female,real,3.2
+towel,lower legs,script,446053,1,1,1.0,5.2849,female,real,4.3
+towel,middle,follows,446053,1,1,1.0,7.4585,female,real,5.1
+towel,middle,"follows, looks",446053,1,1,1.0,7.4998,female,real,5.1
+towel,middle,script,446053,1,1,1.0,9.6137,female,real,5.2
+towel,chest,follows,446054,1,1,0.9016,4.36,female,real,3.8
+towel,chest,"follows, looks",446054,1,1,0.9211,4.6068,female,real,4.2
+towel,chest,script,446054,1,1,0.9291,3.5976,female,real,4.5
+towel,lower legs,follows,446054,1,1,1.0,5.3519,female,real,2.8
+towel,lower legs,"follows, looks",446054,1,1,1.0,5.0674,female,real,4.2
+towel,lower legs,script,446054,1,1,1.0,4.143,female,real,2.7
+towel,middle,follows,446054,1,1,1.0,5.6479,female,real,5.3
+towel,middle,"follows, looks",446054,1,1,1.0,6.0843,female,real,7.5
+towel,middle,script,446054,1,1,1.0,6.2366,female,real,5.6
+towel,chest,follows,446055,1,1,0.9367,5.9647,female,real,5.2
+towel,chest,"follows, looks",446055,1,1,0.9683,7.4702,female,real,5.4
+towel,chest,script,446055,1,1,0.9488,5.7416,female,real,4.6
+towel,lower legs,follows,446055,1,1,1.0,5.6355,female,real,4.3
+towel,lower legs,"follows, looks",446055,1,1,1.0,4.8004,female,real,4.4
+towel,lower legs,script,446055,1,1,1.0,4.2098,female,real,3.6
+towel,middle,follows,446055,1,1,1.0,6.9887,female,real,7.2
+towel,middle,"follows, looks",446055,1,1,1.0,7.9006,female,real,5.2
+towel,middle,script,446055,1,1,1.0,7.456,female,real,7.1
+towel,chest,follows,446056,1,1,0.914,4.8096,female,real,6.3
+towel,chest,"follows, looks",446056,1,1,0.917,5.0711,female,real,5.6
+towel,chest,script,446056,1,1,0.9291,5.5718,female,real,5.3
+towel,lower legs,follows,446056,1,1,1.0,3.4687,female,real,3.5
+towel,lower legs,"follows, looks",446056,1,1,0.9876,3.7851,female,real,3.2
+towel,lower legs,script,446056,1,1,0.9566,4.3258,female,real,4.2
+towel,middle,follows,446056,1,1,1.0,7.9007,female,real,5.8
+towel,middle,"follows, looks",446056,1,1,1.0,7.9672,female,real,7.4
+towel,middle,script,446056,1,1,1.0,7.2039,female,real,6.2
+towel,chest,follows,446057,1,1,0.9081,4.3268,female,real,5.1
+towel,chest,"follows, looks",446057,1,1,0.9841,4.8062,female,real,5.2
+towel,chest,script,446057,1,1,0.9594,4.8841,female,real,5.4
+towel,lower legs,follows,446057,1,1,1.0,5.0652,female,real,4.0
+towel,lower legs,"follows, looks",446057,1,1,1.0,4.3662,female,real,4.2
+towel,lower legs,script,446057,1,1,0.9871,5.41,female,real,3.4
+towel,middle,follows,446057,1,1,1.0,6.5559,female,real,5.3
+towel,middle,"follows, looks",446057,1,1,1.0,6.8271,female,real,6.9
+towel,middle,script,446057,1,1,1.0,6.9589,female,real,6.8
+towel,chest,follows,446058,1,1,0.9944,5.5677,male,real,4.5
+towel,chest,"follows, looks",446058,1,1,1.0,6.6389,male,real,6.0
+towel,chest,script,446058,1,1,1.0,5.16,male,real,3.9
+towel,lower legs,follows,446058,0,0,0.8958,4.8714,male,real,3.9
+towel,lower legs,"follows, looks",446058,1,1,0.965,5.6079,male,real,3.1
+towel,lower legs,script,446058,1,1,0.9368,4.2397,male,real,5.5
+towel,middle,follows,446058,1,1,1.0,6.843,male,real,7.5
+towel,middle,"follows, looks",446058,1,1,1.0,6.3327,male,real,7.1
+towel,middle,script,446058,1,1,1.0,6.3978,male,real,6.3
+towel,chest,follows,446059,1,1,0.92,3.9854,female,real,5.6
+towel,chest,"follows, looks",446059,1,1,0.9189,4.1155,female,real,5.7
+towel,chest,script,446059,1,1,0.9492,3.925,female,real,3.9
+towel,lower legs,follows,446059,0,1,1.0,12.1549,female,real,4.4
+towel,lower legs,"follows, looks",446059,0,1,1.0,12.1549,female,real,4.2
+towel,lower legs,script,446059,1,1,1.0,4.7024,female,real,4.0
+towel,middle,follows,446059,1,1,1.0,7.2286,female,real,7.3
+towel,middle,"follows, looks",446059,1,1,1.0,6.1433,female,real,7.0
+towel,middle,script,446059,1,1,1.0,5.3547,female,real,6.5
+towel,chest,follows,446060,0,0,0.8654,6.1054,female,real,5.5
+towel,chest,"follows, looks",446060,0,0,0.8941,6.3623,female,real,5.8
+towel,chest,script,446060,0,0,0.8987,7.6215,female,real,5.1
+towel,lower legs,follows,446060,1,1,1.0,4.7754,female,real,4.7
+towel,lower legs,"follows, looks",446060,1,1,1.0,4.959,female,real,4.4
+towel,lower legs,script,446060,1,1,1.0,5.4299,female,real,5.9
+towel,middle,follows,446060,1,1,1.0,7.3838,female,real,6.9
+towel,middle,"follows, looks",446060,1,1,1.0,8.1305,female,real,7.4
+towel,middle,script,446060,1,1,1.0,6.9045,female,real,7.0
+towel,chest,follows,446061,0,0,0.8191,8.1306,male,real,5.7
+towel,chest,"follows, looks",446061,0,0,0.8609,6.9786,male,real,6.1
+towel,chest,script,446061,0,0,0.86,5.9631,male,real,4.0
+towel,lower legs,follows,446061,1,1,1.0,4.8738,male,real,3.8
+towel,lower legs,"follows, looks",446061,1,1,1.0,4.7042,male,real,4.3
+towel,lower legs,script,446061,1,1,1.0,3.7734,male,real,4.1
+towel,middle,follows,446061,1,1,1.0,7.4542,male,real,7.3
+towel,middle,"follows, looks",446061,1,1,1.0,6.6333,male,real,7.5
+towel,middle,script,446061,1,1,1.0,9.7206,male,real,6.6
+towel,chest,follows,446062,1,1,0.9353,7.5903,male,real,5.9
+towel,chest,"follows, looks",446062,1,1,0.9799,8.3115,male,real,6.4
+towel,chest,script,446062,1,1,0.9927,4.3426,male,real,5.4
+towel,lower legs,follows,446062,0,0,0.8625,4.4762,male,real,4.4
+towel,lower legs,"follows, looks",446062,1,1,1.0,4.8149,male,real,4.1
+towel,lower legs,script,446062,1,1,1.0,3.9005,male,real,3.8
+towel,middle,follows,446062,1,1,1.0,9.009,male,real,6.8
+towel,middle,"follows, looks",446062,1,1,1.0,9.0483,male,real,7.3
+towel,middle,script,446062,1,1,1.0,7.7513,male,real,6.8
+towel,chest,follows,446063,0,0,0.8553,5.8801,male,real,6.1
+towel,chest,"follows, looks",446063,0,0,0.8616,6.3522,male,real,6.5
+towel,chest,script,446063,1,1,0.9263,4.8038,male,real,5.6
+towel,lower legs,follows,446063,1,1,0.9324,6.1727,male,real,3.8
+towel,lower legs,"follows, looks",446063,1,1,0.9093,4.5744,male,real,4.3
+towel,lower legs,script,446063,1,1,0.9228,3.8371,male,real,4.0
+towel,middle,follows,446063,1,1,1.0,7.6666,male,real,7.4
+towel,middle,"follows, looks",446063,1,1,1.0,7.9663,male,real,7.4
+towel,middle,script,446063,1,1,1.0,6.2616,male,real,7.0
+towel,chest,follows,446064,0,0,0.8755,6.6993,male,real,6.0
+towel,chest,"follows, looks",446064,1,1,0.9614,6.0399,male,real,5.8
+towel,chest,script,446064,1,1,0.9485,5.5433,male,real,5.5
+towel,lower legs,follows,446064,1,1,0.975,5.7705,male,real,4.3
+towel,lower legs,"follows, looks",446064,1,1,1.0,5.1885,male,real,4.2
+towel,lower legs,script,446064,1,1,1.0,4.9064,male,real,5.6
+towel,middle,follows,446064,1,1,1.0,7.3361,male,real,7.1
+towel,middle,"follows, looks",446064,1,1,1.0,7.2526,male,real,6.5
+towel,middle,script,446064,1,1,1.0,7.7892,male,real,6.9
+towel,chest,follows,446065,0,0,0.8574,6.4313,female,real,5.9
+towel,chest,"follows, looks",446065,1,1,0.9498,7.509,female,real,6.2
+towel,chest,script,446065,1,1,0.9138,6.9589,female,real,5.1
+towel,lower legs,follows,446065,0,0,0.8747,5.1703,female,real,5.1
+towel,lower legs,"follows, looks",446065,1,1,0.9052,4.7659,female,real,4.5
+towel,lower legs,script,446065,0,0,0.8802,4.8039,female,real,4.7
+towel,middle,follows,446065,1,1,1.0,7.8616,female,real,7.5
+towel,middle,"follows, looks",446065,1,1,1.0,7.5878,female,real,7.8
+towel,middle,script,446065,1,1,1.0,7.2868,female,real,7.4
+towel,chest,follows,446066,0,0,0.8579,9.3528,male,real,5.1
+towel,chest,"follows, looks",446066,0,0,0.8732,8.5421,male,real,5.9
+towel,chest,script,446066,1,1,0.937,5.3899,male,real,5.6
+towel,lower legs,follows,446066,1,1,1.0,5.0326,male,real,4.1
+towel,lower legs,"follows, looks",446066,1,1,1.0,4.3789,male,real,3.7
+towel,lower legs,script,446066,1,1,0.9943,4.3791,male,real,3.1
+towel,middle,follows,446066,1,1,1.0,9.2825,male,real,7.2
+towel,middle,"follows, looks",446066,1,1,1.0,9.2875,male,real,6.7
+towel,middle,script,446066,1,1,1.0,8.0706,male,real,6.9
+towel,chest,follows,446067,1,1,0.946,6.8853,male,real,4.6
+towel,chest,"follows, looks",446067,1,1,0.9526,7.6713,male,real,5.9
+towel,chest,script,446067,1,1,0.9416,6.8178,male,real,5.7
+towel,lower legs,follows,446067,1,1,1.0,5.4387,male,real,4.9
+towel,lower legs,"follows, looks",446067,1,1,1.0,5.3943,male,real,4.1
+towel,lower legs,script,446067,1,1,1.0,4.4317,male,real,4.4
+towel,middle,follows,446067,1,1,1.0,6.2067,male,real,7.0
+towel,middle,"follows, looks",446067,1,1,1.0,6.6583,male,real,7.5
+towel,middle,script,446067,1,1,1.0,9.5093,male,real,6.5
+towel,chest,follows,446068,1,1,0.98,6.169,male,real,5.6
+towel,chest,"follows, looks",446068,1,1,0.9864,6.3004,male,real,6.2
+towel,chest,script,446068,1,1,0.9952,5.1548,male,real,5.8
+towel,lower legs,follows,446068,0,0,0.8685,4.134,male,real,4.1
+towel,lower legs,"follows, looks",446068,0,0,0.8792,5.0841,male,real,4.4
+towel,lower legs,script,446068,1,1,0.9758,4.5355,male,real,3.8
+towel,middle,follows,446068,1,1,1.0,9.1358,male,real,5.9
+towel,middle,"follows, looks",446068,1,1,1.0,7.3786,male,real,7.2
+towel,middle,script,446068,1,1,1.0,7.6185,male,real,6.1
+towel,chest,follows,446069,1,1,0.96,6.0028,female,real,5.9
+towel,chest,"follows, looks",446069,1,1,0.9789,6.6238,female,real,5.4
+towel,chest,script,446069,1,1,0.9853,5.0621,female,real,5.7
+towel,lower legs,follows,446069,0,0,0.8775,4.5711,female,real,4.0
+towel,lower legs,"follows, looks",446069,1,1,0.9016,4.0709,female,real,3.9
+towel,lower legs,script,446069,0,0,0.8723,5.501,female,real,4.0
+towel,middle,follows,446069,1,1,1.0,7.0262,female,real,7.1
+towel,middle,"follows, looks",446069,1,1,1.0,8.8782,female,real,6.2
+towel,middle,script,446069,1,1,1.0,7.1738,female,real,6.6
