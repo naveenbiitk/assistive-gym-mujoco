@@ -219,12 +219,14 @@ def free_arm(u, on):
     u.human.setup_joints = seated
 
 
-def for_thickness(u, times=1.0):
+def for_thickness(u, times=1.0, keep=False):
     """What a thicker arm asks for (card 358), as text for the way: one number, how much its largest radius is over a usual man's 4.3 cm, sets three distances.
     The robot's mount goes out by 4 times this, the sleeve hangs further in front of the hand before the start by 3 times, the turn at the elbow comes later by 1.5 times.
-    Arms under 5 cm (31 cm round) are treated as before."""
+    Arms under 5 cm (31 cm round) are treated as before.
+    ``keep`` (card 411): the turn stays where the script has it. The rule was made for a script that turned at the elbow itself; written behind the later turn of card 382 (15 cm)
+    it replaced it, and thick arms got the turn 11 to 13 cm earlier than everybody else."""
     more = times * (arm_radius(u) - USUAL) if arm_radius(u) >= THICK else 0.0
-    return '|out=%.4f|ahead=%.4f|shift=%.4f' % (4 * more, 3 * more, 1.5 * more) if more else ''
+    return ('|out=%.4f|ahead=%.4f' % (4 * more, 3 * more) + ('' if keep else '|shift=%.4f' % (1.5 * more))) if more else ''
 
 
 def room_at_base(u):
@@ -256,7 +258,7 @@ def begin(robot, cond, way, person, x):
     free_arm(env.unwrapped, more.get('rest'))
     if 'thick' in more:
         see_person(env, person, arm)
-        way = way + for_thickness(env.unwrapped, more['thick'])
+        way = way + for_thickness(env.unwrapped, more['thick'], bool(more.get('keep')))
         more = dict((k, float(v)) for k, v in (m.split('=') for m in way.split('|')[1:]))
     other_mount(env.unwrapped, more)
     if 'fit' in more and env.unwrapped.robot.placement == 'wheelchair':     # the mount fitted to the person (card 353): 5 cm forward if the arm rests closer than this to the base

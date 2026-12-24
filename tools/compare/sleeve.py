@@ -12,7 +12,7 @@ import numpy as np
 
 from tools.tuned_script.run import FIELDS, HAND, WRONG, begin, good, teacher_with
 
-START = 'look=12|fit=0.08|thick=1|longer=100'                           # of the scene, for all
+START = 'look=12|fit=0.08|thick=1|keep=1|longer=100'                    # of the scene, for all; keep: thick arms get the turn at the elbow like everybody else (card 411)
 OURS = 'hand|thread=0.08|by_length=1|climb=0.04|on=0.1|ring=1|shift=0.15|room=0.08|hold=8|sway=0.03|see=0.05|ease=0.05|' + START
 SCRIPTS = {'script': '', 'script, exact arm': '|wrong=0', 'script, no force': '|hold=99|ease=0', 'script, turns at the elbow': '|shift=0|see=0|ease=0', 'script, links free': '|room=0.001',
            'script, no longer pull': '|on=0', 'script, no sway': '|sway=0', 'script, blind to the elbow': '|see=0|ease=0'}      # the script, and what each of its parts is worth
