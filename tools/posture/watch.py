@@ -6,6 +6,7 @@ and no part of the gripper comes nearer to the person than a margin, and the nea
 move the hand give way first. Nothing is learned and nothing is looked up from the simulator: the robot's own joints, its shape, and the person where it is told, 2 cm wrong.
 
 Where the hand then does not get on, it plans again from where it is; it closes the hand only where the edge is; and if it cannot get there it goes back the way it came and stops.
+Before it plans again it comes a little nearer (``tight``).
 
 A way for tools/posture/off_run.py: ``watch|link=0.035|hand=0.025``: the script, watched; it plans only where it does not get on (``again=0``: never). ``plan=1``: with card 419's plan from the start. ``exact=1``: the watcher is told the exact place (an upper bound, not a method).
 """
@@ -25,7 +26,7 @@ class Watch:
     def __init__(self, u, parts, hand, person, wrong, link=0.035, grip=0.015, soft=0.25, sees=0.12):
         self.u, self.wrong, self.soft, self.sees = u, wrong, soft, sees
         self.parts, self.person = np.array([*parts, *hand]), np.array(person)
-        self.margin = np.array([link] * len(parts) + [grip] * len(hand))
+        self.margin, self.links = np.array([link] * len(parts) + [grip] * len(hand)), len(parts)
         m = u.sim.model
         self.reach = m.geom_rbound[self.parts][:, None] + m.geom_rbound[self.person][None]
         self.J, self.seg, self.dof = np.zeros((3, m.nv)), np.zeros(6), u.robot_dofadr
@@ -37,13 +38,23 @@ class Watch:
         self.before = None
 
     def near(self):
-        """For every part of the arm that is close: distance (m), how it changes with the joints, and its margin. One row for each of the (at most two) nearest parts of the person."""
+        """For every part of the arm that is close: distance (m), how it changes with the joints, its margin, and which parts they are. One row for each of the (at most two) nearest parts of the person.
+        An arm that trembles swings about five times a second and the robot looks ten times: it keeps away from where the person is and from where the person was at the last look."""
+        d, P = self.u.sim.data, self.person
+        now = d.geom_xpos[P].copy(), d.geom_xmat[P].copy()
+        rows = self.close()
+        if self.before is not None and np.abs(now[0] - self.before[0]).max() > 0.003:
+            d.geom_xpos[P], d.geom_xmat[P] = self.before
+            rows += self.close()
+            d.geom_xpos[P], d.geom_xmat[P] = now
+        self.before = now
+        return rows
+
+    def close(self):
         m, d = self.u.sim.model, self.u.sim.data
-        X = d.geom_xpos
+        X, rows = d.geom_xpos, []
         keep = X[self.person].copy()
         X[self.person] = keep + self.wrong
-        moved = np.zeros_like(keep) if self.before is None else keep - self.before      # the person moves too (tremor): what it moved in the last step it may move again
-        self.before, rows = keep, []
         gap = np.linalg.norm(X[self.parts][:, None] - X[self.person][None], axis=2) - self.reach
         for i in np.flatnonzero(gap.min(1) < self.sees):
             here = []
@@ -57,7 +68,7 @@ class Watch:
                     continue
                 n /= np.linalg.norm(n)
                 mujoco.mj_jac(m, d, self.J, None, s[:3], m.geom_bodyid[self.parts[i]])
-                rows.append((x, n @ self.J[:, self.dof], self.margin[i], float(n @ moved[k]), i, k))
+                rows.append((x, n @ self.J[:, self.dof], self.margin[i], i, k))
         X[self.person] = keep
         return rows
 
@@ -66,10 +77,10 @@ class Watch:
         u, n = self.u, len(self.dof)
         act = np.clip(np.asarray(act, float), -1, 1)
         rows = self.near()
-        links = len(self.parts) - int((self.margin != self.margin[0]).sum())
-        self.now = min([r[0] for r in rows if r[4] < links], default=self.sees), min([r[0] for r in rows if r[4] >= links], default=self.sees)
+        links = self.links
+        self.now = min([r[0] for r in rows if r[3] < links], default=self.sees), min([r[0] for r in rows if r[3] >= links], default=self.sees)
         if rows:
-            x, _, _, _, i, k = min(rows, key=lambda r: r[0] - r[2])
+            x, _, _, i, k = min(rows, key=lambda r: r[0] - r[2])
             name = lambda g: u.sim.model.body(u.sim.model.geom_bodyid[g]).name.split('/')[-1]            # noqa: E731
             self.who = '%s to %s %.1f cm' % (name(self.parts[i]), name(self.person[k]), 100 * x)
         self.least, self.least_hand, self.changed = min(self.least, self.now[0]), min(self.least_hand, self.now[1]), 0.0
@@ -77,9 +88,9 @@ class Watch:
             return act.astype(np.float32)
         want = act * self.scale * SHARE                                 # what the joints would do in this step (rad)
         A = np.array([r[1] for r in rows])
-        b = np.array([np.clip(-self.soft * (x - margin) + max(coming, 0.0) * np.clip((margin + 0.03 - x) / 0.03, 0, 1), -0.05, 0.012) for x, _, margin, coming, _, _ in rows])
+        b = np.array([np.clip(-self.soft * (x - margin), -0.05, 0.012) for x, _, margin, _, _ in rows])      # so much (m) it must at least go away; below 0: so much it may come nearer
         fast = np.abs(np.array([r[1] for r in rows])) @ self.scale * SHARE      # m in a step at most
-        b = np.where(fast < SLOW, np.minimum(b, 0.0), np.minimum(b, 0.7 * fast))      # what the joints hardly move, like the mount's first link, they cannot take away: it only must not come nearer      # so much (m) it must at least go away; below 0: so much it may come nearer
+        b = np.where(fast < SLOW, np.minimum(b, 0.0), np.minimum(b, 0.7 * fast))      # what the joints hardly move, like the mount's first link, they cannot take away: it only must not come nearer
         if (A @ want >= b).all():
             return act.astype(np.float32)
         d = u.sim.data
@@ -116,7 +127,7 @@ class Watched(base.Off):
     """Card 419's way with ``Watch`` over every movement."""
 
     def __init__(self, name, u, t, person):
-        mine = dict(link=0.035, hand=0.025, soft=0.25, plan=0, exact=0, stuck=25, again=2, late=150, begin=0.005)
+        mine = dict(link=0.035, hand=0.025, soft=0.25, plan=0, exact=0, stuck=25, again=2, late=150, begin=0.005, tight=0.025)
         more = [m.split('=') for m in name.split('|')[1:]]
         mine.update((k, float(x)) for k, x in more if k in mine)
         super().__init__('|'.join(['plan' if mine['plan'] else 'script', *('='.join(m) for m in more if m[0] not in mine)]), u, t, person)
@@ -139,9 +150,13 @@ class Watched(base.Off):
         w = self.t.walk
         if self.busy or w is None:
             return
+        if self.last is not None and self.last[0] is not w:
+            self.watch.margin[:len(self.arm.links)] = self.w['link']
         on = self.last is None or self.last[0] is not w or w.at > self.last[1] + 1e-4 or w.done
         self.last, self.still = (w, w.at), 0 if on else self.still + 1
-        if self.still >= self.w['stuck'] and self.replans < self.w['again'] and w.number in base.EMPTY:
+        if self.still >= self.w['stuck'] and self.watch.now[0] < self.w['link'] + 0.01 and self.watch.margin[0] > self.w['tight']:      # first a little nearer, still more than the 2 cm it is told wrong
+            self.watch.margin[:len(self.arm.links)], self.still, self.log['tight'] = self.w['tight'], 0, 1
+        elif self.still >= self.w['stuck'] and self.replans < self.w['again'] and w.number in base.EMPTY:
             self.replans, self.still, self.busy = self.replans + 1, 0, True
             try:
                 kw = dict(self.kw, first_down=False) if w.number >= 3 else self.kw
@@ -170,7 +185,7 @@ class Watched(base.Off):
         """The hand closes only where the edge is: else it goes on for a while, and if it still is not there it gives up."""
         w = self.t.walk
         for _ in range(int(self.w['late'])):
-            if w is None or w.done or (w.at >= w.far[-1] and w.miss < 0.04):
+            if w is None or w.done or (w.at >= w.far[-1] and w.miss < 0.06):
                 return
             self.other += 1
             self.step(w.action())
