@@ -5,7 +5,7 @@ The robot works the script's whole path out beforehand with its joints alone, th
 
 A way for the one command and for tools/posture/off_run.py: ``plan|ask=0.04|want=0.05|grip=0.03`` or ``script``.
 ``ask``: it plans when on the script's path a link would come closer than this (m) or the gripper closer than ``ask_grip``. ``want``: the room it looks for, for the links; ``grip``: for the gripper.
-``dare`` (m): it does not begin where the best it finds comes closer than this to where it is told the person is.
+``dare`` (m): it does not begin where in the best it finds a link comes closer than this to where it is told the person is, or the gripper touches.
 """
 import mujoco
 import numpy as np
@@ -19,6 +19,7 @@ from tools.sleeve_off.grip import TwoGripSleeve
 SCRIPT = "ours|moment=True|side='outer'|around=0.1"                      # cards 354 and 390
 WRONG = 0.02
 TRUE = dict(line=off.arm_line, rings=off.rings, toward=off.toward, Walk=off.Walk, undress=off.undress)
+EMPTY = (0, 3)                                                          # the script's walks with nothing in the hand: to the shoulder end, to the cuff
 HAND = 0.05                                                             # m: how far the gripper's room is looked at
 
 
@@ -151,7 +152,7 @@ class Off:
     """One taking off: the script, or the script with a chain of postures for the arm."""
 
     def __init__(self, name, u, t, person):
-        v = dict(ask=0.04, ask_grip=0.03, want=0.05, least=0.02, grip=0.045, wait=0.35, pull=2.5, effort=20000, dare=0.0)
+        v = dict(ask=0.04, ask_grip=0.03, want=0.05, least=0.02, grip=0.045, wait=0.25, pull=2.5, effort=20000, dare=0.01)
         base, *more = name.split('|')
         v.update((k, float(x)) for k, x in (m.split('=') for m in more))
         self.v, self.u, self.t, self.wrong, self.log, self.way = v, u, t, error_of(person), {}, None
@@ -190,7 +191,7 @@ class Off:
             out.append(self.arm.room(hand=HAND))
         return np.array(out)
 
-    closest = 1.0
+    closest, reached = (1.0, 1.0), 9.0                                  # m: the least room of links and gripper; the mark up to which the chain has the hand on the path
 
     # ---------------------------------------------------------------- the plan
     def path(self, H, M, Q, step=0.05):
@@ -214,18 +215,26 @@ class Off:
             to = [arm.to(x, h, turns=6) for x, h in zip(Q, H)]
             Q, R = self.planner.relax(np.array([x if y is None else y for x, y in zip(Q, to)]), H, q)
             self.way, self.marks = Q, rising(M)
+            short = next((k for k, x in enumerate(to) if x is None), len(M))
+            self.reached = self.marks[short - 1] if short else 0.0
         else:
-            R = self.rooms(Q)
+            R, short = self.rooms(Q), len(M)
         log = {'asked' + name: cm(R[:, :-2].min()), 'asked_grip' + name: cm(R[:, -2].min())}
-        if self.does and (R[:, :-2].min() < v['ask'] or R[:, -2].min() < v['ask_grip']):
+        if self.does and (short < len(M) or R[:, :-2].min() < v['ask'] or R[:, -2].min() < v['ask_grip']):
             found = self.planner.both_ways(q, H, int(np.argmin(np.abs(M - mark))), Q, most=v['effort'])
             log.update({'found' + name: int(found is not None), 'looked' + name: arm.count - count, 'plan_s' + name: round(time.time() - began, 1)})
+            self.closest = R[:, :-2].min(), R[:, -2].min()
+            better = lambda x: min(x[:, :-2].min(), v['ask']) + min(x[:, -2].min(), v['ask_grip'])       # noqa: E731
+            if found is not None and better(found[2]) + 0.05 * (found[3] - short) / len(M) < better(R) + 0.005:      # not worth it: the script's own way is tried many times, this one never
+                log.update({'found' + name: 0})
+                found = None
             if found is not None:
-                air, way, rooms = found
+                air, way, rooms, n = found
                 log.update({'room' + name: cm(rooms[:, :-2].min()), 'room_grip' + name: cm(rooms[:, -2].min())})
                 self.log.update(log)
-                self.closest = rooms[:, :-1].min()
+                self.closest = rooms[:, :-2].min(), rooms[:, -2].min()
                 self.way, self.marks = way, rising(M)
+                self.reached = self.marks[n - 1]
                 return list(air[1:])
         self.log.update(log)
         return None
@@ -236,16 +245,19 @@ class Off:
     # ---------------------------------------------------------------- the moves
     def toward(self, u, t, goal):
         """The hand to its goal, the rest of the arm along the chain."""
-        t.goal = goal
-        d = u.sim.data
-        mujoco.mj_jacSite(u.sim.model, d, t.jpos, t.jrot, u.ee_site)
+        t.goal, mark = goal, t.walk.mark()
+        d, scale = u.sim.data, u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        whole = self.posture(mark) - d.qpos[u.robot_qadr]
+        w = t.walk
+        if w.number in EMPTY and w.far[-1] - w.at > 0.03 and mark <= self.reached:      # the hand is empty and the chain has it on the path (3 mm): the joints just follow. Hand first and the rest beside it can end in another posture with the same hand
+            t.lag, act = float(np.abs(whole).max()), self.v['pull'] * whole / scale
+            return (act / max(1.0, np.abs(act).max())).astype(np.float32)
         from tools.rl_teachers import _damped_pos_ik
-        J, scale = t.jpos[:, u.robot_dofadr], u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+        mujoco.mj_jacSite(u.sim.model, d, t.jpos, t.jrot, u.ee_site)
+        J = t.jpos[:, u.robot_dofadr]
         act = _damped_pos_ik(J, 2.5 * (goal - d.site_xpos[u.ee_site]), scale)
-        free = self.posture(t.walk.mark()) - d.qpos[u.robot_qadr]
-        free = free - J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(3), J @ free)
-        t.lag = float(np.abs(free).max())
-        free = self.v['pull'] * free / scale
+        free = whole - J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(3), J @ whole)
+        t.lag, free = float(np.abs(free).max()), self.v['pull'] * free / scale
         left = np.where(free > 0, 1 - act, 1 + act) / np.maximum(np.abs(free), 1e-9)
         return (act + free * float(np.clip(left.min(), 0, 1))).astype(np.float32)
 
@@ -281,7 +293,7 @@ class Off:
         off.arm_line = lambda u: tuple(x + self.wrong for x in TRUE['line'](u))
         t.phase = 'down'
         self.think(go, kw, '', 1.0)
-        if self.closest < self.v['dare']:
+        if self.closest[0] < self.v['dare'] or self.closest[1] < 0:
             self.log['stays'] = 1
             return 1.0
         if self.does:
@@ -320,13 +332,13 @@ class GripPlanner(Planner):
     def both_ways(self, q, H, k, own, enough=(0.04, 0.035), most=20000):
         """A chain found from place ``k`` of the path, where the fewest postures have room, on to its end and back to its start, that the arm can get to; rather one close to the arm's posture ``q``.
         First it tries whether the script's own postures ``own`` get enough room by small changes; then no way through the air is needed.
-        The first with ``enough`` room for links and gripper, else the best after ``most`` postures. (way through the air, postures, rooms) or None."""
+        The first with ``enough`` room for links and gripper, else the best after ``most`` postures. (way through the air, postures, rooms, how many places it reaches) or None."""
         begun, best, least, good = self.arm.count, None, np.inf, lambda R: R[:, :-2].min() >= enough[0] and R[:, -2].min() >= enough[1] and R[:, -1].min() > 0        # noqa: E731
         own = [self.arm.to(x, h, turns=8) for x, h in zip(own, H)]
         n = next((k for k, x in enumerate(own) if x is None), len(own))      # so far the arm reaches along the path
         if n > max(k, len(H) / 2):
             way, rooms = self.relax(np.array(own[:n]), H[:n], q)
-            best, least = (np.array([q]), stretched(way, len(H)), rooms), self.sum(rooms, len(H) - n)
+            best, least = (np.array([q]), stretched(way, len(H)), rooms, n), self.sum(rooms, len(H) - n)
             if n == len(H) and good(rooms):
                 return best
         for keep, many in ((10, 8), (30, 16)):                          # quick first, then with more care
@@ -348,16 +360,16 @@ class GripPlanner(Planner):
                 air = self.connect(q, way[0], 0.8, tries=3000, clear=0.05)
                 if air is None:
                     continue
-                best, least = (air, stretched(way, len(H)), rooms), cost
+                best, least = (air, stretched(way, len(H)), rooms, n), cost
                 if n == len(H) and good(rooms):
                     return best
-            if best is not None and best[2][:, :-2].min() >= 0.03 and best[2][:, -2].min() >= 0.025:
+            if best is not None and best[3] == len(H) and best[2][:, :-2].min() >= 0.03 and best[2][:, -2].min() >= 0.025:
                 return best
         return best
 
     def sum(self, rooms, missing):
-        """What a chain costs; every place at the end of the path that it does not reach, a little."""
-        return float(np.sum([self.price(None, r) for r in rooms])) + 0.3 * missing
+        """What a chain costs; every place at the end of the path that it does not reach counts 1."""
+        return float(np.sum([self.price(None, r) for r in rooms])) + 1.0 * missing
 
 
 def stretched(way, n):
