@@ -47,6 +47,23 @@ In sleeve off 28 of the 600 did not have the sleeve on at the start; they are le
 
 **By robot, 10 N, script to damper.** Sleeve on: Panda 89 to 102 of 120, Jaco 107 to 110, Sawyer 112 to 114, Baxter 91 to 93, PR2 103 to 101. Sleeve off: Panda 87 to 103, Jaco 97 to 108, the others 0 or 1 more.
 
+## Is the gain the rule's alone?
+
+The tuned simple controllers of card 390 with the same rule, on the 300 used practice people of each task (not a test):
+
+| Good at 10 / 15 N | Sleeve on (300) | Sleeve off (286) |
+|---|---:|---:|
+| `follows` | 47 / 49 % | 59 / 92 % |
+| `follows` with the rule | 55 / 58 % | 60 / 92 % |
+| `gives way` | 47 / 48 % | 59 / 90 % |
+| `gives way` with the rule | 55 / 56 % | 59 / 91 % |
+| our script | 85 / 85 % | 86 / 89 % |
+| **our script with the rule** | **89 / 89 %** | **91 / 94 %** |
+
+- **The rule helps every method that puts the sleeve on:** 25 better and nobody worse for `follows`. The robot itself pressed 45 people over 10 N before, none with it.
+- **Our script keeps its lead with the rule on both sides:** sleeve on 111 better, 11 worse; sleeve off 102 and 13 at 10 N (p < 0.0001 both).
+- **At 15 N there is no proven lead in sleeve off** (15 better, 8 worse, p = 0.21). There the simple controllers fail by the cloth between 10 and 15 N, not by the robot.
+
 ## What does not work
 
 - **Some presses over 10 N get harder in sleeve off:** 11 of 572 people, 8 of them by less than 6 N. Three with the Jaco and a low arm get much harder: 31 to 82 N, 27 to 105 N, 22 to 38 N. None of the 11 had been good before (at 10 N). In runs like the three looked at in practice, the robot's base already touches the person's hand before it begins; the damper cannot move a base. Why the press grows is not worked out. The marks count people who succeed, so they do not show this.
