@@ -66,10 +66,10 @@ def run(x):
     return dict(r, phase=phase, task=task, method=method, score=round(s, 4))
 
 
-def settings(sizes='usual', step='', scene='final'):
-    """The final test's: for this process and the workers it starts."""
+def settings(task, sizes='usual', step='', scene='final'):
+    """The final test's: for this process and the workers it starts. Real sizes, sleeve off: card 418's script puts the sleeve on, for every method (``--start today``)."""
     from tools.compare import sizes as S
-    os.environ.update(ASSISTIVE_SCENE=scene, ASSISTIVE_STEP=step, ASSISTIVE_START='', ASSISTIVE_MORE='', ASSISTIVE_WRONG='')
+    os.environ.update(ASSISTIVE_SCENE=scene, ASSISTIVE_STEP=step, ASSISTIVE_START='today' if (task, sizes) == ('sleeve off', 'real') else '', ASSISTIVE_MORE='', ASSISTIVE_WRONG='')
     S.choose('', sizes)
 
 
@@ -104,7 +104,7 @@ def main():
     p.add_argument('--out')
     p.add_argument('--sizes', default='usual', choices=('usual', 'real'))
     p.add_argument('--step', default='')
-    p.add_argument('--first', default='', help="the setting it starts from, 'speed=0.1|...'; else the one of tools/classic/numbers.py")
+    p.add_argument('--first', default='', help="settings it may start from, 'speed=0.1|...;speed=0.2|...', '' the one of tools/classic/numbers.py: the best of them on the people of the check")
     p.add_argument('--most', type=int, default=8, help='rounds at most')
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--tell')
@@ -116,20 +116,23 @@ def main():
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true', 'ASSISTIVE_FRICTION=true'
     if a.task in ('bib', 'blanket', 'towel'):
         os.environ['ASSISTIVE_BODY'] = 'real'
-    settings(a.sizes, a.step)
+    settings(a.task, a.sizes, a.step)
     Path(a.out).mkdir(parents=True, exist_ok=True)
     R, base, (people, check) = RANGE[a.task], base_of(a.task), PEOPLE[a.task]
     lo, hi = np.array(list(R.values())).T
     text = lambda x: base + '|' + '|'.join('%s=%.4g' % (k, v) for k, v in zip(R, lo + (hi - lo) * np.clip(x, 0, 1)))      # noqa: E731
-    now = numbers(a.task, base, a.first)
     path = Path(a.out, 'state.pkl')
     if path.exists():
         s = pickle.loads(path.read_bytes())
     else:
-        x = (np.array([now[k] for k in R]) - lo) / (hi - lo)
-        s = dict(task=a.task, sizes=a.sizes, step=a.step, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))
+        s = None
+        X = [(np.array([numbers(a.task, base, f)[k] for k in R]) - lo) / (hi - lo) for f in a.first.split(';')]
+        new = lambda x: dict(task=a.task, sizes=a.sizes, step=a.step, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))      # noqa: E731
     keep = lambda: path.write_bytes(pickle.dumps(s))                                                     # noqa: E731
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
+        if s is None:
+            rows = go(a, pool, 'check', [text(x) for x in X], check) if len(X) > 1 else []
+            s = new(max(X, key=lambda x: rate(rows, text(x))[0]))
         while s['idle'] < 2 and s['round'] < a.most:
             while s['generation'] < GENERATIONS:
                 _, inside = s['es'].ask()
