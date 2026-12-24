@@ -228,7 +228,11 @@ def main():
         def step_async(self, actions):
             raise NotImplementedError
 
-        step_wait = close = set_attr = env_method = step_async
+        step_wait = set_attr = env_method = step_async
+
+        def close(self):
+            for p in self.pipes:
+                p.send(None)
 
     class Apart(PPO):
         def collect_rollouts(self, env, callback, rollout_buffer, n_rollout_steps):
