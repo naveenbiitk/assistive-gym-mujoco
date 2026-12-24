@@ -5,7 +5,8 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - shoulder, elbow and wrist, all wrong by the same 2 cm in a random direction
 - the robot's own joints and hand
 - the sleeve: its opening, its middle, how far up the arm it is
-- the force of the cloth
+- the force of the cloth, not that of the robot's own arm on the person
+- the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
 """
 import numpy as np
@@ -51,10 +52,10 @@ def method(name, u, way, person, robot=''):
     if name == 'follows, tuned for real sizes':                         # card 423
         from tools.real_sizes.numbers import FOLLOWS
         name = 'follows|' + FOLLOWS['sleeve on']
-    if name.partition('|')[0] in ('one path', 'follows', 'gives way'):      # card 390
+    if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
-        kind, _, change = name.replace('one path', 'fixed').partition('|')
+        kind, _, change = name.partition('|')
         return PullOn(u, person, numbers('sleeve on', kind, change), kind)
     if name == 'ideal':                                                 # a hand in the air that knows the arm exactly: the ceiling, not a method (card 390)
         from tools.classic.sleeves import Ceiling
@@ -64,15 +65,18 @@ def method(name, u, way, person, robot=''):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('rl='):
+        from tools.compare.rl import Policy
+        return Policy(name[3:], u, person, way, robot)
     if name.startswith('foresee='):
         from tools.foresee.method import Foresee                        # card 391
         return Foresee(name[8:], u, way, person)
     if name.startswith('posture='):
         from tools.posture.method import Posture                        # card 413
         return Posture(name[8:], u, way, person)
-    if name.startswith('rl='):
-        from tools.compare.rl import Policy
-        return Policy(name[3:], u, person, way, robot)
+    if name.startswith('both='):
+        from tools.compare.both import Both                             # card 422
+        return Both(name[5:], u, way, person, robot)
     raise ValueError('no such method: ' + name)
 
 
@@ -96,7 +100,8 @@ def episode(job, watch=None):
     row, m = dict(robot=robot, cond=cond, method=name, person=person, up=0.0, peak_n=99.0, steps=0, error=''), None
     try:
         env, way, size = start(robot, cond, person, name)
-        u = env.unwrapped
+        u, e = env.unwrapped, np.random.default_rng([341, person]).normal(size=3)
+        u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
         m = method(name, u, way, person, robot)
         while True:
             _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))

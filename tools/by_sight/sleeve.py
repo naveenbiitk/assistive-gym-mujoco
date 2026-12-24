@@ -23,7 +23,7 @@ class Seeing:
     def __init__(self, u, teacher, person, once=False, every=EVERY):
         m, d = u.sim.model, u.sim.data
         self.u, self.t, self.once, self.every, self.steps = u, teacher, once, every, 0
-        self.t.wrong = np.zeros(3)
+        self.t.wrong = u.told_wrong = np.zeros(3)
         self.arm, self.x = Arm(), None
         self.geoms = np.array(list(u.human_geoms))
         self.part = np.array([ARM.get(m.body(m.geom_bodyid[g]).name.split('/')[-1], 2) for g in self.geoms])

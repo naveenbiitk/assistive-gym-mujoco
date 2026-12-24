@@ -1,0 +1,361 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+sleeve off,Jaco,same,along the forearm,428001,1,0,0.87,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428002,1,0,0.82,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428001,1,0,2.48,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428000,1,0,8.81,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428002,1,0,0.82,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428001,1,0,0.87,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428000,1,0,2.05,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428000,1,0,0.67,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428003,0,0,11.31,,,,,,,,,tubes
+sleeve off,PR2,same,script,428002,1,0,1.47,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428003,0,0,39.71,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428004,1,0,1.87,,,,,,,,,tubes
+sleeve off,Panda,same,script,428003,0,0,24.8,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428005,1,0,9.21,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428005,0,0,13.02,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428004,0,0,18.29,,,,,,,,,tubes
+sleeve off,Jaco,low,simple path,428006,0,0,13.65,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428004,1,0,1.98,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428005,1,0,4.93,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428006,1,0,9.09,,,,,,,,,tubes
+sleeve off,PR2,low,along the forearm,428007,1,0,3.77,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428008,1,0,9.03,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428007,1,0,9.24,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428008,0,0,11.6,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428006,1,0,1.84,,,,,,,,,tubes
+sleeve off,PR2,low,script,428007,1,0,1.6,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428009,0,0,13.07,,,,,,,,,tubes
+sleeve off,Panda,low,script,428008,1,0,2.56,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428009,0,0,12.86,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428011,0,9,10.26,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428009,1,0,1.17,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428010,0,0,17.45,,,,,,,,,tubes
+sleeve off,Baxter,bent,script,428010,1,0,2.51,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428011,1,0,7.79,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428010,1,0,9.58,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428011,1,0,1.34,,,,,,,,,tubes
+sleeve off,Panda,bent,simple path,428013,1,0,3.07,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428013,1,0,1.14,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428012,0,0,12.7,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428013,1,0,2.45,,,,,,,,,tubes
+sleeve off,PR2,bent,script,428012,1,0,0.92,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428012,1,0,7.61,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428014,0,0,10.88,,,,,,,,,tubes
+sleeve off,Sawyer,bent,simple path,428014,0,0,17.37,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428014,1,0,2.41,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,simple path,428015,0,0,18.36,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428015,0,0,10.4,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428016,1,0,9.9,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428017,1,0,7.04,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428016,0,0,12.36,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428015,1,0,2.51,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428016,1,0,8.62,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428018,0,0,10.13,,,,,,,,,tubes
+sleeve off,PR2,bent and low,simple path,428017,0,0,14.24,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428019,0,0,10.46,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428019,0,0,13.47,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428018,0,0,17.42,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428017,1,0,5.97,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428019,1,0,1.28,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428021,1,0,1.17,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428018,0,0,24.63,,,,,,,,,tubes
+sleeve off,Jaco,same,along the forearm,428021,1,0,8.94,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428020,0,1,13.97,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428021,1,0,2.6,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428022,1,0,5.42,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428022,1,0,0.65,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428020,1,0,1.11,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428023,1,0,1.1,,,,,,,,,tubes
+sleeve off,PR2,same,script,428022,1,0,1.02,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428020,1,0,6.4,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428023,1,0,1.1,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428024,0,0,13.14,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428024,1,0,0.62,,,,,,,,,tubes
+sleeve off,Panda,same,script,428023,1,0,1.1,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428025,0,0,13.32,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428025,0,0,16.34,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428026,1,0,8.15,,,,,,,,,tubes
+sleeve off,Jaco,low,simple path,428026,0,0,11.74,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428024,1,0,2.6,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428027,0,0,13.55,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428026,1,0,8.57,,,,,,,,,tubes
+sleeve off,PR2,low,along the forearm,428027,0,1,9.54,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428028,0,0,10.7,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428025,1,0,1.62,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428028,1,0,8.69,,,,,,,,,tubes
+sleeve off,PR2,low,script,428027,1,0,7.43,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428029,0,0,11.43,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428029,0,0,10.01,,,,,,,,,tubes
+sleeve off,Panda,low,script,428028,1,0,1.87,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428030,1,0,5.77,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428030,1,0,7.51,,,,,,,,,tubes
+sleeve off,Baxter,bent,script,428030,1,0,0.71,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428029,1,0,8.59,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428031,0,0,11.77,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428031,0,4,15.13,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428033,0,0,10.93,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428031,1,0,1.41,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428032,1,0,1.74,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428032,1,0,1.74,,,,,,,,,tubes
+sleeve off,Panda,bent,simple path,428033,0,0,14.93,,,,,,,,,tubes
+sleeve off,PR2,bent,script,428032,1,0,2.72,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428034,1,0,9.28,,,,,,,,,tubes
+sleeve off,Sawyer,bent,simple path,428034,0,7,13.43,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428033,1,0,8.62,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428034,1,0,0.77,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428036,1,0,2.52,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428036,0,0,91.18,,,,,,,,,tubes
+sleeve off,PR2,bent and low,simple path,428037,0,0,13.08,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,simple path,428035,0,0,16.41,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428036,0,0,56.63,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428035,0,0,11.84,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428037,1,0,8.32,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428035,1,0,7.48,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428038,1,0,9.66,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428039,0,9,15.11,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428037,1,0,3.18,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428039,1,0,9.65,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428038,0,6,16.57,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428039,1,0,1.85,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428038,1,0,1.55,,,,,,,,,tubes
+sleeve off,Jaco,same,along the forearm,428041,1,0,4.08,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428040,1,0,1.24,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428041,1,0,9.44,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428040,1,0,8.95,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428042,1,0,0.96,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428040,1,0,1.24,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428043,1,0,0.71,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428043,1,0,8.49,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428042,0,0,13.1,,,,,,,,,tubes
+sleeve off,PR2,same,script,428042,1,0,0.96,,,,,,,,,tubes
+sleeve off,Panda,same,script,428043,1,0,1.08,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428044,1,0,1.14,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428041,1,0,4.5,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428044,1,0,1.47,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428044,1,0,3.49,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428046,0,0,12.33,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428045,0,0,11.03,,,,,,,,was not on,tubes
+sleeve off,Jaco,low,simple path,428046,1,0,9.27,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428045,0,0,11.48,,,,,,,,was not on,tubes
+sleeve off,PR2,low,along the forearm,428047,1,0,9.31,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428046,1,0,2.06,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428047,0,0,11.93,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428048,0,0,12.65,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428048,0,0,24.15,,,,,,,,,tubes
+sleeve off,PR2,low,script,428047,1,0,4.46,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428045,0,0,11.03,,,,,,,,was not on,tubes
+sleeve off,Panda,low,script,428048,0,0,10.15,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428049,0,0,14.94,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428050,1,0,7.88,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428049,1,0,2.79,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428051,1,0,9.75,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428049,0,0,12.35,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428050,0,9,0.74,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428051,0,0,15.76,,,,,,,,,tubes
+sleeve off,Baxter,bent,script,428050,1,0,0.74,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428051,1,0,3.37,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428052,1,0,7.13,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428052,1,0,3.44,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428053,0,0,75.12,,,,,,,,was not on,tubes
+sleeve off,Panda,bent,simple path,428053,0,0,75.12,,,,,,,,was not on,tubes
+sleeve off,PR2,bent,script,428052,1,0,3.03,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428053,1,0,0.13,,,,,,,,was not on,tubes
+sleeve off,Baxter,bent and low,simple path,428055,0,9,15.84,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428055,1,0,9.56,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428054,1,0,6.15,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428056,1,0,8.08,,,,,,,,,tubes
+sleeve off,Sawyer,bent,simple path,428054,0,0,10.29,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428056,0,0,13.89,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428054,1,0,6.15,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428056,0,0,11.41,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428057,1,0,8.48,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428055,1,0,2.49,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428058,1,0,3.78,,,,,,,,,tubes
+sleeve off,PR2,bent and low,simple path,428057,0,6,15.36,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428057,1,0,0.83,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428058,0,0,14.01,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428058,1,0,3.53,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428060,1,0,0.59,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428059,0,0,10.19,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428060,1,0,0.59,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428059,0,0,18.09,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428061,1,0,7.18,,,,,,,,,tubes
+sleeve off,Jaco,same,along the forearm,428061,1,0,2.26,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428060,1,0,2.58,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428062,1,0,8.78,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428062,1,0,2.43,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428061,0,0,18.23,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428063,0,0,11.7,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428063,0,0,48.46,,,,,,,,,tubes
+sleeve off,PR2,same,script,428062,1,0,1.24,,,,,,,,,tubes
+sleeve off,Panda,same,script,428063,0,0,19.97,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428064,1,0,6.75,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428065,1,0,8.95,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428065,0,0,13.75,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428059,1,0,2.52,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428064,0,0,14.51,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428064,1,0,0.95,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428065,0,0,25.08,,,,,,,,,tubes
+sleeve off,Jaco,low,simple path,428066,0,0,12.13,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428066,1,0,9.41,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428067,0,0,12.41,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428066,1,0,4.76,,,,,,,,,tubes
+sleeve off,PR2,low,along the forearm,428067,1,0,9.47,,,,,,,,,tubes
+sleeve off,PR2,low,script,428067,1,0,5.57,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428068,1,0,8.85,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428069,0,0,12.74,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428069,0,0,12.54,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428068,0,0,10.94,,,,,,,,,tubes
+sleeve off,Panda,low,script,428068,1,0,1.2,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428070,0,0,12.29,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428069,1,0,1.45,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428071,0,0,11.34,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428071,1,0,1.63,,,,,,,,,tubes
+sleeve off,Baxter,bent,script,428070,1,0,1.19,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428070,0,9,13.22,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428071,1,0,1.88,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428073,1,0,6.47,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428072,1,0,6.7,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428072,1,0,7.48,,,,,,,,,tubes
+sleeve off,Sawyer,bent,simple path,428074,1,0,5.35,,,,,,,,,tubes
+sleeve off,Panda,bent,simple path,428073,1,0,1.06,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428074,1,0,7.27,,,,,,,,,tubes
+sleeve off,PR2,bent,script,428072,1,0,0.98,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428073,1,0,0.76,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428075,1,0,9.89,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,simple path,428075,0,9,13.16,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428074,1,0,1.09,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428076,1,0,7.47,,,,,,,,,tubes
+sleeve off,PR2,bent and low,simple path,428077,0,9,12.87,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428075,1,0,1.75,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428076,0,8,11.76,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428078,0,0,15.76,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428077,1,0,6.92,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428076,1,0,6.2,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428078,1,0,6.98,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428077,1,0,4.14,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428079,0,8,14.37,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428080,1,0,0.62,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428079,1,0,7.46,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428078,0,0,23.92,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428079,1,0,6.15,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428081,1,0,1.56,,,,,,,,,tubes
+sleeve off,Jaco,same,along the forearm,428081,1,0,3.93,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428080,1,0,4.51,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428080,1,0,0.62,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428082,0,0,10.13,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428082,1,0,1.14,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428083,1,0,9.96,,,,,,,,,tubes
+sleeve off,PR2,same,script,428082,1,0,2.69,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428083,1,0,0.61,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428081,1,0,1.56,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428084,1,0,0.85,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428084,1,0,9.26,,,,,,,,,tubes
+sleeve off,Panda,same,script,428083,1,0,2.53,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428084,1,0,0.85,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428085,1,0,9.02,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428086,0,0,13.72,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428085,0,0,12.84,,,,,,,,,tubes
+sleeve off,Jaco,low,simple path,428086,0,0,10.86,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428087,0,0,10.43,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428086,1,0,1.07,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428088,0,0,12.42,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428088,0,0,13.59,,,,,,,,,tubes
+sleeve off,PR2,low,along the forearm,428087,1,0,8.03,,,,,,,,,tubes
+sleeve off,Panda,low,script,428088,1,0,8.88,,,,,,,,,tubes
+sleeve off,PR2,low,script,428087,1,0,4.64,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428085,1,0,2.83,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428089,0,0,12.32,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428090,0,0,10.05,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428089,0,0,10.43,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428090,0,0,14.73,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428089,1,0,1.53,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428091,1,0,8.92,,,,,,,,,tubes
+sleeve off,Baxter,bent,script,428090,1,0,2.94,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428091,0,2,17.48,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428091,1,0,3.04,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428093,1,0,7.12,,,,,,,,,tubes
+sleeve off,Panda,bent,simple path,428093,1,0,5.99,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428092,1,0,6.3,,,,,,,,,tubes
+sleeve off,PR2,bent,script,428092,0,0,25.44,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428092,1,0,7.14,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428094,1,0,9.56,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428093,1,0,0.48,,,,,,,,,tubes
+sleeve off,Sawyer,bent,simple path,428094,0,5,18.67,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428095,1,0,8.71,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428096,0,0,11.1,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428094,1,0,3.64,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,simple path,428095,0,0,15.55,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428096,0,9,12.84,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428096,0,0,23.59,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428095,1,0,5.63,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428099,0,7,11.65,,,,,,,,,tubes
+sleeve off,PR2,bent and low,simple path,428097,0,0,18.25,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428098,0,0,10.52,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428099,1,0,7.03,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428097,0,0,10.49,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428098,0,0,24.08,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428098,1,0,2.02,,,,,,,,,tubes
+sleeve off,Jaco,same,simple path,428101,1,0,3.37,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428099,1,0,9.38,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428097,0,3,2.09,,,,,,,,,tubes
+sleeve off,Jaco,same,along the forearm,428101,1,0,0.58,,,,,,,,,tubes
+sleeve off,Baxter,same,along the forearm,428100,0,0,14.15,,,,,,,,,tubes
+sleeve off,Baxter,same,script,428100,1,0,1.84,,,,,,,,,tubes
+sleeve off,PR2,same,along the forearm,428102,1,0,0.93,,,,,,,,,tubes
+sleeve off,Jaco,same,script,428101,1,0,2.57,,,,,,,,,tubes
+sleeve off,Panda,same,along the forearm,428103,1,0,0.55,,,,,,,,,tubes
+sleeve off,Panda,same,simple path,428103,0,0,35.01,,,,,,,,,tubes
+sleeve off,PR2,same,simple path,428102,1,0,0.93,,,,,,,,,tubes
+sleeve off,Baxter,same,simple path,428100,0,0,13.58,,,,,,,,,tubes
+sleeve off,PR2,same,script,428102,1,0,0.93,,,,,,,,,tubes
+sleeve off,Panda,same,script,428103,1,0,0.83,,,,,,,,,tubes
+sleeve off,Sawyer,same,along the forearm,428104,0,0,12.35,,,,,,,,,tubes
+sleeve off,Sawyer,same,simple path,428104,1,0,3.12,,,,,,,,,tubes
+sleeve off,Baxter,low,along the forearm,428105,0,0,14.97,,,,,,,,,tubes
+sleeve off,Sawyer,same,script,428104,1,0,2.36,,,,,,,,,tubes
+sleeve off,Baxter,low,simple path,428105,0,0,14.71,,,,,,,,,tubes
+sleeve off,Jaco,low,along the forearm,428106,1,0,8.54,,,,,,,,,tubes
+sleeve off,Jaco,low,simple path,428106,0,0,12.32,,,,,,,,,tubes
+sleeve off,Jaco,low,script,428106,0,0,43.67,,,,,,,,,tubes
+sleeve off,Baxter,low,script,428105,1,0,1.5,,,,,,,,,tubes
+sleeve off,Panda,low,simple path,428108,0,0,13.67,,,,,,,,,tubes
+sleeve off,PR2,low,simple path,428107,0,0,15.83,,,,,,,,,tubes
+sleeve off,Panda,low,along the forearm,428108,1,0,8.66,,,,,,,,,tubes
+sleeve off,PR2,low,along the forearm,428107,0,0,12.61,,,,,,,,,tubes
+sleeve off,PR2,low,script,428107,1,0,2.11,,,,,,,,,tubes
+sleeve off,Panda,low,script,428108,1,0,0.89,,,,,,,,,tubes
+sleeve off,Sawyer,low,along the forearm,428109,1,0,8.43,,,,,,,,,tubes
+sleeve off,Sawyer,low,simple path,428109,0,0,12.97,,,,,,,,,tubes
+sleeve off,Sawyer,low,script,428109,1,0,6.18,,,,,,,,,tubes
+sleeve off,Jaco,bent,simple path,428111,1,0,1.0,,,,,,,,,tubes
+sleeve off,Baxter,bent,along the forearm,428110,0,0,10.95,,,,,,,,,tubes
+sleeve off,Jaco,bent,along the forearm,428111,0,0,38.13,,,,,,,,,tubes
+sleeve off,Baxter,bent,simple path,428110,0,0,20.6,,,,,,,,,tubes
+sleeve off,Jaco,bent,script,428111,1,0,1.11,,,,,,,,,tubes
+sleeve off,Panda,bent,along the forearm,428113,1,0,6.42,,,,,,,,,tubes
+sleeve off,PR2,bent,along the forearm,428112,1,0,9.87,,,,,,,,,tubes
+sleeve off,PR2,bent,simple path,428112,0,0,16.14,,,,,,,,,tubes
+sleeve off,Panda,bent,simple path,428113,0,0,11.88,,,,,,,,,tubes
+sleeve off,PR2,bent,script,428112,1,0,0.95,,,,,,,,,tubes
+sleeve off,Panda,bent,script,428113,1,0,2.78,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,along the forearm,428115,1,0,0.25,,,,,,,,was not on,tubes
+sleeve off,Baxter,bent,script,428110,1,0,1.47,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,simple path,428115,1,0,0.11,,,,,,,,was not on,tubes
+sleeve off,Sawyer,bent,simple path,428114,0,0,11.8,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,along the forearm,428116,1,0,6.75,,,,,,,,,tubes
+sleeve off,Sawyer,bent,along the forearm,428114,1,0,7.55,,,,,,,,,tubes
+sleeve off,Sawyer,bent,script,428114,0,0,13.25,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,simple path,428116,1,0,9.87,,,,,,,,,tubes
+sleeve off,Baxter,bent and low,script,428115,1,0,0.27,,,,,,,,was not on,tubes
+sleeve off,PR2,bent and low,simple path,428117,0,9,17.14,,,,,,,,,tubes
+sleeve off,PR2,bent and low,along the forearm,428117,0,0,10.65,,,,,,,,,tubes
+sleeve off,Jaco,bent and low,script,428116,1,0,1.34,,,,,,,,,tubes
+sleeve off,Panda,bent and low,along the forearm,428118,1,0,2.28,,,,,,,,,tubes
+sleeve off,Panda,bent and low,simple path,428118,1,0,9.45,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,simple path,428119,0,9,13.78,,,,,,,,,tubes
+sleeve off,Panda,bent and low,script,428118,1,0,3.4,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,along the forearm,428119,1,0,9.49,,,,,,,,,tubes
+sleeve off,Sawyer,bent and low,script,428119,1,0,1.35,,,,,,,,,tubes
+sleeve off,PR2,bent and low,script,428117,0,9,13.27,,,,,,,,,tubes

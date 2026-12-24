@@ -393,7 +393,7 @@ class Driver:
         return self.eyes.act
 
     def felt(self, info):
-        self.force = float(info['total_force_on_human_newtons'])
+        self.force = float(info['cloth_force_on_human_newtons'])      # it learned with the force of the robot's arm added; the script does not get that, so neither does the network
 
 
 def main():

@@ -1,0 +1,1651 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+sleeve on,Baxter,posture-,"script, exact arm",446120,0,0.0,5.04,300,,5.04,0.0,female,35.5,75,,tubes
+sleeve on,Baxter,posture-,"script, no force",446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Baxter,posture-,"script, turns at the elbow",446120,0,0.0,4.53,300,,4.53,0.0,female,35.5,82,,tubes
+sleeve on,Baxter,posture-,"script, links free",446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Baxter,posture-,"script, no longer pull",446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Baxter,posture-,"script, no sway",446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Baxter,posture-,"script, blind to the elbow",446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Jaco,posture-,"straight, waits",446061,0,0.0,9.02,300,,9.02,0.0,female,35.5,207,,tubes
+sleeve on,Jaco,posture-,script,446061,1,0.693,7.68,300,,7.68,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,"script, exact arm",446061,1,0.775,7.55,300,,7.55,0.0,female,35.5,115,,tubes
+sleeve on,Jaco,posture-,"script, no force",446061,1,0.693,7.68,300,,7.68,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,"script, turns at the elbow",446061,0,0.0,8.86,300,,8.86,0.0,female,35.5,177,,tubes
+sleeve on,Jaco,posture-,"script, links free",446061,1,0.693,7.68,300,,7.68,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,"script, no longer pull",446061,1,0.693,7.68,300,,7.68,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,"script, no sway",446061,1,0.699,7.55,300,,7.55,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,"script, blind to the elbow",446061,1,0.693,7.68,300,,7.68,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,nothing,446091,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Jaco,posture-,straight,446091,0,0.0,11.14,300,,11.14,0.0,male,43.0,137,,tubes
+sleeve on,Jaco,posture-,"straight, waits",446091,0,0.0,10.34,300,,10.34,0.0,male,43.0,161,,tubes
+sleeve on,Baxter,posture-,nothing,446000,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Baxter,posture-,straight,446000,0,0.0,4.44,300,,4.44,0.0,male,43.0,140,,tubes
+sleeve on,Baxter,posture-,"straight, waits",446000,0,0.0,4.44,300,,4.44,0.0,male,43.0,140,,tubes
+sleeve on,Baxter,posture-,script,446000,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,"script, exact arm",446000,0,0.0,10.09,300,,10.09,0.0,male,43.0,169,,tubes
+sleeve on,Baxter,posture-,"script, no force",446000,0,0.0,12.67,300,,12.67,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,posture-,"script, turns at the elbow",446000,0,0.0,10.12,300,,10.12,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,posture-,"script, links free",446000,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,"script, no longer pull",446000,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,"script, no sway",446000,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,"script, blind to the elbow",446000,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,nothing,446030,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Baxter,posture-,"straight, waits",446060,0,0.0,10.43,300,,10.43,0.0,female,35.5,290,,tubes
+sleeve on,Baxter,posture-,script,446060,1,0.88,7.87,300,,7.87,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,posture-,"script, exact arm",446060,1,0.772,8.18,300,,8.18,0.0,female,35.5,115,,tubes
+sleeve on,Baxter,posture-,"script, no force",446060,1,0.88,7.87,300,,7.87,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,posture-,"script, turns at the elbow",446060,0,0.0,10.63,300,,10.63,0.0,female,35.5,250,,tubes
+sleeve on,Baxter,posture-,"script, links free",446060,1,0.88,7.87,300,,7.87,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,posture-,"script, no longer pull",446060,1,0.88,7.87,300,,7.87,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,posture-,"script, no sway",446060,1,0.906,7.89,300,,7.89,0.0,female,35.5,111,,tubes
+sleeve on,Baxter,posture-,"script, blind to the elbow",446060,1,0.88,7.87,300,,7.87,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,posture-,nothing,446090,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Baxter,posture-,straight,446090,0,0.0,10.75,300,,10.75,0.0,male,43.0,243,,tubes
+sleeve on,Baxter,posture-,"straight, waits",446090,0,0.0,12.19,300,,12.19,0.0,male,43.0,245,,tubes
+sleeve on,Baxter,posture-,straight,446030,0,0.0,19.14,300,,19.14,0.0,male,43.0,148,,tubes
+sleeve on,Baxter,posture-,"straight, waits",446030,0,0.0,11.41,300,,11.41,0.0,male,43.0,275,,tubes
+sleeve on,Baxter,posture-,script,446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,"script, exact arm",446030,1,0.685,9.06,300,,9.06,0.0,male,43.0,117,,tubes
+sleeve on,Baxter,posture-,"script, no force",446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,"script, turns at the elbow",446030,0,0.0,9.76,300,,9.76,0.0,male,43.0,165,,tubes
+sleeve on,Baxter,posture-,"script, links free",446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,"script, no longer pull",446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,"script, no sway",446030,1,0.705,7.76,300,,7.76,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,posture-,"script, blind to the elbow",446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,nothing,446060,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,posture-,straight,446060,0,0.0,10.45,300,,10.45,0.0,female,35.5,136,,tubes
+sleeve on,Baxter,posture-,script,446090,1,0.862,9.44,300,,9.44,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,"script, exact arm",446090,1,0.693,9.03,300,,9.03,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture-,"script, no force",446090,0,1.001,10.27,300,,10.27,0.0,male,43.0,188,,tubes
+sleeve on,Baxter,posture-,"script, turns at the elbow",446090,0,0.0,9.52,300,,9.52,0.0,male,43.0,264,,tubes
+sleeve on,Baxter,posture-,"script, links free",446090,1,0.964,8.71,300,,8.71,0.0,male,43.0,109,,tubes
+sleeve on,Baxter,posture-,"script, no longer pull",446090,1,0.862,9.44,300,,9.44,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,"script, no sway",446090,1,0.95,9.44,300,,9.44,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,"script, blind to the elbow",446090,1,0.85,9.44,300,,9.44,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,nothing,446120,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,posture-,straight,446120,0,0.0,4.9,300,,4.9,0.0,female,35.5,130,,tubes
+sleeve on,Baxter,posture-,"straight, waits",446120,0,0.0,4.9,300,,4.9,0.0,female,35.5,130,,tubes
+sleeve on,Baxter,posture-,script,446120,0,0.0,4.65,300,,4.65,0.0,female,35.5,78,,tubes
+sleeve on,Jaco,posture-,nothing,446001,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Jaco,posture-,straight,446001,0,0.623,15.59,300,,15.59,0.0,male,43.0,143,,tubes
+sleeve on,Jaco,posture-,"straight, waits",446001,0,0.0,8.98,300,,8.98,0.0,male,43.0,149,,tubes
+sleeve on,Jaco,posture-,script,446001,1,0.714,9.45,300,,9.45,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, exact arm",446001,1,0.694,9.08,300,,9.08,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture-,"script, no force",446001,1,0.76,8.58,300,,8.58,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,"script, turns at the elbow",446001,0,0.438,9.38,300,,9.38,0.0,male,43.0,203,,tubes
+sleeve on,Jaco,posture-,"script, links free",446001,1,0.714,9.45,300,,9.45,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, no longer pull",446001,1,0.714,9.45,300,,9.45,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, no sway",446001,1,0.732,8.57,300,,8.57,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,"script, blind to the elbow",446001,1,0.727,9.45,300,,9.45,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,nothing,446031,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Jaco,posture-,straight,446031,0,0.0,26.6,300,,26.6,0.0,female,35.5,138,,tubes
+sleeve on,Jaco,posture-,"straight, waits",446031,0,0.0,13.08,300,,13.08,0.0,female,35.5,228,,tubes
+sleeve on,Jaco,posture-,script,446031,1,0.688,6.36,300,,6.36,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,posture-,"script, exact arm",446031,1,0.708,7.32,300,,7.32,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,"script, no force",446031,1,0.688,6.36,300,,6.36,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,posture-,"script, turns at the elbow",446031,1,0.679,2.24,300,,2.24,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,posture-,"script, links free",446031,1,0.688,6.36,300,,6.36,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,posture-,"script, no longer pull",446031,1,0.688,6.36,300,,6.36,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,posture-,"script, no sway",446031,1,0.69,6.38,300,,6.38,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,"script, blind to the elbow",446031,1,0.688,6.36,300,,6.36,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,posture-,nothing,446061,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Jaco,posture-,straight,446061,0,0.0,9.33,300,,9.33,0.0,female,35.5,192,,tubes
+sleeve on,Jaco,posture-,"script, exact arm",446121,1,0.735,8.26,300,,8.26,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,posture-,"script, no force",446121,1,0.727,9.03,300,,9.03,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,posture-,"script, turns at the elbow",446121,1,0.892,8.09,300,,8.09,0.0,female,35.5,173,,tubes
+sleeve on,Jaco,posture-,"script, links free",446121,1,0.701,8.73,300,,8.73,0.0,female,35.5,120,,tubes
+sleeve on,Jaco,posture-,"script, no longer pull",446121,1,0.701,8.73,300,,8.73,0.0,female,35.5,120,,tubes
+sleeve on,Jaco,posture-,"script, no sway",446121,1,0.719,8.72,300,,8.72,0.0,female,35.5,110,,tubes
+sleeve on,Jaco,posture-,"script, blind to the elbow",446121,1,0.716,9.12,300,,9.12,0.0,female,35.5,121,,tubes
+sleeve on,PR2,posture-,nothing,446002,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,PR2,posture-,straight,446002,0,0.0,15.75,300,,15.75,0.0,female,35.5,139,,tubes
+sleeve on,PR2,posture-,"straight, waits",446002,0,0.0,8.87,300,,8.87,0.0,female,35.5,126,,tubes
+sleeve on,PR2,posture-,script,446002,1,0.713,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,"script, exact arm",446002,1,0.724,8.86,300,,8.86,0.0,female,35.5,118,,tubes
+sleeve on,PR2,posture-,"script, no force",446002,1,0.713,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,"script, turns at the elbow",446002,1,0.943,8.81,300,,8.81,0.0,female,35.5,185,,tubes
+sleeve on,PR2,posture-,"script, links free",446002,1,0.713,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,"script, no longer pull",446002,1,0.713,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,"script, no sway",446002,1,0.703,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,"script, blind to the elbow",446002,1,0.713,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,nothing,446032,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,PR2,posture-,straight,446032,0,0.0,8.95,300,,8.95,0.0,female,35.5,174,,tubes
+sleeve on,PR2,posture-,"straight, waits",446032,0,0.0,8.63,300,,8.63,0.0,female,35.5,182,,tubes
+sleeve on,PR2,posture-,script,446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,"script, exact arm",446032,1,0.712,7.89,300,,7.89,0.0,female,35.5,108,,tubes
+sleeve on,PR2,posture-,"script, no force",446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,"script, turns at the elbow",446032,0,0.0,6.49,300,,6.49,0.0,female,35.5,152,,tubes
+sleeve on,PR2,posture-,"script, links free",446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,"script, no longer pull",446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,"script, no sway",446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,"script, blind to the elbow",446032,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,nothing,446062,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,PR2,posture-,straight,446062,0,0.0,15.75,300,,15.75,0.0,female,35.5,135,,tubes
+sleeve on,PR2,posture-,"straight, waits",446062,0,0.0,14.44,300,,14.44,0.0,female,35.5,237,,tubes
+sleeve on,PR2,posture-,script,446062,1,0.678,6.6,300,,6.6,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,"script, exact arm",446062,1,0.7,7.38,300,,7.38,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,"script, no force",446062,1,0.678,6.6,300,,6.6,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,"script, turns at the elbow",446062,0,0.0,9.44,300,,9.44,0.0,female,35.5,185,,tubes
+sleeve on,PR2,posture-,"script, links free",446062,1,0.678,6.6,300,,6.6,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,"script, no longer pull",446062,1,0.678,6.6,300,,6.6,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,"script, no sway",446062,1,0.702,6.7,300,,6.7,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,"script, blind to the elbow",446062,1,0.678,6.6,300,,6.6,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture-,nothing,446092,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,PR2,posture-,straight,446092,0,0.0,11.27,300,,11.27,0.0,male,43.0,182,,tubes
+sleeve on,PR2,posture-,"straight, waits",446092,0,0.0,10.42,300,,10.42,0.0,male,43.0,286,,tubes
+sleeve on,Jaco,posture-,script,446091,1,0.763,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, exact arm",446091,1,0.766,9.37,300,,9.37,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,posture-,"script, no force",446091,0,0.696,10.16,300,,10.16,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,"script, turns at the elbow",446091,0,0.0,9.49,300,,9.49,0.0,male,43.0,155,,tubes
+sleeve on,Jaco,posture-,"script, links free",446091,1,0.763,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, no longer pull",446091,1,0.763,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, no sway",446091,1,0.791,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,"script, blind to the elbow",446091,0,0.405,9.78,300,,9.78,0.0,male,43.0,193,,tubes
+sleeve on,Jaco,posture-,nothing,446121,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Jaco,posture-,straight,446121,0,0.0,18.98,300,,18.98,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,posture-,"straight, waits",446121,0,0.0,15.36,300,,15.36,0.0,female,35.5,242,,tubes
+sleeve on,Jaco,posture-,script,446121,1,0.701,8.73,300,,8.73,0.0,female,35.5,120,,tubes
+sleeve on,PR2,posture-,script,446092,1,0.793,8.56,300,,8.56,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture-,"script, exact arm",446092,1,0.758,9.17,300,,9.17,0.0,male,43.0,108,,tubes
+sleeve on,PR2,posture-,"script, no force",446092,1,0.897,8.49,300,,8.49,0.0,male,43.0,108,,tubes
+sleeve on,PR2,posture-,"script, turns at the elbow",446092,0,0.0,9.74,300,,9.74,0.0,male,43.0,233,,tubes
+sleeve on,PR2,posture-,"script, links free",446092,1,0.793,8.56,300,,8.56,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture-,"script, no longer pull",446092,1,0.793,8.56,300,,8.56,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture-,"script, no sway",446092,1,0.924,8.45,300,,8.45,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture-,"script, blind to the elbow",446092,1,0.823,8.56,300,,8.56,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture-,nothing,446122,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,PR2,posture-,straight,446122,0,0.0,6.77,300,,6.77,0.0,male,43.0,135,,tubes
+sleeve on,PR2,posture-,"straight, waits",446122,0,0.0,6.77,300,,6.77,0.0,male,43.0,135,,tubes
+sleeve on,PR2,posture-,script,446122,1,0.825,9.14,300,,9.14,0.0,male,43.0,117,,tubes
+sleeve on,PR2,posture-,"script, exact arm",446122,1,0.699,9.64,300,,9.64,0.0,male,43.0,117,,tubes
+sleeve on,PR2,posture-,"script, no force",446122,1,0.908,8.71,300,,8.71,0.0,male,43.0,114,,tubes
+sleeve on,PR2,posture-,"script, turns at the elbow",446122,0,0.0,10.67,300,,10.67,0.0,male,43.0,175,,tubes
+sleeve on,PR2,posture-,"script, links free",446122,1,0.825,9.14,300,,9.14,0.0,male,43.0,117,,tubes
+sleeve on,PR2,posture-,"script, no longer pull",446122,1,0.825,9.14,300,,9.14,0.0,male,43.0,117,,tubes
+sleeve on,PR2,posture-,"script, no sway",446122,1,0.881,9.0,300,,9.0,0.0,male,43.0,201,,tubes
+sleeve on,PR2,posture-,"script, blind to the elbow",446122,1,0.809,9.14,300,,9.14,0.0,male,43.0,117,,tubes
+sleeve on,Panda,posture-,nothing,446003,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,posture-,straight,446003,0,0.0,16.12,300,,16.12,0.0,female,35.5,144,,tubes
+sleeve on,Panda,posture-,"straight, waits",446003,0,0.0,10.67,300,,10.67,0.0,female,35.5,138,,tubes
+sleeve on,Panda,posture-,script,446003,1,0.742,6.95,300,,6.95,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,"script, exact arm",446003,1,0.726,7.66,300,,7.66,0.0,female,35.5,108,,tubes
+sleeve on,Panda,posture-,"script, no force",446003,1,0.742,6.95,300,,6.95,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,"script, turns at the elbow",446003,1,0.943,8.45,300,,8.45,0.0,female,35.5,181,,tubes
+sleeve on,Panda,posture-,"script, links free",446003,1,0.72,6.9,300,,6.9,0.0,female,35.5,108,,tubes
+sleeve on,Panda,posture-,"script, no longer pull",446003,1,0.742,6.95,300,,6.95,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,"script, no sway",446003,1,0.744,7.0,300,,7.0,0.0,female,35.5,115,,tubes
+sleeve on,Panda,posture-,"script, blind to the elbow",446003,1,0.742,6.95,300,,6.95,0.0,female,35.5,109,,tubes
+sleeve on,Panda,posture-,nothing,446033,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Sawyer,posture-,nothing,446004,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Sawyer,posture-,straight,446004,0,0.0,9.61,300,,9.61,0.0,female,35.5,167,,tubes
+sleeve on,Sawyer,posture-,"straight, waits",446004,0,0.0,8.94,300,,8.94,0.0,female,35.5,174,,tubes
+sleeve on,Sawyer,posture-,script,446004,1,0.94,7.77,300,,7.77,0.0,female,35.5,193,,tubes
+sleeve on,Sawyer,posture-,"script, exact arm",446004,1,0.707,7.57,300,,7.57,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,"script, no force",446004,1,0.94,7.77,300,,7.77,0.0,female,35.5,193,,tubes
+sleeve on,Sawyer,posture-,"script, turns at the elbow",446004,0,0.0,9.27,300,,9.27,0.0,female,35.5,169,,tubes
+sleeve on,Sawyer,posture-,"script, links free",446004,1,0.94,7.77,300,,7.77,0.0,female,35.5,193,,tubes
+sleeve on,Sawyer,posture-,"script, no longer pull",446004,1,0.94,7.77,300,,7.77,0.0,female,35.5,193,,tubes
+sleeve on,Sawyer,posture-,"script, no sway",446004,1,0.924,7.61,300,,7.61,0.0,female,35.5,204,,tubes
+sleeve on,Sawyer,posture-,"script, blind to the elbow",446004,1,0.94,7.77,300,,7.77,0.0,female,35.5,193,,tubes
+sleeve on,Sawyer,posture-,nothing,446034,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Sawyer,posture-,straight,446034,0,0.0,9.99,300,,9.99,0.0,female,35.5,134,,tubes
+sleeve on,Sawyer,posture-,"straight, waits",446034,0,0.0,9.93,300,,9.93,0.0,female,35.5,140,,tubes
+sleeve on,Sawyer,posture-,script,446034,1,0.888,8.0,300,,8.0,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,"script, exact arm",446034,1,0.697,7.47,300,,7.47,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,posture-,"script, no force",446034,1,0.925,8.0,300,,8.0,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,"script, turns at the elbow",446034,0,0.0,9.5,300,,9.5,0.0,female,35.5,195,,tubes
+sleeve on,Sawyer,posture-,"script, links free",446034,1,0.888,8.0,300,,8.0,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,"script, no longer pull",446034,1,0.888,8.0,300,,8.0,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,"script, no sway",446034,1,0.931,8.06,300,,8.06,0.0,female,35.5,110,,tubes
+sleeve on,Sawyer,posture-,"script, blind to the elbow",446034,1,0.888,8.0,300,,8.0,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,nothing,446064,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Sawyer,posture-,straight,446064,0,0.0,4.09,300,,4.09,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,script,446093,1,0.769,9.36,300,,9.36,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, exact arm",446093,1,0.802,9.16,300,,9.16,0.0,male,43.0,111,,tubes
+sleeve on,Panda,posture-,"script, no force",446093,1,0.866,8.66,300,,8.66,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, turns at the elbow",446093,0,0.0,9.7,300,,9.7,0.0,male,43.0,173,,tubes
+sleeve on,Panda,posture-,"script, links free",446093,0,0.7,45.26,300,,9.37,37.42,male,43.0,121,,tubes
+sleeve on,Panda,posture-,"script, no longer pull",446093,1,0.769,9.36,300,,9.36,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, no sway",446093,1,0.799,9.27,300,,9.27,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, blind to the elbow",446093,1,0.695,9.36,300,,9.36,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,nothing,446123,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Panda,posture-,straight,446123,0,0.0,15.53,300,,15.53,0.0,male,43.0,142,,tubes
+sleeve on,Panda,posture-,"straight, waits",446123,0,0.0,9.11,300,,9.11,0.0,male,43.0,220,,tubes
+sleeve on,Panda,posture-,script,446123,1,0.7,9.2,300,,9.2,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture-,"script, exact arm",446123,1,0.793,9.24,300,,9.24,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,"script, no force",446123,1,0.756,8.87,300,,8.87,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,"script, turns at the elbow",446123,0,0.0,9.82,300,,9.82,0.0,male,43.0,175,,tubes
+sleeve on,Panda,posture-,"script, links free",446123,0,0.719,60.84,300,,9.4,54.74,male,43.0,100,,tubes
+sleeve on,Panda,posture-,"script, no longer pull",446123,1,0.7,9.2,300,,9.2,0.0,male,43.0,112,,tubes
+sleeve on,Panda,posture-,"script, no sway",446123,1,0.698,9.24,300,,9.24,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,"script, blind to the elbow",446123,1,0.691,9.7,300,,9.7,0.0,male,43.0,180,,tubes
+sleeve on,Panda,posture-,"straight, waits",446063,0,0.0,13.03,300,,13.03,0.0,female,35.5,114,,tubes
+sleeve on,Panda,posture-,script,446063,1,0.738,8.42,300,,8.42,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,"script, exact arm",446063,1,0.726,7.94,300,,7.94,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,"script, no force",446063,1,0.758,8.42,300,,8.42,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,"script, turns at the elbow",446063,1,0.81,9.18,300,,9.18,0.0,female,35.5,177,,tubes
+sleeve on,Panda,posture-,"script, links free",446063,1,0.729,8.45,300,,8.45,0.0,female,35.5,118,,tubes
+sleeve on,Panda,posture-,"script, no longer pull",446063,1,0.738,8.42,300,,8.42,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,"script, no sway",446063,1,0.713,8.92,300,,8.92,0.0,female,35.5,118,,tubes
+sleeve on,Panda,posture-,"script, blind to the elbow",446063,1,0.738,8.42,300,,8.42,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,nothing,446093,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Panda,posture-,straight,446093,0,0.0,12.0,300,,12.0,0.0,male,43.0,236,,tubes
+sleeve on,Panda,posture-,"straight, waits",446093,0,0.0,10.32,300,,10.32,0.0,male,43.0,269,,tubes
+sleeve on,Sawyer,posture-,script,446094,1,0.716,8.25,300,,8.25,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,posture-,"script, exact arm",446094,1,0.796,9.23,300,,9.23,0.0,male,43.0,106,,tubes
+sleeve on,Sawyer,posture-,"script, no force",446094,1,0.679,8.25,300,,8.25,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,posture-,"script, turns at the elbow",446094,0,0.0,9.88,300,,9.88,0.0,male,43.0,173,,tubes
+sleeve on,Sawyer,posture-,"script, links free",446094,1,0.684,8.04,300,,8.04,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,posture-,"script, no longer pull",446094,1,0.716,8.25,300,,8.25,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,posture-,"script, no sway",446094,1,0.757,7.85,300,,7.85,0.0,male,43.0,108,,tubes
+sleeve on,Sawyer,posture-,"script, blind to the elbow",446094,1,0.716,8.25,300,,8.25,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,posture-,nothing,446124,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Sawyer,posture-,straight,446124,0,0.0,11.82,300,,11.82,0.0,male,43.0,140,,tubes
+sleeve on,Sawyer,posture-,"straight, waits",446124,0,0.0,11.01,300,,11.01,0.0,male,43.0,291,,tubes
+sleeve on,Sawyer,posture-,script,446124,0,0.446,30.28,300,,9.71,21.9,male,43.0,118,,tubes
+sleeve on,Panda,posture-,straight,446033,0,0.0,33.21,300,,16.18,30.86,male,43.0,150,,tubes
+sleeve on,Panda,posture-,"straight, waits",446033,0,0.0,10.48,300,,10.48,0.0,male,43.0,191,,tubes
+sleeve on,Panda,posture-,script,446033,1,0.765,8.89,300,,8.89,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, exact arm",446033,1,0.679,9.14,300,,9.14,0.0,male,43.0,118,,tubes
+sleeve on,Panda,posture-,"script, no force",446033,1,0.912,8.99,300,,8.99,0.0,male,43.0,111,,tubes
+sleeve on,Panda,posture-,"script, turns at the elbow",446033,0,0.0,9.58,300,,9.58,0.0,male,43.0,285,,tubes
+sleeve on,Panda,posture-,"script, links free",446033,0,0.739,41.81,300,,9.16,35.25,male,43.0,164,,tubes
+sleeve on,Panda,posture-,"script, no longer pull",446033,1,0.765,8.89,300,,8.89,0.0,male,43.0,116,,tubes
+sleeve on,Panda,posture-,"script, no sway",446033,1,0.856,8.83,300,,8.83,0.0,male,43.0,119,,tubes
+sleeve on,Panda,posture-,"script, blind to the elbow",446033,1,0.702,9.57,300,,9.57,0.0,male,43.0,123,,tubes
+sleeve on,Panda,posture-,nothing,446063,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,posture-,straight,446063,0,0.0,13.68,300,,13.68,0.0,female,35.5,130,,tubes
+sleeve on,Baxter,elbow bends mid-pull,straight,446035,0,0.0,10.23,300,,10.23,0.0,female,35.5,127,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"straight, waits",446035,0,0.0,10.66,300,,10.66,0.0,female,35.5,126,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446035,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, exact arm",446035,0,0.0,7.6,300,,7.6,0.0,female,35.5,102,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no force",446035,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, turns at the elbow",446035,0,0.0,7.05,300,,7.05,0.0,female,35.5,104,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, links free",446035,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no longer pull",446035,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no sway",446035,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, blind to the elbow",446035,0,0.0,7.31,300,,7.31,0.0,female,35.5,95,,tubes
+sleeve on,Baxter,elbow bends mid-pull,nothing,446065,0,0.0,0.03,300,,0.03,0.0,female,35.5,5,,tubes
+sleeve on,Baxter,elbow bends mid-pull,straight,446065,0,0.0,10.24,300,,10.24,0.0,female,35.5,167,,tubes
+sleeve on,Sawyer,posture-,"straight, waits",446064,0,0.0,4.09,300,,4.09,0.0,female,35.5,110,,tubes
+sleeve on,Sawyer,posture-,script,446064,1,0.927,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,"script, exact arm",446064,1,0.706,6.61,300,,6.61,0.0,female,35.5,108,,tubes
+sleeve on,Sawyer,posture-,"script, no force",446064,1,0.915,8.6,300,,8.6,0.0,female,35.5,197,,tubes
+sleeve on,Sawyer,posture-,"script, turns at the elbow",446064,0,0.0,8.62,300,,8.62,0.0,female,35.5,166,,tubes
+sleeve on,Sawyer,posture-,"script, links free",446064,1,0.927,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,"script, no longer pull",446064,1,0.927,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,"script, no sway",446064,1,0.859,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,"script, blind to the elbow",446064,1,0.734,9.31,300,,9.31,0.0,female,35.5,135,,tubes
+sleeve on,Sawyer,posture-,nothing,446094,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Sawyer,posture-,straight,446094,0,0.0,11.9,300,,11.9,0.0,male,43.0,181,,tubes
+sleeve on,Sawyer,posture-,"straight, waits",446094,0,0.0,12.14,300,,12.14,0.0,male,43.0,158,,tubes
+sleeve on,Sawyer,posture-,"script, exact arm",446124,0,0.412,31.21,300,,9.98,25.41,male,43.0,93,,tubes
+sleeve on,Sawyer,posture-,"script, no force",446124,0,0.0,41.19,300,,11.95,30.98,male,43.0,117,,tubes
+sleeve on,Sawyer,posture-,"script, turns at the elbow",446124,0,0.0,9.77,300,,9.77,0.0,male,43.0,185,,tubes
+sleeve on,Sawyer,posture-,"script, links free",446124,0,0.393,41.15,300,,10.42,30.79,male,43.0,122,,tubes
+sleeve on,Sawyer,posture-,"script, no longer pull",446124,0,0.446,30.28,300,,9.71,21.9,male,43.0,118,,tubes
+sleeve on,Sawyer,posture-,"script, no sway",446124,0,0.474,30.28,300,,9.71,21.9,male,43.0,118,,tubes
+sleeve on,Sawyer,posture-,"script, blind to the elbow",446124,0,0.414,34.61,300,,10.61,25.76,male,43.0,207,,tubes
+sleeve on,Baxter,elbow bends mid-pull,nothing,446005,0,0.0,0.0,300,,0.0,0.0,male,43.0,5,,tubes
+sleeve on,Baxter,elbow bends mid-pull,straight,446005,0,0.857,12.71,300,,12.71,0.0,male,43.0,145,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"straight, waits",446005,0,0.0,9.77,300,,9.77,0.0,male,43.0,234,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446005,1,0.711,7.89,300,,7.89,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, exact arm",446005,1,0.717,8.23,300,,8.23,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no force",446005,1,0.711,7.89,300,,7.89,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, turns at the elbow",446005,0,0.0,9.66,300,,9.66,0.0,male,43.0,164,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, links free",446005,1,0.703,8.07,300,,8.07,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no longer pull",446005,1,0.711,7.89,300,,7.89,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no sway",446005,1,0.697,7.89,300,,7.89,0.0,male,43.0,106,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, blind to the elbow",446005,1,0.739,8.32,300,,8.32,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,nothing,446035,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, exact arm",446125,1,0.741,7.84,300,,7.84,0.0,female,35.5,115,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no force",446125,1,0.702,7.1,300,,7.1,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, turns at the elbow",446125,0,0.521,9.22,300,,9.22,0.0,female,35.5,264,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, links free",446125,1,0.702,7.1,300,,7.1,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no longer pull",446125,1,0.702,7.1,300,,7.1,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no sway",446125,1,0.72,7.17,300,,7.17,0.0,female,35.5,110,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, blind to the elbow",446125,1,0.745,8.75,300,,8.75,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446095,1,0.723,5.57,300,,5.57,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, exact arm",446095,1,0.718,5.07,300,,5.07,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no force",446095,1,0.723,5.57,300,,5.57,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, turns at the elbow",446095,1,0.826,9.44,300,,9.44,0.0,female,35.5,174,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, links free",446095,1,0.723,5.57,300,,5.57,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no longer pull",446095,1,0.723,5.57,300,,5.57,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no sway",446095,1,0.733,5.51,300,,5.51,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, blind to the elbow",446095,1,0.766,7.76,300,,7.76,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,nothing,446125,0,0.0,0.01,300,,0.01,0.0,female,35.5,53,,tubes
+sleeve on,Baxter,elbow bends mid-pull,straight,446125,0,0.672,13.54,300,,13.54,0.0,female,35.5,130,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"straight, waits",446125,0,0.0,15.09,300,,15.09,0.0,female,35.5,300,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446125,1,0.702,7.1,300,,7.1,0.0,female,35.5,107,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"straight, waits",446065,0,0.0,11.08,300,,11.08,0.0,female,35.5,296,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446065,1,0.762,6.55,300,,6.55,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, exact arm",446065,1,0.842,6.13,300,,6.13,0.0,female,35.5,85,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no force",446065,1,0.762,6.55,300,,6.55,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, turns at the elbow",446065,0,0.0,8.39,300,,8.39,0.0,female,35.5,165,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, links free",446065,1,0.762,6.55,300,,6.55,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no longer pull",446065,1,0.762,6.55,300,,6.55,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, no sway",446065,1,0.895,6.66,300,,6.66,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"script, blind to the elbow",446065,1,0.764,8.42,300,,8.42,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,elbow bends mid-pull,nothing,446095,0,0.0,0.04,300,,0.04,0.0,female,35.5,57,,tubes
+sleeve on,Baxter,elbow bends mid-pull,straight,446095,0,0.0,14.39,300,,14.39,0.0,female,35.5,131,,tubes
+sleeve on,Baxter,elbow bends mid-pull,"straight, waits",446095,0,0.423,14.37,300,,14.37,0.0,female,35.5,255,,tubes
+sleeve on,Jaco,elbow bends mid-pull,nothing,446006,0,0.0,0.05,300,,0.05,0.0,female,35.5,4,,tubes
+sleeve on,Jaco,elbow bends mid-pull,straight,446006,1,0.671,7.18,300,,7.18,0.0,female,35.5,201,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"straight, waits",446006,1,0.671,7.18,300,,7.18,0.0,female,35.5,201,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, exact arm",446006,1,0.735,7.02,300,,7.02,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no force",446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, turns at the elbow",446006,0,0.0,0.27,300,,0.27,0.0,female,35.5,73,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, links free",446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no longer pull",446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no sway",446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, blind to the elbow",446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,nothing,446036,0,0.0,0.03,300,,0.03,0.0,male,43.0,5,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"straight, waits",446066,0,0.0,9.21,300,,9.21,0.0,female,35.5,170,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446066,1,0.933,7.13,300,,7.13,0.0,female,35.5,200,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, exact arm",446066,1,0.686,6.07,300,,6.07,0.0,female,35.5,124,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no force",446066,1,0.933,7.13,300,,7.13,0.0,female,35.5,200,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, turns at the elbow",446066,0,0.0,9.38,300,,9.38,0.0,female,35.5,174,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, links free",446066,1,0.935,7.15,300,,7.15,0.0,female,35.5,187,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no longer pull",446066,1,0.933,7.13,300,,7.13,0.0,female,35.5,200,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no sway",446066,1,0.846,7.95,300,,7.95,0.0,female,35.5,207,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, blind to the elbow",446066,1,0.798,7.84,300,,7.84,0.0,female,35.5,107,,tubes
+sleeve on,Jaco,elbow bends mid-pull,nothing,446096,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Jaco,elbow bends mid-pull,straight,446096,0,0.0,12.02,300,,12.02,0.0,female,35.5,132,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"straight, waits",446096,0,0.0,11.44,300,,11.44,0.0,female,35.5,284,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446096,1,0.692,5.22,300,,5.22,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, exact arm",446096,1,0.889,7.77,300,,7.77,0.0,female,35.5,181,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no force",446096,1,0.692,5.22,300,,5.22,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, turns at the elbow",446096,0,0.0,8.41,300,,8.41,0.0,female,35.5,167,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, links free",446096,1,0.693,5.39,300,,5.39,0.0,female,35.5,108,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no longer pull",446096,1,0.692,5.22,300,,5.22,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no sway",446096,1,0.682,4.86,300,,4.86,0.0,female,35.5,106,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, blind to the elbow",446096,1,0.77,7.46,300,,7.46,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,elbow bends mid-pull,nothing,446126,0,0.0,0.13,300,,0.13,0.0,male,43.0,12,,tubes
+sleeve on,Jaco,elbow bends mid-pull,straight,446126,0,0.0,20.32,300,,20.32,0.0,male,43.0,134,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"straight, waits",446126,0,0.478,63.42,300,,63.42,35.89,male,43.0,167,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446126,1,0.722,8.71,300,,8.71,0.0,male,43.0,105,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, exact arm",446126,0,0.425,10.07,300,,10.07,0.0,male,43.0,135,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no force",446126,1,0.73,8.71,300,,8.71,0.0,male,43.0,105,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, turns at the elbow",446126,1,0.803,7.44,300,,7.44,0.0,male,43.0,154,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, links free",446126,1,0.721,9.46,300,,9.46,0.0,male,43.0,121,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no longer pull",446126,1,0.722,8.71,300,,8.71,0.0,male,43.0,105,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no sway",446126,1,0.739,8.71,300,,8.71,0.0,male,43.0,105,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, blind to the elbow",446126,0,0.399,9.98,300,,9.98,0.0,male,43.0,245,,tubes
+sleeve on,PR2,elbow bends mid-pull,nothing,446007,0,0.0,0.02,300,,0.02,0.0,female,35.5,1,,tubes
+sleeve on,PR2,elbow bends mid-pull,straight,446007,0,0.0,11.67,300,,11.67,0.0,female,35.5,132,,tubes
+sleeve on,PR2,elbow bends mid-pull,"straight, waits",446007,0,0.0,48.51,300,,48.51,0.0,female,35.5,281,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446007,1,0.733,8.14,300,,8.14,0.0,female,35.5,124,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, exact arm",446007,1,0.727,7.0,300,,7.0,0.0,female,35.5,108,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no force",446007,1,0.715,8.31,300,,8.31,0.0,female,35.5,125,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, turns at the elbow",446007,1,0.816,9.21,300,,9.21,0.0,female,35.5,173,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, links free",446007,1,0.733,8.14,300,,8.14,0.0,female,35.5,124,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no longer pull",446007,1,0.733,8.14,300,,8.14,0.0,female,35.5,124,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no sway",446007,1,0.741,7.96,300,,7.96,0.0,female,35.5,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, blind to the elbow",446007,1,0.73,9.38,300,,9.38,0.0,female,35.5,189,,tubes
+sleeve on,PR2,elbow bends mid-pull,nothing,446037,0,0.0,0.05,300,,0.05,0.0,male,43.0,3,,tubes
+sleeve on,PR2,elbow bends mid-pull,"straight, waits",446067,0,0.0,9.26,300,,9.26,0.0,female,35.5,185,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446067,1,0.928,8.12,300,,8.12,0.0,female,35.5,181,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, exact arm",446067,1,0.703,4.94,300,,4.94,0.0,female,35.5,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no force",446067,1,0.943,8.16,300,,8.16,0.0,female,35.5,176,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, turns at the elbow",446067,0,0.0,8.12,300,,8.12,0.0,female,35.5,168,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, links free",446067,1,0.928,8.12,300,,8.12,0.0,female,35.5,181,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no longer pull",446067,1,0.928,8.12,300,,8.12,0.0,female,35.5,181,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no sway",446067,1,0.893,8.12,300,,8.12,0.0,female,35.5,178,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, blind to the elbow",446067,1,0.711,7.4,300,,7.4,0.0,female,35.5,108,,tubes
+sleeve on,PR2,elbow bends mid-pull,nothing,446097,0,0.0,0.04,300,,0.04,0.0,female,35.5,5,,tubes
+sleeve on,PR2,elbow bends mid-pull,straight,446097,0,0.772,48.3,300,,48.3,0.0,female,35.5,111,,tubes
+sleeve on,PR2,elbow bends mid-pull,"straight, waits",446097,0,0.0,51.94,300,,51.94,0.0,female,35.5,186,,tubes
+sleeve on,PR2,elbow bends mid-pull,straight,446037,0,0.752,17.62,300,,17.62,0.0,male,43.0,105,,tubes
+sleeve on,PR2,elbow bends mid-pull,"straight, waits",446037,0,0.547,27.89,300,,27.89,0.0,male,43.0,180,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446037,1,0.794,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, exact arm",446037,0,0.433,9.55,300,,9.55,0.0,male,43.0,105,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no force",446037,1,0.782,9.31,300,,9.31,0.0,male,43.0,106,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, turns at the elbow",446037,1,0.887,8.83,300,,8.83,0.0,male,43.0,165,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, links free",446037,1,0.794,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no longer pull",446037,1,0.794,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no sway",446037,1,0.79,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, blind to the elbow",446037,0,0.425,9.63,300,,9.63,0.0,male,43.0,179,,tubes
+sleeve on,PR2,elbow bends mid-pull,nothing,446067,0,0.0,0.01,300,,0.01,0.0,female,35.5,11,,tubes
+sleeve on,PR2,elbow bends mid-pull,straight,446067,0,0.0,9.77,300,,9.77,0.0,female,35.5,172,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, exact arm",446127,1,0.72,7.36,300,,7.36,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no force",446127,1,0.745,8.21,300,,8.21,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, turns at the elbow",446127,1,0.825,9.26,300,,9.26,0.0,female,35.5,172,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, links free",446127,1,0.731,8.32,300,,8.32,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no longer pull",446127,1,0.731,8.32,300,,8.32,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no sway",446127,1,0.713,8.21,300,,8.21,0.0,female,35.5,112,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, blind to the elbow",446127,0,0.519,9.35,300,,9.35,0.0,female,35.5,264,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446097,1,0.716,5.52,300,,5.52,0.0,female,35.5,114,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, exact arm",446097,1,0.696,4.73,300,,4.73,0.0,female,35.5,107,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no force",446097,1,0.716,5.52,300,,5.52,0.0,female,35.5,114,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, turns at the elbow",446097,1,0.727,4.62,300,,4.62,0.0,female,35.5,144,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, links free",446097,1,0.717,5.66,300,,5.66,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no longer pull",446097,1,0.716,5.52,300,,5.52,0.0,female,35.5,114,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, no sway",446097,1,0.698,5.69,300,,5.69,0.0,female,35.5,108,,tubes
+sleeve on,PR2,elbow bends mid-pull,"script, blind to the elbow",446097,1,0.742,7.02,300,,7.02,0.0,female,35.5,106,,tubes
+sleeve on,PR2,elbow bends mid-pull,nothing,446127,0,0.0,0.01,300,,0.01,0.0,female,35.5,53,,tubes
+sleeve on,PR2,elbow bends mid-pull,straight,446127,1,0.699,9.98,300,,9.98,0.0,female,35.5,104,,tubes
+sleeve on,PR2,elbow bends mid-pull,"straight, waits",446127,0,0.707,15.7,300,,15.7,0.0,female,35.5,113,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446127,1,0.731,8.32,300,,8.32,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,straight,446036,0,0.0,12.03,300,,12.03,0.0,male,43.0,185,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"straight, waits",446036,0,0.0,9.32,300,,9.32,0.0,male,43.0,176,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446036,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, exact arm",446036,1,0.717,9.69,300,,9.69,0.0,male,43.0,165,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no force",446036,0,0.733,10.33,300,,10.33,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, turns at the elbow",446036,0,0.494,9.48,300,,9.48,0.0,male,43.0,185,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, links free",446036,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no longer pull",446036,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, no sway",446036,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,"script, blind to the elbow",446036,0,0.429,10.01,300,,10.01,0.0,male,43.0,202,,tubes
+sleeve on,Jaco,elbow bends mid-pull,nothing,446066,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Jaco,elbow bends mid-pull,straight,446066,0,0.0,10.68,300,,10.68,0.0,female,35.5,168,,tubes
+sleeve on,Panda,elbow bends mid-pull,nothing,446008,0,0.0,0.06,300,,0.06,0.0,male,43.0,5,,tubes
+sleeve on,Panda,elbow bends mid-pull,straight,446008,0,0.675,16.42,300,,16.42,0.0,male,43.0,138,,tubes
+sleeve on,Panda,elbow bends mid-pull,"straight, waits",446008,0,0.16,21.71,300,,21.71,0.0,male,43.0,113,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446008,1,0.733,8.75,300,,8.75,0.0,male,43.0,108,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, exact arm",446008,1,0.703,8.53,300,,8.53,0.0,male,43.0,124,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no force",446008,1,0.746,8.63,300,,8.63,0.0,male,43.0,115,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, turns at the elbow",446008,0,0.38,9.28,300,,9.28,0.0,male,43.0,194,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, links free",446008,0,0.694,51.5,300,,9.3,48.94,male,43.0,88,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no longer pull",446008,1,0.733,8.75,300,,8.75,0.0,male,43.0,108,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no sway",446008,1,0.726,8.73,300,,8.73,0.0,male,43.0,120,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, blind to the elbow",446008,0,0.441,32.89,300,,9.93,26.75,male,43.0,97,,tubes
+sleeve on,Panda,elbow bends mid-pull,nothing,446038,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,elbow bends mid-pull,straight,446038,0,0.0,10.47,300,,10.47,0.0,female,35.5,169,,tubes
+sleeve on,Panda,elbow bends mid-pull,"straight, waits",446038,0,0.0,9.14,300,,9.14,0.0,female,35.5,166,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446038,0,0.926,14.85,300,,8.28,9.7,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, exact arm",446038,1,0.909,6.16,300,,6.16,0.0,female,35.5,166,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no force",446038,0,0.961,14.85,300,,8.51,9.7,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, turns at the elbow",446038,0,0.0,9.61,300,,9.61,0.0,female,35.5,184,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, links free",446038,0,0.871,86.14,300,,8.08,79.91,female,35.5,106,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no longer pull",446038,0,0.926,14.85,300,,8.28,9.7,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no sway",446038,0,0.956,14.85,300,,7.75,9.7,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, blind to the elbow",446038,0,0.702,60.74,300,,9.5,52.48,female,35.5,120,,tubes
+sleeve on,Panda,elbow bends mid-pull,nothing,446068,0,0.0,0.01,300,,0.01,0.0,female,35.5,53,,tubes
+sleeve on,Panda,elbow bends mid-pull,straight,446068,0,0.721,11.24,300,,11.24,0.0,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, exact arm",446128,1,0.701,9.74,300,,9.74,0.0,male,43.0,189,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no force",446128,0,0.759,10.86,300,,10.86,0.0,male,43.0,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, turns at the elbow",446128,0,0.44,9.55,300,,9.55,0.0,male,43.0,224,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, links free",446128,0,0.473,54.37,300,,9.85,45.53,male,43.0,278,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no longer pull",446128,0,0.414,9.65,300,,9.65,0.0,male,43.0,101,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no sway",446128,0,0.414,9.65,300,,9.65,0.0,male,43.0,101,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, blind to the elbow",446128,0,0.411,10.8,300,,10.8,0.0,male,43.0,104,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,straight,446039,0,0.875,18.89,300,,18.89,0.0,female,35.5,130,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"straight, waits",446039,0,0.261,12.48,300,,12.48,0.0,female,35.5,185,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446039,1,0.874,6.7,300,,6.7,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, exact arm",446039,1,0.904,6.44,300,,6.44,0.0,female,35.5,165,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no force",446039,1,0.874,6.7,300,,6.7,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, turns at the elbow",446039,0,0.0,9.38,300,,9.38,0.0,female,35.5,163,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, links free",446039,1,0.874,6.7,300,,6.7,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no longer pull",446039,1,0.874,6.7,300,,6.7,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no sway",446039,1,0.958,6.91,300,,6.91,0.0,female,35.5,180,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, blind to the elbow",446039,1,0.689,7.95,300,,7.95,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,nothing,446069,0,0.0,0.02,300,,0.02,0.0,male,43.0,83,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,straight,446069,0,0.694,10.87,300,,10.87,0.0,male,43.0,141,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"straight, waits",446069,0,0.354,9.26,300,,9.26,0.0,male,43.0,141,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446069,1,0.699,8.65,300,,8.65,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, exact arm",446069,1,0.732,9.62,300,,9.62,0.0,male,43.0,113,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no force",446069,1,0.718,8.27,300,,8.27,0.0,male,43.0,110,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, turns at the elbow",446069,0,0.556,9.19,300,,9.19,0.0,male,43.0,204,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, links free",446069,1,0.699,8.65,300,,8.65,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no longer pull",446069,1,0.699,8.65,300,,8.65,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no sway",446069,1,0.73,8.14,300,,8.14,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, blind to the elbow",446069,0,0.413,9.25,300,,9.25,0.0,male,43.0,297,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,nothing,446099,0,0.0,0.03,300,,0.03,0.0,male,43.0,75,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,straight,446099,0,0.811,12.11,300,,12.11,0.0,male,43.0,136,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"straight, waits",446099,0,0.238,8.91,300,,8.91,0.0,male,43.0,298,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,nothing,446009,0,0.0,0.08,300,,0.08,0.0,male,43.0,4,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,straight,446009,0,0.741,31.98,300,,24.88,11.42,male,43.0,183,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"straight, waits",446009,0,0.375,26.69,300,,26.69,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446009,0,0.681,17.68,300,,17.68,0.0,male,43.0,199,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, exact arm",446009,1,0.696,7.99,300,,7.99,0.0,male,43.0,105,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no force",446009,0,0.687,16.68,300,,16.68,0.0,male,43.0,191,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, turns at the elbow",446009,0,0.416,13.38,300,,13.38,0.0,male,43.0,189,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, links free",446009,0,0.681,17.68,300,,17.68,0.0,male,43.0,199,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no longer pull",446009,0,0.659,11.85,300,,11.85,0.0,male,43.0,189,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no sway",446009,0,0.685,11.87,300,,11.87,0.0,male,43.0,193,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, blind to the elbow",446009,0,0.408,9.42,300,,9.42,0.0,male,43.0,129,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,nothing,446039,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,elbow bends mid-pull,"straight, waits",446068,0,0.718,16.47,300,,16.47,0.0,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446068,1,0.75,7.22,300,,7.22,0.0,female,35.5,114,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, exact arm",446068,1,0.76,8.07,300,,8.07,0.0,female,35.5,110,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no force",446068,1,0.75,7.22,300,,7.22,0.0,female,35.5,114,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, turns at the elbow",446068,1,0.734,4.25,300,,4.25,0.0,female,35.5,114,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, links free",446068,1,0.732,7.59,300,,7.59,0.0,female,35.5,114,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no longer pull",446068,1,0.75,7.22,300,,7.22,0.0,female,35.5,114,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no sway",446068,1,0.737,6.69,300,,6.69,0.0,female,35.5,120,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, blind to the elbow",446068,1,0.768,8.33,300,,8.33,0.0,female,35.5,116,,tubes
+sleeve on,Panda,elbow bends mid-pull,nothing,446098,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Panda,elbow bends mid-pull,straight,446098,0,0.0,41.13,300,,19.24,35.82,male,43.0,145,,tubes
+sleeve on,Panda,elbow bends mid-pull,"straight, waits",446098,0,0.0,35.83,300,,10.97,35.82,male,43.0,11,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446098,0,0.578,9.64,300,,9.64,0.0,male,43.0,223,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, exact arm",446098,1,0.853,9.17,300,,9.17,0.0,male,43.0,184,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no force",446098,0,0.971,10.8,300,,10.8,0.0,male,43.0,186,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, turns at the elbow",446098,0,0.0,9.91,300,,9.91,0.0,male,43.0,155,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, links free",446098,0,0.571,46.31,300,,9.64,39.14,male,43.0,271,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no longer pull",446098,0,0.578,9.64,300,,9.64,0.0,male,43.0,223,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, no sway",446098,0,0.432,9.41,300,,9.41,0.0,male,43.0,252,,tubes
+sleeve on,Panda,elbow bends mid-pull,"script, blind to the elbow",446098,1,0.69,8.52,300,,8.52,0.0,male,43.0,111,,tubes
+sleeve on,Panda,elbow bends mid-pull,nothing,446128,0,0.0,0.03,300,,0.03,0.0,male,43.0,14,,tubes
+sleeve on,Panda,elbow bends mid-pull,straight,446128,0,0.0,45.31,300,,14.81,32.74,male,43.0,229,,tubes
+sleeve on,Panda,elbow bends mid-pull,"straight, waits",446128,0,0.0,9.17,300,,9.17,0.0,male,43.0,265,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446128,0,0.414,9.65,300,,9.65,0.0,male,43.0,101,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, exact arm",446129,1,0.716,5.18,300,,5.18,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no force",446129,1,0.892,6.39,300,,6.39,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, turns at the elbow",446129,0,0.0,9.64,300,,9.64,0.0,female,35.5,215,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, links free",446129,1,0.892,6.39,300,,6.39,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no longer pull",446129,1,0.892,6.39,300,,6.39,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no sway",446129,1,0.945,6.91,300,,6.91,0.0,female,35.5,165,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, blind to the elbow",446129,1,0.707,7.36,300,,7.36,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,nominal,straight,446040,0,0.0,12.63,300,,12.63,0.0,male,43.0,167,,tubes
+sleeve on,Baxter,nominal,"straight, waits",446040,0,0.0,9.0,300,,9.0,0.0,male,43.0,236,,tubes
+sleeve on,Baxter,nominal,script,446040,1,0.686,3.8,300,,3.8,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,nominal,"script, exact arm",446040,1,0.678,4.49,300,,4.49,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, no force",446040,1,0.686,3.8,300,,3.8,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,nominal,"script, turns at the elbow",446040,1,0.687,1.37,300,,1.37,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,nominal,"script, links free",446040,1,0.686,3.8,300,,3.8,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,nominal,"script, no longer pull",446040,1,0.686,3.8,300,,3.8,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,nominal,"script, no sway",446040,1,0.69,3.68,300,,3.68,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,nominal,"script, blind to the elbow",446040,1,0.686,3.8,300,,3.8,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,nominal,nothing,446070,0,0.0,0.02,300,,0.02,0.0,male,43.0,5,,tubes
+sleeve on,Baxter,nominal,straight,446070,1,0.67,1.13,300,,1.13,0.0,male,43.0,133,,tubes
+sleeve on,Baxter,nominal,"script, exact arm",446130,1,0.698,4.35,300,,4.35,0.0,male,43.0,144,,tubes
+sleeve on,Baxter,nominal,"script, no force",446130,1,0.676,4.3,300,,4.3,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, turns at the elbow",446130,1,0.68,1.85,300,,1.85,0.0,male,43.0,143,,tubes
+sleeve on,Baxter,nominal,"script, links free",446130,1,0.676,4.3,300,,4.3,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, no longer pull",446130,1,0.676,4.3,300,,4.3,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, no sway",446130,1,0.694,4.05,300,,4.05,0.0,male,43.0,112,,tubes
+sleeve on,Baxter,nominal,"script, blind to the elbow",446130,1,0.676,4.3,300,,4.3,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446099,1,0.719,9.09,300,,9.09,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, exact arm",446099,1,0.701,9.78,300,,9.78,0.0,male,43.0,152,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no force",446099,1,0.716,8.86,300,,8.86,0.0,male,43.0,106,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, turns at the elbow",446099,0,0.423,9.24,300,,9.24,0.0,male,43.0,295,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, links free",446099,1,0.719,9.09,300,,9.09,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no longer pull",446099,1,0.719,9.09,300,,9.09,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, no sway",446099,1,0.703,8.64,300,,8.64,0.0,male,43.0,116,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"script, blind to the elbow",446099,0,0.436,9.43,300,,9.43,0.0,male,43.0,150,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,nothing,446129,0,0.0,0.05,300,,0.05,0.0,female,35.5,36,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,straight,446129,0,0.0,15.13,300,,15.13,0.0,female,35.5,140,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,"straight, waits",446129,0,0.0,10.59,300,,10.59,0.0,female,35.5,288,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446129,1,0.892,6.39,300,,6.39,0.0,female,35.5,114,,tubes
+sleeve on,Baxter,nominal,nothing,446010,0,0.0,0.12,300,,0.12,0.0,male,43.0,6,,tubes
+sleeve on,Baxter,nominal,straight,446010,1,0.701,1.95,300,,1.95,0.0,male,43.0,140,,tubes
+sleeve on,Baxter,nominal,"straight, waits",446010,1,0.701,1.95,300,,1.95,0.0,male,43.0,140,,tubes
+sleeve on,Baxter,nominal,script,446010,1,0.708,6.3,300,,6.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, exact arm",446010,1,0.732,5.3,300,,5.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, no force",446010,1,0.708,6.3,300,,6.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, turns at the elbow",446010,1,0.69,2.41,300,,2.41,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,nominal,"script, links free",446010,1,0.708,6.3,300,,6.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, no longer pull",446010,1,0.708,6.3,300,,6.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,"script, no sway",446010,1,0.714,5.6,300,,5.6,0.0,male,43.0,126,,tubes
+sleeve on,Baxter,nominal,"script, blind to the elbow",446010,1,0.708,6.3,300,,6.3,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,nominal,nothing,446040,0,0.0,0.03,300,,0.03,0.0,male,43.0,13,,tubes
+sleeve on,Baxter,nominal,"straight, waits",446070,1,0.67,1.13,300,,1.13,0.0,male,43.0,133,,tubes
+sleeve on,Baxter,nominal,script,446070,1,0.699,5.37,300,,5.37,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, exact arm",446070,1,0.686,4.62,300,,4.62,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,nominal,"script, no force",446070,1,0.699,5.37,300,,5.37,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, turns at the elbow",446070,1,0.69,1.65,300,,1.65,0.0,male,43.0,155,,tubes
+sleeve on,Baxter,nominal,"script, links free",446070,1,0.699,5.37,300,,5.37,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, no longer pull",446070,1,0.699,5.37,300,,5.37,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,"script, no sway",446070,1,0.695,5.04,300,,5.04,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,nominal,"script, blind to the elbow",446070,1,0.699,5.37,300,,5.37,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,nothing,446100,0,0.0,0.03,300,,0.03,0.0,male,43.0,7,,tubes
+sleeve on,Baxter,nominal,straight,446100,1,0.658,3.41,300,,3.41,0.0,male,43.0,152,,tubes
+sleeve on,Baxter,nominal,"straight, waits",446100,1,0.658,3.41,300,,3.41,0.0,male,43.0,152,,tubes
+sleeve on,Jaco,nominal,nothing,446011,0,0.0,0.02,300,,0.02,0.0,male,43.0,7,,tubes
+sleeve on,Jaco,nominal,straight,446011,0,0.0,53.23,300,,12.37,43.45,male,43.0,190,,tubes
+sleeve on,Jaco,nominal,"straight, waits",446011,0,0.0,52.45,300,,11.43,43.55,male,43.0,172,,tubes
+sleeve on,Jaco,nominal,script,446011,1,0.683,2.34,300,,2.34,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,nominal,"script, exact arm",446011,1,0.673,1.93,300,,1.93,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,nominal,"script, no force",446011,1,0.683,2.34,300,,2.34,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,nominal,"script, turns at the elbow",446011,0,0.548,9.35,300,,9.35,0.0,male,43.0,175,,tubes
+sleeve on,Jaco,nominal,"script, links free",446011,0,0.665,38.53,300,,2.31,37.14,male,43.0,163,,tubes
+sleeve on,Jaco,nominal,"script, no longer pull",446011,1,0.683,2.34,300,,2.34,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,nominal,"script, no sway",446011,1,0.671,1.92,300,,1.92,0.0,male,43.0,131,,tubes
+sleeve on,Jaco,nominal,"script, blind to the elbow",446011,1,0.683,2.34,300,,2.34,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,nominal,nothing,446041,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,nominal,script,446100,1,0.684,5.71,300,,5.71,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,"script, exact arm",446100,1,0.694,4.43,300,,4.43,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,"script, no force",446100,1,0.684,5.71,300,,5.71,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,"script, turns at the elbow",446100,1,0.947,9.65,300,,9.65,0.0,male,43.0,203,,tubes
+sleeve on,Baxter,nominal,"script, links free",446100,1,0.684,5.71,300,,5.71,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,"script, no longer pull",446100,1,0.684,5.71,300,,5.71,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,"script, no sway",446100,1,0.69,5.09,300,,5.09,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,nominal,"script, blind to the elbow",446100,1,0.684,5.71,300,,5.71,0.0,male,43.0,134,,tubes
+sleeve on,Baxter,nominal,nothing,446130,0,0.0,0.04,300,,0.04,0.0,male,43.0,4,,tubes
+sleeve on,Baxter,nominal,straight,446130,0,0.495,7.36,300,,7.36,0.0,male,43.0,215,,tubes
+sleeve on,Baxter,nominal,"straight, waits",446130,0,0.495,7.36,300,,7.36,0.0,male,43.0,215,,tubes
+sleeve on,Baxter,nominal,script,446130,1,0.676,4.3,300,,4.3,0.0,male,43.0,125,,tubes
+sleeve on,Jaco,nominal,straight,446041,1,0.874,5.88,300,,5.88,0.0,female,35.5,209,,tubes
+sleeve on,Jaco,nominal,"straight, waits",446041,1,0.874,5.88,300,,5.88,0.0,female,35.5,209,,tubes
+sleeve on,Jaco,nominal,script,446041,1,0.686,1.7,300,,1.7,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, exact arm",446041,1,0.708,1.34,300,,1.34,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, no force",446041,1,0.686,1.7,300,,1.7,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, turns at the elbow",446041,1,0.713,0.91,300,,0.91,0.0,female,35.5,143,,tubes
+sleeve on,Jaco,nominal,"script, links free",446041,1,0.686,1.71,300,,1.71,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, no longer pull",446041,1,0.686,1.7,300,,1.7,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, no sway",446041,1,0.698,1.35,300,,1.35,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,"script, blind to the elbow",446041,1,0.686,1.7,300,,1.7,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,nothing,446071,0,0.0,0.01,300,,0.01,0.0,female,35.5,24,,tubes
+sleeve on,Jaco,nominal,straight,446071,1,0.747,7.35,300,,7.35,0.0,female,35.5,198,,tubes
+sleeve on,Jaco,nominal,"straight, waits",446071,1,0.747,7.35,300,,7.35,0.0,female,35.5,198,,tubes
+sleeve on,Jaco,nominal,script,446071,1,0.664,0.91,300,,0.91,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,nominal,"script, exact arm",446071,1,0.677,1.25,300,,1.25,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, no force",446071,1,0.664,0.91,300,,0.91,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,nominal,"script, turns at the elbow",446071,1,0.678,1.11,300,,1.11,0.0,female,35.5,144,,tubes
+sleeve on,Jaco,nominal,"script, links free",446071,1,0.664,0.91,300,,0.91,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,nominal,"script, no longer pull",446071,1,0.664,0.91,300,,0.91,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,nominal,"script, no sway",446071,1,0.679,0.84,300,,0.84,0.0,female,35.5,141,,tubes
+sleeve on,Jaco,nominal,"script, blind to the elbow",446071,1,0.664,0.91,300,,0.91,0.0,female,35.5,134,,tubes
+sleeve on,Jaco,nominal,nothing,446101,0,0.0,0.03,300,,0.03,0.0,male,43.0,4,,tubes
+sleeve on,Jaco,nominal,straight,446101,1,0.787,3.84,300,,3.84,0.0,male,43.0,150,,tubes
+sleeve on,Jaco,nominal,"straight, waits",446101,1,0.787,3.84,300,,3.84,0.0,male,43.0,150,,tubes
+sleeve on,Jaco,nominal,"script, exact arm",446131,1,0.677,1.67,300,,1.67,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,"script, no force",446131,1,0.672,2.17,300,,2.17,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, turns at the elbow",446131,1,0.672,0.88,300,,0.88,0.0,female,35.5,143,,tubes
+sleeve on,Jaco,nominal,"script, links free",446131,1,0.678,1.69,300,,1.69,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,"script, no longer pull",446131,1,0.672,2.17,300,,2.17,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,"script, no sway",446131,1,0.68,1.9,300,,1.9,0.0,female,35.5,111,,tubes
+sleeve on,Jaco,nominal,"script, blind to the elbow",446131,1,0.672,2.17,300,,2.17,0.0,female,35.5,123,,tubes
+sleeve on,PR2,nominal,"script, exact arm",446132,1,0.732,1.49,300,,1.49,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, no force",446132,1,0.666,1.39,300,,1.39,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, turns at the elbow",446132,1,0.922,8.6,300,,8.6,0.0,female,35.5,194,,tubes
+sleeve on,PR2,nominal,"script, links free",446132,1,0.666,1.39,300,,1.39,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, no longer pull",446132,1,0.666,1.39,300,,1.39,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, no sway",446132,1,0.68,1.02,300,,1.02,0.0,female,35.5,132,,tubes
+sleeve on,PR2,nominal,"script, blind to the elbow",446132,1,0.666,1.39,300,,1.39,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"straight, waits",446072,1,0.784,3.35,300,,3.35,0.0,female,35.5,161,,tubes
+sleeve on,PR2,nominal,script,446072,1,0.679,3.0,300,,3.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,"script, exact arm",446072,1,0.686,3.23,300,,3.23,0.0,female,35.5,123,,tubes
+sleeve on,PR2,nominal,"script, no force",446072,1,0.679,3.0,300,,3.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,"script, turns at the elbow",446072,1,0.772,3.46,300,,3.46,0.0,female,35.5,164,,tubes
+sleeve on,PR2,nominal,"script, links free",446072,1,0.68,3.0,300,,3.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,"script, no longer pull",446072,1,0.679,3.0,300,,3.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,"script, no sway",446072,1,0.664,2.52,300,,2.52,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, blind to the elbow",446072,1,0.679,3.0,300,,3.0,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,nothing,446102,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,PR2,nominal,straight,446102,1,0.873,5.88,300,,5.88,0.0,male,43.0,166,,tubes
+sleeve on,PR2,nominal,"straight, waits",446102,1,0.873,5.88,300,,5.88,0.0,male,43.0,166,,tubes
+sleeve on,Jaco,nominal,script,446101,1,0.698,4.48,300,,4.48,0.0,male,43.0,135,,tubes
+sleeve on,Jaco,nominal,"script, exact arm",446101,1,0.684,4.18,300,,4.18,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,nominal,"script, no force",446101,1,0.698,4.48,300,,4.48,0.0,male,43.0,135,,tubes
+sleeve on,Jaco,nominal,"script, turns at the elbow",446101,1,0.666,2.88,300,,2.88,0.0,male,43.0,144,,tubes
+sleeve on,Jaco,nominal,"script, links free",446101,1,0.699,4.55,300,,4.55,0.0,male,43.0,133,,tubes
+sleeve on,Jaco,nominal,"script, no longer pull",446101,1,0.698,4.48,300,,4.48,0.0,male,43.0,135,,tubes
+sleeve on,Jaco,nominal,"script, no sway",446101,1,0.689,4.19,300,,4.19,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,nominal,"script, blind to the elbow",446101,1,0.698,4.48,300,,4.48,0.0,male,43.0,135,,tubes
+sleeve on,Jaco,nominal,nothing,446131,0,0.0,0.02,300,,0.02,0.0,female,35.5,8,,tubes
+sleeve on,Jaco,nominal,straight,446131,1,0.67,1.5,300,,1.5,0.0,female,35.5,149,,tubes
+sleeve on,Jaco,nominal,"straight, waits",446131,1,0.67,1.5,300,,1.5,0.0,female,35.5,149,,tubes
+sleeve on,Jaco,nominal,script,446131,1,0.672,2.17,300,,2.17,0.0,female,35.5,123,,tubes
+sleeve on,PR2,nominal,nothing,446012,0,0.0,0.01,300,,0.01,0.0,female,35.5,2,,tubes
+sleeve on,PR2,nominal,straight,446012,1,0.692,2.68,300,,2.68,0.0,female,35.5,158,,tubes
+sleeve on,PR2,nominal,"straight, waits",446012,1,0.692,2.68,300,,2.68,0.0,female,35.5,158,,tubes
+sleeve on,PR2,nominal,script,446012,1,0.67,3.33,300,,3.33,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, exact arm",446012,1,0.681,2.46,300,,2.46,0.0,female,35.5,123,,tubes
+sleeve on,PR2,nominal,"script, no force",446012,1,0.67,3.33,300,,3.33,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, turns at the elbow",446012,1,0.653,2.27,300,,2.27,0.0,female,35.5,153,,tubes
+sleeve on,PR2,nominal,"script, links free",446012,1,0.67,3.33,300,,3.33,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, no longer pull",446012,1,0.67,3.33,300,,3.33,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,"script, no sway",446012,1,0.677,2.56,300,,2.56,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,"script, blind to the elbow",446012,1,0.67,3.33,300,,3.33,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,nothing,446042,0,0.0,0.01,300,,0.01,0.0,female,35.5,62,,tubes
+sleeve on,PR2,nominal,script,446102,1,0.691,2.79,300,,2.79,0.0,male,43.0,134,,tubes
+sleeve on,PR2,nominal,"script, exact arm",446102,1,0.681,2.66,300,,2.66,0.0,male,43.0,124,,tubes
+sleeve on,PR2,nominal,"script, no force",446102,1,0.691,2.79,300,,2.79,0.0,male,43.0,134,,tubes
+sleeve on,PR2,nominal,"script, turns at the elbow",446102,1,0.822,5.45,300,,5.45,0.0,male,43.0,168,,tubes
+sleeve on,PR2,nominal,"script, links free",446102,1,0.689,2.79,300,,2.79,0.0,male,43.0,134,,tubes
+sleeve on,PR2,nominal,"script, no longer pull",446102,1,0.691,2.79,300,,2.79,0.0,male,43.0,134,,tubes
+sleeve on,PR2,nominal,"script, no sway",446102,1,0.703,2.39,300,,2.39,0.0,male,43.0,112,,tubes
+sleeve on,PR2,nominal,"script, blind to the elbow",446102,1,0.691,2.79,300,,2.79,0.0,male,43.0,134,,tubes
+sleeve on,PR2,nominal,nothing,446132,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,PR2,nominal,straight,446132,0,0.0,0.3,300,,0.3,0.0,female,35.5,84,,tubes
+sleeve on,PR2,nominal,"straight, waits",446132,0,0.0,0.3,300,,0.3,0.0,female,35.5,84,,tubes
+sleeve on,PR2,nominal,script,446132,1,0.666,1.39,300,,1.39,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,straight,446042,1,0.688,0.81,300,,0.81,0.0,female,35.5,152,,tubes
+sleeve on,PR2,nominal,"straight, waits",446042,1,0.688,0.81,300,,0.81,0.0,female,35.5,152,,tubes
+sleeve on,PR2,nominal,script,446042,1,0.691,3.96,300,,3.96,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, exact arm",446042,1,0.665,3.12,300,,3.12,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,"script, no force",446042,1,0.691,3.96,300,,3.96,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, turns at the elbow",446042,1,0.702,1.32,300,,1.32,0.0,female,35.5,154,,tubes
+sleeve on,PR2,nominal,"script, links free",446042,1,0.689,3.88,300,,3.88,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, no longer pull",446042,1,0.691,3.96,300,,3.96,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, no sway",446042,1,0.706,3.83,300,,3.83,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,"script, blind to the elbow",446042,1,0.691,3.96,300,,3.96,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,nothing,446072,0,0.0,0.01,300,,0.01,0.0,female,35.5,53,,tubes
+sleeve on,PR2,nominal,straight,446072,1,0.784,3.35,300,,3.35,0.0,female,35.5,161,,tubes
+sleeve on,Panda,nominal,"script, exact arm",446133,1,0.812,5.99,300,,5.99,0.0,male,43.0,166,,tubes
+sleeve on,Panda,nominal,"script, no force",446133,1,0.664,4.4,300,,4.4,0.0,male,43.0,114,,tubes
+sleeve on,Panda,nominal,"script, turns at the elbow",446133,1,0.666,2.11,300,,2.11,0.0,male,43.0,144,,tubes
+sleeve on,Panda,nominal,"script, links free",446133,0,0.703,62.21,300,,5.47,58.5,male,43.0,109,,tubes
+sleeve on,Panda,nominal,"script, no longer pull",446133,1,0.664,4.4,300,,4.4,0.0,male,43.0,114,,tubes
+sleeve on,Panda,nominal,"script, no sway",446133,1,0.677,4.58,300,,4.58,0.0,male,43.0,162,,tubes
+sleeve on,Panda,nominal,"script, blind to the elbow",446133,1,0.664,4.4,300,,4.4,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,nominal,nothing,446014,0,0.0,0.03,300,,0.03,0.0,male,43.0,2,,tubes
+sleeve on,Sawyer,nominal,straight,446014,1,0.68,1.28,300,,1.28,0.0,male,43.0,156,,tubes
+sleeve on,Sawyer,nominal,"straight, waits",446014,1,0.68,1.28,300,,1.28,0.0,male,43.0,156,,tubes
+sleeve on,Sawyer,nominal,script,446014,1,0.708,4.59,300,,4.59,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, exact arm",446014,1,0.68,4.37,300,,4.37,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,nominal,"script, no force",446014,1,0.708,4.59,300,,4.59,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, turns at the elbow",446014,1,0.677,1.21,300,,1.21,0.0,male,43.0,163,,tubes
+sleeve on,Sawyer,nominal,"script, links free",446014,1,0.708,4.59,300,,4.59,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, no longer pull",446014,1,0.708,4.59,300,,4.59,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, no sway",446014,1,0.697,4.02,300,,4.02,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,nominal,"script, blind to the elbow",446014,1,0.708,4.59,300,,4.59,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,nothing,446044,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,nominal,nothing,446013,0,0.0,0.04,300,,0.04,0.0,male,43.0,7,,tubes
+sleeve on,Panda,nominal,straight,446013,0,0.525,46.57,300,,8.87,39.34,male,43.0,166,,tubes
+sleeve on,Panda,nominal,"straight, waits",446013,0,0.525,46.57,300,,8.87,39.34,male,43.0,166,,tubes
+sleeve on,Panda,nominal,script,446013,1,0.682,3.47,300,,3.47,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,"script, exact arm",446013,1,0.701,4.18,300,,4.18,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,"script, no force",446013,1,0.682,3.47,300,,3.47,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,"script, turns at the elbow",446013,1,0.678,0.99,300,,0.99,0.0,male,43.0,154,,tubes
+sleeve on,Panda,nominal,"script, links free",446013,0,0.697,45.95,300,,3.59,44.7,male,43.0,152,,tubes
+sleeve on,Panda,nominal,"script, no longer pull",446013,1,0.682,3.47,300,,3.47,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,"script, no sway",446013,1,0.72,3.28,300,,3.28,0.0,male,43.0,150,,tubes
+sleeve on,Panda,nominal,"script, blind to the elbow",446013,1,0.682,3.47,300,,3.47,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,nothing,446043,0,0.0,0.02,300,,0.02,0.0,female,35.5,7,,tubes
+sleeve on,Sawyer,nominal,straight,446044,1,0.865,4.37,300,,4.37,0.0,female,35.5,163,,tubes
+sleeve on,Sawyer,nominal,"straight, waits",446044,1,0.865,4.37,300,,4.37,0.0,female,35.5,163,,tubes
+sleeve on,Sawyer,nominal,script,446044,1,0.677,1.52,300,,1.52,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,"script, exact arm",446044,1,0.694,1.61,300,,1.61,0.0,female,35.5,143,,tubes
+sleeve on,Sawyer,nominal,"script, no force",446044,1,0.677,1.52,300,,1.52,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,"script, turns at the elbow",446044,1,0.686,0.73,300,,0.73,0.0,female,35.5,160,,tubes
+sleeve on,Sawyer,nominal,"script, links free",446044,0,0.686,26.24,300,,2.69,23.69,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,"script, no longer pull",446044,1,0.677,1.52,300,,1.52,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,"script, no sway",446044,1,0.715,1.39,300,,1.39,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,"script, blind to the elbow",446044,1,0.677,1.52,300,,1.52,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,nothing,446074,0,0.0,0.03,300,,0.03,0.0,female,35.5,5,,tubes
+sleeve on,Sawyer,nominal,straight,446074,1,0.677,0.62,300,,0.62,0.0,female,35.5,155,,tubes
+sleeve on,Panda,nominal,straight,446043,1,0.683,0.81,300,,0.81,0.0,female,35.5,158,,tubes
+sleeve on,Panda,nominal,"straight, waits",446043,1,0.683,0.81,300,,0.81,0.0,female,35.5,158,,tubes
+sleeve on,Panda,nominal,script,446043,1,0.665,2.21,300,,2.21,0.0,female,35.5,144,,tubes
+sleeve on,Panda,nominal,"script, exact arm",446043,1,0.689,1.28,300,,1.28,0.0,female,35.5,125,,tubes
+sleeve on,Panda,nominal,"script, no force",446043,1,0.665,2.21,300,,2.21,0.0,female,35.5,144,,tubes
+sleeve on,Panda,nominal,"script, turns at the elbow",446043,1,0.68,0.88,300,,0.88,0.0,female,35.5,160,,tubes
+sleeve on,Panda,nominal,"script, links free",446043,0,0.687,69.66,300,,2.69,67.81,female,35.5,123,,tubes
+sleeve on,Panda,nominal,"script, no longer pull",446043,1,0.665,2.21,300,,2.21,0.0,female,35.5,144,,tubes
+sleeve on,Panda,nominal,"script, no sway",446043,1,0.674,2.23,300,,2.23,0.0,female,35.5,152,,tubes
+sleeve on,Panda,nominal,"script, blind to the elbow",446043,1,0.665,2.21,300,,2.21,0.0,female,35.5,144,,tubes
+sleeve on,Panda,nominal,nothing,446073,0,0.0,0.02,300,,0.02,0.0,male,43.0,4,,tubes
+sleeve on,Panda,nominal,straight,446073,0,0.0,42.17,300,,0.2,42.12,male,43.0,173,,tubes
+sleeve on,Panda,nominal,"straight, waits",446073,0,0.0,42.17,300,,0.2,42.12,male,43.0,173,,tubes
+sleeve on,Panda,nominal,script,446073,1,0.691,5.71,300,,5.71,0.0,male,43.0,125,,tubes
+sleeve on,Panda,nominal,"script, exact arm",446073,1,0.684,4.72,300,,4.72,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,"script, no force",446073,1,0.691,5.71,300,,5.71,0.0,male,43.0,125,,tubes
+sleeve on,Panda,nominal,"script, turns at the elbow",446073,0,0.486,9.29,300,,9.29,0.0,male,43.0,186,,tubes
+sleeve on,Panda,nominal,"script, links free",446073,0,0.901,61.79,300,,7.87,55.61,male,43.0,120,,tubes
+sleeve on,Panda,nominal,"script, no longer pull",446073,1,0.691,5.71,300,,5.71,0.0,male,43.0,125,,tubes
+sleeve on,Panda,nominal,"script, no sway",446073,1,0.69,5.47,300,,5.47,0.0,male,43.0,151,,tubes
+sleeve on,Panda,nominal,"script, blind to the elbow",446073,1,0.691,5.71,300,,5.71,0.0,male,43.0,125,,tubes
+sleeve on,Panda,nominal,nothing,446103,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Panda,nominal,straight,446103,1,0.703,0.78,300,,0.78,0.0,female,35.5,162,,tubes
+sleeve on,Panda,nominal,"straight, waits",446103,1,0.703,0.78,300,,0.78,0.0,female,35.5,162,,tubes
+sleeve on,Panda,nominal,script,446103,1,0.722,1.66,300,,1.66,0.0,female,35.5,113,,tubes
+sleeve on,Panda,nominal,"script, exact arm",446103,1,0.672,1.48,300,,1.48,0.0,female,35.5,125,,tubes
+sleeve on,Panda,nominal,"script, no force",446103,1,0.722,1.66,300,,1.66,0.0,female,35.5,113,,tubes
+sleeve on,Panda,nominal,"script, turns at the elbow",446103,1,0.675,0.56,300,,0.56,0.0,female,35.5,153,,tubes
+sleeve on,Panda,nominal,"script, links free",446103,1,0.672,1.39,300,,1.39,0.0,female,35.5,115,,tubes
+sleeve on,Panda,nominal,"script, no longer pull",446103,1,0.722,1.66,300,,1.66,0.0,female,35.5,113,,tubes
+sleeve on,Panda,nominal,"script, no sway",446103,1,0.683,1.59,300,,1.59,0.0,female,35.5,113,,tubes
+sleeve on,Panda,nominal,"script, blind to the elbow",446103,1,0.722,1.66,300,,1.66,0.0,female,35.5,113,,tubes
+sleeve on,Panda,nominal,nothing,446133,0,0.0,0.05,300,,0.05,0.0,male,43.0,4,,tubes
+sleeve on,Panda,nominal,straight,446133,0,0.499,52.29,300,,7.44,46.24,male,43.0,167,,tubes
+sleeve on,Panda,nominal,"straight, waits",446133,0,0.499,52.29,300,,7.44,46.24,male,43.0,167,,tubes
+sleeve on,Panda,nominal,script,446133,1,0.664,4.4,300,,4.4,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,nominal,script,446104,1,0.668,0.93,300,,0.93,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,nominal,"script, exact arm",446104,1,0.683,1.43,300,,1.43,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,nominal,"script, no force",446104,1,0.668,0.93,300,,0.93,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,nominal,"script, turns at the elbow",446104,1,0.665,1.7,300,,1.7,0.0,female,35.5,153,,tubes
+sleeve on,Sawyer,nominal,"script, links free",446104,1,0.668,0.93,300,,0.93,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,nominal,"script, no longer pull",446104,1,0.668,0.93,300,,0.93,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,nominal,"script, no sway",446104,1,0.677,1.37,300,,1.37,0.0,female,35.5,149,,tubes
+sleeve on,Sawyer,nominal,"script, blind to the elbow",446104,1,0.668,0.93,300,,0.93,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,nominal,nothing,446134,0,0.0,0.08,300,,0.08,0.0,male,43.0,1,,tubes
+sleeve on,Sawyer,nominal,straight,446134,1,0.668,1.03,300,,1.03,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,nominal,"straight, waits",446134,1,0.668,1.03,300,,1.03,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,nominal,script,446134,1,0.702,5.42,300,,5.42,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, exact arm",446134,1,0.693,4.86,300,,4.86,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,nominal,"script, no force",446134,1,0.702,5.42,300,,5.42,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, turns at the elbow",446134,1,0.717,2.32,300,,2.32,0.0,male,43.0,231,,tubes
+sleeve on,Sawyer,nominal,"script, links free",446134,1,0.713,5.38,300,,5.38,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,nominal,"script, no longer pull",446134,1,0.702,5.42,300,,5.42,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"script, no sway",446134,1,0.708,5.23,300,,5.23,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,nominal,"script, blind to the elbow",446134,1,0.702,5.42,300,,5.42,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,"straight, waits",446074,1,0.677,0.62,300,,0.62,0.0,female,35.5,155,,tubes
+sleeve on,Sawyer,nominal,script,446074,1,0.668,3.17,300,,3.17,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,nominal,"script, exact arm",446074,1,0.687,2.8,300,,2.8,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,nominal,"script, no force",446074,1,0.668,3.17,300,,3.17,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,nominal,"script, turns at the elbow",446074,1,0.658,0.91,300,,0.91,0.0,female,35.5,154,,tubes
+sleeve on,Sawyer,nominal,"script, links free",446074,1,0.668,3.17,300,,3.17,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,nominal,"script, no longer pull",446074,1,0.668,3.17,300,,3.17,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,nominal,"script, no sway",446074,1,0.689,3.04,300,,3.04,0.0,female,35.5,152,,tubes
+sleeve on,Sawyer,nominal,"script, blind to the elbow",446074,1,0.668,3.17,300,,3.17,0.0,female,35.5,125,,tubes
+sleeve on,Sawyer,nominal,nothing,446104,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Sawyer,nominal,straight,446104,0,0.556,6.95,300,,6.95,0.0,female,35.5,262,,tubes
+sleeve on,Sawyer,nominal,"straight, waits",446104,0,0.556,6.95,300,,6.95,0.0,female,35.5,262,,tubes
+sleeve on,Baxter,small,straight,446045,0,0.584,4.51,300,,4.51,0.0,female,31.9,191,,tubes
+sleeve on,Baxter,small,"straight, waits",446045,0,0.584,4.51,300,,4.51,0.0,female,31.9,191,,tubes
+sleeve on,Baxter,small,script,446045,1,0.679,1.54,300,,1.54,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,"script, exact arm",446045,1,0.674,1.88,300,,1.88,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,"script, no force",446045,1,0.679,1.54,300,,1.54,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,"script, turns at the elbow",446045,1,0.689,0.7,300,,0.7,0.0,female,31.9,152,,tubes
+sleeve on,Baxter,small,"script, links free",446045,1,0.679,1.54,300,,1.54,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,"script, no longer pull",446045,1,0.679,1.54,300,,1.54,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,"script, no sway",446045,1,0.662,1.29,300,,1.29,0.0,female,31.9,112,,tubes
+sleeve on,Baxter,small,"script, blind to the elbow",446045,1,0.679,1.54,300,,1.54,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,nothing,446075,0,0.0,0.0,300,,0.0,0.0,male,38.7,45,,tubes
+sleeve on,Baxter,small,straight,446075,0,0.546,7.19,300,,7.19,0.0,male,38.7,249,,tubes
+sleeve on,Baxter,small,"script, exact arm",446135,1,0.696,2.42,300,,2.42,0.0,female,31.9,155,,tubes
+sleeve on,Baxter,small,"script, no force",446135,1,0.682,2.51,300,,2.51,0.0,female,31.9,113,,tubes
+sleeve on,Baxter,small,"script, turns at the elbow",446135,1,0.667,0.75,300,,0.75,0.0,female,31.9,153,,tubes
+sleeve on,Baxter,small,"script, links free",446135,1,0.682,2.51,300,,2.51,0.0,female,31.9,113,,tubes
+sleeve on,Baxter,small,"script, no longer pull",446135,1,0.682,2.51,300,,2.51,0.0,female,31.9,113,,tubes
+sleeve on,Baxter,small,"script, no sway",446135,1,0.68,2.39,300,,2.39,0.0,female,31.9,113,,tubes
+sleeve on,Baxter,small,"script, blind to the elbow",446135,1,0.682,2.51,300,,2.51,0.0,female,31.9,113,,tubes
+sleeve on,Baxter,small,"straight, waits",446075,0,0.546,7.19,300,,7.19,0.0,male,38.7,249,,tubes
+sleeve on,Baxter,small,script,446075,1,0.694,1.5,300,,1.5,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,"script, exact arm",446075,1,0.696,1.47,300,,1.47,0.0,male,38.7,114,,tubes
+sleeve on,Baxter,small,"script, no force",446075,1,0.694,1.5,300,,1.5,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,"script, turns at the elbow",446075,1,0.693,0.83,300,,0.83,0.0,male,38.7,162,,tubes
+sleeve on,Baxter,small,"script, links free",446075,1,0.694,1.5,300,,1.5,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,"script, no longer pull",446075,1,0.694,1.5,300,,1.5,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,"script, no sway",446075,1,0.693,1.36,300,,1.36,0.0,male,38.7,112,,tubes
+sleeve on,Baxter,small,"script, blind to the elbow",446075,1,0.694,1.5,300,,1.5,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,nothing,446105,0,0.0,0.05,300,,0.05,0.0,male,38.7,5,,tubes
+sleeve on,Baxter,small,straight,446105,0,0.0,11.14,300,,11.14,0.0,male,38.7,259,,tubes
+sleeve on,Baxter,small,"straight, waits",446105,0,0.0,9.77,300,,9.77,0.0,male,38.7,237,,tubes
+sleeve on,Baxter,small,nothing,446015,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,Baxter,small,straight,446015,0,0.582,7.44,300,,7.44,0.0,male,38.7,232,,tubes
+sleeve on,Baxter,small,"straight, waits",446015,0,0.582,7.44,300,,7.44,0.0,male,38.7,232,,tubes
+sleeve on,Baxter,small,script,446015,1,0.894,9.39,300,,9.39,0.0,male,38.7,211,,tubes
+sleeve on,Baxter,small,"script, exact arm",446015,1,0.668,1.86,300,,1.86,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,small,"script, no force",446015,1,0.894,9.39,300,,9.39,0.0,male,38.7,211,,tubes
+sleeve on,Baxter,small,"script, turns at the elbow",446015,1,0.858,9.94,300,,9.94,0.0,male,38.7,214,,tubes
+sleeve on,Baxter,small,"script, links free",446015,1,0.894,9.39,300,,9.39,0.0,male,38.7,211,,tubes
+sleeve on,Baxter,small,"script, no longer pull",446015,0,0.595,6.44,300,,6.44,0.0,male,38.7,183,,tubes
+sleeve on,Baxter,small,"script, no sway",446015,1,0.689,9.13,300,,9.13,0.0,male,38.7,296,,tubes
+sleeve on,Baxter,small,"script, blind to the elbow",446015,1,0.894,9.39,300,,9.39,0.0,male,38.7,211,,tubes
+sleeve on,Baxter,small,nothing,446045,0,0.0,0.03,300,,0.03,0.0,female,31.9,3,,tubes
+sleeve on,Jaco,small,nothing,446016,0,0.0,0.01,300,,0.01,0.0,female,31.9,18,,tubes
+sleeve on,Jaco,small,straight,446016,1,0.864,4.04,300,,4.04,0.0,female,31.9,182,,tubes
+sleeve on,Jaco,small,"straight, waits",446016,1,0.864,4.04,300,,4.04,0.0,female,31.9,182,,tubes
+sleeve on,Jaco,small,script,446016,1,0.683,1.19,300,,1.19,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, exact arm",446016,1,0.674,1.2,300,,1.2,0.0,female,31.9,143,,tubes
+sleeve on,Jaco,small,"script, no force",446016,1,0.683,1.19,300,,1.19,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, turns at the elbow",446016,1,0.684,1.04,300,,1.04,0.0,female,31.9,143,,tubes
+sleeve on,Jaco,small,"script, links free",446016,1,0.683,1.19,300,,1.19,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, no longer pull",446016,1,0.683,1.19,300,,1.19,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, no sway",446016,1,0.668,1.11,300,,1.11,0.0,female,31.9,140,,tubes
+sleeve on,Jaco,small,"script, blind to the elbow",446016,1,0.683,1.19,300,,1.19,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,nothing,446046,0,0.0,0.04,300,,0.04,0.0,male,38.7,5,,tubes
+sleeve on,Jaco,small,"script, exact arm",446136,1,0.741,2.66,300,,2.66,0.0,female,31.9,115,,tubes
+sleeve on,Jaco,small,"script, no force",446136,1,0.677,2.17,300,,2.17,0.0,female,31.9,113,,tubes
+sleeve on,Jaco,small,"script, turns at the elbow",446136,1,0.664,0.68,300,,0.68,0.0,female,31.9,154,,tubes
+sleeve on,Jaco,small,"script, links free",446136,1,0.676,2.2,300,,2.2,0.0,female,31.9,124,,tubes
+sleeve on,Jaco,small,"script, no longer pull",446136,1,0.677,2.17,300,,2.17,0.0,female,31.9,113,,tubes
+sleeve on,Jaco,small,"script, no sway",446136,1,0.682,2.04,300,,2.04,0.0,female,31.9,111,,tubes
+sleeve on,Jaco,small,"script, blind to the elbow",446136,1,0.677,2.17,300,,2.17,0.0,female,31.9,113,,tubes
+sleeve on,Jaco,small,straight,446046,0,0.568,7.09,300,,7.09,0.0,male,38.7,240,,tubes
+sleeve on,Jaco,small,"straight, waits",446046,0,0.568,7.09,300,,7.09,0.0,male,38.7,240,,tubes
+sleeve on,Jaco,small,script,446046,1,0.688,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,"script, exact arm",446046,1,0.673,3.55,300,,3.55,0.0,male,38.7,125,,tubes
+sleeve on,Jaco,small,"script, no force",446046,1,0.688,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,"script, turns at the elbow",446046,1,0.683,1.01,300,,1.01,0.0,male,38.7,160,,tubes
+sleeve on,Jaco,small,"script, links free",446046,1,0.688,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,"script, no longer pull",446046,1,0.688,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,"script, no sway",446046,1,0.694,3.31,300,,3.31,0.0,male,38.7,157,,tubes
+sleeve on,Jaco,small,"script, blind to the elbow",446046,1,0.688,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,nothing,446076,0,0.0,0.0,300,,0.0,0.0,female,31.9,0,,tubes
+sleeve on,Jaco,small,straight,446076,1,0.809,2.49,300,,2.49,0.0,female,31.9,155,,tubes
+sleeve on,PR2,small,nothing,446017,0,0.0,0.06,300,,0.06,0.0,female,31.9,3,,tubes
+sleeve on,PR2,small,straight,446017,1,0.68,0.83,300,,0.83,0.0,female,31.9,156,,tubes
+sleeve on,PR2,small,"straight, waits",446017,1,0.68,0.83,300,,0.83,0.0,female,31.9,156,,tubes
+sleeve on,PR2,small,script,446017,1,0.675,2.8,300,,2.8,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, exact arm",446017,1,0.713,3.09,300,,3.09,0.0,female,31.9,125,,tubes
+sleeve on,PR2,small,"script, no force",446017,1,0.675,2.8,300,,2.8,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, turns at the elbow",446017,1,0.705,0.7,300,,0.7,0.0,female,31.9,162,,tubes
+sleeve on,PR2,small,"script, links free",446017,1,0.675,2.8,300,,2.8,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, no longer pull",446017,1,0.675,2.8,300,,2.8,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, no sway",446017,1,0.681,2.4,300,,2.4,0.0,female,31.9,115,,tubes
+sleeve on,PR2,small,"script, blind to the elbow",446017,1,0.675,2.8,300,,2.8,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,nothing,446047,0,0.0,0.0,300,,0.0,0.0,female,31.9,0,,tubes
+sleeve on,Jaco,small,"straight, waits",446076,1,0.809,2.49,300,,2.49,0.0,female,31.9,155,,tubes
+sleeve on,Jaco,small,script,446076,1,0.695,1.31,300,,1.31,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, exact arm",446076,1,0.672,0.88,300,,0.88,0.0,female,31.9,113,,tubes
+sleeve on,Jaco,small,"script, no force",446076,1,0.695,1.31,300,,1.31,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, turns at the elbow",446076,1,0.664,0.79,300,,0.79,0.0,female,31.9,143,,tubes
+sleeve on,Jaco,small,"script, links free",446076,1,0.694,1.31,300,,1.31,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, no longer pull",446076,1,0.695,1.31,300,,1.31,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,"script, no sway",446076,1,0.672,1.09,300,,1.09,0.0,female,31.9,134,,tubes
+sleeve on,Jaco,small,"script, blind to the elbow",446076,1,0.695,1.31,300,,1.31,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,nothing,446106,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,Jaco,small,straight,446106,1,0.693,1.15,300,,1.15,0.0,male,38.7,161,,tubes
+sleeve on,Jaco,small,"straight, waits",446106,1,0.693,1.15,300,,1.15,0.0,male,38.7,161,,tubes
+sleeve on,Baxter,small,script,446105,1,0.939,9.21,300,,9.21,0.0,male,38.7,195,,tubes
+sleeve on,Baxter,small,"script, exact arm",446105,1,0.978,6.72,300,,6.72,0.0,male,38.7,116,,tubes
+sleeve on,Baxter,small,"script, no force",446105,0,1.006,10.48,300,,10.48,0.0,male,38.7,184,,tubes
+sleeve on,Baxter,small,"script, turns at the elbow",446105,0,0.522,10.04,300,,10.04,0.0,male,38.7,253,,tubes
+sleeve on,Baxter,small,"script, links free",446105,1,0.939,9.21,300,,9.21,0.0,male,38.7,195,,tubes
+sleeve on,Baxter,small,"script, no longer pull",446105,1,0.906,8.14,300,,8.14,0.0,male,38.7,185,,tubes
+sleeve on,Baxter,small,"script, no sway",446105,1,0.675,9.17,300,,9.17,0.0,male,38.7,193,,tubes
+sleeve on,Baxter,small,"script, blind to the elbow",446105,1,1.066,9.67,300,,9.67,0.0,male,38.7,195,,tubes
+sleeve on,Baxter,small,nothing,446135,0,0.0,0.02,300,,0.02,0.0,female,31.9,13,,tubes
+sleeve on,Baxter,small,straight,446135,1,0.713,0.43,300,,0.43,0.0,female,31.9,109,,tubes
+sleeve on,Baxter,small,"straight, waits",446135,1,0.713,0.43,300,,0.43,0.0,female,31.9,109,,tubes
+sleeve on,Baxter,small,script,446135,1,0.682,2.51,300,,2.51,0.0,female,31.9,113,,tubes
+sleeve on,PR2,small,straight,446047,0,0.0,0.51,300,,0.51,0.0,female,31.9,94,,tubes
+sleeve on,PR2,small,"straight, waits",446047,0,0.0,0.51,300,,0.51,0.0,female,31.9,94,,tubes
+sleeve on,PR2,small,script,446047,1,0.663,1.67,300,,1.67,0.0,female,31.9,114,,tubes
+sleeve on,PR2,small,"script, exact arm",446047,1,0.687,1.2,300,,1.2,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, no force",446047,1,0.663,1.67,300,,1.67,0.0,female,31.9,114,,tubes
+sleeve on,PR2,small,"script, turns at the elbow",446047,1,0.684,1.04,300,,1.04,0.0,female,31.9,153,,tubes
+sleeve on,PR2,small,"script, links free",446047,1,0.663,1.67,300,,1.67,0.0,female,31.9,114,,tubes
+sleeve on,PR2,small,"script, no longer pull",446047,1,0.663,1.67,300,,1.67,0.0,female,31.9,114,,tubes
+sleeve on,PR2,small,"script, no sway",446047,1,0.683,1.58,300,,1.58,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,"script, blind to the elbow",446047,1,0.663,1.67,300,,1.67,0.0,female,31.9,114,,tubes
+sleeve on,PR2,small,nothing,446077,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,PR2,small,straight,446077,0,0.565,8.25,300,,8.25,0.0,male,38.7,204,,tubes
+sleeve on,Jaco,small,script,446106,1,0.681,2.22,300,,2.22,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,"script, exact arm",446106,1,0.702,1.86,300,,1.86,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,"script, no force",446106,1,0.681,2.22,300,,2.22,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,"script, turns at the elbow",446106,1,0.722,2.07,300,,2.07,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,"script, links free",446106,1,0.706,2.22,300,,2.22,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,"script, no longer pull",446106,1,0.681,2.22,300,,2.22,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,"script, no sway",446106,1,0.707,2.15,300,,2.15,0.0,male,38.7,111,,tubes
+sleeve on,Jaco,small,"script, blind to the elbow",446106,1,0.681,2.22,300,,2.22,0.0,male,38.7,123,,tubes
+sleeve on,Jaco,small,nothing,446136,0,0.0,0.02,300,,0.02,0.0,female,31.9,14,,tubes
+sleeve on,Jaco,small,straight,446136,0,0.851,37.58,300,,4.37,33.31,female,31.9,183,,tubes
+sleeve on,Jaco,small,"straight, waits",446136,0,0.851,37.58,300,,4.37,33.31,female,31.9,183,,tubes
+sleeve on,Jaco,small,script,446136,1,0.677,2.17,300,,2.17,0.0,female,31.9,113,,tubes
+sleeve on,PR2,small,"script, exact arm",446137,1,0.695,2.06,300,,2.06,0.0,female,31.9,123,,tubes
+sleeve on,PR2,small,"script, no force",446137,1,0.675,1.55,300,,1.55,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, turns at the elbow",446137,1,0.678,0.73,300,,0.73,0.0,female,31.9,153,,tubes
+sleeve on,PR2,small,"script, links free",446137,1,0.675,1.55,300,,1.55,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, no longer pull",446137,1,0.675,1.55,300,,1.55,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"script, no sway",446137,1,0.672,1.49,300,,1.49,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,"script, blind to the elbow",446137,1,0.675,1.55,300,,1.55,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,script,446107,1,0.683,1.14,300,,1.14,0.0,female,31.9,143,,tubes
+sleeve on,PR2,small,"script, exact arm",446107,1,0.678,1.06,300,,1.06,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,"script, no force",446107,1,0.683,1.14,300,,1.14,0.0,female,31.9,143,,tubes
+sleeve on,PR2,small,"script, turns at the elbow",446107,1,0.899,4.29,300,,4.29,0.0,female,31.9,193,,tubes
+sleeve on,PR2,small,"script, links free",446107,1,0.683,1.14,300,,1.14,0.0,female,31.9,143,,tubes
+sleeve on,PR2,small,"script, no longer pull",446107,1,0.683,1.14,300,,1.14,0.0,female,31.9,143,,tubes
+sleeve on,PR2,small,"script, no sway",446107,1,0.68,1.19,300,,1.19,0.0,female,31.9,144,,tubes
+sleeve on,PR2,small,"script, blind to the elbow",446107,1,0.683,1.14,300,,1.14,0.0,female,31.9,143,,tubes
+sleeve on,PR2,small,nothing,446137,0,0.0,0.02,300,,0.02,0.0,female,31.9,3,,tubes
+sleeve on,PR2,small,straight,446137,1,0.633,4.11,300,,4.11,0.0,female,31.9,250,,tubes
+sleeve on,PR2,small,"straight, waits",446137,1,0.633,4.11,300,,4.11,0.0,female,31.9,250,,tubes
+sleeve on,PR2,small,script,446137,1,0.675,1.55,300,,1.55,0.0,female,31.9,124,,tubes
+sleeve on,PR2,small,"straight, waits",446077,0,0.565,8.25,300,,8.25,0.0,male,38.7,204,,tubes
+sleeve on,PR2,small,script,446077,1,0.684,1.79,300,,1.79,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,"script, exact arm",446077,1,0.701,1.94,300,,1.94,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,"script, no force",446077,1,0.684,1.79,300,,1.79,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,"script, turns at the elbow",446077,1,0.668,0.7,300,,0.7,0.0,male,38.7,155,,tubes
+sleeve on,PR2,small,"script, links free",446077,1,0.684,1.79,300,,1.79,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,"script, no longer pull",446077,1,0.684,1.79,300,,1.79,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,"script, no sway",446077,1,0.708,1.51,300,,1.51,0.0,male,38.7,112,,tubes
+sleeve on,PR2,small,"script, blind to the elbow",446077,1,0.684,1.79,300,,1.79,0.0,male,38.7,125,,tubes
+sleeve on,PR2,small,nothing,446107,0,0.0,0.0,300,,0.0,0.0,female,31.9,0,,tubes
+sleeve on,PR2,small,straight,446107,0,0.0,9.69,300,,9.69,0.0,female,31.9,169,,tubes
+sleeve on,PR2,small,"straight, waits",446107,0,0.0,9.69,300,,9.69,0.0,female,31.9,169,,tubes
+sleeve on,Sawyer,small,nothing,446019,0,0.0,0.04,300,,0.04,0.0,male,38.7,5,,tubes
+sleeve on,Sawyer,small,straight,446019,0,0.0,11.06,300,,11.06,0.0,male,38.7,148,,tubes
+sleeve on,Sawyer,small,"straight, waits",446019,0,0.0,9.2,300,,9.2,0.0,male,38.7,230,,tubes
+sleeve on,Sawyer,small,script,446019,1,0.658,1.52,300,,1.52,0.0,male,38.7,114,,tubes
+sleeve on,Sawyer,small,"script, exact arm",446019,1,0.719,3.11,300,,3.11,0.0,male,38.7,143,,tubes
+sleeve on,Sawyer,small,"script, no force",446019,1,0.658,1.52,300,,1.52,0.0,male,38.7,114,,tubes
+sleeve on,Sawyer,small,"script, turns at the elbow",446019,0,0.552,9.38,300,,9.38,0.0,male,38.7,194,,tubes
+sleeve on,Sawyer,small,"script, links free",446019,1,0.658,1.52,300,,1.52,0.0,male,38.7,114,,tubes
+sleeve on,Sawyer,small,"script, no longer pull",446019,1,0.658,1.52,300,,1.52,0.0,male,38.7,114,,tubes
+sleeve on,Sawyer,small,"script, no sway",446019,1,0.683,1.51,300,,1.51,0.0,male,38.7,111,,tubes
+sleeve on,Sawyer,small,"script, blind to the elbow",446019,1,0.658,1.52,300,,1.52,0.0,male,38.7,114,,tubes
+sleeve on,Sawyer,small,nothing,446049,0,0.0,0.0,300,,0.0,0.0,male,38.7,45,,tubes
+sleeve on,Panda,small,nothing,446018,0,0.0,0.05,300,,0.05,0.0,male,38.7,5,,tubes
+sleeve on,Panda,small,straight,446018,0,0.508,6.49,300,,6.49,0.0,male,38.7,249,,tubes
+sleeve on,Panda,small,"straight, waits",446018,0,0.508,6.49,300,,6.49,0.0,male,38.7,249,,tubes
+sleeve on,Panda,small,script,446018,1,0.684,2.04,300,,2.04,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,"script, exact arm",446018,1,0.667,1.52,300,,1.52,0.0,male,38.7,113,,tubes
+sleeve on,Panda,small,"script, no force",446018,1,0.684,2.04,300,,2.04,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,"script, turns at the elbow",446018,1,0.907,9.23,300,,9.23,0.0,male,38.7,203,,tubes
+sleeve on,Panda,small,"script, links free",446018,1,0.676,1.94,300,,1.94,0.0,male,38.7,153,,tubes
+sleeve on,Panda,small,"script, no longer pull",446018,1,0.684,2.04,300,,2.04,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,"script, no sway",446018,1,0.672,2.4,300,,2.4,0.0,male,38.7,156,,tubes
+sleeve on,Panda,small,"script, blind to the elbow",446018,1,0.684,2.04,300,,2.04,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,nothing,446048,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,Panda,small,"straight, waits",446078,0,0.612,37.53,300,,8.06,31.28,male,38.7,236,,tubes
+sleeve on,Panda,small,script,446078,1,0.684,1.51,300,,1.51,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,"script, exact arm",446078,1,0.676,1.33,300,,1.33,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,"script, no force",446078,1,0.684,1.51,300,,1.51,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,"script, turns at the elbow",446078,1,0.687,1.02,300,,1.02,0.0,male,38.7,153,,tubes
+sleeve on,Panda,small,"script, links free",446078,0,0.668,25.56,300,,1.65,24.88,male,38.7,147,,tubes
+sleeve on,Panda,small,"script, no longer pull",446078,1,0.684,1.51,300,,1.51,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,"script, no sway",446078,1,0.669,1.44,300,,1.44,0.0,male,38.7,112,,tubes
+sleeve on,Panda,small,"script, blind to the elbow",446078,1,0.684,1.51,300,,1.51,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,nothing,446108,0,0.0,0.02,300,,0.02,0.0,male,38.7,2,,tubes
+sleeve on,Panda,small,straight,446108,1,0.686,0.99,300,,0.99,0.0,male,38.7,153,,tubes
+sleeve on,Panda,small,"straight, waits",446108,1,0.686,0.99,300,,0.99,0.0,male,38.7,153,,tubes
+sleeve on,Panda,small,"script, exact arm",446138,1,0.669,1.11,300,,1.11,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,"script, no force",446138,1,0.676,1.74,300,,1.74,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,"script, turns at the elbow",446138,1,0.684,0.9,300,,0.9,0.0,female,31.9,153,,tubes
+sleeve on,Panda,small,"script, links free",446138,1,0.667,1.73,300,,1.73,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,"script, no longer pull",446138,1,0.676,1.74,300,,1.74,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,"script, no sway",446138,1,0.694,1.7,300,,1.7,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,"script, blind to the elbow",446138,1,0.676,1.74,300,,1.74,0.0,female,31.9,112,,tubes
+sleeve on,Panda,small,straight,446048,0,0.826,65.56,300,,6.14,61.76,male,38.7,149,,tubes
+sleeve on,Panda,small,"straight, waits",446048,0,0.826,65.56,300,,6.14,61.76,male,38.7,149,,tubes
+sleeve on,Panda,small,script,446048,0,0.662,78.29,300,,1.61,77.06,male,38.7,111,,tubes
+sleeve on,Panda,small,"script, exact arm",446048,0,0.696,73.88,300,,1.84,72.46,male,38.7,111,,tubes
+sleeve on,Panda,small,"script, no force",446048,0,0.662,78.29,300,,1.61,77.06,male,38.7,111,,tubes
+sleeve on,Panda,small,"script, turns at the elbow",446048,1,0.654,0.72,300,,0.72,0.0,male,38.7,155,,tubes
+sleeve on,Panda,small,"script, links free",446048,0,0.709,56.18,300,,2.15,55.21,male,38.7,299,,tubes
+sleeve on,Panda,small,"script, no longer pull",446048,0,0.662,78.29,300,,1.61,77.06,male,38.7,111,,tubes
+sleeve on,Panda,small,"script, no sway",446048,0,0.681,78.29,300,,1.43,77.06,male,38.7,111,,tubes
+sleeve on,Panda,small,"script, blind to the elbow",446048,0,0.662,78.29,300,,1.61,77.06,male,38.7,111,,tubes
+sleeve on,Panda,small,nothing,446078,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,Panda,small,straight,446078,0,0.612,37.53,300,,8.06,31.28,male,38.7,236,,tubes
+sleeve on,Panda,small,script,446108,1,0.711,4.6,300,,4.6,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,"script, exact arm",446108,1,0.68,3.93,300,,3.93,0.0,male,38.7,115,,tubes
+sleeve on,Panda,small,"script, no force",446108,1,0.711,4.6,300,,4.6,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,"script, turns at the elbow",446108,1,0.68,1.82,300,,1.82,0.0,male,38.7,144,,tubes
+sleeve on,Panda,small,"script, links free",446108,1,0.713,4.4,300,,4.4,0.0,male,38.7,123,,tubes
+sleeve on,Panda,small,"script, no longer pull",446108,1,0.711,4.6,300,,4.6,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,"script, no sway",446108,1,0.679,4.42,300,,4.42,0.0,male,38.7,113,,tubes
+sleeve on,Panda,small,"script, blind to the elbow",446108,1,0.711,4.6,300,,4.6,0.0,male,38.7,124,,tubes
+sleeve on,Panda,small,nothing,446138,0,0.0,0.0,300,,0.0,0.0,female,31.9,0,,tubes
+sleeve on,Panda,small,straight,446138,1,0.803,2.68,300,,2.68,0.0,female,31.9,166,,tubes
+sleeve on,Panda,small,"straight, waits",446138,1,0.803,2.68,300,,2.68,0.0,female,31.9,166,,tubes
+sleeve on,Panda,small,script,446138,1,0.676,1.74,300,,1.74,0.0,female,31.9,112,,tubes
+sleeve on,Sawyer,small,"script, exact arm",446139,1,0.669,3.54,300,,3.54,0.0,male,38.7,134,,tubes
+sleeve on,Sawyer,small,"script, no force",446139,1,0.708,3.1,300,,3.1,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, turns at the elbow",446139,1,0.725,3.38,300,,3.38,0.0,male,38.7,155,,tubes
+sleeve on,Sawyer,small,"script, links free",446139,1,0.709,3.31,300,,3.31,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no longer pull",446139,1,0.708,3.1,300,,3.1,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no sway",446139,1,0.7,2.95,300,,2.95,0.0,male,38.7,111,,tubes
+sleeve on,Sawyer,small,"script, blind to the elbow",446139,1,0.708,3.1,300,,3.1,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,straight,446049,1,0.613,7.65,300,,7.65,0.0,male,38.7,233,,tubes
+sleeve on,Sawyer,small,"straight, waits",446049,1,0.613,7.65,300,,7.65,0.0,male,38.7,233,,tubes
+sleeve on,Sawyer,small,script,446049,1,0.683,2.55,300,,2.55,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, exact arm",446049,1,0.708,1.92,300,,1.92,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no force",446049,1,0.683,2.55,300,,2.55,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, turns at the elbow",446049,1,0.978,8.36,300,,8.36,0.0,male,38.7,238,,tubes
+sleeve on,Sawyer,small,"script, links free",446049,1,0.683,2.55,300,,2.55,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no longer pull",446049,1,0.683,2.55,300,,2.55,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no sway",446049,1,0.682,2.03,300,,2.03,0.0,male,38.7,112,,tubes
+sleeve on,Sawyer,small,"script, blind to the elbow",446049,1,0.683,2.55,300,,2.55,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,nothing,446079,0,0.0,0.0,300,,0.0,0.0,male,38.7,0,,tubes
+sleeve on,Sawyer,small,straight,446079,0,0.565,8.72,300,,8.72,0.0,male,38.7,277,,tubes
+sleeve on,Sawyer,small,"straight, waits",446079,0,0.565,8.72,300,,8.72,0.0,male,38.7,277,,tubes
+sleeve on,Sawyer,small,script,446079,1,0.881,5.08,300,,5.08,0.0,male,38.7,166,,tubes
+sleeve on,Sawyer,small,"script, exact arm",446079,1,0.672,1.91,300,,1.91,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no force",446079,1,0.881,5.08,300,,5.08,0.0,male,38.7,166,,tubes
+sleeve on,Sawyer,small,"script, turns at the elbow",446079,1,0.883,9.86,300,,9.86,0.0,male,38.7,186,,tubes
+sleeve on,Sawyer,small,"script, links free",446079,1,0.881,5.08,300,,5.08,0.0,male,38.7,166,,tubes
+sleeve on,Sawyer,small,"script, no longer pull",446079,1,0.84,5.08,300,,5.08,0.0,male,38.7,166,,tubes
+sleeve on,Sawyer,small,"script, no sway",446079,1,0.923,5.66,300,,5.66,0.0,male,38.7,173,,tubes
+sleeve on,Sawyer,small,"script, blind to the elbow",446079,1,0.881,5.08,300,,5.08,0.0,male,38.7,166,,tubes
+sleeve on,Sawyer,small,nothing,446109,0,0.0,0.04,300,,0.04,0.0,male,38.7,183,,tubes
+sleeve on,Sawyer,small,straight,446109,1,0.712,0.84,300,,0.84,0.0,male,38.7,156,,tubes
+sleeve on,Sawyer,small,"straight, waits",446109,1,0.712,0.84,300,,0.84,0.0,male,38.7,156,,tubes
+sleeve on,Baxter,large,nothing,446020,0,0.0,0.11,300,,0.11,0.0,female,39.1,4,,tubes
+sleeve on,Baxter,large,straight,446020,1,0.671,0.94,300,,0.94,0.0,female,39.1,134,,tubes
+sleeve on,Baxter,large,"straight, waits",446020,1,0.671,0.94,300,,0.94,0.0,female,39.1,134,,tubes
+sleeve on,Baxter,large,script,446020,1,0.698,5.18,300,,5.18,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, exact arm",446020,1,0.669,4.32,300,,4.32,0.0,female,39.1,135,,tubes
+sleeve on,Baxter,large,"script, no force",446020,1,0.698,5.18,300,,5.18,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, turns at the elbow",446020,1,0.663,1.72,300,,1.72,0.0,female,39.1,134,,tubes
+sleeve on,Baxter,large,"script, links free",446020,1,0.698,4.97,300,,4.97,0.0,female,39.1,115,,tubes
+sleeve on,Baxter,large,"script, no longer pull",446020,1,0.698,5.18,300,,5.18,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no sway",446020,1,0.694,4.63,300,,4.63,0.0,female,39.1,116,,tubes
+sleeve on,Baxter,large,"script, blind to the elbow",446020,1,0.698,5.18,300,,5.18,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,nothing,446050,0,0.0,0.01,300,,0.01,0.0,female,39.1,41,,tubes
+sleeve on,Sawyer,small,script,446109,1,0.691,4.4,300,,4.4,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, exact arm",446109,1,0.723,3.35,300,,3.35,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no force",446109,1,0.691,4.4,300,,4.4,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, turns at the elbow",446109,1,0.698,1.06,300,,1.06,0.0,male,38.7,154,,tubes
+sleeve on,Sawyer,small,"script, links free",446109,1,0.689,4.01,300,,4.01,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no longer pull",446109,1,0.691,4.4,300,,4.4,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,"script, no sway",446109,1,0.696,3.76,300,,3.76,0.0,male,38.7,118,,tubes
+sleeve on,Sawyer,small,"script, blind to the elbow",446109,1,0.691,4.4,300,,4.4,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,nothing,446139,0,0.0,0.05,300,,0.05,0.0,male,38.7,4,,tubes
+sleeve on,Sawyer,small,straight,446139,1,0.616,5.82,300,,5.82,0.0,male,38.7,180,,tubes
+sleeve on,Sawyer,small,"straight, waits",446139,1,0.616,5.82,300,,5.82,0.0,male,38.7,180,,tubes
+sleeve on,Sawyer,small,script,446139,1,0.708,3.1,300,,3.1,0.0,male,38.7,124,,tubes
+sleeve on,Baxter,large,"straight, waits",446080,1,0.695,8.33,300,,8.33,0.0,female,39.1,111,,tubes
+sleeve on,Baxter,large,script,446080,0,0.733,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,"script, exact arm",446080,1,0.69,3.81,300,,3.81,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no force",446080,0,0.707,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,"script, turns at the elbow",446080,1,0.698,1.52,300,,1.52,0.0,female,39.1,134,,tubes
+sleeve on,Baxter,large,"script, links free",446080,0,0.733,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,"script, no longer pull",446080,0,0.733,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,"script, no sway",446080,0,0.724,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,"script, blind to the elbow",446080,0,0.733,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,nothing,446110,0,0.0,0.02,300,,0.02,0.0,male,47.3,5,,tubes
+sleeve on,Baxter,large,straight,446110,0,0.0,0.38,300,,0.38,0.0,male,47.3,81,,tubes
+sleeve on,Baxter,large,"straight, waits",446110,0,0.0,0.38,300,,0.38,0.0,male,47.3,81,,tubes
+sleeve on,Baxter,large,straight,446050,1,0.667,0.9,300,,0.9,0.0,female,39.1,136,,tubes
+sleeve on,Baxter,large,"straight, waits",446050,1,0.667,0.9,300,,0.9,0.0,female,39.1,136,,tubes
+sleeve on,Baxter,large,script,446050,1,0.683,3.72,300,,3.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, exact arm",446050,1,0.69,3.8,300,,3.8,0.0,female,39.1,115,,tubes
+sleeve on,Baxter,large,"script, no force",446050,1,0.683,3.72,300,,3.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, turns at the elbow",446050,1,0.799,5.94,300,,5.94,0.0,female,39.1,164,,tubes
+sleeve on,Baxter,large,"script, links free",446050,1,0.683,3.72,300,,3.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no longer pull",446050,1,0.683,3.72,300,,3.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no sway",446050,1,0.688,3.07,300,,3.07,0.0,female,39.1,113,,tubes
+sleeve on,Baxter,large,"script, blind to the elbow",446050,1,0.683,3.72,300,,3.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,nothing,446080,0,0.0,0.06,300,,0.06,0.0,female,39.1,3,,tubes
+sleeve on,Baxter,large,straight,446080,1,0.695,8.1,300,,8.1,0.0,female,39.1,109,,tubes
+sleeve on,Baxter,large,"script, exact arm",446140,1,0.678,2.72,300,,2.72,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no force",446140,1,0.681,2.8,300,,2.8,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, turns at the elbow",446140,1,0.765,4.4,300,,4.4,0.0,female,39.1,155,,tubes
+sleeve on,Baxter,large,"script, links free",446140,1,0.681,2.8,300,,2.8,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no longer pull",446140,1,0.681,2.8,300,,2.8,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,"script, no sway",446140,1,0.675,2.12,300,,2.12,0.0,female,39.1,125,,tubes
+sleeve on,Baxter,large,"script, blind to the elbow",446140,1,0.681,2.8,300,,2.8,0.0,female,39.1,124,,tubes
+sleeve on,Baxter,large,script,446110,1,0.838,9.1,300,,9.1,0.0,male,47.3,183,,tubes
+sleeve on,Baxter,large,"script, exact arm",446110,1,0.691,5.71,300,,5.71,0.0,male,47.3,143,,tubes
+sleeve on,Baxter,large,"script, no force",446110,1,0.986,9.87,300,,9.87,0.0,male,47.3,173,,tubes
+sleeve on,Baxter,large,"script, turns at the elbow",446110,0,0.0,9.28,300,,9.28,0.0,male,47.3,225,,tubes
+sleeve on,Baxter,large,"script, links free",446110,1,0.838,9.1,300,,9.1,0.0,male,47.3,183,,tubes
+sleeve on,Baxter,large,"script, no longer pull",446110,1,0.838,9.1,300,,9.1,0.0,male,47.3,183,,tubes
+sleeve on,Baxter,large,"script, no sway",446110,0,0.528,8.77,300,,8.77,0.0,male,47.3,166,,tubes
+sleeve on,Baxter,large,"script, blind to the elbow",446110,1,0.874,9.03,300,,9.03,0.0,male,47.3,183,,tubes
+sleeve on,Baxter,large,nothing,446140,0,0.0,0.01,300,,0.01,0.0,female,39.1,1,,tubes
+sleeve on,Baxter,large,straight,446140,1,0.823,5.14,300,,5.14,0.0,female,39.1,160,,tubes
+sleeve on,Baxter,large,"straight, waits",446140,1,0.823,5.14,300,,5.14,0.0,female,39.1,160,,tubes
+sleeve on,Baxter,large,script,446140,1,0.681,2.8,300,,2.8,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,straight,446051,1,0.893,7.81,300,,7.81,0.0,female,39.1,213,,tubes
+sleeve on,Jaco,large,"straight, waits",446051,1,0.893,7.81,300,,7.81,0.0,female,39.1,213,,tubes
+sleeve on,Jaco,large,script,446051,1,0.677,2.35,300,,2.35,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,"script, exact arm",446051,1,0.669,1.71,300,,1.71,0.0,female,39.1,112,,tubes
+sleeve on,Jaco,large,"script, no force",446051,1,0.677,2.35,300,,2.35,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,"script, turns at the elbow",446051,1,0.683,0.9,300,,0.9,0.0,female,39.1,153,,tubes
+sleeve on,Jaco,large,"script, links free",446051,1,0.707,2.25,300,,2.25,0.0,female,39.1,134,,tubes
+sleeve on,Jaco,large,"script, no longer pull",446051,1,0.677,2.35,300,,2.35,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,"script, no sway",446051,1,0.689,2.04,300,,2.04,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,"script, blind to the elbow",446051,1,0.677,2.35,300,,2.35,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,nothing,446081,0,0.0,0.05,300,,0.05,0.0,male,47.3,2,,tubes
+sleeve on,Jaco,large,straight,446081,1,0.836,5.51,300,,5.51,0.0,male,47.3,151,,tubes
+sleeve on,Jaco,large,"script, exact arm",446141,1,0.719,5.62,300,,5.62,0.0,male,47.3,133,,tubes
+sleeve on,Jaco,large,"script, no force",446141,1,0.678,4.55,300,,4.55,0.0,male,47.3,116,,tubes
+sleeve on,Jaco,large,"script, turns at the elbow",446141,1,0.686,1.33,300,,1.33,0.0,male,47.3,103,,tubes
+sleeve on,Jaco,large,"script, links free",446141,1,0.679,4.42,300,,4.42,0.0,male,47.3,114,,tubes
+sleeve on,Jaco,large,"script, no longer pull",446141,1,0.678,4.55,300,,4.55,0.0,male,47.3,116,,tubes
+sleeve on,Jaco,large,"script, no sway",446141,1,0.708,4.46,300,,4.46,0.0,male,47.3,118,,tubes
+sleeve on,Jaco,large,"script, blind to the elbow",446141,1,0.678,4.55,300,,4.55,0.0,male,47.3,116,,tubes
+sleeve on,Jaco,large,nothing,446021,0,0.0,0.16,300,,0.16,0.0,male,47.3,5,,tubes
+sleeve on,Jaco,large,straight,446021,0,0.709,66.11,300,,7.63,61.16,male,47.3,191,,tubes
+sleeve on,Jaco,large,"straight, waits",446021,0,0.709,66.11,300,,7.63,61.16,male,47.3,191,,tubes
+sleeve on,Jaco,large,script,446021,1,0.713,7.39,300,,7.39,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,"script, exact arm",446021,1,0.715,7.94,300,,7.94,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,"script, no force",446021,1,0.713,7.39,300,,7.39,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,"script, turns at the elbow",446021,1,0.672,4.55,300,,4.55,0.0,male,47.3,146,,tubes
+sleeve on,Jaco,large,"script, links free",446021,0,0.708,76.39,300,,7.28,73.74,male,47.3,167,,tubes
+sleeve on,Jaco,large,"script, no longer pull",446021,1,0.713,7.39,300,,7.39,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,"script, no sway",446021,1,0.713,7.27,300,,7.27,0.0,male,47.3,114,,tubes
+sleeve on,Jaco,large,"script, blind to the elbow",446021,1,0.713,7.39,300,,7.39,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,nothing,446051,0,0.0,0.06,300,,0.06,0.0,female,39.1,19,,tubes
+sleeve on,Jaco,large,"straight, waits",446081,1,0.836,5.51,300,,5.51,0.0,male,47.3,151,,tubes
+sleeve on,Jaco,large,script,446081,1,0.683,5.64,300,,5.64,0.0,male,47.3,145,,tubes
+sleeve on,Jaco,large,"script, exact arm",446081,1,0.695,4.2,300,,4.2,0.0,male,47.3,124,,tubes
+sleeve on,Jaco,large,"script, no force",446081,1,0.683,5.64,300,,5.64,0.0,male,47.3,145,,tubes
+sleeve on,Jaco,large,"script, turns at the elbow",446081,0,0.521,9.28,300,,9.28,0.0,male,47.3,205,,tubes
+sleeve on,Jaco,large,"script, links free",446081,1,0.661,5.93,300,,5.93,0.0,male,47.3,144,,tubes
+sleeve on,Jaco,large,"script, no longer pull",446081,1,0.683,5.64,300,,5.64,0.0,male,47.3,145,,tubes
+sleeve on,Jaco,large,"script, no sway",446081,1,0.703,5.85,300,,5.85,0.0,male,47.3,154,,tubes
+sleeve on,Jaco,large,"script, blind to the elbow",446081,1,0.683,5.64,300,,5.64,0.0,male,47.3,145,,tubes
+sleeve on,Jaco,large,nothing,446111,0,0.0,0.0,300,,0.0,0.0,female,39.1,67,,tubes
+sleeve on,Jaco,large,straight,446111,0,0.0,63.98,300,,12.65,53.86,female,39.1,157,,tubes
+sleeve on,Jaco,large,"straight, waits",446111,0,0.0,9.22,300,,9.22,0.0,female,39.1,279,,tubes
+sleeve on,PR2,large,straight,446052,0,0.852,10.44,300,,10.44,0.0,female,39.1,177,,tubes
+sleeve on,PR2,large,"straight, waits",446052,1,0.813,9.19,300,,9.19,0.0,female,39.1,243,,tubes
+sleeve on,PR2,large,script,446052,1,0.679,1.55,300,,1.55,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, exact arm",446052,1,0.699,2.59,300,,2.59,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,"script, no force",446052,1,0.679,1.55,300,,1.55,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, turns at the elbow",446052,1,0.698,1.34,300,,1.34,0.0,female,39.1,133,,tubes
+sleeve on,PR2,large,"script, links free",446052,1,0.679,1.55,300,,1.55,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, no longer pull",446052,1,0.679,1.55,300,,1.55,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, no sway",446052,1,0.68,1.29,300,,1.29,0.0,female,39.1,112,,tubes
+sleeve on,PR2,large,"script, blind to the elbow",446052,1,0.679,1.55,300,,1.55,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,nothing,446082,0,0.0,0.07,300,,0.07,0.0,male,47.3,4,,tubes
+sleeve on,PR2,large,straight,446082,0,0.697,25.29,300,,3.91,24.31,male,47.3,122,,tubes
+sleeve on,Jaco,large,script,446111,1,0.684,1.42,300,,1.42,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,"script, exact arm",446111,1,0.692,1.37,300,,1.37,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,"script, no force",446111,1,0.684,1.42,300,,1.42,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,"script, turns at the elbow",446111,1,0.669,1.78,300,,1.78,0.0,female,39.1,151,,tubes
+sleeve on,Jaco,large,"script, links free",446111,1,0.683,1.42,300,,1.42,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,"script, no longer pull",446111,1,0.684,1.42,300,,1.42,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,"script, no sway",446111,1,0.669,1.35,300,,1.35,0.0,female,39.1,111,,tubes
+sleeve on,Jaco,large,"script, blind to the elbow",446111,1,0.684,1.42,300,,1.42,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,nothing,446141,0,0.0,0.04,300,,0.04,0.0,male,47.3,5,,tubes
+sleeve on,Jaco,large,straight,446141,0,0.772,61.22,300,,13.11,59.79,male,47.3,281,,tubes
+sleeve on,Jaco,large,"straight, waits",446141,1,0.679,8.86,300,,8.86,0.0,male,47.3,162,,tubes
+sleeve on,Jaco,large,script,446141,1,0.678,4.55,300,,4.55,0.0,male,47.3,116,,tubes
+sleeve on,PR2,large,"straight, waits",446082,0,0.697,25.29,300,,3.91,24.31,male,47.3,122,,tubes
+sleeve on,PR2,large,script,446082,1,0.694,5.82,300,,5.82,0.0,male,47.3,133,,tubes
+sleeve on,PR2,large,"script, exact arm",446082,1,0.661,6.18,300,,6.18,0.0,male,47.3,154,,tubes
+sleeve on,PR2,large,"script, no force",446082,1,0.694,5.82,300,,5.82,0.0,male,47.3,133,,tubes
+sleeve on,PR2,large,"script, turns at the elbow",446082,1,0.805,9.33,300,,9.33,0.0,male,47.3,184,,tubes
+sleeve on,PR2,large,"script, links free",446082,0,0.691,29.44,300,,5.8,25.22,male,47.3,145,,tubes
+sleeve on,PR2,large,"script, no longer pull",446082,1,0.694,5.82,300,,5.82,0.0,male,47.3,133,,tubes
+sleeve on,PR2,large,"script, no sway",446082,1,0.695,5.6,300,,5.6,0.0,male,47.3,135,,tubes
+sleeve on,PR2,large,"script, blind to the elbow",446082,1,0.694,5.82,300,,5.82,0.0,male,47.3,133,,tubes
+sleeve on,PR2,large,nothing,446112,0,0.0,0.04,300,,0.04,0.0,female,39.1,5,,tubes
+sleeve on,PR2,large,straight,446112,0,0.0,11.52,300,,11.52,0.0,female,39.1,214,,tubes
+sleeve on,PR2,large,"straight, waits",446112,0,0.0,9.53,300,,9.53,0.0,female,39.1,193,,tubes
+sleeve on,PR2,large,"script, exact arm",446142,1,0.662,2.06,300,,2.06,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,"script, no force",446142,1,0.676,2.18,300,,2.18,0.0,female,39.1,134,,tubes
+sleeve on,PR2,large,"script, turns at the elbow",446142,1,0.954,8.61,300,,8.61,0.0,female,39.1,181,,tubes
+sleeve on,PR2,large,"script, links free",446142,1,0.676,2.18,300,,2.18,0.0,female,39.1,134,,tubes
+sleeve on,PR2,large,"script, no longer pull",446142,1,0.676,2.18,300,,2.18,0.0,female,39.1,134,,tubes
+sleeve on,PR2,large,"script, no sway",446142,1,0.697,1.76,300,,1.76,0.0,female,39.1,137,,tubes
+sleeve on,PR2,large,"script, blind to the elbow",446142,1,0.676,2.18,300,,2.18,0.0,female,39.1,134,,tubes
+sleeve on,PR2,large,nothing,446022,0,0.0,0.04,300,,0.04,0.0,female,39.1,4,,tubes
+sleeve on,PR2,large,straight,446022,0,0.507,7.33,300,,7.33,0.0,female,39.1,208,,tubes
+sleeve on,PR2,large,"straight, waits",446022,0,0.507,7.33,300,,7.33,0.0,female,39.1,208,,tubes
+sleeve on,PR2,large,script,446022,1,0.691,3.95,300,,3.95,0.0,female,39.1,145,,tubes
+sleeve on,PR2,large,"script, exact arm",446022,1,0.662,3.78,300,,3.78,0.0,female,39.1,144,,tubes
+sleeve on,PR2,large,"script, no force",446022,1,0.691,3.95,300,,3.95,0.0,female,39.1,145,,tubes
+sleeve on,PR2,large,"script, turns at the elbow",446022,1,0.703,1.43,300,,1.43,0.0,female,39.1,164,,tubes
+sleeve on,PR2,large,"script, links free",446022,1,0.692,4.18,300,,4.18,0.0,female,39.1,153,,tubes
+sleeve on,PR2,large,"script, no longer pull",446022,1,0.691,3.95,300,,3.95,0.0,female,39.1,145,,tubes
+sleeve on,PR2,large,"script, no sway",446022,1,0.696,4.37,300,,4.37,0.0,female,39.1,157,,tubes
+sleeve on,PR2,large,"script, blind to the elbow",446022,1,0.691,3.95,300,,3.95,0.0,female,39.1,145,,tubes
+sleeve on,PR2,large,nothing,446052,0,0.0,0.02,300,,0.02,0.0,female,39.1,10,,tubes
+sleeve on,PR2,large,script,446112,1,0.688,2.46,300,,2.46,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, exact arm",446112,1,0.682,1.62,300,,1.62,0.0,female,39.1,114,,tubes
+sleeve on,PR2,large,"script, no force",446112,1,0.688,2.46,300,,2.46,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, turns at the elbow",446112,0,0.0,9.36,300,,9.36,0.0,female,39.1,174,,tubes
+sleeve on,PR2,large,"script, links free",446112,1,0.69,2.37,300,,2.37,0.0,female,39.1,124,,tubes
+sleeve on,PR2,large,"script, no longer pull",446112,1,0.688,2.46,300,,2.46,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,"script, no sway",446112,1,0.686,2.11,300,,2.11,0.0,female,39.1,112,,tubes
+sleeve on,PR2,large,"script, blind to the elbow",446112,1,0.688,2.46,300,,2.46,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,nothing,446142,0,0.0,0.0,300,,0.0,0.0,female,39.1,0,,tubes
+sleeve on,PR2,large,straight,446142,1,0.865,5.55,300,,5.55,0.0,female,39.1,163,,tubes
+sleeve on,PR2,large,"straight, waits",446142,1,0.865,5.55,300,,5.55,0.0,female,39.1,163,,tubes
+sleeve on,PR2,large,script,446142,1,0.676,2.18,300,,2.18,0.0,female,39.1,134,,tubes
+sleeve on,Panda,large,nothing,446023,0,0.0,0.01,300,,0.01,0.0,female,39.1,13,,tubes
+sleeve on,Panda,large,straight,446023,1,0.685,5.65,300,,5.65,0.0,female,39.1,146,,tubes
+sleeve on,Panda,large,"straight, waits",446023,1,0.685,5.65,300,,5.65,0.0,female,39.1,146,,tubes
+sleeve on,Panda,large,script,446023,1,0.704,2.68,300,,2.68,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,"script, exact arm",446023,1,0.682,3.73,300,,3.73,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,"script, no force",446023,1,0.704,2.68,300,,2.68,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,"script, turns at the elbow",446023,1,0.669,0.78,300,,0.78,0.0,female,39.1,154,,tubes
+sleeve on,Panda,large,"script, links free",446023,0,0.66,65.13,300,,2.72,64.03,female,39.1,152,,tubes
+sleeve on,Panda,large,"script, no longer pull",446023,1,0.704,2.68,300,,2.68,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,"script, no sway",446023,1,0.686,2.46,300,,2.46,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,"script, blind to the elbow",446023,1,0.704,2.68,300,,2.68,0.0,female,39.1,125,,tubes
+sleeve on,Panda,large,nothing,446053,0,0.0,0.02,300,,0.02,0.0,female,39.1,19,,tubes
+sleeve on,Panda,large,script,446113,1,0.682,2.01,300,,2.01,0.0,female,39.1,159,,tubes
+sleeve on,Panda,large,"script, exact arm",446113,1,0.675,1.33,300,,1.33,0.0,female,39.1,114,,tubes
+sleeve on,Panda,large,"script, no force",446113,1,0.682,2.01,300,,2.01,0.0,female,39.1,159,,tubes
+sleeve on,Panda,large,"script, turns at the elbow",446113,1,0.848,9.17,300,,9.17,0.0,female,39.1,204,,tubes
+sleeve on,Panda,large,"script, links free",446113,0,0.678,55.85,300,,1.11,54.97,female,39.1,123,,tubes
+sleeve on,Panda,large,"script, no longer pull",446113,1,0.682,2.01,300,,2.01,0.0,female,39.1,159,,tubes
+sleeve on,Panda,large,"script, no sway",446113,1,0.675,1.13,300,,1.13,0.0,female,39.1,111,,tubes
+sleeve on,Panda,large,"script, blind to the elbow",446113,1,0.682,2.01,300,,2.01,0.0,female,39.1,159,,tubes
+sleeve on,Panda,large,nothing,446143,0,0.0,0.0,300,,0.0,0.0,female,39.1,0,,tubes
+sleeve on,Panda,large,straight,446143,0,0.0,51.65,300,,13.47,39.17,female,39.1,194,,tubes
+sleeve on,Panda,large,"straight, waits",446143,0,0.0,50.09,300,,11.33,39.17,female,39.1,174,,tubes
+sleeve on,Panda,large,script,446143,1,0.706,1.98,300,,1.98,0.0,female,39.1,113,,tubes
+sleeve on,Sawyer,large,nothing,446024,0,0.0,0.02,300,,0.02,0.0,female,39.1,5,,tubes
+sleeve on,Sawyer,large,straight,446024,0,0.778,18.33,300,,18.33,0.0,female,39.1,155,,tubes
+sleeve on,Sawyer,large,"straight, waits",446024,0,0.305,9.61,300,,9.61,0.0,female,39.1,149,,tubes
+sleeve on,Sawyer,large,script,446024,1,0.679,9.23,300,,9.23,0.0,female,39.1,158,,tubes
+sleeve on,Sawyer,large,"script, exact arm",446024,1,0.71,3.66,300,,3.66,0.0,female,39.1,159,,tubes
+sleeve on,Sawyer,large,"script, no force",446024,0,0.683,11.28,300,,11.28,0.0,female,39.1,160,,tubes
+sleeve on,Sawyer,large,"script, turns at the elbow",446024,1,0.652,8.03,300,,8.03,0.0,female,39.1,157,,tubes
+sleeve on,Sawyer,large,"script, links free",446024,0,0.708,21.33,300,,10.26,19.86,female,39.1,112,,tubes
+sleeve on,Sawyer,large,"script, no longer pull",446024,1,0.679,9.23,300,,9.23,0.0,female,39.1,158,,tubes
+sleeve on,Sawyer,large,"script, no sway",446024,1,0.696,7.32,300,,7.32,0.0,female,39.1,160,,tubes
+sleeve on,Sawyer,large,"script, blind to the elbow",446024,1,0.679,9.23,300,,9.23,0.0,female,39.1,158,,tubes
+sleeve on,Sawyer,large,nothing,446054,0,0.0,0.02,300,,0.02,0.0,female,39.1,4,,tubes
+sleeve on,Panda,large,straight,446053,0,0.864,102.32,300,,10.48,94.8,female,39.1,162,,tubes
+sleeve on,Panda,large,"straight, waits",446053,0,0.34,13.3,300,,13.3,0.0,female,39.1,163,,tubes
+sleeve on,Panda,large,script,446053,1,0.7,1.55,300,,1.55,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,"script, exact arm",446053,1,0.689,1.74,300,,1.74,0.0,female,39.1,114,,tubes
+sleeve on,Panda,large,"script, no force",446053,1,0.7,1.55,300,,1.55,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,"script, turns at the elbow",446053,1,0.659,1.69,300,,1.69,0.0,female,39.1,157,,tubes
+sleeve on,Panda,large,"script, links free",446053,0,0.667,106.66,300,,1.54,106.03,female,39.1,161,,tubes
+sleeve on,Panda,large,"script, no longer pull",446053,1,0.7,1.55,300,,1.55,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,"script, no sway",446053,1,0.711,1.52,300,,1.52,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,"script, blind to the elbow",446053,1,0.7,1.55,300,,1.55,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,nothing,446083,0,0.0,0.32,300,,0.32,0.0,male,47.3,7,,tubes
+sleeve on,Panda,large,straight,446083,1,0.729,5.59,300,,5.59,0.0,male,47.3,159,,tubes
+sleeve on,Sawyer,large,straight,446054,1,0.663,2.13,300,,2.13,0.0,female,39.1,158,,tubes
+sleeve on,Sawyer,large,"straight, waits",446054,1,0.663,2.13,300,,2.13,0.0,female,39.1,158,,tubes
+sleeve on,Sawyer,large,script,446054,0,0.685,16.81,300,,3.04,16.23,female,39.1,124,,tubes
+sleeve on,Sawyer,large,"script, exact arm",446054,0,0.791,29.75,300,,5.9,28.27,female,39.1,127,,tubes
+sleeve on,Sawyer,large,"script, no force",446054,0,0.685,16.81,300,,3.04,16.23,female,39.1,124,,tubes
+sleeve on,Sawyer,large,"script, turns at the elbow",446054,1,0.664,7.23,300,,0.75,6.78,female,39.1,113,,tubes
+sleeve on,Sawyer,large,"script, links free",446054,0,0.698,30.37,300,,2.17,28.42,female,39.1,135,,tubes
+sleeve on,Sawyer,large,"script, no longer pull",446054,0,0.685,16.81,300,,3.04,16.23,female,39.1,124,,tubes
+sleeve on,Sawyer,large,"script, no sway",446054,0,0.695,27.66,300,,2.19,26.8,female,39.1,126,,tubes
+sleeve on,Sawyer,large,"script, blind to the elbow",446054,0,0.685,16.81,300,,3.04,16.23,female,39.1,124,,tubes
+sleeve on,Sawyer,large,nothing,446084,0,0.0,0.48,300,,0.48,0.0,female,39.1,10,,tubes
+sleeve on,Sawyer,large,straight,446084,0,0.69,55.45,300,,2.62,55.12,female,39.1,119,,tubes
+sleeve on,Panda,large,"straight, waits",446083,1,0.729,5.59,300,,5.59,0.0,male,47.3,159,,tubes
+sleeve on,Panda,large,script,446083,1,0.681,6.65,300,,6.65,0.0,male,47.3,155,,tubes
+sleeve on,Panda,large,"script, exact arm",446083,0,0.724,75.76,300,,8.09,67.96,male,47.3,156,,tubes
+sleeve on,Panda,large,"script, no force",446083,1,0.681,6.65,300,,6.65,0.0,male,47.3,155,,tubes
+sleeve on,Panda,large,"script, turns at the elbow",446083,0,0.826,102.68,300,,9.53,94.73,male,47.3,164,,tubes
+sleeve on,Panda,large,"script, links free",446083,0,0.682,52.23,300,,6.78,46.63,male,47.3,126,,tubes
+sleeve on,Panda,large,"script, no longer pull",446083,1,0.681,6.65,300,,6.65,0.0,male,47.3,155,,tubes
+sleeve on,Panda,large,"script, no sway",446083,1,0.744,6.56,300,,6.56,0.0,male,47.3,155,,tubes
+sleeve on,Panda,large,"script, blind to the elbow",446083,1,0.681,6.65,300,,6.65,0.0,male,47.3,155,,tubes
+sleeve on,Panda,large,nothing,446113,0,0.0,0.0,300,,0.0,0.0,female,39.1,139,,tubes
+sleeve on,Panda,large,straight,446113,1,0.748,8.81,300,,8.81,0.0,female,39.1,172,,tubes
+sleeve on,Panda,large,"straight, waits",446113,1,0.745,8.54,300,,8.54,0.0,female,39.1,190,,tubes
+sleeve on,Panda,large,"script, exact arm",446143,1,0.678,1.93,300,,1.93,0.0,female,39.1,115,,tubes
+sleeve on,Panda,large,"script, no force",446143,1,0.706,1.98,300,,1.98,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,"script, turns at the elbow",446143,1,0.675,0.72,300,,0.72,0.0,female,39.1,134,,tubes
+sleeve on,Panda,large,"script, links free",446143,0,0.688,43.84,300,,1.88,43.18,female,39.1,154,,tubes
+sleeve on,Panda,large,"script, no longer pull",446143,1,0.706,1.98,300,,1.98,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,"script, no sway",446143,1,0.71,1.8,300,,1.8,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,"script, blind to the elbow",446143,1,0.706,1.98,300,,1.98,0.0,female,39.1,113,,tubes
+sleeve on,Sawyer,large,"straight, waits",446084,0,0.69,55.45,300,,2.62,55.12,female,39.1,119,,tubes
+sleeve on,Sawyer,large,script,446084,0,0.698,52.38,300,,4.67,51.63,female,39.1,99,,tubes
+sleeve on,Sawyer,large,"script, exact arm",446084,1,0.705,3.86,300,,3.86,0.0,female,39.1,124,,tubes
+sleeve on,Sawyer,large,"script, no force",446084,0,0.698,52.38,300,,4.67,51.63,female,39.1,99,,tubes
+sleeve on,Sawyer,large,"script, turns at the elbow",446084,1,0.701,1.84,300,,1.84,0.0,female,39.1,142,,tubes
+sleeve on,Sawyer,large,"script, links free",446084,0,0.703,45.73,300,,5.32,40.9,female,39.1,125,,tubes
+sleeve on,Sawyer,large,"script, no longer pull",446084,0,0.698,52.38,300,,4.67,51.63,female,39.1,99,,tubes
+sleeve on,Sawyer,large,"script, no sway",446084,0,0.696,52.38,300,,4.12,51.63,female,39.1,99,,tubes
+sleeve on,Sawyer,large,"script, blind to the elbow",446084,0,0.698,52.38,300,,4.67,51.63,female,39.1,99,,tubes
+sleeve on,Sawyer,large,nothing,446114,0,0.0,0.04,300,,0.04,0.0,male,47.3,4,,tubes
+sleeve on,Sawyer,large,straight,446114,1,0.743,5.14,300,,5.14,0.0,male,47.3,150,,tubes
+sleeve on,Sawyer,large,"straight, waits",446114,1,0.743,5.14,300,,5.14,0.0,male,47.3,150,,tubes
+sleeve on,Sawyer,large,"script, exact arm",446144,1,0.732,5.93,300,,5.93,0.0,male,47.3,123,,tubes
+sleeve on,Sawyer,large,"script, no force",446144,1,0.724,6.06,300,,6.06,0.0,male,47.3,117,,tubes
+sleeve on,Sawyer,large,"script, turns at the elbow",446144,1,0.69,2.83,300,,2.83,0.0,male,47.3,202,,tubes
+sleeve on,Sawyer,large,"script, links free",446144,1,0.724,6.06,300,,6.06,0.0,male,47.3,117,,tubes
+sleeve on,Sawyer,large,"script, no longer pull",446144,1,0.724,6.06,300,,6.06,0.0,male,47.3,117,,tubes
+sleeve on,Sawyer,large,"script, no sway",446144,1,0.733,6.04,300,,6.04,0.0,male,47.3,117,,tubes
+sleeve on,Sawyer,large,"script, blind to the elbow",446144,1,0.724,6.06,300,,6.06,0.0,male,47.3,117,,tubes
+sleeve on,Baxter,posture+,nothing,446025,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,posture+,straight,446025,1,0.904,5.49,300,,5.49,0.0,female,35.5,169,,tubes
+sleeve on,Baxter,posture+,"straight, waits",446025,1,0.904,5.49,300,,5.49,0.0,female,35.5,169,,tubes
+sleeve on,Baxter,posture+,script,446025,1,0.682,4.17,300,,4.17,0.0,female,35.5,125,,tubes
+sleeve on,Baxter,posture+,"script, exact arm",446025,1,0.668,4.21,300,,4.21,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,posture+,"script, no force",446025,1,0.682,4.17,300,,4.17,0.0,female,35.5,125,,tubes
+sleeve on,Baxter,posture+,"script, turns at the elbow",446025,1,0.667,0.84,300,,0.84,0.0,female,35.5,154,,tubes
+sleeve on,Baxter,posture+,"script, links free",446025,0,0.682,26.82,300,,4.04,23.87,female,35.5,135,,tubes
+sleeve on,Baxter,posture+,"script, no longer pull",446025,1,0.682,4.17,300,,4.17,0.0,female,35.5,125,,tubes
+sleeve on,Baxter,posture+,"script, no sway",446025,1,0.678,3.7,300,,3.7,0.0,female,35.5,113,,tubes
+sleeve on,Baxter,posture+,"script, blind to the elbow",446025,1,0.682,4.17,300,,4.17,0.0,female,35.5,125,,tubes
+sleeve on,Baxter,posture+,nothing,446055,0,0.0,0.0,300,,0.0,0.0,male,43.0,72,,tubes
+sleeve on,Baxter,posture+,"script, exact arm",446145,1,0.799,7.61,300,,7.61,0.0,female,35.5,116,,tubes
+sleeve on,Baxter,posture+,"script, no force",446145,1,0.669,7.41,300,,7.41,0.0,female,35.5,117,,tubes
+sleeve on,Baxter,posture+,"script, turns at the elbow",446145,1,0.841,9.57,300,,9.57,0.0,female,35.5,205,,tubes
+sleeve on,Baxter,posture+,"script, links free",446145,1,0.666,7.41,300,,7.41,0.0,female,35.5,117,,tubes
+sleeve on,Baxter,posture+,"script, no longer pull",446145,1,0.669,7.41,300,,7.41,0.0,female,35.5,117,,tubes
+sleeve on,Baxter,posture+,"script, no sway",446145,1,0.76,7.75,300,,7.75,0.0,female,35.5,116,,tubes
+sleeve on,Baxter,posture+,"script, blind to the elbow",446145,1,0.669,7.41,300,,7.41,0.0,female,35.5,117,,tubes
+sleeve on,Baxter,posture+,straight,446055,1,0.666,0.81,300,,0.81,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,posture+,"straight, waits",446055,1,0.666,0.81,300,,0.81,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,posture+,script,446055,1,0.674,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,"script, exact arm",446055,1,0.67,4.28,300,,4.28,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,"script, no force",446055,1,0.674,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,"script, turns at the elbow",446055,1,0.662,1.06,300,,1.06,0.0,male,43.0,154,,tubes
+sleeve on,Baxter,posture+,"script, links free",446055,1,0.673,4.41,300,,4.41,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,posture+,"script, no longer pull",446055,1,0.674,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,"script, no sway",446055,1,0.677,4.35,300,,4.35,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,posture+,"script, blind to the elbow",446055,1,0.674,4.77,300,,4.77,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,nothing,446085,0,0.0,0.05,300,,0.05,0.0,male,43.0,3,,tubes
+sleeve on,Baxter,posture+,straight,446085,1,0.725,4.04,300,,4.04,0.0,male,43.0,160,,tubes
+sleeve on,Baxter,posture+,"straight, waits",446085,1,0.725,4.04,300,,4.04,0.0,male,43.0,160,,tubes
+sleeve on,Baxter,posture+,script,446085,1,0.677,5.08,300,,5.08,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,"script, exact arm",446085,1,0.678,4.43,300,,4.43,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,"script, no force",446085,1,0.677,5.08,300,,5.08,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,"script, turns at the elbow",446085,1,0.756,5.45,300,,5.45,0.0,male,43.0,164,,tubes
+sleeve on,Baxter,posture+,"script, links free",446085,1,0.677,5.15,300,,5.15,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,posture+,"script, no longer pull",446085,1,0.677,5.08,300,,5.08,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,"script, no sway",446085,1,0.686,4.97,300,,4.97,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,posture+,"script, blind to the elbow",446085,1,0.677,5.08,300,,5.08,0.0,male,43.0,115,,tubes
+sleeve on,Baxter,posture+,nothing,446115,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Baxter,posture+,straight,446115,0,0.0,6.41,300,,6.41,0.0,male,43.0,112,,tubes
+sleeve on,Baxter,posture+,"straight, waits",446115,0,0.0,6.41,300,,6.41,0.0,male,43.0,112,,tubes
+sleeve on,Baxter,posture+,script,446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,"script, exact arm",446115,0,0.0,6.07,300,,6.07,0.0,male,43.0,96,,tubes
+sleeve on,Baxter,posture+,"script, no force",446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,"script, turns at the elbow",446115,0,0.0,6.87,300,,6.87,0.0,male,43.0,103,,tubes
+sleeve on,Baxter,posture+,"script, links free",446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,"script, no longer pull",446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,"script, no sway",446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,"script, blind to the elbow",446115,0,0.0,6.44,300,,6.44,0.0,male,43.0,94,,tubes
+sleeve on,Baxter,posture+,nothing,446145,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Baxter,posture+,straight,446145,0,0.0,9.19,300,,9.19,0.0,female,35.5,211,,tubes
+sleeve on,Baxter,posture+,"straight, waits",446145,0,0.521,9.0,300,,9.0,0.0,female,35.5,202,,tubes
+sleeve on,Baxter,posture+,script,446145,1,0.669,7.41,300,,7.41,0.0,female,35.5,117,,tubes
+sleeve on,Sawyer,large,script,446114,1,0.737,6.47,300,,6.47,0.0,male,47.3,125,,tubes
+sleeve on,Sawyer,large,"script, exact arm",446114,1,0.708,5.74,300,,5.74,0.0,male,47.3,124,,tubes
+sleeve on,Sawyer,large,"script, no force",446114,1,0.737,6.47,300,,6.47,0.0,male,47.3,125,,tubes
+sleeve on,Sawyer,large,"script, turns at the elbow",446114,0,0.469,9.82,300,,9.82,0.0,male,47.3,283,,tubes
+sleeve on,Sawyer,large,"script, links free",446114,1,0.737,6.47,300,,6.47,0.0,male,47.3,125,,tubes
+sleeve on,Sawyer,large,"script, no longer pull",446114,1,0.737,6.47,300,,6.47,0.0,male,47.3,125,,tubes
+sleeve on,Sawyer,large,"script, no sway",446114,1,0.743,6.22,300,,6.22,0.0,male,47.3,123,,tubes
+sleeve on,Sawyer,large,"script, blind to the elbow",446114,1,0.737,6.47,300,,6.47,0.0,male,47.3,125,,tubes
+sleeve on,Sawyer,large,nothing,446144,0,0.0,0.13,300,,0.13,0.0,male,47.3,10,,tubes
+sleeve on,Sawyer,large,straight,446144,1,0.697,3.17,300,,3.17,0.0,male,47.3,135,,tubes
+sleeve on,Sawyer,large,"straight, waits",446144,1,0.697,3.17,300,,3.17,0.0,male,47.3,135,,tubes
+sleeve on,Sawyer,large,script,446144,1,0.724,6.06,300,,6.06,0.0,male,47.3,117,,tubes
+sleeve on,Jaco,posture+,nothing,446026,0,0.0,0.18,300,,0.18,0.0,male,43.0,14,,tubes
+sleeve on,Jaco,posture+,straight,446026,0,0.681,91.08,300,,3.73,90.23,male,43.0,176,,tubes
+sleeve on,Jaco,posture+,"straight, waits",446026,0,0.681,91.08,300,,3.73,90.23,male,43.0,176,,tubes
+sleeve on,Jaco,posture+,script,446026,1,0.691,4.51,300,,4.51,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, exact arm",446026,1,0.677,4.45,300,,4.45,0.0,male,43.0,114,,tubes
+sleeve on,Jaco,posture+,"script, no force",446026,1,0.691,4.51,300,,4.51,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, turns at the elbow",446026,1,0.689,1.13,300,,1.13,0.0,male,43.0,154,,tubes
+sleeve on,Jaco,posture+,"script, links free",446026,0,0.662,100.41,300,,4.82,98.1,male,43.0,156,,tubes
+sleeve on,Jaco,posture+,"script, no longer pull",446026,1,0.691,4.51,300,,4.51,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, no sway",446026,1,0.693,3.89,300,,3.89,0.0,male,43.0,117,,tubes
+sleeve on,Jaco,posture+,"script, blind to the elbow",446026,1,0.691,4.51,300,,4.51,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,nothing,446056,0,0.0,0.0,300,,0.0,0.0,male,43.0,27,,tubes
+sleeve on,Jaco,posture+,straight,446056,0,0.485,6.86,300,,6.86,0.0,male,43.0,183,,tubes
+sleeve on,Jaco,posture+,"straight, waits",446056,0,0.485,6.86,300,,6.86,0.0,male,43.0,183,,tubes
+sleeve on,Jaco,posture+,script,446056,1,0.676,1.61,300,,1.61,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,"script, exact arm",446056,1,0.675,2.59,300,,2.59,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, no force",446056,1,0.676,1.61,300,,1.61,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,"script, turns at the elbow",446056,1,0.818,5.36,300,,5.36,0.0,male,43.0,171,,tubes
+sleeve on,Jaco,posture+,"script, links free",446056,1,0.674,1.5,300,,1.5,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,"script, no longer pull",446056,1,0.676,1.61,300,,1.61,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,"script, no sway",446056,1,0.672,1.32,300,,1.32,0.0,male,43.0,141,,tubes
+sleeve on,Jaco,posture+,"script, blind to the elbow",446056,1,0.676,1.61,300,,1.61,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,nothing,446086,0,0.0,0.11,300,,0.11,0.0,male,43.0,6,,tubes
+sleeve on,Jaco,posture+,straight,446086,0,0.799,57.26,300,,5.71,57.25,male,43.0,95,,tubes
+sleeve on,Jaco,posture+,"straight, waits",446086,0,0.799,57.26,300,,5.71,57.25,male,43.0,95,,tubes
+sleeve on,Jaco,posture+,script,446086,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,"script, exact arm",446086,1,0.687,4.74,300,,4.74,0.0,male,43.0,115,,tubes
+sleeve on,Jaco,posture+,"script, no force",446086,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,"script, turns at the elbow",446086,0,0.0,0.24,300,,0.24,0.0,male,43.0,33,,tubes
+sleeve on,Jaco,posture+,"script, links free",446086,0,0.0,56.36,300,,0.29,56.21,male,43.0,83,,tubes
+sleeve on,Jaco,posture+,"script, no longer pull",446086,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,"script, no sway",446086,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,"script, blind to the elbow",446086,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,nothing,446116,0,0.0,0.23,300,,0.23,0.0,male,43.0,4,,tubes
+sleeve on,Jaco,posture+,straight,446116,1,0.672,0.58,300,,0.58,0.0,male,43.0,160,,tubes
+sleeve on,Jaco,posture+,"straight, waits",446116,1,0.672,0.58,300,,0.58,0.0,male,43.0,160,,tubes
+sleeve on,PR2,posture+,nothing,446027,0,0.0,0.03,300,,0.03,0.0,male,43.0,5,,tubes
+sleeve on,PR2,posture+,straight,446027,0,0.445,6.6,300,,6.6,0.0,male,43.0,197,,tubes
+sleeve on,PR2,posture+,"straight, waits",446027,0,0.445,6.6,300,,6.6,0.0,male,43.0,197,,tubes
+sleeve on,PR2,posture+,script,446027,1,0.677,4.06,300,,4.06,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,"script, exact arm",446027,1,0.682,4.37,300,,4.37,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, no force",446027,1,0.677,4.06,300,,4.06,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,"script, turns at the elbow",446027,1,0.928,8.29,300,,8.29,0.0,male,43.0,197,,tubes
+sleeve on,PR2,posture+,"script, links free",446027,1,0.709,4.05,300,,4.05,0.0,male,43.0,124,,tubes
+sleeve on,PR2,posture+,"script, no longer pull",446027,1,0.677,4.06,300,,4.06,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,"script, no sway",446027,1,0.704,4.01,300,,4.01,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,"script, blind to the elbow",446027,1,0.677,4.06,300,,4.06,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,nothing,446057,0,0.0,0.16,300,,0.16,0.0,male,43.0,26,,tubes
+sleeve on,Jaco,posture+,"script, exact arm",446146,1,0.682,4.18,300,,4.18,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,"script, no force",446146,1,0.672,4.81,300,,4.81,0.0,male,43.0,143,,tubes
+sleeve on,Jaco,posture+,"script, turns at the elbow",446146,1,0.931,7.89,300,,7.89,0.0,male,43.0,172,,tubes
+sleeve on,Jaco,posture+,"script, links free",446146,0,0.666,32.78,300,,4.69,28.66,male,43.0,117,,tubes
+sleeve on,Jaco,posture+,"script, no longer pull",446146,1,0.672,4.81,300,,4.81,0.0,male,43.0,143,,tubes
+sleeve on,Jaco,posture+,"script, no sway",446146,1,0.683,4.2,300,,4.2,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture+,"script, blind to the elbow",446146,1,0.672,4.81,300,,4.81,0.0,male,43.0,143,,tubes
+sleeve on,Jaco,posture+,script,446116,1,0.67,3.71,300,,3.71,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, exact arm",446116,1,0.688,4.04,300,,4.04,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, no force",446116,1,0.67,3.71,300,,3.71,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, turns at the elbow",446116,1,0.687,0.95,300,,0.95,0.0,male,43.0,276,,tubes
+sleeve on,Jaco,posture+,"script, links free",446116,0,0.69,63.12,300,,4.09,63.06,male,43.0,78,,tubes
+sleeve on,Jaco,posture+,"script, no longer pull",446116,1,0.66,3.71,300,,3.71,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,"script, no sway",446116,1,0.711,3.45,300,,3.45,0.0,male,43.0,146,,tubes
+sleeve on,Jaco,posture+,"script, blind to the elbow",446116,1,0.67,3.71,300,,3.71,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,nothing,446146,0,0.0,0.0,300,,0.0,0.0,male,43.0,0,,tubes
+sleeve on,Jaco,posture+,straight,446146,0,0.817,19.74,300,,7.72,19.71,male,43.0,87,,tubes
+sleeve on,Jaco,posture+,"straight, waits",446146,0,0.817,19.74,300,,7.72,19.71,male,43.0,87,,tubes
+sleeve on,Jaco,posture+,script,446146,1,0.672,4.81,300,,4.81,0.0,male,43.0,143,,tubes
+sleeve on,PR2,posture+,"straight, waits",446087,1,0.678,1.7,300,,1.7,0.0,female,35.5,152,,tubes
+sleeve on,PR2,posture+,script,446087,1,0.665,3.3,300,,3.3,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, exact arm",446087,1,0.685,3.07,300,,3.07,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, no force",446087,1,0.665,3.3,300,,3.3,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, turns at the elbow",446087,1,0.669,0.78,300,,0.78,0.0,female,35.5,143,,tubes
+sleeve on,PR2,posture+,"script, links free",446087,1,0.665,3.3,300,,3.3,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, no longer pull",446087,1,0.665,3.3,300,,3.3,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, no sway",446087,1,0.671,2.88,300,,2.88,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,"script, blind to the elbow",446087,1,0.665,3.3,300,,3.3,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,nothing,446117,0,0.0,0.02,300,,0.02,0.0,female,35.5,4,,tubes
+sleeve on,PR2,posture+,straight,446117,1,0.667,0.97,300,,0.97,0.0,female,35.5,146,,tubes
+sleeve on,PR2,posture+,"straight, waits",446117,1,0.667,0.97,300,,0.97,0.0,female,35.5,146,,tubes
+sleeve on,PR2,posture+,straight,446057,1,0.691,0.99,300,,0.99,0.0,male,43.0,159,,tubes
+sleeve on,PR2,posture+,"straight, waits",446057,1,0.691,0.99,300,,0.99,0.0,male,43.0,159,,tubes
+sleeve on,PR2,posture+,script,446057,1,0.687,4.98,300,,4.98,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, exact arm",446057,1,0.687,4.4,300,,4.4,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, no force",446057,1,0.687,4.98,300,,4.98,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, turns at the elbow",446057,1,0.681,1.58,300,,1.58,0.0,male,43.0,143,,tubes
+sleeve on,PR2,posture+,"script, links free",446057,1,0.695,4.98,300,,4.98,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, no longer pull",446057,1,0.687,4.98,300,,4.98,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,"script, no sway",446057,1,0.736,5.02,300,,5.02,0.0,male,43.0,157,,tubes
+sleeve on,PR2,posture+,"script, blind to the elbow",446057,1,0.687,4.98,300,,4.98,0.0,male,43.0,123,,tubes
+sleeve on,PR2,posture+,nothing,446087,0,0.0,0.01,300,,0.01,0.0,female,35.5,15,,tubes
+sleeve on,PR2,posture+,straight,446087,1,0.678,1.7,300,,1.7,0.0,female,35.5,152,,tubes
+sleeve on,PR2,posture+,"script, exact arm",446147,1,0.674,3.15,300,,3.15,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,"script, no force",446147,1,0.672,2.91,300,,2.91,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, turns at the elbow",446147,1,0.657,0.54,300,,0.54,0.0,female,35.5,154,,tubes
+sleeve on,PR2,posture+,"script, links free",446147,0,0.67,28.26,300,,2.95,27.26,female,35.5,140,,tubes
+sleeve on,PR2,posture+,"script, no longer pull",446147,1,0.672,2.91,300,,2.91,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, no sway",446147,1,0.672,2.72,300,,2.72,0.0,female,35.5,112,,tubes
+sleeve on,PR2,posture+,"script, blind to the elbow",446147,1,0.672,2.91,300,,2.91,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,script,446117,1,0.689,4.38,300,,4.38,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture+,"script, exact arm",446117,1,0.668,4.29,300,,4.29,0.0,female,35.5,124,,tubes
+sleeve on,PR2,posture+,"script, no force",446117,1,0.689,4.38,300,,4.38,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture+,"script, turns at the elbow",446117,1,0.692,1.51,300,,1.51,0.0,female,35.5,143,,tubes
+sleeve on,PR2,posture+,"script, links free",446117,1,0.689,4.38,300,,4.38,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture+,"script, no longer pull",446117,1,0.689,4.38,300,,4.38,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture+,"script, no sway",446117,1,0.674,4.16,300,,4.16,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,"script, blind to the elbow",446117,1,0.689,4.38,300,,4.38,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture+,nothing,446147,0,0.0,0.01,300,,0.01,0.0,female,35.5,2,,tubes
+sleeve on,PR2,posture+,straight,446147,0,0.668,39.48,300,,6.41,39.17,female,35.5,126,,tubes
+sleeve on,PR2,posture+,"straight, waits",446147,0,0.668,39.48,300,,6.41,39.17,female,35.5,126,,tubes
+sleeve on,PR2,posture+,script,446147,1,0.672,2.91,300,,2.91,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture+,"script, exact arm",446148,0,0.666,82.39,300,,3.59,81.16,female,35.5,163,,tubes
+sleeve on,Panda,posture+,"script, no force",446148,0,0.694,63.93,300,,4.18,62.68,female,35.5,153,,tubes
+sleeve on,Panda,posture+,"script, turns at the elbow",446148,0,0.7,58.19,300,,1.02,57.38,female,35.5,167,,tubes
+sleeve on,Panda,posture+,"script, links free",446148,0,0.689,40.82,300,,3.93,38.46,female,35.5,145,,tubes
+sleeve on,Panda,posture+,"script, no longer pull",446148,0,0.694,63.93,300,,4.18,62.68,female,35.5,153,,tubes
+sleeve on,Panda,posture+,"script, no sway",446148,0,0.664,85.34,300,,4.06,83.14,female,35.5,149,,tubes
+sleeve on,Panda,posture+,"script, blind to the elbow",446148,0,0.681,63.51,300,,3.97,62.39,female,35.5,153,,tubes
+sleeve on,Panda,posture+,nothing,446028,0,0.0,0.04,300,,0.04,0.0,female,35.5,5,,tubes
+sleeve on,Panda,posture+,straight,446028,0,0.666,27.46,300,,0.48,27.07,female,35.5,158,,tubes
+sleeve on,Panda,posture+,"straight, waits",446028,0,0.666,27.46,300,,0.48,27.07,female,35.5,158,,tubes
+sleeve on,Panda,posture+,script,446028,0,0.68,35.97,300,,3.45,34.93,female,35.5,156,,tubes
+sleeve on,Panda,posture+,"script, exact arm",446028,0,0.674,36.38,300,,4.07,34.0,female,35.5,146,,tubes
+sleeve on,Panda,posture+,"script, no force",446028,0,0.68,35.97,300,,3.45,34.93,female,35.5,156,,tubes
+sleeve on,Panda,posture+,"script, turns at the elbow",446028,1,0.666,0.5,300,,0.5,0.0,female,35.5,154,,tubes
+sleeve on,Panda,posture+,"script, links free",446028,0,0.689,45.71,300,,3.37,45.04,female,35.5,158,,tubes
+sleeve on,Panda,posture+,"script, no longer pull",446028,0,0.68,35.97,300,,3.45,34.93,female,35.5,156,,tubes
+sleeve on,Panda,posture+,"script, no sway",446028,0,0.672,34.2,300,,3.13,32.2,female,35.5,138,,tubes
+sleeve on,Panda,posture+,"script, blind to the elbow",446028,0,0.68,35.97,300,,3.45,34.93,female,35.5,156,,tubes
+sleeve on,Panda,posture+,nothing,446058,0,0.0,0.48,300,,0.48,0.0,male,43.0,11,,tubes
+sleeve on,Sawyer,posture+,nothing,446029,0,0.0,0.0,300,,0.0,0.0,female,35.5,0,,tubes
+sleeve on,Sawyer,posture+,straight,446029,0,0.665,50.68,300,,0.51,50.43,female,35.5,146,,tubes
+sleeve on,Sawyer,posture+,"straight, waits",446029,0,0.665,50.68,300,,0.51,50.43,female,35.5,146,,tubes
+sleeve on,Sawyer,posture+,script,446029,1,0.68,3.76,300,,3.76,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,"script, exact arm",446029,1,0.666,2.99,300,,2.99,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,"script, no force",446029,1,0.68,3.76,300,,3.76,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,"script, turns at the elbow",446029,1,0.677,0.78,300,,0.78,0.0,female,35.5,165,,tubes
+sleeve on,Sawyer,posture+,"script, links free",446029,0,0.664,47.72,300,,3.75,46.9,female,35.5,172,,tubes
+sleeve on,Sawyer,posture+,"script, no longer pull",446029,1,0.68,3.76,300,,3.76,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,"script, no sway",446029,1,0.682,3.11,300,,3.11,0.0,female,35.5,112,,tubes
+sleeve on,Sawyer,posture+,"script, blind to the elbow",446029,1,0.68,3.76,300,,3.76,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,nothing,446059,0,0.0,0.07,300,,0.07,0.0,male,43.0,14,,tubes
+sleeve on,Panda,posture+,script,446118,1,0.783,3.61,300,,3.61,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,"script, exact arm",446118,1,0.676,2.81,300,,2.81,0.0,female,35.5,124,,tubes
+sleeve on,Panda,posture+,"script, no force",446118,1,0.783,3.61,300,,3.61,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,"script, turns at the elbow",446118,1,0.792,3.01,300,,3.01,0.0,female,35.5,165,,tubes
+sleeve on,Panda,posture+,"script, links free",446118,0,0.666,20.91,300,,2.79,18.81,female,35.5,132,,tubes
+sleeve on,Panda,posture+,"script, no longer pull",446118,1,0.748,3.61,300,,3.61,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,"script, no sway",446118,1,0.843,4.39,300,,4.39,0.0,female,35.5,174,,tubes
+sleeve on,Panda,posture+,"script, blind to the elbow",446118,1,0.783,3.61,300,,3.61,0.0,female,35.5,164,,tubes
+sleeve on,Panda,posture+,nothing,446148,0,0.0,0.02,300,,0.02,0.0,female,35.5,42,,tubes
+sleeve on,Panda,posture+,straight,446148,0,0.672,36.61,300,,0.74,36.22,female,35.5,152,,tubes
+sleeve on,Panda,posture+,"straight, waits",446148,0,0.672,36.61,300,,0.74,36.22,female,35.5,152,,tubes
+sleeve on,Panda,posture+,script,446148,0,0.694,63.93,300,,4.18,62.68,female,35.5,153,,tubes
+sleeve on,Panda,posture+,straight,446058,1,0.694,0.96,300,,0.96,0.0,male,43.0,155,,tubes
+sleeve on,Panda,posture+,"straight, waits",446058,1,0.694,0.96,300,,0.96,0.0,male,43.0,155,,tubes
+sleeve on,Panda,posture+,script,446058,1,0.689,4.37,300,,4.37,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,"script, exact arm",446058,0,0.693,27.24,300,,4.96,23.22,male,43.0,124,,tubes
+sleeve on,Panda,posture+,"script, no force",446058,1,0.689,4.37,300,,4.37,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,"script, turns at the elbow",446058,1,0.673,0.83,300,,0.83,0.0,male,43.0,133,,tubes
+sleeve on,Panda,posture+,"script, links free",446058,1,0.695,4.38,300,,4.38,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,"script, no longer pull",446058,1,0.689,4.37,300,,4.37,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,"script, no sway",446058,1,0.704,4.01,300,,4.01,0.0,male,43.0,117,,tubes
+sleeve on,Panda,posture+,"script, blind to the elbow",446058,1,0.689,4.37,300,,4.37,0.0,male,43.0,125,,tubes
+sleeve on,Panda,posture+,nothing,446088,0,0.0,0.01,300,,0.01,0.0,male,43.0,8,,tubes
+sleeve on,Panda,posture+,straight,446088,0,0.695,12.68,300,,3.35,11.3,male,43.0,164,,tubes
+sleeve on,Sawyer,posture+,straight,446059,1,0.679,0.62,300,,0.62,0.0,male,43.0,169,,tubes
+sleeve on,Sawyer,posture+,"straight, waits",446059,1,0.679,0.62,300,,0.62,0.0,male,43.0,169,,tubes
+sleeve on,Sawyer,posture+,script,446059,1,0.693,4.19,300,,4.19,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, exact arm",446059,1,0.678,4.22,300,,4.22,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, no force",446059,1,0.693,4.19,300,,4.19,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, turns at the elbow",446059,1,0.674,2.07,300,,2.07,0.0,male,43.0,144,,tubes
+sleeve on,Sawyer,posture+,"script, links free",446059,1,0.693,4.19,300,,4.19,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, no longer pull",446059,1,0.693,4.19,300,,4.19,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, no sway",446059,1,0.682,4.04,300,,4.04,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,posture+,"script, blind to the elbow",446059,1,0.693,4.19,300,,4.19,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,nothing,446089,0,0.0,0.02,300,,0.02,0.0,female,35.5,14,,tubes
+sleeve on,Sawyer,posture+,straight,446089,1,0.665,0.38,300,,0.38,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,posture+,"straight, waits",446089,1,0.665,0.38,300,,0.38,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,posture+,script,446089,1,0.687,4.45,300,,4.45,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,"script, exact arm",446089,1,0.698,4.11,300,,4.11,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,"script, no force",446089,1,0.687,4.45,300,,4.45,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,"script, turns at the elbow",446089,1,0.678,0.95,300,,0.95,0.0,female,35.5,154,,tubes
+sleeve on,Sawyer,posture+,"script, links free",446089,1,0.687,4.69,300,,4.69,0.0,female,35.5,112,,tubes
+sleeve on,Sawyer,posture+,"script, no longer pull",446089,1,0.687,4.45,300,,4.45,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,"script, no sway",446089,1,0.701,4.09,300,,4.09,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,posture+,"script, blind to the elbow",446089,1,0.687,4.45,300,,4.45,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,nothing,446119,0,0.0,0.07,300,,0.07,0.0,male,43.0,5,,tubes
+sleeve on,Sawyer,posture+,straight,446119,1,0.679,3.22,300,,3.22,0.0,male,43.0,152,,tubes
+sleeve on,Sawyer,posture+,"straight, waits",446119,1,0.679,3.22,300,,3.22,0.0,male,43.0,152,,tubes
+sleeve on,Sawyer,posture+,"script, exact arm",446149,1,0.723,4.19,300,,4.19,0.0,male,43.0,115,,tubes
+sleeve on,Sawyer,posture+,"script, no force",446149,0,0.0,0.21,300,,0.21,0.0,male,43.0,26,,tubes
+sleeve on,Sawyer,posture+,"script, turns at the elbow",446149,0,0.0,0.24,300,,0.24,0.0,male,43.0,180,,tubes
+sleeve on,Sawyer,posture+,"script, links free",446149,0,0.0,32.73,300,,0.21,32.73,male,43.0,123,,tubes
+sleeve on,Sawyer,posture+,"script, no longer pull",446149,0,0.0,0.21,300,,0.21,0.0,male,43.0,26,,tubes
+sleeve on,Sawyer,posture+,"script, no sway",446149,0,0.0,0.21,300,,0.21,0.0,male,43.0,26,,tubes
+sleeve on,Sawyer,posture+,"script, blind to the elbow",446149,0,0.0,0.21,300,,0.21,0.0,male,43.0,26,,tubes
+sleeve on,Panda,posture+,"straight, waits",446088,0,0.695,12.68,300,,3.35,11.3,male,43.0,164,,tubes
+sleeve on,Panda,posture+,script,446088,0,0.695,25.92,300,,4.32,23.41,male,43.0,139,,tubes
+sleeve on,Panda,posture+,"script, exact arm",446088,0,0.669,31.13,300,,3.9,27.88,male,43.0,143,,tubes
+sleeve on,Panda,posture+,"script, no force",446088,0,0.695,25.92,300,,4.32,23.41,male,43.0,139,,tubes
+sleeve on,Panda,posture+,"script, turns at the elbow",446088,0,0.708,43.6,300,,5.95,38.05,male,43.0,175,,tubes
+sleeve on,Panda,posture+,"script, links free",446088,0,0.709,20.43,300,,4.57,17.08,male,43.0,145,,tubes
+sleeve on,Panda,posture+,"script, no longer pull",446088,0,0.652,25.92,300,,4.02,23.62,male,43.0,139,,tubes
+sleeve on,Panda,posture+,"script, no sway",446088,0,0.668,28.14,300,,4.21,25.38,male,43.0,140,,tubes
+sleeve on,Panda,posture+,"script, blind to the elbow",446088,0,0.695,25.92,300,,4.32,23.41,male,43.0,139,,tubes
+sleeve on,Panda,posture+,nothing,446118,0,0.0,0.04,300,,0.04,0.0,female,35.5,3,,tubes
+sleeve on,Panda,posture+,straight,446118,1,0.669,1.12,300,,1.12,0.0,female,35.5,157,,tubes
+sleeve on,Panda,posture+,"straight, waits",446118,1,0.669,1.12,300,,1.12,0.0,female,35.5,157,,tubes
+sleeve on,Sawyer,posture+,script,446119,1,0.674,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, exact arm",446119,1,0.683,3.86,300,,3.86,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,posture+,"script, no force",446119,1,0.674,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, turns at the elbow",446119,1,0.667,1.38,300,,1.38,0.0,male,43.0,134,,tubes
+sleeve on,Sawyer,posture+,"script, links free",446119,1,0.674,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, no longer pull",446119,1,0.674,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,"script, no sway",446119,1,0.678,3.92,300,,3.92,0.0,male,43.0,112,,tubes
+sleeve on,Sawyer,posture+,"script, blind to the elbow",446119,1,0.674,4.3,300,,4.3,0.0,male,43.0,124,,tubes
+sleeve on,Sawyer,posture+,nothing,446149,0,0.0,0.22,300,,0.22,0.0,male,43.0,7,,tubes
+sleeve on,Sawyer,posture+,straight,446149,0,0.704,43.47,300,,0.84,42.98,male,43.0,151,,tubes
+sleeve on,Sawyer,posture+,"straight, waits",446149,0,0.704,43.47,300,,0.84,42.98,male,43.0,151,,tubes
+sleeve on,Sawyer,posture+,script,446149,0,0.0,0.21,300,,0.21,0.0,male,43.0,26,,tubes

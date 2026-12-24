@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-ORDER = ('nothing', 'one path', 'follows', 'gives way', 'follows, tuned for real sizes', 'script', 'script, searched', 'script, camera', 'script, thick bodies', 'foresee=joints|least=0.02', 'posture=plan', 'ideal')
+ORDER = ('nothing', 'fixed', 'follows', 'gives way', 'follows, tuned for real sizes', 'script', 'script, searched', 'script, camera', 'script, thick bodies', 'foresee=joints|least=0.02', 'posture=plan', 'ideal')
 
 
 def load(paths):
