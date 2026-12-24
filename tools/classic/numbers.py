@@ -17,7 +17,8 @@ FIRST = {
 BEST = {                                                                # (task, method): what practice chose (search.py)
     ('bib', 'follows'): dict(speed=0.0972, beside=0.145, high=0.108, behind=0.139, down=0.00364),
     ('towel', 'follows'): dict(speed=0.0844, taut=0.0311, lay=0.314, spread=0.051, above=0.137, before=-0.00266, chin=0.0762),
-    ('sleeve on', 'follows'): dict(speed=0.0772, front=0.0428, past=0.0364, higher=-0.00312, end=0.772),
+    ('sleeve on', 'follows'): dict(speed=0.0913, front=0.0482, past=0.127, higher=-0.0157, end=0.698),      # card 414, tools/fair/tune.py
+    ('blanket', 'follows, looks'): dict(speed=0.152, taut=0.00381, lay=0.233, spread=0.0167, above=0.0508, before=0.00629),      # card 414
     ('sleeve off', 'follows'): dict(cuff=1.0, speed=0.106, over=0.0777, high=0.075),
     ('blanket', 'follows'): dict(speed=0.173, taut=0.0206, lay=0.335, spread=0.0322, above=0.0774, before=-0.00629),
     ('bib', 'fixed'): dict(speed=0.114, beside=0.125, high=0.115, behind=0.111, down=0.0332),
@@ -27,7 +28,7 @@ BEST = {                                                                # (task,
     ('blanket', 'fixed'): dict(speed=0.184, taut=0.00503, lay=0.294, spread=0.0561, above=0.148, before=-0.0225),
     ('bib', 'gives way'): dict(stiff=590.0, slow=0.221, dead=2.22),
     ('towel', 'gives way'): dict(stiff=517.0, slow=0.818, dead=1.66),
-    ('sleeve on', 'gives way'): dict(stiff=176.0, slow=0.159, dead=0.583),
+    ('sleeve on', 'gives way'): dict(speed=0.0772, front=0.0428, past=0.0364, higher=-0.00312, end=0.772, stiff=176.0, slow=0.159, dead=0.583),      # on the path that 'follows' had in card 390
     ('sleeve off', 'gives way'): dict(stiff=167.0, slow=0.104, dead=1.04),
     ('blanket', 'gives way'): dict(stiff=251.0, slow=0.755, dead=2.21),
 }

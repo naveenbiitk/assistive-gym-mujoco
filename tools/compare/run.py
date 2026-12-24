@@ -87,8 +87,8 @@ def summarize(path, against='script'):
             b, w = (sum(G[m, p] > G[against, p] for p in P), sum(G[m, p] < G[against, p] for p in P))
             by = {b: [int(r['good']) for r in S if (r['robot'] or r['cond']) == b] for b in sorted({r['robot'] or r['cond'] for r in S})}
             more = [int(r['good15']) for r in S if r.get('good15')]                                      # rows from before 24 December do not have it
-            print('  %-28s good %3.0f %% (%d of %d) | with 15 N %s | over 10 N %d, errors %d | against %s: better %d, worse %d, p = %.2g | %s' % (
-                m, 100 * n / len(S), n, len(S), '%.0f %% (%d of %d)' % (100 * sum(more) / len(more), sum(more), len(more)) if more else '-', sum(float(r['peak_n'] or 0) > 10 for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
+            print('  %-28s good %3.0f %% (%d of %d) | with 15 N %s | over 10 N %d, stopped or no start %d | against %s: better %d, worse %d, p = %.2g | %s' % (
+                m, 100 * n / len(S), n, len(S), '%.0f %% (%d of %d)' % (100 * sum(more) / len(more), sum(more), len(more)) if more else '-', sum(float(r['peak_n'] or 0) > 10 and not r['error'] for r in S), sum(bool(r['error']) for r in S), against, b, w, sign(b, w), ', '.join('%s %d/%d' % (k, sum(v), len(v)) for k, v in by.items())))
 
 
 def main():

@@ -66,6 +66,7 @@ def main():
     p.add_argument('--task', choices=list(PEOPLE))
     p.add_argument('--out')
     p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--rounds', type=int, default=ROUNDS, help='more than before: the same search goes on')
     p.add_argument('--tell')
     a = p.parse_args()
     if a.tell:
@@ -80,9 +81,9 @@ def main():
     text = lambda x: base + '|' + '|'.join('%s=%.4g' % (k, v) for k, v in zip(R, lo + (hi - lo) * np.clip(x, 0, 1)))      # noqa: E731
     state, first, other = Path(a.out, 'state.pkl'), *PEOPLE[a.task]
     es, done = pickle.loads(state.read_bytes()) if state.exists() else (CMAES((np.array([now[k] for k in R]) - lo) / (hi - lo), 0.2, np.random.default_rng([414, len(a.task)]), SETTINGS), 0)
-    assert not set(range(first, first + 200)) & set(LOCKED)
+    assert not set(range(first, first + a.rounds * SCENES)) & set(LOCKED)
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
-        for r in range(done, ROUNDS):
+        for r in range(done, a.rounds):
             _, inside = es.ask()
             ways = [text(x) for x in inside]
             rows = go(a, pool, 'round %d' % r, ways, range(first + r * SCENES, first + (r + 1) * SCENES))
@@ -92,7 +93,7 @@ def main():
             print('%s round %d: score %.3f on average, best %.3f, step %.3f' % (a.task, r, np.mean(S), max(S), es.sigma), flush=True)
         found = text(es.mean)
         go(a, pool, 'check', [found, base], range(other, other + CHECK))
-    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, base=base, found=found, runs=ROUNDS * SETTINGS * SCENES)))
+    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, base=base, found=found, runs=a.rounds * SETTINGS * SCENES)))
     tell(a.out)
 
 
