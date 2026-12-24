@@ -98,3 +98,7 @@ in neither the practice nor the test:
 - **The arm pressed on 2 of 800 people with 36 and 40 N until the time was up.** Both times its wrist was at the end of its range, and the
   arm went on turning it. `sight-limits` is `sight` with an arm that leaves such a joint out and lets the others do its part, and nothing
   else changed: people 1232000 to 1232399, held against the same pass marks. No run may press with more than 10 N for longer than 1 s.
+
+`sight-limits` was stopped after usual and firm: 1 of these 200 people (1232126, firm) was pressed on for 30 s with 14 to 18 N in sum and 7 N on the head. Second cause: the spoon was
+blocked by the lips and pressed into its holder, and card 374's sensor reading takes the size of the spring's way without its direction, so the robot took it for a spoon held by the teeth and
+stayed. `sight-repaired` has both repairs: people 1233000 to 1233399, all four groups, the same marks and the same rule on long pushes. Whatever comes out of it is reported, with no further repair in this card.

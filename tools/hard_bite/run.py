@@ -25,6 +25,7 @@ WAYS = {
     'told': ('Jaco', NEW, dict(spoon=DROP)),                              # the robot, told the mouth and when it is open
     'sight': ('Jaco', NEW, dict(spoon=DROP, knows='sight')),              # the robot with its own depth camera, told nothing about the person
     'sight-limits': ('Jaco', replace(NEW, limits=True), dict(spoon=DROP, knows='sight')),          # added after the test: 'sight', and the arm reckons with the ends of its joints
+    'sight-repaired': ('Jaco', replace(NEW, limits=True, signed=True), dict(spoon=DROP, knows='sight')),          # and it tells pressed from pulled
     'told-limits': ('Jaco', replace(NEW, limits=True), dict(spoon=DROP)),
     'old': ('Jaco', Way(), dict(spoon=OLD)),                              # card 374's spoon, holder and way, told the mouth
     'no-drop': ('Jaco', NEW, dict(spoon=SHORT)),                          # what the parts are worth: the same bowl, not drawn out to the handle

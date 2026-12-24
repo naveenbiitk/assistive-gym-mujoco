@@ -1,4 +1,5 @@
 """The wheelchair-mounted arm of card 374 with this card's bite, spoon and people (card 399)."""
+import mujoco
 import numpy as np
 
 from tools.feed_faces.bite import Smooth, told
@@ -32,6 +33,14 @@ class PullingArm(SpoonArm):
             self.aside = float(np.clip(self.aside + 0.3 * (pos - self.spoon(d)[0]) @ R[:, 0], -0.04, 0.04))          # and it keeps its hand from being pushed aside
             pos, near = pos + self.ahead * R[:, 2] + self.aside * R[:, 0], near + self.ahead
         return super().error(d, pos, R, W, near, turn)
+
+    def stretched(self):
+        """Added after the test (``Way.signed``): only a spoon that is pulled out of the holder counts. Card 374 takes the size of the spring's
+        way, so a spoon that is pressed into the holder looks as if the teeth held it, and the arm stayed where it was and pressed."""
+        if not self.bite.w.signed:
+            return super().stretched()
+        m, d = self.env.sim.model, self.env.sim.data
+        return max(0.0, -float(d.qpos[m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, 'tool/holder_along')]]))
 
     def joints(self, e, J):
         """Added after the test (``Way.limits``): a joint that is at the end of its range is left out and the others do its part. Without

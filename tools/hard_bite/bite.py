@@ -20,6 +20,7 @@ class Way(before.Way):
     holds: float = 0.5             # s without moving until it takes it that the teeth hold the spoon
     pause: float = 1.0             # s that it then waits without pulling
     limits: bool = False           # added after the test: the arm reckons with the ends of its joints
+    signed: bool = False           # added after the test: a spoon that is pressed into the holder does not count as held by the teeth
 
 
 class Bite(before.Bite):

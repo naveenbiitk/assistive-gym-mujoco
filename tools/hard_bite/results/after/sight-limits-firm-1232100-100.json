@@ -1,0 +1,12 @@
+{
+ "way": "sight-limits",
+ "group": "firm",
+ "body": "real",
+ "friction": "elliptic cone, impratio 100",
+ "first": 1232100,
+ "n": 100,
+ "mujoco": "4.2.0",
+ "minutes": 9.2,
+ "commit": "053e18deb5bfa52b6cbf3f4dafba93742120ff23",
+ "changed": ""
+}
