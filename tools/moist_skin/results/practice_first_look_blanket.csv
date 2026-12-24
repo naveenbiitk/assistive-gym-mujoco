@@ -1,0 +1,17 @@
+task,target,body,way,person,good,good15,share,peak_n,rest_n,neck_n,face,face_after,robot_person_n,robots_n,robot_scene_n,grip_n,magnet,pose,gender,trunk,waist_cm,why,seconds_task,seconds,error
+blanket,,usual,|friction=0.65,510001,1,1,0.9938,8.1764,7.1798,,0.0,0.0,0.0,0.0,0.0,4.8135,,knees bent,female,1.006,71.3,,25.9,20,
+blanket,,usual,|friction=0.45,510001,1,1,0.9938,7.6234,7.0359,,0.0,0.0,0.0,0.0,0.0,4.6425,,knees bent,female,1.006,71.3,,25.6,20,
+blanket,,usual,|friction=0.45,510000,1,1,0.9707,8.313,6.9777,,0.0,0.0,0.0,0.0,0.0,5.0946,,arms apart,female,0.959,68.1,,24.2,23,
+blanket,,usual,|friction=0.65,510000,1,1,0.9766,8.6245,6.8355,,0.0,0.0,0.0,0.0,0.0,4.7692,,arms apart,female,0.959,68.1,,25.2,24,
+blanket,,usual,|friction=0.65,510002,1,1,0.9754,9.3001,6.2635,,0.0,0.0,0.0,0.0,0.0,6.6207,,left side,female,1.107,78.3,,26.9,24,
+blanket,,usual,|friction=0.45,510002,1,1,0.9734,9.4819,6.0826,,0.0,0.0,0.0,0.0,0.0,8.1171,,left side,female,1.107,78.3,,26.5,30,
+blanket,,usual,|friction=0.45,510003,1,1,0.9717,8.9318,7.0544,,0.0,0.0,0.0,0.0,0.0,4.2321,,right side,male,1.05,89.3,,25.8,30,
+blanket,,usual,|friction=0.65,510003,1,1,0.9989,9.02,7.4623,,0.0625,0.0,0.0,0.0,0.0,5.2191,,right side,male,1.05,89.3,,27.4,31,
+blanket,,usual,|friction=0.45,510004,1,1,0.9721,9.0292,7.3775,,0.0,0.0,0.0,0.0,0.0,5.9606,,one knee bent,female,0.945,67.1,,25.9,32,
+blanket,,usual,|friction=0.45,510005,0,0,,15.7534,,,,,0.0,,,15.7008,,curled up,male,0.924,79.8,stopped,,25,"RuntimeError: stopped: stuck, cloth 16 N, robot on the bed 171 N"
+blanket,,usual,|friction=0.65,510005,0,0,,18.6435,,,,,0.0,,,16.3835,,curled up,male,0.924,79.8,stopped,,24,"RuntimeError: stopped: stuck, cloth 19 N, robot on the bed 174 N"
+blanket,,usual,|friction=0.65,510004,1,1,0.9762,9.2733,7.6068,,0.0,0.0,0.0,0.0,0.0,5.6151,,one knee bent,female,0.945,67.1,,26.1,31,
+blanket,,usual,|friction=0.45,510006,1,1,0.9994,8.37,7.4579,,0.0,0.0,0.0,0.0,0.0,4.5079,,on the back,male,0.926,79.9,,25.3,31,
+blanket,,usual,|friction=0.65,510006,1,1,1.0,8.844,7.5702,,0.0,0.0,0.0,0.0,0.0,5.5436,,on the back,male,0.926,79.9,,26.2,30,
+blanket,,usual,|friction=0.45,510007,1,1,0.9635,8.0482,6.97,,0.0,0.0,0.0,0.0,0.0,5.2726,,arms apart,female,1.008,71.5,,24.5,29,
+blanket,,usual,|friction=0.65,510007,1,1,0.984,8.1164,6.955,,0.0,0.0,0.0,0.0,0.0,4.7451,,arms apart,female,1.008,71.5,,24.5,28,
