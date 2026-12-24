@@ -12,9 +12,20 @@ Written and pushed before the test. Simulation only, MuJoCo 4.2.0, true friction
 
 **Practice** (used people 446000 to 446059, each once, joints told 2 cm wrong for the robots):
 
-PRACTICE
+| Holder | Hands | Good at 10 N | More than 10 N | Median of the highest force |
+|---|---|---:|---:|---:|
+| **Own wrist turns it** | five robots | **59 of 60** | 0 | 2.2 N |
+| Card 408's, turns by itself, no body | five robots, their usual start | 53 of 60 | 4 | 4.8 N |
+| Servo in the holder (before the last change of the search) | five robots | 52 of 60 | 2 | 2.4 N |
+| Free swivel (the same) | five robots | 43 of 60 | 5 | 4.4 N |
+| Same body, no robot, arm known exactly | ideal hand | 30 of 31 | 0 | 2.2 N |
+| Own wrist, half the time step | five robots | 29 of 30 | 0 | 2.2 N |
+| Own wrist, friction 0.6 instead of 0.39 | five robots | 30 of 30 | 0 | 3.4 N |
+| Own wrist, person 1.2 times thicker | five robots | 28 of 30 | 2 | |
+| Own wrist, person 1.3 times thicker (arm 35 cm around) | five robots | 26 of 30 | 4 | |
+| Own wrist, the robot stands where the gym usually puts it | five robots | 14 of 30 | 1 | 14 never start: the way is not in reach |
 
-**Tries counted.** All on used people: TRIES. Changed on the way, by hand: what the middle of the way means (cloth, hoop), the reach of the end at the chest (90, 75, 60 degrees), the end of the path (4 or 7 cm past the shoulder), the force that slows it (cloth, all), and in the search for the stand: the robot does not touch itself, 0.3 rad from the joints' ends.
+**Tries counted.** 746 runs in rounds and about 30 single ones, all on used people, rows in `results/tries/`. Changed on the way, by hand: what the middle of the way means (cloth, hoop), the reach of the end at the chest (90, 75, 60 degrees), the end of the path (4 or 7 cm past the shoulder), the force that slows it (cloth, all), and in the search for the stand: the robot does not touch itself, 0.3 rad from the joints' ends.
 
 **Test.** 100 new people, 547000 to 547099, never used by any card. Every way gets the same people, each once, the five robots in turn (20 each), six kinds of people in turn as in card 408.
 
@@ -22,7 +33,7 @@ Good: at least 60 % of the upper arm covered at the end and never more than 10 N
 
 | Mark, own wrist | Needed |
 |---|---|
-| 1. The sleeve goes on | at least 85 % of 100 |
+| 1. The sleeve goes on | at least 90 % of 100 |
 | 2. Against card 408's holder that turns by itself, same people | at most 10 points fewer |
 | 3. More than 10 N on the person | at most 8 of 100 |
 | 4. Each robot | at least 14 of 20 |
