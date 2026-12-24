@@ -47,13 +47,13 @@ class SeenArea:
         P, _ = self.eye.look(d)
         return P[(P[:, 2] > 0.7) & (np.abs(P[:, 0] + 0.15) < 0.6) & (P[:, 1] < 0.95)]      # above the mattress
 
-    def chin(self):
+    def chin_line(self):
         """(x, y) of the chin line's middle. Before the head is seen, where it is on an average person on this pillow."""
         return np.median(self.heads[-LAST:], axis=0) if self.heads else np.array([BED, USUAL])
 
     @property
     def head_y(self):
-        return float(self.chin()[1])
+        return float(self.chin_line()[1])
 
     def highest(self, before):
         z = self.body[self.body[:, 1] < before, 2]
@@ -69,12 +69,12 @@ class SeenArea:
         h = head(P, y0) if y0 > TOO_FAR else None
         if h:
             self.heads.append(h[:2])
-        x, y = self.chin()
+        x, y = self.chin_line()
         x = np.linspace(x - HALF, x + HALF, 5)
         hands = float(np.mean([b.tip()[1] for b in self.cover.bases]))
         d = self.cover.sim.data
         self.other.aim(d, PILLOW)
-        X, Y = self.strips = edge(self.other.look(d, person=False)[1], x[0], x[-1], self.other, hands)
+        X, Y = self.strips = edge(self.other.look(d, person=False)[1], x[0], x[-1], hands)
         seen = len(X) >= 3
         if seen:
             e = np.interp(x, X, Y)

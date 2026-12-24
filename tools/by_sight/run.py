@@ -51,6 +51,7 @@ def summarize(path):
         for w in ways:
             S = [r for r in T if r['method'] == w]
             n, F = sum(int(r['good']) for r in S), np.array([num(r, 'peak_n') for r in S if not r['error']])
+            F = F if len(F) else np.zeros(1)
             print('  %-24s good %3.0f %% (%d of %d) | highest force median %.1f, 90 %% %.1f, most %.1f N, over 10 N %d | errors %d' % (
                 w, 100 * n / len(S), n, len(S), np.median(F), np.quantile(F, 0.9), F.max(), (F > 10).sum(), sum(bool(r['error']) for r in S)), end='')
             for o in ways[:ways.index(w)]:

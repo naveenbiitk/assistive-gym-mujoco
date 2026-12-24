@@ -30,9 +30,9 @@ def head(P, camera_y):
     return float(np.median(P[P[:, 1] > crown - 0.12, 0])) + NEAR_SIDE, float(jaw if seen else usual), bool(seen)
 
 
-def edge(cloth, x0, x1, eye, hands, bin_=0.02, least=4, reach=0.15):
-    """The blanket's front edge between x0 and x1: for each strip along the bed the furthest cloth that is measured, if the camera sees past it there. Else something, mostly a
-    gripper, hides the rest of the strip. ``hands``: where the grippers are along the bed; an edge further than ``reach`` from them is none. Returns the strips' x and y."""
+def edge(cloth, x0, x1, hands, bin_=0.02, least=4, reach=0.15):
+    """The blanket's front edge between x0 and x1: for each strip along the bed the furthest cloth that is measured. ``hands``: where the grippers are along the bed; cloth further
+    than ``reach`` from them is not the edge, so then something hides it. Returns the strips' x and y."""
     q = cloth[(cloth[:, 0] > x0 - bin_) & (cloth[:, 0] < x1 + bin_) & (np.abs(cloth[:, 1] - hands) < reach)]
     k, ends = np.floor(q[:, 0] / bin_).astype(int), []
     for i in np.unique(k):
@@ -42,7 +42,4 @@ def edge(cloth, x0, x1, eye, hands, bin_=0.02, least=4, reach=0.15):
     if not ends:
         return np.zeros(0), np.zeros(0)
     ends = np.array(ends)
-    beyond = [ends + [0, y, 0] for y in (0.02, 0.03, 0.04, 0.05)]
-    past, near = (np.array([f(b, 0.03) for b in beyond]) for f in (eye.there, eye.nearer))
-    free = (past < 0).any(0) & (near.sum(0) < 2)
-    return ends[free, 0], ends[free, 1] + LOST
+    return ends[:, 0], ends[:, 1] + LOST

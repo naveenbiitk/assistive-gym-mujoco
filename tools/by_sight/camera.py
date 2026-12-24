@@ -66,11 +66,6 @@ class Eye(DepthCamera):
         z, far = self._reading(Q)
         return np.where(z == 0, 0, np.where(z > far + slack, -1, np.where(z < far - slack, 0, 1)))
 
-    def nearer(self, Q, slack=0.02):
-        """Whether something nearer to the camera is measured in front of these points."""
-        z, far = self._reading(Q)
-        return (z > 0) & (z < far - slack)
-
     def _reading(self, Q):
         place, axes = self.at
         c = (Q - place) @ axes
