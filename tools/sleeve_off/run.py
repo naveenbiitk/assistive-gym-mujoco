@@ -100,7 +100,10 @@ def toward(u, t, goal):
     if getattr(t, 'room', None):                                        # the links go aside with the movement that leaves the hand where it is
         from tools.dressing_path.aside import aside
         act = aside(u, act, J, scale, t.room, float(np.linalg.norm(goal - d.site_xpos[u.ee_site])), t.gain)
-    return act.astype(np.float32)
+    if getattr(t, 'slow', None):
+        from tools.dressing_path.damper import damped
+        act = damped(u, act, J, t.slow)
+    return np.asarray(act, np.float32)
 
 
 class Walk:
@@ -212,7 +215,8 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         side = (0, 0, 1)
         if along @ ua > 0.3 and ((cuff - e) @ ua).min() > -0.06:
             outer = np.cross(ua, along)
-            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
+            wrong = u.__dict__.get('told_wrong')
+            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos - (0 if wrong is None else wrong))) / np.linalg.norm(outer)      # the chest is where it is told too
             side = outer
         else:
             around = 0.0
@@ -284,9 +288,9 @@ def episode(job, watch=None):
     t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
     try:
         u = scene(robot, cond)
+        u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
         if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
             u.sleeve.hold_again()
-        u.told_wrong = None                                             # the robot's error from the last run too: else the sleeve goes on differently for every method and order of runs (card 414)
         u.reset(seed=person)
         u.human.before = np.array(u.human.target_angles, float)
         teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
@@ -331,6 +335,7 @@ def episode(job, watch=None):
         taking = way_of(way)
         off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)
         u.told_wrong = off * z / np.linalg.norm(z) if off else None
+        teacher.slow = taking.pop('slow', None)                         # card 428
         miss = undress(u, teacher, go, **taking)
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001

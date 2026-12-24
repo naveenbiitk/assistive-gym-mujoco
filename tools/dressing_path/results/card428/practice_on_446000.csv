@@ -1,0 +1,301 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+sleeve on,PR2,posture-,script|on=0|sway=0,446002,1,1,0.703,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,446002,1,1,0.703,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.02,446002,1,1,0.703,7.55,300,,7.55,0.0,female,35.5,107,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0,446032,0,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,446032,0,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.02,446032,0,0,0.0,7.0,300,,7.0,0.0,female,35.5,105,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0,446062,1,1,0.702,6.7,300,,6.7,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,446062,1,1,0.702,6.7,300,,6.7,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.02,446062,1,1,0.702,6.7,300,,6.7,0.0,female,35.5,111,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0,446092,1,1,0.924,8.45,300,,8.45,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.03,446092,1,1,0.924,8.45,300,,8.45,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture-,script|on=0|sway=0|slow=0.02,446092,1,1,0.924,8.45,300,,8.45,0.0,male,43.0,115,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0,446006,0,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446006,0,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446006,0,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0,446036,0,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446036,0,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446036,0,0,0.428,9.53,300,,9.53,0.0,male,43.0,148,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0,446066,1,1,0.847,7.92,300,,7.92,0.0,female,35.5,201,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446066,1,1,0.847,7.92,300,,7.92,0.0,female,35.5,201,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446066,1,1,0.847,7.92,300,,7.92,0.0,female,35.5,201,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0,446096,1,1,0.673,5.43,300,,5.43,0.0,female,35.5,108,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446096,1,1,0.673,5.43,300,,5.43,0.0,female,35.5,108,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446096,1,1,0.673,5.43,300,,5.43,0.0,female,35.5,108,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0,446007,1,1,0.741,7.96,300,,7.96,0.0,female,35.5,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446007,1,1,0.741,7.96,300,,7.96,0.0,female,35.5,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446007,1,1,0.741,7.96,300,,7.96,0.0,female,35.5,109,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0,446037,1,1,0.79,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446037,1,1,0.79,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446037,1,1,0.79,9.08,300,,9.08,0.0,male,43.0,130,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0,446067,1,1,0.893,8.12,300,,8.12,0.0,female,35.5,178,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446067,1,1,0.893,8.12,300,,8.12,0.0,female,35.5,178,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446067,1,1,0.893,8.12,300,,8.12,0.0,female,35.5,178,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0,446097,1,1,0.691,5.79,300,,5.79,0.0,female,35.5,107,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446097,1,1,0.691,5.79,300,,5.79,0.0,female,35.5,107,,tubes
+sleeve on,PR2,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446097,1,1,0.691,5.79,300,,5.79,0.0,female,35.5,107,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0,446001,1,1,0.732,8.57,300,,8.57,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,446001,1,1,0.732,8.57,300,,8.57,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.02,446001,1,1,0.732,8.57,300,,8.57,0.0,male,43.0,110,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0,446031,1,1,0.69,6.38,300,,6.38,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,446031,1,1,0.69,6.38,300,,6.38,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.02,446031,1,1,0.69,6.38,300,,6.38,0.0,female,35.5,109,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0,446061,1,1,0.699,7.55,300,,7.55,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,446061,1,1,0.699,7.55,300,,7.55,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.02,446061,1,1,0.699,7.55,300,,7.55,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0,446091,1,1,0.791,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.03,446091,1,1,0.791,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,posture-,script|on=0|sway=0|slow=0.02,446091,1,1,0.791,9.14,300,,9.14,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0,446005,1,1,0.679,8.1,300,,8.1,0.0,male,43.0,104,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446005,1,1,0.699,7.98,300,,7.98,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446005,1,1,0.692,8.34,300,,8.34,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0,446035,0,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446035,0,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446035,0,0,0.0,6.63,300,,6.63,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0,446065,1,1,0.895,6.66,300,,6.66,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446065,1,1,0.895,6.66,300,,6.66,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446065,1,1,0.895,6.66,300,,6.66,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0,446095,1,1,0.733,5.51,300,,5.51,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446095,1,1,0.733,5.51,300,,5.51,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446095,1,1,0.733,5.51,300,,5.51,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0,446000,0,0,0.0,10.9,300,,10.9,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,446000,0,0,0.0,10.75,300,,10.75,0.0,male,43.0,241,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.02,446000,0,0,0.0,10.59,300,,10.59,0.0,male,43.0,102,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0,446030,1,1,0.705,7.76,300,,7.76,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,446030,1,1,0.705,7.76,300,,7.76,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.02,446030,1,1,0.705,7.76,300,,7.76,0.0,male,43.0,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0,446060,1,1,0.906,7.89,300,,7.89,0.0,female,35.5,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,446060,1,1,0.906,7.89,300,,7.89,0.0,female,35.5,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.02,446060,1,1,0.906,7.89,300,,7.89,0.0,female,35.5,111,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0,446090,1,1,0.875,8.18,300,,8.18,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.03,446090,1,1,0.875,8.18,300,,8.18,0.0,male,43.0,108,,tubes
+sleeve on,Baxter,posture-,script|on=0|sway=0|slow=0.02,446090,1,1,0.875,8.18,300,,8.18,0.0,male,43.0,108,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0,446004,1,1,0.924,7.61,300,,7.61,0.0,female,35.5,204,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,446004,1,1,0.924,7.61,300,,7.61,0.0,female,35.5,204,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.02,446004,1,1,0.924,7.61,300,,7.61,0.0,female,35.5,204,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0,446034,1,1,0.931,8.06,300,,8.06,0.0,female,35.5,110,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,446034,1,1,0.931,8.06,300,,8.06,0.0,female,35.5,110,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.02,446034,1,1,0.931,8.06,300,,8.06,0.0,female,35.5,110,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0,446064,1,1,0.859,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,446064,1,1,0.859,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.02,446064,1,1,0.859,8.9,300,,8.9,0.0,female,35.5,109,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0,446094,1,1,0.745,8.1,300,,8.1,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.03,446094,1,1,0.745,8.1,300,,8.1,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,posture-,script|on=0|sway=0|slow=0.02,446094,1,1,0.745,8.1,300,,8.1,0.0,male,43.0,107,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0,446003,1,1,0.7,7.09,300,,7.09,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,446003,1,1,0.7,7.09,300,,7.09,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.02,446003,1,1,0.7,7.09,300,,7.09,0.0,female,35.5,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0,446033,1,1,0.77,9.43,300,,9.43,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,446033,1,1,0.77,9.43,300,,9.43,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.02,446033,1,1,0.77,9.43,300,,9.43,0.0,male,43.0,110,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0,446063,1,1,0.78,8.17,300,,8.17,0.0,female,35.5,116,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,446063,1,1,0.78,8.17,300,,8.17,0.0,female,35.5,116,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.02,446063,1,1,0.78,8.17,300,,8.17,0.0,female,35.5,116,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0,446093,1,1,0.786,9.15,300,,9.15,0.0,male,43.0,108,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.03,446093,1,1,0.786,9.15,300,,9.15,0.0,male,43.0,108,,tubes
+sleeve on,Panda,posture-,script|on=0|sway=0|slow=0.02,446093,1,1,0.786,9.15,300,,9.15,0.0,male,43.0,108,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0,446011,1,1,0.671,1.92,300,,1.92,0.0,male,43.0,131,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,446011,1,1,0.671,1.92,300,,1.92,0.0,male,43.0,131,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.02,446011,1,1,0.671,1.92,300,,1.92,0.0,male,43.0,131,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0,446041,1,1,0.676,1.27,300,,1.27,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,446041,1,1,0.676,1.27,300,,1.27,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.02,446041,1,1,0.676,1.27,300,,1.27,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0,446071,1,1,0.674,1.62,300,,1.62,0.0,female,35.5,146,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.03,446071,1,1,0.674,1.62,300,,1.62,0.0,female,35.5,146,,tubes
+sleeve on,Jaco,nominal,script|on=0|sway=0|slow=0.02,446071,1,1,0.674,1.62,300,,1.62,0.0,female,35.5,146,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0,446014,1,1,0.697,4.02,300,,4.02,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,446014,1,1,0.697,4.02,300,,4.02,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.02,446014,1,1,0.697,4.02,300,,4.02,0.0,male,43.0,123,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0,446044,1,1,0.715,1.39,300,,1.39,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,446044,1,1,0.715,1.39,300,,1.39,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.02,446044,1,1,0.715,1.39,300,,1.39,0.0,female,35.5,113,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0,446074,1,1,0.689,3.04,300,,3.04,0.0,female,35.5,152,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.03,446074,1,1,0.689,3.04,300,,3.04,0.0,female,35.5,152,,tubes
+sleeve on,Sawyer,nominal,script|on=0|sway=0|slow=0.02,446074,1,1,0.689,3.04,300,,3.04,0.0,female,35.5,152,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0,446010,1,1,0.714,5.6,300,,5.6,0.0,male,43.0,126,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,446010,1,1,0.714,5.6,300,,5.6,0.0,male,43.0,126,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.02,446010,1,1,0.714,5.6,300,,5.6,0.0,male,43.0,126,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0,446040,1,1,0.69,3.68,300,,3.68,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,446040,1,1,0.69,3.68,300,,3.68,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.02,446040,1,1,0.69,3.68,300,,3.68,0.0,male,43.0,114,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0,446070,1,1,0.695,5.04,300,,5.04,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.03,446070,1,1,0.695,5.04,300,,5.04,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,nominal,script|on=0|sway=0|slow=0.02,446070,1,1,0.695,5.04,300,,5.04,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0,446015,0,0,0.564,6.92,300,,6.92,0.0,male,38.7,194,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,446015,0,0,0.564,6.92,300,,6.92,0.0,male,38.7,194,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.02,446015,0,0,0.564,6.92,300,,6.92,0.0,male,38.7,194,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0,446045,1,1,0.662,1.29,300,,1.29,0.0,female,31.9,112,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,446045,1,1,0.662,1.29,300,,1.29,0.0,female,31.9,112,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.02,446045,1,1,0.662,1.29,300,,1.29,0.0,female,31.9,112,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0,446075,1,1,0.693,1.36,300,,1.36,0.0,male,38.7,112,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.03,446075,1,1,0.693,1.36,300,,1.36,0.0,male,38.7,112,,tubes
+sleeve on,Baxter,small,script|on=0|sway=0|slow=0.02,446075,1,1,0.693,1.36,300,,1.36,0.0,male,38.7,112,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0,446013,1,1,0.72,3.27,300,,3.27,0.0,male,43.0,149,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,446013,1,1,0.72,3.27,300,,3.27,0.0,male,43.0,149,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.02,446013,1,1,0.72,3.27,300,,3.27,0.0,male,43.0,149,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0,446043,1,1,0.692,2.18,300,,2.18,0.0,female,35.5,111,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,446043,1,1,0.692,2.18,300,,2.18,0.0,female,35.5,111,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.02,446043,1,1,0.692,2.18,300,,2.18,0.0,female,35.5,111,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0,446073,1,1,0.697,5.4,300,,5.4,0.0,male,43.0,117,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.03,446073,1,1,0.707,5.4,300,,5.4,0.0,male,43.0,117,,tubes
+sleeve on,Panda,nominal,script|on=0|sway=0|slow=0.02,446073,1,1,0.697,5.4,300,,5.4,0.0,male,43.0,117,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0,446012,1,1,0.677,2.56,300,,2.56,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,446012,1,1,0.677,2.56,300,,2.56,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.02,446012,1,1,0.677,2.56,300,,2.56,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0,446042,1,1,0.706,3.6,300,,3.6,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,446042,1,1,0.706,3.6,300,,3.6,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.02,446042,1,1,0.706,3.6,300,,3.6,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0,446072,1,1,0.665,2.52,300,,2.52,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.03,446072,1,1,0.665,2.52,300,,2.52,0.0,female,35.5,115,,tubes
+sleeve on,PR2,nominal,script|on=0|sway=0|slow=0.02,446072,1,1,0.665,2.52,300,,2.52,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0,446009,1,1,0.681,6.86,300,,6.86,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446009,1,1,0.681,6.86,300,,6.86,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446009,1,1,0.681,6.86,300,,6.86,0.0,male,43.0,107,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0,446039,1,1,0.958,6.91,300,,6.91,0.0,female,35.5,180,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446039,1,1,0.958,6.91,300,,6.91,0.0,female,35.5,180,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446039,1,1,0.958,6.91,300,,6.91,0.0,female,35.5,180,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0,446069,1,1,0.73,8.14,300,,8.14,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446069,1,1,0.73,8.14,300,,8.14,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446069,1,1,0.73,8.14,300,,8.14,0.0,male,43.0,111,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0,446099,1,1,0.703,8.64,300,,8.64,0.0,male,43.0,116,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446099,1,1,0.703,8.64,300,,8.64,0.0,male,43.0,116,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446099,1,1,0.703,8.64,300,,8.64,0.0,male,43.0,116,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0,446016,1,1,0.668,1.11,300,,1.11,0.0,female,31.9,140,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,446016,1,1,0.668,1.11,300,,1.11,0.0,female,31.9,140,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.02,446016,1,1,0.668,1.11,300,,1.11,0.0,female,31.9,140,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0,446046,1,1,0.695,3.32,300,,3.32,0.0,male,38.7,157,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,446046,1,1,0.695,3.32,300,,3.32,0.0,male,38.7,157,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.02,446046,1,1,0.695,3.32,300,,3.32,0.0,male,38.7,157,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0,446076,1,1,0.672,1.1,300,,1.1,0.0,female,31.9,134,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.03,446076,1,1,0.672,1.1,300,,1.1,0.0,female,31.9,134,,tubes
+sleeve on,Jaco,small,script|on=0|sway=0|slow=0.02,446076,1,1,0.672,1.1,300,,1.1,0.0,female,31.9,134,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0,446008,0,0,0.717,50.5,300,,9.36,42.43,male,43.0,136,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446008,1,1,0.718,8.58,300,,8.58,0.0,male,43.0,112,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446008,1,1,0.721,8.74,300,,8.74,0.0,male,43.0,113,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0,446038,1,1,0.955,8.04,300,,8.04,0.0,female,35.5,175,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446038,1,1,0.954,8.3,300,,8.3,0.0,female,35.5,176,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446038,1,1,0.956,8.03,300,,8.03,0.0,female,35.5,176,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0,446068,1,1,0.754,7.02,300,,7.02,0.0,female,35.5,106,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446068,1,1,0.754,7.02,300,,7.02,0.0,female,35.5,106,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446068,1,1,0.754,7.02,300,,7.02,0.0,female,35.5,106,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0,446098,0,0,0.469,9.24,300,,9.24,0.0,male,43.0,300,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.03,446098,0,0,0.469,9.24,300,,9.24,0.0,male,43.0,300,,tubes
+sleeve on,Panda,elbow bends mid-pull,script|on=0|sway=0|slow=0.02,446098,0,0,0.469,9.24,300,,9.24,0.0,male,43.0,300,,tubes
+sleeve on,PR2,small,script|on=0|sway=0,446017,1,1,0.681,2.4,300,,2.4,0.0,female,31.9,115,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,446017,1,1,0.681,2.4,300,,2.4,0.0,female,31.9,115,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.02,446017,1,1,0.681,2.4,300,,2.4,0.0,female,31.9,115,,tubes
+sleeve on,PR2,small,script|on=0|sway=0,446047,1,1,0.683,1.58,300,,1.58,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,446047,1,1,0.683,1.58,300,,1.58,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.02,446047,1,1,0.683,1.58,300,,1.58,0.0,female,31.9,112,,tubes
+sleeve on,PR2,small,script|on=0|sway=0,446077,1,1,0.708,1.51,300,,1.51,0.0,male,38.7,112,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.03,446077,1,1,0.708,1.51,300,,1.51,0.0,male,38.7,112,,tubes
+sleeve on,PR2,small,script|on=0|sway=0|slow=0.02,446077,1,1,0.708,1.51,300,,1.51,0.0,male,38.7,112,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0,446019,1,1,0.683,1.51,300,,1.51,0.0,male,38.7,111,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,446019,1,1,0.683,1.51,300,,1.51,0.0,male,38.7,111,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.02,446019,1,1,0.683,1.51,300,,1.51,0.0,male,38.7,111,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0,446049,1,1,0.682,2.03,300,,2.03,0.0,male,38.7,112,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,446049,1,1,0.682,2.03,300,,2.03,0.0,male,38.7,112,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.02,446049,1,1,0.682,2.03,300,,2.03,0.0,male,38.7,112,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0,446079,1,1,0.834,5.33,300,,5.33,0.0,male,38.7,179,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.03,446079,1,1,0.834,5.33,300,,5.33,0.0,male,38.7,179,,tubes
+sleeve on,Sawyer,small,script|on=0|sway=0|slow=0.02,446079,1,1,0.834,5.33,300,,5.33,0.0,male,38.7,179,,tubes
+sleeve on,Panda,small,script|on=0|sway=0,446018,1,1,0.667,2.4,300,,2.4,0.0,male,38.7,156,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,446018,1,1,0.667,2.4,300,,2.4,0.0,male,38.7,156,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.02,446018,1,1,0.667,2.4,300,,2.4,0.0,male,38.7,156,,tubes
+sleeve on,Panda,small,script|on=0|sway=0,446048,0,0,0.678,81.41,300,,1.39,80.08,male,38.7,119,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,446048,1,1,0.678,1.3,300,,1.3,0.0,male,38.7,111,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.02,446048,0,0,0.69,76.26,300,,1.31,75.04,male,38.7,111,,tubes
+sleeve on,Panda,small,script|on=0|sway=0,446078,1,1,0.669,1.41,300,,1.41,0.0,male,38.7,112,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.03,446078,1,1,0.669,1.41,300,,1.41,0.0,male,38.7,112,,tubes
+sleeve on,Panda,small,script|on=0|sway=0|slow=0.02,446078,1,1,0.669,1.41,300,,1.41,0.0,male,38.7,112,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0,446020,1,1,0.693,4.72,300,,4.72,0.0,female,39.1,118,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,446020,1,1,0.693,4.72,300,,4.72,0.0,female,39.1,118,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.02,446020,1,1,0.693,4.72,300,,4.72,0.0,female,39.1,118,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0,446050,1,1,0.688,3.07,300,,3.07,0.0,female,39.1,113,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,446050,1,1,0.688,3.07,300,,3.07,0.0,female,39.1,113,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.02,446050,1,1,0.688,3.07,300,,3.07,0.0,female,39.1,113,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0,446080,0,1,0.724,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.03,446080,0,1,0.724,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,Baxter,large,script|on=0|sway=0|slow=0.02,446080,0,1,0.724,10.34,300,,10.34,0.0,female,39.1,95,,tubes
+sleeve on,PR2,large,script|on=0|sway=0,446022,1,1,0.692,4.34,300,,4.34,0.0,female,39.1,157,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,446022,1,1,0.692,4.34,300,,4.34,0.0,female,39.1,157,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.02,446022,1,1,0.692,4.34,300,,4.34,0.0,female,39.1,157,,tubes
+sleeve on,PR2,large,script|on=0|sway=0,446052,1,1,0.68,1.29,300,,1.29,0.0,female,39.1,112,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,446052,1,1,0.68,1.29,300,,1.29,0.0,female,39.1,112,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.02,446052,1,1,0.68,1.29,300,,1.29,0.0,female,39.1,112,,tubes
+sleeve on,PR2,large,script|on=0|sway=0,446082,1,1,0.695,5.53,300,,5.53,0.0,male,47.3,143,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.03,446082,1,1,0.695,5.46,300,,5.46,0.0,male,47.3,140,,tubes
+sleeve on,PR2,large,script|on=0|sway=0|slow=0.02,446082,1,1,0.695,5.44,300,,5.44,0.0,male,47.3,143,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0,446024,1,1,0.698,6.94,300,,6.94,0.0,female,39.1,160,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,446024,1,1,0.699,5.04,300,,5.04,0.0,female,39.1,175,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.02,446024,1,1,0.698,7.62,300,,7.62,0.0,female,39.1,160,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0,446054,0,0,0.69,20.16,300,,2.28,19.41,female,39.1,125,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,446054,1,1,0.673,2.95,300,,2.95,0.0,female,39.1,113,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.02,446054,1,1,0.684,2.94,300,,2.94,0.0,female,39.1,113,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0,446084,1,1,0.699,4.16,300,,4.16,0.0,female,39.1,112,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.03,446084,1,1,0.7,4.03,300,,4.03,0.0,female,39.1,113,,tubes
+sleeve on,Sawyer,large,script|on=0|sway=0|slow=0.02,446084,1,1,0.7,3.96,300,,3.96,0.0,female,39.1,116,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0,446021,1,1,0.624,6.82,300,,6.82,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,446021,0,0,0.394,6.26,300,,6.26,0.0,male,47.3,122,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.02,446021,0,0,0.58,6.82,300,,6.82,0.0,male,47.3,112,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0,446051,1,1,0.727,1.9,300,,1.9,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,446051,1,1,0.735,1.9,300,,1.9,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.02,446051,1,1,0.723,1.9,300,,1.9,0.0,female,39.1,114,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0,446081,1,1,0.7,6.02,300,,6.02,0.0,male,47.3,154,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.03,446081,1,1,0.704,5.88,300,,5.88,0.0,male,47.3,153,,tubes
+sleeve on,Jaco,large,script|on=0|sway=0|slow=0.02,446081,1,1,0.695,6.02,300,,6.02,0.0,male,47.3,153,,tubes
+sleeve on,Panda,large,script|on=0|sway=0,446023,1,1,0.683,2.48,300,,2.48,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,446023,1,1,0.683,2.48,300,,2.48,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.02,446023,1,1,0.683,2.48,300,,2.48,0.0,female,39.1,113,,tubes
+sleeve on,Panda,large,script|on=0|sway=0,446053,1,1,0.72,1.34,300,,1.34,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,446053,1,1,0.72,1.34,300,,1.34,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.02,446053,1,1,0.72,1.34,300,,1.34,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,script|on=0|sway=0,446083,0,0,0.795,91.09,300,,7.67,84.35,male,47.3,162,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.03,446083,1,1,0.67,5.92,300,,5.92,0.0,male,47.3,114,,tubes
+sleeve on,Panda,large,script|on=0|sway=0|slow=0.02,446083,1,1,0.696,6.09,300,,6.09,0.0,male,47.3,171,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0,446025,1,1,0.678,3.68,300,,3.68,0.0,female,35.5,119,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,446025,1,1,0.678,3.68,300,,3.68,0.0,female,35.5,119,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.02,446025,1,1,0.678,3.68,300,,3.68,0.0,female,35.5,119,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0,446055,1,1,0.677,4.44,300,,4.44,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,446055,1,1,0.677,4.44,300,,4.44,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.02,446055,1,1,0.677,4.44,300,,4.44,0.0,male,43.0,116,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0,446085,1,1,0.686,4.77,300,,4.77,0.0,male,43.0,121,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.03,446085,1,1,0.686,4.77,300,,4.77,0.0,male,43.0,121,,tubes
+sleeve on,Baxter,posture+,script|on=0|sway=0|slow=0.02,446085,1,1,0.686,4.77,300,,4.77,0.0,male,43.0,121,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0,446027,1,1,0.694,3.74,300,,3.74,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,446027,1,1,0.694,3.74,300,,3.74,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.02,446027,1,1,0.694,3.74,300,,3.74,0.0,male,43.0,115,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0,446057,1,1,0.736,4.92,300,,4.92,0.0,male,43.0,155,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,446057,1,1,0.736,4.92,300,,4.92,0.0,male,43.0,155,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.02,446057,1,1,0.736,4.92,300,,4.92,0.0,male,43.0,155,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0,446087,1,1,0.671,2.88,300,,2.88,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.03,446087,1,1,0.671,2.88,300,,2.88,0.0,female,35.5,113,,tubes
+sleeve on,PR2,posture+,script|on=0|sway=0|slow=0.02,446087,1,1,0.671,2.88,300,,2.88,0.0,female,35.5,113,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0,446026,1,1,0.694,4.08,300,,4.08,0.0,male,43.0,116,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,446026,1,1,0.708,2.54,300,,2.54,0.0,male,43.0,144,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.02,446026,1,1,0.694,4.28,300,,4.28,0.0,male,43.0,112,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0,446056,1,1,0.673,1.34,300,,1.34,0.0,male,43.0,140,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,446056,1,1,0.673,1.34,300,,1.34,0.0,male,43.0,140,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.02,446056,1,1,0.673,1.34,300,,1.34,0.0,male,43.0,140,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0,446086,0,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.03,446086,0,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Jaco,posture+,script|on=0|sway=0|slow=0.02,446086,0,0,0.0,0.28,300,,0.28,0.0,male,43.0,67,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0,446029,1,1,0.682,3.2,300,,3.2,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,446029,1,1,0.682,3.2,300,,3.2,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.02,446029,1,1,0.682,3.2,300,,3.2,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0,446059,1,1,0.682,4.04,300,,4.04,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,446059,1,1,0.682,4.04,300,,4.04,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.02,446059,1,1,0.682,4.04,300,,4.04,0.0,male,43.0,114,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0,446089,1,1,0.701,4.23,300,,4.23,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.03,446089,1,1,0.701,4.23,300,,4.23,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,posture+,script|on=0|sway=0|slow=0.02,446089,1,1,0.701,4.23,300,,4.23,0.0,female,35.5,115,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0,446028,0,0,0.659,34.98,300,,3.16,33.04,female,35.5,139,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,446028,0,0,0.406,3.16,300,,3.16,0.0,female,35.5,113,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.02,446028,0,0,0.451,3.16,300,,3.16,0.0,female,35.5,113,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0,446058,0,0,0.666,118.16,300,,3.69,117.24,male,43.0,202,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,446058,0,0,0.27,4.19,300,,4.19,0.0,male,43.0,117,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.02,446058,0,0,0.671,53.15,300,,3.93,51.78,male,43.0,188,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0,446088,0,0,0.417,29.54,300,,4.1,26.03,male,43.0,153,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.03,446088,0,0,0.337,2.67,300,,2.67,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture+,script|on=0|sway=0|slow=0.02,446088,0,0,0.357,2.98,300,,2.98,0.0,male,43.0,174,,tubes

@@ -80,6 +80,7 @@ class PathTeacher(DressingTeacher):
         self.drop = 0.0                                          # m: on the upper arm the hand goes this much lower, so that the sleeve's under side is not pulled up against the arm (card 382)
         self.gain = 4.0                                          # how hard they are pushed away, as a share of what is missing
         self.room = None                                         # m: the arm's links keep this far from the person where they can (aside.py)
+        self.slow = None                                         # m: a link comes closer to the person than 8 cm only slowly, and not closer than this (damper.py)
         self.shift, self.higher = shift, higher                  # m: the corner at the elbow this much further along the forearm, and higher
         self.blind = blind                                       # after the start it never looks at the sleeve: no correction, no stop
         if blind:
@@ -174,7 +175,10 @@ class PathTeacher(DressingTeacher):
         if self.room:
             from tools.dressing_path.aside import aside
             act = aside(b, act, J, scale, self.room, float(np.linalg.norm(err)), self.gain)
-        return act.astype(np.float32)
+        if self.slow:
+            from tools.dressing_path.damper import damped
+            act = damped(b, act, J, self.slow)
+        return np.asarray(act, np.float32)
 
     def _onto_the_hand(self, ee, tip, along, front=0.05, step=0.012, beside=0.04):
         """Where the robot's hand goes while the sleeve's opening is brought over the person's hand; None when that is done. The opening

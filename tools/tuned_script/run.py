@@ -118,6 +118,7 @@ def teacher_with(u, x, way, person):
     t.wrong = more.get('wrong', WRONG) * e / np.linalg.norm(e)
     t.room, t.thread, t.gain = more.get('room', ROOM) or None, more.get('thread'), more.get('gain', 4.0)
     t.by_length = more.get('by_length', 0.0)
+    t.slow = more.get('slow') or None                                   # a link comes closer to the person than 8 cm only slowly, and not closer than this (m, card 428)
     t.ring = bool(more.get('ring', 0))                                  # stops by the whole ring (card 382)
     t.sway, t.period, t.drop = more.get('sway', 0.0), more.get('period', 10), more.get('drop', 0.0)      # the hand sways, and goes lower, on the upper arm (card 382)
     t.see, t.ease = more.get('see', 0.0), more.get('ease', 0.0)         # turns sooner when the elbow has bent, and when the cloth holds it back (card 385)

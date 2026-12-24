@@ -167,10 +167,12 @@ class Policy:
     _seen = {}
 
     def __init__(self, path, u, person, way, robot):
+        path, _, slow = path.partition('|slow=')                        # card 428: the rule of the scripts, a part of the robot that is close comes closer only slowly
         if path not in self._seen:
             self._seen.clear()
             self._seen[path] = dict(np.load(path))
         self.w, self.hand, self.u = self._seen[path], Hand(u, person, way), u
+        self.hand.t.slow = float(slow) if slow else None
         self.senses = Senses(u, robot, self.hand.t.wrong)
 
     def action(self):
