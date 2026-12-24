@@ -75,6 +75,31 @@ class Lying:
         return (r['target_min'] if 'target_min' in r else r['cover_min']) - r['head_after'] - self.far()
 
 
+class Sitting:
+    """How near the bib is to its place. Its straps end in two stiff tabs with magnets that catch each other behind the neck: minus the way (m, mean of the two) that the tabs' tips still have to go
+    round the head, out beside it, back past the neck and in again until they meet; caught, it is 0. In the end the share of the chest that is covered, less for a covered face."""
+
+    def __init__(self, scene):
+        v = scene.view
+        self.s, self.side, self.middle = scene, np.array(v.head_x) + [-0.02, 0.02], float(v.neck[0])
+        self.high = float(v.neck[2]) + np.arange(0, 0.26, 0.03)
+        self.back = [v.room(z)[0] for z in self.high]                    # behind the neck and head, at these heights
+
+    def now(self):
+        if self.s.caught:
+            return 0.0
+        tips, out, past = self.s.tab_tips(), 0.0, True
+        for sign, side, (x, y, z) in zip((-1, 1), self.side, tips):
+            wide, back = abs(side - self.middle), float(np.interp(z, self.high, self.back))
+            out += max(0.0, wide - sign * (x - self.middle)) + back - y + wide if y < back else abs(x - self.middle)
+            past = past and y >= back
+        together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
+        return -max(out / 2, together) - 0.1
+
+    def end(self, r):
+        return self.now() + r['cover_min'] - r['face_max']
+
+
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
