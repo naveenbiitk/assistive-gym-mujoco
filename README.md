@@ -138,8 +138,8 @@ Code and results so far: [PR 93](https://github.com/naveenbiitk/assistive-gym-mu
 Python 3.11 or newer, Linux. Everything runs on MuJoCo 4.2.0; results from before 22 December 2026 were made with 3.17.0.
 
 ```bash
-git clone https://github.com/naveenbiitk/assistive-gym.git
-cd assistive-gym
+git clone https://github.com/naveenbiitk/assistive-gym-mujoco.git
+cd assistive-gym-mujoco
 python3 -m venv .venv && source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[mujoco,train]"
