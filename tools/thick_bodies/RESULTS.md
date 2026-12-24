@@ -88,7 +88,7 @@ Good: 90 % of the place covered after letting go, the face free, never more than
 - **Middle, the repair, and our mistake in it.** The bed goes down by what is missing, at most 25 cm. The first version did that for flat people too. Their towel then caught on the feet: 8 of 70 got worse, and 7 of 40 usual people. The second version lets the bed down only for a body as high as the hands. That was seen after the first test, so it got its own plan and new people. There 6 of 70 are worse, all with 10.1 to 10.5 N; with 15 N nobody is.
 - **Usual people** with the corrected version, checked on the first test's people, so not new: 106 to 113 of 120 (middle 37 and 37 of 40).
 - **What is left** (49 of 210): too little covered 27, over 10 N 15, a robot's base against the person 9, a stop 5, the face 2.
-- **The hardest press of all: 426 N, a robot's base driving against the shins of a very thick person on the side** (before the repair 371 N, the same person). Their legs reach over the edge of the bed, and the script does not look at them. Six of 70 people, waists 115 to 133 cm. A robot must stop there; ours does not yet.
+- **The hardest press of all: 426 N, a robot's base driving against the shins of a very thick person on the side** (before the repair 371 N, the same person). Their legs reach over the edge of the bed, and the script does not look at them. Six of 70 people, waists 115 to 133 cm. A robot must stop there; ours does not yet. **Corrected by card 424:** that person had fallen out of bed at our start, before the robot came. See [the results there](../base_clear/RESULTS.md).
 
 ## Bib
 
