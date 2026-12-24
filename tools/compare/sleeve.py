@@ -9,6 +9,8 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - the shape of the body, in the place where the robot is told the person is, to keep its links away
 Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
 """
+import os
+
 import numpy as np
 
 from tools.tuned_script.run import FIELDS, HAND, WRONG, good, teacher_with
@@ -49,9 +51,9 @@ def method(name, u, way, person, robot=''):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
         return Nothing(u)
-    if name == 'follows, tuned for real sizes':                         # card 423
+    if name.partition('|')[0] == 'follows, tuned for real sizes':       # card 423; numbers behind it change its own
         from tools.real_sizes.numbers import FOLLOWS
-        name = 'follows|' + FOLLOWS['sleeve on']
+        name = '|'.join(['follows', FOLLOWS['sleeve on'], *name.split('|')[1:]])
     if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
@@ -90,6 +92,8 @@ def start(robot, cond, person, name='script', body_of=None):
         v = dict(m.split('=') for m in way.split('|')[1:])
         v.update(m.split('=') for m in extra.split('|') if m)
         way = '|'.join(['hand', *('%s=%s' % k for k in v.items())])
+    if os.environ.get('ASSISTIVE_WRONG'):                               # another measuring error, after the start is made: the start stays the same (card 417)
+        way += '|wrong=' + os.environ['ASSISTIVE_WRONG']
     return env, way, size
 
 
