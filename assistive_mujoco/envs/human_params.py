@@ -156,17 +156,18 @@ def _real_shape(bodies: List[BodyDef], gender: str, trunk: float, legs: float, h
 
 def human_params(gender: str, mass: Optional[float] = None, radius_scale: float = 1.0,
                  height_scale: float = 1.0, shape: str = 'tubes', arms: Optional[float] = None,
-                 trunk: Optional[float] = None, legs: Optional[float] = None) -> HumanParams:
+                 trunk: Optional[float] = None, legs: Optional[float] = None, neck: Optional[float] = None,
+                 shoulders: Optional[float] = None) -> HumanParams:
     """The capsule human of the reference, as data. Default sizes are the reference's
     (config.ini: male 78.4 kg, female 62.5 kg, scales 1.0).
 
     ``shape='real'`` (card #375) gives legs, feet and buttocks the outline of real ones
     (:mod:`assistive_mujoco.envs.human_shape`) and the masses of de Leva 1996; ``arms``, ``trunk`` and
-    ``legs`` then set the thickness of each apart (None: ``radius_scale``)."""
+    ``legs`` then set the thickness of each apart (None: ``radius_scale``), ``neck`` and ``shoulders`` theirs (None: the trunk's)."""
     if shape not in ('tubes', 'real'):
         raise ValueError("shape must be 'tubes' or 'real', got %r" % (shape,))
-    if shape == 'tubes' and (arms, trunk, legs) != (None, None, None):
-        raise ValueError("arms, trunk and legs apart need shape='real'")
+    if shape == 'tubes' and (arms, trunk, legs, neck, shoulders) != (None,) * 5:
+        raise ValueError("arms, trunk, legs, neck and shoulders apart need shape='real'")
     d = _dims(gender, radius_scale, height_scale)
     if shape == 'real':
         arms, trunk, legs = (radius_scale if v is None else v for v in (arms, trunk, legs))
@@ -175,6 +176,10 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
         hand = _dims(gender, human_shape.less(arms, 0.25), height_scale)['hand']
         d.update({k: arm_d[k] for k in ('upperarm', 'forearm', 'elbow_visual', 'hand_p')}, hand=hand,
                  thigh_p=(human_shape.HIP[gender] * height_scale, 0, d['thigh_p'][2]))
+        if neck is not None:
+            d['neck'] = _dims(gender, neck, height_scale)['neck']
+        if shoulders is not None:
+            d.update({k: _dims(gender, shoulders, height_scale)[k] for k in ('shoulders', 'upperarm_p')})
     m = mass if mass is not None else (78.4 if gender == 'male' else 62.5)
     neg = lambda v: (-v[0], v[1], v[2])
     twice = lambda v: (2 * v[0], 2 * v[1], 2 * v[2])

@@ -117,6 +117,8 @@ class Sleeve(Agent):
 
     def __init__(self):
         self.fabric, self.more = sleeve_setting()
+        wide = float(self.more.get('wide', 1))                # 'wide=1.2': so many times as wide, all along (card #421)
+        self.BASE_RADIUS, self.CUFF_RADIUS = wide * type(self).BASE_RADIUS, wide * type(self).CUFF_RADIUS
         self.FRICTION = float(self.more.get('friction', type(self).FRICTION))
         self.NEAR = 1                        # neighbours on each side that a hand holds with a point of the edge
         if self.fabric:                      # another cloth, on a mesh along its threads

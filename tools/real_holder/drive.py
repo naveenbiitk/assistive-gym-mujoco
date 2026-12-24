@@ -34,15 +34,21 @@ class Way:
         front = unit(-inward + (inward @ upper) * upper) if bent > 0.2 else crook
         P = np.array([tip - v['front'] * inward + v['up'] * crook, tip + v['up'] * crook, e - c * inward + v['up'] * crook, e + c * upper + v['up2'] * front, s + v['beyond'] * upper + v['up2'] * front])
         self.P, self.inward, self.upper, self.n, self.v = P + v['out'] * n, inward, upper, n, v
+        self.tip, self.across0, self.shift = tip, unit(np.cross(n, inward)) * (1 if np.cross(n, inward) @ crook >= 0 else -1), np.zeros(3)      # shift: the way along the hand and forearm is this much aside; it ends at the elbow (card #421)
         self.angle, self.across = float(np.arccos(np.clip(inward @ upper, -1, 1))), unit(upper - (upper @ inward) * inward)
         self.far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.P, axis=0), axis=1))])
-        self.elbow = (self.far[2] + self.far[3]) / 2
+        self.elbow, self.before = (self.far[2] + self.far[3]) / 2, v['before']
+        if v['arm'] and bent > 0.2:                                      # the hoop's upper end must be turned away before it comes to a thick or a leaning upper arm (card #421)
+            self.before = max(v['before'], (v['arm'] - v['high'] * float(inward @ upper)) / bent + v['early'])
+
+    def shift_at(self, at):
+        return float(np.interp(at, [self.far[1] + 0.08, self.far[2]], [1, 0])) * self.shift
 
     def middle(self, at):
-        return np.array([np.interp(at, self.far, self.P[:, k]) for k in range(3)])
+        return np.array([np.interp(at, self.far, self.P[:, k]) for k in range(3)]) + self.shift_at(at)
 
     def share(self, at):
-        return float(np.interp(at, [self.elbow - self.v['before'], self.elbow + self.v['after']], [0, 1]))
+        return float(np.interp(at, [self.elbow - self.before, self.elbow + self.v['after']], [0, 1]))
 
     def axes(self, at):
         a = self.v['turn'] * self.share(at) * self.angle
@@ -56,8 +62,8 @@ def told(u, person, wrong=0.02):
 
 
 class Drive(Around):
-    """``Around`` with a holder that is a body. ``stiff``: how much a turn of 1 rad counts against 1 m for the arm's joints; own: 1: the middle of the hoop itself goes along the way, 0: the middle of the cloth's edge as it hangs; ``room``: the links keep this far from the person."""
-    V = dict(Around.V, stiff=0.15, own=1.0)
+    """``Around`` with a holder that is a body. ``stiff``: how much a turn of 1 rad counts against 1 m for the arm's joints; own: 1: the middle of the hoop itself goes along the way, 0: the middle of the cloth's edge as it hangs; arm, high: radius (m) of the arm, by tape measure, and how far (m) the hoop's upper end is from its middle: the turn then begins early enough, ``early`` m to spare; ``room``: the links keep this far from the person."""
+    V = dict(Around.V, stiff=0.15, own=1.0, arm=0.0, high=0.0, early=0.03)
 
     def __init__(self, env, wrong, **v):
         room = v.pop('room', 0.08)
