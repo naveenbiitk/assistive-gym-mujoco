@@ -23,18 +23,9 @@ TASKS = {
     'towel': dict(module='tools.towel.run', share='target_min', force='cloth_n', conds=('chest', 'middle', 'lower legs'), methods={
         'simple path': 'first|wrong=0.02', 'script': 'ours|chin=0.06|wrong=0.02|sees=0.01', 'script, exact': 'ours|chin=0.06', 'script, does not look': 'ours|chin=0.06|wrong=0.02'}),
 }
-SIMPLE = {'nothing': 'nothing', 'fixed': 'fixed', 'follows': 'follows', 'gives way': 'gives way', 'follows, looks': 'follows, looks', 'ideal': 'ideal'}      # 'follows' is the classic controller of the table, for blanket and towel 'follows, looks', with a look at the cloth's edge (card 414)
+CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
+SIMPLE = {**{k: k for k in CLASSIC}, 'ideal': 'ideal'}
 CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
-#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck.
-FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True', 'bib': ''}
-CUT = {('towel', 'chest'): '|notch=(0.10,0.1,0.3)'}
-REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths; with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
-PATHS = {'bib': '|over=0.1', 'blanket': '|spread=-0.08|taut=0.0|above_body=0.25', 'towel': '|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'}
-CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yields=5'
-
-
-def scene_text(task, cond):
-    return FINAL[task] + CUT.get((task, cond), '') if os.environ.get('ASSISTIVE_SCENE') == 'final' and task in FINAL else ''
 
 
 def more_ways():
@@ -44,25 +35,28 @@ def more_ways():
             'bib': {'script, searched': 'shut|straps=0.2|wrong=0.02|pass_by=0.03068|corridor=0.2994|high=0.1318|down=0.009985|speed=0.08134'}}
 
 
-def split(task, name, cond=''):
+def rule(change):
+    """Behind a simple controller 'slow=' is the slow-down rule of card 428, as behind every other method; the yielding hand's own number of that name is not changed here."""
+    return '|'.join('damper=' + x[5:] if x.startswith('slow=') else x for x in change.split('|'))
+
+
+def split(task, name):
     """(simple path or None, its changed numbers, the way's text) of a method."""
     base, _, change = name.partition('|')
     if base == TUNED:
         from tools.real_sizes.numbers import FOLLOWS
-        return 'follows', '|'.join(x for x in (FOLLOWS[task], change) if x), ''
+        return 'follows', '|'.join(x for x in (FOLLOWS[task], rule(change)) if x), ''
     if base in SIMPLE:
-        return SIMPLE[base], change.replace('slow=', 'damper='), ''    # in the one command 'slow=0.03' is the rule of card 428 for every method; the hand that gives way has another number of that name
-    if base == REPAIRED and task in PATHS:
-        return None, '', TASKS[task]['methods']['script'] + (CHEST if cond == 'chest' else PATHS[task]) + ('|' + change if change else '')
+        return SIMPLE[base], rule(change), ''
     ways = {**TASKS[task]['methods'], **more_ways().get(task, {})}
     return None, '', ways[base] + ('|' + change if change else '') if base in ways else name
 
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ())}
     for m in methods:
-        assert m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith('rl=') and task == 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith('rl=') and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -97,8 +91,8 @@ def sleeve_off(robot, arm, name, person):
 def episode(job):
     from tools.compare.sizes import text
     task, robot, cond, name, person = job
-    t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith('rl=') else split(task, name, cond)
+    t, more = TASKS[task], '' if task == 'sleeve off' else text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith('rl=') else split(task, name)
     if task == 'sleeve off':
         if name.startswith('rl='):                                      # card 431: a policy leads the hand from where the script begins to take the sleeve off
             from tools.compare.rl_off import undress
@@ -138,8 +132,8 @@ def episode(job):
             from tools.compare.two_hands import Pilot
             way, pilot = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
         r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more), **pilot)
-    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''),
-               peak_n=r.get(t['force'], ''), cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
+    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
+               cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))

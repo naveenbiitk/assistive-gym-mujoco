@@ -60,7 +60,7 @@ def jobs_of(task, methods, people):
     return [j[i:i + 12] for j in J for i in range(0, len(j), 12)]
 
 
-def made_by(task, final, sizes='usual'):
+def made_by(task, size, final):
     """What made the rows. The final test runs once, so it does not start with another physics, another body or code that is not committed."""
     import mujoco
 
@@ -70,7 +70,8 @@ def made_by(task, final, sizes='usual'):
     true = os.environ.get('ASSISTIVE_FRICTION') == 'true' or (old.get('cone'), old.get('impratio')) == ('1', '100')
     r = dict(time=time.strftime('%Y-%m-%d %H:%M:%S %z'), commit=git('rev-parse', 'HEAD'), changed=git('status', '--porcelain', '--untracked-files=no').splitlines(), machine='%s, %s' % (platform.node(), platform.machine()),
              mujoco=mujoco.__version__, friction='true' if true else 'old', body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes')
-    want = 'tubes' if task.startswith('sleeve') and sizes == 'usual' else 'real'
+    from tools.compare.sizes import BODY
+    want = 'real' if size == 'real' else BODY[task]
     wrong = [x for x in ('MuJoCo is %s, not 4.2.0' % r['mujoco'] if r['mujoco'] != '4.2.0' else '', 'friction is not true: ASSISTIVE_FRICTION=true' if not true else '',
                          'body is %s, not %s' % (r['body'], want) if r['body'] != want else '', 'code is not committed: %s' % r['changed'] if r['changed'] or not r['commit'] else '') if x]
     assert not (final and wrong), 'not for the final test: ' + '; '.join(wrong)
@@ -108,7 +109,7 @@ def summarize(path, against='script'):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--task', default='sleeve on')
     a.add_argument('--methods', default='nothing;straight;script')
     a.add_argument('--people')
@@ -116,40 +117,57 @@ def main():
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
-    a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: only 'wrong=0.04', every method is told the arm this far off (m), from the same start")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
     a.add_argument('--out')
     a.add_argument('--summarize')
+    a.add_argument('--plan', help='the file that says what runs (plan.py); needs --part')
+    a.add_argument('--part')
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
+    fixed = {}
+    assert a.plan or not a.final, 'the final test runs only from its plan: --plan FILE --part NAME'
+    if a.plan:                                                          # nothing of the runs comes from the command line but the people of a practice
+        from tools.compare import plan, sizes
+        said = [x for x in ('task', 'methods', 'sizes', 'step', 'more', 'start', 'conds') if getattr(a, x) != p.get_default(x)]
+        assert not said and not (a.final and a.people), 'the plan says this, not the command line: ' + ', '.join(said or ['people'])
+        fixed = plan.read(a.plan, a.part, a.final)
+        a.task, a.sizes, a.step, a.more, a.start, a.methods = *(fixed[k] for k in ('task', 'sizes', 'step', 'more', 'start')), ';'.join(fixed['methods'])
+        a.people = fixed['people'] if a.final else a.people
+        os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
     assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
-    from tools.compare import sizes
+    from tools.compare import plan, sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
-    os.environ['ASSISTIVE_SCENE'] = a.scene
-    assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in a.methods.split(';')), 'sleeve on: only wrong=, and not for the simple controllers'
+    methods = a.methods.split(';')
+    assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only wrong=, and not for the simple controllers'
     os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' else ''
-    note, made, have = a.out + '.txt', made_by(a.task, a.final, a.sizes), set()
+    J = [[j for j in some if not a.conds or j[2] in a.conds.split(';')] for some in jobs_of(a.task, methods, people)]
+    n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
+    key = lambda j: key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1])                    # noqa: E731
+    of_row = lambda r: key_of(r['task'], r['method'], r['cond'], r['person'])                             # noqa: E731
+    expected = [key(j) for some in J for j in some]
+    made = dict(made_by(a.task, a.sizes, a.final), task=a.task, sizes=a.sizes, step=a.step, more=a.more, start=a.start, methods=a.methods, people=a.people, plan=fixed.get('plan', ''), files=fixed.get('files', {}))
+    note, have = a.out + '.txt', set()
+    if fixed:
+        have = plan.may_go_on(a.out, made, expected, of_row)
     if os.path.exists(a.out):
+        if not fixed:
+            R = plan.rows_of(a.out)
+            assert all((r['task'], r['sizes'], r['more'], r['step']) == (a.task, a.sizes, a.more, a.step) for r in R), 'the rows in this file are of something else'
+            have = {of_row(r) for r in R}
         with open(a.out, 'rb+') as f:                                   # a line that was cut off when it stopped is not a row
             f.truncate(f.read().rfind(b'\n') + 1)
         with open(a.out) as f:
-            R = csv.DictReader(f)
-            assert tuple(R.fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
-            R = list(R)
-        assert all((r['task'], r['sizes'], r['more'], r['step']) == (a.task, a.sizes, a.more, a.step) for r in R), 'the rows in this file are of something else'
-        have = {key_of(r['task'], r['method'], r['cond'], r['person']) for r in R}
+            assert tuple(csv.DictReader(f).fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
     before = json.load(open(note)) if os.path.exists(note) else []
-    assert not (a.final and before) or all(b[k] == made[k] for b in before for k in ('commit', 'machine', 'mujoco', 'friction', 'body')) and all(b.get('scene', '') == a.scene for b in before), 'the rows so far were made by other code or on another machine'
     with open(note, 'w') as f:
-        json.dump([*before, dict(made, task=a.task, methods=a.methods, people=a.people, sizes=a.sizes, start=a.start, scene=a.scene, more=a.more, step=a.step, rows_before=len(have))], f, indent=1)
-    n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
-    J = [[j for j in some if key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1]) not in have and (not a.conds or j[2] in a.conds.split(';'))] for some in jobs_of(a.task, a.methods.split(';'), people)]
+        json.dump([*before, dict(made, rows_before=len(have))], f, indent=1)
+    J = [[j for j in some if key(j) not in have] for some in J]
     if a.sizes == 'real' and a.task.startswith('sleeve'):               # every person is a scene of their own: all methods of a person together
         G = {}
         for j in (j for some in J for j in some):
@@ -162,6 +180,9 @@ def main():
         for some in pool.imap_unordered(several, [j for j in J if j]):
             w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes', sizes=a.sizes, more=a.more, step=a.step) for r in some)
             f.flush()
+    if fixed:
+        plan.check([of_row(r) for r in plan.rows_of(a.out)], expected)
+        print('complete: %d planned runs, each once' % len(expected))
     summarize(a.out)
 
 

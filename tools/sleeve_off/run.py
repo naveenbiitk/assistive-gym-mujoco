@@ -225,7 +225,7 @@ def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, sp
             break
     rest(walk, go)
     u.sleeve.release()
-    u.sleeve.hold(u.sleeve.within(points, ee() - above * side, grips) if grips else points, ee())
+    u.sleeve.hold(u.sleeve.within(points, ee() - above * side, grips) if grips else points, ee())      # as in ``undress`` (card 414)
     down = -max(0.0, float((held() - e) @ ua) + drop) * ua
     walk = Walk(u, t, [ee() + down, ee() + down + ahead * along], speed, feel=feel, back=back)
     for _ in range(120):

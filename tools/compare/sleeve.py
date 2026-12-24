@@ -53,12 +53,13 @@ def method(name, u, way, person, robot=''):
         return Nothing(u)
     if name.partition('|')[0] == 'follows, tuned for real sizes':       # card 423; numbers behind it change its own
         from tools.real_sizes.numbers import FOLLOWS
-        name = '|'.join(['follows', FOLLOWS['sleeve on'], *name.split('|')[1:]])
+        name = '|'.join(['follows', FOLLOWS['sleeve on'], *name.split('|')[1:]])      # its numbers have no 'slow='
     if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
         kind, _, change = name.partition('|')
-        return PullOn(u, person, numbers('sleeve on', kind, change.replace('slow=', 'damper=')), kind)      # 'slow=0.03': the rule of card 428, as for every method
+        from tools.compare.others import rule
+        return PullOn(u, person, numbers('sleeve on', kind, rule(change)), kind)
     if name == 'ideal':                                                 # a hand in the air that knows the arm exactly: the ceiling, not a method (card 390)
         from tools.classic.sleeves import Ceiling
         return Ceiling(u, teacher_with(u, HAND, way + '|wrong=0', person))
