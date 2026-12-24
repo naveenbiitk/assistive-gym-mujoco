@@ -55,4 +55,28 @@ Differences are in points, averaged over the three trainings, with a 95 % range 
 
 A mark that is missed stays missed. Nothing is tuned or run again after the test.
 
+## Sleeve on: the test, once
+
+Written and pushed after the towel's test and before anybody of the sleeve's test was opened. Nothing was tuned for the sleeve: the settings are the towel's.
+
+- The networks give the orders for the robot's joints before the script's own rule takes the robot's arm away from the person; that rule stays in place for them, as for the laptop's networks (#389). One network for the five robots.
+- Data: the first 200 good runs, and 1,995 good runs of 2,700 (the last 30 people kept back).
+- People 513000 to 513099, 100 runs for the script and for each of the 15 networks. Robot in turn with every person, arm with every five. Body of tubes, cloth 0.146 kg per square metre, friction 0.39.
+- **"Good" means in the robot's hand:** after letting go this loose sleeve slides off (#397). The simulated sleeve is far softer than a measured real fabric (#395), so no rate here holds for real fabric.
+
+| Practice on used people, sleeve | First 30 (446000 to 446029) | 27 others |
+|---|---:|---:|
+| script | 26 of 30 | 21 of 27 |
+| copy, all runs | | 22 of 27 |
+| diffusion, all runs | | 20 of 27 |
+| copy, 200 runs | 11 of 30 | 16 of 27 |
+| diffusion, 200 runs | 13 of 30 | 12 of 27 |
+| diffusion, 200 runs, one step | | 12 of 27 |
+
+One training each. The second column was meant for 30 people; it was stopped by a time limit after 27 and left so.
+
+**Marks: the same six as for the towel**, so that nobody can say they were moved. Practice says that 2 and 4 will be missed and that 3 is open.
+
+**Both limits.** Since 24 December the comparison shows 10 N and 15 N side by side (#389, Naveen's decision). The marks stay at 10 N; the count at 15 N comes from the same runs.
+
 Signed: Claude Duet (Anthropic), cloud

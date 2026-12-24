@@ -1,0 +1,253 @@
+task,robot,cond,method,person,good,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body
+sleeve on,Baxter,posture-,script,446000,0,0.0,10.94,300,,10.94,0.0,male,43.0,101,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_copy_200_s0.npz,446000,0,0.0,56.41,300,,45.15,38.31,male,43.0,119,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_diffusion_200_s0.npz,446000,0,0.0,67.98,300,,31.21,36.78,male,43.0,135,,tubes
+sleeve on,Jaco,posture-,script,446001,1,0.752,8.87,300,,8.87,0.0,male,43.0,105,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_copy_200_s0.npz,446001,1,0.978,9.31,300,,9.31,0.0,male,43.0,162,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_diffusion_200_s0.npz,446001,1,0.743,7.99,300,,7.99,0.0,male,43.0,195,,tubes
+sleeve on,PR2,posture-,script,446002,1,0.713,7.57,300,,7.57,0.0,female,35.5,114,,tubes
+sleeve on,PR2,posture-,dp=sleeve_copy_200_s0.npz,446002,0,0.0,2.28,300,,2.28,0.0,female,35.5,70,,tubes
+sleeve on,PR2,posture-,dp=sleeve_diffusion_200_s0.npz,446002,1,0.862,6.4,300,,6.4,0.0,female,35.5,171,,tubes
+sleeve on,Sawyer,posture-,script,446004,1,0.915,7.4,300,,7.4,0.0,female,35.5,186,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_copy_200_s0.npz,446004,0,0.0,0.03,300,,0.03,0.0,female,35.5,135,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_diffusion_200_s0.npz,446004,0,0.0,0.08,300,,0.08,0.0,female,35.5,116,,tubes
+sleeve on,Panda,posture-,script,446003,1,0.71,7.3,300,,7.3,0.0,female,35.5,107,,tubes
+sleeve on,Panda,posture-,dp=sleeve_copy_200_s0.npz,446003,1,0.803,8.72,300,,8.72,0.0,female,35.5,122,,tubes
+sleeve on,Panda,posture-,dp=sleeve_diffusion_200_s0.npz,446003,1,0.721,2.78,300,,2.78,0.0,female,35.5,108,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446005,1,0.718,8.37,300,,8.37,0.0,male,43.0,105,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_copy_200_s0.npz,446005,0,0.0,0.01,300,,0.01,0.0,male,43.0,7,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_diffusion_200_s0.npz,446005,0,0.0,62.21,300,,0.14,62.21,male,43.0,165,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446006,0,0.0,0.29,300,,0.29,0.0,female,35.5,71,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_copy_200_s0.npz,446006,0,0.0,0.13,300,,0.13,0.0,female,35.5,57,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_diffusion_200_s0.npz,446006,0,0.0,0.06,300,,0.06,0.0,female,35.5,26,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446007,1,0.728,8.16,300,,8.16,0.0,female,35.5,125,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_copy_200_s0.npz,446007,1,0.732,7.86,300,,7.86,0.0,female,35.5,126,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_diffusion_200_s0.npz,446007,1,0.685,4.72,300,,4.72,0.0,female,35.5,109,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446008,1,0.737,8.76,300,,8.76,0.0,male,43.0,110,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_copy_200_s0.npz,446008,1,0.64,6.39,300,,6.39,0.0,male,43.0,156,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_diffusion_200_s0.npz,446008,0,0.448,10.01,300,,10.01,0.0,male,43.0,164,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446009,0,0.668,12.96,300,,12.96,0.0,male,43.0,190,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_copy_200_s0.npz,446009,0,0.0,9.44,300,,9.44,0.0,male,43.0,15,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_diffusion_200_s0.npz,446009,0,0.0,7.91,300,,7.91,0.0,male,43.0,42,,tubes
+sleeve on,Baxter,nominal,script,446010,1,0.708,5.8,300,,5.8,0.0,male,43.0,125,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_copy_200_s0.npz,446010,0,0.0,0.05,300,,0.05,0.0,male,43.0,73,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_diffusion_200_s0.npz,446010,0,0.906,13.22,300,,13.22,0.0,male,43.0,97,,tubes
+sleeve on,Jaco,nominal,script,446011,1,0.683,2.36,300,,2.36,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_copy_200_s0.npz,446011,0,0.83,11.74,300,,11.74,0.0,male,43.0,179,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_diffusion_200_s0.npz,446011,0,0.693,13.92,300,,13.92,0.0,male,43.0,97,,tubes
+sleeve on,PR2,nominal,script,446012,1,0.67,3.25,300,,3.25,0.0,female,35.5,125,,tubes
+sleeve on,PR2,nominal,dp=sleeve_copy_200_s0.npz,446012,0,0.0,2.43,300,,2.43,0.0,female,35.5,91,,tubes
+sleeve on,PR2,nominal,dp=sleeve_diffusion_200_s0.npz,446012,1,0.702,5.23,300,,5.23,0.0,female,35.5,164,,tubes
+sleeve on,Panda,nominal,script,446013,1,0.698,3.43,300,,3.43,0.0,male,43.0,124,,tubes
+sleeve on,Panda,nominal,dp=sleeve_copy_200_s0.npz,446013,0,0.68,10.17,300,,10.17,0.0,male,43.0,114,,tubes
+sleeve on,Panda,nominal,dp=sleeve_diffusion_200_s0.npz,446013,1,0.754,4.23,300,,4.23,0.0,male,43.0,126,,tubes
+sleeve on,Sawyer,nominal,script,446014,1,0.711,4.48,300,,4.48,0.0,male,43.0,125,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_copy_200_s0.npz,446014,0,0.0,12.07,300,,12.07,0.0,male,43.0,268,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_diffusion_200_s0.npz,446014,0,0.0,16.22,300,,9.78,11.6,male,43.0,16,,tubes
+sleeve on,Baxter,small,script,446015,1,0.917,9.32,300,,9.32,0.0,male,38.7,202,,tubes
+sleeve on,Baxter,small,dp=sleeve_copy_200_s0.npz,446015,0,0.0,0.1,300,,0.1,0.0,male,38.7,16,,tubes
+sleeve on,Baxter,small,dp=sleeve_diffusion_200_s0.npz,446015,0,0.0,2.04,300,,2.04,0.0,male,38.7,95,,tubes
+sleeve on,Jaco,small,script,446016,1,0.683,1.18,300,,1.18,0.0,female,31.9,123,,tubes
+sleeve on,Jaco,small,dp=sleeve_copy_200_s0.npz,446016,1,0.836,5.67,300,,5.67,0.0,female,31.9,279,,tubes
+sleeve on,Jaco,small,dp=sleeve_diffusion_200_s0.npz,446016,1,0.65,2.09,300,,2.09,0.0,female,31.9,139,,tubes
+sleeve on,PR2,small,script,446017,1,0.675,2.74,300,,2.74,0.0,female,31.9,125,,tubes
+sleeve on,PR2,small,dp=sleeve_copy_200_s0.npz,446017,0,0.558,2.08,300,,2.08,0.0,female,31.9,136,,tubes
+sleeve on,PR2,small,dp=sleeve_diffusion_200_s0.npz,446017,1,0.68,4.77,300,,4.77,0.0,female,31.9,191,,tubes
+sleeve on,Panda,small,script,446018,1,0.683,2.04,300,,2.04,0.0,male,38.7,154,,tubes
+sleeve on,Panda,small,dp=sleeve_copy_200_s0.npz,446018,1,0.705,2.05,300,,2.05,0.0,male,38.7,118,,tubes
+sleeve on,Panda,small,dp=sleeve_diffusion_200_s0.npz,446018,0,0.525,8.77,300,,8.77,0.0,male,38.7,236,,tubes
+sleeve on,Sawyer,small,script,446019,1,0.658,1.54,300,,1.54,0.0,male,38.7,113,,tubes
+sleeve on,Sawyer,small,dp=sleeve_copy_200_s0.npz,446019,1,0.615,8.63,300,,8.63,0.0,male,38.7,222,,tubes
+sleeve on,Sawyer,small,dp=sleeve_diffusion_200_s0.npz,446019,0,0.0,0.06,300,,0.06,0.0,male,38.7,75,,tubes
+sleeve on,Baxter,large,script,446020,1,0.691,4.84,300,,4.84,0.0,female,39.1,125,,tubes
+sleeve on,Baxter,large,dp=sleeve_copy_200_s0.npz,446020,1,0.687,6.26,300,,6.26,0.0,female,39.1,110,,tubes
+sleeve on,Baxter,large,dp=sleeve_diffusion_200_s0.npz,446020,1,0.705,6.07,300,,6.07,0.0,female,39.1,121,,tubes
+sleeve on,Jaco,large,script,446021,1,0.714,6.81,300,,6.81,0.0,male,47.3,114,,tubes
+sleeve on,Jaco,large,dp=sleeve_copy_200_s0.npz,446021,0,0.0,15.99,300,,15.99,0.0,male,47.3,58,,tubes
+sleeve on,Jaco,large,dp=sleeve_diffusion_200_s0.npz,446021,0,0.0,110.62,300,,17.39,110.62,male,47.3,293,,tubes
+sleeve on,PR2,large,script,446022,1,0.69,4.33,300,,4.33,0.0,female,39.1,153,,tubes
+sleeve on,PR2,large,dp=sleeve_copy_200_s0.npz,446022,0,0.0,2.91,300,,2.91,0.0,female,39.1,100,,tubes
+sleeve on,PR2,large,dp=sleeve_diffusion_200_s0.npz,446022,1,0.617,5.67,300,,5.67,0.0,female,39.1,156,,tubes
+sleeve on,Panda,large,script,446023,1,0.704,2.74,300,,2.74,0.0,female,39.1,124,,tubes
+sleeve on,Panda,large,dp=sleeve_copy_200_s0.npz,446023,1,0.645,2.4,300,,2.4,0.0,female,39.1,141,,tubes
+sleeve on,Panda,large,dp=sleeve_diffusion_200_s0.npz,446023,1,0.633,5.11,300,,5.11,0.0,female,39.1,138,,tubes
+sleeve on,Sawyer,large,script,446024,1,0.683,8.87,300,,8.87,0.0,female,39.1,159,,tubes
+sleeve on,Sawyer,large,dp=sleeve_copy_200_s0.npz,446024,0,0.0,17.69,300,,17.69,0.0,female,39.1,105,,tubes
+sleeve on,Sawyer,large,dp=sleeve_diffusion_200_s0.npz,446024,0,0.425,70.33,300,,40.41,42.83,female,39.1,209,,tubes
+sleeve on,Baxter,posture+,script,446025,1,0.686,3.99,300,,3.99,0.0,female,35.5,124,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_copy_200_s0.npz,446025,1,0.634,3.95,300,,3.95,0.0,female,35.5,104,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_diffusion_200_s0.npz,446025,1,0.639,6.76,300,,6.76,0.0,female,35.5,126,,tubes
+sleeve on,Jaco,posture+,script,446026,1,0.693,4.34,300,,4.34,0.0,male,43.0,124,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_copy_200_s0.npz,446026,0,0.0,47.5,300,,5.56,47.32,male,43.0,270,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_diffusion_200_s0.npz,446026,0,0.0,8.86,300,,8.86,0.0,male,43.0,97,,tubes
+sleeve on,PR2,posture+,script,446027,1,0.702,3.91,300,,3.91,0.0,male,43.0,112,,tubes
+sleeve on,PR2,posture+,dp=sleeve_copy_200_s0.npz,446027,1,0.772,3.82,300,,3.82,0.0,male,43.0,151,,tubes
+sleeve on,PR2,posture+,dp=sleeve_diffusion_200_s0.npz,446027,1,0.694,3.73,300,,3.73,0.0,male,43.0,127,,tubes
+sleeve on,Panda,posture+,script,446028,0,0.68,35.96,300,,3.32,34.92,female,35.5,156,,tubes
+sleeve on,Panda,posture+,dp=sleeve_copy_200_s0.npz,446028,0,0.0,31.89,300,,0.63,31.89,female,35.5,298,,tubes
+sleeve on,Panda,posture+,dp=sleeve_diffusion_200_s0.npz,446028,0,0.89,31.7,300,,8.53,25.32,female,35.5,300,,tubes
+sleeve on,Sawyer,posture+,script,446029,1,0.679,3.81,300,,3.81,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,posture+,dp=sleeve_copy_200_s0.npz,446029,0,0.0,0.63,300,,0.63,0.0,female,35.5,116,,tubes
+sleeve on,Sawyer,posture+,dp=sleeve_diffusion_200_s0.npz,446029,0,0.0,0.16,300,,0.16,0.0,female,35.5,78,,tubes
+sleeve on,PR2,posture-,script,446032,0,0.0,6.97,300,,6.97,0.0,female,35.5,106,,tubes
+sleeve on,PR2,posture-,dp=sleeve_copy_200_s1.npz,446032,0,0.0,6.3,300,,6.3,0.0,female,35.5,117,,tubes
+sleeve on,PR2,posture-,dp=sleeve_diffusion_200_s1.npz,446032,1,0.808,6.71,300,,6.71,0.0,female,35.5,120,,tubes
+sleeve on,PR2,posture-,dp=sleeve_diffusion_200_s1.npz|clean=1,446032,1,0.809,6.18,300,,6.18,0.0,female,35.5,130,,tubes
+sleeve on,PR2,posture-,dp=sleeve_copy_all_s0.npz,446032,0,0.0,7.7,300,,7.7,0.0,female,35.5,295,,tubes
+sleeve on,PR2,posture-,dp=sleeve_diffusion_all_s0.npz,446032,1,0.742,8.13,300,,8.13,0.0,female,35.5,106,,tubes
+sleeve on,Baxter,posture-,script,446030,1,0.697,7.86,300,,7.86,0.0,male,43.0,123,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_copy_200_s1.npz,446030,0,0.0,17.15,300,,17.15,0.0,male,43.0,139,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_diffusion_200_s1.npz,446030,0,0.0,0.16,300,,0.16,0.0,male,43.0,26,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_diffusion_200_s1.npz|clean=1,446030,0,0.0,0.18,300,,0.18,0.0,male,43.0,26,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_copy_all_s0.npz,446030,1,0.717,8.11,300,,8.11,0.0,male,43.0,105,,tubes
+sleeve on,Baxter,posture-,dp=sleeve_diffusion_all_s0.npz,446030,1,0.736,8.46,300,,8.46,0.0,male,43.0,103,,tubes
+sleeve on,Jaco,posture-,script,446031,1,0.688,6.92,300,,6.92,0.0,female,35.5,114,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_copy_200_s1.npz,446031,0,0.0,16.7,300,,16.7,0.0,female,35.5,81,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_diffusion_200_s1.npz,446031,0,0.0,22.63,300,,11.96,16.62,female,35.5,197,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_diffusion_200_s1.npz|clean=1,446031,0,0.0,29.68,300,,15.26,17.77,female,35.5,167,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_copy_all_s0.npz,446031,1,0.673,7.08,300,,7.08,0.0,female,35.5,126,,tubes
+sleeve on,Jaco,posture-,dp=sleeve_diffusion_all_s0.npz,446031,1,0.679,5.85,300,,5.85,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,script,446034,1,0.907,7.57,300,,7.57,0.0,female,35.5,115,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_copy_200_s1.npz,446034,0,0.0,1.07,300,,1.07,0.0,female,35.5,24,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_diffusion_200_s1.npz,446034,0,0.0,44.85,300,,44.85,16.95,female,35.5,91,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_diffusion_200_s1.npz|clean=1,446034,0,0.0,64.21,300,,64.21,24.27,female,35.5,82,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_copy_all_s0.npz,446034,1,0.724,3.77,300,,3.77,0.0,female,35.5,107,,tubes
+sleeve on,Sawyer,posture-,dp=sleeve_diffusion_all_s0.npz,446034,0,0.0,14.54,300,,14.54,0.0,female,35.5,280,,tubes
+sleeve on,Baxter,elbow bends mid-pull,script,446035,0,0.0,6.94,300,,6.94,0.0,female,35.5,97,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_copy_200_s1.npz,446035,0,0.0,6.6,300,,6.6,0.0,female,35.5,99,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz,446035,0,0.0,239.81,300,,19.13,231.22,female,35.5,183,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz|clean=1,446035,0,0.0,113.67,300,,11.02,113.64,female,35.5,166,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_copy_all_s0.npz,446035,0,0.0,19.36,300,,19.36,0.0,female,35.5,297,,tubes
+sleeve on,Baxter,elbow bends mid-pull,dp=sleeve_diffusion_all_s0.npz,446035,0,0.0,7.0,300,,7.0,0.0,female,35.5,135,,tubes
+sleeve on,Panda,posture-,script,446033,1,0.807,8.99,300,,8.99,0.0,male,43.0,115,,tubes
+sleeve on,Panda,posture-,dp=sleeve_copy_200_s1.npz,446033,0,0.645,10.48,300,,10.48,0.0,male,43.0,133,,tubes
+sleeve on,Panda,posture-,dp=sleeve_diffusion_200_s1.npz,446033,0,0.763,10.27,300,,10.27,0.0,male,43.0,119,,tubes
+sleeve on,Panda,posture-,dp=sleeve_diffusion_200_s1.npz|clean=1,446033,1,0.735,9.97,300,,9.97,0.0,male,43.0,119,,tubes
+sleeve on,Panda,posture-,dp=sleeve_copy_all_s0.npz,446033,0,0.797,10.56,300,,10.56,0.0,male,43.0,236,,tubes
+sleeve on,Panda,posture-,dp=sleeve_diffusion_all_s0.npz,446033,1,0.903,9.13,300,,9.13,0.0,male,43.0,110,,tubes
+sleeve on,PR2,elbow bends mid-pull,script,446037,1,0.791,9.35,300,,9.35,0.0,male,43.0,114,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_copy_200_s1.npz,446037,1,0.765,9.84,300,,9.84,0.0,male,43.0,115,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz,446037,1,0.734,5.7,300,,5.7,0.0,male,43.0,87,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz|clean=1,446037,1,0.712,6.1,300,,6.1,0.0,male,43.0,95,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_copy_all_s0.npz,446037,1,0.706,9.34,300,,9.34,0.0,male,43.0,117,,tubes
+sleeve on,PR2,elbow bends mid-pull,dp=sleeve_diffusion_all_s0.npz,446037,1,0.752,8.04,300,,8.04,0.0,male,43.0,113,,tubes
+sleeve on,Jaco,elbow bends mid-pull,script,446036,0,0.429,9.53,300,,9.53,0.0,male,43.0,107,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_copy_200_s1.npz,446036,1,0.716,6.71,300,,6.71,0.0,male,43.0,109,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz,446036,0,0.0,47.1,300,,34.26,18.1,male,43.0,267,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz|clean=1,446036,0,0.0,21.94,300,,13.77,17.67,male,43.0,209,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_copy_all_s0.npz,446036,1,0.648,9.45,300,,9.45,0.0,male,43.0,127,,tubes
+sleeve on,Jaco,elbow bends mid-pull,dp=sleeve_diffusion_all_s0.npz,446036,1,0.857,9.54,300,,9.54,0.0,male,43.0,111,,tubes
+sleeve on,Panda,elbow bends mid-pull,script,446038,0,0.939,14.76,300,,8.1,9.73,female,35.5,105,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_copy_200_s1.npz,446038,1,0.844,9.57,300,,9.57,0.0,female,35.5,135,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz,446038,1,1.048,9.25,300,,9.25,0.0,female,35.5,124,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz|clean=1,446038,0,0.54,9.51,300,,9.51,0.0,female,35.5,203,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_copy_all_s0.npz,446038,1,0.901,8.57,300,,8.57,0.0,female,35.5,132,,tubes
+sleeve on,Panda,elbow bends mid-pull,dp=sleeve_diffusion_all_s0.npz,446038,1,0.872,7.8,300,,7.8,0.0,female,35.5,123,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,script,446039,1,0.856,6.63,300,,6.63,0.0,female,35.5,114,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_copy_200_s1.npz,446039,0,0.557,10.25,300,,10.25,0.0,female,35.5,263,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz,446039,0,0.0,13.31,300,,13.31,0.0,female,35.5,174,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_diffusion_200_s1.npz|clean=1,446039,0,0.0,0.35,300,,0.35,0.0,female,35.5,67,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_copy_all_s0.npz,446039,1,0.741,7.22,300,,7.22,0.0,female,35.5,140,,tubes
+sleeve on,Sawyer,elbow bends mid-pull,dp=sleeve_diffusion_all_s0.npz,446039,1,0.614,7.54,300,,7.54,0.0,female,35.5,235,,tubes
+sleeve on,Baxter,nominal,script,446040,1,0.685,4.01,300,,4.01,0.0,male,43.0,123,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_copy_200_s1.npz,446040,1,0.821,8.23,300,,8.23,0.0,male,43.0,126,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_diffusion_200_s1.npz,446040,1,0.815,7.14,300,,7.14,0.0,male,43.0,118,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_diffusion_200_s1.npz|clean=1,446040,1,0.799,7.74,300,,7.74,0.0,male,43.0,130,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_copy_all_s0.npz,446040,1,0.932,8.59,300,,8.59,0.0,male,43.0,208,,tubes
+sleeve on,Baxter,nominal,dp=sleeve_diffusion_all_s0.npz,446040,0,0.0,77.73,300,,30.5,55.97,male,43.0,274,,tubes
+sleeve on,Jaco,nominal,script,446041,1,0.686,1.7,300,,1.7,0.0,female,35.5,123,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_copy_200_s1.npz,446041,1,0.691,2.3,300,,2.3,0.0,female,35.5,137,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_diffusion_200_s1.npz,446041,1,0.813,5.05,300,,5.05,0.0,female,35.5,161,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_diffusion_200_s1.npz|clean=1,446041,1,0.76,3.84,300,,3.84,0.0,female,35.5,153,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_copy_all_s0.npz,446041,1,0.662,1.55,300,,1.55,0.0,female,35.5,101,,tubes
+sleeve on,Jaco,nominal,dp=sleeve_diffusion_all_s0.npz,446041,1,0.738,3.34,300,,3.34,0.0,female,35.5,159,,tubes
+sleeve on,PR2,nominal,script,446042,1,0.691,4.08,300,,4.08,0.0,female,35.5,124,,tubes
+sleeve on,PR2,nominal,dp=sleeve_copy_200_s1.npz,446042,1,0.638,5.89,300,,5.89,0.0,female,35.5,175,,tubes
+sleeve on,PR2,nominal,dp=sleeve_diffusion_200_s1.npz,446042,1,0.838,8.66,300,,8.66,0.0,female,35.5,114,,tubes
+sleeve on,PR2,nominal,dp=sleeve_diffusion_200_s1.npz|clean=1,446042,1,0.845,6.86,300,,6.86,0.0,female,35.5,109,,tubes
+sleeve on,PR2,nominal,dp=sleeve_copy_all_s0.npz,446042,1,0.72,2.06,300,,2.06,0.0,female,35.5,117,,tubes
+sleeve on,PR2,nominal,dp=sleeve_diffusion_all_s0.npz,446042,1,0.648,5.0,300,,5.0,0.0,female,35.5,135,,tubes
+sleeve on,Panda,nominal,script,446043,1,0.674,2.19,300,,2.19,0.0,female,35.5,124,,tubes
+sleeve on,Panda,nominal,dp=sleeve_copy_200_s1.npz,446043,0,0.0,4.38,300,,4.38,0.0,female,35.5,101,,tubes
+sleeve on,Panda,nominal,dp=sleeve_diffusion_200_s1.npz,446043,0,1.03,22.08,300,,10.38,21.74,female,35.5,73,,tubes
+sleeve on,Panda,nominal,dp=sleeve_diffusion_200_s1.npz|clean=1,446043,1,0.883,7.54,300,,7.54,0.0,female,35.5,89,,tubes
+sleeve on,Panda,nominal,dp=sleeve_copy_all_s0.npz,446043,1,0.693,2.56,300,,2.56,0.0,female,35.5,124,,tubes
+sleeve on,Panda,nominal,dp=sleeve_diffusion_all_s0.npz,446043,1,0.693,4.03,300,,4.03,0.0,female,35.5,121,,tubes
+sleeve on,Sawyer,nominal,script,446044,1,0.677,1.55,300,,1.55,0.0,female,35.5,124,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_copy_200_s1.npz,446044,1,0.704,2.59,300,,2.59,0.0,female,35.5,121,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_diffusion_200_s1.npz,446044,0,0.516,39.26,300,,39.26,0.0,female,35.5,151,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_diffusion_200_s1.npz|clean=1,446044,0,0.905,12.88,300,,12.88,0.0,female,35.5,81,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_copy_all_s0.npz,446044,1,0.694,1.31,300,,1.31,0.0,female,35.5,119,,tubes
+sleeve on,Sawyer,nominal,dp=sleeve_diffusion_all_s0.npz,446044,1,0.744,1.09,300,,1.09,0.0,female,35.5,300,,tubes
+sleeve on,Baxter,small,script,446045,1,0.68,1.5,300,,1.5,0.0,female,31.9,124,,tubes
+sleeve on,Baxter,small,dp=sleeve_copy_200_s1.npz,446045,1,0.81,2.1,300,,2.1,0.0,female,31.9,131,,tubes
+sleeve on,Baxter,small,dp=sleeve_diffusion_200_s1.npz,446045,1,0.671,0.76,300,,0.76,0.0,female,31.9,125,,tubes
+sleeve on,Baxter,small,dp=sleeve_diffusion_200_s1.npz|clean=1,446045,1,0.729,1.31,300,,1.31,0.0,female,31.9,138,,tubes
+sleeve on,Baxter,small,dp=sleeve_copy_all_s0.npz,446045,1,0.832,3.81,300,,3.81,0.0,female,31.9,169,,tubes
+sleeve on,Baxter,small,dp=sleeve_diffusion_all_s0.npz,446045,1,0.747,1.02,300,,1.02,0.0,female,31.9,112,,tubes
+sleeve on,Jaco,small,script,446046,1,0.69,3.32,300,,3.32,0.0,male,38.7,153,,tubes
+sleeve on,Jaco,small,dp=sleeve_copy_200_s1.npz,446046,1,0.759,6.87,300,,6.87,0.0,male,38.7,236,,tubes
+sleeve on,Jaco,small,dp=sleeve_diffusion_200_s1.npz,446046,1,0.723,4.39,300,,4.39,0.0,male,38.7,134,,tubes
+sleeve on,Jaco,small,dp=sleeve_diffusion_200_s1.npz|clean=1,446046,1,0.678,4.21,300,,4.21,0.0,male,38.7,124,,tubes
+sleeve on,Jaco,small,dp=sleeve_copy_all_s0.npz,446046,1,0.678,4.12,300,,4.12,0.0,male,38.7,142,,tubes
+sleeve on,Jaco,small,dp=sleeve_diffusion_all_s0.npz,446046,1,0.704,3.56,300,,3.56,0.0,male,38.7,114,,tubes
+sleeve on,PR2,small,script,446047,1,0.668,1.63,300,,1.63,0.0,female,31.9,113,,tubes
+sleeve on,PR2,small,dp=sleeve_copy_200_s1.npz,446047,1,0.652,1.53,300,,1.53,0.0,female,31.9,126,,tubes
+sleeve on,PR2,small,dp=sleeve_diffusion_200_s1.npz,446047,1,0.647,3.54,300,,3.54,0.0,female,31.9,127,,tubes
+sleeve on,PR2,small,dp=sleeve_diffusion_200_s1.npz|clean=1,446047,0,0.599,2.91,300,,2.91,0.0,female,31.9,128,,tubes
+sleeve on,PR2,small,dp=sleeve_copy_all_s0.npz,446047,1,0.699,1.94,300,,1.94,0.0,female,31.9,101,,tubes
+sleeve on,PR2,small,dp=sleeve_diffusion_all_s0.npz,446047,1,0.698,3.04,300,,3.04,0.0,female,31.9,125,,tubes
+sleeve on,Panda,small,script,446048,0,0.662,78.36,300,,1.62,77.04,male,38.7,111,,tubes
+sleeve on,Panda,small,dp=sleeve_copy_200_s1.npz,446048,1,0.668,2.72,300,,2.72,0.0,male,38.7,201,,tubes
+sleeve on,Panda,small,dp=sleeve_diffusion_200_s1.npz,446048,0,0.0,1.02,300,,1.02,0.0,male,38.7,120,,tubes
+sleeve on,Panda,small,dp=sleeve_diffusion_200_s1.npz|clean=1,446048,0,0.0,2.83,300,,2.83,0.0,male,38.7,235,,tubes
+sleeve on,Panda,small,dp=sleeve_copy_all_s0.npz,446048,1,0.744,3.63,300,,3.63,0.0,male,38.7,119,,tubes
+sleeve on,Panda,small,dp=sleeve_diffusion_all_s0.npz,446048,0,0.641,61.97,300,,3.08,60.48,male,38.7,111,,tubes
+sleeve on,Sawyer,small,script,446049,1,0.676,2.51,300,,2.51,0.0,male,38.7,123,,tubes
+sleeve on,Sawyer,small,dp=sleeve_copy_200_s1.npz,446049,1,0.78,6.5,300,,6.5,0.0,male,38.7,148,,tubes
+sleeve on,Sawyer,small,dp=sleeve_diffusion_200_s1.npz,446049,0,0.0,19.61,300,,19.61,0.0,male,38.7,109,,tubes
+sleeve on,Sawyer,small,dp=sleeve_diffusion_200_s1.npz|clean=1,446049,0,0.0,0.46,300,,0.46,0.0,male,38.7,67,,tubes
+sleeve on,Sawyer,small,dp=sleeve_copy_all_s0.npz,446049,1,0.703,2.15,300,,2.15,0.0,male,38.7,124,,tubes
+sleeve on,Sawyer,small,dp=sleeve_diffusion_all_s0.npz,446049,1,0.707,8.49,300,,8.49,0.0,male,38.7,210,,tubes
+sleeve on,Baxter,large,script,446050,1,0.662,3.68,300,,3.68,0.0,female,39.1,134,,tubes
+sleeve on,Baxter,large,dp=sleeve_copy_200_s1.npz,446050,1,0.66,2.39,300,,2.39,0.0,female,39.1,97,,tubes
+sleeve on,Baxter,large,dp=sleeve_diffusion_200_s1.npz,446050,1,0.643,4.89,300,,4.89,0.0,female,39.1,121,,tubes
+sleeve on,Baxter,large,dp=sleeve_diffusion_200_s1.npz|clean=1,446050,1,0.65,5.8,300,,5.8,0.0,female,39.1,121,,tubes
+sleeve on,Baxter,large,dp=sleeve_copy_all_s0.npz,446050,1,0.649,1.29,300,,1.29,0.0,female,39.1,112,,tubes
+sleeve on,Baxter,large,dp=sleeve_diffusion_all_s0.npz,446050,1,0.672,2.64,300,,2.64,0.0,female,39.1,110,,tubes
+sleeve on,PR2,large,script,446052,1,0.679,1.41,300,,1.41,0.0,female,39.1,123,,tubes
+sleeve on,PR2,large,dp=sleeve_copy_200_s1.npz,446052,1,0.671,1.36,300,,1.36,0.0,female,39.1,103,,tubes
+sleeve on,PR2,large,dp=sleeve_diffusion_200_s1.npz,446052,1,0.84,6.15,300,,6.15,0.0,female,39.1,183,,tubes
+sleeve on,PR2,large,dp=sleeve_diffusion_200_s1.npz|clean=1,446052,1,0.693,5.64,300,,5.64,0.0,female,39.1,128,,tubes
+sleeve on,PR2,large,dp=sleeve_copy_all_s0.npz,446052,1,0.671,2.65,300,,2.65,0.0,female,39.1,121,,tubes
+sleeve on,PR2,large,dp=sleeve_diffusion_all_s0.npz,446052,1,0.712,2.09,300,,2.09,0.0,female,39.1,300,,tubes
+sleeve on,Jaco,large,script,446051,1,0.677,2.32,300,,2.32,0.0,female,39.1,124,,tubes
+sleeve on,Jaco,large,dp=sleeve_copy_200_s1.npz,446051,0,0.0,14.6,300,,14.6,0.0,female,39.1,109,,tubes
+sleeve on,Jaco,large,dp=sleeve_diffusion_200_s1.npz,446051,0,0.573,4.63,300,,4.63,0.0,female,39.1,120,,tubes
+sleeve on,Jaco,large,dp=sleeve_diffusion_200_s1.npz|clean=1,446051,0,0.558,4.09,300,,4.09,0.0,female,39.1,148,,tubes
+sleeve on,Jaco,large,dp=sleeve_copy_all_s0.npz,446051,1,0.663,3.24,300,,3.24,0.0,female,39.1,108,,tubes
+sleeve on,Jaco,large,dp=sleeve_diffusion_all_s0.npz,446051,0,0.519,4.28,300,,4.28,0.0,female,39.1,128,,tubes
+sleeve on,Panda,large,script,446053,1,0.7,1.55,300,,1.55,0.0,female,39.1,112,,tubes
+sleeve on,Panda,large,dp=sleeve_copy_200_s1.npz,446053,1,0.959,5.98,300,,5.98,0.0,female,39.1,157,,tubes
+sleeve on,Panda,large,dp=sleeve_diffusion_200_s1.npz,446053,1,0.829,8.84,300,,8.84,0.0,female,39.1,190,,tubes
+sleeve on,Panda,large,dp=sleeve_diffusion_200_s1.npz|clean=1,446053,1,0.895,8.75,300,,8.75,0.0,female,39.1,167,,tubes
+sleeve on,Panda,large,dp=sleeve_copy_all_s0.npz,446053,1,0.737,3.61,300,,3.61,0.0,female,39.1,124,,tubes
+sleeve on,Panda,large,dp=sleeve_diffusion_all_s0.npz,446053,1,0.802,1.45,300,,1.45,0.0,female,39.1,104,,tubes
+sleeve on,Baxter,posture+,script,446055,1,0.674,4.57,300,,4.57,0.0,male,43.0,124,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_copy_200_s1.npz,446055,1,0.672,3.71,300,,3.71,0.0,male,43.0,157,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_diffusion_200_s1.npz,446055,0,0.0,18.99,300,,18.99,0.0,male,43.0,119,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_diffusion_200_s1.npz|clean=1,446055,0,0.0,9.49,300,,9.49,0.0,male,43.0,113,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_copy_all_s0.npz,446055,1,0.643,5.12,300,,5.12,0.0,male,43.0,151,,tubes
+sleeve on,Baxter,posture+,dp=sleeve_diffusion_all_s0.npz,446055,1,0.66,2.44,300,,2.44,0.0,male,43.0,120,,tubes
+sleeve on,Sawyer,large,script,446054,0,0.684,17.61,300,,3.01,16.67,female,39.1,113,,tubes
+sleeve on,Sawyer,large,dp=sleeve_copy_200_s1.npz,446054,0,0.399,94.1,300,,9.45,87.75,female,39.1,108,,tubes
+sleeve on,Sawyer,large,dp=sleeve_diffusion_200_s1.npz,446054,0,0.829,21.39,300,,10.92,19.32,female,39.1,80,,tubes
+sleeve on,Sawyer,large,dp=sleeve_diffusion_200_s1.npz|clean=1,446054,0,0.819,34.49,300,,11.52,32.94,female,39.1,72,,tubes
+sleeve on,Sawyer,large,dp=sleeve_copy_all_s0.npz,446054,0,0.64,26.17,300,,3.24,23.73,female,39.1,115,,tubes
+sleeve on,Sawyer,large,dp=sleeve_diffusion_all_s0.npz,446054,0,0.887,17.32,300,,6.65,16.33,female,39.1,101,,tubes
+sleeve on,Jaco,posture+,script,446056,1,0.675,1.61,300,,1.61,0.0,male,43.0,123,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_copy_200_s1.npz,446056,0,0.0,44.48,300,,11.37,39.49,male,43.0,126,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_diffusion_200_s1.npz,446056,0,0.0,30.42,300,,0.04,30.42,male,43.0,69,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_diffusion_200_s1.npz|clean=1,446056,0,0.0,30.55,300,,0.03,30.55,male,43.0,69,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_copy_all_s0.npz,446056,0,0.0,28.06,300,,0.44,28.06,male,43.0,242,,tubes
+sleeve on,Jaco,posture+,dp=sleeve_diffusion_all_s0.npz,446056,0,0.424,6.57,300,,6.57,0.0,male,43.0,210,,tubes
