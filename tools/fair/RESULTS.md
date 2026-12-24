@@ -3,15 +3,16 @@
 **In short: no, it was not fair, and mostly not to the simple controller that our scripts are measured against.** In the branch with all methods it crashed on every bib, it lacked a rule that keeps the robot's arm off the
 person, and it could not look at the blanket or the towel. That is repaired on this branch, and so are two things that only our scripts and the learned methods had. The scripts stay ahead in four of five tasks, but by less:
 
-| Good at 10 N, used people | Classic controller, before → now | Script, before → now | The script's lead, before → now |
-|---|---:|---:|---:|
-| Sleeve on (100) | 39 → **47 %** | 84 → 85 % | 45 → **38 points** |
-| Sleeve off (95) | 65 → 65 % | 84 → 81 % | 19 → **16** |
-| Blanket (70) | 67 → **73 %** | 84 → 84 % | 17 → **11** |
-| Towel (70, three places) | 81 → **86 %** | 92 → 92 % | 10 → **6** |
-| Bib (70) | 0 (crash) → **100 %** | 94 → 94 % | 94 → **−6** |
+| Good at 10 N, used people | Classic controller, before → now | Script, before → now | The script's lead, before → now | Its lead at 15 N, now |
+|---|---:|---:|---:|---:|
+| Sleeve on (200) | 48 → **56 %** | 86 → 85 % | 37 → **29 points** | **28** |
+| Sleeve off (190) | 63 → 63 % | 85 → 83 % | 23 → **21** | **−8** |
+| Blanket (70) | 67 → **73 %** | 84 → 84 % | 17 → **11** | −1 |
+| Towel (70, three places) | 81 → **86 %** | 92 → 92 % | 10 → **6** | 5 |
+| Bib (70) | 0 (crash) → **100 %** | 94 → 94 % | 94 → **−6** | −4 |
 
-At 15 N the classic controller is level or ahead in sleeve off, blanket and bib, before and now. **Sleeve on is the one task where the script's lead is large at both limits.**
+**Sleeve on is the one task where the script's lead is large at both limits.** With the sleeve coming off it is only gentler: at 15 N the simple controller is good for more people (179 against 163 of 190). All this is without the damper
+of card 428, which helps the script in both sleeve tasks.
 
 **The final test can run once these are done:** one branch with all repairs, the files of the trained networks on GitHub, the choice of the bodies, and a second reader. See "What is still open".
 
@@ -58,24 +59,24 @@ impratio 100, the task's step, 1.0 between cloth and mattress), the 2 cm (the sa
 
 ## What each difference is worth
 
-Points of the good rate at 10 N, the same people with and without the difference, in brackets what fits the data (95 %). One change at a time on the code as it was; 100 people for each sleeve line (95 for sleeve off), 70 for bib,
-blanket and towel (towel: 210 runs).
+Points of the good rate at 10 N, the same people with and without the difference, in brackets what fits the data (95 %). One change at a time; 200 people for the sleeves unless it says 100 (in sleeve off the sleeve was on at the start
+for 190), 70 for bib, blanket and towel (towel: 210 runs).
 
 | | Difference | Whom it favoured | Worth, points at 10 N | Now |
 |---|---|---|---|---|
 | 1 | The simple controllers crash on every bib | script | **100 for `follows`** | repaired |
-| 2 | Only the script's kind keeps the robot's links off the person | script, planner, networks, PPO | **sleeve on: 8 (2 to 14) for `follows`**, 9 people better, 1 worse. Sleeve off: 0 (−3 to 3). The script itself lives on it: 17 (11 to 23) | repaired: `follows` and `gives way` have the rule too |
-| 3 | The robot's starting posture (Jaco and Panda) is the one with the most room along the **script's** path, for every method | script | the script loses 9 (3 to 15) without it. `follows` with a posture for its own path: @@OWN@@ | stays: one start for all. A sentence |
-| 4 | How far the sleeve is up the arm was read from the person's exact place | script, planner, networks, PPO; not `follows` | −1 (−4 to 2): it helped nobody | repaired: judged by the arm as told |
-| 5 | Sleeve off: the script's hand held its piece of cloth however far away it was; the simple hand only within 5 cm | script | 3 (−1 to 7), 3 people of 95. The simple hand never needed it: 0 | repaired: 5 cm for all |
+| 2 | Only the script's kind keeps the robot's links off the person | script, planner, networks, PPO | **sleeve on: 8 (3 to 11) for `follows`**, 16 people better, 1 worse. Sleeve off: 0 (−2 to 2). The script itself lives on it: 17 (11 to 23), 150 people, card 389 | repaired: `follows` and `gives way` have the rule too |
+| 3 | The robot's starting posture (Jaco and Panda) is the one with the most room along the **script's** path, for every method | script | the script loses 9 (3 to 15) without it. For `follows` a posture for its own path is worth 5 (0 to 10) without the rule of line 2, and nothing with it (−1, −4 to 2). 100 people each | stays: one start for all. A sentence |
+| 4 | How far the sleeve is up the arm was read from the person's exact place | script, planner, networks, PPO; not `follows` | 0 (−1 to 2): it helped nobody | repaired: judged by the arm as told |
+| 5 | Sleeve off: the script's hand held its piece of cloth however far away it was; the simple hand only within 5 cm | script | 2 (0 to 4), 4 people of 190. The simple hand never needed it: 0 | repaired: 5 cm for all |
 | 6 | Blanket, towel: the script sees the cloth's edge (1 cm wrong) and stops by it, `follows` never looks | script | towel **5 (1 to 9)**, 15 better and 5 worse of 210; blanket 6 (−3 to 14), 7 and 3 of 70, and nothing at 15 N | a new row for both, `follows, looks`. It is the classic controller there |
 | 7 | Runs used for tuning: thousands for the scripts, about 200 for `follows` | script | @@TUNE@@ | a sentence |
 | 8 | The exact force of the cloth on the person, which no robot can measure today. `gives way` feels only its own hand | script, planner, networks, PPO | the script loses 3 (0 to 5) without it (150 people, card 389) | a sentence |
 | 9 | The network of card 391 also feels what the robot's own arm presses | that network | not measured, its file is not on GitHub. The small controller of the same card does without and is as good | the network stays out |
 | 10 | The planner's thinking counts 2 s, it needs 4.5 s and up to 29 s | planner | none in the rate, the person holds still meanwhile | a sentence |
-| 11 | The limit: 10 N or 15 N | script at 10 N | sleeve off: script ahead of `follows` by 19 at 10 N, behind by 2 at 15 N. Blanket the same way | Naveen decided on 24 December: both side by side |
+| 11 | The limit: 10 N or 15 N | script at 10 N | sleeve off: script ahead of `follows` by 21 at 10 N, behind by 8 (3 to 14) at 15 N. Blanket: 11 ahead, 1 behind | Naveen decided on 24 December: both side by side |
 | 12 | The error of the last run is still set in sleeve off | nobody | 0 of 9 people changed | repaired |
-| 13 | Nothing but rounding: the same run with every order a millionth different | nobody | @@HAIR@@ | all methods on one machine |
+| 13 | Nothing but rounding: the same run with every order a millionth different | nobody | 6 of 192 sleeve runs change between good and not good, 2 for the better and 4 for the worse; the largest force once by 60 N | all methods on one machine |
 
 ## What is repaired, and where
 
@@ -135,7 +136,7 @@ Whether the paper's main table uses the usual body or US adults' sizes is Naveen
 ## Limits
 
 - **I am the same kind of model as the makers of all these methods.** The card asked for another company's model for that reason. A second reader (Dot or Codex) should look at the two tables before the test.
-- @@N@@ people for each number: a difference of 3 points cannot be told from 0. The table says how much a difference could at most be worth, not that it is proven.
+- 70 to 200 people for each number: a difference of 3 points can hardly be told from 0. The table says how much a difference could at most be worth, not that it is proven.
 - The trained networks could not be run: their files are not on GitHub. What they know was read in the code, and for PPO checked with a policy that was not trained.
 - One change at a time, on `script` and `follows`. Two changes together were tried only where the table says so.
 

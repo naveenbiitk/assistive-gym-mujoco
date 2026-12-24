@@ -3,8 +3,8 @@
     ASSISTIVE_FRICTION=true python -m tools.fair.tune --task "sleeve off" --out DIR --workers 4
     python -m tools.fair.tune --tell DIR
 
-Card 392 gave every script 1,200 runs of search and got 0 to 2 points on other people (3 to 5 on the bib). ``follows`` had 168 to 260 runs (card 390). Here it gets 800 more: 5 rounds, 10 settings, 16 people. Then the found
-setting and card 390's on the same 150 other used people. Every run is a row of runs.csv; it goes on where it stopped.
+Card 392 gave every script 1,200 runs of search and got 0 to 2 points on other people (3 to 5 on the bib). ``follows`` had 168 to 260 runs (card 390). Here it gets 480 more: 5 rounds, 8 settings, 12 people. Then the found
+setting and card 390's on the same 120 other used people. Every run is a row of runs.csv; it goes on where it stopped.
 """
 import argparse
 import csv
@@ -24,7 +24,7 @@ from tools.classic.search import RANGE                                          
 from tools.compare.run import LOCKED, sign                                                               # noqa: E402
 
 PEOPLE = {'sleeve on': (400000, 405000), 'sleeve off': (427000, 421004), 'blanket': (7000, 2000), 'towel': (8000, 9000)}      # used people: the first for the search, from the second on for the comparison
-ROUNDS, SETTINGS, SCENES, CHECK = 5, 10, 16, 150
+ROUNDS, SETTINGS, SCENES, CHECK = 5, 8, 12, 120
 FIELDS = ('phase', 'task', 'method', 'person', 'scene', 'good', 'good15', 'place', 'peak_n', 'counts', 'error', 'score')
 
 
