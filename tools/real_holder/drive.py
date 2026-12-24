@@ -21,11 +21,11 @@ def rotvec(R):
 class Way:
     """The way of the opening for an arm that the robot was told: places of its middle, and the holder's axes at each."""
 
-    def __init__(self, s, e, w, hand, v):
+    def __init__(self, s, e, w, hand, v, side=None):
         inward, upper = unit(e - w), unit(s - e)
         tip = w - 2 * hand * inward
         n = np.cross(inward, upper)                                      # the elbow's axis; away from the person is +x for the left arm
-        n = n * (1 if n[0] > 0 else -1)
+        n = n * (1 if (n[0] if side is None else n @ side) > 0 else -1)      # side: the way it looked when the robot chose its stand; near n[0] = 0 it could change over (card #421)
         bent = float(np.linalg.norm(n))
         out = np.array([1.0, 0, 0.4]) - (np.array([1.0, 0, 0.4]) @ inward) * inward
         n = unit(n + max(0.0, 0.4 - bent) * unit(out))                   # an almost straight arm has no clear axis
@@ -76,7 +76,7 @@ class Drive(Around):
     def way(self):
         from assistive_mujoco.envs.human_params import human_params
         b, d = self.env, self.env.sim.data
-        return Way(*(d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)), self.size or human_params(b.gender).hand_radius, self.v)
+        return Way(*(d.xpos[i] + self.wrong for i in (b.shoulder_id, b.elbow_id, b.wrist_id)), self.size or human_params(b.gender).hand_radius, self.v, getattr(b, 'stem_side', None))
 
     def goal(self):
         """Where the holder should be now, or None at the end."""
