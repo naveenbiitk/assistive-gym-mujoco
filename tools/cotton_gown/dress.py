@@ -17,12 +17,12 @@ from tools.cotton_gown.run import UP as ENOUGH
 from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
 
 V = dict(pose='level', wrong=0.02, start=0.22, side=0.08, near=0.015, before_feet=0.35, yaw=0.8, into=0.07, speed=0.09, rise=0.03, aside=0.5, inwards=0.4, inner=0.02, end=-0.015, entry=0.045, gap=0.003, back_turn=0.2, before=0.07, turn=0.11, soft=8.0, hard=13.0, together=0.05, vmax=0.25, wmax=1.0,
-         tab=0.0, back=0.075, high=0.13, vlock=0.10, tie=30.0, limit=60.0, patience=6.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.12, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, lock=1.0, stir=0.015, stir_hz=1.2)
+         tab=0.0, longer=0.0, back=0.075, high=0.13, vlock=0.10, tie=30.0, limit=60.0, patience=6.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.12, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, lock=1.0, hoop=1.0, stir=0.015, stir_hz=1.2)
 # yaw: rad that the hoop looks outwards until the hand is in it, so that the back half of the gown is not in the hand's way, and straight again ``into`` m further
 # aside: rad that the clamps point outwards until the hand is through, so that the gown's back hangs beside the arm and not across it; inwards: and inwards at the end of the arm, as the front's neck is no wider than that; inwards: rad that they point inwards at the end of the way; inner: m, the hoop's middle this much towards the person's middle, as its other half is open; entry, end: the same while the hand goes in and at the shoulder, where the hoop's lower end must clear the chest
 # before_feet: m from the finger tips to where the gown hangs at first; start: m in front of the finger tips; side: m that the hoops are too far out there: the hands come from the gown's middle, past its open back, and only ``near`` m before the hoop's plane into the hoop; speed: m/s along the arm; rise: m, the hoop's middle above the arm's line at the shoulder; gap: m, the hoop ends this far in front of the shoulder, whose thickness a tape measure gives; back_turn: rad that it is turned then, its outer side to the back, so that its open ends stay clear of the chest; before, turn: it turns from this far before the
-# elbow to this far after it; soft, hard: N, slower from here on, standing still there; together: m that one side may be ahead; tab: m, length of each tab of the lock, 0: by the shoulder's thickness, one of ``TABS``; back, high: where the tips meet, behind the neck's skin and above its joint; clear: m between
-# clamp and person; door: rad that the hoop swings out from under the arm; side_out: m that the tools go aside when they leave; wide: 0: by the arm's thickness; lock: 0: nothing closes behind the neck
+# elbow to this far after it; soft, hard: N, slower from here on, standing still there; together: m that one side may be ahead; tab: m, length of each tab of the lock, 0: by the shoulder's thickness, one of ``TABS`` and ``longer`` m more; back, high: where the tips meet, behind the neck's skin and above its joint; clear: m between
+# clamp and person; door: rad that the hoop swings out from under the arm; side_out: m that the tools go aside when they leave; wide: 0: by the arm's thickness; lock: 0: nothing closes behind the neck; hoop: 0: only the clamp along the shoulder holds the gown, as in card #407
 
 
 TABS = ((0.105, 0.12), (9.0, 0.145))                         # m: shoulders up to this radius get tabs of this length
@@ -78,7 +78,7 @@ class Dresser:
         self.g, self.m, self.d = e.gown, e.sim.model, e.sim.data
         radius = lambda part: max(float(self.m.geom_size[g][0]) for g in e.human_geoms if self.m.body(self.m.geom_bodyid[g]).name.endswith(part))      # noqa: E731
         self.shoulder_r, self.neck_r = radius('_pecs'), radius('/neck')
-        v['tab'] = v['tab'] or next((t for r, t in TABS if self.shoulder_r <= r), TABS[-1][1])
+        v['tab'] = v['tab'] or v['longer'] + next((t for r, t in TABS if self.shoulder_r <= r), TABS[-1][1])
         n = np.random.default_rng([341, person]).normal(size=3)
         self.wrong = v['wrong'] * n / np.linalg.norm(n)
         self.on = {s: [g for g in self.g.geoms[s]] for s in SIDES}
@@ -92,6 +92,8 @@ class Dresser:
             self.m.body_invweight0[b, 0] = 1 / self.m.body_mass[b]
             self.m.dof_invweight0[self.m.body_dofadr[b]:self.m.body_dofadr[b] + 3] = 1 / self.m.body_mass[b]
             self.g.mass[self.g.corner(s)] += GRAMS / 1000
+        if not v['hoop']:
+            self.g.without_hoop()
         self.t, self.now, self.phase = 0, 0.0, 'hang'
         self.peak, self.peaks, self.most = 0.0, {}, dict(cloth=0.0, tool=0.0, arm=0.0)
         self.caught = self.gave = self.over_done = False

@@ -190,12 +190,26 @@ class CottonGown(Gown):
             self.sim.model.body_pos[b, 1] = way * (GAP + share * (OPEN - GAP))
 
     def let_go(self, side):
-        """The gripper opens: the seam is free and weighs what cloth weighs."""
-        m = self.sim.model
+        """The gripper opens: the seam is free."""
         self.sim.data.eq_active[self.grips[side]] = 0
-        for k in self.hold[side]:
+        self.weigh(self.hold[side])
+
+    def weigh(self, points):
+        """Points that nothing holds any more weigh what cloth weighs."""
+        m = self.sim.model
+        for k in points:
             w = float(self.mass[k])
             m.body_mass[self.vbody[k]], m.body_invweight0[self.vbody[k], 0], m.dof_invweight0[self.dofadr[k]] = w, 1 / w, 1 / w
+
+    def without_hoop(self):
+        """For comparison: only the clamp and the armhole's top are held, and there is no hoop to touch anything."""
+        for s in SIDES:
+            free = [k for k in self.on_hoop[s] if k != int(self.data['armhole_' + s][0, 0])]
+            self.sim.data.eq_active[[self.hold[s][k] for k in free]] = 0
+            self.weigh(free)
+            for g in self.geoms[s]:
+                if int(self.sim.model.geom_bodyid[g]) in self.rods[s]:
+                    self.sim.model.geom_contype[g] = self.sim.model.geom_conaffinity[g] = 0
 
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'open_%s_%g.npy')
