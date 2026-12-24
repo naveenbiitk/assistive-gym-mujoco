@@ -7,7 +7,7 @@ import importlib
 import json
 
 ARMS = ('same', 'low', 'bent', 'bent and low')                          # what the person did with the arm before the sleeve comes off
-OFF = "ours|moment=True|side='outer'|around=0.1"                       # card 354; not worse than the one before: 88 against 87 % of 141 (24 December)
+OFF = "ours|moment=True|side='outer'|around=0.1|grips=0.05"            # card 354; not worse than the one before: 88 against 87 % of 141 (24 December). The hand holds only what is within 5 cm, like the simple controllers' (card 414)
 TASKS = {
     'sleeve off': dict(module='tools.sleeve_off.run', share='rings_left', force='off_n', methods={
         'simple path': 'top|wrong=0.02', 'along the forearm': 'cuff|wrong=0.02', 'script': OFF + '|wrong=0.02', 'script, exact': OFF, 'simple path, exact': 'top'}),

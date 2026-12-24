@@ -1,0 +1,77 @@
+"""Card 414: one change at a time leaves nothing behind, every method starts from the same scene, and the final test does not start with wrong settings."""
+import sys
+
+import pytest
+
+from tools.compare import run as command
+from tools.fair import changes, check, measure
+
+
+@pytest.mark.parametrize('task,names', [('sleeve on', ['links', 'real up', 'stop', 'own start']), ('sleeve off', ['any', 'far', 'exact']), ('towel', ['edge']), ('blanket', ['edge', 'half step'])])
+def test_a_change_is_taken_away_again(task, names):
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.blanket_cover import scene as bed
+    from tools.classic import beds, hands, sleeves
+    from tools.compare import sleeve
+    from tools.dressing_path import aside, ring, starts
+    from tools.sleeve_off import grip
+    places = [(DressingEnv, 'TIME_STEP'), (bed, 'DT'), (beds, 'bed_numbers'), (beds.towel, 'Way'), (hands.ArmHand, 'toward'), (sleeves, 'GRIPS'), (sleeves.Arm, '__init__'), (sleeve, 'method'), (aside, 'push'),
+              (ring, 'as_told'), (starts, 'best_start'), (starts, 'look_along'), (grip.TwoGripSleeve, 'within')]
+    before = [getattr(*p) for p in places]
+    with changes.changed(task, names):
+        assert [getattr(*p) for p in places] != before
+    assert [getattr(*p) for p in places] == before
+
+
+def test_an_unknown_change_stops():
+    with pytest.raises(KeyError):
+        with changes.changed('towel', ['no such thing']):
+            pass
+
+
+def test_the_locked_people_stay_locked(monkeypatch):
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    monkeypatch.setenv('ASSISTIVE_BODY', 'real')
+    assert not set(range(446000, 446300)) & set(command.LOCKED)
+    for module, more in ((command, ['--out', 'no.csv']), (measure, ['--out', 'no.csv']), (check, [])):
+        with pytest.MonkeyPatch.context() as p, pytest.raises(AssertionError, match='locked'):
+            p.setattr(sys, 'argv', ['x', '--task', 'towel', '--methods', 'script', '--people', '499990-500000', *more])
+            module.main()
+
+
+def test_the_final_test_asks_for_its_settings(monkeypatch):
+    monkeypatch.delenv('ASSISTIVE_FRICTION', raising=False)
+    monkeypatch.delenv('FRICTION', raising=False)
+    monkeypatch.setenv('ASSISTIVE_BODY', '')
+    with pytest.raises(AssertionError, match='friction is not true.*body is tubes, not real'):
+        command.made_by('towel', final=True)
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    monkeypatch.setenv('ASSISTIVE_BODY', 'real')
+    wrong = command.made_by('towel', final=False)['not_as_the_comparison']
+    assert not [x for x in wrong if 'committed' not in x]
+
+
+def test_the_simple_controller_starts_from_the_scripts_scene(monkeypatch):
+    monkeypatch.setenv('ASSISTIVE_BODY', 'real')
+    for task, cond in (('bib', ''), ('towel', 'middle')):
+        a, b = (check.start((task, '', cond, m, 446001)) for m in ('script', 'follows'))
+        assert a == b and a[1]['version'] == '4.2.0'
+
+
+def test_the_hand_holds_only_what_is_within_reach():
+    import numpy as np
+
+    from tools.sleeve_off.grip import TwoGripSleeve
+    s = TwoGripSleeve.__new__(TwoGripSleeve)
+    s.N_AROUND, s.vertices = 4, range(8)
+    s.positions = lambda: np.array([[k % 4, 0, k // 4] for k in range(8)], float)
+    assert s.within([0, 1, 2], np.array([2.1, 0, 0]), 0.2) == [1, 2, 3]  # the nearest of the same edge and its neighbours, not the piece it went for
+    assert s.within([6], np.array([3.0, 0, 1.0]), 0.2) == [7] and s.within([6], np.array([2.5, 0, 1.0]), 0.2) == []
+
+
+def test_the_difference_of_pairs():
+    from tools.fair.table import difference
+    points, low, high, better, worse = difference([1, 1, 1, 0, 0] * 20, [1, 1, 0, 0, 1] * 20)
+    assert (points, better, worse) == (0, 20, 20) and low < 0 < high and abs(low + high) < 1e-9
+    points, low, high, *_ = difference([1] * 100, [1] * 100)
+    assert points == 0 and -4 < low < 0 < high < 4                       # nobody changed: still not proven to be nothing

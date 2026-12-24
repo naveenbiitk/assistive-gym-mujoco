@@ -7,12 +7,12 @@ Sleeve on, sleeve off
     links      the simple controller gets the script's rule that keeps the robot's links off the person (tools/dressing_path/aside.py), told 2 cm wrong like the script
     exact      that rule knows the person's exact place, as in every row from before 24 December
 Sleeve on
-    told up    how far the sleeve is up the arm is judged by the arm the robot is told (2 cm wrong), not by the real one
+    real up    how far the sleeve is up the arm is judged by the real arm, not by the one the robot is told (2 cm wrong), as in every row from before this card
     stop       the simple controller stands still once the sleeve is up, as the script does
     start      the robot starts with the scene's own posture, not with the one of 13 that has the most room along the SCRIPT's path
     own start  the posture with the most room along the simple controller's own path
 Sleeve off
-    near       the script's hand holds only what is within 5 cm of the place between its fingers, as the simple controller's
+    any        the script's hand holds the piece it went for however far that is, as in every row from before this card
     far        the simple controller's hand holds the nearest piece of the edge however far it is, as the script's
 Blanket, towel
     edge       the simple controller sees the cloth's front edge as the script does (1 cm wrong) and stops by it
@@ -82,34 +82,10 @@ def acting(before):
         yield
 
 
-def told_up(u):
-    """``ring_up`` and the benchmark's own measure for the arm as the robot is told it."""
-    from assistive_mujoco.envs.human_params import human_params
-    from assistive_mujoco.envs.util import sleeve_on_arm
-    from tools.dressing_path.ring import through
-    d, s, r = u.sim.data, u.sleeve, human_params(u.gender).hand_radius
-    arm = [d.xpos[i] + u.told_wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id)]
-    state = sleeve_on_arm(*s.triangle_points(), *arm, r, r, r)
-    tip = arm[2] + (arm[2] - arm[1]) / np.linalg.norm(arm[2] - arm[1]) * 2 * r
-    ring = s.positions().reshape(-1, 3)[s.RING * s.N_AROUND:(s.RING + 1) * s.N_AROUND]
-    net, at = through(ring, np.array([*arm, tip]))
-    upper = [t for k, t in at if k == 0]
-    return (state['distance_along_upperarm'] / state['upperarm_length'], 1 - float(np.mean(upper))) if net and upper else (0.0, 0.0), state
-
-
 @contextlib.contextmanager
-def by_told_arm():
+def real_arm():
     from tools.dressing_path import ring
-
-    def before(u, act):
-        up, state = told_up(u)
-        was, u.sleeve_state = u.sleeve_state, state
-        try:
-            with put(ring, 'ring_up', lambda u: up):
-                return act()
-        finally:
-            u.sleeve_state = was
-    with acting(before):
+    with put(ring, 'as_told', lambda u: contextlib.nullcontext()):
         yield
 
 
@@ -178,30 +154,9 @@ def own_start():
 
 
 @contextlib.contextmanager
-def near(most=0.05):
-    """The script's hand closes on the piece of the edge nearest to the place between its fingers, if it is within ``most`` m. Keeps how far that was."""
-    from tools.sleeve_off import grip, run
-    S, W = grip.TwoGripSleeve, run.Walk
-    pick, hold, seen = S.points, S.hold, {}
-
-    def points(self, edge, direction, pinch=False):
-        out = pick(self, edge, direction, pinch)
-        seen.update(at=self.positions()[out[len(out) // 2]].copy(), n=len(out), first=0 if edge == 'top' else len(self.vertices) - self.N_AROUND, goal=None)
-        return out
-
-    class Walk(W):
-        def __init__(self, u, teacher, pts, *a, **kw):
-            super().__init__(u, teacher, pts, *a, **kw)
-            if seen.get('goal', 0) is None:                             # the first walk after the choice ends over the chosen point
-                seen['goal'] = np.array(pts[-1])
-
-    def closes(self, points, gripper):
-        p, n, a = self.positions(), self.N_AROUND, seen['first']
-        far = np.linalg.norm(p[a:a + n] - (gripper - (seen['goal'] - seen['at'])), axis=1)
-        j = int(np.argmin(far))
-        if far[j] <= most:
-            hold(self, [a + (j + i) % n for i in ((0,) if len(points) == 1 else (-1, 0, 1))], gripper)
-    with put(S, 'points', points), put(S, 'hold', closes), put(run, 'Walk', Walk):
+def any_piece():
+    from tools.sleeve_off.grip import TwoGripSleeve
+    with put(TwoGripSleeve, 'within', lambda self, points, fingers, reach: points):
         yield
 
 
@@ -244,7 +199,7 @@ def half_step(task):
 @contextlib.contextmanager
 def changed(task, names):
     """All these changes for one run."""
-    has = {'links': lambda: links(0.08 if task == 'sleeve on' else 0.06), 'exact': exact, 'told up': by_told_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'near': near, 'far': far,
+    has = {'links': lambda: links(0.08 if task == 'sleeve on' else 0.06), 'exact': exact, 'real up': real_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'any': any_piece, 'far': far,
            'edge': edge, 'half step': lambda: half_step(task)}
     with contextlib.ExitStack() as all_of:
         for n in filter(None, names):

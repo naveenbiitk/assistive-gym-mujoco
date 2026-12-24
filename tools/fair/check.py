@@ -84,11 +84,11 @@ def place(job, drive=''):
         @contextlib.contextmanager
         def exact():                                                    # told nothing wrong, but the person stands where the other copy is told
             with put(script, 'WRONG', 0.0), put(sleeves, 'WRONG', 0.0), put(sleeve, 'WRONG', 0.0), moved(u, told):
-                u.told_wrong = np.zeros(3)
+                judged, u.told_wrong, u.judged_wrong = u.__dict__.get('judged_wrong', 0.0), np.zeros(3), 0.0
                 try:
                     yield
                 finally:
-                    u.told_wrong = told
+                    u.told_wrong, u.judged_wrong = told, judged
         one = make(name, u, *a)
         with exact():
             two = make(name, u, *a)
