@@ -80,8 +80,8 @@ class Lying:
         return float(np.maximum(0.0, self.low - self.s.sim.data.flexvert_xpos[self.s.ny - 1::self.s.ny, 1]).mean())
 
     def now(self):
-        share, head = self.s.area.look()
-        return share - head - self.far()
+        share, self.head = self.s.area.look()
+        return share - self.head - self.far()
 
     def end(self, r, at):
         """After letting go: what is covered then. Where it still was too far away nothing more is lost, else opening the hands by chance early in the training costs more than all the rest."""
@@ -97,6 +97,8 @@ class Sitting:
         self.s, self.side, self.middle = scene, np.array(v.head_x) + [-0.02, 0.02], float(v.neck[0])
         self.high = float(v.neck[2]) + np.arange(0, 0.26, 0.03)
         self.back = [v.room(z)[0] for z in self.high]                    # behind the neck and head, at these heights
+
+    head = 0.0
 
     def now(self):
         if self.s.caught:
@@ -116,10 +118,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.first, self.gain, self.loss = first + self.block * number, gain, loss
+        self.first, self.gain, self.loss, self.strict = first + self.block * number, gain, loss, strict
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task),), np.float32)
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
@@ -175,6 +177,7 @@ class TwoHands(gym.Env):
         self.seen.acquire()
         s, over = self.scene, self.row is not None
         hard = s.peak['cloth'] > HARD or not np.isfinite(self.last).all() or bool(over and self.row['error'])
+        hard = hard or self.strict and (any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items()) or s.peak.get('neck', 0) > 2.0 or self.near.head > 0.1)
         good = False
         if hard and not over:
             self.act = None
