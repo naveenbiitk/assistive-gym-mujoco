@@ -396,7 +396,7 @@ def stretched(way, n):
 
 def episode(robot, arm, name, person, watch=None):
     """The task's own episode; what is counted goes by the real arm. Beside the task's row: the largest force of the gripper and of the other links, and what the plan was."""
-    made, most = [], dict(grip=0.0, link=0.0, at='')
+    made, first, most = [], [0.0], dict(grip=0.0, link=0.0, at='')
     TwoGripSleeve.TIED_AT_THE_POINT = 'old ties' not in name
     exact = 'exact aside' in name                                       # as in cards 339 to 419
     name = name.replace('|old ties', '').replace('|exact aside', '')
@@ -428,6 +428,8 @@ def episode(robot, arm, name, person, watch=None):
             off.arm_line = told
 
     def see(u):
+        if not made:
+            first.append(u.robot_force_newtons)
         if made:
             if u.robot_force_newtons > 0:
                 hand, m = set(made[0].arm.hand), u.sim.model
@@ -447,5 +449,5 @@ def episode(robot, arm, name, person, watch=None):
         aside.push = aside.EXACT
         off.undress, off.arm_line, off.rings, off.toward, off.Walk = TRUE['undress'], TRUE['line'], TRUE['rings'], TRUE['toward'], TRUE['Walk']
         TwoGripSleeve.TIED_AT_THE_POINT = False
-    r.update(way=name, grip_n=round(most['grip'], 2), link_n=round(most['link'], 2), touch=most['at'], **(made[0].log if made else {}))
+    r.update(way=name, mount_n=round(max(first[-20:]), 2), grip_n=round(most['grip'], 2), link_n=round(most['link'], 2), touch=most['at'], **(made[0].log if made else {}))
     return r
