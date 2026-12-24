@@ -72,21 +72,21 @@ class PullingArm(SpoonArm):
         return super().action()
 
 
-def begin(arm, see):
+def begin(arm, see, kind=None):
     env = arm.env
-    arm.__class__ = PullingArm
-    arm.bite = HeldSpoon(env.BITE, see, arm.spoon, env.tool_class)
+    arm.__class__ = kind or PullingArm
+    arm.bite = getattr(arm, 'SPOON', HeldSpoon)(env.BITE, see, arm.spoon, env.tool_class)
     arm.bite.arm = arm
     arm.bite.yaw = 0 if arm.plan is None else arm.plan[3]
     arm.path = Smooth(*arm.spoon(), env.BITE.gentle)
 
 
-def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None, on_step=None, knows='told', off=0.0):
-    """``knows``: 'told' the true mouth (wrong by ``off`` mm), or by 'sight'."""
+def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None, on_step=None, knows='told', off=0.0, card=None):
+    """``knows``: 'told' the true mouth (wrong by ``off`` mm), or by 'sight'. ``card``: what card 410 changes (tools/keep_clear); None: nothing."""
     from tools.feed_faces.episode import score
     from tools.hard_bite.episode import SECONDS, finish, person
     from tools.hard_bite.measure import Push
-    base = env_class(robot, spoon)
+    base = card.env_class(robot, spoon) if card else env_class(robot, spoon)
 
     class Env(base):
         def robot_servo_settings(self):                       # the gym's motors, or as strong as ``way.motor`` says
@@ -117,10 +117,12 @@ def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None,
         env.look = lambda env: told_before(env, off)
     env.reset(seed=seed)
     d = env.sim.data
-    push = Push(env.sim, env.human_geoms, env.tool_geoms, env.eater, lambda: spoon_front(env), set(env.robot_geoms) - set(env.tool_geoms))
+    push = (card.Push if card else Push)(env.sim, env.human_geoms, env.tool_geoms, env.eater, lambda: spoon_front(env), set(env.robot_geoms) - set(env.tool_geoms))
     env.sim.on_substep = push
     arm, start = env.arm, d.time
-    begin(arm, eyes[0].see if eyes else told(env.sim, env.face, env.eater, off))
+    begin(arm, eyes[0].see if eyes else told(env.sim, env.face, env.eater, off), card and card.kind)
+    if card:
+        card.begins(env, arm, push, eyes[0] if eyes else None)
     deepest, still = -1.0, np.zeros(env.action_robot_len, dtype=np.float32)
     for _ in range(int(SECONDS / env.control_dt)):
         env.step(still if eyes and eyes[0].failed else arm.action())           # not sure of the face: nothing moves
@@ -137,6 +139,8 @@ def with_robot(robot, seed, way, group, spoon='short3n@40/100/400', change=None,
     score(row, env.sim, env.eater, env.near, push, env.particles.positions(), arm.spoon()[0], deepest, s[1])
     row.update(ended=arm.bite.state, seconds=round(d.time - start, 1), log=str(sorted(arm.bite.log + env.eater.log)),
                room_mm=None if arm.plan is None else round(1000 * arm.plan[1]), yaw=None if arm.plan is None else arm.plan[3])
+    if card:
+        card.ends(row)
     if eyes:
         row.update(eyes[0].report(), unsure=int(eyes[0].failed))
         eyes[0].close()
