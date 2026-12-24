@@ -43,7 +43,7 @@ def way_with(text):
     return '|'.join([base, *('%s=%s' % k for k in v.items())])
 
 
-def method(name, u, way, person):
+def method(name, u, way, person, robot=''):
     if name in SCRIPTS or name.startswith('script|'):
         return teacher_with(u, HAND, way, person)
     if name == 'nothing':
@@ -53,6 +53,9 @@ def method(name, u, way, person):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.startswith('rl='):
+        from tools.compare.rl import Policy
+        return Policy(name[3:], u, person, way, robot)
     raise ValueError('no such method: ' + name)
 
 
@@ -76,7 +79,7 @@ def episode(job, watch=None):
     try:
         env, way, size = start(robot, cond, person, name)
         u = env.unwrapped
-        m = method(name, u, way, person)
+        m = method(name, u, way, person, robot)
         while True:
             _, _, term, trunc, info = env.step(np.clip(m.action(), -1, 1))
             steps += 1
