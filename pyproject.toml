@@ -35,7 +35,7 @@ rllib = ["ray[rllib]>=2.9"]
 test = ["pytest>=7", "pillow"]
 
 [project.urls]
-Homepage = "https://github.com/naveenbiitk/assistive-gym"
+Homepage = "https://github.com/naveenbiitk/assistive-gym-mujoco"
 Upstream = "https://github.com/Healthcare-Robotics/assistive-gym"
 
 [tool.setuptools.packages.find]
