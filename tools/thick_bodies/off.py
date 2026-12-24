@@ -3,7 +3,7 @@
     ASSISTIVE_FRICTION=true ASSISTIVE_BODY=tubes python -m tools.thick_bodies.off --people 446000-446019 --bodies "usual;1.6;real" --ways "old|;new|" --out rows.csv
 
 A way: who puts the sleeve on ('old': the script of card 317, as card 396 used it; 'new': the common script with the repair of card 411; 'new2': the same, and the garment
-holds the shoulder end where it is, see TIED_AT_THE_POINT in tools/sleeve_off/grip.py), and after | what changes in the way of taking it off.
+holds the shoulder end where it is, see TIED_AT_THE_POINT in tools/sleeve_off/grip.py; with ' ideal' behind it an ideal hand takes it off, told the arm exactly), and after | what changes in the way of taking it off.
 In all of them the robot takes the arm to be 2 cm from where it is, as in card 396. Bodies: 'usual', so many times thicker, 'real': the arm of card 411's draw from the CDC's table.
 """
 import argparse
@@ -20,6 +20,9 @@ from tools.blanket_cover.run import people_of                                   
 from tools.thick_bodies.run import LOCKED, NEW                                                           # noqa: E402
 
 FIELDS = ('body', 'way', 'person', 'good', 'good15', 'start', 'why', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'down_n', 'reach_n', 'pull_n', 'on_up', 'up_moved', 'before_n', 'on_n', 'off_steps', 'miss', 'bend', 'raised', 'robot', 'arm', 'gender', 'size_mm', 'round_cm', 'seconds', 'error')
+
+
+HEEL = "heel={'drop':0.18,'behind':1.0,'ahead':0.10}"                    # the repair; 'after' stands for it
 
 
 def group_of(name, person):
@@ -71,11 +74,13 @@ def episode(job, watch=None):
     from tools.sleeve_off import run as off
     from tools.tuned_script import run as script
     name, way, person = job
-    t0, (who, _, extra) = time.time(), way.partition('|')
+    from tools.thick_arms.hand import IdealHand
+    t0, (who, _, extra) = time.time(), way.replace('after', HEEL).partition('|')
+    who, ideal = who.split(' ')[0], 'ideal' in who
     robot, cond, arm, wrong = ROBOTS[person % 5], group_of(name, person), ARMS[person // 5 % 4], error_of(person)
     row = dict(body=name, way=way, person=person, robot=robot, arm=arm, error='')
-    keep = off.scene, off.put_on, off.undress, off.arm_line, off.rings
-    u = None
+    keep = off.scene, off.put_on, off.undress, off.arm_line, off.rings, off.toward
+    u = hand = None
     try:
         u = off.scene(robot, cond) if who == 'old' else scene_new(robot, cond)
         u.sleeve.TIED_AT_THE_POINT = who == 'new2'
@@ -94,7 +99,12 @@ def episode(job, watch=None):
                 off.arm_line = told
 
         def taking_off(u, t, go, **kw):
+            nonlocal hand
             off.rings, off.arm_line = rings, lambda u: tuple(x + wrong for x in keep[3](u))
+            if ideal:                                                   # from here on a point in the air, told the arm exactly
+                off.arm_line = keep[3]
+                hand = IdealHand(u)
+                off.toward = lambda u, t, goal: hand.toward(goal)
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
         r = off.episode((robot, cond, arm, OFF + ('|' + extra if extra else ''), person), watch)
@@ -102,7 +112,9 @@ def episode(job, watch=None):
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])
     finally:
-        off.scene, off.put_on, off.undress, off.arm_line, off.rings = keep
+        off.scene, off.put_on, off.undress, off.arm_line, off.rings, off.toward = keep
+        if hand:
+            hand.restore()
         if u is not None:
             u.__dict__.pop('reset', None)
     if row['error']:

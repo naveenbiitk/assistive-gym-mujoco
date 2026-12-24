@@ -186,19 +186,21 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
         go(walk.action())
 
 
-def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, speed=0.5, feel=None, back=0.0, least=-0.03):
+def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, speed=0.5, feel=None, back=0.0, past=-0.02):
     """The hand takes the cuff at its side away from the trunk, a little behind, and brings it straight on along the upper arm until it is ``drop`` past the elbow,
     then ``ahead`` along the forearm, and lets go. Else the cuff's back side stays hooked behind the elbow while its top is pulled along the forearm. Nothing to do if the
-    back side is already in front of the upper arm (``least``, m along the forearm)."""
+    back side is already past the elbow (``past``, m along the upper arm)."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = arm_line(u)
     ua, along = (s - e) / np.linalg.norm(s - e), (tip - e) / np.linalg.norm(tip - e)
     cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:] - e
-    if (cuff @ along).min() > least:
+    front = along - (along @ ua) * ua                                    # in the plane of the arm, square to the upper arm: the elbow's inside
+    front = front / np.linalg.norm(front)
+    if cuff[int(np.argmin(cuff @ front))] @ ua < past and (cuff @ along).min() > -0.03:
         return
     outer = np.cross(ua, along)
     outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
-    side = outer - behind * along
+    side = outer - behind * front
     side = side / np.linalg.norm(side)
     points = u.sleeve.points('cuff', side)
     held = lambda: u.sleeve.positions()[points[len(points) // 2]]                                        # noqa: E731

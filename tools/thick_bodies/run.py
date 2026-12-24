@@ -25,6 +25,9 @@ NEW = range(545000, 545500)                                             # for th
 LOCKED = range(500000, 500300)
 
 
+TOWEL = 'bed_down=0.25|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'      # the repair of the towel; 'after' stands for it
+
+
 def person_of(task, seed):
     if task == 'bib':
         from tools.bib_place.scene import person
@@ -37,6 +40,8 @@ def of_body(name, seed, p):
     """(text for the way, thickness of the trunk)."""
     if name == 'usual':
         return '', p.radius
+    if name in ('short', 'tall'):                                       # as in card 396
+        return '|tall=%s' % {'short': 0.89, 'tall': 1.11}[name], p.radius
     if name == 'real':
         b = body(seed, p.gender)
         return '|body=%s' % (b,), b[1]
@@ -46,7 +51,7 @@ def of_body(name, seed, p):
 
 def scene_of(task, target, name, way, seed):
     from tools.compare.others import TASKS
-    who, _, extra = way.partition('|')
+    who, _, extra = way.replace('after', TOWEL).partition('|')
     p = person_of(task, seed)
     more, trunk = of_body(name, seed, p)
     text = TASKS[task]['methods']['script, exact' if who == 'ideal' else 'script'] + ('|' + extra if extra else '') + more

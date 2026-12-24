@@ -73,6 +73,8 @@ class Way:
     give: Optional[float] = None           # the target of a hand that feels more pull than this, N, stops until the pull is smaller; the hand still creeps up to 9 cm further, the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+    follow: float = 0.0                    # it goes on looking at the cloth's edge while the hands go down, and they go on by up to this much (m) when the edge slides back from where it stopped (card 418)
+    early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
     body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
@@ -297,7 +299,8 @@ class Cover:
         if w.bed_down:
             sim.forward()
             top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
-            self.low = float(np.clip(top + (w.above_body or 0.0) - HIGHEST, 0.0, w.bed_down))
+            missing = top + (w.above_body or 0.0) - HIGHEST
+            self.low = float(min(missing, w.bed_down)) if missing >= 0.05 else 0.0      # for less than 5 cm nobody moves a bed
             for b in range(1, m.nbody):
                 if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):
                     m.body_pos[b, 2] -= self.low
@@ -384,7 +387,7 @@ class Cover:
             go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
             goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
             step('carry', v if goal[0, 1] < end else 0.0)
-            if w.edge is not None and self.gap() <= w.edge:
+            if w.edge is not None and self.gap() <= w.edge + w.early:
                 goal[:, 1] = [b.tip()[1] for b in self.bases]
                 break
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
@@ -398,11 +401,14 @@ class Cover:
                     break
         goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
         goal[:, 0] += np.array([-1, 1]) * w.spread
+        stop = goal[:, 1].copy()
         for i in range(60):
+            if w.follow:
+                goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
             step('lay down')
             if w.feel is not None and self.pull > w.feel:
                 goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
-            if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015:
+            if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001):
                 break
         self.sim.data.eq_active[self.grips] = False
         for i in range(40):
