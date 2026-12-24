@@ -15,14 +15,16 @@ from assistive_mujoco.envs.human_creation import PREFIX
 from assistive_mujoco.envs.human_params import RIGHT_ARM_JOINTS
 from tools.cotton_gown.dress import TABS, V as GOWN, Dresser, about_z, unit
 from tools.cotton_gown.scene import SIDES, UP, CottonGown, frame_of
-from tools.gown.lock import GRAMS
+from tools.gown.lock import GRAMS, TIP
 from tools.gown.scene import up_the_arm
 from tools.limp_arm import hands, scene as limp, slim
 from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, lead=0.10, soft=5.0, hard=9.5, relax=0.04, loose=0.12, tie=45.0, mu=0.0, inch=0.02, bite=0.06, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.10, sideways=1.3, turn_in=0.7)
+GOWN = dict(GOWN, front=0.0, lead=0.10, soft=5.0, hard=9.5, relax=0.04, loose=0.12, tie=45.0, mu=0.0, inch=0.02, bite=0.06, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.10, sideways=1.3, turn_in=0.7, yield_=0.004, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17)
+# follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; hangs: N on each tool while the gown only hangs from it, read once
+# yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
 # see ``dress``; loose: share of the way to the lock that the
@@ -62,6 +64,7 @@ class Bare(limp.Scene):
 
 class Tools(Dresser):
     """The two hoops with their clamps."""
+    shift = {s: np.zeros(3) for s in SIDES}
 
     def __init__(self, h, **v):
         self.h, self.g, self.m, self.d, self.person = h, h.gown, h.m, h.d, h.who['person']
@@ -79,6 +82,7 @@ class Tools(Dresser):
         self.caught = self.gave = False
         self.tips_apart, self.magnet_n, self.pull, self.row = 9.0, 0.0, dict.fromkeys(SIDES, 0.0), {}
         self.p, self.R, self.swing, self.goal, self.gone, self.backing = {}, {}, {}, {}, False, False
+        self.shift = {s: np.zeros(3) for s in SIDES}
 
     def hang(self, p, R):
         """The left hoop is at ``p``, turned by ``R``; the other one beside it."""
@@ -110,7 +114,7 @@ class Tools(Dresser):
         v = self.v
         if s == 'right':
             p, R, _, far = super().goal_on_arm(s, at)
-            return p, R, self.swing_at(at, far), far
+            return p + self.shift[s], R, self.swing_at(at, far), far
         P, far, a = self.path(s)
         on, x = float(np.interp(at, far[:3], [0, 0.5, 1])), float(np.interp(at, [far[3] - v['before'], far[3] + v['turn']], [0, 1]))
         look = unit((1 - on) * self.h.tube_at()[1][:, 1] + on * unit((1 - x) * unit(a.elbow - a.wrist) + x * unit(a.shoulder - a.elbow)))
@@ -118,7 +122,7 @@ class Tools(Dresser):
         p = p - float(np.interp(at, [far[1], far[3], far[-1]], [0, v['inner'], v['end']])) * R[:, 0]
         c = float(np.interp(at, [far[3], far[-1]], [0, -v['back_turn']]))
         swing = self.swing_at(at, far)
-        return p, R @ about_z(c), swing, far
+        return p + self.shift[s], R @ about_z(c), swing, far
 
     def swing_at(self, at, far):
         v = self.v
@@ -140,6 +144,11 @@ class Tools(Dresser):
             most = max(most, h.now['all'])
         self.t += 1
         self.now = most
+        if self.phase == 'up the arms' and self.v['follow']:
+            for s in SIDES:
+                if self.at[s] > self.path(s)[1][2]:          # the hand is in the sleeve
+                    y, f = self.goal[s][1][:, 1], self.drawn(s) + [0, 0, self.v['hangs']]
+                    self.shift[s] = capped(0.96 * self.shift[s] + capped(self.v['follow'] * (f - (f @ y) * y), 0.004), self.v['follow_most'])
 
     def ask(self, s, at):
         """The tool of this side goes to ``at`` metres along its arm; how far that is from the end of its way."""
@@ -197,6 +206,41 @@ class Tools(Dresser):
         back = p - self.v['draw_back'] * u + [0, 0, self.v['lift']]
         return [(p + [0, 0, self.v['lift']], R, a), (back, R, a), (back, R, -self.v['out']), (first[0], first[1], -self.v['out'])] + [(q, Q, -self.v['out']) for q, Q, _ in rest]
 
+    def drawn(self, s):
+        """The force of the gown on this tool (N, world axes)."""
+        d = self.d
+        k = (d.efc_type == int(mujoco.mjtConstraint.mjCNSTR_EQUALITY)) & np.isin(d.efc_id, self.g.grips[s])
+        return -d.efc_force[k].reshape(-1, 3).sum(axis=0) if k.any() else np.zeros(3)
+
+    def pushed(self):
+        """How the person pushes back on each clamp now (N, world axes): a force sensor in each tool."""
+        m, d, f, out = self.m, self.d, np.zeros(6), {s: np.zeros(3) for s in SIDES}
+        for i in range(d.ncon):
+            c = d.contact[i]
+            a, b = int(c.geom[0]), int(c.geom[1])
+            for s in SIDES:
+                for tool, other, sign in ((a, b, -1.0), (b, a, 1.0)):
+                    if tool in self.mine[s] and other >= 0 and self.h.is_person[other]:
+                        mujoco.mj_contactForce(m, d, i, f)
+                        out[s] += sign * c.frame.reshape(3, 3).T @ f[:3]
+        return out
+
+    def lock_goal(self, s, at, share, first, off):
+        """As card #425's, but the clamp stays clear of the shoulder it goes over, by what the tool knows and by what it feels."""
+        meet = self.neck_at() + [0, self.neck_r + self.v['back'], self.v['high']]
+        want = first + share * (meet + [UP[s] * TIP, 0, 0] - first) + [0, 0, 0.02 * np.sin(np.pi * share)]
+        base = self.goal_on_arm(s, at)[0] + [0, 0, self.g.r] + self.shy[s]
+        x = self.arm(s).shoulder
+        for _ in range(3):                                   # up until the line from the hoop's top to the end of the clamp passes over the shoulder
+            u = unit(want + off - base)
+            k = float(np.clip((x - base) @ u, 0, self.g.long))
+            low = self.shoulder_r + self.v['room'] - norm(base + k * u - x)
+            if low <= 0 or not self.v['room']:
+                break
+            base = base + [0, 0, low]
+        p, R, a, _, _ = self.clamp_goal(s, want + off, base)
+        return p, R, a, want
+
     def relax(self):
         if self.v['mu']:                                     # only to find causes
             self.m.flex_friction[:, 0] = self.v['mu']
@@ -212,13 +256,18 @@ class Tools(Dresser):
         """As card #425's: the tips go over the shoulders to one place behind the neck. Where the gown presses too hard they go back a little, so that the cloth can slide, and come again."""
         v, self.phase = self.v, 'lock'
         first, off, begin = {s: self.tip(s) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, self.t
+        self.shy = {s: np.zeros(3) for s in SIDES}
+        self.mine = {s: set(int(k) for k in self.g.geoms[s]) for s in SIDES}
         share, slow, back, best, last = 0.0, 0, 0.0, 9.0, self.t
         while self.t < begin + 10 * v['tie'] and not self.caught:
             for s in SIDES:
                 *self.goal[s], want = self.lock_goal(s, self.at[s], share, first[s], off[s])
                 if share >= 1:
-                    off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -0.025, 0.025)
+                    off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -v['most_off'], v['most_off'])
             self.step()
+            felt = self.pushed()
+            for s in SIDES:
+                self.shy[s] = capped(0.995 * self.shy[s] + capped(v['yield_'] * felt[s], 0.01), 0.08)
             pace, near = self.pace(), float(np.linalg.norm(self.tip('left') - self.tip('right')))
             self.backing = back > 0 or pace < 0
             if back > 0:                                     # going back

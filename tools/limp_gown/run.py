@@ -25,7 +25,7 @@ def judge(r, most):
     """Locked behind the neck, both sleeves' middles above the elbow all the ten seconds after everybody has let go, never pressed harder than ``most`` (N) while a tool or a hand had the gown or the arm,
     the limp shoulder never pulled with more than 1.2 times the arm's weight, the arm never above 90 degrees."""
     f = lambda k: float(r.get(k) or 0)                                                                    # noqa: E731
-    return int(not r.get('why') and f('locked') == 1 and 0 < min(f('low_l'), f('low_r')) < 9 and f('peak') <= most and f('traction') <= PULL and f('raised') <= RAISED)
+    return int(not r.get('why') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and max(f('low_l'), f('low_r')) < 9 and f('peak') <= most and f('traction') <= PULL and f('raised') <= RAISED)
 
 
 def episode(job, watch=None):
