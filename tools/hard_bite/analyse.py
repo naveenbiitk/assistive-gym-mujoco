@@ -9,7 +9,7 @@ import numpy as np
 from tools.feed_faces.analyse import num, paired, share
 from tools.hard_bite.people import GROUPS
 
-ORDER = ('hand', 'told', 'sight', 'old', 'hand-own', 'sight-limits', 'no-drop', 'gym-motors', 'grip', 'off10')
+ORDER = ('hand', 'told', 'sight', 'old', 'hand-own', 'sight-limits', 'sight-repaired', 'no-drop', 'gym-motors', 'grip', 'off10')
 
 
 def load(folder):
@@ -45,7 +45,7 @@ def main(folder):
                 if any(x.get('error') for x in r):
                     print('| | | %d with an error, counted as not fed | | | | | | |' % sum(bool(x.get('error')) for x in r))
     print('\nForces, N, middle / 90 % / most, and how long the added force was above 10 N (ms, middle and most of those that were)\n')
-    for w in ORDER[:6]:
+    for w in ORDER[:7]:
         for g in GROUPS:
             r = [x for x in d.get(w, {}).get(g, {}).values() if x.get('added')]
             if r:
@@ -53,13 +53,13 @@ def main(folder):
                 p = lambda k: '%.1f / %.1f / %.1f' % tuple(np.percentile(num(r, k), [50, 90, 100]))
                 print('* %s, %s: all %s; added %s; on the head as a whole %s; above 10 N in %d, for %.0f and %.0f ms; %.0f s' % (w, g, p('force'), p('added'), p('net'), sum(float(x['added']) > 10 for x in r), np.median(over), max(over), np.median(num(r, 'seconds'))))
     print('\nThe same people, paired (exact McNemar test)\n')
-    for a, b in (('told', 'old'), ('sight', 'old'), ('told', 'hand'), ('told', 'sight'), ('told', 'no-drop'), ('told', 'gym-motors'), ('told', 'grip'), ('told', 'off10')):
+    for a, b in (('sight-repaired', 'sight'), ('told', 'old'), ('sight', 'old'), ('told', 'hand'), ('told', 'sight'), ('told', 'no-drop'), ('told', 'gym-motors'), ('told', 'grip'), ('told', 'off10')):
         for g in GROUPS:
             if g in d.get(a, {}) and g in d.get(b, {}):
                 t, s = pairs(d[a][g], d[b][g]), pairs(d[a][g], d[b][g], 'good')
                 print('* %s: %s %d, %s %d of %d: %+.0f points, %d better, %d worse, p = %.2g (by the stricter count %d and %d, p = %.2g)' % (g, a, t['a'], b, t['b'], t['n'], t['points'], t['only_a'], t['only_b'], t['p'], s['a'], s['b'], s['p']))
     print('\nWhy not fed\n')
-    for w in [w for w in ('told', 'sight', 'old', 'sight-limits') if w in d]:
+    for w in [w for w in ('told', 'sight', 'old', 'sight-limits', 'sight-repaired') if w in d]:
         for g in GROUPS:
             r = [x for x in d.get(w, {}).get(g, {}).values() if x['fed'] != '1' and x.get('eaten')]
             print('* %s, %s: %d not fed; too little food %d, added force %d, push or pull %d, spoon not out %d, too deep %d, not sure of the face %d' % (

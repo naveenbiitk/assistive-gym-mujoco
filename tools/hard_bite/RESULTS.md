@@ -12,8 +12,8 @@ The two on the outside are fed well both ways. The one who clamps is not, either
 
 - **Mostly yes for a firm bite and for early closing, not yet for people who clamp.** By its own camera the robot fed 82 % (82 of 100) of people who bite firmly and do not let go,
   86 % (86 of 100) of people who close the mouth at the first touch, 77 % (77 of 100) of people who clamp down hard, and 87 % (87 of 100) of people with a usual bite. All five pass marks are met.
-- **It is not safe enough for a person yet.** In 2 of 800 runs the arm got stuck and pressed on the head with 36 and 40 N until the time was up. The cause is found and repaired, see
-  "The two people it pressed on".
+- **It is not safe enough for a person yet.** In 2 of 800 runs the arm got stuck and pressed on the head with 36 and 40 N until the time was up. The causes are found and repaired, and on 400 other people it did not
+  happen again, but 4 of 100 people who clamp still felt more than 10 N for 1.6 to 4.1 s. See "The two people it pressed on".
 - **What made it work:** a short spoon with the food at its front, drawn out to the handle like a drop so that teeth cannot hook it; a robot that never pulls with more than 4.5 N at the handle and stops pulling when
   the teeth hold the spoon.
 - **The two hard bites are my best guess, not a measurement.** How strong a normal light bite is and how hard lips press has been measured. How hard and how long somebody with a bite reflex
@@ -61,12 +61,27 @@ No mark asked for "never a long, hard push". There should have been one: the mar
 **Cause:** both times the arm's sixth joint, in the wrist, was at the end of its range. The arm did not reckon with that, went on turning it, and moved the hand the wrong way with motors three times
 as strong as the gym's. The limit of 4.5 N holds only along the handle, so nothing stopped it.
 
-**Repair, after the test:** a joint at the end of its range is left out and the others do its part (`Way.limits`). Both people are then fed well, with at most 8.3 and 4.3 N on the head. Then 400 people who
-were in neither the practice nor the test, by the robot's own camera:
+**Repaired after the test, in two steps, each tried on people who were in neither the practice nor the test, by the robot's own camera:**
 
-The run is not finished: the first 100, usual bite, were fed in 90 % (90 of 100), the push on the head was at most 6.8 N. The other three groups follow here.
+1. A joint at the end of its range is left out and the others do its part (`Way.limits`). Both people above are then fed well, with at most 8.3 and 4.3 N on the head. On 200 other people one (1232126)
+   was still pressed on for 30 s, with 7 N on the head and 14 to 18 N in sum. **Second cause:** the lips blocked the spoon and pressed it into its holder, and card 374's reading of the holder's
+   spring has no direction, so the robot took it for a spoon that the teeth hold, and stayed.
+2. Only a spoon that is pulled out of the holder counts as held (`Way.signed`). With both repairs, 400 more people:
 
-This is a check, not a second test: its people were used once, but the repair was made after seeing the test. The arm hitting a hand, see "What I got wrong", is not repaired by this. A robot for a person needs a stop of its own in the holder or in the hand that
+| Both repairs, by sight, 100 new people per group | Fed well | Spoon out again | Push on the head never above 10 N | Most push on the head | Longest time above 10 N added |
+|---|---|---|---|---|---|
+| Usual bite | 80 % (80) | 100 % | 100 % (100) | 5.5 N | 0.1 s |
+| Firm bite | 88 % (88) | 100 % | 100 % (100) | 7.3 N | 0.04 s |
+| Clamps | 74 % (74) | 100 % | 94 % (94) | 14.2 N | **4.1 s** |
+| Closes early | 86 % (86) | 100 % | 100 % (100) | 6.1 N | 0.02 s |
+
+- **Nobody was pressed on until the time was up any more, and every spoon came out.** All marks for "by sight" would be met by these rows too.
+- **My rule for this check, never more than 10 N for longer than 1 s, was missed for 4 of the 100 who clamp:** 4.1, 4.0, 2.2 and 1.6 s. In three of them the person's own clamp squeezes the spoon
+  against lip and corner of the mouth, which my count gives to the robot because it is not teeth on spoon alone; in the fourth the robot pressed on the lower lip with up to 14 N.
+- **The repairs cost no food:** the same 100 people with a usual bite are fed in 80 of 100 with and without them, and it is the same 80. So the test's 87 of 100 and this 80 of 100 are two draws of people, and
+  about 80 to 87 % is what to expect.
+
+This is a check, not a second test: its people were used once, but the repairs were made after seeing the test. The arm hitting a hand, see "What I got wrong", is not repaired by this. A robot for a person needs a stop of its own in the holder or in the hand that
 does not depend on the program; that is not built here.
 
 ## Why some are not fed
@@ -144,7 +159,7 @@ A person who clamps is fed by going on pulling gently; whether that is right for
 ```bash
 export MUJOCO_GL=egl
 python -m tools.hard_bite.run --ways told,sight,old,hand --first 1230000 --n 100 --out out
-python -m tools.hard_bite.run --ways sight-limits --first 1232000 --n 100 --out after          # with the repaired arm
+python -m tools.hard_bite.run --ways sight-repaired --first 1233000 --n 100 --out after        # with both repairs
 python -m tools.hard_bite.analyse tools/hard_bite/results/test
 python -m pytest tests/mujoco/test_hard_bite.py
 ```

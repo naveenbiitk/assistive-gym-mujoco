@@ -79,7 +79,7 @@ The same people, paired (exact McNemar test)
 * clamp: told 37, off10 22 of 50: +30 points, 20 better, 5 worse, p = 0.0041 (by the stricter count 3 and 1, p = 0.62)
 * early: told 46, off10 26 of 50: +40 points, 21 better, 1 worse, p = 1.1e-05 (by the stricter count 39 and 21, p = 0.00012)
 
-Why not fed (told, sight, old)
+Why not fed
 
 * told, usual: 5 not fed; too little food 1, added force 4, push or pull 0, spoon not out 0, too deep 0, not sure of the face 0
 * told, firm: 8 not fed; too little food 2, added force 6, push or pull 0, spoon not out 0, too deep 0, not sure of the face 0

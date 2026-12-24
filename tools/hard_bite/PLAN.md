@@ -102,3 +102,5 @@ in neither the practice nor the test:
 `sight-limits` was stopped after usual and firm: 1 of these 200 people (1232126, firm) was pressed on for 30 s with 14 to 18 N in sum and 7 N on the head. Second cause: the spoon was
 blocked by the lips and pressed into its holder, and card 374's sensor reading takes the size of the spring's way without its direction, so the robot took it for a spoon held by the teeth and
 stayed. `sight-repaired` has both repairs: people 1233000 to 1233399, all four groups, the same marks and the same rule on long pushes. Whatever comes out of it is reported, with no further repair in this card.
+
+To see whether the repairs cost food, `sight` without them was also run on 1233000 to 1233099 (usual). Decided after seeing the 80 of 100.
