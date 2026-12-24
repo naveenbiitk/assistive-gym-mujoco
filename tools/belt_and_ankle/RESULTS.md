@@ -73,7 +73,15 @@ Of the 45 told too thin 44 are good now. On 30 used people the thicker plan, 3 a
 
 ## Checks that change no result (used people)
 
-Half the time step and a more slippery belt (friction 0.3): still running when this page was first pushed.
+The same people with the usual step and friction are beside them; every person had the same outcome. These are practice people, so read the change, not the rate.
+
+| | Usual step, friction 0.45 | Half the time step | Friction 0.3 |
+|---|---|---|---|
+| Belt, told wrong, 16 people | 16 good | 16 good, at most 8.3 N | 16 good, at most 7.7 N |
+| Ankle towel, 20 people | 20 good | 20 good, 0.0 N | not run |
+| Ankle towel, foot up 3 cm, the same 20 | 12 good, at most 2.2 N | 12 good, at most 2.3 N | not run |
+
+Rows: `results/extra_*.csv`. Repeat with `FINER=2` before `run.py`, or `|skin=0.3` after the belt's way.
 
 ## What the paper can and cannot say
 
