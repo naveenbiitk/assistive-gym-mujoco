@@ -161,6 +161,8 @@ class BodySize:
     arms: Optional[float] = None
     trunk: Optional[float] = None
     legs: Optional[float] = None
+    neck: Optional[float] = None                                        # None: these two grow with the trunk (card #418: real ones grow far less)
+    shoulders: Optional[float] = None
 
     def resolved_mass(self, gender: str) -> float:
         return float(self.mass) if self.mass is not None else DEFAULT_MASS[gender]
@@ -171,7 +173,7 @@ class BodySize:
 
     def key(self, gender: str) -> tuple:
         return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale)) + (
-            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs))
+            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders))
 
 
 DEFAULT_SIZE = BodySize()
@@ -195,7 +197,8 @@ def params_for(gender: str, size: Optional[BodySize] = None) -> HumanParams:
     if gender not in GENDERS:
         raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
     return human_params(gender, mass=size.resolved_mass(gender), radius_scale=size.radius_scale,
-                        height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs)
+                        height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs,
+                        neck=size.neck, shoulders=size.shoulders)
 
 
 def human_spec(gender: str, size: Optional[BodySize] = None, limit_scale: float = 1.0,
