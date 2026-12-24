@@ -1,6 +1,6 @@
 {
  "frozen": false,
- "note": "DRAFT (24 December). Open: the taught networks and PPO for bib, blanket and towel (cards 401, 403, 416), the longer search of the simple controllers (433), the scripts for moist skin (415), in_bed for all (424), the final networks of cards 417 and 431, the second question of the three bed tasks.",
+ "note": "DRAFT (24 December). Open: the taught networks and PPO for bib, blanket and towel (cards 401, 403, 416), the longer search of the simple controllers (433), the scripts for moist skin (415), the final networks of cards 417 and 431, the second question of the three bed tasks. The bed is part of the scene, the same for every method: the person lies in the middle of it and it goes down for a body that is too high for the hands. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
  "people": "500000-500299",
  "files": {
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
@@ -18,7 +18,7 @@
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
-    "foresee=least=0.02",
+    "foresee=joints|least=0.02",
     "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
     "script, exact arm"
    ],
@@ -89,7 +89,8 @@
      "script",
      "follows, looks"
     ]
-   ]
+   ],
+   "more": "in_bed=True|bed_down=0.25|only_high=True"
   },
   "towel, usual": {
    "task": "towel",
@@ -107,7 +108,8 @@
      "script",
      "follows, looks"
     ]
-   ]
+   ],
+   "more": "in_bed=True|bed_down=0.25|only_high=True"
   },
   "sleeve on, real": {
    "task": "sleeve on",
@@ -121,7 +123,7 @@
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
-    "foresee=least=0.02",
+    "foresee=joints|least=0.02",
     "rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
     "script, exact arm"
    ],
@@ -155,7 +157,8 @@
      "script, thick bodies|slow=0.03",
      "follows, tuned for real sizes|slow=0.03"
     ]
-   ]
+   ],
+   "start": "today"
   },
   "bib, real": {
    "task": "bib",
@@ -192,7 +195,8 @@
      "script",
      "follows, looks"
     ]
-   ]
+   ],
+   "more": "in_bed=True|bed_down=0.25|only_high=True"
   },
   "towel, real": {
    "task": "towel",
@@ -212,7 +216,8 @@
      "script, thick bodies",
      "follows, looks"
     ]
-   ]
+   ],
+   "more": "in_bed=True|bed_down=0.25|only_high=True"
   }
  }
 }

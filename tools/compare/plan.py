@@ -7,7 +7,9 @@ With a plan nothing about the runs can be said on the command line but the peopl
 made them; it is looked at before anything is written. At the end every planned run must be there exactly once.
 """
 import csv
+import fcntl
 import hashlib
+import io
 import json
 import os
 import re
@@ -17,6 +19,30 @@ SAME = ('commit', 'machine', 'mujoco', 'friction', 'body', 'task', 'sizes', 'ste
 
 class NotThePlan(Exception):
     pass
+
+
+def need(ok, text):
+    if not ok:
+        raise NotThePlan(text)
+
+
+def alone(out):
+    """Only one program writes a file: the lock goes with the program, however it ends."""
+    f = open(out + '.lock', 'w')
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise NotThePlan('another program is writing ' + out) from None
+    return f
+
+
+def write_note(path, notes):
+    """All of it or nothing: a stop in the middle leaves the old note."""
+    with open(path + '.new', 'w') as f:
+        json.dump(notes, f, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + '.new', path)
 
 
 def sha(path):
@@ -54,11 +80,26 @@ def rows_of(path):
     """The rows of a file as (row, ...); a last line that was cut off is left out. Reads only."""
     with open(path, newline='') as f:
         text = f.read()
-    return list(csv.DictReader(text[:text.rfind('\n') + 1].splitlines()))
+    return list(csv.DictReader(io.StringIO(text[:text.rfind('\n') + 1], newline='')))
+
+
+def look(rows, made):
+    """Every row whole, and of this task, body and step."""
+    for r in rows:
+        need(None not in r and None not in r.values(), 'a row is not whole: %s' % str(r)[:120])
+        other = [k for k in ('task', 'sizes', 'more', 'step', 'body') if r[k] != str(made[k])]
+        need(not other, 'a row of person %s is of another %s' % (r['person'], ', '.join(other)))
+
+
+def scenes(rows, expected, key):
+    """Every person with the planned robot and condition; empty where the task itself chooses."""
+    for r in rows:
+        robot, cond = expected[key(r)]
+        need((not robot or r['robot'] == robot) and (not cond or r['cond'] == cond), 'person %s has another scene than planned: %s, %s' % (r['person'], r['robot'], r['cond']))
 
 
 def may_go_on(out, made, expected, key):
-    """What is already there, as a set of keys. ``made``: what makes the rows now; ``expected``: the keys of all planned runs. Raises before anything is changed if the file is of something else."""
+    """What is already there, as a set of keys. ``made``: what makes the rows now; ``expected``: {key of a planned run: (robot, condition)}. Raises before anything is changed if the file is of something else."""
     note = out + '.txt'
     if not os.path.exists(out):
         if os.path.exists(note):
@@ -68,12 +109,19 @@ def may_go_on(out, made, expected, key):
         raise NotThePlan('%s has no note that says what made it' % out)
     with open(note) as f:
         before = json.load(f)
+    need(before, '%s says nothing' % note)
     for b in before:
         other = [k for k in SAME if b.get(k) != made.get(k)]
-        if other or not before:
-            raise NotThePlan('the rows so far were made with another ' + ', '.join(other))
-    have = [key(r) for r in rows_of(out)]
-    check(have, expected, whole=False)
+        need(not other, 'the rows so far were made with another ' + ', '.join(other))
+    return whole(rows_of(out), made, expected, key, False)
+
+
+def whole(rows, made, expected, key, all_there=True):
+    """The keys of the rows, after every look at them."""
+    look(rows, made)
+    have = [key(r) for r in rows]
+    check(have, expected, all_there)
+    scenes(rows, expected, key)
     return set(have)
 
 

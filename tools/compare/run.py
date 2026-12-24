@@ -42,11 +42,31 @@ def one(job):
         r = dict(episode((*job[:2], 'camera', job[3])), method=job[2])
     else:
         r = sleeve.episode(job)
-    return dict(r, **sizes.about(r['person'], r.get('gender')), seconds=round(time.time() - t))
+    r = dict(r, **sizes.about(r['person'], r.get('gender')), seconds=round(time.time() - t))
+    if not sizes.fits(r):
+        raise RuntimeError('person %s: the arm is %s mm thick, the row would say %s cm round: not the body it is called' % (r['person'], r['arm_mm'], r['arm_cm']))
+    return {k: ' '.join(v.split()) if isinstance(v, str) else v for k, v in r.items()}                   # a row is one line
 
 
 def several(jobs):
     return [one(j) for j in jobs]
+
+
+def made(jobs, workers, few):
+    """The rows, group by group. A Pool waits for ever for the runs of a worker that was killed from outside (no memory left); here everything stops then, and the same command goes on."""
+    with mp.get_context('spawn').Pool(workers, maxtasksperchild=few) as pool:
+        rows, seen, left = pool.imap_unordered(several, jobs), {}, len(jobs)
+        while left:
+            seen.update((w.pid, w) for w in list(pool._pool))
+            dead = [w.exitcode for w in seen.values() if w.exitcode not in (None, 0)]
+            if dead:
+                raise RuntimeError('a worker was killed (%s); nothing is lost: the same command goes on' % dead[0])
+            try:
+                some = rows.next(timeout=1)
+            except mp.TimeoutError:
+                continue
+            left -= 1
+            yield some
 
 
 def jobs_of(task, methods, people):
@@ -74,7 +94,8 @@ def made_by(task, size, final):
     want = 'real' if size == 'real' else BODY[task]
     wrong = [x for x in ('MuJoCo is %s, not 4.2.0' % r['mujoco'] if r['mujoco'] != '4.2.0' else '', 'friction is not true: ASSISTIVE_FRICTION=true' if not true else '',
                          'body is %s, not %s' % (r['body'], want) if r['body'] != want else '', 'code is not committed: %s' % r['changed'] if r['changed'] or not r['commit'] else '') if x]
-    assert not (final and wrong), 'not for the final test: ' + '; '.join(wrong)
+    if final and wrong:
+        raise RuntimeError('not for the final test: ' + '; '.join(wrong))
     for x in wrong:
         print('note:', x)
     return dict(r, not_as_the_comparison=wrong)
@@ -127,21 +148,21 @@ def main():
     a = a.parse_args()
     if a.summarize:
         return summarize(a.summarize)
+    from tools.compare import plan, sizes
     fixed = {}
-    assert a.plan or not a.final, 'the final test runs only from its plan: --plan FILE --part NAME'
+    plan.need(a.plan or not a.final, 'the final test runs only from its plan: --plan FILE --part NAME')
     if a.plan:                                                          # nothing of the runs comes from the command line but the people of a practice
-        from tools.compare import plan, sizes
         said = [x for x in ('task', 'methods', 'sizes', 'step', 'more', 'start', 'conds') if getattr(a, x) != p.get_default(x)]
-        assert not said and not (a.final and a.people), 'the plan says this, not the command line: ' + ', '.join(said or ['people'])
+        plan.need(not said and not (a.final and a.people), 'the plan says this, not the command line: ' + ', '.join(said or ['people']))
         fixed = plan.read(a.plan, a.part, a.final)
         a.task, a.sizes, a.step, a.more, a.start, a.methods = *(fixed[k] for k in ('task', 'sizes', 'step', 'more', 'start')), ';'.join(fixed['methods'])
         a.people = fixed['people'] if a.final else a.people
         os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
-    assert a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
-    from tools.compare import plan, sizes
+    plan.need(a.final or not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test')
     sizes.choose(a.task, a.sizes)
+    plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start == 'today', 'sleeve off on real sizes needs --start today: the other start only has the usual body')
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
     methods = a.methods.split(';')
     assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only wrong=, and not for the simple controllers'
@@ -150,11 +171,11 @@ def main():
     n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
     key = lambda j: key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1])                    # noqa: E731
     of_row = lambda r: key_of(r['task'], r['method'], r['cond'], r['person'])                             # noqa: E731
-    expected = [key(j) for some in J for j in some]
-    made = dict(made_by(a.task, a.sizes, a.final), task=a.task, sizes=a.sizes, step=a.step, more=a.more, start=a.start, methods=a.methods, people=a.people, plan=fixed.get('plan', ''), files=fixed.get('files', {}))
-    note, have = a.out + '.txt', set()
+    expected = {key(j): (j[1], j[2]) if a.task != 'sleeve on' else j[:2] for some in J for j in some}
+    by = dict(made_by(a.task, a.sizes, a.final), task=a.task, sizes=a.sizes, step=a.step, more=a.more, start=a.start, methods=a.methods, people=a.people, plan=fixed.get('plan', ''), files=fixed.get('files', {}))
+    note, have, lock = a.out + '.txt', set(), plan.alone(a.out)          # noqa: F841  held until the end
     if fixed:
-        have = plan.may_go_on(a.out, made, expected, of_row)
+        have = plan.may_go_on(a.out, by, expected, of_row)
     if os.path.exists(a.out):
         if not fixed:
             R = plan.rows_of(a.out)
@@ -165,24 +186,28 @@ def main():
         with open(a.out) as f:
             assert tuple(csv.DictReader(f).fieldnames or FIELDS) == FIELDS, '%s has other columns: another file, please' % a.out
     before = json.load(open(note)) if os.path.exists(note) else []
-    with open(note, 'w') as f:
-        json.dump([*before, dict(made, rows_before=len(have))], f, indent=1)
+    plan.write_note(note, [*before, dict(by, rows_before=len(have))])
     J = [[j for j in some if key(j) not in have] for some in J]
     if a.sizes == 'real' and a.task.startswith('sleeve'):               # every person is a scene of their own: all methods of a person together
         G = {}
         for j in (j for some in J for j in some):
             G.setdefault(j[-1], []).append(j)
         J = list(G.values())
-    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20 if a.sizes == 'usual' else 6) as pool:
+    with open(a.out, 'a', newline='') as f:
         w = csv.DictWriter(f, FIELDS, restval='')
         if not f.tell():
             w.writeheader()
-        for some in pool.imap_unordered(several, [j for j in J if j]):
+        for some in made([j for j in J if j], a.workers, 20 if a.sizes == 'usual' else 6):
             w.writerows(dict({k: v for k, v in r.items() if k in FIELDS}, task=a.task, body=os.environ.get('ASSISTIVE_BODY', '') or 'tubes', sizes=a.sizes, more=a.more, step=a.step) for r in some)
             f.flush()
     if fixed:
-        plan.check([of_row(r) for r in plan.rows_of(a.out)], expected)
+        plan.whole(plan.rows_of(a.out), by, expected, of_row)
         print('complete: %d planned runs, each once' % len(expected))
+        R = plan.rows_of(a.out)
+        for m in methods:                                               # a wrong name or a crash would only look like a bad method
+            e = Counter(r['error'].split(':')[0] for r in R if r['method'] == m and r['error'] and 'InitialPose' not in r['error'])
+            if e:
+                print('LOOK AT THIS: %s stopped with an error %s' % (m, dict(e)))
     summarize(a.out)
 
 

@@ -115,6 +115,9 @@ def episode(job):
                 run.undress = script
         else:
             r = run.episode((robot, 'nominal', cond, way, person))
+        if not r.get('error') and not r.get('size_mm'):
+            from tools.tuned_script.run import arm_radius
+            r = dict(r, size_mm=round(1000 * arm_radius(run.scene(robot, 'nominal')), 1))
         if r.get('start') == 'stopped':
             r.setdefault('up_moved', '')
     elif simple:
@@ -132,7 +135,7 @@ def episode(job):
             from tools.compare.two_hands import Pilot
             way, pilot = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
         r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more), **pilot)
-    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
+    row = dict(arm_mm=r.get('size_mm', ''), raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
                cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
