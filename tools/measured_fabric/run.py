@@ -121,6 +121,7 @@ def one(job):
         r['good'] = int(not r['error'] and s.good(r['up'], r['peak_n']))
     else:
         from tools.compare.others import TASKS
+        from tools.sleeve_off import run as s
         off, _, on = method.partition('/')                              # 'script/around': taken off by the script, put on before that by ``around.py``
         o = undress(robot, cond, TASKS['sleeve off']['methods'].get(off, off) if task == 'off' else 'ours', person, on)
         r = dict(counted=int(s.was_on(dict(o, up_moved=o.get('up_moved', '')))), good=0, up=o.get('rings_left', ''), peak_n=o.get('off_n', ''), cloth_n=o.get('off_cloth_n', ''), robot_n=o.get('off_robot_n', ''), steps=o.get('off_steps', ''), at=o.get('up_moved', ''), error=o['error'])
