@@ -16,7 +16,7 @@ from scipy.spatial import cKDTree
 from tools.hard_bite.bite import Bite
 from tools.hard_bite.robot import HeldSpoon, PullingArm
 
-SETTINGS = dict(whole=1, watch=1, link=0.04, finger=0.012, chair=0.015, soft=0.3, live=1, draw=0.3, enough=0.025, pull=0, push=0, across=0, ring=0, give=4.0, wrist=0.03, fault=0)
+SETTINGS = dict(whole=1, watch=1, link=0.04, finger=0.012, chair=0.015, soft=0.3, live=1, draw=0.3, enough=0.025, pull=0, push=0, across=0, ring=0, give=4.0, wrist=0.03, settle=0.5, fault=0)
 
 
 def smallest(x0, H, A, b, give=1e-7, turns=60):
@@ -36,6 +36,11 @@ def smallest(x0, H, A, b, give=1e-7, turns=60):
 class GivingSpoon(HeldSpoon):
     """Going in, the hand gives way like it does going out: card 399's hand went on to its full depth also when the teeth had closed in front of the spoon, and pressed the spoon into its holder's
     spring with up to 10 N. The same spring says how hard the spoon is pressed; above ``give`` newton the hand stays back so far that it is ``give`` newton again."""
+
+    def go(self, state, now):
+        """The spoon stands still in front of the lips for ``settle`` s before it goes in. An arm that comes late found the mouth open and went in while it was still 1 cm too low."""
+        if not (state == 'in' and self.state == 'waits' and now - self.since < self.arm.set['settle']):
+            super().go(state, now)
 
     def _goal(self, now):
         give, pressed = self.arm.set['give'], self.arm.pressed()
@@ -150,7 +155,11 @@ class ClearArm(PullingArm):
         A = J @ J.T + 1e-4 * np.eye(6)
         side = (np.eye(len(q)) - J.T @ np.linalg.solve(A, J)) @ self.drawn(q)
         ends = ~self.free & ((q + dq + side < self.lower + self.EDGE) & (side < 0) | (q + dq + side > self.upper - self.EDGE) & (side > 0))
-        return dq if ends.any() else dq + side
+        if ends.any():
+            return dq
+        room = (self.per_action - np.abs(dq).clip(max=self.per_action)) / np.maximum(np.abs(side), 1e-9)          # only with the speed that the way of the spoon leaves over
+        room = np.where(np.sign(dq) * np.sign(side) < 0, np.inf, room)
+        return dq + side * min(1.0, float(room.min()))
 
     # ------------------------------------------------------------------ the watcher
     def person_points(self):

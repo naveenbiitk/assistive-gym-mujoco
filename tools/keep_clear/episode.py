@@ -21,6 +21,7 @@ from tools.hard_bite.run import DROP, WAYS
 from tools.keep_clear.holder import Holder, with_ring
 from tools.keep_clear.measure import Push
 
+NEW = 'clear|ring=1|pull=10|push=7|across=4'               # this card's robot
 LONG = 0.5                                                    # s: a force above the limit for longer than this at a time is a press and not a knock
 
 
