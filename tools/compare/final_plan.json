@@ -1,6 +1,6 @@
 {
  "frozen": false,
- "note": "DRAFT (24 December). Open: the taught networks and PPO for bib, blanket and towel (cards 401, 403, 416), the longer search of the simple controllers (433), the scripts for moist skin (415), the final networks of cards 417 and 431, the second question of the three bed tasks. The bed is part of the scene, the same for every method: the person lies in the middle of it and it goes down for a body that is too high for the hands. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
+ "note": "DRAFT (24 December). Open: the taught networks and PPO for bib, blanket and towel (cards 401, 403, 416), the longer search of the simple controllers (433), the final networks of cards 417 and 431, the second question of the three bed tasks. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
  "people": "500000-500299",
  "files": {
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
@@ -63,15 +63,16 @@
     "fixed",
     "follows",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows"
     ]
-   ]
+   ],
+   "scene": "final"
   },
   "blanket, usual": {
    "task": "blanket",
@@ -81,16 +82,16 @@
     "follows",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows, looks"
     ]
    ],
-   "more": "in_bed=True|bed_down=0.25|only_high=True"
+   "scene": "final"
   },
   "towel, usual": {
    "task": "towel",
@@ -100,16 +101,16 @@
     "follows",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows, looks"
     ]
    ],
-   "more": "in_bed=True|bed_down=0.25|only_high=True"
+   "scene": "final"
   },
   "sleeve on, real": {
    "task": "sleeve on",
@@ -168,15 +169,16 @@
     "fixed",
     "follows",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows"
     ]
-   ]
+   ],
+   "scene": "final"
   },
   "blanket, real": {
    "task": "blanket",
@@ -187,16 +189,16 @@
     "follows, tuned for real sizes",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows, looks"
     ]
    ],
-   "more": "in_bed=True|bed_down=0.25|only_high=True"
+   "scene": "final"
   },
   "towel, real": {
    "task": "towel",
@@ -207,17 +209,16 @@
     "follows, tuned for real sizes",
     "follows, looks",
     "gives way",
-    "script",
-    "script, thick bodies",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script, thick bodies",
+     "script, repaired",
      "follows, looks"
     ]
    ],
-   "more": "in_bed=True|bed_down=0.25|only_high=True"
+   "scene": "final"
   }
  }
 }

@@ -151,6 +151,6 @@ def test_the_plan_in_the_repository():
     for name, p in parts.items():
         assert all(m in p['methods'] for q in p['questions'] for m in q), name
         assert jobs_of(p['task'], p['methods'], range(100, 101)), name
-        assert ('in_bed=True' in p.get('more', '')) == (p['task'] in ('blanket', 'towel')), name
+        assert (p.get('scene') == 'final') == (p['task'] in ('bib', 'blanket', 'towel')), name
         assert name != 'sleeve off, real' or p['start'] == 'today'
         assert all(m.split('|')[0].split('=')[1] == 'joints' or '.npz' in m for m in p['methods'] if m.startswith('foresee=')), name
