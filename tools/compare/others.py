@@ -22,7 +22,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = TASKS[task]['methods']
     for m in methods:
-        assert m in ways or '|' in m, '%s has no method %s, only %s' % (task, m, ', '.join(ways))
+        assert m in ways or '|' in m or (task == 'sleeve off' and m.startswith('posture=')), '%s has no method %s, only %s' % (task, m, ', '.join(ways))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -32,11 +32,16 @@ def episode(job):
     task, robot, cond, name, person = job
     t = TASKS[task]
     run, way = importlib.import_module(t['module']), t['methods'].get(name, name)
-    r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way))
+    if task == 'sleeve off' and name.startswith('posture='):            # card 419: 'posture=plan', and 'posture=script', the script told 2 cm wrong; 'script' above is told exactly
+        from tools.posture import off
+        r = off.episode(robot, cond, name[8:], person)
+    else:
+        r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way))
     row = dict(robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
     try:
-        row['good'] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=10.0)))
+        for k, most in (('good', 10.0), ('good15', 15.0)):
+            row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))
         row['start'] = '' if task != 'sleeve off' or run.was_on(r) else 'was not on'
     except (ValueError, KeyError, TypeError) as x:                      # a stopped run without its numbers is not good
-        row.update(good=0, error=row['error'] or 'no numbers: %s' % x)
+        row.update(good=0, good15=0, error=row['error'] or 'no numbers: %s' % x)
     return row
