@@ -34,6 +34,7 @@ def main():
         for c in (camera(state['at'] + [0.18, 0, -0.12], 2.6, 118, -14), camera(state['at'] + [0, 0, 0.02], 1.15, 158, -22)):
             state['r'].update_scene(d, c)
             p = state['r'].render().astype(np.uint16)
+            p[p.sum(axis=2) == 0] = (232, 239, 247)                       # nothing there: a light background
             views.append(((p[::2, ::2] + p[1::2, ::2] + p[::2, 1::2] + p[1::2, 1::2]) // 4).astype(np.uint8))
         state['frames'].append(np.concatenate(views, axis=1))
     r = run.episode(name, person, sys.argv[4] if len(sys.argv) > 4 else '', watch)

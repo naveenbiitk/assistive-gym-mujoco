@@ -9,7 +9,7 @@ Card #408's bow had none of this: it was a rule that put the sleeve's edge where
 and rod, stem and servo touch the person, the chair and the robot. The cloth does not feel the holder's rod itself.
 
 The holder's own frame: origin in the finger tips, x along the stem back to the gripper, y the way that the sleeve goes, towards the shoulder.
-What is measured, from a data sheet or assumed: tools/real_holder/HOLDER.md
+What is from a data sheet and what is assumed: tools/real_holder/HOLDER.md
 """
 import mujoco
 import numpy as np
