@@ -1,6 +1,8 @@
 """The tables of card 423: every method on the usual body and on real sizes, at 10 and 15 N, and whether their order changes.
 
-    python -m tools.real_sizes.table rows.csv ... [--pairs]
+    python -m tools.real_sizes.table rows.csv ... [--pairs] [--sizes-of-people] [--markdown] [--without 553405,553416]
+
+``--without`` leaves people out (those who fell out of the bed, card 424); ``--sizes-of-people`` splits real sizes by the person's place among US adults.
 
 Rows come from tools/compare/run.py. A run that stopped or whose sleeve was not on at the start is a miss, for every method alike. p of a difference: sign test on the same people (towel:
 the three places of a person count together, by changing signs). ``change``: how much the lead of one method over another grows or shrinks from the usual body to real sizes, on the same people.
@@ -11,6 +13,11 @@ import sys
 import numpy as np
 
 ORDER = ('nothing', 'fixed', 'follows', 'gives way', 'follows, tuned for real sizes', 'script', 'script, searched', 'script, camera', 'script, thick bodies', 'foresee=joints|least=0.02', 'posture=plan', 'ideal')
+
+
+NAMES = {'follows': 'Simple path', 'follows, tuned for real sizes': 'Simple path, tuned on real sizes', 'script': 'Script', 'script, searched': 'Script, searched numbers', 'script, camera': 'Script, by camera',
+         'script, thick bodies': 'Script, repaired for thick bodies', 'foresee=joints|least=0.02': 'Script + stops before its arm presses', 'posture=plan': "Script + plans the arm's posture"}
+TITLES = {'sleeve on': "Sleeve on, in the robot's hand", 'sleeve off': 'Sleeve off', 'bib': 'Bib', 'blanket': 'Blanket, 0.32 kg/m²', 'blanket | density=0.2': 'Blanket, 0.20 kg/m²', 'towel': 'Towel, three places'}
 
 
 def load(paths):
@@ -88,14 +95,39 @@ def why(R, task, sizes, method):
     return ', '.join('%s %d' % x for x in sorted(n.items(), key=lambda x: -x[1]))
 
 
+def by_size(R, task, method, cuts=((0, 34), (34, 67), (67, 101))):
+    out = []
+    for a, b in cuts:
+        v = [r for k, r in R.items() if k[:3] == (task, 'real', method) and r['percentile'] and a <= float(r['percentile']) < b]
+        out.append('%d of %d' % (sum(ok(r) for r in v), len(v)))
+    return 'slim, middle, heavy third: ' + ', '.join(out)
+
+
+def markdown(R):
+    """One table with both bodies side by side. A method that comes later gets its row here as soon as its rows are among the files."""
+    print('| Task | Method | Usual body, 10 N | Real sizes, 10 N | Change | Usual body, 15 N | Real sizes, 15 N |\n|---|---|---:|---:|---:|---:|---:|')
+    for task in [t for t in TITLES if any(k[0] == t for k in R)]:
+        for m in methods(R, task):
+            c = {}
+            for s in ('usual', 'real'):
+                v = [r for k, r in R.items() if k[:3] == (task, s, m)]
+                for most in (10, 15):
+                    c[s, most] = 100 * sum(ok(r, most) for r in v) / len(v) if v else None
+            show = lambda x: '' if x is None else '%.0f %%' % x                                          # noqa: E731
+            change = '' if c['usual', 10] is None or c['real', 10] is None else '%+.0f' % (c['real', 10] - c['usual', 10])
+            print('| %s | %s | %s | %s | %s | %s | %s |' % (TITLES[task], NAMES.get(m, m) if m != 'ideal' else '*ideal hands, no method*', show(c['usual', 10]), show(c['real', 10]), change, show(c['usual', 15]), show(c['real', 15])))
+
+
 def methods(R, task):
     M = dict.fromkeys(k[2] for k in R if k[0] == task)
     return sorted(M, key=lambda m: (ORDER.index(m) if m in ORDER else 99, m))
 
 
 def main():
-    paths = [p for p in sys.argv[1:] if not p.startswith('--')]
-    R = load(paths)
+    left_out = {int(p) for p in sys.argv[sys.argv.index('--without') + 1].split(',')} if '--without' in sys.argv else set()
+    R = {k: r for k, r in load([p for p in sys.argv[1:] if p.endswith('.csv')]).items() if k[3] not in left_out}
+    if '--markdown' in sys.argv:
+        return markdown(R)
     for task in dict.fromkeys(k[0] for k in R):
         print('\n### ' + task)
         for m in methods(R, task):
@@ -110,6 +142,8 @@ def main():
             print('%-32s %-46s | %s' % (m, *t))
         for m in methods(R, task):
             print('   misses, real, %s: %s' % (m, why(R, task, 'real', m)))
+            if '--sizes-of-people' in sys.argv:
+                print('      ' + by_size(R, task, m))
         if '--pairs' in sys.argv:
             M = methods(R, task)
             for i, b in enumerate(M):
