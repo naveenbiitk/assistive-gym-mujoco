@@ -8,6 +8,9 @@ Started again with the same --out it goes on from the last saved state. The work
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
+
+Every process collects its 512 steps by itself with a copy of the policy. (Up to 700,000 steps all of them took every step together, and whenever one built its next person the others waited:
+88 % of the processor was idle.)
 """
 import argparse
 import json
@@ -130,6 +133,35 @@ class SleeveOn(gym.Env):
         return np.nan_to_num(obs), float(r), bool(up or hard), bool((term or trunc) and not (up or hard)), dict(done=dict(good=int(up and not hard), hard=int(hard), at=at, robot=self.robot)) if over else {}
 
 
+def layers(w, seen):
+    """The policy without torch: what it sees, made even, then three layers."""
+    x = np.clip((seen - w['mean']) / w['std'], -10, 10)
+    for k in ('0', '1'):
+        x = np.tanh(w['w' + k] @ x + w['b' + k])
+    return w['w2'] @ x + w['b2']
+
+
+def runner(pipe, number, first):
+    """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
+    env = SleeveOn(number, n=first)
+    seen, new = env.reset()[0], True
+    pipe.send(seen)
+    while (job := pipe.recv()) is not None:
+        n, w, seed = job
+        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, 62), np.float32), np.zeros((n, 3), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
+        for i in range(n):
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(3)
+            seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
+            new = over or out
+            if info:
+                ends.append(info['done'])
+            if out:
+                cut.append((i, seen))
+            if new:
+                seen = env.reset()[0]
+        pipe.send((S, A, R, N, ends, cut, seen, new))
+
+
 class Policy:
     """A trained policy without torch, so that it runs on every machine: the means of what it sees, and three layers."""
     _seen = {}
@@ -142,13 +174,10 @@ class Policy:
         self.senses = Senses(u, robot, self.hand.t.wrong)
 
     def action(self):
-        x, w = self.senses.see(), self.w
+        x = self.senses.see()
         if self.senses.ring >= UP:
             return np.zeros(self.u.action_robot_len, np.float32)
-        x = np.clip((x - w['mean']) / w['std'], -10, 10)
-        for k in ('0', '1'):
-            x = np.tanh(w['w' + k] @ x + w['b' + k])
-        self.senses.act = np.clip(w['w2'] @ x + w['b2'], -1, 1)
+        self.senses.act = np.clip(layers(self.w, x), -1, 1)
         return self.hand.joints(self.senses.act)
 
     def felt(self, info):
@@ -164,16 +193,77 @@ def main():
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--save', type=int, default=500_000)
     a = a.parse_args()
+    import multiprocessing as mp
+
     import torch
     from stable_baselines3 import PPO
     from stable_baselines3.common.callbacks import BaseCallback
-    from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
+    from stable_baselines3.common.vec_env import VecEnv, VecNormalize
     torch.set_num_threads(a.threads)
     last, log = os.path.join(a.out, 'last.zip'), os.path.join(a.out, 'progress.jsonl')
     again = json.loads(open(log).readlines()[-1]) if os.path.exists(last) else None
     os.makedirs(a.out, exist_ok=again is not None)
     first = again['runs'] // a.workers + 1 if again else 0
-    envs = SubprocVecEnv([lambda i=i: SleeveOn(i, n=first) for i in range(a.workers)], start_method='spawn')
+
+    class Processes(VecEnv):
+        """Holds the processes for the library; it never steps them itself."""
+        def __init__(self):
+            space, self.pipes = SleeveOn(0), []
+            for i in range(a.workers):
+                here, there = mp.get_context('spawn').Pipe()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first), daemon=True).start()
+                there.close()
+                self.pipes.append(here)
+            super().__init__(a.workers, space.observation_space, space.action_space)
+
+        def reset(self):
+            return np.stack([p.recv() for p in self.pipes])
+
+        def get_attr(self, name, indices=None):
+            return [None] * a.workers
+
+        def env_is_wrapped(self, wrapper, indices=None):
+            return [False] * a.workers
+
+        def step_async(self, actions):
+            raise NotImplementedError
+
+        step_wait = close = set_attr = env_method = step_async
+
+    class Apart(PPO):
+        def collect_rollouts(self, env, callback, buffer, n):
+            self.policy.set_training_mode(False)
+            buffer.reset()
+            callback.on_rollout_start()
+            w = dict(weights(self, env), noise=self.policy.log_std.exp().detach().numpy())
+            for k, p in enumerate(env.venv.pipes):
+                p.send((n, w, [a.seed, self.num_timesteps, k]))
+            S, A, R, N, ends, cut, seen, new = zip(*[p.recv() for p in env.venv.pipes])
+            S, A, R, N, new = np.stack(S, 1), np.stack(A, 1), np.stack(R, 1), np.stack(N, 1), np.array(new)
+            even = lambda x: torch.as_tensor(env.normalize_obs(np.asarray(x, np.float32)), dtype=torch.float32)                       # noqa: E731  the same means as the processes used
+            for t in range(n):
+                env._update_reward(R[t])
+                R[t] = env.normalize_reward(R[t])
+                env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
+            with torch.no_grad():
+                O = even(S)
+                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, 62), torch.as_tensor(A.reshape(-1, 3)))
+                V, L, last = V.reshape(n, -1), L.reshape(n, -1), self.policy.predict_values(even(np.stack(seen)))
+                for k, c in enumerate(cut):                                                               # the time was out: what would still have come
+                    for t, x in c:
+                        R[t, k] += self.gamma * float(self.policy.predict_values(even(x[None])))
+            for t in range(n):
+                buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
+            buffer.compute_returns_and_advantage(last_values=last, dones=new)
+            env.obs_rms.update(S.reshape(-1, 62))
+            self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
+            self.num_timesteps += n * a.workers
+            callback.num_timesteps = self.num_timesteps
+            callback.ends += [e for x in ends for e in x]
+            callback.on_rollout_end()
+            return True
+
+    envs = Processes()
     envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=0.99)
 
     class Log(BaseCallback):
@@ -187,7 +277,6 @@ def main():
             self.kept, self.saved = self.num_timesteps, self.num_timesteps // a.save * a.save
 
         def _on_step(self):
-            self.ends += [i['done'] for i in self.locals['infos'] if 'done' in i]
             return True
 
         def _on_rollout_end(self):
@@ -198,18 +287,19 @@ def main():
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
                 self.saved = n
-                save(self.model, envs, os.path.join(a.out, 'policy_%d.npz' % n))
+                np.savez(os.path.join(a.out, 'policy_%d.npz' % n), **weights(self.model, envs))
             if n >= self.kept + min(a.save, 100_000) or n + self.model.n_steps * a.workers > a.steps:
                 self.kept = n
                 envs.save(os.path.join(a.out, 'last_norm.pkl'))
                 self.model.save(os.path.join(a.out, 'last_new.zip'))
                 os.replace(os.path.join(a.out, 'last_new.zip'), os.path.join(a.out, 'last.zip'))
 
-    def save(model, envs, path):
+    def weights(model, envs):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
-        np.savez(path, mean=envs.obs_rms.mean, std=np.sqrt(envs.obs_rms.var + envs.epsilon), **v)
-    model = PPO.load(last, envs, device='cpu') if again else PPO('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+        return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
+
+    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
