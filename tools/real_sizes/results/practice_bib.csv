@@ -1,0 +1,121 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+bib,,leaning back,script,2000,1,1,1.0,4.2457,,,4.2457,0.0,male,,,,real,real,,,23,31.1,90.8,6
+bib,,leaning back,one path,2000,0,0,1.0,23.27735604744387,,,23.27735604744387,0.0,male,,,,real,real,,,23,31.1,90.8,6
+bib,,leaning back,follows,2000,1,1,1.0,3.180739075389748,,,3.180739075389748,0.0,male,,,,real,real,,,23,31.1,90.8,6
+bib,,leaning back,gives way,2000,1,1,1.0,3.196317234349491,,,3.196317234349491,0.0,male,,,,real,real,,,23,31.1,90.8,7
+bib,,leaning left,follows,2001,1,1,1.0,3.1179013084133986,,,3.1179013084133986,0.0,female,,,,real,real,,,66,34.1,104.8,5
+bib,,leaning back,"script, searched",2000,1,1,1.0,3.2071,,,3.2071,0.0,male,,,,real,real,,,23,31.1,90.8,6
+bib,,leaning left,one path,2001,1,1,1.0,2.948637457001283,,,2.948637457001283,0.0,female,,,,real,real,,,66,34.1,104.8,6
+bib,,leaning left,gives way,2001,1,1,1.0,3.1688742149377447,,,3.1688742149377447,0.0,female,,,,real,real,,,66,34.1,104.8,6
+bib,,leaning left,script,2001,1,1,1.0,3.1815,,,3.1815,0.0,female,,,,real,real,,,66,34.1,104.8,6
+bib,,leaning left,"script, searched",2001,1,1,1.0,2.7725,,,2.7725,0.0,female,,,,real,real,,,66,34.1,104.8,6
+bib,,leaning right,follows,2002,1,1,1.0,3.384599657712492,,,3.384599657712492,0.0,female,,,,real,real,,,90,39.7,121.4,7
+bib,,leaning right,gives way,2002,1,1,1.0,3.357764546318565,,,3.357764546318565,0.0,female,,,,real,real,,,90,39.7,121.4,7
+bib,,leaning right,one path,2002,1,1,1.0,3.0724330057711993,,,3.0724330057711993,0.0,female,,,,real,real,,,90,39.7,121.4,6
+bib,,leaning right,script,2002,1,1,1.0,3.2377,,,3.2377,0.0,female,,,,real,real,,,90,39.7,121.4,6
+bib,,head down,follows,2003,1,1,1.0,3.133968332979958,,,3.133968332979958,0.0,male,,,,real,real,,,52,34.6,102.9,5
+bib,,leaning right,"script, searched",2002,1,1,1.0,3.2489,,,3.2489,0.0,female,,,,real,real,,,90,39.7,121.4,7
+bib,,head down,one path,2003,1,1,1.0,7.690831401728422,,,7.690831401728422,0.0,male,,,,real,real,,,52,34.6,102.9,6
+bib,,head down,script,2003,1,1,1.0,3.1186,,,3.1186,0.0,male,,,,real,real,,,52,34.6,102.9,5
+bib,,head down,gives way,2003,1,1,1.0,3.0950414355899682,,,3.0950414355899682,0.0,male,,,,real,real,,,52,34.6,102.9,8
+bib,,head down,"script, searched",2003,1,1,1.0,3.2944,,,3.2944,0.0,male,,,,real,real,,,52,34.6,102.9,5
+bib,,upright,follows,2004,1,1,1.0,2.91688591895128,,,2.91688591895128,0.0,female,,,,real,real,,,100,42.6,129.7,7
+bib,,upright,gives way,2004,1,1,1.0,2.91688591895128,,,2.91688591895128,0.0,female,,,,real,real,,,100,42.6,129.7,6
+bib,,upright,script,2004,1,1,1.0,3.3953,,,3.3953,0.0,female,,,,real,real,,,100,42.6,129.7,5
+bib,,upright,one path,2004,1,1,1.0,2.8112799544297933,,,2.8112799544297933,0.0,female,,,,real,real,,,100,42.6,129.7,6
+bib,,leaning forward,one path,2005,1,1,1.0,4.029529266111792,,,4.029529266111792,0.0,female,,,,real,real,,,91,40.4,122.8,6
+bib,,upright,"script, searched",2004,1,1,1.0,2.8073,,,2.8073,0.0,female,,,,real,real,,,100,42.6,129.7,7
+bib,,leaning forward,follows,2005,1,1,1.0,3.2144540021757835,,,3.2144540021757835,0.0,female,,,,real,real,,,91,40.4,122.8,6
+bib,,leaning forward,gives way,2005,1,1,1.0,3.2144540021757835,,,3.2144540021757835,0.0,female,,,,real,real,,,91,40.4,122.8,6
+bib,,leaning forward,script,2005,1,1,1.0,3.4436,,,3.4436,0.0,female,,,,real,real,,,91,40.4,122.8,6
+bib,,leaning back,gives way,2006,1,1,1.0,2.9657780072951434,,,2.9657780072951434,0.0,male,,,,real,real,,,6,27.8,78.7,6
+bib,,leaning back,follows,2006,1,1,1.0,2.9647726149440907,,,2.9647726149440907,0.0,male,,,,real,real,,,6,27.8,78.7,6
+bib,,leaning forward,"script, searched",2005,1,1,1.0,2.8566,,,2.8566,0.0,female,,,,real,real,,,91,40.4,122.8,8
+bib,,leaning back,"script, searched",2006,1,1,1.0,3.2385,,,3.2385,0.0,male,,,,real,real,,,6,27.8,78.7,6
+bib,,leaning back,one path,2006,0,0,,9.502975795062296,,"stopped: cloth 10 N, robot on the chair 0 N, on the person 23 N",9.502975795062296,22.72556007655324,male,,,,real,real,,,6,27.8,78.7,7
+bib,,leaning left,follows,2007,1,1,1.0,2.9865734204746146,,,2.9865734204746146,0.0,female,,,,real,real,,,47,31.2,95.1,6
+bib,,leaning back,script,2006,1,1,1.0,3.7488,,,3.7488,0.0,male,,,,real,real,,,6,27.8,78.7,8
+bib,,leaning left,gives way,2007,1,1,1.0,2.9865734204746146,,,2.9865734204746146,0.0,female,,,,real,real,,,47,31.2,95.1,6
+bib,,leaning left,one path,2007,0,0,1.0,4.416896852851236,,,4.416896852851236,0.0,female,,,,real,real,,,47,31.2,95.1,6
+bib,,leaning left,script,2007,1,1,0.9848,2.9109,,,2.9109,0.0,female,,,,real,real,,,47,31.2,95.1,6
+bib,,leaning left,"script, searched",2007,1,1,0.9886,2.9656,,,2.9656,0.0,female,,,,real,real,,,47,31.2,95.1,6
+bib,,leaning right,follows,2008,1,1,1.0,4.583854051792533,,,4.583854051792533,0.0,male,,,,real,real,,,44,33.8,99.1,5
+bib,,leaning right,gives way,2008,1,1,1.0,4.584070429559984,,,4.584070429559984,0.0,male,,,,real,real,,,44,33.8,99.1,5
+bib,,leaning right,one path,2008,0,0,1.0,7.802849560618789,,,7.802849560618789,0.0,male,,,,real,real,,,44,33.8,99.1,6
+bib,,leaning right,script,2008,1,1,1.0,3.2684,,,3.2684,0.0,male,,,,real,real,,,44,33.8,99.1,5
+bib,,leaning right,"script, searched",2008,1,1,1.0,3.0084,,,3.0084,0.0,male,,,,real,real,,,44,33.8,99.1,6
+bib,,head down,follows,2009,1,1,1.0,3.435380180619482,,,3.435380180619482,0.0,male,,,,real,real,,,67,36.5,109.0,5
+bib,,head down,one path,2009,1,1,1.0,3.636321558425984,,,3.636321558425984,0.0,male,,,,real,real,,,67,36.5,109.0,5
+bib,,head down,gives way,2009,1,1,1.0,3.435380180619482,,,3.435380180619482,0.0,male,,,,real,real,,,67,36.5,109.0,6
+bib,,head down,script,2009,1,1,1.0,3.5585,,,3.5585,0.0,male,,,,real,real,,,67,36.5,109.0,6
+bib,,head down,"script, searched",2009,1,1,1.0,3.0598,,,3.0598,0.0,male,,,,real,real,,,67,36.5,109.0,6
+bib,,upright,follows,2010,1,1,1.0,3.5875992746705867,,,3.5875992746705867,0.0,female,,,,real,real,,,59,33.0,100.6,6
+bib,,upright,gives way,2010,1,1,1.0,3.5875992746705867,,,3.5875992746705867,0.0,female,,,,real,real,,,59,33.0,100.6,6
+bib,,upright,script,2010,1,1,1.0,4.3515,,,4.3515,0.0,female,,,,real,real,,,59,33.0,100.6,5
+bib,,upright,one path,2010,1,1,1.0,2.7734281576180506,,,2.7734281576180506,0.0,female,,,,real,real,,,59,33.0,100.6,6
+bib,,upright,"script, searched",2010,1,1,1.0,3.0365,,,3.0365,0.0,female,,,,real,real,,,59,33.0,100.6,6
+bib,,leaning forward,follows,2011,1,1,1.0,3.1199530138693228,,,3.1199530138693228,0.0,male,,,,real,real,,,55,35.1,103.7,7
+bib,,leaning forward,one path,2011,1,1,1.0,4.130539021266017,,,4.130539021266017,0.0,male,,,,real,real,,,55,35.1,103.7,6
+bib,,leaning forward,gives way,2011,1,1,1.0,3.0651014747875602,,,3.0651014747875602,0.0,male,,,,real,real,,,55,35.1,103.7,6
+bib,,leaning forward,script,2011,1,1,1.0,3.1033,,,3.1033,0.0,male,,,,real,real,,,55,35.1,103.7,6
+bib,,leaning forward,"script, searched",2011,1,1,1.0,3.1156,,,3.1156,0.0,male,,,,real,real,,,55,35.1,103.7,6
+bib,,leaning back,follows,2012,1,1,1.0,3.2717690687724383,,,3.2717690687724383,0.0,male,,,,real,real,,,92,41.6,127.9,8
+bib,,leaning back,one path,2012,0,0,,11.531968117918296,,"stopped: cloth 12 N, robot on the chair 0 N, on the person 21 N",11.531968117918296,20.80196637309193,male,,,,real,real,,,92,41.6,127.9,6
+bib,,leaning back,script,2012,1,1,1.0,3.6034,,,3.6034,0.0,male,,,,real,real,,,92,41.6,127.9,6
+bib,,leaning back,gives way,2012,1,1,1.0,3.2825740253242195,,,3.2825740253242195,0.0,male,,,,real,real,,,92,41.6,127.9,9
+bib,,leaning left,follows,2013,1,1,1.0,2.753188075944466,,,2.753188075944466,0.0,female,,,,real,real,,,91,40.6,123.4,6
+bib,,leaning back,"script, searched",2012,1,1,1.0,3.2975,,,3.2975,0.0,male,,,,real,real,,,92,41.6,127.9,7
+bib,,leaning left,gives way,2013,1,1,1.0,2.782391678239595,,,2.782391678239595,0.0,female,,,,real,real,,,91,40.6,123.4,6
+bib,,leaning left,one path,2013,1,1,1.0,3.0338371046051584,,,3.0338371046051584,0.0,female,,,,real,real,,,91,40.6,123.4,6
+bib,,leaning left,"script, searched",2013,1,1,1.0,3.3007,,,3.3007,0.0,female,,,,real,real,,,91,40.6,123.4,6
+bib,,leaning left,script,2013,1,1,0.9983,3.0638,,,3.0638,0.0,female,,,,real,real,,,91,40.6,123.4,6
+bib,,leaning right,follows,2014,1,1,1.0,5.234122468521539,,,5.234122468521539,0.0,male,,,,real,real,,,45,33.8,99.9,6
+bib,,leaning right,gives way,2014,1,1,1.0,5.244286613612595,,,5.244286613612595,0.0,male,,,,real,real,,,45,33.8,99.9,6
+bib,,leaning right,"script, searched",2014,1,1,1.0,3.0774,,,3.0774,0.0,male,,,,real,real,,,45,33.8,99.9,6
+bib,,leaning right,script,2014,1,1,1.0,3.3266,,,3.3266,0.0,male,,,,real,real,,,45,33.8,99.9,7
+bib,,head down,follows,2015,1,1,1.0,3.4563000511777413,,,3.4563000511777413,0.0,female,,,,real,real,,,18,27.2,82.0,6
+bib,,leaning right,one path,2014,0,0,0.003205128205128205,13.159261505343359,,,13.159261505343359,0.0,male,,,,real,real,,,45,33.8,99.9,10
+bib,,head down,one path,2015,1,1,1.0,2.853572208676783,,,2.853572208676783,0.0,female,,,,real,real,,,18,27.2,82.0,6
+bib,,head down,gives way,2015,1,1,1.0,3.4563000511777413,,,3.4563000511777413,0.0,female,,,,real,real,,,18,27.2,82.0,6
+bib,,head down,script,2015,1,1,1.0,4.6258,,,4.6258,0.0,female,,,,real,real,,,18,27.2,82.0,5
+bib,,head down,"script, searched",2015,1,1,1.0,2.9152,,,2.9152,0.0,female,,,,real,real,,,18,27.2,82.0,6
+bib,,upright,follows,2016,1,1,1.0,3.4564483567548008,,,3.4564483567548008,0.0,female,,,,real,real,,,64,33.9,104.1,6
+bib,,upright,one path,2016,1,1,1.0,2.6338729810717356,,,2.6338729810717356,0.0,female,,,,real,real,,,64,33.9,104.1,6
+bib,,upright,gives way,2016,1,1,1.0,3.4564483567548008,,,3.4564483567548008,0.0,female,,,,real,real,,,64,33.9,104.1,6
+bib,,upright,script,2016,1,1,1.0,4.2497,,,4.2497,0.0,female,,,,real,real,,,64,33.9,104.1,6
+bib,,leaning forward,follows,2017,1,1,1.0,4.72837557644057,,,4.72837557644057,0.0,male,,,,real,real,,,80,38.4,115.8,6
+bib,,upright,"script, searched",2016,1,1,1.0,2.8944,,,2.8944,0.0,female,,,,real,real,,,64,33.9,104.1,6
+bib,,leaning forward,gives way,2017,1,1,1.0,4.732332664104541,,,4.732332664104541,0.0,male,,,,real,real,,,80,38.4,115.8,6
+bib,,leaning forward,one path,2017,1,1,1.0,5.853042966035009,,,5.853042966035009,0.0,male,,,,real,real,,,80,38.4,115.8,5
+bib,,leaning forward,script,2017,1,1,1.0,4.0506,,,4.0506,0.0,male,,,,real,real,,,80,38.4,115.8,5
+bib,,leaning forward,"script, searched",2017,1,1,1.0,3.0575,,,3.0575,0.0,male,,,,real,real,,,80,38.4,115.8,5
+bib,,leaning back,follows,2018,1,1,1.0,3.4840461179879223,,,3.4840461179879223,0.0,male,,,,real,real,,,68,36.5,109.0,6
+bib,,leaning back,gives way,2018,1,1,1.0,3.4840461179879223,,,3.4840461179879223,0.0,male,,,,real,real,,,68,36.5,109.0,7
+bib,,leaning back,one path,2018,0,0,0.0,29.03432879411982,,,29.03432879411982,0.0,male,,,,real,real,,,68,36.5,109.0,6
+bib,,leaning back,script,2018,1,1,1.0,4.2449,,,4.2449,0.0,male,,,,real,real,,,68,36.5,109.0,6
+bib,,leaning back,"script, searched",2018,1,1,1.0,3.3076,,,3.3076,0.0,male,,,,real,real,,,68,36.5,109.0,7
+bib,,leaning left,follows,2019,1,1,0.9982638888888888,3.498524578759274,,,3.498524578759274,0.0,male,,,,real,real,,,71,37.0,110.5,6
+bib,,leaning left,one path,2019,0,0,1.0,15.354829926881902,,,15.354829926881902,0.0,male,,,,real,real,,,71,37.0,110.5,8
+bib,,leaning left,gives way,2019,1,1,0.9982638888888888,3.498524578759274,,,3.498524578759274,0.0,male,,,,real,real,,,71,37.0,110.5,8
+bib,,leaning left,script,2019,1,1,0.9913,3.1641,,,3.1641,0.0,male,,,,real,real,,,71,37.0,110.5,6
+bib,,leaning left,"script, searched",2019,1,1,0.9948,3.0914,,,3.0914,0.0,male,,,,real,real,,,71,37.0,110.5,7
+bib,,leaning right,follows,2020,1,1,1.0,3.5934736347695275,,,3.5934736347695275,0.0,female,,,,real,real,,,66,34.1,104.1,6
+bib,,leaning right,gives way,2020,1,1,1.0,3.587695191525499,,,3.587695191525499,0.0,female,,,,real,real,,,66,34.1,104.1,6
+bib,,leaning right,script,2020,1,1,1.0,3.3461,,,3.3461,0.0,female,,,,real,real,,,66,34.1,104.1,6
+bib,,leaning right,one path,2020,0,0,0.005434782608695652,8.511668745554026,,,8.511668745554026,0.0,female,,,,real,real,,,66,34.1,104.1,10
+bib,,head down,follows,2021,1,1,1.0,3.181570018776094,,,3.181570018776094,0.0,male,,,,real,real,,,59,35.4,105.2,6
+bib,,leaning right,"script, searched",2020,1,1,1.0,3.475,,,3.475,0.0,female,,,,real,real,,,66,34.1,104.1,6
+bib,,head down,gives way,2021,1,1,1.0,3.190402096808644,,,3.190402096808644,0.0,male,,,,real,real,,,59,35.4,105.2,6
+bib,,head down,one path,2021,1,1,1.0,4.279686886465845,,,4.279686886465845,0.0,male,,,,real,real,,,59,35.4,105.2,6
+bib,,head down,script,2021,1,1,1.0,3.057,,,3.057,0.0,male,,,,real,real,,,59,35.4,105.2,5
+bib,,head down,"script, searched",2021,1,1,1.0,3.355,,,3.355,0.0,male,,,,real,real,,,59,35.4,105.2,7
+bib,,upright,gives way,2022,1,1,1.0,4.144526201727478,,,4.144526201727478,0.0,male,,,,real,real,,,42,33.2,98.4,5
+bib,,upright,follows,2022,1,1,1.0,4.1445766375649935,,,4.1445766375649935,0.0,male,,,,real,real,,,42,33.2,98.4,6
+bib,,upright,one path,2022,1,1,1.0,6.653618408262225,,,6.653618408262225,0.0,male,,,,real,real,,,42,33.2,98.4,6
+bib,,upright,script,2022,1,1,1.0,4.4489,,,4.4489,0.0,male,,,,real,real,,,42,33.2,98.4,5
+bib,,leaning forward,follows,2023,1,1,1.0,3.1772904601354193,,,3.1772904601354193,0.0,male,,,,real,real,,,96,42.7,132.5,6
+bib,,upright,"script, searched",2022,1,1,1.0,3.0909,,,3.0909,0.0,male,,,,real,real,,,42,33.2,98.4,6
+bib,,leaning forward,gives way,2023,1,1,1.0,3.1772904601354193,,,3.1772904601354193,0.0,male,,,,real,real,,,96,42.7,132.5,6
+bib,,leaning forward,one path,2023,1,1,1.0,5.203716265343845,,,5.203716265343845,0.0,male,,,,real,real,,,96,42.7,132.5,6
+bib,,leaning forward,script,2023,1,1,1.0,3.1071,,,3.1071,0.0,male,,,,real,real,,,96,42.7,132.5,6
+bib,,leaning forward,"script, searched",2023,1,1,1.0,2.9855,,,2.9855,0.0,male,,,,real,real,,,96,42.7,132.5,6

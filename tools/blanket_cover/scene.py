@@ -29,6 +29,7 @@ CENTRE, START_Y = -0.15, -1.30             # the bed's middle line; where the fr
 DENSITY = 0.8 / (0.9 * 1.3)                # kg per square metre, Dot's blanket
 MATTRESS = 0.76                            # height of the mattress at the person's sides, m
 CLOTH_BIT = 4
+HIGHEST = 1.115                            # the highest a Stretch holds its hand here, m
 FAST, REACHES = 0.3, 0.1                  # another method's orders: the largest speed (m/s) and the largest way at once (m)
 
 # name: (roll about the long axis of the bed, joint angles) in degrees; the first two are the plain and the spread-arm pose of PR 85
@@ -73,6 +74,11 @@ class Way:
     give: Optional[float] = None           # the target of a hand that feels more pull than this, N, stops until the pull is smaller; the hand still creeps up to 9 cm further, the other one goes on
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+    follow: float = 0.0                    # it goes on looking at the cloth's edge while the hands go down, and they go on by up to this much (m) when the edge slides back from where it stopped (card 418)
+    early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
+    bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
+    only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
+    body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
 @dataclass(frozen=True)
@@ -151,6 +157,11 @@ class Forces:
 def resized(p, way):
     """The same person with the way's height and thickness, if it sets them."""
     return replace(p, radius=way.thick or p.radius, height=way.tall or p.height)
+
+
+def size_of(p, way):
+    parts = {} if way.body is None else dict(zip(('arms', 'trunk', 'legs', 'neck', 'shoulders'), way.body))
+    return BodySize(radius_scale=p.radius, height_scale=p.height, **parts)
 
 
 def shift(seed, far):
@@ -259,7 +270,7 @@ class Cover:
         scene.add_floor(s)
         s.worldbody.add_light(pos=[0, -1, 3], dir=[0, 0.3, -1], diffuse=[0.8, 0.8, 0.8])
         Bed.add_to_scene(s)
-        size = BodySize(radius_scale=p.radius, height_scale=p.height)
+        size = size_of(p, w)
         self.human = SizedLyingHuman(size)
         self.human.add_to_scene(s, p.gender)
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
@@ -305,7 +316,18 @@ class Cover:
             m.geom_friction[g, 0], m.geom_priority[g] = 0.2, 1
         self.sim = sim = Simulator(m, DT, [0, 0, -9.81], SUBSTEPS)
         self.human.bind(sim, p.gender)
-        self.human.lie(settle(p, size), 1.0, 'none', np.zeros(0))
+        lies = settle(p, size)
+        self.human.lie(lies, 1.0, 'none', np.zeros(0))
+        self.low = 0.0
+        if w.bed_down:
+            sim.forward()
+            top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
+            missing = top + (w.above_body or 0.0) - HIGHEST
+            self.low = float(min(missing, w.bed_down)) if (top > HIGHEST - 0.03 if w.only_high else missing >= 0.05) else 0.0      # for less than 5 cm nobody moves a bed
+            for b in range(1, m.nbody):
+                if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):
+                    m.body_pos[b, 2] -= self.low
+            self.human.lie(dict(lies, root_pos=lies['root_pos'] - [0, 0, self.low]), 1.0, 'none', np.zeros(0))
         for robot in self.robots:
             robot.bind(sim)
             for j, v in ((robot.lift_joint, 1.025), *((a, 0.05) for a in ARM_SEGMENTS), ('joint_wrist_yaw', 0)):
@@ -322,7 +344,8 @@ class Cover:
         """Before the first step: the blanket slopes from the tray up to the grippers, which hold its front corners."""
         m, d = self.sim.model, self.sim.data
         tips, old = np.array([b.tip() for b in self.bases]), d.flexvert_xpos.copy()
-        back, up = 0.745, float(tips[:, 2].mean()) - 0.745
+        back = 0.745 - self.low
+        up = float(tips[:, 2].mean()) - back
         run, front = math.sqrt(self.way.length ** 2 - up ** 2), float(tips[:, 1].mean())
         for i, x in enumerate(np.linspace(tips[0, 0] - self.way.inset, tips[1, 0] + self.way.inset, self.nx)):
             for j, t in enumerate(np.linspace(0, 1, self.ny)):
@@ -377,9 +400,9 @@ class Cover:
 
         head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
         end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
-        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95, 1.115))
+        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95 - self.low, HIGHEST))
         goal[:, 2] = high
-        ridge = highest(head_y) > high - 0.03
+        ridge = highest(head_y) > high - 0.03 or (self.low > 0 and highest(head_y) + self.low > HIGHEST - 0.03)      # a body this high over the mattress, also after the bed went down
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
         goal[:, 0] += np.array([-1, 1]) * (w.ridge if ridge and w.ridge is not None else w.taut)
         if w.centre:
@@ -392,25 +415,28 @@ class Cover:
                 go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
                 goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
                 step('carry', v if goal[0, 1] < end else 0.0)
-                if w.edge is not None and self.gap() <= w.edge:
+                if w.edge is not None and self.gap() <= w.edge + w.early:
                     goal[:, 1] = [b.tip()[1] for b in self.bases]
                     break
                 if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                     break
             if w.back:
-                line = min(head_y - w.edge, goal[0, 1])
+                line = min(self.area.head_y + self.off[1] - w.edge, goal[0, 1])     # by now a camera may know better where the head is
                 for _ in range(60):
                     goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                     step('back')
                     if max(b.tip()[1] for b in self.bases) < line + 0.02:
                         break
-            goal[:, 2] = 0.99 if lay is None else MATTRESS + lay
+            goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
             goal[:, 0] += np.array([-1, 1]) * w.spread
+            stop = goal[:, 1].copy()
             for i in range(60):
+                if w.follow:
+                    goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
                 step('lay down')
                 if w.feel is not None and self.pull > w.feel:
                     goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
-                if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015:
+                if i >= 14 and max(np.abs(b.tip() - g)[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001):
                     break
             while pilot is not None:                                    # the script would let go now
                 step('hold on')
