@@ -25,7 +25,11 @@ def classic(task, robot, cond, name, person):
     """One run of card 390's controllers with this command's people, scenes and rule."""
     from tools.classic import beds, sleeves
     from tools.classic.numbers import numbers
+    name, _, slow = name.partition('|slow=')
     v = numbers(task, name)
+    if slow:                                                            # card 428: the simple controller with the velocity damper too
+        assert task == 'sleeve off', 'the damper is for one arm'
+        v['damper'] = float(slow)
     if task == 'sleeve off':
         from tools.sleeve_off import run as off
 
@@ -66,18 +70,20 @@ def jobs(task, methods, people):
 def episode(job):
     task, robot, cond, name, person = job
     t = TASKS[task]
-    run, way, more = importlib.import_module(t['module']), t['methods'].get(name, name), {}
+    base, _, change = name.partition('|')                               # 'script|slow=0.03': the script with this changed or added (card 414)
+    run, way, more = importlib.import_module(t['module']), t['methods'].get(name) or ('%s|%s' % (t['methods'][base], change) if base in t['methods'] else name), {}
     if name.startswith('net='):                                         # a trained network moves the hands (two_hands.py), with the script's cloth and senses
         from tools.compare.two_hands import Pilot
         way, more = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
     if name.startswith('rl='):                                          # learned by trial and error (rl_two.py)
         from tools.compare.rl_two import Policy
         way, more = t['methods']['script'], dict(pilot=Policy(name[3:], (task + ' ' + cond).strip()))
-    if name in CLASSIC:
+    if name.split('|')[0] in CLASSIC:
         r = classic(task, robot, cond, name, person)
     else:
         r = run.episode((robot, 'nominal', cond, way, person) if task == 'sleeve off' else (person, cond, way) if task == 'towel' else (person, way), **more)
-    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''))
+    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''),
+               peak_n=r.get(t['force'], ''), cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))

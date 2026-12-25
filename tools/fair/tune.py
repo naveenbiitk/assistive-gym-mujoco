@@ -47,13 +47,15 @@ def run(job):
 
 def go(a, pool, phase, methods, people):
     path = Path(a.out, 'runs.csv')
-    rows = [r for r in csv.DictReader(open(path)) if r['phase'] == phase] if path.exists() else []
-    have, new = {(r['method'], int(r['person'])) for r in rows}, not path.exists()
+    new = not path.exists() or not path.stat().st_size                  # stopped before the first line was written
+    rows = [] if new else [r for r in csv.DictReader(open(path)) if r['phase'] == phase]
+    have = {(r['method'], int(r['person'])) for r in rows}
     todo = [(phase, a.task, m, p) for p in sorted(people, key=lambda p: (p % 5, p)) for m in methods if (m, p) not in have]
     with open(path, 'a', newline='') as f:
         w = csv.DictWriter(f, FIELDS, restval='', extrasaction='ignore')
         if new:
             w.writeheader()
+            f.flush()
         for r in pool.imap_unordered(run, todo, chunksize=2):
             w.writerow(r)
             f.flush()
@@ -66,6 +68,7 @@ def main():
     p.add_argument('--task', choices=list(PEOPLE))
     p.add_argument('--out')
     p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--rounds', type=int, default=ROUNDS, help='more than before: the same search goes on')
     p.add_argument('--tell')
     a = p.parse_args()
     if a.tell:
@@ -80,9 +83,9 @@ def main():
     text = lambda x: base + '|' + '|'.join('%s=%.4g' % (k, v) for k, v in zip(R, lo + (hi - lo) * np.clip(x, 0, 1)))      # noqa: E731
     state, first, other = Path(a.out, 'state.pkl'), *PEOPLE[a.task]
     es, done = pickle.loads(state.read_bytes()) if state.exists() else (CMAES((np.array([now[k] for k in R]) - lo) / (hi - lo), 0.2, np.random.default_rng([414, len(a.task)]), SETTINGS), 0)
-    assert not set(range(first, first + 200)) & set(LOCKED)
+    assert not set(range(first, first + a.rounds * SCENES)) & set(LOCKED)
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
-        for r in range(done, ROUNDS):
+        for r in range(done, a.rounds):
             _, inside = es.ask()
             ways = [text(x) for x in inside]
             rows = go(a, pool, 'round %d' % r, ways, range(first + r * SCENES, first + (r + 1) * SCENES))
@@ -92,7 +95,7 @@ def main():
             print('%s round %d: score %.3f on average, best %.3f, step %.3f' % (a.task, r, np.mean(S), max(S), es.sigma), flush=True)
         found = text(es.mean)
         go(a, pool, 'check', [found, base], range(other, other + CHECK))
-    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, base=base, found=found, runs=ROUNDS * SETTINGS * SCENES)))
+    Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, base=base, found=found, runs=a.rounds * SETTINGS * SCENES)))
     tell(a.out)
 
 

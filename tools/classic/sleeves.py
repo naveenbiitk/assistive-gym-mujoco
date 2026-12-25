@@ -67,7 +67,7 @@ class PullOn:
         self.u, self.v = u, v
         self.arm = Arm(u, person, MEAN['sleeve on'] if method == 'fixed' else None)
         soft = Compliance(v['stiff'], v['slow'], v['dead']) if method == 'gives way' else Stiff()
-        self.lines, self.start = Lines(ArmHand(u, None if method == 'fixed' else ROOM['sleeve on'], self.arm.wrong), v['speed'], soft), u.sim.data.site_xpos[u.ee_site].copy()
+        self.lines, self.start = Lines(ArmHand(u, None if method == 'fixed' else ROOM['sleeve on'], self.arm.wrong, v.get('damper')), v['speed'], soft), u.sim.data.site_xpos[u.ee_site].copy()
         self.offset = self.start - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)      # how it holds the sleeve, seen once
         self.ties = [u.sim.model.equality(u.sleeve.n('hold%d' % k)).id for k in u.sleeve.held]
 
@@ -132,7 +132,7 @@ def pull_off(u, t, go, person, v, method):
     away = np.array([0, 0, 0.07]) + 0.04 * along                        # as our script holds it: the hand is this far from the fabric between its fingers
     soft = Compliance(v['stiff'], v['slow'], v['dead']) if method == 'gives way' else Stiff()
     over = np.array([0, 0, v['over']])
-    hand = ArmHand(u, None if fixed else ROOM['sleeve off'], arm.wrong)
+    hand = ArmHand(u, None if fixed else ROOM['sleeve off'], arm.wrong, v.get('damper'))
     t.phase, lines, start = 'reach', Lines(hand, 0.12, Stiff()), hand.at()
     for _ in range(150):
         go(lines.action([start, tip + away + over, place + away + over, place + away], np.zeros(3)))

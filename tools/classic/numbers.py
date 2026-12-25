@@ -17,7 +17,8 @@ FIRST = {
 BEST = {                                                                # (task, method): what practice chose (search.py)
     ('bib', 'follows'): dict(speed=0.0972, beside=0.145, high=0.108, behind=0.139, down=0.00364),
     ('towel', 'follows'): dict(speed=0.0844, taut=0.0311, lay=0.314, spread=0.051, above=0.137, before=-0.00266, chin=0.0762),
-    ('sleeve on', 'follows'): dict(speed=0.0772, front=0.0428, past=0.0364, higher=-0.00312, end=0.772),
+    ('sleeve on', 'follows'): dict(speed=0.09231, front=0.04924, past=0.1481, higher=-0.00491, end=0.7891),      # card 414, tools/fair/tune.py: 960 runs of search
+    ('blanket', 'follows, looks'): dict(speed=0.1517, taut=0.003814, lay=0.2333, spread=0.01672, above=0.0508, before=0.006287),      # card 414: 480 runs
     ('sleeve off', 'follows'): dict(cuff=1.0, speed=0.106, over=0.0777, high=0.075),
     ('blanket', 'follows'): dict(speed=0.173, taut=0.0206, lay=0.335, spread=0.0322, above=0.0774, before=-0.00629),
     ('bib', 'fixed'): dict(speed=0.114, beside=0.125, high=0.115, behind=0.111, down=0.0332),
