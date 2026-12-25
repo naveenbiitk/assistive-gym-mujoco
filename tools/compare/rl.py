@@ -216,6 +216,7 @@ def main():
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
     a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
     a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
+    a.add_argument('--spread', type=float, help='two robots: size of the chance tries of the hands\' moves at the start (not given: 0.5)')
     a.add_argument('--on-end', type=int, default=1, help='two robots: the hands open when so many orders on end say so; then a single chance try does not end the run')
     a.add_argument('--tame', type=float, default=0.0, help='cost of each order beyond what the hands can do (-1 to 1): without it the orders grow to where chance tries change nothing any more')
     a.add_argument('--batch', type=int, default=1024)
@@ -365,6 +366,8 @@ def main():
     if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
         with torch.no_grad():
             model.policy.action_net.bias[6] = a.open
+            if a.spread:
+                model.policy.log_std[:6] = float(np.log(a.spread))
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
