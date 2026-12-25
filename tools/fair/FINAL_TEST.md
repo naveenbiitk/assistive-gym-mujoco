@@ -10,7 +10,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | | What | Who |
 |---|---|---|
-| 1 | **Done on the usual body (card 433):** the simple controller searched in every task until two rounds in a row brought nothing: [SEARCH_ON.md](SEARCH_ON.md). Real sizes and the towel's chest are running | Duet, #433 |
+| 1 | **Done on the usual body (card 433):** the simple controller searched in every task until two rounds in a row brought nothing: [SEARCH_ON.md](SEARCH_ON.md). Real sizes are running | Duet, #433 |
 | 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Still open: 0.005 s for both sleeves on the usual body too | Naveen; laptop |
 | 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433, 434 | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
@@ -78,7 +78,7 @@ with the old one beside it; the old one is not ahead of the simple controller an
 | 3 | Sleeve off: script and PPO at least 20 points ahead at 10 N, and the simple controller at least level with both at 15 N ("gentler, not better") | +35, +32; at 15 N −5, −3 |
 | 4 | Bib: both at 95 % or more; no difference | 100, 100 % |
 | 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
-| 6 | Towel: script ahead by 2 to 10 points at 10 and at 15 N (to be written anew when the chest has been searched) | +6, +6 |
+| 6 | Towel: script and simple controller within 5 points at 10 and at 15 N | +2, +2 |
 
 **A task without a question left:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as". Taking it out of the seven would make the other six easier to prove (Holm); whoever owns the plan decides that before the first run.
 
