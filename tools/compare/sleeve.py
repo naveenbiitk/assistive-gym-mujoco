@@ -89,7 +89,8 @@ def method(name, u, way, person, robot=''):
 def start(robot, cond, person, name='script', body_of=None):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts.
     ``body_of``: with real sizes, the person whose thickness this one has (training: many runs with one body, because every body is a scene of its own)."""
-    from tools.compare import sizes
+    from tools.compare import gives_way, sizes
+    gives_way.restore()
     arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
     env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else ''), person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
@@ -99,6 +100,8 @@ def start(robot, cond, person, name='script', body_of=None):
         way = '|'.join(['hand', *('%s=%s' % k for k in v.items())])
     if os.environ.get('ASSISTIVE_WRONG'):                               # another measuring error, after the start is made: the start stays the same (card 417)
         way += '|wrong=' + os.environ['ASSISTIVE_WRONG']
+    if os.environ.get('ASSISTIVE_GIVES'):                               # shoulder and elbow give way when the cloth pulls (card 451)
+        gives_way.let(env.unwrapped, os.environ['ASSISTIVE_GIVES'])
     return env, way, size
 
 
