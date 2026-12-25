@@ -37,7 +37,8 @@ def people_of(text, everybody):
 def run_all(a):
     from tools.compare import run, sizes
     people = people_of(a.people, a.all)
-    assert not any(p in block for block in run.LOCKED for p in people), 'locked for the final test'
+    locked = {p for x in run.LOCKED for p in (x if isinstance(x, range) else (x,))}                      # two ranges here, one set of numbers on card-433-search-on
+    assert not locked & set(people), 'locked for the final test'
     sizes.choose('sleeve off', a.sizes)
     if a.sizes == 'usual':
         os.environ['ASSISTIVE_BODY'] = 'tubes'
