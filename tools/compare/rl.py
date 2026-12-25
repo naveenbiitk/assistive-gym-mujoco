@@ -213,6 +213,7 @@ def main():
     a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
     a.add_argument('--hurry', type=float, default=0.005, help='two robots: cost of each step')
     a.add_argument('--mirror', action='store_true', help='two robots: every step also counts with left and right exchanged')
+    a.add_argument('--limit', type=float, default=10.0, help='two robots: over this force (N) a practice run ends; under the 10 N of the rule it teaches some distance from them')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
@@ -244,7 +245,7 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry) if a.task != 'sleeve on' else {}
+            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit) if a.task != 'sleeve on' else {}
             space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()

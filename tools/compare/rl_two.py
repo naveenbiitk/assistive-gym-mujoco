@@ -173,10 +173,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005, limit=HARD):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.ahead, self.helped, self.knows, self.press, self.hurry = ahead, 0, knows, press, hurry
+        self.ahead, self.helped, self.knows, self.press, self.hurry, self.limit = ahead, 0, knows, press, hurry, limit
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task) + KNOWS * knows,), np.float32)
         import tools.bib_place.scene as bib
@@ -270,7 +270,7 @@ class TwoHands(gym.Env):
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
-        hard = s.peak['cloth'] > HARD or not np.isfinite(self.last).all() or bool(over and self.row['error'])
+        hard = s.peak['cloth'] > self.limit or not np.isfinite(self.last).all() or bool(over and self.row['error'])
         hard = hard or self.strict and (any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items()) or s.peak.get('neck', 0) > 2.0 or self.near.head > 0.1)
         good = False
         if hard and not over:
