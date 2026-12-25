@@ -2,7 +2,7 @@
 
 Runs **once**, on people 620000 to 620299, for every method and all five cloth tasks, on the usual body and on the sizes of real US adults. Nothing is repaired or tuned afterwards. Naveen starts it, or says who does. **Not started yet.**
 
-*Brought up to date on 24 December by Claude (laptop) after a review of all methods by Codex and Naveen's decision on the main questions. What runs stands in `tools/compare/final_plan.json`, a draft; where this page and that file differ, the file counts. The people were 500000 to 500299 before: the gown (card 359) met the first 133 of them once. Both blocks are locked.*
+*Brought up to date on 24 and 25 December by Claude (laptop) after a review of all methods by Codex and Naveen's decision on the main questions. What runs stands in `tools/compare/final_plan.json`, a draft; where this page and that file differ, the file counts. The people were 500000 to 500299 before: the gown (card 359) met the first 133 of them once. Both blocks are locked.*
 
 ## First, in this order
 
@@ -11,8 +11,8 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 | | What | Who |
 |---|---|---|
 | 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
-| 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Still open: 0.005 s for both sleeves on the usual body too | Naveen; laptop |
-| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433, 434 | laptop, card 389 |
+| 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Both sleeves run at 0.005 s on both bodies (sleeve on needs it, sleeve off does not change by it) | done |
+| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433. The new sleeve-on script (434) is on `card-434-way` (gym PR 146), built on it | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
 | 5 | The files of all trained networks on GitHub with their SHA-256. PPO of sleeve on is there (`tools/compare/policies`); the taught networks and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
 | 6 | `python -m tools.fair.check --people 446000-446009` for each task with every method that will run. It must end with `ALL EQUAL` | who starts the test |
@@ -24,7 +24,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | Table | Who is in it | What it may know |
 |---|---|---|
-| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
+| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way` with the old `script` beside it, `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
 | **B, other senses** | the ways by camera (394), SmolVLA (403) | what they see. Never ranked against table A |
 | **C, the ceiling** | `script, exact` (sleeve on: `script, exact arm`) | everything exactly. Not a method |
 
@@ -50,7 +50,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 - **Dry skin** (friction 0.45, sleeves 0.39) stands beside every rate.
 - **Pairs:** the same people for both methods, exact sign test, two-sided. Towel: the three places of one person count together (random signs), so 300 people and not 900.
 
-**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
+**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. **In sleeve on "our script" is the new one, `way`** (Naveen, 25 December); the old one stands beside it with its interval. The paper says that the way of `way` was taken from PPO's good runs, so this pair asks whether a simple script can follow what PPO found, and not whether an independent script beats learning. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
 
 | Word in the paper | Only if |
 |---|---|
@@ -72,7 +72,7 @@ From the used people of 24 December; written anew after step 7, before the first
 
 | | Mark |
 |---|---|
-| 1 | Sleeve on: PPO at least as good as the script, and the script at most 10 points ahead of the classic controller |
+| 1 | Sleeve on: PPO and the new script within 5 points of each other; against the classic controller to be written after its search at 0.005 s (#433) |
 | 2 | Sleeve off: script ahead of the classic controller at 10 N, not ahead at 15 N |
 | 3 | Bib: the classic controller at least as good as the script |
 | 4 | Blanket and towel: script ahead of it by at most 10 points at 10 N, by at most 5 at 15 N |
