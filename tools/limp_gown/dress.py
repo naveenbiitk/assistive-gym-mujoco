@@ -22,7 +22,7 @@ from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.12, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.09, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0)
+GOWN = dict(GOWN, front=0.0, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.09, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0)
 # follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; clear: m that a hoop's lower end stays above the lap cushion; feels: 1: a tool also feels the cloth that it squeezes against the arm; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
 # reflex: m per N and physics step that a tool gives way at once where it touches the person; yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; gap: m between hoop and shoulder at the end of the way; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
@@ -44,7 +44,7 @@ def physics(step):
     hands.STEP = limp.STEP = step
 
 
-ALONE = ('set down', 'open the jaws', 'let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the hand gives the arm to the lap: what the gown presses with now is the limp arm's own weight in it; what a robot presses with still counts
+ALONE = ('lay the arm down', 'set down', 'open the jaws', 'let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the limp arm goes to the lap and lies there
 
 
 CUSHION = 0.17                                               # m, half the lap cushion's width: under the limp arm only, as the gown's right back half catches on the corner of one that goes over both thighs
@@ -254,7 +254,7 @@ class Tools(Dresser):
             return
         least, now = 2 * v['rest'] + 2 * TIP + CATCH, float(self.m.tendon_range[k, 1])
         pull = self.g.strap_on_neck() / 2
-        if now > least and pull < v['ribbon'] and self.now < v['hard']:
+        if now > least and pull < v['ribbon'] and self.now < v['hard'] - 1:
             self.m.tendon_range[k, 1] = max(least, now - 0.08 * (1 - pull / v['ribbon']) * hands.STEP)
         elif pull > v['slip']:
             self.m.tendon_range[k, 1] = min(now + 0.40 * hands.STEP, 2 * v['tab'] + 2 * TIP + CATCH)
@@ -582,7 +582,6 @@ class ThreeHands(Hands):
 
     def lay_down(self):
         self.pace_to(self.mine['lay_step'])
-        self.pressed = 0.0
         return super().lay_down()
 
     def leave(self):
@@ -599,16 +598,7 @@ class ThreeHands(Hands):
         return super().leave()
 
     def go(self, name, seconds, slim=None, clamp=None, until=None):
-        """As card #369's, but laying the arm down it stops before the gown is pressed too hard: the arm sinks the rest of the way by itself when the hand lets go."""
-        if name == 'lay the arm down' and slim is not None:
-            old, most = until, self.t.v['hard'] - 1.0
-            near = lambda: self.at[2] < self.lap()[2] + 0.05                              # noqa: E731    higher than that the arm would fall
-
-            def until():
-                self.pressed += 0.1 * (self.now['all'] - self.pressed)
-                return near() and self.pressed > most or old is not None and old()
-            if near() and self.pressed > most:
-                return True
+        """As card #369's, but an open hand that presses goes up a little."""
         if name in ('come', 'take the hand') and slim is not None:      # where the open hand itself presses, on the lap cushion or the armrest, it goes up a little
             asked = slim
 
@@ -630,18 +620,25 @@ class ThreeHands(Hands):
         out['all'] += s
         self.t.magnets()
         self.t.shorten()
-        if out['all'] > 10 and self.stage not in ALONE:      # how long the marks are passed, and what one part of the body feels then
+        counts = out['all']
+        if self.stage in ALONE:                              # the limp arm comes to lie on the lap with the gown under it: its own weight there is shown apart, as in card #369, where nothing lay between
+            self.by_itself = max(self.by_itself, counts)
+            counts -= self.own_weight()
+        if counts > 10:                                      # how long the mark is passed, and what one part of the body feels then
             self.over += hands.STEP
             k, f = self.hardest_part()
             if f > self.part[0]:
                 self.part = f, k
-        if self.stage in ALONE:
-            self.by_itself = max(self.by_itself, out['all'])
-            if out['robot'] > self.worst[0]:                 # what a robot itself presses with counts to the end
-                self.worst = out['robot'], self.stage, 'robot'
-        elif out['all'] > self.worst[0]:
-            self.worst = out['all'], self.stage, self.presses() if out['all'] > 8 else ''
+        if counts > self.worst[0]:
+            self.worst = counts, self.stage, self.presses() if counts > 8 else ''
         return out
+
+    def own_weight(self):
+        """What the cloth presses with on the limp arm and on the lap cushion now (N)."""
+        m, d, n = self.m, self.d, self.d.ncon
+        here = np.isin(d.contact.geom[:n], [self.gu, self.gf, self.gh, self.gw, m.geom(PREFIX + 'cushion').id]).any(axis=1) & (d.contact.flex[:n] >= 0).any(axis=1) & (d.contact.efc_address[:n] >= 0)
+        a = d.contact.efc_address[:n][here]
+        return float(np.sqrt(d.efc_force[a] ** 2 + d.efc_force[a + 1] ** 2 + d.efc_force[a + 2] ** 2).sum()) if len(a) else 0.0
 
     def hardest_part(self):
         """The part of the body that cloth and tools press most now, and with how much in all (N); the neck ribbon's pull is not in it."""
