@@ -1,0 +1,100 @@
+"""The blanket on bodies of real US sizes, with what stays bare and why (card 429). Goes on where it stopped.
+
+    export ASSISTIVE_FRICTION=true ASSISTIVE_BODY=real
+    python -m tools.larger_blanket.run --people 541100-541169 --bodies real --ways "|moist|softer;ideal|moist|softer" --out rows.csv
+    python -m tools.larger_blanket.run --summarize rows.csv
+
+Bodies and ways are those of tools/thick_bodies/run.py. New columns: what is bare at the end, as shares of the body: ``above`` lies on the head's side of the blanket's front edge,
+``beside`` lies beside it; ``gap_go`` and ``gap_end``: from the front edge to the chin when the hands let go and at the end, m; ``off_middle``: the blanket's middle from the body's middle, m.
+"""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np                                                                                       # noqa: E402
+
+from tools.blanket_cover.run import people_of                                                            # noqa: E402
+from tools.thick_bodies import run as thick                                                              # noqa: E402
+
+MORE = ('above', 'beside', 'gap_go', 'gap_end', 'off_middle', 'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet')
+FIELDS = tuple(f for f in thick.FIELDS if f not in ('task', 'target', 'neck_n', 'magnet')) + MORE
+NEW = range(587000, 587500)
+LOCKED = (*range(500000, 500300), *range(620000, 620300))
+
+
+def episode(job):
+    body, way, seed = job
+    seen = {}
+
+    def watch(c, phase):
+        seen['cover'] = c
+        if phase != 'let go':
+            seen['gap'] = c.gap()
+
+    r = thick.episode(('blanket', '', body, way, seed), watch)
+    c = seen.get('cover')
+    if c is not None and not r['error']:
+        a, V = c.area, c.sim.data.flexvert_xpos[c.ny - 1::c.ny]
+        k = np.argsort(V[:, 0])
+        bare = a.body & ~a.last
+        above = a.y[None, :] > np.interp(a.x, V[k, 0], V[k, 1])[:, None]
+        n = a.body.sum()
+        r.update(above=(bare & above).sum() / n, beside=(bare & ~above).sum() / n, gap_go=seen['gap'], gap_end=c.gap(), off_middle=float(c.sim.data.flexvert_xpos[:, 0].mean()) - a.middle, **a.bare())
+    return {k: round(float(v), 4) if isinstance(v, (float, np.floating)) else v for k, v in r.items() if k in FIELDS}
+
+
+def summarize(path):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    for body in dict.fromkeys(r['body'] for r in rows):
+        for way in dict.fromkeys(r['way'] for r in rows if r['body'] == body):
+            v = [r for r in rows if (r['body'], r['way']) == (body, way)]
+            z = [r for r in v if not r['error']]
+            f = lambda k, q=z: np.array([float(r[k] or 0) for r in q] or [0.0])                          # noqa: E731
+            waist = [[int(r['good']) for r in v if lo <= float(r['waist_cm'] or 0) < hi] for lo, hi in ((0, 95), (95, 110), (110, 999))]
+            why = {}
+            for r in v:
+                for w in r['why'].split(', '):
+                    why[w] = why.get(w, 0) + 1
+            why.pop('', 0)
+            print('%-6s %-70s 10 N %3.0f %% (%d of %d), 15 N %d | waist under 95, to 110, over: %s | cloth middle %.1f, most %.1f, at rest %.1f N, robot most %.0f | bare: above %.1f, beside %.1f %% | gap %.0f -> %.0f mm | %s' % (
+                body, way, 100 * np.mean([int(r['good']) for r in v]), sum(int(r['good']) for r in v), len(v), sum(int(r['good15']) for r in v), ', '.join('%d/%d' % (sum(w), len(w)) for w in waist), np.median(f('peak_n')), f('peak_n', v).max(), np.median(f('rest_n')),
+                f('robot_person_n', v).max(), 100 * f('above').mean(), 100 * f('beside').mean(), 1000 * f('gap_go').mean(), 1000 * f('gap_end').mean(), ', '.join('%s %d' % x for x in why.items())))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--people')
+    a.add_argument('--bodies', default='real')
+    a.add_argument('--ways', default='|moist|softer')
+    a.add_argument('--workers', type=int, default=4)
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 587000 to 587499')
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a = a.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    people = people_of(a.people)
+    assert not set(people) & set(LOCKED), 'locked for the final test'
+    assert a.test or not set(people) & set(NEW), 'new people are for the one test'
+    assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
+    done, new = set(), not os.path.exists(a.out)
+    if not new:
+        with open(a.out) as f:
+            done = {(r['body'], r['way'], int(r['person'])) for r in csv.DictReader(f)}
+    jobs = [j for p in people for b in a.bodies.split(';') for w in a.ways.split(';') for j in [(b, w, p)] if j not in done]
+    with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=8) as pool:
+        w = csv.DictWriter(f, FIELDS, restval='')
+        if new:
+            w.writeheader()
+        for r in pool.imap_unordered(episode, jobs):
+            w.writerow(r)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()
