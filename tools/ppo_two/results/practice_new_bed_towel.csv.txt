@@ -1,0 +1,27 @@
+[
+ {
+  "time": "2026-12-25 12:06:07 +0000",
+  "commit": "614c6958a9708462ddd5d07bab80dfef77157f20",
+  "changed": [
+   "338 files: trial merge of this branch with card-389-final, not on GitHub (list shortened by hand)"
+  ],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [
+   "code is not committed: 338 files: trial merge of this branch with card-389-final, not on GitHub (list shortened by hand)"
+  ],
+  "task": "towel",
+  "sizes": "usual",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired;follows, looks;rl=/home/claude/assistive-gym-mujoco/tools/ppo_two/policies/towel.npz",
+  "people": "446000-446034",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

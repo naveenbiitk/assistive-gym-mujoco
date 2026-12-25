@@ -120,7 +120,7 @@ What made the difference, on practice people:
 
 - **It can say:** with the same senses, one training of about 1.2 million steps gives a towel policy that is good for 206 of 300 (69 %), as good as our script on the lower legs and far behind it on the chest; it transfers in part to a blanket.
 - **It can not say that PPO cannot do these tasks.** One training led to each number, on one small computer, and the blanket was still getting better slowly when time was up. The rule for the final test is three trainings for every learned method, all reported.
-- **It is not the number for the final table yet.** The final test uses a newer bed (`--scene final`, card 433: the mattress gives way, the robots stand 6 cm clear, the bed goes down for high bodies, the chest's towel is cut out at the neck). These policies learned on the older bed. @@FINAL@@
+- **It is not the number for the final table yet.** The final test uses a newer bed (`--scene final`, card 433: the mattress gives way, the robots stand 6 cm clear, the bed goes down for high bodies, the chest's towel is cut out at the neck). These policies learned on the older bed. I looked at what that does on 35 practice people, with a trial merge of this branch and `card-389-final` that is not on GitHub (these are not test numbers, and some of these people were used to choose the policies). The towel is good for 54 of 105 runs (chest 12, middle 18, lower legs 24 of 35 each), the script for 99, the simple controller for 86. The blanket is good for 17 of 35 people, the script for 35, the simple controller for 33. So the distance to the script stays or grows, and the training has to go on in the new bed.
 - **Help that has to be named beside the number:** the reward uses numbers that only the simulator knows (force, cover); in training the part that guesses how a run will end sees the forces; left and right are exchanged. For the bib, eight of the twelve trainings also began most practice runs part of the way along our script's path. That did not help, and those policies are not tested.
 
 **A correction to the plan:** it says that the policy never senses a force. It does feel the pull at its own two hands, like the taught network of card 401 and the simple controller `gives way`. It does not feel the force on the person.
@@ -130,5 +130,5 @@ What made the difference, on practice people:
 `ASSISTIVE_FRICTION=true ASSISTIVE_BODY=real python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task towel --methods "script;follows, looks;rl=tools/ppo_two/policies/towel.npz" --people 544000-544099 --out rows.csv`
 
 - The trainings: [recipe.sh](recipe.sh), code in `tools/compare/rl.py` and `tools/compare/rl_two.py`. A second training gives another policy.
-- The tables: `python -m tools.ppo_two.report tools/ppo_two/results/*.csv`. Practice looks: `tools.ppo_two.look`.
-- Rows: `tools/ppo_two/results/`. Beside each file a `.txt` says which commit and machine made it.
+- The tables: `python -m tools.ppo_two.report tools/ppo_two/results/{towel,blanket,bib}.csv`. Practice looks: `tools.ppo_two.look`.
+- Rows: `tools/ppo_two/results/` (`practice_new_bed_*` are the practice runs on the newer bed). Beside each file a `.txt` says which commit and machine made it.

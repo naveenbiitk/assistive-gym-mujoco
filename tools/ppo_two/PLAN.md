@@ -31,7 +31,7 @@ What I expect from the practice runs: the towel passes mark 1 and misses mark 2 
 One cloud computer, 4 cores, no graphics card, 24 and 25 December 2026. 36 trainings were started, most of them stopped early because they did not learn or because I found a fault: 15 for the towel (2.24 million steps, 29,900 practice runs,
 11.6 hours), 9 for the blanket (0.84 million, 11,600 runs, 11.5 hours), 12 for the bib (0.81 million, 10,300 runs, 10.4 hours), often two side by side. [recipe.sh](recipe.sh) has the ones that led to the three files.
 
-- **Senses:** the same as the other methods', and as those of the taught network of card 401. The policy never senses a force.
+- **Senses:** the same as the other methods', and as those of the taught network of card 401. The policy never senses the force on the person. *(Corrected after the test. The plan said "never senses a force", but it does feel the pull at its own two hands, as the others do.)*
 - **Orders:** seven numbers every 0.1 s: for each hand its speed along the bed, sideways and up, and when to let go. The hands open after 10 orders to let go on end (bib: 5).
 - **Reward, in training only:** nearer to the right place, less for pressing over 5 N, for touching the person, the bed or the other robot, and a gain or a loss at the end.
 - **Help in training only:** the part that guesses how a run will end (the critic) also got the forces; each step also counted with left and right exchanged; the places and postures that went worst were practised most.
