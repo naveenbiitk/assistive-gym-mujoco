@@ -282,6 +282,7 @@ def main():
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
     a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
+    a.add_argument('--adapt', action='store_true', help='with --brake: the learning rate goes down when the brake stops a round\'s learning before its last epoch and up when the policy moved less than half as far, at most to --rate. Else a few large steps on noisy numbers use up what the brake allows')
     a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
     a.add_argument('--most', type=float, help='two robots: the chance tries of the hands\' moves never get larger than this')
     a.add_argument('--spread', type=float, help='two robots: size of the chance tries of the hands\' moves at the start (not given: 0.5)')
@@ -386,6 +387,17 @@ def main():
             callback.on_rollout_end()
             return True
 
+        def train(self):
+            if not a.adapt:
+                return super().train()
+            self.rate = getattr(self, 'rate', None) or (again or {}).get('rate') or a.rate
+            self.lr_schedule, before = lambda _: self.rate, learned(self)
+            super().train()
+            part = (learned(self) - before) / (a.epochs * self.rollout_buffer.buffer_size * self.rollout_buffer.n_envs / a.batch)
+            moved = float(self.logger.name_to_value.get('train/approx_kl', 0.0))
+            if self.num_timesteps >= a.warm:
+                self.rate = float(np.clip(self.rate * (max(0.6, part) if part < 0.95 else 1.15 if moved < a.brake / 2 else 1.0), 1e-6, a.rate))
+
     envs = Processes()
     envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=a.gamma)
     envs.gamma = a.gamma
@@ -423,7 +435,7 @@ def main():
                        now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
                        each={k: round(np.mean(v), 2) for k in sorted({e['robot'] for e in self.ends[-1200:]}) if (v := [e['good'] for e in self.ends[-1200:] if e['robot'] == k][-100:])},
                        poses=[round(np.mean(v), 2) if (v := [e['good'] for e in self.ends[-1500:] if e.get('pose') == k][-60:]) else 0 for k in range(7)],
-                       learned=learned(self.model), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
+                       learned=learned(self.model), rate=getattr(self.model, 'rate', a.rate), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
