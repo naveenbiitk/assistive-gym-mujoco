@@ -16,13 +16,13 @@ from tools.gown.scene import Arm, up_the_arm
 from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
 
 V = dict(pose='level', wrong=0.02, start=0.22, side=0.30, near=0.05, before_feet=0.35, yaw=0.8, into=0.07, speed=0.09, rise=0.03, aside=0.5, inwards=0.1, inner=0.02, end=-0.015, entry=0.045, gap=0.003, back_turn=0.2, before=0.07, turn=0.11, soft=5.0, hard=9.0, together=0.05, lead=0.08, vmax=0.25, wmax=1.0,
-         tab=0.0, back=0.075, high=0.115, vlock=0.10, tie=60.0, limit=60.0, patience=3.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.12, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, front=0.0, lock=1.0, hoop=1.0, stir=0.007, stir_hz=1.2, stir_lock=0.0, elbow=0.5,
-         turns=0.0, bite=0.06, inch=0.02, slow=0.6, tries=4, freeze=1.0, relax=0.03, loose=0.12, more_back=0.015, follow=0.0, follow_most=0.03, hangs=3.2, fine=2, even=0.002, even_most=0.04, room=0.0, over_shoulder=0.035, above=0.03, lean=0.4, further=0.4, less=1.5, unhoop=0.15, least=0.12, yield_=0.002, notch_after=1.2, draw_back=0.10, lift=0.0, raised=0.1, out=1.3, reflex=0.03, vout_near=0.05, stir_to=0.12, spread=0.0, spread_most=0.45, elastic=2.0, slack=0.5, lead_hands=0.3, stuck=2.0, again=3, undo=0.05, stir_again=0.015, enough=0.5)
+         tab=0.0, back=0.075, high=0.115, vlock=0.10, tie=60.0, limit=60.0, patience=3.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.06, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, front=0.0, lock=1.0, hoop=1.0, stir=0.007, stir_hz=1.2, stir_lock=0.0, elbow=0.5,
+         turns=0.0, bite=0.06, inch=0.02, slow=0.6, tries=4, freeze=1.0, relax=0.03, loose=0.12, more_back=0.015, follow=0.0, follow_most=0.03, hangs=3.2, fine=2, even=0.002, even_most=0.04, room=0.0, over_shoulder=0.035, above=0.03, lean=0.4, further=0.4, less=1.5, unhoop=0.15, least=0.12, yield_=0.002, notch_after=1.2, draw_back=0.0, lift=0.0, raised=0.1, out=1.3, reflex=0.03, vout_near=0.05, stir_to=0.12, spread=0.0, spread_most=0.45, elastic=2.0, slack=0.5, lead_hands=0.3, stuck=2.0, again=3, undo=0.05, stir_again=0.015, enough=0.5, less_again=1.0, limp=0.25, quick=1.0, wout=0.4, taut=0.8)
 # turns: 1: the two hoops take turns, ``bite`` m at a time, and step back by ``inch`` m, so that a sleeve no longer drags on its arm while the other one goes (card #405); slow, tries: s without getting on, and bites in vain, after which a hoop gives up; freeze: 1: between two looks (0.1 s) the tools stand still as soon as the press is over ``hard``;
 # relax: m that both hoops go back before the lock is closed; loose: share of the way to the lock that the tips go back when the gown presses too hard, so that the cloth can slide; more_back: m that the hoops go back too when that happens early on; follow: m per N and 0.1 s that a hoop moves across its arm the way its sleeve pulls it,
 # so that the arm comes to its middle whatever was told, at most follow_most; hangs: N that the gown weighs on each tool; fine: 2: physics steps half as long;
 # even: m per N and 0.1 s that the place where the tips meet moves the way the gown pulls both tools together, so that neither shoulder carries more than the other, at most even_most; room: m kept free over the shoulder under each clamp, by what the tool knows (card #405); over_shoulder: m, the clamps' height above a thick shoulder at the end of the way;
-# yield_: m per N and 0.1 s that a tool moves away from where it touches the person while the lock is closed, its tip staying on its way (card #405); elbow: rad that the clamps point outwards on the way over the elbow and up; stir_lock: m, the hoops go round in small circles while the lock is closed, too; least: share of the upper arm that both armholes must have reached before the lock is closed, which takes them further up; unhoop: share of the way to the lock at which the hoop's rods open, so that the armhole can follow the clamp over the shoulder; lean: rad that the hoop's top leans over the shoulder while the lock is closed, its lower end staying in the armpit; further: rad that it leans once its rods are open; less: N that both limits are lower while the hoops go up the arms, where the press changes fastest; above: m that the right tab stays above the left one until two notches lie over each other; notch_after: s without getting nearer after which the next looser notch is tried, as it is each time the gown presses too hard; draw_back, lift, raised, out: leaving, the clamps rise (m; raised: rad, by their own motor: the hoop's lower end is just under the arm, so the whole tool cannot rise), go back along themselves and swing outwards (rad), away from the head (card #405); vout, vout_near: m/s, the second until the clamp has gone back; reflex: m/s per N that a leaving tool goes back at once from where it touches the person (card #405); stir_to: m past the elbow up to which the hoops go round in small circles; spread: m that the left hoop has to be past the finger tips before the right one leaves its place; until then the right one stays so far out that the gown's front is stretched out between them, or it hangs in the left hand's way; spread_most: m, at most so far out; elastic: N that the tabs draw with, as the clamps hold them stretched, 0: tabs that don't stretch; slack: their length without a pull, as a share of that; lead_hands: m, the same as lead until the right hand is through, too; stuck, again, undo, stir_again: after so many s without getting on both hoops go back by ``undo`` m and come again, going round in circles of this size (m), at most so many times in a row, and not once both armholes are ``enough`` of the upper arm up
+# yield_: m per N and 0.1 s that a tool moves away from where it touches the person while the lock is closed, its tip staying on its way (card #405); elbow: rad that the clamps point outwards on the way over the elbow and up; stir_lock: m, the hoops go round in small circles while the lock is closed, too; least: share of the upper arm that both armholes must have reached before the lock is closed, which takes them further up; unhoop: share of the way to the lock at which the hoop's rods open, so that the armhole can follow the clamp over the shoulder; lean: rad that the hoop's top leans over the shoulder while the lock is closed, its lower end staying in the armpit; further: rad that it leans once its rods are open; less: N that both limits are lower while the hoops go up the arms, where the press changes fastest; above: m that the right tab stays above the left one until two notches lie over each other; notch_after: s without getting nearer after which the next looser notch is tried, as it is each time the gown presses too hard; draw_back, lift, raised, out: leaving, the clamps rise (m; raised: rad, by their own motor: the hoop's lower end is just under the arm, so the whole tool cannot rise), go back along themselves and swing outwards (rad), away from the head (card #405); taut: the hoops start this far apart, as a share of the gown's front, so that it hangs between them; vout, vout_near, wout: m/s and rad/s, the second while the hoop swings out from under the arm; reflex: m/s per N that a leaving tool goes back at once from where it touches the person (card #405); stir_to: m past the elbow up to which the hoops go round in small circles; spread: m that the left hoop has to be past the finger tips before the right one leaves its place; until then the right one stays so far out that the gown's front is stretched out between them, or it hangs in the left hand's way; spread_most: m, at most so far out; elastic: N that the tabs draw with, as the clamps hold them stretched, 0: tabs that don't stretch; slack: their length without a pull, as a share of that; lead_hands: m, the same as lead until the right hand is through, too; stuck, again, undo, stir_again: after so many s without getting on both hoops go back by ``undo`` m and come again, going round in circles of this size (m), at most so many times in a row, and not once both armholes are ``enough`` of the upper arm up; less_again: N that the limits are lower still from then on; limp: how stiff a robot's joints are while the tools leave, as a share of what they are before; quick: 1: conjugate gradients in place of Newton's method, to the same tolerance
 # yaw: rad that the hoop looks outwards until the hand is in it, so that the back half of the gown is not in the hand's way, and straight again ``into`` m further
 # aside: rad that the clamps point outwards until the hand is through, so that the gown's back hangs beside the arm and not across it; inwards: and inwards at the end of the arm, as the front's neck is no wider than that; inwards: rad that they point inwards at the end of the way; inner: m, the hoop's middle this much towards the person's middle, as its other half is open; entry, end: the same while the hand goes in and at the shoulder, where the hoop's lower end must clear the chest
 # before_feet: m from the finger tips to where the gown hangs at first; start: m in front of the finger tips; side: m that the hoops are too far out there: the hands come from the gown's middle, past its open back, and only ``near`` m before the hoop's plane into the hoop; speed: m/s along the arm; rise: m, the hoop's middle above the arm's line at the shoulder; gap: m, the hoop ends this far in front of the shoulder, whose thickness a tape measure gives; back_turn: rad that it is turned then, its outer side to the back, so that its open ends stay clear of the chest; before, turn: it turns from this far before the
@@ -90,6 +90,8 @@ class Dresser:
         assert e.gender == self.gender, 'sex drawn otherwise'
         del seeding
         self.g, self.m, self.d = e.gown, e.sim.model, e.sim.data
+        if v['quick']:                                       # the same equations to the same tolerance, solved another way: with this many points a step takes two thirds of the time
+            self.m.opt.solver, self.m.opt.iterations = mujoco.mjtSolver.mjSOL_CG, 1000
         for name, q in rest.items():
             a = int(self.m.joint(name).qposadr[0])
             self.d.qpos[a:a + len(q)] = q
@@ -139,7 +141,7 @@ class Dresser:
     def path(self, s):
         """Places of the hoop's middle along the arm (the fourth is the elbow), how far each is, and the arm."""
         v, a = self.v, self.arm(s)
-        out = min(v['side'], max(0.0, 0.98 * HALF * self.front - abs(a.tip[0])))      # no further apart than the gown's front is wide
+        out = min(v['side'], max(0.0, v['taut'] * HALF * self.front - abs(a.tip[0])))      # no further apart than the gown's front is wide
         if v['spread'] and s == 'right':
             if self.phase in ('to the hands', 'up the arms') and self.waiting:
                 self.far_out = float(np.clip(1.9 * HALF * self.front - self.p['left'][0] - abs(a.tip[0]), out, v['spread_most']))
@@ -287,7 +289,8 @@ class Dresser:
     def move(self):
         """Every physics step: each tool goes towards its goal, no faster than it may."""
         dt = self.env.sim.timestep
-        if self.v['freeze'] and self.phase in ('up the arms', 'relax', 'lock') and not self.backing and self.latest > self.v['hard'] - self.v['less'] * (self.phase == 'up the arms'):
+        w = self.v['wout' if self.phase == 'let go' else 'wmax'] * dt
+        if self.v['freeze'] and self.phase in ('up the arms', 'relax', 'lock') and not self.backing and self.latest > self.v['hard'] - self.easier():
             return self.drive()
         felt = self.pushed() if self.v['reflex'] and self.phase == 'let go' and self.by[0] > 1 else dict.fromkeys(SIDES, np.zeros(3))
         for s in SIDES:
@@ -299,11 +302,15 @@ class Dresser:
                     continue
                 self.p[s] = at + capped(self.p[s] - at, 0.01)
             self.p[s] = self.p[s] + capped(p - self.p[s], self.v['vmax'] * dt)
-            self.R[s] = turned(self.R[s], capped(rotvec(R @ self.R[s].T), self.v['wmax'] * dt))
-            self.swing[s] += float(np.clip(a - self.swing[s], -self.v['wmax'] * dt, self.v['wmax'] * dt))
+            self.R[s] = turned(self.R[s], capped(rotvec(R @ self.R[s].T), w))
+            self.swing[s] += float(np.clip(a - self.swing[s], -w, w))
             self.d.ctrl[self.g.motor[s]] = self.swing[s]
-            self.d.ctrl[self.g.raiser[s]] += np.clip(self.tilt - self.d.ctrl[self.g.raiser[s]], -self.v['wmax'] * dt, self.v['wmax'] * dt)
+            self.d.ctrl[self.g.raiser[s]] += np.clip(self.tilt - self.d.ctrl[self.g.raiser[s]], -w, w)
         self.drive()
+
+    def stay(self, s):
+        """The tool is asked to be where it is. While it held the gown, the gown pulled it aside; or it would spring back when the gripper opens."""
+        self.p[s], self.R[s] = self.g.pose(s)
 
     def drive(self):
         for s in SIDES:
@@ -344,9 +351,13 @@ class Dresser:
         k = (d.efc_type == int(mujoco.mjtConstraint.mjCNSTR_EQUALITY)) & np.isin(d.efc_id, self.g.grips[s])
         return -d.efc_force[k].reshape(-1, 3).sum(axis=0) if k.any() else np.zeros(3)
 
+    def easier(self):
+        """How much lower the limits are now (N): on the way up the arms, and more so once a sleeve has stuck there, as it comes free with a jerk."""
+        return (self.v['less'] + self.v['less_again'] * (self.tried > 0)) * (self.phase == 'up the arms')
+
     def pace(self):
         v = self.v
-        less = v['less'] * (self.phase == 'up the arms')
+        less = self.easier()
         return float(np.clip((v['hard'] - less - self.now) / (v['hard'] - v['soft']), -0.3, 1))
 
     def behind(self, s):
@@ -560,6 +571,7 @@ class Dresser:
     def leave(self):
         v, self.phase = self.v, 'let go'
         for s in SIDES:
+            self.stay(s)
             self.g.let_go(s)
         for k in range(3):
             for s in SIDES:
@@ -574,7 +586,7 @@ class Dresser:
             v['vmax'] = v['vout_near'] if k < 2 else v['vout']
             for s in SIDES:
                 self.goal[s] = way[s][k]
-            for _ in range(50):
+            for _ in range(100):
                 self.step()
                 if max(self.behind(s) for s in SIDES) < 0.03:
                     break

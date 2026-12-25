@@ -10,14 +10,14 @@ from scipy.spatial import cKDTree
 
 from assistive_mujoco.core.scene import attach_asset, freeze_joints
 from assistive_mujoco.envs.agents.sawyer import Sawyer
-from tools.cotton_gown.dress import Dresser, rotvec, turned
+from tools.cotton_gown.dress import Dresser, capped, rotvec, turned
 from tools.cotton_gown.scene import OUT, SIDES, STEM, UP, quat
 from tools.gown.robots import DAMP, JOINTS, LINKS, N, SPEED, STIFF, ArmDresser as Older
 
 GRIPPER, GRIPPER_KG = 0.12, 0.45                             # m, kg: what stands between flange and stem
 TORQUE = [40.0, 40.0, 20.0, 20.0, 6.0, 6.0, 4.0]             # N m, the most a joint may push: half or less of what the real arm can (80, 80, 40, 40, 9, 9, 9)
 STAND = ((0.75, 1.45), (-1.1, 0.4), (0.55, 1.15), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
-WAY = dict(clear=0.10, tries=60, keep=0.3, enough=1.0)                    # keep: how firmly the joint left over follows the plan; enough: with less than this score it goes on looking, up to six times as long
+WAY = dict(clear=0.10, tries=60, keep=0.3, enough=1.0, hold=1.0)          # hold: 1/s, how fast an arm that the gown pulls aside comes back to where it should be; keep: how firmly the joint left over follows the plan; enough: with less than this score it goes on looking, up to six times as long
 
 
 def arm_spec():
@@ -175,12 +175,14 @@ class ArmDresser(Dresser):
             if fair and (count >= self.armway['tries'] or k >= 40 * self.armway['tries']) or count >= 6 * self.armway['tries']:
                 break
             p = np.array([UP[s] * rng.uniform(*xs), rng.uniform(*ys), rng.uniform(*zs)])
-            yaw = np.arctan2(*(way[mid][0] - p)[[1, 0]]) + rng.uniform(-away, away)
+            yaw, q = np.arctan2(*(way[mid][0] - p)[[1, 0]]) + rng.uniform(-away, away), rng.uniform(model.lo, model.hi)
+            if best is not None and k % 2:                   # every other one near the best so far
+                p, yaw, q = best[1] + rng.normal(size=3) * 0.08, best[6] + rng.normal() * 0.2, best[7] + rng.normal(size=7) * 0.1
+                p = np.clip(p, *np.sort([[UP[s] * xs[0], ys[0], zs[0]], [UP[s] * xs[1], ys[1], zs[1]]], axis=0))
             R = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
             goals = [((q - p) @ R, R.T @ Q) for q, Q in way]
             around = self.seen_from((p, R), shape)
-            q = rng.uniform(model.lo, model.hi)
-            for k in range(40):
+            for _ in range(40):
                 q, e, t, near = model.turn(q, *goals[mid], around, np.full(7, 0.3), 0.6)
                 if e < 0.004 and t < 0.02:
                     break
@@ -206,7 +208,7 @@ class ArmDresser(Dresser):
             else:
                 score = min(room, 0.12) / 0.12 + 0.5 * min(margin, 0.3) / 0.3 - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
                 if best is None or score > best[0]:
-                    best = (score, p, R, first, dict(score=round(score, 2), room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count), (goals, plan))
+                    best = (score, p, R, first, dict(score=round(score, 2), room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count), (goals, plan), yaw, half)
                 if score > 1.45:
                     break
         if best is None:
@@ -253,6 +255,19 @@ class ArmDresser(Dresser):
         r['along'] = i
         return (1 - x) * r['plan'][i] + x * r['plan'][i + 1]
 
+    def stay(self, s):
+        super().stay(s)
+        self.robot[s]['now'] = self.d.qpos[self.robot[s]['q']].copy()
+
+    def leave(self):
+        """Nothing has to be carried any more: the joints get softer, so that a tool that catches on the arm gives way."""
+        for s in SIDES:
+            u, x = self.robot[s]['u'], self.v['limp']
+            self.m.actuator_gainprm[u, 0] *= x
+            self.m.actuator_biasprm[u, 1] *= x
+            self.m.actuator_biasprm[u, 2] *= x ** 0.5
+        super().leave()
+
     def drive(self):
         self.ticks += 1
         if self.ticks % 5 == 0:
@@ -260,7 +275,11 @@ class ArmDresser(Dresser):
             self.seen = {s: self.seen_from((self.robot[s]['p'], self.robot[s]['R']), shape) for s in SIDES}
         for s in SIDES:
             r = self.robot[s]
-            p, R = (self.p[s] - r['p']) @ r['R'], r['R'].T @ self.R[s]
+            if self.phase in ('let go', 'alone'):
+                r['held'] = np.zeros(3)
+            elif self.latest < self.v['soft']:
+                r['held'] = capped(r.get('held', np.zeros(3)) + self.armway['hold'] * self.env.sim.timestep * (self.p[s] - self.g.pose(s)[0]), 0.03)
+            p, R = (self.p[s] + r.get('held', 0) - r['p']) @ r['R'], r['R'].T @ self.R[s]
             if 'want' not in r or self.ticks % 5 == 0:
                 r['want'] = self.like(s, p, R)
             r['now'], r['miss'], r['bend'], near = self.model.turn(r['now'], p, R, self.seen[s], SPEED * self.env.sim.timestep, like=r['want'])

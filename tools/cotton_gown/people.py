@@ -72,6 +72,11 @@ class Scene(GownEnv):
                 for x in b.geoms:
                     if x.contype or x.conaffinity:
                         x.contype |= 4                          # the cloth feels them
+        spare = [x for b in spec.bodies if b.name.startswith('robot/') for x in b.geoms]
+        assert spare
+        for x in spare:                                         # the scene's own robot isn't used, and stands where the left arm of ours works
+            x.contype = x.conaffinity = 0
+            x.rgba = [0, 0, 0, 0]
 
     def _resolve_ids(self):
         super(GownEnv, self)._resolve_ids()
