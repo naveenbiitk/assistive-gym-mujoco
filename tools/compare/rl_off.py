@@ -9,7 +9,9 @@ It gets what the script gets: the arm 2 cm wrong, the sleeve, the force of the c
 Reward, in training only: the way the sleeve has come towards the finger tips, before it holds an edge the way of the hand to the nearest one, less for more than 5 N; over 10 N the run ends with
 a loss, with the arm out it ends with a gain.
 
-To make a start takes about 200 steps, so each is used AGAIN times (``Kept``), with another measuring error each time.
+Card 446: ``--sizes real --step 0.005`` trains on bodies as thick as US adults have them, from the start of the common command for them (``--start today``).
+
+To make a start takes about 200 steps, so each is used AGAIN times (``Kept``), with real sizes REAL_AGAIN times, with another measuring error each time.
 """
 import os
 
@@ -17,12 +19,36 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
-from tools.compare.rl import FAR, layers, strain
+from tools.compare.rl import FAR, SleeveOn, layers, real, strain
 from tools.dressing_path.run import ROBOTS
 
-SEES, DOES, PEOPLE, AGAIN = 71, 4, 570000, 8
+SEES, DOES, PEOPLE, AGAIN, REAL_AGAIN = 71, 4, 570000, 8, 16              # real sizes: beside a thick person it takes the robot 10 to 150 s to find its start
 STEPS, REACH, OPENS = 300, 0.085, -0.8                                  # 0.1 s; m, the script's hand is 8.1 cm from the edge it closes on; the fingers open only on a clear order
 CHANGED = ('body_mass', 'body_invweight0', 'dof_invweight0', 'eq_data', 'body_pos', 'body_quat')
+
+
+class Taken(BaseException):
+    """The sleeve is on and the arm has moved: here a policy takes over. Not an Exception, so that no run on the way here makes a missed run of it."""
+
+
+def begin_real(robot, arm, person):
+    """(scene, teacher) of a person with real sizes where the script would begin to take the sleeve off, on the start of the common command for them."""
+    from tools.compare.others import ARMS, OFF
+    from tools.compare.sizes import scene
+    from tools.sleeve_off import run as off
+    from tools.thick_bodies import off as thick
+    assert (robot, arm) == (ROBOTS[person % 5], ARMS[person // 5 % 4])
+
+    def here(u, t, go, **kw):
+        raise Taken(u, t)
+    script, off.undress = off.undress, here
+    try:
+        r = thick.episode((None, 'new2|', person), cond=scene(robot, 'nominal', person), text=OFF + '|wrong=0.02')
+    except Taken as x:
+        return x.args
+    finally:
+        off.undress = script
+    raise RuntimeError(r['error'] or 'the sleeve was not on')
 
 
 class Kept:
@@ -134,15 +160,26 @@ def along(u):
 
 class SleeveOff(gym.Env):
     def __init__(self, number, first=PEOPLE, n=0):
-        self.robot, self.number, self.first, self.n, self.kept = ROBOTS[number % 5], number, first, n, None
+        self.robot, self.number, self.first, self.n, self.kept, self.uses = ROBOTS[number % 5], number, first, n, None, REAL_AGAIN if real() else AGAIN
+        if real():                                                      # as for sleeve on (card 417)
+            from assistive_mujoco.envs.dressing import DressingEnv
+            DressingEnv.ik_max_restarts = 30
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (DOES,), np.float32), gym.spaces.Box(-np.inf, np.inf, (SEES,), np.float32)
 
     def make(self, person):
         """The sleeve on the arm of this person, and all of it kept; None if the sleeve is not on or something presses already."""
         from tools.compare.others import ARMS
+        from tools.dressing_path.ring import ring_up
         from tools.sleeve_off import run as off
         self.kept, row = None, {}
         try:
+            if real():                                                  # every person is a scene of their own
+                self.u = None
+                SleeveOn.forget()
+                u, self.teacher = begin_real(self.robot, ARMS[person // 5 % 4], person)
+                if ring_up(u)[0] >= 0.4 and u.cloth_force_newtons + u.robot_force_newtons <= 5:
+                    self.u, self.kept = u, Kept(u, self.teacher)
+                return
             u = off.scene(self.robot, 'nominal')
             u.told_wrong = None
             if getattr(u.sleeve, 'top_eq', None):
@@ -155,8 +192,8 @@ class SleeveOff(gym.Env):
             print('no start', self.robot, person, str(x)[:80], flush=True)
 
     def reset(self, *, seed=None, options=None):
-        for _ in range(60 * AGAIN):
-            again, person = self.n % AGAIN, self.first + 1000 * self.number + 5 * (self.n // AGAIN % 200) + self.number % 5
+        for _ in range(60 * self.uses):
+            again, person = self.n % self.uses, self.first + 1000 * self.number + 5 * (self.n // self.uses % 200) + self.number % 5
             self.n += 1
             if again and self.kept is None:                             # this person had no start, or the training was just started again
                 continue

@@ -88,12 +88,18 @@ def sleeve_off(robot, arm, name, person):
     from tools.compare.sizes import scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
-    simple, change, way = split('sleeve off', name)
+    policy = None
+    if name.startswith('rl='):                                          # card 446: a policy leads the hand from here on
+        from tools.compare.rl_off import undress
+        policy = undress(name[3:])
+    simple, change, way = (None, '', OFF + '|wrong=0.02') if policy else split('sleeve off', name)
     script, cond = off.undress, scene(robot, 'nominal', person)
     if simple in ('fixed', 'follows', 'gives way'):
         off.undress = lambda u, t, go, **kw: sleeves.pull_off(u, t, go, person, numbers('sleeve off', simple, change), simple)
     elif simple == 'nothing':
         off.undress = lambda u, t, go, **kw: _nothing(u, t, go, off.STEPS)
+    elif policy:
+        off.undress = lambda u, t, go, **kw: policy(u, t, go, robot)
     try:
         return thick.episode((None, 'new2 ideal|' if simple == 'ideal' else 'new2|', person), cond=cond, text=way or OFF)
     finally:
@@ -106,9 +112,8 @@ def episode(job):
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
     run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith('rl=') else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith('rl='):                                      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+        if name.startswith('rl=') and os.environ.get('ASSISTIVE_START') != 'today':      # card 431: a policy leads the hand from where the script begins to take the sleeve off
             from tools.compare.rl_off import undress
-            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
             script, hand = run.undress, undress(name[3:])
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
