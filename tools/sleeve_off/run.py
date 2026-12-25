@@ -393,8 +393,8 @@ def episode(job, watch=None):
         def go(action):
             nonlocal most, least, steps
             _, _, _, _, info = u.step(np.clip(action, -1, 1))
-            most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
-            part[teacher.phase] = max(part[teacher.phase], info['total_force_on_human_newtons'])
+            most, steps = np.maximum(most, info['largest_forces_newtons']), steps + 1
+            part[teacher.phase] = max(part[teacher.phase], info['largest_forces_newtons'][0])
             if watch:
                 watch(u)
             least = min(least, rings(u))

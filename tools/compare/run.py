@@ -35,6 +35,9 @@ def one(job):
     from tools.compare import others, sizes, sleeve
     t = time.time()
     sizes.finer(os.environ.get('ASSISTIVE_STEP'))
+    if job[0] not in ('bib', 'blanket', 'towel'):                       # those three read the largest force at every physics step by themselves; the sleeves read it every 0.1 s until card 389
+        from assistive_mujoco.envs.dressing import DressingEnv
+        DressingEnv.EVERY_PHYSICS_STEP = True
     if job[0] in others.TASKS:
         r = others.episode(job)
     elif job[2] == others.CAMERA:

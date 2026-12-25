@@ -62,7 +62,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 
 Exactly one of these words fits every result; `tools/compare/analysis.py` chooses it.
 
-**The largest force** is read every 0.1 s in both sleeves and at every physics step in bib, blanket and towel. Codex asked for the same everywhere; what the sleeves miss is being measured (card 389) and is settled before the plan is frozen.
+**The largest force** is read at every physics step in all five tasks. Until 24 December the common command read it only every 0.1 s in both sleeves (Codex found it). On 60 used people, usual body, that hid little: at 10 N 1 of 214 good runs of the script and PPO is lost, at 15 N 1 of 219; in the middle case the largest force is 0.06 to 0.4 N higher, at most 4.7 N. What a method feels is unchanged.
 
 **What 300 people can show** (5 % of people go the other way): a lead of 5 points in half of all tests, of 7 points in 8 of 10, of 10 points nearly always. So leads below 5 points are not claimed.
 
