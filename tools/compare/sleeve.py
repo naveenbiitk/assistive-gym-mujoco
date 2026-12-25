@@ -68,6 +68,9 @@ def method(name, u, way, person, robot=''):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.partition('|')[0] == 'way':                                 # card 434
+        from tools.compare.by_way import ByWay
+        return ByWay(u, person, name.partition('|')[2], WRONG)
     if name.startswith('rl='):
         from tools.compare.rl import Policy
         return Policy(name[3:], u, person, way, robot)
@@ -87,7 +90,8 @@ def start(robot, cond, person, name='script', body_of=None):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts.
     ``body_of``: with real sizes, the person whose thickness this one has (training: many runs with one body, because every body is a scene of its own)."""
     from tools.compare import sizes
-    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS, person, HAND)
+    arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
+    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else ''), person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])
