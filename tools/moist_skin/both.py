@@ -63,6 +63,13 @@ def main(paths, misses, by):
             for a, b in [(old, NEW[task]), *((m, NEW[task]) for m in dict.fromkeys(others))]:
                 if (a, s) in W and (b, s) in W:
                     print('   %-5s %s -> %s: %s' % (s, name(a), name(b), '; '.join('%s %s' % (n, pair(persons(W[a, s], k), persons(W[b, s], k))) for k, n in (('good', '10 N'), ('good15', '15 N')))))
+        if task == 'towel':
+            for (m, s), v in sorted(W.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+                print('   %-5s %s: %s' % (s, name(m), ', '.join('%s %s' % (c, ' / '.join(str(sum(int(r[k]) for (_, x), r in v.items() if x == c)) for k in ('good', 'good15')) + ' of %d' % sum(x == c for _, x in v)) for c in ('chest', 'middle', 'lower legs'))))
+            hips = lambda v: persons({k: r for k, r in v.items() if k[1] == 'middle'}, 'good')             # noqa: E731
+            for s in dict.fromkeys(s for _, s in W):
+                if (old, s) in W and (NEW[task], s) in W:
+                    print('   %-5s over the hips only, %s -> %s: %s' % (s, old, NEW[task], pair(hips(W[old, s]), hips(W[NEW[task], s]))))
         for m in dict.fromkeys(m for m, _ in W):
             if (m, 'dry') in W and (m, '0.65') in W:
                 print('   dry -> 0.65, %s: %s' % (name(m), pair(persons(W[m, 'dry'], 'good'), persons(W[m, '0.65'], 'good'))))
