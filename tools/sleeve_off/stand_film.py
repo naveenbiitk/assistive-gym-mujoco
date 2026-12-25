@@ -35,7 +35,7 @@ if __name__ == '__main__':
                 return
             force = u.cloth_force_newtons + u.robot_force_newtons
             most[0], k = max(most[0], force), n[0] - begun[0]
-            if k % EVERY:
+            if k % EVERY or k > 330:                                    # before, the robot goes on trying until its steps are over
                 return
             d, left = u.sim.data, off.rings(u)
             b = d.xpos[u.robot.base_id]
