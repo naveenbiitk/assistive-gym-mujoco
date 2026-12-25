@@ -135,23 +135,33 @@ class SleeveOn(gym.Env):
 
 def layers(w, seen):
     """The policy without torch: what it sees, made even, then three layers."""
-    x = np.clip((seen - w['mean']) / w['std'], -10, 10)
+    x = np.clip((seen[:len(w['mean'])] - w['mean']) / w['std'], -10, 10)
     for k in ('0', '1'):
         x = np.tanh(w['w' + k] @ x + w['b' + k])
     return w['w2'] @ x + w['b2']
 
 
-def runner(pipe, number, first):
+def make(task, number, workers, n=0, **pay):
+    if task == 'sleeve on':
+        return SleeveOn(number, n=n)
+    from tools.compare.rl_two import TwoHands
+    return TwoHands(task, number, workers, n, **pay)
+
+
+def runner(pipe, number, first, task, workers, keep, tame, pay):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
-    env = SleeveOn(number, n=first)
-    seen, new = env.reset()[0], True
+    env = make(task, number, workers, first, **pay)
+    sees, does = env.observation_space.shape[0], env.action_space.shape[0]
+    seen, new, chance, k = env.reset()[0], True, np.zeros(does), np.where(np.arange(does) < 6, keep, 0.0)
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
-        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, 62), np.float32), np.zeros((n, 3), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
+        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, sees), np.float32), np.zeros((n, does), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
         for i in range(n):
-            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(3)
+            chance = rng.standard_normal(does) if new else k * chance + np.sqrt(1 - k ** 2) * rng.standard_normal(does)
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * chance
             seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
+            R[i] -= tame * np.maximum(0, abs(A[i][:6]) - 1).sum()
             new = over or out
             if info:
                 ends.append(info['done'])
@@ -194,6 +204,30 @@ def main():
     a.add_argument('--threads', type=int, default=4)
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--save', type=int, default=500_000)
+    a.add_argument('--task', default='sleeve on', help='or towel, blanket, bib: rl_two.py')
+    a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
+    a.add_argument('--gamma', type=float, default=0.99)
+    a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
+    a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
+    a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
+    a.add_argument('--ahead', type=float, default=0.0, help='two robots: this share of the practice runs begins with the hands part of the way along the script\'s path; the log counts only the others as good')
+    a.add_argument('--knows', action='store_true', help='two robots: in training the guess of what is still to come also gets forces and distances that the policy never sees')
+    a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
+    a.add_argument('--hurry', type=float, default=0.005, help='two robots: cost of each step')
+    a.add_argument('--mirror', action='store_true', help='two robots: every step also counts with left and right exchanged')
+    a.add_argument('--limit', type=float, default=10.0, help='two robots: over this force (N) a practice run ends; under the 10 N of the rule it teaches some distance from them')
+    a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
+    a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
+    a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
+    a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
+    a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
+    a.add_argument('--spread', type=float, help='two robots: size of the chance tries of the hands\' moves at the start (not given: 0.5)')
+    a.add_argument('--on-end', type=int, default=1, help='two robots: the hands open when so many orders on end say so; then a single chance try does not end the run; 0, for the bib: when the straps have caught')
+    a.add_argument('--tame', type=float, default=0.0, help='cost of each order beyond what the hands can do (-1 to 1): without it the orders grow to where chance tries change nothing any more')
+    a.add_argument('--batch', type=int, default=1024)
+    a.add_argument('--epochs', type=int, default=8)
+    a.add_argument('--warm', type=int, default=0, help='so many steps the policy stays as it is and only the guess of what is still to come learns: for a policy that comes from another task or another reward')
+    a.add_argument('--open', type=float, default=-1.25, help='two robots: how far the seventh number starts from opening the hands')
     a = a.parse_args()
     import multiprocessing as mp
 
@@ -202,6 +236,9 @@ def main():
     from stable_baselines3.common.callbacks import BaseCallback
     from stable_baselines3.common.vec_env import VecEnv, VecNormalize
     torch.set_num_threads(a.threads)
+    extra = 0
+    if a.knows:
+        from tools.compare.rl_two import KNOWS as extra
     last, log = os.path.join(a.out, 'last.zip'), os.path.join(a.out, 'progress.jsonl')
     again = json.loads(open(log).readlines()[-1]) if os.path.exists(last) else None
     os.makedirs(a.out, exist_ok=again is not None)
@@ -210,10 +247,11 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            space, self.pipes = SleeveOn(0), []
+            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit) if a.task != 'sleeve on' else {}
+            space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, pay), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -252,9 +290,13 @@ def main():
                 env._update_reward(R[t])
                 R[t] = env.normalize_reward(R[t])
                 env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
+            if a.mirror:
+                (i, s), (j, z) = mirror
+                S, A, seen = np.concatenate([S, S[..., i] * s], 1), np.concatenate([A, A[..., j] * z], 1), [*seen, *(np.asarray(seen)[:, i] * s)]
+                R, N, new, cut = np.concatenate([R, R], 1), np.concatenate([N, N], 1), np.concatenate([new, new]), [*cut, *[[(t, x[i] * s) for t, x in c] for c in cut]]
             with torch.no_grad():
                 O = even(S)
-                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, 62), torch.as_tensor(A.reshape(-1, 3)))
+                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, O.shape[-1]), torch.as_tensor(A.reshape(-1, A.shape[-1])))
                 V, L, last = V.reshape(n, -1), L.reshape(n, -1), self.policy.predict_values(even(np.stack(seen)))
                 for k, c in enumerate(cut):                                                               # the time was out: what would still have come
                     for t, x in c:
@@ -262,8 +304,8 @@ def main():
             for t in range(n):
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
-            env.obs_rms.update(S.reshape(-1, 62))
-            self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
+            env.obs_rms.update(S.reshape(-1, S.shape[-1]))
+            self._last_obs, self._last_episode_starts = even(np.stack(seen[:a.workers])).numpy(), new[:a.workers]
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps
             callback.ends += [e for x in ends for e in x]
@@ -271,7 +313,7 @@ def main():
             return True
 
     envs = Processes()
-    envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=0.99)
+    envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=a.gamma)
 
     class Log(BaseCallback):
         def __init__(self):
@@ -286,10 +328,22 @@ def main():
         def _on_step(self):
             return True
 
+        def _on_rollout_start(self):
+            p = self.model.policy
+            for x in [*p.mlp_extractor.policy_net.parameters(), *p.action_net.parameters(), p.log_std]:
+                x.requires_grad_(self.num_timesteps >= a.warm)
+
         def _on_rollout_end(self):
-            last, n = self.ends[-300:], self.num_timesteps
+            if a.least:
+                with torch.no_grad():
+                    self.model.policy.log_std.clamp_(min=float(np.log(a.least)))
+            last, n = [e for e in self.ends[-3000:] if not e.get('helped')][-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
-                       at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3))
+                       at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
+                       now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
+                       each={k: round(np.mean(v), 2) for k in sorted({e['robot'] for e in self.ends[-1200:]}) if (v := [e['good'] for e in self.ends[-1200:] if e['robot'] == k][-100:])},
+                       poses=[round(np.mean(v), 2) if (v := [e['good'] for e in self.ends[-1500:] if e.get('pose') == k][-60:]) else 0 for k in range(7)],
+                       learned=learned(self.model), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
@@ -301,13 +355,34 @@ def main():
                 self.model.save(os.path.join(a.out, 'last_new.zip'))
                 os.replace(os.path.join(a.out, 'last_new.zip'), os.path.join(a.out, 'last.zip'))
 
+    def learned(model):
+        got = list(model.policy.optimizer.state.values())
+        return int(got[0]['step']) if got else 0
+
     def weights(model, envs):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
-        return dict(v, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
+        n = len(envs.obs_rms.mean) - extra
+        return dict(v, w0=v['w0'][:, :n], on_end=a.on_end, mean=envs.obs_rms.mean[:n].copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon)[:n])
 
-    model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    model.target_kl = a.brake
+    if a.mirror:
+        from stable_baselines3.common.buffers import RolloutBuffer
+        from tools.compare.rl_two import mirrored
+        mirror = mirrored(a.task, envs.observation_space.shape[0])
+        model.rollout_buffer = RolloutBuffer(model.n_steps, model.observation_space, model.action_space, device='cpu', gamma=model.gamma, gae_lambda=model.gae_lambda, n_envs=2 * a.workers)
+    if extra:                                                                                             # the policy never uses them
+        first_layer = model.policy.mlp_extractor.policy_net[0].weight
+        with torch.no_grad():
+            first_layer[:, -extra:] = 0
+        first_layer.register_hook(lambda g: torch.cat([g[:, :-extra], torch.zeros_like(g[:, -extra:])], 1))
+    if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
+        with torch.no_grad():
+            model.policy.action_net.bias[6] = a.open
+            if a.spread:
+                model.policy.log_std[:6] = float(np.log(a.spread))
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()

@@ -61,7 +61,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = TASKS[task]['methods']
     for m in methods:
-        assert m in ways or m in CLASSIC and (m != 'follows, looks' or task in ('blanket', 'towel')) or '|' in m or m.startswith('net=') and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
+        assert m in ways or m in CLASSIC and (m != 'follows, looks' or task in ('blanket', 'towel')) or '|' in m or m.startswith(('net=', 'rl=')) and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join([*ways, *CLASSIC]))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -75,6 +75,9 @@ def episode(job):
     if name.startswith('net='):                                         # a trained network moves the hands (two_hands.py), with the script's cloth and senses
         from tools.compare.two_hands import Pilot
         way, more = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
+    if name.startswith('rl='):                                          # learned by trial and error (rl_two.py)
+        from tools.compare.rl_two import Policy
+        way, more = t['methods']['script'], dict(pilot=Policy(name[3:], (task + ' ' + cond).strip()))
     if name.split('|')[0] in CLASSIC:
         r = classic(task, robot, cond, name, person)
     else:
