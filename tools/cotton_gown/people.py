@@ -16,7 +16,7 @@ from tools.gown.scene import GownEnv, both_arms
 from tools.hoop_off import sizes
 
 LOCKED = range(500000, 500300)
-SIZES, ROOM = (1.0, 1.2), 1.82                                  # times the usual armhole of 11 cm radius, and the armhole's radius over the arm's that is asked for (card #421)
+SIZES, ROOM = (1.0, 1.2), 2.2                                   # times the usual armhole of 11 cm radius, and the armhole's radius over the arm's that is asked for (card #421)
 
 
 class Person(VariantHuman):
@@ -52,7 +52,7 @@ def size_for(radius):
 
 class Scene(GownEnv):
     """What stays the same for everybody; ``scene_of`` makes one for each person."""
-    WHO, WIDE, FABRIC, ARMS = None, 1.0, 'cotton', None
+    WHO, WIDE, FRONT, FABRIC, ARMS = None, 1.0, None, 'cotton', None
 
     @classmethod
     def make_human(cls):
@@ -60,7 +60,7 @@ class Scene(GownEnv):
 
     @classmethod
     def add_task_objects(cls, spec):
-        g = CottonGown(cls.FABRIC, cls.WIDE)
+        g = CottonGown(cls.FABRIC, cls.WIDE, cls.FRONT)
         if cls.ARMS is None:
             g.add_hands(spec)
         else:
@@ -75,11 +75,11 @@ class Scene(GownEnv):
 
     def _resolve_ids(self):
         super(GownEnv, self)._resolve_ids()
-        self.gown = CottonGown(self.FABRIC, self.WIDE)
+        self.gown = CottonGown(self.FABRIC, self.WIDE, self.FRONT)
         self.gown.bind(self.sim)
 
 
-def scene_of(number, kind='usual', pose='level', wide=1.0, fabric='cotton', arms=None):
+def scene_of(number, kind='usual', pose='level', wide=1.0, fabric='cotton', arms=None, front=None):
     assert number not in LOCKED, 'locked for the final test'
-    name = 'Cotton_%d_%s_%s_%g' % (number, kind, pose, wide)
-    return type(name, (Scene,), dict(WHO=(number, kind, pose), WIDE=wide, FABRIC=fabric, ARMS=arms, __module__=__name__, __qualname__=name))
+    name = 'Cotton_%d_%s_%s_%g_%g' % (number, kind, pose, wide, front or wide)
+    return type(name, (Scene,), dict(WHO=(number, kind, pose), WIDE=wide, FRONT=front, FABRIC=fabric, ARMS=arms, __module__=__name__, __qualname__=name))

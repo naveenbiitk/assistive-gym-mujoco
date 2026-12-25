@@ -24,6 +24,7 @@ OVER, UNDER = 3, 1                                           # points of the arm
 HOOP_KG, STEM_KG, CLAMP_KG, MOTOR_KG = 0.110, 0.050, 0.060, 0.077      # as in cards #359, #420, #421
 SWING_NM, SWING_KP, SWING_KV = 3.0, 30.0, 1.5
 UP = {'left': 1.0, 'right': -1.0}
+PITCH = 0.35                                                 # rad that the clamp points upwards, so that the hoop can lean over the shoulder, as an armhole does, while the clamp stays level
 FAR = np.array([0.0, 0.0, 4.0])
 
 
@@ -36,8 +37,8 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0):
-        self.data = pattern.make(wide)
+    def __init__(self, fabric='cotton', wide=1.0, front=None):
+        self.data, self.front = pattern.make(wide, front), front or wide
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
         self.mass = np.zeros(len(self.vertices))
@@ -96,8 +97,8 @@ class CottonGown(Gown):
             rod = body.add_body(name=self.n('rod_%s_%s' % (side, s)), pos=[0, y, 0], gravcomp=1.0)
             for k in range(PIECES):
                 rod.add_geom(name=self.n('%s%d_%s' % (side, k, s)), type=capsule, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG / PIECES / 2, **cloth_feels)
-        clamp = body.add_body(name=self.n('clamp_' + s), pos=[0, 0, UP[s] * self.r], gravcomp=1.0)
-        j = clamp.add_joint(name=self.n('swing_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1.0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-1.6, 1.9])
+        clamp = body.add_body(name=self.n('clamp_' + s), pos=[0, 0, UP[s] * self.r], quat=[np.cos(PITCH / 2), UP[s] * np.sin(PITCH / 2), 0, 0], gravcomp=1.0)
+        j = clamp.add_joint(name=self.n('swing_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, UP[s] * np.sin(PITCH), np.cos(PITCH)], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-1.6, 1.9])
         j.armature = 2e-3
         for k in (-1, 1):                                     # two flat fingers side by side pinch the ridge of the seam from outside: they lie above the cloth and can leave upwards
             clamp.add_geom(name=self.n('finger%d_%s' % (k > 0, s)), type=box, pos=[0.007 * k, 0.5 * self.long + 0.01, 0.014 * UP[s]], size=[0.004, 0.5 * self.long - 0.005, 0.008], mass=CLAMP_KG / 2, **look)
@@ -194,6 +195,14 @@ class CottonGown(Gown):
         self.sim.data.eq_active[self.grips[side]] = 0
         self.weigh(self.hold[side])
 
+    def free_hoop(self, side):
+        """The hoop lets go of the next two points, from its lower end up; the clamp still holds the shoulder seam from the armhole's top to the corner. False when there is none left."""
+        ring = self.data['armhole_' + side][:, 0].astype(int)
+        free = [int(ring[j]) for j in (*range(pattern.AROUND // 2 + UNDER, 0, -1), *range(-OVER, 0)) if self.sim.data.eq_active[self.hold[side][int(ring[j])]]][:2]
+        self.sim.data.eq_active[[self.hold[side][k] for k in free]] = 0
+        self.weigh(free)
+        return bool(free)
+
     def weigh(self, points):
         """Points that nothing holds any more weigh what cloth weighs."""
         m = self.sim.model
@@ -274,6 +283,8 @@ def unfold(gown, seconds=4.0, step=0.01, hang=2.0, report=None):
 def opened(gown):
     """The stored state of ``unfold``, made when it is not there."""
     f = FILE % (gown.fabric.replace(' ', '_'), gown.wide)
+    if gown.front != gown.wide:
+        f = f[:-4] + '_%g.npy' % gown.front
     if not os.path.exists(f):
-        np.save(f, unfold(type(gown)(gown.fabric, gown.wide)).astype(np.float32))
+        np.save(f, unfold(type(gown)(gown.fabric, gown.wide, gown.front)).astype(np.float32))
     return np.load(f).astype(float)

@@ -21,9 +21,9 @@ SCOOP = 4                                                         # squares that
 SIDES = ('left', 'right')
 
 
-def make(wide=1.0):
-    """Points (flat), triangles, for each triangle the places of its corners along the threads, and which points are what. ``wide``: armholes, sleeves and body this many times as wide."""
-    base, cuff, half_front = wide * BASE, wide * CUFF, HALF * wide
+def make(wide=1.0, front=None):
+    """Points (flat), triangles, for each triangle the places of its corners along the threads, and which points are what. ``wide``: armholes, sleeves and body this many times as wide; ``front``: the front's width by itself (card #405)."""
+    base, cuff, half_front = wide * BASE, wide * CUFF, HALF * (front or wide)
     depth, half = np.pi * base, AROUND // 2                       # an armhole lying flat is half its round deep
     z = np.concatenate([-np.linspace(0, depth, half + 1), -depth - np.linspace(0, LONG - depth, 9)[1:]])
     front = np.concatenate([np.linspace(0, SEAM, 5), [SEAM + 0.5 * (half_front - SEAM), half_front]])      # from the armhole to the middle
