@@ -30,8 +30,8 @@ def paired(a, b, f):
     x, y = np.array([bool(f(a[k])) for k in who], int), np.array([bool(f(b[k])) for k in who], int)
     d, better, worse = y - x, int(((y - x) > 0).sum()), int(((y - x) < 0).sum())
     se = d.std(ddof=1) / np.sqrt(len(d))
-    return dict(n=len(who), old=int(x.sum()), new=int(y.sum()), better=better, worse=worse, points=100 * d.mean(), low=100 * (d.mean() - 1.96 * se), high=100 * (d.mean() + 1.96 * se),
-                p=binomtest(better, better + worse).pvalue if better + worse else 1.0)
+    return dict(n=len(who), old=int(x.sum()), new=int(y.sum()), better=better, worse=worse, points=round(float(100 * d.mean()), 2), low=round(float(100 * (d.mean() - 1.96 * se)), 2), high=round(float(100 * (d.mean() + 1.96 * se)), 2),
+                p=round(float(binomtest(better, better + worse).pvalue), 4) if better + worse else 1.0)
 
 
 v = lambda r, k: float(r[k])                                                                        # noqa: E731
@@ -67,14 +67,14 @@ def main(folder):
             print(line("card 399's, " + g, [r for r in O if r['group'] == g]))
         print(line("**card 399's, all**", O))
         print(line('**new, the same people**', [r for r in N if r['seed'] in both]))
-        print('\nerrors', sum('error' in r for r in R), 'did not move because not sure of the face', sum(r.get('unsure') == '1' for r in N), sum(r.get('unsure') == '1' for r in O), 'no free way', sum(not r.get('room_mm') for r in N))
+        print('\nerrors:', sum('error' in r for r in R), 'did not move because not sure of the face', sum(r.get('unsure') == '1' for r in N), sum(r.get('unsure') == '1' for r in O), 'no free way', sum(not r.get('room_mm') for r in N))
         new += N
         old += O
     key = lambda R: {r['seed']: r for r in R}                                                      # noqa: E731
     print('\n### paired, all that met both\n')
     for limit in (10, 15):
         for name, some in [('all', None)] + [(g, g) for g in GROUPS]:
-            print(limit, 'N', name, {k: round(x, 3) if isinstance(x, float) else x for k, x in paired(key([r for r in old if some in (None, r['group'])]), key([r for r in new if some in (None, r['group'])]), lambda r: fed_at(r, limit)).items()})
+            print(limit, 'N', name, paired(key([r for r in old if some in (None, r['group'])]), key([r for r in new if some in (None, r['group'])]), lambda r: fed_at(r, limit)))
     ok = [r for r in new if 'error' not in r]
     d = paired(key(old), key(new), lambda r: fed_at(r, 10))
     soft = [r for r in ok if r['group'] != 'clamp']
