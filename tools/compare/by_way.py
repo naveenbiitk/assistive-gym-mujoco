@@ -1,0 +1,60 @@
+"""Sleeve on by a few points of the hand's way, beside the arm (card 434). The points are where PPO's hand goes in its good runs (the middle of 28 people); nothing here is learned, and it reacts to no
+more than the script does. Places are measured from the elbow, in cm: along the forearm towards the wrist; square to it in the arm's plane, towards the shoulder; and out of that plane, to the side
+where the hand starts.
+
+    way                        the points at the speed of PPO's hand
+    way|speed=10|past=14|...   other numbers
+"""
+import numpy as np
+
+from assistive_mujoco.envs.human_params import human_params
+from tools.dressing_path.teacher import PathTeacher
+
+# cm/s until the turn, up the upper arm; cm above the forearm; cm past the elbow; cm at least out of the arm's plane there, and the share of it on the upper arm; cm up the upper arm, at most; N: stands still over this
+NUMBERS = dict(speed=25.0, up_speed=17.0, high=20.5, past=18.0, out=12.0, end_out=0.8, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.0, wrong=None)
+
+
+def frame(shoulder, elbow, wrist, hand):
+    f = (wrist - elbow) / np.linalg.norm(wrist - elbow)
+    q = shoulder - elbow - ((shoulder - elbow) @ f) * f
+    q = q / np.linalg.norm(q)
+    n = np.cross(f, q)
+    return np.stack([f, q, n * np.sign((hand - elbow) @ n)], axis=1)
+
+
+class ByWay(PathTeacher):
+    def __init__(self, u, person, text='', wrong=0.02):
+        super().__init__(u, up=0.65)
+        self.n = {**NUMBERS, **{k: float(v) for k, v in (m.split('=') for m in text.split('|') if m)}}
+        n, e = self.n, np.random.default_rng([341, person]).normal(size=3)
+        self.wrong = (wrong if n['wrong'] is None else n['wrong']) * e / np.linalg.norm(e)
+        self.room, self.gain, self.slow = n['room'] or None, n['gain'], n['slow'] or None
+        self.at, self.points, self.thread = 0.0, None, n['thread'] or None      # m: first the opening goes in front of the finger tips and this far over the hand, as in the script (card 343)
+
+    def action(self):
+        from tools.dressing_path.ring import ring_up
+        u, d, n = self.env, self.env.sim.data, self.n
+        if ring_up(u)[0] >= n['up']:
+            return np.zeros(u.action_robot_len, np.float32)
+        s, e, w = (d.xpos[i] + self.wrong for i in (u.shoulder_id, u.elbow_id, u.wrist_id))
+        ee = d.site_xpos[u.ee_site].copy()
+        M = frame(s, e, w, ee)
+        if self.thread:
+            along = (w - e) / np.linalg.norm(w - e)
+            goal = self._onto_the_hand(ee, w + 2 * human_params(u.gender).hand_radius * along, along)
+            if goal is not None:
+                return self._move(goal - ee, d)
+        if self.points is None:
+            first, above = 100 * M.T @ (ee - e), M.T @ np.array([0, 0, 1.0]) * [0, 1, 1]      # over the forearm straight above it, because the sleeve hangs down from the hand
+            above = above / np.linalg.norm(above)
+            before = [p for p in ([24.0, 0, 0] + (n['high'] - 2.5) * above, [13.0, 0, 0] + n['high'] * above) if p[0] < first[0]]
+            turn = [-n['past'] / 2, 0, 0] + n['high'] * above
+            turn[2] = max(turn[2], n['out'])                            # past the elbow far enough out of the arm's plane, or the edge of the sleeve catches on it
+            end = n['end_out'] * turn[2]
+            self.points = np.array([first, *before, [0.0, *turn[1:]], turn, [-n['past'], turn[1] + 7, end], [-n['past'], n['top'], end], [-n['past'], n['on'], end]])
+            self.far = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(self.points, axis=0), axis=1))])
+        place = lambda: e + M @ np.array([np.interp(self.at, self.far, self.points[:, k]) for k in range(3)]) / 100        # noqa: E731
+        if u.cloth_force_newtons <= n['hold'] and 100 * np.linalg.norm(place() - ee) < n['near']:
+            speed = n['speed'] if self.at < self.far[-3] else n['up_speed'] if self.at < self.far[-2] else 4.0
+            self.at = min(self.at + 0.1 * speed, self.far[-1])
+        return self._move(place() - ee, d)
