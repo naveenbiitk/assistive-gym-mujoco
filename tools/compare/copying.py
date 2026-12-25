@@ -19,7 +19,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
-SLOW, SHAKEN, TOGETHER = 0.03, 0.2, 12
+SLOW, SHAKEN, TOGETHER, RESTS = 0.03, 0.2, 12, 30                      # RESTS: a run ends when the sleeve has been up for 3 s; if it slips before, the hand goes on, as in the common command
 
 
 def asked(u, person, wrong=None):
@@ -50,23 +50,27 @@ def drive_one(env, way, robot, person, again, a):
         hand.t.wrong = np.linalg.norm(hand.t.wrong) * e / np.linalg.norm(e)
     script = asked(u, person, hand.t.wrong)
     hand.t.slow, u.told_wrong = SLOW, hand.t.wrong
-    senses, S, A, peak, most, over = rl.Senses(u, robot, hand.t.wrong, rl.real()), [], [], 0.0, 0.0, False
+    senses, S, A, peak, up, over = rl.Senses(u, robot, hand.t.wrong, rl.real()), [], [], 0.0, 0, False
     shaken = SHAKEN * ((person + again) % 2) if w is None else 0.0
     while not over:
         with ring.as_told(u):
             seen = senses.see()
-            if senses.ring >= rl.UP or not np.isfinite(seen).all():
-                break
-            script.action()
-            does = np.clip(script.err / rl.FAR, -1, 1)
-            S.append(seen)
-            A.append(does)
-            act = does if w is None or rng.random() < a['share'] else np.clip(rl.layers(w, seen), -1, 1)
-            senses.act = np.clip(act + shaken * rng.standard_normal(3), -1, 1)
-            joints = hand.joints(senses.act)
+            if not np.isfinite(seen).all():
+                raise FloatingPointError('nonfinite step')
+            up = up + 1 if senses.ring >= rl.UP else 0
+            if up:                                                      # stands still, like every method; nothing to learn from that
+                joints = np.zeros(u.action_robot_len, np.float32)
+            else:
+                script.action()
+                does = np.clip(script.err / rl.FAR, -1, 1)
+                S.append(seen)
+                A.append(does)
+                act = does if w is None or rng.random() < a['share'] else np.clip(rl.layers(w, seen), -1, 1)
+                senses.act = np.clip(act + shaken * rng.standard_normal(3), -1, 1)
+                joints = hand.joints(senses.act)
         _, _, term, trunc, info = env.step(joints)
-        senses.force, over = float(info['cloth_force_on_human_newtons']), term or trunc
-        peak, most = max(peak, info['largest_forces_newtons'][0]), max(most, senses.force)
+        senses.force, over = float(info['cloth_force_on_human_newtons']), term or trunc or up >= RESTS
+        peak = max(peak, info['largest_forces_newtons'][0])
     return dict(person=person, again=again, robot=robot, up=round(float(ring.ring_up(u)[0]), 3), peak=round(float(peak), 2), steps=len(S)), np.array(S, np.float32), np.array(A, np.float32)
 
 
@@ -110,6 +114,9 @@ def drive(a):
     sizes.choose('sleeve on', a.sizes)
     out, t0 = Path(a.out), time.time()
     out.mkdir(parents=True, exist_ok=True)
+    if (out / 'rows.jsonl').exists():                                   # a line that was cut off when it stopped is not a row
+        with open(out / 'rows.jsonl', 'rb+') as f:
+            f.truncate(f.read().rfind(b'\n') + 1)
     rows = [json.loads(x) for x in open(out / 'rows.jsonl')] if (out / 'rows.jsonl').exists() else []
     have, G = {r['person'] for r in rows}, {}
     for p in range(lo, hi + 1):
@@ -152,10 +159,12 @@ def fit(a):
     torch.set_num_threads(a.threads)
     parts = [runs_of(f, not f.rstrip('/').endswith('driven')) for f in a.runs]
     S, A, P = (np.concatenate(x) for x in zip(*parts))
-    mean, std = S.mean(0, dtype=float), S.std(0, dtype=float) + 1e-4
+    held = P // 30 % 20 == 7                                            # 30 people in 600 only tell how well it copies: every robot with every kind of arm once
+    mean, std = S[~held].mean(0, dtype=float), S[~held].std(0, dtype=float) + 1e-4
+    print('the script wants to go further than the hand may in %.1f %% of the moments' % (100 * (np.abs(A) >= 1).any(axis=1).mean()), flush=True)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     X, Y = torch.as_tensor(np.clip((S - mean) / std, -10, 10), dtype=torch.float32, device=dev), torch.as_tensor(A, device=dev)
-    held = torch.as_tensor(P % 20 == 7, device=dev)                      # one person in 20 only tells how well it copies
+    held = torch.as_tensor(held, device=dev)
     X, Y, x, y = X[~held], Y[~held], X[held], Y[held]
     net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, 3)).to(dev)
     opt, loss = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4), torch.nn.HuberLoss(delta=0.2)
@@ -173,7 +182,8 @@ def fit(a):
                 far = lambda p, q: 6 * float((p.clip(-1, 1) - q).norm(dim=1).mean())                     # noqa: E731
                 print('epoch %d: %d moments, off by %.2f cm of the hand, people held out %.2f cm' % (k + 1, len(X), far(net(X[:200000]), Y[:200000]), far(net(x), y)), flush=True)
     v = {n: p.detach().cpu().numpy() for n, p in zip(('w0', 'b0', 'w1', 'b1', 'w2', 'b2'), net.parameters())}
-    np.savez(a.out, **v, mean=mean, std=std)
+    np.savez(a.out + '.part.npz', **v, mean=mean, std=std)
+    os.replace(a.out + '.part.npz', a.out)                              # a network that is there is whole
 
 
 def main():
