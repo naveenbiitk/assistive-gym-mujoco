@@ -2,6 +2,7 @@
 
     python tools/ppo_two/states.py reopen FROM TO --shift 0.1 [--spread 0.2]        the seventh number moved towards opening the hands, the chance tries of the other six set again
     python tools/ppo_two/states.py carry TOWEL TO --senses BLANKET.npy --spread 0.1  the towel's policy as the start for the blanket: same senses, same orders
+    python tools/ppo_two/states.py widen FROM TO [--spread 0.1]                     room for the numbers that only the guess of what is still to come gets (--knows)
     python tools/ppo_two/states.py export FROM OUT.npz --on-end 10                   the policy without torch, as tools.compare.run reads it (rl=OUT.npz)
 """
 import argparse
@@ -77,17 +78,48 @@ def carry(a):
         f.write('{"steps": 0, "runs": 0, "hours": 0.0, "good": 0, "hard": 0, "at": 0, "spread": %g}\n' % a.spread)
 
 
+def widen(a):
+    from tools.compare.rl_two import KNOWS
+    old, norm = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu'), scale(a.source)
+    n = len(norm.obs_rms.mean)
+
+    class Empty(gym.Env):
+        observation_space, action_space = gym.spaces.Box(-np.inf, np.inf, (n + KNOWS,), np.float32), gym.spaces.Box(-1, 1, (7,), np.float32)
+
+        def reset(self, **k):
+            return np.zeros(n + KNOWS, np.float32), {}
+
+        def step(self, x):
+            return np.zeros(n + KNOWS, np.float32), 0.0, False, False, {}
+    env = VecNormalize(DummyVecEnv([Empty]), norm_reward=True, clip_obs=10.0, gamma=old.gamma)
+    new = PPO('MlpPolicy', env, n_steps=2048, batch_size=256, gamma=old.gamma, gae_lambda=old.gae_lambda, ent_coef=0.0, device='cpu', policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256])))
+    now = {k: torch.cat([v, torch.zeros(len(v), KNOWS)], 1) if k.endswith('_net.0.weight') else v.clone() for k, v in old.policy.state_dict().items()}
+    now['action_net.bias'][6] += a.shift
+    if a.spread:
+        now['log_std'][:6] = math.log(a.spread)
+    new.policy.load_state_dict(now)
+    new.num_timesteps = old.num_timesteps
+    env.obs_rms.mean, env.obs_rms.var, env.obs_rms.count = np.r_[norm.obs_rms.mean, np.zeros(KNOWS)], np.r_[norm.obs_rms.var, np.ones(KNOWS)], max(norm.obs_rms.count, 1e6)
+    env.ret_rms = copy.deepcopy(norm.ret_rms)
+    os.makedirs(a.to)
+    new.save(os.path.join(a.to, 'last.zip'))
+    env.save(os.path.join(a.to, 'last_norm.pkl'))
+    with open(os.path.join(a.source, 'progress.jsonl')) as f, open(os.path.join(a.to, 'progress.jsonl'), 'w') as g:
+        g.writelines(x for x in f if int(x.split('"steps": ')[1].split(',')[0]) <= old.num_timesteps)
+
+
 def export(a):
     m, v = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu'), scale(a.source)
     net, act = m.policy.mlp_extractor.policy_net, m.policy.action_net
     w = {n: x.detach().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
-    np.savez(a.to, **w, on_end=a.on_end, mean=v.obs_rms.mean, std=np.sqrt(v.obs_rms.var + v.epsilon))
+    n = {71: 56, 123: 108, 126: 111}.get(len(v.obs_rms.mean), len(v.obs_rms.mean))                       # without what only the guess gets
+    np.savez(a.to, **dict(w, w0=w['w0'][:, :n]), on_end=a.on_end, mean=v.obs_rms.mean[:n], std=np.sqrt(v.obs_rms.var + v.epsilon)[:n])
     print('steps', m.num_timesteps, 'chance tries', m.policy.log_std.exp().detach().numpy().round(3))
 
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('what', choices=('reopen', 'carry', 'export'))
+    a.add_argument('what', choices=('reopen', 'carry', 'widen', 'export'))
     a.add_argument('source')
     a.add_argument('to')
     a.add_argument('--shift', type=float, default=0.0)
@@ -95,4 +127,4 @@ if __name__ == '__main__':
     a.add_argument('--senses')
     a.add_argument('--on-end', type=int, default=1)
     a = a.parse_args()
-    dict(reopen=reopen, carry=carry, export=export)[a.what](a)
+    dict(reopen=reopen, carry=carry, widen=widen, export=export)[a.what](a)

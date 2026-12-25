@@ -135,7 +135,7 @@ class SleeveOn(gym.Env):
 
 def layers(w, seen):
     """The policy without torch: what it sees, made even, then three layers."""
-    x = np.clip((seen - w['mean']) / w['std'], -10, 10)
+    x = np.clip((seen[:len(w['mean'])] - w['mean']) / w['std'], -10, 10)
     for k in ('0', '1'):
         x = np.tanh(w['w' + k] @ x + w['b' + k])
     return w['w2'] @ x + w['b2']
@@ -209,6 +209,8 @@ def main():
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
     a.add_argument('--ahead', type=float, default=0.0, help='two robots: this share of the practice runs begins with the hands part of the way along the script\'s path; the log counts only the others as good')
+    a.add_argument('--knows', action='store_true', help='two robots: in training the guess of what is still to come also gets forces and distances that the policy never sees')
+    a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
@@ -228,6 +230,9 @@ def main():
     from stable_baselines3.common.callbacks import BaseCallback
     from stable_baselines3.common.vec_env import VecEnv, VecNormalize
     torch.set_num_threads(a.threads)
+    extra = 0
+    if a.knows:
+        from tools.compare.rl_two import KNOWS as extra
     last, log = os.path.join(a.out, 'last.zip'), os.path.join(a.out, 'progress.jsonl')
     again = json.loads(open(log).readlines()[-1]) if os.path.exists(last) else None
     os.makedirs(a.out, exist_ok=again is not None)
@@ -236,10 +241,11 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            space, self.pipes = make(a.task, 0, a.workers), []
+            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press) if a.task != 'sleeve on' else {}
+            space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead) if a.task != 'sleeve on' else {}), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, pay), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -345,11 +351,17 @@ def main():
     def weights(model, envs):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
         v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
-        return dict(v, on_end=a.on_end, mean=envs.obs_rms.mean.copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon))
+        n = len(envs.obs_rms.mean) - extra
+        return dict(v, w0=v['w0'][:, :n], on_end=a.on_end, mean=envs.obs_rms.mean[:n].copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon)[:n])
 
     model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
     model.target_kl = a.brake
+    if extra:                                                                                             # the policy never uses them
+        first_layer = model.policy.mlp_extractor.policy_net[0].weight
+        with torch.no_grad():
+            first_layer[:, -extra:] = 0
+        first_layer.register_hook(lambda g: torch.cat([g[:, :-extra], torch.zeros_like(g[:, -extra:])], 1))
     if a.task != 'sleeve on' and not again:                                                               # the seventh number opens the hands: at the start only by chance
         with torch.no_grad():
             model.policy.action_net.bias[6] = a.open

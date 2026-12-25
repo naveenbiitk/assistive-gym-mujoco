@@ -21,7 +21,7 @@ from tools.compare.two_hands import LONGEST, Eyes, job_of, parts
 PAIRS = dict(towel=('towel chest', 'towel middle', 'towel lower legs'), blanket=('blanket',), bib=('bib',))
 PEOPLE = dict(towel=(484000, 5000), blanket=(489000, 5000), bib=(494000, 4000))                            # training people, card 416: first one and how many
 SENSES = dict(towel=108, blanket=108, bib=56)
-LATEST = dict(towel=60, blanket=60, bib=85)                                                                 # the script takes about 70 to 100 steps; with --ahead a practice run begins at one of its first so many, more often late than early
+LATEST = dict(towel=60, blanket=60, bib=110)                                                                # the script takes 70 to 80 steps, for the bib about 95 until the straps catch; with --ahead a practice run begins at one of its first so many, more often late than early
 HARD = 10.0                                                                                                # N, cloth on the person: over it the training run ends, as for the sleeve
 TOUCH = dict(robot_person=('both', 'person', 1.0), robots=('one', 'two', 1.0), robot_bed=('both', 'bed', 5.0), robot_chair=('both', 'chair', 5.0))      # the other limits of the tasks' rules, N
 
@@ -64,6 +64,9 @@ def looks_late(look):
     return late
 
 
+KNOWS = 15                                                                                                    # numbers that only the guess of what is still to come gets, in training, with --knows
+
+
 class Senses:
     def __init__(self, scene, pair):
         self.eyes, pairs, self.count = Eyes(scene), PAIRS[pair.split()[0]], 0
@@ -98,7 +101,8 @@ class Lying:
 
     def now(self):
         share, self.head = self.s.area.look()
-        return share - self.head - self.far()
+        self.ways = self.far(), self.head
+        return share - self.head - self.ways[0]
 
     def end(self, r, at):
         """After letting go: what is covered then. Where it still was too far away nothing more is lost, else opening the hands by chance early in the training costs more than all the rest."""
@@ -119,6 +123,7 @@ class Sitting:
     head = 0.0
 
     def now(self):
+        self.ways = 0.0, 0.0
         if self.s.caught:
             return 0.0
         tips, out, past = self.s.tab_tips(), [], True
@@ -128,6 +133,7 @@ class Sitting:
             way = in_front + back - (min(y, self.face) if in_front > 0.01 and y < self.neck else y) + wide if y < back else abs(x - self.middle)
             out.append(way + max(0.0, self.high[0] + 0.05 - z))
             past = past and y >= back
+        self.ways = tuple(out)
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
         return -max(sum(out) / 4 + max(out) / 2, together) - 0.1
 
@@ -138,12 +144,12 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.ahead, self.helped = ahead, 0
+        self.ahead, self.helped, self.knows, self.press = ahead, 0, knows, press
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
-        self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task),), np.float32)
+        self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task) + KNOWS * knows,), np.float32)
         import tools.bib_place.scene as bib
         import tools.blanket_cover.scene as lying
         bib.Forces = lying.Forces = QuickForces
@@ -184,7 +190,20 @@ class TwoHands(gym.Env):
                 self.thread.join()
                 return self.reset()
         self.at = self.near.now()
-        return self.last, {}
+        return self.seen_and_known(True), {}
+
+    def seen_and_known(self, read=False):
+        """What the policy sees; with ``knows`` also, for the guess of what is still to come alone (training only), the forces and distances that decide how the run ends."""
+        seen = np.nan_to_num(self.last)
+        if not self.knows:
+            return seen
+        s, f = self.scene, self.scene.forces
+        if read:
+            f.read()
+        if self.row is None:
+            now = [f.between(a, b) / most if b in f.is_in else 0.0 for a, b, most in TOUCH.values()]
+            self.known = np.r_[s.now / 10, s.peak['cloth'] / 10, now, [s.peak.get(k, 0) / v[2] for k, v in TOUCH.items()], self.at, self.near.ways, self.steps / 100, float(getattr(s, 'caught', False))].clip(-3, 3).astype(np.float32)
+        return np.concatenate([seen, self.known])
 
     def _whole(self):
         task, cond, t, run = parts(self.pair)
@@ -211,7 +230,7 @@ class TwoHands(gym.Env):
             self.order.release()
             self.seen.acquire()
             self.thread.join()
-            return np.nan_to_num(self.last), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
+            return self.seen_and_known(), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
@@ -233,11 +252,11 @@ class TwoHands(gym.Env):
             at, f = self.near.now(), s.forces
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
+        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
         done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
-        return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
+        return self.seen_and_known(), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
 
 
 class Policy:
