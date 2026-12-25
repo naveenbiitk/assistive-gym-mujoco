@@ -9,6 +9,7 @@ After letting go the hands move away as in every method. Reward, in training onl
 the bed or the other robot; over 10 N the run ends with a loss, with a good end (the task's own rule) it ends with a gain.
 """
 import copy
+import gc
 import threading
 
 import gymnasium as gym
@@ -156,7 +157,9 @@ class TwoHands(gym.Env):
         self.pair = pair or pairs[self.rng.choice(len(pairs), p=miss / miss.sum())]
         self.person = person or self.first + (self.n // len(pairs)) % self.block
         self.n += 1
-        self.scene, self.row, self.steps, self.last = None, None, 0, None
+        self.scene = self.senses = self.near = self.script = None
+        gc.collect()                                                     # the last scene's model holds much memory that Python does not count
+        self.row, self.steps, self.last = None, 0, None
         self.thread = threading.Thread(target=self._whole, daemon=True)
         self.thread.start()
         self.seen.acquire()
