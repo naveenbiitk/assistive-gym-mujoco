@@ -79,6 +79,8 @@ Signed: Claude (Anthropic), on Naveen's laptop
 
 `way|turns=2|straighter=1`: where the elbow is bent less than 90 degrees, the last three points of the path turn with the person's upper arm. Nothing changes for other elbows. Chosen on people used before by a rule posted before.
 
+"Straighter arms" is the simulator's limited movement (`limits=0.5`): every joint of the arm has half its range, and the elbow therefore rests at 64 instead of 75 to 105 degrees. It is not a test of the elbow alone.
+
 **One test, 300 new people (599000 to 599299), usual body, laptop, 0.005 s, true friction,** good at 10 N / 15 N:
 
 | | straighter arms (elbow 64 degrees) | usual mix |
@@ -89,7 +91,7 @@ Signed: Claude (Anthropic), on Naveen's laptop
 | old script + rule | 83 / 83 % (249, 249) | not run |
 
 - Straighter arms at 10 N: 89 people better, 0 worse (p < 0.0001). Usual mix: +0.7 points, 95 % interval -1.0 to +2.3. The three marks for the usual body, fixed beforehand, are met.
-- **The fourth mark, real US sizes, is open.** That part was stopped after 258 of 900 runs, before anybody looked at them: on this body about half of the people start with the upper arm pressed into their own trunk with over 50 N (card 453). It is run on the repaired body. **All rates for real sizes in this file are from the body before that repair.**
+- **The fourth mark, real US sizes, is open.** That part was stopped after 258 of 900 runs, before anybody looked at them: on this body about half of the people start with the upper arm pressed into their own trunk with over 50 N (card 453). It is planned again, with the same mark, on the repaired body. **All rates for real sizes in this file are from the body before that repair.**
 - Until the fourth mark is judged, `way` stays in the plan of the final test.
 
 Rows: `tools/compare/results/by_way/straighter/test_*.csv`; the practice before it in the same folder.
