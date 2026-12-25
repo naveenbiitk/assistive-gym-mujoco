@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-25 20:57:40 +0000",
+  "commit": "f6067ecfe56d6d63bbdccb51e91126f1bc26e68d",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "towel",
+  "sizes": "real",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired",
+  "people": "446000-446029",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
