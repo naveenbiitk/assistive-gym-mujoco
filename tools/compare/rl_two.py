@@ -21,7 +21,7 @@ from tools.compare.two_hands import LONGEST, Eyes, job_of, parts
 PAIRS = dict(towel=('towel chest', 'towel middle', 'towel lower legs'), blanket=('blanket',), bib=('bib',))
 PEOPLE = dict(towel=(484000, 5000), blanket=(489000, 5000), bib=(494000, 4000))                            # training people, card 416: first one and how many
 SENSES = dict(towel=108, blanket=108, bib=56)
-LATEST = dict(towel=60, blanket=60, bib=110)                                                                # the script takes 70 to 80 steps, for the bib about 95 until the straps catch; with --ahead a practice run begins at one of its first so many, more often late than early
+LATEST = dict(towel=60, blanket=60, bib=95)                                                                 # the script takes 70 to 80 steps, for the bib about 95 until the straps catch; with --ahead a practice run begins at one of its first so many, more often late than early
 HARD = 10.0                                                                                                # N, cloth on the person: over it the training run ends, as for the sleeve
 TOUCH = dict(robot_person=('both', 'person', 1.0), robots=('one', 'two', 1.0), robot_bed=('both', 'bed', 5.0), robot_chair=('both', 'chair', 5.0))      # the other limits of the tasks' rules, N
 
@@ -76,7 +76,11 @@ class Senses:
         return np.concatenate([self.eyes.see(), self.which]).astype(np.float32)
 
     def opening(self, act, on_end):
-        """The hands open when ``on_end`` orders on end say so (1: at once, as for the other methods). Meanwhile the policy sees how many it has said so far in place of its last seventh number."""
+        """The hands open when ``on_end`` orders on end say so (1: at once, as for the other methods). Meanwhile the policy sees how many it has said so far in place of its last seventh number.
+        0, for the bib: they open when the straps have caught each other, which every method senses, and the seventh number does nothing."""
+        if on_end == 0:
+            self.eyes.act = np.r_[act[:6], 1.0 if self.eyes.t.caught else -1.0]
+            return self.eyes.act.copy()
         self.count = self.count + 1 if act[6] > 0 else 0
         done = self.count >= on_end
         self.eyes.act = act if on_end == 1 else np.r_[act[:6], 2 * min(self.count / on_end, 1) - 1]
