@@ -167,7 +167,7 @@ class Sitting:
         return -max(sum(out) / 4 + max(out) / 2, together) - 0.1 - 3 * (min(together, 0.12) if past else 0.12)
 
     def end(self, r, at):
-        return min(0.0, max(at, self.now())) + r['cover_min'] - r['face_max']
+        return min(0.0, max(at, self.now())) + 0.3 * (r['cover_min'] - r['face_max'])                    # not more: a rare large reward hides the small ones on the way
 
 
 class TwoHands(gym.Env):
