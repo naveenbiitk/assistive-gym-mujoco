@@ -1,0 +1,21 @@
+{
+ "task": "sleeve off",
+ "sizes": "usual",
+ "step": "",
+ "first": "follows|speed=0.106|over=0.0777|high=0.075",
+ "best": "follows|speed=0.07371|over=0.1229|high=0.1388",
+ "ended": false,
+ "rounds": 1,
+ "history": [
+  {
+   "found": "follows|speed=0.07371|over=0.1229|high=0.1388",
+   "good": 73,
+   "good15": 133,
+   "of": 140,
+   "best_before": "follows|speed=0.106|over=0.0777|high=0.075",
+   "best_good": 48,
+   "best_good15": 126,
+   "gained": true
+  }
+ ]
+}
