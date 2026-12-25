@@ -165,11 +165,11 @@ class TwoHands(gym.Env):
 
     def reset(self, *, seed=None, options=None, pair=None, person=None):
         assert self.thread is None or not self.thread.is_alive(), 'the last run is not over'
-        pairs = PAIRS[self.task]
+        pairs, practice = PAIRS[self.task], person is None
         miss = np.array([1.1 - self.lately[p] for p in pairs])           # the place that goes worst is practised most
         self.pair = pair or pairs[self.rng.choice(len(pairs), p=miss / miss.sum())]
         self.pose = None
-        if person is None and self.task != 'bib':                        # and of the seven postures the one that goes worst
+        if practice and self.task != 'bib':                        # and of the seven postures the one that goes worst
             miss = 1.1 - self.poses
             self.pose = int(self.rng.choice(7, p=miss / miss.sum()))
             person = self.first + (self.pose - self.first) % 7 + 7 * (self.count[self.pose] % (self.block // 7 - 1))
@@ -187,7 +187,7 @@ class TwoHands(gym.Env):
             return self.reset()
         o = self.scene.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
-        self.helped = 0 if person is not None or self.rng.random() >= self.ahead else 1 + int(LATEST[self.task] * self.rng.random() ** 0.5)
+        self.helped = 0 if not practice or self.rng.random() >= self.ahead else 1 + int(LATEST[self.task] * self.rng.random() ** 0.5)
         for _ in range(self.helped):                                     # practice only: the script brings the hands part of the way, from there the policy goes on
             self.act = self.senses.opening(np.r_[np.clip(self.script[:6], -1, 1), -1.0], self.on_end)
             self.steps += 1
