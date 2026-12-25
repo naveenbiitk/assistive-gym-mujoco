@@ -1,0 +1,373 @@
+"""The gown goes on: the script, with ideal hands (hub card #425).
+
+Both hoops go along the arms together, from in front of the finger tips to the shoulder, with the clamps pointing ahead. Then the clamps swing over the shoulders until the two tips of the
+lock meet behind the neck. Only when the lock has caught do the grippers open, and the tools leave upwards and to the side. Then ten seconds in which nobody touches the gown.
+
+What it knows: the person's joints, all wrong by the same 2 cm, how thick the arm is (a tape measure), where its own tools are, and how hard cloth and tool press.
+"""
+import mujoco
+import numpy as np
+
+from assistive_mujoco.envs.human_creation import body_name
+from tools.cotton_gown.pattern import AROUND, HALF
+from tools.cotton_gown.people import arm_radius, scene_of, size_for
+from tools.cotton_gown.scene import APART, OUT, OVER, SIDES, UNDER, UP, frame_of, opened
+from tools.gown.scene import Arm, up_the_arm
+from tools.cotton_gown.run import UP as ENOUGH
+from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
+
+V = dict(pose='level', wrong=0.02, start=0.22, side=0.08, near=0.015, before_feet=0.35, yaw=0.8, into=0.07, speed=0.09, rise=0.03, aside=0.5, inwards=0.4, inner=0.02, end=-0.015, entry=0.045, gap=0.003, back_turn=0.2, before=0.07, turn=0.11, soft=8.0, hard=13.0, together=0.05, vmax=0.25, wmax=1.0,
+         tab=0.0, longer=0.0, back=0.075, high=0.13, vlock=0.10, tie=30.0, limit=60.0, patience=6.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.12, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, lock=1.0, hoop=1.0, stir=0.015, stir_hz=1.2)
+# yaw: rad that the hoop looks outwards until the hand is in it, so that the back half of the gown is not in the hand's way, and straight again ``into`` m further
+# aside: rad that the clamps point outwards until the hand is through, so that the gown's back hangs beside the arm and not across it; inwards: and inwards at the end of the arm, as the front's neck is no wider than that; inwards: rad that they point inwards at the end of the way; inner: m, the hoop's middle this much towards the person's middle, as its other half is open; entry, end: the same while the hand goes in and at the shoulder, where the hoop's lower end must clear the chest
+# before_feet: m from the finger tips to where the gown hangs at first; start: m in front of the finger tips; side: m that the hoops are too far out there: the hands come from the gown's middle, past its open back, and only ``near`` m before the hoop's plane into the hoop; speed: m/s along the arm; rise: m, the hoop's middle above the arm's line at the shoulder; gap: m, the hoop ends this far in front of the shoulder, whose thickness a tape measure gives; back_turn: rad that it is turned then, its outer side to the back, so that its open ends stay clear of the chest; before, turn: it turns from this far before the
+# elbow to this far after it; soft, hard: N, slower from here on, standing still there; together: m that one side may be ahead; tab: m, length of each tab of the lock, 0: by the shoulder's thickness, one of ``TABS`` and ``longer`` m more; back, high: where the tips meet, behind the neck's skin and above its joint; clear: m between
+# clamp and person; door: rad that the hoop swings out from under the arm; side_out: m that the tools go aside when they leave; wide: 0: by the arm's thickness; lock: 0: nothing closes behind the neck; hoop: 0: only the clamp along the shoulder holds the gown, as in card #407
+
+
+TABS = ((0.105, 0.12), (9.0, 0.145))                         # m: shoulders up to this radius get tabs of this length
+
+
+def unit(v):
+    return v / max(float(np.linalg.norm(v)), 1e-9)
+
+
+def about_z(c):
+    """The tool turned outwards by ``c`` rad about its upright axis."""
+    return np.array([[np.cos(c), np.sin(c), 0], [-np.sin(c), np.cos(c), 0], [0, 0, 1]])
+
+
+def capped(v, most):
+    return v * min(1.0, most / max(float(np.linalg.norm(v)), 1e-9))
+
+
+def rotvec(R):
+    q, v = np.zeros(4), np.zeros(3)
+    mujoco.mju_mat2Quat(q, np.ascontiguousarray(R).ravel())
+    mujoco.mju_quat2Vel(v, q, 1.0)
+    return v
+
+
+def turned(R, r):
+    """``R`` after the turn ``r`` (rad, world axes)."""
+    q, M = np.zeros(4), np.zeros(9)
+    a = float(np.linalg.norm(r))
+    mujoco.mju_axisAngle2Quat(q, r / max(a, 1e-9), a)
+    mujoco.mju_quat2Mat(M, q)
+    return M.reshape(3, 3) @ R
+
+
+class Dresser:
+    ARMS = None
+
+    def __init__(self, person, kind='usual', watch=None, **v):
+        assert not set(v) - set(V), v
+        self.v = v = dict(V, **v)
+        self.person, self.kind, self.watch = person, kind, watch
+        from gymnasium.utils import seeding
+        from tools.hoop_off.people import gender
+        self.gender = gender(person)
+        self.arm_r = arm_radius(person, kind, self.gender)
+        self.wide = v['wide'] or size_for(self.arm_r)
+        from assistive_mujoco.envs.env import _MODEL_CACHE
+        _MODEL_CACHE.clear()
+        self.env = e = scene_of(person, kind, v['pose'], self.wide, v['fabric'], self.ARMS)()
+        e.reset(seed=person)
+        assert e.gender == self.gender, 'sex drawn otherwise'
+        del seeding
+        self.g, self.m, self.d = e.gown, e.sim.model, e.sim.data
+        radius = lambda part: max(float(self.m.geom_size[g][0]) for g in e.human_geoms if self.m.body(self.m.geom_bodyid[g]).name.endswith(part))      # noqa: E731
+        self.shoulder_r, self.neck_r = radius('_pecs'), radius('/neck')
+        v['tab'] = v['tab'] or v['longer'] + next((t for r, t in TABS if self.shoulder_r <= r), TABS[-1][1])
+        n = np.random.default_rng([341, person]).normal(size=3)
+        self.wrong = v['wrong'] * n / np.linalg.norm(n)
+        self.on = {s: [g for g in self.g.geoms[s]] for s in SIDES}
+        self.side_of = np.zeros(self.m.ngeom, int)
+        self.side_of[list(e.human_geoms)] = 4
+        for i, s in enumerate(SIDES):
+            self.side_of[self.on[s]] = 1 + i
+        for s in SIDES:                                      # the tab of the lock hangs at the corner
+            b = self.g.vbody[self.g.corner(s)]
+            self.m.body_mass[b] += GRAMS / 1000
+            self.m.body_invweight0[b, 0] = 1 / self.m.body_mass[b]
+            self.m.dof_invweight0[self.m.body_dofadr[b]:self.m.body_dofadr[b] + 3] = 1 / self.m.body_mass[b]
+            self.g.mass[self.g.corner(s)] += GRAMS / 1000
+        if not v['hoop']:
+            self.g.without_hoop()
+        self.t, self.now, self.phase = 0, 0.0, 'hang'
+        self.peak, self.peaks, self.most = 0.0, {}, dict(cloth=0.0, tool=0.0, arm=0.0)
+        self.caught = self.gave = self.over_done = False
+        self.tips_apart, self.magnet_n, self.what, self.pull = 9.0, 0.0, '', dict.fromkeys(SIDES, 0.0)
+        self.row = {}
+        self.hang()
+
+    # ---------------------------------------------------------------- what it knows
+    def arm(self, s):
+        a = Arm(self.env, s)
+        for k in ('shoulder', 'elbow', 'wrist', 'tip'):
+            setattr(a, k, getattr(a, k) + self.wrong)
+        return a
+
+    def neck_at(self):
+        return self.d.xpos[self.m.body(body_name('neck')).id] + self.wrong
+
+    def path(self, s):
+        """Places of the hoop's middle along the arm (the fourth is the elbow), how far each is, and the arm."""
+        v, a = self.v, self.arm(s)
+        aside = min(v['side'], max(0.0, 0.98 * HALF * self.wide - abs(a.tip[0]))) * frame_of(s, a.along)[:, 0]      # no further apart than the gown's front is wide
+        P = np.array([a.tip + v['start'] * a.along + aside, a.tip + v['near'] * a.along + aside, a.tip + v['near'] * a.along, a.elbow, a.shoulder + (self.shoulder_r + v['gap']) * unit(a.elbow - a.shoulder)]) + np.outer([0, 0, 0, 0.5, 1], [0, 0, v['rise']])
+        return P, np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]), a
+
+    def goal_on_arm(self, s, at):
+        P, far, a = self.path(s)
+        x = float(np.interp(at, [far[3] - self.v['before'], far[3] + self.v['turn']], [0, 1]))
+        look = unit((1 - x) * unit(a.elbow - a.wrist) + x * unit(a.shoulder - a.elbow))
+        p = np.array([np.interp(at, far, P[:, k]) for k in range(3)])
+        R = frame_of(s, look)
+        p = p - float(np.interp(at, [far[2] + self.v['near'] + self.v['into'], far[3], far[-1]], [self.v['entry'], self.v['inner'], self.v['end']])) * R[:, 0]
+        c = float(np.interp(at, [far[2], far[2] + self.v['near'] + self.v['into'], far[3], far[-1]], [self.v['yaw'], 0, 0, -self.v['back_turn']]))
+        swing = float(np.interp(at, [far[2], far[2] + self.v['near'] + self.v['into'], far[3], 0.7 * far[3] + 0.3 * far[-1], far[-1]], [0, -self.v['aside'], 0, 0, self.v['inwards'] - self.v['back_turn']]))
+        return p, R @ about_z(c), swing, far
+
+    def clamp_goal(self, s, tip, base):
+        """Tool pose and swing with the tip of the tab on ``tip`` and the hoop's top as near to ``base`` as the clamp's length allows; the hoop tilts as little as it can."""
+        L = self.g.long + self.v['tab']
+        u = unit(tip - base)
+        top = tip - L * u
+        a = self.arm(s)
+        R0 = frame_of(s, unit(a.shoulder - a.elbow)) @ about_z(-self.v['back_turn'])
+        z = unit(R0[:, 2] - (R0[:, 2] @ u) * u)
+        x = unit(R0[:, 0] - (R0[:, 0] @ z) * z)
+        R = np.array([x, np.cross(z, x), z]).T
+        return top - UP[s] * self.g.r * z, R, float(np.arctan2(-u @ x, u @ R[:, 1])), top, u
+
+    def lock_goal(self, s, at, share, first, off):
+        """The tool's place, axes and swing with the tip ``share`` of the way from ``first`` to where the tips meet."""
+        meet = self.neck_at() + [0, self.neck_r + self.v['back'], self.v['high']]
+        want = first + share * (meet + [UP[s] * TIP, 0, 0] - first) + [0, 0, 0.02 * np.sin(np.pi * share)]
+        p, R, a, _, _ = self.clamp_goal(s, want + off, self.goal_on_arm(s, at)[0] + [0, 0, self.g.r])
+        return p, R, a, want
+
+    def tip_of(self, s, p, R, a):
+        """Where the tip is when the tool stands there."""
+        return p + UP[s] * self.g.r * R[:, 2] + (self.g.long + self.v['tab']) * (np.cos(a) * R[:, 1] - np.sin(a) * R[:, 0])
+
+    def tip(self, s):
+        p, u = self.g.clamp_line(s)
+        return p + (self.g.long + self.v['tab']) * u
+
+    # ---------------------------------------------------------------- force
+    def tools_on_person(self):
+        d, f, total, by = self.d, np.zeros(6), 0.0, (0.0, '')
+        for i in range(d.ncon):
+            a, b = d.contact[i].geom
+            if a < 0 or b < 0 or {4} == {self.side_of[a], self.side_of[b]} or 4 not in (self.side_of[a], self.side_of[b]) or 0 in (self.side_of[a], self.side_of[b]):
+                continue
+            mujoco.mj_contactForce(self.m, d, i, f)
+            n = float(np.linalg.norm(f[:3]))
+            total += n
+            if n > by[0]:
+                by = n, '%s on %s' % tuple(self.m.body(self.m.geom_bodyid[g]).name.split('/')[-1] for g in ((a, b) if self.side_of[b] == 4 else (b, a)))
+        self.by = by
+        return total
+
+    def press(self):
+        """All that presses on the person now (N), read at every physics step; the magnets are looked at here too."""
+        self.magnets()
+        cloth = float(sum(np.linalg.norm(c[2]) for c in self.env.sim.flex_contacts(self.g.flex_id, self.env.human_geoms))) + self.g.strap_on_neck()
+        tool = self.tools_on_person()
+        self.most['cloth'], self.most['tool'] = max(self.most['cloth'], cloth), max(self.most['tool'], tool)
+        if cloth + tool > self.peak:
+            self.peak, self.what = cloth + tool, '%s: %s' % (self.phase, self.by[1] if tool > cloth else 'cloth')
+        for s in SIDES:
+            self.pull[s] = max(self.pull[s], self.g.pull(s))
+        self.peaks[self.phase] = max(self.peaks.get(self.phase, 0.0), cloth + tool)
+        return cloth + tool
+
+    def magnets(self):
+        """As in tools/gown/lock.py."""
+        if self.phase == 'lock' and not self.caught:
+            self.tips_apart = min(self.tips_apart, float(np.linalg.norm(self.tip('left') - self.tip('right'))) - 2 * TIP)
+            if self.tips_apart < CATCH and self.v['lock']:
+                chain, self.around = 2 * self.v['tab'] + 2 * TIP + CATCH, float(self.d.ten_length[self.g.neck])
+                self.m.tendon_range[self.g.neck], self.m.tendon_rgba[self.g.neck, 3], self.m.tendon_group[self.g.neck] = [0, max(chain, self.around)], 1, 0
+                self.caught = True
+        elif self.caught and not self.gave:
+            pull = self.g.strap_on_neck() / 2
+            self.magnet_n = max(self.magnet_n, pull)
+            if pull > self.v['magnet']:
+                self.m.tendon_range[self.g.neck] = [0, 9.0]
+                self.gave = True
+
+    # ---------------------------------------------------------------- the hands
+    def hang(self):
+        """The gown hangs from the opened tools in front of the feet while the person comes to rest; then the tools go in front of the finger tips."""
+        P, g, v = opened(self.g), self.g, self.v
+        a = {s: self.arm(s) for s in SIDES}
+        front = np.array([0, min(a[s].tip[1] for s in SIDES) - v['before_feet'], np.mean([a[s].tip[2] for s in SIDES]) + 0.05])
+        g.place(P + front)
+        self.p, self.R, self.swing = {}, {}, {}
+        for s in SIDES:
+            self.p[s], self.R[s], self.swing[s] = front + [UP[s] * APART / 2, 0, 0], frame_of(s, np.array([0, 1.0, 0])), 0.0
+        self.goal = {s: (self.p[s], self.R[s], 0.0) for s in SIDES}
+        self.take_hold()
+        self.env.sim.substep_hooks[:] = [self.move]
+        self.env.sim.forward()
+        for _ in range(12):
+            self.step()
+
+    def take_hold(self):
+        for s in SIDES:
+            self.g.put_hand(s, self.p[s], self.R[s], jump=True)
+
+    def move(self):
+        """Every physics step: each tool goes towards its goal, no faster than it may."""
+        dt = self.env.sim.timestep
+        for s in SIDES:
+            p, R, a = self.goal[s]
+            self.p[s] = self.p[s] + capped(p - self.p[s], self.v['vmax'] * dt)
+            self.R[s] = turned(self.R[s], capped(rotvec(R @ self.R[s].T), self.v['wmax'] * dt))
+            self.swing[s] += float(np.clip(a - self.swing[s], -self.v['wmax'] * dt, self.v['wmax'] * dt))
+            self.d.ctrl[self.g.motor[s]] = self.swing[s]
+        self.drive()
+
+    def drive(self):
+        for s in SIDES:
+            self.g.put_hand(s, self.p[s], self.R[s])
+
+    def step(self):
+        e = self.env
+        e.update_human_targets()
+        most = [0.0]
+        e.sim.on_substep = lambda: most.append(self.press())
+        e.sim.step()
+        self.t += 1
+        self.now = max(most)
+        if self.watch:
+            self.watch(self)
+
+    def pace(self):
+        v = self.v
+        return float(np.clip((v['hard'] - self.now) / (v['hard'] - v['soft']), -0.3, 1))
+
+    def behind(self, s):
+        p, R, a = self.goal[s]
+        q, Q = self.g.pose(s)
+        return float(np.linalg.norm(p - q)) + 0.1 * float(np.linalg.norm(rotvec(R @ Q.T))) + 0.1 * abs(a - self.d.qpos[self.g.swing[s]])
+
+    # ---------------------------------------------------------------- the script
+    def dress(self):
+        v, at = self.v, {s: 0.0 for s in SIDES}
+        self.atnow = at
+        self.phase = 'to the hands'
+        for _ in range(60):
+            for s in SIDES:
+                self.goal[s] = self.goal_on_arm(s, 0.0)[:3]
+            self.step()
+            if max(self.behind(s) for s in SIDES) < 0.02:
+                break
+        self.phase = 'up the arms'
+        furthest, since = -1.0, self.t
+        for _ in range(int(10 * v['limit'])):
+            if sum(at.values()) > furthest + 0.004:
+                furthest, since = sum(at.values()), self.t
+            if self.t > since + 10 * v['patience'] or self.t > since + 20 and min(up_the_arm(self.env, s, 'armhole') for s in SIDES) >= ENOUGH:      # it goes no further: enough for the shoulders?
+                break
+            left = {}
+            for s in SIDES:
+                p, R, a, far = self.goal_on_arm(s, at[s])
+                left[s] = far[-1] - at[s]
+                if v['stir'] and far[2] + 0.12 < at[s] < far[3] + 0.12:
+                    c = 2 * np.pi * v['stir_hz'] * self.t / 10
+                    p = p + v['stir'] * (np.cos(c) * R[:, 0] + np.sin(c) * R[:, 2])
+                self.goal[s] = (p, R, a)
+            pace = self.pace()
+            for s in SIDES:
+                other = left['right' if s == 'left' else 'left']
+                if self.behind(s) < 0.05 or pace < 0:
+                    at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace * (max(0.0, 1 - max(0.0, other - left[s]) / v['together']) if pace > 0 else 1), 0, at[s] + left[s]))
+            self.step()
+            if max(left.values()) < 0.003 and max(self.behind(s) for s in SIDES) < 0.02:
+                break
+        self.at = at
+        self.row.update(held_l=up_the_arm(self.env, 'left', 'armhole'), held_r=up_the_arm(self.env, 'right', 'armhole'), mid_l=up_the_arm(self.env, 'left'), mid_r=up_the_arm(self.env, 'right'), dress_s=self.t / 10)
+
+    def over(self):
+        """The tips go from where they are, over the shoulders, to one place behind the neck."""
+        v, self.phase = self.v, 'lock'
+        first = {s: self.tip(s) for s in SIDES}
+        share, last, best, off = 0.0, self.t, 1.0, {s: np.zeros(3) for s in SIDES}
+        for _ in range(int(10 * v['tie'])):
+            for s in SIDES:
+                *self.goal[s], want = self.lock_goal(s, self.at[s], share, first[s], off[s])
+                if share >= 1:
+                    off[s] = np.clip(0.98 * off[s] + 0.3 * np.clip(want - self.tip(s), -0.01, 0.01), -0.025, 0.025)
+            self.step()
+            if max(self.behind(s) for s in SIDES) < 0.05 or self.pace() < 0:
+                share = float(np.clip(share + v['vlock'] * 0.1 / 0.25 * self.pace(), 0, 1))
+            if self.caught:
+                break
+            near = float(np.linalg.norm(self.tip('left') - self.tip('right')))
+            if near < best - 0.002:
+                best, last = near, self.t
+            if share >= 1 and self.t > last + 40:
+                break
+        self.row.update(lock_s=self.t / 10, lock_l=up_the_arm(self.env, 'left'), lock_r=up_the_arm(self.env, 'right'), corners=self.g.neck_gap())
+        for _ in range(5):
+            self.step()
+
+    def way_out(self, s, p, R, a):
+        """How the tool leaves, for a hoop that is open only towards the person's middle: the clamp swings back over the shoulder, the hoop swings out from under the arm about its own top like a
+        door, and then the arm goes out through its opening."""
+        ends = [2 * np.pi * k / AROUND for k in (-OVER, AROUND // 2 + UNDER)]
+        A, B = ((self.g.r + OUT) * np.array([np.sin(e), np.cos(e)]) for e in ends)      # the hoop's two ends: outwards, up
+        out = np.array([B[1] - A[1], A[0] - B[0]]) / np.linalg.norm(A - B)              # the way that the arm goes through the opening, as seen from the hoop
+        out = out if out[0] < 0 else -out
+        c = UP[s] * self.v['door']
+        top, R1 = p + UP[s] * self.g.r * R[:, 2] + [0, 0, 0.01], R @ np.array([[np.cos(c), 0, -np.sin(c)], [0, 1, 0], [np.sin(c), 0, np.cos(c)]])
+        p1 = top - UP[s] * self.g.r * R1[:, 2]
+        arm = self.arm(s)
+        q, d = R1.T @ (arm.elbow - p1), R1.T @ (arm.shoulder - arm.elbow)
+        now = (q - q[1] / d[1] * d)[[0, 2]] * [1, UP[s]]
+        axes = lambda v: R1 @ np.array([v[0], 0, UP[s] * v[1]])                                          # noqa: E731
+        first = axes(now - 0.5 * (A + B) + 0.6 * self.g.r * out)
+        first[2] = max(first[2], 0.0)                        # never down on the person
+        return [(p + [0, 0, 0.01], R, 0.0), (p1, R1, 0.0), (p1 + first, R1, 0.0), (p1 + first - axes(self.v['side_out'] * out), R1, 0.0)]
+
+    def leave(self):
+        v, self.phase = self.v, 'let go'
+        for s in SIDES:
+            self.g.let_go(s)
+        for k in range(3):
+            for s in SIDES:
+                self.g.open_rods(s, (k + 1) / 3)
+            self.step()
+        way, fast = {s: self.way_out(s, *self.goal[s]) for s in SIDES}, v['vmax']
+        v['vmax'] = v['vout']
+        for k in range(len(way['left'])):
+            for s in SIDES:
+                self.goal[s] = way[s][k]
+            for _ in range(50):
+                self.step()
+                if max(self.behind(s) for s in SIDES) < 0.03:
+                    break
+        v['vmax'] = fast
+        self.row.update(out_l=up_the_arm(self.env, 'left'), out_r=up_the_arm(self.env, 'right'))
+
+    def rest(self):
+        self.phase, low = 'alone', [9.0, 9.0]
+        for k in range(round(10 * self.v['after'])):
+            self.step()
+            low = [min(a, up_the_arm(self.env, s)) for a, s in zip(low, SIDES)]
+        self.row.update(low_l=low[0], low_r=low[1], after_l=up_the_arm(self.env, 'left'), after_r=up_the_arm(self.env, 'right'), hem_l=up_the_arm(self.env, 'left', 'armhole'), hem_r=up_the_arm(self.env, 'right', 'armhole'))
+
+    def run(self):
+        self.dress()
+        if min(self.row['held_l'], self.row['held_r']) > 0.3:
+            self.over()
+            self.leave()
+            self.rest()
+        p, v = self.peaks, self.v
+        self.row.update(gender=self.env.gender, impairment=self.env.impairment, round_cm=200 * np.pi * self.arm_r, wide=self.wide, tab=v['tab'], peak=self.peak, what=self.what, cloth_n=self.most['cloth'], tool_n=self.most['tool'], arm_n=self.most['arm'],
+                        n_arms=p.get('up the arms', 0), n_lock=p.get('lock', 0), n_out=p.get('let go', 0), n_alone=p.get('alone', 0), locked=int(self.caught and not self.gave), tips_mm=1000 * self.tips_apart, magnet_n=self.magnet_n, pull_n=max(self.pull.values()), seconds=self.t / 10)
+        return self.row

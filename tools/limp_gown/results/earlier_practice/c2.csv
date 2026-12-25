@@ -1,0 +1,3 @@
+way,person,group,rest,gender,height,thickness,round_cm,wide,good,good15,strict,strict15,held_l,held_r,mid_l,mid_r,locked,tips_mm,magnet,low_l,low_r,after_l,after_r,peak,when,what,cloth,robot,alone,hold,edge,traction,raised,turns,tries,takes,time,stages,why,wall
+,1000001,thick arms,lap,male,0.92,1.45,39.2,1.4,0,0,0,0,0.0,0.109,0.0,0.0,0,9000.0,0.0,9.0,9.0,0.0,0.0,317.504,gown: up the arms,front9_left on cushion,11.1,311.8,0.0,0.0,0.0,1.24,73,36.0,6,1,76.5,wait:5.3 gown:_up_the_arms:317.5,sleeves not up,301.002
+,1000003,stiff shoulder,armrest,male,1.011,1.089,29.4,1.0,0,0,0,0,0.445,0.0,0.113,0.0,0,9000.0,0.0,9.0,9.0,0.113,0.0,10.555,gown: up the arms,cloth on right_forearm,10.6,0.0,0.0,0.0,0.0,0.67,74,35.0,6,1,78.3,wait:0.0 gown:_up_the_arms:10.6,sleeves not up,318.909
