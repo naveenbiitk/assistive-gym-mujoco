@@ -28,14 +28,22 @@ Not marks: the third plain training alone is behind the script (2 people better,
 
 ## The choice before the test, 100 people used before
 
-Correction where all runs of the network count had 88, 88, 89 % on the usual body and 59, 58, 55 % on real US sizes; where only good runs count 83, 86, 87 % and 62, 67, 61 %. Plain copying had 90, 89, 87 % and 73, 69, 74 %. By a rule posted before, the kind with more good runs over both bodies (920 against 912 of 1,200, which is chance) went into the test. **So the test speaks about this kind; the usual DAgger, which counts all runs, was a little better on the usual body in practice and was not tested on new people.**
+Correction where all runs of the network count had 88, 88, 89 % on the usual body and 59, 58, 55 % on real US sizes; where only good runs count 83, 86, 87 % and 62, 67, 61 %. Plain copying had 90, 89, 87 % and 73, 69, 74 %. By a rule posted before, the kind with more good runs over both bodies (920 against 912 of 1,200, too little to say that it is better) went into the test. **So the test speaks about this kind; the usual DAgger, which counts all runs, was a little better on the usual body in practice and was not tested on new people.**
 
 ## What this does not say
 
 - Not that copying is as good as PPO: the comparison has no mark, and PPO had 12,700 runs with a reward, copying 3,000 runs of a script whose path came from PPO's good runs.
 - The people had met the script and PPO already (test of card 445); no copying network had met them. The marks were written with those two rates known.
+- The intervals are about other people, not about other trainings: there are three of each kind.
+- Correction here throws the failed runs of the network away, and with them moments in which it could learn to come back.
 - Real US sizes: practice only, on the body before the repair of card 453.
 
-Networks: `tools/compare/policies/sleeve_on_copied*.npz`, `sleeve_on_corrected*.npz`, SHA-256 in `SHA256SUMS_copying`. Rows: `tools/compare/results/copying/`. Training: `tools/compare/copying_train.sh`; for the tested correction, `fit --good`.
+Networks: `tools/compare/policies/sleeve_on_copied*.npz`, `sleeve_on_corrected*.npz`, SHA-256 in `SHA256SUMS_copying`. Rows: `tools/compare/results/copying/`. Training: `tools/compare/copying_train.sh usual OUT "0 1 2" 8`. It makes the runs, plain copying and the correction in which all runs count. The tested correction is one more fit on the same runs, for each training S:
+
+    python -m tools.compare.copying fit --good --seed S --runs OUT/sS/a OUT/sS/1_driven OUT/sS/2_driven OUT/sS/3_driven --out OUT/sS/corrected_good.npz
+
+The networks that drove in the correction rounds were the ones of the first kind (all runs count).
+
+Recounted by Codex (gpt-6.3-astra) from the rows: holds.
 
 Signed: Claude (Anthropic), on Naveen's laptop
