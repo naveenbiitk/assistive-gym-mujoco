@@ -4,7 +4,7 @@ Written and pushed before anybody new is run.
 
 **Cause, on 10 used people.** The base of the Jaco and the Panda is fixed to the wheelchair, at the same place for everybody. When the sleeve is on, the person lowers the arm, and the hand comes down on the base's first two links and stays there. All 10 have joints that do not open far; their elbow stays at 65 to 75 degrees, so the hand does not go out in front. No touch before the arm comes down. The robot has not moved, so no method can prevent it.
 
-**Repair, for every method alike.** Before anything begins the robot looks at the arm as the person will hold it afterwards (joint limits known, the person told 2 cm wrong) and measures the room to its own base and first two links. Under 3 cm the base goes aside, by the smallest of the moves in `stand.py` that leaves 5 cm. Everybody else starts as before.
+**Repair, for every method alike.** When the scene has started and before anything moves, the robot looks at the arm as the person will hold it afterwards (joint limits known, the person told 2 cm wrong) and measures the room to its own base and first two links, in the posture it stands in. Under 3 cm the base goes aside, by the smallest of the moves in `stand.py` that leaves 5 cm, not into the wheelchair and not closer to the person; the robot takes its start from there, and the room is measured again. Everybody else starts as before.
 
 **Why 3 cm.** Of 150 used people with these two robots and a lowered arm (446000 to 446149, 562000 to 562599) the 10 whom the base touched had -5.7 to 1.1 cm, all others 4.0 cm or more.
 
@@ -23,7 +23,9 @@ Written and pushed before anybody new is run.
 
 Beside them, without a mark: good at 10 and 15 N of all 400, how many bases move and how far, largest force.
 
-**Tried before on used people:** the 10 above, six methods with and without the check (120 runs), five directions of the move begun and two of them finished on 6 to 10 people (the smallest move was the best and stayed), 67 of 446000 to 446149 against older rows (all the same but the one person whose base moves).
+**Tried before on used people:** about 350 runs, and 150 people only until the arm was down. The 10 people above: 0 good before, 10 good at 10 N with the check. The low arms of 446000 to 446149: 1 of 30 bases moves, the other 29 rows are the same. A first version measured the room before the robot had its start posture and moved the base of all 15 Pandas for nothing; that is repaired. Six methods with that version on the 10 people: the robot presses nobody before it moves, with any of them. Two directions of the move were compared (always forward: one arm pressed with 53 N while the sleeve went on; the smallest move of all: none), so the smallest stays.
+
+**Real body sizes** (today's start, step 0.005 s, low arms of 446000 to 446149): nobody comes near the base, the least room is 5.2 cm, so no base moves and there is nothing to test. The script of that start sets the base further out for thick arms.
 
 One test. What it finds is written down, also if a mark is missed.
 
