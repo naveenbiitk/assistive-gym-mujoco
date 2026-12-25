@@ -21,6 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
+WATCHED = ('stand_n', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved, where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -111,6 +112,7 @@ class Walk:
 
     def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0):
         self.u, self.t, self.miss = u, teacher, 1.0
+        teacher.walk = self                                             # for who watches it (card 426)
         pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         keep = np.concatenate([[True], np.diff(far) > 1e-9])
@@ -384,6 +386,9 @@ def episode(job, watch=None):
         def go(action):
             nonlocal most, least, steps
             _, _, _, _, info = u.step(np.clip(action, -1, 1))
+            if u.robot_force_newtons > most[2]:
+                m, (g, h, _, _) = u.sim.model, max(u.sim.contacts(u.robot_geoms, u.human_geoms), key=lambda x: x[3])
+                row['touch'] = ' on '.join(m.body(m.geom_bodyid[x]).name.split('/')[-1] for x in (g, h)) + ', ' + teacher.phase
             most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
             part[teacher.phase] = max(part[teacher.phase], info['total_force_on_human_newtons'])
             if watch:
@@ -394,7 +399,13 @@ def episode(job, watch=None):
         off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)
         u.told_wrong = off * z / np.linalg.norm(z) if off else None
         teacher.slow = taking.pop('slow', None)                         # card 428
-        miss = undress(u, teacher, go, **taking)
+        watched = taking.pop('watch', None)
+        row['stand_n'] = round(float(u.robot_force_newtons), 2)         # what the robot presses before it moves
+        if watched:                                                     # card 426
+            from tools.dressing_path.watch import Watched
+            miss = Watched(u, teacher, go, watched, row)(undress, **taking)
+        else:
+            miss = undress(u, teacher, go, **taking)
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
@@ -462,7 +473,7 @@ def main():
     else:
         jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
-        w = csv.DictWriter(f, FIELDS)
+        w = csv.DictWriter(f, FIELDS, extrasaction='ignore')
         w.writeheader()
         for r in pool.imap_unordered(episode, jobs):
             w.writerow(r)

@@ -125,7 +125,7 @@ def episode(job, watch=None, cond=None, text=None):
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
         r = off.episode((robot, cond, arm, text or OFF + ('|' + extra if extra else ''), person), watch)
-        row.update({k: v for k, v in r.items() if k in FIELDS and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
+        row.update({k: v for k, v in r.items() if k in (*FIELDS, *off.WATCHED) and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])
     finally:
@@ -193,7 +193,7 @@ def main():
                     scenes.setdefault((p % 5, w[:3], group_of(b, p), p if b.startswith('real') else 0), []).append((b, w, p))
     jobs = [v[i:i + 6] for v in scenes.values() for i in range(0, len(v), 6)]
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=4) as pool:
-        w = csv.DictWriter(f, FIELDS, restval='')
+        w = csv.DictWriter(f, FIELDS, restval='', extrasaction='ignore')
         if new:
             w.writeheader()
         for rows in pool.imap_unordered(several, jobs):
