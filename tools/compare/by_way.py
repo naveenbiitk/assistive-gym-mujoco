@@ -13,7 +13,7 @@ from tools.dressing_path.teacher import PathTeacher
 
 # cm/s until the turn, up the upper arm; cm above the forearm; cm past the elbow; cm at least out of the arm's plane there, and the share of it at the furthest point and at the top (None: the same); cm towards the shoulder at the furthest point; cm back towards the elbow at the top; cm back along the way after a second of standing still, then it pulls again; cm up the upper arm, at most; N: stands still over this
 NUMBERS = dict(speed=20.0, up_speed=14.0, high=20.5, past=27.0, out=15.0, end_out=0.8, top_out=None, lean=0.0, back=6.0, retry=8.0, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.08, wrong=None,
-               turns=0.0)                                              # card 445: 1: the points beside the upper arm turn with it (they were found where the elbow is bent by about 90 degrees); 2: the furthest point too
+               turns=0.0, straighter=0.0)                                              # card 445: 1: the points beside the upper arm turn with it (they were found where the elbow is bent by about 90 degrees); 2: the furthest point too; straighter=1: only where the elbow is bent by less than 90 degrees
 
 
 def frame(shoulder, elbow, wrist, out):
@@ -62,7 +62,7 @@ class ByWay(PathTeacher):
             if n['turns']:
                 a = (M.T @ (s - e))[:2]                                 # the upper arm in the arm's plane: at 90 degrees straight along the second direction
                 a = a / np.linalg.norm(a)
-                for k in (-3, -2, -1) if n['turns'] >= 2 else (-2, -1):
+                for k in () if n['straighter'] and a[0] >= 0 else (-3, -2, -1) if n['turns'] >= 2 else (-2, -1):
                     x, y = self.points[k, :2]
                     self.points[k, :2] = [y * a[0] + x * a[1], y * a[1] - x * a[0]]
             self.far = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(self.points, axis=0), axis=1))])
