@@ -54,6 +54,9 @@ def method(name, u, way, person, robot=''):
     if name.partition('|')[0] == 'follows, tuned for real sizes':       # card 423; numbers behind it change its own
         from tools.real_sizes.numbers import FOLLOWS
         name = '|'.join(['follows', FOLLOWS['sleeve on'], *name.split('|')[1:]])      # its numbers have no 'slow='
+    if name.partition('|')[0] == 'follows, both skins':                 # card 432
+        from tools.classic.numbers import BOTH_SKINS
+        name = '|'.join(['follows', BOTH_SKINS['sleeve on'], *name.split('|')[1:]])
     if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
@@ -68,9 +71,16 @@ def method(name, u, way, person, robot=''):
     if name.startswith('net='):
         from tools.compare.learn import Driver
         return Driver(name[4:], u, person, teacher_with(u, HAND, way, person))
+    if name.partition('|')[0] == 'way, both skins':                     # card 432: the same way with other numbers, for dry and for moist skin
+        from tools.compare.by_way import BOTH
+        name = '|'.join(['way', BOTH, *name.split('|')[1:]])
     if name.partition('|')[0] == 'way':                                 # card 434
         from tools.compare.by_way import ByWay
         return ByWay(u, person, name.partition('|')[2], WRONG)
+    if name.partition('|')[0] == 'ideal way':                           # the same way with a hand in the air that knows the arm exactly: is there room at all? Not a method (card 432)
+        from tools.classic.sleeves import Ceiling
+        from tools.compare.by_way import ByWay
+        return Ceiling(u, ByWay(u, person, name.partition('|')[2], 0.0))
     if name.startswith('rl='):
         from tools.compare.rl import Policy
         return Policy(name[3:], u, person, way, robot)
@@ -132,7 +142,7 @@ def episode(job, watch=None):
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
     finally:
-        if name == 'ideal' and m is not None:
+        if name.startswith('ideal') and m is not None:
             m.hand.restore()
     row['good'], row['good15'] = (int(not row['error'] and good(row['up'], row['peak_n'], most)) for most in (10.0, 15.0))
     return row

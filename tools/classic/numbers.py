@@ -35,6 +35,13 @@ BEST = {                                                                # (task,
     ('blanket', 'gives way'): dict(stiff=251.0, slow=0.755, dead=2.21),
 }
 
+#: Card 432: the simple controllers searched on dry and on moist skin at once (tools/moist_skin/search.py): 'follows, both skins' and 'follows, looks, both skins'.
+BOTH_SKINS = {
+    'sleeve on': 'speed=0.1659|front=0.05735|past=0.2272|higher=-0.01637|end=1.073',
+    'sleeve off': 'speed=0.05367|over=0.138|high=0.2767',
+    'towel': 'speed=0.05156|taut=0.02263|lay=0.2919|spread=-0.06655|above=0.1593|before=-0.04076|chin=0.0515',
+}
+
 
 def numbers(task, method, change=None, place=None):
     """``change``: 'speed=0.08|past=0.1' for practice. ``place``: the towel's part of the body, which can have its own numbers, as it has in the script (card 433)."""

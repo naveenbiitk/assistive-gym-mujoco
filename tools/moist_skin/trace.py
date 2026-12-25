@@ -1,6 +1,7 @@
 """Where and when the cloth presses: one line for every second of a run, or one line a run with its worst moment (card 415).
 
     python -m tools.moist_skin.trace bib usual "|friction=0.65" 510003 [--short]
+    python -m tools.moist_skin.trace towel:middle usual "|friction=0.65" 510003
 """
 import os
 import sys
@@ -44,6 +45,7 @@ def trace(task, body, way, seed, short=False, target=''):
         now.clear()
     try:
         r = dict(s.run(watch), error='')
+        r['target_min'] = r['cover_min']
         end = 'good %d, covered %.2f, cloth %.1f N, neck %.1f, face %.2f, magnet %s' % (run.good(r, force=10.0), r['cover_min'], r['cloth_n'], r.get('neck_n', 0), r.get('face_max', r.get('head_max', 0)), r.get('magnet'))
     except RuntimeError as x:
         end = str(x)
@@ -67,4 +69,4 @@ if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     for seed in map(int, a[3].split(',')):
         for way in a[2].split(';'):
-            trace(a[0], a[1], way, seed, '--short' in sys.argv)
+            trace(a[0].split(':')[0], a[1], way, seed, '--short' in sys.argv, a[0].partition(':')[2])

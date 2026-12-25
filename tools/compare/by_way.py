@@ -11,8 +11,9 @@ import numpy as np
 from assistive_mujoco.envs.human_params import human_params
 from tools.dressing_path.teacher import PathTeacher
 
-# cm/s until the turn, up the upper arm; cm above the forearm; cm past the elbow; cm at least out of the arm's plane there, and the share of it at the furthest point and at the top (None: the same); cm towards the shoulder at the furthest point; cm back towards the elbow at the top; cm back along the way after a second of standing still, then it pulls again; cm up the upper arm, at most; N: stands still over this
-NUMBERS = dict(speed=20.0, up_speed=14.0, high=20.5, past=27.0, out=15.0, end_out=0.8, top_out=None, lean=0.0, back=6.0, retry=8.0, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.08, wrong=None)
+# cm/s until the turn, up the upper arm; cm above the forearm; cm past the elbow; cm at least out of the arm's plane there, and the share of it at the furthest point and at the top (None: the same); cm towards the shoulder at the furthest point; cm back towards the elbow at the top; cm back along the way after a second of standing still, then it pulls again; cm up the upper arm, at most; N: stands still over this. Card 432: steps it stands still before it goes back; cm in front of the upper arm at the top, in place of ``back``
+NUMBERS = dict(speed=20.0, up_speed=14.0, high=20.5, past=27.0, out=15.0, end_out=0.8, top_out=None, lean=0.0, back=6.0, retry=8.0, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.08, wrong=None, patience=10.0, gap=0.0)
+BOTH = 'past=26.94|gap=18.59|top=44.84|patience=2|retry=28.24|end_out=0.6276|hold=7.781|up_speed=17.66|high=17.62|out=15.5'      # card 432, for dry and for moist skin (tools/moist_skin/search.py): at the top beside the upper arm however far the elbow is bent, and when the cloth holds it, it goes back sooner and as far as past the elbow
 
 
 def frame(shoulder, elbow, wrist, out):
@@ -57,7 +58,9 @@ class ByWay(PathTeacher):
             turn = [-n['past'] / 2, 0, 0] + n['high'] * above
             turn[2] = max(turn[2], n['out'])                            # past the elbow far enough out of the arm's plane, or the edge of the sleeve catches on it
             end, top = n['end_out'] * turn[2], (n['end_out'] if n['top_out'] is None else n['top_out']) * turn[2]
-            self.points = np.array([first, *before, [0.0, *turn[1:]], turn, [-n['past'], turn[1] + 7 + n['lean'], end], [n['back'] - n['past'], n['top'], top], [n['back'] - n['past'], n['on'], top]])
+            a = M.T @ (s - e)                                           # with ``gap`` the top is so many cm in front of the upper arm, however far the elbow is bent (card 432); else at one place beside the elbow
+            at = [n['gap'] and min(q * a[0] / a[1], 25.0) - n['gap'] or n['back'] - n['past'] for q in (n['top'], n['on'])]
+            self.points = np.array([first, *before, [0.0, *turn[1:]], turn, [-n['past'], turn[1] + 7 + n['lean'], end], [at[0], n['top'], top], [at[1], n['on'], top]])
             self.far = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(self.points, axis=0), axis=1))])
         place = lambda: e + M @ np.array([np.interp(self.at, self.far, self.points[:, k]) for k in range(3)]) / 100        # noqa: E731
         near = 100 * np.linalg.norm(place() - ee) < n['near']
@@ -68,7 +71,7 @@ class ByWay(PathTeacher):
                 self.still, self.until = 0, None
         elif u.cloth_force_newtons > n['hold']:
             self.still += 1
-            if n['retry'] and self.still >= 10:
+            if n['retry'] and self.still >= n['patience']:
                 self.until = max(self.at - n['retry'], 0.0)
         else:
             self.still = 0
