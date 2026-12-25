@@ -1,0 +1,31 @@
+   1 s  up  0.00  rings on 1  shoulder end  +33 cm, cuff  +52 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.0 N: hand 0.0 | own arm 0.0 N
+   2 s  up  0.00  rings on 6  shoulder end  +21 cm, cuff  +38 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.1 N: hand 0.1, forearm 0.0 | own arm 0.0 N
+   3 s  up  0.00  rings on 6  shoulder end  +22 cm, cuff  +39 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.0 N: hand 0.0, forearm 0.0 | own arm 0.0 N
+   4 s  up  0.00  rings on 6  shoulder end  +22 cm, cuff  +39 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.0 N: hand 0.0, forearm 0.0 | own arm 0.0 N
+   5 s  up  0.00  rings on 6  shoulder end  +22 cm, cuff  +39 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.0 N: hand 0.0, forearm 0.0 | own arm 0.0 N
+   6 s  up  0.00  rings on 6  shoulder end  +22 cm, cuff  +39 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.0 N: hand 0.0, forearm 0.0 | own arm 0.0 N
+   7 s  up  0.00  rings on 7  shoulder end  +16 cm, cuff  +36 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.1 N: hand 0.1 | own arm 0.0 N
+   8 s  up  0.00  rings on 9  shoulder end   +9 cm, cuff  +30 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.1 N: hand 0.1 | own arm 0.0 N
+   9 s  up  0.00  rings on 9  shoulder end   +3 cm, cuff  +22 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.1 N: upperarm 0.1, forearm 0.0 | own arm 0.0 N
+  10 s  up  0.00  rings on 9  shoulder end   -2 cm, cuff  +17 cm along the forearm from the elbow | cuff 47 cm round | cloth  0.6 N: upperarm 0.5, forearm 0.1 | own arm 0.0 N
+  11 s  up  0.00  rings on 9  shoulder end   -5 cm, cuff  +13 cm along the forearm from the elbow | cuff 48 cm round | cloth  2.6 N: upperarm 1.9, forearm 0.8 | own arm 0.0 N
+  12 s  up  0.00  rings on 9  shoulder end   -5 cm, cuff  +12 cm along the forearm from the elbow | cuff 48 cm round | cloth  3.0 N: upperarm 2.2, forearm 0.8 | own arm 0.0 N
+  13 s  up  0.00  rings on 9  shoulder end   -4 cm, cuff  +12 cm along the forearm from the elbow | cuff 48 cm round | cloth  4.2 N: upperarm 3.1, forearm 1.1 | own arm 0.0 N
+  14 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  5.4 N: upperarm 4.0, forearm 1.4 | own arm 0.0 N
+  15 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  6.9 N: upperarm 4.9, forearm 2.0 | own arm 0.0 N
+  16 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.4 N: upperarm 5.9, forearm 2.5 | own arm 0.0 N
+  17 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.3 N: upperarm 5.8, forearm 2.4 | own arm 0.0 N
+  18 s  up  0.00  rings on 9  shoulder end   -2 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  7.9 N: upperarm 5.5, forearm 2.4 | own arm 0.0 N
+  19 s  up  0.00  rings on 9  shoulder end   -2 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.2 N: upperarm 5.6, forearm 2.6 | own arm 0.0 N
+  20 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +12 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.0 N: upperarm 5.5, forearm 2.5 | own arm 0.0 N
+  21 s  up  0.00  rings on 9  shoulder end   -3 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.2 N: upperarm 5.7, forearm 2.5 | own arm 0.0 N
+  22 s  up  0.33  rings on 9  shoulder end   -2 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.2 N: upperarm 5.7, forearm 2.5 | own arm 0.0 N
+  23 s  up  0.33  rings on 9  shoulder end   -3 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.1 N: upperarm 5.7, forearm 2.5 | own arm 0.0 N
+  24 s  up  0.33  rings on 9  shoulder end   -2 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.1 N: upperarm 5.7, forearm 2.4 | own arm 0.0 N
+  25 s  up  0.33  rings on 9  shoulder end   -3 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.1 N: upperarm 5.8, forearm 2.3 | own arm 0.0 N
+  26 s  up  0.33  rings on 9  shoulder end   -3 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  7.8 N: upperarm 5.6, forearm 2.2 | own arm 0.0 N
+  27 s  up  0.33  rings on 9  shoulder end   -3 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  7.9 N: upperarm 5.7, forearm 2.2 | own arm 0.0 N
+  28 s  up  0.33  rings on 9  shoulder end   -2 cm, cuff  +11 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.0 N: upperarm 5.8, forearm 2.2 | own arm 0.0 N
+  29 s  up  0.34  rings on 9  shoulder end   -2 cm, cuff  +10 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.4 N: upperarm 6.2, forearm 2.3 | own arm 0.0 N
+  30 s  up  0.34  rings on 9  shoulder end   -2 cm, cuff  +10 cm along the forearm from the elbow | cuff 49 cm round | cloth  8.3 N: upperarm 6.1, forearm 2.2 | own arm 0.0 N
+{'scene': '1.6 times thicker', 'robot': 'Sawyer', 'good': 0, 'share': 0.339, 'peak_n': 9.23, 'cloth_n': 9.235, 'robot_n': 0.0, 'steps': 300, 'at': 294, 'why': 'not up', 'moved_mm': 0.2, 'gender': 'female', 'size_mm': 56.8, 'task': 'sleeve on', 'group': '1.6 times thicker', 'person': 516004, 'seconds': 10}

@@ -1,0 +1,11 @@
+way,task,group,person,robot,scene,good,share,peak_n,cloth_n,robot_n,steps,at,good_own_limit,why,start,moved_mm,gender,size_mm,seconds,error
+|easy=0.05,sleeve on,1.6 times thicker,446000,Baxter,1.6 times thicker,0,0.464,9.28,9.282,0.0,300,163,,not up,,0.5,male,68.8,7,
+|easy=0.05,sleeve on,1.6 times thicker,446002,PR2,1.6 times thicker,1,0.67,9.88,9.876,0.0,300,204,,,,0.2,female,56.8,8,
+|easy=0.05,sleeve on,1.6 times thicker,446001,Jaco,1.6 times thicker,0,0.452,9.22,9.224,0.0,300,273,,not up,,0.5,male,68.8,8,
+|easy=0.05,sleeve on,1.6 times thicker,446004,Sawyer,1.6 times thicker,0,0.0,10.39,10.392,0.0,300,293,,"not up, cloth over 10 N",,0.2,female,56.8,6,
+|easy=0.05,sleeve on,1.6 times thicker,446005,Baxter,1.6 times thicker,0,0.497,11.28,11.278,0.0,300,263,,"not up, cloth over 10 N",,0.5,male,68.8,8,
+|easy=0.05,sleeve on,1.6 times thicker,446006,Jaco,1.6 times thicker,0,0.0,9.71,9.71,0.0,300,299,,not up,,0.2,female,56.8,7,
+|easy=0.05,sleeve on,1.6 times thicker,446003,Panda,1.6 times thicker,0,0.0,74.33,10.595,63.738,300,274,,"not up, own arm over 10 N",,3.5,female,56.8,16,
+|easy=0.05,sleeve on,1.6 times thicker,446007,PR2,1.6 times thicker,0,0.0,10.26,10.258,0.0,300,175,,"not up, cloth over 10 N",,0.2,female,56.8,8,
+|easy=0.05,sleeve on,1.6 times thicker,446009,Sawyer,1.6 times thicker,0,0.443,10.19,10.193,0.0,300,212,,"not up, cloth over 10 N",,0.5,male,68.8,7,
+|easy=0.05,sleeve on,1.6 times thicker,446008,Panda,1.6 times thicker,0,0.478,79.18,9.474,70.545,300,292,,"not up, own arm over 10 N",,35.1,male,68.8,9,
