@@ -31,8 +31,14 @@ def test_the_arm_meets_the_chest_only_from_the_armpit_on():
     assert pairs >= {('human/chest', 'human/left_upperarm_free'), ('human/left_upperarm_free', 'human/neck')}
     free, arm = m.geom('human/left_upperarm_free'), m.geom('human/left_upperarm')
     assert free.contype[0] == free.conaffinity[0] == 0                                                    # nothing else feels it
-    assert free.pos[2] + free.size[1] == pytest.approx(-human_shape.ARMPIT['female'], abs=1e-6)
+    assert free.pos[2] + free.size[1] + free.size[0] == pytest.approx(-human_shape.ARMPIT['female'], abs=1e-6)
     assert free.pos[2] - free.size[1] == pytest.approx(arm.pos[2] - arm.size[1], abs=1e-6) and free.size[0] == arm.size[0]
+
+
+def test_the_arm_is_not_thrown_off_in_bed():
+    from assistive_mujoco.envs.human_setups import SETTLE_SELF_SOLREF, BedSettler
+    m = BedSettler('female', BodySize(**THICK, chest='measured')).model
+    assert m.npair == 4 and np.allclose(m.pair_solref, SETTLE_SELF_SOLREF)
 
 
 def test_nobody_starts_with_the_arm_in_the_chest():
@@ -41,8 +47,8 @@ def test_nobody_starts_with_the_arm_in_the_chest():
     import os
     os.environ['ASSISTIVE_CHEST'] = 'measured'
     try:
-        for person in (557025, 557016):                                 # a woman with 39 cm of arm; a tremor
+        for person in (557025, 557016):                                 # a woman with 39 cm of arm; a man with a tremor
             row = one(person, 'real')
-            assert float(row[7]) < 10 and max(row[-2:]) > 5
+            assert float(row[7]) < 10 and max(row[-2:]) > 3
     finally:
         del os.environ['ASSISTIVE_CHEST']

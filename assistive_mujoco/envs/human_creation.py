@@ -112,8 +112,6 @@ def build_human_spec(params: HumanParams, head_collision_files: List[str], head_
                 common.update(contype=0, conaffinity=0, group=1)
             if g.kind == 'capsule':
                 body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=[g.radius, g.length / 2.0, 0], **common)
-            elif g.kind == 'cylinder':
-                body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[g.radius, g.length / 2.0, 0], **common)
             elif g.kind == 'sphere':
                 body.add_geom(name=g.name, type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[g.radius, 0, 0], **common)
             elif g.kind == 'ellipsoid':

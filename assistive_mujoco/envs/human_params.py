@@ -24,7 +24,7 @@ Vec3 = Tuple[float, float, float]
 @dataclass(frozen=True)
 class GeomDef:
     name: str
-    kind: str                      # 'capsule', 'cylinder', 'sphere', 'mesh', 'ellipsoid' or 'hull'
+    kind: str                      # 'capsule', 'sphere', 'mesh', 'ellipsoid' or 'hull'
     radius: float = 0.0
     length: float = 0.0            # cylinder part of a capsule (PyBullet "length"/"height")
     pos: Vec3 = (0.0, 0.0, 0.0)
@@ -221,7 +221,7 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
                 J('j_%s_shoulder_y' % p, f + 4, _X, *arm_lim[1]),
                 J('j_%s_shoulder_z' % p, f + 5, _Z, *arm_lim[2])),
                 geoms=(GeomDef(p + '_upperarm', 'capsule', r_ua, l_ua, (0, 0, -l_ua / 2.0)),) + ((
-                    GeomDef(p + FREE, 'cylinder', r_ua, l_ua - pit, (0, 0, -(l_ua + pit) / 2.0), collide=False),) if armpit else ())),
+                    GeomDef(p + FREE, 'capsule', r_ua, l_ua - pit - r_ua, (0, 0, -(l_ua + pit + r_ua) / 2.0), collide=False),) if armpit else ())),
             BodyDef(p + '_forearm', p + '_upperarm', d['forearm_p'], 0.019, f + 7, joints=(
                 J('j_%s_elbow' % p, f + 6, _X, *arm_lim[3]),
                 J('j_%s_forearm' % p, f + 7, _Z, *arm_lim[4])),
