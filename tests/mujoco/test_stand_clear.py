@@ -10,8 +10,7 @@ LOW, PRESSED, FREE = off.ARMS['low'], 562286, 446046                    # used p
 def start(person, delta=LOW, robot='Jaco'):
     u, row = off.scene(robot, 'nominal'), {}
     clear = stand.Clear(u, delta, person, row)
-    with clear:
-        u.reset(seed=person)
+    clear.start(lambda: u.reset(seed=person))
     return u, row, clear
 
 
@@ -21,9 +20,8 @@ def test_the_base_goes_aside_and_comes_back():
     assert row['stand_room'] < 0 and 0 < row['stand_moved'] <= 20
     moved = u.sim.model.body_pos[b] - usual
     assert np.isclose(100 * np.linalg.norm(moved), row['stand_moved'], atol=0.1)
-    assert stand.room(u, stand.postures(u, LOW), stand.told(PRESSED)) > stand.LEAST      # with the posture the robot really starts in
-    with clear:                                                         # a second reset does not move it twice
-        u.reset(seed=PRESSED)
+    assert clear.room() >= stand.LEAST                                  # with the posture the robot really starts in
+    clear.aside()                                                       # as at a second reset: it does not move twice
     assert np.allclose(u.sim.model.body_pos[b] - usual, moved)
     clear.back()
     assert np.array_equal(u.sim.model.body_pos[b], usual)
@@ -37,6 +35,12 @@ def test_nobody_else_starts_differently():
     assert row['stand_moved'] == 0 and row['stand_room'] > 100 * stand.LEAST
     for a, b in zip(before, (u.sim.data.qpos, u.sim.data.ctrl, u.sim.model.body_pos)):
         assert np.array_equal(a, b)
+
+
+def test_the_posture_it_starts_in_counts():
+    """The Panda's second link stands up straight before the robot has taken its start; that is not where it will be."""
+    _, row, _ = start(446008, robot='Panda')
+    assert row['stand_moved'] == 0 and row['stand_room'] > 5
 
 
 def test_it_can_be_switched_off(monkeypatch):

@@ -21,7 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
-WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -340,7 +340,7 @@ def scene(robot, cond):
 def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
-    u.reset(seed=person)
+    u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
@@ -363,8 +363,7 @@ def ready(u, arm, person, row, watch=None):
     if getattr(u, 'stand', None):                                       # where the last person's robot stood
         u.stand.back()
     u.stand = Clear(u, ARMS[arm], person, row)
-    with u.stand:
-        teacher, trail, peak, k = put_on(u, person, watch)
+    teacher, trail, peak, k = put_on(u, person, watch)
     row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
     u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
     home, peak, own = Walk(u, teacher, trail[::-1]), 0.0, 0.0

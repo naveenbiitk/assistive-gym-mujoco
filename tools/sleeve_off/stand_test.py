@@ -103,7 +103,7 @@ def marks(folder):
 
 def _row(r, k):
     """What a run found, without its time and what the check wrote."""
-    return {a: b for a, b in r['raw'].items() if a not in ('seconds', 'stand_room', 'stand_moved', 'stand_way')} if k == 'raw' else None if k == 'seconds' else r[k]
+    return {a: b for a, b in r['raw'].items() if a not in ('seconds', 'stand_room', 'stand_moved', 'stand_way', 'stand_after')} if k == 'raw' else None if k == 'seconds' else r[k]
 
 
 if __name__ == '__main__':

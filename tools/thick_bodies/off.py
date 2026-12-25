@@ -62,7 +62,8 @@ def put_on_new(robot, cond, told=False):
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
-        env, way, _ = sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
+        begin = lambda: sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)            # noqa: E731
+        env, way, _ = u.stand.start(begin) if getattr(u, 'stand', None) else begin()                        # card 441: the arm has room to come down
         assert env.unwrapped is u
         if told:                                                        # also the rule that keeps the robot's links away goes by the told place (card 422)
             u.told_wrong = teller(person)

@@ -3,15 +3,15 @@
 The base of the Jaco and the Panda is fixed to the wheelchair. It is the same place for everybody, and the start only looks whether it is free of the person as they sit there. When the sleeve is on, the person
 lowers the arm; a few people whose elbow does not open far then come down with the hand on the base or the first links and lie on them until the end (11 to 27 N, before the robot has moved). No method can do anything about it.
 
-So the place is checked before anything begins, with the arm as the person will hold it afterwards: ``room``. Only if that is under ``LEAST`` the base goes aside, by the smallest move that leaves ``ENOUGH``. It belongs to the
-scene and is the same for every method. Everybody else starts exactly as before. The robot takes the person to be 2 cm from where they are, as in every task (``told``).
+So the start is checked before anything moves, with the arm as the person will hold it afterwards: ``room``. Only if that is under ``LEAST`` the base goes aside, by the smallest move that leaves ``ENOUGH``, and the robot takes its
+start from there. It belongs to the scene and is the same for every method. Everybody else starts exactly as before. The robot takes the person to be 2 cm from where they are, as in every task (``told``).
 """
 import os
 
 import mujoco
 import numpy as np
 
-LEAST, ENOUGH = 0.03, 0.05                                              # m. On 150 used people the hand came down on the stand where the room was under 1 cm, and all others had 4 cm or more
+LEAST, ENOUGH = 0.03, 0.05                                              # m. On 150 used people the hand touched the base where the room was 1.1 cm or less, and all others had 4.0 cm or more
 MOVES = np.arange(0.02, 0.2001, 0.02)                                   # m
 WAYS = {'out': (1.0, 0.0, 0.0), 'front': (0.0, -1.0, 0.0), 'down': (0.0, 0.0, -1.0), 'out and front': (0.7071, -0.7071, 0.0), 'out and down': (0.7071, 0.0, -0.7071), 'front and down': (0.0, -0.7071, -0.7071)}
 ARM = ('left_elbow', 'left_forearm', 'left_wrist', 'left_hand')
@@ -55,67 +55,86 @@ def room(u, arm, wrong, moved=(0.0, 0.0, 0.0), most=0.3):
     return float(least)
 
 
-def place(u, delta, wrong, ways=tuple(WAYS)):
-    """Where the base goes for this person: (room at the usual place, the move, the way's name, room there). No move if there is room, or if no place on the list has enough of it."""
-    m, d, arm = u.sim.model, u.sim.data, postures(u, delta)
-    before = room(u, arm, wrong)
-    if before >= LEAST:
-        return before, np.zeros(3), '', before
-    G, seg = [g for g in u.robot.mount_geoms if _touches(m, g)], np.zeros(6)
-    near = lambda others, move, most: min(mujoco.mj_geomDistance(m, d, int(g), int(o), most, seg) for g in _at(d, G, move) for o in others)       # noqa: E731
+def places(u, arm, wrong, ways=tuple(WAYS)):
+    """The moves of the base that leave enough room, the smallest first, as far as the posture the robot stands in now can tell: [(m, name)]. Not into the wheelchair, and not closer to the person as they sit there."""
+    m, d, seg = u.sim.model, u.sim.data, np.zeros(6)
+    G = [g for g in u.robot.mount_geoms if _touches(m, g)]
     body, chair = [g for g in u.human_geoms if _touches(m, g)], [g for g in u.furniture_geoms if _touches(m, g)]
-    sits = min(ENOUGH, near(body, (0, 0, 0), ENOUGH))
+
+    def near(others, move, most):
+        there, least = d.geom_xpos[G].copy(), most
+        d.geom_xpos[G] = there + move
+        for g in G:
+            for o in others:
+                least = min(least, mujoco.mj_geomDistance(m, d, int(g), int(o), most, seg))
+        d.geom_xpos[G] = there
+        return least
+    sits, some = near(body, np.zeros(3), ENOUGH), []
     for far in MOVES:
         for w in ways:
             move = far * np.array(WAYS[w])
-            if near(chair, move, 0.01) > 0.002 and near(body, move, ENOUGH) >= sits - 1e-6:      # not into the wheelchair, and not closer to the person as they sit there
-                there = room(u, arm, wrong, move)
-                if there >= ENOUGH:
-                    return before, move, w, there
-    return before, np.zeros(3), 'none found', before
-
-
-def _at(d, G, move):
-    """The geoms ``G`` one after the other, each ``move`` away from its place while it is looked at."""
-    for g in G:
-        d.geom_xpos[g] += move
-        try:
-            yield g
-        finally:
-            d.geom_xpos[g] -= move
+            if room(u, arm, wrong, move) >= ENOUGH and near(chair, move, 0.01) > 0.002 and near(body, move, ENOUGH) >= sits - 1e-6:
+                some.append((float(far), w))
+    return some
 
 
 class Clear:
-    """While this is entered, every reset of ``u`` puts the base where ``place`` says, before the robot looks for its start. ``row`` gets what it did. Off with ASSISTIVE_STAND=fixed (the place of all rows before card 441)."""
+    """Starts a person's scene so that the arm has room to come down. ``row`` gets what it did. Off with ASSISTIVE_STAND=fixed (the place of all rows before card 441); ASSISTIVE_STAND=front allows only that way."""
 
     def __init__(self, u, delta, person, row):
-        self.u, self.delta, self.person, self.row = u, delta, person, row
-        self.asked = os.environ.get('ASSISTIVE_STAND', '')
-        self.put = None
+        self.u, self.delta, self.wrong, self.row = u, delta, told(person), row
+        asked = os.environ.get('ASSISTIVE_STAND', '')
+        self.on, self.ways = asked != 'fixed' and u.robot.placement == 'wheelchair', tuple(asked.split(',')) if asked not in ('', 'fixed') else tuple(WAYS)
+        self.move, self.put = np.zeros(3), None
 
-    def __enter__(self):
-        if self.asked != 'fixed' and self.u.robot.placement == 'wheelchair':
-            self.u.place_robot = self.move
-        return self
+    def start(self, begin, tries=6):
+        """``begin`` resets the scene to its start, robot and all. If there is room, that was all. Else it begins again with the base aside; the robot then finds another posture, so the room is looked at again."""
+        if not self.on:
+            return begin()
+        from assistive_mujoco.envs.agents.robot import InitialPoseError
+        self.u.place_robot, seen = self.aside, set()
+        try:
+            out, now = begin(), self.room()
+            first, some = now, places(self.u, *self.arm(), self.ways) if now < LEAST else []
+            for _ in range(tries):
+                far, way = next((x for x in some if x not in seen), (0.0, ''))
+                if now >= LEAST or not far:
+                    break
+                seen.add((far, way))
+                self.move = far * np.array(WAYS[way])
+                try:
+                    out, now = begin(), self.room()
+                except InitialPoseError:                                # no posture from there: the next place
+                    continue
+            if now < LEAST:                                             # nowhere: as it was
+                self.move, far, way = np.zeros(3), 0.0, 'none found'
+                out, now = begin(), first
+            elif first >= LEAST:
+                far, way = 0.0, ''
+            self.row.update(stand_room=round(100 * first, 1), stand_moved=round(100 * far, 1), stand_way=way, stand_after=round(100 * now, 1))
+            return out
+        finally:
+            self.u.__dict__.pop('place_robot', None)
 
-    def __exit__(self, *_):
-        self.u.__dict__.pop('place_robot', None)
+    def arm(self):
+        return postures(self.u, self.delta), self.wrong
+
+    def room(self):
+        return room(self.u, *self.arm())
+
+    def aside(self):
+        """At every reset, before the robot looks for its start."""
+        u = self.u
+        self.back()                                                     # a second reset has the model of the first
+        if self.move.any():
+            m, b = u.sim.model, u.robot.base_id
+            usual = m.body_pos[b].copy()
+            m.body_pos[b] = usual + self.move
+            self.put = m, b, m.body_pos[b].copy(), usual
+            mujoco.mj_kinematics(m, u.sim.data)
 
     def back(self):
         """The base as it was, if it still stands where this put it."""
         if self.put is not None and np.array_equal(self.put[0].body_pos[self.put[1]], self.put[2]):
             self.put[0].body_pos[self.put[1]] = self.put[3]
         self.put = None
-
-    def move(self):
-        u = self.u
-        self.back()                                                     # at a second reset the scene has the model of the first
-        m, b = u.sim.model, u.robot.base_id
-        mujoco.mj_kinematics(m, u.sim.data)
-        usual = m.body_pos[b].copy()
-        before, move, way, there = place(u, self.delta, told(self.person), tuple(self.asked.split(',')) if self.asked else tuple(WAYS))
-        if move.any():
-            m.body_pos[b] = usual + move
-            self.put = m, b, m.body_pos[b].copy(), usual
-            mujoco.mj_kinematics(m, u.sim.data)
-        self.row.update(stand_room=round(100 * before, 1), stand_moved=round(100 * float(np.linalg.norm(move)), 1), stand_way=way)
