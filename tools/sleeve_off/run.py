@@ -249,11 +249,14 @@ def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, sp
             break
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     ``grips``: the hand closes on the edge's nearest piece within this distance of the place between its fingers (m), or on nothing; None: it holds the piece it went for, however far it is (card 414).
+    ``stuck``: (N, {numbers of ``round_the_elbow``}): when the hand feels more pull than this for 3 steps with the sleeve's last quarter not past the elbow yet, it lets go, brings the cuff's back side round the elbow and
+    takes the cuff again. On moist skin the cloth sticks there; nobody tells the robot which skin it is (card 432).
     Returns how far it was behind its goal at the end."""
+    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips)
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     t.room, t.gain = room, gain
     s, e, w, tip = told_line(u)
@@ -314,9 +317,21 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         off = along - (along @ ua) * ua
         pts = [ee() + around * off / np.linalg.norm(off), *pts]
     walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
-    t.phase = 'pull'
+    t.phase, tight = 'pull', 0
     for k in range(STEPS):
         go(walk.action())
+        if stuck:
+            tight = tight + 1 if u.sleeve.pull() > stuck[0] else 0
+            s, e, w, tip = told_line(u)
+            if tight >= 3 and ((u.sleeve.positions()[-3 * u.sleeve.N_AROUND:] - e) @ (tip - e)).min() < 0:      # the last three rings: past the elbow it is only the way off the forearm
+                u.sleeve.let_go()
+                t.phase = 'down'
+                back = Walk(u, t, [ee() + over * outer, ee() + over * outer + [0, 0, over]])
+                for _ in range(20):
+                    go(back.action())
+                    if back.done:
+                        break
+                return undress(u, t, go, **again, heel=stuck[1])
         clear = clear + 1 if seems_on(u) == 0 else 0                    # it sees that the arm is out of the sleeve, and goes on for a second
         if walk.done or clear > 10:
             break

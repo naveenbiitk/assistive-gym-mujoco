@@ -31,7 +31,6 @@ class TwoGripSleeve(Sleeve):
 
     def bind(self, sim):
         super().bind(sim)
-        sim.model.flex_friction[self.flex_id, 0] = self.FRICTION        # compiled models are kept, also the one whose last person had moist skin
         eq = mujoco.mjtObj.mjOBJ_EQUALITY
         self.top_eq = [self.name2id(eq, 'hold%d' % k) for k in self.held]
         self.grab_eq = {k: self.name2id(eq, 'grab%d' % k) for k in self.edge_points()}

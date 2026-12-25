@@ -30,17 +30,16 @@ from tools.dressing_path.run import ROBOTS, SIX                                 
 FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds', 'raw')
 LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
 
+DRY = 0.39                             # the sleeve's friction as it always was: dry skin
+
 
 def skin(task):
     """``--more friction=0.65``: moist skin, for the sleeves (card 432; bib, blanket and towel read it in their way's text). No method is told. A sleeve that comes off went on over dry skin, so that the
     start is the same for both: TwoGripSleeve changes the friction when the robot begins."""
     from assistive_mujoco.envs.agents.sleeve import Sleeve
     from tools.sleeve_off.grip import TwoGripSleeve
-    x = dict(m.split('=') for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction')
-    if x and task == 'sleeve off':
-        TwoGripSleeve.SKIN = float(x)
-    elif x:
-        Sleeve.FRICTION = float(x)
+    x = float(dict(m.split('=') for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction', DRY))
+    TwoGripSleeve.SKIN, Sleeve.FRICTION = (x, DRY) if task == 'sleeve off' else (None, x)
 
 
 def one(job):
