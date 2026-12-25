@@ -71,9 +71,9 @@ def method(name, u, way, person, robot=''):
     if name.partition('|')[0] == 'way':                                 # card 434
         from tools.compare.by_way import ByWay
         return ByWay(u, person, name.partition('|')[2], WRONG)
-    if name.startswith('rl='):
+    if name.startswith(('rl=', 'copy=')):                               # the same network and senses; copy: it learned from the script instead of by trial and error (card 444)
         from tools.compare.rl import Policy
-        return Policy(name[3:], u, person, way, robot)
+        return Policy(name.partition('=')[2], u, person, way, robot)
     if name.startswith('foresee='):
         from tools.foresee.method import Foresee                        # card 391
         return Foresee(name[8:], u, way, person)
