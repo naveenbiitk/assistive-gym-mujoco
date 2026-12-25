@@ -80,6 +80,7 @@ class DressingEnv(AssistiveMujocoEnv):
     TIME_STEP = 0.01
     N_SUBSTEPS = 10
     BULLET_SUBSTEPS = 8                # upstream: numSubSteps=8
+    EVERY_PHYSICS_STEP = False         # True: info['largest_forces_newtons'] also counts what happens inside a robot step (0.1 s); False: only its end, as every other reading here
     MOTOR_GAIN = 0.01                  # upstream: robot.motor_gains = human.motor_gains = 0.01
 
     def __init__(self, **kwargs):
@@ -199,8 +200,14 @@ class DressingEnv(AssistiveMujocoEnv):
     def _follow_gripper(self):
         """Upstream ``update_targets``, after every physics step: the anchor follows the end
         effector's position, ``Sleeve.HOLD_OFFSET`` from it (its orientation stays the world's)."""
+        if self.EVERY_PHYSICS_STEP and self._largest is not None:
+            cloth = float(sum(np.linalg.norm(f) for _, _, f, _ in self.sleeve.contacts(self.human_geoms)))
+            robot = float(sum(f for _, _, _, f in self.sim.contacts(self.robot_geoms, self.human_geoms)))
+            self._largest = np.maximum(self._largest, (cloth + robot, cloth, robot))
         mujoco.mj_kinematics(self.sim.model, self.sim.data)
         self.sleeve.move_anchor(self.sim.data.site_xpos[self.ee_site])
+
+    _largest = None                    # inside a robot step: the largest forces so far (all, cloth, robot)
 
     # ------------------------------------------------------------------ senses
     def _sense(self):
@@ -242,8 +249,13 @@ class DressingEnv(AssistiveMujocoEnv):
 
     def step(self, action):
         action = np.asarray(action)
-        self.take_step(action)
+        self._largest = np.zeros(3)
+        try:
+            self.take_step(action)
+        finally:
+            inside, self._largest = self._largest, None
         self._sense()
+        now = (self.robot_force_newtons + self.cloth_force_newtons, self.cloth_force_newtons, self.robot_force_newtons)
         terms = self.reward_terms(action)
         reward = float(sum(terms.values()))
         self.task_success = max(self.task_success, dressing_reward(self.sleeve_state))
@@ -251,6 +263,7 @@ class DressingEnv(AssistiveMujocoEnv):
         info = {'total_force_on_human': self.total_force_on_human,
                 'total_force_on_human_newtons': self.robot_force_newtons + self.cloth_force_newtons,
                 'cloth_force_on_human_newtons': self.cloth_force_newtons,
+                'largest_forces_newtons': tuple(float(x) for x in np.maximum(inside, now)),      # all, cloth, robot: for counting, not a sense of the robot
                 'task_success': int(self.task_success >= self.config('task_success_threshold')),
                 'forearm_in_sleeve': self.sleeve_state['forearm_in_sleeve'],
                 'upperarm_in_sleeve': self.sleeve_state['upperarm_in_sleeve'],

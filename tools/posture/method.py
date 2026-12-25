@@ -5,6 +5,8 @@ At the start the robot follows the script's path with its joints alone. If a lin
 away (plan.py), and then lets its hand go along the script's path while the rest of the arm goes along the chain. Every half second it looks one second ahead, as the small controller of
 card 391. If a link would come closer than ``least``, it plans anew from where it is; if that does not help, it does what the small controller does: goes a little aside, or waits.
 ``settle``: after a way through the air it waits at most so many steps until the sleeve hangs still. ``think`` (steps of 0.1 s): the robot stands still this long for every plan, because planning takes time. ``plans``: at most so many plans.
+``grip`` (m, card 419): it watches the gripper too. Where a sleeve goes on well, the gripper stays 6 cm and more away. If on the path or in the next second it would
+come closer than this, the robot plans, goes aside or waits. 0: as in card 413.
 """
 import numpy as np
 
@@ -101,12 +103,13 @@ def u_at(u):
 
 class Posture:
     def __init__(self, name, u, way, person):
-        v = dict(least=0.02, ask=0.04, think=20, plans=4, wait=0.35, want=0.05, stop=0.02, keep=60, end=1, enough=1.0, settle=30, back=100, fit=10)
+        v = dict(least=0.02, ask=0.04, think=20, plans=4, wait=0.35, want=0.05, stop=0.02, keep=60, end=1, enough=1.0, settle=30, back=100, fit=10, grip=0.0)
         v.update((k, float(x)) for k, x in (m.split('=') for m in name.split('|')[1:]))
         self.v, self.u, self.t = v, u, mover(u, way, person)
         self.t.__class__ = Follower
         self.arm = Arm(u, self.t.wrong)
         self.planner = Planner(self.arm, person, want=v['want'], least=v['least'], keep=int(v['keep']))
+        self.planner.near = v['grip'] or self.planner.near
         self.still, self.before, self.n, self.plans, self.first, self.act = 0, [], 0, 0, True, None
         self.log = dict(plans=0, asked=None, room=None, waits=0, asides=0)
 
@@ -194,7 +197,7 @@ class Posture:
         left = np.where(free > 0, 1 - act, 1 + act) / np.maximum(np.abs(free), 1e-9)
         return (act + free * float(np.clip(left.min(), 0, 1))).astype(np.float32), rest
 
-    stay, spent, opening, calm = None, 0, None, 0
+    stay, spent, opening, calm, hand_only = None, 0, None, 0, False
 
     def room(self, moves):
         """For every move, how far (m) it stays from the limit in the next second: over 0 where no link comes closer than ``least``, or, if one is closer already, no closer than now, or 3 mm closer than at the very start."""
@@ -202,6 +205,7 @@ class Posture:
         arm.see()
         arm.set(u.sim.data.qpos[u.robot_qadr])
         limit = np.minimum(np.minimum(self.v['stop'], self.at_first - 0.003), arm.room()[:-2] - 0.001)
+        gripper = min(self.v['grip'] - 0.001, arm.room()[-2] - 0.001) if self.v['grip'] else -np.inf
         out = np.full((len(MOVES), 2), np.nan)
         for m in moves:
             a = joints_only(u, t)
@@ -211,7 +215,9 @@ class Posture:
                 a.go(c.action())
                 if k % 3 == 0:
                     arm.set(a.sim.data.qpos[u.robot_qadr])
-                    r.append(float((arm.room()[:-2] - limit).min()))
+                    x = arm.room()
+                    r.append(min(float((x[:-2] - limit).min()), float(x[-2] - gripper)))
+                    self.hand_only = self.hand_only and (x[:-2] >= limit).all()
             out[m] = min(r), r[-1]
         return out
 
@@ -226,10 +232,11 @@ class Posture:
             self.arm.see()
             self.arm.set(self.u.sim.data.qpos[self.u.robot_qadr])
             self.at_first = self.arm.room()[:-2]
-            now = path_ahead(self.u, t, self.arm)[3][:, :-2].min()
+            ahead = path_ahead(self.u, t, self.arm)[3]
+            now, hand = ahead[:, :-2].min(), ahead[:, -2].min()
             t.offset = None
             self.log['asked'] = round(100 * float(now), 1)
-            if now < v['ask']:
+            if now < v['ask'] or hand < v['grip']:
                 self.plan(air=True)
         if self.still > 0 or self.before:                               # thinks, or changes its posture: the hand stays, the script's clock stands
             q = self.u.sim.data.qpos[self.u.robot_qadr]
@@ -256,8 +263,9 @@ class Posture:
         if t.thread is None and self.n % EVERY == 0 and not (self.u.iteration > 60 and not np.any(self.act)):
             if t.way is not None and self.n % v['fit'] == 0:
                 self.fit()
+            self.hand_only = True
             q = self.room([0])
-            if q[0, 0] < 0 and self.plans < v['plans'] and self.plan():
+            if q[0, 0] < 0 and not self.hand_only and self.plans < v['plans'] and self.plan():
                 return self.action()
             if q[0, 0] < 0:
                 t.move = by_joints(self.room(range(len(MOVES))), 0.0)

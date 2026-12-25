@@ -121,11 +121,11 @@ class Arm:
         return np.append(a, (b, c))
 
 
-def cost(room, want=0.05, least=0.02):
+def cost(room, want=0.05, least=0.02, near=0.01):
     """What a posture costs: little while every link stays ``want`` away, much closer than ``least``; the hand, the furniture and the arm itself count only close by."""
     a, b, c = room[:-2], room[-2], room[-1]
     return float((np.maximum(0.0, want - a) ** 2).sum() / want ** 2 + 4 * np.maximum(0.0, (least - a) / 0.01).sum() + 40 * (a <= 0).sum()
-                 + 2 * max(0.0, (0.01 - b) / 0.01) + 20 * (b <= 0) + 3 * max(0.0, (0.015 - c) / 0.015) + 20 * (c <= 0))
+                 + 2 * max(0.0, (near - b) / near) + 20 * (b <= 0) + 3 * max(0.0, (0.015 - c) / 0.015) + 20 * (c <= 0))
 
 
 class Planner:
@@ -133,8 +133,10 @@ class Planner:
         self.arm, self.rng = arm, np.random.default_rng([413, seed])
         self.keep, self.first, self.each, self.stir, self.want, self.least, self.stride = keep, first, each, stir, want, least, stride
 
+    near = 0.01                                                         # m: the hand counts when it is closer than this
+
     def price(self, q, room=None):
-        return cost(self.arm.room() if room is None else room, self.want, self.least)
+        return cost(self.arm.room() if room is None else room, self.want, self.least, self.near)
 
     def thin(self, Q, C, n, apart=0.2):
         """The ``n`` cheapest that differ from each other by at least ``apart`` (rad, over all joints)."""
@@ -170,15 +172,15 @@ class Planner:
             Q.append(x), L.append(L[i] + np.linalg.norm(x - Q[i])), P.append(i)
         return np.array(Q), np.array(L), P
 
-    def search(self, q, H, weight=None, anywhere=False, many=1):
+    def search(self, q, H, weight=None, anywhere=False, many=1, among=None):
         """``H``: the hand's places along the path (n x 3), the first one where it is now. Returns [(cost, postures before it goes on, postures at H, rooms at H)], best first; shorter than H if the arm does not reach the end."""
         arm, rng, n = self.arm, self.rng, len(q)
         weight = np.ones(len(H)) if weight is None else weight
-        if anywhere:
-            T, P = self.anywhere(H[0]), None
+        if anywhere or among is not None:                               # ``among``: only from these postures, rather one close to ``q``
+            T, P = self.anywhere(H[0]) if among is None else among, None
             if not len(T):
                 return None
-            L = np.zeros(len(T))
+            L = np.zeros(len(T)) if among is None else np.linalg.norm(T - q, axis=1)
         else:
             T, L, P = self.around(q, H[0])
         C = np.array([self.price(x, (arm.set(x), arm.room())[1]) for x in T]) + 0.05 * L
@@ -234,19 +236,20 @@ class Planner:
                     out.append(x), cost.append(self.price(None, r))
         return np.array(out)[np.argsort(cost)[:most]] if out else np.zeros((0, len(lo)))
 
-    def connect(self, q, to, near=0.6, tries=6000, step=0.15, held=False):
+    def connect(self, q, to, near=0.6, tries=6000, step=0.15, held=False, clear=None):
         """A way for the joints from posture ``q`` to posture ``to`` in the air, before the pull: two trees that grow towards each other (RRT-Connect), the hand never further than ``near`` (m)
-        from where it hangs now; no link closer to the person than 3 cm, and the hand and the sleeve that hangs from it not closer than 10 cm, or no closer than now. ``held``: during the pull, the hand stays where it is, and no link comes closer than ``least`` or than now. The postures on the way, or None."""
+        from where it hangs now; no link closer to the person than 3 cm, and the hand and the sleeve that hangs from it not closer than 10 cm, or no closer than now. ``held``: during the pull, the hand stays where it is, and no link comes closer than ``least`` or than now. ``clear``: nothing hangs from the hand, and it keeps this far (m) from the person. The postures on the way, or None."""
         arm, rng = self.arm, self.rng
+        hand, hangs = (0.1, 0.12) if clear is None else (clear, 0.0)
         arm.set(q)
-        home, now = arm.at().copy(), arm.room(hand=0.1, hangs=0.12)
+        home, now = arm.at().copy(), arm.room(hand=hand, hangs=hangs)
         arm.set(to)
-        low = np.minimum(now, arm.room(hand=0.1, hangs=0.12)) - 0.005
-        low = np.append(np.minimum(self.least if held else 0.03, low[:-2]), (min(0.005 if held else 0.1, low[-2]), min(0.002, low[-1] + 0.004)))
+        low = np.minimum(now, arm.room(hand=hand, hangs=hangs)) - 0.005
+        low = np.append(np.minimum(self.least if held else 0.03, low[:-2]), (min(0.005 if held else hand, low[-2]), min(0.002, low[-1] + 0.004)))
 
         def ok(x):
             arm.set(x)
-            return np.linalg.norm(arm.at() - home) <= (0.01 if held else near) and bool((arm.room(hand=0.1, hangs=0.12) >= low).all())
+            return np.linalg.norm(arm.at() - home) <= (0.01 if held else near) and bool((arm.room(hand=hand, hangs=hangs) >= low).all())
 
         def go(T, x, all_the_way):
             Q, P = T
