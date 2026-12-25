@@ -156,6 +156,7 @@ class TwoHands(gym.Env):
         bib.View.look = bib.View.look if hasattr(bib.View.look, 'once') else looks_late(bib.View.look)
         lying.settle = lying.settle if hasattr(lying.settle, 'once') else settled_once(lying.settle)
         self.lately, self.rng = dict.fromkeys(PAIRS[task], 0.0), np.random.default_rng([416, number, n])
+        self.poses, self.count = np.zeros(7), np.full(7, n // 7)
         self.order, self.seen = threading.Semaphore(0), threading.Semaphore(0)
 
     def reset(self, *, seed=None, options=None, pair=None, person=None):
@@ -163,6 +164,12 @@ class TwoHands(gym.Env):
         pairs = PAIRS[self.task]
         miss = np.array([1.1 - self.lately[p] for p in pairs])           # the place that goes worst is practised most
         self.pair = pair or pairs[self.rng.choice(len(pairs), p=miss / miss.sum())]
+        self.pose = None
+        if person is None and self.task != 'bib':                        # and of the seven postures the one that goes worst
+            miss = 1.1 - self.poses
+            self.pose = int(self.rng.choice(7, p=miss / miss.sum()))
+            person = self.first + (self.pose - self.first) % 7 + 7 * (self.count[self.pose] % (self.block // 7 - 1))
+            self.count[self.pose] += 1
         self.person = person or self.first + (self.n // len(pairs)) % self.block
         self.n += 1
         self.scene = self.senses = self.near = self.script = None
@@ -230,7 +237,7 @@ class TwoHands(gym.Env):
             self.order.release()
             self.seen.acquire()
             self.thread.join()
-            return self.seen_and_known(), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
+            return self.seen_and_known(), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair + ' ahead' * bool(self.helped), pose=self.pose, helped=self.helped, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
@@ -255,7 +262,9 @@ class TwoHands(gym.Env):
         r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
-        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
+        if self.pose is not None and (over or hard):
+            self.poses[self.pose] += 0.1 * (good - self.poses[self.pose])
+        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair + ' ahead' * bool(self.helped), pose=self.pose, helped=self.helped, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return self.seen_and_known(), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
 
 

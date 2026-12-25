@@ -333,6 +333,7 @@ def main():
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
                        now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
                        each={k: round(np.mean(v), 2) for k in sorted({e['robot'] for e in self.ends[-1200:]}) if (v := [e['good'] for e in self.ends[-1200:] if e['robot'] == k][-100:])},
+                       poses=[round(np.mean(v), 2) if (v := [e['good'] for e in self.ends[-1500:] if e.get('pose') == k][-60:]) else 0 for k in range(7)],
                        learned=learned(self.model), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
