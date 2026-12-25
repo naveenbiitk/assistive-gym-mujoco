@@ -4,6 +4,7 @@
 - **an arm that trembles** swings about five times a second and the robot looks ten times: it keeps away from where the person is and from where the person was at the last look
 - **a margin of its own for links and gripper,** both wider than the 2 cm by which the robot is told the person wrong
 - **what no joint can take away** (a mount, a link that hardly moves) does not hold the rest of the arm fast
+On 585 new people it was no better than ``slow=0.03`` alone (WATCH_RESULTS.md), so no method uses it.
 Nothing is learned and nothing is looked up from the simulator: the robot's own joints and shape, and the person where it is told (``u.told_wrong``).
 
 ``Watched`` is the script that takes a sleeve off with ``Watch`` over it, in the one command ``script|watch=1`` or ``script|watch={'link':0.035,'hand':0.025}``. In sleeve on: ``watch=script`` (``SleeveOn``). Beyond the watching:
