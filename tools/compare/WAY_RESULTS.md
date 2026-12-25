@@ -38,9 +38,22 @@ MuJoCo 4.2.0, physics step 0.005 s, true friction, five robots, six postures and
 - PPO's step is limited to 6 cm in each direction per 0.1 s; the script has no such limit, but moves at 20 cm/s at most until the turn.
 - One simulator, one sleeve, no real robot. One PPO training on real sizes.
 
-## Beside it, practice: PPO on the usual body when the arm is told wrong
+## Beside it, practice: when the robot is told the arm further off
 
-100 used people (446000 to 446099), Nano, 10 / 15 N: 0 cm 91 / 94 %, 2 cm 93 / 94 %, 4 cm 79 / 83 %, 6 cm 40 / 44 %. The new script on the same people is running.
+100 used people (446000 to 446099), Nano, the same start, only the place the robot is told moves, in a random direction. Good at 10 / 15 N:
+
+| told wrong by | 0 cm | 2 cm (usual) | 4 cm | 6 cm |
+|---|---|---|---|---|
+| **usual body: new script** | 94 / 96 % | 93 / 94 % | 78 / 80 % | **70 / 72 %** |
+| PPO, first training | 91 / 94 % | 93 / 94 % | 79 / 83 % | 40 / 44 % |
+| planned posture, on the old path | 76 / 76 % | 73 / 76 % | 55 / 57 % | 32 / 35 % |
+| old script | 74 / 74 % | 67 / 69 % | 54 / 55 % | 29 / 32 % |
+| **real sizes: new script** | 70 / 80 % | 71 / 79 % | 57 / 63 % | **50 / 54 %** |
+| PPO, first training | 84 / 85 % | 79 / 86 % | 63 / 77 % | 35 / 48 % |
+| planned posture, on the old path | 34 / 35 % | 35 / 35 % | 27 / 30 % | 15 / 16 % |
+| old script | 31 / 31 % | 31 / 31 % | 24 / 27 % | 14 / 15 % |
+
+At 6 cm the new script is ahead of PPO: usual body 35 people better and 5 worse (p < 0.0001), real sizes 29 and 14 at 10 N (p = 0.03), at 15 N not shown. PPO trained with 2 cm only. Rows: `tools/compare/results/by_way/told_wrong_*.csv`, PPO's in `ppo_usual_told_wrong_*.csv` and, for real sizes, in gym PR 140.
 
 ## Beside it, practice: other kinds of arms
 
