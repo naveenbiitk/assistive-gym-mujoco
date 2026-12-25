@@ -18,9 +18,17 @@ Written and pushed before the test. Simulation only, MuJoCo 4.2.0, true friction
 - the gym's own unused robot stood where our left arm works, and blocked it on thick people. It no longer touches anything. Every earlier row with robots has this fault;
 - the front hung so tight that it caught under the right hand of a wide person;
 - soft joints and a slow turn when the tools leave (16 and 21 N on two people before, no touch since);
-- hoops that climb in turns, and ties up to 27 cm, for arms from 35 cm on.
+- hoops that climb in turns, and ties up to 27 cm, for arms from 35 cm on; they stop before they press the gown into the chest.
 
-@@PRACTICE@@
+**Practice** with two robots at 0.005 s, each person's latest run (518001 to 518032):
+
+| | good at 10 N | good at 15 N |
+|---|---:|---:|
+| Usual bodies | 12 of 12 | 12 of 12 |
+| Sizes of US adults, arms up to 34 cm | 7 of 7 | 7 of 7 |
+| Sizes of US adults, arms of 35 and 36 cm | 3 of 6 | 3 of 6 |
+
+An eighth person with an arm of 30 cm was still being computed when this was written: before the last repair that run hung, because a hoop that was held up waited for ever. The script was repaired on many of these people, a few of the runs are from before the last repairs, and nobody here has an arm over 36 cm, as one in six of the new people will have. So the test should come out lower. Up to here this card took about 200 whole runs in batches and about 140 single tries.
 
 **Test.** New people, never used by any card: 557000 to 557039, each once with the usual body and once with the sizes of US adults (arms 25 to 43 cm around), two robot arms, one script for all. Then 557000 to 557011 once more with the usual body and nothing that closes behind the neck.
 
@@ -28,7 +36,13 @@ Written and pushed before the test. Simulation only, MuJoCo 4.2.0, true friction
 
 This is less than the 0.6 of the upper arm that cards 397 and 421 ask of a sleeve in place: with this cut the shoulder seam rests about halfway up the upper arm. The share at 0.2 and 0.6 is reported.
 
-@@MARKS@@
+**Marks,** for the two robots:
+
+1. Usual bodies: good at 10 N for at least 32 of 40, at 15 N for at least 35 of 40.
+2. Sizes of US adults: good at 10 N for at least 20 of 40, at 15 N for at least 26 of 40.
+3. When the lock has closed, both sleeves are still above the elbow after ten seconds for at least 90 % (both bodies together).
+4. A tool or an arm by itself presses on the person with more than 10 N in at most 2 of the 80 runs.
+5. Without the lock both sleeves stay above the elbow for fewer of the same 12 people (exact McNemar test, p < 0.05).
 
 **Reported without a mark:** by arm size, sex and impairment; how high the sleeves sit; the same people in both bodies; how long it takes.
 

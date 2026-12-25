@@ -17,7 +17,7 @@ from tools.gown.robots import DAMP, JOINTS, LINKS, N, SPEED, STIFF, ArmDresser a
 GRIPPER, GRIPPER_KG = 0.12, 0.45                             # m, kg: what stands between flange and stem
 TORQUE = [40.0, 40.0, 20.0, 20.0, 6.0, 6.0, 4.0]             # N m, the most a joint may push: half or less of what the real arm can (80, 80, 40, 40, 9, 9, 9)
 STAND = ((0.75, 1.45), (-1.1, 0.4), (0.55, 1.15), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
-WAY = dict(clear=0.10, tries=60, keep=0.3, enough=1.0, hold=1.0)          # hold: 1/s, how fast an arm that the gown pulls aside comes back to where it should be; keep: how firmly the joint left over follows the plan; enough: with less than this score it goes on looking, up to six times as long
+WAY = dict(clear=0.10, tries=30, keep=0.3, enough=1.0, hold=1.0)          # hold: 1/s, how fast an arm that the gown pulls aside comes back to where it should be; keep: how firmly the joint left over follows the plan; enough: with less than this score it goes on looking, up to six times as long
 
 
 def arm_spec():

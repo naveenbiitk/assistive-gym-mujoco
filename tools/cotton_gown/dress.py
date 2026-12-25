@@ -330,6 +330,8 @@ class Dresser:
         e.sim.on_substep = lambda: most.append(self.press())
         e.sim.step()
         self.t += 1
+        if self.t > 4000:
+            raise RuntimeError('longer than 400 s')
         self.now = max(most)
         if self.v['follow'] and self.phase in ('up the arms', 'relax'):
             for s in SIDES:
@@ -429,7 +431,7 @@ class Dresser:
                 self.backing = pace < 0
                 if self.behind(s) < 0.05 or pace < 0:
                     at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace, 0, at[s] + left[s]))
-                slow = slow + 1 if pace < 0.2 else 0
+                slow = slow + 1 if pace < 0.2 or self.behind(s) >= 0.05 else 0      # a hoop that is held up does not wait for ever
                 left = {k: self.ask(k, at[k]) for k in SIDES}
                 self.step()
                 stop = float(np.linalg.norm(self.pushed()[s])) > 1      # the hoop itself touches the person: here its way ends
