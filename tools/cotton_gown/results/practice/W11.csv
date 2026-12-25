@@ -1,0 +1,2 @@
+way,kind,person,gender,impairment,round_cm,wide,tab,good,good15,held_l,held_r,mid_l,mid_r,locked,lock_l,lock_r,corners,tips_mm,magnet_n,pull_n,out_l,out_r,low_l,low_r,after_l,after_r,hem_l,hem_r,peak,what,cloth_n,tool_n,arm_n,n_arms,n_lock,n_out,n_alone,dress_s,lock_s,seconds,miss_mm,near_mm,tries,error,wall
+robot=1|wide=1.1,real,518001,male,limits,35.393,1.1,0.06,0,0,0.215,0.04,0.0,0.0,0,,,,9000.0,0.0,4.287,,,,,,,,,8.672,up the arms: cloth,8.672,0.0,0.0,8.672,0,0,0,39.9,,39.9,,,,,334.384
