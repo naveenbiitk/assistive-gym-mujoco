@@ -21,7 +21,7 @@ from tools.compare.two_hands import LONGEST, Eyes, job_of, parts
 PAIRS = dict(towel=('towel chest', 'towel middle', 'towel lower legs'), blanket=('blanket',), bib=('bib',))
 PEOPLE = dict(towel=(484000, 5000), blanket=(489000, 5000), bib=(494000, 4000))                            # training people, card 416: first one and how many
 SENSES = dict(towel=108, blanket=108, bib=56)
-LATEST = dict(towel=60, blanket=60, bib=85)                                                                 # the script takes about 70 to 100 steps; with --ahead a practice run begins at one of its first so many
+LATEST = dict(towel=60, blanket=60, bib=85)                                                                 # the script takes about 70 to 100 steps; with --ahead a practice run begins at one of its first so many, more often late than early
 HARD = 10.0                                                                                                # N, cloth on the person: over it the training run ends, as for the sleeve
 TOUCH = dict(robot_person=('both', 'person', 1.0), robots=('one', 'two', 1.0), robot_bed=('both', 'bed', 5.0), robot_chair=('both', 'chair', 5.0))      # the other limits of the tasks' rules, N
 
@@ -170,7 +170,7 @@ class TwoHands(gym.Env):
             return self.reset()
         o = self.scene.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
-        self.helped = 0 if person is not None or self.rng.random() >= self.ahead else int(self.rng.integers(1, LATEST[self.task]))
+        self.helped = 0 if person is not None or self.rng.random() >= self.ahead else 1 + int(LATEST[self.task] * self.rng.random() ** 0.5)
         for _ in range(self.helped):                                     # practice only: the script brings the hands part of the way, from there the policy goes on
             self.act = self.senses.opening(np.r_[np.clip(self.script[:6], -1, 1), -1.0], self.on_end)
             self.steps += 1
