@@ -73,7 +73,7 @@ PPO from real sizes against script: 157 better, 6 worse; planned posture: 143, 8
 
 **So the finer step matters on our usual body as well.** Script and planned posture are hardly ever too hard there; the sleeve stays below the shoulder (32 and 33 of 100).
 
-**The largest force** in all these rows is read every 0.1 s. Read at every physics step, one of 21 good PPO runs of 30 used people is lost at 10 N (a short peak of 24.6 N instead of 9.1), none of the script's. The 300 people are being counted again that way.
+**The largest force** in all these rows is read every 0.1 s. Read at every physics step, at most one good PPO run of 30 used people is lost at 10 N (a short peak of 24.6 N instead of 9.1; 21 stay good), none of the script's. The 300 people are being counted again that way.
 
 ## What this does not say
 
