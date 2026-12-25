@@ -24,13 +24,14 @@ def env_class(robot, spoon):
     class Env(with_mouths(with_spoon(base, spoon))):
         look = staticmethod(told_before)                          # how the arm knows the face before it starts
         BITE = None
+        ARM = None                                                # another arm than SpoonArm (card 410)
 
         def place_task_objects(self, draws):
             super().place_task_objects(draws)
             mujoco.mj_kinematics(self.sim.model, self.sim.data)
             m = self.sim.model
             m.geom_rgba[m.body_mocapid[m.geom_bodyid] == self.target_mocap, 3] = 0.0          # the gym's green ball in the mouth
-            self.arm = SpoonArm(self)
+            self.arm = (self.ARM or SpoonArm)(self)
             face = self.look(self)
             if face is not None:
                 self.arm.start(face)
