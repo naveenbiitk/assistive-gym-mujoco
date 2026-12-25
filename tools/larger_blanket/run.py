@@ -4,7 +4,7 @@
     python -m tools.larger_blanket.run --people 541100-541169 --bodies real --ways "|moist|softer;ideal|moist|softer" --out rows.csv
     python -m tools.larger_blanket.run --summarize rows.csv
 
-Bodies and ways are those of tools/thick_bodies/run.py. New columns: what is bare at the end, as shares of the body: ``above`` lies on the head's side of the blanket's front edge,
+Bodies and ways are those of tools/thick_bodies/run.py, and a way may name a blanket of ``SIZES`` ('|moist|softer|bath70'). New columns: what is bare at the end, as shares of the body: ``above`` lies on the head's side of the blanket's front edge,
 ``beside`` lies beside it; ``gap_go`` and ``gap_end``: from the front edge to the chin when the hands let go and at the end, m; ``off_middle``: the blanket's middle from the body's middle, m.
 """
 import argparse
@@ -21,20 +21,28 @@ from tools.thick_bodies import run as thick                                     
 
 MORE = ('above', 'beside', 'gap_go', 'gap_end', 'off_middle', 'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet')
 FIELDS = tuple(f for f in thick.FIELDS if f not in ('task', 'target', 'neck_n', 'magnet')) + MORE
+# Real hospital blankets, to the next 10 cm of the cloth's net; ``inset``: how far inside its corners the hands hold the front edge. Products and sources: RESULTS.md
+SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotton bath blanket 90 x 90 inches, 2.25 lb
+         'bath70': 'width=1.8|length=2.3|inset=0.4|density=0.195',       # bath blanket 70 x 90 inches, 1.75 lb, held 1.0 m apart
+         'bath3': 'width=1.8|length=2.3|inset=0.3|density=0.195',        # the same, held 1.2 m apart
+         'thermal66': 'width=1.7|length=2.3|inset=0.3|density=0.296',    # cotton thermal blanket 66 x 90 inches, 2.5 lb
+         'thermal74': 'width=1.9|length=2.5|inset=0.3|density=0.333',    # cotton thermal blanket 74 x 100 inches, 3.5 lb
+         'old light': 'density=0.195'}                                   # today's 1.3 x 1.8 m, as light as the bath blankets
 NEW = range(587000, 587500)
 LOCKED = (*range(500000, 500300), *range(620000, 620300))
 
 
 def episode(job):
     body, way, seed = job
-    seen = {}
+    text, seen = '|'.join(SIZES.get(w, w) for w in way.split('|')), {}
 
     def watch(c, phase):
         seen['cover'] = c
         if phase != 'let go':
             seen['gap'] = c.gap()
 
-    r = thick.episode(('blanket', '', body, way, seed), watch)
+    r = thick.episode(('blanket', '', body, text, seed), watch)
+    r['way'] = way
     c = seen.get('cover')
     if c is not None and not r['error']:
         a, V = c.area, c.sim.data.flexvert_xpos[c.ny - 1::c.ny]
