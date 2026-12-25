@@ -1,4 +1,5 @@
 """The final analysis on made-up rows (cards 389, 414)."""
+import math
 import csv
 import json
 import random
@@ -101,3 +102,8 @@ def test_only_the_whole_test_is_read(tmp_path):
             load(p, [a, write('blanket', **bad)])
     with pytest.raises(fixed.NotThePlan, match='runs missing'):
         load(p, [a, write('blanket', range(100, 104))])
+
+
+def test_one_person_has_no_interval():
+    x = pair({'a': {1: [1, 1]}, 'b': {1: [0, 1]}}, 'a', 'b')
+    assert x['points'] == 100 and x['low'] == -math.inf and word(x['p'], x, x) == 'not shown'

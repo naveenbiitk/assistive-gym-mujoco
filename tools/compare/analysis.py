@@ -53,7 +53,7 @@ def pair(G, a, b):
     assert set(G[a]) == set(G[b]) and all(G[a][p][1] == G[b][p][1] for p in G[a]), 'not the same persons: %s, %s' % (a, b)
     d, runs = [G[a][p][0] - G[b][p][0] for p in G[a]], [G[a][p][1] for p in G[a]]
     x, m = [100 * u / v for u, v in zip(d, runs)], 100 * sum(d) / sum(runs)
-    half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x))
+    half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x)) if len(x) > 1 else math.inf      # one person says nothing about the others
     return dict(points=m, low=m - half, high=m + half, better=sum(v > 0 for v in d), worse=sum(v < 0 for v in d), p=signs(d))
 
 
