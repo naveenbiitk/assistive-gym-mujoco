@@ -24,7 +24,7 @@ Vec3 = Tuple[float, float, float]
 @dataclass(frozen=True)
 class GeomDef:
     name: str
-    kind: str                      # 'capsule', 'sphere', 'mesh', 'ellipsoid' or 'hull'
+    kind: str                      # 'capsule', 'cylinder', 'sphere', 'mesh', 'ellipsoid' or 'hull'
     radius: float = 0.0
     length: float = 0.0            # cylinder part of a capsule (PyBullet "length"/"height")
     pos: Vec3 = (0.0, 0.0, 0.0)
@@ -88,6 +88,7 @@ LINK_ALIASES: Dict[str, str] = {
     'right_ankle': 'right_foot', 'left_hip': 'left_thigh', 'left_knee': 'left_shin', 'left_ankle': 'left_foot',
 }
 
+FREE = '_upperarm_free'                 # geom: the upper arm from the armpit on, felt by the person's own chest and neck only (card #453)
 _HALF_PI = float(np.pi / 2.0)
 _X, _Y, _Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
 
@@ -157,13 +158,18 @@ def _real_shape(bodies: List[BodyDef], gender: str, trunk: float, legs: float, h
 def human_params(gender: str, mass: Optional[float] = None, radius_scale: float = 1.0,
                  height_scale: float = 1.0, shape: str = 'tubes', arms: Optional[float] = None,
                  trunk: Optional[float] = None, legs: Optional[float] = None, neck: Optional[float] = None,
-                 shoulders: Optional[float] = None) -> HumanParams:
+                 shoulders: Optional[float] = None, chest: str = 'trunk', armpit: bool = False) -> HumanParams:
     """The capsule human of the reference, as data. Default sizes are the reference's
     (config.ini: male 78.4 kg, female 62.5 kg, scales 1.0).
 
     ``shape='real'`` (card #375) gives legs, feet and buttocks the outline of real ones
     (:mod:`assistive_mujoco.envs.human_shape`) and the masses of de Leva 1996; ``arms``, ``trunk`` and
-    ``legs`` then set the thickness of each apart (None: ``radius_scale``), ``neck`` and ``shoulders`` theirs (None: the trunk's)."""
+    ``legs`` then set the thickness of each apart (None: ``radius_scale``), ``neck`` and ``shoulders`` theirs (None: the trunk's).
+
+    ``chest='measured'`` (card #453): a chest as deep and broad as measured on people with this waist, instead of one that is as many times thicker as the
+    waist. ``armpit``: the person's own chest and neck meet the upper arm only from the armpit on (:data:`human_shape.ARMPIT`)."""
+    if chest not in ('trunk', 'measured'):
+        raise ValueError("chest must be 'trunk' or 'measured', got %r" % (chest,))
     if shape not in ('tubes', 'real'):
         raise ValueError("shape must be 'tubes' or 'real', got %r" % (shape,))
     if shape == 'tubes' and (arms, trunk, legs, neck, shoulders) != (None,) * 5:
@@ -176,11 +182,15 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
         hand = _dims(gender, human_shape.less(arms, 0.25), height_scale)['hand']
         d.update({k: arm_d[k] for k in ('upperarm', 'forearm', 'elbow_visual', 'hand_p')}, hand=hand,
                  thigh_p=(human_shape.HIP[gender] * height_scale, 0, d['thigh_p'][2]))
+        if chest == 'measured':
+            r, l = d['waist']
+            d['chest'] = human_shape.chest(gender, 100 * (2 * np.pi * r + 2 * l))
         if neck is not None:
             d['neck'] = _dims(gender, neck, height_scale)['neck']
         if shoulders is not None:
             d.update({k: _dims(gender, shoulders, height_scale)[k] for k in ('shoulders', 'upperarm_p')})
     m = mass if mass is not None else (78.4 if gender == 'male' else 62.5)
+    pit = human_shape.ARMPIT[gender] * height_scale
     neg = lambda v: (-v[0], v[1], v[2])
     twice = lambda v: (2 * v[0], 2 * v[1], 2 * v[2])
     minus = lambda v: (-v[0], -v[1], -v[2])
@@ -210,7 +220,8 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
                 J('j_%s_shoulder_x' % p, f + 3, _Y, *arm_lim[0]),
                 J('j_%s_shoulder_y' % p, f + 4, _X, *arm_lim[1]),
                 J('j_%s_shoulder_z' % p, f + 5, _Z, *arm_lim[2])),
-                geoms=(GeomDef(p + '_upperarm', 'capsule', r_ua, l_ua, (0, 0, -l_ua / 2.0)),)),
+                geoms=(GeomDef(p + '_upperarm', 'capsule', r_ua, l_ua, (0, 0, -l_ua / 2.0)),) + ((
+                    GeomDef(p + FREE, 'cylinder', r_ua, l_ua - pit, (0, 0, -(l_ua + pit) / 2.0), collide=False),) if armpit else ())),
             BodyDef(p + '_forearm', p + '_upperarm', d['forearm_p'], 0.019, f + 7, joints=(
                 J('j_%s_elbow' % p, f + 6, _X, *arm_lim[3]),
                 J('j_%s_forearm' % p, f + 7, _Z, *arm_lim[4])),

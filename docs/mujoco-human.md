@@ -88,6 +88,17 @@ measures the person must not read `geom_size` of a leg as a radius any more: a m
 checks weights, joints, hanging and swinging legs, the weight of a lying body on the floor, a leg on a block and cloth on the thighs.
 `ASSISTIVE_BODY=real pytest tests/mujoco` skips the tests that compare with upstream's own body.
 
+### Own arms and own chest of thick people (card #453)
+
+With sizes apart (`BodySize(trunk=...)`) the chest grew as many times thicker as the waist: half of all US women got a chest over 35 cm deep, measured is 28. And the shoulder end of the upper arm, which in
+a person is one piece of flesh with the trunk, counted as an arm that hits the chest, so for thick people no posture was free. `BodySize(chest='measured')`, or `ASSISTIVE_CHEST=measured`, repairs it:
+
+* the chest is as deep and broad as measured on people with this waist (`human_shape.CHEST`, NIOSH);
+* own chest and neck meet the upper arm only from the armpit on (`human_shape.ARMPIT`), through a contact pair with the geom `<side>_upperarm_free`, which nothing else feels;
+* a live arm that would still start inside the chest is turned away from it, the shortest way, and held there (`Human.make_room`; `human.opened` in degrees).
+
+The switch only acts where `trunk` is given; every usual body stays as it was. Without the switch nothing changes, so old results can be repeated; never compare the two. Numbers: `tools/own_arm/RESULTS.md`.
+
 ## 3. Random draws
 
 `draw_human(rng, controllable_joint_indices, gender, impairment)` is `Human.init` with
