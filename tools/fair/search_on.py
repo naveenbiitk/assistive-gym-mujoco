@@ -7,6 +7,8 @@
 one so far. It takes that place if more of them are good at 10 N. A round has gained if it brings 2 points or more. After a round that gained the search goes on as it stands; after one that did not it starts again
 from the best setting with wide steps, so that a search that has only grown narrow is not taken for the end. Two rounds in a row without a gain end it. Used people only.
 
+The towel's chest can be searched by itself (``--place chest``), because the script has numbers of its own for the chest.
+
 A best setting at a border of its range is no end (rule of 25 December, written before the runs it is for): the range is made wider there (``--range``), and the search starts again from that setting in a new folder until two rounds in a row bring nothing.
 """
 import argparse
@@ -58,7 +60,7 @@ def job(task, method, p):
         return ROBOTS[p % 5], SIX[p // 5 % 6], method, p
     if task == 'sleeve off':
         return task, ROBOTS[p % 5], ARMS[p // 5 % 4], method, p
-    return task, '', TASKS['towel']['conds'][p // 7 % 3] if task == 'towel' else '', method, p
+    return task, '', (os.environ.get('ASSISTIVE_PLACE') or TASKS['towel']['conds'][p // 7 % 3]) if task == 'towel' else '', method, p
 
 
 def run(x):
@@ -108,10 +110,12 @@ def main():
     p.add_argument('--step', default='')
     p.add_argument('--first', default='', help="settings it may start from, 'speed=0.1|...;speed=0.2|...', '' the one of tools/classic/numbers.py: the best of them on the people of the check")
     p.add_argument('--range', default='', help="wider limits for some numbers, 'high=0:0.28;over=0.03:0.25'")
+    p.add_argument('--place', default='', help="towel: only this part of the body, 'chest': the script has numbers of its own for it (card 424)")
     p.add_argument('--most', type=int, default=8, help='rounds at most')
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--tell')
     a = p.parse_args()
+    assert not a.place or a.task == 'towel'
     if a.tell:
         return tell(a.tell)
     from assistive_mujoco.handover.cmaes import CMAES
@@ -120,6 +124,7 @@ def main():
     if a.task in ('bib', 'blanket', 'towel'):
         os.environ['ASSISTIVE_BODY'] = 'real'
     settings(a.task, a.sizes, a.step)
+    os.environ['ASSISTIVE_PLACE'] = a.place
     Path(a.out).mkdir(parents=True, exist_ok=True)
     R, base, (people, check) = dict(RANGE[a.task]), base_of(a.task), PEOPLE[a.task]
     for m in filter(None, a.range.split(';')):
@@ -131,11 +136,11 @@ def main():
     path = Path(a.out, 'state.pkl')
     if path.exists():
         s = pickle.loads(path.read_bytes())
-        assert s.get('range', dict(RANGE[a.task])) == R, 'this search began with other limits'
+        assert s.get('range', dict(RANGE[a.task])) == R and s.get('place', '') == a.place, 'this search began with other limits'
     else:
         s = None
         X = [(np.array([numbers(a.task, base, f)[k] for k in R]) - lo) / (hi - lo) for f in a.first.split(';')]
-        new = lambda x: dict(task=a.task, sizes=a.sizes, step=a.step, range=R, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))      # noqa: E731
+        new = lambda x: dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, range=R, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))      # noqa: E731
     keep = lambda: path.write_bytes(pickle.dumps(s))                                                     # noqa: E731
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         if s is None:
@@ -164,7 +169,7 @@ def main():
             if not gained:
                 s['es'] = CMAES(s['at'], 0.25, np.random.default_rng([433, len(a.task), a.sizes == 'real', s['round']]), SETTINGS)
             keep()
-            Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, sizes=a.sizes, step=a.step, range=R, at_border=[k for k, v in zip(R, s['at']) if not 0.05 < v < 0.95], first=s['first'], best=s['best'], ended=s['idle'] >= 2, rounds=s['round'], history=s['history']), indent=1))
+            Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, range=R, at_border=[k for k, v in zip(R, s['at']) if not 0.05 < v < 0.95], first=s['first'], best=s['best'], ended=s['idle'] >= 2, rounds=s['round'], history=s['history']), indent=1))
             print('%s round %d done: found %d, best before %d of %d%s' % (a.task, s['round'], g, b, n, '' if s['idle'] < 2 else ': two rounds without a gain, the end'), flush=True)
     tell(a.out)
 
