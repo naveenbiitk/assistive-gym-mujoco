@@ -54,32 +54,36 @@ def carry(a):
     """What is constant for the blanket (its size) or lies far from the towel's range gets the blanket's own mean and spread; of the towel's three marks for the place only the chest's stays, as a part of the bias. The scale of
     the senses then stays as it is: when it moved to the blanket's own during the training, the policy got worse with every round."""
     old, norm, senses = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu'), scale(a.source), np.load(a.senses)
-    n = senses.shape[1]
-    env = VecNormalize(DummyVecEnv([lambda: Blank(n)]), norm_reward=True, clip_obs=10.0, gamma=old.gamma)
-    new = PPO('MlpPolicy', env, n_steps=2048, batch_size=256, gamma=old.gamma, gae_lambda=old.gae_lambda, ent_coef=0.0, device='cpu', policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256])))
+    n, was = senses.shape[1], old.policy.state_dict()
+    keep = [*range(n), *range(n + 3, len(norm.obs_rms.mean))]                                             # all but the three marks
+    wide = was['mlp_extractor.policy_net.0.weight'].shape[0]
+    env = VecNormalize(DummyVecEnv([lambda: Blank(len(keep))]), norm_reward=True, clip_obs=10.0, gamma=old.gamma)
+    new = PPO('MlpPolicy', env, n_steps=2048, batch_size=256, gamma=old.gamma, gae_lambda=old.gae_lambda, ent_coef=0.0, device='cpu', policy_kwargs=dict(net_arch=dict(pi=[wide] * 2, vf=[wide] * 2)))
     mean, std = norm.obs_rms.mean, np.sqrt(norm.obs_rms.var + 1e-8)
-    chest = torch.as_tensor((np.array([1.0, 0, 0]) - mean[n:]) / std[n:], dtype=torch.float32)
-    was, now = old.policy.state_dict(), new.policy.state_dict()
+    chest = torch.as_tensor((np.array([1.0, 0, 0]) - mean[n:n + 3]) / std[n:n + 3], dtype=torch.float32)
+    now = new.policy.state_dict()
     for k in now:
         if k.endswith('_net.0.weight'):
-            now[k] = was[k][:, :n].clone()
+            now[k] = was[k][:, keep].clone()
         elif k.endswith('_net.0.bias'):
-            now[k] = was[k] + was[k.replace('bias', 'weight')][:, n:] @ chest
+            now[k] = was[k] + was[k.replace('bias', 'weight')][:, n:n + 3] @ chest
         else:
             now[k] = was[k].clone()
     now['action_net.bias'][6] += a.shift
-    now['log_std'][:6] = math.log(a.spread)
+    if a.spread:
+        now['log_std'][:6] = math.log(a.spread)
     new.policy.load_state_dict(now)
     m, s = senses.mean(0), senses.std(0)
     far = (abs(m - mean[:n]) > 2.5 * std[:n]) | (s < 1e-6)
     print('own mean and spread for', far.sum(), 'of', n, 'senses')
-    env.obs_rms.mean, env.obs_rms.var, env.obs_rms.count = np.where(far, m, mean[:n]).astype(float), np.where(far, np.maximum(s, 0.02) ** 2, std[:n] ** 2).astype(float), 1e8
+    env.obs_rms.mean, env.obs_rms.var, env.obs_rms.count = mean[keep].astype(float), (std[keep] ** 2).astype(float), 1e8
+    env.obs_rms.mean[:n][far], env.obs_rms.var[:n][far] = m[far], np.maximum(s[far], 0.02) ** 2
     env.ret_rms = copy.deepcopy(norm.ret_rms)
     os.makedirs(a.to)
     new.save(os.path.join(a.to, 'last.zip'))
     env.save(os.path.join(a.to, 'last_norm.pkl'))
     with open(os.path.join(a.to, 'progress.jsonl'), 'w') as f:
-        f.write('{"steps": 0, "runs": 0, "hours": 0.0, "good": 0, "hard": 0, "at": 0, "spread": %g}\n' % a.spread)
+        f.write('{"steps": 0, "runs": 0, "hours": 0.0, "good": 0, "hard": 0, "at": 0, "spread": %g}\n' % (a.spread or 0))
 
 
 def widen(a):
