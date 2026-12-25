@@ -62,12 +62,14 @@ At 6 cm the new script is ahead of PPO: usual body 35 people better and 5 worse 
 | arm | usual body: new script | PPO | planned posture | old script | real sizes: new script | PPO |
 |---|---|---|---|---|---|---|
 | healthy | 93 / 94 % | 94 / 94 % | 73 / 73 % | 67 / 67 % | 73 / 77 % | 75 / 84 % |
-| weak, a quarter of the strength | 91 / 92 % | 92 / 93 % | 69 / 70 % | 63 / 64 % | 72 / 75 % | 81 / 88 % |
+| "weak", a quarter of the strength (no arm gives way here, see below) | 91 / 92 % | 92 / 93 % | 69 / 70 % | 63 / 64 % | 72 / 75 % | 81 / 88 % |
 | usual tremor | 92 / 95 % | 93 / 95 % | 76 / 76 % | 72 / 73 % | 64 / 76 % | 71 / 84 % |
 | twice the tremor | 83 / 86 % | 80 / 88 % | 71 / 73 % | 66 / 69 % | 62 / 75 % | 66 / 77 % |
-| **stiff, half the range in every joint** | **58 / 84 %** | **69 / 74 %** | 83 / 84 % | **85 / 85 %** | 50 / 79 % | 59 / 59 % |
+| **straighter: half the range in every joint, elbow bent 64° instead of 75 to 105°** | **58 / 84 %** | **69 / 74 %** | 83 / 84 % | **85 / 85 %** | 50 / 79 % | 59 / 59 % |
 
-**Stiff arms turn the order round:** the new script and PPO lose 35 and 25 points at 10 N on the usual body, the old script gains 18 (each p <= 0.001). The new script then presses 10 to 13.5 N with the cloth on the way up the upper arm, mostly with the sleeve on in the end. So the rates of the test hold for arms that give way. A gentler version is card 445. Rows: `tools/compare/results/by_way/arms/`.
+**Straighter arms turn the order round:** the new script and PPO lose 35 and 25 points at 10 N on the usual body, the old script gains 18 (each p <= 0.001). The new script then presses 10 to 13.5 N with the cloth on the way up the upper arm, mostly with the sleeve on in the end: its last points were found at elbows bent by about 90°. A version whose points turn with the upper arm is tried on card 445.
+
+**The arm in this scene never gives way.** Its motors hold the pose: under up to 13 N the wrist moves 0.00 cm, also with a quarter of the strength (8 people of each kind); only people with tremor and those who bend the elbow by plan move. So the row for weak arms says nothing about weak people, and "limited movement" is only another posture. Rows: `tools/compare/results/by_way/arms/`.
 
 Again: `ASSISTIVE_FRICTION=true python -m tools.compare.run --task "sleeve on" --step 0.005 --people 594000-594299 --methods "way;script|on=0|sway=0|slow=0.03;posture=plan;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03" --out rows.csv`, for real sizes with `ASSISTIVE_BODY=real` and `--sizes real`. Rows: `tools/compare/results/by_way/`.
 
