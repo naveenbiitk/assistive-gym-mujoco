@@ -6,7 +6,7 @@
 - **what no joint can take away** (a mount, a link that hardly moves) does not hold the rest of the arm fast
 Nothing is learned and nothing is looked up from the simulator: the robot's own joints and shape, and the person where it is told (``u.told_wrong``).
 
-``Watched`` is the script that takes a sleeve off with ``Watch`` over it, in the one command ``script|watch=1`` or ``script|watch={'link':0.035,'hand':0.025}``. Beyond the watching:
+``Watched`` is the script that takes a sleeve off with ``Watch`` over it, in the one command ``script|watch=1`` or ``script|watch={'link':0.035,'hand':0.025}``. In sleeve on: ``watch=script`` (``SleeveOn``). Beyond the watching:
 - it does not begin where the robot already stands against the person (``begin``), which no movement of the arm repairs
 - where the arm is held back and the hand does not get on, the links may come a little nearer (``tight``), still more than the 2 cm
 - the hand closes only when it is where it wanted to go, however long that takes (``late`` steps at most); if it cannot get there it goes back the way it came and stops
@@ -123,6 +123,19 @@ def smallest(x0, H, A, b, give=1e-7):
         if np.abs(y - old).max() < 1e-6 * (1 + np.abs(y).max()):
             break
     return x0 + G @ y
+
+
+class SleeveOn:
+    """``Watch`` over the script that puts a sleeve on: ``watch=script|on=0|sway=0|link=0.035``. The script's clock stands while the hand is held back more than 6 cm from its path."""
+
+    def __init__(self, u, way, person, numbers):
+        from tools.foresee.moves import mover
+        self.t, self.watch = mover(u, way, person), Watch(u, **numbers)
+
+    def action(self):
+        t, act = self.t, self.watch(self.t.action())
+        t.held += t.thread is None and self.watch.changed > 0.001 and np.linalg.norm(t.last_err) > 0.06
+        return act
 
 
 class GiveUp(Exception):
