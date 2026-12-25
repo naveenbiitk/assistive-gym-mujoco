@@ -67,14 +67,14 @@ def split(task, name, cond=''):
         return 'follows', '|'.join(x for x in (FOLLOWS[task], rule(change)) if x), ''
     if base == TUNED_LOOKS:
         from tools.real_sizes.numbers import LOOKS
-        return 'follows, looks', '|'.join(x for x in (LOOKS[task], rule(change)) if x), ''
+        return 'follows, looks', '|'.join(x for x in (LOOKS.get((task, cond)) or LOOKS[task], rule(change)) if x), ''
     if base == SIMPLE_BOTH.get(task):
         from tools.classic.numbers import BOTH_SKINS
         return base[:-len(', both skins')], '|'.join(x for x in (BOTH_SKINS[task], rule(change)) if x), ''
     if base == BOTH and task == 'towel':
         return split(task, '|'.join([REPAIRED] + ([MIDDLE] if cond == 'middle' else []) + ([change] if change else [])), cond)
     if base == BOTH and task == 'sleeve off':
-        real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody and holds on moist skin; STUCK behind it changed nothing (22 people)
+        real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
         return None, '', '|'.join([more_ways()[task]['script, thick bodies'] if real else TASKS[task]['methods']['script'] + '|' + STUCK] + ([change] if change else []))
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
