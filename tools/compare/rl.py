@@ -7,6 +7,9 @@ Started again with the same --out it goes on from the last saved state. The work
 
 Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
 
+Card 449: --wide trains on more than the usual conditions: the arm is told 0 to 6 cm wrong instead of 2 cm, and one person in four is given a stiff arm (half to all of the range in every joint). It
+feels only the cloth and keeps its links away from where the arm is told to be, as in use.
+
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
@@ -35,6 +38,14 @@ FAR, UP, PEOPLE, AGAIN = 0.06, 0.65, 470000, 6
 def real():
     """Real body sizes (card 417), chosen for this process and the ones it starts."""
     return os.environ.get('ASSISTIVE_SIZES') == 'real'
+
+
+def wide(person):
+    """Card 449: (how far off the arm is told, m; the kind of arm asked for, '' for the one the scene draws) of this person, None if this training keeps to the usual conditions."""
+    if not os.environ.get('ASSISTIVE_RL_WIDE'):
+        return None
+    rng = np.random.default_rng([449, person])
+    return rng.uniform(0, 0.06), 'limits=%.3f' % rng.uniform(0.5, 1.0) if rng.random() < 0.25 else ''
 
 
 def strain(f):
@@ -119,6 +130,8 @@ class SleeveOn(gym.Env):
                 once_more(self.env, person)
                 break
             self.way = None
+            if wide(person):
+                os.environ['ASSISTIVE_ARM'] = wide(person)[1]           # sleeve.start asks for it
             try:
                 self.env, self.way, _ = start(self.robot, cond, person, body_of=person - (self.n - 1) % 12)
                 break
@@ -131,8 +144,10 @@ class SleeveOn(gym.Env):
         if again:
             e = np.random.default_rng([417, person, again]).normal(size=3)
             self.hand.t.wrong = np.linalg.norm(self.hand.t.wrong) * e / np.linalg.norm(e)
+        if wide(person):
+            self.hand.t.wrong = wide(person)[0] * self.hand.t.wrong / np.linalg.norm(self.hand.t.wrong)
         self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real())
-        self.hand.t.slow, self.u.told_wrong = float(os.environ.get('ASSISTIVE_RL_SLOW') or 0) or None, self.hand.t.wrong if real() else None
+        self.hand.t.slow, self.u.told_wrong = float(os.environ.get('ASSISTIVE_RL_SLOW') or 0) or None, self.hand.t.wrong if real() or wide(person) else None
         obs = self.senses.see()
         self.at, self.peak = self.along(), 0.0
         return obs, {}
@@ -170,7 +185,7 @@ class SleeveOn(gym.Env):
     def step(self, a):
         _, _, term, trunc, info = self.env.step(self.hand.joints(a))
         f = float(info['total_force_on_human_newtons'])
-        self.senses.act, self.senses.force = np.clip(np.asarray(a, float), -1, 1), float(info['cloth_force_on_human_newtons']) if real() else f      # it feels the cloth only; the reward counts everything
+        self.senses.act, self.senses.force = np.clip(np.asarray(a, float), -1, 1), float(info['cloth_force_on_human_newtons']) if real() or wide(0) else f      # it feels the cloth only; the reward counts everything
         obs = self.senses.see()
         at, self.peak = self.along(), max(self.peak, f)
         r = 10 * (at - self.at) - strain(f) - 0.005
@@ -252,7 +267,10 @@ def main():
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
+    a.add_argument('--wide', action='store_true', help='card 449: larger errors of the told arm and stiffer arms than in use')
     a = a.parse_args()
+    os.environ['ASSISTIVE_RL_WIDE'] = '1' if a.wide else ''
+    assert not a.wide or a.task == 'sleeve on', 'only made for sleeve on'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
