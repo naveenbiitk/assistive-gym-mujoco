@@ -3,6 +3,7 @@
     ASSISTIVE_FRICTION=true python -m tools.compare.search look --task "sleeve on" --out DIR --workers 4       # 1,200 runs of search, 300 of comparison
     ASSISTIVE_FRICTION=true python -m tools.compare.search on --task "sleeve on" --out DIR --workers 4         # only after a gain of 3 points: up to 5,000 runs in all
     python -m tools.compare.search tell --out DIR
+    ... look --task "sleeve on" --points --step 0.005 [--sizes real] --out DIR            # card 434: the script of points beside the arm (by_way.py) in place of the first script
 
 Bib, blanket and towel also with ASSISTIVE_BODY=real. The script, the scene, the senses and the rule are those of the common command (tools/compare/run.py); the search only changes numbers in the
 way's text. It goes on where it stopped. Every run is a row in runs.csv, so the number of tries is the number of rows. PLAN: SEARCH_PLAN.md.
@@ -39,6 +40,10 @@ TASKS = {
     'towel': dict(way='ours|wrong=0.02|sees=0.01', search=['3000-3069', '7050-7069', '8000-8069'], check=['7000-7049', '9000-9069'], numbers=dict(
         BED, chin=(0.04, 0.09, 0.06), lay_ridge=(0.1, 0.45, 0.3), taut=(0.0, 0.14, 0.08), ridge=(0.0, 0.12, 0.06))),
 }
+# card 434: the script of points beside the arm, at a physics step of 0.005 s; by hand from PPO's good runs. Compared with the first script as it is used at that step
+POINTS = dict(way='way', numbers=dict(
+    speed=(4.0, 34.0, 20.0), up_speed=(3.0, 24.0, 14.0), high=(15.0, 26.0, 20.5), past=(14.0, 36.0, 27.0), out=(8.0, 19.0, 13.0), end_out=(0.5, 1.4, 0.8), lean=(-6.0, 6.0, 0.0), back=(0.0, 14.0, 4.0),
+    top=(28.0, 46.0, 37.0), retry=(0.0, 24.0, 8.0), hold=(3.0, 9.5, 8.0), thread=(0.0, 0.14, 0.08), room=(0.02, 0.14, 0.08), gain=(1.0, 8.0, 4.0)))
 FIELDS = ('phase', 'round', 'candidate', 'robot', 'cond', 'method', 'person', 'good', 'up', 'peak_n', 'error', 'start', 'score')
 ROUNDS, CANDIDATES, SCENES, CHECK = 5, 10, 24, 150                        # look: 5 x 10 x 24 + 2 x 150 = 1,500 runs
 MORE, SCENES_ON, CHECK_ON = 10, 28, 350                                   # on: 10 x 10 x 28 + 2 x 350 = 3,500 more
@@ -67,6 +72,8 @@ def text(task, v):
 
 
 def script(task):
+    if TASKS[task]['numbers'] is POINTS['numbers']:
+        return 'script|on=0|sway=0|slow=0.03'
     from tools.compare.others import TASKS as OTHERS
     return 'script' if task == 'sleeve on' else OTHERS[task]['methods']['script']
 
@@ -144,11 +151,17 @@ def compare(rows, S, way, hand):
 
 def run(a):
     from assistive_mujoco.handover.cmaes import CMAES
+    from tools.compare import sizes
+    if a.points:
+        assert a.task == 'sleeve on'
+        TASKS[a.task].update(POINTS)
+    sizes.choose(a.task, a.sizes)
+    os.environ['ASSISTIVE_STEP'] = a.step
     T, out = TASKS[a.task], Path(a.out)
     names, (lo, hi, hand) = list(T['numbers']), np.array(list(T['numbers'].values())).T
     body = os.environ.get('ASSISTIVE_BODY', '') or 'tubes'
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true', 'ASSISTIVE_FRICTION=true'
-    assert (body == 'real') == (a.task in ('bib', 'blanket', 'towel')), 'body: ' + body
+    assert (body == 'real') == (a.sizes == 'real' or a.task in ('bib', 'blanket', 'towel')), 'body: ' + body
     out.mkdir(parents=True, exist_ok=True)
     state, info = out / 'state.pkl', out / 'info.json'
     if state.exists():
@@ -157,7 +170,7 @@ def run(a):
         I = json.loads(info.read_text())
     else:
         es, done = CMAES((hand - lo) / (hi - lo), 0.15, np.random.default_rng([392, list(TASKS).index(a.task)]), CANDIDATES), 0
-        I = dict(task=a.task, body=body, numbers=names, hand=hand.tolist(), rounds=[])
+        I = dict(task=a.task, body=body, sizes=a.sizes, step=a.step, numbers=names, hand=hand.tolist(), rounds=[])
     at = lambda p: text(a.task, dict(zip(names, lo + (hi - lo) * np.clip(p, 0, 1))))                      # noqa: E731
     R, P, C = Runs(a), people(T['search']), people(T['check'])
     each = 3 if a.task == 'towel' else 1                                # scenes a person
@@ -209,6 +222,9 @@ def main():
     a.add_argument('--task', choices=list(TASKS))
     a.add_argument('--out', required=True)
     a.add_argument('--workers', type=int, default=4)
+    a.add_argument('--points', action='store_true', help='card 434: the script of points beside the arm, sleeve on')
+    a.add_argument('--sizes', default='usual', choices=('usual', 'real'))
+    a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01')
     a.add_argument('--seconds', type=float, default=1e9, help='start no new runs after this time; the same command then goes on where it stopped')
     a = a.parse_args()
     a.until = time.time() + a.seconds
