@@ -403,6 +403,7 @@ def episode(job, watch=None):
         off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)
         u.told_wrong = off * z / np.linalg.norm(z) if off else None
         teacher.slow = taking.pop('slow', None)                         # card 428
+        u.sleeve.begins()
         miss = undress(u, teacher, go, **taking)
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001

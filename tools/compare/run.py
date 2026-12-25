@@ -31,6 +31,18 @@ FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', '
 LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
 
 
+def skin(task):
+    """``--more friction=0.65``: moist skin, for the sleeves (card 432; bib, blanket and towel read it in their way's text). No method is told. A sleeve that comes off went on over dry skin, so that the
+    start is the same for both: TwoGripSleeve changes the friction when the robot begins."""
+    from assistive_mujoco.envs.agents.sleeve import Sleeve
+    from tools.sleeve_off.grip import TwoGripSleeve
+    x = dict(m.split('=') for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction')
+    if x and task == 'sleeve off':
+        TwoGripSleeve.SKIN = float(x)
+    elif x:
+        Sleeve.FRICTION = float(x)
+
+
 def one(job):
     from tools.compare import others, sizes, sleeve
     t = time.time()
@@ -38,6 +50,7 @@ def one(job):
     if job[0] not in ('bib', 'blanket', 'towel'):                       # those three read the largest force at every physics step by themselves; the sleeves read it every 0.1 s until card 389
         from assistive_mujoco.envs.dressing import DressingEnv
         DressingEnv.EVERY_PHYSICS_STEP = True
+        skin(job[0])
     if job[0] in others.TASKS:
         r = others.episode(job)
     elif job[2] == others.CAMERA:
@@ -142,7 +155,7 @@ def main():
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
     a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
-    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: only 'wrong=0.04', every method is told the arm this far off (m), from the same start")
+    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; 'friction=0.65' is moist skin, for every task (card 432); sleeve on: also 'wrong=0.04', every method is told the arm this far off (m), from the same start")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body')
     a.add_argument('--out')
@@ -170,8 +183,9 @@ def main():
     os.environ['ASSISTIVE_SCENE'] = a.scene
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
     methods = a.methods.split(';')
-    assert a.task != 'sleeve on' or not a.more or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only wrong=, and not for the simple controllers'
-    os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' else ''
+    assert a.task != 'sleeve off' or not a.more or a.more.startswith('friction='), 'sleeve off: only friction='
+    assert a.task != 'sleeve on' or not a.more or a.more.startswith('friction=') or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only friction= or wrong=, and wrong= not for the simple controllers'
+    os.environ['ASSISTIVE_WRONG'] = a.more[6:] if a.task == 'sleeve on' and a.more.startswith('wrong=') else ''
     J = [[j for j in some if not a.conds or j[2] in a.conds.split(';')] for some in jobs_of(a.task, methods, people)]
     n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
     key = lambda j: key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1])                    # noqa: E731
