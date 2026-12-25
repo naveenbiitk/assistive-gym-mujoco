@@ -107,7 +107,7 @@ class Senses:
         from assistive_mujoco.envs.human_params import human_params
         from tools.classic.hands import pull_on_hand
         from tools.dressing_path.teacher import bend
-        from tools.sleeve_off.run import rings, told_line
+        from tools.sleeve_off.run import seems_on, told_line
         from tools.tuned_script.run import arm_radius
         u, s = self.u, self.u.sleeve
         ee, q = u.sim.site_pose(u.ee_site)
@@ -115,7 +115,7 @@ class Senses:
         mujoco.mju_quat2Mat(R, np.asarray(q, float))
         now = np.concatenate([*[a - ee for a in arm], *[P[k * n:(k + 1) * n].mean(axis=0) - ee for k in (0, s.RING, s.N_ALONG - 1)], R.reshape(3, 3)[:, :2].T.ravel()])
         move = now - self.last if self.last is not None else np.zeros_like(now)
-        self.last, self.on = now, rings(u)
+        self.last, self.on = now, seems_on(u)
         pull = pull_on_hand(u.sim, [s.grab_eq[k] for k in self.f.held], -1.0) if self.f.held else np.zeros(3)
         return np.concatenate([now, 10 * move, self.f.nearest()[2] - ee, self.act, np.clip(pull, -30, 30) / 10,
                                [human_params(u.gender).hand_radius, float(bool(self.f.held)), float(s.sim.data.eq_active[s.top_eq].any()), self.on / 9, min(self.force, 30.0) / 10, self.k / STEPS, bend(*arm) / 90],

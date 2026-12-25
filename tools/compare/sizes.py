@@ -121,6 +121,13 @@ def about(person, gender):
     return dict(percentile=round(percentile(person)), arm_cm=round(b[0] * ARM[gender], 1), waist_cm=round(waist(b[1], gender), 1))
 
 
+def fits(row):
+    """Is the arm of this run as thick as the row says? With real sizes the arm in the simulation is measured against the tables (1 %), so that nobody runs the usual body under the name 'real'."""
+    if chosen() != REAL or not row.get('arm_mm') or not row.get('arm_cm'):
+        return True
+    return abs(2 * np.pi * float(row['arm_mm']) / 10 / float(row['arm_cm']) - 1) < 0.01
+
+
 def _make(env_id, cond, person):
     import gymnasium as gym
     from assistive_mujoco.envs.env import _MODEL_CACHE as cache

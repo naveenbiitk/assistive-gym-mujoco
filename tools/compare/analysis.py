@@ -3,8 +3,9 @@
     python -m tools.compare.analysis --plan tools/compare/final_plan.json --rows "final/*.csv"
 
 One person counts once: the towel's three places of a person are added up. The test between two methods is exact: every person's difference could as well have had the other sign (with one run a person
-this is the sign test). The p values of the questions of one body are taken together by Holm's rule, at 10 N. Differences are given in points with a 95 % interval over the persons.
-A person whose sleeve was not on at the start counts for no method. No starting posture, or a method that crashed: a miss, and never counted as pressed (such a row carries 99 N as a placeholder).
+this is the sign test). The p values of the plan's questions are taken together by Holm's rule, at 10 N; all other methods stand beside the part's script with their interval and without a verdict. Differences are given in points with a 95 % interval over the persons (approximate: normal).
+A person whose sleeve was not on at the start counts for no method. No starting posture, or a method that crashed: a miss; it counts as pressed only with a force that was measured (99 N is a placeholder).
+It reads only the whole test: every part of the frozen plan, every run once, one commit and one machine. ``--practice`` reads what is there, and says so.
 """
 import argparse
 import csv
@@ -52,7 +53,7 @@ def pair(G, a, b):
     assert set(G[a]) == set(G[b]) and all(G[a][p][1] == G[b][p][1] for p in G[a]), 'not the same persons: %s, %s' % (a, b)
     d, runs = [G[a][p][0] - G[b][p][0] for p in G[a]], [G[a][p][1] for p in G[a]]
     x, m = [100 * u / v for u, v in zip(d, runs)], 100 * sum(d) / sum(runs)
-    half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x))
+    half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x)) if len(x) > 1 else math.inf      # one person says nothing about the others
     return dict(points=m, low=m - half, high=m + half, better=sum(v > 0 for v in d), worse=sum(v < 0 for v in d), p=signs(d))
 
 
@@ -63,6 +64,8 @@ def word(p10, at10, at15):
     if p10 >= 0.05:
         return 'not shown'
     lead, there = (at10['points'], at15['points']) if at10['points'] > 0 else (-at10['points'], -at15['points'])
+    if lead < 5:
+        return 'under 5 points, not claimed'
     name = 'better' if at10['points'] > 0 else 'worse'
     return name if there > 0 and not (there <= 5 < lead) else ('gentler, not better' if name == 'better' else 'less gentle, not worse')
 
@@ -77,6 +80,11 @@ def started(rows):
     return [r for r in rows if int(r['person']) not in some[0]], len(some[0])
 
 
+def pressed(r, most):
+    n = float(r['peak_n'] or 0)
+    return n > most and not (r['error'] and n == 99)
+
+
 def table(rows, methods):
     lines = ['| Method | 10 N | 15 N | over 10 N | over 15 N | no start or crash |', '|---|---|---|---|---|---|']
     for m in methods:
@@ -84,9 +92,8 @@ def table(rows, methods):
         if not S:
             lines.append('| %s | not made | | | | |' % m.replace('|', ', '))
             continue
-        ran = [float(r['peak_n'] or 0) for r in S if not r['error']]
         rate = ['%.0f %% (%d of %d)' % (100 * n / len(S), n, len(S)) for n in (sum(int(r[c]) for r in S) for c, _ in LIMITS)]
-        lines.append('| %s | %s | %s | %d | %d | %d |' % (m.replace('|', ', '), *rate, *(sum(f > most for f in ran) for _, most in LIMITS), len(S) - len(ran)))
+        lines.append('| %s | %s | %s | %d | %d | %d |' % (m.replace('|', ', '), *rate, *(sum(pressed(r, most) for r in S) for _, most in LIMITS), sum(bool(r['error']) for r in S)))
     return lines
 
 
@@ -116,6 +123,12 @@ def report(plan, rows):
         if part['task'] == 'bib':
             out += ['', 'The magnet behind the neck:', *clasp(R, part['methods'])]
         at = {c: persons(R, c) for c, _ in LIMITS}
+        if part.get('against') in at['good']:
+            out += ['', 'Against %s, in points, with the 95 %% interval; no verdict:' % part['against'].replace('|', ', ')]
+            for m in part['methods']:
+                if m != part['against'] and m in at['good']:
+                    x, y = (pair(at[c], m, part['against']) for c, _ in LIMITS)
+                    out.append('- %s: 10 N %+.1f [%+.1f, %+.1f], 15 N %+.1f [%+.1f, %+.1f]' % (m.replace('|', ', '), x['points'], x['low'], x['high'], y['points'], y['low'], y['high']))
         for a, b in part.get('questions', []):
             asked[part.get('sizes', 'usual')][name, a, b] = [pair(at[c], a, b) for c, _ in LIMITS]
     for size, Q in asked.items():
@@ -126,22 +139,47 @@ def report(plan, rows):
     return '\n'.join(out)
 
 
+def load(path, files, practice=False):
+    """(plan, {part: its rows}). Without ``practice`` anything that is not the whole test of the frozen plan is refused."""
+    from tools.compare import plan as fixed
+    from tools.compare.run import jobs_of, key_of
+    with open(path) as f:
+        plan = json.load(f)
+    rows, first = {}, None
+    for x in sorted(files):
+        with open(x + '.txt') as f:
+            notes = json.load(f)
+        fixed.need(notes and all(n[k] == notes[0][k] for n in notes for k in fixed.SAME), x + ' was made in pieces that do not fit together')
+        note = notes[0]
+        fixed.need(note['plan'] == fixed.sha(path), x + ' was made with another plan')
+        name = next(k for k, v in plan['parts'].items() if (v['task'], v.get('sizes', 'usual'), ';'.join(v['methods'])) == (note['task'], note['sizes'], note['methods']))
+        fixed.need(name not in rows, 'two files of ' + name)
+        first, R = first or note, fixed.rows_of(x)
+        other = [k for k in ('commit', 'machine', 'mujoco', 'friction', 'people') if note[k] != first[k]]
+        fixed.need(not other, '%s was made with another %s than the first file' % (x, ', '.join(other)))
+        if not practice:
+            fixed.need(note['people'] == plan['people'] and not any(n['not_as_the_comparison'] for n in notes), x + ' is a practice, not the test')
+        lo, hi = map(int, note['people'].split('-'))
+        jobs = [j for some in jobs_of(note['task'], plan['parts'][name]['methods'], range(lo, hi + 1)) for j in some]
+        on = note['task'] == 'sleeve on'
+        expected = {key_of(note['task'], j[2 if on else 3], '' if on else j[2], j[-1]): j[:2] if on else (j[1], j[2]) for j in jobs}
+        fixed.whole(R, note, expected, lambda r: key_of(r['task'], r['method'], r['cond'], r['person']), not practice)
+        rows[name] = R
+    if not practice:
+        fixed.need(plan.get('frozen'), 'the plan is a draft')
+        fixed.need(set(rows) == set(plan['parts']), 'parts missing: ' + ', '.join(sorted(set(plan['parts']) - set(rows))))
+    return plan, rows
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--plan', required=True)
     a.add_argument('--rows', required=True, help='files made with --plan; their notes say which part they are')
+    a.add_argument('--practice', action='store_true', help='used people, or not all parts yet')
     a = a.parse_args()
-    from tools.compare import plan as fixed
-    with open(a.plan) as f:
-        plan = json.load(f)
-    rows = {}
-    for path in sorted(glob.glob(a.rows)):
-        with open(path + '.txt') as f:
-            note = json.load(f)[-1]
-        assert note['plan'] == fixed.sha(a.plan), path + ' was made with another plan'
-        name = next(k for k, v in plan['parts'].items() if (v['task'], v.get('sizes', 'usual'), ';'.join(v['methods'])) == (note['task'], note['sizes'], note['methods']))
-        assert name not in rows, 'two files of ' + name
-        rows[name] = fixed.rows_of(path)
+    plan, rows = load(a.plan, glob.glob(a.rows), a.practice)
+    if a.practice:
+        print('**Practice, not the test.**')
     print(report(plan, rows))
 
 

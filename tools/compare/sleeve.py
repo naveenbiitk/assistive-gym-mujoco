@@ -114,9 +114,10 @@ def episode(job, watch=None):
                 act = m.action()
             _, _, term, trunc, info = env.step(np.clip(act, -1, 1))
             steps += 1
-            if info['total_force_on_human_newtons'] > peak:
-                peak, at = info['total_force_on_human_newtons'], steps
-            most = np.maximum(most, (info['cloth_force_on_human_newtons'], u.robot_force_newtons))
+            force, *each = info['largest_forces_newtons']
+            if force > peak:
+                peak, at = force, steps
+            most = np.maximum(most, each)
             if hasattr(m, 'felt'):
                 m.felt(info)
             if watch:

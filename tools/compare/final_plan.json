@@ -1,7 +1,7 @@
 {
  "frozen": false,
- "note": "DRAFT (24 December). Open: the taught networks and PPO for bib, blanket and towel (cards 401, 403, 416), the longer search of the simple controllers (433), the scripts for moist skin (415), in_bed for all (424), the final networks of cards 417 and 431, the second question of the three bed tasks.",
- "people": "500000-500299",
+ "note": "DRAFT (24 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy, taught again by the final scripts (389, 393, 401); the longer search of the simple controllers (433); a script for sleeve on, real sizes, at 0.005 s (434); the step of 0.005 s for the sleeves on the usual body too; the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
+ "people": "620000-620299",
  "files": {
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
   "tools/compare/policies/sleeve_on_ppo0.npz": "b6dad713a247f49d69b04de130d87bc59dcc844f50181f58560ad7fb479d710a",
@@ -18,7 +18,7 @@
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
-    "foresee=least=0.02",
+    "foresee=joints|least=0.02",
     "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
     "script, exact arm"
    ],
@@ -31,7 +31,8 @@
      "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
      "script|on=0|sway=0|slow=0.03"
     ]
-   ]
+   ],
+   "against": "script|on=0|sway=0|slow=0.03"
   },
   "sleeve off, usual": {
    "task": "sleeve off",
@@ -42,6 +43,7 @@
     "gives way|slow=0.03",
     "script",
     "script|slow=0.03",
+    "posture=plan",
     "rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03",
     "script, exact"
    ],
@@ -54,7 +56,8 @@
      "rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03",
      "script|slow=0.03"
     ]
-   ]
+   ],
+   "against": "script|slow=0.03"
   },
   "bib, usual": {
    "task": "bib",
@@ -63,15 +66,17 @@
     "fixed",
     "follows",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows"
     ]
-   ]
+   ],
+   "scene": "final",
+   "against": "script, repaired"
   },
   "blanket, usual": {
    "task": "blanket",
@@ -81,15 +86,17 @@
     "follows",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows, looks"
     ]
-   ]
+   ],
+   "scene": "final",
+   "against": "script, repaired"
   },
   "towel, usual": {
    "task": "towel",
@@ -99,15 +106,17 @@
     "follows",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
    "questions": [
     [
-     "script",
+     "script, repaired",
      "follows, looks"
     ]
-   ]
+   ],
+   "scene": "final",
+   "against": "script, repaired"
   },
   "sleeve on, real": {
    "task": "sleeve on",
@@ -121,20 +130,12 @@
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
-    "foresee=least=0.02",
+    "foresee=joints|least=0.02",
     "rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
     "script, exact arm"
    ],
-   "questions": [
-    [
-     "script|on=0|sway=0|slow=0.03",
-     "follows, tuned for real sizes|slow=0.03"
-    ],
-    [
-     "rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
-     "script|on=0|sway=0|slow=0.03"
-    ]
-   ]
+   "questions": [],
+   "against": "script|on=0|sway=0|slow=0.03"
   },
   "sleeve off, real": {
    "task": "sleeve off",
@@ -150,12 +151,9 @@
     "script, thick bodies|slow=0.03",
     "script, exact"
    ],
-   "questions": [
-    [
-     "script, thick bodies|slow=0.03",
-     "follows, tuned for real sizes|slow=0.03"
-    ]
-   ]
+   "questions": [],
+   "start": "today",
+   "against": "script, thick bodies|slow=0.03"
   },
   "bib, real": {
    "task": "bib",
@@ -165,15 +163,12 @@
     "fixed",
     "follows",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0"
    ],
-   "questions": [
-    [
-     "script",
-     "follows"
-    ]
-   ]
+   "questions": [],
+   "scene": "final",
+   "against": "script, repaired"
   },
   "blanket, real": {
    "task": "blanket",
@@ -184,15 +179,12 @@
     "follows, tuned for real sizes",
     "follows, looks",
     "gives way",
-    "script",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
-   "questions": [
-    [
-     "script",
-     "follows, looks"
-    ]
-   ]
+   "questions": [],
+   "scene": "final",
+   "against": "script, repaired"
   },
   "towel, real": {
    "task": "towel",
@@ -203,16 +195,12 @@
     "follows, tuned for real sizes",
     "follows, looks",
     "gives way",
-    "script",
-    "script, thick bodies",
-    "script, exact"
+    "script, repaired",
+    "script, repaired|wrong=0.0|sees=None"
    ],
-   "questions": [
-    [
-     "script, thick bodies",
-     "follows, looks"
-    ]
-   ]
+   "questions": [],
+   "scene": "final",
+   "against": "script, repaired"
   }
  }
 }

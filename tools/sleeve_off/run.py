@@ -57,9 +57,18 @@ def told_line(u):
 
 
 def rings(u):
-    """How many of the sleeve's rings still have the arm in them."""
+    """How many of the sleeve's rings still have the arm in them. This is what is counted; a method asks ``seems_on``."""
+    return _on(u, arm_line(u))
+
+
+def seems_on(u):
+    """The same as the robot sees it, with the arm where it is told the arm is (card 414)."""
+    return _on(u, told_line(u))
+
+
+def _on(u, line):
     from tools.dressing_path.ring import through
-    s, line = u.sleeve, np.array(arm_line(u))
+    s, line = u.sleeve, np.array(line)
     p = s.positions().reshape(-1, 3)
     return sum(bool(through(p[k * s.N_AROUND:(k + 1) * s.N_AROUND], line)[1]) for k in range(s.N_ALONG))
 
@@ -308,7 +317,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     t.phase = 'pull'
     for k in range(STEPS):
         go(walk.action())
-        clear = clear + 1 if rings(u) == 0 else 0                       # it sees that the arm is out of the sleeve, and goes on for a second
+        clear = clear + 1 if seems_on(u) == 0 else 0                    # it sees that the arm is out of the sleeve, and goes on for a second
         if walk.done or clear > 10:
             break
     return walk.miss
@@ -384,8 +393,8 @@ def episode(job, watch=None):
         def go(action):
             nonlocal most, least, steps
             _, _, _, _, info = u.step(np.clip(action, -1, 1))
-            most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
-            part[teacher.phase] = max(part[teacher.phase], info['total_force_on_human_newtons'])
+            most, steps = np.maximum(most, info['largest_forces_newtons']), steps + 1
+            part[teacher.phase] = max(part[teacher.phase], info['largest_forces_newtons'][0])
             if watch:
                 watch(u)
             least = min(least, rings(u))

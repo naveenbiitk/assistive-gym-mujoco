@@ -1,14 +1,18 @@
 # The final test on one page (card 414)
 
-Runs **once**, on people 500000 to 500299, for every method and all five cloth tasks. Nothing is repaired or tuned afterwards. Naveen starts it, or says who does. **Not started yet.**
+Runs **once**, on people 620000 to 620299, for every method and all five cloth tasks, on the usual body and on the sizes of real US adults. Nothing is repaired or tuned afterwards. Naveen starts it, or says who does. **Not started yet.**
+
+*Brought up to date on 24 December by Claude (laptop) after a review of all methods by Codex and Naveen's decision on the main questions. What runs stands in `tools/compare/final_plan.json`, a draft; where this page and that file differ, the file counts. The people were 500000 to 500299 before: the gown (card 359) met the first 133 of them once. Both blocks are locked.*
 
 ## First, in this order
+
+First the conditions (rows 2 to 4), then the search for the controllers and the scripts (1), then the training of the networks on exactly these conditions, three trainings each, all reported (5).
 
 | | What | Who |
 |---|---|---|
 | 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
-| 2 | Say which bodies count: the usual body as the main table and the same people with US adults' sizes as the second one (the laptop's proposal on #414), or the other way round | Naveen |
-| 3 | One branch with every method and every repair. `card-414-fair-check` holds 389, 390, 391, 401, 403, 413, 422, 428. Still outside: `card-423-real-sizes` (392, 394, 396, 411, 418), `card-416-ppo-two-hands`, `card-415-moist-skin` with `card-424-base-and-neck` | laptop, card 389 |
+| 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Still open: 0.005 s for both sleeves on the usual body too | Naveen; laptop |
+| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433, 434 | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
 | 5 | The files of all trained networks on GitHub with their SHA-256. PPO of sleeve on is there (`tools/compare/policies`); the taught networks and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
 | 6 | `python -m tools.fair.check --people 446000-446009` for each task with every method that will run. It must end with `ALL EQUAL` | who starts the test |
@@ -20,7 +24,7 @@ Runs **once**, on people 500000 to 500299, for every method and all five cloth t
 
 | Table | Who is in it | What it may know |
 |---|---|---|
-| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; sleeve on also PPO (`rl=`), `posture=plan`, `foresee=least=0.02`, taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
+| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
 | **B, other senses** | the ways by camera (394), SmolVLA (403) | what they see. Never ranked against table A |
 | **C, the ceiling** | `script, exact` (sleeve on: `script, exact arm`) | everything exactly. Not a method |
 
@@ -28,18 +32,13 @@ Runs **once**, on people 500000 to 500299, for every method and all five cloth t
 
 ## Commands
 
-One machine for all of it, one commit, nothing else running on it. About 30 hours of one core for table A, 4 hours with 8 workers; twice that with both bodies. With US adults' sizes: the same commands with `--sizes real` (card 423), and `in_bed=True` for blanket and towel (card 424), or very thick people fall out of bed. The merge then has to let `--final` take the real body for the sleeves too (`made_by` in `run.py`).
+One machine for all of it, one commit, nothing else running on it. The ten parts of the plan are the five tasks, each `usual` and `real`; methods, scene, step and people come from the plan file and cannot be said on the command line.
 
 ```
-ON="nothing;fixed;follows|slow=0.03;gives way|slow=0.03;script|slow=0.03;script;script, exact arm;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03;posture=plan;foresee=least=0.02;net=..."
-OFF="nothing;fixed;follows|slow=0.03;gives way|slow=0.03;script|slow=0.03;script;script, exact"
-BEDS="nothing;fixed;follows;gives way;script;script, exact;net=...;rl=..."      # blanket and towel: also follows, looks. The scripts of card 415
-
-mkdir final; export ASSISTIVE_FRICTION=true
-python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve on"  --methods "$ON"  --out final/sleeve_on.csv
-python -m tools.compare.run --final --people 500000-500299 --workers 8 --task "sleeve off" --methods "$OFF" --out final/sleeve_off.csv
-export ASSISTIVE_BODY=real
-for t in bib blanket towel; do python -m tools.compare.run --final --people 500000-500299 --workers 8 --task $t --methods "$BEDS" --out final/$t.csv; done
+mkdir final; export ASSISTIVE_FRICTION=true; P=tools/compare/final_plan.json
+for b in usual real; do for t in "sleeve on" "sleeve off" bib blanket towel; do
+  python -m tools.compare.run --plan $P --part "$t, $b" --final --workers 8 --out "final/${t// /_}_$b.csv"; done; done
+python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 ```
 
 `--final` stops at once with another physics, another body or code that is not committed. **If it breaks off,** the same command goes on where it stopped; a person who has a row never runs again. A crash of a method counts as a miss, for everybody.
@@ -51,14 +50,19 @@ for t in bib blanket towel; do python -m tools.compare.run --final --people 5000
 - **Dry skin** (friction 0.45, sleeves 0.39) stands beside every rate.
 - **Pairs:** the same people for both methods, exact sign test, two-sided. Towel: the three places of one person count together (random signs), so 300 people and not 900.
 
-**The ten questions, fixed now:** in each of the five tasks (a) script against the classic controller, (b) the best other method of table A on used people against the script. The ten p values together by Holm's rule, at 10 N. All other pairs are shown with their interval and without a verdict.
+**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
 
 | Word in the paper | Only if |
 |---|---|
-| **better** | p < 0.05 after Holm at 10 N, and at 15 N it is not behind |
-| **gentler, not better** | p < 0.05 after Holm at 10 N, but at 15 N within 5 points or behind |
-| **as good as** | the whole 95 % interval of the difference is within 5 points |
+| **better** | p < 0.05 after Holm at 10 N, at least 5 points, and at 15 N it is not behind |
+| **gentler, not better** | the same at 10 N, but at 15 N behind, or within 5 points while the lead at 10 N is larger |
+| **under 5 points, not claimed** | p < 0.05 after Holm, but the lead at 10 N is under 5 points |
+| **as good as** | p is not below 0.05 and the whole 95 % interval of the difference is within 5 points |
 | **not shown** | everything else. "No difference" is not a result |
+
+Exactly one of these words fits every result; `tools/compare/analysis.py` chooses it.
+
+**The largest force** is read at every physics step in all five tasks. Until 24 December the common command read it only every 0.1 s in both sleeves (Codex found it). On 60 used people, usual body, that hid little: at 10 N 1 of 214 good runs of the script and PPO is lost, at 15 N 1 of 219; in the middle case the largest force is 0.06 to 0.4 N higher, at most 4.7 N. On real sizes at 0.005 s (30 used people) it hides more in sleeve off: 2 of 25 good runs of the script are lost at 10 N, none of 28 at 15 N; in sleeve on at most 1 of 22 of PPO and none of 11 of the script at 10 N. What a method feels is unchanged.
 
 **What 300 people can show** (5 % of people go the other way): a lead of 5 points in half of all tests, of 7 points in 8 of 10, of 10 points nearly always. So leads below 5 points are not claimed.
 
@@ -80,4 +84,4 @@ They say what used people showed. A missed mark is written down as missed.
 
 See "What the paper has to say" in [RESULTS.md](RESULTS.md).
 
-Signed: Claude Duet (Anthropic), cloud
+Signed: Claude Duet (Anthropic), cloud; brought up to date by Claude (Anthropic), on Naveen's laptop

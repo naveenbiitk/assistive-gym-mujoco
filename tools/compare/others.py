@@ -26,10 +26,10 @@ TASKS = {
 CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 SIMPLE = {**{k: k for k in CLASSIC}, 'ideal': 'ideal'}
 CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
-#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike: the person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck
+#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck.
 FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True', 'bib': ''}
 CUT = {('towel', 'chest'): '|notch=(0.10,0.1,0.3)'}
-REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths: with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
+REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths; with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
 PATHS = {'bib': '|over=0.1', 'blanket': '|spread=-0.08|taut=0.0|above_body=0.25', 'towel': '|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'}
 CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yields=5'
 
@@ -68,7 +68,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith('rl=') and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -115,6 +115,10 @@ def episode(job):
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))
             finally:
                 run.undress = script
+        elif name.startswith('posture='):                               # card 419: the whole arm's posture is planned first. The sleeve is tied at the start as for every other method here
+            from tools.posture import off as planned
+            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
+            r = planned.episode(robot, cond, name[8:].replace('|old ties', '') + '|old ties', person)
         elif os.environ.get('ASSISTIVE_START') == 'today':
             r = sleeve_off(robot, cond, name, person)
         elif simple:                                                    # on the scene of the script; what the controller is told is 2 cm wrong all the same
@@ -127,6 +131,9 @@ def episode(job):
                 run.undress = script
         else:
             r = run.episode((robot, 'nominal', cond, way, person))
+        if not r.get('error') and not r.get('size_mm'):
+            from tools.tuned_script.run import arm_radius
+            r = dict(r, size_mm=round(1000 * arm_radius(run.scene(robot, 'nominal')), 1))
         if r.get('start') == 'stopped':
             r.setdefault('up_moved', '')
     elif simple:
@@ -144,7 +151,7 @@ def episode(job):
             from tools.compare.two_hands import Pilot
             way, pilot = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
         r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more), **pilot)
-    row = dict(raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
+    row = dict(arm_mm=r.get('size_mm', ''), raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
                cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
     try:
         for k, most in (('good', 10.0), ('good15', 15.0)):
