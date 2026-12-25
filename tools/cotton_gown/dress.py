@@ -202,6 +202,11 @@ class Dresser:
         """Where the tip is when the tool stands there."""
         return p + UP[s] * self.g.r * R[:, 2] + (self.g.long + self.v['tab']) * self.pointing(s, R, a)
 
+    def reached(self, s):
+        """How far the hoop is up the upper arm, 0 at the elbow and 1 at the shoulder, by what the robot knows: where its hoop is, and where it was told that the arm is."""
+        a = self.arm(s)
+        return float((self.g.pose(s)[0] - a.elbow) @ (a.shoulder - a.elbow) / ((a.shoulder - a.elbow) @ (a.shoulder - a.elbow)))
+
     def tip(self, s):
         p, u = self.g.clamp_line(s)
         return p + (self.g.long + self.v['tab']) * u
@@ -381,17 +386,19 @@ class Dresser:
             self.in_turns(at)
         else:
             self.together(at)
-            if v['then_turns'] and all(at[s] > self.path(s)[1][2] + v['near'] + v['into'] for s in SIDES) and min(up_the_arm(self.env, s, 'armhole') for s in SIDES) < v['enough'] - 0.05:
+            if v['then_turns'] and all(at[s] > self.path(s)[1][2] + v['near'] + v['into'] for s in SIDES) and min(self.reached(s) for s in SIDES) < v['enough'] - 0.05:
                 self.tried = 0                               # the hands are in, and both together they go no further: one after the other, so that never both drag at once
                 self.in_turns(at)
         self.at = at
+        self.up = min(self.reached(s) for s in SIDES)
         self.row.update(held_l=up_the_arm(self.env, 'left', 'armhole'), held_r=up_the_arm(self.env, 'right', 'armhole'), mid_l=up_the_arm(self.env, 'left'), mid_r=up_the_arm(self.env, 'right'), dress_s=self.t / 10)
 
     def ask(self, s, at):
         """The tool of this side goes to ``at`` metres along its arm; how far that is from the end of its way."""
         v = self.v
         p, R, a, far = self.goal_on_arm(s, at)
-        r = v['stir_again'] if self.tried and far[2] < at else v['stir'] if far[2] + 0.12 < at < far[3] + v['stir_to'] else 0.0
+        low = far[2] < at < far[3] + v['stir_to']             # further up the circles would press on the chest
+        r = v['stir_again'] if self.tried and low else v['stir'] if self.tried and at >= far[2] or low and far[2] + 0.12 < at else 0.0
         if r:
             c = 2 * np.pi * v['stir_hz'] * self.t / 10
             p = p + r * (np.cos(c) * R[:, 0] + np.sin(c) * R[:, 2])
@@ -412,8 +419,8 @@ class Dresser:
             self.step()
         while self.t < start + 10 * v['limit']:
             left = {k: self.ask(k, at[k]) for k in SIDES}
-            able = [k for k in SIDES if idle[k] < v['tries']]
-            if not able:
+            able = [k for k in SIDES if idle[k] < v['tries'] and self.reached(k) < v['enough'] + 0.05]      # not on into the chest
+            if not able or min(self.reached(k) for k in SIDES) >= v['enough'] - 0.05:
                 break
             s = min(able, key=lambda k: (k == last and idle[k] > 0, -left[k]))       # who is behind goes, but not twice in vain
             first, slow, last, stop = at[s], 0, s, False
@@ -443,7 +450,7 @@ class Dresser:
                 furthest, since = sum(at.values()), self.t
                 if furthest > best + 0.02:
                     best, self.tried = furthest, 0
-            if self.t > since + 10 * v['patience'] or self.t > since + 20 and min(up_the_arm(self.env, s, 'armhole') for s in SIDES) >= v['enough']:      # it goes no further: enough for the shoulders?
+            if self.t > since + 10 * v['patience'] or self.t > since + 20 and min(self.reached(s) for s in SIDES) >= v['enough']:      # it goes no further: enough for the shoulders?
                 break
             if self.t > since + 10 * v['stuck'] and self.tried < v['again'] and not self.waiting:
                 back, self.tried, furthest, since = v['undo'], self.tried + 1, sum(at.values()) - 2 * v['undo'], self.t
@@ -606,7 +613,7 @@ class Dresser:
 
     def run(self):
         self.dress()
-        if min(self.row['held_l'], self.row['held_r']) > self.v['least']:
+        if self.up > self.v['least']:
             if self.v['relax']:
                 self.loosen()
             self.over()

@@ -6,13 +6,19 @@ Written and pushed before the test. Simulation only, MuJoCo 4.2.0, true friction
 
 **How it goes** (`dress.py`, two Sawyer arms: `arms.py`)
 
-1. The gown hangs open from two tools, stretched out between them. The left hand goes in first, 30 cm ahead of the right one, so that the slack front does not hang in the hands' way.
-2. Both hoops go up the arms, slower from 5 N on and standing still at 7.5 N. When a sleeve sticks for 2 s, both go back 5 cm and come again in small circles, three times at most in a row, until both armholes are half up the upper arm.
-3. The hoops' rods open, the clamps carry the shoulder seams over the shoulders, and the tabs of the lock meet behind the neck: the tightest of eleven notches that closes with less than 9 N.
-4. The grippers open, the tools go back along themselves and swing out. Elastic ties draw the gown together behind the neck.
+1. The gown hangs open from two tools, its front loose between them. The left hand goes in first, 30 cm ahead of the right one.
+2. Both hoops go up the arms, slower from 5 N on and standing still at 7.5 N. When a sleeve sticks for 2 s, both go back 5 cm and come again in small circles, three times at most in a row. When that ends below half of the upper arm, as with thick arms, they go on in turns: one climbs 6 cm, goes back 4 cm, and then it is the other one's turn.
+3. The hoops' rods open, the clamps carry the shoulder seams over the shoulders, and the tabs of the lock meet behind the neck: the tightest of fifteen notches that closes with less than 9 N.
+4. The grippers open, the joints get softer, the hoops swing out from under the arms and leave. Elastic ties draw the gown together behind the neck.
 5. Nobody touches the gown for 10 s.
 
-**What practice changed.** Tuned at 0.01 s the script looked good (9 of 11 people), but at 0.005 s, the step that holds for our cotton (card 423), only 3 of 6. What repaired it, each found on single people: the gown's front stretched out, the hoops come in 5 cm before the finger tips instead of 1.5, a second try for a sleeve that sticks, elastic ties, tools that leave without rising first.
+**What practice changed.** Tuned at 0.01 s the script looked good (9 of 11 people), but at 0.005 s, the step that holds for our cotton (card 423), only 3 of 6. What repaired it, each found on single people:
+
+- the hoops come in 5 cm before the finger tips instead of 1.5, a second try for a sleeve that sticks, elastic ties;
+- the gym's own unused robot stood where our left arm works, and blocked it on thick people. It no longer touches anything. Every earlier row with robots has this fault;
+- the front hung so tight that it caught under the right hand of a wide person;
+- soft joints and a slow turn when the tools leave (16 and 21 N on two people before, no touch since);
+- hoops that climb in turns, and ties up to 27 cm, for arms from 35 cm on.
 
 @@PRACTICE@@
 
