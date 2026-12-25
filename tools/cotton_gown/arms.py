@@ -1,8 +1,8 @@
 """Two Sawyer arms carry the tools in place of the ideal hands (hub card #425).
 
 The tool's stem lies in line with the arm's last joint, as in card #420, so the hoop turns at the elbow by that joint alone. Each arm stands at one side of the chair. Where, and in which
-posture it starts, is chosen before from the told place of the person: of several tries the one from which the tool's whole way is in reach and the links keep furthest away. While it
-works, a small quadratic program in every physics step follows the tool's way and never lets a link come nearer to person or chair than it may (card #359's arms, tools/gown/robots.py).
+posture it starts, is chosen before from the told place of the person: of several tries the one from which the tool's whole way is in reach and the links keep furthest away. The postures
+along that way are kept: a Sawyer has seven joints for the tool's six numbers, and the one left over follows them, or a joint ends at its stop halfway. While it works, a small quadratic program in every physics step follows the tool's way and never lets a link come nearer to person or chair than it may (card #359's arms, tools/gown/robots.py).
 """
 import mujoco
 import numpy as np
@@ -10,14 +10,14 @@ from scipy.spatial import cKDTree
 
 from assistive_mujoco.core.scene import attach_asset, freeze_joints
 from assistive_mujoco.envs.agents.sawyer import Sawyer
-from tools.cotton_gown.dress import Dresser, frame_of, rotvec
+from tools.cotton_gown.dress import Dresser, rotvec, turned
 from tools.cotton_gown.scene import OUT, SIDES, STEM, UP, quat
 from tools.gown.robots import DAMP, JOINTS, LINKS, N, SPEED, STIFF, ArmDresser as Older
 
 GRIPPER, GRIPPER_KG = 0.12, 0.45                             # m, kg: what stands between flange and stem
 TORQUE = [40.0, 40.0, 20.0, 20.0, 6.0, 6.0, 4.0]             # N m, the most a joint may push: half or less of what the real arm can (80, 80, 40, 40, 9, 9, 9)
 STAND = ((0.75, 1.25), (-1.0, 0.5), (0.55, 1.05), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
-WAY = dict(clear=0.10, tries=60)
+WAY = dict(clear=0.10, tries=60, keep=0.3)                    # keep: how firmly the joint left over follows the plan
 
 
 def arm_spec():
@@ -107,7 +107,7 @@ class Model:
                     near = (d[k], (p[k], link, away[k]))
         return out, near
 
-    def turn(self, q, p, R, around, most, share=0.2):
+    def turn(self, q, p, R, around, most, share=0.2, like=None):
         """One step of the joints towards the tool's place that keeps the links off the person and the chair; the tool gives way, not the room. Returns the joints, both errors, the room."""
         x, X = self.at(q)
         ep, er = p - x, rotvec(R @ X.T)
@@ -115,7 +115,7 @@ class Model:
         J = np.vstack([self.jp, 0.2 * self.jr])
         e = np.concatenate([ep, 0.2 * er])
         e = e * min(1.0, 0.15 / max(np.linalg.norm(e), 1e-9))
-        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2
+        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2 if like is None else self.way['keep'] * (like - q)
         rows, (near, worst) = self.rooms(around)
         if near < self.way['clear']:
             mujoco.mj_jac(self.m, self.d, self.jk, None, worst[0], worst[1])
@@ -152,9 +152,12 @@ class ArmDresser(Dresser):
         far = self.goal_on_arm(s, 0.0)[-1]
         way = [(self.p[s], self.R[s])]
         way += [self.goal_on_arm(s, x)[:2] for x in np.linspace(0, far[-1], 18)]
-        first, off = self.tip_of(s, *self.goal_on_arm(s, far[-1])[:3]), np.zeros(3)
+        way = [(way[0][0] + x * (way[1][0] - way[0][0]), turned(way[0][1], x * rotvec(way[1][1] @ way[0][1].T))) for x in (0, 0.25, 0.5, 0.75)] + way[1:]
+        first, off, tilt = self.tip_of(s, *self.goal_on_arm(s, far[-1])[:3]), np.zeros(3), self.tilt
         way += [self.lock_goal(s, far[-1], x, first, off)[:2] for x in np.linspace(0.15, 1, 7)]
-        return way + [w[:2] for w in self.way_out(s, *self.lock_goal(s, far[-1], 1.0, first, off)[:3])]
+        way += [w[:2] for w in self.way_out(s, *self.lock_goal(s, far[-1], 1.0, first, off)[:3])]
+        self.tilt = tilt
+        return way
 
     def seen_from(self, base, shape):
         p, R = base
@@ -183,7 +186,7 @@ class ArmDresser(Dresser):
             if e > 0.02 or t > 0.1 or near < 0.03:
                 continue
             count += 1
-            half, first, miss, bend, room, margin = q.copy(), q, 0.0, 0.0, near, 9.0
+            half, first, miss, bend, room, margin, plan = q.copy(), q, 0.0, 0.0, near, 9.0, np.zeros((len(way), 7))
             for part in order:
                 q = half.copy()
                 for i in part:
@@ -191,7 +194,7 @@ class ArmDresser(Dresser):
                         q, e, t, near = model.turn(q, *goals[i], around, most, 0.6)
                         if e < 0.004 and t < 0.03:
                             break
-                    miss, bend, room = max(miss, e), max(bend, t), min(room, near)
+                    miss, bend, room, plan[i] = max(miss, e), max(bend, t), min(room, near), q
                     margin = min(margin, float(np.minimum(q - model.lo, model.hi - q).min()))
                     if miss > 0.06 or bend > 0.4:
                         break
@@ -202,7 +205,7 @@ class ArmDresser(Dresser):
             else:
                 score = min(room, 0.12) / 0.12 + 0.5 * min(margin, 0.3) / 0.3 - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
                 if best is None or score > best[0]:
-                    best = (score, p, R, first, dict(room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), stand=p.round(2).tolist(), tried=count))
+                    best = (score, p, R, first, dict(room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count), (goals, plan))
                 if score > 1.45:
                     break
         if best is None:
@@ -222,7 +225,7 @@ class ArmDresser(Dresser):
             assert m.body_parentid[root] == 0
             m.body_pos[root], m.body_quat[root] = best[1], quat(best[2])
             name = [N % s + 'a/' + j for j in JOINTS]
-            r = self.robot[s] = dict(p=best[1], R=best[2], now=best[3], q=np.array([m.joint(k).qposadr[0] for k in name]), u=np.array([m.actuator(k).id for k in name]), like=best[4],
+            r = self.robot[s] = dict(p=best[1], R=best[2], now=best[3], q=np.array([m.joint(k).qposadr[0] for k in name]), u=np.array([m.actuator(k).id for k in name]), like=best[4], goals=best[5][0], plan=best[5][1], along=0,
                                      geoms=[g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith(N % s)])
             d.qpos[r['q']], d.ctrl[r['u']] = best[3], best[3]
             self.side_of[r['geoms']] = 1 + SIDES.index(s)
@@ -234,6 +237,21 @@ class ArmDresser(Dresser):
         self.ticks = 0
         self.arm_geoms = {g for s in SIDES for g in self.robot[s]['geoms']}
 
+    def like(self, s, p, R):
+        """The planned posture for this place of the tool: between the two planned places next to it, looked for near where it was before."""
+        r = self.robot[s]
+        lo, best = max(0, r['along'] - 2), (9.0, 0, 0.0)
+        for i in range(lo, min(len(r['plan']) - 1, r['along'] + 4)):
+            (a, A), (b, _) = r['goals'][i], r['goals'][i + 1]
+            x = float(np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-9), 0, 1))
+            B = turned(A, x * rotvec(r['goals'][i + 1][1] @ A.T))
+            miss = float(np.linalg.norm(p - a - x * (b - a))) + 0.1 * float(np.linalg.norm(rotvec(R @ B.T)))
+            if miss < best[0] - 1e-6:
+                best = (miss, i, x)
+        _, i, x = best
+        r['along'] = i
+        return (1 - x) * r['plan'][i] + x * r['plan'][i + 1]
+
     def drive(self):
         self.ticks += 1
         if self.ticks % 5 == 0:
@@ -241,7 +259,10 @@ class ArmDresser(Dresser):
             self.seen = {s: self.seen_from((self.robot[s]['p'], self.robot[s]['R']), shape) for s in SIDES}
         for s in SIDES:
             r = self.robot[s]
-            r['now'], r['miss'], r['bend'], near = self.model.turn(r['now'], (self.p[s] - r['p']) @ r['R'], r['R'].T @ self.R[s], self.seen[s], SPEED * self.env.sim.timestep)
+            p, R = (self.p[s] - r['p']) @ r['R'], r['R'].T @ self.R[s]
+            if 'want' not in r or self.ticks % 5 == 0:
+                r['want'] = self.like(s, p, R)
+            r['now'], r['miss'], r['bend'], near = self.model.turn(r['now'], p, R, self.seen[s], SPEED * self.env.sim.timestep, like=r['want'])
             self.d.ctrl[r['u']] = r['now']
             self.near = min(self.near, near)
             self.miss = max(self.miss, float(np.linalg.norm(self.g.pose(s)[0] - self.p[s])))
