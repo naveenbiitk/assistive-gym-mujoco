@@ -1,0 +1,31 @@
+   0 s  lift      covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 1.4 N | hands at -59 -130 105; 31 -130 105 cm
+   1 s  lift      covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 1.9 N | hands at -56 -130 108; 34 -130 108 cm
+   1 s  carry     covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 2.1 N | hands at -56 -129 108; 34 -129 108 cm
+   2 s  carry     covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 2.0 N | hands at -56 -121 110; 35 -121 110 cm
+   3 s  carry     covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 2.1 N | hands at -56 -111 111; 35 -111 111 cm
+   4 s  carry     covered   0 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 2.1 N | hands at -56 -101 111; 35 -101 111 cm
+   5 s  carry     covered   1 %, head or face  0 % | cloth  0.0 N (most  0.0):  | pull on the hands 2.0 N | hands at -56 -91 111; 35 -91 111 cm
+   6 s  carry     covered   3 %, head or face  0 % | cloth  0.2 N (most  0.2): foot 0.2 | pull on the hands 2.0 N | hands at -56 -81 112; 35 -81 111 cm
+   7 s  carry     covered   5 %, head or face  0 % | cloth  0.5 N (most  0.5): foot 0.5 | pull on the hands 2.1 N | hands at -56 -72 111; 35 -71 112 cm
+   8 s  carry     covered  10 %, head or face  0 % | cloth  0.8 N (most  0.8): foot 0.8 | pull on the hands 1.9 N | hands at -56 -62 111; 35 -61 112 cm
+   9 s  carry     covered  15 %, head or face  0 % | cloth  1.2 N (most  1.2): foot 1.2 | pull on the hands 1.9 N | hands at -56 -52 111; 35 -51 112 cm
+  10 s  carry     covered  20 %, head or face  0 % | cloth  1.9 N (most  1.9): foot 1.8, thigh 0.1 | pull on the hands 2.1 N | hands at -56 -42 112; 35 -41 111 cm
+  11 s  carry     covered  26 %, head or face  0 % | cloth  2.7 N (most  2.9): foot 2.4, thigh 0.3 | pull on the hands 2.1 N | hands at -56 -32 112; 35 -31 111 cm
+  12 s  carry     covered  31 %, head or face  0 % | cloth  3.0 N (most  4.3): foot 3.0 | pull on the hands 2.5 N | hands at -56 -22 111; 35 -21 112 cm
+  13 s  carry     covered  39 %, head or face  0 % | cloth  4.1 N (most  4.7): foot 3.4, thigh 0.6, hips 0.2 | pull on the hands 2.7 N | hands at -56 -12 112; 35 -11 112 cm
+  14 s  carry     covered  49 %, head or face  0 % | cloth  4.7 N (most  5.0): foot 3.5, thigh 0.7, hips 0.5 | pull on the hands 2.8 N | hands at -56 -2 111; 35 -1 111 cm
+  15 s  carry     covered  58 %, head or face  0 % | cloth  5.2 N (most  5.3): foot 3.8, hips 1.0, thigh 0.4 | pull on the hands 3.1 N | hands at -56 8 112; 35 9 112 cm
+  16 s  carry     covered  68 %, head or face  0 % | cloth  5.9 N (most  6.0): foot 4.1, hips 1.5, thigh 0.2, waist 0.1 | pull on the hands 3.2 N | hands at -56 18 112; 35 19 111 cm
+  17 s  carry     covered  78 %, head or face  0 % | cloth  6.2 N (most  6.6): foot 3.6, hips 1.6, thigh 0.6, chest 0.2, waist 0.1 | pull on the hands 3.4 N | hands at -56 28 111; 35 29 112 cm
+  18 s  carry     covered  86 %, head or face  0 % | cloth  8.5 N (most  8.5): foot 5.2, hips 1.8, thigh 1.0, chest 0.3, hand 0.2 | pull on the hands 3.7 N | hands at -56 39 111; 35 39 112 cm
+  19 s  carry     covered  93 %, head or face  0 % | cloth  8.1 N (most 11.6): foot 3.9, hips 2.1, thigh 1.5, chest 0.4, pecs 0.2 | pull on the hands 4.2 N | hands at -56 48 111; 35 49 111 cm
+  19 s  back      covered  94 %, head or face  0 % | cloth  8.8 N (most 11.6): foot 4.6, hips 2.0, thigh 1.4, chest 0.5, hand 0.4 | pull on the hands 3.6 N | hands at -56 48 111; 35 49 111 cm
+  20 s  back      covered  93 %, head or face  0 % | cloth  8.2 N (most 11.6): foot 3.8, hips 1.8, thigh 1.7, chest 0.5, hand 0.4 | pull on the hands 2.0 N | hands at -56 44 111; 35 44 112 cm
+  21 s  lay down  covered  92 %, head or face  0 % | cloth  8.0 N (most 11.6): foot 3.7, hips 1.7, thigh 1.7, chest 0.6, hand 0.2 | pull on the hands 1.7 N | hands at -56 41 110; 35 42 110 cm
+  22 s  lay down  covered  93 %, head or face  0 % | cloth  9.7 N (most 11.6): foot 3.6, hips 2.2, thigh 1.8, chest 1.7, hand 0.2 | pull on the hands 2.9 N | hands at -58 40 97; 37 40 97 cm
+  22 s  let go    covered  93 %, head or face  0 % | cloth  8.7 N (most 11.6): foot 3.5, hips 2.2, thigh 1.5, upperarm 0.5, chest 0.4 | pull on the hands 0.0 N | hands at -60 40 96; 39 40 96 cm
+  23 s  let go    covered  92 %, head or face  0 % | cloth  8.9 N (most 11.6): foot 3.4, hips 2.4, thigh 1.4, chest 0.8, upperarm 0.3 | pull on the hands 0.0 N | hands at -67 40 96; 45 40 96 cm
+  24 s  let go    covered  92 %, head or face  0 % | cloth  8.7 N (most 11.6): foot 3.4, hips 2.4, thigh 1.4, chest 0.8, upperarm 0.3 | pull on the hands 0.0 N | hands at -76 40 99; 49 40 99 cm
+  25 s  let go    covered  92 %, head or face  0 % | cloth  8.7 N (most 11.6): foot 3.3, hips 2.4, thigh 1.4, chest 0.8, upperarm 0.3 | pull on the hands 0.0 N | hands at -78 40 104; 51 40 104 cm
+  26 s  let go    covered  92 %, head or face  0 % | cloth  8.7 N (most 11.6): foot 3.3, hips 2.4, thigh 1.4, chest 0.8, upperarm 0.3 | pull on the hands 0.0 N | hands at -78 40 107; 51 40 107 cm
+{'robot': 'Stretch', 'share': 0.921, 'peak_n': 11.595, 'cloth_n': 11.595, 'robot_n': 0.0, 'gender': 'female', 'size_mm': 956, 'start': 'on the back', 'good': 0, 'good_own_limit': 1, 'why': 'cloth over 10 N', 'steps': 264, 'task': 
