@@ -13,7 +13,7 @@ Simulation only. Nobody has built these tools.
 | Motor 1 swings the clamp sideways, motor 2 raises it (3 N m each) | ahead of the hoop while the sleeve goes on, to the back of the neck for the lock | assumed, 77 g for both |
 | Stem, 8 cm, in line with the arm's last joint | the hoop turns at the elbow by that joint alone | card 420 |
 
-**The lock.** A tab at each upper back corner, with magnets every 1.5 cm from 6 to 21 cm. The two tabs are laid over each other behind the neck; the first pair of magnets within 8 mm catches. A magnet pair holds 6 N (card 407). The tabs are elastic: the clamp holds its tab stretched to twice its length, with 2 N, and once it is let go the two tabs draw the gown's corners together behind the neck. **Assumed:** the row of magnets; the elastic; that a clamp holds its tab straight and stretched.
+**The lock.** A tab at each upper back corner, with magnets every 1.5 cm from 6 to 27 cm. The two tabs are laid over each other behind the neck; the first pair of magnets within 8 mm catches. A magnet pair holds 6 N (card 407). The tabs are elastic: the clamp holds its tab stretched to twice its length, with 2 N, and once it is let go the two tabs draw the gown's corners together behind the neck. **Assumed:** the row of magnets; the elastic; that a clamp holds its tab straight and stretched.
 
 **The band round the neck** is a cord that slides round the neck without friction. A real band grips a little, so in the simulation the gown can slip to one side more easily than in life: one sleeve sits lower, the other higher. That is against us.
 
