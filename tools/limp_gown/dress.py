@@ -22,17 +22,17 @@ from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, lead=0.30, soft=5.0, hard=8.5, relax=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
+GOWN = dict(GOWN, front=0.0, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.5, slip=2.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
 # follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
 # reflex: m per N and physics step that a tool gives way at once where it touches the person; yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
-# front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
+# front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; gap: m between hoop and shoulder at the end of the way; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
 # see ``dress``; loose: share of the way to the lock that the
 # tips go back when the gown presses too hard; out: rad that the clamps swing
 # outwards when the tools leave, away from the neck, after they have risen by ``lift`` (m) and gone back along themselves by ``draw_back``; lead: m, the limp arm's hoop is this far ahead of the other; sideways: rad that the clamps point outwards on the way, up to the share ``turn_in`` of the upper arm: pointing ahead they
 # run into the upper arm of a bent elbow, and the gown's back hangs from them across the arm
-MINE = dict(step=0.002, dress_step=0.01, lay_step=0.01, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.48, long=0.60, cover=1, further=0.0)
-# further: m that the gown waits further behind the hand than card #369's sleeve
+MINE = dict(step=0.002, dress_step=0.01, lay_step=0.01, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.48, long=0.60, cover=1, further=0.0, squeeze=1.5)
+# squeeze: Nm with which each jaw holds on (card #369: 1.5); further: m that the gown waits further behind the hand than card #369's sleeve
 # s, the physics step while the slim hand takes, lifts or lays down the arm, and while the gown is drawn; late: 1: the gown comes on the slim hand's tube only when the arm is lifted (the taking and
 # lifting then goes without a gown in the simulation, forty times as fast); m, how far in front of the hand the slim hand starts; m, how high the good side's tool waits above the hand; see WAY; fuse: 1: while the gown is drawn the
 # hand sits in the closed jaws as a ball in its socket, so that the step can be longer; how hard the bars press is read before and after; cover: 1: a thin smooth mitten
@@ -237,13 +237,17 @@ class Tools(Dresser):
         return [(p + [0, 0, self.v['lift']], R, a), (back, R, a), (back, R, -self.v['out']), (first[0], first[1], -self.v['out'])] + [(q, Q, -self.v['out']) for q, Q, _ in rest]
 
     def shorten(self):
-        """Each tab is an elastic ribbon: the clamp holds it stretched to ``tab``, and when the clamp has let go it draws itself together to ``rest``, with no more than ``ribbon`` N."""
+        """Each tab is a ribbon on a small reel, like a dog lead's or a seat belt's: the clamp holds it drawn out to ``tab``; once the lock has caught, it winds itself in to ``rest``, with no more
+        than ``ribbon`` N, and gives some out again only above ``slip`` N."""
         v, k = self.v, self.g.neck
         if not v['ribbon'] or not self.caught or self.gave or self.phase == 'lock':
             return
         least, now = 2 * v['rest'] + 2 * TIP + CATCH, float(self.m.tendon_range[k, 1])
-        go = float(np.clip(v['ribbon'] - self.g.strap_on_neck() / 2, -1, 1)) * 0.03 * hands.STEP
-        self.m.tendon_range[k, 1] = np.clip(now - go, least, 2 * v['tab'] + 2 * TIP + CATCH)
+        pull = self.g.strap_on_neck() / 2
+        if now > least and pull < v['ribbon']:
+            self.m.tendon_range[k, 1] = max(least, now - 0.10 * hands.STEP)
+        elif pull > v['slip']:
+            self.m.tendon_range[k, 1] = min(now + 0.10 * hands.STEP, 2 * v['tab'] + 2 * TIP + CATCH)
 
     def drawn(self, s):
         """The force of the gown on this tool (N, world axes)."""
@@ -366,7 +370,9 @@ class Tools(Dresser):
             if self.t > last + 100:
                 break
         self.row.update(lock_s=self.t / 10, lock_l=up_the_arm(self.env, 'left'), lock_r=up_the_arm(self.env, 'right'), corners=self.g.neck_gap())
-        for _ in range(5):
+        if self.caught:
+            self.phase = 'tighten'
+        for _ in range(20 if self.caught else 5):            # the tools hold the gown while the ribbons wind themselves in
             self.step()
 
     def all(self):
@@ -618,6 +624,7 @@ class ThreeHands(Hands):
 
     # ------------------------------------------------------------- the script
     def grasp(self):
+        slim.SQUEEZE = (slim.SQUEEZE[0], self.mine['squeeze'])
         if self.at is not None and self.rides and self.takes == 1:
             x0 = self.at.copy()
             if not self.go('come', max(1.5, self.mine['back'] / 0.15), lambda u: (x0 + u * (self.near - x0), self.R), self.riding):
