@@ -2,7 +2,7 @@
 
 Simulation only. Nobody has built these tools.
 
-**The gown** (`pattern.py`). A front, two back halves that are open behind, two short sleeves, sewn along the threads from flat pieces: 914 points, 0.22 kg of the cotton measured for card 408 (175 g/m2). Front 62 cm wide, shoulder to hem 90 cm, armholes 11 cm in radius. For arms more than 5 cm in radius (31 cm around) the armholes, sleeves and body are 1.2 times as wide. The threads stretch and bend as measured; the mesh is about 3 cm wide, so small folds are missing.
+**The gown** (`pattern.py`). A front, two back halves that are open behind, two short sleeves, sewn along the threads from flat pieces: 911 points, 0.22 kg of the cotton measured for card 408 (175 g/m2). Front 62 cm wide, shoulder to hem 90 cm, armholes 11 cm in radius. For arms more than 5 cm in radius (31 cm around) the armholes, sleeves and body are 1.2 times as wide. The threads stretch and bend as measured; the mesh is about 3 cm wide, so small folds are missing.
 
 **The two tools** (`scene.py`), one for each side:
 
@@ -19,4 +19,8 @@ Simulation only. Nobody has built these tools.
 
 **The person** (`people.py`) sits in a wheelchair, both arms held forward and nearly level, not perfectly still: no impairment, weakness, limited movement or tremor, as the gym draws it. `usual`: the gym's body with real legs, 0.92 to 1.08 times as tall and 0.90 to 1.15 times as thick. `real`: arms, trunk, legs, neck and shoulders from tables of US adults (card 418). An arm that hangs limp is card 405, not this one.
 
+**The robots** (`arms.py`): one Sawyer arm at each side of the chair, two in all. Where each stands and how it is bent at the start is chosen beforehand for every person, out of some hundred tries, so that the whole way is in reach. The joints are springs (600 N m per radian at the shoulder, 60 at the wrist) that push with half or less of what the real arm can. From the moment the grippers open they are a quarter as stiff, so that a hoop that catches on the arm gives way. The grippers are plain cylinders, the tools are taken to be in the hands already, and nobody has checked whether two such arms fit beside a bed or a wheelchair in a real room.
+
 **What the robot knows:** the person's joints, all wrong by the same 2 cm; how thick the arm is (a tape measure); where its own tools are; how hard the gown pulls on each tool; how hard gown and tools press on the person in all. The last one is the common rule of the comparison (hub #322); a real robot would have to work it out from its hands.
+
+**How it is computed.** MuJoCo 4.2.0, physics step 0.005 s (at 0.01 s this cotton slides on too easily, card 423). The equations of each step are solved with conjugate gradients instead of Newton's method, to the same tolerance of 1e-8: from the same moment, five steps later, no point of the gown was more than 0.05 mm off from a solution ten thousand times as exact, and the press on the person was within 0.1 N, as with Newton's method. A run takes less than half the time.
