@@ -22,8 +22,8 @@ from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.09, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05)
-# follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; clear: m that a hoop's lower end stays above the lap cushion; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
+GOWN = dict(GOWN, front=0.0, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.12, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.09, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0)
+# follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; clear: m that a hoop's lower end stays above the lap cushion; feels: 1: a tool also feels the cloth that it squeezes against the arm; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
 # reflex: m per N and physics step that a tool gives way at once where it touches the person; yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; gap: m between hoop and shoulder at the end of the way; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
@@ -260,10 +260,18 @@ class Tools(Dresser):
             self.m.tendon_range[k, 1] = min(now + 0.40 * hands.STEP, 2 * v['tab'] + 2 * TIP + CATCH)
 
     def drawn(self, s):
-        """The force of the gown on this tool (N, world axes)."""
-        d = self.d
+        """The force of the gown on this tool (N, world axes): what hangs on its grip, and what cloth between tool and arm pushes back with."""
+        d, f = self.d, np.zeros(6)
         k = (d.efc_type == int(mujoco.mjtConstraint.mjCNSTR_EQUALITY)) & np.isin(d.efc_id, self.g.grips[s])
-        return -d.efc_force[k].reshape(-1, 3).sum(axis=0) if k.any() else np.zeros(3)
+        out = -d.efc_force[k].reshape(-1, 3).sum(axis=0) if k.any() else np.zeros(3)
+        if self.v['feels']:
+            for i in np.flatnonzero((d.contact.flex[:d.ncon] >= 0).any(axis=1)):
+                c = d.contact[int(i)]
+                for g, sign in ((int(c.geom[0]), -1.0), (int(c.geom[1]), 1.0)):
+                    if g in self.mine[s] and c.efc_address >= 0:
+                        mujoco.mj_contactForce(self.m, d, int(i), f)
+                        out += sign * c.frame.reshape(3, 3).T @ f[:3]
+        return out
 
     def pushed(self):
         """How the person pushes back on each clamp now (N, world axes): a force sensor in each tool."""
@@ -594,11 +602,12 @@ class ThreeHands(Hands):
         """As card #369's, but laying the arm down it stops before the gown is pressed too hard: the arm sinks the rest of the way by itself when the hand lets go."""
         if name == 'lay the arm down' and slim is not None:
             old, most = until, self.t.v['hard'] - 1.0
+            near = lambda: self.at[2] < self.lap()[2] + 0.05                              # noqa: E731    higher than that the arm would fall
 
             def until():
                 self.pressed += 0.1 * (self.now['all'] - self.pressed)
-                return self.pressed > most or old is not None and old()
-            if self.pressed > most:
+                return near() and self.pressed > most or old is not None and old()
+            if near() and self.pressed > most:
                 return True
         if name in ('come', 'take the hand') and slim is not None:      # where the open hand itself presses, on the lap cushion or the armrest, it goes up a little
             asked = slim
