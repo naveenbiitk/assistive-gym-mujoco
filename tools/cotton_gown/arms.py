@@ -17,7 +17,7 @@ from tools.gown.robots import DAMP, JOINTS, LINKS, N, SPEED, STIFF, ArmDresser a
 GRIPPER, GRIPPER_KG = 0.12, 0.45                             # m, kg: what stands between flange and stem
 TORQUE = [40.0, 40.0, 20.0, 20.0, 6.0, 6.0, 4.0]             # N m, the most a joint may push: half or less of what the real arm can (80, 80, 40, 40, 9, 9, 9)
 STAND = ((0.75, 1.25), (-1.0, 0.5), (0.55, 1.05), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
-WAY = dict(clear=0.10, tries=60)
+WAY = dict(clear=0.10, tries=60, spare=0.3, worth=0.5, enough=1.45)       # spare, worth: rad from a joint's end that counts as plenty, and how much that counts against room
 
 
 def arm_spec():
@@ -72,6 +72,7 @@ class Model:
         self.shapes = [(g, int(m.geom_bodyid[g]), 0.0 if m.geom_type[g] == ball else float(m.geom_size[g][1])) for g in range(m.ngeom)
                        if m.geom_bodyid[g] in self.links and m.geom_type[g] in (ball, tube, stick) and (m.geom_contype[g] or m.geom_conaffinity[g])]
         self.jp, self.jr, self.jk = np.zeros((3, 7)), np.zeros((3, 7)), np.zeros((3, 7))
+        self.like = None                                     # joints that the spare joint is led to (card #405)
 
     def at(self, q):
         self.d.qpos[:] = q
@@ -116,6 +117,8 @@ class Model:
         e = np.concatenate([ep, 0.2 * er])
         e = e * min(1.0, 0.15 / max(np.linalg.norm(e), 1e-9))
         g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2
+        if self.like is not None:
+            g = g + 0.3 * (self.like - q)
         rows, (near, worst) = self.rooms(around)
         if near < self.way['clear']:
             mujoco.mj_jac(self.m, self.d, self.jk, None, worst[0], worst[1])
@@ -183,7 +186,7 @@ class ArmDresser(Dresser):
             if e > 0.02 or t > 0.1 or near < 0.03:
                 continue
             count += 1
-            half, first, miss, bend, room, margin = q.copy(), q, 0.0, 0.0, near, 9.0
+            half, first, miss, bend, room, margin, posture = q.copy(), q, 0.0, 0.0, near, 9.0, {}
             for part in order:
                 q = half.copy()
                 for i in part:
@@ -193,6 +196,7 @@ class ArmDresser(Dresser):
                             break
                     miss, bend, room = max(miss, e), max(bend, t), min(room, near)
                     margin = min(margin, float(np.minimum(q - model.lo, model.hi - q).min()))
+                    posture[i] = q.copy()
                     if miss > 0.06 or bend > 0.4:
                         break
                 else:
@@ -200,10 +204,10 @@ class ArmDresser(Dresser):
                     continue
                 break
             else:
-                score = min(room, 0.12) / 0.12 + 0.5 * min(margin, 0.3) / 0.3 - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
+                score = min(room, 0.12) / 0.12 + self.armway['worth'] * min(margin, self.armway['spare']) / self.armway['spare'] - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
                 if best is None or score > best[0]:
-                    best = (score, p, R, first, dict(room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), stand=p.round(2).tolist(), tried=count))
-                if score > 1.45:
+                    best = (score, p, R, first, dict(room=round(room, 3), margin=round(margin, 2), miss=round(miss, 3), bend=round(bend, 3), stand=p.round(2).tolist(), tried=count), [posture[i] for i in range(len(way))])
+                if score > self.armway['enough']:
                     break
         if best is None:
             raise RuntimeError('no stand from which the way is in reach')
@@ -222,7 +226,7 @@ class ArmDresser(Dresser):
             assert m.body_parentid[root] == 0
             m.body_pos[root], m.body_quat[root] = best[1], quat(best[2])
             name = [N % s + 'a/' + j for j in JOINTS]
-            r = self.robot[s] = dict(p=best[1], R=best[2], now=best[3], q=np.array([m.joint(k).qposadr[0] for k in name]), u=np.array([m.actuator(k).id for k in name]), like=best[4],
+            r = self.robot[s] = dict(p=best[1], R=best[2], now=best[3], q=np.array([m.joint(k).qposadr[0] for k in name]), u=np.array([m.actuator(k).id for k in name]), like=best[4], posture=best[5],
                                      geoms=[g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith(N % s)])
             d.qpos[r['q']], d.ctrl[r['u']] = best[3], best[3]
             self.side_of[r['geoms']] = 1 + SIDES.index(s)

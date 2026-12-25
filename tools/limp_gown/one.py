@@ -75,7 +75,11 @@ if __name__ == '__main__':
         setattr(Tools, where, forked)
     who = draw(n)
     print(who, flush=True)
-    h = ThreeHands(who, say, **way).run()
+    if way.pop('robot', 0):
+        from tools.limp_gown.robots import Arms as Way
+    else:
+        Way = ThreeHands
+    h = Way(who, say, **way).run()
     print(h.row(), time.time() - t0)
     if len(sys.argv) > 3:
         np.savez_compressed(sys.argv[3], states=np.array(states), press=np.array(press))
