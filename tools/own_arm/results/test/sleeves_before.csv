@@ -1,0 +1,201 @@
+person,robot,posture,gender,arm_cm,waist_cm,press_start,press_after_2s,elbow_mm,wrist_mm,elbow2_mm,wrist2_mm
+557080,Baxter,large,female,24.8,73.0,0,0,0,0,0,0
+557081,Jaco,large,male,35.4,105.2,0,0,0,0,0,0
+557082,PR2,large,male,33.0,96.9,0,0,0,0,0,0
+557083,Panda,large,female,32.1,97.9,89,88,37,37,37,37
+557084,Sawyer,large,female,37.7,115.8,33,34,210,209,212,212
+557085,Baxter,posture+,male,38.6,116.6,75,77,102,120,103,120
+557086,Jaco,posture+,female,37.9,116.5,1450,1450,45,42,47,45
+557087,PR2,posture+,female,29.0,88.2,0,0,0,0,0,0
+557088,Panda,posture+,female,24.8,73.0,0,0,0,0,0,0
+557089,Sawyer,posture+,male,42.4,131.7,83,85,224,262,226,265
+557090,Baxter,posture-,male,29.2,83.2,0,0,0,0,16,77
+557091,Jaco,posture-,female,24.8,73.7,0,0,0,0,60,82
+557092,PR2,posture-,female,28.1,84.7,0,0,0,0,0,0
+557093,Panda,posture-,male,30.0,87.0,0,0,0,0,0,0
+557094,Sawyer,posture-,male,42.7,132.5,137,131,209,172,208,171
+557095,Baxter,elbow bends mid-pull,female,25.7,76.4,0,0,0,0,0,0
+557096,Jaco,elbow bends mid-pull,male,40.8,124.9,78,80,163,163,164,164
+557097,PR2,elbow bends mid-pull,female,32.8,100.6,82,85,95,95,95,95
+557098,Panda,elbow bends mid-pull,female,41.3,125.5,1549,1549,141,141,144,144
+557099,Sawyer,elbow bends mid-pull,female,24.8,73.0,0,0,0,0,0,0
+557100,Baxter,nominal,male,30.5,88.5,0,0,0,0,0,0
+557101,Jaco,nominal,female,31.9,97.2,86,90,65,65,80,71
+557102,PR2,nominal,male,36.5,109.0,71,74,45,48,44,48
+557103,Panda,nominal,female,28.8,86.8,0,0,0,0,0,0
+557104,Sawyer,nominal,male,36.7,110.5,76,76,55,55,106,164
+557105,Baxter,small,female,35.5,108.9,320,319,168,168,170,170
+557106,Jaco,small,female,30.1,91.6,96,98,51,51,58,60
+557107,PR2,small,male,39.2,117.3,208,204,134,147,135,148
+557108,Panda,small,male,31.3,91.6,0,0,0,0,0,0
+557109,Sawyer,small,female,39.0,119.3,1401,1400,147,148,149,149
+557110,Baxter,large,male,31.6,93.1,0,0,0,0,0,0
+557111,Jaco,large,male,41.6,127.9,75,77,148,148,149,149
+557112,PR2,large,male,29.4,84.0,0,0,0,0,72,125
+557113,Panda,large,female,31.9,97.2,51,51,34,34,34,34
+557114,Sawyer,large,male,35.9,107.5,18,18,0,0,0,0
+557115,Baxter,posture+,female,33.9,104.1,64,66,134,156,135,157
+557116,Jaco,posture+,female,30.1,91.0,101,97,14,16,14,16
+557117,PR2,posture+,male,28.9,81.7,0,0,0,0,107,158
+557118,Panda,posture+,female,34.1,104.8,66,68,141,165,142,166
+557119,Sawyer,posture+,female,24.8,73.0,0,0,0,0,79,108
+557120,Baxter,posture-,female,29.4,89.6,93,85,12,10,12,34
+557121,Jaco,posture-,male,32.4,95.4,0,0,0,0,0,0
+557122,PR2,posture-,female,33.9,103.4,82,91,119,98,153,136
+557123,Panda,posture-,female,42.6,129.7,2006,1975,610,455,610,418
+557124,Sawyer,posture-,male,31.3,91.6,0,0,0,0,0,0
+557125,Baxter,elbow bends mid-pull,male,38.6,115.8,75,84,94,94,128,150
+557126,Jaco,elbow bends mid-pull,female,29.2,88.2,0,0,0,0,0,0
+557127,PR2,elbow bends mid-pull,female,35.0,107.5,88,90,161,161,161,161
+557128,Panda,elbow bends mid-pull,female,27.7,82.7,0,0,0,0,51,52
+557129,Sawyer,elbow bends mid-pull,male,29.2,83.2,0,0,0,0,0,0
+557130,Baxter,nominal,male,36.2,107.5,82,0,33,33,111,126
+557131,Jaco,nominal,female,29.4,88.9,63,63,0,0,0,0
+557132,PR2,nominal,male,36.2,108.2,81,76,38,38,107,161
+557133,Panda,nominal,female,30.1,91.0,37,38,18,18,18,18
+557134,Sawyer,nominal,female,28.6,86.1,0,0,0,0,0,0
+557135,Baxter,small,male,35.4,104.4,79,81,47,47,46,46
+557136,Jaco,small,female,33.5,102.0,91,93,147,147,147,147
+557137,PR2,small,female,42.6,129.7,2971,2971,109,110,114,114
+557138,Panda,small,male,31.1,90.8,0,0,0,0,0,0
+557139,Sawyer,small,male,29.4,84.8,0,0,0,0,29,42
+557140,Baxter,large,female,37.7,115.8,59,60,209,209,210,210
+557141,Jaco,large,female,41.5,126.2,1076,1076,173,178,175,179
+557142,PR2,large,female,36.8,113.1,86,89,178,178,179,179
+557143,Panda,large,female,42.6,129.7,1431,1431,199,209,200,211
+557144,Sawyer,large,female,27.7,83.4,0,0,0,0,0,0
+557145,Baxter,posture+,female,24.8,73.0,0,0,0,0,0,0
+557146,Jaco,posture+,female,42.6,129.7,2305,2300,66,63,67,64
+557147,PR2,posture+,female,31.7,96.5,82,92,65,76,104,132
+557148,Panda,posture+,female,32.1,98.6,62,64,83,96,83,96
+557149,Sawyer,posture+,female,42.6,129.7,1981,1980,85,83,86,84
+557150,Baxter,posture-,male,32.7,96.1,0,0,0,0,0,0
+557151,Jaco,posture-,female,24.8,73.0,0,0,0,0,0,0
+557152,PR2,posture-,male,34.6,102.2,81,77,14,11,14,11
+557153,Panda,posture-,male,35.7,106.0,78,75,35,29,35,29
+557154,Sawyer,posture-,female,31.5,95.8,87,86,57,47,57,47
+557155,Baxter,elbow bends mid-pull,male,33.8,99.9,0,0,0,0,0,0
+557156,Jaco,elbow bends mid-pull,male,34.6,102.2,42,42,0,0,0,0
+557157,PR2,elbow bends mid-pull,female,32.3,98.6,82,103,79,79,91,119
+557158,Panda,elbow bends mid-pull,female,34.8,106.9,88,90,156,156,157,157
+557159,Sawyer,elbow bends mid-pull,male,42.4,130.9,98,97,213,213,245,193
+557160,Baxter,nominal,male,32.4,94.6,0,0,0,0,0,0
+557161,Jaco,nominal,male,29.7,85.5,0,0,0,0,0,0
+557162,PR2,nominal,female,33.0,101.3,82,85,102,102,102,102
+557163,Panda,nominal,female,30.1,91.0,102,97,13,13,13,13
+557164,Sawyer,nominal,female,31.0,94.4,49,51,45,45,45,45
+557165,Baxter,small,female,41.7,126.9,2168,2315,531,531,532,550
+557166,Jaco,small,female,40.6,123.4,1901,1901,127,127,130,130
+557167,PR2,small,female,24.8,73.0,0,0,0,0,0,0
+557168,Panda,small,male,38.9,117.3,79,82,140,143,140,144
+557169,Sawyer,small,male,31.9,93.1,0,0,0,0,0,0
+557170,Baxter,large,female,37.7,116.5,91,97,214,214,246,316
+557171,Jaco,large,female,26.8,80.6,0,0,0,0,0,0
+557172,PR2,large,male,37.3,112.0,79,77,30,30,30,30
+557173,Panda,large,female,32.1,97.9,89,88,37,37,37,37
+557174,Sawyer,large,male,27.8,78.7,0,0,0,0,0,0
+557175,Baxter,posture+,male,35.4,105.2,86,0,19,22,65,71
+557176,Jaco,posture+,male,31.1,90.8,0,0,0,0,0,0
+557177,PR2,posture+,female,31.7,96.5,81,84,65,76,65,75
+557178,Panda,posture+,female,29.9,90.3,104,0,7,8,31,31
+557179,Sawyer,posture+,female,35.7,109.6,92,94,191,223,192,224
+557180,Baxter,posture-,male,37.3,111.3,55,52,66,55,66,55
+557181,Jaco,posture-,male,38.6,116.6,88,83,98,115,98,116
+557182,PR2,posture-,female,32.6,99.3,77,80,84,92,84,91
+557183,Panda,posture-,female,33.2,102.0,79,103,105,87,84,91
+557184,Sawyer,posture-,male,27.6,77.9,0,0,0,0,61,21
+557185,Baxter,elbow bends mid-pull,female,39.7,121.4,1951,1951,78,87,83,91
+557186,Jaco,elbow bends mid-pull,male,31.6,93.1,0,0,0,0,0,0
+557187,PR2,elbow bends mid-pull,male,36.2,107.5,82,79,33,33,54,76
+557188,Panda,elbow bends mid-pull,female,40.1,122.1,1500,1500,119,119,122,122
+557189,Sawyer,elbow bends mid-pull,female,31.2,95.1,91,8,48,48,74,76
+557190,Baxter,nominal,female,36.1,111.0,82,84,197,197,197,197
+557191,Jaco,nominal,female,42.2,128.3,1808,1803,410,410,388,416
+557192,PR2,nominal,male,38.9,117.3,74,76,105,105,105,105
+557193,Panda,nominal,female,31.5,95.8,58,61,57,57,57,57
+557194,Sawyer,nominal,female,25.2,75.1,0,0,0,0,0,0
+557195,Baxter,small,male,37.0,110.5,77,98,88,88,80,68
+557196,Jaco,small,female,35.0,107.5,162,158,194,194,195,195
+557197,PR2,small,male,27.6,77.9,0,0,0,0,0,0
+557198,Panda,small,female,28.6,86.1,104,99,6,6,7,7
+557199,Sawyer,small,female,32.8,99.9,89,92,128,128,128,128
+557200,Baxter,large,male,40.0,121.1,72,74,97,97,97,97
+557201,Jaco,large,female,29.0,87.5,0,0,0,0,18,91
+557202,PR2,large,female,41.5,126.2,1082,1080,166,166,169,169
+557203,Panda,large,male,41.3,126.4,177,173,131,162,131,163
+557204,Sawyer,large,female,41.0,124.8,920,920,161,163,163,164
+557205,Baxter,posture+,male,37.8,113.5,74,76,81,94,81,95
+557206,Jaco,posture+,male,31.1,90.8,0,0,0,0,0,0
+557207,PR2,posture+,male,37.6,112.8,74,76,74,87,74,87
+557208,Panda,posture+,male,31.3,91.6,0,0,0,0,0,0
+557209,Sawyer,posture+,female,25.2,75.1,0,0,0,0,0,0
+557210,Baxter,posture-,female,33.0,101.3,80,82,98,81,98,81
+557211,Jaco,posture-,female,38.4,117.9,731,726,199,165,199,165
+557212,PR2,posture-,female,42.6,129.7,1985,1985,193,155,195,160
+557213,Panda,posture-,male,35.9,107.5,77,75,42,34,42,34
+557214,Sawyer,posture-,female,31.7,96.5,87,86,60,50,60,50
+557215,Baxter,elbow bends mid-pull,male,33.5,99.1,0,0,0,0,0,0
+557216,Jaco,elbow bends mid-pull,male,37.0,110.5,64,67,54,54,54,54
+557217,PR2,elbow bends mid-pull,male,38.6,115.8,75,93,94,94,89,113
+557218,Panda,elbow bends mid-pull,female,33.0,101.3,82,85,102,102,102,102
+557219,Sawyer,elbow bends mid-pull,male,32.4,95.4,0,80,0,0,91,166
+557220,Baxter,nominal,male,29.7,85.5,0,0,0,0,0,0
+557221,Jaco,nominal,male,42.7,131.7,722,722,133,132,135,134
+557222,PR2,nominal,female,30.6,93.0,97,94,31,31,31,31
+557223,Panda,nominal,female,26.3,78.5,0,0,0,0,85,89
+557224,Sawyer,nominal,female,33.7,103.4,85,87,123,123,123,123
+557225,Baxter,small,female,42.6,129.7,2540,2540,170,175,173,178
+557226,Jaco,small,female,24.8,73.0,0,0,0,0,0,0
+557227,PR2,small,female,34.8,106.9,123,120,194,194,194,194
+557228,Panda,small,male,37.6,112.8,118,99,103,103,97,94
+557229,Sawyer,small,male,35.7,106.7,48,51,60,60,60,60
+557230,Baxter,large,male,42.7,132.5,101,78,183,183,233,181
+557231,Jaco,large,male,37.3,112.0,79,77,30,30,30,30
+557232,PR2,large,female,36.4,111.7,85,87,163,163,164,164
+557233,Panda,large,female,27.2,81.3,0,0,0,0,0,0
+557234,Sawyer,large,male,27.6,77.9,0,0,0,0,0,0
+557235,Baxter,posture+,female,27.4,82.7,0,0,0,0,0,0
+557236,Jaco,posture+,female,34.8,106.9,141,138,158,184,159,185
+557237,PR2,posture+,female,42.6,129.7,1914,1910,219,256,221,196
+557238,Panda,posture+,female,34.1,104.1,86,88,134,157,134,157
+557239,Sawyer,posture+,male,30.3,87.8,0,0,0,0,72,85
+557240,Baxter,posture-,female,31.9,97.2,42,44,69,57,68,57
+557241,Jaco,posture-,female,32.8,99.9,45,42,92,76,93,77
+557242,PR2,posture-,female,30.8,93.7,90,82,40,33,76,72
+557243,Panda,posture-,male,29.7,85.5,0,0,0,0,0,0
+557244,Sawyer,posture-,female,35.7,109.6,127,124,170,141,170,141
+557245,Baxter,elbow bends mid-pull,female,32.1,97.9,83,92,72,72,111,207
+557246,Jaco,elbow bends mid-pull,female,29.9,91.0,102,97,12,12,12,12
+557247,PR2,elbow bends mid-pull,male,32.7,96.9,0,0,0,0,43,49
+557248,Panda,elbow bends mid-pull,female,42.6,129.7,1982,1982,147,148,151,151
+557249,Sawyer,elbow bends mid-pull,female,31.7,97.2,84,86,64,64,64,64
+557250,Baxter,nominal,female,37.5,115.8,530,521,204,205,206,206
+557251,Jaco,nominal,male,34.3,101.4,0,0,0,0,0,0
+557252,PR2,nominal,male,37.8,113.5,30,31,78,78,79,79
+557253,Panda,nominal,male,30.0,86.3,0,0,0,0,127,226
+557254,Sawyer,nominal,female,24.8,73.0,0,0,0,0,0,0
+557255,Baxter,small,female,33.0,101.3,91,120,138,138,124,136
+557256,Jaco,small,male,31.9,93.8,0,0,0,0,0,0
+557257,PR2,small,male,41.6,127.9,315,315,180,176,181,177
+557258,Panda,small,male,31.3,92.3,0,0,0,0,0,0
+557259,Sawyer,small,female,34.8,106.9,121,170,194,194,156,80
+557260,Baxter,large,male,29.7,85.5,0,0,0,0,74,132
+557261,Jaco,large,female,28.6,86.8,0,0,0,0,0,0
+557262,PR2,large,male,37.0,110.5,26,28,21,21,21,21
+557263,Panda,large,male,35.1,103.7,0,0,0,0,0,0
+557264,Sawyer,large,male,30.8,90.1,0,0,0,0,88,74
+557265,Baxter,posture+,male,29.4,84.0,0,0,0,0,0,0
+557266,Jaco,posture+,female,34.4,105.5,87,89,148,172,148,173
+557267,PR2,posture+,female,29.4,88.9,63,92,0,0,96,101
+557268,Panda,posture+,female,27.9,83.4,0,0,0,0,0,0
+557269,Sawyer,posture+,male,35.1,104.4,56,55,14,16,14,16
+557270,Baxter,posture-,female,24.8,73.7,0,0,0,0,0,0
+557271,Jaco,posture-,male,27.8,78.7,0,0,0,0,108,147
+557272,PR2,posture-,male,35.4,106.0,28,29,36,29,36,29
+557273,Panda,posture-,female,37.0,113.8,574,569,172,142,172,142
+557274,Sawyer,posture-,male,40.0,121.1,179,175,125,148,124,147
+557275,Baxter,elbow bends mid-pull,male,36.7,110.5,76,88,55,55,37,34
+557276,Jaco,elbow bends mid-pull,male,38.4,115.8,73,76,92,92,92,92
+557277,PR2,elbow bends mid-pull,female,38.6,117.9,751,748,162,162,166,166
+557278,Panda,elbow bends mid-pull,male,27.6,77.9,0,0,0,0,34,31
+557279,Sawyer,elbow bends mid-pull,male,30.0,86.3,0,0,0,0,0,0
