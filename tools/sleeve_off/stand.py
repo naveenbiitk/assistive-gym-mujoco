@@ -92,25 +92,22 @@ class Clear:
         if not self.on:
             return begin()
         from assistive_mujoco.envs.agents.robot import InitialPoseError
-        self.u.place_robot, seen = self.aside, set()
+        self.u.place_robot = self.aside
         try:
             out, now = begin(), self.room()
             first, some = now, places(self.u, *self.arm(), self.ways) if now < LEAST else []
-            for _ in range(tries):
-                far, way = next((x for x in some if x not in seen), (0.0, ''))
-                if now >= LEAST or not far:
-                    break
-                seen.add((far, way))
+            way, far = '', 0.0
+            for far, way in some[:tries]:
                 self.move = far * np.array(WAYS[way])
                 try:
                     out, now = begin(), self.room()
                 except InitialPoseError:                                # no posture from there: the next place
                     continue
+                if now >= LEAST:
+                    break
             if now < LEAST:                                             # nowhere: as it was
                 self.move, far, way = np.zeros(3), 0.0, 'none found'
                 out, now = begin(), first
-            elif first >= LEAST:
-                far, way = 0.0, ''
             self.row.update(stand_room=round(100 * first, 1), stand_moved=round(100 * far, 1), stand_way=way, stand_after=round(100 * now, 1))
             return out
         finally:

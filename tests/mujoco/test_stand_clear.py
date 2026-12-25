@@ -19,7 +19,7 @@ def test_the_base_goes_aside_and_comes_back():
     b, usual = u.robot.base_id, type(u).robot_base_pose(u.robot)[0]
     assert row['stand_room'] < 0 and 0 < row['stand_moved'] <= 20
     moved = u.sim.model.body_pos[b] - usual
-    assert np.isclose(100 * np.linalg.norm(moved), row['stand_moved'], atol=0.1)
+    assert np.allclose(100 * moved, row['stand_moved'] * np.array(stand.WAYS[row['stand_way']]), atol=0.1)
     assert clear.room() >= stand.LEAST                                  # with the posture the robot really starts in
     clear.aside()                                                       # as at a second reset: it does not move twice
     assert np.allclose(u.sim.model.body_pos[b] - usual, moved)
