@@ -3,7 +3,7 @@
 **In short.** On 300 new people as thick as US adults, a network that learned by itself on such bodies (PPO), with the rule that slows down any part of the robot close to the person, puts the sleeve on for 79 % with at most 10 N. Our script with the same rule reaches 61 %.
 **The test that was fixed beforehand is passed only in one of its two marks, so not passed as a whole:** the network is clearly better than the script, but not proven better than the network that learned on thin arms only (75 %).
 
-**A second test at a physics step that holds (0.005 instead of 0.01 s), 300 other new people, passed in all marks:** PPO 82 %, script with the rule 32 %, planned posture 37 % at 10 N. The network keeps its rate; script and planned posture, tuned at 0.01 s, lose half of theirs. So this says that the network copes with the finer step, not that learning beats every script: a script tuned at 0.005 s does not exist yet (card 434). See *The finer step*.
+**A second test at a physics step that holds (0.005 instead of 0.01 s), 300 other new people, passed in all marks:** PPO 82 %, script with the rule 32 %, planned posture 37 % at 10 N. With the force read at every physics step instead of every 0.1 s, PPO has 78 %, the others the same (see *The finer step*). The network keeps its rate; script and planned posture, tuned at 0.01 s, lose half of theirs. So this says that the network copes with the finer step, not that learning beats every script: a script tuned at 0.005 s does not exist yet (card 434). See *The finer step*.
 
 MuJoCo 4.2.0, true friction, real body shape, five robots, six postures and heights. Body sizes (`--sizes real`): arms and waist from the CDC's tables, one percentile for the whole person, legs estimated and necks from another source (`tools/thick_bodies/sizes.py`). Every method gets the arm 2 cm wrong, the sleeve and the force of the cloth. **One difference:** the network from real sizes is told how thick the upper arm is at every step; the script uses it only to choose its start and its path, and the network from thin arms does not get it.
 
@@ -73,7 +73,15 @@ PPO from real sizes against script: 157 better, 6 worse; planned posture: 143, 8
 
 **So the finer step matters on our usual body as well.** Script and planned posture are hardly ever too hard there; the sleeve stays below the shoulder (32 and 33 of 100).
 
-**The largest force** in all these rows is read every 0.1 s. Read at every physics step, at most one good PPO run of 30 used people is lost at 10 N (a short peak of 24.6 N instead of 9.1; 21 stay good), none of the script's. The 300 people are being counted again that way.
+**The largest force** in all these rows is read every 0.1 s, so a short peak between two readings is not seen. The same 900 runs of the second test, computed once more and read at every physics step (the runs are the same to the last millimetre, files `every_step_593*.csv`):
+
+| real sizes, 0.005 s, 300 people | 10 N, read every 0.1 s | 10 N, read at every step | 15 N, read every 0.1 s | 15 N, read at every step |
+|---|---|---|---|---|
+| PPO from real sizes + rule | 82.3 % (247) | **77.7 % (233)** | 85.0 % (255) | **84.7 % (254)** |
+| planned posture | 37.3 % (112) | 37.0 % (111) | 37.7 % (113) | 37.7 % (113) |
+| script + rule | 32.0 % (96) | 32.0 % (96) | 32.0 % (96) | 32.0 % (96) |
+
+So 14 good runs of PPO press harder than 10 N for a moment, one harder than 15 N. All three marks hold with the finer reading too: PPO better than the script (144 people against 7) and than the planned posture (131 against 9), and over 70 %. The numbers read at every step are the ones to quote; the final test reads that way for all methods.
 
 ## What this does not say
 
