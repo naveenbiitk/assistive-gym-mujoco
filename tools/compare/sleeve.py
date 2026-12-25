@@ -54,6 +54,9 @@ def method(name, u, way, person, robot=''):
     if name.partition('|')[0] == 'follows, tuned for real sizes':       # card 423; numbers behind it change its own
         from tools.real_sizes.numbers import FOLLOWS
         name = '|'.join(['follows', FOLLOWS['sleeve on'], *name.split('|')[1:]])      # its numbers have no 'slow='
+    if name.partition('|')[0] == 'follows, both skins':                 # card 432
+        from tools.classic.numbers import BOTH_SKINS
+        name = '|'.join(['follows', BOTH_SKINS['sleeve on'], *name.split('|')[1:]])
     if name.partition('|')[0] in ('fixed', 'follows', 'gives way'):      # card 390
         from tools.classic.numbers import numbers
         from tools.classic.sleeves import PullOn
