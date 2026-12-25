@@ -1,8 +1,9 @@
-"""Sleeve on by a few points of the hand's way, beside the arm (card 434). The points are where PPO's hand goes in its good runs (the middle of 28 people); nothing here is learned, and it reacts to no
-more than the script does. Places are measured from the elbow, in cm: along the forearm towards the wrist; square to it in the arm's plane, towards the shoulder; and out of that plane, to the side
+"""Sleeve on by a few points of the hand's way, beside the arm (card 434). The points are where PPO's hand goes in its good runs (the middle
+of 28 people), the numbers were then tried by hand on used people, 446000 to 446249, the same for the usual body and for real sizes. Nothing here is learned, but the way comes from PPO and is not
+independent of it. When the cloth holds the hand for a second it goes a little back and pulls again. Places are measured from the elbow, in cm: along the forearm towards the wrist; square to it in the arm's plane, towards the shoulder; and out of that plane, to the side
 where the hand starts.
 
-    way                        the points at the speed of PPO's hand
+    way                        as fixed for the test of card 434
     way|speed=10|past=14|...   other numbers
 """
 import numpy as np
@@ -11,7 +12,7 @@ from assistive_mujoco.envs.human_params import human_params
 from tools.dressing_path.teacher import PathTeacher
 
 # cm/s until the turn, up the upper arm; cm above the forearm; cm past the elbow; cm at least out of the arm's plane there, and the share of it at the furthest point and at the top (None: the same); cm towards the shoulder at the furthest point; cm back towards the elbow at the top; cm back along the way after a second of standing still, then it pulls again; cm up the upper arm, at most; N: stands still over this
-NUMBERS = dict(speed=25.0, up_speed=17.0, high=20.5, past=18.0, out=12.0, end_out=0.8, top_out=None, lean=0.0, back=0.0, retry=0.0, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.0, wrong=None)
+NUMBERS = dict(speed=20.0, up_speed=14.0, high=20.5, past=27.0, out=15.0, end_out=0.8, top_out=None, lean=0.0, back=6.0, retry=8.0, top=37.0, on=48.0, hold=8.0, up=0.65, near=6.0, room=0.08, gain=4.0, slow=0.03, thread=0.08, wrong=None)
 
 
 def frame(shoulder, elbow, wrist, out):
