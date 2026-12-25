@@ -58,8 +58,8 @@ class CottonGown(Gown):
             for s in SIDES:
                 for i in HOOKED:
                     d = 0.01 * (i == HOOKED[0])
-                    self.on_hook[s][at['%s back %d 6' % (s, i)]] = np.array([self.r + OUT + 0.6 * STEM, 0.03, -d * UP[s]])
-                    self.on_hook[s][at['%s back %d 3' % (s, i)]] = np.array([self.r + OUT + 0.6 * STEM, 0.0, -d * UP[s]])
+                    self.on_hook[s][at['%s back %d 6' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.05, -(0.015 + d) * UP[s]])
+                    self.on_hook[s][at['%s back %d 3' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.025, -(0.015 + d) * UP[s]])
                     self.on_hook[s][at['%s seam %d' % (s, i)]] = np.array([0.01, -0.02, -UP[s] * (self.r + OUT + 0.02 + d)])      # the seam at the hoop's lower end: the front between the two sides stays slack
 
     def corner(self, side):
