@@ -96,7 +96,7 @@ It takes 51 s with a usual body and 85 s with a real one (medians).
 - The force is the sum of all contacts, read at every physics step. A real robot would have to work it out from its hands.
 - The person holds both arms forward and nearly level. A limp arm is card 405.
 - The band round the neck slides without friction, the cloth's mesh is about 3 cm wide.
-- At 0.01 s the same cotton goes on too easily (card 423). At 0.0025 s two practice people with the usual body are good as before; that is a check, not a rate.
+- At 0.01 s the same cotton goes on too easily (card 423). At 0.0025 s four practice people with the usual body are good as before (9.2 N at most); that is a check, not a rate.
 - Some runs crawled: when a person's own arm rests on the chest, the equations are hard to solve. The longest took 3.3 hours. They were left to finish and count like all others.
 
 ## Do it again
