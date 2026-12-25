@@ -388,6 +388,7 @@ def main():
 
     envs = Processes()
     envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=a.gamma)
+    envs.gamma = a.gamma
 
     class Log(BaseCallback):
         def __init__(self):
@@ -450,7 +451,7 @@ def main():
         n = len(envs.obs_rms.mean) - extra
         return dict(v, w0=v['w0'][:, :n], on_end=a.on_end, mean=envs.obs_rms.mean[:n].copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon)[:n])
 
-    model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart(Twin if a.twin else 'MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+    model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma) if again else Apart(Twin if a.twin else 'MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7, **(dict(mirror=mirror) if a.twin else {})))
     model.target_kl = a.brake
     if a.mirror:
