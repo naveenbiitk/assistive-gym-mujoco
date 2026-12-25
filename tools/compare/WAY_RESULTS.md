@@ -42,6 +42,20 @@ MuJoCo 4.2.0, physics step 0.005 s, true friction, five robots, six postures and
 
 100 used people (446000 to 446099), Nano, 10 / 15 N: 0 cm 91 / 94 %, 2 cm 93 / 94 %, 4 cm 79 / 83 %, 6 cm 40 / 44 %. The new script on the same people is running.
 
+## Beside it, practice: other kinds of arms
+
+100 used people (446000 to 446099), laptop, the same people with another arm (`--more arm=...`), good at 10 / 15 N:
+
+| arm | usual body: new script | PPO | planned posture | old script | real sizes: new script | PPO |
+|---|---|---|---|---|---|---|
+| healthy | 93 / 94 % | 94 / 94 % | 73 / 73 % | 67 / 67 % | 73 / 77 % | 75 / 84 % |
+| weak, a quarter of the strength | 91 / 92 % | 92 / 93 % | 69 / 70 % | 63 / 64 % | 72 / 75 % | 81 / 88 % |
+| usual tremor | 92 / 95 % | 93 / 95 % | 76 / 76 % | 72 / 73 % | 64 / 76 % | 71 / 84 % |
+| twice the tremor | 83 / 86 % | 80 / 88 % | 71 / 73 % | 66 / 69 % | 62 / 75 % | 66 / 77 % |
+| **stiff, half the range in every joint** | **58 / 84 %** | **69 / 74 %** | 83 / 84 % | **85 / 85 %** | 50 / 79 % | 59 / 59 % |
+
+**Stiff arms turn the order round:** the new script and PPO lose 35 and 25 points at 10 N on the usual body, the old script gains 18 (each p <= 0.001). The new script then presses 10 to 13.5 N with the cloth on the way up the upper arm, mostly with the sleeve on in the end. So the rates of the test hold for arms that give way. A gentler version is card 445. Rows: `tools/compare/results/by_way/arms/`.
+
 Again: `ASSISTIVE_FRICTION=true python -m tools.compare.run --task "sleeve on" --step 0.005 --people 594000-594299 --methods "way;script|on=0|sway=0|slow=0.03;posture=plan;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03" --out rows.csv`, for real sizes with `ASSISTIVE_BODY=real` and `--sizes real`. Rows: `tools/compare/results/by_way/`.
 
 Checked by Codex (gpt-6.3-astra): script and plan before the test (two mistakes in the going back and the side of the arm, repaired before), all 3,000 rows after it: no wrong number, claim narrowed to "within five points".
