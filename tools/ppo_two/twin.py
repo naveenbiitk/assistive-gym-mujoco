@@ -47,7 +47,7 @@ class Twin(ActorCriticPolicy):
         e = self.mlp_extractor
         e.policy_net, e.value_net = Turned(e.policy_net, i, s), Turned(e.value_net, i, s)
         self.action_net, self.value_net = Half(self.action_net, order), Half(self.value_net)
-        self.optimizer = self.optimizer_class(self.parameters(), lr=rate(1), **self.optimizer_kwargs)
+        self.optimizer = self.optimizer_class([dict(params=[self.log_std, *e.policy_net.parameters(), *self.action_net.parameters()]), dict(params=[*e.value_net.parameters(), *self.value_net.parameters()])], lr=rate(1), **self.optimizer_kwargs)
 
     def even_spread(self):
         with torch.no_grad():

@@ -282,7 +282,8 @@ def main():
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
     a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
-    a.add_argument('--adapt', action='store_true', help='with --brake: the learning rate goes down when the brake stops a round\'s learning before its last epoch and up when the policy moved less than half as far, at most to --rate. Else a few large steps on noisy numbers use up what the brake allows')
+    a.add_argument('--adapt', action='store_true', help='with --twin: the policy\'s learning rate (at most --rate) follows how soon the brake stops it, and the guess of what is still to come learns by itself, at --rate-guess')
+    a.add_argument('--rate-guess', type=float, default=5e-4)
     a.add_argument('--least', type=float, default=0.0, help='the chance tries never get smaller than this')
     a.add_argument('--most', type=float, help='two robots: the chance tries of the hands\' moves never get larger than this')
     a.add_argument('--spread', type=float, help='two robots: size of the chance tries of the hands\' moves at the start (not given: 0.5)')
@@ -388,15 +389,40 @@ def main():
             return True
 
         def train(self):
+            """With --adapt: the policy and the guess of what is still to come learn one after the other. The policy stops after the epoch in which it has moved as far as the brake allows, and its rate follows that; the guess
+            always learns all its epochs at its own rate. In the library's way the brake stops both, and with a small rate the guess stays behind."""
             if not a.adapt:
                 return super().train()
+            p, b, rng = self.policy, self.rollout_buffer, np.random.default_rng([a.seed, self.num_timesteps, 7])
+            flat = lambda x: torch.as_tensor(np.asarray(x).swapaxes(0, 1).reshape(b.buffer_size * b.n_envs, *np.asarray(x).shape[2:]), dtype=torch.float32)      # noqa: E731
+            O, A, L, G, R, V = (flat(x) for x in (b.observations, b.actions, b.log_probs, b.advantages, b.returns, b.values))
+            G, many = (G - G.mean()) / (G.std() + 1e-8), len(O)
+            p.set_training_mode(True)
             self.rate = getattr(self, 'rate', None) or (again or {}).get('rate') or a.rate
-            self.lr_schedule, before = lambda _: self.rate, learned(self)
-            super().train()
-            part = (learned(self) - before) / (a.epochs * self.rollout_buffer.buffer_size * self.rollout_buffer.n_envs / a.batch)
-            moved = float(self.logger.name_to_value.get('train/approx_kl', 0.0))
-            if self.num_timesteps >= a.warm:
-                self.rate = float(np.clip(self.rate * (max(0.6, part) if part < 0.95 else 1.15 if moved < a.brake / 2 else 1.0), 1e-6, a.rate))
+            hands, guess = p.optimizer.param_groups
+            hands['lr'], guess['lr'], done, moved, brake = self.rate, a.rate_guess, 0, 0.0, a.brake or 0.02
+
+            def learn(loss, group):
+                p.optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(group['params'], self.max_grad_norm)
+                p.optimizer.step()                                       # what has no gradient stays as it is
+
+            say = lambda k: p.action_dist.proba_distribution(p.action_net(p.mlp_extractor.forward_actor(O[k])), p.log_std).log_prob(A[k])      # noqa: E731
+            while self.num_timesteps >= a.warm and done < a.epochs and moved < brake:
+                for k in np.array_split(rng.permutation(many), max(1, many // a.batch)):
+                    ratio = torch.exp(say(k) - L[k])
+                    learn(-torch.min(G[k] * ratio, G[k] * ratio.clamp(0.8, 1.2)).mean(), hands)
+                done += 1
+                with torch.no_grad():
+                    x = say(slice(None)) - L
+                    moved = float((x.exp() - 1 - x).mean())
+            for _ in range(a.epochs):
+                for k in np.array_split(rng.permutation(many), max(1, many // a.batch)):
+                    learn(((p.value_net(p.mlp_extractor.forward_critic(O[k])).flatten() - R[k]) ** 2).mean(), guess)
+            if done:                                                     # the brake should be reached in about the last epoch
+                self.rate = float(np.clip(self.rate * (1 / 1.5 if done < a.epochs / 2 else 1.3 if moved < brake / 2 else 1.0), 1e-6, a.rate))
+            self.how = dict(moved=round(moved, 4), epochs=done, knows=round(float(1 - (R - V).var() / R.var()), 2))
 
     envs = Processes()
     envs = VecNormalize.load(os.path.join(a.out, 'last_norm.pkl'), envs) if again else VecNormalize(envs, norm_reward=True, clip_obs=10.0, gamma=a.gamma)
@@ -435,7 +461,7 @@ def main():
                        now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
                        each={k: round(np.mean(v), 2) for k in sorted({e['robot'] for e in self.ends[-1200:]}) if (v := [e['good'] for e in self.ends[-1200:] if e['robot'] == k][-100:])},
                        poses=[round(np.mean(v), 2) if (v := [e['good'] for e in self.ends[-1500:] if e.get('pose') == k][-60:]) else 0 for k in range(7)],
-                       learned=learned(self.model), rate=getattr(self.model, 'rate', a.rate), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
+                       learned=learned(self.model), rate=getattr(self.model, 'rate', a.rate), **getattr(self.model, 'how', {}), length=round(np.mean([e.get('steps', 0) for e in last])) if last else 0)
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
