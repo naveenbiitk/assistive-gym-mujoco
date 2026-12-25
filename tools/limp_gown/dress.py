@@ -22,9 +22,9 @@ from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, lead=0.30, soft=5.0, hard=8.5, relax=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.0, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
+GOWN = dict(GOWN, front=0.0, lead=0.30, soft=5.0, hard=8.5, relax=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
 # follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
-# yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
+# reflex: m per N and physics step that a tool gives way at once where it touches the person; yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
 # see ``dress``; loose: share of the way to the lock that the
@@ -71,7 +71,7 @@ class Bare(limp.Scene):
 
 class Tools(Dresser):
     """The two hoops with their clamps."""
-    shift, following, turn = {s: np.zeros(3) for s in SIDES}, True, None
+    shift, aside, following, touched, turn = {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, True, False, None
 
     def __init__(self, h, **v):
         self.h, self.g, self.m, self.d, self.person = h, h.gown, h.m, h.d, h.who['person']
@@ -89,7 +89,7 @@ class Tools(Dresser):
         self.caught = self.gave = False
         self.tips_apart, self.magnet_n, self.pull, self.row = 9.0, 0.0, dict.fromkeys(SIDES, 0.0), {}
         self.p, self.R, self.swing, self.goal, self.gone, self.backing = {}, {}, {}, {}, False, False
-        self.shift, self.shy = {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}
+        self.shift, self.shy, self.aside, self.touched = {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, False
         self.mine = {s: set(int(k) for k in self.g.geoms[s]) for s in SIDES}      # the parts of each tool
 
     def hang(self, p, R):
@@ -100,6 +100,7 @@ class Tools(Dresser):
         for s in SIDES:
             self.p[s], self.R[s], self.swing[s] = p - (0 if s == 'left' else wide) * R[:, 0], R if s == 'left' else frame_of(s, R[:, 1]), 0.0
             self.goal[s] = (self.p[s], self.R[s], 0.0)
+        self.stood = dict(self.p)
         self.take_hold()
 
     # ---------------------------------------------------------------- what it knows
@@ -122,7 +123,7 @@ class Tools(Dresser):
         v = self.v
         if s == 'right':
             p, R, _, far = super().goal_on_arm(s, at)
-            return p + self.shift[s], R, self.swing_at(at, far), far
+            return p + self.shift[s] + self.aside[s], R, self.swing_at(at, far), far
         P, far, a = self.path(s)
         on, x = float(np.interp(at, far[:3], [0, 0.5, 1])), float(np.interp(at, [far[3] - v['before'], far[3] + v['turn']], [0, 1]))
         look = unit((1 - on) * self.h.tube_at()[1][:, 1] + on * unit((1 - x) * unit(a.elbow - a.wrist) + x * unit(a.shoulder - a.elbow)))
@@ -130,7 +131,7 @@ class Tools(Dresser):
         p = p - float(np.interp(at, [far[1], far[3], far[-1]], [0, v['inner'], v['end']])) * R[:, 0]
         c = float(np.interp(at, [far[3], far[-1]], [0, -v['back_turn']]))
         swing = self.swing_at(at, far)
-        return p + self.shift[s], R @ about_z(c), swing, far
+        return p + self.shift[s] + self.aside[s], R @ about_z(c), swing, far
 
     def swing_at(self, at, far):
         v = self.v
@@ -152,6 +153,11 @@ class Tools(Dresser):
             most = max(most, h.now['all'])
         self.t += 1
         self.now = most
+        if self.phase in ('up the arms', 'relax'):           # where a tool itself touches the person, it moves away from there
+            felt = self.pushed()
+            self.touched = max(norm(f) for f in felt.values()) > 0.5
+            for s in SIDES:
+                self.aside[s] = capped(0.98 * self.aside[s] + capped(self.v['yield_'] * felt[s], 0.01), 0.05)
         if self.phase in ('up the arms', 'relax', 'lock') and self.following:
             for s in SIDES:
                 if self.at[s] > self.path(s)[1][2]:          # the hand is in the sleeve
@@ -205,12 +211,24 @@ class Tools(Dresser):
         self.row.update(held_l=up_the_arm(self.env, 'left', 'armhole'), held_r=up_the_arm(self.env, 'right', 'armhole'), mid_l=up_the_arm(self.env, 'left'), mid_r=up_the_arm(self.env, 'right'))
 
     def move(self):
-        """Between two looks the tools stand still as soon as the gown presses too hard, unless they are going back."""
-        if self.phase in ('up the arms', 'lock') and not self.backing and self.h.now['all'] > self.v['hard']:
+        """Between two looks the tools stand still as soon as the gown presses too hard, unless they are going back; and a tool that touches the person gives way at once."""
+        if self.phase in ('up the arms', 'lock') and not self.backing and not self.touched and self.h.now['all'] > self.v['hard']:
             for s in SIDES:
                 self.d.ctrl[self.g.motor[s]] = self.swing[s]
             return self.drive()
         super().move()
+
+    def give_way(self):
+        """A tool that touches the person moves back from there at once, whatever its goal is."""
+        if self.phase in ('up the arms', 'relax', 'let go'):
+            for s, f in self.pushed().items():
+                if norm(f) > 1.0:
+                    self.p[s] = self.stood[s] + capped(self.v['reflex'] * f, 0.2 * hands.STEP)
+        self.stood = dict(self.p)
+
+    def drive(self):
+        self.give_way()
+        super().drive()
 
     def way_out(self, s, p, R, a):
         u = np.cos(a) * R[:, 1] - np.sin(a) * R[:, 0]          # first back along the clamp, away from the neck, and only a little up: the head is above it
@@ -302,7 +320,7 @@ class Tools(Dresser):
 
     def over(self):
         """As card #425's: the tips go over the shoulders to one place behind the neck. Where the gown presses too hard they go back a little, so that the cloth can slide, and come again."""
-        v, self.phase = self.v, 'lock'
+        v, self.phase, self.touched = self.v, 'lock', False
         if v['fit']:                                         # the ribbons are drawn out as far as this person needs
             meet = self.neck_at() + [0, self.neck_r + v['back'], v['high']]
             far = max(norm(meet - self.goal_on_arm(s, self.at[s])[0] - [0, 0, self.g.r]) for s in SIDES)

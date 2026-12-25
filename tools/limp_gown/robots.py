@@ -116,6 +116,7 @@ class ArmTools(Tools, ArmDresser):
         return way
 
     def drive(self):
+        self.give_way()
         self.ticks += 1
         if self.ticks % 5 == 0:
             shape = self.person_shape()
