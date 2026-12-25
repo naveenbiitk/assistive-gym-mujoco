@@ -22,10 +22,10 @@ from tools.limp_arm.scene import TOOL_BIT
 from tools.limp_arm.hands import Hands, Hold, Reach, ahead, capped, norm
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, front=0.0, lead=0.30, soft=4.5, hard=8.0, relax=0.04, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=0.6, tries=4, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.0, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
+GOWN = dict(GOWN, front=0.0, lead=0.30, soft=5.0, hard=8.5, relax=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.20, sideways=1.3, turn_in=0.7, yield_=0.004, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.24, fit=0.01, rest=0.09, ribbon=1.0, least=0.15, lag=0.05, unhook=0.5, more_back=0.015)
 # follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
 # yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
-# front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
+# front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
 # the arms; bite, inch, slow, tries: the two hoops take turns,
 # see ``dress``; loose: share of the way to the lock that the
 # tips go back when the gown presses too hard; out: rad that the clamps swing
@@ -71,7 +71,7 @@ class Bare(limp.Scene):
 
 class Tools(Dresser):
     """The two hoops with their clamps."""
-    shift, following = {s: np.zeros(3) for s in SIDES}, True
+    shift, following, turn = {s: np.zeros(3) for s in SIDES}, True, None
 
     def __init__(self, h, **v):
         self.h, self.g, self.m, self.d, self.person = h, h.gown, h.m, h.d, h.who['person']
@@ -165,7 +165,7 @@ class Tools(Dresser):
         """The tool of this side goes to ``at`` metres along its arm; how far that is from the end of its way."""
         v = self.v
         p, R, a, far = self.goal_on_arm(s, at)
-        if v['stir'] and far[2] + 0.12 < at < far[3] + v['stir_to']:
+        if v['stir'] and s in (self.turn, None if v['alone'] else s) and far[2] + 0.12 < at < far[3] + v['stir_to']:
             c = self.wave()
             p = p + v['stir'] * (np.cos(c) * R[:, 0] + np.sin(c) * R[:, 2])
         self.goal[s] = (p, R, a)
@@ -182,8 +182,9 @@ class Tools(Dresser):
             if not open_:
                 break
             s = min(open_, key=lambda k: (k == last and idle[k] > 0, -(left[k] + (v['lead'] if k == 'left' else 0))))      # who is behind goes, but not twice in vain
+            self.turn = s
             first, slow, last, turns[s] = at[s], 0, s, turns[s] + 1
-            while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > 0.003:
+            while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > v['there']:
                 pace = self.pace()
                 self.backing = pace < 0
                 if self.behind(s) < v['lag'] or pace < 0:
@@ -191,7 +192,7 @@ class Tools(Dresser):
                 slow = slow + 1 if pace < 0.2 else 0
                 left = {k: self.ask(k, at[k]) for k in SIDES}
                 self.step()
-            idle[s] = v['tries'] if left[s] <= 0.003 else 0 if at[s] > most[s] + 0.01 else idle[s] + 1
+            idle[s] = v['tries'] if left[s] <= v['there'] else 0 if at[s] > most[s] + 0.01 else idle[s] + 1
             most[s] = max(most[s], at[s])
             if at[s] > self.goal_on_arm(s, at[s])[3][2]:         # the hand is in the sleeve
                 top, self.backing = at[s], True
