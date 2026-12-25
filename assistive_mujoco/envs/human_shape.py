@@ -49,6 +49,22 @@ MASS: Dict[str, Dict[str, float]] = {
     'female': dict(chest=0.07225, pecs=0.036125, neck=0.01, head=0.0668, waist=0.1465, hips=0.1247, upperarm=0.0255, forearm=0.0138, hand=0.0056, thigh=0.1478, shin=0.0481, foot=0.0129)}
 
 
+# chest at the height of the nipples by the waist: (round the waist, depth, breadth), cm, the same percentiles of each (5, 10, 25, 50, 75, 90, 95, 97, 99) of US police officers, 756 men and
+# 218 women, measured with a beam caliper (NIOSH data set RD-1081-2024-0, "LEO anthropometry detailed measurements"; card #453). Its waists reach as far as those of US adults
+CHEST = {'male': ((77.3, 22.3, 30.5), (83.3, 23.7, 32.0), (87.4, 24.5, 32.8), (93.7, 26.0, 34.9), (101.1, 27.9, 36.8), (110.0, 29.9, 39.3), (120.6, 32.2, 42.2), (126.1, 33.6, 43.9), (132.2, 34.5, 45.0), (137.4, 35.5, 47.0)),
+         'female': ((65.2, 19.7, 25.6), (72.1, 21.3, 27.3), (75.0, 22.4, 28.5), (82.0, 24.4, 30.0), (90.2, 26.5, 32.1), (99.9, 29.0, 34.1), (106.4, 31.9, 36.1), (112.2, 33.4, 36.7), (121.9, 34.3, 39.6), (128.8, 35.5, 40.2))}
+# from the shoulder joint down to the armpit, m, at height 1.0: acromion to armpit 11.2 / 9.6 cm (US Army 2012, means of acromial and axilla height, TR-15/007), less the joint's
+# depth under the acromion, 10.4 % of the upper arm (de Leva 1996). Above it arm and trunk are one piece of flesh and cannot press on each other
+ARMPIT = {'male': 0.083, 'female': 0.069}
+
+
+def chest(gender: str, waist: float):
+    """(radius, straight length) in m of the lying capsule as deep and as broad as the chest of a person with this waist (cm round)."""
+    at, deep, broad = np.array(CHEST[gender]).T
+    d, b = np.interp(waist, at, deep), np.interp(waist, at, broad)
+    return float(d) / 200, float(b - d) / 100
+
+
 def less(scale: float, share: float) -> float:
     """A part that grows only by ``share`` of what the scale says (bones: ankle, foot, hand)."""
     return 1.0 + (scale - 1.0) * share
