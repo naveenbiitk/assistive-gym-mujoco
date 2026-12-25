@@ -68,7 +68,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith('rl=') and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -115,6 +115,10 @@ def episode(job):
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))
             finally:
                 run.undress = script
+        elif name.startswith('posture='):                               # card 419: the whole arm's posture is planned first. The sleeve is tied at the start as for every other method here
+            from tools.posture import off as planned
+            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
+            r = planned.episode(robot, cond, name[8:].replace('|old ties', '') + '|old ties', person)
         elif os.environ.get('ASSISTIVE_START') == 'today':
             r = sleeve_off(robot, cond, name, person)
         elif simple:                                                    # on the scene of the script; what the controller is told is 2 cm wrong all the same

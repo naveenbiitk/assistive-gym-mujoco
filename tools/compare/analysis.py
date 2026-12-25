@@ -3,7 +3,7 @@
     python -m tools.compare.analysis --plan tools/compare/final_plan.json --rows "final/*.csv"
 
 One person counts once: the towel's three places of a person are added up. The test between two methods is exact: every person's difference could as well have had the other sign (with one run a person
-this is the sign test). The p values of the questions of one body are taken together by Holm's rule, at 10 N. Differences are given in points with a 95 % interval over the persons (approximate: normal).
+this is the sign test). The p values of the plan's questions are taken together by Holm's rule, at 10 N; all other methods stand beside the part's script with their interval and without a verdict. Differences are given in points with a 95 % interval over the persons (approximate: normal).
 A person whose sleeve was not on at the start counts for no method. No starting posture, or a method that crashed: a miss; it counts as pressed only with a force that was measured (99 N is a placeholder).
 It reads only the whole test: every part of the frozen plan, every run once, one commit and one machine. ``--practice`` reads what is there, and says so.
 """
@@ -123,6 +123,12 @@ def report(plan, rows):
         if part['task'] == 'bib':
             out += ['', 'The magnet behind the neck:', *clasp(R, part['methods'])]
         at = {c: persons(R, c) for c, _ in LIMITS}
+        if part.get('against') in at['good']:
+            out += ['', 'Against %s, in points, with the 95 %% interval; no verdict:' % part['against'].replace('|', ', ')]
+            for m in part['methods']:
+                if m != part['against'] and m in at['good']:
+                    x, y = (pair(at[c], m, part['against']) for c, _ in LIMITS)
+                    out.append('- %s: 10 N %+.1f [%+.1f, %+.1f], 15 N %+.1f [%+.1f, %+.1f]' % (m.replace('|', ', '), x['points'], x['low'], x['high'], y['points'], y['low'], y['high']))
         for a, b in part.get('questions', []):
             asked[part.get('sizes', 'usual')][name, a, b] = [pair(at[c], a, b) for c, _ in LIMITS]
     for size, Q in asked.items():

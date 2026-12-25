@@ -3,6 +3,7 @@ import csv
 import json
 import os
 import signal
+import sys
 
 import pytest
 
@@ -147,10 +148,18 @@ def test_the_usual_body_does_not_pass_as_real(monkeypatch):
 def test_the_plan_in_the_repository():
     with open(os.path.join(os.path.dirname(__file__), '..', 'tools', 'compare', 'final_plan.json')) as f:
         parts = json.load(f)['parts']
-    assert len(parts) == 10
+    assert len(parts) == 10 and sum(len(p['questions']) for p in parts.values()) == 7       # Naveen, 24 December: judged on the usual body
     for name, p in parts.items():
         assert all(m in p['methods'] for q in p['questions'] for m in q), name
         assert jobs_of(p['task'], p['methods'], range(100, 101)), name
+        assert p['against'] in p['methods'] and (not p['questions'] or p.get('sizes', 'usual') == 'usual'), name
         assert (p.get('scene') == 'final') == (p['task'] in ('bib', 'blanket', 'towel')), name
         assert name != 'sleeve off, real' or p['start'] == 'today'
         assert all(m.split('|')[0].split('=')[1] == 'joints' or '.npz' in m for m in p['methods'] if m.startswith('foresee=')), name
+
+
+@pytest.mark.parametrize('people', ['500299-500299', '619990-620000', '620299-620310'])
+def test_nobody_runs_the_locked_people(monkeypatch, people):
+    monkeypatch.setattr(sys, 'argv', ['run', '--task', 'towel', '--methods', 'script', '--people', people, '--out', 'never.csv'])
+    with pytest.raises(plan.NotThePlan, match='locked'):
+        run.main()
