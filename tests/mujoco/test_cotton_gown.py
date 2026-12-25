@@ -1,0 +1,61 @@
+"""The cotton gown that a hoop puts on and a lock behind the neck keeps up (hub card #425). A whole run takes minutes, so these look at its parts."""
+import os
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+
+def test_the_gown_is_sewn_together_and_weighs_what_cotton_weighs():
+    from tools.cotton_gown.pattern import areas, make
+    for wide in (1.0, 1.2):
+        g = make(wide)
+        a, edges = areas(g), {}
+        assert a.min() > 1e-4 and 0.15 < 0.175 * a.sum() < 0.32          # kg of cotton at 175 g/m2
+        for t in g['elements']:
+            for k in range(3):
+                e = frozenset((t[k], t[(k + 1) % 3]))
+                edges[e] = edges.get(e, 0) + 1
+        assert max(edges.values()) == 2                                  # no edge belongs to three triangles
+        for s in ('left', 'right'):                                      # the armhole is a seam all round: sleeve on one side, front or back on the other
+            ring = g['armhole_' + s][:, 0].astype(int)
+            assert all(edges[frozenset((ring[j], ring[(j + 1) % len(ring)]))] == 2 for j in range(len(ring)))
+
+
+def test_nobody_of_the_final_test_is_met():
+    from tools.cotton_gown.people import LOCKED, scene_of
+    assert {500000, 500299, 620000, 620299} <= LOCKED and not {499999, 500300, 557000, 620300} & LOCKED
+    with pytest.raises(AssertionError):
+        scene_of(620010)
+
+
+def test_what_counts_as_good():
+    from tools.cotton_gown.run import good
+    r = dict(error='', locked=1, low_l=0.1, low_r=0.2, peak=9.9)
+    assert good(r, 10) and not good(dict(r, peak=12), 10) and good(dict(r, peak=12), 15)
+    assert not good(dict(r, locked=0), 15) and not good(dict(r, low_l=0.0), 15) and not good(dict(r, error='x'), 15)
+
+
+ROBOT = '''
+import os
+os.environ.update(ASSISTIVE_FRICTION="true", ASSISTIVE_BODY="real")
+import numpy as np
+from tools.cotton_gown.arms import ArmDresser
+t = ArmDresser(518016, "usual")
+t.phase = "to the hands"
+t.atnow = dict(left=0.0, right=0.0)
+for k in range(35):
+    for s in ("left", "right"):
+        t.goal[s] = t.goal_on_arm(s, 0.0)[:3]
+    t.step()
+r = t.robot
+print("ROW", dict(behind=max(t.behind(s) for s in r), stop=min(float(min((r[s]["now"] - t.model.lo).min(), (t.model.hi - r[s]["now"]).min())) for s in r), tilt=t.tilt, near=t.near))
+'''
+
+
+def test_two_arms_bring_the_tools_to_the_hands_and_no_joint_ends_at_its_stop():
+    out = subprocess.run([sys.executable, '-c', ROBOT], capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1'))
+    assert out.returncode == 0, out.stderr[-2000:]
+    r = eval(out.stdout.split('ROW')[1])                                # our own print
+    assert r['behind'] < 0.04 and r['stop'] > 0.05 and r['tilt'] == 0 and r['near'] > 0.02

@@ -15,7 +15,7 @@ from tools.gown.people import person_of, pose_of
 from tools.gown.scene import GownEnv, both_arms
 from tools.hoop_off import sizes
 
-LOCKED = range(500000, 500300)
+LOCKED = {*range(500000, 500300), *range(620000, 620300)}       # the paper's final test
 SIZES, ROOM = (1.0, 1.2), 2.2                                   # times the usual armhole of 11 cm radius, and the armhole's radius over the arm's that is asked for (card #421)
 
 
