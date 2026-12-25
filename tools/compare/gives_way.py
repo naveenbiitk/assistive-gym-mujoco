@@ -9,7 +9,7 @@ as strong as measured in people; the arm rests where it rests in the usual scene
 Where the numbers come from (Nm/rad at the shoulder, Nm/rad at the elbow):
 - relaxed 10, 1.1. Shoulder: 10.3 on average at 90 degrees of flexion, muscles under 1.4 % of their strength, 40 healthy adults (Hwang et al. 2023, doi 10.36227/techrxiv.24585783, table I).
   Elbow: 0.40 to 1.8, 19 people, arm wholly relaxed (Wiegner and Watts 1986, J Neurol Neurosurg Psychiatry, abstract); 1.1 is the middle.
-- held 40, 20. The hand of people who hold their arm against 10 N, shoulder raised 70 degrees, elbow bent 90 degrees, gives 1 cm for about 2.6 N across its firm direction (181 to 455 N/m,
+- held 40, 20. The hand of people who hold their arm against 10 N, shoulder raised 70 degrees, elbow bent 90 degrees, gives 1 cm for about 2.6 N across its firm direction (165 to 455 N/m,
   8 people, small shakes; Krutky et al. 2013, PMC3569138, table 1). 40 and 20 give about the same at the hand of this scene. Elbow stiffness of 0 to 40 at no elbow torque: Franklin and Milner 2003.
 - weak 20, 5: between the two, not measured.
 Damping: a tenth of the spring's number (Nms/rad), as 3.0 at 30.9 (Chang et al., shoulder at rest, par.nsf.gov 10583643).
