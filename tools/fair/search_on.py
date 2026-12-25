@@ -74,7 +74,7 @@ def settings(task, sizes='usual', step='', scene='final'):
 
 
 def go(a, pool, phase, methods, people):
-    assert not set(people) & set(LOCKED)
+    assert not set(people) & LOCKED, 'these people are locked for the final test'
     path = Path(a.out, 'runs.csv')
     if path.exists():                                                    # a line that was cut off when it stopped is not a row
         with open(path, 'rb+') as f:

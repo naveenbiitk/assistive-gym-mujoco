@@ -26,8 +26,9 @@ TASKS = {
 CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 SIMPLE = {**{k: k for k in CLASSIC}, 'ideal': 'ideal'}
 CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
-#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck.
-FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True', 'bib': ''}
+#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck. The bed is
+#: let down as far as the scripts' own carry height needs it (``bed_for``), so that a method which carries higher does not get another bed.
+FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12|bed_for=0.25', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True|bed_for=0.15', 'bib': ''}
 CUT = {('towel', 'chest'): '|notch=(0.10,0.1,0.3)'}
 REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths; with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
 PATHS = {'bib': '|over=0.1', 'blanket': '|spread=-0.08|taut=0.0|above_body=0.25', 'towel': '|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'}

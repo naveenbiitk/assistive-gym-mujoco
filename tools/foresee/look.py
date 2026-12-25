@@ -161,7 +161,7 @@ def main():
     a.add_argument('--workers', type=int, default=4)
     a = a.parse_args()
     lo, hi = map(int, a.people.split('-'))
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     os.makedirs(a.out, exist_ok=True)
     people = range(lo, hi + 1)
     if a.only:

@@ -76,7 +76,7 @@ def main():
     body = 'tubes' if a.task.startswith('sleeve') else 'real'
     assert (os.environ.get('ASSISTIVE_BODY') or 'tubes') == body or a.task.startswith('sleeve'), 'ASSISTIVE_BODY=real'
     lo, hi = map(int, a.people.split('-'))
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     new = not os.path.exists(a.out)
     have = set() if new else {(r['method'], *key(r)) for r in load(a.out)}
     jobs = []

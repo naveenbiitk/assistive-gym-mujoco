@@ -28,7 +28,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
 FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds', 'raw')
-LOCKED = range(500000, 500300), range(620000, 620300)                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
 
 
 def one(job):
@@ -164,7 +164,7 @@ def main():
         os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
-    plan.need(a.final or not any(lo <= x[-1] and hi >= x[0] for x in LOCKED), 'these people are locked for the final test')
+    plan.need(a.final or not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test')
     sizes.choose(a.task, a.sizes)
     plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start == 'today', 'sleeve off on real sizes needs --start today: the other start only has the usual body')
     os.environ['ASSISTIVE_SCENE'] = a.scene
