@@ -153,11 +153,11 @@ def runs_of(folder, only_good):
 
 
 def fit(a):
-    """Three layers as in PPO. Of the runs the script drove only the good ones count, of those the network drove all: there the script says how to come back."""
+    """Three layers as in PPO. Of the runs the script drove only the good ones count, of those the network drove all: there the script says how to come back. With --good only the good ones of both."""
     import torch
     torch.manual_seed(a.seed)
     torch.set_num_threads(a.threads)
-    parts = [runs_of(f, not f.rstrip('/').endswith('driven')) for f in a.runs]
+    parts = [runs_of(f, a.good or not f.rstrip('/').endswith('driven')) for f in a.runs]
     S, A, P = (np.concatenate(x) for x in zip(*parts))
     held = P // 30 % 20 == 7                                            # 30 people in 600 only tell how well it copies: every robot with every kind of arm once
     mean, std = S[~held].mean(0, dtype=float), S[~held].std(0, dtype=float) + 1e-4
@@ -200,6 +200,7 @@ def main():
     d.add_argument('--workers', type=int, default=8)
     f = s.add_parser('fit')
     f.add_argument('--runs', nargs='+', required=True, help="folders of 'drive'; a name that ends with 'driven': the network drove")
+    f.add_argument('--good', action='store_true', help='of the runs the network drove, too, only the good ones count')
     f.add_argument('--out', required=True)
     f.add_argument('--seed', type=int, default=0)
     f.add_argument('--width', type=int, default=256)
