@@ -175,7 +175,7 @@ class Watched:
         """The hand closes only where it wanted to go."""
         w = self.t.walk
         for _ in range(int(self.v['late'])):
-            if w is None or w.done or w.at >= w.far[-1] and w.miss < 0.06:
+            if w is None or w.done or w.at >= w.far[-1] and w.miss < 0.06 or min(self.watch.now) > self.v['link'] + 0.03:      # there; or nobody is near, so it is not the watching that keeps the hand away: as the script does
                 return
             self.step(w.action())
         self.log['gave_up'] = 1
@@ -200,6 +200,8 @@ class Watched:
             self.step(act)
         if min(self.watch.now) < self.v['begin']:
             self.log['not_begun'] = 1
+            for _ in range(10):                                         # it stands still, and what it presses meanwhile counts like in every other run
+                self.go(np.zeros(len(self.watch.dof), np.float32))
             return 1.0
         u.sleeve.release = closes
         try:
