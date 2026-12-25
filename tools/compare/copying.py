@@ -161,12 +161,12 @@ def fit(a):
     S, A, P = (np.concatenate(x) for x in zip(*parts))
     held = P // 30 % 20 == 7                                            # 30 people in 600 only tell how well it copies: every robot with every kind of arm once
     mean, std = S[~held].mean(0, dtype=float), S[~held].std(0, dtype=float) + 1e-4
-    print('the script wants to go further than the hand may in %.1f %% of the moments' % (100 * (np.abs(A) >= 1).any(axis=1).mean()), flush=True)
+    print('the script wants to go further than the hand may in %.1f %% of the moments' % (100 * (np.abs(A[:, :3]) >= 1).any(axis=1).mean()), flush=True)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     X, Y = torch.as_tensor(np.clip((S - mean) / std, -10, 10), dtype=torch.float32, device=dev), torch.as_tensor(A, device=dev)
     held = torch.as_tensor(held, device=dev)
     X, Y, x, y = X[~held], Y[~held], X[held], Y[held]
-    net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, 3)).to(dev)
+    net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, a.width), torch.nn.Tanh(), torch.nn.Linear(a.width, Y.shape[1])).to(dev)
     opt, loss = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4), torch.nn.HuberLoss(delta=0.2)
     steps = a.epochs * (len(X) // 1024 + 1)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, total_steps=steps, pct_start=0.05)
@@ -179,7 +179,7 @@ def fit(a):
                 sched.step()
         if k % 10 == 9 or k == a.epochs - 1:
             with torch.no_grad():
-                far = lambda p, q: 6 * float((p.clip(-1, 1) - q).norm(dim=1).mean())                     # noqa: E731
+                far = lambda p, q: 6 * float((p.clip(-1, 1) - q)[:, :3].norm(dim=1).mean())              # noqa: E731
                 print('epoch %d: %d moments, off by %.2f cm of the hand, people held out %.2f cm' % (k + 1, len(X), far(net(X[:200000]), Y[:200000]), far(net(x), y)), flush=True)
     v = {n: p.detach().cpu().numpy() for n, p in zip(('w0', 'b0', 'w1', 'b1', 'w2', 'b2'), net.parameters())}
     np.savez(a.out + '.part.npz', **v, mean=mean, std=std)

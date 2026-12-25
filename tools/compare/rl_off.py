@@ -192,7 +192,7 @@ class SleeveOff(gym.Env):
         return np.nan_to_num(obs), float(r), bool(off or hard), bool(late and not (off or hard)), dict(done=dict(good=int(off and not hard), hard=int(hard), at=1 - along(self.u) / self.begin, robot=self.robot)) if over else {}
 
 
-def undress(path):
+def undress(path, steps=STEPS):
     """What stands in the place of the script's ``undress`` when a policy takes the sleeve off."""
     path, _, slow = path.partition('|slow=')
     w = dict(np.load(path))
@@ -202,7 +202,7 @@ def undress(path):
         fingers = Fingers(u, t, float(slow) if slow else None)
         senses, clear = Senses(u, robot, fingers), 0
         t.phase = 'pull'
-        for _ in range(STEPS):
+        for _ in range(steps):
             x = senses.see()
             clear = clear + 1 if senses.on == 0 else 0                  # it sees that the arm is out of the sleeve, stands still and watches for a second, as the script does
             if clear > 10:
