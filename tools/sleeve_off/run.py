@@ -21,7 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
-WATCHED = ('stand_n', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved, where it pressed most, and what the watcher did (card 426)
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -359,10 +359,15 @@ def ready(u, arm, person, row, watch=None):
     """From the scene's start to where the taking off begins: the sleeve goes on, the robot goes back, the person moves the arm. Returns the teacher; what happened stands in ``row``."""
     from tools.dressing_path.ring import ring_up
     from tools.dressing_path.teacher import bend, raised
-    teacher, trail, peak, k = put_on(u, person, watch)
+    from tools.sleeve_off.stand import Clear
+    if getattr(u, 'stand', None):                                       # where the last person's robot stood
+        u.stand.back()
+    u.stand = Clear(u, ARMS[arm], person, row)
+    with u.stand:
+        teacher, trail, peak, k = put_on(u, person, watch)
     row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
     u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
-    home, peak = Walk(u, teacher, trail[::-1]), 0.0
+    home, peak, own = Walk(u, teacher, trail[::-1]), 0.0, 0.0
     for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
         walked = home.done and k > 20
         if not walked:
@@ -370,19 +375,20 @@ def ready(u, arm, person, row, watch=None):
         move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
         _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
         peak = max(peak, info['total_force_on_human_newtons'])
+        own = max(own, info['largest_forces_newtons'][2]) if walked else 0.0
         if watch:
             watch(u)
         if walked and k - begin >= 50:
             break
     s, e, w, _ = arm_line(u)
-    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
     return teacher
 
 
 def episode(job, watch=None):
     robot, cond, arm, way, person = job
-    t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
+    t0, row, u = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error=''), None
     try:
         u = scene(robot, cond)
         u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
@@ -418,6 +424,8 @@ def episode(job, watch=None):
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+    if getattr(u, 'stand', None):                                       # the next task finds the robot at its usual place (card 441)
+        u.stand.back()
     row['seconds'] = round(time.time() - t0)
     return row
 
