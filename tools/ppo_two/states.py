@@ -1,0 +1,98 @@
+"""A saved training of tools/compare/rl.py carried on in another way (card 416).
+
+    python tools/ppo_two/states.py reopen FROM TO --shift 0.1 [--spread 0.2]        the seventh number moved towards opening the hands, the chance tries of the other six set again
+    python tools/ppo_two/states.py carry TOWEL TO --senses BLANKET.npy --spread 0.1  the towel's policy as the start for the blanket: same senses, same orders
+    python tools/ppo_two/states.py export FROM OUT.npz --on-end 10                   the policy without torch, as tools.compare.run reads it (rl=OUT.npz)
+"""
+import argparse
+import copy
+import math
+import os
+import pickle
+import shutil
+
+import gymnasium as gym
+import numpy as np
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+
+def scale(folder):
+    with open(os.path.join(folder, 'last_norm.pkl'), 'rb') as f:
+        return pickle.load(f)
+
+
+def reopen(a):
+    os.makedirs(a.to)
+    shutil.copy(os.path.join(a.source, 'last_norm.pkl'), a.to)
+    m = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu')
+    with open(os.path.join(a.source, 'progress.jsonl')) as f, open(os.path.join(a.to, 'progress.jsonl'), 'w') as g:
+        g.writelines(x for x in f if int(x.split('"steps": ')[1].split(',')[0]) <= m.num_timesteps)
+    with torch.no_grad():
+        m.policy.action_net.bias[6] += a.shift
+        if a.spread:
+            m.policy.log_std[:6] = math.log(a.spread)
+    m.save(os.path.join(a.to, 'last.zip'))
+
+
+def carry(a):
+    """What is constant for the blanket (its size) or lies far from the towel's range gets the blanket's own mean and spread; of the towel's three marks for the place only the chest's stays, as a part of the bias. The scale of
+    the senses then stays as it is: when it moved to the blanket's own during the training, the policy got worse with every round."""
+    old, norm, senses = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu'), scale(a.source), np.load(a.senses)
+    n = senses.shape[1]
+
+    class Empty(gym.Env):
+        observation_space, action_space = gym.spaces.Box(-np.inf, np.inf, (n,), np.float32), gym.spaces.Box(-1, 1, (7,), np.float32)
+
+        def reset(self, **k):
+            return np.zeros(n, np.float32), {}
+
+        def step(self, x):
+            return np.zeros(n, np.float32), 0.0, False, False, {}
+    env = VecNormalize(DummyVecEnv([Empty]), norm_reward=True, clip_obs=10.0, gamma=old.gamma)
+    new = PPO('MlpPolicy', env, n_steps=2048, batch_size=256, gamma=old.gamma, gae_lambda=old.gae_lambda, ent_coef=0.0, device='cpu', policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256])))
+    mean, std = norm.obs_rms.mean, np.sqrt(norm.obs_rms.var + 1e-8)
+    chest = torch.as_tensor((np.array([1.0, 0, 0]) - mean[n:]) / std[n:], dtype=torch.float32)
+    was, now = old.policy.state_dict(), new.policy.state_dict()
+    for k in now:
+        if k.endswith('_net.0.weight'):
+            now[k] = was[k][:, :n].clone()
+        elif k.endswith('_net.0.bias'):
+            now[k] = was[k] + was[k.replace('bias', 'weight')][:, n:] @ chest
+        else:
+            now[k] = was[k].clone()
+    now['action_net.bias'][6] += a.shift
+    now['log_std'][:6] = math.log(a.spread)
+    new.policy.load_state_dict(now)
+    m, s = senses.mean(0), senses.std(0)
+    far = (abs(m - mean[:n]) > 2.5 * std[:n]) | (s < 1e-6)
+    print('own mean and spread for', far.sum(), 'of', n, 'senses')
+    env.obs_rms.mean, env.obs_rms.var, env.obs_rms.count = np.where(far, m, mean[:n]).astype(float), np.where(far, np.maximum(s, 0.02) ** 2, std[:n] ** 2).astype(float), 1e8
+    env.ret_rms = copy.deepcopy(norm.ret_rms)
+    os.makedirs(a.to)
+    new.save(os.path.join(a.to, 'last.zip'))
+    env.save(os.path.join(a.to, 'last_norm.pkl'))
+    with open(os.path.join(a.to, 'progress.jsonl'), 'w') as f:
+        f.write('{"steps": 0, "runs": 0, "hours": 0.0, "good": 0, "hard": 0, "at": 0, "spread": %g}\n' % a.spread)
+
+
+def export(a):
+    m, v = PPO.load(os.path.join(a.source, 'last.zip'), device='cpu'), scale(a.source)
+    net, act = m.policy.mlp_extractor.policy_net, m.policy.action_net
+    w = {n: x.detach().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
+    np.savez(a.to, **w, on_end=a.on_end, mean=v.obs_rms.mean, std=np.sqrt(v.obs_rms.var + v.epsilon))
+    print('steps', m.num_timesteps, 'chance tries', m.policy.log_std.exp().detach().numpy().round(3))
+
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('what', choices=('reopen', 'carry', 'export'))
+    a.add_argument('source')
+    a.add_argument('to')
+    a.add_argument('--shift', type=float, default=0.0)
+    a.add_argument('--spread', type=float, default=None)
+    a.add_argument('--senses')
+    a.add_argument('--on-end', type=int, default=1)
+    a = a.parse_args()
+    dict(reopen=reopen, carry=carry, export=export)[a.what](a)

@@ -21,6 +21,7 @@ from tools.compare.two_hands import LONGEST, Eyes, job_of, parts
 PAIRS = dict(towel=('towel chest', 'towel middle', 'towel lower legs'), blanket=('blanket',), bib=('bib',))
 PEOPLE = dict(towel=(484000, 5000), blanket=(489000, 5000), bib=(494000, 4000))                            # training people, card 416: first one and how many
 SENSES = dict(towel=108, blanket=108, bib=56)
+LATEST = dict(towel=60, blanket=60, bib=85)                                                                 # the script takes about 70 to 100 steps; with --ahead a practice run begins at one of its first so many
 HARD = 10.0                                                                                                # N, cloth on the person: over it the training run ends, as for the sleeve
 TOUCH = dict(robot_person=('both', 'person', 1.0), robots=('one', 'two', 1.0), robot_bed=('both', 'bed', 5.0), robot_chair=('both', 'chair', 5.0))      # the other limits of the tasks' rules, N
 
@@ -137,9 +138,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
+        self.ahead, self.helped = ahead, 0
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task),), np.float32)
         import tools.bib_place.scene as bib
@@ -168,6 +170,19 @@ class TwoHands(gym.Env):
             return self.reset()
         o = self.scene.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
+        self.helped = 0 if person is not None or self.rng.random() >= self.ahead else int(self.rng.integers(1, LATEST[self.task]))
+        for _ in range(self.helped):                                     # practice only: the script brings the hands part of the way, from there the policy goes on
+            self.act = self.senses.opening(np.r_[np.clip(self.script[:6], -1, 1), -1.0], self.on_end)
+            self.steps += 1
+            self.order.release()
+            self.seen.acquire()
+            if self.row is not None or self.scene.peak['cloth'] > HARD or not np.isfinite(self.last).all():
+                if self.row is None:
+                    self.act = None
+                    self.order.release()
+                    self.seen.acquire()
+                self.thread.join()
+                return self.reset()
         self.at = self.near.now()
         return self.last, {}
 
@@ -196,7 +211,7 @@ class TwoHands(gym.Env):
             self.order.release()
             self.seen.acquire()
             self.thread.join()
-            return np.nan_to_num(self.last), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
+            return np.nan_to_num(self.last), -0.005 - self.loss * self.firm, True, False, dict(done=dict(good=0, hard=0, at=float(self.at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(self.scene.peak.get(k, 0) > v[2] for k, v in TOUCH.items()))))
         self.order.release()
         self.seen.acquire()
         s, over = self.scene, self.row is not None
@@ -221,7 +236,7 @@ class TwoHands(gym.Env):
         r = 10 * (at - self.at) - 0.02 * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
-        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
+        done = dict(good=int(good), hard=int(hard), at=float(at), robot=self.pair + ' ahead' * bool(self.helped), helped=self.helped, steps=self.steps, touch=int(any(s.peak.get(k, 0) > v[2] for k, v in TOUCH.items())))
         return np.nan_to_num(self.last), float(r), bool(over or hard), False, dict(done=done) if over or hard else {}
 
 

@@ -208,6 +208,7 @@ def main():
     a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
+    a.add_argument('--ahead', type=float, default=0.0, help='two robots: this share of the practice runs begins with the hands part of the way along the script\'s path; the log counts only the others as good')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
@@ -238,7 +239,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end) if a.task != 'sleeve on' else {}), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead) if a.task != 'sleeve on' else {}), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -320,7 +321,7 @@ def main():
             if a.least:
                 with torch.no_grad():
                     self.model.policy.log_std.clamp_(min=float(np.log(a.least)))
-            last, n = self.ends[-300:], self.num_timesteps
+            last, n = [e for e in self.ends[-3000:] if not e.get('helped')][-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3), touch=round(np.mean([e.get('touch', 0) for e in last]), 3) if last else 0,
                        now=round(np.mean([e['good'] for e in last[-60:]]), 3) if last else 0, at_now=round(np.mean([e['at'] for e in last[-60:]]), 3) if last else 0,
