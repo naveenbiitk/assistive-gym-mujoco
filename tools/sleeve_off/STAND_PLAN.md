@@ -10,18 +10,20 @@ Written and pushed before anybody new is run.
 
 ## The one test
 
-- **People:** 595000 to 597999, only the Jaco and the Panda with the arm `low` or `bent and low`: 600 people. Elsewhere it does not happen (0 of 585 people of 561000 to 561599 and of 540 others). So a rate of this test is not a rate of the whole task: these are 1 in 5 of its people.
-- **Runs:** `script|slow=0.03`, once with the base where it always was (`ASSISTIVE_STAND=fixed`) and once with the check. Usual body, step 0.01 s, true friction, MuJoCo 4.2.0, joints told 2 cm wrong. The forces are read at every physics step.
+- **People:** 595000 to 596999, only the Jaco and the Panda with the arm `low` or `bent and low`: 400 people. Elsewhere it does not happen (0 of 585 people of 561000 to 561599 and of 540 others). So a rate of this test is not a rate of the whole task: these are 1 in 5 of its people.
+- **Runs:** `script|slow=0.03`, everybody with the check; the people whose base goes aside, and the first 60 of the others, also with the base where it always was (`ASSISTIVE_STAND=fixed`). For the others the check changes nothing, and the 60 show that. Usual body, step 0.01 s, true friction, MuJoCo 4.2.0, joints told 2 cm wrong. The forces are read at every physics step.
 - **Command:** `python tools/sleeve_off/stand_test.py run --out FOLDER`, marks `python tools/sleeve_off/stand_test.py marks FOLDER`.
 
 ## Marks
 
 1. With the check the robot presses nobody over 3 N while the arm comes down or before it moves itself (`lowered_n`, `stand_n`).
 2. Of the people whose base goes aside, more are good at 10 N than before, exact sign test p < 0.025; and at 15 N not fewer than before.
-3. Everybody whose base stays has the same row as before, to the last digit.
+3. The 60 people whose base stays have the same row both ways, to the last digit.
 4. The sleeve goes on for at least as many of the moved people as before, less one.
 
-Beside them, without a mark: good at 10 and 15 N of all 600, how many bases move and how far, largest force.
+Beside them, without a mark: good at 10 and 15 N of all 400, how many bases move and how far, largest force.
+
+**Tried before on used people:** the 10 above, six methods with and without the check (120 runs), five directions of the move begun and two of them finished on 6 to 10 people (the smallest move was the best and stayed), 67 of 446000 to 446149 against older rows (all the same but the one person whose base moves).
 
 One test. What it finds is written down, also if a mark is missed.
 

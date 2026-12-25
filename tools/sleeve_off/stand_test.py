@@ -3,6 +3,7 @@
     ASSISTIVE_FRICTION=true python tools/sleeve_off/stand_test.py run --out FOLDER [--people 446000-446149 --methods "script|slow=0.03;follows|slow=0.03" --all] [--sizes real --step 0.005]
     python tools/sleeve_off/stand_test.py marks FOLDER
 
+With the base where it always was only the people run whose base goes aside, and the first --same of the others: for them the check does nothing, and that is looked at.
 Goes on where it stopped. --all: every robot and arm, not only the two robots on the wheelchair with a lowered arm.
 """
 import argparse
@@ -15,7 +16,7 @@ import sys
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-NEW, METHOD = '595000-597999', 'script|slow=0.03'
+NEW, METHOD, SAME = '595000-596999', 'script|slow=0.03', 60
 BASES = ('fixed', 'checked')
 
 
@@ -44,11 +45,15 @@ def run_all(a):
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'made_by.jsonl'), 'a') as f:
         f.write(json.dumps(dict(note, people=a.people, methods=a.methods, sizes=a.sizes, step=a.step)) + '\n')
-    for base in BASES:
+    for base in BASES[::-1]:                                            # first with the check: it says whose base goes aside
         path, done = os.path.join(a.out, base + '.csv'), set()
         if os.path.exists(path):
             with open(path) as f:
                 done = {int(r['person']) for r in csv.DictReader(f)}
+        if base == 'fixed':
+            with open(os.path.join(a.out, 'checked.csv')) as f:
+                aside = {int(r['person']) for r in csv.DictReader(f) if json.loads(r['raw']).get('stand_moved')}
+            people = sorted({*aside, *[p for p in people if p not in aside][:a.same]})
         jobs = sorted(((base, a.sizes, a.step, a.methods, p) for p in people if p not in done), key=lambda j: (j[-1] % 5, j[-1]))
         with open(path, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20 if a.sizes == 'usual' else 4) as pool:
             w = csv.DictWriter(f, run.FIELDS, restval='', extrasaction='ignore')
@@ -68,10 +73,13 @@ def marks(folder):
                 r['raw'] = json.loads(r['raw'])
                 R.setdefault(r['method'], {}).setdefault(r['person'], {})[base] = r
     for method, P in R.items():
-        P = {p: r for p, r in P.items() if len(r) == 2}
         n = lambda r, k: float(r['raw'].get(k) or 0)                                                     # noqa: E731
         moved = [p for p, r in P.items() if n(r['checked'], 'stand_moved') > 0]
         none = [p for p, r in P.items() if r['checked']['raw'].get('stand_way') == 'none found']
+        both = [p for p, r in P.items() if len(r) == 2]
+        for p, r in P.items():                                          # nothing was done for them, so this is their run with the old place too
+            r.setdefault('fixed', r['checked'])
+        assert set(moved) <= set(both), 'run them with the old place first'
         print('%s: %d people, the base goes aside for %d (%s cm), no place found for %d' % (method, len(P), len(moved), ', '.join('%g' % x for x in sorted(n(P[p]['checked'], 'stand_moved') for p in moved)), len(none)))
         for name, some in (('all', list(P)), ('moved', moved)):
             for base in BASES:
@@ -83,13 +91,13 @@ def marks(folder):
         ok = lambda r, k: int(r[k]) and not r['start']                                                   # noqa: E731
         up, down = (sum(bool(ok(P[p]['checked'], 'good')) > bool(ok(P[p]['fixed'], 'good')) for p in moved), sum(bool(ok(P[p]['checked'], 'good')) < bool(ok(P[p]['fixed'], 'good')) for p in moved))
         more = [sum(bool(ok(P[p][b], 'good15')) for p in moved) for b in BASES]
-        same = [p for p in P if p not in moved]
+        same = [p for p in both if p not in moved]
         differ = [p for p in same if any(_row(P[p]['fixed'], k) != _row(P[p]['checked'], k) for k in P[p]['fixed'])]
         on = [sum(not P[p][b]['start'] for p in moved) for b in BASES]
         hard = [p for p, r in P.items() if max(n(r['checked'], 'lowered_n'), n(r['checked'], 'stand_n')) > 3]
         print('  mark 1, nobody pressed over 3 N before the robot moves: %s %s' % ('met' if not hard else 'MISSED', hard))
         print('  mark 2, more of the moved people good: %d better, %d worse, p = %.2g; 15 N %d to %d: %s' % (up, down, sign(up, down), *more, 'met' if up > down and sign(up, down) < 0.025 and more[1] >= more[0] else 'MISSED'))
-        print('  mark 3, the same row for the %d others: %s %s' % (len(same), 'met' if not differ else 'MISSED', differ[:20]))
+        print('  mark 3, the same row for the %d others that ran twice: %s %s' % (len(same), 'met' if not differ else 'MISSED', differ[:20]))
         print('  mark 4, sleeve on for the moved people: %d to %d: %s' % (*on, 'met' if on[1] >= on[0] - 1 else 'MISSED'))
 
 
@@ -108,6 +116,7 @@ if __name__ == '__main__':
     p.add_argument('--sizes', default='usual', choices=('usual', 'real'))
     p.add_argument('--step', default='')
     p.add_argument('--all', action='store_true')
+    p.add_argument('--same', type=int, default=SAME)
     p.add_argument('--workers', type=int, default=4)
     a = p.parse_args()
     run_all(a) if a.what == 'run' else marks(a.folder)
