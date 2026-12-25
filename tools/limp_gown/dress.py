@@ -200,7 +200,7 @@ class Tools(Dresser):
             s = min(open_, key=lambda k: (k == last and idle[k] > 0, -(left[k] + (v['lead'] if k == 'left' else 0))))      # who is behind goes, but not twice in vain
             self.turn = s
             first, slow, last, turns[s] = at[s], 0, s, turns[s] + 1
-            while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > v['there']:
+            while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > v['there'] and self.t < start + 10 * v['limit']:
                 pace = self.pace()
                 self.backing = pace < 0
                 if self.behind(s) < v['lag'] or pace < 0:
