@@ -20,6 +20,6 @@ S reopen $O/towel12 $O/towel13 --spread 0.1
 R --task towel --out $O/towel13 --steps 1164000 --rollout 4096 --batch 1024 --gain 10 --loss 3 --strict --on-end 10 --brake 0.1 --least 0.07 --rate 7e-5 --knows --press 0.04 --mirror
 # blanket, from the towel's policy at 1.08 M steps
 S carry $O/towel13 $O/blanket9 --senses tools/ppo_two/blanket_senses.npy --spread 0.1
-R --task blanket --out $O/blanket9 --steps @@BL@@ --rollout 4096 --batch 1024 --gain 10 --loss 3 --strict --on-end 10 --brake 0.1 --least 0.08 --rate 6e-5 --knows --press 0.1 --mirror
+R --task blanket --out $O/blanket9 --steps 253952 --rollout 4096 --batch 1024 --gain 10 --loss 3 --strict --on-end 10 --brake 0.1 --least 0.08 --rate 6e-5 --knows --press 0.1 --mirror
 # bib, from zero, on its own; never good
 R --task bib --out $O/bib4 --steps 200000 --rollout 2048 --batch 256 --gain 5 --loss 3 --firm --on-end 5 --open -0.35 --least 0.15
