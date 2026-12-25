@@ -24,7 +24,7 @@ OVER, UNDER = 3, 1                                           # points of the arm
 HOOP_KG, STEM_KG, CLAMP_KG, MOTOR_KG = 0.110, 0.050, 0.060, 0.077      # as in cards #359, #420, #421
 SWING_NM, SWING_KP, SWING_KV = 3.0, 30.0, 1.5
 UP = {'left': 1.0, 'right': -1.0}
-PITCH = 0.35                                                 # rad that the clamp points upwards, so that the hoop can lean over the shoulder, as an armhole does, while the clamp stays level
+PITCH = 0.35                                                 # rad that a second motor raises the clamp while the lock is closed, so that the hoop can lean over the shoulder, as an armhole does, while the clamp stays level
 FAR = np.array([0.0, 0.0, 4.0])
 
 
@@ -97,14 +97,16 @@ class CottonGown(Gown):
             rod = body.add_body(name=self.n('rod_%s_%s' % (side, s)), pos=[0, y, 0], gravcomp=1.0)
             for k in range(PIECES):
                 rod.add_geom(name=self.n('%s%d_%s' % (side, k, s)), type=capsule, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG / PIECES / 2, **cloth_feels)
-        clamp = body.add_body(name=self.n('clamp_' + s), pos=[0, 0, UP[s] * self.r], quat=[np.cos(PITCH / 2), UP[s] * np.sin(PITCH / 2), 0, 0], gravcomp=1.0)
-        j = clamp.add_joint(name=self.n('swing_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, UP[s] * np.sin(PITCH), np.cos(PITCH)], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-1.6, 1.9])
-        j.armature = 2e-3
+        clamp = body.add_body(name=self.n('clamp_' + s), pos=[0, 0, UP[s] * self.r], gravcomp=1.0)
+        j = clamp.add_joint(name=self.n('swing_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1.0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-1.6, 1.9])
+        i = clamp.add_joint(name=self.n('tilt_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[UP[s], 0, 0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-0.3, 0.8])
+        j.armature = i.armature = 2e-3
         for k in (-1, 1):                                     # two flat fingers side by side pinch the ridge of the seam from outside: they lie above the cloth and can leave upwards
             clamp.add_geom(name=self.n('finger%d_%s' % (k > 0, s)), type=box, pos=[0.007 * k, 0.5 * self.long + 0.01, 0.014 * UP[s]], size=[0.004, 0.5 * self.long - 0.005, 0.008], mass=CLAMP_KG / 2, **look)
-        u = spec.add_actuator(name=self.n('swing_' + s), target=j.name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
-        u.set_to_position(kp=SWING_KP, kv=SWING_KV)
-        u.forcelimited, u.forcerange = mujoco.mjtLimited.mjLIMITED_TRUE, [-SWING_NM, SWING_NM]
+        for x in (j, i):
+            u = spec.add_actuator(name=x.name, target=x.name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
+            u.set_to_position(kp=SWING_KP, kv=SWING_KV)
+            u.forcelimited, u.forcerange = mujoco.mjtLimited.mjLIMITED_TRUE, [-SWING_NM, SWING_NM]
 
     def add_hands(self, spec, bits=(1, 1)):
         """Ideal hands: each tool is drawn by a hand that gives a little."""
@@ -140,11 +142,12 @@ class CottonGown(Gown):
         j = np.array([[ident(obj.mjOBJ_JOINT, 'v%d%s' % (k, c)) for c in 'xyz'] for k in range(n)])
         self.qadr, self.dofadr = m.jnt_qposadr[j], m.jnt_dofadr[j]
         self.vbody = np.array([ident(obj.mjOBJ_BODY, 'v%d' % k) for k in range(n)])
+        self.raiser = {}
         self.hoop, self.clamp, self.swing, self.motor, self.rods, self.geoms, self.hold = {}, {}, {}, {}, {}, {}, {}
         for s in SIDES:
             self.hoop[s], self.clamp[s] = ident(obj.mjOBJ_BODY, 'hoop_' + s), ident(obj.mjOBJ_BODY, 'clamp_' + s)
             self.swing[s] = int(m.jnt_qposadr[ident(obj.mjOBJ_JOINT, 'swing_' + s)])
-            self.motor[s] = ident(obj.mjOBJ_ACTUATOR, 'swing_' + s)
+            self.motor[s], self.raiser[s] = (ident(obj.mjOBJ_ACTUATOR, k + s) for k in ('swing_', 'tilt_'))
             self.rods[s] = [ident(obj.mjOBJ_BODY, 'rod_%s_%s' % (k, s)) for k in ('front', 'rear')]
             mine = {self.hoop[s], self.clamp[s], *self.rods[s]}
             self.geoms[s] = [g for g in range(m.ngeom) if int(m.geom_bodyid[g]) in mine and m.geom(g).name.startswith(self.prefix)]
