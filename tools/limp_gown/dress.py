@@ -411,6 +411,7 @@ class ThreeHands(Hands):
     def __init__(self, who=None, watch=None, **way):
         mine = {k: way.pop(k, v) for k, v in MINE.items()}
         self.gownway = {k[2:]: way.pop(k) for k in list(way) if k.startswith('g_')}
+        self.lies, self.carried = False, 0.0                 # the hand carries less than 60 % of what it carried when it began to lay the arm down
         self.worst, self.by_itself, self.fused, self.over, self.part = (0.0, '', ''), 0.0, False, 0.0, (0.0, '')
         self.higher, self.damped, self.first, self.thought = 0.0, False, (0, 0, 0), (0, 0, 0)
         self.mine, self.asked, self.ready, self.holds = mine, dict(way, **mine), False, False
@@ -621,9 +622,12 @@ class ThreeHands(Hands):
         self.t.magnets()
         self.t.shorten()
         counts = out['all']
-        if self.stage in ALONE or self.stage == 'lay the arm down' and self.at[2] < self.lap()[2] + 0.15:
-            self.by_itself = max(self.by_itself, counts)     # the limp arm comes to lie on the lap, as before the dressing, now with the gown under it: its own weight is shown apart
-            counts = out['robot']                            # what a robot itself presses with counts to the end
+        if self.stage == 'lay the arm down' and not self.lies:
+            self.carried = max(self.carried, float(self.felt_pull[2]))
+            self.lies = self.felt_pull[2] < 0.6 * self.carried
+        if self.stage in ALONE or self.lies:                 # the limp arm comes to rest on the lap, as before the dressing, now with the gown under it: its own weight is shown apart
+            self.by_itself = max(self.by_itself, counts)
+            counts = out['robot'] + max(0.0, -float(self.felt_pull[2]))          # what a robot itself presses with counts to the end, and so does a hand that pushes the arm down
         if counts > 10:                                      # how long the mark is passed, and what one part of the body feels then
             self.over += hands.STEP
             k, f = self.hardest_part()
