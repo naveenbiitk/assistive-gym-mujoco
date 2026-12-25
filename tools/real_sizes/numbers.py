@@ -7,3 +7,5 @@ FOLLOWS = {
     'blanket': 'speed=0.129|taut=0.0285|lay=0.268|spread=0.045|above=0.18|before=0.00344',
     'towel': 'speed=0.0997|taut=0.0904|lay=0.291|spread=0.0585|above=0.087|before=0.0318|chin=0.034',
 }
+#: The simple controller that sees the cloth's edge ('follows, looks, tuned for real sizes'). Card 423's numbers until card 433's search on real sizes has ended.
+LOOKS = {task: FOLLOWS[task] for task in ('blanket', 'towel')}

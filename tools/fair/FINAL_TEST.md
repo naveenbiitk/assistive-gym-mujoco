@@ -10,7 +10,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | | What | Who |
 |---|---|---|
-| 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
+| 1 | **Done on the usual body (card 433):** the simple controller searched in every task until two rounds in a row brought nothing: [SEARCH_ON.md](SEARCH_ON.md). Real sizes and the towel's chest are running | Duet, #433 |
 | 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Still open: 0.005 s for both sleeves on the usual body too | Naveen; laptop |
 | 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433, 434 | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
@@ -68,15 +68,19 @@ Exactly one of these words fits every result; `tools/compare/analysis.py` choose
 
 ## Marks
 
-From the used people of 24 December; written anew after step 7, before the first run.
+Written anew on 25 December from card 433's 200 used people a task (usual body, [SEARCH_ON.md](SEARCH_ON.md)); once more after step 7, before the first run. "Script" in sleeve on is the one the plan names in its questions. **Proposed: the new one (`way`, card 434) if it passes its own test,**
+with the old one beside it; the old one is not ahead of the simple controller any more.
 
-| | Mark |
-|---|---|
-| 1 | Sleeve on: PPO at least as good as the script, and the script at most 10 points ahead of the classic controller |
-| 2 | Sleeve off: script ahead of the classic controller at 10 N, not ahead at 15 N |
-| 3 | Bib: the classic controller at least as good as the script |
-| 4 | Blanket and towel: script ahead of it by at most 10 points at 10 N, by at most 5 at 15 N |
-| 5 | No method is more than 10 points ahead of the script in any task |
+| | Mark | On 200 used people |
+|---|---|---|
+| 1 | Sleeve on: the new script and PPO each at least 5 points ahead of the simple controller at 10 N, and within 5 points of each other | +14, +12; 2 apart |
+| 2 | Sleeve on: the old script not ahead of the simple controller, at 10 and at 15 N | −4, −10 |
+| 3 | Sleeve off: script and PPO at least 20 points ahead at 10 N, and the simple controller at least level with both at 15 N ("gentler, not better") | +35, +32; at 15 N −5, −3 |
+| 4 | Bib: both at 95 % or more; no difference | 100, 100 % |
+| 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
+| 6 | Towel: script ahead by 2 to 10 points at 10 and at 15 N (to be written anew when the chest has been searched) | +6, +6 |
+
+**A task without a question left:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as". Taking it out of the seven would make the other six easier to prove (Holm); whoever owns the plan decides that before the first run.
 
 They say what used people showed. A missed mark is written down as missed.
 

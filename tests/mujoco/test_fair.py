@@ -74,6 +74,18 @@ def test_every_method_gets_the_same_bed(monkeypatch):
     assert low[0] == low[1] > 0
 
 
+def test_the_searched_numbers_are_used():
+    """A place of the towel can have its own numbers, and the simple controller that looks has some for real sizes (card 433)."""
+    from tools.classic.numbers import BEST, numbers
+    from tools.compare.others import split
+    from tools.real_sizes.numbers import LOOKS
+    here = numbers('towel', 'follows, looks', None, 'chest')
+    assert set(here) == set(numbers('towel', 'follows, looks')) and all(here[k] == v for k, v in BEST.get(('towel', 'follows, looks', 'chest'), {}).items())
+    assert split('blanket', 'follows, looks, tuned for real sizes|speed=0.1') == ('follows, looks', LOOKS['blanket'] + '|speed=0.1', '')
+    with pytest.raises(AssertionError):
+        numbers('blanket', 'follows, looks', 'wind=1')
+
+
 def test_the_hand_holds_only_what_is_within_reach():
     import numpy as np
 
