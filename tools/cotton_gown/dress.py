@@ -10,7 +10,7 @@ import numpy as np
 
 from assistive_mujoco.envs.human_creation import body_name
 from tools.cotton_gown.pattern import AROUND, BASE, HALF
-from tools.cotton_gown.people import arm_radius, scene_of, size_for
+from tools.cotton_gown.people import arm_radius, at_rest, scene_of, size_for
 from tools.cotton_gown.scene import APART, OUT, OVER, PITCH, SIDES, UNDER, UP, frame_of, opened
 from tools.gown.scene import Arm, up_the_arm
 from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
@@ -81,6 +81,8 @@ class Dresser:
         self.front = v['front'] or self.wide
         from assistive_mujoco.envs.env import _MODEL_CACHE
         _MODEL_CACHE.clear()
+        rest = at_rest(person, kind, v['pose'])
+        _MODEL_CACHE.clear()
         make = scene_of(person, kind, v['pose'], self.wide, v['fabric'], self.ARMS, self.front)
         make.TIME_STEP, make.N_SUBSTEPS = make.TIME_STEP / v['fine'], round(make.N_SUBSTEPS * v['fine'])
         self.env = e = make()
@@ -88,6 +90,10 @@ class Dresser:
         assert e.gender == self.gender, 'sex drawn otherwise'
         del seeding
         self.g, self.m, self.d = e.gown, e.sim.model, e.sim.data
+        for name, q in rest.items():
+            a = int(self.m.joint(name).qposadr[0])
+            self.d.qpos[a:a + len(q)] = q
+        mujoco.mj_kinematics(self.m, self.d)
         radius = lambda part: max(float(self.m.geom_size[g][0]) for g in e.human_geoms if self.m.body(self.m.geom_bodyid[g]).name.endswith(part))      # noqa: E731
         self.shoulder_r, self.neck_r = radius('_pecs'), radius('/neck')
         self.notches = [v['tab']] if v['tab'] else [float(t) for t in NOTCHES]
@@ -286,9 +292,12 @@ class Dresser:
         felt = self.pushed() if self.v['reflex'] and self.phase == 'let go' and self.by[0] > 1 else dict.fromkeys(SIDES, np.zeros(3))
         for s in SIDES:
             p, R, a = self.goal[s]
-            if float(np.linalg.norm(felt[s])) > 1:           # it touches the person: back from there, whatever its goal is
-                self.p[s] = self.p[s] + capped(self.v['reflex'] * felt[s], 0.2) * dt
-                continue
+            if self.phase == 'let go':                       # leaving, a tool is never asked to be more than 1 cm from where it is: a robot that is held up would push harder and harder
+                at = self.g.pose(s)[0]
+                if float(np.linalg.norm(felt[s])) > 1:       # it touches the person: back from there, whatever its goal is
+                    self.p[s] = at + capped(self.v['reflex'] * felt[s], 0.2) * dt + capped(self.p[s] - at, 0.002)
+                    continue
+                self.p[s] = at + capped(self.p[s] - at, 0.01)
             self.p[s] = self.p[s] + capped(p - self.p[s], self.v['vmax'] * dt)
             self.R[s] = turned(self.R[s], capped(rotvec(R @ self.R[s].T), self.v['wmax'] * dt))
             self.swing[s] += float(np.clip(a - self.swing[s], -self.v['wmax'] * dt, self.v['wmax'] * dt))
@@ -350,11 +359,11 @@ class Dresser:
         v, at = self.v, {s: 0.0 for s in SIDES}
         self.atnow = at
         self.phase = 'to the hands'
-        for _ in range(60):
+        for k in range(60):
             for s in SIDES:
                 self.goal[s] = self.goal_on_arm(s, 0.0)[:3]
             self.step()
-            if max(self.behind(s) for s in SIDES) < 0.02:
+            if max(self.behind(s) for s in SIDES) < (0.02 if k < 20 else 0.045):
                 break
         self.phase = 'up the arms'
         if v['turns']:
@@ -516,6 +525,13 @@ class Dresser:
                 v['tab'], best, last, back = self.notches[0], 9.0, self.t, 0.0
             if (share >= 1 or v['loose']) and self.t > last + (100 if v['loose'] else 40):
                 break
+        if not self.caught and share > 0.3:                  # in vain: the clamps go back over the shoulders before they open
+            self.backing = True
+            for x in np.arange(share, 0.3, -0.5 * v['vlock'] * 0.4):
+                for s in SIDES:
+                    *self.goal[s], _ = self.lock_goal(s, self.at[s], x, first[s], off[s])
+                self.step()
+            self.backing = False
         self.row.update(lock_s=self.t / 10, lock_l=up_the_arm(self.env, 'left'), lock_r=up_the_arm(self.env, 'right'), corners=self.g.neck_gap())
         for _ in range(5):
             self.step()

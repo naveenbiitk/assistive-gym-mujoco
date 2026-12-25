@@ -83,3 +83,26 @@ def scene_of(number, kind='usual', pose='level', wide=1.0, fabric='cotton', arms
     assert number not in LOCKED, 'locked for the final test'
     name = 'Cotton_%d_%s_%s_%g_%g' % (number, kind, pose, wide, front or wide)
     return type(name, (Scene,), dict(WHO=(number, kind, pose), WIDE=wide, FRONT=front, FABRIC=fabric, ARMS=arms, __module__=__name__, __qualname__=name))
+
+
+class Alone(Scene):
+    """The person in the chair, without gown and tools."""
+
+    @classmethod
+    def add_task_objects(cls, spec):
+        pass
+
+    def _resolve_ids(self):
+        super(GownEnv, self)._resolve_ids()
+
+
+def at_rest(number, kind, pose, seconds=3.0):
+    """Where the person's joints are after sitting for so long. A thick person starts partly inside the chair or the trunk and is pushed out by up to 10 cm: that has to be over before a robot looks (cards #421, #424)."""
+    e = type('Alone_%d_%s_%s' % (number, kind, pose), (Alone,), dict(WHO=(number, kind, pose), __module__=__name__))()
+    e.reset(seed=number)
+    for _ in range(round(10 * seconds)):
+        e.update_human_targets()
+        e.sim.step()
+    m, d = e.sim.model, e.sim.data
+    ends = np.append(m.jnt_qposadr, m.nq)
+    return {m.joint(j).name: d.qpos[ends[j]:ends[j + 1]].copy() for j in range(m.njnt) if m.joint(j).name.startswith(HUMAN)}

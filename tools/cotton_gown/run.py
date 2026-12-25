@@ -92,7 +92,7 @@ def main():
     if os.path.exists(a.out):
         with open(a.out) as f:
             seen = {(r['way'], r['kind'], int(r['person'])) for r in csv.DictReader(f)}
-    jobs = [j for n in people(a.people) for w in a.ways.split(';') for j in [(w, a.kind, n)] if j not in seen]
+    jobs = [j for n in people(a.people) for k in a.kind.split(',') for w in a.ways.split(';') for j in [(w, k, n)] if j not in seen]
     from tools.cotton_gown.scene import CottonGown, opened
     for w in (1.0, 1.2):                                                 # the stored hanging gown, before the workers start
         opened(CottonGown('cotton', w))
