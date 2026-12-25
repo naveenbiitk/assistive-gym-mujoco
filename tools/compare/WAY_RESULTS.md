@@ -1,0 +1,49 @@
+# Sleeve on with a script that follows PPO's way (card 434)
+
+**In short.** A script with eight points beside the arm, taken from where PPO's hand goes, puts the sleeve on for 91 % of 300 new people on the usual body and 71 % on real US body sizes, with at most 10 N. Our old script has 70 and 35 %. On the usual body the new script is within five percentage points of PPO (90 %); on real sizes PPO stays ahead (78 %). **All five marks fixed beforehand are met.**
+
+MuJoCo 4.2.0, physics step 0.005 s, true friction, five robots, six postures and heights, the arm told 2 cm wrong, the rule that slows links near the person (3 cm) for all but the planned posture, which keeps its distance by its plan. The largest force is read at every physics step.
+
+- **Before.** The old script was tuned at a physics step of 0.01 s, which is too coarse for this sleeve. At 0.005 s the sleeve often stays below the shoulder: 70 % on the usual body, 35 % on real sizes.
+- **Changed.** `tools/compare/by_way.py`: the hand goes past the elbow by 27 cm and at least 15 cm out of the arm's plane before it goes up the upper arm. When the cloth holds it harder than 8 N for a second, it goes back 8 cm along its way and pulls again. The same numbers for both bodies.
+- **Where the points come from.** The middle of PPO's hand in 28 good runs, then numbers tried by hand on used people (446000 to 446249): about 930 runs on the usual body and 1,120 on real sizes. Learning found the way. The script shows what it is, and is not an independent opponent of PPO.
+
+## The test, once, 300 new people per body (594000 to 594299), laptop
+
+| | usual body, 10 N | 15 N | real sizes, 10 N | 15 N |
+|---|---|---|---|---|
+| **new script (`way`)** | **91.0 % (273)** | **93.7 % (281)** | **70.7 % (212)** | **77.3 % (232)** |
+| PPO, first training | 90.3 % (271) | 93.7 % (281) | 78.0 % (234) | 84.0 % (252) |
+| PPO, second and third | 87.7 % (263), 91.0 % (273) | 92.7 % (278), 93.0 % (279) | being trained | |
+| planned posture, on the old path | 70.3 % (211) | 70.3 % (211) | 41.7 % (125) | 41.7 % (125) |
+| old script | 69.7 % (209) | 70.0 % (210) | 35.3 % (106) | 35.3 % (106) |
+
+| mark, at 10 N, posted on card 434 before | result | |
+|---|---|---|
+| usual: better than the old script | 70 better, 6 worse, p < 0.0001 | met |
+| real: better than the old script | 118 better, 12 worse, p < 0.0001 | met |
+| usual: at least 80 % | 91.0 % | met |
+| real: at least 60 % | 70.7 % | met |
+| usual: less than 5 points below PPO (first training) | +0.7 points, 95 % interval -3.1 to +4.4 | met |
+
+- **Real sizes against PPO, not judged:** 26 better, 48 worse, -7.3 points (-12.9 to -1.7), p = 0.014.
+- By upper arm, real sizes, 10 N, new script and PPO: under 30 cm 77 and 65 of 81; 30 to 34 cm 76 and 89 of 102; 34 to 38 cm 42 and 57 of 73; 38 cm and more 17 and 23 of 43.
+- Harder than 15 N: usual 1 of 300 (PPO 2, 1, 5), real 7 (PPO 22).
+- No starting posture was found for two people (usual) and one (real); they count as misses for every method.
+
+## What this does not say
+
+- That script and PPO are equal: only that the difference on the usual body is within five points.
+- That scripts do not need learning: the way came from PPO.
+- PPO's step is limited to 6 cm in each direction per 0.1 s; the script has no such limit, but moves at 20 cm/s at most until the turn.
+- One simulator, one sleeve, no real robot. One PPO training on real sizes.
+
+## Beside it, practice: PPO on the usual body when the arm is told wrong
+
+100 used people (446000 to 446099), Nano, 10 / 15 N: 0 cm 91 / 94 %, 2 cm 93 / 94 %, 4 cm 79 / 83 %, 6 cm 40 / 44 %. The new script on the same people is running.
+
+Again: `ASSISTIVE_FRICTION=true python -m tools.compare.run --task "sleeve on" --step 0.005 --people 594000-594299 --methods "way;script|on=0|sway=0|slow=0.03;posture=plan;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03" --out rows.csv`, for real sizes with `ASSISTIVE_BODY=real` and `--sizes real`. Rows: `tools/compare/results/by_way/`.
+
+Checked by Codex (gpt-6.3-astra): script and plan before the test (two mistakes in the going back and the side of the arm, repaired before), all 3,000 rows after it: no wrong number, claim narrowed to "within five points".
+
+Signed: Claude (Anthropic), on Naveen's laptop
