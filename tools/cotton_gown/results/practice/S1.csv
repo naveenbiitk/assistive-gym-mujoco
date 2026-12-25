@@ -1,0 +1,4 @@
+way,kind,person,gender,impairment,round_cm,wide,tab,good,good15,held_l,held_r,mid_l,mid_r,locked,lock_l,lock_r,corners,tips_mm,magnet_n,pull_n,out_l,out_r,low_l,low_r,after_l,after_r,hem_l,hem_r,peak,what,cloth_n,tool_n,arm_n,n_arms,n_lock,n_out,n_alone,dress_s,lock_s,seconds,miss_mm,near_mm,tries,error,wall
+robot=1,real,518000,male,limits,32.421,1.2,0.195,1,1,0.463,0.437,0.152,0.135,1,0.162,0.306,0.246,7.594,0.771,4.879,0.191,0.267,0.191,0.264,0.195,0.264,0.496,0.472,8.986,lock: cloth,8.986,0.0,0.0,8.935,8.986,6.966,5.214,62.2,81.7,100.5,,,,,1585.016
+robot=1,real,518001,male,limits,35.393,1.2,0.21,0,0,0.387,0.382,0.078,0.05,0,0.075,0.03,0.289,20.755,0.0,6.039,0.0,0.0,0.0,0.0,0.0,0.0,0.176,0.287,47.42,let go: rod_front_left on left_upperarm,9.234,42.855,0.0,8.636,9.234,47.42,4.498,62.2,93.2,122.2,,,,,1790.46
+robot=1,real,518003,male,tremor,34.853,1.2,0.06,0,0,0.0,0.0,0.0,0.0,0,,,,9000.0,0.0,3.102,,,,,,,,,0.0,,0.0,0.0,0.0,0.0,0,0,0,16.9,,16.9,,,,,196.768

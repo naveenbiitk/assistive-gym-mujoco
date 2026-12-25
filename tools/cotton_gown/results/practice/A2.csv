@@ -1,0 +1,2 @@
+way,kind,person,gender,impairment,round_cm,wide,tab,good,good15,held_l,held_r,mid_l,mid_r,locked,lock_l,lock_r,corners,tips_mm,magnet_n,pull_n,out_l,out_r,low_l,low_r,after_l,after_r,hem_l,hem_r,peak,what,cloth_n,tool_n,arm_n,n_arms,n_lock,n_out,n_alone,dress_s,lock_s,seconds,miss_mm,near_mm,tries,error,wall
+,usual,518027,male,limits,29.077,1.0,0.21,0,0,0.495,0.448,0.129,0.105,1,0.242,0.127,0.248,7.931,0.0,5.453,0.069,0.0,0.058,0.0,0.058,0.0,0.378,0.27,29.901,let go: rod_rear_right on right_upperarm,9.172,26.847,0.0,9.172,9.54,29.901,3.995,16.6,34.1,51.0,,,,,386.476

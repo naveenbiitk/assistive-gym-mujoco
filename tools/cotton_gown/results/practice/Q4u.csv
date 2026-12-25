@@ -1,0 +1,2 @@
+way,kind,person,gender,impairment,round_cm,wide,tab,good,good15,held_l,held_r,mid_l,mid_r,locked,lock_l,lock_r,corners,tips_mm,magnet_n,pull_n,out_l,out_r,low_l,low_r,after_l,after_r,hem_l,hem_r,peak,what,cloth_n,tool_n,arm_n,n_arms,n_lock,n_out,n_alone,dress_s,lock_s,seconds,miss_mm,near_mm,tries,error,wall
+robot=1,usual,518029,female,tremor,25.23,1.0,0.135,1,1,0.397,0.389,0.0,0.0,1,0.069,0.043,0.159,7.949,0.462,4.784,0.064,0.027,0.062,0.027,0.062,0.028,0.478,0.429,8.918,lock: cloth,8.918,0.251,0.0,8.488,8.918,7.789,4.297,67.7,80.8,106.1,,,,,795.667
