@@ -38,6 +38,7 @@ def numbers(task, method, change=None):
     """``change``: 'speed=0.08|past=0.1' for practice."""
     v = dict(FIRST[task], **BEST.get((task, 'follows' if method in ('gives way', 'follows, looks') else method), {}))      # the hand that gives way goes the same path as 'follows'
     v.update(BEST.get((task, method), {}))
+    v.setdefault('damper', 0.0)                                         # m, card 428: 'damper=0.03' for a part of the robot that comes close only slowly; 'slow' is the hand that gives way
     for m in filter(None, (change or '').split('|')):
         k, x = m.split('=')
         assert k in v, k

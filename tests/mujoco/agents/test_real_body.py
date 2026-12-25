@@ -209,3 +209,14 @@ def test_the_two_bodies_never_share_a_key():
     assert BodySize(shape='tubes').is_default('male') and not BodySize(shape='real').is_default('male')
     with pytest.raises(ValueError):
         params_for('male', BodySize(shape='tubes', legs=1.2))
+
+
+def test_neck_and_shoulders_can_grow_less_than_the_belly():
+    """Card 418: None leaves the body as it was."""
+    def radius(size, body):
+        return params_for('male', size).body(body).geoms[0].radius
+    thick, shaped = BodySize(shape='real', radius_scale=1.6), BodySize(shape='real', radius_scale=1.6, neck=1.18, shoulders=1.1)
+    assert params_for('male', BodySize(shape='real', radius_scale=1.6, neck=1.6, shoulders=1.6)) == params_for('male', thick)
+    assert radius(shaped, 'chest') == radius(thick, 'chest')
+    assert radius(shaped, 'neck') == pytest.approx(0.06 * 1.18) and radius(shaped, 'left_pecs') == pytest.approx(0.106 * 1.1)
+    assert shaped.key('male') != thick.key('male')

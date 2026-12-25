@@ -5,6 +5,8 @@
 
 Started again with the same --out it goes on from the last saved state. The workers still grow, about 2 GB an hour for 14 of them, so a long training is run in parts: --steps 500000, then --steps 1000000, ...
 
+Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
+
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
@@ -22,17 +24,43 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import gymnasium as gym                                                                                  # noqa: E402
 import numpy as np                                                                                       # noqa: E402
 
+from tools.compare.sizes import once_more                                                                # noqa: E402
 from tools.compare.sleeve import start                                                                   # noqa: E402
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 from tools.tuned_script.run import HAND, teacher_with                                                    # noqa: E402
 
-FAR, UP, PEOPLE = 0.06, 0.65, 470000
+FAR, UP, PEOPLE, AGAIN = 0.06, 0.65, 470000, 6
+
+
+def real():
+    """Real body sizes (card 417), chosen for this process and the ones it starts."""
+    return os.environ.get('ASSISTIVE_SIZES') == 'real'
+
+
+def strain(f):
+    """What a force of f N costs in a step of the training; card 431: from ASSISTIVE_RL_GENTLE N on every newton costs much more, so that it keeps away from the 10 N at which a run is lost."""
+    gentle = float(os.environ.get('ASSISTIVE_RL_GENTLE') or 0)
+    return 0.02 * max(0.0, f - 5) + (0.5 * max(0.0, f - gentle) if gentle else 0.0)
+
+
+def see():
+    """How many numbers it gets."""
+    return 63 if real() else 62
+
+
+def task():
+    """(scene, how many numbers it sees, how many it says) of the task that this process and the ones it starts learn."""
+    if os.environ.get('ASSISTIVE_RL_TASK') == 'sleeve off':                # card 431
+        from tools.compare.rl_off import DOES, SEES, SleeveOff
+        return SleeveOff, SEES, DOES
+    return SleeveOn, see(), 3
 
 
 class Senses:
     """All from the robot's hand, in the room's directions: the arm as told, the sleeve, the hand's direction, how all this moved, the force, the time, which robot."""
 
-    def __init__(self, u, robot, wrong):
+    def __init__(self, u, robot, wrong, thick=False):
+        self.thick = thick                                              # card 417: it is told how thick the upper arm is, as the script is
         self.u, self.wrong, self.robot, self.hang, self.last, self.act, self.force = u, wrong, [float(r == robot) for r in ROBOTS], None, None, np.zeros(3), 0.0
 
     def see(self):
@@ -41,6 +69,7 @@ class Senses:
         from assistive_mujoco.envs.human_params import human_params
         from tools.dressing_path.ring import ring_up
         from tools.dressing_path.teacher import bend, up_the_arm
+        from tools.tuned_script.run import arm_radius
         u, d = self.u, self.u.sim.data
         ee, q = u.sim.site_pose(u.ee_site)
         P = u.sleeve.positions()
@@ -52,7 +81,7 @@ class Senses:
         now = np.concatenate([*[a - ee for a in arm], opening - ee, middle - ee, self.hang, R.reshape(3, 3)[:, :2].T.ravel()])
         move = now - self.last if self.last is not None else np.zeros_like(now)
         self.last, self.ring = now, ring_up(u)[0]
-        return np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot]).astype(np.float32)
+        return np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
 
 
 class Hand:
@@ -68,25 +97,42 @@ class Hand:
 class SleeveOn(gym.Env):
     def __init__(self, number, first=PEOPLE, n=0):
         self.robot, self.number, self.first, self.n, self.cond = ROBOTS[number % 5], number, first, n, None
-        self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (3,), np.float32), gym.spaces.Box(-np.inf, np.inf, (62,), np.float32)
+        self.way = None
+        if real():                                                      # where 30 tries find no posture 100 seldom do, and the other processes wait
+            from assistive_mujoco.envs.dressing import DressingEnv
+            DressingEnv.ik_max_restarts = 30
+        self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (3,), np.float32), gym.spaces.Box(-np.inf, np.inf, (see(),), np.float32)
 
     def reset(self, *, seed=None, options=None):
-        for _ in range(20):
-            person, cond = self.first + 1000 * self.number + self.n % 1000, SIX[(self.number // 5 + self.n // 12) % 6]      # another kind of arm after 12 people: building the scene takes a while
+        for _ in range(60):
+            person, cond, again = self.first + 1000 * self.number + self.n % 1000, SIX[(self.number // 5 + self.n // 12) % 6], 0      # another kind of arm after 12 people: building the scene takes a while
+            if real():                                                  # 12 runs with one body: two people, each from the same start six times, with another measuring error each time
+                again = self.n % AGAIN
+                person -= again
             self.n += 1
             if cond != self.cond:
                 self.forget()
                 self.cond = cond
+            if again:
+                if self.way is None:                                    # no start was found for this person
+                    continue
+                once_more(self.env, person)
+                break
+            self.way = None
             try:
-                self.env, way, _ = start(self.robot, cond, person)
+                self.env, self.way, _ = start(self.robot, cond, person, body_of=person - (self.n - 1) % 12)
                 break
             except Exception as x:                                                                       # noqa: BLE001  no starting posture for this person
                 print('no start', self.robot, cond, person, str(x)[:80], flush=True)
         self.u = self.env.unwrapped
         o = self.u.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
-        self.hand = Hand(self.u, person, way)
-        self.senses = Senses(self.u, self.robot, self.hand.t.wrong)
+        self.hand = Hand(self.u, person, self.way)
+        if again:
+            e = np.random.default_rng([417, person, again]).normal(size=3)
+            self.hand.t.wrong = np.linalg.norm(self.hand.t.wrong) * e / np.linalg.norm(e)
+        self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real())
+        self.hand.t.slow, self.u.told_wrong = float(os.environ.get('ASSISTIVE_RL_SLOW') or 0) or None, self.hand.t.wrong if real() else None
         obs = self.senses.see()
         self.at, self.peak = self.along(), 0.0
         return obs, {}
@@ -123,10 +169,11 @@ class SleeveOn(gym.Env):
 
     def step(self, a):
         _, _, term, trunc, info = self.env.step(self.hand.joints(a))
-        self.senses.act, self.senses.force = np.clip(np.asarray(a, float), -1, 1), float(info['total_force_on_human_newtons'])
-        obs, f = self.senses.see(), self.senses.force
+        f = float(info['total_force_on_human_newtons'])
+        self.senses.act, self.senses.force = np.clip(np.asarray(a, float), -1, 1), float(info['cloth_force_on_human_newtons']) if real() else f      # it feels the cloth only; the reward counts everything
+        obs = self.senses.see()
         at, self.peak = self.along(), max(self.peak, f)
-        r = 10 * (at - self.at) - 0.02 * max(0.0, f - 5) - 0.005
+        r = 10 * (at - self.at) - strain(f) - 0.005
         self.at, up, hard = at, self.senses.ring >= UP, f > 10 or not np.isfinite(obs).all()
         over = up or hard or term or trunc
         r += 5.0 * (up and not hard) - 3.0 * hard
@@ -143,14 +190,19 @@ def layers(w, seen):
 
 def runner(pipe, number, first):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
-    env = SleeveOn(number, n=first)
+    import mujoco
+    assert mujoco.__version__ == '4.2.0', 'the simulation runs on MuJoCo ' + mujoco.__version__
+    from tools.compare import sizes
+    sizes.finer(os.environ.get('ASSISTIVE_STEP'))                       # before any scene is built
+    scene, sees, does = task()
+    env = scene(number, n=first)
     seen, new = env.reset()[0], True
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
-        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, 62), np.float32), np.zeros((n, 3), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
+        rng, S, A, R, N, ends, cut = np.random.default_rng(seed), np.zeros((n, sees), np.float32), np.zeros((n, does), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), [], []
         for i in range(n):
-            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(3)
+            S[i], N[i], A[i] = seen, new, layers(w, seen) + w['noise'] * rng.standard_normal(does)
             seen, R[i], over, out, info = env.step(np.clip(A[i], -1, 1))
             new = over or out
             if info:
@@ -173,7 +225,7 @@ class Policy:
             self._seen[path] = dict(np.load(path))
         self.w, self.hand, self.u = self._seen[path], Hand(u, person, way), u
         self.hand.t.slow = float(slow) if slow else None
-        self.senses = Senses(u, robot, self.hand.t.wrong)
+        self.senses = Senses(u, robot, self.hand.t.wrong, len(self.w['mean']) == 63)
 
     def action(self):
         x = self.senses.see()
@@ -194,8 +246,24 @@ def main():
     a.add_argument('--threads', type=int, default=4)
     a.add_argument('--seed', type=int, default=0)
     a.add_argument('--save', type=int, default=500_000)
+    a.add_argument('--python', help='the Python of the processes with the simulation, where torch and MuJoCo 4.2.0 are not in the same one; needs PYTHONPATH=.')
+    a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='card 417: bodies as thick as US adults have them')
+    a.add_argument('--task', default='sleeve on', choices=('sleeve on', 'sleeve off'))
+    a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
+    a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
+    a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a = a.parse_args()
+    from tools.compare import sizes
+    sizes.choose(a.task, a.sizes)
+    os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
+    scene, sees, does = task()
+    assert a.task == 'sleeve on' or a.sizes == 'usual', 'sleeve off: not made for real sizes yet'
     import multiprocessing as mp
+    if a.python:
+        from multiprocessing import spawn
+        spawn.set_executable(a.python)
+        usual = spawn.get_preparation_data
+        spawn.get_preparation_data = lambda name: {k: v for k, v in usual(name).items() if k != 'sys_path'}      # it finds its own packages
 
     import torch
     from stable_baselines3 import PPO
@@ -210,7 +278,7 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            space, self.pipes = SleeveOn(0), []
+            space, self.pipes = scene(0), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
                 mp.get_context('spawn').Process(target=runner, args=(there, i, first), daemon=True).start()
@@ -254,7 +322,7 @@ def main():
                 env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
             with torch.no_grad():
                 O = even(S)
-                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, 62), torch.as_tensor(A.reshape(-1, 3)))
+                V, L, _ = self.policy.evaluate_actions(O.reshape(-1, sees), torch.as_tensor(A.reshape(-1, does)))
                 V, L, last = V.reshape(n, -1), L.reshape(n, -1), self.policy.predict_values(even(np.stack(seen)))
                 for k, c in enumerate(cut):                                                               # the time was out: what would still have come
                     for t, x in c:
@@ -262,7 +330,7 @@ def main():
             for t in range(n):
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
-            env.obs_rms.update(S.reshape(-1, 62))
+            env.obs_rms.update(S.reshape(-1, sees))
             self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps

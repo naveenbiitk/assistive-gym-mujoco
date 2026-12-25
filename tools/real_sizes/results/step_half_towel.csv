@@ -1,0 +1,85 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+towel,,chest,"script, thick bodies",4000,1,1,0.9698,9.116,,,9.116,0.0,male,,,,real,real,,0.005,37,32.7,96.1,6
+towel,,chest,follows,4000,1,1,0.9170258620689655,7.205539946879959,,,7.205539946879959,0.0,male,,,,real,real,,0.005,37,32.7,96.1,7
+towel,,middle,follows,4000,1,1,1.0,9.085770194638439,,,9.085770194638439,0.0,male,,,,real,real,,0.005,37,32.7,96.1,8
+towel,,middle,"script, thick bodies",4000,1,1,1.0,7.5057,,,7.5057,0.0,male,,,,real,real,,0.005,37,32.7,96.1,9
+towel,,lower legs,follows,4000,1,1,0.984006734006734,5.795939729882657,,,5.795939729882657,0.0,male,,,,real,real,,0.005,37,32.7,96.1,5
+towel,,lower legs,"script, thick bodies",4000,1,1,1.0,4.7402,,,4.7402,0.0,male,,,,real,real,,0.005,37,32.7,96.1,5
+towel,,chest,"script, thick bodies",4001,1,1,0.9871,9.0936,,,9.0936,0.0,female,,,,real,real,,0.005,28,28.6,86.1,5
+towel,,chest,follows,4001,1,1,0.92,5.884098291839824,,,5.884098291839824,0.0,female,,,,real,real,,0.005,28,28.6,86.1,7
+towel,,lower legs,follows,4001,1,1,1.0,5.628212739161937,,,5.628212739161937,0.0,female,,,,real,real,,0.005,28,28.6,86.1,5
+towel,,middle,"script, thick bodies",4001,1,1,1.0,7.2418,,,7.2418,0.0,female,,,,real,real,,0.005,28,28.6,86.1,7
+towel,,lower legs,"script, thick bodies",4001,1,1,1.0,3.7731,,,3.7731,0.0,female,,,,real,real,,0.005,28,28.6,86.1,5
+towel,,middle,follows,4001,1,1,1.0,8.1329965488307,,,8.1329965488307,0.0,female,,,,real,real,,0.005,28,28.6,86.1,12
+towel,,chest,follows,4002,1,1,0.9040667361835245,8.002502630922319,,,8.002502630922319,0.0,female,,,,real,real,,0.005,15,26.8,79.9,7
+towel,,chest,"script, thick bodies",4002,1,1,0.9187,4.747,,,4.747,0.0,female,,,,real,real,,0.005,15,26.8,79.9,7
+towel,,middle,follows,4002,1,1,1.0,8.058638387220578,,,8.058638387220578,0.0,female,,,,real,real,,0.005,15,26.8,79.9,8
+towel,,middle,"script, thick bodies",4002,1,1,1.0,8.0299,,,8.0299,0.0,female,,,,real,real,,0.005,15,26.8,79.9,7
+towel,,lower legs,follows,4002,1,1,1.0,5.135717770451161,,,5.135717770451161,0.0,female,,,,real,real,,0.005,15,26.8,79.9,5
+towel,,lower legs,"script, thick bodies",4002,1,1,1.0,5.8538,,,5.8538,0.0,female,,,,real,real,,0.005,15,26.8,79.9,4
+towel,,chest,"script, thick bodies",4003,1,1,0.9928,7.2185,,,7.2185,0.0,male,,,,real,real,,0.005,96,42.7,132.5,6
+towel,,chest,follows,4003,0,0,0.9799518845228549,10.279059714107605,,,10.279059714107605,19.964447897801406,male,,,,real,real,,0.005,96,42.7,132.5,9
+towel,,middle,"script, thick bodies",4003,1,1,0.9941,8.3542,,,8.3542,0.0,male,,,,real,real,,0.005,96,42.7,132.5,9
+towel,,middle,follows,4003,0,0,1.0,12.027159263719518,,,12.027159263719518,22.372597970005486,male,,,,real,real,,0.005,96,42.7,132.5,10
+towel,,lower legs,follows,4003,1,1,0.9762684124386252,5.911670167405419,,,5.911670167405419,0.0,male,,,,real,real,,0.005,96,42.7,132.5,6
+towel,,lower legs,"script, thick bodies",4003,0,1,0.991,12.3891,,,12.3891,0.0,male,,,,real,real,,0.005,96,42.7,132.5,6
+towel,,chest,"script, thick bodies",4004,0,0,0.8886,8.0208,,,8.0208,0.0,female,,,,real,real,,0.005,80,36.8,113.1,6
+towel,,chest,follows,4004,0,0,0.7764797507788161,6.594039740114184,,,6.594039740114184,0.0,female,,,,real,real,,0.005,80,36.8,113.1,7
+towel,,lower legs,follows,4004,1,1,1.0,3.906217907076023,,,3.906217907076023,0.0,female,,,,real,real,,0.005,80,36.8,113.1,4
+towel,,lower legs,"script, thick bodies",4004,1,1,1.0,3.5678,,,3.5678,0.0,female,,,,real,real,,0.005,80,36.8,113.1,4
+towel,,middle,follows,4004,1,1,1.0,7.937209988037451,,,7.937209988037451,0.0,female,,,,real,real,,0.005,80,36.8,113.1,10
+towel,,middle,"script, thick bodies",4004,1,1,1.0,8.1551,,,8.1551,0.0,female,,,,real,real,,0.005,80,36.8,113.1,9
+towel,,chest,"script, thick bodies",4005,0,0,0.8985,7.0015,,,7.0015,0.0,male,,,,real,real,,0.005,82,38.6,116.6,5
+towel,,chest,follows,4005,0,0,0.8015151515151515,7.792494225977176,,,7.792494225977176,0.0,male,,,,real,real,,0.005,82,38.6,116.6,7
+towel,,middle,"script, thick bodies",4005,1,1,1.0,6.8518,,,6.8518,0.0,male,,,,real,real,,0.005,82,38.6,116.6,7
+towel,,lower legs,"script, thick bodies",4005,1,1,1.0,3.3701,,,3.3701,0.0,male,,,,real,real,,0.005,82,38.6,116.6,4
+towel,,lower legs,follows,4005,1,1,0.9724596391263058,4.0792102739674245,,,4.0792102739674245,0.0,male,,,,real,real,,0.005,82,38.6,116.6,4
+towel,,middle,follows,4005,1,1,1.0,6.9143909508674675,,,6.9143909508674675,0.0,male,,,,real,real,,0.005,82,38.6,116.6,9
+towel,,chest,"script, thick bodies",4006,1,1,0.9292,6.9897,,,6.9897,0.0,male,,,,real,real,,0.005,79,38.1,115.0,5
+towel,,chest,follows,4006,0,0,0.8094890510948906,5.5369178433352415,,,5.5369178433352415,0.0,male,,,,real,real,,0.005,79,38.1,115.0,7
+towel,,middle,"script, thick bodies",4006,1,1,1.0,6.6248,,,6.6248,0.0,male,,,,real,real,,0.005,79,38.1,115.0,7
+towel,,lower legs,follows,4006,0,0,0.8995670995670996,3.6639789154420477,,,3.6639789154420477,0.0,male,,,,real,real,,0.005,79,38.1,115.0,4
+towel,,lower legs,"script, thick bodies",4006,1,1,1.0,4.9501,,,4.9501,0.0,male,,,,real,real,,0.005,79,38.1,115.0,4
+towel,,middle,follows,4006,1,1,1.0,6.351504632093054,,,6.351504632093054,0.0,male,,,,real,real,,0.005,79,38.1,115.0,10
+towel,,chest,follows,4007,0,0,0.8104868913857678,5.273549675771449,,,5.273549675771449,0.0,male,,,,real,real,,0.005,83,38.9,117.3,6
+towel,,chest,"script, thick bodies",4007,0,0,0.8906,6.2608,,,6.2608,0.0,male,,,,real,real,,0.005,83,38.9,117.3,5
+towel,,middle,"script, thick bodies",4007,1,1,1.0,7.4558,,,7.4558,0.0,male,,,,real,real,,0.005,83,38.9,117.3,6
+towel,,middle,follows,4007,1,1,1.0,9.091381398825883,,,9.091381398825883,0.0,male,,,,real,real,,0.005,83,38.9,117.3,8
+towel,,lower legs,follows,4007,0,0,0.9984139571768438,4.965444722231001,,,4.965444722231001,20.113381301312884,male,,,,real,real,,0.005,83,38.9,117.3,5
+towel,,lower legs,"script, thick bodies",4007,0,0,0.981,7.6195,,,7.6195,37.4772,male,,,,real,real,,0.005,83,38.9,117.3,4
+towel,,chest,"script, thick bodies",4008,0,0,0.974,10.5681,,,10.5681,0.0,female,,,,real,real,,0.005,63,33.7,102.7,5
+towel,,chest,follows,4008,0,0,0.8736559139784946,7.38371576933613,,,7.38371576933613,0.0,female,,,,real,real,,0.005,63,33.7,102.7,6
+towel,,middle,follows,4008,1,1,1.0,8.366299186386355,,,8.366299186386355,0.0,female,,,,real,real,,0.005,63,33.7,102.7,8
+towel,,middle,"script, thick bodies",4008,1,1,1.0,8.3497,,,8.3497,0.0,female,,,,real,real,,0.005,63,33.7,102.7,7
+towel,,lower legs,follows,4008,1,1,1.0,4.657917192684956,,,4.657917192684956,0.0,female,,,,real,real,,0.005,63,33.7,102.7,5
+towel,,lower legs,"script, thick bodies",4008,1,1,1.0,5.0992,,,5.0992,0.0,female,,,,real,real,,0.005,63,33.7,102.7,4
+towel,,chest,"script, thick bodies",4009,1,1,0.9503,5.6215,,,5.6215,0.0,male,,,,real,real,,0.005,32,32.2,94.6,5
+towel,,chest,follows,4009,0,0,0.8873114463176575,6.234443447143496,,,6.234443447143496,0.0,male,,,,real,real,,0.005,32,32.2,94.6,6
+towel,,middle,"script, thick bodies",4009,1,1,1.0,7.6272,,,7.6272,0.0,male,,,,real,real,,0.005,32,32.2,94.6,7
+towel,,middle,follows,4009,1,1,1.0,7.941742600761019,,,7.941742600761019,0.0,male,,,,real,real,,0.005,32,32.2,94.6,7
+towel,,lower legs,"script, thick bodies",4009,1,1,1.0,6.3811,,,6.3811,0.0,male,,,,real,real,,0.005,32,32.2,94.6,4
+towel,,lower legs,follows,4009,1,1,1.0,5.1129264719871195,,,5.1129264719871195,0.0,male,,,,real,real,,0.005,32,32.2,94.6,4
+towel,,chest,"script, thick bodies",4010,1,1,0.9713,7.0531,,,7.0531,0.0,male,,,,real,real,,0.005,58,35.4,105.2,4
+towel,,chest,follows,4010,0,0,0.7243660418963617,10.286176804059973,,,10.286176804059973,0.0,male,,,,real,real,,0.005,58,35.4,105.2,6
+towel,,middle,"script, thick bodies",4010,1,1,1.0,9.0022,,,9.0022,0.0,male,,,,real,real,,0.005,58,35.4,105.2,7
+towel,,middle,follows,4010,1,1,1.0,9.422778606343593,,,9.422778606343593,0.0,male,,,,real,real,,0.005,58,35.4,105.2,7
+towel,,lower legs,follows,4010,1,1,1.0,5.092705675026215,,,5.092705675026215,0.0,male,,,,real,real,,0.005,58,35.4,105.2,5
+towel,,lower legs,"script, thick bodies",4010,1,1,1.0,7.8821,,,7.8821,0.0,male,,,,real,real,,0.005,58,35.4,105.2,5
+towel,,chest,"script, thick bodies",4011,0,0,0.8887,8.7336,,,8.7336,0.0,female,,,,real,real,,0.005,73,35.2,108.2,5
+towel,,chest,follows,4011,0,0,0.7807757166947723,6.626726788336303,,,6.626726788336303,0.0,female,,,,real,real,,0.005,73,35.2,108.2,6
+towel,,middle,"script, thick bodies",4011,1,1,1.0,8.3111,,,8.3111,0.0,female,,,,real,real,,0.005,73,35.2,108.2,7
+towel,,lower legs,follows,4011,1,1,1.0,4.554723955877441,,,4.554723955877441,0.0,female,,,,real,real,,0.005,73,35.2,108.2,5
+towel,,lower legs,"script, thick bodies",4011,1,1,1.0,3.9358,,,3.9358,0.0,female,,,,real,real,,0.005,73,35.2,108.2,4
+towel,,middle,follows,4011,1,1,1.0,7.710584377658382,,,7.710584377658382,0.0,female,,,,real,real,,0.005,73,35.2,108.2,10
+towel,,chest,"script, thick bodies",4012,0,1,0.9356,10.0204,,,10.0204,0.0,male,,,,real,real,,0.005,53,34.9,102.9,6
+towel,,chest,follows,4012,1,1,0.9018151815181518,6.937804495789614,,,6.937804495789614,0.0,male,,,,real,real,,0.005,53,34.9,102.9,8
+towel,,middle,follows,4012,1,1,1.0,6.214805304063998,,,6.214805304063998,0.0,male,,,,real,real,,0.005,53,34.9,102.9,8
+towel,,middle,"script, thick bodies",4012,1,1,1.0,7.6146,,,7.6146,0.0,male,,,,real,real,,0.005,53,34.9,102.9,9
+towel,,lower legs,"script, thick bodies",4012,1,1,1.0,4.5105,,,4.5105,0.0,male,,,,real,real,,0.005,53,34.9,102.9,4
+towel,,lower legs,follows,4012,0,0,0.8417061611374408,3.7913080337194334,,,3.7913080337194334,0.0,male,,,,real,real,,0.005,53,34.9,102.9,5
+towel,,chest,follows,4013,1,1,0.91458153580673,5.920853822403469,,,5.920853822403469,0.0,male,,,,real,real,,0.005,42,33.5,98.4,6
+towel,,chest,"script, thick bodies",4013,1,1,0.9741,5.4328,,,5.4328,0.0,male,,,,real,real,,0.005,42,33.5,98.4,6
+towel,,middle,follows,4013,1,1,1.0,8.353521673509325,,,8.353521673509325,0.0,male,,,,real,real,,0.005,42,33.5,98.4,8
+towel,,middle,"script, thick bodies",4013,1,1,1.0,7.7394,,,7.7394,0.0,male,,,,real,real,,0.005,42,33.5,98.4,7
+towel,,lower legs,"script, thick bodies",4013,1,1,1.0,3.5533,,,3.5533,0.0,male,,,,real,real,,0.005,42,33.5,98.4,4
+towel,,lower legs,follows,4013,1,1,0.9087136929460581,5.644106013544299,,,5.644106013544299,0.0,male,,,,real,real,,0.005,42,33.5,98.4,4

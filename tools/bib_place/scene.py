@@ -20,8 +20,8 @@ from assistive_mujoco.core.transforms import quat_from_euler
 from assistive_mujoco.envs.agents.furniture import Wheelchair
 from assistive_mujoco.envs.agents.human import Human
 from assistive_mujoco.envs.agents.stretch import ARM_SEGMENTS, Stretch
-from assistive_mujoco.envs.human_creation import SITTING_POSE, BodySize, SeatedPoser, add_human
-from tools.blanket_cover.scene import Base, Forces, LetGo, follow, orders, raster, resized, shift
+from assistive_mujoco.envs.human_creation import SITTING_POSE, SeatedPoser, add_human
+from tools.blanket_cover.scene import Base, Forces, LetGo, follow, orders, raster, resized, shift, size_of
 
 DT, SUBSTEPS = 0.005, 20                   # physics step; physics steps per control step (0.1 s)
 DX = 0.05                                  # the bib's mesh, m
@@ -69,10 +69,12 @@ class Way:
     hold: float = HOLD                     # the magnets let go above this force, N; 0: same tabs and movement, but nothing holds them together
     corridor: float = 0.4                  # and meet behind the neck, at this share of the room in front of the headrest
     high: float = 0.09                     # and this far above the base of the neck, m (the hands stay above the shoulders where they can reach)
+    over: float = 0.0                      # they pass the head this much (m) higher and only go down to that height behind it: the straps do not rub over the shoulders on the way (card 415)
     down: float = 0.0                      # and are lowered by this much before the hands let go, m
     friction: float = 0.9                  # of the bib on everything on everything; dry skin on a hospital fabric about 0.42
     thick: float = 0.0                     # another thickness of trunk and limbs than the person's own (0: as drawn, 0.92 to 1.12)
     tall: float = 0.0                      # another height than the person's own (0: as drawn, 0.92 to 1.08)
+    body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
 @dataclass(frozen=True)
@@ -184,7 +186,7 @@ class Bib:
         scene.add_floor(s)
         s.worldbody.add_light(pos=[0, -2, 3], dir=[0, 0.3, -1], diffuse=[0.9, 0.9, 0.9])
         Wheelchair.add_to_scene(s, arm_mount=False)
-        self.human = Seated(BodySize(radius_scale=p.radius, height_scale=p.height))
+        self.human = Seated(size_of(p, w))
         self.human.add_to_scene(s, p.gender)
         self.robots = [Stretch(), Stretch(prefix='robot2/')]
         for robot, sign in zip(self.robots, (1, -1)):
@@ -413,12 +415,15 @@ class Bib:
         z = min(reach, max(v.neck[2] + w.high, max(v.top(x) for x in v.neck[0] + np.array([-1, 1]) * w.tabs) + 0.03))
         back, front = self.view.room(z - self.off[2])
         end = self.off[1] + back + TAB + w.corridor * (front - back - 2 * TAB)
-        goal[:, 0], goal[:, 2] = wide, min(reach, max(z, max(v.top(x) for x in wide) + 0.05))
+        goal[:, 0], goal[:, 2] = wide, min(reach, max(z, max(v.top(x) for x in wide) + 0.05) + w.over)
         for _ in range(300):
             goal[:, 1] = np.minimum(goal[:, 1] + w.speed * V, end)
             step('carry', w.speed if goal[0, 1] < end else 0.0)
             if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                 break
+        while w.over and goal[0, 2] > z + 1e-6:                          # behind the head, down again
+            goal[:, 2] = np.maximum(goal[:, 2] - 0.05 * V, z)
+            step('down', drive=False)
         goal[:, 2] = z
         for _ in range(80):
             goal[:, 0] += np.clip(v.neck[0] + np.array([-1, 1]) * (w.tabs - 0.01) - goal[:, 0], -0.06 * V, 0.06 * V)

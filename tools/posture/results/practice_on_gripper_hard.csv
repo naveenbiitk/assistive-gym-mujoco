@@ -1,0 +1,23 @@
+robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,plans,asked,room,waits,asides,air,before,there,fit,plan_s
+Jaco,posture+,posture=plan|grip=0.03,543076,0,0,0.0,0.2,300,,0.2,0.0,male,43.0,70,0,6.9,,0,0,,,,,
+Jaco,posture+,posture=plan|grip=0.03,543046,0,0,0.568,5.89,300,,5.89,0.0,male,43.0,208,0,7.0,,0,0,,,,,
+Sawyer,posture-,posture=plan|grip=0.03,543084,0,0,0.0,0.04,300,,0.04,0.0,female,35.5,191,0,8.0,,0,0,,,,,
+Sawyer,posture-,posture=plan|grip=0.03,543114,0,0,0.0,5.36,300,,5.36,0.0,female,35.5,97,0,8.0,,0,0,,,,,
+Baxter,elbow bends mid-pull,posture=plan|grip=0.03,543085,0,0,0.449,9.79,300,,9.79,0.0,male,43.0,149,0,8.0,,0,0,,,,,
+Baxter,elbow bends mid-pull,posture=plan|grip=0.03,543295,0,0,0.428,9.46,300,,9.46,0.0,male,43.0,152,0,8.0,,0,0,,,,,
+Panda,posture+,posture=plan|grip=0.03,543258,0,0,0.667,67.54,300,,4.7,63.09,male,43.0,254,4,-2.7,2.4,1,2,0,1,71,2.7,13.7
+Panda,posture-,posture=plan|grip=0.03,543083,0,0,0.466,3.71,300,,3.71,0.0,female,35.5,95,4,-1.9,1.3,23,0,0,7,,0.5,6.4
+Baxter,elbow bends mid-pull,posture=plan|grip=0.03,543235,0,0,0.0,7.26,300,,7.26,0.0,female,35.5,162,1,8.0,8.0,0,0,0,1,,8.0,2.4
+Jaco,elbow bends mid-pull,posture=plan|grip=0.03,543116,0,0,0.521,9.41,300,,9.41,0.0,male,43.0,194,0,6.8,,0,0,,,,,
+Baxter,posture+,posture=plan|grip=0.03,543105,0,0,0.0,0.3,300,,0.3,0.0,male,43.0,217,0,8.0,,0,0,,,,,
+Baxter,posture+,posture=plan|grip=0.03,543195,0,0,0.0,0.47,300,,0.47,0.0,male,43.0,285,0,8.0,,0,0,,,,,
+Jaco,elbow bends mid-pull,posture=plan|grip=0.03,543266,0,0,0.388,9.5,300,,9.5,0.0,male,43.0,223,0,5.2,,0,0,,,,,
+Baxter,nominal,posture=plan|grip=0.03,543150,0,0,0.0,1.67,300,,1.67,0.0,female,35.5,128,0,8.0,,0,0,,,,,
+PR2,elbow bends mid-pull,posture=plan|grip=0.03,543297,1,1,0.724,8.1,300,,8.1,0.0,female,35.5,124,1,6.0,8.0,0,0,0,1,,8.0,3.9
+Panda,posture+,posture=plan|grip=0.03,543048,0,1,0.668,14.62,300,,5.34,13.42,male,43.0,262,4,-2.3,0.2,2,8,0,14,,-9.6,24.3
+PR2,elbow bends mid-pull,posture=plan|grip=0.03,543237,0,0,0.479,9.6,300,,9.6,0.0,male,43.0,249,0,4.6,,0,0,,,,,
+Panda,elbow bends mid-pull,posture=plan|grip=0.03,543118,0,0,0.0,1.95,300,,1.95,0.0,male,43.0,186,4,1.6,-2.8,22,2,0,6,,-6.2,16.5
+Sawyer,elbow bends mid-pull,posture=plan|grip=0.03,543209,0,0,0.422,9.86,300,,9.86,0.0,male,43.0,146,0,5.5,,0,0,,,,,
+Baxter,large,posture=plan|grip=0.03,543280,0,0,0.0,0.27,300,,0.27,0.0,male,47.3,114,1,-7.0,8.0,42,1,0,1,,7.5,2.3
+Baxter,large,posture=plan|grip=0.03,543250,1,1,0.695,1.9,300,,1.9,0.0,female,39.1,134,1,8.0,8.0,0,0,0,1,,8.0,5.1
+Jaco,elbow bends mid-pull,posture=plan|grip=0.03,543026,0,0,0.352,2.47,300,,2.47,0.0,female,35.5,290,4,4.3,0.5,8,2,0,21,,0.4,42.1

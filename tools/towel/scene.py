@@ -26,6 +26,8 @@ class Way(BlanketWay):
     friction: float = 0.45
     edge: float = -0.05
     chin: Optional[float] = 0.04           # but it stays this far below the chin, m; None: it does not look at the chin
+    fit: Optional[float] = None            # closer than that to the chin, down to 5 mm, if else less than this share of the target lies below the towel's edge: broad shoulders reach up beside the neck (card 418)
+    least: float = 0.005                   # but with ``fit`` never closer to the chin than this, m (card 424)
     evenly: bool = False                   # the towel's middle goes over the target's middle, instead of its edge a fixed way past the target's end
 
 
@@ -60,8 +62,18 @@ class Lay(Cover):
         super().__init__(seed, way)
         self.target, self.area.__class__ = target, Target
         self.area.aim(target, way)
+        if way.fit is not None and way.chin is not None:
+            y, chin = np.broadcast_to(self.area.y, self.area.goal.shape)[self.area.goal], float(self.area.face[1].min())
+            if way.notch and target == 'chest':                         # the same with the cut-out: how much of the chest lies below an edge of that shape
+                side = np.broadcast_to(self.area.x[:, None], self.area.goal.shape)[self.area.goal] - self.area.face[0].mean()
+                y = y - np.interp(np.abs(side), way.notch[1:], [0.0, way.notch[0]])
+            self.way = replace(self.way, chin=float(np.clip(chin - np.quantile(y, way.fit), way.least, way.chin)))
+        if way.only_high and target == 'middle' and not self.low:       # the longest towel, no chin and no far end near: with the bed where it was, it goes as before
+            self.way = replace(self.way, follow=0.0, early=0.0)
+        if way.notch and target == 'chest':                             # the cut-out goes to the neck, not to the middle of the chest: on the side they are up to 14 cm apart
+            self.area.middle = float(self.area.face[0].mean())
         if way.evenly:                                                  # the same free piece of towel at both ends of the target
-            self.way = replace(way, edge=-max(0.0, (way.length - (self.area.top_end - self.area.low)) / 2))
+            self.way = replace(self.way, edge=-max(0.0, (way.length - (self.area.top_end - self.area.low)) / 2))
 
     def gap(self):
         """How far (m) the towel's edge still is from where it stops; the run stops at ``edge``."""

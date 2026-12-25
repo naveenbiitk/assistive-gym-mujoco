@@ -1,0 +1,61 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds
+sleeve on,PR2,posture-,script,446032,1,1,0.728,9.29,300,,9.29,0.0,female,49.3,111,,real,real,,,45,31.0,94.4,11
+sleeve on,PR2,posture-,posture=plan,446032,1,1,0.728,9.29,300,,9.29,0.0,female,49.3,111,,real,real,,,45,31.0,94.4,8
+sleeve on,Baxter,posture-,script,446030,1,1,0.687,9.83,300,,9.83,0.0,male,49.9,103,,real,real,,,26,31.3,91.6,9
+sleeve on,Baxter,posture-,posture=plan,446030,1,1,0.687,9.83,300,,9.83,0.0,male,49.9,103,,real,real,,,26,31.3,91.6,11
+sleeve on,Jaco,posture-,script,446031,1,1,0.725,9.08,300,,9.08,0.0,female,58.6,112,,real,real,,,81,36.8,113.8,10
+sleeve on,Jaco,posture-,posture=plan,446031,1,1,0.725,9.08,300,,9.08,0.0,female,58.6,112,,real,real,,,81,36.8,113.8,11
+sleeve on,Panda,posture-,script,446033,1,1,0.696,9.2,300,,9.2,0.0,male,51.6,129,,real,real,,,34,32.4,95.4,14
+sleeve on,Panda,posture-,posture=plan,446033,1,1,0.696,9.2,300,,9.2,0.0,male,51.6,129,,real,real,,,34,32.4,95.4,9
+sleeve on,Baxter,elbow bends mid-pull,script,446035,0,0,0.0,10.1,300,,10.1,0.0,female,45.8,99,,real,real,,,29,28.8,86.8,3
+sleeve on,Baxter,elbow bends mid-pull,posture=plan,446035,0,0,0.0,10.1,300,,10.1,0.0,female,45.8,99,,real,real,,,29,28.8,86.8,4
+sleeve on,Sawyer,posture-,script,446034,1,1,0.693,9.9,300,,9.9,0.0,female,58.2,105,,real,real,,,79,36.6,112.4,9
+sleeve on,Sawyer,posture-,posture=plan,446034,1,1,0.693,9.9,300,,9.9,0.0,female,58.2,105,,real,real,,,79,36.6,112.4,8
+sleeve on,PR2,elbow bends mid-pull,script,446037,1,1,0.744,8.41,300,,8.41,0.0,male,43.9,125,,real,real,,,4,27.6,77.9,7
+sleeve on,PR2,elbow bends mid-pull,posture=plan,446037,1,1,0.744,8.41,300,,8.41,0.0,male,43.9,125,,real,real,,,4,27.6,77.9,7
+sleeve on,Panda,elbow bends mid-pull,script,446038,0,0,0.47,9.25,300,,9.25,0.0,female,45.1,244,,real,real,,,25,28.3,85.4,9
+sleeve on,Panda,elbow bends mid-pull,posture=plan,446038,0,0,0.459,9.42,300,,9.42,0.0,female,45.1,134,,real,real,,,25,28.3,85.4,15
+sleeve on,Baxter,nominal,script,446040,1,1,0.721,6.66,300,,6.66,0.0,male,52.0,134,,real,real,,,36,32.7,96.1,6
+sleeve on,Baxter,nominal,posture=plan,446040,1,1,0.721,6.66,300,,6.66,0.0,male,52.0,134,,real,real,,,36,32.7,96.1,7
+sleeve on,Sawyer,elbow bends mid-pull,script,446039,1,1,0.82,9.22,300,,9.22,0.0,female,52.5,105,,real,real,,,58,33.0,100.6,8
+sleeve on,Sawyer,elbow bends mid-pull,posture=plan,446039,1,1,0.82,9.22,300,,9.22,0.0,female,52.5,105,,real,real,,,58,33.0,100.6,8
+sleeve on,PR2,nominal,script,446042,1,1,0.682,4.97,300,,4.97,0.0,female,44.4,115,,real,real,,,22,27.9,84.0,6
+sleeve on,PR2,nominal,posture=plan,446042,1,1,0.682,4.97,300,,4.97,0.0,female,44.4,115,,real,real,,,22,27.9,84.0,6
+sleeve on,Jaco,elbow bends mid-pull,script,446036,0,0,0.162,9.44,300,,9.44,0.0,male,67.9,91,,real,real,,,96,42.7,132.5,16
+sleeve on,Jaco,elbow bends mid-pull,posture=plan,446036,0,0,0.16,9.58,300,,9.58,0.0,male,67.9,147,,real,real,,,96,42.7,132.5,28
+sleeve on,Jaco,nominal,script,446041,1,1,0.921,6.39,300,,6.39,0.0,female,44.4,171,,real,real,,,22,27.9,84.0,8
+sleeve on,Jaco,nominal,posture=plan,446041,1,1,0.921,6.39,300,,6.39,0.0,female,44.4,171,,real,real,,,22,27.9,84.0,7
+sleeve on,Sawyer,nominal,script,446044,1,1,0.711,5.23,300,,5.23,0.0,female,48.3,125,,real,real,,,41,30.3,92.3,4
+sleeve on,Sawyer,nominal,posture=plan,446044,1,1,0.711,5.23,300,,5.23,0.0,female,48.3,125,,real,real,,,41,30.3,92.3,7
+sleeve on,Baxter,small,script,446045,1,1,0.679,3.12,300,,3.12,0.0,female,45.8,124,,real,real,,,28,28.8,86.8,6
+sleeve on,Baxter,small,posture=plan,446045,1,1,0.679,3.12,300,,3.12,0.0,female,45.8,124,,real,real,,,28,28.8,86.8,7
+sleeve on,Jaco,small,script,446046,1,1,0.747,9.28,300,,9.28,0.0,male,66.7,123,,real,real,,,93,41.9,128.7,10
+sleeve on,Jaco,small,posture=plan,446046,1,1,0.747,9.28,300,,9.28,0.0,male,66.7,123,,real,real,,,93,41.9,128.7,11
+sleeve on,PR2,small,script,446047,1,1,0.612,9.43,300,,9.43,0.0,female,49.0,234,,real,real,,,44,30.8,93.7,8
+sleeve on,PR2,small,posture=plan,446047,1,1,0.612,9.43,300,,9.43,0.0,female,49.0,234,,real,real,,,44,30.8,93.7,8
+sleeve on,Panda,small,script,446048,1,1,0.712,5.03,300,,5.03,0.0,male,56.3,125,,real,real,,,58,35.4,105.2,8
+sleeve on,Panda,small,posture=plan,446048,1,1,0.696,5.79,300,,5.79,0.0,male,56.3,117,,real,real,,,58,35.4,105.2,13
+sleeve on,Sawyer,small,script,446049,0,0,0.436,9.67,300,,9.67,0.0,male,56.3,284,,real,real,,,58,35.4,105.2,8
+sleeve on,Sawyer,small,posture=plan,446049,0,0,0.436,9.67,300,,9.67,0.0,male,56.3,284,,real,real,,,58,35.4,105.2,8
+sleeve on,Panda,nominal,script,446043,0,0,0.0,124.75,300,,11.64,117.86,female,66.0,179,,real,real,,,93,41.5,126.2,8
+sleeve on,Panda,nominal,posture=plan,446043,0,0,0.0,0.57,300,,0.57,0.0,female,66.0,132,,real,real,,,93,41.5,126.2,50
+sleeve on,PR2,large,script,446052,1,1,0.673,4.73,300,,4.73,0.0,female,44.4,143,,real,real,,,23,27.9,84.0,4
+sleeve on,PR2,large,posture=plan,446052,1,1,0.673,4.73,300,,4.73,0.0,female,44.4,143,,real,real,,,23,27.9,84.0,4
+sleeve on,Sawyer,large,script,446054,1,1,0.686,5.0,300,,5.0,0.0,female,51.1,125,,real,real,,,54,32.1,98.6,5
+sleeve on,Sawyer,large,posture=plan,446054,1,1,0.686,5.0,300,,5.0,0.0,female,51.1,125,,real,real,,,54,32.1,98.6,5
+sleeve on,Panda,large,script,446053,1,1,0.69,2.73,300,,2.73,0.0,female,50.1,114,,real,real,,,49,31.5,95.8,6
+sleeve on,Panda,large,posture=plan,446053,1,1,0.69,2.73,300,,2.73,0.0,female,50.1,114,,real,real,,,49,31.5,95.8,6
+sleeve on,Jaco,large,script,446051,0,0,0.742,43.14,300,,6.82,38.78,female,58.9,164,,real,real,,,82,37.0,114.5,12
+sleeve on,Jaco,large,posture=plan,446051,1,1,0.728,7.62,300,,7.62,0.0,female,58.9,124,,real,real,,,82,37.0,114.5,18
+sleeve on,Baxter,posture+,script,446055,1,1,0.711,5.72,300,,5.72,0.0,male,50.3,123,,real,real,,,27,31.6,92.3,6
+sleeve on,Baxter,posture+,posture=plan,446055,1,1,0.711,5.72,300,,5.72,0.0,male,50.3,123,,real,real,,,27,31.6,92.3,6
+sleeve on,Jaco,posture+,script,446056,1,1,0.79,6.23,300,,6.23,0.0,male,62.8,166,,real,real,,,85,39.4,118.8,8
+sleeve on,Jaco,posture+,posture=plan,446056,1,1,0.79,6.23,300,,6.23,0.0,male,62.8,166,,real,real,,,85,39.4,118.8,8
+sleeve on,Baxter,large,script,446050,0,0,0.0,2.12,300,,2.12,0.0,female,53.6,237,,real,real,,,63,33.7,103.4,25
+sleeve on,Baxter,large,posture=plan,446050,0,0,0.0,2.12,300,,2.12,0.0,female,53.6,237,,real,real,,,63,33.7,103.4,24
+sleeve on,PR2,posture+,script,446057,1,1,0.702,5.64,300,,5.64,0.0,male,51.2,133,,real,real,,,32,32.2,94.6,7
+sleeve on,PR2,posture+,posture=plan,446057,1,1,0.702,5.64,300,,5.64,0.0,male,51.2,133,,real,real,,,32,32.2,94.6,7
+sleeve on,Sawyer,posture+,script,446059,1,1,0.688,5.51,300,,5.51,0.0,male,52.5,122,,real,real,,,39,33.0,97.6,7
+sleeve on,Sawyer,posture+,posture=plan,446059,1,1,0.688,5.51,300,,5.51,0.0,male,52.5,122,,real,real,,,39,33.0,97.6,7
+sleeve on,Panda,posture+,script,446058,0,0,0.671,63.54,300,,4.85,61.48,male,43.9,164,,real,real,,,2,27.6,77.9,7
+sleeve on,Panda,posture+,posture=plan,446058,1,1,0.727,3.78,300,,3.78,0.0,male,43.9,163,,real,real,,,2,27.6,77.9,15
