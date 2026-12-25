@@ -212,6 +212,7 @@ def main():
     a.add_argument('--knows', action='store_true', help='two robots: in training the guess of what is still to come also gets forces and distances that the policy never sees')
     a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
     a.add_argument('--hurry', type=float, default=0.005, help='two robots: cost of each step')
+    a.add_argument('--mirror', action='store_true', help='two robots: every step also counts with left and right exchanged')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
@@ -286,6 +287,10 @@ def main():
                 env._update_reward(R[t])
                 R[t] = env.normalize_reward(R[t])
                 env.returns[(N[t + 1] if t + 1 < n else new).astype(bool)] = 0
+            if a.mirror:
+                (i, s), (j, z) = mirror
+                S, A, seen = np.concatenate([S, S[..., i] * s], 1), np.concatenate([A, A[..., j] * z], 1), [*seen, *(np.asarray(seen)[:, i] * s)]
+                R, N, new, cut = np.concatenate([R, R], 1), np.concatenate([N, N], 1), np.concatenate([new, new]), [*cut, *[[(t, x[i] * s) for t, x in c] for c in cut]]
             with torch.no_grad():
                 O = even(S)
                 V, L, _ = self.policy.evaluate_actions(O.reshape(-1, O.shape[-1]), torch.as_tensor(A.reshape(-1, A.shape[-1])))
@@ -297,7 +302,7 @@ def main():
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
             env.obs_rms.update(S.reshape(-1, S.shape[-1]))
-            self._last_obs, self._last_episode_starts = even(np.stack(seen)).numpy(), new
+            self._last_obs, self._last_episode_starts = even(np.stack(seen[:a.workers])).numpy(), new[:a.workers]
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps
             callback.ends += [e for x in ends for e in x]
@@ -360,6 +365,11 @@ def main():
     model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
     model.target_kl = a.brake
+    if a.mirror:
+        from stable_baselines3.common.buffers import RolloutBuffer
+        from tools.compare.rl_two import mirrored
+        mirror = mirrored(a.task, envs.observation_space.shape[0])
+        model.rollout_buffer = RolloutBuffer(model.n_steps, model.observation_space, model.action_space, device='cpu', gamma=model.gamma, gae_lambda=model.gae_lambda, n_envs=2 * a.workers)
     if extra:                                                                                             # the policy never uses them
         first_layer = model.policy.mlp_extractor.policy_net[0].weight
         with torch.no_grad():

@@ -91,6 +91,31 @@ def sense_count(task):
     return SENSES[task] + (len(PAIRS[task]) if len(PAIRS[task]) > 1 else 0)
 
 
+def mirrored(task, sees):
+    """Left and right exchanged, as (places, signs) for what is seen and for the orders: x[..., places] * signs. The two robots stand on both sides of the person, so a run seen in the mirror is
+    (nearly) another run; in training it counts too, with --mirror."""
+    x, m = lambda i: (i, -1.0), lambda i: (i, 1.0)                       # noqa: E731  one number with its sign changed, or as it is
+    two = lambda at: [x(at + 3), m(at + 4), m(at + 5), x(at), m(at + 1), m(at + 2)]                      # noqa: E731  two points: the other one, x the other way
+    order = [m(3), x(4), m(5), m(0), x(1), m(2), m(6)]                   # along, sideways, up of each hand; opening
+    if task == 'bib':                                                    # the outer four heights lie beside the grid of the body's view and say nothing: they stay
+        n, cloth = 14, lambda at: [*two(at), m(at + 6), m(at + 7)]       # noqa: E731  tips of the tabs, collar, caught
+        body = [x(1), x(0), m(3), m(2), *[m(k) for k in (4, 5, 9, 8, 7, 6, 10, 11)], m(12), m(13), x(14), m(15), m(16)]
+    else:
+        n, cloth = 28, lambda at: [q for k in range(6, -1, -1) for q in (x(at + 3 * k), m(at + 3 * k + 1), m(at + 3 * k + 2))] + [m(at + 21)]                       # noqa: E731  seven points of the front edge, gap
+        body = [q for k in range(11) for q in (m(3 * k), x(3 * k + 2), x(3 * k + 1))] + [m(33), m(34), m(35), m(36), m(37), x(38), m(39), m(40)]
+    all_ = [q for at in (0, n) for q in (*two(at), *cloth(at + 6))]
+    at = 2 * n
+    all_ += [m(at + 1), m(at), *[(at + 2 + i, k) for i, k in order], m(at + 9), m(at + 10), *[(at + 11 + i, k) for i, k in body]]
+    assert len(all_) == SENSES[task]
+    known = [m(k) for k in range(KNOWS)]
+    if task == 'bib':
+        known[11], known[12] = m(12), m(11)                              # the ways that the two tabs still have to go
+    rest = sees - len(all_)
+    all_ += [m(len(all_) + k) for k in range(rest - KNOWS * (rest >= KNOWS))]
+    all_ += [(len(all_) + i, k) for i, k in known] if rest >= KNOWS else []
+    return tuple((np.array([i for i, _ in q]), np.array([k for _, k in q], np.float32)) for q in (all_, order))
+
+
 class Lying:
     """How near the towel or blanket is to its place: the share of the target under it; before that, minus how far (m) its front edge still is from the target's near end; less for a covered head."""
 
