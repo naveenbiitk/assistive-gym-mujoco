@@ -83,6 +83,20 @@ PPO from real sizes against script: 157 better, 6 worse; planned posture: 143, 8
 
 So 14 good runs of PPO press harder than 10 N for a moment, one harder than 15 N. All three marks hold with the finer reading too: PPO better than the script (144 people against 7) and than the planned posture (131 against 9), and over 70 %. The numbers read at every step are the ones to quote; the final test reads that way for all methods.
 
+## When the arm's place is told wrong
+
+Every method is told the arm's place 2 cm wrong as a rule. Here 0, 2, 4 and 6 cm, in a direction drawn for each person, the same people each time: 100 used people (446000 to 446099), real sizes, 0.005 s, force read at every physics step, Nano. Practice, not a test.
+
+| good at 10 N / 15 N, % | 0 cm | 2 cm | 4 cm | 6 cm |
+|---|---|---|---|---|
+| **PPO from real sizes + rule** | **84 / 85** | **79 / 86** | **63 / 77** | **35 / 48** |
+| planned posture | 34 / 35 | 35 / 35 | 27 / 30 | 15 / 16 |
+| script + rule | 31 / 31 | 31 / 31 | 24 / 27 | 14 / 15 |
+
+- **2 cm costs PPO nothing that can be shown** (10 N: 6 people lost, 1 gained, p = 0.13). **4 cm costs 21 people at 10 N** (none gained, p < 0.0001) and 8 at 15 N; 6 cm costs more than half.
+- PPO stays ahead of the script and the planned posture at every error (p < 0.001 each), but over 15 N it presses 7, 6, 11 and 22 of 100; the script 1, 1, 1 and 9.
+- So whoever measures the arm on a real robot has to do it to about 2 cm. The network was trained with errors of 2 cm only; whether training with larger ones helps is not known.
+
 ## What this does not say
 
 - That learning beats scripts in general. The script and the planned posture were made at the coarse step.
