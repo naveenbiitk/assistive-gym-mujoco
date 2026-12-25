@@ -20,6 +20,7 @@ BEST = {                                                                # (task,
     ('sleeve on', 'follows'): dict(speed=0.1825, front=0.06367, past=0.2054, higher=-0.0004233, end=0.9872),      # card 433, at a physics step of 0.005 s
     ('blanket', 'follows, looks'): dict(speed=0.1749, taut=0.006974, lay=0.1711, spread=-0.07339, above=0.3092, before=0.07397),      # card 433
     ('towel', 'follows, looks'): dict(speed=0.05867, taut=0.005531, lay=0.2337, spread=-0.03927, above=0.1663, before=-0.009385, chin=0.05305),      # card 433
+    ('towel', 'follows, looks', 'chest'): dict(speed=0.1078, taut=0.06108, lay=0.2852, spread=-0.04945, above=0.1011, before=-0.02426, chin=0.091),      # card 433: the chest by itself, as the script has it since card 424
     ('sleeve off', 'follows'): dict(cuff=1.0, speed=0.07371, over=0.1229, high=0.1388),                  # card 433
     ('blanket', 'follows'): dict(speed=0.173, taut=0.0206, lay=0.335, spread=0.0322, above=0.0774, before=-0.00629),
     ('bib', 'fixed'): dict(speed=0.114, beside=0.125, high=0.115, behind=0.111, down=0.0332),

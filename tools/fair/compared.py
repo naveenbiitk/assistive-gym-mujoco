@@ -21,7 +21,7 @@ def main():
     print('| Task, body | Method | People | Good, 10 N | 15 N | Simple controller ahead, 10 N (95 %) | better, worse, p | ahead, 15 N (95 %) |\n|---|---|---:|---:|---:|---:|---|---:|')
     for f in a.files:
         R = [r for r in csv.DictReader(open(f)) if not r['start']]
-        ours = next(m for m in dict.fromkeys(r['method'] for r in R) if m.startswith('follows'))
+        ours = min((m for m in dict.fromkeys(r['method'] for r in R) if m.startswith('follows')), key=lambda m: '=' in m)      # the numbers of the repository, if they were run under their plain name
         g10, g15 = persons(R, 'good'), persons(R, 'good15')
         for m in sorted(g10, key=lambda m: -sum(v[0] for v in g10[m].values())):
             n = sum(v[1] for v in g10[m].values())
