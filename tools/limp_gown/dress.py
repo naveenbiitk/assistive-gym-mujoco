@@ -44,7 +44,7 @@ def physics(step):
     hands.STEP = limp.STEP = step
 
 
-ALONE = ('lay the arm down', 'set down', 'open the jaws', 'let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the limp arm goes to the lap and lies there
+ALONE = ('set down', 'open the jaws', 'let go', 'leave', 'rest', 'alone', 'sleeve let go')       # the limp arm lies on the lap
 
 
 CUSHION = 0.17                                               # m, half the lap cushion's width: under the limp arm only, as the gown's right back half catches on the corner of one that goes over both thighs
@@ -590,7 +590,7 @@ class ThreeHands(Hands):
             return False
         if self.fused:                                       # the jaws open round the hand, which then lies between them again
             self.jaws.closing = False
-            if not self.go('open the jaws', 3.5, until=lambda: self.jaws.goal > self.jaws.wide - 0.01):
+            if not self.go('open the jaws', 10.0, until=lambda: self.jaws.goal > self.jaws.wide - 0.01):
                 return False
             self.pace_to(self.mine['step'])
             self.fuse(False)
@@ -621,9 +621,9 @@ class ThreeHands(Hands):
         self.t.magnets()
         self.t.shorten()
         counts = out['all']
-        if self.stage in ALONE:                              # the limp arm comes to lie on the lap with the gown under it: its own weight there is shown apart, as in card #369, where nothing lay between
-            self.by_itself = max(self.by_itself, counts)
-            counts -= self.own_weight()
+        if self.stage in ALONE or self.stage == 'lay the arm down' and self.at[2] < self.lap()[2] + 0.15:
+            self.by_itself = max(self.by_itself, counts)     # the limp arm comes to lie on the lap, as before the dressing, now with the gown under it: its own weight is shown apart
+            counts = out['robot']                            # what a robot itself presses with counts to the end
         if counts > 10:                                      # how long the mark is passed, and what one part of the body feels then
             self.over += hands.STEP
             k, f = self.hardest_part()
@@ -632,13 +632,6 @@ class ThreeHands(Hands):
         if counts > self.worst[0]:
             self.worst = counts, self.stage, self.presses() if counts > 8 else ''
         return out
-
-    def own_weight(self):
-        """What the cloth presses with on the limp arm and on the lap cushion now (N)."""
-        m, d, n = self.m, self.d, self.d.ncon
-        here = np.isin(d.contact.geom[:n], [self.gu, self.gf, self.gh, self.gw, m.geom(PREFIX + 'cushion').id]).any(axis=1) & (d.contact.flex[:n] >= 0).any(axis=1) & (d.contact.efc_address[:n] >= 0)
-        a = d.contact.efc_address[:n][here]
-        return float(np.sqrt(d.efc_force[a] ** 2 + d.efc_force[a + 1] ** 2 + d.efc_force[a + 2] ** 2).sum()) if len(a) else 0.0
 
     def hardest_part(self):
         """The part of the body that cloth and tools press most now, and with how much in all (N); the neck ribbon's pull is not in it."""
@@ -726,7 +719,7 @@ class ThreeHands(Hands):
         else:
             self.held, self.end, self.loose, self.steps, self.hardest = -2.0, -2.0, -2.0, 0, 0.0
             self.why = 'the arm did not come up: ' + (self.light.why or 'no way')
-        t, self.low = self.t, dict.fromkeys(SIDES, 9.0)
+        t, self.low, self.hole = self.t, dict.fromkeys(SIDES, 9.0), dict.fromkeys(SIDES, 9.0)
         if t.gone and not self.why:
             self.damp_inside(True)
             self.pace_to(self.mine['dress_step'])
@@ -734,12 +727,13 @@ class ThreeHands(Hands):
                 if not self.go('alone', 0.5):
                     break
                 self.low = {s: min(self.low[s], up_the_arm(t.env, s)) for s in SIDES}
+                self.hole = {s: min(self.hole[s], up_the_arm(t.env, s, 'armhole')) for s in SIDES}
         self.after = {s: up_the_arm(t.env, s) for s in SIDES}
         return self
 
     def row(self):
         r, t = super().row(), self.t
-        r.update({k: round(float(v), 3) for k, v in t.row.items()}, locked=int(t.caught and not t.gave), tips_mm=round(1000 * t.tips_apart, 1), low_l=round(self.low['left'], 3), low_r=round(self.low['right'], 3),
+        r.update({k: round(float(v), 3) for k, v in t.row.items()}, locked=int(t.caught and not t.gave), tips_mm=round(1000 * t.tips_apart, 1), low_l=round(self.low['left'], 3), low_r=round(self.low['right'], 3), hole_l=round(self.hole['left'], 3), hole_r=round(self.hole['right'], 3),
                  after_l=round(self.after['left'], 3), after_r=round(self.after['right'], 3), magnet=round(t.magnet_n, 2), wide=t.wide, round_cm=round(200 * np.pi * t.arm_r, 1),
                  peak=self.worst[0], when=self.worst[1], what=self.worst[2], alone=self.by_itself, over10=round(self.over, 3), part=round(self.part[0], 1), part_of=self.part[1], tries=getattr(self, 'tries', 0), takes=getattr(self, 'takes', 0))
         s = {}

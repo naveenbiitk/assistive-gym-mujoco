@@ -17,7 +17,7 @@ from tools.cotton_gown.run import people, settings                              
 
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
-FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'after_l', 'after_r',
+FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'hole_l', 'hole_r', 'after_l', 'after_r',
           'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'stages', 'why', 'wall')
 
 
