@@ -445,7 +445,7 @@ def main():
         def _on_rollout_start(self):
             p = self.model.policy
             for x in [*p.mlp_extractor.policy_net.parameters(), *p.action_net.parameters(), p.log_std]:
-                x.requires_grad_(self.num_timesteps >= a.warm)
+                x.requires_grad_(a.adapt or self.num_timesteps >= a.warm)
             if a.twin:
                 p.even_spread()
             if a.most:
