@@ -198,7 +198,7 @@ def make(task, number, workers, n=0, **pay):
     return TwoHands(task, number, workers, n, **pay)
 
 
-def runner(pipe, number, first, task, workers, keep, tame, pay):
+def runner(pipe, number, first, task, workers, keep, keep_open, tame, pay):
     """One process with its own simulation. Gets (steps, policy, seed), gives back what it saw, did and got."""
     import mujoco
     assert mujoco.__version__ == '4.2.0', 'the simulation runs on MuJoCo ' + mujoco.__version__
@@ -206,7 +206,7 @@ def runner(pipe, number, first, task, workers, keep, tame, pay):
     sizes.finer(os.environ.get('ASSISTIVE_STEP'))                       # before any scene is built
     env = make(task, number, workers, first, **pay)
     sees, does = env.observation_space.shape[0], env.action_space.shape[0]
-    seen, new, chance, k = env.reset()[0], True, np.zeros(does), np.where(np.arange(does) < 6, keep, 0.0)
+    seen, new, chance, k = env.reset()[0], True, np.zeros(does), np.where(np.arange(does) < 6, keep, keep_open)
     pipe.send(seen)
     while (job := pipe.recv()) is not None:
         n, w, seed = job
@@ -268,6 +268,7 @@ def main():
     a.add_argument('--rollout', type=int, help='steps of all processes together before the policy changes; not given: 512 each')
     a.add_argument('--gamma', type=float, default=0.99)
     a.add_argument('--keep', type=float, default=0.0, help='how much of the last chance try (0 to 1) the next one keeps, so that the hands try longer moves; the opening of the hands stays white noise')
+    a.add_argument('--keep-open', type=float, default=0.0, help='two robots: the same for the opening of the hands; with --on-end it takes many orders in a row, which white noise hardly ever gives')
     a.add_argument('--gain', type=float, default=5.0, help='two robots: reward for a good end')
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
     a.add_argument('--ahead', type=float, default=0.0, help='two robots: this share of the practice runs begins with the hands part of the way along the script\'s path; the log counts only the others as good')
@@ -275,6 +276,7 @@ def main():
     a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
     a.add_argument('--hurry', type=float, default=0.005, help='two robots: cost of each step')
     a.add_argument('--mirror', action='store_true', help='two robots: every step also counts with left and right exchanged')
+    a.add_argument('--twin', action='store_true', help='two robots: a policy that is the same on both sides by its build (tools/ppo_two/twin.py), in place of --mirror')
     a.add_argument('--limit', type=float, default=10.0, help='two robots: over this force (N) a practice run ends; under the 10 N of the rule it teaches some distance from them')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
@@ -323,7 +325,7 @@ def main():
             space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
-                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.tame, pay), daemon=True).start()
+                mp.get_context('spawn').Process(target=runner, args=(there, i, first, a.task, a.workers, a.keep, a.keep_open, a.tame, pay), daemon=True).start()
                 there.close()
                 self.pipes.append(here)
             super().__init__(a.workers, space.observation_space, space.action_space)
@@ -376,7 +378,7 @@ def main():
             for t in range(n):
                 buffer.add(O[t].numpy(), A[t], R[t], N[t], V[t], L[t])
             buffer.compute_returns_and_advantage(last_values=last, dones=new)
-            env.obs_rms.update(S.reshape(-1, S.shape[-1]))
+            env.obs_rms.update(S.reshape(-1, S.shape[-1]) if not a.twin else np.concatenate([S.reshape(-1, S.shape[-1]), S.reshape(-1, S.shape[-1])[:, mirror[0][0]] * mirror[0][1]]))
             self._last_obs, self._last_episode_starts = even(np.stack(seen[:a.workers])).numpy(), new[:a.workers]
             self.num_timesteps += n * a.workers
             callback.num_timesteps = self.num_timesteps
@@ -404,6 +406,8 @@ def main():
             p = self.model.policy
             for x in [*p.mlp_extractor.policy_net.parameters(), *p.action_net.parameters(), p.log_std]:
                 x.requires_grad_(self.num_timesteps >= a.warm)
+            if a.twin:
+                p.even_spread()
             if a.most:
                 with torch.no_grad():
                     p.log_std[:6].clamp_(max=float(np.log(a.most)))
@@ -430,26 +434,30 @@ def main():
                 self.model.save(os.path.join(a.out, 'last_new.zip'))
                 os.replace(os.path.join(a.out, 'last_new.zip'), os.path.join(a.out, 'last.zip'))
 
+    if a.mirror or a.twin:
+        from tools.compare.rl_two import mirrored
+        mirror = mirrored(a.task, envs.observation_space.shape[0])
+    if a.twin:
+        from tools.ppo_two.twin import Twin, plain
+
     def learned(model):
         got = list(model.policy.optimizer.state.values())
         return int(got[0]['step']) if got else 0
 
     def weights(model, envs):
         net, act = model.policy.mlp_extractor.policy_net, model.policy.action_net
-        v = {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
+        v = plain(model.policy) if a.twin else {n: x.detach().cpu().numpy() for n, x in (('w0', net[0].weight), ('b0', net[0].bias), ('w1', net[2].weight), ('b1', net[2].bias), ('w2', act.weight), ('b2', act.bias))}
         n = len(envs.obs_rms.mean) - extra
         return dict(v, w0=v['w0'][:, :n], on_end=a.on_end, mean=envs.obs_rms.mean[:n].copy(), std=np.sqrt(envs.obs_rms.var + envs.epsilon)[:n])
 
-    model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart('MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
-                policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    model = Apart.load(last, envs, device='cpu', n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate) if again else Apart(Twin if a.twin else 'MlpPolicy', envs, n_steps=a.rollout // a.workers if a.rollout else 512, batch_size=a.batch, n_epochs=a.epochs, learning_rate=a.rate, gamma=a.gamma, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
+                policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7, **(dict(mirror=mirror) if a.twin else {})))
     model.target_kl = a.brake
     if a.mirror:
         from stable_baselines3.common.buffers import RolloutBuffer
-        from tools.compare.rl_two import mirrored
-        mirror = mirrored(a.task, envs.observation_space.shape[0])
         model.rollout_buffer = RolloutBuffer(model.n_steps, model.observation_space, model.action_space, device='cpu', gamma=model.gamma, gae_lambda=model.gae_lambda, n_envs=2 * a.workers)
     if extra:                                                                                             # the policy never uses them
-        first_layer = model.policy.mlp_extractor.policy_net[0].weight
+        first_layer = model.policy.mlp_extractor.policy_net.net[0].weight if a.twin else model.policy.mlp_extractor.policy_net[0].weight
         with torch.no_grad():
             first_layer[:, -extra:] = 0
         first_layer.register_hook(lambda g: torch.cat([g[:, :-extra], torch.zeros_like(g[:, -extra:])], 1))
