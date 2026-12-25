@@ -174,10 +174,11 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005, limit=HARD):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005, limit=HARD, soft=False):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
         self.ahead, self.helped, self.knows, self.press, self.hurry, self.limit = ahead, 0, knows, press, hurry, limit
+        self.soft = soft
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task) + KNOWS * knows,), np.float32)
         import tools.bib_place.scene as bib
@@ -242,6 +243,15 @@ class TwoHands(gym.Env):
             self.known = np.r_[s.now / 10, s.peak['cloth'] / 10, now, [s.peak.get(k, 0) / v[2] for k, v in TOUCH.items()], self.at, self.near.ways, self.steps / 100, float(getattr(s, 'caught', False))].clip(-3, 3).astype(np.float32)
         return np.concatenate([seen, self.known])
 
+    def nearly(self, good):
+        """The end counts 1 where the task's own rule calls it good, else 0. ``soft``, for training only: half of that, and half by how near it came: from 70 to 95 % covered, less for a head that is covered at the end or was on
+        the way. So 88 % covered is worth more than 75 %, though neither is good."""
+        if not self.soft or self.task == 'bib' or self.row is None or self.row['error']:
+            return float(good)
+        r = self.row
+        cover, head = float(r['target_min'] if 'target_min' in r else r['cover_min']), max(float(r['head_after']), float(r['head_max']) - 0.08)
+        return 0.5 * good + 0.5 * float(np.clip((cover - 0.7) / 0.25, 0, 1) * np.clip(1 - head / 0.1, 0, 1))
+
     def _whole(self):
         task, cond, t, run = parts(self.pair)
         (*who, way), = job_of(task, cond, t, self.person)
@@ -290,7 +300,8 @@ class TwoHands(gym.Env):
             at, f = self.near.now(), s.forces
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
-        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - self.hurry + self.gain * good - self.loss * (hard or self.firm and over and not good)
+        near = self.nearly(good) if over and not hard else 0.0
+        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - self.hurry + self.gain * near - self.loss * (1.0 if hard else (1 - near) * self.firm * over)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
         if self.pose is not None and (over or hard):

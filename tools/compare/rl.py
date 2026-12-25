@@ -279,6 +279,7 @@ def main():
     a.add_argument('--twin', action='store_true', help='two robots: a policy that is the same on both sides by its build (tools/ppo_two/twin.py), in place of --mirror')
     a.add_argument('--limit', type=float, default=10.0, help='two robots: over this force (N) a practice run ends; under the 10 N of the rule it teaches some distance from them')
     a.add_argument('--firm', action='store_true', help='two robots: opening the hands too soon costs as much as pressing')
+    a.add_argument('--soft', action='store_true', help='two robots, blanket and towel: the reward for the end also counts how near the run came to a good one')
     a.add_argument('--strict', action='store_true', help='two robots: firm, and whatever the rule of the task forbids ends the run, not only 10 N')
     a.add_argument('--brake', type=float, help='no further learning from a round once the policy has moved this far (KL divergence)')
     a.add_argument('--rate', type=float, default=3e-4, help='learning rate')
@@ -323,7 +324,7 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit) if a.task in TWO else {}
+            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit, soft=a.soft) if a.task in TWO else {}
             space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
