@@ -16,8 +16,8 @@ from tools.gown.robots import DAMP, JOINTS, LINKS, N, SPEED, STIFF, ArmDresser a
 
 GRIPPER, GRIPPER_KG = 0.12, 0.45                             # m, kg: what stands between flange and stem
 TORQUE = [40.0, 40.0, 20.0, 20.0, 6.0, 6.0, 4.0]             # N m, the most a joint may push: half or less of what the real arm can (80, 80, 40, 40, 9, 9, 9)
-STAND = ((0.75, 1.25), (-1.0, 0.5), (0.55, 1.05), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
-WAY = dict(clear=0.10, tries=60, keep=0.3)                    # keep: how firmly the joint left over follows the plan
+STAND = ((0.75, 1.45), (-1.1, 0.4), (0.55, 1.15), 1.2)      # m: how far to the side, before (-) or behind the shoulders, how high; rad that the arm may be turned away
+WAY = dict(clear=0.10, tries=60, keep=0.3, enough=1.0)                    # keep: how firmly the joint left over follows the plan; enough: with less than this score it goes on looking, up to six times as long
 
 
 def arm_spec():
@@ -170,8 +170,9 @@ class ArmDresser(Dresser):
         order = (range(mid, len(way)), range(mid - 1, -1, -1))
         xs, ys, zs, away = STAND
         most, count = np.full(7, 0.2), 0
-        for _ in range(int(40 * self.armway['tries'])):
-            if count >= self.armway['tries'] and best is not None or count >= 4 * self.armway['tries']:
+        for k in range(int(240 * self.armway['tries'])):
+            fair = best is not None and best[0] > self.armway['enough']
+            if fair and (count >= self.armway['tries'] or k >= 40 * self.armway['tries']) or count >= 6 * self.armway['tries']:
                 break
             p = np.array([UP[s] * rng.uniform(*xs), rng.uniform(*ys), rng.uniform(*zs)])
             yaw = np.arctan2(*(way[mid][0] - p)[[1, 0]]) + rng.uniform(-away, away)
@@ -205,7 +206,7 @@ class ArmDresser(Dresser):
             else:
                 score = min(room, 0.12) / 0.12 + 0.5 * min(margin, 0.3) / 0.3 - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
                 if best is None or score > best[0]:
-                    best = (score, p, R, first, dict(room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count), (goals, plan))
+                    best = (score, p, R, first, dict(score=round(score, 2), room=round(room, 3), miss=round(miss, 3), bend=round(bend, 3), margin=round(margin, 2), stand=p.round(2).tolist(), tried=count), (goals, plan))
                 if score > 1.45:
                     break
         if best is None:
