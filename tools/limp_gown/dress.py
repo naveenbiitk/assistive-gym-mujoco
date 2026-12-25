@@ -393,7 +393,7 @@ class ThreeHands(Hands):
         mine = {k: way.pop(k, v) for k, v in MINE.items()}
         self.gownway = {k[2:]: way.pop(k) for k in list(way) if k.startswith('g_')}
         self.worst, self.by_itself, self.fused = (0.0, '', ''), 0.0, False
-        self.damped, self.first, self.thought = False, (0, 0, 0), (0, 0, 0)
+        self.higher, self.damped, self.first, self.thought = 0.0, False, (0, 0, 0), (0, 0, 0)
         self.mine, self.asked, self.ready, self.holds = mine, dict(way, **mine), False, False
         physics(mine['step'])
         super().__init__(who, watch, **dict(dict(wrong=0.02, **{k: mine[k] for k in ('straight', 'below', 'raise_to', 'long')}), **way))
@@ -586,6 +586,13 @@ class ThreeHands(Hands):
                 return self.pressed > most or old is not None and old()
             if self.pressed > most:
                 return True
+        if name in ('come', 'take the hand') and slim is not None:      # where the open hand itself presses, on the lap cushion or the armrest, it goes up a little
+            asked = slim
+
+            def slim(u):
+                x, *R = asked(u)
+                self.higher = float(np.clip(self.higher + (0.05 if self.now['robot'] > 2 else -0.005) * hands.STEP, 0, 0.03))
+                return (x + [0, 0, self.higher], *R)
         return super().go(name, seconds, slim, clamp, until)
 
     def with_arm(self, x0, R0):
@@ -629,7 +636,26 @@ class ThreeHands(Hands):
             x0 = self.at.copy()
             if not self.go('come', max(1.5, self.mine['back'] / 0.15), lambda u: (x0 + u * (self.near - x0), self.R), self.riding):
                 return False
-        return super().grasp()
+        w, side = self.way, lambda a: 0.01 * (a[0] * self.R[:, 0] + a[1] * hands.cross(self.R[:, 0], ahead(self.R, self.jaws.want)))
+        self.jaws.bend(self.m, w['weak'])                    # as card #369's from here on, but the jaws are open again before the next try, and the hand is looked for below its place too, before the corners
+        for self.tries, a in enumerate(((0, 0), (0, -2), (2, 0), (-2, 0), (0, 2), (0, -3.5), (2.5, -2.5), (-2.5, -2.5), (2.5, 2.5), (-2.5, 2.5)), 1):
+            aside = side(a)
+            self.planned = self.jaws.want if self.tries == 1 else self.planned
+            if not self.go('take the hand', 1.2, lambda u: (self.seen()[3] + aside + [0, 0, w['rise']] - 0.12 * (1 - u) * ahead(self.R, self.jaws.want), self.R), self.riding):      # noqa: B023
+                return False
+            self.jaws.closing, self.jaws.hard = True, w['first']
+            if not self.go('take the hand', 2.0, lambda u: (self.seen()[3] + aside + [0, 0, w['rise']], self.R), self.riding, until=lambda: self.aim() or self.jaws.locked):      # noqa: B023
+                return False
+            if self.jaws.on_hand(self.d) and norm(self.arm()[3] - self.slim_at()[0]) < 0.02:
+                self.jaws.bend(self.m, slim.LOCK)
+                return True
+            self.jaws.closing, x = False, self.at.copy()
+            if not self.go('take the hand', 1.0, lambda u: (x - 0.12 * u * ahead(self.R, self.jaws.want), self.R), self.riding):      # noqa: B023
+                return False
+            if not self.go('take the hand', 3.0, lambda u: (x - 0.12 * ahead(self.R, self.jaws.want), self.R), self.riding, until=lambda: self.jaws.goal > self.jaws.wide - 0.02):      # noqa: B023
+                return False
+        self.why = 'hand not caught'
+        return False
 
     def draw(self):
         self.rides = False
