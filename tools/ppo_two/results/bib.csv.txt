@@ -1,0 +1,16 @@
+[
+ {
+  "time": "2026-12-25 11:37:47 +0000",
+  "commit": "614c6958a9708462ddd5d07bab80dfef77157f20",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "bib",
+  "methods": "script;follows;rl=tools/ppo_two/policies/bib.npz",
+  "people": "544000-544099",
+  "rows_before": 0
+ }
+]

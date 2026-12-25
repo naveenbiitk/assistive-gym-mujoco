@@ -284,7 +284,6 @@ def episode(job, watch=None):
     t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
     try:
         u = scene(robot, cond)
-        u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
         if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
             u.sleeve.hold_again()
         u.told_wrong = None                                             # the robot's error from the last run too: else the sleeve goes on differently for every method and order of runs (card 414)
