@@ -115,7 +115,7 @@ class Lying:
 
 class Sitting:
     """How near the bib is to its place. Its straps end in two stiff tabs with magnets that catch each other behind the neck: minus the way (m, half the mean of the two and half the longer one, so that no strap is left behind) that the tabs' tips still have to go
-    round the head, out beside it, back past the neck and in again until they meet, and how far they are too low (on the shoulders, under 5 cm above the neck's middle); caught, it is 0. Before a tip is beside the head, going back counts only up to 5 cm in front of the face. In the end the share of the chest that is covered, less for a covered face."""
+    round the head, out beside it, back past the neck and in again until they meet, and how far they are too low (on the shoulders, under 5 cm above the neck's middle); behind the neck the last 24 cm between them count three times more; caught, it is 0. Before a tip is beside the head, going back counts only up to 5 cm in front of the face. In the end the share of the chest that is covered, less for a covered face."""
 
     def __init__(self, scene):
         v = scene.view
@@ -139,7 +139,7 @@ class Sitting:
             past = past and y >= back
         self.ways = tuple(out)
         together = float(np.linalg.norm(tips[1] - tips[0])) / 2 if past else 0.0
-        return -max(sum(out) / 4 + max(out) / 2, together) - 0.1
+        return -max(sum(out) / 4 + max(out) / 2, together) - 0.1 - 3 * (min(together, 0.12) if past else 0.12)
 
     def end(self, r, at):
         return min(0.0, max(at, self.now())) + r['cover_min'] - r['face_max']
@@ -148,10 +148,10 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
-        self.ahead, self.helped, self.knows, self.press = ahead, 0, knows, press
+        self.ahead, self.helped, self.knows, self.press, self.hurry = ahead, 0, knows, press, hurry
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task) + KNOWS * knows,), np.float32)
         import tools.bib_place.scene as bib
@@ -263,7 +263,7 @@ class TwoHands(gym.Env):
             at, f = self.near.now(), s.forces
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
-        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - 0.005 + self.gain * good - self.loss * (hard or self.firm and over and not good)
+        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - self.hurry + self.gain * good - self.loss * (hard or self.firm and over and not good)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
         if self.pose is not None and (over or hard):
