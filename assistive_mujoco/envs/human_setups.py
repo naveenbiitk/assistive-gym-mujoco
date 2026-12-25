@@ -197,6 +197,7 @@ class BedSettler:
         for g in contact.contact_geoms(model):
             if model.geom(g).name.startswith(human_mod.PREFIX):
                 model.geom_solref[g] = SETTLE_SELF_SOLREF
+        model.pair_solref[:] = SETTLE_SELF_SOLREF                   # the person's own chest and upper arm (card #453)
         return model
 
     def settle(self, noise: np.ndarray, limit_scale: float = 1.0, steps: int = SETTLE_STEPS,
