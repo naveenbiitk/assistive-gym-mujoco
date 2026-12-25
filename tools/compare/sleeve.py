@@ -46,6 +46,20 @@ def way_with(text):
     return '|'.join([base, *('%s=%s' % k for k in v.items())])
 
 
+THIN = 30.0                                                             # cm round the upper arm; card 447: below it the script 'way' does better than both first trainings of PPO, above it worse
+
+
+def round_cm(u):
+    """How thick the upper arm is, round it: what every method is told, and what a nurse can measure with a tape."""
+    from tools.tuned_script.run import arm_radius
+    return 200 * np.pi * arm_radius(u)
+
+
+def by_size(net, cm):
+    """The method for an arm of this thickness; ``net``: the network's file, with its rule behind it."""
+    return 'way' if cm < THIN else 'rl=' + net
+
+
 def method(name, u, way, person, robot=''):
     if name in SCRIPTS or name.startswith('script|'):
         return teacher_with(u, HAND, way, person)
@@ -71,6 +85,10 @@ def method(name, u, way, person, robot=''):
     if name.partition('|')[0] == 'way':                                 # card 434
         from tools.compare.by_way import ByWay
         return ByWay(u, person, name.partition('|')[2], WRONG)
+    if name.startswith('by size='):                                     # card 447: the script on thin arms, the network on thick ones
+        name = by_size(name[8:], round_cm(u))
+        if name == 'way':
+            return method(name, u, way, person, robot)
     if name.startswith('rl='):
         from tools.compare.rl import Policy
         return Policy(name[3:], u, person, way, robot)
