@@ -63,11 +63,11 @@ At 15 N the same five rows are, script, rule, watcher: 119, 128, 130; 50, 51, 53
 
 - **Can:** in this simulation, a rule that slows any part of the robot near the person takes the sleeve off within 10 N for 92 instead of 87 % of new people and takes the people whom the robot itself presses over 10 N from 35 to 1 of 585. A more careful watcher adds nothing to that.
 - **Can:** what is left in sleeve off is the cloth and the sleeve that stays on: 48 of the 49 misses with the rule. The robot's arm is 1.
-- **Cannot:** that it is safe for a person. One person still got 38 N. Forces are read ten times a second, a shorter peak is not seen.
+- **Cannot:** that it is safe for a person. One person still got 38 N. The test reads forces ten times a second, as every card until then. Read at every physics step (since 877ac6c on `card-389-final`), 95 used people give the same counts at 10 N for all three (77, 80, 83), and one fewer at 15 N for script and rule.
 - **Cannot:** anything for real fabric (cards 395, 408), or a rate for real body sizes: 40 used people are practice.
 - **A robot that stands against the person from the start is not repaired by either.** Nobody of these 585 was such a case, but 1 of 141 and at least 8 of 572 in two older blocks were (11 to 27 N before the robot moves, nearly all Jaco with the arm low). That is luck of this block: the same command shows them in the older ones. With such people both rates would be about a point lower.
 
-**Tries:** about 850 practice runs of the older version (branch `card-426-watch-the-arm`), 1,310 of this one, 540 of them watched. The test ran once. Afterwards one person of it (561143) was run again to see why the robot presses there. Not reviewed by another agent yet.
+**Tries:** about 850 practice runs of the older version (branch `card-426-watch-the-arm`), 1,620 of this one, 640 of them watched, 300 of the 1,620 after the test for the finer reading of the forces. The test ran once. Afterwards one person of it (561143) was run again to see why the robot presses there. Not reviewed by another agent yet.
 
 **A touch sense** (the card's second point) is not built: with the rule 1 person of 585 is left whom the arm presses, so no test of ours could show its worth.
 
