@@ -80,5 +80,6 @@ def test_the_last_points_turn_with_the_upper_arm():
     assert np.allclose(last(105, 0)[1], last(105, 2, 1)[1]) and not np.allclose(last(105, 0)[1], last(105, 2)[1])      # bent more: only left alone with straighter=1
     assert np.allclose(last(60, 2)[1], last(60, 2, 1)[1])
     from tools.compare.by_way import BOTH, numbers                      # by the elbow: the one path or the other, whole (card 467)
-    assert np.allclose(last(60, None)[1], last(60, 2)[1]) and np.allclose(last(105, None)[1], last(105, 0, **numbers(BOTH))[1])
-    assert not np.allclose(last(60, None)[1], last(60, 0, **numbers(BOTH))[1])
+    for bend in (60, 76, 78, 90, 105):
+        turned, both = last(bend, 2)[1], last(bend, 0, **numbers(BOTH))[1]
+        assert not np.allclose(turned, both) and np.allclose(last(bend, None)[1], turned if bend < 77 else both), bend
