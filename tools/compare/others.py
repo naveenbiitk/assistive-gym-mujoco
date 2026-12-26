@@ -48,6 +48,10 @@ TAIL = "tail=(3.0,{'drop':0.10,'behind':1.0,'ahead':0.10,'feel':5.0})|retry=3|mo
 #: by a hand that holds 5 N while the cloth creeps along (``slow_pull``).
 LIFTS = 'script, lifts'
 LIFT = "late=(1,{'high':0.42,'more':1.5},3)|soon=('stuck','tail')"
+#: Card 472, sleeve off, usual body: the same way, against single hard presses. The slow-down rule knows the joints' limits (``limits``), the first move ends when it feels 4 N (``ends``), the hand waits for the right moment with every arm that
+#: trembles, before the first move too (``sees``, ``moment``), and a pull comes to its speed in 1 s (``soft``).
+SOFTLY = 'script, softly'
+SOFT = "limits=True|sees=0.005|moment='both'|ends=(4.0,0.5,1)|soft=10"
 MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 
@@ -89,6 +93,8 @@ def split(task, name, cond=''):
         return split(task, '|'.join([BOTH, TAIL] + ([change] if change else [])), cond)
     if base == LIFTS and task == 'sleeve off':
         return split(task, '|'.join([ENDS, LIFT] + ([change] if change else [])), cond)
+    if base == SOFTLY and task == 'sleeve off':
+        return split(task, '|'.join([LIFTS, SOFT] + ([change] if change else [])), cond)
     if base == YIELDS and task == 'sleeve off':
         from tools.classic.numbers import YIELDS_BOTH
         return 'gives way', '|'.join(x for x in (YIELDS_BOTH, rule(change)) if x), ''
@@ -102,7 +108,7 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS, YIELDS} if task == 'sleeve off' else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS, SOFTLY, YIELDS} if task == 'sleeve off' else ())}
     for m in methods:
         assert (m.partition('|')[0] in ways or m.startswith(IDEAL) and task == 'sleeve off' or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
