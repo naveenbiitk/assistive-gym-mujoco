@@ -90,7 +90,8 @@ So the choice forgives errors of about 10 degrees. This counts only the wrong ch
 - **Real sizes with moist skin are not tested here.** On used people both scripts were weak there (card 462).
 - **The robot knew the bend of the elbow exactly.** The arm is told 2 cm wrong, but shoulder, elbow and wrist by the same shift, so the angle stays right. What an error would cost is worked out below, not run.
 - The networks for copying and Diffusion Policy in sleeve on learned from `way` before both changes, not from this script.
-- In the test of the final plan the script of the plan is what Naveen decides. Nothing in `final_plan.json` was changed here.
+
+**Naveen decided on 26 December that this script replaces `way|turns=2|straighter=1` in the plan of the final test** (`tools/compare/final_plan.json`, still a draft; nothing of that test has been run). "Script of the plan" on this page is the one before that decision.
 
 Rows: `results/by_elbow/test_*.csv`, the check and the practice before it `results/by_elbow/used_*.csv`. Code of the test: 7911bbe.
 
