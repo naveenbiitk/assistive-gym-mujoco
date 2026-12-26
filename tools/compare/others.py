@@ -73,7 +73,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith(('net=', 'rl=')) and task != 'sleeve off' or m.startswith(('rl=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -155,6 +155,9 @@ def episode(job):
         if name.startswith('net='):                                     # a trained network moves the hands (two_hands.py), with the script's cloth and senses
             from tools.compare.two_hands import Pilot
             way, pilot = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
+        if name.startswith('rl='):                                      # learned by trial and error (rl_two.py)
+            from tools.compare.rl_two import Policy
+            way, pilot = t['methods']['script'], dict(pilot=Policy(name[3:], (task + ' ' + cond).strip()))
         r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more), **pilot)
     row = dict(arm_mm=r.get('size_mm', ''), raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
                cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))
