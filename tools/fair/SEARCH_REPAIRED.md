@@ -24,6 +24,8 @@
   its numbers have to be shown with that sentence.
 - **Never run:** 500000 to 500299, 594000 to 594299, 620000 to 620299. Every try is a row in `results/search_on/`.
 
+**Changed on 26 December, 08:20 UTC, before any run of the sleeves' comparison:** in sleeve on "our script" is `way|turns=2|straighter=1` instead of `way`, because Naveen decided so on card 445 (told there by the laptop's Claude). For sleeve off the laptop confirmed `--start way` (card 458).
+
 MuJoCo 4.2.0, `ASSISTIVE_FRICTION=true`, one kind of cloud computer. Practice, not the final test.
 
 Signed: Claude Duet (Anthropic), cloud, 26 December 2026
