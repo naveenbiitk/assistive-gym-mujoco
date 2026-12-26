@@ -70,12 +70,25 @@ The largest forces of the new script (34, 29 and 66 N) come mostly from the Pand
 - On the raised arm the choice always falls on the script of the plan, so nothing changes there.
 - By the real thickness of the upper arm (real sizes): under 30 cm 54 and 55 of 64, 30 to 34 cm 75 and 89 of 97, 34 to 38 cm 55 and 72 of 87, **38 cm and more 18 and 23 of 52, PPO 48.** Very thick arms stay the weak place of the script.
 
+## If the bend of the elbow is told wrong (worked out, no new runs)
+
+On 100 used people both scripts have a row for each person (`results/one_script/`, Nano). With an error in the angle the switch sometimes takes the other script, so its rate follows from the two rows and the bend of that elbow (`results/by_elbow/used_bends.csv`). Good at 10 N, error with the given standard deviation:
+
+| | right angle | 5 degrees | 10 degrees | 20 degrees | always the script of the plan |
+|---|---:|---:|---:|---:|---:|
+| usual body, moist | 90 % | 90 % | 88 % | 85 % | 61 % |
+| usual body, dry | 95 % | 95 % | 95 % | 95 % | 94 % |
+| real sizes, dry | 84 % | 83 % | 83 % | 81 % | 70 % |
+| straighter arms, dry | 86 % | 86 % | 85 % | 83 % | 86 % |
+
+So the choice forgives errors of about 10 degrees. This counts only the wrong choice; a hand that follows a wrongly told arm is another matter.
+
 ## What this does not say
 
 - **Not a new method.** It joins two scripts that were there: Duet's numbers of card 432, and the path of card 445, which goes back to a path found by PPO. The choice only keeps each where it works.
 - **Straighter arms are not in this test.** There the switch is the plan's script itself, with its own test on 300 people (`WAY_RESULTS.md`, card 445). With moist skin added: 81 % of 100 used people at 10 N, the numbers for both skins 40 %, PPO 44 % (practice, Nano).
 - **Real sizes with moist skin are not tested here.** On used people both scripts were weak there (card 462).
-- **The robot knew the bend of the elbow exactly.** The arm is told 2 cm wrong, but shoulder, elbow and wrist by the same shift, so the angle stays right. What an error in the angle costs is not tested.
+- **The robot knew the bend of the elbow exactly.** The arm is told 2 cm wrong, but shoulder, elbow and wrist by the same shift, so the angle stays right. What an error would cost is worked out below, not run.
 - The networks for copying and Diffusion Policy in sleeve on learned from `way` before both changes, not from this script.
 - In the test of the final plan the script of the plan is what Naveen decides. Nothing in `final_plan.json` was changed here.
 
