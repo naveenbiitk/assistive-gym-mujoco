@@ -12,7 +12,7 @@ With a gown that presses less and gentler tools, ideal hands get the whole gown 
 | what the robot adds | 8 (9) | 18 (19) |
 | the robot's push **and** the hardest pressed part of the body (**chosen for the gown**) | 8 (9) | 16 (19) |
 
-**With three robot arms, on 60 new people, tested once: 30 good at 10 N, 37 at 15 N** by the count that Naveen chose; two of four marks met ([what came out](#what-came-out)).
+**With three robot arms, on 60 new people, tested once: 30 good at 10 N, 37 at 15 N** by the count that Naveen chose, 15 (28) by the present rule with tools set for it; two of four marks met ([what came out](#what-came-out)).
 
 The card goes on to robot arms and a test only if at least 12 are good. By the present rule that is not reached at 10 N, though six more people miss it by less than 1 N; by the two others it is. 
 
@@ -131,10 +131,12 @@ The same 60 people, counted in each way:
 
 | good at 10 N (15 N), of 60 | tools go by their wrists' force | tools go by all presses |
 |---|---:|---:|
-| the robot's push and the hardest part (**chosen for the gown**) | **30 (37)** | running |
-| the robot's push alone | 31 (38) | running |
-| all presses added up (the present rule) | 0 (17) | running |
-| on, closed and up 10 s later, whatever the force | 44 | running |
+| the robot's push and the hardest part (**chosen for the gown**) | **30 (37)** | 25 (29) |
+| the robot's push alone | 31 (38) | 26 (29) |
+| all presses added up (the present rule) | 0 (17) | 15 (28) |
+| on, closed and up 10 s later, whatever the force | 44 | 34 |
+
+The second column is a second run of the same 60 people ([results/card442/test_present_rule.csv](results/card442/test_present_rule.csv)), only so that the present rule gets its fairest number. A gown that rests on the person, up and with nobody touching it, counts 5.9 to 13.8 N by the present rule in the first column, while no part of the body feels more than 3.8 N.
 
 By group at 10 N (15 N), of 12 each: stiff shoulder 8 (9), elbow stays bent 7 (10), usual 7 (8), spasms 6 (8), **thick arms 2 (2)**.
 
@@ -149,9 +151,9 @@ Why the other 30 are not good:
 | 12 | on, closed and up, but over 10 N: the gown's pull or one pressed part (8, 10.4 to 19 N), or the slim hand or the chair (4) |
 | 2 | on, closed and within 10 N, but the limp arm was raised to 95 and 96 degrees |
 
-**Largest forces:** the slim hand's bars pressed the lap cushion with 100 N once, while the limp arm was lifted, and with 19 and 24 N on two others, while its jaws opened or reached for the hand; the armrest pressed the upper arm with 23 N once as the hand let go. The gown itself pressed one part with at most 19 N where it went on (a thigh) and 23 N on a forearm where the sleeves did not go up; the tools pushed with at most 13 N.
+**Largest forces:** the slim hand's bars pressed the lap cushion with 100 N once, while the limp arm was lifted, and with 19 and 24 N on two others, while its jaws opened or reached for the hand; the armrest pressed the upper arm with 23 N once as the hand let go; the hoops' tools touched two people with 12 and 14 N. The gown itself pressed one part with at most 19 N where it went on (a thigh) and 23 N on a forearm where the sleeves did not go up; the tools pushed with at most 13 N.
 
-**So the gown is no longer what fails most.** In 14 of the 30 the robots did not reach, did not catch the hand, raised the arm too high, or pressed the cushion or the arm against the chair: that is the next work, not the cloth.
+**So the gown is no longer what fails most.** In 14 of the 30 the robots did not reach, did not catch the hand, raised the arm too high, or pressed the cushion or the arm against the chair: that is the next work, not the cloth (hub card #469).
 
 ## What this does not show
 
