@@ -1,0 +1,51 @@
+task,change,person,scene,counted,good,good_own_limit,force_n,reached,error,seconds,cloth_friction,cloth_kg,edge_d,bend_n_per_m,time_step
+sleeve off,base,421000,Baxter/same,1,1,1,2.08,0,,14.7,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421001,Jaco/low,1,1,1,1.57,0,,15.9,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421002,PR2/bent,1,1,1,0.74,0,,12.1,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421003,Panda/bent and low,0,1,1,1.94,0,,27.8,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421004,Sawyer/same,1,1,1,2.4,0,,11.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421005,Baxter/low,0,0,0,31.89,0,,14.0,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421006,Jaco/bent,1,1,1,0.84,0,,18.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421007,PR2/bent and low,1,1,1,6.73,0,,13.1,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421008,Panda/same,1,1,1,7.86,0,,19.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421009,Sawyer/low,1,1,1,6.76,0,,19.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421010,Baxter/bent,1,0,0,11.25,0,,12.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421011,Jaco/bent and low,1,1,1,2.41,0,,12.1,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421012,PR2/same,1,1,1,0.75,0,,19.0,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421013,Panda/low,1,1,1,1.55,0,,14.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421014,Sawyer/bent,1,1,1,1.3,0,,12.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421015,Baxter/bent and low,1,1,1,1.51,0,,11.8,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421016,Jaco/same,1,1,1,2.54,0,,10.9,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421017,PR2/low,1,1,1,3.13,0,,14.5,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421018,Panda/bent,0,1,1,3.12,0,,16.0,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421019,Sawyer/bent and low,1,1,1,1.85,0,,13.5,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421020,Baxter/same,1,1,1,2.17,0,,14.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421021,Jaco/low,1,0,0,35.1,0,,16.3,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421022,PR2/bent,1,1,1,1.94,0,,12.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421023,Panda/bent and low,1,1,1,1.82,0,,17.3,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421024,Sawyer/same,1,1,1,2.59,0,,12.5,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421025,Baxter/low,1,1,1,8.12,0,,13.8,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421026,Jaco/bent,1,1,1,1.88,0,,11.8,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421027,PR2/bent and low,1,1,1,9.65,0,,15.0,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421028,Panda/same,1,1,1,2.6,0,,12.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421029,Sawyer/low,1,1,1,1.32,0,,16.7,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421030,Baxter/bent,1,1,1,1.12,0,,17.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421031,Jaco/bent and low,1,1,1,1.89,0,,17.7,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421032,PR2/same,1,1,1,2.51,0,,18.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421033,Panda/low,0,1,1,4.63,0,,18.7,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421034,Sawyer/bent,1,1,1,9.96,0,,18.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421035,Baxter/bent and low,1,1,1,7.03,0,,13.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421036,Jaco/same,1,1,1,2.5,0,,11.3,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421037,PR2/low,1,1,1,2.47,0,,22.5,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421038,Panda/bent,1,0,0,11.36,0,,30.5,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421039,Sawyer/bent and low,1,1,1,1.72,0,,16.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421040,Baxter/same,1,1,1,1.42,0,,14.0,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421041,Jaco/low,1,1,1,1.63,0,,15.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421042,PR2/bent,1,1,1,3.16,0,,12.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421043,Panda/bent and low,1,1,1,9.77,0,,13.6,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421044,Sawyer/same,1,1,1,7.81,0,,18.4,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421045,Baxter/low,1,1,1,1.47,0,,12.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421046,Jaco/bent,1,1,1,2.3,0,,12.2,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421047,PR2/bent and low,1,1,1,2.03,0,,14.1,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421048,Panda/same,1,1,1,2.29,0,,11.1,0.39,0.03322,0.99,0.5,0.01
+sleeve off,base,421049,Sawyer/low,1,1,1,7.58,0,,21.1,0.39,0.03322,0.99,0.5,0.01
