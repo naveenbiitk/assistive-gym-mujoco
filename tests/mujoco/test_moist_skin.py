@@ -60,3 +60,41 @@ def test_a_sleeve_that_sticks_at_the_elbow_is_brought_round_it(monkeypatch):
     monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
     old, new = (one(('sleeve off', 'Panda', 'low', m + '|slow=0.03', 585028)) for m in ('script', 'script, both skins'))
     assert not old['good'] and new['good']
+
+
+def test_the_shoulder_end_goes_round_the_elbow_too(monkeypatch):
+    """Card 454, the Jaco and an arm that hangs low (used person 660126), moist skin, a physics step of 0.005 s: the cuff alone pulls the sleeve tight over the elbow and leaves it on; with the shoulder end brought round first it comes off, with less than 10 N. (A person for whom this also holds when the hand's speed changes by one part in 30,000: the one before, 598408, came out differently on another machine.)"""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.compare.others import split
+    from tools.compare.run import one
+    from tools.sleeve_off import run
+    from tools.sleeve_off.grip import TwoGripSleeve
+    for k, v in dict(ASSISTIVE_FRICTION='true', ASSISTIVE_MORE='|friction=0.65', ASSISTIVE_START='', ASSISTIVE_STEP='').items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(TwoGripSleeve, 'SKIN', None)
+    monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
+    monkeypatch.setattr(DressingEnv, 'TIME_STEP', 0.005)
+    monkeypatch.setattr(DressingEnv, 'N_SUBSTEPS', 20)
+    monkeypatch.setattr(run, '_SCENES', {})                              # scenes of this physics step, not kept for the next test
+    assert 'friction' not in split('sleeve off', 'script, both ends')[2]
+    old, new = (one(('sleeve off', 'Jaco', 'low', m + '|slow=0.03', 660126)) for m in ('script, both skins', 'script, both ends'))
+    assert not old['good'] and new['good']
+
+
+def test_a_slow_pull_lifts_the_cuff_when_the_sleeve_sticks(monkeypatch):
+    """Card 463, the PR2 and a low arm (used person 660107), moist skin, a physics step of 0.005 s: the slow pull, asked for from the start, takes the sleeve off with less than 15 N (6 N where this was written). When the script itself asks for it depends on the machine's last digits, so that is not checked on one person."""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.compare.others import split
+    from tools.compare.run import one
+    from tools.sleeve_off import run
+    from tools.sleeve_off.grip import TwoGripSleeve
+    for k, v in dict(ASSISTIVE_FRICTION='true', ASSISTIVE_MORE='|friction=0.65', ASSISTIVE_START='', ASSISTIVE_STEP='').items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(TwoGripSleeve, 'SKIN', None)
+    monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
+    monkeypatch.setattr(DressingEnv, 'TIME_STEP', 0.005)
+    monkeypatch.setattr(DressingEnv, 'N_SUBSTEPS', 20)
+    monkeypatch.setattr(run, '_SCENES', {})                              # scenes of this physics step, not kept for the next test
+    assert split('sleeve off', 'script, lifts')[2].startswith(split('sleeve off', 'script, both ends')[2]) and 'friction' not in split('sleeve off', 'script, lifts')[2]
+    new = one(('sleeve off', 'PR2', 'low', "script, lifts|slow=0.03|late=(0,{'high':0.42,'more':1.5},3)", 660107))
+    assert new['good15'] and '"slow", true' in new['raw'], new['raw']

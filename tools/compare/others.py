@@ -39,7 +39,15 @@ CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yi
 #: off: when the hand feels that the sleeve sticks at the elbow it lets go, brings the cuff's back side round the elbow and takes the cuff again (``stuck`` in tools/sleeve_off/run.py). Sleeve on: by_way.py, ``way, both skins``.
 BOTH = 'script, both skins'
 SIMPLE_BOTH = {'sleeve off': 'follows, both skins', 'towel': 'follows, looks, both skins'}      # the simple controllers with numbers searched on both skins (tools/classic/numbers.py)
+YIELDS = 'gives way, both skins'                                          # sleeve off: the simple controller of card 463, a slower hand that gives way
 STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0"
+#: Card 454, sleeve off, usual body: the same, and when the sleeve still sticks the shoulder end is brought round the elbow too, and a hand that feels more than 7 N, or comes to its end with the sleeve still on, takes the cuff again (``tail``, ``most``, ``retry``).
+ENDS = 'script, both ends'
+TAIL = "tail=(3.0,{'drop':0.10,'behind':1.0,'ahead':0.10,'feel':5.0})|retry=3|most=7.0"
+#: Card 463, sleeve off, usual body: the same script, and at the first sign that the sleeve sticks (``stuck``, ``tail``, or a grip that ended with it still on) a slow pull that lifts the cuff off the elbow: the simple controller's path, higher,
+#: by a hand that holds 5 N while the cloth creeps along (``slow_pull``).
+LIFTS = 'script, lifts'
+LIFT = "late=(1,{'high':0.42,'more':1.5},3)|soon=('stuck','tail')"
 MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 
@@ -76,6 +84,14 @@ def split(task, name, cond=''):
     if base == BOTH and task == 'sleeve off':
         real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
         return None, '', '|'.join([more_ways()[task]['script, thick bodies'] if real else TASKS[task]['methods']['script'] + '|' + STUCK] + ([change] if change else []))
+    if base == ENDS and task == 'sleeve off':
+        assert os.environ.get('ASSISTIVE_START') != 'today', 'not tried on real sizes yet'
+        return split(task, '|'.join([BOTH, TAIL] + ([change] if change else [])), cond)
+    if base == LIFTS and task == 'sleeve off':
+        return split(task, '|'.join([ENDS, LIFT] + ([change] if change else [])), cond)
+    if base == YIELDS and task == 'sleeve off':
+        from tools.classic.numbers import YIELDS_BOTH
+        return 'gives way', '|'.join(x for x in (YIELDS_BOTH, rule(change)) if x), ''
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
@@ -86,9 +102,9 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS, YIELDS} if task == 'sleeve off' else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or m.startswith(IDEAL) and task == 'sleeve off' or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -131,11 +147,33 @@ def sleeve_off(robot, arm, name, person):
         off.undress = script
 
 
+IDEAL = 'ideal hands: '
+
+
+def ideal_off(run, robot, cond, way, person):
+    from tools.classic.hands import IdealHand
+    script, toward, hand = run.undress, run.toward, []
+
+    def undress(u, t, go, **kw):
+        if not hand:                                                    # ``undress`` calls itself when it takes the cuff again
+            hand.append(IdealHand(u))
+            run.toward = lambda u, t, goal: hand[0].toward(goal)
+        u.told_wrong, t.slow = None, None
+        return script(u, t, go, **dict(kw, room=None))
+    run.undress = undress
+    try:
+        return run.episode((robot, 'nominal', cond, way, person))
+    finally:
+        run.undress, run.toward = script, toward
+        for h in hand:
+            h.restore()
+
+
 def episode(job):
     from tools.compare.sizes import puts_on, text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=', IDEAL)) else split(task, name, cond)
     if task == 'sleeve off':
         if name.startswith(('rl=', 'copy=', 'through=')) and not puts_on():      # card 431: a policy leads the hand from where the script begins to take the sleeve off
             script, hand = run.undress, leads(name)
@@ -158,6 +196,8 @@ def episode(job):
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))      # for its slow-down rule; its path has the same 2 cm by itself
             finally:
                 run.undress = script
+        elif name.startswith(IDEAL):                                    # a hand in the air that knows the arm exactly, with a script's way: is there room at all? Not a method (card 454)
+            r = ideal_off(run, robot, cond, split(task, name[len(IDEAL):], cond)[2], person)
         else:
             r = run.episode((robot, 'nominal', cond, way, person))
         if not r.get('error') and not r.get('size_mm'):

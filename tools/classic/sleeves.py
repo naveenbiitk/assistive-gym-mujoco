@@ -153,7 +153,7 @@ def pull_off(u, t, go, person, v, method):
     path = ([e + away + [0, 0, v['high']]] if edge == 'top' else []) + [out, out + 0.32 * unit(along + 0.7 * side)]
     ties = [sleeve.grab_eq[k] for k in points]
     t.phase, lines, start = 'pull', Lines(hand, v['speed'], soft), hand.at()
-    for _ in range(off.STEPS):
+    for _ in range(int(v.get('steps', off.STEPS))):
         go(lines.action([start, *path], pull_on_hand(u.sim, ties, -1.0) if ties else np.zeros(3)))
         if lines.done:
             break

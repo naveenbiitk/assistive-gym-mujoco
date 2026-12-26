@@ -1,0 +1,1 @@
+{"time": "2026-12-25 09:30:47 +0000", "commit": "9c3d580d595ffbd96371de58819f50f631fc2426", "changed": [], "machine": "vm, x86_64", "mujoco": "4.2.0", "friction": "true", "body": "tubes", "not_as_the_comparison": [], "people": "595000-596999", "methods": "script|slow=0.03", "sizes": "usual", "step": ""}
