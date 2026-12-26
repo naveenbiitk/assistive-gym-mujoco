@@ -1,0 +1,43 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+blanket,script,3102,arms apart,0,1,10.06,10.06,0.0,0.9893,261,,1,1,,0.0,,,male,real,29
+blanket,ideal,3102,arms apart,0,1,11.9,11.9,0.0,0.965,247,,1,1,,0.0,,,male,real,13
+blanket,script,3103,knees bent,1,1,9.33,9.33,0.0,0.9867,237,,1,1,,0.0,,,male,real,29
+blanket,ideal,3103,knees bent,1,1,8.16,8.16,0.0,0.9848,236,,1,1,,0.0,,,male,real,14
+blanket,script,3101,on the back,1,1,8.49,8.49,0.0,1.0,238,,1,1,,0.0,,,male,real,28
+blanket,ideal,3101,on the back,1,1,9.75,9.75,0.0,0.9965,236,,1,1,,0.0,,,male,real,15
+blanket,script,3100,curled up,1,1,7.6,7.6,0.0,0.9456,260,,1,1,,0.0,,,female,real,35
+blanket,ideal,3100,curled up,1,1,8.26,8.26,0.0,0.9251,241,,1,1,,0.0,,,female,real,14
+blanket,script,3106,one knee bent,1,1,8.76,8.76,0.0,0.9726,241,,1,1,,0.0,,,female,real,17
+blanket,ideal,3106,one knee bent,1,1,8.61,8.61,0.0,0.9716,240,,1,1,,0.0,,,female,real,21
+blanket,script,3104,left side,1,1,8.29,8.29,0.0,0.9937,261,,1,1,,0.0,,,female,real,19
+blanket,ideal,3104,left side,1,1,8.26,8.26,0.0,0.9944,249,,1,1,,0.0,,,female,real,21
+blanket,script,3105,right side,1,1,8.87,8.87,0.0,0.9847,268,,1,1,,0.0,,,male,real,20
+blanket,ideal,3105,right side,1,1,9.0,9.0,0.0,0.9688,252,,1,1,,0.0,,,male,real,21
+blanket,script,3107,curled up,1,1,8.23,8.23,0.0,0.9843,263,,1,1,,0.0,,,female,real,31
+blanket,ideal,3107,curled up,1,1,7.96,7.96,0.0,0.9829,249,,1,1,,0.0,,,female,real,23
+blanket,script,3110,knees bent,1,1,7.2,7.2,0.0,0.9984,236,,1,1,,0.0,,,male,real,25
+blanket,ideal,3110,knees bent,1,1,8.56,8.56,0.0,0.9769,235,,1,1,,0.0,,,male,real,19
+blanket,script,3109,arms apart,1,1,9.73,9.73,0.0,0.9852,248,,1,1,,0.0,,,female,real,27
+blanket,ideal,3109,arms apart,1,1,9.05,9.05,0.0,0.9796,238,,1,1,,0.0,,,female,real,19
+blanket,script,3108,on the back,1,1,8.19,8.19,0.0,0.9935,256,,1,1,,0.0,,,male,real,30
+blanket,ideal,3108,on the back,1,1,9.31,9.31,0.0,0.9568,241,,1,1,,0.0,,,male,real,20
+blanket,script,3111,left side,0,1,10.67,10.67,0.0,0.9765,262,,1,1,,0.0,,,female,real,31
+blanket,ideal,3111,left side,0,1,10.34,10.34,0.0,0.9816,248,,1,1,,0.0,,,female,real,22
+blanket,script,3113,one knee bent,1,1,9.57,9.57,0.0,0.9924,247,,1,1,,0.0,,,male,real,18
+blanket,ideal,3113,one knee bent,1,1,9.04,9.04,0.0,0.9919,243,,1,1,,0.0,,,male,real,19
+blanket,script,3114,curled up,1,1,8.42,8.42,0.0,0.9871,260,,1,1,,0.0,,,male,real,19
+blanket,ideal,3114,curled up,1,1,8.31,8.31,0.0,0.9925,247,,1,1,,0.0,,,male,real,21
+blanket,script,3112,right side,1,1,8.43,8.43,0.0,0.9823,256,,1,1,,0.0,,,male,real,27
+blanket,ideal,3112,right side,1,1,9.01,9.01,0.0,0.9816,244,,1,1,,0.0,,,male,real,21
+blanket,script,3115,on the back,0,1,11.78,11.78,0.0,0.9843,243,,1,1,,0.0,,,male,real,27
+blanket,ideal,3115,on the back,0,1,10.07,10.07,0.0,0.9894,243,,1,1,,0.0,,,male,real,21
+blanket,script,3116,arms apart,0,1,10.11,10.11,0.0,0.9715,246,,1,1,,0.0,,,male,real,21
+blanket,ideal,3116,arms apart,1,1,9.68,9.68,0.0,0.9707,239,,1,1,,0.0,,,male,real,19
+blanket,script,3117,knees bent,1,1,8.59,8.59,0.0,0.9996,262,,1,1,,0.0,,,male,real,29
+blanket,ideal,3117,knees bent,1,1,7.81,7.81,0.0,0.9977,246,,1,1,,0.0,,,male,real,21
+blanket,script,3118,left side,1,1,8.29,8.29,0.0,0.978,266,,1,1,,0.0,,,male,real,32
+blanket,ideal,3118,left side,1,1,8.87,8.87,0.0,0.9738,246,,1,1,,0.0,,,male,real,18
+blanket,script,3120,one knee bent,1,1,8.47,8.47,0.0,0.9816,239,,1,1,,0.0,,,female,real,28
+blanket,ideal,3120,one knee bent,1,1,9.3,9.3,0.0,0.9826,238,,1,1,,0.0,,,female,real,17
+blanket,script,3119,right side,1,1,7.62,7.62,0.0,0.9816,266,,1,1,,0.0,,,female,real,33
+blanket,ideal,3119,right side,1,1,8.35,8.35,0.0,0.9685,246,,1,1,,0.0,,,female,real,22

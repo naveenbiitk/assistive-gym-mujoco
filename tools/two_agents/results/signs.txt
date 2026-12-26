@@ -1,0 +1,10 @@
+{'good': 38, 'too hard': 9, 'missed': 17} | missed: sleeve at 0 on the upper arm in 16
+Chance that a run that fails looks worse than one that succeeds (0.5: no information) after (80, 100, 120, 130, 140, 160, 200) of 200 steps
+too hard  highest force so far, part of the limit   0.54 0.65 0.77 0.78 0.86 0.99 1.00
+too hard  cuff behind on the forearm                0.52 0.56 0.55 0.61 0.67 0.64 0.61
+too hard  gripper ahead of the cuff                 0.40 0.49 0.39 0.49 0.53 0.54 0.49
+missed    highest force so far, part of the limit   0.45 0.41 0.41 0.40 0.42 0.44 0.56
+missed    cuff behind on the forearm                0.62 0.64 0.65 0.68 0.67 0.63 0.60
+missed    gripper ahead of the cuff                 0.51 0.64 0.52 0.53 0.53 0.56 0.50
+alarm at 0.25 of the limit: rings in {'good': '11 of 38', 'too hard': '9 of 9', 'missed': '7 of 17'} | seconds before the limit: [0.0, 0.0, 0.1, 0.2, 0.2, 1.0, 2.9, 3.6, 5.8]
+alarm at 0.50 of the limit: rings in {'good': '5 of 38', 'too hard': '9 of 9', 'missed': '3 of 17'} | seconds before the limit: [0.0, 0.0, 0.0, 0.1, 0.2, 0.3, 2.3, 2.6, 5.8]

@@ -1,0 +1,601 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+sleeve off,nothing,510000,"Baxter, same",0,0,0.89,0.89,0.0,9,240,,1,,,,0.89,0.93,,tubes,21
+sleeve off,fixed,510000,"Baxter, same",0,1,10.34,10.34,0.0,0,131,,1,,,,0.89,0.93,,tubes,16
+sleeve off,follows,510000,"Baxter, same",0,1,13.37,13.37,0.0,0,115,,1,,,,0.89,0.93,,tubes,12
+sleeve off,gives way,510000,"Baxter, same",0,1,13.94,13.94,0.0,0,115,,1,,,,0.89,0.93,,tubes,10
+sleeve off,script,510000,"Baxter, same",1,1,2.04,2.04,0.0,0,254,,1,,,,0.89,0.93,,tubes,17
+sleeve off,ideal,510000,"Baxter, same",1,1,2.11,2.11,0.0,0,257,,1,,,,0.89,0.93,,tubes,13
+sleeve off,nothing,510010,"Baxter, low",0,0,0.8,0.8,0.0,9,240,,1,,,,0.8,0.95,,tubes,21
+sleeve off,fixed,510010,"Baxter, low",0,0,0.8,0.8,0.0,9,137,,1,,,,0.8,0.95,,tubes,15
+sleeve off,follows,510010,"Baxter, low",1,1,8.94,8.94,0.0,0,107,,1,,,,0.8,0.95,,tubes,14
+sleeve off,gives way,510010,"Baxter, low",1,1,8.42,8.42,0.0,0,107,,1,,,,0.8,0.95,,tubes,9
+sleeve off,script,510010,"Baxter, low",1,1,2.75,2.75,0.0,0,262,,1,,,,0.8,0.95,,tubes,19
+sleeve off,ideal,510010,"Baxter, low",1,1,3.37,3.37,0.0,0,262,,1,,,,0.8,0.95,,tubes,18
+sleeve off,nothing,510015,"Baxter, bent and low",0,0,1.66,1.66,0.0,9,240,,1,,,,1.67,1.82,,tubes,22
+sleeve off,fixed,510015,"Baxter, bent and low",0,0,1.66,1.66,0.0,9,133,,1,,,,1.67,1.82,,tubes,15
+sleeve off,follows,510015,"Baxter, bent and low",0,1,10.44,10.44,0.0,0,125,,1,,,,1.67,1.82,,tubes,16
+sleeve off,gives way,510015,"Baxter, bent and low",1,1,9.04,9.04,0.0,0,125,,1,,,,1.67,1.82,,tubes,15
+sleeve off,script,510015,"Baxter, bent and low",1,1,1.87,1.87,0.0,0,286,,1,,,,1.67,1.82,,tubes,22
+sleeve off,ideal,510015,"Baxter, bent and low",1,1,1.81,1.81,0.0,0,267,,1,,,,1.67,1.82,,tubes,20
+sleeve off,nothing,510005,"Baxter, bent",0,0,0.98,0.98,0.0,9,240,,1,,,,0.98,4.86,,tubes,27
+sleeve off,fixed,510005,"Baxter, bent",0,1,14.6,14.6,0.0,0,134,,1,,,,0.98,4.86,,tubes,18
+sleeve off,follows,510005,"Baxter, bent",1,1,6.1,6.1,0.0,0,95,,1,,,,0.98,4.86,,tubes,12
+sleeve off,gives way,510005,"Baxter, bent",1,1,7.48,7.48,0.0,0,95,,1,,,,0.98,4.86,,tubes,15
+sleeve off,script,510005,"Baxter, bent",1,1,7.34,7.34,0.0,0,343,,1,,,,0.98,4.86,,tubes,22
+sleeve off,ideal,510005,"Baxter, bent",0,1,33.66,33.66,0.0,0,322,,1,,,,0.98,4.86,,tubes,28
+sleeve off,nothing,510020,"Baxter, same",0,0,0.75,0.75,0.0,9,240,,1,,,,0.75,0.78,,tubes,17
+sleeve off,fixed,510020,"Baxter, same",0,1,10.05,10.05,0.0,0,128,,1,,,,0.75,0.78,,tubes,16
+sleeve off,follows,510020,"Baxter, same",0,1,14.31,14.31,0.0,0,107,,1,,,,0.75,0.78,,tubes,15
+sleeve off,gives way,510020,"Baxter, same",0,1,15.35,15.35,0.0,0,107,,1,,,,0.75,0.78,,tubes,15
+sleeve off,script,510020,"Baxter, same",1,1,1.3,1.3,0.0,0,242,,1,,,,0.75,0.78,,tubes,18
+sleeve off,ideal,510020,"Baxter, same",1,1,1.32,1.32,0.0,0,242,,1,,,,0.75,0.78,,tubes,14
+sleeve off,nothing,510025,"Baxter, bent",0,0,0.86,0.86,0.0,9,240,,1,,,,0.56,0.86,,tubes,19
+sleeve off,fixed,510025,"Baxter, bent",0,1,34.41,21.75,27.68,0,134,,1,,,,0.56,0.86,,tubes,23
+sleeve off,follows,510025,"Baxter, bent",0,1,10.92,10.92,0.0,0,126,,1,,,,0.56,0.86,,tubes,16
+sleeve off,gives way,510025,"Baxter, bent",0,1,11.11,11.11,0.0,0,126,,1,,,,0.56,0.86,,tubes,18
+sleeve off,script,510025,"Baxter, bent",1,1,4.06,4.06,0.0,0,283,,1,,,,0.56,0.86,,tubes,25
+sleeve off,ideal,510025,"Baxter, bent",0,1,13.58,13.58,0.0,0,281,,1,,,,0.56,0.86,,tubes,23
+sleeve off,nothing,510030,"Baxter, low",0,0,1.45,1.45,0.0,9,240,,1,,,,1.36,4.89,,tubes,24
+sleeve off,fixed,510030,"Baxter, low",0,0,1.45,1.45,0.0,9,133,,1,,,,1.36,4.89,,tubes,20
+sleeve off,follows,510030,"Baxter, low",1,1,9.64,9.64,0.0,0,116,,1,,,,1.36,4.89,,tubes,19
+sleeve off,gives way,510030,"Baxter, low",1,1,8.61,8.61,0.0,0,116,,1,,,,1.36,4.89,,tubes,15
+sleeve off,script,510030,"Baxter, low",1,1,7.09,7.09,0.0,0,277,,1,,,,1.36,4.89,,tubes,21
+sleeve off,ideal,510030,"Baxter, low",1,1,7.18,7.18,0.0,0,272,,1,,,,1.36,4.89,,tubes,26
+sleeve off,nothing,510035,"Baxter, bent and low",0,0,7.49,7.49,0.0,9,240,,1,,,,7.3,7.97,,tubes,32
+sleeve off,fixed,510035,"Baxter, bent and low",0,0,7.47,7.47,0.0,9,135,,1,,,,7.3,7.97,,tubes,27
+sleeve off,follows,510035,"Baxter, bent and low",0,1,10.11,10.11,0.0,0,107,,1,,,,7.3,7.97,,tubes,23
+sleeve off,gives way,510035,"Baxter, bent and low",1,1,9.69,9.69,0.0,0,107,,1,,,,7.3,7.97,,tubes,16
+sleeve off,script,510035,"Baxter, bent and low",1,1,7.1,7.1,0.0,0,329,,1,,,,7.3,7.97,,tubes,27
+sleeve off,ideal,510035,"Baxter, bent and low",1,1,7.49,7.49,0.0,0,323,,1,,,,7.3,7.97,,tubes,34
+sleeve off,nothing,510040,"Baxter, same",0,0,0.66,0.66,0.0,9,240,,1,,,,0.66,0.67,,tubes,21
+sleeve off,fixed,510040,"Baxter, same",1,1,7.34,7.34,0.0,0,137,,1,,,,0.66,0.67,,tubes,14
+sleeve off,follows,510040,"Baxter, same",1,1,9.43,9.43,0.0,0,111,,1,,,,0.66,0.67,,tubes,19
+sleeve off,gives way,510040,"Baxter, same",0,1,11.68,11.68,0.0,0,111,,1,,,,0.66,0.67,,tubes,19
+sleeve off,script,510040,"Baxter, same",1,1,1.4,1.4,0.0,0,230,,1,,,,0.66,0.67,,tubes,23
+sleeve off,ideal,510040,"Baxter, same",1,1,2.67,2.67,0.0,0,250,,1,,,,0.66,0.67,,tubes,25
+sleeve off,nothing,510050,"Baxter, low",0,0,2.69,2.69,0.0,9,240,,1,,,,2.68,2.89,,tubes,17
+sleeve off,fixed,510050,"Baxter, low",0,0,2.69,2.69,0.0,9,137,,1,,,,2.68,2.89,,tubes,12
+sleeve off,follows,510050,"Baxter, low",0,1,11.5,11.5,0.0,0,140,,1,,,,2.68,2.89,,tubes,13
+sleeve off,gives way,510050,"Baxter, low",0,1,12.71,12.71,0.0,0,140,,1,,,,2.68,2.89,,tubes,21
+sleeve off,script,510050,"Baxter, low",1,1,2.56,2.56,0.0,0,312,,1,,,,2.68,2.89,,tubes,30
+sleeve off,ideal,510050,"Baxter, low",1,1,2.69,2.69,0.0,0,308,,1,,,,2.68,2.89,,tubes,29
+sleeve off,nothing,510045,"Baxter, bent",0,0,1.37,1.37,0.0,9,240,,1,,,,1.35,1.96,,tubes,30
+sleeve off,fixed,510045,"Baxter, bent",0,1,41.67,17.22,28.82,0,128,,1,,,,1.35,1.96,,tubes,22
+sleeve off,follows,510045,"Baxter, bent",1,1,9.28,9.28,0.0,0,120,,1,,,,1.35,1.96,,tubes,23
+sleeve off,gives way,510045,"Baxter, bent",0,1,10.39,10.39,0.0,0,120,,1,,,,1.35,1.96,,tubes,23
+sleeve off,script,510045,"Baxter, bent",1,1,7.7,7.7,0.0,0,330,,1,,,,1.35,1.96,,tubes,22
+sleeve off,ideal,510045,"Baxter, bent",1,1,1.36,1.36,0.0,0,317,,1,,,,1.35,1.96,,tubes,20
+sleeve off,nothing,510060,"Baxter, same",0,0,0.55,0.55,0.0,9,240,,1,,,,0.53,0.56,,tubes,20
+sleeve off,fixed,510060,"Baxter, same",1,1,7.17,7.17,0.0,0,133,,1,,,,0.53,0.56,,tubes,9
+sleeve off,follows,510060,"Baxter, same",1,1,9.91,9.91,0.0,0,121,,1,,,,0.53,0.56,,tubes,9
+sleeve off,gives way,510060,"Baxter, same",1,1,8.52,8.52,0.0,0,121,,1,,,,0.53,0.56,,tubes,9
+sleeve off,script,510060,"Baxter, same",1,1,2.52,2.52,0.0,0,269,,1,,,,0.53,0.56,,tubes,13
+sleeve off,ideal,510060,"Baxter, same",1,1,1.34,1.34,0.0,0,273,,1,,,,0.53,0.56,,tubes,12
+sleeve off,nothing,510055,"Baxter, bent and low",1,1,0.26,0.26,0.0,0,240,,0,,,,0.17,0.34,,tubes,23
+sleeve off,fixed,510055,"Baxter, bent and low",1,1,0.26,0.26,0.0,0,232,,0,,,,0.17,0.34,,tubes,22
+sleeve off,follows,510055,"Baxter, bent and low",0,1,13.57,0.39,13.51,0,213,,0,,,,0.17,0.34,,tubes,22
+sleeve off,gives way,510055,"Baxter, bent and low",0,1,13.57,0.39,13.51,0,213,,0,,,,0.17,0.34,,tubes,21
+sleeve off,script,510055,"Baxter, bent and low",1,1,0.22,0.22,0.0,0,379,,0,,,,0.17,0.34,,tubes,26
+sleeve off,ideal,510055,"Baxter, bent and low",1,1,0.26,0.26,0.0,0,289,,0,,,,0.17,0.34,,tubes,20
+sleeve off,nothing,510065,"Baxter, bent",0,0,0.86,0.86,0.0,9,240,,1,,,,0.86,0.89,,tubes,22
+sleeve off,fixed,510065,"Baxter, bent",0,1,34.38,18.42,21.71,0,131,,1,,,,0.86,0.89,,tubes,18
+sleeve off,follows,510065,"Baxter, bent",1,1,9.82,9.82,0.0,0,109,,1,,,,0.86,0.89,,tubes,16
+sleeve off,gives way,510065,"Baxter, bent",1,1,9.23,9.23,0.0,0,109,,1,,,,0.86,0.89,,tubes,16
+sleeve off,script,510065,"Baxter, bent",1,1,9.3,9.3,0.0,0,303,,1,,,,0.86,0.89,,tubes,24
+sleeve off,ideal,510065,"Baxter, bent",1,1,1.59,1.59,0.0,0,306,,1,,,,0.86,0.89,,tubes,16
+sleeve off,nothing,510075,"Baxter, bent and low",0,0,1.14,1.14,0.0,9,240,,1,,,,0.76,1.21,,tubes,19
+sleeve off,fixed,510075,"Baxter, bent and low",0,0,1.14,1.14,0.0,9,133,,1,,,,0.76,1.21,,tubes,20
+sleeve off,follows,510075,"Baxter, bent and low",1,1,6.04,6.04,0.0,0,100,,1,,,,0.76,1.21,,tubes,12
+sleeve off,gives way,510075,"Baxter, bent and low",1,1,6.45,6.45,0.0,0,100,,1,,,,0.76,1.21,,tubes,13
+sleeve off,script,510075,"Baxter, bent and low",1,1,1.17,1.17,0.0,0,305,,1,,,,0.76,1.21,,tubes,20
+sleeve off,ideal,510075,"Baxter, bent and low",1,1,1.14,1.14,0.0,0,328,,1,,,,0.76,1.21,,tubes,21
+sleeve off,nothing,510080,"Baxter, same",0,0,0.66,0.66,0.0,9,240,,1,,,,0.66,0.67,,tubes,20
+sleeve off,fixed,510080,"Baxter, same",1,1,6.67,6.67,0.0,0,137,,1,,,,0.66,0.67,,tubes,16
+sleeve off,follows,510080,"Baxter, same",1,1,8.7,8.7,0.0,0,109,,1,,,,0.66,0.67,,tubes,15
+sleeve off,gives way,510080,"Baxter, same",0,1,10.06,10.06,0.0,0,109,,1,,,,0.66,0.67,,tubes,16
+sleeve off,script,510080,"Baxter, same",1,1,2.4,2.4,0.0,0,263,,1,,,,0.66,0.67,,tubes,18
+sleeve off,ideal,510080,"Baxter, same",1,1,2.68,2.68,0.0,0,250,,1,,,,0.66,0.67,,tubes,12
+sleeve off,nothing,510070,"Baxter, low",0,0,10.01,10.01,0.0,9,240,,1,,,,9.73,10.49,,tubes,23
+sleeve off,fixed,510070,"Baxter, low",0,1,10.01,10.01,0.0,0,131,,1,,,,9.73,10.49,,tubes,25
+sleeve off,follows,510070,"Baxter, low",0,1,10.01,10.01,0.0,0,113,,1,,,,9.73,10.49,,tubes,26
+sleeve off,gives way,510070,"Baxter, low",0,1,10.01,10.01,0.0,0,113,,1,,,,9.73,10.49,,tubes,26
+sleeve off,script,510070,"Baxter, low",1,1,9.77,9.77,0.0,0,296,,1,,,,9.73,10.49,,tubes,37
+sleeve off,ideal,510070,"Baxter, low",0,1,10.01,10.01,0.0,0,297,,1,,,,9.73,10.49,,tubes,33
+sleeve off,nothing,510090,"Baxter, low",0,0,0.81,0.81,0.0,9,240,,1,,,,0.8,0.81,,tubes,15
+sleeve off,fixed,510090,"Baxter, low",0,0,0.81,0.81,0.0,9,137,,1,,,,0.8,0.81,,tubes,16
+sleeve off,follows,510090,"Baxter, low",1,1,8.55,8.55,0.0,0,101,,1,,,,0.8,0.81,,tubes,11
+sleeve off,gives way,510090,"Baxter, low",1,1,9.62,9.62,0.0,0,101,,1,,,,0.8,0.81,,tubes,15
+sleeve off,script,510090,"Baxter, low",1,1,1.56,1.56,0.0,0,250,,1,,,,0.8,0.81,,tubes,23
+sleeve off,ideal,510090,"Baxter, low",1,1,1.23,1.23,0.0,0,229,,1,,,,0.8,0.81,,tubes,16
+sleeve off,nothing,510095,"Baxter, bent and low",0,0,1.46,1.46,0.0,9,240,,1,,,,1.46,1.54,,tubes,12
+sleeve off,fixed,510095,"Baxter, bent and low",0,1,17.6,17.6,0.0,0,135,,1,,,,1.46,1.54,,tubes,10
+sleeve off,follows,510095,"Baxter, bent and low",0,1,10.88,10.88,0.0,0,115,,1,,,,1.46,1.54,,tubes,10
+sleeve off,gives way,510095,"Baxter, bent and low",0,1,12.59,12.59,0.0,0,115,,1,,,,1.46,1.54,,tubes,10
+sleeve off,script,510095,"Baxter, bent and low",1,1,1.63,1.63,0.0,0,275,,1,,,,1.46,1.54,,tubes,15
+sleeve off,ideal,510095,"Baxter, bent and low",1,1,1.46,1.46,0.0,0,285,,1,,,,1.46,1.54,,tubes,17
+sleeve off,nothing,510085,"Baxter, bent",0,0,8.94,8.94,0.0,8,240,,1,,,,8.77,10.08,,tubes,20
+sleeve off,fixed,510085,"Baxter, bent",0,0,19.69,8.94,11.09,9,135,,1,,,,8.77,10.08,,tubes,15
+sleeve off,follows,510085,"Baxter, bent",1,1,8.94,8.94,0.0,0,95,,1,,,,8.77,10.08,,tubes,14
+sleeve off,gives way,510085,"Baxter, bent",1,1,8.94,8.94,0.0,0,95,,1,,,,8.77,10.08,,tubes,14
+sleeve off,script,510085,"Baxter, bent",1,1,9.12,9.12,0.0,0,407,,1,,,,8.77,10.08,,tubes,38
+sleeve off,ideal,510085,"Baxter, bent",0,1,12.78,12.78,0.0,0,365,,1,,,,8.77,10.08,,tubes,40
+sleeve off,nothing,510006,"Jaco, low",0,0,0.84,0.84,0.0,9,240,,1,,,,0.84,0.88,,tubes,17
+sleeve off,fixed,510006,"Jaco, low",0,0,0.84,0.84,0.0,9,131,,1,,,,0.84,0.88,,tubes,13
+sleeve off,follows,510006,"Jaco, low",1,1,9.42,9.42,0.0,0,110,,1,,,,0.84,0.88,,tubes,13
+sleeve off,gives way,510006,"Jaco, low",1,1,9.03,9.03,0.0,0,110,,1,,,,0.84,0.88,,tubes,13
+sleeve off,script,510006,"Jaco, low",1,1,2.8,2.8,0.0,0,294,,1,,,,0.84,0.88,,tubes,14
+sleeve off,ideal,510006,"Jaco, low",1,1,1.9,1.9,0.0,0,256,,1,,,,0.84,0.88,,tubes,17
+sleeve off,nothing,510016,"Jaco, same",0,0,0.96,0.96,0.0,9,240,,1,,,,0.95,1.03,,tubes,20
+sleeve off,fixed,510016,"Jaco, same",1,1,7.74,7.74,0.0,0,135,,1,,,,0.95,1.03,,tubes,11
+sleeve off,follows,510016,"Jaco, same",0,1,33.57,8.12,33.57,0,104,,1,,,,0.95,1.03,,tubes,8
+sleeve off,gives way,510016,"Jaco, same",0,1,32.13,8.37,32.13,0,104,,1,,,,0.95,1.03,,tubes,8
+sleeve off,script,510016,"Jaco, same",0,1,19.13,2.13,18.91,0,256,,1,,,,0.95,1.03,,tubes,12
+sleeve off,ideal,510016,"Jaco, same",1,1,1.56,1.56,0.0,0,244,,1,,,,0.95,1.03,,tubes,11
+sleeve off,nothing,510001,"Jaco, bent",0,0,4.73,4.73,0.0,9,240,,1,,,,4.71,5.07,,tubes,27
+sleeve off,fixed,510001,"Jaco, bent",1,1,8.34,8.34,0.0,0,135,,1,,,,4.71,5.07,,tubes,23
+sleeve off,follows,510001,"Jaco, bent",1,1,7.15,7.15,0.0,0,96,,1,,,,4.71,5.07,,tubes,20
+sleeve off,gives way,510001,"Jaco, bent",1,1,7.2,7.2,0.0,0,96,,1,,,,4.71,5.07,,tubes,20
+sleeve off,script,510001,"Jaco, bent",0,1,44.79,44.79,0.0,0,344,,1,,,,4.71,5.07,,tubes,31
+sleeve off,ideal,510001,"Jaco, bent",1,1,4.73,4.73,0.0,0,328,,1,,,,4.71,5.07,,tubes,31
+sleeve off,nothing,510011,"Jaco, bent and low",0,0,0.77,0.77,0.0,9,240,,1,,,,0.77,0.8,,tubes,19
+sleeve off,fixed,510011,"Jaco, bent and low",0,0,0.77,0.77,0.0,9,129,,1,,,,0.77,0.8,,tubes,14
+sleeve off,follows,510011,"Jaco, bent and low",1,1,8.82,8.82,0.0,0,108,,1,,,,0.77,0.8,,tubes,13
+sleeve off,gives way,510011,"Jaco, bent and low",1,1,7.82,7.82,0.0,0,108,,1,,,,0.77,0.8,,tubes,14
+sleeve off,script,510011,"Jaco, bent and low",1,1,1.91,1.91,0.0,0,266,,1,,,,0.77,0.8,,tubes,20
+sleeve off,ideal,510011,"Jaco, bent and low",0,1,10.3,10.3,0.0,0,274,,1,,,,0.77,0.8,,tubes,22
+sleeve off,nothing,510021,"Jaco, bent",0,0,0.7,0.7,0.0,9,240,,1,,,,0.67,0.67,,tubes,17
+sleeve off,fixed,510021,"Jaco, bent",1,1,8.39,8.39,0.0,0,136,,1,,,,0.67,0.67,,tubes,14
+sleeve off,follows,510021,"Jaco, bent",1,1,6.37,6.37,0.0,0,109,,1,,,,0.67,0.67,,tubes,13
+sleeve off,gives way,510021,"Jaco, bent",1,1,6.88,6.88,0.0,0,109,,1,,,,0.67,0.67,,tubes,12
+sleeve off,script,510021,"Jaco, bent",1,1,0.87,0.87,0.0,0,266,,1,,,,0.67,0.67,,tubes,13
+sleeve off,ideal,510021,"Jaco, bent",1,1,1.24,1.24,0.0,0,263,,1,,,,0.67,0.67,,tubes,20
+sleeve off,nothing,510026,"Jaco, low",0,0,1.62,1.62,0.0,9,240,,1,,,,1.62,1.74,,tubes,13
+sleeve off,fixed,510026,"Jaco, low",1,1,7.49,7.49,0.0,0,136,,1,,,,1.62,1.74,,tubes,10
+sleeve off,follows,510026,"Jaco, low",0,1,11.07,11.07,0.0,0,120,,1,,,,1.62,1.74,,tubes,9
+sleeve off,gives way,510026,"Jaco, low",0,1,11.37,11.37,0.0,0,120,,1,,,,1.62,1.74,,tubes,15
+sleeve off,script,510026,"Jaco, low",1,1,2.33,2.33,0.0,0,295,,1,,,,1.62,1.74,,tubes,24
+sleeve off,ideal,510026,"Jaco, low",1,1,2.06,2.06,0.0,0,293,,1,,,,1.62,1.74,,tubes,23
+sleeve off,nothing,510031,"Jaco, bent and low",0,0,1.0,1.0,0.0,9,240,,1,,,,1.0,1.06,,tubes,19
+sleeve off,fixed,510031,"Jaco, bent and low",0,0,1.0,1.0,0.0,9,133,,1,,,,1.0,1.06,,tubes,14
+sleeve off,follows,510031,"Jaco, bent and low",1,1,7.48,7.48,0.0,0,127,,1,,,,1.0,1.06,,tubes,13
+sleeve off,gives way,510031,"Jaco, bent and low",1,1,7.45,7.45,0.0,0,127,,1,,,,1.0,1.06,,tubes,14
+sleeve off,script,510031,"Jaco, bent and low",0,1,30.85,22.22,30.07,0,345,,1,,,,1.0,1.06,,tubes,25
+sleeve off,ideal,510031,"Jaco, bent and low",1,1,9.5,9.5,0.0,0,323,,1,,,,1.0,1.06,,tubes,17
+sleeve off,nothing,510036,"Jaco, same",0,0,1.89,1.89,0.0,9,240,,1,,,,1.84,1.96,,tubes,21
+sleeve off,fixed,510036,"Jaco, same",0,1,11.47,11.47,0.0,0,132,,1,,,,1.84,1.96,,tubes,20
+sleeve off,follows,510036,"Jaco, same",0,1,10.94,10.94,0.0,0,116,,1,,,,1.84,1.96,,tubes,20
+sleeve off,gives way,510036,"Jaco, same",0,1,12.52,12.52,0.0,0,116,,1,,,,1.84,1.96,,tubes,17
+sleeve off,script,510036,"Jaco, same",1,1,2.53,2.53,0.0,0,285,,1,,,,1.84,1.96,,tubes,26
+sleeve off,ideal,510036,"Jaco, same",1,1,1.89,1.89,0.0,0,279,,1,,,,1.84,1.96,,tubes,21
+sleeve off,nothing,510041,"Jaco, bent",0,0,0.93,0.93,0.0,9,240,,1,,,,0.93,1.17,,tubes,13
+sleeve off,fixed,510041,"Jaco, bent",0,1,36.19,13.19,31.02,0,132,,1,,,,0.93,1.17,,tubes,10
+sleeve off,follows,510041,"Jaco, bent",0,1,10.08,10.08,0.0,0,114,,1,,,,0.93,1.17,,tubes,9
+sleeve off,gives way,510041,"Jaco, bent",0,1,11.59,11.59,0.0,0,114,,1,,,,0.93,1.17,,tubes,9
+sleeve off,script,510041,"Jaco, bent",1,1,0.82,0.82,0.0,0,324,,1,,,,0.93,1.17,,tubes,14
+sleeve off,ideal,510041,"Jaco, bent",1,1,3.09,3.09,0.0,0,287,,1,,,,0.93,1.17,,tubes,13
+sleeve off,nothing,510046,"Jaco, low",0,0,0.93,0.93,0.0,9,240,,1,,,,0.93,0.98,,tubes,19
+sleeve off,fixed,510046,"Jaco, low",1,1,7.79,7.79,0.0,0,131,,1,,,,0.93,0.98,,tubes,14
+sleeve off,follows,510046,"Jaco, low",1,1,8.9,8.9,0.0,0,110,,1,,,,0.93,0.98,,tubes,9
+sleeve off,gives way,510046,"Jaco, low",1,1,8.4,8.4,0.0,0,110,,1,,,,0.93,0.98,,tubes,8
+sleeve off,script,510046,"Jaco, low",1,1,2.52,2.52,0.0,0,293,,1,,,,0.93,0.98,,tubes,14
+sleeve off,ideal,510046,"Jaco, low",1,1,1.97,1.97,0.0,0,251,,1,,,,0.93,0.98,,tubes,14
+sleeve off,nothing,510061,"Jaco, bent",0,0,1.22,1.22,0.0,9,240,,1,,,,1.22,1.32,,tubes,12
+sleeve off,fixed,510061,"Jaco, bent",0,1,35.06,15.56,29.75,0,133,,1,,,,1.22,1.32,,tubes,16
+sleeve off,follows,510061,"Jaco, bent",1,1,9.73,9.73,0.0,0,111,,1,,,,1.22,1.32,,tubes,14
+sleeve off,gives way,510061,"Jaco, bent",0,1,10.11,10.11,0.0,0,111,,1,,,,1.22,1.32,,tubes,14
+sleeve off,script,510061,"Jaco, bent",1,1,8.3,8.3,0.0,0,307,,1,,,,1.22,1.32,,tubes,24
+sleeve off,ideal,510061,"Jaco, bent",1,1,1.22,1.22,0.0,0,328,,1,,,,1.22,1.32,,tubes,23
+sleeve off,nothing,510051,"Jaco, bent and low",0,0,5.0,5.0,0.0,9,240,,1,,,,4.94,5.38,,tubes,26
+sleeve off,fixed,510051,"Jaco, bent and low",0,0,5.0,5.0,0.0,9,136,,1,,,,4.94,5.38,,tubes,20
+sleeve off,follows,510051,"Jaco, bent and low",1,1,6.66,6.66,0.0,0,103,,1,,,,4.94,5.38,,tubes,19
+sleeve off,gives way,510051,"Jaco, bent and low",1,1,6.9,6.9,0.0,0,103,,1,,,,4.94,5.38,,tubes,20
+sleeve off,script,510051,"Jaco, bent and low",1,1,7.86,7.86,0.0,0,317,,1,,,,4.94,5.38,,tubes,30
+sleeve off,ideal,510051,"Jaco, bent and low",1,1,5.58,5.58,0.0,0,317,,1,,,,4.94,5.38,,tubes,32
+sleeve off,nothing,510066,"Jaco, low",0,0,1.77,1.77,0.0,9,240,,1,,,,1.76,1.87,,tubes,12
+sleeve off,fixed,510066,"Jaco, low",1,1,9.7,9.7,0.0,0,137,,1,,,,1.76,1.87,,tubes,10
+sleeve off,follows,510066,"Jaco, low",0,1,11.1,11.1,0.0,0,145,,1,,,,1.76,1.87,,tubes,16
+sleeve off,gives way,510066,"Jaco, low",0,1,12.5,12.5,0.0,0,145,,1,,,,1.76,1.87,,tubes,16
+sleeve off,script,510066,"Jaco, low",1,1,2.67,2.67,0.0,0,297,,1,,,,1.76,1.87,,tubes,16
+sleeve off,ideal,510066,"Jaco, low",1,1,2.95,2.95,0.0,0,297,,1,,,,1.76,1.87,,tubes,14
+sleeve off,nothing,510056,"Jaco, same",0,0,1.26,1.26,0.0,9,240,,1,,,,0.89,1.45,,tubes,21
+sleeve off,fixed,510056,"Jaco, same",0,1,10.62,10.62,0.0,0,130,,1,,,,0.89,1.45,,tubes,14
+sleeve off,follows,510056,"Jaco, same",0,1,11.29,11.29,0.0,0,111,,1,,,,0.89,1.45,,tubes,22
+sleeve off,gives way,510056,"Jaco, same",0,1,10.69,10.69,0.0,0,111,,1,,,,0.89,1.45,,tubes,22
+sleeve off,script,510056,"Jaco, same",0,1,41.16,1.56,40.94,0,239,,1,,,,0.89,1.45,,tubes,25
+sleeve off,ideal,510056,"Jaco, same",1,1,1.26,1.26,0.0,0,253,,1,,,,0.89,1.45,,tubes,26
+sleeve off,nothing,510076,"Jaco, same",0,0,0.79,0.79,0.0,9,240,,1,,,,0.79,1.04,,tubes,11
+sleeve off,fixed,510076,"Jaco, same",0,1,11.34,11.34,0.0,0,135,,1,,,,0.79,1.04,,tubes,9
+sleeve off,follows,510076,"Jaco, same",0,1,26.03,10.38,26.03,0,108,,1,,,,0.79,1.04,,tubes,8
+sleeve off,gives way,510076,"Jaco, same",0,1,25.15,10.45,25.15,0,108,,1,,,,0.79,1.04,,tubes,8
+sleeve off,script,510076,"Jaco, same",1,1,2.18,2.18,0.0,0,270,,1,,,,0.79,1.04,,tubes,11
+sleeve off,ideal,510076,"Jaco, same",1,1,2.46,2.46,0.0,0,269,,1,,,,0.79,1.04,,tubes,11
+sleeve off,nothing,510081,"Jaco, bent",0,0,0.62,0.62,0.0,9,240,,1,,,,0.62,0.96,,tubes,11
+sleeve off,fixed,510081,"Jaco, bent",0,1,14.6,14.6,0.0,0,134,,1,,,,0.62,0.96,,tubes,9
+sleeve off,follows,510081,"Jaco, bent",1,1,8.75,8.75,0.0,0,119,,1,,,,0.62,0.96,,tubes,8
+sleeve off,gives way,510081,"Jaco, bent",1,1,6.98,6.98,0.0,0,119,,1,,,,0.62,0.96,,tubes,12
+sleeve off,script,510081,"Jaco, bent",1,1,3.2,3.2,0.0,0,276,,1,,,,0.62,0.96,,tubes,14
+sleeve off,ideal,510081,"Jaco, bent",0,1,10.26,10.26,0.0,0,334,,1,,,,0.62,0.96,,tubes,25
+sleeve off,nothing,510071,"Jaco, bent and low",0,0,0.83,0.83,0.0,9,240,,1,,,,0.83,1.0,,tubes,20
+sleeve off,fixed,510071,"Jaco, bent and low",0,0,0.83,0.83,0.0,9,133,,1,,,,0.83,1.0,,tubes,14
+sleeve off,follows,510071,"Jaco, bent and low",1,1,7.93,7.93,0.0,0,116,,1,,,,0.83,1.0,,tubes,14
+sleeve off,gives way,510071,"Jaco, bent and low",1,1,8.12,8.12,0.0,0,116,,1,,,,0.83,1.0,,tubes,14
+sleeve off,script,510071,"Jaco, bent and low",0,1,10.15,10.15,0.0,0,310,,1,,,,0.83,1.0,,tubes,25
+sleeve off,ideal,510071,"Jaco, bent and low",1,1,7.47,7.47,0.0,0,350,,1,,,,0.83,1.0,,tubes,26
+sleeve off,nothing,510086,"Jaco, low",0,0,0.81,0.81,0.0,9,240,,1,,,,0.81,0.84,,tubes,19
+sleeve off,fixed,510086,"Jaco, low",1,1,6.84,6.84,0.0,0,132,,1,,,,0.81,0.84,,tubes,14
+sleeve off,follows,510086,"Jaco, low",1,1,8.85,8.85,0.0,0,105,,1,,,,0.81,0.84,,tubes,13
+sleeve off,gives way,510086,"Jaco, low",1,1,9.46,9.46,0.0,0,105,,1,,,,0.81,0.84,,tubes,13
+sleeve off,script,510086,"Jaco, low",1,1,2.0,2.0,0.0,0,253,,1,,,,0.81,0.84,,tubes,20
+sleeve off,ideal,510086,"Jaco, low",1,1,1.28,1.28,0.0,0,253,,1,,,,0.81,0.84,,tubes,20
+sleeve off,nothing,510091,"Jaco, bent and low",0,0,1.28,1.28,0.0,9,240,,1,,,,1.28,1.35,,tubes,20
+sleeve off,fixed,510091,"Jaco, bent and low",0,1,11.87,11.87,0.0,0,130,,1,,,,1.28,1.35,,tubes,15
+sleeve off,follows,510091,"Jaco, bent and low",1,1,9.99,9.99,0.0,0,118,,1,,,,1.28,1.35,,tubes,14
+sleeve off,gives way,510091,"Jaco, bent and low",0,1,10.34,10.34,0.0,0,118,,1,,,,1.28,1.35,,tubes,12
+sleeve off,script,510091,"Jaco, bent and low",1,1,2.86,2.86,0.0,0,341,,1,,,,1.28,1.35,,tubes,14
+sleeve off,ideal,510091,"Jaco, bent and low",1,1,2.86,2.86,0.0,0,314,,1,,,,1.28,1.35,,tubes,13
+sleeve off,nothing,510096,"Jaco, same",0,0,0.78,0.78,0.0,9,240,,1,,,,0.51,0.83,,tubes,26
+sleeve off,fixed,510096,"Jaco, same",0,1,10.41,10.41,0.0,0,134,,1,,,,0.51,0.83,,tubes,17
+sleeve off,follows,510096,"Jaco, same",0,1,11.11,11.11,0.0,0,128,,1,,,,0.51,0.83,,tubes,19
+sleeve off,gives way,510096,"Jaco, same",0,1,12.3,12.3,0.0,0,128,,1,,,,0.51,0.83,,tubes,20
+sleeve off,script,510096,"Jaco, same",1,1,3.82,3.82,0.0,0,254,,1,,,,0.51,0.83,,tubes,25
+sleeve off,ideal,510096,"Jaco, same",1,1,6.13,6.13,0.0,0,253,,1,,,,0.51,0.83,,tubes,25
+sleeve off,nothing,510002,"PR2, low",0,0,2.45,2.45,0.0,9,240,,1,,,,2.46,2.59,,tubes,25
+sleeve off,fixed,510002,"PR2, low",0,1,10.15,10.15,0.0,0,132,,1,,,,2.46,2.59,,tubes,21
+sleeve off,follows,510002,"PR2, low",0,1,10.9,10.9,0.0,0,135,,1,,,,2.46,2.59,,tubes,21
+sleeve off,gives way,510002,"PR2, low",0,1,11.53,11.53,0.0,0,135,,1,,,,2.46,2.59,,tubes,17
+sleeve off,script,510002,"PR2, low",1,1,2.69,2.69,0.0,0,323,,1,,,,2.46,2.59,,tubes,18
+sleeve off,ideal,510002,"PR2, low",1,1,2.71,2.71,0.0,0,304,,1,,,,2.46,2.59,,tubes,20
+sleeve off,nothing,510007,"PR2, bent and low",0,0,1.02,1.02,0.0,9,240,,1,,,,1.02,1.08,,tubes,25
+sleeve off,fixed,510007,"PR2, bent and low",0,0,1.01,1.01,0.0,9,131,,1,,,,1.02,1.08,,tubes,19
+sleeve off,follows,510007,"PR2, bent and low",0,1,11.75,11.75,0.0,0,132,,1,,,,1.02,1.08,,tubes,21
+sleeve off,gives way,510007,"PR2, bent and low",0,1,10.08,10.08,0.0,0,132,,1,,,,1.02,1.08,,tubes,18
+sleeve off,script,510007,"PR2, bent and low",1,1,1.99,1.99,0.0,0,337,,1,,,,1.02,1.08,,tubes,22
+sleeve off,ideal,510007,"PR2, bent and low",1,1,3.55,3.55,0.0,0,290,,1,,,,1.02,1.08,,tubes,20
+sleeve off,nothing,510012,"PR2, same",0,0,0.85,0.85,0.0,9,240,,1,,,,0.84,1.08,,tubes,21
+sleeve off,fixed,510012,"PR2, same",1,1,7.13,7.13,0.0,0,292,,1,,,,0.84,1.08,,tubes,18
+sleeve off,follows,510012,"PR2, same",0,1,10.72,10.72,0.0,0,100,,1,,,,0.84,1.08,,tubes,15
+sleeve off,gives way,510012,"PR2, same",0,1,10.64,10.64,0.0,0,100,,1,,,,0.84,1.08,,tubes,15
+sleeve off,script,510012,"PR2, same",1,1,1.16,1.16,0.0,0,257,,1,,,,0.84,1.08,,tubes,20
+sleeve off,ideal,510012,"PR2, same",1,1,1.44,1.44,0.0,0,249,,1,,,,0.84,1.08,,tubes,21
+sleeve off,nothing,510027,"PR2, bent and low",0,0,0.82,0.82,0.0,9,240,,1,,,,0.81,0.97,,tubes,13
+sleeve off,fixed,510027,"PR2, bent and low",0,0,0.81,0.81,0.0,9,291,,1,,,,0.81,0.97,,tubes,14
+sleeve off,follows,510027,"PR2, bent and low",1,1,7.1,7.1,0.0,0,291,,1,,,,0.81,0.97,,tubes,11
+sleeve off,gives way,510027,"PR2, bent and low",1,1,7.54,7.54,0.0,0,291,,1,,,,0.81,0.97,,tubes,12
+sleeve off,script,510027,"PR2, bent and low",0,0,2.41,2.41,0.0,2,432,,1,,,,0.81,0.97,,tubes,18
+sleeve off,ideal,510027,"PR2, bent and low",1,1,5.74,5.74,0.0,0,321,,1,,,,0.81,0.97,,tubes,26
+sleeve off,nothing,510022,"PR2, low",0,0,4.39,4.39,0.0,9,240,,1,,,,4.39,4.92,,tubes,18
+sleeve off,fixed,510022,"PR2, low",1,1,7.27,7.27,0.0,0,135,,1,,,,4.39,4.92,,tubes,13
+sleeve off,follows,510022,"PR2, low",1,1,7.8,7.8,0.0,0,114,,1,,,,4.39,4.92,,tubes,12
+sleeve off,gives way,510022,"PR2, low",1,1,8.02,8.02,0.0,0,114,,1,,,,4.39,4.92,,tubes,14
+sleeve off,script,510022,"PR2, low",1,1,8.17,8.17,0.0,0,318,,1,,,,4.39,4.92,,tubes,29
+sleeve off,ideal,510022,"PR2, low",1,1,4.39,4.39,0.0,0,269,,1,,,,4.39,4.92,,tubes,18
+sleeve off,nothing,510017,"PR2, bent",0,0,0.96,0.96,0.0,9,240,,1,,,,0.96,0.97,,tubes,15
+sleeve off,fixed,510017,"PR2, bent",0,1,31.88,14.93,18.85,0,131,,1,,,,0.96,0.97,,tubes,17
+sleeve off,follows,510017,"PR2, bent",1,1,9.42,9.42,0.0,0,295,,1,,,,0.96,0.97,,tubes,20
+sleeve off,gives way,510017,"PR2, bent",1,1,8.57,8.57,0.0,0,295,,1,,,,0.96,0.97,,tubes,20
+sleeve off,script,510017,"PR2, bent",1,1,7.39,7.39,0.0,0,320,,1,,,,0.96,0.97,,tubes,24
+sleeve off,ideal,510017,"PR2, bent",1,1,2.02,2.02,0.0,0,275,,1,,,,0.96,0.97,,tubes,22
+sleeve off,nothing,510032,"PR2, same",0,0,0.59,0.59,0.0,9,240,,1,,,,0.59,0.68,,tubes,21
+sleeve off,fixed,510032,"PR2, same",1,1,7.25,7.25,0.0,0,130,,1,,,,0.59,0.68,,tubes,16
+sleeve off,follows,510032,"PR2, same",0,1,10.42,10.42,0.0,0,105,,1,,,,0.59,0.68,,tubes,15
+sleeve off,gives way,510032,"PR2, same",0,1,10.36,10.36,0.0,0,105,,1,,,,0.59,0.68,,tubes,15
+sleeve off,script,510032,"PR2, same",1,1,2.11,2.11,0.0,0,236,,1,,,,0.59,0.68,,tubes,13
+sleeve off,ideal,510032,"PR2, same",1,1,0.8,0.8,0.0,0,237,,1,,,,0.59,0.68,,tubes,15
+sleeve off,nothing,510037,"PR2, bent",0,0,1.15,1.15,0.0,9,240,,1,,,,1.15,1.18,,tubes,18
+sleeve off,fixed,510037,"PR2, bent",0,1,31.21,19.25,16.86,0,286,,1,,,,1.15,1.18,,tubes,12
+sleeve off,follows,510037,"PR2, bent",1,1,9.98,9.98,0.0,0,299,,1,,,,1.15,1.18,,tubes,12
+sleeve off,gives way,510037,"PR2, bent",1,1,9.12,9.12,0.0,0,299,,1,,,,1.15,1.18,,tubes,14
+sleeve off,script,510037,"PR2, bent",1,1,6.04,6.04,0.0,0,326,,1,,,,1.15,1.18,,tubes,17
+sleeve off,ideal,510037,"PR2, bent",1,1,2.63,2.63,0.0,0,271,,1,,,,1.15,1.18,,tubes,19
+sleeve off,nothing,510042,"PR2, low",0,0,1.07,1.07,0.0,9,240,,1,,,,1.0,1.07,,tubes,18
+sleeve off,fixed,510042,"PR2, low",0,0,1.07,1.07,0.0,9,136,,1,,,,1.0,1.07,,tubes,18
+sleeve off,follows,510042,"PR2, low",0,1,10.11,10.11,0.0,0,111,,1,,,,1.0,1.07,,tubes,17
+sleeve off,gives way,510042,"PR2, low",1,1,9.25,9.25,0.0,0,111,,1,,,,1.0,1.07,,tubes,12
+sleeve off,script,510042,"PR2, low",1,1,1.34,1.34,0.0,0,276,,1,,,,1.0,1.07,,tubes,17
+sleeve off,ideal,510042,"PR2, low",1,1,1.22,1.22,0.0,0,275,,1,,,,1.0,1.07,,tubes,24
+sleeve off,nothing,510047,"PR2, bent and low",0,0,0.98,0.98,0.0,9,240,,1,,,,1.02,1.35,,tubes,22
+sleeve off,fixed,510047,"PR2, bent and low",0,0,0.98,0.98,0.0,9,133,,1,,,,1.02,1.35,,tubes,14
+sleeve off,follows,510047,"PR2, bent and low",1,1,5.97,5.97,0.0,0,106,,1,,,,1.02,1.35,,tubes,14
+sleeve off,gives way,510047,"PR2, bent and low",1,1,6.17,6.17,0.0,0,106,,1,,,,1.02,1.35,,tubes,11
+sleeve off,script,510047,"PR2, bent and low",1,1,1.38,1.38,0.0,0,292,,1,,,,1.02,1.35,,tubes,20
+sleeve off,ideal,510047,"PR2, bent and low",1,1,0.98,0.98,0.0,0,320,,1,,,,1.02,1.35,,tubes,29
+sleeve off,nothing,510052,"PR2, same",0,0,1.01,1.01,0.0,9,240,,1,,,,1.01,1.08,,tubes,24
+sleeve off,fixed,510052,"PR2, same",0,1,10.02,10.02,0.0,0,134,,1,,,,1.01,1.08,,tubes,15
+sleeve off,follows,510052,"PR2, same",0,1,19.87,19.87,0.0,0,120,,1,,,,1.01,1.08,,tubes,19
+sleeve off,gives way,510052,"PR2, same",0,1,16.58,16.58,0.0,0,120,,1,,,,1.01,1.08,,tubes,20
+sleeve off,script,510052,"PR2, same",1,1,0.73,0.73,0.0,0,260,,1,,,,1.01,1.08,,tubes,27
+sleeve off,ideal,510052,"PR2, same",1,1,1.01,1.01,0.0,0,248,,1,,,,1.01,1.08,,tubes,17
+sleeve off,nothing,510057,"PR2, bent",0,0,0.58,0.58,0.0,9,240,,1,,,,0.58,0.59,,tubes,19
+sleeve off,fixed,510057,"PR2, bent",0,1,10.66,10.66,0.0,0,133,,1,,,,0.58,0.59,,tubes,15
+sleeve off,follows,510057,"PR2, bent",1,1,6.87,6.87,0.0,0,115,,1,,,,0.58,0.59,,tubes,12
+sleeve off,gives way,510057,"PR2, bent",1,1,7.4,7.4,0.0,0,115,,1,,,,0.58,0.59,,tubes,9
+sleeve off,script,510057,"PR2, bent",1,1,2.16,2.16,0.0,0,262,,1,,,,0.58,0.59,,tubes,13
+sleeve off,ideal,510057,"PR2, bent",1,1,2.39,2.39,0.0,0,273,,1,,,,0.58,0.59,,tubes,13
+sleeve off,nothing,510067,"PR2, bent and low",0,0,1.28,1.28,0.0,9,240,,1,,,,1.26,1.27,,tubes,18
+sleeve off,fixed,510067,"PR2, bent and low",0,1,12.18,12.18,0.0,0,133,,1,,,,1.26,1.27,,tubes,18
+sleeve off,follows,510067,"PR2, bent and low",1,1,9.59,9.59,0.0,0,116,,1,,,,1.26,1.27,,tubes,11
+sleeve off,gives way,510067,"PR2, bent and low",1,1,8.86,8.86,0.0,0,116,,1,,,,1.26,1.27,,tubes,10
+sleeve off,script,510067,"PR2, bent and low",1,1,1.49,1.49,0.0,0,289,,1,,,,1.26,1.27,,tubes,15
+sleeve off,ideal,510067,"PR2, bent and low",1,1,1.96,1.96,0.0,0,286,,1,,,,1.26,1.27,,tubes,14
+sleeve off,nothing,510062,"PR2, low",0,0,1.01,1.01,0.0,9,240,,1,,,,0.98,1.01,,tubes,19
+sleeve off,fixed,510062,"PR2, low",1,1,9.88,9.88,0.0,0,287,,1,,,,0.98,1.01,,tubes,17
+sleeve off,follows,510062,"PR2, low",0,0,10.42,10.42,0.0,9,296,,1,,,,0.98,1.01,,tubes,22
+sleeve off,gives way,510062,"PR2, low",0,1,11.63,11.63,0.0,0,296,,1,,,,0.98,1.01,,tubes,15
+sleeve off,script,510062,"PR2, low",0,0,8.12,8.12,0.0,9,412,,1,,,,0.98,1.01,,tubes,19
+sleeve off,ideal,510062,"PR2, low",1,1,1.16,1.16,0.0,0,270,,1,,,,0.98,1.01,,tubes,14
+sleeve off,nothing,510072,"PR2, same",0,0,0.56,0.56,0.0,9,240,,1,,,,0.54,0.73,,tubes,17
+sleeve off,fixed,510072,"PR2, same",1,1,7.2,7.2,0.0,0,288,,1,,,,0.54,0.73,,tubes,15
+sleeve off,follows,510072,"PR2, same",1,1,8.67,8.67,0.0,0,99,,1,,,,0.54,0.73,,tubes,12
+sleeve off,gives way,510072,"PR2, same",1,1,9.65,9.65,0.0,0,99,,1,,,,0.54,0.73,,tubes,12
+sleeve off,script,510072,"PR2, same",1,1,5.69,5.69,0.0,0,267,,1,,,,0.54,0.73,,tubes,17
+sleeve off,ideal,510072,"PR2, same",1,1,6.6,6.6,0.0,0,242,,1,,,,0.54,0.73,,tubes,16
+sleeve off,nothing,510077,"PR2, bent",0,0,0.74,0.74,0.0,9,240,,1,,,,0.74,1.05,,tubes,12
+sleeve off,fixed,510077,"PR2, bent",0,0,10.9,0.81,10.14,9,290,,1,,,,0.74,1.05,,tubes,14
+sleeve off,follows,510077,"PR2, bent",0,0,9.61,9.61,0.0,2,295,,1,,,,0.74,1.05,,tubes,14
+sleeve off,gives way,510077,"PR2, bent",0,0,8.79,8.79,0.0,1,295,,1,,,,0.74,1.05,,tubes,12
+sleeve off,script,510077,"PR2, bent",0,0,2.93,2.93,0.0,2,443,,1,,,,0.74,1.05,,tubes,17
+sleeve off,ideal,510077,"PR2, bent",1,1,2.29,2.29,0.0,0,296,,1,,,,0.74,1.05,,tubes,13
+sleeve off,nothing,510082,"PR2, low",0,0,0.75,0.75,0.0,9,240,,1,,,,0.75,0.78,,tubes,12
+sleeve off,fixed,510082,"PR2, low",0,0,0.75,0.75,0.0,9,132,,1,,,,0.75,0.78,,tubes,9
+sleeve off,follows,510082,"PR2, low",1,1,9.17,9.17,0.0,0,105,,1,,,,0.75,0.78,,tubes,9
+sleeve off,gives way,510082,"PR2, low",1,1,9.1,9.1,0.0,0,105,,1,,,,0.75,0.78,,tubes,9
+sleeve off,script,510082,"PR2, low",1,1,5.87,5.87,0.0,0,253,,1,,,,0.75,0.78,,tubes,15
+sleeve off,ideal,510082,"PR2, low",1,1,3.7,3.7,0.0,0,245,,1,,,,0.75,0.78,,tubes,16
+sleeve off,nothing,510092,"PR2, same",0,0,1.39,1.39,0.0,9,240,,1,,,,1.35,1.39,,tubes,18
+sleeve off,fixed,510092,"PR2, same",1,1,7.91,7.91,0.0,0,135,,1,,,,1.35,1.39,,tubes,12
+sleeve off,follows,510092,"PR2, same",1,1,9.4,9.4,0.0,0,98,,1,,,,1.35,1.39,,tubes,11
+sleeve off,gives way,510092,"PR2, same",0,1,12.71,12.71,0.0,0,98,,1,,,,1.35,1.39,,tubes,11
+sleeve off,script,510092,"PR2, same",1,1,1.45,1.45,0.0,0,253,,1,,,,1.35,1.39,,tubes,16
+sleeve off,ideal,510092,"PR2, same",1,1,1.39,1.39,0.0,0,240,,1,,,,1.35,1.39,,tubes,15
+sleeve off,nothing,510097,"PR2, bent",0,0,1.01,1.01,0.0,9,240,,1,,,,1.01,1.12,,tubes,12
+sleeve off,fixed,510097,"PR2, bent",0,1,33.27,19.97,17.66,0,136,,1,,,,1.01,1.12,,tubes,11
+sleeve off,follows,510097,"PR2, bent",1,1,9.06,9.06,0.0,0,124,,1,,,,1.01,1.12,,tubes,9
+sleeve off,gives way,510097,"PR2, bent",0,1,10.52,10.52,0.0,0,124,,1,,,,1.01,1.12,,tubes,10
+sleeve off,script,510097,"PR2, bent",1,1,1.67,1.67,0.0,0,330,,1,,,,1.01,1.12,,tubes,14
+sleeve off,ideal,510097,"PR2, bent",1,1,2.15,2.15,0.0,0,327,,1,,,,1.01,1.12,,tubes,20
+sleeve off,nothing,510087,"PR2, bent and low",0,0,0.74,0.74,0.0,9,240,,1,,,,0.72,0.9,,tubes,16
+sleeve off,fixed,510087,"PR2, bent and low",0,0,0.75,0.75,0.0,9,286,,1,,,,0.72,0.9,,tubes,19
+sleeve off,follows,510087,"PR2, bent and low",1,1,7.34,7.34,0.0,0,287,,1,,,,0.72,0.9,,tubes,18
+sleeve off,gives way,510087,"PR2, bent and low",1,1,7.13,7.13,0.0,0,287,,1,,,,0.72,0.9,,tubes,17
+sleeve off,script,510087,"PR2, bent and low",1,1,0.63,0.63,0.0,0,373,,1,,,,0.72,0.9,,tubes,32
+sleeve off,ideal,510087,"PR2, bent and low",1,1,9.54,9.54,0.0,0,326,,1,,,,0.72,0.9,,tubes,32
+sleeve off,nothing,510008,"Panda, same",0,0,1.11,1.11,0.0,9,240,,1,,,,1.11,1.26,,tubes,12
+sleeve off,fixed,510008,"Panda, same",0,1,11.25,11.25,0.0,0,133,,1,,,,1.11,1.26,,tubes,9
+sleeve off,follows,510008,"Panda, same",0,1,10.84,10.84,0.0,0,118,,1,,,,1.11,1.26,,tubes,9
+sleeve off,gives way,510008,"Panda, same",0,1,11.47,11.47,0.0,0,118,,1,,,,1.11,1.26,,tubes,11
+sleeve off,script,510008,"Panda, same",1,1,1.43,1.43,0.0,0,259,,1,,,,1.11,1.26,,tubes,20
+sleeve off,ideal,510008,"Panda, same",1,1,1.14,1.14,0.0,0,255,,1,,,,1.11,1.26,,tubes,20
+sleeve off,nothing,510003,"Panda, bent and low",0,0,3.64,3.64,0.0,9,240,,1,,,,3.64,6.41,,tubes,26
+sleeve off,fixed,510003,"Panda, bent and low",0,0,3.64,3.64,0.0,9,136,,1,,,,3.64,6.41,,tubes,24
+sleeve off,follows,510003,"Panda, bent and low",0,1,14.35,14.35,0.0,0,133,,1,,,,3.64,6.41,,tubes,25
+sleeve off,gives way,510003,"Panda, bent and low",0,0,11.7,11.7,0.0,1,133,,1,,,,3.64,6.41,,tubes,24
+sleeve off,script,510003,"Panda, bent and low",0,1,10.05,10.05,0.0,0,345,,1,,,,3.64,6.41,,tubes,35
+sleeve off,ideal,510003,"Panda, bent and low",1,1,3.64,3.64,0.0,0,242,,1,,,,3.64,6.41,,tubes,30
+sleeve off,nothing,510013,"Panda, bent",0,0,1.86,1.86,0.0,9,240,,1,,,,1.86,1.89,,tubes,21
+sleeve off,fixed,510013,"Panda, bent",0,1,10.35,10.35,0.0,0,131,,1,,,,1.86,1.89,,tubes,16
+sleeve off,follows,510013,"Panda, bent",0,1,12.26,12.26,0.0,0,168,,1,,,,1.86,1.89,,tubes,18
+sleeve off,gives way,510013,"Panda, bent",0,1,13.75,13.75,0.0,0,170,,1,,,,1.86,1.89,,tubes,18
+sleeve off,script,510013,"Panda, bent",1,1,2.24,2.24,0.0,0,245,,1,,,,1.86,1.89,,tubes,20
+sleeve off,ideal,510013,"Panda, bent",1,1,1.86,1.86,0.0,0,236,,1,,,,1.86,1.89,,tubes,17
+sleeve off,nothing,510018,"Panda, low",0,0,0.71,0.71,0.0,9,240,,1,,,,0.49,1.18,,tubes,23
+sleeve off,fixed,510018,"Panda, low",0,0,0.71,0.71,0.0,9,135,,1,,,,0.49,1.18,,tubes,18
+sleeve off,follows,510018,"Panda, low",1,1,9.81,9.81,0.0,0,109,,1,,,,0.49,1.18,,tubes,17
+sleeve off,gives way,510018,"Panda, low",0,1,10.58,10.58,0.0,0,109,,1,,,,0.49,1.18,,tubes,17
+sleeve off,script,510018,"Panda, low",1,1,1.8,1.8,0.0,0,289,,1,,,,0.49,1.18,,tubes,26
+sleeve off,ideal,510018,"Panda, low",1,1,1.96,1.96,0.0,0,264,,1,,,,0.49,1.18,,tubes,23
+sleeve off,nothing,510023,"Panda, bent and low",0,0,1.69,1.69,0.0,9,240,,1,,,,1.7,1.84,,tubes,24
+sleeve off,fixed,510023,"Panda, bent and low",0,1,12.27,12.27,0.0,0,129,,1,,,,1.7,1.84,,tubes,14
+sleeve off,follows,510023,"Panda, bent and low",0,1,10.75,10.75,0.0,0,110,,1,,,,1.7,1.84,,tubes,10
+sleeve off,gives way,510023,"Panda, bent and low",1,1,9.55,9.55,0.0,0,110,,1,,,,1.7,1.84,,tubes,10
+sleeve off,script,510023,"Panda, bent and low",1,1,7.7,7.7,0.0,0,283,,1,,,,1.7,1.84,,tubes,14
+sleeve off,ideal,510023,"Panda, bent and low",1,1,8.12,8.12,0.0,0,289,,1,,,,1.7,1.84,,tubes,14
+sleeve off,nothing,510028,"Panda, same",0,0,1.3,1.3,0.0,9,240,,1,,,,1.3,1.39,,tubes,20
+sleeve off,fixed,510028,"Panda, same",0,1,10.29,10.29,0.0,0,131,,1,,,,1.3,1.39,,tubes,12
+sleeve off,follows,510028,"Panda, same",0,1,10.11,10.11,0.0,0,111,,1,,,,1.3,1.39,,tubes,8
+sleeve off,gives way,510028,"Panda, same",0,1,10.45,10.45,0.0,0,111,,1,,,,1.3,1.39,,tubes,8
+sleeve off,script,510028,"Panda, same",1,1,1.7,1.7,0.0,0,260,,1,,,,1.3,1.39,,tubes,12
+sleeve off,ideal,510028,"Panda, same",1,1,1.3,1.3,0.0,0,253,,1,,,,1.3,1.39,,tubes,12
+sleeve off,nothing,510033,"Panda, bent",0,0,0.63,0.63,0.0,9,240,,1,,,,0.63,0.86,,tubes,19
+sleeve off,fixed,510033,"Panda, bent",0,1,26.76,19.75,21.66,0,133,,1,,,,0.63,0.86,,tubes,9
+sleeve off,follows,510033,"Panda, bent",0,1,10.35,10.35,0.0,0,119,,1,,,,0.63,0.86,,tubes,8
+sleeve off,gives way,510033,"Panda, bent",0,1,10.15,10.15,0.0,0,119,,1,,,,0.63,0.86,,tubes,8
+sleeve off,script,510033,"Panda, bent",1,1,1.13,1.13,0.0,0,307,,1,,,,0.63,0.86,,tubes,13
+sleeve off,ideal,510033,"Panda, bent",1,1,1.09,1.09,0.0,0,306,,1,,,,0.63,0.86,,tubes,18
+sleeve off,nothing,510038,"Panda, low",0,0,0.94,0.94,0.0,9,240,,1,,,,0.94,1.01,,tubes,18
+sleeve off,fixed,510038,"Panda, low",0,0,0.94,0.94,0.0,9,133,,1,,,,0.94,1.01,,tubes,14
+sleeve off,follows,510038,"Panda, low",1,1,9.93,9.93,0.0,0,123,,1,,,,0.94,1.01,,tubes,14
+sleeve off,gives way,510038,"Panda, low",1,1,8.55,8.55,0.0,0,123,,1,,,,0.94,1.01,,tubes,12
+sleeve off,script,510038,"Panda, low",0,1,24.88,24.88,24.15,0,363,,1,,,,0.94,1.01,,tubes,16
+sleeve off,ideal,510038,"Panda, low",1,1,3.0,3.0,0.0,0,302,,1,,,,0.94,1.01,,tubes,14
+sleeve off,nothing,510043,"Panda, bent and low",0,0,0.99,0.99,0.0,9,240,,1,,,,0.97,1.0,,tubes,11
+sleeve off,fixed,510043,"Panda, bent and low",0,1,13.57,13.57,0.0,0,133,,1,,,,0.97,1.0,,tubes,15
+sleeve off,follows,510043,"Panda, bent and low",1,1,9.71,9.71,0.0,0,117,,1,,,,0.97,1.0,,tubes,15
+sleeve off,gives way,510043,"Panda, bent and low",0,1,11.26,11.26,0.0,0,117,,1,,,,0.97,1.0,,tubes,15
+sleeve off,script,510043,"Panda, bent and low",1,1,2.5,2.5,0.0,0,279,,1,,,,0.97,1.0,,tubes,19
+sleeve off,ideal,510043,"Panda, bent and low",1,1,2.82,2.82,0.0,0,270,,1,,,,0.97,1.0,,tubes,12
+sleeve off,nothing,510053,"Panda, bent",0,0,1.09,1.09,0.0,9,240,,1,,,,1.09,1.25,,tubes,11
+sleeve off,fixed,510053,"Panda, bent",0,1,30.7,19.78,22.38,0,131,,1,,,,1.09,1.25,,tubes,10
+sleeve off,follows,510053,"Panda, bent",0,1,11.39,11.39,0.0,0,119,,1,,,,1.09,1.25,,tubes,9
+sleeve off,gives way,510053,"Panda, bent",0,1,12.31,12.31,0.0,0,119,,1,,,,1.09,1.25,,tubes,12
+sleeve off,script,510053,"Panda, bent",0,1,44.1,1.52,43.27,0,379,,1,,,,1.09,1.25,,tubes,26
+sleeve off,ideal,510053,"Panda, bent",1,1,1.79,1.79,0.0,0,281,,1,,,,1.09,1.25,,tubes,21
+sleeve off,nothing,510048,"Panda, same",0,0,1.08,1.08,0.0,8,240,,1,,,,1.08,1.27,,tubes,17
+sleeve off,fixed,510048,"Panda, same",1,1,6.99,6.99,0.0,0,136,,1,,,,1.08,1.27,,tubes,15
+sleeve off,follows,510048,"Panda, same",1,1,8.55,8.55,0.0,0,96,,1,,,,1.08,1.27,,tubes,14
+sleeve off,gives way,510048,"Panda, same",1,1,9.5,9.5,0.0,0,96,,1,,,,1.08,1.27,,tubes,14
+sleeve off,script,510048,"Panda, same",1,1,1.34,1.34,0.0,0,252,,1,,,,1.08,1.27,,tubes,20
+sleeve off,ideal,510048,"Panda, same",1,1,1.08,1.08,0.0,0,238,,1,,,,1.08,1.27,,tubes,19
+sleeve off,nothing,510068,"Panda, same",0,0,1.03,1.03,0.0,9,240,,1,,,,1.03,1.07,,tubes,19
+sleeve off,fixed,510068,"Panda, same",0,1,10.67,10.67,0.0,0,132,,1,,,,1.03,1.07,,tubes,14
+sleeve off,follows,510068,"Panda, same",0,1,11.39,11.39,0.0,0,121,,1,,,,1.03,1.07,,tubes,13
+sleeve off,gives way,510068,"Panda, same",0,1,10.82,10.82,0.0,0,121,,1,,,,1.03,1.07,,tubes,13
+sleeve off,script,510068,"Panda, same",1,1,1.1,1.1,0.0,0,247,,1,,,,1.03,1.07,,tubes,16
+sleeve off,ideal,510068,"Panda, same",1,1,2.21,2.21,0.0,0,243,,1,,,,1.03,1.07,,tubes,15
+sleeve off,nothing,510073,"Panda, bent",0,0,0.44,0.44,0.0,9,240,,1,,,,0.44,0.68,,tubes,18
+sleeve off,fixed,510073,"Panda, bent",1,1,8.51,8.51,0.0,0,131,,1,,,,0.44,0.68,,tubes,13
+sleeve off,follows,510073,"Panda, bent",1,1,9.55,9.55,0.0,0,112,,1,,,,0.44,0.68,,tubes,12
+sleeve off,gives way,510073,"Panda, bent",1,1,8.04,8.04,0.0,0,112,,1,,,,0.44,0.68,,tubes,12
+sleeve off,script,510073,"Panda, bent",1,1,3.0,3.0,0.0,0,270,,1,,,,0.44,0.68,,tubes,19
+sleeve off,ideal,510073,"Panda, bent",1,1,0.44,0.44,0.0,0,262,,1,,,,0.44,0.68,,tubes,19
+sleeve off,nothing,510063,"Panda, bent and low",0,0,0.96,0.96,0.0,9,240,,1,,,,0.96,72.52,,tubes,28
+sleeve off,fixed,510063,"Panda, bent and low",0,0,0.96,0.96,0.0,9,135,,1,,,,0.96,72.52,,tubes,21
+sleeve off,follows,510063,"Panda, bent and low",1,1,6.6,6.6,0.0,0,104,,1,,,,0.96,72.52,,tubes,20
+sleeve off,gives way,510063,"Panda, bent and low",0,1,10.29,10.29,0.0,0,104,,1,,,,0.96,72.52,,tubes,16
+sleeve off,script,510063,"Panda, bent and low",1,1,1.83,1.83,0.0,0,306,,1,,,,0.96,72.52,,tubes,27
+sleeve off,ideal,510063,"Panda, bent and low",1,1,1.52,1.52,0.0,0,311,,1,,,,0.96,72.52,,tubes,18
+sleeve off,nothing,510058,"Panda, low",0,0,4.03,4.03,0.0,9,240,,0,,,,3.99,4.48,,tubes,32
+sleeve off,fixed,510058,"Panda, low",0,0,4.1,4.1,0.0,9,131,,0,,,,3.99,4.48,,tubes,24
+sleeve off,follows,510058,"Panda, low",0,1,10.49,10.49,0.0,0,115,,0,,,,3.99,4.48,,tubes,23
+sleeve off,gives way,510058,"Panda, low",1,1,9.07,9.07,0.0,0,115,,0,,,,3.99,4.48,,tubes,21
+sleeve off,script,510058,"Panda, low",1,1,3.98,3.98,0.0,0,246,,0,,,,3.99,4.48,,tubes,21
+sleeve off,ideal,510058,"Panda, low",1,1,4.03,4.03,0.0,0,256,,0,,,,3.99,4.48,,tubes,29
+sleeve off,nothing,510078,"Panda, low",0,0,1.41,1.41,0.0,9,240,,1,,,,1.41,1.46,,tubes,11
+sleeve off,fixed,510078,"Panda, low",0,1,10.91,10.91,0.0,0,132,,1,,,,1.41,1.46,,tubes,8
+sleeve off,follows,510078,"Panda, low",0,1,11.79,11.79,0.0,0,120,,1,,,,1.41,1.46,,tubes,10
+sleeve off,gives way,510078,"Panda, low",0,1,12.23,12.23,0.0,0,120,,1,,,,1.41,1.46,,tubes,8
+sleeve off,script,510078,"Panda, low",1,1,2.29,2.29,0.0,0,235,,1,,,,1.41,1.46,,tubes,13
+sleeve off,ideal,510078,"Panda, low",1,1,3.85,3.85,0.0,0,217,,1,,,,1.41,1.46,,tubes,12
+sleeve off,nothing,510093,"Panda, bent",0,0,0.67,0.67,0.0,9,240,,1,,,,0.67,0.67,,tubes,17
+sleeve off,fixed,510093,"Panda, bent",1,1,8.04,8.04,0.0,0,136,,1,,,,0.67,0.67,,tubes,9
+sleeve off,follows,510093,"Panda, bent",1,1,7.18,7.18,0.0,0,112,,1,,,,0.67,0.67,,tubes,7
+sleeve off,gives way,510093,"Panda, bent",1,1,6.02,6.02,0.0,0,112,,1,,,,0.67,0.67,,tubes,8
+sleeve off,script,510093,"Panda, bent",1,1,2.46,2.46,0.0,0,277,,1,,,,0.67,0.67,,tubes,12
+sleeve off,ideal,510093,"Panda, bent",1,1,6.27,6.27,0.0,0,289,,1,,,,0.67,0.67,,tubes,12
+sleeve off,nothing,510088,"Panda, same",0,0,1.35,1.35,0.0,9,240,,1,,,,1.1,2.01,,tubes,17
+sleeve off,fixed,510088,"Panda, same",0,1,11.09,11.09,0.0,0,131,,1,,,,1.1,2.01,,tubes,13
+sleeve off,follows,510088,"Panda, same",0,1,10.42,10.42,0.0,0,295,,1,,,,1.1,2.01,,tubes,15
+sleeve off,gives way,510088,"Panda, same",0,1,10.17,10.17,0.0,0,295,,1,,,,1.1,2.01,,tubes,15
+sleeve off,script,510088,"Panda, same",0,1,22.42,3.15,21.43,0,303,,1,,,,1.1,2.01,,tubes,18
+sleeve off,ideal,510088,"Panda, same",1,1,1.41,1.41,0.0,0,290,,1,,,,1.1,2.01,,tubes,17
+sleeve off,nothing,510083,"Panda, bent and low",0,0,3.86,3.86,0.0,9,240,,1,,,,3.73,4.18,,tubes,25
+sleeve off,fixed,510083,"Panda, bent and low",0,0,3.86,3.86,0.0,9,132,,1,,,,3.73,4.18,,tubes,14
+sleeve off,follows,510083,"Panda, bent and low",1,1,6.56,6.56,0.0,0,104,,1,,,,3.73,4.18,,tubes,12
+sleeve off,gives way,510083,"Panda, bent and low",1,1,6.34,6.34,0.0,0,104,,1,,,,3.73,4.18,,tubes,15
+sleeve off,script,510083,"Panda, bent and low",1,1,6.99,6.99,0.0,0,280,,1,,,,3.73,4.18,,tubes,17
+sleeve off,ideal,510083,"Panda, bent and low",1,1,7.36,7.36,0.0,0,278,,1,,,,3.73,4.18,,tubes,17
+sleeve off,nothing,510098,"Panda, low",0,0,1.45,1.45,0.0,9,240,,1,,,,1.45,1.57,,tubes,17
+sleeve off,fixed,510098,"Panda, low",0,1,10.57,10.57,0.0,0,130,,1,,,,1.45,1.57,,tubes,12
+sleeve off,follows,510098,"Panda, low",0,1,11.68,11.68,0.0,0,112,,1,,,,1.45,1.57,,tubes,12
+sleeve off,gives way,510098,"Panda, low",0,1,11.44,11.44,0.0,0,112,,1,,,,1.45,1.57,,tubes,14
+sleeve off,script,510098,"Panda, low",1,1,1.69,1.69,0.0,0,255,,1,,,,1.45,1.57,,tubes,15
+sleeve off,ideal,510098,"Panda, low",1,1,1.54,1.54,0.0,0,266,,1,,,,1.45,1.57,,tubes,12
+sleeve off,nothing,510014,"Sawyer, low",0,0,0.8,0.8,0.0,9,240,,1,,,,0.8,0.85,,tubes,17
+sleeve off,fixed,510014,"Sawyer, low",0,0,0.8,0.8,0.0,9,134,,1,,,,0.8,0.85,,tubes,9
+sleeve off,follows,510014,"Sawyer, low",1,1,8.71,8.71,0.0,0,125,,1,,,,0.8,0.85,,tubes,9
+sleeve off,gives way,510014,"Sawyer, low",1,1,8.58,8.58,0.0,0,125,,1,,,,0.8,0.85,,tubes,9
+sleeve off,script,510014,"Sawyer, low",1,1,1.52,1.52,0.0,0,258,,1,,,,0.8,0.85,,tubes,16
+sleeve off,ideal,510014,"Sawyer, low",1,1,5.41,5.41,0.0,0,261,,1,,,,0.8,0.85,,tubes,13
+sleeve off,nothing,510004,"Sawyer, same",0,0,0.79,0.79,0.0,9,240,,1,,,,0.64,1.23,,tubes,25
+sleeve off,fixed,510004,"Sawyer, same",1,1,7.18,7.18,0.0,0,138,,1,,,,0.64,1.23,,tubes,21
+sleeve off,follows,510004,"Sawyer, same",0,1,10.07,10.07,0.0,0,119,,1,,,,0.64,1.23,,tubes,20
+sleeve off,gives way,510004,"Sawyer, same",1,1,8.83,8.83,0.0,0,119,,1,,,,0.64,1.23,,tubes,20
+sleeve off,script,510004,"Sawyer, same",1,1,1.02,1.02,0.0,0,245,,1,,,,0.64,1.23,,tubes,18
+sleeve off,ideal,510004,"Sawyer, same",1,1,0.79,0.79,0.0,0,239,,1,,,,0.64,1.23,,tubes,19
+sleeve off,nothing,510009,"Sawyer, bent",0,0,0.92,0.92,0.0,9,240,,1,,,,0.49,0.92,,tubes,30
+sleeve off,fixed,510009,"Sawyer, bent",0,1,39.39,18.91,33.19,0,132,,1,,,,0.49,0.92,,tubes,19
+sleeve off,follows,510009,"Sawyer, bent",0,1,13.4,13.4,0.0,0,115,,1,,,,0.49,0.92,,tubes,15
+sleeve off,gives way,510009,"Sawyer, bent",0,1,10.29,10.29,0.0,0,115,,1,,,,0.49,0.92,,tubes,23
+sleeve off,script,510009,"Sawyer, bent",1,1,0.69,0.69,0.0,0,277,,1,,,,0.49,0.92,,tubes,31
+sleeve off,ideal,510009,"Sawyer, bent",1,1,1.2,1.2,0.0,0,283,,1,,,,0.49,0.92,,tubes,32
+sleeve off,nothing,510029,"Sawyer, bent",0,0,0.74,0.74,0.0,9,240,,1,,,,0.74,0.79,,tubes,21
+sleeve off,fixed,510029,"Sawyer, bent",0,1,33.3,16.38,22.59,0,134,,1,,,,0.74,0.79,,tubes,18
+sleeve off,follows,510029,"Sawyer, bent",1,1,8.41,8.41,0.0,0,123,,1,,,,0.74,0.79,,tubes,14
+sleeve off,gives way,510029,"Sawyer, bent",1,1,9.35,9.35,0.0,0,123,,1,,,,0.74,0.79,,tubes,10
+sleeve off,script,510029,"Sawyer, bent",1,1,3.26,3.26,0.0,0,300,,1,,,,0.74,0.79,,tubes,14
+sleeve off,ideal,510029,"Sawyer, bent",1,1,3.06,3.06,0.0,0,283,,1,,,,0.74,0.79,,tubes,13
+sleeve off,nothing,510024,"Sawyer, same",0,0,0.73,0.73,0.0,9,240,,1,,,,0.73,1.19,,tubes,24
+sleeve off,fixed,510024,"Sawyer, same",1,1,7.41,7.41,0.0,0,131,,1,,,,0.73,1.19,,tubes,22
+sleeve off,follows,510024,"Sawyer, same",1,1,9.07,9.07,0.0,0,107,,1,,,,0.73,1.19,,tubes,21
+sleeve off,gives way,510024,"Sawyer, same",1,1,9.62,9.62,0.0,0,107,,1,,,,0.73,1.19,,tubes,14
+sleeve off,script,510024,"Sawyer, same",1,1,1.01,1.01,0.0,0,237,,1,,,,0.73,1.19,,tubes,17
+sleeve off,ideal,510024,"Sawyer, same",1,1,0.73,0.73,0.0,0,236,,1,,,,0.73,1.19,,tubes,24
+sleeve off,nothing,510019,"Sawyer, bent and low",0,0,1.28,1.28,0.0,9,240,,1,,,,1.29,1.39,,tubes,21
+sleeve off,fixed,510019,"Sawyer, bent and low",0,0,1.28,1.28,0.0,9,390,,1,,,,1.29,1.39,,tubes,27
+sleeve off,follows,510019,"Sawyer, bent and low",0,0,1.28,1.28,0.0,9,390,,1,,,,1.29,1.39,,tubes,28
+sleeve off,gives way,510019,"Sawyer, bent and low",0,0,1.28,1.28,0.0,9,390,,1,,,,1.29,1.39,,tubes,28
+sleeve off,script,510019,"Sawyer, bent and low",0,0,32.51,32.51,0.0,7,626,,1,,,,1.29,1.39,,tubes,40
+sleeve off,ideal,510019,"Sawyer, bent and low",1,1,9.9,9.9,0.0,0,271,,1,,,,1.29,1.39,,tubes,17
+sleeve off,nothing,510034,"Sawyer, low",0,0,0.94,0.94,0.0,9,240,,1,,,,0.94,1.0,,tubes,19
+sleeve off,fixed,510034,"Sawyer, low",0,0,0.94,0.94,0.0,9,134,,1,,,,0.94,1.0,,tubes,15
+sleeve off,follows,510034,"Sawyer, low",1,1,9.33,9.33,0.0,0,126,,1,,,,0.94,1.0,,tubes,16
+sleeve off,gives way,510034,"Sawyer, low",1,1,9.54,9.54,0.0,0,126,,1,,,,0.94,1.0,,tubes,15
+sleeve off,script,510034,"Sawyer, low",0,1,12.14,12.14,0.0,0,257,,1,,,,0.94,1.0,,tubes,14
+sleeve off,ideal,510034,"Sawyer, low",1,1,8.59,8.59,0.0,0,256,,1,,,,0.94,1.0,,tubes,14
+sleeve off,nothing,510044,"Sawyer, same",0,0,0.75,0.75,0.0,9,240,,1,,,,0.75,0.76,,tubes,19
+sleeve off,fixed,510044,"Sawyer, same",1,1,7.41,7.41,0.0,0,134,,1,,,,0.75,0.76,,tubes,15
+sleeve off,follows,510044,"Sawyer, same",1,1,6.58,6.58,0.0,0,111,,1,,,,0.75,0.76,,tubes,14
+sleeve off,gives way,510044,"Sawyer, same",1,1,6.46,6.46,0.0,0,111,,1,,,,0.75,0.76,,tubes,14
+sleeve off,script,510044,"Sawyer, same",1,1,0.73,0.73,0.0,0,220,,1,,,,0.75,0.76,,tubes,19
+sleeve off,ideal,510044,"Sawyer, same",1,1,0.77,0.77,0.0,0,232,,1,,,,0.75,0.76,,tubes,19
+sleeve off,nothing,510054,"Sawyer, low",0,0,0.77,0.77,0.0,9,240,,1,,,,0.78,0.88,,tubes,12
+sleeve off,fixed,510054,"Sawyer, low",0,0,0.77,0.77,0.0,9,135,,1,,,,0.78,0.88,,tubes,9
+sleeve off,follows,510054,"Sawyer, low",1,1,8.14,8.14,0.0,0,110,,1,,,,0.78,0.88,,tubes,8
+sleeve off,gives way,510054,"Sawyer, low",0,1,10.38,10.38,0.0,0,110,,1,,,,0.78,0.88,,tubes,8
+sleeve off,script,510054,"Sawyer, low",1,1,4.69,4.69,0.0,0,252,,1,,,,0.78,0.88,,tubes,12
+sleeve off,ideal,510054,"Sawyer, low",1,1,5.85,5.85,0.0,0,265,,1,,,,0.78,0.88,,tubes,19
+sleeve off,nothing,510039,"Sawyer, bent and low",0,0,6.96,6.96,0.0,9,240,,1,,,,6.64,7.36,,tubes,21
+sleeve off,fixed,510039,"Sawyer, bent and low",0,1,10.3,10.3,0.0,0,288,,1,,,,6.64,7.36,,tubes,23
+sleeve off,follows,510039,"Sawyer, bent and low",0,1,12.29,12.29,0.0,0,290,,1,,,,6.64,7.36,,tubes,27
+sleeve off,gives way,510039,"Sawyer, bent and low",0,1,11.12,11.12,0.0,0,290,,1,,,,6.64,7.36,,tubes,19
+sleeve off,script,510039,"Sawyer, bent and low",1,1,6.65,6.65,0.0,0,364,,1,,,,6.64,7.36,,tubes,23
+sleeve off,ideal,510039,"Sawyer, bent and low",1,1,6.96,6.96,0.0,0,339,,1,,,,6.64,7.36,,tubes,22
+sleeve off,nothing,510049,"Sawyer, bent",0,0,0.66,0.66,0.0,9,240,,1,,,,0.29,1.24,,tubes,23
+sleeve off,fixed,510049,"Sawyer, bent",0,1,31.42,31.42,0.0,0,134,,1,,,,0.29,1.24,,tubes,16
+sleeve off,follows,510049,"Sawyer, bent",1,1,8.97,8.97,0.0,0,95,,1,,,,0.29,1.24,,tubes,17
+sleeve off,gives way,510049,"Sawyer, bent",1,1,6.95,6.95,0.0,0,95,,1,,,,0.29,1.24,,tubes,17
+sleeve off,script,510049,"Sawyer, bent",1,1,0.99,0.99,0.0,0,288,,1,,,,0.29,1.24,,tubes,27
+sleeve off,ideal,510049,"Sawyer, bent",1,1,3.03,3.03,0.0,0,294,,1,,,,0.29,1.24,,tubes,27
+sleeve off,nothing,510069,"Sawyer, bent",0,0,0.6,0.6,0.0,9,240,,1,,,,0.6,0.61,,tubes,11
+sleeve off,fixed,510069,"Sawyer, bent",1,1,7.19,7.19,0.0,0,135,,1,,,,0.6,0.61,,tubes,14
+sleeve off,follows,510069,"Sawyer, bent",0,1,11.26,11.26,0.0,0,107,,1,,,,0.6,0.61,,tubes,14
+sleeve off,gives way,510069,"Sawyer, bent",0,0,9.59,9.59,0.0,1,107,,1,,,,0.6,0.61,,tubes,9
+sleeve off,script,510069,"Sawyer, bent",1,1,0.95,0.95,0.0,0,232,,1,,,,0.6,0.61,,tubes,12
+sleeve off,ideal,510069,"Sawyer, bent",1,1,2.01,2.01,0.0,0,257,,1,,,,0.6,0.61,,tubes,13
+sleeve off,nothing,510074,"Sawyer, low",0,0,0.77,0.77,0.0,9,240,,1,,,,0.77,0.8,,tubes,12
+sleeve off,fixed,510074,"Sawyer, low",0,0,0.77,0.77,0.0,9,130,,1,,,,0.77,0.8,,tubes,9
+sleeve off,follows,510074,"Sawyer, low",1,1,7.76,7.76,0.0,0,103,,1,,,,0.77,0.8,,tubes,8
+sleeve off,gives way,510074,"Sawyer, low",1,1,9.85,9.85,0.0,0,103,,1,,,,0.77,0.8,,tubes,9
+sleeve off,script,510074,"Sawyer, low",1,1,1.8,1.8,0.0,0,251,,1,,,,0.77,0.8,,tubes,13
+sleeve off,ideal,510074,"Sawyer, low",1,1,9.33,9.33,0.0,0,262,,1,,,,0.77,0.8,,tubes,15
+sleeve off,nothing,510064,"Sawyer, same",0,0,0.87,0.87,0.0,9,240,,1,,,,0.62,0.99,,tubes,16
+sleeve off,fixed,510064,"Sawyer, same",0,1,11.75,11.75,0.0,0,136,,1,,,,0.62,0.99,,tubes,13
+sleeve off,follows,510064,"Sawyer, same",0,1,12.48,12.48,0.0,0,121,,1,,,,0.62,0.99,,tubes,12
+sleeve off,gives way,510064,"Sawyer, same",0,1,12.05,12.05,0.0,0,121,,1,,,,0.62,0.99,,tubes,12
+sleeve off,script,510064,"Sawyer, same",1,1,0.91,0.91,0.0,0,256,,1,,,,0.62,0.99,,tubes,16
+sleeve off,ideal,510064,"Sawyer, same",1,1,0.87,0.87,0.0,0,244,,1,,,,0.62,0.99,,tubes,16
+sleeve off,nothing,510059,"Sawyer, bent and low",0,0,4.34,4.34,0.0,9,240,,1,,,,4.37,4.9,,tubes,28
+sleeve off,fixed,510059,"Sawyer, bent and low",0,0,4.34,4.34,0.0,9,136,,1,,,,4.37,4.9,,tubes,22
+sleeve off,follows,510059,"Sawyer, bent and low",1,1,6.63,6.63,0.0,0,92,,1,,,,4.37,4.9,,tubes,20
+sleeve off,gives way,510059,"Sawyer, bent and low",1,1,6.23,6.23,0.0,0,92,,1,,,,4.37,4.9,,tubes,12
+sleeve off,script,510059,"Sawyer, bent and low",1,1,4.63,4.63,0.0,0,319,,1,,,,4.37,4.9,,tubes,19
+sleeve off,ideal,510059,"Sawyer, bent and low",1,1,4.34,4.34,0.0,0,324,,1,,,,4.37,4.9,,tubes,23
+sleeve off,nothing,510084,"Sawyer, same",0,0,0.92,0.92,0.0,9,240,,1,,,,0.92,0.94,,tubes,21
+sleeve off,fixed,510084,"Sawyer, same",0,1,11.14,11.14,0.0,0,134,,1,,,,0.92,0.94,,tubes,17
+sleeve off,follows,510084,"Sawyer, same",0,1,13.98,13.98,0.0,0,115,,1,,,,0.92,0.94,,tubes,13
+sleeve off,gives way,510084,"Sawyer, same",0,1,11.86,11.86,0.0,0,115,,1,,,,0.92,0.94,,tubes,9
+sleeve off,script,510084,"Sawyer, same",1,1,2.6,2.6,0.0,0,270,,1,,,,0.92,0.94,,tubes,21
+sleeve off,ideal,510084,"Sawyer, same",1,1,2.35,2.35,0.0,0,264,,1,,,,0.92,0.94,,tubes,21
+sleeve off,nothing,510089,"Sawyer, bent",0,0,0.93,0.93,0.0,9,240,,1,,,,0.93,0.98,,tubes,22
+sleeve off,fixed,510089,"Sawyer, bent",0,1,11.45,11.45,0.0,0,132,,1,,,,0.93,0.98,,tubes,18
+sleeve off,follows,510089,"Sawyer, bent",0,1,18.28,18.28,0.0,0,127,,1,,,,0.93,0.98,,tubes,15
+sleeve off,gives way,510089,"Sawyer, bent",0,1,15.18,15.18,0.0,0,127,,1,,,,0.93,0.98,,tubes,17
+sleeve off,script,510089,"Sawyer, bent",1,1,0.89,0.89,0.0,0,240,,1,,,,0.93,0.98,,tubes,21
+sleeve off,ideal,510089,"Sawyer, bent",1,1,0.93,0.93,0.0,0,235,,1,,,,0.93,0.98,,tubes,20
+sleeve off,nothing,510079,"Sawyer, bent and low",0,0,1.76,1.76,0.0,9,240,,1,,,,1.77,1.87,,tubes,21
+sleeve off,fixed,510079,"Sawyer, bent and low",0,1,12.4,12.4,0.0,0,130,,1,,,,1.77,1.87,,tubes,20
+sleeve off,follows,510079,"Sawyer, bent and low",1,1,9.3,9.3,0.0,0,109,,1,,,,1.77,1.87,,tubes,19
+sleeve off,gives way,510079,"Sawyer, bent and low",0,1,11.68,11.68,0.0,0,109,,1,,,,1.77,1.87,,tubes,19
+sleeve off,script,510079,"Sawyer, bent and low",1,1,2.09,2.09,0.0,0,274,,1,,,,1.77,1.87,,tubes,25
+sleeve off,ideal,510079,"Sawyer, bent and low",1,1,1.76,1.76,0.0,0,285,,1,,,,1.77,1.87,,tubes,25
+sleeve off,nothing,510094,"Sawyer, low",0,0,0.81,0.81,0.0,9,240,,1,,,,0.81,0.95,,tubes,20
+sleeve off,fixed,510094,"Sawyer, low",0,0,0.81,0.81,0.0,9,135,,1,,,,0.81,0.95,,tubes,16
+sleeve off,follows,510094,"Sawyer, low",1,1,8.6,8.6,0.0,0,108,,1,,,,0.81,0.95,,tubes,14
+sleeve off,gives way,510094,"Sawyer, low",1,1,9.21,9.21,0.0,0,108,,1,,,,0.81,0.95,,tubes,14
+sleeve off,script,510094,"Sawyer, low",1,1,1.9,1.9,0.0,0,261,,1,,,,0.81,0.95,,tubes,21
+sleeve off,ideal,510094,"Sawyer, low",1,1,6.46,6.46,0.0,0,263,,1,,,,0.81,0.95,,tubes,22
+sleeve off,nothing,510099,"Sawyer, bent and low",0,0,1.71,1.71,0.0,9,240,,1,,,,1.69,1.76,,tubes,31
+sleeve off,fixed,510099,"Sawyer, bent and low",0,1,19.44,19.44,0.0,0,136,,1,,,,1.69,1.76,,tubes,21
+sleeve off,follows,510099,"Sawyer, bent and low",1,1,8.42,8.42,0.0,0,106,,1,,,,1.69,1.76,,tubes,18
+sleeve off,gives way,510099,"Sawyer, bent and low",0,1,11.14,11.14,0.0,0,106,,1,,,,1.69,1.76,,tubes,13
+sleeve off,script,510099,"Sawyer, bent and low",1,1,1.73,1.73,0.0,0,299,,1,,,,1.69,1.76,,tubes,19
+sleeve off,ideal,510099,"Sawyer, bent and low",1,1,6.11,6.11,0.0,0,340,,1,,,,1.69,1.76,,tubes,21

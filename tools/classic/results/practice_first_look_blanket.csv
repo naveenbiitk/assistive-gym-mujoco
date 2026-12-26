@@ -1,0 +1,25 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+blanket,nothing,3102,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,3102,arms apart,0,1,11.39,11.39,0.0,0.9564,244,,1,1,,0.0,,,male,real,18
+blanket,follows,3102,arms apart,0,1,11.35,11.35,0.0,0.9743,249,,1,1,,0.0,,,male,real,21
+blanket,gives way,3102,arms apart,0,1,10.59,10.59,0.0,0.9727,249,,1,1,,0.0,,,male,real,21
+blanket,script,3102,arms apart,0,1,10.72,10.72,0.0,0.9725,255,,1,1,,0.0,,,male,real,27
+blanket,ideal,3102,arms apart,0,1,11.9,11.9,0.0,0.965,247,,1,1,,0.0,,,male,real,19
+blanket,nothing,3101,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,3101,on the back,1,1,8.75,8.75,0.0,1.0,244,,1,1,,0.036,,,male,real,19
+blanket,follows,3101,on the back,1,1,9.46,9.46,0.0,1.0,240,,1,1,,0.0144,,,male,real,17
+blanket,gives way,3101,on the back,1,1,8.92,8.92,0.0,1.0,240,,1,1,,0.0,,,male,real,29
+blanket,script,3101,on the back,1,1,8.49,8.49,0.0,1.0,238,,1,1,,0.0,,,male,real,25
+blanket,ideal,3101,on the back,1,1,9.75,9.75,0.0,0.9965,236,,1,1,,0.0,,,male,real,17
+blanket,nothing,3103,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,3103,knees bent,1,1,9.86,9.86,0.0,0.9901,244,,1,1,,0.0,,,male,real,27
+blanket,follows,3103,knees bent,1,1,9.55,9.55,0.0,0.9897,244,,1,1,,0.0,,,male,real,26
+blanket,gives way,3103,knees bent,1,1,9.0,9.0,0.0,0.9867,244,,1,1,,0.0,,,male,real,29
+blanket,script,3103,knees bent,1,1,9.6,9.6,0.0,0.9884,238,,1,1,,0.0,,,male,real,29
+blanket,ideal,3103,knees bent,1,1,8.16,8.16,0.0,0.9848,236,,1,1,,0.0,,,male,real,16
+blanket,nothing,3100,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,20
+blanket,fixed,3100,curled up,1,1,9.6,9.6,0.0,0.9472,244,,1,1,,0.0,,,female,real,26
+blanket,follows,3100,curled up,1,1,9.56,9.56,0.0,0.9103,242,,1,1,,0.0,,,female,real,24
+blanket,gives way,3100,curled up,0,0,9.21,9.21,0.0,0.8735,241,,1,0,,0.0,,,female,real,30
+blanket,script,3100,curled up,1,1,7.8,7.8,0.0,0.9789,264,,1,1,,0.0,,,female,real,33
+blanket,ideal,3100,curled up,1,1,8.26,8.26,0.0,0.9251,241,,1,1,,0.0,,,female,real,20
