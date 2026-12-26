@@ -8,10 +8,8 @@ Columns: overlap and press at the start, the hardest press in the two seconds af
 import os
 import sys
 
-os.environ.update(ASSISTIVE_FRICTION='true', ASSISTIVE_BODY='real')
-
-import mujoco                                                                                            # noqa: E402
-import numpy as np                                                                                       # noqa: E402
+import mujoco
+import numpy as np
 
 COLUMNS = 'person,gender,impairment,arm_cm,waist_cm,overlap_mm,start_n,most_n,end_n,elbow_mm,shoulder_mm,opened_left,opened_right'
 
@@ -49,6 +47,7 @@ def one(number, kind, pose='level'):
 
 if __name__ == '__main__':
     from tools.cotton_gown.run import people
+    os.environ.update(ASSISTIVE_FRICTION='true', ASSISTIVE_BODY='real')
     print(COLUMNS)
     for n in people(sys.argv[2]):
         print(*one(n, sys.argv[1]), sep=',', flush=True)
