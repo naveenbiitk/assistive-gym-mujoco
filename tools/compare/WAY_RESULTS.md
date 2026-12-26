@@ -91,7 +91,22 @@ Signed: Claude (Anthropic), on Naveen's laptop
 | old script + rule | 83 / 83 % (249, 249) | not run |
 
 - Straighter arms at 10 N: 89 people better, 0 worse (p < 0.0001). Usual mix: +0.7 points, 95 % interval -1.0 to +2.3. The three marks for the usual body, fixed beforehand, are met.
-- **The fourth mark, real US sizes, is open.** That part was stopped after 258 of 900 runs, before anybody looked at them: on this body about half of the people start with the upper arm pressed into their own trunk with over 50 N (card 453). It is planned again, with the same mark, on the repaired body. **All rates for real sizes in this file are from the body before that repair.**
-- Until the fourth mark is judged, `way` stays in the plan of the final test.
+- On the usual body the three marks were judged first; the fourth, real US sizes, had to wait for the repaired body.
+
+**Real US sizes on the repaired body, the same 300 people, once, laptop,** good at 10 N / 15 N:
+
+| | all 300 | arm under 34 cm (168) | 34 to 38 cm (72) | 38 cm and more (60) |
+|---|---:|---:|---:|---:|
+| `way` as it is | 67 / 77 % (201, 230) | 137, 143 | 45, 57 | 19, 30 |
+| **with the new path** | **69 / 77 %** (206, 231) | 137, 143 | 48, 59 | 21, 29 |
+| PPO, first training, learned on the body before the repair | 79 / 89 % (236, 268) | 142, 151 | 59, 68 | 35, 49 |
+
+- **The fourth mark is met:** at 10 N the new path is +1.7 points from `way`, 95 % interval -0.1 to +3.4 (6 people better, 1 worse); it had to stay above -5. This says "not more than five points behind", not "better" and not "the same".
+- **PPO stays ahead on real sizes:** +10.0 points on the new path at 10 N (+4.1 to +15.9), +12.3 at 15 N (+7.1 to +17.6). No mark. On most of the people that the script loses the sleeve is not up (65 of 300, PPO 24).
+- Over 15 N: `way` 8, new path 9, PPO 14 people.
+- **The body** (card 453, `ASSISTIVE_CHEST=measured`; from the records on the cards 445 and 453, not from these rows): before the repair about half of the people of real sizes started with the upper arm pressed into their own trunk with over 50 N; on 40 starts checked after it, nobody. The test was run from branch `card-453-sleeves`, commit fdd88cd, which joins this branch with that body; every row says `real, measured chest`. The first try on the body before the repair was stopped after 258 of 900 runs, before anybody looked at them, and is not counted.
+- **All other rates for real sizes in this file are from the body before the repair** and are not to be mixed with this table.
+- All four marks are met. Whether this path replaces `way` in the plan of the final test is Naveen's decision; until then `way` stays there.
+- Recounted by Codex (gpt-6.3-astra) from the rows: holds.
 
 Rows: `tools/compare/results/by_way/straighter/test_*.csv`; the practice before it in the same folder.
