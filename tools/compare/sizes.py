@@ -22,6 +22,13 @@ def choose(task, name):
     os.environ['ASSISTIVE_SIZES'] = name
     if name == REAL:
         os.environ['ASSISTIVE_BODY'] = 'real'
+        os.environ.setdefault('ASSISTIVE_CHEST', 'measured')            # card 453: with 'trunk', the body until 25 December, thick people sit with an arm pressed into their own chest
+
+
+def body():
+    """The body's name in the rows. Rows of real sizes from before card 453 say 'real'; they are of another body."""
+    name = os.environ.get('ASSISTIVE_BODY', '') or 'tubes'
+    return name + ', measured chest' if chosen() == REAL and os.environ.get('ASSISTIVE_CHEST') == 'measured' else name
 
 
 def text(task, person):

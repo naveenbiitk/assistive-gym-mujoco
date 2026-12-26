@@ -81,6 +81,14 @@ def _nothing(u, t, go, steps):
     return 0.0
 
 
+def leads(name):
+    """Sleeve off: what takes the place of the script's hand from where it begins, or None: a policy (card 431), a copy of the script, the script through the copy's hand (card 455)."""
+    if not name.startswith(('rl=', 'copy=', 'through=')):
+        return None
+    from tools.compare import copying_off, rl_off
+    return rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
+
+
 def sleeve_off(robot, arm, name, person):
     """One run with today's start (``--start today``), for the script and the simple paths alike."""
     from tools.classic import sleeves
@@ -88,12 +96,15 @@ def sleeve_off(robot, arm, name, person):
     from tools.compare.sizes import scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
-    simple, change, way = split('sleeve off', name)
+    policy = leads(name)                                                # card 446: a policy leads the hand from here on
+    simple, change, way = (None, '', OFF + '|wrong=0.02') if policy else split('sleeve off', name)
     script, cond = off.undress, scene(robot, 'nominal', person)
     if simple in ('fixed', 'follows', 'gives way'):
         off.undress = lambda u, t, go, **kw: sleeves.pull_off(u, t, go, person, numbers('sleeve off', simple, change), simple)
     elif simple == 'nothing':
         off.undress = lambda u, t, go, **kw: _nothing(u, t, go, off.STEPS)
+    elif policy:
+        off.undress = lambda u, t, go, **kw: policy(u, t, go, robot)
     try:
         return thick.episode((None, 'new2 ideal|' if simple == 'ideal' else 'new2|', person), cond=cond, text=way or OFF)
     finally:
@@ -106,10 +117,8 @@ def episode(job):
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
     run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith(('rl=', 'copy=', 'through=')):               # card 431: a policy leads the hand from where the script begins to take the sleeve off; card 455: a copy of the script, and the script through that hand
-            from tools.compare import copying_off, rl_off
-            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
-            script, hand = run.undress, rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
+        if name.startswith(('rl=', 'copy=', 'through=')) and os.environ.get('ASSISTIVE_START') != 'today':      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+            script, hand = run.undress, leads(name)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))
