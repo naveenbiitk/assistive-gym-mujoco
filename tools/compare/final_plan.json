@@ -1,6 +1,6 @@
 {
  "frozen": false,
- "note": "DRAFT (24 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy, taught again by the final scripts (389, 393, 401); the longer search of the simple controllers (433); a script for sleeve on, real sizes, at 0.005 s (434); the step of 0.005 s for the sleeves on the usual body too; the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
+ "note": "DRAFT (25 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy, taught again by the final scripts (389, 393, 401); the longer search of the simple controllers (433); the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). Sleeve on: 'our script' in both questions is the new one, way (434; Naveen, 25 December: PPO is compared with the new script); the old one, script|on=0|sway=0|slow=0.03, stands beside it. Both sleeves at 0.005 s on both bodies. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
  "people": "620000-620299",
  "files": {
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
@@ -10,11 +10,13 @@
  "parts": {
   "sleeve on, usual": {
    "task": "sleeve on",
+   "step": "0.005",
    "methods": [
     "nothing",
     "fixed",
     "follows|slow=0.03",
     "gives way|slow=0.03",
+    "way",
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
@@ -24,18 +26,19 @@
    ],
    "questions": [
     [
-     "script|on=0|sway=0|slow=0.03",
+     "way",
      "follows|slow=0.03"
     ],
     [
      "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
-     "script|on=0|sway=0|slow=0.03"
+     "way"
     ]
    ],
-   "against": "script|on=0|sway=0|slow=0.03"
+   "against": "way"
   },
   "sleeve off, usual": {
    "task": "sleeve off",
+   "step": "0.005",
    "methods": [
     "nothing",
     "fixed",
@@ -127,6 +130,7 @@
     "fixed",
     "follows, tuned for real sizes|slow=0.03",
     "gives way|slow=0.03",
+    "way",
     "script",
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
@@ -135,7 +139,7 @@
     "script, exact arm"
    ],
    "questions": [],
-   "against": "script|on=0|sway=0|slow=0.03"
+   "against": "way"
   },
   "sleeve off, real": {
    "task": "sleeve off",

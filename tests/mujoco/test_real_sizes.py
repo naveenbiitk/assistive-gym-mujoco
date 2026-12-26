@@ -10,6 +10,8 @@ from tools.real_sizes import table
 def usual_again(monkeypatch):
     monkeypatch.setenv('ASSISTIVE_SIZES', 'usual')                       # and put back afterwards
     monkeypatch.setenv('ASSISTIVE_BODY', 'tubes')
+    monkeypatch.setenv('ASSISTIVE_CHEST', '')
+    monkeypatch.delenv('ASSISTIVE_CHEST')
 
 
 def test_without_the_switch_nothing_changes():
@@ -18,7 +20,9 @@ def test_without_the_switch_nothing_changes():
 
 
 def test_with_the_switch_every_part_has_its_own_table():
+    assert sizes.body() == 'tubes'
     sizes.choose('sleeve on', 'real')
+    assert sizes.body() == 'real, measured chest'                       # card 453
     assert sizes.start() == '|settle=1' and sizes.text('blanket', 446000).startswith('|body=(')
     P = [sizes.about(p, 'female') for p in range(446000, 446060)]
     slim, heavy = min(P, key=lambda x: x['percentile']), max(P, key=lambda x: x['percentile'])
