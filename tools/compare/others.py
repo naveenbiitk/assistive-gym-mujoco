@@ -68,7 +68,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'diffusion=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -104,12 +104,12 @@ def episode(job):
     from tools.compare.sizes import text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'diffusion=', 'through=')) else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith(('rl=', 'copy=', 'through=')):               # card 431: a policy leads the hand from where the script begins to take the sleeve off; card 455: a copy of the script, and the script through that hand
+        if name.startswith(('rl=', 'copy=', 'diffusion=', 'through=')):               # card 431: a policy leads the hand from where the script begins to take the sleeve off; cards 455, 466: copies of the script, and the script through that hand
             from tools.compare import copying_off, rl_off
             assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
-            script, hand = run.undress, rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
+            script, hand = run.undress, rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name, person)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))

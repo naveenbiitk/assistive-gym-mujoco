@@ -131,6 +131,11 @@ def changes(S, A, says):
     return out
 
 
+def tell(S, A, says):
+    for name, (did, of, else_) in changes(S, A, says).items():
+        print('people held out: it %s the fingers in %d of %d of the script\'s places, and in %.2f %% of the other moments' % (name, did, of, 100 * else_), flush=True)
+
+
 def script():
     from tools.sleeve_off.run import undress
     return undress
@@ -139,19 +144,43 @@ def script():
 SCRIPT = script()
 
 
-def undress(name):
-    """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, and ``copy=net.npz|slow=0.03``, the network."""
-    from tools.compare.others import OFF
+def copied(path):
     from tools.compare.rl import layers
+    w = dict(np.load(path))
+    assert len(w['mean']) == rl_off.SEES and len(w['b2']) == DOES
+    return lambda: lambda x: layers(w, x)
+
+
+def plans(path, person, every=8):
+    """A run plans at its first moment, and anew whenever 8 orders are carried out. The same person gets the same noise again."""
+    from tools.compare.diffusion import PAIR
+    from tools.diffusion.net import Net
+
+    def start():
+        net, rng, left = Net.load(path), np.random.default_rng([393, person]), []
+        assert net.n_obs == rl_off.SEES and net.n_act == DOES
+
+        def says(x):
+            if not left:
+                left.extend(net.plans(PAIR, np.asarray(x)[None], rng)[0][:every])
+            return left.pop(0)
+        return says
+    return start
+
+
+def undress(name, person=0):
+    """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, ``copy=net.npz|slow=0.03``, the network, and
+    ``diffusion=net.npz|slow=0.03``, Diffusion Policy from the same runs (diffusion.py, card 466): it plans 16 orders, and after 8 of them anew."""
+    from tools.compare.others import OFF
     (kind, _, path), *more = name.split('|')[0].partition('='), *name.split('|')[1:]
     slow = dict(x.split('=') for x in more).get('slow')
     slow = float(slow) if slow else None
     if kind == 'through':
         return lambda u, t, go, robot: drive(u, t, go, robot, OFF, slow)
-    w = dict(np.load(path))
-    assert len(w['mean']) == rl_off.SEES and len(w['b2']) == DOES
+    orders = plans(path, person) if kind == 'diffusion' else copied(path)
 
     def run(u, t, go, robot):
+        says = orders()
         fingers = Fingers(u, t, slow)
         senses, clear, t.phase = rl_off.Senses(u, robot, fingers), 0, 'pull'
         for _ in range(STEPS):
@@ -159,7 +188,7 @@ def undress(name):
             clear = clear + 1 if senses.on == 0 else 0                  # as in rl_off.undress: with the arm out it stands still and watches for a second
             if clear > 10:
                 break
-            a = np.zeros(DOES) if clear else np.clip(layers(w, x), -1, 1)
+            a = np.zeros(DOES) if clear else np.clip(says(x), -1, 1)
             go(np.zeros(u.action_robot_len, np.float32) if clear else fingers.joints(a))
             senses.act = np.append(a[:3], 1.0 if fingers.held else -1.0)          # as in the script's runs, where an order to close never came to nothing
             senses.k += 1

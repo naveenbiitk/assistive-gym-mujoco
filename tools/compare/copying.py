@@ -186,8 +186,7 @@ def fit(a):
                 print('epoch %d: %d moments, off by %.2f cm of the hand, people held out %.2f cm' % (k + 1, len(X), far(net(X[:200000]), Y[:200000]), far(net(x), y)), flush=True)
     if a.fingers:
         with torch.no_grad():
-            for name, (did, of, else_) in copying_off.changes(S[held.cpu().numpy()], A[held.cpu().numpy()], net(x).cpu().numpy()).items():
-                print('people held out: it %s the fingers in %d of %d of the script\'s places, and in %.2f %% of the other moments' % (name, did, of, 100 * else_), flush=True)
+            copying_off.tell(S[held.cpu().numpy()], A[held.cpu().numpy()], net(x).cpu().numpy())
     v = {n: p.detach().cpu().numpy() for n, p in zip(('w0', 'b0', 'w1', 'b1', 'w2', 'b2'), net.parameters())}
     np.savez(a.out + '.part.npz', **v, mean=mean, std=std)
     os.replace(a.out + '.part.npz', a.out)                              # a network that is there is whole

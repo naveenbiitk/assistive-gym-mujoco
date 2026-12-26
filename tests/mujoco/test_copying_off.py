@@ -43,3 +43,16 @@ def test_the_moments_close_to_a_grip_say_the_same():
     edge = hand[:20] + copying_off.FAR_AWAY * B[:20, 4:7]
     assert np.allclose(edge[18:], [0, 0, -0.08]) and (B[:, :3] == A[:, :3]).all() and (B[20:, 4:] == A[20:, 4:]).all()
     assert copying_off.changes(S, B, B) == dict(closes=(1, 1, 0.0), opens=(1, 1, 0.0)) and copying_off.changes(S, B, -np.ones_like(B))['closes'][0] == 0
+
+
+def test_diffusion_policy_plans_anew_after_eight_orders(tmp_path):
+    from tools.compare.diffusion import PAIR
+    from tools.diffusion.learn import train
+    rng = np.random.default_rng(0)
+    runs = [(PAIR, i, rng.normal(size=(30, rl_off.SEES)).astype(np.float32), rng.uniform(-1, 1, (30, copying_off.DOES)).astype(np.float32)) for i in range(4)]
+    net = train(runs, 'diffusion', says='plan', steps=5, width=16, depth=1, size=16, log=lambda *a, **k: None)
+    net.save(tmp_path / 'net.npz')
+    x, again = runs[0][2][0], np.random.default_rng([393, 7])
+    first, second = (net.plans(PAIR, x[None], again)[0] for _ in range(2))
+    says = copying_off.plans(str(tmp_path / 'net.npz'), 7)()
+    np.testing.assert_allclose([says(x) for _ in range(10)], np.concatenate([first[:8], second[:2]]), atol=1e-6)
