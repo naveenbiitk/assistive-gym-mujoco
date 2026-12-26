@@ -18,6 +18,7 @@ def test_the_mix_has_the_shares_it_names_and_is_the_same_again(monkeypatch):
 
 def test_the_scene_has_the_skin_and_the_arm_that_were_drawn(monkeypatch):
     from assistive_mujoco.envs.agents.sleeve import Sleeve
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
     monkeypatch.setattr(Sleeve, 'FRICTION', Sleeve.FRICTION)
     monkeypatch.setenv('ASSISTIVE_RL_MIXED', '1')
     monkeypatch.setenv('ASSISTIVE_ARM', '')
