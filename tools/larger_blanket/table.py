@@ -4,7 +4,8 @@ import sys
 
 from tools.base_clear.table import number, paired
 
-PAIRS = (('|moist|softer', '|moist|softer|bath70'), ('|dry|softer', '|dry|softer|bath70'), ('|moist|softer|old light', '|moist|softer|bath70'), ('|moist|softer', '|moist|softer|old light'))
+PAIRS = (('|moist|softer', '|moist|softer|bath70'), ('|dry|softer', '|dry|softer|bath70'), ('|moist|softer|old light', '|moist|softer|bath70'), ('|moist|softer', '|moist|softer|old light'),
+         ('|moist|softer|bath70', '|moist|softer|bath70|stays'), ('|dry|softer|bath70', '|dry|softer|bath70|stays'), ('|moist|softer', '|moist|softer|bath70|stays'), ('|dry|softer', '|dry|softer|bath70|stays'))       # the last four: card 450
 
 
 def line(v):

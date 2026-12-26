@@ -273,11 +273,13 @@ def _settle(s, p, aside=0.0, above=0.0, arm=False):
     return r, want, float(low / heavy > 0.03) + float(np.linalg.norm(err) > ROLLED) + float(abs(side / heavy) > 0.25) + float(props), props
 
 
-# With ``springs`` (card 450), for hands so far (m) above the chest. Nine of ten runs in which the cloth did not spring stay inside PAST and TIGHT; when it springs, the edge comes to lie 5 cm before hands high above the chest and 3 cm behind hands just above it
-ABOVE = (0.06, 0.11, 0.17, 0.22)
-PAST = (0.12, 0.085, 0.045, 0.005)          # the hands go at most so far (m) past the chin
-TIGHT = (4.6, 4.3, 3.9, 3.5)                # N on one hand: the cloth is caught, and the hands go no further than to
-SAFE = (0.03, 0.0, -0.04, -0.05)            # here (m past the chin), from where the edge springs about to the chin
+# With ``springs`` (card 450), for hands so far (m) above the chest. When caught cloth comes free, the edge comes to lie 5 cm before hands high above a flat chest, and behind hands just above a high one, for example of a person on the side: there they go on as before.
+# In 255 practice runs without these stops they would have stopped 23 of 237 in which nothing swung, and 5 of the 6 in which the edge swung over a tenth of the head or more
+ABOVE = (0.10, 0.14, 0.17, 0.22)
+PAST = (0.20, 0.075, 0.045, 0.005)          # the hands go at most so far (m) past the chin
+TIGHT = (9.0, 4.5, 3.9, 3.5)                # N on one hand: the cloth is caught, and the hands go no further than to
+SAFE = (0.05, -0.02, -0.04, -0.05)          # here (m past the chin)
+TUG = 4.6                                   # N on one hand: they bring an edge that rests on the chest no further on
 RESTS = 0.15                                # hands so far (m) above the chest: the edge between them rests on it
 FALLS = 0.03                                # m
 NEARER = 0.01                               # with ``retreat``: so much nearer to the chin than ``edge`` is still well, m
@@ -578,7 +580,7 @@ class Cover:
                 for _ in range(60):
                     goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.02, 0.01), last, np.maximum(stop, far))
                     step('lay down')
-                    if max(abs(b.tip()[2] - goal[0, 2]) for b in self.bases) < 0.02 and (self.gap() - w.edge < NEARER or min(b.tip()[1] for b in self.bases) > far - 0.02) or self.pull > TIGHT[0]:
+                    if max(abs(b.tip()[2] - goal[0, 2]) for b in self.bases) < 0.02 and (self.gap() - w.edge < NEARER or min(b.tip()[1] for b in self.bases) > far - 0.02) or self.pull > TUG:
                         break
                 for _ in range(40):                                     # and back, so that they do not go down with the cloth drawn tight
                     goal[:, 1] = np.maximum(goal[:, 1] - 0.02, np.minimum(line, goal[:, 1]))
