@@ -2,7 +2,8 @@
 
 **In short: tuned fairly, the simple controller is as good as our script, within 5 points at 10 N, for the bib, the blanket and the towel as a whole; on the chest alone the script does the towel better (97 against 90 %). Our old script for
 sleeve on is not ahead of the simple controller any more; PPO and the new script of card 434 (made from PPO's way) are. The script is much gentler when the sleeve comes off, but not more successful.** Practice on used people, not the test.
-Simulation only. Every search was for a limit of **10 N**; no setting was chosen for 15 N.
+Simulation only. Every search was for a limit of **10 N**; no setting was chosen for 15 N. On real US body sizes the bib, the blanket and the towel
+come out the same way; both sleeves wait for a repaired body model there.
 
 | 200 used people a task, usual body | Simple controller, 10 N / 15 N | Our script | Learned (PPO) | Simple against script at 10 N (95 %) | Word the plan would give the script |
 |---|---:|---:|---:|---:|---|
@@ -59,20 +60,21 @@ the repaired one.
 |---|---:|---:|---:|---:|
 | Sleeve on, 0.005 s (**provisional**) | 60 → **82** of 150 (p = 0.002) | 75 → 108 | 4 | 2,820 |
 | Blanket | 86 → **102** of 150 (p = 0.002) | 105 → 105 | 2 + 2, one more stopped | 3,415 |
-| Towel, all places | 127 of 150, the usual body's numbers stay the best (found: 116) | 127 | 1, the second is running | 930 |
+| Towel, all places | 127 of 150, the usual body's numbers stay the best (found: 116, 125) | 127 | 2 | 1,560 |
 | Towel, the chest by itself | 114 → **125** of 150 (p = 0.01) | 116 → 127 | 6 | 4,080 |
 | Bib | not searched: the usual body's numbers do 200 of 200 | | | |
 | Sleeve off | **not searched on purpose,** see below | | | |
 
-- **11,245 runs,** the dropped ones included, beside the 14,417 on the usual body. The blanket's third round of the first folder was stopped and dropped: the height over the body was at its border (0.35 m), and wider limits brought nothing.
+- **11,875 runs,** the dropped ones included, beside the 14,417 on the usual body. The blanket's third round of the first folder was stopped and dropped: the height over the body was at its border (0.35 m), and wider limits brought nothing.
 - **The chest ended by the rule** after two rounds that found less (111 and 104 against 125 of 150).
 
 | 200 used people a task, real sizes | Simple controller, 10 N / 15 N | Our script | Simple against script at 10 N (95 %) |
 |---|---:|---:|---:|
 | Bib | 100 / 100 % | 100 / 100 % | 0 |
 | Blanket | 62 / 66 % (123, 133) | 62 / 64 % (124, 127) | 0 (−5 to +4), p = 1 |
-| Towel | running | running | |
+| Towel, three places a person | 90 / 92 % (543, 550 of 600) | 91 / 94 % (548, 564) | −1 (−4 to +2), p = 0.65; at 15 N −2 (−5 to 0) |
 
+- **The towel's places differ, as on the usual body:** on the chest the script has 171 of 200 and the simple controller 159 (p = 0.07, not shown), in the middle 182 against 193 (p = 0.02; one of three looks, not corrected for that), on the lower legs 195 and 191.
 - **Both sleeves wait for the repaired body.** At these sizes the model presses many people's own arm into their own chest before the robot does anything (found by card 425, repair in card 453). Measured on this search's 150 people for sleeve on
   (`own_arm.py`, `results/own_arm_real.csv`): 82 have more than 10 N there, 22 have 300 N or more, 10 more than 1,000 N. It did not decide who is good: 38 of those 82 and 44 of the other 68. On 6 people of the usual body it was 0.
   So the search for sleeve off was not started, sleeve on was not compared, and its numbers in `tools/real_sizes/numbers.py` are provisional: on the repaired body it needs the same search again (about 2,800 runs).

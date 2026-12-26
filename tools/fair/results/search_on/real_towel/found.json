@@ -1,0 +1,63 @@
+{
+ "task": "towel",
+ "sizes": "real",
+ "step": "",
+ "place": "",
+ "range": {
+  "speed": [
+   0.05,
+   0.2
+  ],
+  "taut": [
+   -0.06,
+   0.1
+  ],
+  "lay": [
+   0.08,
+   0.45
+  ],
+  "spread": [
+   -0.08,
+   0.08
+  ],
+  "above": [
+   0.03,
+   0.35
+  ],
+  "before": [
+   -0.08,
+   0.08
+  ],
+  "chin": [
+   0.0,
+   0.1
+  ]
+ },
+ "at_border": [],
+ "first": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+ "best": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+ "ended": true,
+ "rounds": 2,
+ "history": [
+  {
+   "found": "follows, looks|speed=0.06404|taut=0.02683|lay=0.2061|spread=-0.03492|above=0.1044|before=0.01728|chin=0.05547",
+   "good": 116,
+   "good15": 121,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+   "best_good": 127,
+   "best_good15": 127,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.07765|taut=0.01352|lay=0.2044|spread=-0.06551|above=0.1667|before=0.05305|chin=0.09232",
+   "good": 125,
+   "good15": 126,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+   "best_good": 127,
+   "best_good15": 127,
+   "gained": false
+  }
+ ]
+}
