@@ -1,11 +1,16 @@
 {
  "frozen": false,
- "note": "DRAFT (25 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy, taught again by the final scripts (389, 393, 401); the longer search of the simple controllers (433); the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). Sleeve on: 'our script' in both questions is the new one with the path that turns with the upper arm where the elbow is bent less than 90 degrees, way|turns=2|straighter=1 (434, 445; Naveen, 25 December: PPO is compared with the new script, and this path replaces way); sleeve off on real sizes: the new script way puts the sleeve on for every method (--start way: on for 38 of 40 used people instead of 28; 446); the copying and diffusion networks were taught by way without it (444, 393); the old one, script|on=0|sway=0|slow=0.03, stands beside it. Both sleeves at 0.005 s on both bodies. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place.",
+ "note": "DRAFT (26 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy for sleeve off (455, 466) and for bib, blanket and towel (393, 401); the longer search of the simple controllers (433); the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). Sleeve on: 'our script' in both questions is the new one with the path that turns with the upper arm where the elbow is bent less than 90 degrees, way|turns=2|straighter=1 (434, 445; Naveen, 25 December: PPO is compared with the new script, and this path replaces way); sleeve off on real sizes: the new script way puts the sleeve on for every method (--start way: on for 38 of 40 used people instead of 28; 446); the copying and diffusion networks were taught by way without it (444, 393; both bodies are tested and stand in the parts of sleeve on); the old one, script|on=0|sway=0|slow=0.03, stands beside it. Both sleeves at 0.005 s on both bodies. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place. Of every way of learning the first of three trainings stands in the plan, whatever the tests said; all three are reported on their pages. Sleeve on, real sizes: PPO is the one taught on the body repaired by card 453 (417; fixed on 26 December before it was tried). Sleeve off, real sizes: PPO of card 446. Sleeve off, usual body: copying (455) and Diffusion Policy (466) follow after their test.",
  "people": "620000-620299",
  "files": {
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
+  "tools/compare/policies/sleeve_off_real_sizes_ppo0.npz": "b3731512f1edca275b5f53c4a1856f888bf9033585bdfd1bd22c23e4b6debf0a",
+  "tools/compare/policies/sleeve_on_copied0.npz": "bc18c3d1d098265837809235b238405a0afc37dcbb1927b9d5b31c5eb08f82ac",
+  "tools/compare/policies/sleeve_on_diffusion0.npz": "afbfe7a513582ddbab63ef6e878bba5560884c3c5fd32e5f4fa30d01fdd8852c",
   "tools/compare/policies/sleeve_on_ppo0.npz": "b6dad713a247f49d69b04de130d87bc59dcc844f50181f58560ad7fb479d710a",
-  "tools/compare/policies/sleeve_on_real_sizes_ppo0.npz": "9dd75734784f433663ce88d6126778d81b8648e467dc5be2876aa46b802b18d3"
+  "tools/compare/policies/sleeve_on_real_sizes_copied0.npz": "7385e9c5f86e24e5f56bf1f3c22e72a09c8e80882bf4b5a505e38577b26e108d",
+  "tools/compare/policies/sleeve_on_real_sizes_diffusion0.npz": "a96e7ca90843a13c4839ceb827606c609b00a7a8eb323467d46d19c04894ead8",
+  "tools/compare/policies/sleeve_on_repaired_body_ppo0.npz": "f17a8a8e153c5d7ce1cb9636c109ed01e0a6ed141f4496752faa1ef9c5a9d515"
  },
  "parts": {
   "sleeve on, usual": {
@@ -22,6 +27,8 @@
     "posture=plan",
     "foresee=joints|least=0.02",
     "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
+    "copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03",
+    "diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03",
     "script, exact arm"
    ],
    "questions": [
@@ -135,7 +142,9 @@
     "script|on=0|sway=0|slow=0.03",
     "posture=plan",
     "foresee=joints|least=0.02",
-    "rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
+    "rl=tools/compare/policies/sleeve_on_repaired_body_ppo0.npz|slow=0.03",
+    "copy=tools/compare/policies/sleeve_on_real_sizes_copied0.npz|slow=0.03",
+    "diffusion=tools/compare/policies/sleeve_on_real_sizes_diffusion0.npz|slow=0.03",
     "script, exact arm"
    ],
    "questions": [],
@@ -153,6 +162,7 @@
     "script",
     "script, thick bodies",
     "script, thick bodies|slow=0.03",
+    "rl=tools/compare/policies/sleeve_off_real_sizes_ppo0.npz|slow=0.03",
     "script, exact"
    ],
    "questions": [],

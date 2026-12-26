@@ -14,7 +14,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 | 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Both sleeves run at 0.005 s on both bodies (sleeve on needs it, sleeve off does not change by it) | done |
 | 3 | One branch with every method and every repair: **`card-417-joined`** holds `card-389-final` (gym PR 142), the new sleeve-on script (434, 445), copying and Diffusion Policy for sleeve on (444, 393), PPO for sleeve off on real sizes (446), the repaired real-size body (453), the arm that gives way (451), the simple controller's search (433) and the scripts for moist skin (432). Still outside: `card-416-ppo-two-hands` and what 448, 454, 455 and 458 bring | laptop |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
-| 5 | The files of all trained networks on GitHub with their SHA-256. PPO of sleeve on is there (`tools/compare/policies`); the taught networks and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
+| 5 | The files of all trained networks on GitHub with their SHA-256. PPO, plain copying and Diffusion Policy of sleeve on (both bodies) and PPO of sleeve off (both bodies) are there (`tools/compare/policies`); the taught networks of card 401 and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
 | 6 | `python -m tools.fair.check --people 446000-446009` for each task with every method that will run. It must end with `ALL EQUAL` | who starts the test |
 | 7 | Every method on 30 used people (446000 to 446029) with that commit: no crash, and within 15 points of its card | who starts the test |
 | 8 | Another company's model (Dot or Codex) reads this page and the table. One kind of model made all methods and this check | laptop |
@@ -24,7 +24,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | Table | Who is in it | What it may know |
 |---|---|---|
-| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way\|turns=2\|straighter=1` with the old `script` beside it, `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
+| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way\|turns=2\|straighter=1` with the old `script` beside it, `foresee=joints\|least=0.02` plain copying (`copy=`) and Diffusion Policy (`diffusion=`), of each the first of three trainings; bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
 | **B, other senses** | the ways by camera (394), SmolVLA (403) | what they see. Never ranked against table A |
 | **C, the ceiling** | `script, exact` (sleeve on: `script, exact arm`) | everything exactly. Not a method |
 
