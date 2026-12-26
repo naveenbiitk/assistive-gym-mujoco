@@ -6,6 +6,8 @@ slit   the sleeve is open along its top from the armhole's edge to the cuff, as 
 lining friction of the sleeves' inside on skin; 0: as the rest of the gown, 0.39
 hook_low  m, how far below the hoop's lower end the hook sits that carries the side seam gathered up. Right under the hoop (0.02, card #405) the 10 cm of cloth between armpit
        and hook have nowhere to go but up, against the underside of the arm
+hook_y how far that hook sits towards the shoulder. On the other side of the hoop (-0.02, card #405) the gown's lower part goes round the hoop's lower end, which then takes it along
+       when it leaves
 scoop  squares of 2.9 cm that the front is lower at the neck, 0: 4, as before
 """
 import mujoco
@@ -37,11 +39,11 @@ def cut_open(data):
 
 
 class EasyGown(CottonGown):
-    def __init__(self, wide=1.0, front=None, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.02, scoop=0):
+    def __init__(self, wide=1.0, front=None, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.02, scoop=0, hook_y=-0.02):
         data = pattern.make(wide, front, cuff or None, int(scoop) or pattern.SCOOP)
         if slit:
             data = cut_open(data)
-        super().__init__('cotton', wide, front, True, data, hook_low)
+        super().__init__('cotton', wide, front, True, data, hook_low, hook_y)
         self.cuff_r, self.slit, self.lining = cuff or wide * pattern.CUFF, slit, lining
 
     def add_cloth(self, spec):

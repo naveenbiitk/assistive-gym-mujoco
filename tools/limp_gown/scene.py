@@ -72,13 +72,13 @@ def add_gown(spec, gown):
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'on_tube_%g_%g%s.npy')
 
 
-def threaded(wide, front=None, cuff=0.0, slit=0.0, hook_low=0.02, scoop=0, seconds=4.0, hang=3.0, step=0.01, report=None):
+def threaded(wide, front=None, cuff=0.0, slit=0.0, hook_low=0.02, scoop=0, hook_y=-0.02, seconds=4.0, hang=3.0, step=0.01, report=None):
     """The gown hangs from the two opened tools, and the slim hand's tube goes through the left sleeve: a simulation of its own, as tools/cotton_gown/scene.py's ``unfold``, once for each
     size. Threading the sleeve on the tube is not simulated: while the gown is drawn straight, the tube is there. The middle between the hoops is the origin."""
-    f = FILE % (wide, front or wide, ('_cuff%g' % cuff if cuff else '') + ('_slit%g' % slit if slit else '') + ('_hook%g' % hook_low if hook_low != 0.02 else '') + ('_scoop%d' % scoop if scoop else ''))
+    f = FILE % (wide, front or wide, ('_cuff%g' % cuff if cuff else '') + ('_slit%g' % slit if slit else '') + ('_hook%g' % hook_low if hook_low != 0.02 else '') + ('_scoop%d' % scoop if scoop else '') + ('_y%g' % hook_y if hook_y != -0.02 else ''))
     if os.path.exists(f):
         return np.load(f).astype(float)
-    gown = EasyGown(wide, front, cuff, slit, hook_low=hook_low, scoop=scoop)
+    gown = EasyGown(wide, front, cuff, slit, hook_low=hook_low, scoop=scoop, hook_y=hook_y)
     spec = mujoco.MjSpec()
     spec.option.timestep = step
     gown.add_hands(spec)

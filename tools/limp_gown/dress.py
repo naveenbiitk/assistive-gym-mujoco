@@ -24,13 +24,14 @@ from tools.limp_gown.counts import Counts
 from tools.limp_gown.gown import EasyGown
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.08, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=2, exit_far=0.34, exit_back=0.03, exit_down=0.04, again=3, undo=0.10, stir_hand=0.015, lean=0.4, haul=0.09, haul_lean=0.35)
-# lean: rad that the hoop's top leans over the shoulder while the neck closes, its lower end staying in the armpit (card #425), so that the clamps reach further; haul: once the lock has caught, the clamps, which still hold the shoulder seams, draw the gown up onto the shoulders until their ends are this near (m) to the lock, 0: not; haul_lean: rad that the hoops lean further for that
+GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=0.04, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.5, haul_hard=8.8, haul_s=4.0, haul_stir=0.0)
+# haul_hard, haul_s, haul_stir: N at which that stops, s that it goes on without getting further, m, the circles in which the tools go meanwhile
+# lean: rad that the hoop's top leans over the shoulder while the neck closes, its lower end staying in the armpit (card #425); 0.4 here pressed the front onto the chest and the neck stayed open; haul: once the lock has caught, the clamps, which still hold the shoulder seams, draw the gown up onto the shoulders until their ends are this near (m) to the lock, 0: not; haul_lean: rad that the hoops lean further for that
 # exit: 2: the opened hoops go back down the arms the way they came, ``exit_far`` m, until the cuffs are behind them, and only then aside: the gown's lower part, which hangs outside round them, stays where it is; 1: they leave straight aside: the clamp swings out over the shoulder, the hoop goes down by ``exit_down`` m, so that the cloth no longer lies on its lower end, and aside; 0: card #405's way, turning out from under the arm, which lifted the gown (11 to 15 N); exit_back: m back along the clamp first
 # again, undo, stir_hand: a hand that is caught in the folds of its sleeve: the hoop goes back by ``undo`` m, at most ``again`` times, and comes again in circles of ``stir_hand`` m
 # unhoop: share of the way to the lock at which the hoops let go of the armholes, from the armpit up, and only the clamps go on (card #425): with them the hoops had pulled the armholes up against the underside of the arms; 9: not
 # aside_out: m that each hoop goes straight aside at the end, a little down: its lower end reaches under the arm, and where it only went up it took the gown's lower part along and held it for all of the ten seconds (card #442); 0: not
-# cuff, slit, lining, hook_low, scoop: the gown's cut, tools/limp_gown/gown.py; lace: N with which the laces of a sleeve that is open along the top are wound in once the lock has caught
+# cuff, slit, lining, hook_low, hook_y, scoop: the gown's cut, tools/limp_gown/gown.py; lace: N with which the laces of a sleeve that is open along the top are wound in once the lock has caught
 # follow: m per N and 0.1 s that a hoop moves across its arm, the way the sleeve pulls it, so that the arm comes to its middle whatever was told; at most follow_most; lag: m that a tool may be behind before its goal goes on; unhook: share of the closing at which the hook on the stem lets the lower back go (9: with the rest); fit: m that the ribbons are drawn out beyond what the told distance asks for (0: always ``tab``); slide: m that a tab can be pushed out to when the gown presses before its end is there; rest, ribbon: m, N, see ``shorten``; clear: m that a hoop's lower end stays above the lap cushion; feels: 1: a tool also feels the cloth that it squeezes against the arm; more_back: m that both hoops go back when the sleeves press before the clamps have come far; least: share of the upper arm that both armholes must have reached before the lock closes, which takes them further up; hangs: N on each tool while the gown only hangs from it, read once
 # reflex: m per N and physics step that a tool gives way at once where it touches the person; yield_: m per N and 0.1 s that the clamp moves away from where it presses on the person while the lock closes, its tip staying on its way; room: m kept free over the shoulder; most_off: m that a tip may be asked for beyond its place, as the gown holds it back
 # front: how many times as wide as usual the gown's front is, 0: by its size (scene.SIZES); push_on: m that the hoops go up the arms again while the clamps close; gap: m between hoop and shoulder at the end of the way; there: m from the end of its way at which a hoop has arrived; relax: m, both hoops go back this far before the lock, so that the sleeves no longer drag on
@@ -48,7 +49,7 @@ MINE = dict(step=0.002, dress_step=0.005, lay_step=0.005, late=1, fuse=1, back=0
 # is over the jaws and the hand, so that the sleeve does not catch on the bars (carers put a plastic bag over the hand)
 
 
-CARD_405 = dict(soft_open=0, g_hook_low=0.02, g_rest=0.09, g_near=0.015, g_aside_out=0.0, g_exit=0, g_unhoop=9.0, g_lean=0.0, g_haul=0.0, g_again=0)      # way card405=1: the gown and the hands as they were in that card
+CARD_405 = dict(soft_open=0, g_hook_low=0.02, g_hook_y=-0.02, g_rest=0.09, g_near=0.015, g_aside_out=0.0, g_exit=0, g_unhoop=9.0, g_lean=0.0, g_haul=0.0, g_again=0)      # way card405=1: the gown and the hands as they were in that card
 
 
 def physics(step):
@@ -109,7 +110,7 @@ class Tools(Dresser):
     def hang(self, p, R):
         """The left hoop is at ``p``, turned by ``R``; the other one beside it."""
         wide = 0.5
-        P = threaded(self.g.wide, self.g.front, self.v['cuff'], self.v['slit'], self.v['hook_low'], self.v['scoop'])
+        P = threaded(self.g.wide, self.g.front, self.v['cuff'], self.v['slit'], self.v['hook_low'], self.v['scoop'], self.v['hook_y'])
         self.g.place(p + (P - [wide / 2, 0, 0]) @ R.T)
         for s in SIDES:
             self.p[s], self.R[s], self.swing[s] = p - (0 if s == 'left' else wide) * R[:, 0], R if s == 'left' else frame_of(s, R[:, 1]), 0.0
@@ -329,6 +330,18 @@ class Tools(Dresser):
                         out[s] += sign * c.frame.reshape(3, 3).T @ f[:3]
         return out
 
+    def squeezed(self):
+        """As ``pushed``, and what each clamp presses through the gown."""
+        d, f, out = self.d, np.zeros(6), self.pushed()
+        for i in np.flatnonzero((d.contact.flex[:d.ncon] >= 0).any(axis=1)):
+            c = d.contact[int(i)]
+            for g, sign in ((int(c.geom[0]), -1.0), (int(c.geom[1]), 1.0)):
+                for s in SIDES:
+                    if g in self.mine[s] and c.efc_address >= 0:
+                        mujoco.mj_contactForce(self.m, d, int(i), f)
+                        out[s] += sign * c.frame.reshape(3, 3).T @ f[:3]
+        return out
+
     def clamp_goal(self, s, tip, base, lean=0.0):
         """As card #425's: with the hoop's top leaning by ``lean`` towards the shoulder."""
         L, a = self.g.long + self.v['tab'], self.arm(s)
@@ -456,14 +469,21 @@ class Tools(Dresser):
         if self.caught:
             self.phase = 'tighten'
         if self.caught and v['haul']:
-            tab, x, slow = v['tab'], 0.0, 0
-            while x < 1 and slow < 20:
-                pace = max(0.0, self.pace())
-                x, slow = min(1.0, x + 0.03 * pace), slow + 1 if pace < 0.15 else 0
+            tab, x, last, best = v['tab'], 0.0, self.t, 0.0
+            keep, v['stir_lock'] = (v['stir_lock'], v['soft'], v['hard']), v['haul_stir']
+            v['soft'], v['hard'] = v['haul_hard'] - 2.0, v['haul_hard']
+            while x < 1 and self.t < last + 10 * v['haul_s']:
+                felt = self.squeezed()
+                for s in SIDES:
+                    self.shy[s] = capped(0.995 * self.shy[s] + capped(v['yield_'] * felt[s], 0.01), 0.08)
+                x = min(1.0, max(0.0, x + 0.03 * (-0.5 if max(norm(f) for f in felt.values()) > 1.5 else max(0.0, self.pace()))))
+                best, last = (x, self.t) if x > best + 0.02 else (best, last)
                 v['tab'], self.leaning = tab + x * min(0.0, v['haul'] - tab), x * v['haul_lean']
                 for s in SIDES:
                     *self.goal[s], _ = self.lock_goal(s, self.at[s], share, first[s], off[s])
                 self.step()
+            v['stir_lock'], v['soft'], v['hard'] = keep
+            self.row.update(hauled=x)
         for _ in range(30 if self.caught else 5):            # the tools hold the gown while the ribbons wind themselves in
             self.step()
 
@@ -555,7 +575,7 @@ class ThreeHands(Hands):
         q.active, q.solref, q.solimp = False, [0.02, 1.0], [0.98, 0.99, 0.001, 0.5, 2]
         wide, front = size_for(float(spec.geom(PREFIX + 'left_upperarm').size[0]))
         w = self.gownway
-        self.gown = EasyGown(w.get('wide') or wide, w.get('front') or front, w.get('cuff', 0.0), w.get('slit', 0.0), w.get('lining', 0.0), w.get('hook_low', GOWN['hook_low']), w.get('scoop', 0))
+        self.gown = EasyGown(w.get('wide') or wide, w.get('front') or front, w.get('cuff', 0.0), w.get('slit', 0.0), w.get('lining', 0.0), w.get('hook_low', GOWN['hook_low']), w.get('scoop', 0), w.get('hook_y', GOWN['hook_y']))
         self.add_carriers(spec)
         add_gown(spec, self.gown)
         self.good = good_arm(self.who['person'])
