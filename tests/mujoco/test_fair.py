@@ -33,12 +33,17 @@ def test_an_unknown_change_stops():
 def test_the_locked_people_stay_locked(monkeypatch):
     monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
     monkeypatch.setenv('ASSISTIVE_BODY', 'real')
-    assert not any(set(range(446000, 446300)) & set(x) for x in command.LOCKED)
-    for module, more in ((command, ['--out', 'no.csv']), (measure, ['--out', 'no.csv']), (check, [])):
-        for people in ('499990-500000', '620299-620300'):
+    from tools.compare.plan import NotThePlan
+    from tools.fair import search_on
+    assert not set(range(446000, 446300)) & set(command.LOCKED)
+    assert set(command.LOCKED) == {*range(500000, 500300), *range(620000, 620300)}      # numbers, not ranges: many tools ask 'set(people) & set(LOCKED)'
+    for people in ('499990-500000', '620299-620310'):
+        for module, more in ((command, ['--out', 'no.csv']), (measure, ['--out', 'no.csv']), (check, [])):
             with pytest.MonkeyPatch.context() as p, pytest.raises((AssertionError, NotThePlan), match='locked'):
                 p.setattr(sys, 'argv', ['x', '--task', 'towel', '--methods', 'script', '--people', people, *more])
                 module.main()
+    for task, (search, look) in search_on.PEOPLE.items():
+        assert not set(search) & set(look) and not {*search, *look} & set(search_on.COMPARE[task]) and not {*search, *look, *search_on.COMPARE[task]} & set(command.LOCKED)
 
 
 def test_the_final_test_asks_for_its_settings(monkeypatch):
@@ -58,6 +63,28 @@ def test_the_simple_controller_starts_from_the_scripts_scene(monkeypatch):
     for task, cond in (('bib', ''), ('towel', 'middle')):
         a, b = (check.start((task, '', cond, m, 446001)) for m in ('script', 'follows'))
         assert a == b and a[1]['version'] == '4.2.0'
+
+
+def test_every_method_gets_the_same_bed(monkeypatch):
+    """How far the bed goes down does not hang on how high a method carries the cloth (card 433)."""
+    from tools.classic import beds
+    from tools.classic.numbers import numbers
+    from tools.compare.others import FINAL
+    monkeypatch.setenv('ASSISTIVE_BODY', 'real')
+    low = [beds.make_blanket('follows, looks', 446002, numbers('blanket', 'follows, looks', 'above=%s' % x), more=FINAL['blanket']).low for x in (0.05, 0.3)]
+    assert low[0] == low[1] > 0
+
+
+def test_the_searched_numbers_are_used():
+    """A place of the towel can have its own numbers, and the simple controller that looks has some for real sizes (card 433)."""
+    from tools.classic.numbers import BEST, numbers
+    from tools.compare.others import split
+    from tools.real_sizes.numbers import LOOKS
+    here = numbers('towel', 'follows, looks', None, 'chest')
+    assert set(here) == set(numbers('towel', 'follows, looks')) and all(here[k] == v for k, v in BEST.get(('towel', 'follows, looks', 'chest'), {}).items())
+    assert split('blanket', 'follows, looks, tuned for real sizes|speed=0.1') == ('follows, looks', LOOKS['blanket'] + '|speed=0.1', '')
+    with pytest.raises(AssertionError):
+        numbers('blanket', 'follows, looks', 'wind=1')
 
 
 def test_the_hand_holds_only_what_is_within_reach():

@@ -12,6 +12,12 @@ from assistive_mujoco.envs.agents.sleeve import Sleeve
 class TwoGripSleeve(Sleeve):
     TIED_AT_THE_POINT = False              # True: while the garment holds the shoulder end, its points turn about where they are. False, as until card 418: about places 1 m beside them (MjSpec's default data), found by card 408
 
+    SKIN = None                            # friction from the moment the robot begins to take the sleeve off: moist skin 0.65 (card 432). None: as the sleeve was put on
+
+    def begins(self):
+        if self.SKIN is not None:
+            self.sim.model.flex_friction[self.flex_id, 0] = self.SKIN
+
     def edge_points(self):
         n = len(self.vertices)
         return [*range(self.N_AROUND), *range(n - self.N_AROUND, n)]
@@ -49,6 +55,7 @@ class TwoGripSleeve(Sleeve):
         """Back to the scene as it was built, for the next person."""
         m = self.sim.model
         m.body_mass[:], m.body_invweight0[:], m.dof_invweight0[:] = self.built
+        m.flex_friction[self.flex_id, 0] = self.FRICTION
         if self.garment is not None:
             self.sim.data.mocap_quat[self.anchor_mocap] = self.quat_then
         if getattr(self, 'ties_then', None) is not None:

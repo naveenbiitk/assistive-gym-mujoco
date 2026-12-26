@@ -28,7 +28,18 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
 FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds', 'raw')
-LOCKED = range(500000, 500300), range(620000, 620300)                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
+
+DRY = 0.39                             # the sleeve's friction as it always was: dry skin
+
+
+def skin(task):
+    """``--more friction=0.65``: moist skin, for the sleeves (card 432; bib, blanket and towel read it in their way's text). No method is told. A sleeve that comes off went on over dry skin, so that the
+    start is the same for both: TwoGripSleeve changes the friction when the robot begins."""
+    from assistive_mujoco.envs.agents.sleeve import Sleeve
+    from tools.sleeve_off.grip import TwoGripSleeve
+    x = float(dict(m.split('=') for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction', DRY))
+    TwoGripSleeve.SKIN, Sleeve.FRICTION = (x, DRY) if task == 'sleeve off' else (None, x)
 
 
 def one(job):
@@ -38,6 +49,7 @@ def one(job):
     if job[0] not in ('bib', 'blanket', 'towel'):                       # those three read the largest force at every physics step by themselves; the sleeves read it every 0.1 s until card 389
         from assistive_mujoco.envs.dressing import DressingEnv
         DressingEnv.EVERY_PHYSICS_STEP = True
+        skin(job[0])
     if job[0] in others.TASKS:
         r = others.episode(job)
     elif job[2] == others.CAMERA:
@@ -143,7 +155,7 @@ def main():
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today', 'way'), help='sleeve off: who puts the sleeve on')
     a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
-    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: 'wrong=0.04', every method is told the arm this far off (m), from the same start; or 'arm=tremor=2', 'arm=weak=0.25', 'arm=limits=0.5', 'arm=healthy=1', the same people with another arm; 'arm=gives=held', 'arm=gives=weak', 'arm=gives=relaxed': a healthy arm that gives way when the cloth pulls (gives_way.py)")
+    a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; 'friction=0.65' is moist skin, for every task (card 432); sleeve on: 'wrong=0.04', every method is told the arm this far off (m), from the same start; or 'arm=tremor=2', 'arm=weak=0.25', 'arm=limits=0.5', 'arm=healthy=1', the same people with another arm; 'arm=gives=held', 'arm=gives=weak', 'arm=gives=relaxed': a healthy arm that gives way when the cloth pulls (gives_way.py)")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
     a.add_argument('--conds', default='', help='towel: only these parts of the body; sleeve on: only these kinds of person')
     a.add_argument('--out')
@@ -165,15 +177,16 @@ def main():
         os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
-    plan.need(a.final or not any(lo <= x[-1] and hi >= x[0] for x in LOCKED), 'these people are locked for the final test')
+    plan.need(a.final or not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test')
     sizes.choose(a.task, a.sizes)
     plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start, 'sleeve off on real sizes needs --start today or way: the other start only has the usual body')
     os.environ['ASSISTIVE_SCENE'] = a.scene
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
     methods = a.methods.split(';')
     arm = a.task == 'sleeve on' and a.more.startswith('arm=') and a.more[4:].partition('=')[0] in ('healthy', 'weak', 'limits', 'tremor', 'gives')
-    assert a.task != 'sleeve on' or not a.more or arm or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only arm=, and wrong= but not for the simple controllers'
-    os.environ['ASSISTIVE_WRONG'], os.environ['ASSISTIVE_ARM'] = a.more[6:] if a.task == 'sleeve on' and not arm else '', a.more[4:] if arm else ''
+    assert a.task != 'sleeve off' or not a.more or a.more.startswith('friction='), 'sleeve off: only friction='
+    assert a.task != 'sleeve on' or not a.more or arm or a.more.startswith('friction=') or a.more.startswith('wrong=') and not any(m.startswith(('follows', 'fixed', 'gives way')) for m in methods), 'sleeve on: only arm=, friction=, and wrong= but not for the simple controllers'
+    os.environ['ASSISTIVE_WRONG'], os.environ['ASSISTIVE_ARM'] = a.more[6:] if a.task == 'sleeve on' and a.more.startswith('wrong=') else '', a.more[4:] if arm else ''
     os.environ['ASSISTIVE_GIVES'] = ''
     if arm and a.more[4:].startswith('gives='):
         from tools.compare.gives_way import KINDS

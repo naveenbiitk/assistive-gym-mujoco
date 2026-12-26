@@ -10,9 +10,9 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | | What | Who |
 |---|---|---|
-| 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
+| 1 | **Done on the usual body (card 433):** the simple controller searched in every task until two rounds in a row brought nothing: [SEARCH_ON.md](SEARCH_ON.md). Real sizes are running | Duet, #433 |
 | 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Both sleeves run at 0.005 s on both bodies (sleeve on needs it, sleeve off does not change by it) | done |
-| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433. The new sleeve-on script (434) is on `card-434-way` (gym PR 146), built on it | laptop, card 389 |
+| 3 | One branch with every method and every repair: **`card-417-joined`** holds `card-389-final` (gym PR 142), the new sleeve-on script (434, 445), copying and Diffusion Policy for sleeve on (444, 393), PPO for sleeve off on real sizes (446), the repaired real-size body (453), the arm that gives way (451), the simple controller's search (433) and the scripts for moist skin (432). Still outside: `card-416-ppo-two-hands` and what 448, 454, 455 and 458 bring | laptop |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
 | 5 | The files of all trained networks on GitHub with their SHA-256. PPO of sleeve on is there (`tools/compare/policies`); the taught networks and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
 | 6 | `python -m tools.fair.check --people 446000-446009` for each task with every method that will run. It must end with `ALL EQUAL` | who starts the test |
@@ -68,15 +68,18 @@ Exactly one of these words fits every result; `tools/compare/analysis.py` choose
 
 ## Marks
 
-From the used people of 24 December; written anew after step 7, before the first run.
+Written anew on 25 December from card 433's 200 used people a task (usual body, [SEARCH_ON.md](SEARCH_ON.md)); once more after step 7, before the first run. "Script" in sleeve on is the new one, **`way|turns=2|straighter=1`** (Naveen, 25 December; cards 434 and 445), with the old one beside it; the old one is not ahead of the simple controller any more. The +14 below was counted with `way` without the turning path.
 
-| | Mark |
-|---|---|
-| 1 | Sleeve on: PPO and the new script within 5 points of each other; against the classic controller to be written after its search at 0.005 s (#433) |
-| 2 | Sleeve off: script ahead of the classic controller at 10 N, not ahead at 15 N |
-| 3 | Bib: the classic controller at least as good as the script |
-| 4 | Blanket and towel: script ahead of it by at most 10 points at 10 N, by at most 5 at 15 N |
-| 5 | No method is more than 10 points ahead of the script in any task |
+| | Mark | On 200 used people |
+|---|---|---|
+| 1 | Sleeve on: the new script and PPO each at least 5 points ahead of the simple controller at 10 N, and within 5 points of each other | +14, +12; 2 apart |
+| 2 | Sleeve on: the old script not ahead of the simple controller, at 10 and at 15 N | −4, −10 |
+| 3 | Sleeve off: script and PPO at least 20 points ahead at 10 N, and the simple controller at least level with both at 15 N ("gentler, not better") | +35, +32; at 15 N −5, −3 |
+| 4 | Bib: both at 95 % or more; no difference | 100, 100 % |
+| 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
+| 6 | Towel: script and simple controller within 5 points at 10 and at 15 N | +2, +2 |
+
+**A task without a question left:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as". Taking it out of the seven would make the other six easier to prove (Holm); whoever owns the plan decides that before the first run.
 
 They say what used people showed. A missed mark is written down as missed.
 

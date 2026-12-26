@@ -26,12 +26,21 @@ TASKS = {
 CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 SIMPLE = {**{k: k for k in CLASSIC}, 'ideal': 'ideal'}
 CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
-#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck.
-FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True', 'bib': ''}
+TUNED_LOOKS = 'follows, looks, tuned for real sizes'                      # blanket and towel: the simple controller that sees the cloth's edge, searched on real sizes (card 433)
+#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck. The bed is
+#: let down as far as the scripts' own carry height needs it (``bed_for``), so that a method which carries higher does not get another bed.
+FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12|bed_for=0.25', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True|bed_for=0.15', 'bib': ''}
 CUT = {('towel', 'chest'): '|notch=(0.10,0.1,0.3)'}
 REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths; with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
 PATHS = {'bib': '|over=0.1', 'blanket': '|spread=-0.08|taut=0.0|above_body=0.25', 'towel': '|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'}
 CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yields=5'
+
+#: Card 432: scripts that hold for dry and for moist skin and are not told which. Towel: over hips and thighs (``middle``) the hands start further apart, go slower and come together while they go down; chest and lower legs need nothing. Sleeve
+#: off: when the hand feels that the sleeve sticks at the elbow it lets go, brings the cuff's back side round the elbow and takes the cuff again (``stuck`` in tools/sleeve_off/run.py). Sleeve on: by_way.py, ``way, both skins``.
+BOTH = 'script, both skins'
+SIMPLE_BOTH = {'sleeve off': 'follows, both skins', 'towel': 'follows, looks, both skins'}      # the simple controllers with numbers searched on both skins (tools/classic/numbers.py)
+STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0"
+MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 
 def scene_text(task, cond):
@@ -56,6 +65,17 @@ def split(task, name, cond=''):
     if base == TUNED:
         from tools.real_sizes.numbers import FOLLOWS
         return 'follows', '|'.join(x for x in (FOLLOWS[task], rule(change)) if x), ''
+    if base == TUNED_LOOKS:
+        from tools.real_sizes.numbers import LOOKS
+        return 'follows, looks', '|'.join(x for x in (LOOKS.get((task, cond)) or LOOKS[task], rule(change)) if x), ''
+    if base == SIMPLE_BOTH.get(task):
+        from tools.classic.numbers import BOTH_SKINS
+        return base[:-len(', both skins')], '|'.join(x for x in (BOTH_SKINS[task], rule(change)) if x), ''
+    if base == BOTH and task == 'towel':
+        return split(task, '|'.join([REPAIRED] + ([MIDDLE] if cond == 'middle' else []) + ([change] if change else [])), cond)
+    if base == BOTH and task == 'sleeve off':
+        real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
+        return None, '', '|'.join([more_ways()[task]['script, thick bodies'] if real else TASKS[task]['methods']['script'] + '|' + STUCK] + ([change] if change else []))
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
@@ -66,7 +86,7 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ())}
     for m in methods:
         assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':

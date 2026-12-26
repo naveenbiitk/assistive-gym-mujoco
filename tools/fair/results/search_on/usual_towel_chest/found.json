@@ -1,0 +1,83 @@
+{
+ "task": "towel",
+ "sizes": "usual",
+ "step": "",
+ "place": "chest",
+ "range": {
+  "speed": [
+   0.05,
+   0.2
+  ],
+  "taut": [
+   -0.06,
+   0.1
+  ],
+  "lay": [
+   0.08,
+   0.45
+  ],
+  "spread": [
+   -0.08,
+   0.08
+  ],
+  "above": [
+   0.03,
+   0.35
+  ],
+  "before": [
+   -0.08,
+   0.08
+  ],
+  "chin": [
+   0.0,
+   0.1
+  ]
+ },
+ "at_border": [],
+ "first": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+ "best": "follows, looks|speed=0.1078|taut=0.06108|lay=0.2852|spread=-0.04945|above=0.1011|before=-0.02426|chin=0.091",
+ "ended": true,
+ "rounds": 4,
+ "history": [
+  {
+   "found": "follows, looks|speed=0.06306|taut=0.03826|lay=0.2407|spread=-0.05759|above=0.1331|before=-0.02434|chin=0.08758",
+   "good": 127,
+   "good15": 127,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+   "best_good": 121,
+   "best_good15": 121,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.1078|taut=0.06108|lay=0.2852|spread=-0.04945|above=0.1011|before=-0.02426|chin=0.091",
+   "good": 136,
+   "good15": 136,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.06306|taut=0.03826|lay=0.2407|spread=-0.05759|above=0.1331|before=-0.02434|chin=0.08758",
+   "best_good": 127,
+   "best_good15": 127,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.1644|taut=0.04783|lay=0.2718|spread=-0.02374|above=0.08929|before=-0.02183|chin=0.0978",
+   "good": 133,
+   "good15": 135,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.1078|taut=0.06108|lay=0.2852|spread=-0.04945|above=0.1011|before=-0.02426|chin=0.091",
+   "best_good": 136,
+   "best_good15": 136,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.09257|taut=0.04583|lay=0.1179|spread=-0.06316|above=0.2597|before=-0.03401|chin=0.05764",
+   "good": 132,
+   "good15": 133,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.1078|taut=0.06108|lay=0.2852|spread=-0.04945|above=0.1011|before=-0.02426|chin=0.091",
+   "best_good": 136,
+   "best_good15": 136,
+   "gained": false
+  }
+ ]
+}

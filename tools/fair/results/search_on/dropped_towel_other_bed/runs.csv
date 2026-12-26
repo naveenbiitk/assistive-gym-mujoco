@@ -1,0 +1,14 @@
+phase,task,method,person,cond,robot,good,good15,up,peak_n,start,error,score,seconds
+round 0.0,towel,"follows, looks|speed=0.1047|taut=0.03885|lay=0.2507|spread=0.07061|above=0.1106|before=0.0006749|chin=0.07732",3040,lower legs,,1,1,0.9129239230064161,4.901055154860279,,,1.051,5
+round 0.0,towel,"follows, looks|speed=0.06387|taut=0.007186|lay=0.2884|spread=0.06849|above=0.145|before=-0.03163|chin=0.07314",3040,lower legs,,1,1,0.9303391384051329,4.2262905347732955,,,1.0577,6
+round 0.0,towel,"follows, looks|speed=0.06329|taut=0.05246|lay=0.258|spread=0.01017|above=0.1394|before=0.009625|chin=0.05756",3040,lower legs,,0,0,0.8790100824931256,2.914513001086217,,,0.293,6
+round 0.0,towel,"follows, looks|speed=0.05159|taut=0.03834|lay=0.3138|spread=0.06314|above=0.2061|before=-0.00303|chin=0.06593",3040,lower legs,,0,0,0.8744271310724107,4.902507258112054,,,0.2915,6
+round 0.0,towel,"follows, looks|speed=0.08571|taut=0.03658|lay=0.2962|spread=0.02763|above=0.1266|before=0.004184|chin=0.06898",3040,lower legs,,1,1,0.9110907424381302,3.6596114778686593,,,1.0634,5
+round 0.0,towel,"follows, looks|speed=0.08725|taut=0.0641|lay=0.2771|spread=0.002202|above=0.07802|before=-0.01504|chin=0.09116",3040,lower legs,,1,1,0.9569202566452796,3.9998640782599306,,,1.06,5
+round 0.0,towel,"follows, looks|speed=0.1104|taut=0.05276|lay=0.4013|spread=0.02629|above=0.09647|before=0.006132|chin=0.07211",3040,lower legs,,0,0,0.8643446379468378,5.280668045795829,,,0.2881,5
+round 0.0,towel,"follows, looks|speed=0.06131|taut=0.0409|lay=0.3721|spread=0.05078|above=0.07315|before=-0.03834|chin=0.07525",3040,lower legs,,0,0,0.8551787351054079,4.0797759101044715,,,0.2851,6
+round 0.0,towel,"follows, looks|speed=0.1047|taut=0.03885|lay=0.2507|spread=0.07061|above=0.1106|before=0.0006749|chin=0.07732",8055,middle,,1,1,1.0,6.216020260906868,,,1.0378,7
+round 0.0,towel,"follows, looks|speed=0.05159|taut=0.03834|lay=0.3138|spread=0.06314|above=0.2061|before=-0.00303|chin=0.06593",8055,middle,,1,1,1.0,6.031577230747358,,,1.0397,8
+round 0.0,towel,"follows, looks|speed=0.06329|taut=0.05246|lay=0.258|spread=0.01017|above=0.1394|before=0.009625|chin=0.05756",8055,middle,,1,1,1.0,5.694365341812528,,,1.0431,8
+round 0.0,towel,"follows, looks|speed=0.06387|taut=0.007186|lay=0.2884|spread=0.06849|above=0.145|before=-0.03163|chin=0.07314",8055,middle,,1,1,1.0,6.482946070787891,,,1.0352,8
+round 0.0,towel,"follows, looks|speed=0.08571|taut=0.03658|lay=0.2962|spread=0.02763|above=0.1266|before=0.004184|chin=0.06898",8055,middle,,1,1,1.0,6.58144564701523,,,1.0342,5

@@ -16,7 +16,7 @@ from tools.dressing_path.run import ROBOTS                                      
 
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
           'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
-LOCKED = range(500000, 500300)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})
 NEW = [*range(549000, 549300), *range(550000, 550600)]                                             # for the two tests
 
 

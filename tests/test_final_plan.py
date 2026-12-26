@@ -154,7 +154,7 @@ def test_the_plan_in_the_repository():
         assert jobs_of(p['task'], p['methods'], range(100, 101)), name
         assert p['against'] in p['methods'] and (not p['questions'] or p.get('sizes', 'usual') == 'usual'), name
         assert (p.get('scene') == 'final') == (p['task'] in ('bib', 'blanket', 'towel')), name
-        assert name != 'sleeve off, real' or p['start'] == 'today'
+        assert name != 'sleeve off, real' or p['start'] == 'way'                                    # card 446: the sleeve is on for 38 of 40 used people, with 'today' for 28
         assert all(m.split('|')[0].split('=')[1] == 'joints' or '.npz' in m for m in p['methods'] if m.startswith('foresee=')), name
 
 

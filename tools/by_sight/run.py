@@ -77,7 +77,7 @@ def main():
     if a.summarize:
         return [summarize(p) for p in a.summarize]
     lo, hi = map(int, (a.people + '-' + a.people).split('-')[:2])
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     done, F = set(), fields(a.task)
     if os.path.exists(a.out):
         with open(a.out) as f:

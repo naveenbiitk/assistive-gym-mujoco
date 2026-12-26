@@ -77,6 +77,7 @@ class Way:
     follow: float = 0.0                    # it goes on looking at the cloth's edge while the hands go down, and they go on by up to this much (m) when the edge slides back from where it stopped (card 418)
     early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
+    bed_for: Optional[float] = None        # how far it goes down is reckoned for hands this far (m) above the body, whatever ``above_body`` says: the same bed for every method; None: for the way's own height (card 433)
     only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
     in_bed: bool = False                   # the person starts above the mattress and lies in the middle of the bed; without it a very thick person can fall out of it (card 424)
     yields: Optional[float] = None         # while they go down: a hand that feels more pull than this, N, goes no further, and 5 mm back up; both hands stop going on towards the head (card 424)
@@ -408,7 +409,7 @@ class Cover:
         if w.bed_down:
             sim.forward()
             top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
-            missing = top + (w.above_body or 0.0) - HIGHEST
+            missing = top + ((w.above_body or 0.0) if w.bed_for is None else w.bed_for) - HIGHEST
             self.low = float(min(missing, w.bed_down)) if (top > HIGHEST - 0.03 if w.only_high else missing >= 0.05) else 0.0      # for less than 5 cm nobody moves a bed
             for b in range(1, m.nbody):
                 if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):

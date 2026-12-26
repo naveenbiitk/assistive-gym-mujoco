@@ -1,0 +1,31 @@
+{
+ "task": "sleeve on",
+ "sizes": "usual",
+ "step": "",
+ "first": "follows|speed=0.09231|front=0.04924|past=0.1481|higher=-0.00491|end=0.7891",
+ "best": "follows|speed=0.1467|front=0.05038|past=0.1891|higher=-0.01484|end=1.089",
+ "ended": true,
+ "rounds": 2,
+ "history": [
+  {
+   "found": "follows|speed=0.1024|front=0.03941|past=0.1754|higher=-0.02075|end=0.7457",
+   "good": 119,
+   "good15": 126,
+   "of": 150,
+   "best_before": "follows|speed=0.09231|front=0.04924|past=0.1481|higher=-0.00491|end=0.7891",
+   "best_good": 118,
+   "best_good15": 119,
+   "gained": false
+  },
+  {
+   "found": "follows|speed=0.1467|front=0.05038|past=0.1891|higher=-0.01484|end=1.089",
+   "good": 120,
+   "good15": 127,
+   "of": 150,
+   "best_before": "follows|speed=0.1024|front=0.03941|past=0.1754|higher=-0.02075|end=0.7457",
+   "best_good": 119,
+   "best_good15": 126,
+   "gained": false
+  }
+ ]
+}

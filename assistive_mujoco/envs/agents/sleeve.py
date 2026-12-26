@@ -194,6 +194,7 @@ class Sleeve(Agent):
         super().bind(sim)
         m = sim.model
         self.flex_id = self.name2id(mujoco.mjtObj.mjOBJ_FLEX, self.NAME)
+        m.flex_friction[self.flex_id, 0] = self.FRICTION                # compiled models are kept: the friction may have changed since (moist skin, card 432)
         self.anchor_body = self.name2id(mujoco.mjtObj.mjOBJ_BODY, 'anchor')
         self.anchor_mocap = int(m.body_mocapid[self.anchor_body])
         # the vertices with joints of their own: all but pinned ones

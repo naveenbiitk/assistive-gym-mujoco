@@ -1,0 +1,46 @@
+{
+ "task": "sleeve off",
+ "sizes": "usual",
+ "step": "",
+ "range": {
+  "speed": [
+   0.02,
+   0.15
+  ],
+  "over": [
+   0.03,
+   0.25
+  ],
+  "high": [
+   0.0,
+   0.28
+  ]
+ },
+ "at_border": [],
+ "first": "follows|speed=0.07371|over=0.1229|high=0.1388",
+ "best": "follows|speed=0.07371|over=0.1229|high=0.1388",
+ "ended": true,
+ "rounds": 2,
+ "history": [
+  {
+   "found": "follows|speed=0.05255|over=0.1283|high=0.2614",
+   "good": 66,
+   "good15": 131,
+   "of": 140,
+   "best_before": "follows|speed=0.07371|over=0.1229|high=0.1388",
+   "best_good": 73,
+   "best_good15": 133,
+   "gained": false
+  },
+  {
+   "found": "follows|speed=0.04266|over=0.234|high=0.1315",
+   "good": 73,
+   "good15": 132,
+   "of": 140,
+   "best_before": "follows|speed=0.07371|over=0.1229|high=0.1388",
+   "best_good": 73,
+   "best_good15": 133,
+   "gained": false
+  }
+ ]
+}

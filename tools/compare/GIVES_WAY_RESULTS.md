@@ -19,7 +19,7 @@ Good at 10 N / 15 N, of 100:
 
 ## A fault, found and repaired
 
-20 of the 100 people have an elbow that bends by itself by up to 15 degrees during the pull. In the first runs it stood still on the arm that gives way, because the springs had replaced the motors that bend it. The old script then seemed to gain (17 of these 20 instead of 8). Now the place where the springs rest moves along; the elbow bends as on the firm arm (`tests/test_gives_way.py`), and the old script has 6, 7 and 2 of 20.
+20 of the 100 people have an elbow that bends by itself by up to 15 degrees during the pull. In the first runs it stood still on the arm that gives way, because the springs had replaced the motors that bend it. The old script then seemed to gain (17 of these 20 instead of 8). Now the place where the springs rest moves along; the elbow bends as on the firm arm (`tests/test_arm_gives_way.py`), and the old script has 6, 7 and 2 of 20.
 
 The table takes these 20 from `moving_*.csv` and the other 80 from `held.csv`, `weak.csv` and `relaxed.csv`. For the 80 nothing changed. **The rows with "elbow bends mid-pull" in those three files are of the scene with the fault and do not count.**
 
