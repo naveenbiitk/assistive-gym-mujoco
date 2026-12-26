@@ -8,7 +8,7 @@ Started again with the same --out it goes on from the last saved state. The work
 Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
 
 Card 468: --mixed draws the skin (dry, moist or between) and the arm (usual or straighter) anew after every 12 people; the network is not told. --memory lets it also see the five
-moments before, so that it can feel how the cloth slides.
+moments before, so that it can feel how the cloth slides. --go-on-from DIR starts with the network of a finished training; what it did not see there (the memory) counts nothing at first.
 
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
@@ -32,7 +32,8 @@ from tools.compare.sleeve import start                                          
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 from tools.tuned_script.run import HAND, teacher_with                                                    # noqa: E402
 
-FAR, UP, PEOPLE, AGAIN, MOIST, BEFORE, MOMENT = 0.06, 0.65, 470000, 6, 0.65, 5, 15
+FAR, UP, PEOPLE, AGAIN, MOIST, BEFORE = 0.06, 0.65, 470000, 6, 0.65, 5
+MOMENT = [*range(9, 18), *range(48, 51), *range(52, 55)]                 # what of a moment stays in the memory: opening, middle and usual lag seen from the hand, the order, how far, the force
 
 
 def real():
@@ -58,7 +59,7 @@ def strain(f):
 
 def see():
     """How many numbers it gets."""
-    return (63 if real() else 62) + (BEFORE * MOMENT if os.environ.get('ASSISTIVE_RL_MEMORY') else 0)
+    return (63 if real() else 62) + (BEFORE * len(MOMENT) if os.environ.get('ASSISTIVE_RL_MEMORY') else 0)
 
 
 def task():
@@ -98,7 +99,7 @@ class Senses:
         x = np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
         if not self.memory:
             return x
-        moment = np.concatenate([now[9:18], self.act, [up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10]]).astype(np.float32)      # opening, middle and usual lag seen from the hand, the order, how far, the force
+        moment = x[MOMENT]
         self.before = [moment] * BEFORE if self.before is None else self.before
         x, self.before = np.concatenate([x, *self.before]), [moment, *self.before[:-1]]
         return x
@@ -250,7 +251,7 @@ class Policy:
         self.w, self.hand, self.u = self._seen[path], Hand(u, person, way), u
         self.hand.t.slow = float(slow) if slow else None
         n = len(self.w['mean'])
-        self.senses = Senses(u, robot, self.hand.t.wrong, n in (63, 63 + BEFORE * MOMENT), n > 63)
+        self.senses = Senses(u, robot, self.hand.t.wrong, n in (63, 63 + BEFORE * len(MOMENT)), n > 63)
 
     def action(self):
         x = self.senses.see()
@@ -261,6 +262,30 @@ class Policy:
 
     def felt(self, info):
         self.senses.force = float(info['cloth_force_on_human_newtons'])      # it learned with the force of the robot's arm added; the script does not get that, so neither does the network
+
+
+def go_on_from(folder, model, envs):
+    """Card 468: the new network starts as the one in the folder and does the same. The numbers that are new, the memory, get zero weights and the means of the same numbers of the moment."""
+    import io
+    import pickle
+    import zipfile
+
+    import torch
+    old = torch.load(io.BytesIO(zipfile.ZipFile(os.path.join(folder, 'last.zip')).read('policy.pth')), map_location='cpu')
+    with open(os.path.join(folder, 'last_norm.pkl'), 'rb') as f:
+        was = pickle.load(f)
+    new = model.policy.state_dict()
+    assert new.keys() == old.keys()
+    with torch.no_grad():
+        for k, v in new.items():
+            v.zero_()
+            v[tuple(slice(n) for n in old[k].shape)] = old[k]
+    n = len(envs.obs_rms.mean)
+    for k in ('mean', 'var'):
+        x = getattr(was.obs_rms, k)
+        setattr(envs.obs_rms, k, np.concatenate([x, *[x[MOMENT]] * BEFORE])[:n].copy())
+        assert len(getattr(envs.obs_rms, k)) == n
+    envs.obs_rms.count, envs.ret_rms = was.obs_rms.count, was.ret_rms
 
 
 def main():
@@ -279,6 +304,7 @@ def main():
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a.add_argument('--mixed', action='store_true', help='card 468, sleeve on: skin and arm are drawn anew after every 12 people')
     a.add_argument('--memory', action='store_true', help='card 468, sleeve on: it also sees the five moments before')
+    a.add_argument('--go-on-from', default='', help='the folder of a finished training: starts with its network and its means, not from zero')
     a = a.parse_args()
     assert not (a.mixed or a.memory) or a.task == 'sleeve on', 'made for sleeve on'
     from tools.compare import sizes
@@ -407,6 +433,8 @@ def main():
 
     model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    if a.go_on_from and not again:
+        go_on_from(a.go_on_from, model, envs)
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
