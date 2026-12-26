@@ -1,11 +1,20 @@
 {
  "frozen": false,
- "note": "DRAFT (26 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy for sleeve off (455, 466) and for bib, blanket and towel (393, 401); the longer search of the simple controllers (433); the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). Sleeve on: 'our script' in both questions is the one that chooses its numbers by the bend of the elbow, way, by the elbow (467; Naveen, 26 December: it replaces way|turns=2|straighter=1, which it still is where the elbow is bent less than 77 degrees; 434, 445, 432. Naveen, 25 December: PPO is compared with the new script); sleeve off on real sizes: the new script way puts the sleeve on for every method (--start way: on for 38 of 40 used people instead of 28; 446); the copying and diffusion networks were taught by way, before both changes of the script (444, 393; both bodies are tested and stand in the parts of sleeve on); the old one, script|on=0|sway=0|slow=0.03, stands beside it. Both sleeves at 0.005 s on both bodies. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place. Of every way of learning all three trainings run (Naveen, 26 December), whatever the tests said; PPO's main questions are judged by a person's average over its three trainings, every training stands beside it by itself ('together'). Sleeve on, real sizes: PPO is the one taught on the body repaired by card 453 (417; fixed on 26 December before it was tried). Sleeve off, real sizes: PPO of card 446. Sleeve off, usual body: copying (455) and Diffusion Policy (466) follow after their test.",
+ "note": "DRAFT (26 December). Main questions (Naveen, 24 December): seven, on the usual body, at 10 N, together by Holm's rule. Every other pair and the whole second body stand beside them with their interval and without a verdict. Open: the final networks of cards 416, 417, 431; plain copying and Diffusion Policy for bib, blanket and towel (393, 401); the longer search of the simple controllers (433); the planned posture for sleeve off on real sizes. Bib, blanket and towel: --scene final (433), the same scene for every method, and the scripts repaired for it (415, 424). Sleeve on: 'our script' in both questions is the one that chooses its numbers by the bend of the elbow, way, by the elbow (467; Naveen, 26 December: it replaces way|turns=2|straighter=1, which it still is where the elbow is bent less than 77 degrees; 434, 445, 432. Naveen, 25 December: PPO is compared with the new script); sleeve off on real sizes: the new script way puts the sleeve on for every method (--start way: on for 38 of 40 used people instead of 28; 446); the copying and diffusion networks were taught by way, before both changes of the script (444, 393; both bodies are tested and stand in the parts of sleeve on); the old one, script|on=0|sway=0|slow=0.03, stands beside it. Both sleeves at 0.005 s on both bodies. posture= and foresee= have no slow=: they are other ways to keep the arm away, used in its place. Of every way of learning all three trainings run (Naveen, 26 December), whatever the tests said; PPO's main questions are judged by a person's average over its three trainings, every training stands beside it by itself ('together'). Sleeve on, real sizes: PPO is the one taught on the body repaired by card 453 (417; fixed on 26 December before it was tried). Sleeve off, real sizes: PPO of card 446. Sleeve off, usual body: copying (455) and Diffusion Policy (466) with the hand that goes on for a second (further=1; Diffusion Policy also with a new plan after every change of the grip, grips=1), as in their second test; both stayed more than 10 points behind the script there and stand beside it all the same. Sleeve off, real sizes: copying (470) with the same hand; Diffusion Policy was dropped there in practice.",
  "people": "620000-620299",
  "files": {
+  "tools/compare/policies/sleeve_off_copied0.npz": "6ba30443b360990d45b56238656411ac49009cacffe12e44ae86c7f59cda303b",
+  "tools/compare/policies/sleeve_off_copied1.npz": "725a495924ae3064fb9b454dd31c9f158fea2ca147f9197a70338a7c5d227f23",
+  "tools/compare/policies/sleeve_off_copied2.npz": "8ef88934e33cd1f7a3107aa03ad6f35427daf24791724b3846642cc752b2596d",
+  "tools/compare/policies/sleeve_off_diffusion0.npz": "431b350ba7bb1764d157b42755cf1a613e90ded98c8ee68311d5c022b7fcd4ec",
+  "tools/compare/policies/sleeve_off_diffusion1.npz": "2d10fbeed8a055cdc33841cda662fda8d1cc09da10251041a6f6e39a0de6dd38",
+  "tools/compare/policies/sleeve_off_diffusion2.npz": "5ddb5187599e8983900f1970a3c1c96a4d10da0e18fd04089898cfacbe49c5af",
   "tools/compare/policies/sleeve_off_ppo0.npz": "cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02",
   "tools/compare/policies/sleeve_off_ppo1.npz": "70dc28ff8fda666c25013dfb2753d8f748ab31323fd6f2e63842a505f4239d1f",
   "tools/compare/policies/sleeve_off_ppo2.npz": "f68a03472184389d045b24113d5645ee886897947790386e5a8f5a99e9f003e9",
+  "tools/compare/policies/sleeve_off_real_sizes_copied0.npz": "88ca4be901eb1846ce50904f1d316e4610ea790e46e81be07edf897e1a92c92c",
+  "tools/compare/policies/sleeve_off_real_sizes_copied1.npz": "b24e8a6dff7c4f9e697e60e9af3334aab6ed12fe548c2582002129cea96ef551",
+  "tools/compare/policies/sleeve_off_real_sizes_copied2.npz": "56e3738b75fb3c21857349e91a9f3c862175e6fe3ae12a9d5a0afe1d61066563",
   "tools/compare/policies/sleeve_off_real_sizes_ppo0.npz": "b3731512f1edca275b5f53c4a1856f888bf9033585bdfd1bd22c23e4b6debf0a",
   "tools/compare/policies/sleeve_off_real_sizes_ppo1.npz": "25174b8b9ebdaff08745ccfea7fd7a16831efbec688925a8dff65bccb38f9518",
   "tools/compare/policies/sleeve_off_real_sizes_ppo2.npz": "6628003f8ca1e6a29f849b2f57750f0cb5a00ae9cb6f1ffe792aa80c114f4842",
@@ -96,6 +105,12 @@
     "rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03",
     "rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03",
     "rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03",
+    "copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1",
+    "copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1",
+    "copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1",
+    "diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1",
+    "diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1",
+    "diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1",
     "script, exact"
    ],
    "questions": [
@@ -114,6 +129,16 @@
      "rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03",
      "rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03",
      "rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03"
+    ],
+    "plain copying, three trainings together": [
+     "copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1",
+     "copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1",
+     "copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1"
+    ],
+    "Diffusion Policy, three trainings together": [
+     "diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1",
+     "diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1",
+     "diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1"
     ]
    }
   },
@@ -236,6 +261,9 @@
     "rl=tools/compare/policies/sleeve_off_real_sizes_ppo0.npz|slow=0.03",
     "rl=tools/compare/policies/sleeve_off_real_sizes_ppo1.npz|slow=0.03",
     "rl=tools/compare/policies/sleeve_off_real_sizes_ppo2.npz|slow=0.03",
+    "copy=tools/compare/policies/sleeve_off_real_sizes_copied0.npz|slow=0.03|further=1",
+    "copy=tools/compare/policies/sleeve_off_real_sizes_copied1.npz|slow=0.03|further=1",
+    "copy=tools/compare/policies/sleeve_off_real_sizes_copied2.npz|slow=0.03|further=1",
     "script, exact"
    ],
    "questions": [],
@@ -246,6 +274,11 @@
      "rl=tools/compare/policies/sleeve_off_real_sizes_ppo0.npz|slow=0.03",
      "rl=tools/compare/policies/sleeve_off_real_sizes_ppo1.npz|slow=0.03",
      "rl=tools/compare/policies/sleeve_off_real_sizes_ppo2.npz|slow=0.03"
+    ],
+    "plain copying, three trainings together": [
+     "copy=tools/compare/policies/sleeve_off_real_sizes_copied0.npz|slow=0.03|further=1",
+     "copy=tools/compare/policies/sleeve_off_real_sizes_copied1.npz|slow=0.03|further=1",
+     "copy=tools/compare/policies/sleeve_off_real_sizes_copied2.npz|slow=0.03|further=1"
     ]
    }
   },
