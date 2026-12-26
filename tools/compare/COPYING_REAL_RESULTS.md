@@ -43,7 +43,7 @@ The script and both ways of copying it do worse the thicker the arm is. At 10 N 
 
 - Not that copying is worse than learning by trial and error in general. The methods differ in more than the way of learning: copying had 3,000 runs of one script, of which only the good ones counted, PPO about 1 million moments with a reward; Diffusion Policy has another network than the other two; and of PPO only one training stands here. Why the copies are weak on thick arms was not looked into.
 - It is not a fully fresh test: `way`, the script of the plan and PPO had met these people before (card 445), and their rates were known when the comparisons were written. The six networks had not met them.
-- PPO here learned on the body **before** the repair. Three new trainings on the repaired body meet the same people next (card 417).
+- PPO here learned on the body **before** the repair. Three new trainings on the repaired body are better on the same people, 84, 88 and 85 % (`PPO_REPAIRED_BODY_RESULTS.md`), so the distance to PPO is larger than here.
 - The networks learned from `way`, not from the script that now stands in the plan of the final test; at 10 N seven people come out differently with the two, six better and one worse with the script of the plan.
 - The intervals are about other people, not about other trainings: there are three of each kind. Our Diffusion Policy is a small network of our own (card 393), not the one of the paper by Chi and others.
 - "Not up": the middle of the sleeve ends below 60 % of the upper arm, whatever the force. With the good ones at 10 N the three columns add up to 300.
