@@ -111,17 +111,18 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
 HOLDS = 59                                                              # in rl_off.Senses: whether the fingers have the edge
 
 
-def clearer(S, A):
+def clearer(S, A, near=None):
     """One run as the network learns it. The script closes its fingers in one moment of about 80, and a network that is taught that says 'open' in all of them: the first one never closed them (card 455).
-    So all the moments just before, in which the hand is already nearly there, say the same, and the place where the fingers close is told from where the hand is at each moment."""
+    So all the moments just before, in which the hand is already nearly there, say the same, and the place where the fingers close is told from where the hand is at each moment.
+    ``near``: another distance than NEAR (m)."""
     A, held, there = A.copy(), S[:, HOLDS] > 0.5, S[:, :9].reshape(-1, 3, 3).mean(axis=1)                  # there: from the hand to the arm as told, so it tells how the hand moves
     begin = 0
     for k in range(len(S)):
         if held[k] == (A[k, 3] > 0):                                    # the fingers stay as they are
             continue
         far = there[begin:k + 1] - there[k]                             # from the hand then to where it changes the grip
-        near = np.linalg.norm(far, axis=1) < NEAR
-        first = begin + (np.flatnonzero(~near)[-1] + 1 if (~near).any() else 0)
+        there_yet = np.linalg.norm(far, axis=1) < (near or NEAR)
+        first = begin + (np.flatnonzero(~there_yet)[-1] + 1 if (~there_yet).any() else 0)
         A[first:k + 1, 3] = A[k, 3]
         if not held[k]:
             A[begin:k + 1, 4:7] = np.clip(A[k, 4:7] + far / FAR_AWAY, -1, 1)
@@ -159,16 +160,21 @@ def copied(path):
     return lambda: lambda x: layers(w, x)
 
 
-def plans(path, person, every=8):
-    """A run plans at its first moment, and anew whenever 8 orders are carried out. The same person gets the same noise again."""
+def plans(path, person, every=8, grips=False):
+    """A run plans at its first moment, and anew whenever 8 orders are carried out. The same person gets the same noise again.
+    ``grips``: also when the fingers have closed or opened. The old plan was made for the other grip: its last orders, still on the way to the edge, pull at the cloth that is now held (card 470)."""
     from tools.compare.diffusion import PAIR
     from tools.diffusion.net import Net
 
     def start():
-        net, rng, left = Net.load(path), np.random.default_rng([393, person]), []
+        net, rng, left, held = Net.load(path), np.random.default_rng([393, person]), [], None
         assert net.n_obs == rl_off.SEES and net.n_act == DOES
 
         def says(x):
+            nonlocal held
+            if grips and held not in (None, x[HOLDS] > 0.5):
+                left.clear()
+            held = x[HOLDS] > 0.5
             if not left:
                 left.extend(net.plans(PAIR, np.asarray(x)[None], rng)[0][:every])
             return left.pop(0)
@@ -178,13 +184,14 @@ def plans(path, person, every=8):
 
 def undress(name, person=0):
     """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, ``copy=net.npz|slow=0.03``, the network, and
-    ``diffusion=net.npz|slow=0.03``, Diffusion Policy from the same runs (diffusion.py, card 466): it plans 16 orders, and after 8 of them anew."""
+    ``diffusion=net.npz|slow=0.03``, Diffusion Policy from the same runs (diffusion.py, card 466): it plans 16 orders, and after 8 of them anew;
+    with ``|grips=1`` also after every change of the grip (card 470)."""
     (kind, _, path), *more = name.split('|')[0].partition('='), *name.split('|')[1:]
-    slow = dict(x.split('=') for x in more).get('slow')
-    slow = float(slow) if slow else None
+    more = dict(x.split('=') for x in more)
+    slow = float(more['slow']) if more.get('slow') else None
     if kind == 'through':
         return lambda u, t, go, robot: drive(u, t, go, robot, taught(), slow)
-    orders = plans(path, person) if kind == 'diffusion' else copied(path)
+    orders = plans(path, person, grips=more.get('grips') == '1') if kind == 'diffusion' else copied(path)
 
     def run(u, t, go, robot):
         says = orders()

@@ -40,6 +40,7 @@ def test_the_moments_close_to_a_grip_say_the_same():
     A[:, 4:7] = [0.0, 0.0, -0.8]
     B = copying_off.clearer(S, A)
     assert list(B[:20, 3]) == [-1.0] * 18 + [1.0] * 2 and list(B[20:, 3]) == [1.0] * 18 + [copying_off.LET_GO] * 2
+    assert list(copying_off.clearer(S, A, 0.005)[:20, 3]) == [-1.0] * 19 + [1.0]
     edge = hand[:20] + copying_off.FAR_AWAY * B[:20, 4:7]
     assert np.allclose(edge[18:], [0, 0, -0.08]) and (B[:, :3] == A[:, :3]).all() and (B[20:, 4:] == A[20:, 4:]).all()
     assert copying_off.changes(S, B, B) == dict(closes=(1, 1, 0.0), opens=(1, 1, 0.0)) and copying_off.changes(S, B, -np.ones_like(B))['closes'][0] == 0
@@ -56,3 +57,8 @@ def test_diffusion_policy_plans_anew_after_eight_orders(tmp_path):
     first, second = (net.plans(PAIR, x[None], again)[0] for _ in range(2))
     says = copying_off.plans(str(tmp_path / 'net.npz'), 7)()
     np.testing.assert_allclose([says(x) for _ in range(10)], np.concatenate([first[:8], second[:2]]), atol=1e-6)
+    held = np.array(x)                                                  # with grips=1 also when the fingers have closed (card 470)
+    x[copying_off.HOLDS], held[copying_off.HOLDS], again = 0, 1, np.random.default_rng([393, 7])
+    first, second = net.plans(PAIR, x[None], again)[0], net.plans(PAIR, held[None], again)[0]
+    says = copying_off.plans(str(tmp_path / 'net.npz'), 7, grips=True)()
+    np.testing.assert_allclose([says(x) for _ in range(3)] + [says(held) for _ in range(8)], np.concatenate([first[:3], second[:8]]), atol=1e-6)

@@ -62,12 +62,13 @@ def main():
     f.add_argument('--runs', nargs='+', required=True, help="folders of 'tools.compare.copying drive' in which the script drove")
     f.add_argument('--seed', type=int, default=0)
     f.add_argument('--steps', type=int, default=10000)
+    f.add_argument('--near', type=float, help='with --fingers: from how many m away the network learns to close and open them; else 0.015')
     f.add_argument('--fingers', action='store_true', help='sleeve off: closing and opening are learned by the place of the hand (copying_off.py: clearer)')
     f.add_argument('--out', required=True)
     a = p.parse_args()
     from tools.compare import copying_off
     from tools.diffusion.learn import train
-    R = runs_of(a.runs, copying_off.clearer if a.fingers else None)
+    R = runs_of(a.runs, (lambda S, A: copying_off.clearer(S, A, a.near)) if a.fingers else None)
     held = [r for r in R if r[1] // 30 % 20 == 7]                       # the same people as in copying.py only tell how well it copies
     R = [r for r in R if r[1] // 30 % 20 != 7]
     print('%d good runs, %d held out, %d moments' % (len(R), len(held), sum(len(r[2]) for r in R)), flush=True)
