@@ -8,7 +8,7 @@ import sys
 
 from tools.moist_skin.both import pair, skin
 
-NAMES = {'script, lifts|slow=0.03': 'new', 'script, both ends|slow=0.03': 'script', 'follows, both skins|slow=0.03': 'simple', 'follows, searched at 0.005|slow=0.03': 'simple, searched again'}
+NAMES = {'script, lifts|slow=0.03': 'new', 'script, both ends|slow=0.03': 'script', 'follows, both skins|slow=0.03': 'simple', 'gives way, both skins|slow=0.03': 'simple, searched again'}
 
 
 def read(paths):

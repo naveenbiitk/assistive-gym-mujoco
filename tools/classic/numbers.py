@@ -43,6 +43,9 @@ BOTH_SKINS = {
 }
 
 
+#: Card 463: the hand that gives way in sleeve off, searched on both skins at a physics step of 0.005 s: 'gives way, both skins'.
+YIELDS_BOTH = 'speed=0.018|over=0.138|high=0.56|stiff=60|steps=700'
+
 def numbers(task, method, change=None, place=None):
     """``change``: 'speed=0.08|past=0.1' for practice. ``place``: the towel's part of the body, which can have its own numbers, as it has in the script (card 433)."""
     v = dict(FIRST[task], **BEST.get((task, 'follows' if method in ('gives way', 'follows, looks') else method), {}))      # the hand that gives way goes the same path as 'follows'

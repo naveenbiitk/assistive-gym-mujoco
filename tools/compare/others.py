@@ -39,6 +39,7 @@ CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yi
 #: off: when the hand feels that the sleeve sticks at the elbow it lets go, brings the cuff's back side round the elbow and takes the cuff again (``stuck`` in tools/sleeve_off/run.py). Sleeve on: by_way.py, ``way, both skins``.
 BOTH = 'script, both skins'
 SIMPLE_BOTH = {'sleeve off': 'follows, both skins', 'towel': 'follows, looks, both skins'}      # the simple controllers with numbers searched on both skins (tools/classic/numbers.py)
+YIELDS = 'gives way, both skins'                                          # sleeve off: the simple controller of card 463, a slower hand that gives way
 STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0"
 #: Card 454, sleeve off, usual body: the same, and when the sleeve still sticks the shoulder end is brought round the elbow too, and a hand that feels more than 7 N, or comes to its end with the sleeve still on, takes the cuff again (``tail``, ``most``, ``retry``).
 ENDS = 'script, both ends'
@@ -88,6 +89,9 @@ def split(task, name, cond=''):
         return split(task, '|'.join([BOTH, TAIL] + ([change] if change else [])), cond)
     if base == LIFTS and task == 'sleeve off':
         return split(task, '|'.join([ENDS, LIFT] + ([change] if change else [])), cond)
+    if base == YIELDS and task == 'sleeve off':
+        from tools.classic.numbers import YIELDS_BOTH
+        return 'gives way', '|'.join(x for x in (YIELDS_BOTH, rule(change)) if x), ''
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
@@ -98,7 +102,7 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS} if task == 'sleeve off' else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS, YIELDS} if task == 'sleeve off' else ())}
     for m in methods:
         assert (m.partition('|')[0] in ways or m.startswith(IDEAL) and task == 'sleeve off' or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
