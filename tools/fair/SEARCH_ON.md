@@ -3,7 +3,7 @@
 **In short: tuned fairly, the simple controller is as good as our script, within 5 points at 10 N, for the bib, the blanket and the towel as a whole; on the chest alone the script does the towel better (97 against 90 %). Our old script for
 sleeve on is not ahead of the simple controller any more; PPO and the new script of card 434 (made from PPO's way) are. The script is much gentler when the sleeve comes off, but not more successful.** Practice on used people, not the test.
 Simulation only. Every search was for a limit of **10 N**; no setting was chosen for 15 N. On real US body sizes the bib, the blanket and the towel
-come out the same way; both sleeves wait for a repaired body model there.
+come out the same way on the old body model; since it was repaired (card 453) both sleeves and the blanket have to be searched there again (card 458).
 
 | 200 used people a task, usual body | Simple controller, 10 N / 15 N | Our script | Learned (PPO) | Simple against script at 10 N (95 %) | Word the plan would give the script |
 |---|---:|---:|---:|---:|---|
@@ -53,8 +53,8 @@ The rule was pushed before the first run: rounds of 480 runs (CMA-ES), then the 
 
 ## Real US body sizes
 
-The same rule on people with the arm, trunk and legs of US adults, from the usual body's numbers on. **These rows are on the body as it was before card 453's repair** (`ASSISTIVE_CHEST=measured` was not set) and must never stand in one table with rows of
-the repaired one.
+The same rule on people with the arm, trunk and legs of US adults, from the usual body's numbers on. **These rows are on the body as it was before card 453's repair** (`ASSISTIVE_CHEST=measured`, gym PR 154, finished when this search had ended). They
+must never stand in one table with rows of the repaired body; only the last table here is on that one.
 
 | Real sizes | Good at 10 N where it began → at the end | at 15 N | Rounds | Runs |
 |---|---:|---:|---:|---:|
@@ -75,11 +75,19 @@ the repaired one.
 | Towel, three places a person | 90 / 92 % (543, 550 of 600) | 91 / 94 % (548, 564) | −1 (−4 to +2), p = 0.65; at 15 N −2 (−5 to 0) |
 
 - **The towel's places differ, as on the usual body:** on the chest the script has 171 of 200 and the simple controller 159 (p = 0.07, not shown), in the middle 182 against 193 (p = 0.02; one of three looks, not corrected for that), on the lower legs 195 and 191.
-- **Both sleeves wait for the repaired body.** At these sizes the model presses many people's own arm into their own chest before the robot does anything (found by card 425, repair in card 453). Measured on this search's 150 people for sleeve on
+- **Both sleeves have to be searched on the repaired body.** At these sizes the old one pressed many people's own arm into their own chest before the robot did anything (found by card 425). Measured on this search's 150 people for sleeve on
   (`own_arm.py`, `results/own_arm_real.csv`): 82 have more than 10 N there, 22 have 300 N or more, 10 more than 1,000 N. It did not decide who is good: 38 of those 82 and 44 of the other 68. On 6 people of the usual body it was 0.
-  So the search for sleeve off was not started, sleeve on was not compared, and its numbers in `tools/real_sizes/numbers.py` are provisional: on the repaired body it needs the same search again (about 2,800 runs).
-- **Bib, blanket and towel** are not touched while a run goes on: the person's body stands still in the pose it has come to rest in, and the model does not press its parts together then. Whether the repair changes how they come to rest has not
-  been run.
+  So the search for sleeve off was not started, sleeve on was not compared, and its numbers in `tools/real_sizes/numbers.py` are provisional. Hub card #458 has the search on the repaired body.
+- **Towel and bib stay** in the repaired body, card 453 found (script, towel 83 and 82 of 90, bib 30 and 30 of 30). **The blanket does not:** the old chest under it was too thick. So the numbers found here met the 200 people of the comparison
+  once more in the repaired body (`results/repaired_body_blanket.csv`; this branch at 096e88a with f6067ec and 75b745c of `card-453-on-434`):
+
+| Blanket, real sizes, **repaired body**, 200 used people | 10 N | 15 N |
+|---|---:|---:|
+| Simple controller, numbers searched on the old body | 74 % (148) | 82 % (164) |
+| Our script | 77 % (154) | 82 % (163) |
+| Simple against script (95 %) | −3 (−8 to +2), p = 0.34: not shown | 0 (−3 to +4) |
+
+Both do better there. The interval at 10 N now reaches beyond 5 points, so neither "as good as" nor a difference is shown; the simple controller still has the numbers found on the old chest. The new search is part of #458.
 
 ## What it changes for the final test
 
