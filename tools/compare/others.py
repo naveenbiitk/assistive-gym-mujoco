@@ -74,7 +74,7 @@ def split(task, name, cond=''):
     if base == BOTH and task == 'towel':
         return split(task, '|'.join([REPAIRED] + ([MIDDLE] if cond == 'middle' else []) + ([change] if change else [])), cond)
     if base == BOTH and task == 'sleeve off':
-        real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
+        real = os.environ.get('ASSISTIVE_START') in ('today', 'way')    # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
         return None, '', '|'.join([more_ways()[task]['script, thick bodies'] if real else TASKS[task]['methods']['script'] + '|' + STUCK] + ([change] if change else []))
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
@@ -88,7 +88,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith((*LED, 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -101,12 +101,15 @@ def _nothing(u, t, go, steps):
     return 0.0
 
 
-def leads(name):
-    """Sleeve off: what takes the place of the script's hand from where it begins, or None: a policy (card 431), a copy of the script, the script through the copy's hand (card 455)."""
-    if not name.startswith(('rl=', 'copy=', 'through=')):
+LED = ('rl=', 'copy=', 'diffusion=', 'through=')
+
+
+def leads(name, person):
+    """Sleeve off: what takes the place of the script's hand from where it begins, or None: a policy (card 431), copies of the script (455, 466), the script through the copy's hand (455)."""
+    if not name.startswith(LED):
         return None
     from tools.compare import copying_off, rl_off
-    return rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
+    return rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name, person)
 
 
 def sleeve_off(robot, arm, name, person):
@@ -116,7 +119,7 @@ def sleeve_off(robot, arm, name, person):
     from tools.compare.sizes import puts_on, scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
-    policy = leads(name)                                                # card 446: a policy leads the hand from here on
+    policy = leads(name, person)                                                # card 446: a policy leads the hand from here on
     simple, change, way = (None, '', OFF + '|wrong=0.02') if policy else split('sleeve off', name)
     script, cond = off.undress, scene(robot, 'nominal', person)
     if simple in ('fixed', 'follows', 'gives way'):
@@ -135,10 +138,10 @@ def episode(job):
     from tools.compare.sizes import puts_on, text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(LED) else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith(('rl=', 'copy=', 'through=')) and not puts_on():      # card 431: a policy leads the hand from where the script begins to take the sleeve off
-            script, hand = run.undress, leads(name)
+        if name.startswith(LED) and not puts_on():                      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+            script, hand = run.undress, leads(name, person)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))

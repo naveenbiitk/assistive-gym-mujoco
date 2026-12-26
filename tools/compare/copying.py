@@ -140,14 +140,16 @@ def drive(a):
                 print('%s %d runs, good %.0f %%, over 10 N %d, no start %d, %d moments, %.0f min' % (time.strftime('%H:%M'), len(rows), 100 * good / len(rows), sum(10 < r['peak'] < 99 for r in rows), sum(bool(r['error']) for r in rows), sum(r['steps'] for r in rows), (time.time() - t0) / 60), flush=True)
 
 
-def runs_of(folder, only_good):
+def runs_of(folder, only_good, clearer=None):
+    """``clearer``: what changes the orders of every single run before they are learned (copying_off.py)."""
     S, A, P = [], [], []
     files = {r['file'] for r in map(json.loads, open(Path(folder) / 'rows.jsonl')) if r['file']}
     for f in sorted(files):
         d = np.load(Path(folder) / f)
         keep = np.repeat(d['good'] if only_good else np.ones(len(d['n']), bool), d['n'])
         S.append(d['S'][keep])
-        A.append(d['A'][keep])
+        ends = np.cumsum(d['n'])[:-1]
+        A.append((np.concatenate([clearer(*x) for x in zip(np.split(d['S'], ends), np.split(d['A'], ends))]) if clearer else d['A'])[keep])
         P.append(np.repeat(d['person'], d['n'])[keep])
     return np.concatenate(S), np.concatenate(A), np.concatenate(P)
 
@@ -157,7 +159,8 @@ def fit(a):
     import torch
     torch.manual_seed(a.seed)
     torch.set_num_threads(a.threads)
-    parts = [runs_of(f, a.good or not f.rstrip('/').endswith('driven')) for f in a.runs]
+    from tools.compare import copying_off
+    parts = [runs_of(f, a.good or not f.rstrip('/').endswith('driven'), copying_off.clearer if a.fingers else None) for f in a.runs]
     S, A, P = (np.concatenate(x) for x in zip(*parts))
     held = P // 30 % 20 == 7                                            # 30 people in 600 only tell how well it copies: every robot with every kind of arm once
     mean, std = S[~held].mean(0, dtype=float), S[~held].std(0, dtype=float) + 1e-4
@@ -181,6 +184,9 @@ def fit(a):
             with torch.no_grad():
                 far = lambda p, q: 6 * float((p.clip(-1, 1) - q)[:, :3].norm(dim=1).mean())              # noqa: E731
                 print('epoch %d: %d moments, off by %.2f cm of the hand, people held out %.2f cm' % (k + 1, len(X), far(net(X[:200000]), Y[:200000]), far(net(x), y)), flush=True)
+    if a.fingers:
+        with torch.no_grad():
+            copying_off.tell(S[held.cpu().numpy()], A[held.cpu().numpy()], net(x).cpu().numpy())
     v = {n: p.detach().cpu().numpy() for n, p in zip(('w0', 'b0', 'w1', 'b1', 'w2', 'b2'), net.parameters())}
     np.savez(a.out + '.part.npz', **v, mean=mean, std=std)
     os.replace(a.out + '.part.npz', a.out)                              # a network that is there is whole
@@ -201,6 +207,7 @@ def main():
     f = s.add_parser('fit')
     f.add_argument('--runs', nargs='+', required=True, help="folders of 'drive'; a name that ends with 'driven': the network drove")
     f.add_argument('--good', action='store_true', help='of the runs the network drove, too, only the good ones count')
+    f.add_argument('--fingers', action='store_true', help='sleeve off: closing and opening are learned by the place of the hand (copying_off.py: clearer)')
     f.add_argument('--out', required=True)
     f.add_argument('--seed', type=int, default=0)
     f.add_argument('--width', type=int, default=256)

@@ -1,11 +1,13 @@
 """Sleeve off, learned by copying our script, with everything else as in learning by trial and error (card 455): PPO's network, its senses, its slow-down rule (rl_off.py).
 
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.copying_off --out RUNS/0 --people 570000-571499 --workers 8         # the script drives and is written down
-    python -m tools.compare.copying fit --runs RUNS/0 --out copy_0.npz --seed 0                                                            # needs torch, no simulation
+    python -m tools.compare.copying fit --fingers --runs RUNS/0 --out copy_0.npz --seed 0                                                          # needs torch, no simulation
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve off" --step 0.005 --methods "script;through=1|slow=0.03;copy=copy_0.npz|slow=0.03" --people 446000-446099 --out rows.csv
 
 The script says where its hand would go, when it closes or opens its fingers and where between them it wants the edge; the hand of the network does it. So what is written down is what the network will
 meet. That the script loses nothing on this way is seen in the method ``through=1``. In half of the runs its moves are shaken, so that it shows how to come back. Started again with the same --out it goes on.
+
+Card 470: --sizes real, on bodies as thick as US adults have them (ASSISTIVE_BODY=real), with the sleeve put on as in the common command's --start way; the teacher is the script for thick bodies.
 
 One difference to PPO: PPO's fingers take the edge that is nearest to the hand. The script's hand stands 7 cm over the edge it wants, and there the other edge is often nearer: the script through PPO's
 hand was good for 54 % of 95 used people instead of 86 % (commit 9a7157d). So this network says four numbers more: how far from
@@ -23,9 +25,16 @@ import numpy as np                                                              
 
 from tools.compare import rl_off                                                                         # noqa: E402
 
-SLOW, SHAKEN, TOGETHER, STEPS = 0.03, 0.2, 10, 500                    # STEPS: 50 s, because the script needs 23 to 29 s; PPO found a faster way and has 30 s
+SLOW, SHAKEN, TOGETHER, STEPS, REAL_STEPS = 0.03, 0.2, 10, 500, 900                    # STEPS: 50 s, because the script needs 23 to 29 s; PPO found a faster way and has 30 s. The script for thick bodies needs up to 80 s
 OPEN, LET_GO = -1.0, -2.6                                               # what the network learns for open fingers: half way to 'closed' lies where rl_off's fingers close (0) and, from closed ones, where they open (-0.8)
+NEAR = 0.015                                                            # m: so near to the place where the script closes or opens its fingers the network learns to do the same
 FAR_AWAY, REACH, DOES = 0.1, 0.05, 8                                    # m: how far from the hand its fingers can close; how near the edge has to be there
+
+
+def taught():
+    """The way of the script that is copied: ours of the usual body, or the one for thick bodies."""
+    from tools.compare.others import OFF, more_ways
+    return more_ways()['sleeve off']['script, thick bodies'] if rl_off.real() else OFF
 
 
 class Fingers(rl_off.Fingers):
@@ -99,6 +108,42 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
             delattr(s, k)
 
 
+HOLDS = 59                                                              # in rl_off.Senses: whether the fingers have the edge
+
+
+def clearer(S, A):
+    """One run as the network learns it. The script closes its fingers in one moment of about 80, and a network that is taught that says 'open' in all of them: the first one never closed them (card 455).
+    So all the moments just before, in which the hand is already nearly there, say the same, and the place where the fingers close is told from where the hand is at each moment."""
+    A, held, there = A.copy(), S[:, HOLDS] > 0.5, S[:, :9].reshape(-1, 3, 3).mean(axis=1)                  # there: from the hand to the arm as told, so it tells how the hand moves
+    begin = 0
+    for k in range(len(S)):
+        if held[k] == (A[k, 3] > 0):                                    # the fingers stay as they are
+            continue
+        far = there[begin:k + 1] - there[k]                             # from the hand then to where it changes the grip
+        near = np.linalg.norm(far, axis=1) < NEAR
+        first = begin + (np.flatnonzero(~near)[-1] + 1 if (~near).any() else 0)
+        A[first:k + 1, 3] = A[k, 3]
+        if not held[k]:
+            A[begin:k + 1, 4:7] = np.clip(A[k, 4:7] + far / FAR_AWAY, -1, 1)
+        begin = k + 1
+    return A
+
+
+def changes(S, A, says):
+    """Of the grips and of the let-gos of the script: how many the network does too, within the moments in which the hand is nearly there; and how often it does so elsewhere, of all other moments."""
+    held, out = S[:, HOLDS] > 0.5, {}
+    for name, now, wants, does in (('closes', ~held, A[:, 3] > 0, says[:, 3] > 0), ('opens', held, A[:, 3] < rl_off.OPENS, says[:, 3] < rl_off.OPENS)):
+        w = np.append(False, now & wants)
+        part = np.cumsum(w[1:] & ~w[:-1]) * w[1:]                       # the moments that belong together
+        out[name] = (len({p for p in part[does] if p}), int(part.max(initial=0)), float((does & now & ~wants).sum() / max(1, (now & ~wants).sum())))
+    return out
+
+
+def tell(S, A, says):
+    for name, (did, of, else_) in changes(S, A, says).items():
+        print('people held out: it %s the fingers in %d of %d of the script\'s places, and in %.2f %% of the other moments' % (name, did, of, 100 * else_), flush=True)
+
+
 def script():
     from tools.sleeve_off.run import undress
     return undress
@@ -107,29 +152,52 @@ def script():
 SCRIPT = script()
 
 
-def undress(name):
-    """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, and ``copy=net.npz|slow=0.03``, the network."""
-    from tools.compare.others import OFF
+def copied(path):
     from tools.compare.rl import layers
+    w = dict(np.load(path))
+    assert len(w['mean']) == rl_off.SEES and len(w['b2']) == DOES
+    return lambda: lambda x: layers(w, x)
+
+
+def plans(path, person, every=8):
+    """A run plans at its first moment, and anew whenever 8 orders are carried out. The same person gets the same noise again."""
+    from tools.compare.diffusion import PAIR
+    from tools.diffusion.net import Net
+
+    def start():
+        net, rng, left = Net.load(path), np.random.default_rng([393, person]), []
+        assert net.n_obs == rl_off.SEES and net.n_act == DOES
+
+        def says(x):
+            if not left:
+                left.extend(net.plans(PAIR, np.asarray(x)[None], rng)[0][:every])
+            return left.pop(0)
+        return says
+    return start
+
+
+def undress(name, person=0):
+    """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, ``copy=net.npz|slow=0.03``, the network, and
+    ``diffusion=net.npz|slow=0.03``, Diffusion Policy from the same runs (diffusion.py, card 466): it plans 16 orders, and after 8 of them anew."""
     (kind, _, path), *more = name.split('|')[0].partition('='), *name.split('|')[1:]
     slow = dict(x.split('=') for x in more).get('slow')
     slow = float(slow) if slow else None
     if kind == 'through':
-        return lambda u, t, go, robot: drive(u, t, go, robot, OFF, slow)
-    w = dict(np.load(path))
-    assert len(w['mean']) == rl_off.SEES and len(w['b2']) == DOES
+        return lambda u, t, go, robot: drive(u, t, go, robot, taught(), slow)
+    orders = plans(path, person) if kind == 'diffusion' else copied(path)
 
     def run(u, t, go, robot):
+        says = orders()
         fingers = Fingers(u, t, slow)
         senses, clear, t.phase = rl_off.Senses(u, robot, fingers), 0, 'pull'
-        for _ in range(STEPS):
+        for _ in range(REAL_STEPS if rl_off.real() else STEPS):
             x = senses.see()
             clear = clear + 1 if senses.on == 0 else 0                  # as in rl_off.undress: with the arm out it stands still and watches for a second
             if clear > 10:
                 break
-            a = np.zeros(DOES) if clear else np.clip(layers(w, x), -1, 1)
-            senses.act = a[:4]
+            a = np.zeros(DOES) if clear else np.clip(says(x), -1, 1)
             go(np.zeros(u.action_robot_len, np.float32) if clear else fingers.joints(a))
+            senses.act = np.append(a[:3], 1.0 if fingers.held else -1.0)          # as in the script's runs, where an order to close never came to nothing
             senses.k += 1
             senses.force = u.cloth_force_newtons
         return 0.0
@@ -140,10 +208,10 @@ def some(job):
     """The runs of a few people with one robot, each start used twice with another measuring error."""
     from assistive_mujoco.envs.dressing import DressingEnv
     from tools.compare import sizes
-    from tools.compare.others import OFF
     from tools.compare.rl_off import SleeveOff
     from tools.sleeve_off import run as off
     people, a, out = *job, []
+    way = taught()
     sizes.finer(a['step'])
     DressingEnv.EVERY_PHYSICS_STEP = True
     env = SleeveOff(people[0] % 5)
@@ -167,7 +235,7 @@ def some(job):
                 info = u.step(np.clip(joints, -1, 1))[4]
                 peak = max(peak, float(info['largest_forces_newtons'][0]))
             try:
-                drive(u, t, go, env.robot, OFF, SLOW, rng, SHAKEN * ((p // 20 + again) % 2), (S, A))
+                drive(u, t, go, env.robot, way, SLOW, rng, SHAKEN * ((p // 20 + again) % 2), (S, A))
                 row.update(left=off.rings(u), peak=round(peak, 2), steps=len(S))
             except Exception as x:                                                                       # noqa: BLE001
                 row['error'] = '%s: %s' % (type(x).__name__, str(x)[:90])
@@ -179,7 +247,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--out', required=True)
     p.add_argument('--people', required=True)
-    p.add_argument('--again', type=int, default=2)
+    p.add_argument('--again', type=int, default=2, help='runs from each start; real sizes: 6 or more, because every start is a scene of its own')
+    p.add_argument('--sizes', default='usual', choices=('usual', 'real'))
     p.add_argument('--step', default='0.005')
     p.add_argument('--workers', type=int, default=8)
     a = p.parse_args()
@@ -187,8 +256,11 @@ def main():
 
     import mujoco
 
+    from tools.compare import sizes
     from tools.compare.run import LOCKED
-    assert mujoco.__version__ == '4.2.0' and os.environ.get('ASSISTIVE_FRICTION') == 'true' and not os.environ.get('ASSISTIVE_BODY')
+    assert mujoco.__version__ == '4.2.0' and os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY', '') == ('real' if a.sizes == 'real' else '')
+    sizes.choose('sleeve off', a.sizes)
+    os.environ['ASSISTIVE_START'] = 'way' if a.sizes == 'real' else ''
     lo, hi = map(int, a.people.split('-'))
     assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     out, t0 = Path(a.out), time.time()
