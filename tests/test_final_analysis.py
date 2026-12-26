@@ -74,6 +74,15 @@ def test_three_trainings_are_one_method_and_a_person_counts_once():
         join(persons(three([{0}, {1}, {2}])[:-1], 'good'), {'net': nets})
 
 
+def test_a_lead_of_exactly_five_points_is_five():
+    """300 persons, 45 of them ahead by a third: three trainings against one script, and three places of a towel."""
+    nets = dict(a={p: [1, 3] if p < 45 else [3, 3] for p in range(300)}, b={p: [0, 1] if p < 45 else [1, 1] for p in range(300)})
+    towel = dict(a={p: [3, 3] for p in range(300)}, b={p: [2, 3] if p < 45 else [3, 3] for p in range(300)})
+    for G in (nets, towel):
+        r = pair(G, 'a', 'b')
+        assert r['points'] == 5.0 and r['better'] == 45 and word(0.001, r, r) == 'better'
+
+
 def test_the_question_is_asked_of_the_three_together():
     nets = ['net0', 'net1', 'net2']
     part = dict(task='sleeve on', methods=['s', *nets], against='s', together={'net': nets}, questions=[['net', 's']])

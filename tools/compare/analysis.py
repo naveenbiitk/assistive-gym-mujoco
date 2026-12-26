@@ -3,7 +3,8 @@
     python -m tools.compare.analysis --plan tools/compare/final_plan.json --rows "final/*.csv"
 
 One person counts once: the towel's three places of a person are added up. The test between two methods is exact: every person's difference could as well have had the other sign (with one run a person
-this is the sign test). Networks that were trained several times (``together`` in the plan) are judged as one method: a person's share of good runs over all trainings, against the other method on the same
+this is the sign test). With three runs against one it is not exact, because the size of a difference then goes with its sign; for 300 persons it still finds a difference
+that is not there in 4.3 to 5.6 % of all cases at 5 %, and in 0.6 to 0.8 % at 0.05/7 (simulated, tools/fair/three_against_one.py). Networks that were trained several times (``together`` in the plan) are judged as one method: a person's share of good runs over all trainings, against the other method on the same
 person; each training stands beside it by itself. This says something about these trainings, not about how much another one would differ. The p values of the plan's questions are taken together by Holm's rule, at 10 N; all other methods stand beside the part's script with their interval and without a verdict. Differences are given in points with a 95 % interval over the persons (approximate: normal).
 A person whose sleeve was not on at the start counts for no method. No starting posture, or a method that crashed: a miss; it counts as pressed only with a force that was measured (99 N is a placeholder).
 It reads only the whole test: every part of the frozen plan, every run once, one commit and one machine. ``--practice`` reads what is there, and says so.
@@ -66,9 +67,9 @@ def pair(G, a, b):
         (good, n), (other, k) = G[a][p], G[b][p]
         shared = math.gcd(n, k)
         d.append((good * k - other * n) // shared)                      # whole numbers: with as many runs on both sides the difference of the good ones
-        runs.append(k)
+        runs.append(n * k // shared)
         x.append(100 * (good / n - other / k))
-    m = sum(u * v for u, v in zip(x, runs)) / sum(runs)
+    m = 100 * sum(d) / sum(runs)                                        # from whole numbers: a lead of exactly 5 points must not come out as 4.9999 (found by Codex)
     half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x)) if len(x) > 1 else math.inf      # one person says nothing about the others
     return dict(points=m, low=m - half, high=m + half, better=sum(v > 0 for v in d), worse=sum(v < 0 for v in d), p=signs(d))
 
