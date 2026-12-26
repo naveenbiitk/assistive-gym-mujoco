@@ -43,6 +43,7 @@ def test_the_arm_is_not_thrown_off_in_bed():
 
 def test_nobody_starts_with_the_arm_in_the_chest(monkeypatch):
     pytest.importorskip('gymnasium')
+    pytest.importorskip('tools.cotton_gown')                            # not on every branch
     from tools.own_arm.seated import one
     for name, value in dict(ASSISTIVE_CHEST='measured', ASSISTIVE_BODY='real', ASSISTIVE_FRICTION='true').items():
         monkeypatch.setenv(name, value)
