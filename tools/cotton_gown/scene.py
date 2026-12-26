@@ -37,8 +37,9 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0, front=None):
-        self.data, self.front = pattern.make(wide, front), front or wide
+    def __init__(self, fabric='cotton', wide=1.0, front=None, back=None, lining=0.0, cuff=None):
+        self.cuff = cuff or wide * pattern.CUFF
+        self.data, self.front, self.back, self.lining = pattern.make(wide, front, cuff, back=back), front or wide, back or wide, lining      # lining: friction of the sleeves' inside on skin, 0: as the rest of the gown (card #442)
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
         self.mass = np.zeros(len(self.vertices))
@@ -75,12 +76,35 @@ class CottonGown(Gown):
         uv = self.data['uv'].reshape(-1, 2)
         sheet(f, self.fabric, uv)
         f.elemtexcoord = np.arange(len(uv)).tolist()
+        if self.lining:
+            self.line(spec, f)
         for k, s in held.items():
             q = spec.add_equality(name=self.n('hold_%s_%d' % (s, k)), type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k],
                                   name2=self.n(('hoop_' if k in self.on_hoop[s] else 'clamp_') + s))
             q.solref, q.solimp, q.data = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP), np.zeros(len(q.data))
         spec.option.integrator = mujoco.mjtIntegrator.mjINT_DISCRETE
         spec.memory = max(spec.memory, 2 ** 30)
+
+    def line(self, spec, f):
+        """The sleeves become a second piece of cloth on the same points, so that they can have a friction of their own (as card #442's gown)."""
+        inside = set(int(k) for s in SIDES for k in self.data['sleeve_' + s].ravel())
+        sleeve, uv = np.array([all(int(k) in inside for k in t) for t in self.elements]), self.data['uv']
+        g = spec.add_flex(name=self.n('lined'), dim=2, radius=Sleeve.RADIUS, vertbody=list(f.vertbody), elem=self.elements[sleeve].ravel().tolist())
+        g.vert, g.selfcollide = np.zeros(3 * len(self.vertices)).tolist(), f.selfcollide
+        for k in ('contype', 'conaffinity', 'priority', 'condim', 'solref', 'rgba', 'thickness', 'young', 'shear', 'poisson', 'elastic2d', 'damping'):
+            setattr(g, k, getattr(f, k))
+        g.friction = [self.lining, 0.005, 0.0001]
+        for x, on in ((g, sleeve), (f, ~sleeve)):
+            x.elem = self.elements[on].ravel().tolist()
+            x.texcoord = np.asarray(uv[on], np.float32).ravel().tolist()
+            x.elemtexcoord = np.arange(3 * int(on.sum())).tolist()
+
+    def wind_in(self, side, k):
+        """The ``k``-th piece of the hoop from its lower end is drawn along its own arc into the box on the stem, as the tape of a tape measure (card #442). How the steel slides on the cloth meanwhile is not simulated."""
+        m = self.sim.model
+        for rod in ('front', 'rear'):
+            g = m.geom(self.n('%s%d_%s' % (rod, PIECES - 1 - k, side))).id
+            m.geom_contype[g], m.geom_conaffinity[g], m.geom_rgba[g, 3] = 0, 0, 0.0
 
     def add_tool(self, spec, body, s, bits):
         """Hoop, stem, motor and clamp on ``body``, whose frame is the tool's."""
@@ -264,7 +288,7 @@ def unfold(gown, seconds=4.0, step=0.01, hang=2.0, report=None):
         p, R = gown.pose(s)
         ring = gown.data['armhole_' + s][:, 0].astype(int)
         for r in range(1, pattern.RINGS):
-            a, rad = 2 * np.pi * np.arange(pattern.AROUND) / pattern.AROUND, gown.wide * (pattern.BASE + (pattern.CUFF - pattern.BASE) * r / (pattern.RINGS - 1))
+            a, rad = 2 * np.pi * np.arange(pattern.AROUND) / pattern.AROUND, gown.r + (gown.cuff - gown.r) * r / (pattern.RINGS - 1)
             for j in range(pattern.AROUND):
                 straight[gown.data['sleeve_' + s][r, j]] = p + R @ [rad * np.sin(a[j]), -r / (pattern.RINGS - 1) * pattern.LENGTH, UP[s] * rad * np.cos(a[j])]
         for j in range(pattern.AROUND // 2 + UNDER + 1, pattern.AROUND - OVER):      # and the armhole's front part, which no tool holds
@@ -286,8 +310,10 @@ def unfold(gown, seconds=4.0, step=0.01, hang=2.0, report=None):
 def opened(gown):
     """The stored state of ``unfold``, made when it is not there."""
     f = FILE % (gown.fabric.replace(' ', '_'), gown.wide)
-    if gown.front != gown.wide:
-        f = f[:-4] + '_%g.npy' % gown.front
+    if gown.front != gown.wide or gown.back != gown.wide:
+        f = f[:-4] + '_%g' % gown.front + ('_%g' % gown.back if gown.back != gown.wide else '') + '.npy'
+    if gown.cuff != gown.wide * pattern.CUFF:
+        f = f[:-4] + '_cuff%g.npy' % gown.cuff
     if not os.path.exists(f):
-        np.save(f, unfold(type(gown)(gown.fabric, gown.wide, gown.front)).astype(np.float32))
+        np.save(f, unfold(type(gown)(gown.fabric, gown.wide, gown.front, gown.back, cuff=gown.cuff)).astype(np.float32))
     return np.load(f).astype(float)

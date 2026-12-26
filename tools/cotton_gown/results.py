@@ -44,8 +44,12 @@ def share(k, n):
 
 
 def pairs(a, b, most):
+    return pairs_by(a, b, most, good)
+
+
+def pairs_by(a, b, most, count):
     """The same people in two ways: better with the first, worse, p (exact McNemar)."""
-    both = [(good(a[k], most), good(b[k], most)) for k in a if k in b]
+    both = [(count(a[k], most), count(b[k], most)) for k in a if k in b]
     up, down = sum(x > y for x, y in both), sum(x < y for x, y in both)
     n, k = up + down, min(up, down)
     return len(both), up, down, min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0

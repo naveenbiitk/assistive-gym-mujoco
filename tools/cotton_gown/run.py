@@ -14,7 +14,8 @@ import time
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 FIELDS = ('way', 'kind', 'person', 'gender', 'impairment', 'round_cm', 'wide', 'tab', 'good', 'good15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'lock_l', 'lock_r', 'corners', 'tips_mm', 'magnet_n', 'pull_n', 'out_l', 'out_r', 'low_l', 'low_r', 'after_l', 'after_r', 'hem_l', 'hem_r',
-          'peak', 'what', 'cloth_n', 'tool_n', 'arm_n', 'n_arms', 'n_lock', 'n_out', 'n_alone', 'dress_s', 'lock_s', 'seconds', 'miss_mm', 'near_mm', 'tries', 'error', 'wall')
+          'peak', 'what', 'cloth_n', 'tool_n', 'arm_n', 'n_arms', 'n_lock', 'n_out', 'n_alone', 'dress_s', 'lock_s', 'seconds', 'miss_mm', 'near_mm', 'tries', 'error', 'wall',
+          'fair', 'fair15', 'n_push', 'push_when', 'n_part', 'part_of', 'rest_part', 'snag_n', 'hauled', 'front', 'rear')
 UP = 0.4                                                                 # share of the upper arm that the armhole's seam has to reach before the clamps go over the shoulders; the sleeve's middle ('mid') is 11 cm lower
 
 
@@ -35,6 +36,12 @@ def good(r, most):
     return int(not r.get('error') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and f('peak') <= most)
 
 
+def fair(r, most):
+    """As ``good``, by the count that Naveen chose for the gown (card #442): what the robots add, and the hardest pressed part of the body, each within ``most``."""
+    f = lambda k: float(r.get(k) or 0)                                                                   # noqa: E731
+    return int(not r.get('error') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and max(f('n_push'), f('n_part')) <= most)
+
+
 def episode(job, watch=None):
     way, kind, person = job
     from tools.cotton_gown.people import LOCKED
@@ -45,12 +52,16 @@ def episode(job, watch=None):
             from tools.cotton_gown.arms import ArmDresser as Dresser
         else:
             from tools.cotton_gown.dress import Dresser
-        row.update(Dresser(person, kind, watch, **v).run())
+        d = Dresser(person, kind, watch, **v)
+        row.update(d.run())
     except Exception as err:                                                                             # noqa: BLE001
         if os.environ.get('LOUD'):
             raise
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
-    row.update(good=good(row, 10), good15=good(row, 15), wall=time.time() - t0)
+    if os.environ.get('TRACES') and 'd' in locals():                      # every tenth of a second: phase, the counts, the hardest part, how far both sleeves are up
+        with open(os.path.join(os.environ['TRACES'], '%d_%s_%s.csv' % (person, kind, way.replace('|', '_').replace('=', ''))), 'w', newline='') as f:
+            csv.writer(f).writerows([('t', 'phase', 'all', 'push', 'part', 'tool', 'part_of', 'seam_l', 'seam_r', 'mid_l', 'mid_r'), *[[round(x, 2) if isinstance(x, float) else x for x in r] for r in d.counts.trace]])
+    row.update(good=good(row, 10), good15=good(row, 15), fair=fair(row, 10), fair15=fair(row, 15), wall=time.time() - t0)
     return {k: (round(x, 3) if isinstance(x, float) else x) for k, x in ((k, row.get(k, '')) for k in FIELDS)}
 
 
@@ -93,9 +104,12 @@ def main():
         with open(a.out) as f:
             seen = {(r['way'], r['kind'], int(r['person'])) for r in csv.DictReader(f)}
     jobs = [j for n in people(a.people) for k in a.kind.split(',') for w in a.ways.split(';') for j in [(w, k, n)] if j not in seen]
+    from tools.cotton_gown.people import SIZES, SOLD
     from tools.cotton_gown.scene import CottonGown, opened
-    for w in (1.0, 1.2):                                                 # the stored hanging gown, before the workers start
-        opened(CottonGown('cotton', w))
+    asked = [settings(w) for w in a.ways.split(';')]
+    for v in asked:                                                      # the stored hanging gowns, before the workers start
+        for k in SOLD.values() if v.get('sold') and not v.get('wide') else [dict(v, wide=w) for w in ([v['wide']] if v.get('wide') else SIZES)]:
+            opened(CottonGown('cotton', k['wide'], k.get('front') or None, k.get('rear') or None, cuff=k.get('cuff') or None))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         out = csv.DictWriter(f, FIELDS)
         if not seen and f.tell() == 0:

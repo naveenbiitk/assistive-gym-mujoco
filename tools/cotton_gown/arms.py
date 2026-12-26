@@ -155,7 +155,15 @@ class ArmDresser(Dresser):
         way = [(way[0][0] + x * (way[1][0] - way[0][0]), turned(way[0][1], x * rotvec(way[1][1] @ way[0][1].T))) for x in (0, 0.25, 0.5, 0.75)] + way[1:]
         first, off, tilt = self.tip_of(s, *self.goal_on_arm(s, far[-1])[:3]), np.zeros(3), self.tilt
         way += [self.lock_goal(s, far[-1], x, first, off)[:2] for x in np.linspace(0.15, 1, 7)]
-        way += [w[:2] for w in self.way_out(s, *self.lock_goal(s, far[-1], 1.0, first, off)[:3])]
+        v, end = self.v, self.lock_goal(s, far[-1], 1.0, first, off)[:3]
+        if v['haul']:                                        # and up onto the shoulder before it leaves (card #442)
+            tab, leaning = v['tab'], self.leaning
+            for x in (0.0, 0.5, 1.0):
+                v['tab'], self.leaning = tab + x * min(0.0, v['haul'] - tab), v['haul_lean']
+                end = self.lock_goal(s, far[-1], 1.0, first, off)[:3]
+                way.append(end[:2])
+            v['tab'], self.leaning = tab, leaning
+        way += [w[:2] for w in self.way_out(s, *end)]
         self.tilt = tilt
         return way
 
@@ -239,6 +247,7 @@ class ArmDresser(Dresser):
         self.seen = {s: self.seen_from((self.robot[s]['p'], self.robot[s]['R']), shape) for s in SIDES}
         self.ticks = 0
         self.arm_geoms = {g for s in SIDES for g in self.robot[s]['geoms']}
+        self.counts.arms_too()
 
     def like(self, s, p, R):
         """The planned posture for this place of the tool: between the two planned places next to it, looked for near where it was before."""

@@ -21,9 +21,10 @@ SCOOP = 4                                                         # squares that
 SIDES = ('left', 'right')
 
 
-def make(wide=1.0, front=None):
-    """Points (flat), triangles, for each triangle the places of its corners along the threads, and which points are what. ``wide``: armholes, sleeves and body this many times as wide; ``front``: the front's width by itself (card #405)."""
-    base, cuff, half_front = wide * BASE, wide * CUFF, HALF * (front or wide)
+def make(wide=1.0, front=None, cuff=None, scoop=SCOOP, back=None):
+    """Points (flat), triangles, for each triangle the places of its corners along the threads, and which points are what. ``wide``: armholes, sleeves and body this many times as wide; ``front``: the front's width by itself (card #405);
+    ``cuff``: the cuff's radius (m) by itself, ``scoop``: how many squares the front is lower at the neck (card #442); ``back``: the back halves' width by itself (card #457)."""
+    base, cuff, half_front = wide * BASE, cuff or wide * CUFF, HALF * (front or wide)
     depth, half = np.pi * base, AROUND // 2                       # an armhole lying flat is half its round deep
     z = np.concatenate([-np.linspace(0, depth, half + 1), -depth - np.linspace(0, LONG - depth, 9)[1:]])
     front = np.concatenate([np.linspace(0, SEAM, 5), [SEAM + 0.5 * (half_front - SEAM), half_front]])      # from the armhole to the middle
@@ -62,10 +63,10 @@ def make(wide=1.0, front=None):
                 square([at[side, 'sleeve', a, b % AROUND] for a, b in k], [(b / AROUND * width, a / (RINGS - 1) * LENGTH) for a, b in k], (r + j) % 2)
         rows = len(z)
 
-        def back(i, c, side=side, s=s):                           # the back half: it widens from the corner down to the armpit
+        def rear(i, c, side=side, s=s):                           # the back half: it widens from the corner down to the armpit
             if c == 0:
                 return edge(side, i, 'back')
-            inner = CORNER + (wide * BACK - CORNER) * min(1.0, i / half)
+            inner = CORNER + ((back or wide) * BACK - CORNER) * min(1.0, i / half)
             x = front[c] if c <= 4 else SEAM + (c - 4) / 2 * (inner - SEAM)
             if i == 0 and c <= 4:
                 return point((side, 'shoulder', c), (s * (half_front - x), 0, 0.0))
@@ -81,10 +82,10 @@ def make(wide=1.0, front=None):
         for i in range(rows - 1):
             for c in range(6):
                 k = [(i, c), (i, c + 1), (i + 1, c + 1), (i + 1, c)]
-                q = [back(*a) for a in k]
+                q = [rear(*a) for a in k]
                 square(q, [(V[p][0], V[p][2]) for p in q], (i + c) % 2)
             for c in range(len(front) - 1):
-                if i < SCOOP and c >= 4:
+                if i < scoop and c >= 4:
                     continue
                 k = [(i, c), (i, c + 1), (i + 1, c + 1), (i + 1, c)]
                 q = [fore(*a) for a in k]
