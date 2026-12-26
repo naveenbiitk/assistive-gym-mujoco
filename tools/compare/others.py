@@ -43,10 +43,10 @@ STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0
 #: Card 454, sleeve off, usual body: the same, and when the sleeve still sticks the shoulder end is brought round the elbow too, and a hand that feels more than 7 N, or comes to its end with the sleeve still on, takes the cuff again (``tail``, ``most``, ``retry``).
 ENDS = 'script, both ends'
 TAIL = "tail=(3.0,{'drop':0.10,'behind':1.0,'ahead':0.10,'feel':5.0})|retry=3|most=7.0"
-#: Card 463, sleeve off, usual body: the same script, and a slow pull that lifts the cuff off the elbow (``slow_pull``: the simple controller's path, higher, by a hand that holds 5 N): at once where the robot is told that the elbow is bent more than
-#: 105 degrees, and for the others as soon as one of the script's grips ended with the sleeve still on.
+#: Card 463, sleeve off, usual body: the same script, and at the first sign that the sleeve sticks (``stuck``, ``tail``, or a grip that ended with it still on) a slow pull that lifts the cuff off the elbow: the simple controller's path, higher,
+#: by a hand that holds 5 N while the cloth creeps along (``slow_pull``).
 LIFTS = 'script, lifts'
-LIFT = "late=(1,{'high':0.42,'more':1.5},3)|bent=105"
+LIFT = "late=(1,{'high':0.42,'more':1.5},3)|soon=('stuck','tail')"
 MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 

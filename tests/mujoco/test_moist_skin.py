@@ -75,3 +75,22 @@ def test_the_shoulder_end_goes_round_the_elbow_too(monkeypatch):
     assert 'friction' not in split('sleeve off', 'script, both ends')[2]
     old, new = (one(('sleeve off', 'Panda', 'low', m + '|slow=0.03', 598408)) for m in ('script, both skins', 'script, both ends'))
     assert not old['good'] and new['good']
+
+
+def test_a_slow_pull_lifts_the_cuff_when_the_sleeve_sticks(monkeypatch):
+    """Card 463, the PR2 and a low arm (used person 660107), moist skin, a physics step of 0.005 s: card 454's script leaves the sleeve on; the slow pull takes it off with less than 10 N."""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.compare.others import split
+    from tools.compare.run import one
+    from tools.sleeve_off import run
+    from tools.sleeve_off.grip import TwoGripSleeve
+    for k, v in dict(ASSISTIVE_FRICTION='true', ASSISTIVE_MORE='|friction=0.65', ASSISTIVE_START='', ASSISTIVE_STEP='').items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(TwoGripSleeve, 'SKIN', None)
+    monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
+    monkeypatch.setattr(DressingEnv, 'TIME_STEP', 0.005)
+    monkeypatch.setattr(DressingEnv, 'N_SUBSTEPS', 20)
+    monkeypatch.setattr(run, '_SCENES', {})                              # scenes of this physics step, not kept for the next test
+    assert split('sleeve off', 'script, lifts')[2].startswith(split('sleeve off', 'script, both ends')[2]) and 'friction' not in split('sleeve off', 'script, lifts')[2]
+    new = one(('sleeve off', 'PR2', 'low', 'script, lifts|slow=0.03', 660107))
+    assert new['good'] and '"slow", true' in new['raw']
