@@ -24,7 +24,7 @@ def read(paths):
 
 
 def force(r):
-    return float(r['peak_n'] or 99)                                      # a stopped run without its numbers counts as pressed
+    return 0.0 if r['error'] else float(r['peak_n'])                     # a stopped run is a miss, not a press (corrected after the moist part of the test: before, it counted as 99 N, for every way alike)
 
 
 def line(name, R):
