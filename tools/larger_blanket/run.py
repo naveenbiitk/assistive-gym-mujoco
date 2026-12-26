@@ -30,7 +30,8 @@ SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotto
          'thermal66': 'width=1.7|length=2.3|inset=0.3|density=0.296',    # cotton thermal blanket 66 x 90 inches, 2.5 lb
          'thermal74': 'width=1.9|length=2.5|inset=0.3|density=0.333',    # cotton thermal blanket 74 x 100 inches, 3.5 lb
          'old light': 'density=0.195'}                                   # today's 1.3 x 1.8 m, as light as the bath blankets
-# Card 450: the edge stays off the face. The hands stop where cloth that comes free would swing the edge onto the face, and when they feel that it is caught (``springs`` in tools/blanket_cover/scene.py); where the edge comes too near to the chin they go back until it does not
+# Card 450, the edge stays off the face: over a person on the back the hands stop where cloth that comes free would not swing onto the face, and when they feel that it is caught; where the edge comes too near to the chin they go back until it does not
+# (``springs`` and ``retreat`` in tools/blanket_cover/scene.py)
 STAYS = 'springs=True|retreat=0.2'
 NEW = (*range(610000, 610500),)                                         # card 450's, for its one test; 587000 to 587099 and 587200 to 587279 were card 429's and are used now
 LOCKED = (*range(500000, 500300), *range(620000, 620300))
