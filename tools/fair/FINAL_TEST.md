@@ -24,7 +24,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | Table | Who is in it | What it may know |
 |---|---|---|
-| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way\|turns=2\|straighter=1` with the old `script` beside it, `foresee=joints\|least=0.02` plain copying (`copy=`) and Diffusion Policy (`diffusion=`), of each the first of three trainings; bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
+| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way, by the elbow` with the old `script` beside it, `foresee=joints\|least=0.02` plain copying (`copy=`) and Diffusion Policy (`diffusion=`), of each the first of three trainings; bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
 | **B, other senses** | the ways by camera (394), SmolVLA (403) | what they see. Never ranked against table A |
 | **C, the ceiling** | `script, exact` (sleeve on: `script, exact arm`) | everything exactly. Not a method |
 
@@ -50,7 +50,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 - **Dry skin** (friction 0.45, sleeves 0.39) stands beside every rate.
 - **Pairs:** the same people for both methods, exact sign test, two-sided. Towel: the three places of one person count together (random signs), so 300 people and not 900.
 
-**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. **In sleeve on "our script" is the new one, with the path that turns with the upper arm where the elbow is bent less than 90 degrees: `way|turns=2|straighter=1`** (Naveen, 25 December, in two decisions: PPO is compared with the new script `way`; after card 445 met its four marks this path replaces `way`); the old one stands beside it with its interval. The copying and diffusion networks were taught by `way` without this path; the paper says so. The paper says that the way of `way` was taken from PPO's good runs, so this pair asks whether a simple script can follow what PPO found, and not whether an independent script beats learning. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
+**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. **In sleeve on "our script" is the new one that chooses its numbers by the bend of the elbow: `way, by the elbow`** (Naveen, 25 December: PPO is compared with the new script `way`; the same day, after card 445: `way|turns=2|straighter=1` replaces it; 26 December, after card 467 met its three marks: `way, by the elbow` replaces that one, which it still is where the elbow is bent less than 77 degrees); the old one stands beside it with its interval. The copying and diffusion networks were taught by `way`, before both changes; the paper says so. The paper says that the way of `way` was taken from PPO's good runs, so this pair asks whether a simple script can follow what PPO found, and not whether an independent script beats learning. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
 
 | Word in the paper | Only if |
 |---|---|
@@ -60,7 +60,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 | **as good as** | p is not below 0.05 and the whole 95 % interval of the difference is within 5 points |
 | **not shown** | everything else. "No difference" is not a result |
 
-Exactly one of these words fits every result; `tools/compare/analysis.py` chooses it.
+Every result gets exactly one of these words; `tools/compare/analysis.py` chooses it. **Where "better" and "gentler, not better" both fit** (ahead at 15 N by at most 5 points, and by more than 5 at 10 N), **"gentler, not better" counts.** The code has always done it so; the text did not say it (found by Codex, 26 December).
 
 **The largest force** is read at every physics step in all five tasks. Until 24 December the common command read it only every 0.1 s in both sleeves (Codex found it). On 60 used people, usual body, that hid little: at 10 N 1 of 214 good runs of the script and PPO is lost, at 15 N 1 of 219; in the middle case the largest force is 0.06 to 0.4 N higher, at most 4.7 N. On real sizes at 0.005 s (30 used people) it hides more in sleeve off: 2 of 25 good runs of the script are lost at 10 N, none of 28 at 15 N; in sleeve on at most 1 of 22 of PPO and none of 11 of the script at 10 N. What a method feels is unchanged.
 
@@ -68,7 +68,7 @@ Exactly one of these words fits every result; `tools/compare/analysis.py` choose
 
 ## Marks
 
-Written anew on 25 December from card 433's 200 used people a task (usual body, [SEARCH_ON.md](SEARCH_ON.md)); once more after step 7, before the first run. "Script" in sleeve on is the new one, **`way|turns=2|straighter=1`** (Naveen, 25 December; cards 434 and 445), with the old one beside it; the old one is not ahead of the simple controller any more. The +14 below was counted with `way` without the turning path.
+Written anew on 25 December from card 433's 200 used people a task (usual body, [SEARCH_ON.md](SEARCH_ON.md)); once more after step 7, before the first run. "Script" in sleeve on is the new one, **`way, by the elbow`** (Naveen, 26 December; cards 434, 445 and 467), with the old one beside it; the old one is not ahead of the simple controller any more. The +14 below was counted with `way`, before both changes; on 300 new people with dry skin the script by the elbow has 93 % and the one before it 94 % at 10 N (`tools/compare/SWITCH_RESULTS.md`).
 
 | | Mark | On 200 used people |
 |---|---|---|
@@ -79,7 +79,7 @@ Written anew on 25 December from card 433's 200 used people a task (usual body, 
 | 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
 | 6 | Towel: script and simple controller within 5 points at 10 and at 15 N | +2, +2 |
 
-**A task without a question left:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as". Taking it out of the seven would make the other six easier to prove (Holm); whoever owns the plan decides that before the first run.
+**The bib:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as" or "not shown". **It keeps its question all the same (Naveen, 26 December, as Codex advised):** that a simple controller is enough for a task is a result too, and taking a question out after seeing practice would make the other six easier to prove (Holm).
 
 They say what used people showed. A missed mark is written down as missed.
 

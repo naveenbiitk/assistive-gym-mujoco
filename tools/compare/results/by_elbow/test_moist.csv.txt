@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 10:49:33 -0500",
+  "commit": "7911bbe927d9a0f232b44fb8f814ffe4daee6db0",
+  "changed": [],
+  "machine": "naveenb-HCAR5000-MI, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "friction=0.65",
+  "start": "",
+  "scene": "",
+  "methods": "way|turns=2|straighter=1;way, by the elbow;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
+  "people": "604000-604299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
