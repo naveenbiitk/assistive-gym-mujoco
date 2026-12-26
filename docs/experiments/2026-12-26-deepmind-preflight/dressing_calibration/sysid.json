@@ -1,0 +1,36 @@
+{
+  "mujoco": "4.2.0",
+  "modules_available": {
+    "absl": false,
+    "colorama": false,
+    "imageio": false,
+    "jinja2": false,
+    "matplotlib": true,
+    "plotly": false,
+    "yaml": true,
+    "scipy": true,
+    "tabulate": false,
+    "typing_extensions": true
+  },
+  "public_api_available": {
+    "Parameter": false,
+    "ParameterDict": false,
+    "optimize": false,
+    "build_residual_fn": false,
+    "SystemTrajectory": false,
+    "CustomRolloutFn": false
+  },
+  "optimizer_module_import": "No module named 'absl'",
+  "sysid_extra_declared_requirements": [
+    "absl-py; extra == \"sysid\"",
+    "colorama; extra == \"sysid\"",
+    "imageio[ffmpeg]; extra == \"sysid\"",
+    "jinja2; extra == \"sysid\"",
+    "matplotlib; extra == \"sysid\"",
+    "plotly; extra == \"sysid\"",
+    "pyyaml; extra == \"sysid\"",
+    "scipy; extra == \"sysid\"",
+    "tabulate; extra == \"sysid\"",
+    "typing_extensions; extra == \"sysid\""
+  ]
+}
