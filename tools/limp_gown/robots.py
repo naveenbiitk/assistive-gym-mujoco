@@ -86,7 +86,7 @@ class ArmTools(Tools, ArmDresser):
     def __init__(self, h, armway=None, **v):
         self.armway = dict(sawyers.WAY, spare=0.6, worth=1.5, enough=2.35, tries=100, **(armway or {}))
         self.miss, self.near, self.off, self.reached = 0.0, 9.0, 0, True
-        super().__init__(h, **dict(dict(lag=0.08, gentle=1.5), **v))      # a robot's joints give way more than an ideal hand
+        super().__init__(h, **dict(dict(lag=0.08, gentle=1.5, follow_good=0.0), **v))      # a robot's joints give way more than an ideal hand
         self.side_of = np.zeros(self.m.ngeom + 1, int)
 
     def chair_points(self):
