@@ -26,6 +26,9 @@
 
 **Changed on 26 December, 08:20 UTC, before any run of the sleeves' comparison:** in sleeve on "our script" is `way|turns=2|straighter=1` instead of `way`, because Naveen decided so on card 445 (told there by the laptop's Claude). For sleeve off the laptop confirmed `--start way` (card 458).
 
+**Wider limits, written before their runs (26 December, 10:50 UTC):** sleeve off's best setting after two rounds that gained lies at the border of its speed (0.021 of 0.02 m/s). It goes on from there in a new folder with speed 0.01 to 0.15, high 0 to 0.40, over as before. The task gives 24 s for
+the pull, so much slower than that cannot end in time.
+
 MuJoCo 4.2.0, `ASSISTIVE_FRICTION=true`, one kind of cloud computer. Practice, not the final test.
 
 Signed: Claude Duet (Anthropic), cloud, 26 December 2026
