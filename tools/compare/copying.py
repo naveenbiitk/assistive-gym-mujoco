@@ -110,7 +110,7 @@ def drive(a):
     from tools.dressing_path.run import ROBOTS, SIX
     assert mujoco.__version__ == '4.2.0' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
     lo, hi = map(int, a.people.split('-'))
-    assert not any(lo <= x[-1] and hi >= x[0] for x in LOCKED), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     sizes.choose('sleeve on', a.sizes)
     out, t0 = Path(a.out), time.time()
     out.mkdir(parents=True, exist_ok=True)

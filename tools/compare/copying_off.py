@@ -190,7 +190,7 @@ def main():
     from tools.compare.run import LOCKED
     assert mujoco.__version__ == '4.2.0' and os.environ.get('ASSISTIVE_FRICTION') == 'true' and not os.environ.get('ASSISTIVE_BODY')
     lo, hi = map(int, a.people.split('-'))
-    assert not any(lo <= x[-1] and hi >= x[0] for x in LOCKED), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     out, t0 = Path(a.out), time.time()
     out.mkdir(parents=True, exist_ok=True)
     if (out / 'rows.jsonl').exists():                                   # a line that was cut off when it stopped is not a row
