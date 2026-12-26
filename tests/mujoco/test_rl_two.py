@@ -50,3 +50,39 @@ def test_training_run_is_the_commands_run(tmp_path, body):
     env = dict(os.environ, ASSISTIVE_FRICTION='true', ASSISTIVE_BODY=body, PYTHONPATH=str(tmp_path) + os.pathsep + ROOT)
     r = subprocess.run([sys.executable, 'tools/friction/friction.py', 'cone=1,impratio=100', 'check_rl_two'], cwd=ROOT, env=env, capture_output=True, text=True, timeout=600)
     assert r.returncode == 0 and 'same run' in r.stdout, r.stdout + r.stderr
+
+
+def test_tested_policies_are_the_same_on_both_sides():
+    """The networks of card 448 order the mirror image of what they order in the scene itself; needs only the saved files."""
+    import glob
+    import numpy as np
+    from tools.compare.rl import layers
+    from tools.compare.rl_two import mirrored
+    files = sorted(glob.glob(os.path.join(ROOT, 'tools', 'ppo_three', 'policies', '*.npz')))
+    assert files
+    rng = np.random.default_rng(0)
+    for path in files:
+        w = np.load(path)
+        (i, s), (j, t) = mirrored(os.path.basename(path).split('_')[0], len(w['mean']))
+        for x in w['mean'] + w['std'] * rng.normal(size=(20, len(w['mean']))):
+            assert np.allclose(layers(w, x[i] * s), layers(w, x)[j] * t, atol=1e-4), path
+
+
+def test_twin_is_saved_as_it_was_trained():
+    """tools/ppo_two/twin.py: the same on both sides by its build, and the three plain layers it is saved as give the same orders."""
+    torch = pytest.importorskip('torch')
+    pytest.importorskip('stable_baselines3')
+    import numpy as np
+    from gymnasium import spaces
+    from tools.compare.rl_two import mirrored, sense_count
+    from tools.ppo_two.twin import Twin, plain
+    n = sense_count('towel')
+    (i, s), (j, t) = mirrored('towel', n)
+    box = lambda k: spaces.Box(-np.inf, np.inf, (k,), np.float32)
+    policy = Twin(box(n), spaces.Box(-1, 1, (len(j),), np.float32), lambda _: 1e-3, net_arch=dict(pi=[16, 16], vf=[16, 16]), mirror=mirrored('towel', n))
+    x = np.random.default_rng(0).normal(size=(10, n)).astype(np.float32)
+    act = lambda q: policy.get_distribution(torch.as_tensor(q.astype(np.float32))).distribution.mean.detach().numpy()
+    assert np.allclose(act(x[:, i] * s), act(x)[:, j] * t, atol=1e-5)
+    w = plain(policy)
+    y = np.tanh(np.tanh(x @ w['w0'].T + w['b0']) @ w['w1'].T + w['b1']) @ w['w2'].T + w['b2']
+    assert np.allclose(y, act(x), atol=1e-5)
