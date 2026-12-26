@@ -85,6 +85,9 @@ class Counts:
         T, S = T[T[:, 8] == 0], np.array(self.stages)[T[:, 8] == 0]
         k = int(T[:, 3].argmax())
         out = dict(n_push=float(T[:, 2].max()), n_part=float(T[k, 3]), n_part_of=self.parts[int(T[k, 9:9 + len(self.parts)].argmax())], n_part_when=S[k], n_spot=float(T[:, 4].max()), n_strap=float(T[:, 7].max()), n_both=float(T[:, 5].max()))
+        gone = T[S == 'gown: let go'][-25:]                  # the last half second before the limp arm is laid down: the gown is on, both hoops are away, the slim hand still holds the arm
+        if len(gone):
+            out.update(rest_all=float(np.median(gone[:, 1])), rest_part=float(np.median(gone[:, 3])))
         late = self.table()[np.array(self.stages) == 'alone']
         if len(late):
             out['rest_strap'] = float(np.median(late[:, 7]))

@@ -18,7 +18,7 @@ from tools.cotton_gown.run import people, settings                              
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
 FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'hole_l', 'hole_r', 'after_l', 'after_r',
-          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_strap', 'snag', 'hauled', 'stages', 'why', 'wall')
+          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_all', 'rest_part', 'rest_strap', 'snag', 'hauled', 'stages', 'why', 'wall')
 
 
 def judge(r, most):
@@ -79,6 +79,9 @@ def table(paths):
             for rule, keys in RULES.items():
                 most = [max(f(r, k) for k in keys) for r in v]
                 print('   %-42s good %2d at 10 N, %2d at 15 N; median %.1f N, most %.1f N' % (rule + ':', sum(by_rule(r, keys, 10) for r in v), sum(by_rule(r, keys, 15) for r in v), np.median(most), max(most)))
+            rest = [(f(r, 'rest_all'), f(r, 'rest_part')) for r in done if r.get('rest_all')]
+            if rest:
+                print('   the gown alone, on and closed, both hoops away (%d people): all presses added up median %.1f N, %.1f to %.1f; hardest part median %.1f N, most %.1f N' % (len(rest), np.median([a for a, _ in rest]), min(rest)[0], max(rest)[0], np.median([b for _, b in rest]), max(b for _, b in rest)))
         if done:
             print('   locked: armhole in the hand %.2f / %.2f, middle in the hand %.2f / %.2f, middle 10 s later %.2f / %.2f (limp / good arm, medians)' % tuple(np.median([f(r, k) for r in done]) for k in ('held_l', 'held_r', 'mid_l', 'mid_r', 'after_l', 'after_r')))
         for g in ('group', 'rest', 'gender'):
