@@ -1,6 +1,6 @@
 # FabricBench transfer and calibration preflight (Research Hub #485)
 
-**Status:** model, physics, material/action calibration, native demonstration capture/replay, official LeRobot conversion, and offline native feature-transfer pilot completed. Native contact-only caregiver grasp trial is a separate development lane, not a claimed successful model deployment. Dot cloud; no paid resources, no benchmark-default changes, no locked people. [Research card #485](https://github.com/naveenbiitk/research-hub/issues/485). This draft also includes the independent [sleeve-off bridge #476](../2026-12-26-sleeve-off-476/README.md) (0/10 bounded, 8/10 native at 10 N; stop before model trials), preserved from PR #171 at Naveen’s request.
+**Status:** model, physics, material/action calibration, native demonstration capture/replay, official LeRobot conversion, and offline native feature-transfer pilot completed. Native contact-only caregiver grasp feasibility was tested in two modeled mount variants and both were rejected before cloth acquisition. No claimed successful model deployment. Dot cloud; no paid resources, no benchmark-default changes, no locked people. [Research card #485](https://github.com/naveenbiitk/research-hub/issues/485). This draft also includes the independent [sleeve-off bridge #476](../2026-12-26-sleeve-off-476/README.md) (0/10 bounded, 8/10 native at 10 N; stop before model trials), preserved from PR #171 at Naveen’s request.
 
 ## What can be reused today
 
@@ -19,7 +19,9 @@
 | [Native care export](care_export/README.md) | Two native Stretch towel scenes, 100% retained coverage, peak cloth force 4.4068 / 6.3502 N; 245 synchronized decisions, 490 RGB images, 3,230 force substeps. Exact action replay. Official LeRobot v3 writer/reader round-trip 2 variants (38D native robot state / 41D with grip force + valid mask, 7D native action), 980 camera tensors identical. | Ready to collect more native demonstrations. Equality-assisted pregrasp, not a physical-gripper or learned-policy result. |
 | [Actual ACT backbone native transfer](act/native_transfer/README.md) | Encode 490 native camera frames with the actual frozen pretrained ResNet18; fit native 7D linear action head on one used episode, evaluate on second. Test MAE constant mean 0.118, state-only 3.484, ACT+state 1.083. 126/129 raw motion rows out of bounds and missing final release. | Frozen gate failed; no model rollout. Strong overfit on only one train demonstration; do not claim full ACT policy transfer or generalization. |
 
-Root independently reran 6 ACT adapter, 5 calibration, 8 physics/tool, 7 care export and 3 feature-transfer tests: **29/29 passed**. Actual independent CPU checkpoint replay matched decoded and normalized SHA256 digests, all output audit fields, and exact preprocess/postprocess comparisons; timing varied with concurrent simulation (7.64/11.97 s). No claim of real-time.
+| [Native-care physical grip](care_grasp/README.md) | Original two-Stretch assisted towel passes 100%/4.23257N. Both no-attachment wrist mount designs failed the frozen 3mm solid-overlap gate before grasp: 16.125mm pad/fingertip; 9.000mm replacement brace/wrist yaw. | No physical-task contact forces or slip measured in rejected assemblies. Do not interpret initialized zero values as measurements. Mechanical mount CAD clearance and callback validation needed before further attempts. |
+
+Root independently reran 6 ACT adapter, 5 calibration, 8 physics/tool, 7 care export, 3 feature-transfer and 2 care-grasp evidence tests: **31/31 passed**. Root also independently reopened the official LeRobot no-force and grip-force datasets, reproduced all 980 camera tensors exactly and the same timestamp rounding maximum (3.815e-7s). Actual independent CPU checkpoint replay matched decoded and normalized SHA256 digests, all output audit fields, and exact preprocess/postprocess comparisons; timing varied with concurrent simulation (7.64/11.97 s). No claim of real-time.
 
 ## Transfer approach
 
@@ -28,6 +30,6 @@ Root independently reran 6 ACT adapter, 5 calibration, 8 physics/tool, 7 care ex
 3. compare physical-only contact and assisted grips under matched native task conditions; track slip, penetration, force, dropped cloth, retention, and task success;
 4. use actual demonstrations and a separate held-out protocol before training or evaluating policy control on people. Existing 10/15 N gates remain simulation metrics, not clinical safety certification.
 
-No third-party weights, videos, or trajectories are redistributed. See lane READMEs for provenance, frozen plans, all failure rows, source hashes, and reproduction commands. Native-care full replays were delivered privately; the deterministic render script and derived metadata are committed in the care export folder. The video files themselves stay out of Git.
+No third-party weights, videos, or trajectories are redistributed. See lane READMEs for provenance, frozen plans, all failure rows, source hashes, and reproduction commands. Native-care full assisted replays and physical fixture replay were delivered privately; failed mount clips are two actual frames each, not successful physical cycles; the deterministic render script and derived metadata are committed in the care export folder. The video files themselves stay out of Git.
 
 Signed: Dot (OpenAI), cloud.

@@ -1,0 +1,98 @@
+{
+  "attempt_v1": {
+    "accepted_physics_contact_samples": 0,
+    "baseline": {
+      "neck_end": 0.0,
+      "cover_end": 1.0,
+      "cover_min": 1.0,
+      "head_max": 0.0,
+      "head_after": 0.0,
+      "cloth_n": 4.232571465252287,
+      "cloth_rest_n": 2.8257088228506295,
+      "robot_person_n": 0.0,
+      "robot_bed_n": 0.0,
+      "robots_n": 0.0,
+      "grip_n": 5.941038654619184,
+      "seconds_task": 15.5,
+      "rest_covered": 0.1271304833752445,
+      "target_min": 1.0,
+      "target_end": 1.0,
+      "error": "",
+      "combined_n": 4.232571465252287,
+      "native_good_10": true,
+      "combined_good_10": true,
+      "native_good_15": true,
+      "combined_good_15": true
+    },
+    "first_geometry_breach": {
+      "stage": "initial",
+      "step": 0,
+      "t": 0.0,
+      "reasons": [
+        "pad_stock_overlap_m=0.016125"
+      ],
+      "pair": [
+        "care_pad1_hi",
+        "robot2/link_gripper_fingertip_left_collision0"
+      ]
+    },
+    "max_unintended_overlap_m": 0.016125069828761916,
+    "physical_cloth_person_peak_N": null,
+    "physical_combined_person_peak_N": null,
+    "physical_tool_person_peak_N": null,
+    "physical_pad_peak_N": null,
+    "physical_retained_coverage": null,
+    "physical_slip_m": null,
+    "physical_release_force_N": null,
+    "full_task_pass_10N": false,
+    "full_task_pass_15N": false
+  },
+  "attempt_v2": {
+    "accepted_physics_contact_samples": 0,
+    "baseline": {
+      "neck_end": 0.0,
+      "cover_end": 1.0,
+      "cover_min": 1.0,
+      "head_max": 0.0,
+      "head_after": 0.0,
+      "cloth_n": 4.232571465252287,
+      "cloth_rest_n": 2.8257088228506295,
+      "robot_person_n": 0.0,
+      "robot_bed_n": 0.0,
+      "robots_n": 0.0,
+      "grip_n": 5.941038654619184,
+      "seconds_task": 15.5,
+      "rest_covered": 0.1271304833752445,
+      "target_min": 1.0,
+      "target_end": 1.0,
+      "error": "",
+      "combined_n": 4.232571465252287,
+      "native_good_10": true,
+      "combined_good_10": true,
+      "native_good_15": true,
+      "combined_good_15": true
+    },
+    "first_geometry_breach": {
+      "stage": "initial",
+      "step": 0,
+      "t": 0.0,
+      "reasons": [
+        "pad_stock_overlap_m=0.0089999"
+      ],
+      "pair": [
+        "care_brace0",
+        "robot/link_wrist_yaw_collision0"
+      ]
+    },
+    "max_unintended_overlap_m": 0.00899986589114166,
+    "physical_cloth_person_peak_N": null,
+    "physical_combined_person_peak_N": null,
+    "physical_tool_person_peak_N": null,
+    "physical_pad_peak_N": null,
+    "physical_retained_coverage": null,
+    "physical_slip_m": null,
+    "physical_release_force_N": null,
+    "full_task_pass_10N": false,
+    "full_task_pass_15N": false
+  }
+}
