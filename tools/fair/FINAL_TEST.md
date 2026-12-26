@@ -60,7 +60,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 | **as good as** | p is not below 0.05 and the whole 95 % interval of the difference is within 5 points |
 | **not shown** | everything else. "No difference" is not a result |
 
-Exactly one of these words fits every result; `tools/compare/analysis.py` chooses it.
+Every result gets exactly one of these words; `tools/compare/analysis.py` chooses it. **Where "better" and "gentler, not better" both fit** (ahead at 15 N by at most 5 points, and by more than 5 at 10 N), **"gentler, not better" counts.** The code has always done it so; the text did not say it (found by Codex, 26 December).
 
 **The largest force** is read at every physics step in all five tasks. Until 24 December the common command read it only every 0.1 s in both sleeves (Codex found it). On 60 used people, usual body, that hid little: at 10 N 1 of 214 good runs of the script and PPO is lost, at 15 N 1 of 219; in the middle case the largest force is 0.06 to 0.4 N higher, at most 4.7 N. On real sizes at 0.005 s (30 used people) it hides more in sleeve off: 2 of 25 good runs of the script are lost at 10 N, none of 28 at 15 N; in sleeve on at most 1 of 22 of PPO and none of 11 of the script at 10 N. What a method feels is unchanged.
 
