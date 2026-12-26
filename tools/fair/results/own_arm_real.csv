@@ -1,0 +1,151 @@
+person,robot,posture,gender,arm_cm,own_n,what
+562000,Baxter,large,female,29.7,0,
+562001,Jaco,large,male,32.7,0,
+562002,PR2,large,male,27.6,0,
+562003,Panda,large,female,42.6,1522,chest on left_upperarm
+562004,Sawyer,large,female,31.2,79,chest on left_upperarm
+562005,Baxter,posture+,female,26.1,0,
+562006,Jaco,posture+,male,30.3,0,
+562007,PR2,posture+,female,29.9,0,chest on left_upperarm
+562008,Panda,posture+,male,28.1,0,
+562009,Sawyer,posture+,male,32.2,0,
+562010,Baxter,posture-,female,31.2,86,chest on left_upperarm
+562011,Jaco,posture-,female,33.2,77,chest on left_upperarm
+562012,PR2,posture-,female,39.5,911,chest on left_upperarm
+562013,Panda,posture-,female,30.1,149,chest on left_upperarm
+562014,Sawyer,posture-,male,33.5,0,
+562015,Baxter,elbow bends mid-pull,female,24.8,0,
+562016,Jaco,elbow bends mid-pull,male,42.7,63,chest on left_upperarm
+562017,PR2,elbow bends mid-pull,male,42.7,1593,chest on left_upperarm
+562018,Panda,elbow bends mid-pull,male,33.0,0,
+562019,Sawyer,elbow bends mid-pull,female,37.0,295,chest on left_upperarm
+562020,Baxter,nominal,female,25.4,0,
+562021,Jaco,nominal,male,37.6,70,chest on left_upperarm
+562022,PR2,nominal,male,35.9,81,chest on left_upperarm
+562023,Panda,nominal,male,29.7,0,
+562024,Sawyer,nominal,male,33.8,0,
+562025,Baxter,small,female,29.0,141,chest on left_upperarm
+562026,Jaco,small,female,34.1,170,chest on left_upperarm
+562027,PR2,small,male,29.4,0,
+562028,Panda,small,female,37.2,903,chest on left_upperarm
+562029,Sawyer,small,male,31.3,0,
+562030,Baxter,large,female,28.8,0,
+562031,Jaco,large,male,31.9,0,
+562032,PR2,large,female,26.5,0,
+562033,Panda,large,male,37.0,77,chest on left_upperarm
+562034,Sawyer,large,female,35.0,58,chest on left_upperarm
+562035,Baxter,posture+,female,27.0,0,
+562036,Jaco,posture+,female,34.6,0,
+562037,PR2,posture+,male,34.9,86,chest on left_upperarm
+562038,Panda,posture+,male,36.5,60,chest on left_upperarm
+562039,Sawyer,posture+,female,39.5,1011,chest on left_upperarm
+562040,Baxter,posture-,female,33.5,77,chest on left_upperarm
+562041,Jaco,posture-,male,37.0,70,chest on left_upperarm
+562042,PR2,posture-,female,37.5,484,chest on left_upperarm
+562043,Panda,posture-,male,36.7,69,chest on left_upperarm
+562044,Sawyer,posture-,male,31.3,0,
+562045,Baxter,elbow bends mid-pull,male,34.0,0,
+562046,Jaco,elbow bends mid-pull,male,33.0,0,
+562047,PR2,elbow bends mid-pull,male,42.7,992,chest on left_upperarm
+562048,Panda,elbow bends mid-pull,male,31.1,0,
+562049,Sawyer,elbow bends mid-pull,female,39.7,1598,chest on left_upperarm
+562050,Baxter,nominal,male,29.7,0,
+562051,Jaco,nominal,female,37.7,483,chest on left_upperarm
+562052,PR2,nominal,male,34.6,75,chest on left_upperarm
+562053,Panda,nominal,male,27.6,0,
+562054,Sawyer,nominal,female,35.7,939,chest on left_upperarm
+562055,Baxter,small,female,31.5,83,chest on left_upperarm
+562056,Jaco,small,male,36.5,0,chest on left_upperarm
+562057,PR2,small,female,31.5,83,chest on left_upperarm
+562058,Panda,small,female,36.4,591,chest on left_upperarm
+562059,Sawyer,small,female,33.2,87,chest on left_upperarm
+562060,Baxter,large,female,32.3,78,chest on left_upperarm
+562061,Jaco,large,female,42.6,1331,chest on left_upperarm
+562062,PR2,large,female,27.7,0,
+562063,Panda,large,male,29.4,0,
+562064,Sawyer,large,male,41.6,71,chest on left_upperarm
+562065,Baxter,posture+,female,27.7,0,
+562066,Jaco,posture+,male,28.6,0,
+562067,PR2,posture+,female,32.1,79,chest on left_upperarm
+562068,Panda,posture+,male,39.4,72,chest on left_upperarm
+562069,Sawyer,posture+,female,42.6,1981,chest on left_upperarm
+562070,Baxter,posture-,female,28.8,0,chest on left_upperarm
+562071,Jaco,posture-,male,34.9,76,chest on left_upperarm
+562072,PR2,posture-,male,28.9,0,
+562073,Panda,posture-,male,30.0,0,
+562074,Sawyer,posture-,male,30.5,0,
+562075,Baxter,elbow bends mid-pull,female,31.9,82,chest on left_upperarm
+562076,Jaco,elbow bends mid-pull,male,30.8,0,
+562077,PR2,elbow bends mid-pull,male,35.4,0,chest on left_upperarm
+562078,Panda,elbow bends mid-pull,female,42.6,1984,chest on left_upperarm
+562079,Sawyer,elbow bends mid-pull,female,36.6,138,chest on left_upperarm
+562080,Baxter,nominal,female,30.8,93,chest on left_upperarm
+562081,Jaco,nominal,female,37.0,269,chest on left_upperarm
+562082,PR2,nominal,female,25.2,0,
+562083,Panda,nominal,female,36.4,89,chest on left_upperarm
+562084,Sawyer,nominal,male,31.6,0,
+562085,Baxter,small,male,42.7,871,chest on left_upperarm
+562086,Jaco,small,male,36.7,73,chest on left_upperarm
+562087,PR2,small,female,42.6,3063,chest on left_upperarm
+562088,Panda,small,female,38.8,1347,chest on left_upperarm
+562089,Sawyer,small,male,31.1,0,
+562090,Baxter,large,male,36.2,81,chest on left_upperarm
+562091,Jaco,large,male,39.4,68,chest on left_upperarm
+562092,PR2,large,female,31.7,88,chest on left_upperarm
+562093,Panda,large,male,40.3,69,chest on left_upperarm
+562094,Sawyer,large,male,31.9,0,
+562095,Baxter,posture+,male,28.4,0,
+562096,Jaco,posture+,male,30.8,0,
+562097,PR2,posture+,female,34.8,65,chest on left_upperarm
+562098,Panda,posture+,male,39.2,72,chest on left_upperarm
+562099,Sawyer,posture+,female,27.0,0,
+562100,Baxter,posture-,male,37.6,70,chest on left_upperarm
+562101,Jaco,posture-,male,37.8,67,chest on left_upperarm
+562102,PR2,posture-,male,42.7,107,chest on left_upperarm
+562103,Panda,posture-,male,34.0,40,chest on left_upperarm
+562104,Sawyer,posture-,female,37.5,409,chest on left_upperarm
+562105,Baxter,elbow bends mid-pull,male,35.9,0,chest on left_upperarm
+562106,Jaco,elbow bends mid-pull,female,27.9,0,
+562107,PR2,elbow bends mid-pull,male,37.8,27,chest on left_upperarm
+562108,Panda,elbow bends mid-pull,male,38.4,70,chest on left_upperarm
+562109,Sawyer,elbow bends mid-pull,female,37.7,550,chest on left_upperarm
+562110,Baxter,nominal,female,32.6,79,chest on left_upperarm
+562111,Jaco,nominal,male,35.9,27,chest on left_upperarm
+562112,PR2,nominal,male,41.3,510,chest on left_upperarm
+562113,Panda,nominal,male,27.6,0,
+562114,Sawyer,nominal,female,24.8,0,
+562115,Baxter,small,male,39.2,88,chest on left_upperarm
+562116,Jaco,small,female,27.0,0,
+562117,PR2,small,female,26.5,0,
+562118,Panda,small,male,31.6,0,
+562119,Sawyer,small,female,34.4,80,chest on left_upperarm
+562120,Baxter,large,male,34.0,0,
+562121,Jaco,large,female,32.8,80,chest on left_upperarm
+562122,PR2,large,female,37.7,23,chest on left_upperarm
+562123,Panda,large,male,33.2,0,
+562124,Sawyer,large,female,34.8,74,chest on left_upperarm
+562125,Baxter,posture+,male,31.1,0,
+562126,Jaco,posture+,male,35.9,50,chest on left_upperarm
+562127,PR2,posture+,male,27.6,0,
+562128,Panda,posture+,female,34.6,47,chest on left_upperarm
+562129,Sawyer,posture+,male,32.4,0,
+562130,Baxter,posture-,male,34.6,0,chest on left_upperarm
+562131,Jaco,posture-,female,24.8,0,
+562132,PR2,posture-,female,32.1,74,chest on left_upperarm
+562133,Panda,posture-,male,34.0,42,chest on left_upperarm
+562134,Sawyer,posture-,female,28.8,0,chest on left_upperarm
+562135,Baxter,elbow bends mid-pull,female,31.0,46,chest on left_upperarm
+562136,Jaco,elbow bends mid-pull,female,25.2,0,
+562137,PR2,elbow bends mid-pull,male,31.6,0,
+562138,Panda,elbow bends mid-pull,female,28.1,0,
+562139,Sawyer,elbow bends mid-pull,male,37.0,56,chest on left_upperarm
+562140,Baxter,nominal,male,30.0,0,
+562141,Jaco,nominal,female,24.8,0,
+562142,PR2,nominal,female,26.8,0,
+562143,Panda,nominal,female,27.0,0,
+562144,Sawyer,nominal,female,31.7,86,chest on left_upperarm
+562145,Baxter,small,male,35.1,0,chest on left_upperarm
+562146,Jaco,small,male,35.7,72,chest on left_upperarm
+562147,PR2,small,female,34.4,795,chest on left_upperarm
+562148,Panda,small,female,42.6,2602,chest on left_upperarm
+562149,Sawyer,small,male,38.4,75,chest on left_upperarm
