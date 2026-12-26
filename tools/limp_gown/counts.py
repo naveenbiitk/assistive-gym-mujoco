@@ -24,7 +24,7 @@ class Counts:
                 self.of[g] = names.setdefault(m.body(m.geom_bodyid[g]).name.split('/')[-1], len(names))
         names.setdefault('neck ribbon', len(names))
         self.parts = list(names)
-        self.rows, self.stages, self.last, self.now = [], [], -1.0, None
+        self.rows, self.stages, self.last, self.now, self.push = [], [], -1.0, None, 0.0
 
     def tool(self, s):
         """The gown's force on one of the two tools (N, world axes): on its grip, and cloth against the tool."""
@@ -63,6 +63,7 @@ class Counts:
         total = tools[0] + tools[1] + slim
         push, both = less(total, carried), sum(less(f, carried) for f in (*tools, slim))
         x = np.array([counts, push + h.now['robot'], P.max(), spot, both + h.now['robot'], h.now['robot'], strap, float(resting), *P, *np.linalg.norm(net, axis=1)])
+        self.push = float(x[1])
         self.vectors = np.concatenate([*tools, slim])
         self.now = x if self.now is None else np.maximum(self.now, x)
         if d.time >= self.last + EVERY:

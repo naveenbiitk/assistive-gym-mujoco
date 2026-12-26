@@ -18,7 +18,7 @@ from tools.cotton_gown.run import people, settings                              
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
 FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'hole_l', 'hole_r', 'after_l', 'after_r',
-          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_strap', 'snag', 'stages', 'why', 'wall')
+          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_strap', 'snag', 'hauled', 'stages', 'why', 'wall')
 
 
 def judge(r, most):
@@ -26,6 +26,14 @@ def judge(r, most):
     the limp shoulder never pulled with more than 1.2 times the arm's weight, the arm never above 90 degrees."""
     f = lambda k: float(r.get(k) or 0)                                                                    # noqa: E731
     return int(not r.get('why') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and max(f('low_l'), f('low_r')) < 9 and f('peak') <= most and f('traction') <= PULL and f('raised') <= RAISED)
+
+
+RULES = {'all presses added up (the present rule)': ('peak',), 'what the robot adds': ('n_push',), 'hardest part of the body': ('n_part',), 'both of the last two': ('n_push', 'n_part')}      # card #442
+
+
+def by_rule(r, keys, most):
+    """``judge``, with the force counted another way."""
+    return judge(dict(r, peak=max(float(r.get(k) or 0) for k in keys)), most)
 
 
 def episode(job, watch=None):
@@ -67,6 +75,10 @@ def table(paths):
         print('%s: %d people; good %d at 10 N, %d at 15 N; (strict %d, %d); locked %d; still on after 10 s %d; peak median %.1f, 90 %% %.1f, most %.1f; pull over 1.2: %d; hold median %.0f, most %.0f' % (
             w or 'ideal hands', len(v), sum(int(r['good']) for r in v), sum(int(r['good15']) for r in v), sum(int(r['strict']) for r in v), sum(int(r['strict15']) for r in v), len(done), sum(0 < min(f(r, 'low_l'), f(r, 'low_r')) < 9 for r in v), np.median(P), np.percentile(P, 90), max(P),
             sum(f(r, 'traction') > PULL for r in v), np.median([f(r, 'hold') for r in v]), max(f(r, 'hold') for r in v)))
+        if any(r.get('n_push') for r in v):
+            for rule, keys in RULES.items():
+                most = [max(f(r, k) for k in keys) for r in v]
+                print('   %-42s good %2d at 10 N, %2d at 15 N; median %.1f N, most %.1f N' % (rule + ':', sum(by_rule(r, keys, 10) for r in v), sum(by_rule(r, keys, 15) for r in v), np.median(most), max(most)))
         if done:
             print('   locked: armhole in the hand %.2f / %.2f, middle in the hand %.2f / %.2f, middle 10 s later %.2f / %.2f (limp / good arm, medians)' % tuple(np.median([f(r, k) for r in done]) for k in ('held_l', 'held_r', 'mid_l', 'mid_r', 'after_l', 'after_r')))
         for g in ('group', 'rest', 'gender'):
