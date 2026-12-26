@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 07:34:33 -0500",
+  "commit": "f7a98f34c5373a0951d692a38cc08043415b50ce",
+  "changed": [],
+  "machine": "ubuntu, aarch64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "script|slow=0.03;rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03;copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03;copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03;copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03",
+  "people": "603000-603299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

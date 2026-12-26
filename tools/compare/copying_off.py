@@ -185,25 +185,28 @@ def plans(path, person, every=8, grips=False):
 def undress(name, person=0):
     """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, ``copy=net.npz|slow=0.03``, the network, and
     ``diffusion=net.npz|slow=0.03``, Diffusion Policy from the same runs (diffusion.py, card 466): it plans 16 orders, and after 8 of them anew;
-    with ``|grips=1`` also after every change of the grip (card 470)."""
+    with ``|grips=1`` also after every change of the grip (card 470).
+    ``|further=1``: when the arm seems to be out, the hand goes on for a second with its last order, as the script does. It is told the arm 2 cm wrong: in the test of card 455 the networks stood still
+    with one to three rings still over the finger tips in 73 of 123 runs with the sleeve still on."""
     (kind, _, path), *more = name.split('|')[0].partition('='), *name.split('|')[1:]
     more = dict(x.split('=') for x in more)
     slow = float(more['slow']) if more.get('slow') else None
     if kind == 'through':
         return lambda u, t, go, robot: drive(u, t, go, robot, taught(), slow)
+    further = more.get('further') == '1'
     orders = plans(path, person, grips=more.get('grips') == '1') if kind == 'diffusion' else copied(path)
 
     def run(u, t, go, robot):
         says = orders()
         fingers = Fingers(u, t, slow)
-        senses, clear, t.phase = rl_off.Senses(u, robot, fingers), 0, 'pull'
+        senses, clear, t.phase, a = rl_off.Senses(u, robot, fingers), 0, 'pull', np.zeros(DOES)
         for _ in range(REAL_STEPS if rl_off.real() else STEPS):
             x = senses.see()
-            clear = clear + 1 if senses.on == 0 else 0                  # as in rl_off.undress: with the arm out it stands still and watches for a second
+            clear = clear + 1 if senses.on == 0 else 0                  # as in rl_off.undress: with the arm out it stands still and watches for a second; with ``further`` its hand goes on as the script's does
             if clear > 10:
                 break
-            a = np.zeros(DOES) if clear else np.clip(says(x), -1, 1)
-            go(np.zeros(u.action_robot_len, np.float32) if clear else fingers.joints(a))
+            a = (np.array([*a[:3], 0, *a[4:]]) if further else np.zeros(DOES)) if clear else np.clip(says(x), -1, 1)      # 0: the fingers stay as they are
+            go(np.zeros(u.action_robot_len, np.float32) if clear and not further else fingers.joints(a))
             senses.act = np.append(a[:3], 1.0 if fingers.held else -1.0)          # as in the script's runs, where an order to close never came to nothing
             senses.k += 1
             senses.force = u.cloth_force_newtons

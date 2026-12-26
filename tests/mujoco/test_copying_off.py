@@ -62,3 +62,31 @@ def test_diffusion_policy_plans_anew_after_eight_orders(tmp_path):
     first, second = net.plans(PAIR, x[None], again)[0], net.plans(PAIR, held[None], again)[0]
     says = copying_off.plans(str(tmp_path / 'net.npz'), 7, grips=True)()
     np.testing.assert_allclose([says(x) for _ in range(3)] + [says(held) for _ in range(8)], np.concatenate([first[:3], second[:8]]), atol=1e-6)
+
+
+def test_the_hand_goes_on_when_the_arm_seems_to_be_out(monkeypatch):
+    """Card 455: with ``further`` the last order is carried out until the arm has seemed to be out for a second, and the fingers stay as they are."""
+    class Sees:
+        def __init__(self, *a):
+            self.on, self.k, self.act, self.force = 2, 0, None, 0.0
+
+        def see(self):
+            self.on = 0 if self.k >= 3 else 2
+            return np.zeros(rl_off.SEES)
+
+    class Hand:
+        held = [1]
+
+        def __init__(self, *a):
+            pass
+
+        def joints(self, a):
+            return np.array(a[:4])
+    monkeypatch.setattr(rl_off, 'Senses', Sees)
+    monkeypatch.setattr(copying_off, 'Fingers', Hand)
+    monkeypatch.setattr(copying_off, 'copied', lambda path: lambda: lambda x: np.full(copying_off.DOES, 0.5))
+    u, t = type('u', (), dict(action_robot_len=4, cloth_force_newtons=0.0)), type('t', (), {})()
+    for name, last in (('copy=x|further=1', [0.5, 0.5, 0.5, 0]), ('copy=x', [0, 0, 0, 0])):
+        went = []
+        copying_off.undress(name)(u, t, went.append, 'PR2')
+        assert len(went) == 13 and all(list(a) == [0.5] * 4 for a in went[:3]) and all(list(a) == last for a in went[3:])

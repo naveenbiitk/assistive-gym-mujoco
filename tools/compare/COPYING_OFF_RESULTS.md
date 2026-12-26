@@ -1,0 +1,77 @@
+# Sleeve off, usual body: plain copying of our script (hub card 455)
+
+**In short.** Three networks that copy our script take the sleeve off for 78, 81 and 71 % of 285 new people at no more than 10 N, the script for 90 %, PPO for 91 %. **Both marks are missed:** together the three are 13 points behind the script, and it had to be shown that they are at most 10 behind. **Most of the loss has one cause in our own code, found afterwards:** the hand stopped while the sleeve's last ring was still over the finger tips. A repaired hand gets a test of its own on new people.
+
+Simulation, MuJoCo 4.2.0, physics step 0.005 s, true friction, dry skin, Nano. Usual body (tubes), five robots, four postures of the arm, the arm told 2 cm wrong, everything with the slow-down rule (3 cm).
+
+- **Problem before.** The first network never closed its fingers (0 of 53 people): the script orders that in one moment of about 80.
+- **What changed.** Closing and opening the fingers are learned by the place of the hand (`copying fit --fingers`), from about 2,550 runs of the script on 1,500 people for each of three trainings, of which only the good ones count (about 2,050; hub card 455). Nothing was tuned after that.
+
+## The test, once: 300 new people (603000 to 603299)
+
+For 15 the sleeve was not on at the start; they are left out for all methods.
+
+| of 285 | good at 10 N | at 15 N | sleeve still on | off, 10 to 15 N | off, over 15 N | largest force |
+|---|---:|---:|---:|---:|---:|---:|
+| script + rule (the teacher) | 89.8 % (256) | 93.3 % (266) | 14 | 10 | 5 | 40 N |
+| PPO + rule, first training | 90.5 % (258) | 96.5 % (275) | 5 | 17 | 5 | 32 N |
+| **copying, training 1** | **77.9 % (222)** | 83.5 % (238) | 39 | 16 | 8 | 41 N |
+| **copying, training 2** | **81.1 % (231)** | 86.3 % (246) | 36 | 15 | 3 | 46 N |
+| **copying, training 3** | **71.2 % (203)** | 75.1 % (214) | 48 | 11 | 23 | 65 N |
+
+**The marks,** fixed on card 455 before anybody was opened, at 10 N, points, 95 % interval over people:
+
+| | copying against the script | needed | |
+|---|---:|---|---|
+| 1 (judged): three trainings together | -13.1 (-17.6 to -8.6) | whole interval above -10 | **missed** |
+| 2: the first training alone | -11.9 (-17.4 to -6.5) | the same | **missed** |
+
+Beside them, without a verdict:
+
+| | at 10 N | at 15 N |
+|---|---:|---:|
+| training 1 against the script | -11.9 (-17.4 to -6.5) | -9.8 (-14.7 to -5.0) |
+| training 2 against the script | -8.8 (-13.9 to -3.7) | -7.0 (-11.4 to -2.6) |
+| training 3 against the script | -18.6 (-24.7 to -12.5) | -18.2 (-24.0 to -12.5) |
+| three together against the script | see above | -11.7 (-15.6 to -7.8) |
+| three together against PPO | -13.8 (-18.6 to -9.0) | -14.9 (-18.6 to -11.1) |
+
+Of the 199 failures of the three networks 123 left the sleeve on; 12 of those also pressed over 10 N.
+
+## Why the sleeve stayed on (looked at afterwards)
+
+The robot is told the arm 2 cm wrong, so the arm seems to be out a little before it is out.
+
+- **The script** goes on pulling for one more second then.
+- **Our hand for the networks** stood still for that second and ended the run.
+- In **73 of the 123 runs** with the sleeve still on, the run ended that way with one to three rings of nine left and at most 10 N. The script has no such run. The practice rows show the same: 6, 6 and 6 of 95 people.
+
+So this is a fault of how the network's orders were carried out, not of what it learned. **It does not change the marks above.** With `|further=1` the hand goes on for a second with its last order. First try on 33 used people, laptop, training 1: 26 to 30 good at 10 N, 29 to 33 at 15 N, nobody worse, the same largest forces. PPO has the old end too; there it cost one person.
+
+## By the posture of the arm (looked at afterwards), good at 10 N
+
+| | people | script | PPO | copying, trainings 1, 2, 3 |
+|---|---:|---:|---:|---:|
+| as it was | 69 | 91 % | 96 % | 83, 80, 78 % |
+| low | 73 | 82 % | 89 % | 90, 85, 85 % |
+| bent | 73 | 96 % | 96 % | **68, 84, 63 %** |
+| bent and low | 70 | 90 % | 81 % | **70, 76, 59 %** |
+
+All three stand below the script on both bent postures and on the arm as it was, and above it on low arms.
+
+## What this does not say
+
+- Not that copying cannot work here, see the fault above. It is one recipe with one small network.
+- **In practice the networks were closer to the script:** on 95 used people they had 81, 82 and 73 % at 10 N and the script 82 %, on the laptop. Learned policies give other numbers on another machine; how much of the difference is the people and how much the machine is not known. Within this test all methods ran on the Nano.
+- The networks learned from runs of the laptop.
+- PPO had about 1 million moments with a reward, the networks recorded runs of the script: recipes are compared, not equal amounts of data.
+- The intervals (t, 284 degrees of freedom) are about other people, not about other trainings; the three trainings differ by up to 10 points.
+- In sleeve on, copying was as good as its script (`COPYING_RESULTS.md`): there no fingers have to close.
+
+Practice rows: `results/copying_off/used_usual.csv`. Rows of the test: `results/copying_off/test_603000-603299_nano.csv`. Networks: SHA-256 in `policies/SHA256SUMS_sleeve_off_copying`.
+
+Again: `ASSISTIVE_FRICTION=true python -m tools.compare.run --step 0.005 --task "sleeve off" --people 603000-603299 --methods "script|slow=0.03;copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03" --out rows.csv`, and so on for 1 and 2.
+
+Recounted by Codex (gpt-6.3-astra) from the rows: holds, with the changes it asked for. It also found the first sign of the fault above.
+
+Signed: Claude (Anthropic), on Naveen's laptop
