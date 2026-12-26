@@ -41,14 +41,12 @@ def test_the_arm_is_not_thrown_off_in_bed():
     assert m.npair == 4 and np.allclose(m.pair_solref, SETTLE_SELF_SOLREF)
 
 
-def test_nobody_starts_with_the_arm_in_the_chest():
+def test_nobody_starts_with_the_arm_in_the_chest(monkeypatch):
     pytest.importorskip('gymnasium')
+    pytest.importorskip('tools.cotton_gown')                            # not on every branch
     from tools.own_arm.seated import one
-    import os
-    os.environ['ASSISTIVE_CHEST'] = 'measured'
-    try:
-        for person in (557025, 557016):                                 # a woman with 39 cm of arm; a man with a tremor
-            row = one(person, 'real')
-            assert float(row[7]) < 10 and max(row[-2:]) > 3
-    finally:
-        del os.environ['ASSISTIVE_CHEST']
+    for name, value in dict(ASSISTIVE_CHEST='measured', ASSISTIVE_BODY='real', ASSISTIVE_FRICTION='true').items():
+        monkeypatch.setenv(name, value)
+    for person in (557025, 557016):                                     # a woman with 39 cm of arm; a man with a tremor
+        row = one(person, 'real')
+        assert float(row[7]) < 10 and max(row[-2:]) > 3
