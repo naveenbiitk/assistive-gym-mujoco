@@ -1,0 +1,21 @@
+{
+ "task": "bib",
+ "sizes": "usual",
+ "step": "",
+ "first": "follows|speed=0.0972|beside=0.145|high=0.108|behind=0.139|down=0.00364",
+ "best": "follows|speed=0.09047|beside=0.1395|high=0.1337|behind=0.1286|down=0.006655",
+ "ended": false,
+ "rounds": 1,
+ "history": [
+  {
+   "found": "follows|speed=0.09047|beside=0.1395|high=0.1337|behind=0.1286|down=0.006655",
+   "good": 150,
+   "good15": 150,
+   "of": 150,
+   "best_before": "follows|speed=0.0972|beside=0.145|high=0.108|behind=0.139|down=0.00364",
+   "best_good": 147,
+   "best_good15": 147,
+   "gained": true
+  }
+ ]
+}

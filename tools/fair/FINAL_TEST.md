@@ -10,9 +10,9 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | | What | Who |
 |---|---|---|
-| 1 | **Search on for the simple controller in every task until two rounds in a row bring nothing** (`tools.fair.tune --rounds`), on the final scenes. This changed the result most: [RESULTS.md](RESULTS.md) | #433, in the inbox |
+| 1 | **Done on the usual body (card 433):** the simple controller searched in every task until two rounds in a row brought nothing (the bib: until 150 of 150 were good), for a limit of 10 N: [SEARCH_ON.md](SEARCH_ON.md). **Real sizes:** blanket and towel are searched, on the body before the repair of card 453; the blanket was compared on the repaired one too. Sleeve on is provisional and sleeve off not searched: hub card #458: [SEARCH_ON.md](SEARCH_ON.md) | Duet, #433 |
 | 2 | Which bodies count: **decided by Naveen.** Both side by side in the main table, each at 10 and 15 N; the main questions are judged on the usual body. Still open: 0.005 s for both sleeves on the usual body too | Naveen; laptop |
-| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. Still outside: `card-416-ppo-two-hands`, Diffusion Policy (393), the end of 433, 434 | laptop, card 389 |
+| 3 | One branch with every method and every repair: `card-389-final` (gym PR 142) holds 389 to 392, 394, 396, 401, 403, 411, 413 to 415, 417 to 419, 422 to 424, 428, 431 and the scene of 433. With gym PR 148: the end of 433 and the new sleeve-on script of 434. Still outside: `card-416-ppo-two-hands` and what follows it (448), Diffusion Policy (393), the stand that clears the hand (441), the repaired body for real sizes (453) | laptop, card 389 |
 | 4 | What belongs to the scene and not to a method is the same for all: the person who lies in the bed (`in_bed=True`), the lower bed (`bed_down`), the starting posture | laptop, card 389 |
 | 5 | The files of all trained networks on GitHub with their SHA-256. PPO of sleeve on is there (`tools/compare/policies`); the taught networks and the PPO of card 416 are not | laptop, cards 401, 403; Duet, card 416 |
 | 6 | `python -m tools.fair.check --people 446000-446009` for each task with every method that will run. It must end with `ALL EQUAL` | who starts the test |
@@ -68,15 +68,21 @@ Exactly one of these words fits every result; `tools/compare/analysis.py` choose
 
 ## Marks
 
-From the used people of 24 December; written anew after step 7, before the first run.
+Written anew on 25 December from card 433's 200 used people a task (usual body, [SEARCH_ON.md](SEARCH_ON.md)); once more after step 7, before the first run. "Script" in sleeve on is **the new one (`way`, card 434)**, with the old one beside
+it (laptop, hub #433, 25 December: Naveen decided it for PPO against the script; the laptop reads it for the simple controller too). The old one is not ahead of the simple controller any more.
 
-| | Mark |
-|---|---|
-| 1 | Sleeve on: PPO at least as good as the script, and the script at most 10 points ahead of the classic controller |
-| 2 | Sleeve off: script ahead of the classic controller at 10 N, not ahead at 15 N |
-| 3 | Bib: the classic controller at least as good as the script |
-| 4 | Blanket and towel: script ahead of it by at most 10 points at 10 N, by at most 5 at 15 N |
-| 5 | No method is more than 10 points ahead of the script in any task |
+| | Mark | On 200 used people |
+|---|---|---|
+| 1 | Sleeve on: the new script and PPO each at least 5 points ahead of the simple controller at 10 N, and within 5 points of each other | +14, +12; 2 apart |
+| 2 | Sleeve on: the old script not ahead of the simple controller, at 10 and at 15 N | −4, −10 |
+| 3 | Sleeve off: script and PPO at least 20 points ahead at 10 N, and the simple controller at least level with both at 15 N ("gentler, not better") | +35, +32; at 15 N −5, −3 |
+| 4 | Bib: both at 95 % or more; no difference | 100, 100 % |
+| 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
+| 6 | Towel, three places a person: script and simple controller within 5 points at 10 and at 15 N | +2, +2 |
+| 7 | Towel, only the chest: the script ahead at 10 and at 15 N (no main question, no word) | +8, +8; on 200 others +7, +8 |
+
+**The bib keeps its row and loses its main question.** Both ways do it for everybody (200 of 200), so its question could only end in "as good as". The laptop agreed for the draft (hub #433): Holm then corrects for **six** questions. Naveen
+sees this before the plan is frozen; until then `final_plan.json` and the text above still say seven.
 
 They say what used people showed. A missed mark is written down as missed.
 

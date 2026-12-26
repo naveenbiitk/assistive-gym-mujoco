@@ -1,0 +1,103 @@
+{
+ "task": "towel",
+ "sizes": "real",
+ "step": "",
+ "place": "chest",
+ "range": {
+  "speed": [
+   0.05,
+   0.2
+  ],
+  "taut": [
+   -0.06,
+   0.1
+  ],
+  "lay": [
+   0.08,
+   0.45
+  ],
+  "spread": [
+   -0.08,
+   0.08
+  ],
+  "above": [
+   0.03,
+   0.35
+  ],
+  "before": [
+   -0.08,
+   0.08
+  ],
+  "chin": [
+   0.0,
+   0.1
+  ]
+ },
+ "at_border": [],
+ "first": "follows, looks|speed=0.0997|taut=0.0904|lay=0.291|spread=0.0585|above=0.087|before=0.0318|chin=0.034",
+ "best": "follows, looks|speed=0.06752|taut=0.053|lay=0.2569|spread=0.06863|above=0.06976|before=0.07056|chin=0.03769",
+ "ended": true,
+ "rounds": 6,
+ "history": [
+  {
+   "found": "follows, looks|speed=0.09675|taut=0.08401|lay=0.2532|spread=0.04244|above=0.125|before=0.061|chin=0.01918",
+   "good": 107,
+   "good15": 108,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.0997|taut=0.0904|lay=0.291|spread=0.0585|above=0.087|before=0.0318|chin=0.034",
+   "best_good": 114,
+   "best_good15": 116,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.09026|taut=0.04935|lay=0.2304|spread=0.06036|above=0.06665|before=-0.01043|chin=0.03143",
+   "good": 121,
+   "good15": 123,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.0997|taut=0.0904|lay=0.291|spread=0.0585|above=0.087|before=0.0318|chin=0.034",
+   "best_good": 114,
+   "best_good15": 116,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.08845|taut=0.03372|lay=0.2174|spread=0.06867|above=0.04836|before=-0.009779|chin=0.03045",
+   "good": 118,
+   "good15": 121,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.09026|taut=0.04935|lay=0.2304|spread=0.06036|above=0.06665|before=-0.01043|chin=0.03143",
+   "best_good": 121,
+   "best_good15": 123,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.06752|taut=0.053|lay=0.2569|spread=0.06863|above=0.06976|before=0.07056|chin=0.03769",
+   "good": 125,
+   "good15": 127,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.09026|taut=0.04935|lay=0.2304|spread=0.06036|above=0.06665|before=-0.01043|chin=0.03143",
+   "best_good": 121,
+   "best_good15": 123,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.0733|taut=0.0565|lay=0.1595|spread=0.05693|above=0.08111|before=0.05147|chin=0.02738",
+   "good": 111,
+   "good15": 122,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.06752|taut=0.053|lay=0.2569|spread=0.06863|above=0.06976|before=0.07056|chin=0.03769",
+   "best_good": 125,
+   "best_good15": 127,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.08213|taut=0.07353|lay=0.3617|spread=0.0431|above=0.03352|before=0.01289|chin=0.01783",
+   "good": 104,
+   "good15": 105,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.06752|taut=0.053|lay=0.2569|spread=0.06863|above=0.06976|before=0.07056|chin=0.03769",
+   "best_good": 125,
+   "best_good15": 127,
+   "gained": false
+  }
+ ]
+}

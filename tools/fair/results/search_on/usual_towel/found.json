@@ -1,0 +1,31 @@
+{
+ "task": "towel",
+ "sizes": "usual",
+ "step": "",
+ "first": "follows, looks|speed=0.0844|taut=0.0311|lay=0.314|spread=0.051|above=0.137|before=-0.00266|chin=0.0762",
+ "best": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+ "ended": true,
+ "rounds": 2,
+ "history": [
+  {
+   "found": "follows, looks|speed=0.06066|taut=0.03719|lay=0.1824|spread=0.02396|above=0.1099|before=-0.01536|chin=0.06613",
+   "good": 135,
+   "good15": 139,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.0844|taut=0.0311|lay=0.314|spread=0.051|above=0.137|before=-0.00266|chin=0.0762",
+   "best_good": 133,
+   "best_good15": 134,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.05867|taut=0.005531|lay=0.2337|spread=-0.03927|above=0.1663|before=-0.009385|chin=0.05305",
+   "good": 136,
+   "good15": 136,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.06066|taut=0.03719|lay=0.1824|spread=0.02396|above=0.1099|before=-0.01536|chin=0.06613",
+   "best_good": 135,
+   "best_good15": 139,
+   "gained": false
+  }
+ ]
+}

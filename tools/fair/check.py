@@ -158,7 +158,7 @@ def main():
     a.add_argument('--workers', type=int, default=4)
     a = a.parse_args()
     lo, hi = map(int, a.people.split('-'))
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     names, bad, n = a.methods.split(';'), 0, 2 if a.task == 'sleeve on' else 3
     jobs = [j for some in jobs_of(a.task, names, range(lo, hi + 1)) for j in some]
     asked = [('start', j, '') for j in jobs] + [('place', j, a.drive) for j in jobs if a.task == 'sleeve on' and j[n] != 'nothing']
