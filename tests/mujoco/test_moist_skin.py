@@ -39,6 +39,9 @@ def test_no_method_is_told_the_skin_and_only_a_sleeve_that_comes_off_starts_dry(
     monkeypatch.setenv('ASSISTIVE_MORE', '')
     run.skin('sleeve on')
     assert (Sleeve.FRICTION, TwoGripSleeve.SKIN) == (run.DRY, None)
+    monkeypatch.setenv('ASSISTIVE_MORE', '|arm=limits=0.5')             # another arm (card 445): the skin stays dry
+    run.skin('sleeve on')
+    assert Sleeve.FRICTION == run.DRY
     monkeypatch.delenv('ASSISTIVE_START', raising=False)
     old, new = (split('towel', m, 'chest') for m in ('script, repaired', 'script, both skins'))
     assert old == new                                                    # the towel's chest and lower legs stay as they were

@@ -38,7 +38,7 @@ def skin(task):
     start is the same for both: TwoGripSleeve changes the friction when the robot begins."""
     from assistive_mujoco.envs.agents.sleeve import Sleeve
     from tools.sleeve_off.grip import TwoGripSleeve
-    x = float(dict(m.split('=') for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction', DRY))
+    x = float(dict(m.split('=', 1) for m in os.environ.get('ASSISTIVE_MORE', '').split('|') if m).get('friction', DRY))
     TwoGripSleeve.SKIN, Sleeve.FRICTION = (x, DRY) if task == 'sleeve off' else (None, x)
 
 
