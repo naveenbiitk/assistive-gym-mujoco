@@ -3,7 +3,7 @@
     ASSISTIVE_FRICTION=true ASSISTIVE_BODY=tubes python -m tools.thick_bodies.off --people 446000-446019 --bodies "usual;1.6;real" --ways "old|;new|" --out rows.csv
 
 A way: who puts the sleeve on ('old': the script of card 317, as card 396 used it; 'new': the common script with the repair of card 411; 'new2': the same, and the garment
-holds the shoulder end where it is, see TIED_AT_THE_POINT in tools/sleeve_off/grip.py; with ' ideal' behind it an ideal hand takes it off, told the arm exactly), and after | what changes in the way of taking it off.
+holds the shoulder end where it is, see TIED_AT_THE_POINT in tools/sleeve_off/grip.py; 'new3': the same, put on by the script of card 434, told the arm exactly; with ' ideal' behind it an ideal hand takes it off, told the arm exactly), and after | what changes in the way of taking it off.
 In all of them the robot takes the arm to be 2 cm from where it is, as in card 396. Bodies: 'usual', so many times thicker, 'real': the arm of card 411's draw from the CDC's table
 (the whole person grows with it), 'real all': every part from its own table, with ASSISTIVE_BODY=real.
 """
@@ -56,18 +56,19 @@ def teller(person):
     return error_of(person)
 
 
-def put_on_new(robot, cond, told=False):
+def put_on_new(robot, cond, told=False, by_way=False):
     def put_on(u, person, watch=None):
         from tools.compare import sizes, sleeve
+        from tools.compare.by_way import ByWay
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
         env, way, _ = sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
         assert env.unwrapped is u
-        if told:                                                        # also the rule that keeps the robot's links away goes by the told place (card 422)
+        if told and not by_way:                                         # also the rule that keeps the robot's links away goes by the told place (card 422)
             u.told_wrong = teller(person)
         u.human.before = np.array(u.human.target_angles, float)
-        later, m, trail, peak = PathTeacher(u, **PATHS[ON]), script.teacher_with(u, script.HAND, way, person), [], 0.0
+        later, m, trail, peak = PathTeacher(u, **PATHS[ON]), ByWay(u, person, 'wrong=0') if by_way else script.teacher_with(u, script.HAND, way, person), [], 0.0
         later.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
         later.thread, later.room = 0.08, 0.06
         for k in range(u.EPISODE_STEPS):
@@ -100,12 +101,12 @@ def episode(job, watch=None, cond=None, text=None):
     u = hand = None
     try:
         u = off.scene(robot, cond) if who == 'old' else scene_new(robot, cond)
-        u.sleeve.TIED_AT_THE_POINT = who == 'new2'
+        u.sleeve.TIED_AT_THE_POINT = who in ('new2', 'new3')
         if who == 'old':
             usual = type(u).reset
             u.reset = lambda *, seed=None, options=None: usual(u, seed=seed, options=script.other_arm(u, person, dict(healthy=1.0)))
         else:
-            off.put_on = put_on_new(robot, cond, bool(text))
+            off.put_on = put_on_new(robot, cond, bool(text), who == 'new3')
         off.scene = lambda *_: u
 
         def rings(u):                                                   # what is counted goes by the real arm

@@ -22,6 +22,19 @@ def choose(task, name):
     os.environ['ASSISTIVE_SIZES'] = name
     if name == REAL:
         os.environ['ASSISTIVE_BODY'] = 'real'
+        os.environ.setdefault('ASSISTIVE_CHEST', 'measured')            # card 453: with 'trunk', the body until 25 December, thick people sit with an arm pressed into their own chest
+
+
+def body():
+    """The body's name in the rows. Rows of real sizes from before card 453 say 'real'; they are of another body."""
+    name = os.environ.get('ASSISTIVE_BODY', '') or 'tubes'
+    return name + ', measured chest' if chosen() == REAL and os.environ.get('ASSISTIVE_CHEST') == 'measured' else name
+
+
+def puts_on():
+    """Sleeve off, ``--start``: who puts the sleeve on, as tools/thick_bodies/off.py calls it. 'today': our script until 24 December; 'way': the new one (card 446), told the arm exactly, because
+    this belongs to the scene. None: the start of card 339, which only has the usual body."""
+    return {'today': 'new2', 'way': 'new3'}.get(os.environ.get('ASSISTIVE_START'))
 
 
 def text(task, person):

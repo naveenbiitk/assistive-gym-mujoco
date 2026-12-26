@@ -46,9 +46,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import mujoco
 
+from ..core.contact import FRICTION, SOLIMP, SOLREF
 from ..core.scene import ASSET_DIR, asset_path, attach_asset, freeze_joints
 from ..core.transforms import quat_from_euler
-from .human_params import LINK_ALIASES, SITTING_POSE, HumanParams, human_params
+from .human_params import FREE, LINK_ALIASES, SITTING_POSE, HumanParams, human_params
 
 DEFAULT_SKIN_RGBA = (0.8, 0.6, 0.4, 1.0)
 PREFIX = 'human/'
@@ -163,9 +164,14 @@ class BodySize:
     legs: Optional[float] = None
     neck: Optional[float] = None                                        # None: these two grow with the trunk (card #418: real ones grow far less)
     shoulders: Optional[float] = None
+    chest: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_CHEST', 'trunk'))       # 'measured': card #453
+    armpit: Optional[bool] = field(default_factory=lambda: {'true': True, 'false': False}.get(os.environ.get('ASSISTIVE_ARMPIT')))        # None: with the measured chest
 
     def resolved_mass(self, gender: str) -> float:
         return float(self.mass) if self.mass is not None else DEFAULT_MASS[gender]
+
+    def has_armpit(self) -> bool:
+        return self.chest == 'measured' if self.armpit is None else self.armpit
 
     def is_default(self, gender: str) -> bool:
         return (self.resolved_mass(gender) == DEFAULT_MASS[gender] and self.radius_scale == 1.0
@@ -173,7 +179,7 @@ class BodySize:
 
     def key(self, gender: str) -> tuple:
         return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale)) + (
-            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders))
+            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders)) + (() if (self.chest, self.has_armpit()) == ('trunk', False) else (self.chest, self.has_armpit()))
 
 
 DEFAULT_SIZE = BodySize()
@@ -198,7 +204,7 @@ def params_for(gender: str, size: Optional[BodySize] = None) -> HumanParams:
         raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
     return human_params(gender, mass=size.resolved_mass(gender), radius_scale=size.radius_scale,
                         height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs,
-                        neck=size.neck, shoulders=size.shoulders)
+                        neck=size.neck, shoulders=size.shoulders, **({} if size.shape == 'tubes' or size.trunk is None else dict(chest=size.chest, armpit=size.has_armpit())))
 
 
 def human_spec(gender: str, size: Optional[BodySize] = None, limit_scale: float = 1.0,
@@ -295,6 +301,12 @@ def add_human(spec: mujoco.MjSpec, gender: str, live_joints: Sequence[str], pose
                 continue
             if not upstream_self_collision(a.pybullet_link, b.pybullet_link):
                 spec.add_exclude(bodyname1=PREFIX + a.name, bodyname2=PREFIX + b.name)
+    for side in ('left', 'right'):                              # own chest and neck against the upper arm: only from the armpit on (card #453)
+        arm = side + '_upperarm'
+        if any(g.name == side + FREE for g in params.body(arm).geoms):
+            for part in ('chest', 'neck'):
+                spec.add_exclude(bodyname1=PREFIX + arm, bodyname2=PREFIX + part)
+                spec.add_pair(geomname1=PREFIX + side + FREE, geomname2=PREFIX + part, solref=SOLREF, solimp=SOLIMP, friction=(FRICTION[0], *FRICTION, FRICTION[2]))      # as every other contact
     for name in (live_joints if servos else ()):
         joint = spec.joint(PREFIX + name)
         act = spec.add_actuator(name=servo_name(name), target=PREFIX + name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
