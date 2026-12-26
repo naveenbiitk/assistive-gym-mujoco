@@ -141,7 +141,7 @@ def main():
     a.add_argument('--final', action='store_true', help='the one final test: only this may run people 620000 to 620299')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
-    a.add_argument('--start', default='', choices=('', 'today'), help='sleeve off: who puts the sleeve on')
+    a.add_argument('--start', default='', choices=('', 'today', 'way'), help='sleeve off: who puts the sleeve on')
     a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: 'wrong=0.04', every method is told the arm this far off (m), from the same start; or 'arm=tremor=2', 'arm=weak=0.25', 'arm=limits=0.5', 'arm=healthy=1', the same people with another arm")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
@@ -167,7 +167,7 @@ def main():
     people = range(lo, hi + 1)
     plan.need(a.final or not any(lo <= x[-1] and hi >= x[0] for x in LOCKED), 'these people are locked for the final test')
     sizes.choose(a.task, a.sizes)
-    plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start == 'today', 'sleeve off on real sizes needs --start today: the other start only has the usual body')
+    plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start, 'sleeve off on real sizes needs --start today or way: the other start only has the usual body')
     os.environ['ASSISTIVE_SCENE'] = a.scene
     os.environ['ASSISTIVE_START'], os.environ['ASSISTIVE_MORE'], os.environ['ASSISTIVE_STEP'] = a.start, '|' + a.more if a.more else '', a.step
     methods = a.methods.split(';')

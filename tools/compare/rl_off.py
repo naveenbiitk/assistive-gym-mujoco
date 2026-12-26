@@ -34,7 +34,7 @@ class Taken(BaseException):
 def begin_real(robot, arm, person):
     """(scene, teacher) of a person with real sizes where the script would begin to take the sleeve off, on the start of the common command for them."""
     from tools.compare.others import ARMS, OFF
-    from tools.compare.sizes import scene
+    from tools.compare.sizes import puts_on, scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
     assert (robot, arm) == (ROBOTS[person % 5], ARMS[person // 5 % 4])
@@ -43,7 +43,7 @@ def begin_real(robot, arm, person):
         raise Taken(u, t)
     script, off.undress = off.undress, here
     try:
-        r = thick.episode((None, 'new2|', person), cond=scene(robot, 'nominal', person), text=OFF + '|wrong=0.02')
+        r = thick.episode((None, (puts_on() or 'new2') + '|', person), cond=scene(robot, 'nominal', person), text=OFF + '|wrong=0.02')
     except Taken as x:
         return x.args
     finally:

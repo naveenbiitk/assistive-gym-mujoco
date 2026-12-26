@@ -90,10 +90,10 @@ def leads(name):
 
 
 def sleeve_off(robot, arm, name, person):
-    """One run with today's start (``--start today``), for the script and the simple paths alike."""
+    """One run with today's start (``--start today`` or ``way``), for the script and the simple paths alike."""
     from tools.classic import sleeves
     from tools.classic.numbers import numbers
-    from tools.compare.sizes import scene
+    from tools.compare.sizes import puts_on, scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
     policy = leads(name)                                                # card 446: a policy leads the hand from here on
@@ -106,18 +106,18 @@ def sleeve_off(robot, arm, name, person):
     elif policy:
         off.undress = lambda u, t, go, **kw: policy(u, t, go, robot)
     try:
-        return thick.episode((None, 'new2 ideal|' if simple == 'ideal' else 'new2|', person), cond=cond, text=way or OFF)
+        return thick.episode((None, puts_on() + (' ideal|' if simple == 'ideal' else '|'), person), cond=cond, text=way or OFF)
     finally:
         off.undress = script
 
 
 def episode(job):
-    from tools.compare.sizes import text
+    from tools.compare.sizes import puts_on, text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
     run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith(('rl=', 'copy=', 'through=')) and os.environ.get('ASSISTIVE_START') != 'today':      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+        if name.startswith(('rl=', 'copy=', 'through=')) and not puts_on():      # card 431: a policy leads the hand from where the script begins to take the sleeve off
             script, hand = run.undress, leads(name)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
@@ -126,9 +126,9 @@ def episode(job):
                 run.undress = script
         elif name.startswith('posture='):                               # card 419: the whole arm's posture is planned first. The sleeve is tied at the start as for every other method here
             from tools.posture import off as planned
-            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
+            assert not puts_on() and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
             r = planned.episode(robot, cond, name[8:].replace('|old ties', '') + '|old ties', person)
-        elif os.environ.get('ASSISTIVE_START') == 'today':
+        elif puts_on():
             r = sleeve_off(robot, cond, name, person)
         elif simple:                                                    # on the scene of the script; what the controller is told is 2 cm wrong all the same
             from tools.classic import sleeves

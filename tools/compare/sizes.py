@@ -31,6 +31,12 @@ def body():
     return name + ', measured chest' if chosen() == REAL and os.environ.get('ASSISTIVE_CHEST') == 'measured' else name
 
 
+def puts_on():
+    """Sleeve off, ``--start``: who puts the sleeve on, as tools/thick_bodies/off.py calls it. 'today': our script until 24 December; 'way': the new one (card 446), told the arm exactly, because
+    this belongs to the scene. None: the start of card 339, which only has the usual body."""
+    return {'today': 'new2', 'way': 'new3'}.get(os.environ.get('ASSISTIVE_START'))
+
+
 def text(task, person):
     """What a way of the bib, the blanket or the towel gets behind it."""
     if chosen() != REAL:
