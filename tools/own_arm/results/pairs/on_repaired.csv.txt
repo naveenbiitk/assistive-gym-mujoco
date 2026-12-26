@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-25 21:27:47 +0000",
+  "commit": "75b745c17c391d81c7df63115ee4e32282744cf8",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "way;rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
