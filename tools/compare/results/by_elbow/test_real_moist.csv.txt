@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 13:31:13 -0500",
+  "commit": "1cee71b1ed81c39fa979e3702e437baf6e74eef3",
+  "changed": [],
+  "machine": "ubuntu, aarch64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "friction=0.65",
+  "start": "",
+  "scene": "",
+  "methods": "way|turns=2|straighter=1;way, by the elbow;rl=tools/compare/policies/sleeve_on_repaired_body_ppo0.npz|slow=0.03",
+  "people": "606000-606299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
