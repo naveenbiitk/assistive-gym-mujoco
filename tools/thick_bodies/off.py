@@ -63,7 +63,8 @@ def put_on_new(robot, cond, told=False, by_way=False):
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
-        env, way, _ = sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)
+        begin = lambda: sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)            # noqa: E731
+        env, way, _ = u.stand.start(begin) if getattr(u, 'stand', None) else begin()                        # card 441: the arm has room to come down
         assert env.unwrapped is u
         if told and not by_way:                                         # also the rule that keeps the robot's links away goes by the told place (card 422)
             u.told_wrong = teller(person)
@@ -126,7 +127,7 @@ def episode(job, watch=None, cond=None, text=None):
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
         r = off.episode((robot, cond, arm, text or OFF + ('|' + extra if extra else ''), person), watch)
-        row.update({k: v for k, v in r.items() if k in FIELDS and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
+        row.update({k: v for k, v in r.items() if k in (*FIELDS, *off.WATCHED) and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])
     finally:
@@ -194,7 +195,7 @@ def main():
                     scenes.setdefault((p % 5, w[:3], group_of(b, p), p if b.startswith('real') else 0), []).append((b, w, p))
     jobs = [v[i:i + 6] for v in scenes.values() for i in range(0, len(v), 6)]
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=4) as pool:
-        w = csv.DictWriter(f, FIELDS, restval='')
+        w = csv.DictWriter(f, FIELDS, restval='', extrasaction='ignore')
         if new:
             w.writeheader()
         for rows in pool.imap_unordered(several, jobs):

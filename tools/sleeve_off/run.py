@@ -21,6 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -120,6 +121,7 @@ class Walk:
 
     def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0):
         self.u, self.t, self.miss = u, teacher, 1.0
+        teacher.walk = self                                             # for who watches it (card 426)
         pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         keep = np.concatenate([[True], np.diff(far) > 1e-9])
@@ -372,7 +374,7 @@ def scene(robot, cond):
 def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
-    u.reset(seed=person)
+    u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
@@ -391,10 +393,14 @@ def ready(u, arm, person, row, watch=None):
     """From the scene's start to where the taking off begins: the sleeve goes on, the robot goes back, the person moves the arm. Returns the teacher; what happened stands in ``row``."""
     from tools.dressing_path.ring import ring_up
     from tools.dressing_path.teacher import bend, raised
+    from tools.sleeve_off.stand import Clear
+    if getattr(u, 'stand', None):                                       # where the last person's robot stood
+        u.stand.back()
+    u.stand = Clear(u, ARMS[arm], person, row)
     teacher, trail, peak, k = put_on(u, person, watch)
     row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
     u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
-    home, peak = Walk(u, teacher, trail[::-1]), 0.0
+    home, peak, own = Walk(u, teacher, trail[::-1]), 0.0, 0.0
     for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
         walked = home.done and k > 20
         if not walked:
@@ -402,19 +408,20 @@ def ready(u, arm, person, row, watch=None):
         move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
         _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
         peak = max(peak, info['total_force_on_human_newtons'])
+        own = max(own, info['largest_forces_newtons'][2]) if walked else 0.0
         if watch:
             watch(u)
         if walked and k - begin >= 50:
             break
     s, e, w, _ = arm_line(u)
-    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
     return teacher
 
 
 def episode(job, watch=None):
     robot, cond, arm, way, person = job
-    t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
+    t0, row, u = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error=''), None
     try:
         u = scene(robot, cond)
         u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
@@ -422,11 +429,14 @@ def episode(job, watch=None):
             u.sleeve.hold_again()
         teacher = ready(u, arm, person, row, watch)
         most, least, steps, part = np.zeros(3), 9, 0, dict(down=0.0, reach=0.0, pull=0.0)
-        teacher.phase = 'down'
+        teacher.phase, hardest = 'down', 0.0
 
         def go(action):
-            nonlocal most, least, steps
+            nonlocal most, least, steps, hardest
             _, _, _, _, info = u.step(np.clip(action, -1, 1))
+            if u.robot_force_newtons > hardest:                          # as it is at the end of the control step
+                hardest, m, (g, h, _, _) = u.robot_force_newtons, u.sim.model, max(u.sim.contacts(u.robot_geoms, u.human_geoms), key=lambda x: x[3])
+                row['touch'] = ' on '.join(m.body(m.geom_bodyid[x]).name.split('/')[-1] for x in (g, h)) + ', ' + teacher.phase
             most, steps = np.maximum(most, info['largest_forces_newtons']), steps + 1
             part[teacher.phase] = max(part[teacher.phase], info['largest_forces_newtons'][0])
             if watch:
@@ -438,10 +448,18 @@ def episode(job, watch=None):
         u.told_wrong = off * z / np.linalg.norm(z) if off else None
         teacher.slow = taking.pop('slow', None)                         # card 428
         u.sleeve.begins()
-        miss = undress(u, teacher, go, **taking)
+        watched = taking.pop('watch', None)
+        row['stand_n'] = round(float(u.robot_force_newtons), 2)         # what the robot presses before it moves
+        if watched:                                                     # card 426
+            from tools.dressing_path.watch import Watched
+            miss = Watched(u, teacher, go, watched, row)(undress, **taking)
+        else:
+            miss = undress(u, teacher, go, **taking)
         row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+    if getattr(u, 'stand', None):                                       # the next task finds the robot at its usual place (card 441)
+        u.stand.back()
     row['seconds'] = round(time.time() - t0)
     return row
 
@@ -506,7 +524,7 @@ def main():
     else:
         jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
     with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
-        w = csv.DictWriter(f, FIELDS)
+        w = csv.DictWriter(f, FIELDS, extrasaction='ignore')
         w.writeheader()
         for r in pool.imap_unordered(episode, jobs):
             w.writerow(r)

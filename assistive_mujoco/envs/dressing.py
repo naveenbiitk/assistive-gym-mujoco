@@ -81,6 +81,7 @@ class DressingEnv(AssistiveMujocoEnv):
     N_SUBSTEPS = 10
     BULLET_SUBSTEPS = 8                # upstream: numSubSteps=8
     EVERY_PHYSICS_STEP = False         # True: info['largest_forces_newtons'] also counts what happens inside a robot step (0.1 s); False: only its end, as every other reading here
+    place_robot = None                 # called at every reset when the person sits there and before the robot looks for its start (tools/sleeve_off/stand.py, card 441)
     MOTOR_GAIN = 0.01                  # upstream: robot.motor_gains = human.motor_gains = 0.01
 
     def __init__(self, **kwargs):
@@ -165,6 +166,8 @@ class DressingEnv(AssistiveMujocoEnv):
         offset = np.array(GOAL_OFFSET)
         goals = [(target_ee_pos, start_quat), (shoulder + offset, shoulder_quat), (elbow + offset, start_quat),
                  (wrist + offset, start_quat)]
+        if self.place_robot:
+            self.place_robot()
         self.init_robot_pose(target_ee_pos, start_quat, goals, right_side=False)
         self.target_ee_pos = target_ee_pos
         self.hold_initial_pose()
