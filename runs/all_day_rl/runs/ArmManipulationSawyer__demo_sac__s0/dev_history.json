@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2434255319146517,
+    "mean_return": -191.7661532596113,
+    "std_return": 16.614066129919753,
+    "mean_peak_n": 41.449228131142014,
+    "p95_peak_n": 203.9757208765313,
+    "mean_force_n": 1.7043738391539587,
+    "timesteps": 0
+  },
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2494236281528632,
+    "mean_return": -181.4006954004946,
+    "std_return": 19.95364276893328,
+    "mean_peak_n": 4.458086257461888,
+    "p95_peak_n": 17.832345029847552,
+    "mean_force_n": 0.11407685797451571,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2472050309654281,
+    "mean_return": -176.34256665815352,
+    "std_return": 16.896398936091355,
+    "mean_peak_n": 12.131194246979554,
+    "p95_peak_n": 83.83669165781188,
+    "mean_force_n": 0.591965027815963,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2499601001628102,
+    "mean_return": -173.59808698744195,
+    "std_return": 14.043696376037737,
+    "mean_peak_n": 2.6911636567640684,
+    "p95_peak_n": 10.764654627056274,
+    "mean_force_n": 0.032444408290642546,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.250284248259909,
+    "mean_return": -169.4161055208746,
+    "std_return": 13.704260309861992,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ArmManipulationSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.250284248259909,
+    "mean_return": -169.5832468774007,
+    "std_return": 13.78951017058164,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 72000
+  }
+]

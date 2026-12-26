@@ -1,0 +1,92 @@
+[
+  {
+    "pair": "FeedingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -126.71595271604089,
+    "std_return": 27.54189618391603,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 18000
+  },
+  {
+    "pair": "FeedingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -104.95988287845177,
+    "std_return": 35.56332787285856,
+    "mean_peak_n": 1.1098535197783252,
+    "p95_peak_n": 5.974217604079224,
+    "mean_force_n": 0.11690243285659317,
+    "timesteps": 36000
+  },
+  {
+    "pair": "FeedingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -97.44113617706948,
+    "std_return": 19.67901247424275,
+    "mean_peak_n": 1.8816256524840336,
+    "p95_peak_n": 14.890846196290514,
+    "mean_force_n": 0.2428917102590601,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -77.53573457344407,
+    "std_return": 21.206532079130998,
+    "mean_peak_n": 4.1563410427886325,
+    "p95_peak_n": 15.044089665025282,
+    "mean_force_n": 0.3231364148175969,
+    "timesteps": 72000
+  },
+  {
+    "pair": "FeedingPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -77.68565294182466,
+    "std_return": 20.788064166908132,
+    "mean_peak_n": 3.5561385691675973,
+    "p95_peak_n": 14.403943223623946,
+    "mean_force_n": 0.2560850235285949,
+    "timesteps": 72000
+  }
+]

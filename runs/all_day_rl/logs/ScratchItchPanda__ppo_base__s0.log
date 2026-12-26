@@ -1,0 +1,6 @@
+  [ScratchItchPanda] step=18000 dev_succ=0/16 dev_ret=-53.7 peak=8.2N
+  [ScratchItchPanda] step=36000 dev_succ=0/16 dev_ret=-46.7 peak=12.7N
+  [ScratchItchPanda] step=54000 dev_succ=0/16 dev_ret=-46.8 peak=13.5N
+  [ScratchItchPanda] step=72000 dev_succ=0/16 dev_ret=-46.2 peak=17.9N
+  [ScratchItchPanda] step=72000 dev_succ=0/16 dev_ret=-43.1 peak=12.6N
+[ScratchItchPanda ppo] DONE in 155.1s -> best: 0/50 (0.0%) ret=-38.4 peak=14.2N

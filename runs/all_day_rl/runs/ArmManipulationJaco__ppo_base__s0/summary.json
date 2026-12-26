@@ -1,0 +1,30 @@
+{
+  "pair": "ArmManipulationJaco",
+  "method": "ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 467.45730785798514,
+  "demo_stats": null,
+  "bc_final_mse": null,
+  "bc_dev_eval": null,
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ArmManipulationJaco",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2554899379003224,
+    "mean_return": -173.6425975410448,
+    "std_return": 13.647943816478795,
+    "mean_peak_n": 3.302541422961456,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.1771570568725414
+  }
+}

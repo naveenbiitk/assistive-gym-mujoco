@@ -1,0 +1,6 @@
+  [ScratchItchSawyer] step=18000 dev_succ=0/16 dev_ret=-86.6 peak=1.3N
+  [ScratchItchSawyer] step=36000 dev_succ=0/16 dev_ret=-90.7 peak=1.2N
+  [ScratchItchSawyer] step=54000 dev_succ=0/16 dev_ret=-92.4 peak=2.0N
+  [ScratchItchSawyer] step=72000 dev_succ=0/16 dev_ret=-87.7 peak=2.6N
+  [ScratchItchSawyer] step=72000 dev_succ=0/16 dev_ret=-87.8 peak=4.0N
+[ScratchItchSawyer ppo] DONE in 279.2s -> best: 0/50 (0.0%) ret=-90.2 peak=0.3N

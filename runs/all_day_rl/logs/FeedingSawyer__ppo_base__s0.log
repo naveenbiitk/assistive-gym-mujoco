@@ -1,0 +1,6 @@
+  [FeedingSawyer] step=18000 dev_succ=0/16 dev_ret=-104.9 peak=2.7N
+  [FeedingSawyer] step=36000 dev_succ=1/16 dev_ret=-99.4 peak=2.5N
+  [FeedingSawyer] step=54000 dev_succ=1/16 dev_ret=-91.2 peak=3.0N
+  [FeedingSawyer] step=72000 dev_succ=0/16 dev_ret=-95.9 peak=4.3N
+  [FeedingSawyer] step=72000 dev_succ=0/16 dev_ret=-105.5 peak=6.2N
+[FeedingSawyer ppo] DONE in 556.4s -> best: 1/50 (2.0%) ret=-114.2 peak=4.2N

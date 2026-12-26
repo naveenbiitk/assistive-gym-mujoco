@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.1875,
+    "mean_return": -39.18610077855391,
+    "std_return": 19.242087346772728,
+    "mean_peak_n": 9.44041114937313,
+    "p95_peak_n": 19.69460918236608,
+    "mean_force_n": 1.1820149928333648,
+    "timesteps": 0
+  },
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -77.23571689358437,
+    "std_return": 38.83282697707824,
+    "mean_peak_n": 0.9905787086349629,
+    "p95_peak_n": 7.301599430503715,
+    "mean_force_n": 0.10701850027530785,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -128.34434632861218,
+    "std_return": 47.643612097876826,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -135.15588146431406,
+    "std_return": 40.84889380618298,
+    "mean_peak_n": 0.42319714847865064,
+    "p95_peak_n": 1.6927885939146026,
+    "mean_force_n": 0.09652926129784696,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -89.51678721929106,
+    "std_return": 27.211261604064262,
+    "mean_peak_n": 0.3363030392791163,
+    "p95_peak_n": 1.3452121571164652,
+    "mean_force_n": 0.0016815151963955816,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ScratchItchPR2",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -88.00189019882686,
+    "std_return": 27.741638967639233,
+    "mean_peak_n": 0.40681338184491134,
+    "p95_peak_n": 1.6272535273796453,
+    "mean_force_n": 0.0034707994191037934,
+    "timesteps": 72000
+  }
+]

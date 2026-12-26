@@ -1,0 +1,9 @@
+[ScratchItchPR2 bc_ppo] collected 35 demos (26/35 succ, mean_ret=125.1)
+  [ScratchItchPR2] step=0 dev_succ=0/16 dev_ret=-15.4 peak=11.6N
+[ScratchItchPR2 bc_ppo] DAgger-BC mse=0.00409 dev: 0/16 ret=-15.4
+  [ScratchItchPR2] step=18000 dev_succ=0/16 dev_ret=-7.9 peak=12.9N
+  [ScratchItchPR2] step=36000 dev_succ=0/16 dev_ret=-12.8 peak=11.8N
+  [ScratchItchPR2] step=54000 dev_succ=0/16 dev_ret=-10.4 peak=10.6N
+  [ScratchItchPR2] step=72000 dev_succ=0/16 dev_ret=-13.4 peak=11.6N
+  [ScratchItchPR2] step=72000 dev_succ=0/16 dev_ret=-11.6 peak=11.8N
+[ScratchItchPR2 bc_ppo] DONE in 523.5s -> best: 1/50 (2.0%) ret=-11.0 peak=13.8N

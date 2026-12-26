@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.75,
+    "mean_return": -45.27269276442152,
+    "std_return": 38.6516935037632,
+    "mean_peak_n": 4.032349600294402,
+    "p95_peak_n": 15.258129145649727,
+    "mean_force_n": 0.5105388494693075,
+    "timesteps": 0
+  },
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -70.12011250400693,
+    "std_return": 23.41916417198038,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 54000
+  },
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -117.35420537162396,
+    "std_return": 30.846274784592445,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 108000
+  },
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -57.554382961899826,
+    "std_return": 44.05060515432096,
+    "mean_peak_n": 1.8370013377568095,
+    "p95_peak_n": 9.595773258401165,
+    "mean_force_n": 0.06377634471577379,
+    "timesteps": 162000
+  },
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.25,
+    "mean_return": -44.442205316205715,
+    "std_return": 32.52079214029771,
+    "mean_peak_n": 4.969632987533759,
+    "p95_peak_n": 20.137050484515946,
+    "mean_force_n": 0.2167644558311514,
+    "timesteps": 216000
+  },
+  {
+    "pair": "BedBathingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.4375,
+    "mean_return": -44.06536084688266,
+    "std_return": 34.63692211713315,
+    "mean_peak_n": 3.378051770732861,
+    "p95_peak_n": 12.532390927705201,
+    "mean_force_n": 0.16640788646001736,
+    "timesteps": 216000
+  }
+]

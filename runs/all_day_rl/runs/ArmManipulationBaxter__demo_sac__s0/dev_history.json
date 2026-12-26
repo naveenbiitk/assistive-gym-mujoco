@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.1989677992281673,
+    "mean_return": -192.445088179444,
+    "std_return": 25.415985796628867,
+    "mean_peak_n": 68.4881783347833,
+    "p95_peak_n": 176.0989931649151,
+    "mean_force_n": 14.260249438462722,
+    "timesteps": 0
+  },
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2449605636882959,
+    "mean_return": -187.52526266942266,
+    "std_return": 18.318400500781244,
+    "mean_peak_n": 7.930400464753066,
+    "p95_peak_n": 47.56642416889885,
+    "mean_force_n": 0.5657522615489576,
+    "timesteps": 18000
+  },
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2441633391927893,
+    "mean_return": -178.36234530211493,
+    "std_return": 14.056227407785045,
+    "mean_peak_n": 4.179642401858285,
+    "p95_peak_n": 29.870569143295064,
+    "mean_force_n": 0.3018060566421939,
+    "timesteps": 36000
+  },
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2501859616379107,
+    "mean_return": -181.77770386495382,
+    "std_return": 11.323050796531668,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 54000
+  },
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2333390291233637,
+    "mean_return": -177.62074432864256,
+    "std_return": 12.475660927362606,
+    "mean_peak_n": 1.2716902707237883,
+    "p95_peak_n": 5.086761082895153,
+    "mean_force_n": 0.10435677720839959,
+    "timesteps": 72000
+  },
+  {
+    "pair": "ArmManipulationBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": -1.2287821545114108,
+    "mean_return": -177.10592499135618,
+    "std_return": 12.403379138709562,
+    "mean_peak_n": 2.064951137941777,
+    "p95_peak_n": 8.259804551767107,
+    "mean_force_n": 0.15592717866621272,
+    "timesteps": 72000
+  }
+]

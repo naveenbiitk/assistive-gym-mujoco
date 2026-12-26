@@ -1,0 +1,9 @@
+[FeedingSawyer demo_sac] collected 35 demos (35/35 succ, mean_ret=129.6)
+  [FeedingSawyer] step=0 dev_succ=0/16 dev_ret=-114.3 peak=2.0N
+[FeedingSawyer demo_sac] DAgger-BC mse=0.00018 dev: 0/16 ret=-114.3
+  [FeedingSawyer] step=18000 dev_succ=0/16 dev_ret=-148.3 peak=0.2N
+  [FeedingSawyer] step=36000 dev_succ=0/16 dev_ret=-111.8 peak=0.9N
+  [FeedingSawyer] step=54000 dev_succ=2/16 dev_ret=-72.2 peak=1.2N
+  [FeedingSawyer] step=72000 dev_succ=1/16 dev_ret=-83.5 peak=3.9N
+  [FeedingSawyer] step=72000 dev_succ=1/16 dev_ret=-83.6 peak=4.5N
+[FeedingSawyer demo_sac] DONE in 818.1s -> best: 0/50 (0.0%) ret=-106.6 peak=3.2N

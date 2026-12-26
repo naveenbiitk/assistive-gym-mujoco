@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.625,
+    "mean_return": -148.05544128139866,
+    "std_return": 36.856747833921176,
+    "mean_peak_n": 10.974766098669122,
+    "p95_peak_n": 24.432108585369715,
+    "mean_force_n": 2.447025450011331,
+    "timesteps": 0
+  },
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -154.78236963262083,
+    "std_return": 25.541303402930637,
+    "mean_peak_n": 10.525774646044953,
+    "p95_peak_n": 23.5278958988052,
+    "mean_force_n": 2.5747402920053046,
+    "timesteps": 18000
+  },
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 1.25,
+    "mean_return": -137.25703319441908,
+    "std_return": 67.52774442587446,
+    "mean_peak_n": 11.10012738087995,
+    "p95_peak_n": 23.789823555555667,
+    "mean_force_n": 2.714223861532216,
+    "timesteps": 36000
+  },
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -151.85681251862735,
+    "std_return": 34.72617224392673,
+    "mean_peak_n": 10.345596307007815,
+    "p95_peak_n": 23.65500260072865,
+    "mean_force_n": 2.5933014317892935,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.375,
+    "mean_return": -144.9881888557533,
+    "std_return": 35.28185990870766,
+    "mean_peak_n": 9.624233899780824,
+    "p95_peak_n": 22.769345484459535,
+    "mean_force_n": 2.3231871044387815,
+    "timesteps": 72000
+  },
+  {
+    "pair": "DrinkingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -155.16382236615556,
+    "std_return": 25.21402204390117,
+    "mean_peak_n": 10.443804796036162,
+    "p95_peak_n": 23.181676064531572,
+    "mean_force_n": 2.567036094693753,
+    "timesteps": 72000
+  }
+]

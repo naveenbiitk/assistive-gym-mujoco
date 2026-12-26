@@ -1,0 +1,53 @@
+{
+  "pair": "BedBathingSawyer",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 529.5355143810157,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": 89.84765547481652,
+    "demo_mean_progress": 20.742857142857144
+  },
+  "bc_final_mse": 0.007560765717265217,
+  "bc_dev_eval": {
+    "pair": "BedBathingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.25,
+    "mean_return": -65.97155539683494,
+    "std_return": 40.60024918166689,
+    "mean_peak_n": 0.6514922439365147,
+    "p95_peak_n": 5.045465317237563,
+    "mean_force_n": 0.029854447540895914,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "BedBathingSawyer",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -77.7921823365687,
+    "std_return": 34.69033775608703,
+    "mean_peak_n": 0.9421796480330158,
+    "p95_peak_n": 3.6186412953841907,
+    "mean_force_n": 0.07118256209491419
+  }
+}

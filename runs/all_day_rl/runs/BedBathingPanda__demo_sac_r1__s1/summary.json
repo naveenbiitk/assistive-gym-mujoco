@@ -1,0 +1,53 @@
+{
+  "pair": "BedBathingPanda",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 1,
+  "steps": 216000,
+  "penalty": 0.0,
+  "wall_seconds": 1207.7096212559845,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 0,
+    "demo_mean_return": 76.23664340312378,
+    "demo_mean_progress": 18.0
+  },
+  "bc_final_mse": 0.008819677877824667,
+  "bc_dev_eval": {
+    "pair": "BedBathingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.8125,
+    "mean_return": -64.71006830601866,
+    "std_return": 53.04292185624007,
+    "mean_peak_n": 2.1693629032854633,
+    "p95_peak_n": 10.63851136208348,
+    "mean_force_n": 0.047088320150283566,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "BedBathingPanda",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.92,
+    "mean_return": -28.75045980868997,
+    "std_return": 23.55070974753412,
+    "mean_peak_n": 19.435348317412455,
+    "p95_peak_n": 67.32567152148175,
+    "mean_force_n": 2.4764083171598705
+  }
+}

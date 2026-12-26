@@ -1,0 +1,30 @@
+{
+  "pair": "ScratchItchSawyer",
+  "method": "ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 279.2070525730378,
+  "demo_stats": null,
+  "bc_final_mse": null,
+  "bc_dev_eval": null,
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ScratchItchSawyer",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -90.24927056102432,
+    "std_return": 28.751072972023085,
+    "mean_peak_n": 0.25191637535342176,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.019447670558879682
+  }
+}

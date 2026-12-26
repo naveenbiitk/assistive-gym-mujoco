@@ -1,0 +1,9 @@
+[ArmManipulationPanda bc_ppo] collected 35 demos (0/35 succ, mean_ret=-189.5)
+  [ArmManipulationPanda] step=0 dev_succ=0/16 dev_ret=-184.3 peak=169.7N
+[ArmManipulationPanda bc_ppo] DAgger-BC mse=0.00052 dev: 0/16 ret=-184.3
+  [ArmManipulationPanda] step=18000 dev_succ=0/16 dev_ret=-184.5 peak=183.6N
+  [ArmManipulationPanda] step=36000 dev_succ=0/16 dev_ret=-185.9 peak=153.2N
+  [ArmManipulationPanda] step=54000 dev_succ=0/16 dev_ret=-178.8 peak=150.3N
+  [ArmManipulationPanda] step=72000 dev_succ=0/16 dev_ret=-181.6 peak=92.7N
+  [ArmManipulationPanda] step=72000 dev_succ=0/16 dev_ret=-181.0 peak=110.4N
+[ArmManipulationPanda bc_ppo] DONE in 610.6s -> best: 1/50 (2.0%) ret=-183.3 peak=170.7N

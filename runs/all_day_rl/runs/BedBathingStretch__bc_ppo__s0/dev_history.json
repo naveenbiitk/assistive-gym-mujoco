@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.3125,
+    "mean_return": -125.56304639241895,
+    "std_return": 115.43961684234381,
+    "mean_peak_n": 331.5817411263073,
+    "p95_peak_n": 875.7735337020528,
+    "mean_force_n": 57.93985420120079,
+    "timesteps": 0
+  },
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -126.05920885634102,
+    "std_return": 111.270553223179,
+    "mean_peak_n": 356.82177084012,
+    "p95_peak_n": 1037.9365129651565,
+    "mean_force_n": 57.9478159250354,
+    "timesteps": 18000
+  },
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.1875,
+    "mean_return": -126.77855503205032,
+    "std_return": 104.34457390995517,
+    "mean_peak_n": 319.7117148768285,
+    "p95_peak_n": 709.6925115946169,
+    "mean_force_n": 57.84134186194208,
+    "timesteps": 36000
+  },
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.375,
+    "mean_return": -127.97764905637915,
+    "std_return": 99.21083677794675,
+    "mean_peak_n": 346.8716118516477,
+    "p95_peak_n": 869.561344105839,
+    "mean_force_n": 58.714982805008134,
+    "timesteps": 54000
+  },
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -100.26158299147451,
+    "std_return": 57.64263251087839,
+    "mean_peak_n": 263.530825728468,
+    "p95_peak_n": 689.1714459362222,
+    "mean_force_n": 44.04623236166263,
+    "timesteps": 72000
+  },
+  {
+    "pair": "BedBathingStretch",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.1875,
+    "mean_return": -105.78923754003577,
+    "std_return": 59.31597557075757,
+    "mean_peak_n": 286.78547404178835,
+    "p95_peak_n": 734.2616423924947,
+    "mean_force_n": 44.4828805441977,
+    "timesteps": 72000
+  }
+]

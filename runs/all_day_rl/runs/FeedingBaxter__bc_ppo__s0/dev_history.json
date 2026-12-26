@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -72.23143350911955,
+    "std_return": 36.1253370017191,
+    "mean_peak_n": 2.02585353064058,
+    "p95_peak_n": 7.0419329093706935,
+    "mean_force_n": 0.35682904733484655,
+    "timesteps": 0
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -74.03404367961392,
+    "std_return": 36.849278088239664,
+    "mean_peak_n": 2.2733268284375385,
+    "p95_peak_n": 7.72273186174614,
+    "mean_force_n": 0.3426181768097384,
+    "timesteps": 18000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -75.0427164278774,
+    "std_return": 36.02386888493107,
+    "mean_peak_n": 2.1385254938726463,
+    "p95_peak_n": 8.097269174665552,
+    "mean_force_n": 0.36757957865736,
+    "timesteps": 36000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -75.3658517606383,
+    "std_return": 37.51748047541741,
+    "mean_peak_n": 1.9717945883085506,
+    "p95_peak_n": 6.248492776206337,
+    "mean_force_n": 0.3360576835388439,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.125,
+    "mean_return": -73.06196888275986,
+    "std_return": 40.144599458720606,
+    "mean_peak_n": 2.163654045117585,
+    "p95_peak_n": 7.202083733498132,
+    "mean_force_n": 0.3646329617082267,
+    "timesteps": 72000
+  },
+  {
+    "pair": "FeedingBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.125,
+    "mean_return": -71.918343164004,
+    "std_return": 41.42915541738976,
+    "mean_peak_n": 1.515177488228427,
+    "p95_peak_n": 4.9867974635203165,
+    "mean_force_n": 0.3543265480793052,
+    "timesteps": 72000
+  }
+]

@@ -1,0 +1,9 @@
+[BedBathingPanda demo_sac] collected 35 demos (0/35 succ, mean_ret=75.0)
+  [BedBathingPanda] step=0 dev_succ=0/16 dev_ret=-44.2 peak=4.6N
+[BedBathingPanda demo_sac] DAgger-BC mse=0.00916 dev: 0/16 ret=-44.2
+  [BedBathingPanda] step=18000 dev_succ=0/16 dev_ret=-63.2 peak=0.7N
+  [BedBathingPanda] step=36000 dev_succ=0/16 dev_ret=-81.3 peak=0.0N
+  [BedBathingPanda] step=54000 dev_succ=0/16 dev_ret=-104.4 peak=0.0N
+  [BedBathingPanda] step=72000 dev_succ=0/16 dev_ret=-99.1 peak=1.1N
+  [BedBathingPanda] step=72000 dev_succ=0/16 dev_ret=-101.8 peak=1.3N
+[BedBathingPanda demo_sac] DONE in 601.1s -> best: 0/50 (0.0%) ret=-51.5 peak=5.7N

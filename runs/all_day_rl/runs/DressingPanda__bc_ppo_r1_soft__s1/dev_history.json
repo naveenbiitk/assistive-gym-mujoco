@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 7,
+    "success_rate": 0.4375,
+    "success_ci95": [
+      0.1875,
+      0.6875
+    ],
+    "mean_progress": 0.3777869432134834,
+    "mean_return": -5.264650681858317,
+    "std_return": 21.87017606439086,
+    "mean_peak_n": 43.646114675496044,
+    "p95_peak_n": 79.84947130987253,
+    "mean_force_n": 5.553759662739864,
+    "timesteps": 0
+  },
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 9,
+    "success_rate": 0.5625,
+    "success_ci95": [
+      0.3125,
+      0.8125
+    ],
+    "mean_progress": 0.39984529917329903,
+    "mean_return": 2.106151443209142,
+    "std_return": 23.50830333819861,
+    "mean_peak_n": 50.625736121505284,
+    "p95_peak_n": 105.41985643543991,
+    "mean_force_n": 5.017998737501168,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 7,
+    "success_rate": 0.4375,
+    "success_ci95": [
+      0.1875,
+      0.6875
+    ],
+    "mean_progress": 0.37288342479127995,
+    "mean_return": -2.385098817835858,
+    "std_return": 24.112449439335524,
+    "mean_peak_n": 36.73619118070164,
+    "p95_peak_n": 59.75187260621226,
+    "mean_force_n": 4.517815570752112,
+    "timesteps": 108000
+  },
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 8,
+    "success_rate": 0.5,
+    "success_ci95": [
+      0.25,
+      0.75
+    ],
+    "mean_progress": 0.3701134678766682,
+    "mean_return": -1.4996317005739945,
+    "std_return": 27.251396457695613,
+    "mean_peak_n": 37.390197215129675,
+    "p95_peak_n": 77.24419370568317,
+    "mean_force_n": 4.436464597482221,
+    "timesteps": 162000
+  },
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 5,
+    "success_rate": 0.3125,
+    "success_ci95": [
+      0.125,
+      0.5625
+    ],
+    "mean_progress": 0.3509196191035221,
+    "mean_return": -3.946245107671715,
+    "std_return": 26.982115905701594,
+    "mean_peak_n": 45.062165771237936,
+    "p95_peak_n": 103.94311811191095,
+    "mean_force_n": 4.712020350044821,
+    "timesteps": 216000
+  },
+  {
+    "pair": "DressingPanda",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 8,
+    "success_rate": 0.5,
+    "success_ci95": [
+      0.25,
+      0.75
+    ],
+    "mean_progress": 0.40823848803976304,
+    "mean_return": -4.674431916407695,
+    "std_return": 23.341588001318712,
+    "mean_peak_n": 46.81272575572101,
+    "p95_peak_n": 108.7219297547129,
+    "mean_force_n": 5.09454830006644,
+    "timesteps": 216000
+  }
+]

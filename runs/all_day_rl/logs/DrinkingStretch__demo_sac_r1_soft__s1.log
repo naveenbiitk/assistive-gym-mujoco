@@ -1,0 +1,6 @@
+[DrinkingStretch demo_sac] collected 35 demos (0/35 succ, mean_ret=-100.5)
+  [DrinkingStretch] step=0 dev_succ=0/16 dev_ret=-124.6 peak=25.2N
+[DrinkingStretch demo_sac] DAgger-BC mse=0.00073 dev: 0/16 ret=-124.6
+  [DrinkingStretch] step=54000 dev_succ=0/16 dev_ret=-188.1 peak=0.0N
+  [DrinkingStretch] step=108000 dev_succ=0/16 dev_ret=-158.4 peak=10.7N
+  [DrinkingStretch] step=162000 dev_succ=0/16 dev_ret=-133.7 peak=0.0N

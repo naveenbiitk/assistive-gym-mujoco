@@ -1,0 +1,9 @@
+[BedBathingBaxter demo_sac] collected 35 demos (0/35 succ, mean_ret=98.3)
+  [BedBathingBaxter] step=0 dev_succ=0/16 dev_ret=-35.0 peak=15.6N
+[BedBathingBaxter demo_sac] DAgger-BC mse=0.01036 dev: 0/16 ret=-35.0
+  [BedBathingBaxter] step=18000 dev_succ=0/16 dev_ret=-70.1 peak=0.2N
+  [BedBathingBaxter] step=36000 dev_succ=0/16 dev_ret=-80.4 peak=0.0N
+  [BedBathingBaxter] step=54000 dev_succ=0/16 dev_ret=-57.4 peak=0.0N
+  [BedBathingBaxter] step=72000 dev_succ=0/16 dev_ret=-83.4 peak=0.0N
+  [BedBathingBaxter] step=72000 dev_succ=0/16 dev_ret=-84.1 peak=0.0N
+[BedBathingBaxter demo_sac] DONE in 720.1s -> best: 0/50 (0.0%) ret=-16.3 peak=11.2N

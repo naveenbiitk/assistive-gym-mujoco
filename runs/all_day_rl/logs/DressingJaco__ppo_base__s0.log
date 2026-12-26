@@ -1,0 +1,6 @@
+  [DressingJaco] step=18000 dev_succ=0/16 dev_ret=-54.9 peak=50.1N
+  [DressingJaco] step=36000 dev_succ=2/16 dev_ret=-65.1 peak=149.2N
+  [DressingJaco] step=54000 dev_succ=1/16 dev_ret=-75.9 peak=111.1N
+  [DressingJaco] step=72000 dev_succ=0/16 dev_ret=-69.5 peak=117.6N
+  [DressingJaco] step=72000 dev_succ=1/16 dev_ret=-69.9 peak=117.1N
+[DressingJaco ppo] DONE in 1129.6s -> best: 0/50 (0.0%) ret=-66.1 peak=94.1N

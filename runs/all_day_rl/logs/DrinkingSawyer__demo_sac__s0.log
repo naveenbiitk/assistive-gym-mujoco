@@ -1,0 +1,9 @@
+[DrinkingSawyer demo_sac] collected 35 demos (0/35 succ, mean_ret=-101.8)
+  [DrinkingSawyer] step=0 dev_succ=0/16 dev_ret=-140.8 peak=3.8N
+[DrinkingSawyer demo_sac] DAgger-BC mse=0.00159 dev: 0/16 ret=-140.8
+  [DrinkingSawyer] step=18000 dev_succ=0/16 dev_ret=-207.9 peak=0.0N
+  [DrinkingSawyer] step=36000 dev_succ=0/16 dev_ret=-144.6 peak=4.2N
+  [DrinkingSawyer] step=54000 dev_succ=0/16 dev_ret=-115.3 peak=5.7N
+  [DrinkingSawyer] step=72000 dev_succ=0/16 dev_ret=-88.2 peak=8.5N
+  [DrinkingSawyer] step=72000 dev_succ=0/16 dev_ret=-87.7 peak=7.8N
+[DrinkingSawyer demo_sac] DONE in 5375.8s -> best: 0/50 (0.0%) ret=-98.7 peak=6.6N

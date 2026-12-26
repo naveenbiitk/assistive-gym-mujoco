@@ -1,0 +1,21 @@
+env_id: assistive_mujoco/DrinkingBaxter-v0
+env_module: assistive_mujoco
+algo: sac
+method: demo_sac
+history_wrapper: true
+total_timesteps: 216000
+n_envs: 1
+device: cpu
+policy: MlpPolicy
+policy_kwargs:
+  net_arch:
+  - 128
+  - 128
+normalize:
+  obs: true
+  reward: false
+  clip_obs: 10.0
+  clip_reward: 10.0
+contact_penalty: 0.0
+contact_threshold_n: 2.0
+seed: 1

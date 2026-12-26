@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 4,
+    "success_rate": 0.25,
+    "success_ci95": [
+      0.0625,
+      0.5
+    ],
+    "mean_progress": 0.19992993702396541,
+    "mean_return": -39.85922460934199,
+    "std_return": 28.050062180134084,
+    "mean_peak_n": 58.63305194656311,
+    "p95_peak_n": 113.11954934372748,
+    "mean_force_n": 11.217486457649882,
+    "timesteps": 0
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.015864573706252324,
+    "mean_return": -82.95409739702146,
+    "std_return": 38.90073535602086,
+    "mean_peak_n": 41.75590182920125,
+    "p95_peak_n": 134.71225276371385,
+    "mean_force_n": 9.002928582115054,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -166.5345602708373,
+    "std_return": 43.49463700340856,
+    "mean_peak_n": 4.553538269971676,
+    "p95_peak_n": 25.32835507633183,
+    "mean_force_n": 0.8036780036480511,
+    "timesteps": 108000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -202.69446563472107,
+    "std_return": 35.3671052300554,
+    "mean_peak_n": 0.5199961194608153,
+    "p95_peak_n": 3.556745043683678,
+    "mean_force_n": 0.007343774643899695,
+    "timesteps": 162000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -184.0903886511252,
+    "std_return": 43.92300307238537,
+    "mean_peak_n": 0.5631349127369321,
+    "p95_peak_n": 3.417218928709437,
+    "mean_force_n": 0.006384622452329174,
+    "timesteps": 216000
+  },
+  {
+    "pair": "DressingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -183.63026508776227,
+    "std_return": 44.1788640430394,
+    "mean_peak_n": 4.696441361698667,
+    "p95_peak_n": 20.834286200949936,
+    "mean_force_n": 0.04689347668124222,
+    "timesteps": 216000
+  }
+]

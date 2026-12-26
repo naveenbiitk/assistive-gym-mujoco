@@ -1,0 +1,30 @@
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 7.0200.
+
+Traceback (most recent call last):
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 713, in <module>
+    main()
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 709, in main
+    run_experiment(a)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 571, in run_experiment
+    demos, demo_stats = collect_demos(
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_improve.py", line 196, in collect_demos
+    next_obs, r, term, trunc, last_info = env.step(act)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/tools/rl_wrappers.py", line 42, in step
+    obs, reward, term, trunc, info = self.env.step(action)
+  File "$HOME/miniconda3/envs/assistive-mj/lib/python3.10/site-packages/gymnasium/core.py", line 342, in step
+    return self.env.step(action)
+  File "$HOME/miniconda3/envs/assistive-mj/lib/python3.10/site-packages/gymnasium/wrappers/common.py", line 130, in step
+    observation, reward, terminated, truncated, info = self.env.step(action)
+  File "$HOME/miniconda3/envs/assistive-mj/lib/python3.10/site-packages/gymnasium/wrappers/common.py", line 424, in step
+    return super().step(action)
+  File "$HOME/miniconda3/envs/assistive-mj/lib/python3.10/site-packages/gymnasium/core.py", line 342, in step
+    return self.env.step(action)
+  File "$HOME/miniconda3/envs/assistive-mj/lib/python3.10/site-packages/gymnasium/wrappers/common.py", line 303, in step
+    result = self.env.step(action)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/assistive_mujoco/envs/scratch_itch.py", line 180, in step
+    self.take_step(action)
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/assistive_mujoco/envs/env.py", line 245, in take_step
+    self.sim.step()
+  File "$HOME/research/research-hub/code/assistive-gym-mujoco/assistive_mujoco/core/sim.py", line 290, in step
+    raise SimulationUnstable('MuJoCo reported unstable accelerations at time %.4f' % self.data.time)
+assistive_mujoco.core.sim.SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0800

@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.125,
+    "mean_return": -114.3179522286713,
+    "std_return": 59.055455750732456,
+    "mean_peak_n": 2.0269681320671054,
+    "p95_peak_n": 9.55117085738738,
+    "mean_force_n": 0.12604331951937803,
+    "timesteps": 0
+  },
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -148.3086465758662,
+    "std_return": 30.596350622408636,
+    "mean_peak_n": 0.1641954477765986,
+    "p95_peak_n": 0.6567817911063945,
+    "mean_force_n": 0.0044768758093206296,
+    "timesteps": 18000
+  },
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -111.84445548207437,
+    "std_return": 27.9136170625872,
+    "mean_peak_n": 0.8508075413590859,
+    "p95_peak_n": 6.158440037252515,
+    "mean_force_n": 0.045102073696878145,
+    "timesteps": 36000
+  },
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 1.0,
+    "mean_return": -72.2346794819913,
+    "std_return": 77.09949070477722,
+    "mean_peak_n": 1.2041091273845748,
+    "p95_peak_n": 5.699927420822956,
+    "mean_force_n": 0.1308672178719416,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.625,
+    "mean_return": -83.5306653255278,
+    "std_return": 60.79379153903504,
+    "mean_peak_n": 3.8959217183645105,
+    "p95_peak_n": 14.24886921847129,
+    "mean_force_n": 0.37987569132188026,
+    "timesteps": 72000
+  },
+  {
+    "pair": "FeedingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.625,
+    "mean_return": -83.62162564453178,
+    "std_return": 60.740251294001794,
+    "mean_peak_n": 4.526483066994029,
+    "p95_peak_n": 17.9894391968417,
+    "mean_force_n": 0.37399262428411756,
+    "timesteps": 72000
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 4,
+    "success_rate": 0.25,
+    "success_ci95": [
+      0.0625,
+      0.5
+    ],
+    "mean_progress": 0.18652259743981592,
+    "mean_return": -63.02564216449303,
+    "std_return": 44.32593133239141,
+    "mean_peak_n": 32.971090979954205,
+    "p95_peak_n": 79.59732657304974,
+    "mean_force_n": 4.34842422429372,
+    "timesteps": 0
+  },
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.04164186703705919,
+    "mean_return": -96.10342620838652,
+    "std_return": 39.18242599072516,
+    "mean_peak_n": 29.18625978830582,
+    "p95_peak_n": 124.06732934057705,
+    "mean_force_n": 3.351432830749485,
+    "timesteps": 18000
+  },
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 1,
+    "success_rate": 0.0625,
+    "success_ci95": [
+      0.0,
+      0.1875
+    ],
+    "mean_progress": 0.06548964947070315,
+    "mean_return": -112.99638082093946,
+    "std_return": 60.36594369786964,
+    "mean_peak_n": 21.12839828832992,
+    "p95_peak_n": 77.25314748879245,
+    "mean_force_n": 2.1101526360685163,
+    "timesteps": 36000
+  },
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 2,
+    "success_rate": 0.125,
+    "success_ci95": [
+      0.0,
+      0.3125
+    ],
+    "mean_progress": 0.12629666054826247,
+    "mean_return": -83.92852433054588,
+    "std_return": 49.29696973445455,
+    "mean_peak_n": 17.945425781599837,
+    "p95_peak_n": 47.061226307375,
+    "mean_force_n": 2.8383604279885173,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 6,
+    "success_rate": 0.375,
+    "success_ci95": [
+      0.125,
+      0.625
+    ],
+    "mean_progress": 0.20909460325433238,
+    "mean_return": -113.14124267133059,
+    "std_return": 60.6216488041152,
+    "mean_peak_n": 45.777722557693764,
+    "p95_peak_n": 141.73745396488334,
+    "mean_force_n": 4.75997247503958,
+    "timesteps": 72000
+  },
+  {
+    "pair": "DressingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 6,
+    "success_rate": 0.375,
+    "success_ci95": [
+      0.125,
+      0.625
+    ],
+    "mean_progress": 0.20141855389922841,
+    "mean_return": -112.60173239370212,
+    "std_return": 60.42471308457655,
+    "mean_peak_n": 44.40090046651467,
+    "p95_peak_n": 144.05181772540496,
+    "mean_force_n": 4.837599640192293,
+    "timesteps": 72000
+  }
+]

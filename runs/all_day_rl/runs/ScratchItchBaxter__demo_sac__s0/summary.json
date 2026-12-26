@@ -1,0 +1,53 @@
+{
+  "pair": "ScratchItchBaxter",
+  "method": "demo_sac",
+  "algo": "sac",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 557.6394266620046,
+  "demo_stats": {
+    "attempts": 70,
+    "kept": 35,
+    "demo_successes": 17,
+    "demo_mean_return": 110.63913329941775,
+    "demo_mean_progress": 25.057142857142857
+  },
+  "bc_final_mse": 0.005978049277219661,
+  "bc_dev_eval": {
+    "pair": "ScratchItchBaxter",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.3125,
+    "mean_return": -58.59734686441232,
+    "std_return": 53.643254779863284,
+    "mean_peak_n": 5.807376880206353,
+    "p95_peak_n": 14.092032210714082,
+    "mean_force_n": 0.8614154003840242,
+    "timesteps": 0
+  },
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ScratchItchBaxter",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.6,
+    "mean_return": -56.07714377499502,
+    "std_return": 44.494356835018394,
+    "mean_peak_n": 8.035444432885425,
+    "p95_peak_n": 20.784020956215567,
+    "mean_force_n": 1.1982581509205097
+  }
+}

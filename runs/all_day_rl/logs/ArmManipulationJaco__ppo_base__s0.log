@@ -1,0 +1,6 @@
+  [ArmManipulationJaco] step=18000 dev_succ=0/16 dev_ret=-180.1 peak=0.0N
+  [ArmManipulationJaco] step=36000 dev_succ=0/16 dev_ret=-183.9 peak=8.3N
+  [ArmManipulationJaco] step=54000 dev_succ=0/16 dev_ret=-189.2 peak=4.7N
+  [ArmManipulationJaco] step=72000 dev_succ=0/16 dev_ret=-197.8 peak=69.5N
+  [ArmManipulationJaco] step=72000 dev_succ=0/16 dev_ret=-195.0 peak=64.9N
+[ArmManipulationJaco ppo] DONE in 467.5s -> best: 0/50 (0.0%) ret=-173.6 peak=3.3N

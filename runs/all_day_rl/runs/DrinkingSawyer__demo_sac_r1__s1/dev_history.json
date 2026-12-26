@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -137.6986336879509,
+    "std_return": 29.862965941976036,
+    "mean_peak_n": 6.414878744255679,
+    "p95_peak_n": 19.717568467642153,
+    "mean_force_n": 1.1200825575653843,
+    "timesteps": 0
+  },
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -129.89357546015162,
+    "std_return": 26.417514938922825,
+    "mean_peak_n": 5.432124830360853,
+    "p95_peak_n": 15.710239339412631,
+    "mean_force_n": 0.9229177814579211,
+    "timesteps": 54000
+  },
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -111.68553998211345,
+    "std_return": 55.4501551318832,
+    "mean_peak_n": 11.216706515864264,
+    "p95_peak_n": 25.132839722421934,
+    "mean_force_n": 2.245645018130351,
+    "timesteps": 108000
+  },
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -116.10734997733255,
+    "std_return": 66.00030511833424,
+    "mean_peak_n": 13.760442146611414,
+    "p95_peak_n": 31.538493967690904,
+    "mean_force_n": 2.439848028333529,
+    "timesteps": 162000
+  },
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -91.02186874331144,
+    "std_return": 62.77754888802598,
+    "mean_peak_n": 14.665941651892794,
+    "p95_peak_n": 53.749784363353406,
+    "mean_force_n": 3.223416290629304,
+    "timesteps": 216000
+  },
+  {
+    "pair": "DrinkingSawyer",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -89.9323355222495,
+    "std_return": 61.35511480959413,
+    "mean_peak_n": 15.164944612016505,
+    "p95_peak_n": 53.08170457207051,
+    "mean_force_n": 3.217580446701911,
+    "timesteps": 216000
+  }
+]

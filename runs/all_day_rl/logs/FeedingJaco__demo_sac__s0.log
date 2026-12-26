@@ -1,0 +1,9 @@
+[FeedingJaco demo_sac] collected 35 demos (35/35 succ, mean_ret=127.3)
+  [FeedingJaco] step=0 dev_succ=0/16 dev_ret=-92.8 peak=1.0N
+[FeedingJaco demo_sac] DAgger-BC mse=0.00026 dev: 0/16 ret=-92.8
+  [FeedingJaco] step=18000 dev_succ=0/16 dev_ret=-98.1 peak=0.3N
+  [FeedingJaco] step=36000 dev_succ=0/16 dev_ret=-110.5 peak=0.0N
+  [FeedingJaco] step=54000 dev_succ=0/16 dev_ret=-108.5 peak=4.7N
+  [FeedingJaco] step=72000 dev_succ=0/16 dev_ret=-112.0 peak=1.8N
+  [FeedingJaco] step=72000 dev_succ=0/16 dev_ret=-111.8 peak=2.5N
+[FeedingJaco demo_sac] DONE in 600.7s -> best: 0/50 (0.0%) ret=-100.2 peak=1.1N

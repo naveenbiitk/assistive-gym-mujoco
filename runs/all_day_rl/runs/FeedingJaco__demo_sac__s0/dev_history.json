@@ -1,0 +1,110 @@
+[
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -92.79665435373236,
+    "std_return": 29.279824536089773,
+    "mean_peak_n": 1.0068314749601828,
+    "p95_peak_n": 5.60350691505555,
+    "mean_force_n": 0.05698500107713998,
+    "timesteps": 0
+  },
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -98.05196471802411,
+    "std_return": 23.46206277121531,
+    "mean_peak_n": 0.3390618005081377,
+    "p95_peak_n": 1.356247202032551,
+    "mean_force_n": 0.014867357354366912,
+    "timesteps": 18000
+  },
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -110.50808751760104,
+    "std_return": 16.59219549326512,
+    "mean_peak_n": 0.0,
+    "p95_peak_n": 0.0,
+    "mean_force_n": 0.0,
+    "timesteps": 36000
+  },
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -108.54004413016118,
+    "std_return": 13.11794856236011,
+    "mean_peak_n": 4.708617629451598,
+    "p95_peak_n": 17.873946162218612,
+    "mean_force_n": 0.4987826797668847,
+    "timesteps": 54000
+  },
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -112.04334489508776,
+    "std_return": 24.262546111835874,
+    "mean_peak_n": 1.793462832267902,
+    "p95_peak_n": 7.700964525870934,
+    "mean_force_n": 0.22763347908985826,
+    "timesteps": 72000
+  },
+  {
+    "pair": "FeedingJaco",
+    "first_seed": 120000,
+    "count": 16,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.0,
+    "mean_return": -111.83614811474669,
+    "std_return": 24.094616797276895,
+    "mean_peak_n": 2.524544441167428,
+    "p95_peak_n": 10.225377068643217,
+    "mean_force_n": 0.2235332526283097,
+    "timesteps": 72000
+  }
+]

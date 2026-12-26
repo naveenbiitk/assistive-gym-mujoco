@@ -1,0 +1,30 @@
+{
+  "pair": "ScratchItchPanda",
+  "method": "ppo",
+  "algo": "ppo",
+  "seed": 0,
+  "steps": 72000,
+  "penalty": 0.0,
+  "wall_seconds": 155.107279888005,
+  "demo_stats": null,
+  "bc_final_mse": null,
+  "bc_dev_eval": null,
+  "chosen_checkpoint": "best",
+  "chosen_eval": {
+    "pair": "ScratchItchPanda",
+    "first_seed": 130000,
+    "count": 50,
+    "successes": 0,
+    "success_rate": 0.0,
+    "success_ci95": [
+      0.0,
+      0.0
+    ],
+    "mean_progress": 0.28,
+    "mean_return": -38.38370333970347,
+    "std_return": 21.29830175748656,
+    "mean_peak_n": 14.176716053567807,
+    "p95_peak_n": 26.62108822804497,
+    "mean_force_n": 1.6568537594608668
+  }
+}
