@@ -270,11 +270,10 @@ def took(u, *why):
     u.__dict__.setdefault('took', []).append(why)
 
 
-def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, steps=600, more=0.0, after=300, halves=None):
+def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, steps=600, more=0.0, after=300):
     """One grip of the simple controller (tools/classic/sleeves.py ``pull_off``, its numbers for both skins): the hand takes the cuff at its top and goes slowly (``speed``, share of 0.12 m/s) in one straight line to a place ``high`` (m)
     above the finger tips, then on past them. The cuff is lifted off the elbow instead of dragged along the forearm. ``feel``, ``back``: from half of ``feel`` N on it goes slower, above ``feel`` back again, so that it holds that force while the cloth creeps along (card 463). It looks whether the arm is out, as ``undress`` does. ``more``: after ``after`` steps of 0.1 s with the sleeve still on, ``feel`` grows by so many N in every
-    10 s, by at most 4 N: some sleeves do not come at 5 N. ``halves`` (N): each time the hand feels so much more than it holds, it goes on half as fast, down to an eighth: a ring of the sleeve that catches on the elbow is not met at the same
-    speed again and again (card 472).
+    10 s, by at most 4 N: some sleeves do not come at 5 N.
     Returns how far it was behind its goal, and whether the arm is out."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = told_line(u)
@@ -300,13 +299,10 @@ def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5
     end = tip + away + [0, 0, high]
     out = beyond * out / np.linalg.norm(out)
     walk, clear, empty, stands, lifts = Walk(u, t, [end, end + out], speed, feel=feel, back=back, soft=getattr(t, 'soft', 0)), 0, 0, 0, True
-    t.phase, over_it, quick = 'pull', False, walk.step
+    t.phase = 'pull'
     for k in range(steps):
         before, walk.feel = walk.at, feel + float(np.clip(more * (k - after) / 100, 0, 4))
         go(walk.action())
-        over_it, was = u.sleeve.pull() > walk.feel + (halves or np.inf), over_it
-        if over_it and not was:
-            walk.step = max(walk.step / 2, quick / 8)
         stands = stands + 1 if walk.at <= before and u.sleeve.pull() < feel / 2 else 0
         if stands >= 10 and lifts:                                      # the robot does not reach so high, and it is not the cloth that holds it: from here straight on past the finger tips
             walk, lifts = Walk(u, t, [ee() + out], speed, feel=feel, back=back), False
