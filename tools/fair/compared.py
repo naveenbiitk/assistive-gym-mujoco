@@ -23,11 +23,13 @@ def main():
         R = [r for r in csv.DictReader(open(f)) if not r['start']]
         ours = min((m for m in dict.fromkeys(r['method'] for r in R) if m.startswith('follows')), key=lambda m: '=' in m)      # the numbers of the repository, if they were run under their plain name
         g10, g15 = persons(R, 'good'), persons(R, 'good15')
+        only = {r['cond'] for r in R}                                   # the towel on one part of the body alone
+        what = R[0]['task'] + (', only the ' + only.pop() if R[0]['task'] == 'towel' and len(only) == 1 else '')
         for m in sorted(g10, key=lambda m: -sum(v[0] for v in g10[m].values())):
             n = sum(v[1] for v in g10[m].values())
             share = lambda G: '%.0f %% (%d of %d)' % (100 * sum(v[0] for v in G[m].values()) / n, sum(v[0] for v in G[m].values()), n)      # noqa: E731
             d, e = (pair(G, ours, m) if m != ours else None for G in (g10, g15))
-            print('| %s, %s | `%s` | %d | %s | %s | %s | %s | %s |' % (R[0]['task'], R[0]['sizes'] or 'usual', m, len(g10[m]), share(g10), share(g15), *(('', '', '') if m == ours else (
+            print('| %s, %s | `%s` | %d | %s | %s | %s | %s | %s |' % (what, R[0]['sizes'] or 'usual', m, len(g10[m]), share(g10), share(g15), *(('', '', '') if m == ours else (
                 '%+.0f (%+.0f to %+.0f)' % (d['points'], d['low'], d['high']), '%d, %d, p = %.2g' % (d['better'], d['worse'], d['p']), '%+.0f (%+.0f to %+.0f)' % (e['points'], e['low'], e['high'])))))
 
 

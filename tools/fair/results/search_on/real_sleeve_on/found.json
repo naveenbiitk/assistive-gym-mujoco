@@ -1,0 +1,75 @@
+{
+ "task": "sleeve on",
+ "sizes": "real",
+ "step": "0.005",
+ "place": "",
+ "range": {
+  "speed": [
+   0.03,
+   0.3
+  ],
+  "front": [
+   0.0,
+   0.08
+  ],
+  "past": [
+   0.0,
+   0.35
+  ],
+  "higher": [
+   -0.04,
+   0.08
+  ],
+  "end": [
+   0.6,
+   1.15
+  ]
+ },
+ "at_border": [],
+ "first": "follows|speed=0.1825|front=0.06367|past=0.2054|higher=-0.0004233|end=0.9872",
+ "best": "follows|speed=0.1889|front=0.05033|past=0.2603|higher=-0.0248|end=0.9659",
+ "ended": true,
+ "rounds": 4,
+ "history": [
+  {
+   "found": "follows|speed=0.179|front=0.06011|past=0.2643|higher=-0.01755|end=0.9833",
+   "good": 78,
+   "good15": 106,
+   "of": 150,
+   "best_before": "follows|speed=0.1825|front=0.06367|past=0.2054|higher=-0.0004233|end=0.9872",
+   "best_good": 60,
+   "best_good15": 75,
+   "gained": true
+  },
+  {
+   "found": "follows|speed=0.1889|front=0.05033|past=0.2603|higher=-0.0248|end=0.9659",
+   "good": 82,
+   "good15": 108,
+   "of": 150,
+   "best_before": "follows|speed=0.179|front=0.06011|past=0.2643|higher=-0.01755|end=0.9833",
+   "best_good": 78,
+   "best_good15": 106,
+   "gained": true
+  },
+  {
+   "found": "follows|speed=0.2125|front=0.05469|past=0.2521|higher=-0.02246|end=0.9845",
+   "good": 79,
+   "good15": 103,
+   "of": 150,
+   "best_before": "follows|speed=0.1889|front=0.05033|past=0.2603|higher=-0.0248|end=0.9659",
+   "best_good": 82,
+   "best_good15": 108,
+   "gained": false
+  },
+  {
+   "found": "follows|speed=0.1439|front=0.06403|past=0.2899|higher=-0.0363|end=0.9706",
+   "good": 60,
+   "good15": 107,
+   "of": 150,
+   "best_before": "follows|speed=0.1889|front=0.05033|past=0.2603|higher=-0.0248|end=0.9659",
+   "best_good": 82,
+   "best_good15": 108,
+   "gained": false
+  }
+ ]
+}

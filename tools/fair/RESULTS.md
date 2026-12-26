@@ -115,7 +115,7 @@ On `card-414-fair-check`, nobody else's branch was touched.
 
 | | What | Who |
 |---|---|---|
-| 0 | Search on for the simple controller until it stops getting better: **done on the usual body,** [SEARCH_ON.md](SEARCH_ON.md). Running: real sizes, and the towel's chest by itself | Duet, #433 |
+| 0 | Search on for the simple controller until it stops getting better: **done** on the usual body, on real sizes as far as the body model allows, [SEARCH_ON.md](SEARCH_ON.md) | Duet, #433 |
 | 1 | Merge the rest into this branch: cards 423, 416, 415 with 424 ([FINAL_TEST.md](FINAL_TEST.md)). The hand of card 418's thick way (`tools/sleeve_off/run.py`, third `hold` in card 423's branch) needs `within(..., grips)` too | laptop, card 389 |
 | 2 | The files of the taught networks on GitHub, with SHA-256, as the PPO of sleeve on has them now. Without them nobody can check or repeat those rows | laptop, cards 389, 401, 403; Duet, card 416 |
 | 3 | The taught networks of the sleeve learned with the exact "how far up" and get the told one now: run them on 100 used people. PPO was run here: 141 against 143 of 150, no reason to train it again | laptop, card 389 |
@@ -133,7 +133,7 @@ Every line is a sentence for the methods or limits part, in plain words. None ma
 2. Every method is told where the person is, 2 cm wrong in one direction for the whole body; the shape of the body is known exactly.
 3. The script, the planner and the learned methods also see the cloth and feel the exact force of the cloth on the person, which no real robot can measure today. The simple controller feels nothing and sees only the front edge of the blanket and the towel.
 4. Every method but the fixed path keeps the robot's links off the person by the same rule; in the sleeve tasks that rule is a large part of what a script gains (17 points for ours).
-5. Runs used for tuning, counted for every method. The simple controller about 6,100 (sleeve on), 3,100 (sleeve off), 3,700 (blanket), 2,300 (towel) and 950 (bib), until two rounds in a row brought nothing (card 433); each script several thousand; the small controller 5,100; the planner 1,100; PPO one training of 2 million steps and two repeats. `fixed` and `gives way` had about 200 to 360 a task and no longer search.
+5. Runs used for tuning, counted for every method. The simple controller about 6,100 (sleeve on), 3,100 (sleeve off), 3,700 (blanket), 5,000 (towel) and 950 (bib), until two rounds in a row brought nothing (the bib until 150 of 150 were good), for a limit of 10 N (card 433); each script several thousand; the small controller 5,100; the planner 1,100; PPO one training of 2 million steps and two repeats. `fixed` and `gives way` had about 200 to 360 a task and no longer search.
 6. The planner stands still for 2 s; in our program a plan takes 4.5 s usually and up to 29 s.
 7. The sleeve counts as on while the robot still holds it. Ten seconds after letting go it was in place for none of 100 people.
 8. Ways that see by camera get another table, because they are not told what the others are told.

@@ -60,7 +60,7 @@ def split(task, name, cond=''):
         return 'follows', '|'.join(x for x in (FOLLOWS[task], rule(change)) if x), ''
     if base == TUNED_LOOKS:
         from tools.real_sizes.numbers import LOOKS
-        return 'follows, looks', '|'.join(x for x in (LOOKS[task], rule(change)) if x), ''
+        return 'follows, looks', '|'.join(x for x in (LOOKS.get((task, cond)) or LOOKS[task], rule(change)) if x), ''
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
