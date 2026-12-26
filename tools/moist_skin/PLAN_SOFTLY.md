@@ -18,7 +18,16 @@ MuJoCo 4.2.0, true cloth friction, usual body, a physics step of 0.005 s, every 
 | `sees=0.005`, `moment='both'` | an arm trembles when elbow or wrist swings more than 5 mm in space; the hand waits for the right moment before the first move too |
 | `soft=10` | a pull comes to its speed in 1 s |
 
-PRACTICE
+**Practice at 0.005 s, used people, old and new on the same people**
+
+| | Skin | Card 463's way | New |
+|---|---|---:|---:|
+| Good at 10 N, 690000 to 690199 | moist | 164 of 190 | 169 |
+| Good at 10 N, 690000 on, those who had run when it was stopped | dry | 102 of 104 | 104 |
+| Runs over 15 N, the same people | moist, dry | 5, 0 | 1, 0 |
+| Largest by the robot itself, by the cloth | both | 84.1, 20.6 N | 0, 21.9 N |
+
+The repairs were chosen on some of these people, so practice flatters them. What is left over 10 N on moist skin comes from the slow pull of card 463, mostly 10 to 13 N. One of them is a hard press: 690188 (Panda), where the hand swings to and fro and the cloth presses up to 22 N; card 463's way presses the same person with 19 N.
 
 **What runs, once.** New people 691000 to 691399, reserved on the hub. `bash tools/moist_skin/test_softly.sh OUT`; tables: `python -m tools.moist_skin.softly OUT/*.csv --misses`. Each person on moist and on dry skin with the new way and card 463's way; the first 200 also with the simple controller searched again in card 463 (`gives way, both skins`).
 
@@ -37,7 +46,7 @@ The hard presses are gone if M1 and M2 are met; without a price if M3 is met too
 
 **Not in it.** Real US sizes, wet cloth, learned methods, a finer physics step.
 
-TRIES
+**Tries.** 392 runs with robots, 13 settings, on top of the 27 of card 463. Each repair ran alone on the people it was made for, then all together. Dropped: two first versions of `limits` (without a way out when not every link can go away at once the robot pressed 78 N; with the wrong reach of a servo near its limit 41 N); the arm's joints turned back to their start before the slow pull (the hand comes no nearer); the first move ending at 5 N twice instead of 4 N once (598476 16 N); the slow pull's grown force taken back when the sleeve comes (nothing changes); the slow pull half as fast after each overshoot (690188 19 instead of 22 N, four others unchanged). Rows: `results/practice_472_sleeve_off.csv`. The simple controller gets no new tries: it presses with the cloth only and has no first move, so only the soft start could matter to it, and its hand gives way already.
 
 Nothing is tuned or run again after the test.
 
