@@ -9,10 +9,12 @@ With a gown that presses less and gentler tools, ideal hands get the whole gown 
 | good at 10 N (15 N), of 24 | card #405's way | new way, best for this count |
 |---|---:|---:|
 | all presses added up (the present rule) | 5 (9) | 7 (16) |
-| what the robot adds | 9 (9) | 18 (19) |
-| the robot's push **and** the hardest pressed part of the body | 9 (9) | 16 (19) |
+| what the robot adds | 8 (9) | 18 (19) |
+| the robot's push **and** the hardest pressed part of the body (**chosen for the gown**) | 8 (9) | 16 (19) |
 
-The card goes on to robot arms and a test only if at least 12 are good. By the present rule that is not reached at 10 N, though six more people miss it by less than 1 N; by the two others it is. Which count is right for a gown is Naveen's choice, and no mark is set before it.
+The card goes on to robot arms and a test only if at least 12 are good. By the present rule that is not reached at 10 N, though six more people miss it by less than 1 N; by the two others it is. 
+
+**Naveen chose the last one on Dec 26, for the gown only:** the robot's push and the hardest pressed part of the body, each within the limit, at 10 N and 15 N, with the present rule beside it. He chose after these practice numbers were seen, and before any mark was set or any new person was run. The other cloth tasks keep the present rule, so a table that shows the gown beside them has to say that it is counted differently.
 
 ![Two hoops and a slim hand put a gown on a person with one limp arm](../../docs/images/cloth/gown-less-push.gif)
 
@@ -25,9 +27,9 @@ These are practice people on whom the way was tuned. **There is no test on new p
 | good, of 24, at 10 N (15 N) | card #405's way | new way, tools go by the wrists' force | new way, tools go by all presses (`g_by=0\|g_haul_hard=8.8`) |
 |---|---:|---:|---:|
 | all presses added up (the present rule) | 5 (9) | **1 (9)** | **7 (16)** |
-| what the robot adds | 9 (9) | **18 (19)** | 14 (17) |
-| hardest pressed part of the body | 9 (9) | **16 (19)** | 14 (17) |
-| the robot's push and the hardest part | 9 (9) | **16 (19)** | 12 (16) |
+| what the robot adds | 8 (9) | **18 (19)** | 14 (17) |
+| hardest pressed part of the body | 8 (9) | **16 (19)** | 14 (17) |
+| the robot's push and the hardest part (**chosen**) | 8 (9) | **16 (19)** | 12 (16) |
 | on, closed and up after 10 s, whatever the force | 9 | **20** | 19 |
 
 The new way was run twice, because tools have to stop by something. The first of the two columns is the script as it stands: they stop by what a force sensor in their wrists feels, which a real robot can do. In the second they stop by the sum of all presses, which only a simulation knows; that is the fair one for the present rule.
@@ -60,7 +62,7 @@ What others do and measure:
 
 No source that we found adds up every contact on the body. So the rule until now is stricter than all of them.
 
-**Our proposal, for this gown only:** at most 10 N of what the robot adds **and** at most 10 N on any one part of the body, the present count always beside it. The push alone misses a hand that is squeezed in a sleeve: 12 N on the good hand while the tools added 7 N (person 1000003). **Naveen decides; no mark is set and no shared rule is changed before that.** What the paper may say either way: which count it uses, and the other counts beside it. It may not compare a rate by one count with a rate by another.
+**The count for this gown** (Naveen's choice, our proposal): at most 10 N of what the robot adds **and** at most 10 N on any one part of the body, the present count always beside it. The push alone misses a hand that is squeezed in a sleeve: 12 N on the good hand while the tools added 7 N (person 1000003). With both counts goes whatever a robot itself presses with at any time, also before the gown, while the limp arm is taken, and when the jaws let go. The shared rule of the other cards is unchanged. The paper has to say which count the gown uses, why, and show the present one beside it. It may not compare a rate by one count with a rate by another.
 
 ## What was changed
 
@@ -86,14 +88,36 @@ No source that we found adds up every contact on the body. So the rule until now
 - **A cuff round the forearm for the slim hand** (8 and 12 cm long, taking and lifting only, 10 people): the hold stays about as hard (82 and 70 N against 76), 1 and 2 hands are lost, and the forearm or the cushion is pressed with over 10 N on 5 of 10. Bars that reach further round the hand hold with 58 N, but lose 1 hand of 10. The old hold stays.
 - **Leaning the hoops over the shoulder while the neck closes:** the neck stays open.
 
-## A first look with robot arms
+## Three robot arms on the practice people
 
-A KUKA iiwa 14 holds the limp arm, two Sawyers carry the hoops (`robot=1`), four practice people: the gown is on and closed on all four, 2 are good by the robot's push and the hardest part (7.1 and 7.4 N of push, 4.0 and 3.3 N on one part). On one a sleeve slid back to the elbow, and on one the iiwa pulled the limp shoulder with 4 times the arm's weight. That happens in the first 0.04 s after the lifting, which is simulated without the gown, is handed over to the scene with the gown. We take it for a jolt of the simulation and not of the robot, but handing over the speeds as well did not cure it, and it has to be understood before any test. With robot arms the hoop had knocked the good hand with 23 N for a tenth of a second, because it followed the gown's pull 8 cm off the hand's middle; that is repaired (`follow_good`, `gentle`). More robot runs wait for the choice of the count.
+A KUKA iiwa 14 holds the limp arm, two Sawyers carry the hoops (`robot=1`). On the same 24 practice people, by the count that Naveen chose: **14 good at 10 N (14 at 15 N)**; by the robot's push alone 15 (15); by the present rule 2 (7), with tools that go by their wrists' force. Rows: [results/card442/robots_practice.csv](results/card442/robots_practice.csv).
+
+The ten misses: the limp arm was not taken or lifted (2), no place from which the right robot reaches (2), the sleeves did not get up the arms (2) or slid back to the elbow (2), the slim hand's open jaws pressed the lap cushion with 48 N while they reached for the hand (1, not repaired: a softer reach did not help), and the gown pressed one thigh with 15 N (1).
+
+What had to change for robot arms, each found on practice people:
+
+- A Sawyer's stand had been placed 15 mm inside the iiwa's elbow, which pulled the limp shoulder with 4 times the arm's weight for a moment. Stands now keep clear of that arm and its track.
+- The good hand lay 5 to 8 cm off the middle of its hoop, because the hoop followed the gown's pull and came in beside the middle on purpose (card #425), and it knocked against the steel (23 to 27 N). Now it goes through the middle, slower, and stops earlier (`follow_good`, `entry`, `gentle`).
+
+**Taking and lifting the limp arm is the weak link on people it was not tuned on:** of 21 further practice people (1000024 to 1000044) the iiwa did not get the arm up for 6 (3 hands not caught, 3 arms behind the armrest), against 2 of the first 24. So the test should come out below the practice.
+
+## The one test: plan and marks, set before it
+
+60 new people, 583000 to 583059, never used before, each with the three robot arms and the way as it stands in this commit (`--ways 'robot=1'`). Run once. Count: the robot's push and the hardest pressed part of the body, each within 10 N; whatever a robot itself presses with at any time counts too.
+
+| | mark |
+|---|---|
+| 1. good (on, closed, both sleeves up 10 s after letting go, force, shoulder, height of the arm) | at least 30 of 60 |
+| 2. good, of those whose limp arm was taken and lifted | at least 60 % (somebody for whom a robot finds no place counts here as a miss) |
+| 3. people whom a robot itself pressed with more than 10 N at any time | at most 3 of 60 |
+| 4. limp shoulder pulled with more than 1.2 times the arm's weight | nobody |
+
+Shown without a mark: the same at 15 N, each group, the largest press, the robot's push alone, and the present rule. For the present rule the same 60 people are run a second time with tools that go by it (`robot=1|g_by=0|g_haul_hard=8.8`), so that it gets its fairest number. A run that breaks off counts as a miss.
 
 ## What this does not show
 
-- **No rate for new people**, and people 583000 to 583299 are still unused. Before the tables above: 86 single runs with the gown while the way was found, about 15 more that were stopped, 60 of only taking and lifting the arm, 6 with robots.
-- Ideal hands reach everything. Robot arms have done it for four people only, as a first look.
+- **No rate for new people**, and people 583000 to 583299 are still unused. Before the tables above: 86 single runs with the gown while the way was found, about 15 more that were stopped, about 190 of only taking and lifting the arm, 45 with robots.
+- Ideal hands reach everything.
 - The winding hoop and the slippery lining are assumed, not measured: how the steel slides on the cloth while it winds in is not simulated.
 - The hands go by the wrists' force. The count "hardest part of the body" is known only in the simulation.
 

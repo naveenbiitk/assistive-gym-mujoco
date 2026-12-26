@@ -18,7 +18,7 @@ from tools.cotton_gown.run import people, settings                              
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
 FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'hole_l', 'hole_r', 'after_l', 'after_r',
-          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_all', 'rest_part', 'rest_strap', 'snag', 'hauled', 'stages', 'why', 'wall')
+          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_robot', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_all', 'rest_part', 'rest_strap', 'snag', 'hauled', 'stages', 'why', 'wall')
 
 
 def judge(r, most):
@@ -28,7 +28,7 @@ def judge(r, most):
     return int(not r.get('why') and f('locked') == 1 and min(f('low_l'), f('low_r')) > 0 and max(f('low_l'), f('low_r')) < 9 and f('peak') <= most and f('traction') <= PULL and f('raised') <= RAISED)
 
 
-RULES = {'all presses added up (the present rule)': ('peak',), 'what the robot adds': ('n_push',), 'hardest part of the body': ('n_part',), 'both of the last two': ('n_push', 'n_part')}      # card #442
+RULES = {'all presses added up (the present rule)': ('peak',), 'what the robot adds': ('n_push', 'n_robot'), 'hardest part of the body': ('n_part', 'n_robot'), 'both of the last two': ('n_push', 'n_part', 'n_robot')}      # card #442; n_robot: what a robot itself pressed with at any time, also before the gown and when it lets go
 
 
 def by_rule(r, keys, most):

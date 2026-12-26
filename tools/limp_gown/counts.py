@@ -77,14 +77,15 @@ class Counts:
     def table(self):
         return np.array(self.rows)
 
-    def row(self):
-        """The largest of each until the limp arm lies on the lap, and with which part of the body."""
+    def row(self, before=0.0):
+        """The largest of each until the limp arm lies on the lap, and with which part of the body; n_robot: what a robot itself pressed with at any time, also after that and, ``before``, while the arm was taken and lifted without the gown."""
         T = self.table()
         if not len(T):
             return {}
+        robot = max(before, float(T[:, 6].max()))
         T, S = T[T[:, 8] == 0], np.array(self.stages)[T[:, 8] == 0]
         k = int(T[:, 3].argmax())
-        out = dict(n_push=float(T[:, 2].max()), n_part=float(T[k, 3]), n_part_of=self.parts[int(T[k, 9:9 + len(self.parts)].argmax())], n_part_when=S[k], n_spot=float(T[:, 4].max()), n_strap=float(T[:, 7].max()), n_both=float(T[:, 5].max()))
+        out = dict(n_robot=robot, n_push=float(T[:, 2].max()), n_part=float(T[k, 3]), n_part_of=self.parts[int(T[k, 9:9 + len(self.parts)].argmax())], n_part_when=S[k], n_spot=float(T[:, 4].max()), n_strap=float(T[:, 7].max()), n_both=float(T[:, 5].max()))
         gone = T[S == 'gown: let go'][-25:]                  # the last half second before the limp arm is laid down: the gown is on, both hoops are away, the slim hand still holds the arm
         if len(gone):
             out.update(rest_all=float(np.median(gone[:, 1])), rest_part=float(np.median(gone[:, 3])))

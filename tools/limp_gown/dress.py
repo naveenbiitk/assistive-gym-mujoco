@@ -654,7 +654,7 @@ class ThreeHands(Hands):
         """The arm is taken and lifted in a simulation without the gown; this one goes on from there."""
         a = self.light = (self.LIGHT or Light)(self.who, self.watch and self.watch.light, **{**self.asked, **getattr(self, 'ways', {}), 'late': 0})
         a.run()
-        self.why, self.ready = a.why, a.ready
+        self.why, self.ready, self.before = a.why, a.ready, a.worst[0]
         if not a.ready:
             return
         for j in range(a.m.njnt):
@@ -884,7 +884,7 @@ class ThreeHands(Hands):
             if what == 'all':
                 s[k] = round(v, 1)
         if hasattr(self, 'counts'):
-            r.update(self.counts.row())
+            r.update(self.counts.row(getattr(self, 'before', 0.0)))
         r['stages'] = ' '.join('%s:%s' % (k.replace(' ', '_'), v) for k, v in s.items())
         return r
 
