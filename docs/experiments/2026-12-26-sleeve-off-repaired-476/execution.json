@@ -1,0 +1,21 @@
+{
+  "source_sha": "d2f9557f773ea545d4a4200137ad78bbca8bf92a",
+  "freeze": {
+    "code_sha256": {
+      "run.py": "418f02f82146a22094d7a8d300bc96c5bc11b9474cba9a61241cf49d047c9861",
+      "bridge.py": "1378816be492852f0bb902a6a0a3531256c9a03ece51010f8f35c63affdc1524",
+      "PLAN.md": "539ac1af5b799074db3e96bbdee5d09412365b1f4f52ac62c7b840601925e6ef"
+    },
+    "dry_passed": 10,
+    "dry_attempt": 2,
+    "source_sha": "d2f9557f773ea545d4a4200137ad78bbca8bf92a"
+  },
+  "prep_count": 10,
+  "dry_removal_rounds": 2,
+  "physical_removal_episodes": 40,
+  "first_release_wall_utc": "2026-12-26T22:59:14.231847+00:00",
+  "last_row_wall_utc": "2026-12-26T23:05:42.420412+00:00",
+  "physical_wall_seconds": 388.189,
+  "max_robot_person_n_all_40": 0.0,
+  "row_sha256": "e9ae29e1e12405895ff028cb76483706bc220648a5cea0197ad684961d14a730"
+}
