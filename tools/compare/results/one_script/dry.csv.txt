@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 03:47:43 -0500",
+  "commit": "ee8a92c7874702e9d3bc92854092668b02c74bac",
+  "changed": [],
+  "machine": "ubuntu, aarch64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "way|turns=2|straighter=1;way, both skins;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
