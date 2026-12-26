@@ -74,6 +74,9 @@ def method(name, u, way, person, robot=''):
     if name.partition('|')[0] == 'way, both skins':                     # card 432: the same way with other numbers, for dry and for moist skin
         from tools.compare.by_way import BOTH
         name = '|'.join(['way', BOTH, *name.split('|')[1:]])
+    if name == 'way, by the elbow':                                     # card 467
+        from tools.compare.by_way import ByWay
+        return ByWay(u, person, '', WRONG, by_elbow=True)
     if name.partition('|')[0] == 'way':                                 # card 434
         from tools.compare.by_way import ByWay
         return ByWay(u, person, name.partition('|')[2], WRONG)
