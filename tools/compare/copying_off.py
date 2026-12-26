@@ -8,7 +8,8 @@ The script says where its hand would go, when it closes or opens its fingers and
 meet. That the script loses nothing on this way is seen in the method ``through=1``. In half of the runs its moves are shaken, so that it shows how to come back. Started again with the same --out it goes on.
 
 One difference to PPO: PPO's fingers take the edge that is nearest to the hand. The script's hand stands 7 cm over the edge it wants, and there the other edge is often nearer: the script through PPO's
-hand was good for 54 % of 95 used people instead of 86 % (commit 9a7157d). So this network says three numbers more: how far from the hand the fingers close. They take what is within 5 cm of there, the script's own rule.
+hand was good for 54 % of 95 used people instead of 86 % (commit 9a7157d). So this network says four numbers more: how far from
+the hand the fingers close, and whether they take 6 to 8 cm of the edge or one point, as the script does on a trembling arm. They take what is within 5 cm of there, the script's own rule.
 """
 import argparse
 import json
@@ -24,12 +25,12 @@ from tools.compare import rl_off                                                
 
 SLOW, SHAKEN, TOGETHER, STEPS = 0.03, 0.2, 10, 500                    # STEPS: 50 s, because the script needs 23 to 29 s; PPO found a faster way and has 30 s
 OPEN, LET_GO = -1.0, -2.6                                               # what the network learns for open fingers: half way to 'closed' lies where rl_off's fingers close (0) and, from closed ones, where they open (-0.8)
-FAR_AWAY, REACH, DOES = 0.1, 0.05, 7                                    # m: how far from the hand its fingers can close; how near the edge has to be there
+FAR_AWAY, REACH, DOES = 0.1, 0.05, 8                                    # m: how far from the hand its fingers can close; how near the edge has to be there
 
 
 class Fingers(rl_off.Fingers):
-    """Orders of seven: the way of the hand, close or open, and where from the hand the fingers close."""
-    place = np.zeros(3)
+    """Orders of eight: the way of the hand, close or open, where from the hand the fingers close, and whether they take one point."""
+    place, pinch = np.zeros(3), False
 
     def takes(self):
         s, at = self.u.sleeve, self.at() + self.place
@@ -39,10 +40,10 @@ class Fingers(rl_off.Fingers):
             return []
         k, n = min(found, key=lambda k: np.linalg.norm(s.positions()[k] - at)), s.N_AROUND
         first = 0 if k < n else len(s.positions()) - n
-        return [first + (k - first + i) % n for i in (-1, 0, 1)]
+        return [first + (k - first + i) % n for i in ((0,) if self.pinch else (-1, 0, 1))]
 
     def joints(self, a):
-        self.place = FAR_AWAY * np.asarray(a[4:7], float)
+        self.place, self.pinch = FAR_AWAY * np.asarray(a[4:7], float), a[7] > 0
         return super().joints(a[:4])
 
 
@@ -52,7 +53,7 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
     from tools.sleeve_off import run as off
     s, toward = u.sleeve, off.toward
     fingers = Fingers(u, t, slow)
-    senses, own, inside, closed, place, open_since = rl_off.Senses(u, robot, fingers), {k: getattr(s, k) for k in ('hold', 'release', 'let_go', 'within')}, False, False, np.zeros(3), 0
+    senses, own, inside, closed, place, open_since = rl_off.Senses(u, robot, fingers), {k: getattr(s, k) for k in ('hold', 'release', 'let_go', 'within')}, False, False, np.array([0, 0, 0, -1.0]), 0
 
     def goes(_u, _t, goal):                                             # in place of the joints' speeds: the way to the goal, m
         return toward(_u, _t, goal) if inside else np.asarray(goal, float) - fingers.at()
@@ -63,9 +64,9 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
             if inside:
                 return own[name](*a)
             if name == 'within':                                        # where it closes; so all the moments since the fingers opened were on the way to this place
-                place = np.clip((np.asarray(a[1], float) - fingers.at()) / FAR_AWAY, -1, 1)
+                place = np.append(np.clip((np.asarray(a[1], float) - fingers.at()) / FAR_AWAY, -1, 1), 1.0 if len(a[0]) == 1 else -1.0)
                 for order in book[1][open_since:] if book else ():
-                    order[4:7] = place
+                    order[4:] = place
                 return own[name](*a)
             closed = bool(a[0]) if name == 'hold' else False if name == 'let_go' else closed
             open_since = len(book[1]) if book and name == 'let_go' else open_since
@@ -79,7 +80,7 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
                 raise FloatingPointError('nonfinite step')
             book[0].append(seen)
             book[1].append(order)
-        done = np.clip(order + (shaken * np.append(rng.standard_normal(3), np.zeros(4)) if shaken else 0.0), -1, 1)
+        done = np.clip(order + (shaken * np.append(rng.standard_normal(3), np.zeros(5)) if shaken else 0.0), -1, 1)
         senses.act, inside = done[:4], True
         try:
             go(fingers.joints(done))
