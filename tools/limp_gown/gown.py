@@ -16,7 +16,7 @@ import numpy as np
 from assistive_mujoco.envs.agents.sleeve import Sleeve
 from tools.cotton_gown import pattern
 from tools.cotton_gown.pattern import AROUND, RINGS, SIDES
-from tools.cotton_gown.scene import OVER, UNDER, CottonGown
+from tools.cotton_gown.scene import OVER, PIECES, UNDER, CottonGown
 
 LACED = (2, 4, 6, 8)                                         # the sleeve's rings, 2.75 cm apart, that a lace closes; the last is the cuff
 
@@ -72,6 +72,13 @@ class EasyGown(CottonGown):
     def bind(self, sim):
         super().bind(sim)
         self.laces = [mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_TENDON, self.n('lace_%s_%d' % (s, r))) for s in SIDES for r in LACED] if self.slit else []
+
+    def wind_in(self, side, k):
+        """The ``k``-th piece of the hoop from its lower end is drawn along its own arc into the box on the stem. How the steel slides on the cloth meanwhile is not simulated."""
+        m = self.sim.model
+        for rod in ('front', 'rear'):
+            g = m.geom(self.n('%s%d_%s' % (rod, PIECES - 1 - k, side))).id
+            m.geom_contype[g], m.geom_conaffinity[g], m.geom_rgba[g, 3] = 0, 0, 0.0
 
     def free_hoop(self, side):
         """The opened hoop lets go of the next two points of the armhole, from its lower end up; the clamp still holds the shoulder seam. False when there is none left (as card #425's)."""

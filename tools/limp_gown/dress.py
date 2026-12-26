@@ -24,9 +24,10 @@ from tools.limp_gown.counts import Counts
 from tools.limp_gown.gown import EasyGown
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=0.04, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.5, haul_hard=8.8, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, by=0)
+GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.02, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=0.04, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.7, haul_hard=8.8, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, wind_in=4, by=0)
 # by: what the tools slow down and stop for: 0: all presses on the person added up, which no sensor on a robot can feel; 1: what the robot adds, as force sensors in its wrists feel it once the gown's weight is taken off (counts.py)
-# haul_hard, haul_s, haul_stir: N at which that stops, s that it goes on without getting further, m, the circles in which the tools go meanwhile; haul_feel: N with which a tool may press through the gown before its hoop stands up again
+# wind_in: how many of the ten pieces of each hoop, from its lower end up, wind back into the motor's box once the armhole is free, as the tape of a tape measure does: a hoop that is moved up to the shoulder would jam the arm between its lower end and the clamp (31 N)
+# haul_hard, haul_s, haul_stir: N at which that stops, s that it goes on without getting further, m, the circles in which the tools go meanwhile; haul_feel: N with which a tool may press through the gown before it goes back
 # lean: rad that the hoop's top leans over the shoulder while the neck closes, its lower end staying in the armpit (card #425); 0.4 here pressed the front onto the chest and the neck stayed open; haul: once the lock has caught, the clamps, which still hold the shoulder seams, draw the gown up onto the shoulders until their ends are this near (m) to the lock, 0: not; haul_lean: rad that the hoops lean further for that
 # exit: 2: the opened hoops go back down the arms the way they came, ``exit_far`` m, until the cuffs are behind them, and only then aside: the gown's lower part, which hangs outside round them, stays where it is; 1: they leave straight aside: the clamp swings out over the shoulder, the hoop goes down by ``exit_down`` m, so that the cloth no longer lies on its lower end, and aside; 0: card #405's way, turning out from under the arm, which lifted the gown (11 to 15 N); exit_back: m back along the clamp first
 # again, undo, stir_hand: a hand that is caught in the folds of its sleeve: the hoop goes back by ``undo`` m, at most ``again`` times, and comes again in circles of ``stir_hand`` m
@@ -50,7 +51,7 @@ MINE = dict(step=0.002, dress_step=0.005, lay_step=0.005, late=1, fuse=1, back=0
 # is over the jaws and the hand, so that the sleeve does not catch on the bars (carers put a plastic bag over the hand)
 
 
-CARD_405 = dict(soft_open=0, g_hook_low=0.02, g_hook_y=-0.02, g_rest=0.09, g_near=0.015, g_aside_out=0.0, g_exit=0, g_unhoop=9.0, g_lean=0.0, g_haul=0.0, g_again=0)      # way card405=1: the gown and the hands as they were in that card
+CARD_405 = dict(soft_open=0, g_hook_low=0.02, g_hook_y=-0.02, g_rest=0.09, g_near=0.015, g_aside_out=0.0, g_exit=0, g_unhoop=9.0, g_lean=0.0, g_haul=0.0, g_again=0, g_wind_in=0)      # way card405=1: the gown and the hands as they were in that card
 
 
 def physics(step):
@@ -439,6 +440,10 @@ class Tools(Dresser):
                     self.g.open_rods(s, 1.0)
                 while self.g.free_hoop('left') + self.g.free_hoop('right'):
                     self.step()
+                for k in range(v['wind_in']):
+                    for s in SIDES:
+                        self.g.wind_in(s, k)
+                    self.step()
                 slow, last = 0, self.t
             if share >= v['unhook']:
                 for s in SIDES:
@@ -482,8 +487,8 @@ class Tools(Dresser):
                 for s in SIDES:
                     self.shy[s] = capped(0.995 * self.shy[s] + capped(v['yield_'] * felt[s], 0.01), 0.08)
                 hard = max(norm(f) for f in felt.values()) > v['haul_feel']
-                x = float(np.clip(x + 0.03 * (min(pace, 0.0) if hard else pace), 0, 1))
-                y = float(np.clip(y - 0.06 if hard else y + 0.03 * pace, 0, 1))      # a hoop that presses the person through the gown stands up again
+                y = min(1.0, y + 0.06)                         # its lower end swings away from the trunk first
+                x = float(np.clip(x - 0.06 if hard else x + 0.03 * pace * (y >= 1), 0, 1))
                 best, last = (x, self.t) if x > best + 0.02 else (best, last)
                 v['tab'], self.leaning = tab + x * min(0.0, v['haul'] - tab), y * v['haul_lean']
                 for s in SIDES:
