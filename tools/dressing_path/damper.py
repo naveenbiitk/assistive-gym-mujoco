@@ -9,9 +9,10 @@ import numpy as np
 SHARE = 0.33                                                             # of the movement that is asked for, the servos make about a third in a step
 
 
-def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60):
+def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False):
     """The movement next to ``act`` (-1 to 1 for each joint) in which no link comes closer to the person than ``slow`` (m), and closer only by ``rate`` of what is left to that in a step.
-    ``J``: the hand's position Jacobian for the arm's joints. The person is where the robot is told (``u.told_wrong``)."""
+    ``J``: the hand's position Jacobian for the arm's joints. The person is where the robot is told (``u.told_wrong``).
+    ``limits``: it also knows how far each joint can still go (``_within_limits``)."""
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
     links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]]]          # the gripper too: when the sleeve comes off it is the one that presses most
     H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
@@ -29,6 +30,8 @@ def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60):
     d.geom_xpos[H] -= wrong
     if not A:
         return act
+    if limits:
+        return _within_limits(u, act, J, A, b, step)
     A, b, W = np.array(A), np.array(b), np.linalg.inv(J.T @ J + 0.005 * np.eye(len(act)))                # the hand's movement counts most
     G, push, x = A @ W, np.zeros(len(b)), np.clip(act, -1, 1).astype(float)
     size = np.maximum((G * A).sum(1), 1e-12)
@@ -38,3 +41,30 @@ def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60):
             push[i] += k
             x = x + k * G[i]
     return x / max(1.0, float(np.abs(x).max()))
+
+
+def _within_limits(u, act, J, A, b, step, turns=300):
+    """The same with how far each joint can still go (card 472). ``damped`` counts on a joint that stands at its limit to take a finger away; that joint does not move, and what the others do beside it brought the finger into the
+    arm (84 N). Where the joints that are left cannot take every link away as fast as asked, no link comes closer: that can always be had, the arm stands still."""
+    m, d, n = u.sim.model, u.sim.data, len(act)
+    j = m.dof_jntid[u.robot_dofadr]
+    q, (lo, hi), has = d.qpos[m.jnt_qposadr[j]], m.jnt_range[j].T, m.jnt_limited[j].astype(bool)
+    up, low = np.where(has, np.clip((hi - q) * SHARE / step, 0, 1), 1.0), np.where(has, np.clip((lo - q) * SHARE / step, -1, 0), -1.0)      # a servo is told no place past its limit
+    A, b, W, x0 = np.array([*A, *np.eye(n), *-np.eye(n)]), np.array(b), np.linalg.inv(J.T @ J + 0.005 * np.eye(n)), np.clip(act, -1, 1).astype(float)
+    G = A @ W
+    size = np.maximum((G * A).sum(1), 1e-12)
+    for asked in (b, np.minimum(b, 0.0)):
+        c, push, x = np.concatenate([asked, low, -up]), np.zeros(len(A)), x0.copy()
+        for _ in range(turns):                                          # Hildreth's method, as above
+            most = 0.0
+            for i in range(len(c)):
+                k = max(-push[i], (c[i] - A[i] @ x) / size[i])
+                push[i] += k
+                x = x + k * G[i]
+                most = max(most, abs(k) * size[i])
+            if most < 1e-4:
+                break
+        x = np.clip(x, low, up)
+        if (A[:len(b)] @ x - asked).min() > -3e-4:                      # m in a step
+            return x
+    return np.zeros(n)

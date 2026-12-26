@@ -112,20 +112,21 @@ def toward(u, t, goal):
         act = aside(u, act, J, scale, t.room, float(np.linalg.norm(goal - d.site_xpos[u.ee_site])), t.gain)
     if getattr(t, 'slow', None):
         from tools.dressing_path.damper import damped
-        act = damped(u, act, J, t.slow)
+        act = damped(u, act, J, t.slow, limits=getattr(t, 'limits', False))
     return np.asarray(act, np.float32)
 
 
 class Walk:
     """Moves the hand along a list of points, a given distance per step."""
 
-    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0):
+    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0, soft=0):
         self.u, self.t, self.miss = u, teacher, 1.0
         teacher.walk = self                                             # for who watches it (card 426)
         pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
         far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
         keep = np.concatenate([[True], np.diff(far) > 1e-9])
         self.pts, self.far, self.at, self.step, self.feel = pts[keep], far[keep], 0.0, step * speed, feel
+        self.soft, self.steps = soft, 0                                 # it takes so many steps to come to its speed (card 472)
         self.back = back                                                # above ``feel`` N it goes back, at most this share of its speed
 
     def action(self):
@@ -133,6 +134,9 @@ class Walk:
         self.miss = float(np.linalg.norm(goal - self.u.sim.data.site_xpos[self.u.ee_site]))
         if self.miss < 0.06:                                            # it waits when the arm cannot follow
             slower = 1.0 if self.feel is None else float(np.clip(2 - 2 * self.u.sleeve.pull() / self.feel, -self.back or 0.1, 1))      # from half of ``feel`` N on slower, at ``feel`` a tenth
+            self.steps += 1
+            if self.soft:
+                slower *= min(1.0, self.steps / self.soft)
             self.at = float(np.clip(self.at + self.step * slower, 0, self.far[-1]))
         return toward(self.u, self.t, goal)
 
@@ -150,6 +154,14 @@ def rest(walk, go, steps=8):
         if before is not None and np.linalg.norm(now - before) < 0.001:
             break
         before = now
+
+
+def shakes_by(seen, t):
+    """Whether elbow or wrist moved while the hand came: by more than ``TREMBLES`` along one axis, or, with ``t.sees`` (m), by more than that in space. Some trembling arms swing 1.4 cm and less than 1 cm along each axis:
+    the hand then closed without waiting, and the next swing pressed 14 N (card 472). Returns elbow or wrist, wrist."""
+    swing = np.ptp(np.array(seen[-15:]), axis=0).reshape(2, 3)
+    far = np.linalg.norm(swing, axis=1) > t.sees if getattr(t, 'sees', None) else swing.max(1) > TREMBLES
+    return bool(far.any()), bool(far[1])
 
 
 def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
@@ -173,8 +185,9 @@ def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
         go(walk.action())
 
 
-def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, moment=False, grips=None):
-    """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
+def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, moment=False, grips=None, ends=None):
+    """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow. ``ends``: (N, share, times): it goes slower from half of so many N on, back above them, and lets go
+    when it has felt more in so many of the last four steps (card 472)."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = told_line(u)
     line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
@@ -189,7 +202,7 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
         if walk.done:
             break
     rest(walk, go)
-    if moment and np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:      # this grip too closes at the right moment of the swing (card 354)
+    if moment and shakes_by(seen, t)[0]:                                # this grip too closes at the right moment of the swing (card 354)
         wait_for_the_arm(u, go, walk, points[len(points) // 2])
     u.sleeve.release()
     held = u.sleeve.within(points, ee() - [0, 0, above], grips) if grips else points
@@ -197,10 +210,11 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
     points = held or points
     top = u.sleeve.positions()[points[len(points) // 2]]
     down = max(0.0, float((top - e) @ (s - e)) / float((s - e) @ (s - e)) - until) * (e - s)
-    walk = Walk(u, t, [ee() + down], speed)
+    walk, felt = Walk(u, t, [ee() + down], speed, soft=getattr(t, 'soft', 0), **(dict(feel=ends[0], back=ends[1]) if ends else {})), []
     for _ in range(80):
         go(walk.action())
-        if walk.done:
+        felt.append(u.sleeve.pull())
+        if walk.done or ends and sum(x > ends[0] for x in felt[-4:]) >= ends[2]:
             break
     u.sleeve.let_go()
     walk = Walk(u, t, [ee() + [0, 0, over]])
@@ -238,7 +252,7 @@ def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, sp
     u.sleeve.release()
     u.sleeve.hold(u.sleeve.within(points, ee() - above * side, grips) if grips else points, ee())      # as in ``undress`` (card 414)
     down = -max(0.0, float((held() - e) @ ua) + drop) * ua
-    walk = Walk(u, t, [ee() + down, ee() + down + ahead * along], speed, feel=feel, back=back)
+    walk = Walk(u, t, [ee() + down, ee() + down + ahead * along], speed, feel=feel, back=back, soft=getattr(t, 'soft', 0))
     for _ in range(120):
         go(walk.action())
         if walk.done:
@@ -256,10 +270,11 @@ def took(u, *why):
     u.__dict__.setdefault('took', []).append(why)
 
 
-def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, steps=600, more=0.0, after=300):
+def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, steps=600, more=0.0, after=300, halves=None):
     """One grip of the simple controller (tools/classic/sleeves.py ``pull_off``, its numbers for both skins): the hand takes the cuff at its top and goes slowly (``speed``, share of 0.12 m/s) in one straight line to a place ``high`` (m)
     above the finger tips, then on past them. The cuff is lifted off the elbow instead of dragged along the forearm. ``feel``, ``back``: from half of ``feel`` N on it goes slower, above ``feel`` back again, so that it holds that force while the cloth creeps along (card 463). It looks whether the arm is out, as ``undress`` does. ``more``: after ``after`` steps of 0.1 s with the sleeve still on, ``feel`` grows by so many N in every
-    10 s, by at most 4 N: some sleeves do not come at 5 N.
+    10 s, by at most 4 N: some sleeves do not come at 5 N. ``halves`` (N): each time the hand feels so much more than it holds, it goes on half as fast, down to an eighth: a ring of the sleeve that catches on the elbow is not met at the same
+    speed again and again (card 472).
     Returns how far it was behind its goal, and whether the arm is out."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = told_line(u)
@@ -275,7 +290,7 @@ def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5
         if walk.done:
             break
     rest(walk, go)
-    if np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:            # as in ``undress`` (cards 348 and 354)
+    if shakes_by(seen, t)[0]:                                           # as in ``undress`` (cards 348 and 354)
         wait_for_the_arm(u, go, walk, points[1])
         points = points[1:2]
     u.sleeve.release()
@@ -284,11 +299,14 @@ def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5
     out = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
     end = tip + away + [0, 0, high]
     out = beyond * out / np.linalg.norm(out)
-    walk, clear, empty, stands, lifts = Walk(u, t, [end, end + out], speed, feel=feel, back=back), 0, 0, 0, True
-    t.phase = 'pull'
+    walk, clear, empty, stands, lifts = Walk(u, t, [end, end + out], speed, feel=feel, back=back, soft=getattr(t, 'soft', 0)), 0, 0, 0, True
+    t.phase, over_it, quick = 'pull', False, walk.step
     for k in range(steps):
         before, walk.feel = walk.at, feel + float(np.clip(more * (k - after) / 100, 0, 4))
         go(walk.action())
+        over_it, was = u.sleeve.pull() > walk.feel + (halves or np.inf), over_it
+        if over_it and not was:
+            walk.step = max(walk.step / 2, quick / 8)
         stands = stands + 1 if walk.at <= before and u.sleeve.pull() < feel / 2 else 0
         if stands >= 10 and lifts:                                      # the robot does not reach so high, and it is not the cloth that holds it: from here straight on past the finger tips
             walk, lifts = Walk(u, t, [ee() + out], speed, feel=feel, back=back), False
@@ -299,7 +317,7 @@ def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5
     return walk.miss, clear > 0
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None, tail=None, retry=0, most=None, late=None, soon=(), failed=0):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None, tail=None, retry=0, most=None, late=None, soon=(), failed=0, limits=False, sees=None, soft=0, ends=None):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     ``grips``: the hand closes on the edge's nearest piece within this distance of the place between its fingers (m), or on nothing; None: it holds the piece it went for, however far it is (card 414).
@@ -310,10 +328,12 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     ``retry``: so many times it takes the cuff again when the pull ends with the sleeve still on: the hand came to the end of its way, stood still for 2 s, or feels nothing in its fingers for 1 s, or more than ``most`` (N) (card 454).
     ``late``: (n, {numbers of ``slow_pull``}, times): after ``n`` grips that ended like that (``failed``) one long, slow pull that lifts the cuff instead, at most so many times. ``soon``: 'stuck' and 'tail' name the signs of a sleeve
     that sticks after which that pull comes at once, in place of the way round the elbow that they stand for (card 463).
+    Card 472, against single hard presses: ``limits``: the slow-down rule knows the joints' limits (``damped``); ``sees`` (m): what counts as a trembling arm (``shakes_by``); ``soft``: the pulls take so many steps to come to their speed;
+    ``ends``: when the first move ends (``push_down``).
     Returns how far it was behind its goal at the end."""
-    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips, tail=tail, retry=retry, most=most, late=late, soon=soon, failed=failed)
+    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips, tail=tail, retry=retry, most=most, late=late, soon=soon, failed=failed, limits=limits, sees=sees, soft=soft)
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
-    t.room, t.gain = room, gain
+    t.room, t.gain, t.limits, t.sees, t.soft = room, gain, limits, sees, soft
     s, e, w, tip = told_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
     if late and failed >= late[0]:
@@ -325,7 +345,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
             u.sleeve.let_go()
         return miss
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
-        push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both', grips)
+        push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both', grips, ends)
     if heel:                                                            # then bring the cuff's back side down past the tip of the elbow (card 418)
         round_the_elbow(u, t, go, over, above, grips=grips, **heel)
     outer = np.array([0, 0, 1.0])
@@ -354,8 +374,8 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         if walk.done:
             break
     rest(walk, go)
-    swing = np.ptp(np.array(seen[-15:]), axis=0)                        # elbow and wrist
-    shakes = swing[3:].max() > TREMBLES or (moment and swing.max() > TREMBLES)      # with ``moment`` it also sees an elbow that swings while the wrist stays
+    either, wrist = shakes_by(seen, t)
+    shakes = wrist or moment and either                                 # with ``moment`` it also sees an elbow that swings while the wrist stays
     if moment and shakes:                                               # it closes the hand at the right moment of the swing: else the next swing drives the arm into the held edge (card 348)
         wait_for_the_arm(u, go, walk, points[len(points) // 2])
     if pinch == 'tremor' and shakes:      # it sees the wrist move: only one point, as between two finger tips
@@ -379,7 +399,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     if around:                                                          # first straight away from the upper arm, so that the cuff's underside comes round the elbow; along the forearm alone it slides up a strongly bent arm
         off = along - (along @ ua) * ua
         pts = [ee() + around * off / np.linalg.norm(off), *pts]
-    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
+    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back, soft=soft), 0
     def let_go():
         u.sleeve.let_go()
         t.phase = 'down'
