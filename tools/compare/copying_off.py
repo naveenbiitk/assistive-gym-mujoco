@@ -1,7 +1,7 @@
 """Sleeve off, learned by copying our script, with everything else as in learning by trial and error (card 455): PPO's network, its senses, its slow-down rule (rl_off.py).
 
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.copying_off --out RUNS/0 --people 570000-571499 --workers 8         # the script drives and is written down
-    python -m tools.compare.copying fit --runs RUNS/0 --out copy_0.npz --seed 0                                                            # needs torch, no simulation
+    python -m tools.compare.copying fit --fingers --runs RUNS/0 --out copy_0.npz --seed 0                                                          # needs torch, no simulation
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve off" --step 0.005 --methods "script;through=1|slow=0.03;copy=copy_0.npz|slow=0.03" --people 446000-446099 --out rows.csv
 
 The script says where its hand would go, when it closes or opens its fingers and where between them it wants the edge; the hand of the network does it. So what is written down is what the network will

@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 05:29:42 -0500",
+  "commit": "cf731455526243ba9ad9acd3dac48f410acaf83f",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "script|slow=0.03;rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03;copy=/home/naveenb/research/data/card455/copied_fingers0.npz|slow=0.03;copy=/home/naveenb/research/data/card455/copied_fingers1.npz|slow=0.03;copy=/home/naveenb/research/data/card455/copied_fingers2.npz|slow=0.03",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
