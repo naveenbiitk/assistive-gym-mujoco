@@ -36,3 +36,35 @@ def test_the_scene_has_the_skin_and_the_arm_that_were_drawn(monkeypatch):
         env.step(np.zeros(3))
     env.forget()
     assert bends['limits=0.5'] > 100 > 95 > bends['']
+
+
+def test_the_memory_holds_the_five_moments_before_and_starts_empty(monkeypatch, tmp_path):
+    from assistive_mujoco.envs.agents.sleeve import Sleeve
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    monkeypatch.setattr(Sleeve, 'FRICTION', Sleeve.FRICTION)
+    monkeypatch.setenv('ASSISTIVE_RL_MIXED', '1')
+    monkeypatch.setenv('ASSISTIVE_ARM', '')
+    monkeypatch.setenv('ASSISTIVE_RL_MEMORY', '')
+    assert rl.see() == 62
+    monkeypatch.setenv('ASSISTIVE_RL_MEMORY', '1')
+    assert rl.see() == 137
+    now = lambda x: np.concatenate([x[9:18], x[48:51], x[52:55]])                                       # noqa: E731  the same 15 numbers among those of this moment
+    env, rng = rl.SleeveOn(1), np.random.default_rng(0)
+    w = dict(mean=np.zeros(137), std=np.ones(137), w0=rng.normal(size=(8, 137)), b0=np.zeros(8), w1=np.eye(8), b1=np.zeros(8), w2=rng.normal(size=(3, 8)), b2=np.zeros(3))
+    np.savez(tmp_path / 'net.npz', **w)
+    for person in range(2):
+        seen = [env.reset()[0]]
+        assert env.observation_space.shape == seen[0].shape == (137,)
+        assert (seen[0][62:].reshape(5, 15) == now(seen[0])).all()                                      # nothing is left of the person before
+        used = rl.Policy(str(tmp_path / 'net.npz'), env.u, env.first + 1000 * env.number + env.n - 1, env.way, env.robot)      # in use the network sees the same as while it learned
+        for k in range(8):
+            assert np.allclose(used.senses.see(), seen[-1], atol=1e-6)
+            act = rng.uniform(-1, 1, 3)
+            x, _, over, out, _ = env.step(act)
+            used.senses.act, used.senses.force = env.senses.act, env.senses.force
+            seen.append(x)
+            assert not (over or out)
+        for k in range(1, 9):
+            assert (seen[k][62:].reshape(5, 15) == [now(seen[max(k - 1 - j, 0)]) for j in range(5)]).all()
+        assert np.abs(np.diff([now(x) for x in seen], axis=0)).max(axis=0)[:12].min() > 0                  # these numbers do change
+    env.forget()

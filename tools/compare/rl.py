@@ -7,7 +7,8 @@ Started again with the same --out it goes on from the last saved state. The work
 
 Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
 
-Card 468: --mixed draws the skin (dry, moist or between) and the arm (usual or straighter) anew after every 12 people; the network is not told.
+Card 468: --mixed draws the skin (dry, moist or between) and the arm (usual or straighter) anew after every 12 people; the network is not told. --memory lets it also see the five
+moments before, so that it can feel how the cloth slides.
 
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
@@ -31,7 +32,7 @@ from tools.compare.sleeve import start                                          
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 from tools.tuned_script.run import HAND, teacher_with                                                    # noqa: E402
 
-FAR, UP, PEOPLE, AGAIN, MOIST = 0.06, 0.65, 470000, 6, 0.65
+FAR, UP, PEOPLE, AGAIN, MOIST, BEFORE, MOMENT = 0.06, 0.65, 470000, 6, 0.65, 5, 15
 
 
 def real():
@@ -57,7 +58,7 @@ def strain(f):
 
 def see():
     """How many numbers it gets."""
-    return 63 if real() else 62
+    return (63 if real() else 62) + (BEFORE * MOMENT if os.environ.get('ASSISTIVE_RL_MEMORY') else 0)
 
 
 def task():
@@ -71,7 +72,8 @@ def task():
 class Senses:
     """All from the robot's hand, in the room's directions: the arm as told, the sleeve, the hand's direction, how all this moved, the force, the time, which robot."""
 
-    def __init__(self, u, robot, wrong, thick=False):
+    def __init__(self, u, robot, wrong, thick=False, memory=False):
+        self.memory, self.before = memory, None                         # card 468: the last BEFORE moments, the latest first; a new person starts with an empty memory
         self.thick = thick                                              # card 417: it is told how thick the upper arm is, as the script is
         self.u, self.wrong, self.robot, self.hang, self.last, self.act, self.force = u, wrong, [float(r == robot) for r in ROBOTS], None, None, np.zeros(3), 0.0
 
@@ -93,7 +95,13 @@ class Senses:
         now = np.concatenate([*[a - ee for a in arm], opening - ee, middle - ee, self.hang, R.reshape(3, 3)[:, :2].T.ravel()])
         move = now - self.last if self.last is not None else np.zeros_like(now)
         self.last, self.ring = now, ring_up(u)[0]
-        return np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
+        x = np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
+        if not self.memory:
+            return x
+        moment = np.concatenate([now[9:18], self.act, [up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10]]).astype(np.float32)      # opening, middle and usual lag seen from the hand, the order, how far, the force
+        self.before = [moment] * BEFORE if self.before is None else self.before
+        x, self.before = np.concatenate([x, *self.before]), [moment, *self.before[:-1]]
+        return x
 
 
 class Hand:
@@ -147,7 +155,7 @@ class SleeveOn(gym.Env):
         if again:
             e = np.random.default_rng([417, person, again]).normal(size=3)
             self.hand.t.wrong = np.linalg.norm(self.hand.t.wrong) * e / np.linalg.norm(e)
-        self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real())
+        self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real(), bool(os.environ.get('ASSISTIVE_RL_MEMORY')))
         self.hand.t.slow, self.u.told_wrong = float(os.environ.get('ASSISTIVE_RL_SLOW') or 0) or None, self.hand.t.wrong if real() else None
         obs = self.senses.see()
         self.at, self.peak = self.along(), 0.0
@@ -241,7 +249,8 @@ class Policy:
             self._seen[path] = dict(np.load(path))
         self.w, self.hand, self.u = self._seen[path], Hand(u, person, way), u
         self.hand.t.slow = float(slow) if slow else None
-        self.senses = Senses(u, robot, self.hand.t.wrong, len(self.w['mean']) == 63)
+        n = len(self.w['mean'])
+        self.senses = Senses(u, robot, self.hand.t.wrong, n in (63, 63 + BEFORE * MOMENT), n > 63)
 
     def action(self):
         x = self.senses.see()
@@ -269,12 +278,13 @@ def main():
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
     a.add_argument('--mixed', action='store_true', help='card 468, sleeve on: skin and arm are drawn anew after every 12 people')
+    a.add_argument('--memory', action='store_true', help='card 468, sleeve on: it also sees the five moments before')
     a = a.parse_args()
-    assert not a.mixed or a.task == 'sleeve on', 'made for sleeve on'
+    assert not (a.mixed or a.memory) or a.task == 'sleeve on', 'made for sleeve on'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
-    os.environ['ASSISTIVE_RL_MIXED'] = '1' if a.mixed else ''
+    os.environ['ASSISTIVE_RL_MIXED'], os.environ['ASSISTIVE_RL_MEMORY'] = '1' if a.mixed else '', '1' if a.memory else ''
     scene, sees, does = task()
     import multiprocessing as mp
     if a.python:
