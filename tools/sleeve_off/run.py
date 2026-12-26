@@ -206,23 +206,23 @@ def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, mo
         go(walk.action())
 
 
-def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, speed=0.5, feel=None, back=0.0, past=-0.02, grips=None):
+def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, speed=0.5, feel=None, back=0.0, past=-0.02, grips=None, edge='cuff'):
     """The hand takes the cuff at its side away from the trunk, a little behind, and brings it straight on along the upper arm until it is ``drop`` past the elbow,
     then ``ahead`` along the forearm, and lets go. Else the cuff's back side stays hooked behind the elbow while its top is pulled along the forearm. Nothing to do if the
-    back side is already past the elbow (``past``, m along the upper arm)."""
+    back side is already past the elbow (``past``, m along the upper arm). ``edge='top'``: the same with the shoulder end, which then pushes the whole sleeve round the elbow, slack, onto the forearm (card 454)."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = told_line(u)
     ua, along = (s - e) / np.linalg.norm(s - e), (tip - e) / np.linalg.norm(tip - e)
-    cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:] - e
+    cuff = (u.sleeve.positions()[-u.sleeve.N_AROUND:] if edge == 'cuff' else u.sleeve.positions()[:u.sleeve.N_AROUND]) - e
     front = along - (along @ ua) * ua                                    # in the plane of the arm, square to the upper arm: the elbow's inside
     front = front / np.linalg.norm(front)
-    if cuff[int(np.argmin(cuff @ front))] @ ua < past and (cuff @ along).min() > -0.03:
+    if edge == 'cuff' and cuff[int(np.argmin(cuff @ front))] @ ua < past and (cuff @ along).min() > -0.03:
         return
     outer = np.cross(ua, along)
     outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
     side = outer - behind * front
     side = side / np.linalg.norm(side)
-    points = u.sleeve.points('cuff', side)
+    points = u.sleeve.points(edge, side)
     held = lambda: u.sleeve.positions()[points[len(points) // 2]]                                        # noqa: E731
     goal = held() + above * side
     line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
@@ -249,14 +249,17 @@ def round_the_elbow(u, t, go, over, above, behind=0.5, drop=0.08, ahead=0.05, sp
             break
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None, tail=None, retry=0, most=None):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     ``grips``: the hand closes on the edge's nearest piece within this distance of the place between its fingers (m), or on nothing; None: it holds the piece it went for, however far it is (card 414).
     ``stuck``: (N, {numbers of ``round_the_elbow``}): when the hand feels more pull than this for 3 steps with the sleeve's last quarter not past the elbow yet, it lets go, brings the cuff's back side round the elbow and
     takes the cuff again. On moist skin the cloth sticks there; nobody tells the robot which skin it is (card 432).
+    ``tail``: (N, {numbers of ``round_the_elbow``}[, times]): the same with the shoulder end: when the hand feels more than this while part of the sleeve is still round the elbow, it brings the shoulder end round the elbow and
+    takes the cuff again. The cuff's pull stretches the sleeve tight over the elbow; the shoulder end pushes it over, slack (card 454).
+    ``retry``: so many times it takes the cuff again when the pull ends with the sleeve still on: the hand came to the end of its way, stood still for 2 s, or feels nothing in its fingers for 1 s, or more than ``most`` (N) (card 454).
     Returns how far it was behind its goal at the end."""
-    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips)
+    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips, tail=tail, retry=retry, most=most)
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     t.room, t.gain = room, gain
     s, e, w, tip = told_line(u)
@@ -317,22 +320,38 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
         off = along - (along @ ua) * ua
         pts = [ee() + around * off / np.linalg.norm(off), *pts]
     walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
-    t.phase, tight = 'pull', 0
+    def let_go():
+        u.sleeve.let_go()
+        t.phase = 'down'
+        back = Walk(u, t, [ee() + over * outer, ee() + over * outer + [0, 0, over]])
+        for _ in range(20):
+            go(back.action())
+            if back.done:
+                break
+
+    t.phase, tight, hard, empty, stands, at = 'pull', 0, 0, 0, 0, -1.0
     for k in range(STEPS):
         go(walk.action())
         if stuck:
             tight = tight + 1 if u.sleeve.pull() > stuck[0] else 0
             s, e, w, tip = told_line(u)
             if tight >= 3 and ((u.sleeve.positions()[-3 * u.sleeve.N_AROUND:] - e) @ (tip - e)).min() < 0:      # the last three rings: past the elbow it is only the way off the forearm
-                u.sleeve.let_go()
-                t.phase = 'down'
-                back = Walk(u, t, [ee() + over * outer, ee() + over * outer + [0, 0, over]])
-                for _ in range(20):
-                    go(back.action())
-                    if back.done:
-                        break
+                let_go()
                 return undress(u, t, go, **again, heel=stuck[1])
+        if tail:
+            hard = hard + 1 if u.sleeve.pull() > tail[0] else 0
+            s, e, w, tip = told_line(u)
+            if hard >= 3 and ((u.sleeve.positions()[:u.sleeve.N_AROUND] - e) @ (along - ua)).min() < 0:      # part of the shoulder end is still on the upper arm's side of the elbow, however far it is bent
+                let_go()
+                round_the_elbow(u, t, go, over, above, grips=grips, edge='top', **tail[1])
+                left = tail[2] - 1 if len(tail) > 2 else 0
+                return undress(u, t, go, **dict(again, tail=(tail[0], tail[1], left) if left > 0 else None))
         clear = clear + 1 if seems_on(u) == 0 else 0                    # it sees that the arm is out of the sleeve, and goes on for a second
+        if retry:
+            empty, stands, at = empty + 1 if u.sleeve.pull() < 0.05 else 0, stands + 1 if walk.at <= at else 0, max(at, walk.at)
+            if clear == 0 and (walk.done or empty >= 10 or stands >= 20 or k == STEPS - 1 or most and u.sleeve.pull() > most):
+                let_go()
+                return undress(u, t, go, **dict(again, retry=retry - 1))
         if walk.done or clear > 10:
             break
     return walk.miss

@@ -60,3 +60,18 @@ def test_a_sleeve_that_sticks_at_the_elbow_is_brought_round_it(monkeypatch):
     monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
     old, new = (one(('sleeve off', 'Panda', 'low', m + '|slow=0.03', 585028)) for m in ('script', 'script, both skins'))
     assert not old['good'] and new['good']
+
+
+def test_the_shoulder_end_goes_round_the_elbow_too(monkeypatch):
+    """Card 454, the Panda and an arm that hangs low (used person 598408), moist skin: the cuff alone pulls the sleeve tight over the elbow and presses over 10 N; with the shoulder end brought round first it does not."""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.compare.others import split
+    from tools.compare.run import one
+    from tools.sleeve_off.grip import TwoGripSleeve
+    for k, v in dict(ASSISTIVE_FRICTION='true', ASSISTIVE_MORE='|friction=0.65', ASSISTIVE_START='', ASSISTIVE_STEP='').items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(TwoGripSleeve, 'SKIN', None)
+    monkeypatch.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
+    assert 'friction' not in split('sleeve off', 'script, both ends')[2]
+    old, new = (one(('sleeve off', 'Panda', 'low', m + '|slow=0.03', 598408)) for m in ('script, both skins', 'script, both ends'))
+    assert not old['good'] and new['good']
