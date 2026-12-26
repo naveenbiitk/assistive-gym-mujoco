@@ -144,7 +144,7 @@ def main():
     a.add_argument('--scene', default='', choices=('', 'final'), help='bib, blanket, towel: the scene as cards 415 and 424 left it, for every method (others.FINAL)')
     a.add_argument('--more', default='', help="bib, blanket, towel: put behind the text of every way, e.g. 'density=0.2'; sleeve on: 'wrong=0.04', every method is told the arm this far off (m), from the same start; or 'arm=tremor=2', 'arm=weak=0.25', 'arm=limits=0.5', 'arm=healthy=1', the same people with another arm; 'arm=gives=held', 'arm=gives=weak', 'arm=gives=relaxed': a healthy arm that gives way when the cloth pulls (gives_way.py)")
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01 (bib 0.005); a check, not for comparisons')
-    a.add_argument('--conds', default='', help='towel: only these parts of the body')
+    a.add_argument('--conds', default='', help='towel: only these parts of the body; sleeve on: only these kinds of person')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a.add_argument('--plan', help='the file that says what runs (plan.py); needs --part')
@@ -178,7 +178,8 @@ def main():
         from tools.compare.gives_way import KINDS
         assert a.more[10:] in KINDS, a.more
         os.environ['ASSISTIVE_GIVES'], os.environ['ASSISTIVE_ARM'] = a.more[10:], 'healthy=1'
-    J = [[j for j in some if not a.conds or j[2] in a.conds.split(';')] for some in jobs_of(a.task, methods, people)]
+    J = [[j for j in some if not a.conds or j[1 if a.task == 'sleeve on' else 2] in a.conds.split(';')] for some in jobs_of(a.task, methods, people)]
+    plan.need(any(J), 'nothing to run: nobody of these people has %r' % a.conds) if a.conds else None
     n = 2 if a.task == 'sleeve on' else 3                               # where a job names its method; the towel's condition stands before it
     key = lambda j: key_of(a.task, j[n], j[2] if a.task != 'sleeve on' else '', j[-1])                    # noqa: E731
     of_row = lambda r: key_of(r['task'], r['method'], r['cond'], r['person'])                             # noqa: E731
