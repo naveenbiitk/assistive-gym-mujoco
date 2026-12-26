@@ -74,6 +74,9 @@ def method(name, u, way, person, robot=''):
     if name.startswith(('rl=', 'copy=')):                               # the same network and senses; copy: it learned from the script instead of by trial and error (card 444)
         from tools.compare.rl import Policy
         return Policy(name.partition('=')[2], u, person, way, robot)
+    if name.startswith('diffusion='):                                   # the same runs, senses and hand as copy= (card 393)
+        from tools.compare.diffusion import Diffusion
+        return Diffusion(name.partition('=')[2], u, person, way, robot)
     if name.startswith('foresee='):
         from tools.foresee.method import Foresee                        # card 391
         return Foresee(name[8:], u, way, person)
