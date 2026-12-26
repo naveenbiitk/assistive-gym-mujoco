@@ -42,6 +42,34 @@ MuJoCo 4.2.0, physics step 0.005 s, true friction, five robots, six postures and
 - Harder than 15 N: usual 1 of 300 (PPO 2, 1, 5), real 7 (PPO 22).
 - No starting posture was found for two people (usual) and one (real); they count as misses for every method.
 
+## How much is the path, how much is going back and pulling again (card 481)
+
+**The path is most of the gain on the usual body, half of it on real US sizes.** `way` has two things the old script has not: PPO's path, and the rule to go 8 cm back and pull again when the cloth has held the hand with more than 8 N for a second. `way|retry=0` drives the same path and never goes back; it only waits while the cloth holds.
+
+Laptop, MuJoCo 4.2.0, 0.005 s, true friction, dry skin, slow-down rule for all. The people are those of the tests above and of card 445 (used before: this explains a result, it is no new test), 300 for each body, good at 10 / 15 N:
+
+| | usual body (594000 to 594299) | real sizes, repaired body (599000 to 599299) |
+|---|---|---|
+| old script | 70 / 70 % (209, 210) | 33 / 33 % (100, 100) |
+| the path alone (`way\|retry=0`) | **88 / 90 %** (263, 269) | **49 / 56 %** (146, 168) |
+| path and pulling again (`way`) | 91 / 94 % (273, 281) | 67 / 77 % (201, 230) |
+
+| points, 95 % interval over people (factor 1.96, as in the final analysis) | usual, 10 N | usual, 15 N | real, 10 N | real, 15 N |
+|---|---|---|---|---|
+| **the path** | **+18.0 (12.9 to 23.1)** | +19.7 (14.6 to 24.7) | +15.3 (9.9 to 20.8) | +22.7 (17.4 to 27.9) |
+| **pulling again** | +3.3 (1.3 to 5.4) | +4.0 (1.8 to 6.2) | **+18.3 (13.9 to 22.8)** | +20.7 (15.8 to 25.5) |
+| both | +21.3 (16.2 to 26.5) | +23.7 (18.7 to 28.7) | +33.7 (27.6 to 39.8) | +43.3 (37.6 to 49.0) |
+
+- **By the rule fixed on the card** (interval of the path above 0 at 10 N on the usual body, and more than half of the 21 points) the paper may say both: PPO's path improves the script, and most of the gain there is the path.
+- **Pulling again loses almost nobody at 10 N:** 0 of 300 people on the usual body and 1 of 300 on real sizes; it helps 10 and 56. For 267 people on the usual body and 156 on real sizes the largest force and the height of the sleeve are the same with and without it.
+- **It does not press harder on the whole,** but it can: on real sizes 8 people are over 10 N only with it and 9 only without it; over 15 N 3 only with it, nobody only without it.
+- **Where the path helps on the usual body:** the elbow that bends during the pull (17 to 47 of 50) and the arm that hangs low (16 to 34 of 50); on the easy arms both scripts are good already.
+- "Path" means the path as it is driven: up to 20 cm/s, waiting while the cloth holds with more than 8 N. The old script is slower. Path and speed are not measured apart.
+- Before each body `way` did ten people again and gave its stored rows. No starting posture was found for two people on the usual body; they count as misses for all three.
+- Codex (gpt-6.3-astra) counted all of it again from the rows and read the code: `retry=0` switches off the going back and nothing else.
+
+Rows: `results/by_way/path_alone/`, `results/by_way/test_usual.csv`, `results/by_way/straighter/test_real_repaired_body.csv`.
+
 ## What this does not say
 
 - That script and PPO are equal: only that the difference on the usual body is within five points.
