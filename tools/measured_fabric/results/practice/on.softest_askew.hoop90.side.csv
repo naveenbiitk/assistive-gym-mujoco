@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"softest askew,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.65,6.58,6.58,0.0,300,116,male,43.0,,15.9
+on,"softest askew,hoop=90,side",around,446000,Baxter,posture-,1,0,0.158,1.66,1.66,0.0,300,110,male,43.0,,18.2
+on,"softest askew,hoop=90,side",around,446015,Baxter,small,1,1,0.665,0.64,0.64,0.0,300,98,male,38.7,,18.7
+on,"softest askew,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.683,1.62,1.62,0.0,300,56,female,35.5,,14.0
+on,"softest askew,hoop=90,side",around,446011,Jaco,nominal,1,1,0.655,2.51,2.51,0.0,300,120,male,43.0,,12.1
+on,"softest askew,hoop=90,side",around,446001,Jaco,posture-,1,1,0.656,3.57,3.57,0.0,300,99,male,43.0,,14.8
+on,"softest askew,hoop=90,side",around,446010,Baxter,nominal,1,1,0.685,1.26,1.26,0.0,300,120,male,43.0,,35.9
+on,"softest askew,hoop=90,side",around,446016,Jaco,small,1,1,0.671,2.46,2.46,0.0,300,104,female,31.9,,11.2
+on,"softest askew,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.676,1.66,1.66,0.0,300,86,female,35.5,,15.3
+on,"softest askew,hoop=90,side",around,446012,PR2,nominal,1,1,0.675,1.54,1.54,0.0,300,80,female,35.5,,14.3
+on,"softest askew,hoop=90,side",around,446002,PR2,posture-,1,1,0.66,2.4,2.4,0.0,300,86,female,35.5,,13.2
+on,"softest askew,hoop=90,side",around,446017,PR2,small,1,1,0.65,0.68,0.68,0.0,300,86,female,31.9,,13.4
+on,"softest askew,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.67,3.51,3.51,0.0,300,74,male,43.0,,15.6
+on,"softest askew,hoop=90,side",around,446003,Panda,posture-,1,1,0.659,2.86,2.86,0.0,300,89,female,35.5,,18.7
+on,"softest askew,hoop=90,side",around,446018,Panda,small,1,1,0.668,2.16,2.16,0.0,300,208,male,38.7,,15.6
+on,"softest askew,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.653,4.45,4.45,0.0,300,122,male,43.0,,12.2
+on,"softest askew,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.665,4.06,4.06,0.0,300,108,female,35.5,,14.0
+on,"softest askew,hoop=90,side",around,446013,Panda,nominal,1,1,0.689,7.01,7.01,0.0,300,125,male,43.0,,44.8
+on,"softest askew,hoop=90,side",around,446019,Sawyer,small,1,1,0.685,4.12,4.12,0.0,300,128,male,38.7,,14.0
+on,"softest askew,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.65,2.61,2.61,0.0,300,151,male,43.0,,36.7

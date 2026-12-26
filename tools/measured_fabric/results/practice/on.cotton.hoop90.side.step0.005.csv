@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"cotton,hoop=90,side,step=0.005",around,446015,Baxter,small,1,1,0.669,5.49,5.49,0.0,300,100,male,38.7,,25.3
+on,"cotton,hoop=90,side,step=0.005",around,446005,Baxter,elbow bends mid-pull,1,1,0.657,5.7,5.7,0.0,300,122,male,43.0,,27.3
+on,"cotton,hoop=90,side,step=0.005",around,446000,Baxter,posture-,1,0,0.232,5.57,5.57,0.0,300,221,male,43.0,,29.6
+on,"cotton,hoop=90,side,step=0.005",around,446010,Baxter,nominal,1,1,0.638,1.78,1.78,0.0,300,122,male,43.0,,40.6
+on,"cotton,hoop=90,side,step=0.005",around,446006,Jaco,elbow bends mid-pull,1,1,0.665,1.37,1.37,0.0,300,96,female,35.5,,21.2
+on,"cotton,hoop=90,side,step=0.005",around,446011,Jaco,nominal,1,1,0.674,7.33,7.33,0.0,300,122,male,43.0,,31.7
+on,"cotton,hoop=90,side,step=0.005",around,446001,Jaco,posture-,1,1,0.662,2.81,2.81,0.0,300,103,male,43.0,,31.2
+on,"cotton,hoop=90,side,step=0.005",around,446016,Jaco,small,1,1,0.671,4.46,4.46,0.0,300,105,female,31.9,,23.1
+on,"cotton,hoop=90,side,step=0.005",around,446007,PR2,elbow bends mid-pull,1,1,0.677,3.26,3.26,0.0,300,85,female,35.5,,20.4
+on,"cotton,hoop=90,side,step=0.005",around,446012,PR2,nominal,1,1,0.681,4.42,4.42,0.0,300,136,female,35.5,,22.6
+on,"cotton,hoop=90,side,step=0.005",around,446002,PR2,posture-,1,1,0.657,3.13,3.13,0.0,300,83,female,35.5,,24.6
+on,"cotton,hoop=90,side,step=0.005",around,446017,PR2,small,1,1,0.655,2.02,2.02,0.0,300,98,female,31.9,,22.2
+on,"cotton,hoop=90,side,step=0.005",around,446008,Panda,elbow bends mid-pull,1,1,0.653,3.65,3.65,0.0,300,74,male,43.0,,30.3
+on,"cotton,hoop=90,side,step=0.005",around,446018,Panda,small,1,1,0.66,4.82,4.82,0.0,300,121,male,38.7,,28.1
+on,"cotton,hoop=90,side,step=0.005",around,446003,Panda,posture-,1,1,0.654,3.72,3.72,0.0,300,101,female,35.5,,32.5
+on,"cotton,hoop=90,side,step=0.005",around,446014,Sawyer,nominal,1,1,0.655,2.69,2.69,0.0,300,121,male,43.0,,20.2
+on,"cotton,hoop=90,side,step=0.005",around,446013,Panda,nominal,1,1,0.673,3.85,3.85,0.0,300,100,male,43.0,,54.0
+on,"cotton,hoop=90,side,step=0.005",around,446004,Sawyer,posture-,1,1,0.657,5.02,5.02,0.0,300,108,female,35.5,,27.7
+on,"cotton,hoop=90,side,step=0.005",around,446009,Sawyer,elbow bends mid-pull,1,1,0.641,9.05,9.05,0.0,300,257,male,43.0,,53.4
+on,"cotton,hoop=90,side,step=0.005",around,446019,Sawyer,small,1,1,0.656,2.7,2.7,0.0,300,93,male,38.7,,26.0

@@ -56,7 +56,7 @@ class TwoGripSleeve(Sleeve):
         ``pinch`` only that point, as between two finger tips."""
         first, n = 0 if edge == 'top' else len(self.vertices) - self.N_AROUND, self.N_AROUND
         j = int(np.argmax(self.positions()[first:first + n] @ np.asarray(direction)))
-        return [first + (j + i) % n for i in ((0,) if pinch else (-1, 0, 1))]
+        return [first + (j + i) % n for i in ((0,) if pinch else range(-self.NEAR, self.NEAR + 1))]
 
     def hold(self, points, gripper):
         d, m, p = self.sim.data, self.sim.model, self.positions()

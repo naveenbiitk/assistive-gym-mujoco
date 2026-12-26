@@ -1,0 +1,31 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+off,usual,script,446025,Baxter,low,1,1,0,8.4,8.4,0.0,261,0.691,,,,13.9
+off,usual,script,446015,Baxter,bent and low,1,1,0,3.11,3.11,0.0,293,0.676,,,,17.7
+off,usual,script,446005,Baxter,low,1,1,0,3.38,3.38,0.0,324,0.8,,,,23.8
+off,usual,script,446020,Baxter,same,1,1,0,2.39,2.39,0.0,252,0.705,,,,10.4
+off,usual,script,446000,Baxter,same,0,1,0,0.26,0.26,0.0,410,0.0,,,,15.1
+off,usual,script,446010,Baxter,bent,1,1,0,9.44,9.44,0.0,336,0.749,,,,29.3
+off,usual,script,446011,Jaco,bent,1,1,0,2.49,2.49,0.0,264,0.679,,,,9.8
+off,usual,script,446006,Jaco,low,1,1,0,8.07,8.07,0.0,260,0.665,,,,9.6
+off,usual,script,446016,Jaco,bent and low,1,1,0,9.92,9.92,0.0,276,0.673,,,,11.4
+off,usual,script,446001,Jaco,same,1,1,0,6.27,1.07,5.98,249,0.672,,,,8.8
+off,usual,script,446026,Jaco,low,1,0,0,52.01,1.87,51.65,266,0.828,,,,16.5
+off,usual,script,446012,PR2,bent,1,1,0,0.96,0.96,0.0,227,0.755,,,,11.3
+off,usual,script,446017,PR2,bent and low,1,1,0,1.52,1.52,0.0,232,0.685,,,,8.8
+off,usual,script,446021,Jaco,same,1,1,0,5.47,5.47,0.0,227,0.73,,,,14.5
+off,usual,script,446007,PR2,low,1,1,0,8.82,8.82,0.0,262,0.676,,,,10.4
+off,usual,script,446002,PR2,same,1,1,0,2.73,2.73,0.0,255,0.674,,,,10.0
+off,usual,script,446027,PR2,low,1,1,0,1.52,1.52,0.0,259,0.679,,,,10.6
+off,usual,script,446022,PR2,same,1,1,0,2.76,2.76,0.0,270,0.739,,,,10.1
+off,usual,script,446008,Panda,low,1,1,0,1.24,1.24,0.0,257,0.657,,,,10.0
+off,usual,script,446013,Panda,bent,1,0,0,28.02,12.48,27.58,355,0.768,,,,17.7
+off,usual,script,446028,Panda,low,1,1,0,3.46,3.46,0.0,261,0.488,,,,13.9
+off,usual,script,446018,Panda,bent and low,0,1,0,6.62,6.62,0.0,268,0.338,,,,16.7
+off,usual,script,446003,Panda,same,1,1,0,2.7,2.7,0.0,270,0.77,,,,8.5
+off,usual,script,446023,Panda,same,1,1,0,0.83,0.83,0.0,235,0.669,,,,8.9
+off,usual,script,446019,Sawyer,bent and low,1,1,0,9.04,9.04,0.0,275,0.496,,,,17.3
+off,usual,script,446014,Sawyer,bent,1,1,0,2.16,2.16,0.0,301,0.745,,,,18.1
+off,usual,script,446009,Sawyer,low,1,1,0,6.76,6.76,0.0,296,0.58,,,,16.6
+off,usual,script,446029,Sawyer,low,1,1,0,1.24,1.24,0.0,256,0.572,,,,14.5
+off,usual,script,446024,Sawyer,same,1,1,0,2.67,2.67,0.0,271,0.769,,,,12.8
+off,usual,script,446004,Sawyer,same,1,1,0,3.04,3.04,0.0,266,0.678,,,,14.0

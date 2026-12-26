@@ -21,6 +21,7 @@ models that sleeve alone, as a truncated cone about the size of the gown's left 
 The geometry is generated here, not in ``envs/assets``: it is a few numbers, and the tests read
 them. A flex is not a geom, so contacts are read with :meth:`core.sim.Simulator.flex_contacts`.
 """
+import os
 from typing import Iterable, Optional
 
 import numpy as np
@@ -50,6 +51,29 @@ def tube_mesh(n_around: int, n_along: int, length: float, base_radius: float, cu
             c, d = a + n_around, b + n_around
             triangles += [[a, b, c], [b, d, c]] if i % 2 == 0 else [[a, b, d], [a, d, c]]
     return np.array(vertices), np.array(triangles)
+
+
+def straight_tube_mesh(n_around: int, n_along: int, length: float, base_radius: float, cuff_radius: float):
+    """The same cone with its edges along the threads (card #408): no ring is turned, so one thread runs around and the
+    other along the sleeve, and each square between them has one diagonal, the direction changing from square to square."""
+    s = np.repeat(np.arange(n_along) / (n_along - 1), n_around)
+    a = np.tile(2 * np.pi * np.arange(n_around) / n_around, n_along)
+    radius = base_radius + (cuff_radius - base_radius) * s
+    triangles = []
+    for i in range(n_along - 1):
+        for j in range(n_around):
+            a0, b0 = i * n_around + j, i * n_around + (j + 1) % n_around
+            c0, d0 = a0 + n_around, b0 + n_around
+            triangles += [[a0, b0, c0], [b0, d0, c0]] if (i + j) % 2 == 0 else [[a0, b0, d0], [a0, d0, c0]]
+    return np.array([radius * np.sin(a), -s * length, radius * np.cos(a)]).T, np.array(triangles)
+
+
+def sleeve_setting():
+    """``ASSISTIVE_SLEEVE`` (card #408): '' the usual sleeve; 'cotton' a measured fabric of ``woven.py``; more, with commas between: 'fine=2' twice as many
+    vertices each way, 'hoop=90' held open by a bow that
+    reaches 90 degrees to both sides of the top, 'side' the bow comes from the side, 'friction=0.6' on the person, 'discrete' the usual sleeve with the measured one's integrator and motors."""
+    name, *more = os.environ.get('ASSISTIVE_SLEEVE', 'usual').split(',')
+    return ('' if name in ('', 'usual') else name), dict((m.split('=') + ['1'])[:2] for m in more)
 
 
 class Sleeve(Agent):
@@ -86,13 +110,32 @@ class Sleeve(Agent):
     # beside such an immovable vertex has no give either, and random actions then put much larger
     # cloth forces on the person (migration doc, section 12).
     HOLD_MASS = 0.005
+    MIDDLE = 0                         # the point of the armhole that the gripper has: the top
     RING = 4                           # the ring of the two triangles
     TRIANGLES = ((0, 4, 8), (2, 6, 10))
     REFERENCE = (0.0, 0.0, 3.0)        # where the compiled model has it, clear of everything; reset moves it
 
     def __init__(self):
-        self.vertices, self.elements = tube_mesh(self.N_AROUND, self.N_ALONG, self.LENGTH,
-                                                 self.BASE_RADIUS, self.CUFF_RADIUS)
+        self.fabric, self.more = sleeve_setting()
+        self.FRICTION = float(self.more.get('friction', type(self).FRICTION))
+        self.NEAR = 1                        # neighbours on each side that a hand holds with a point of the edge
+        if self.fabric:                      # another cloth, on a mesh along its threads
+            from .woven import FABRICS
+            n = int(self.more.get('fine', 1))
+            self.NEAR = 2 * n
+            self.AREA_DENSITY = FABRICS[self.fabric]['weight'] * type(self).AREA_DENSITY / Sleeve.AREA_DENSITY
+            self.HELD = tuple(k % (24 * n) for k in range(-self.NEAR, self.NEAR + 1))      # the same 11 cm of the edge
+            if 'hoop' in self.more:                                           # held open by a bow in the gripper, this many degrees to both sides of the top
+                k = round(float(self.more['hoop']) / 360 * 24 * n)
+                self.MIDDLE = 6 * n if 'side' in self.more else 0             # its middle at the side away from the person, or at the top
+                if self.MIDDLE:
+                    self.HOLD_OFFSET = (-0.08, 0.0, 0.0)                      # on a stem of 8 cm, so that the gripper stays clear of the arm
+                self.HELD = tuple(j % (24 * n) for j in range(self.MIDDLE - k, self.MIDDLE + k + 1))
+            self.HOLD_MASS = 3 * type(self).HOLD_MASS / (4 * n + 1)
+            self.N_AROUND, self.N_ALONG, self.RING = 24 * n, 8 * n + 1, 4 * n      # squares of about 2.5 cm
+            self.TRIANGLES = tuple(tuple(2 * n * j for j in t) for t in type(self).TRIANGLES)
+        self.vertices, self.elements = (straight_tube_mesh if self.fabric else tube_mesh)(
+            self.N_AROUND, self.N_ALONG, self.LENGTH, self.BASE_RADIUS, self.CUFF_RADIUS)
         self.held = tuple(self.HELD)          # ring 0: vertex index = index around
         self.free = np.array([k for k in range(len(self.vertices)) if k not in self.held])
         self.triangle_vertices = tuple(np.array([self.RING * self.N_AROUND + j for j in t]) for t in self.TRIANGLES)
@@ -100,8 +143,8 @@ class Sleeve(Agent):
     # ------------------------------------------------------------------ model
     @property
     def top(self) -> np.ndarray:
-        """The point of the sleeve (its own frame) that goes to the end effector: the armhole's top."""
-        return self.vertices[0]
+        """The point of the sleeve (its own frame) that goes to the end effector: the armhole's top, or its side with a bow held from there."""
+        return self.vertices[self.MIDDLE]
 
     def area(self) -> float:
         tri = self.vertices[self.elements]
@@ -153,6 +196,8 @@ class Sleeve(Agent):
                                          objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k], name2=anchor.name)
                 hold.solref = list(self.EDGE_SOLREF)
                 hold.solimp = list(self.EDGE_SOLIMP)
+                if self.fabric:              # tied at the point itself: the default place, 1 m beside it, moves the point when the anchor turns
+                    hold.data = np.zeros(len(hold.data))
         flex.vert = offsets.ravel().tolist()
         flex.selfcollide = int(mujoco.mjtFlexSelf.mjFLEXSELF_NONE)
         flex.contype, flex.conaffinity = 0, CLOTH_CONTACT_BIT
@@ -161,6 +206,20 @@ class Sleeve(Agent):
         flex.friction = [self.FRICTION, 0.005, 0.0001]
         flex.solref = list(self.SOLREF)
         flex.rgba = list(self.RGBA)
+
+        if self.fabric or 'discrete' in self.more:
+            spec.option.integrator = mujoco.mjtIntegrator.mjINT_DISCRETE
+        if self.fabric:
+            from .woven import FABRICS, sheet
+            f, n, wide = dict(FABRICS[self.fabric]), self.N_AROUND, np.pi * (self.BASE_RADIUS + self.CUFF_RADIUS)
+            f['bend'] *= self.BEND_STIFFNESS / Sleeve.BEND_STIFFNESS      # the kind of sleeve that is stiffer against bending stays so
+            around, along = np.meshgrid(np.arange(n + 1) / n * wide, np.arange(self.N_ALONG) / (self.N_ALONG - 1) * self.LENGTH)
+            sheet(flex, f, np.array([around.ravel(), along.ravel()]).T)
+            ring, j = np.divmod(self.elements, n)                        # where the sleeve closes, the first thread's place is also the last one's
+            j = np.where((j == 0) & (j.max(axis=1, keepdims=True) == n - 1), n, j)
+            flex.elemtexcoord = (ring * (n + 1) + j).ravel().tolist()
+            spec.memory = max(spec.memory, 2 ** 28)
+            return self._collide(spec, colliding_bodies)
 
         edges = spec.add_equality(name=self.n('edges'), type=mujoco.mjtEq.mjEQ_FLEX, objtype=mujoco.mjtObj.mjOBJ_FLEX,
                                   name1=flex.name)
@@ -182,6 +241,10 @@ class Sleeve(Agent):
             tendon.wrap_site(site(a))
             tendon.wrap_site(site(b))
 
+        self._collide(spec, colliding_bodies)
+
+    @staticmethod
+    def _collide(spec, colliding_bodies):
         colliding = set(colliding_bodies)
         for body in spec.bodies:
             if body.name in colliding:

@@ -33,7 +33,7 @@ from ..core.transforms import quat_from_euler, to_frame, wxyz_to_xyzw
 from .agents.furniture import WHEELCHAIR_POS, Wheelchair
 from .agents.human import HUMAN_TREMOR_FORCE, HUMAN_TREMOR_GAIN, Human
 from .agents.jaco import Jaco
-from .agents.sleeve import Sleeve
+from .agents.sleeve import Sleeve, sleeve_setting
 from .env import AssistiveMujocoEnv
 from .human_creation import PREFIX as HUMAN_PREFIX, body_name
 from .human_params import DRESSING_POSE, RIGHT_ARM_JOINTS, human_params
@@ -77,8 +77,9 @@ class DressingEnv(AssistiveMujocoEnv):
     sleeve_class = Sleeve
     # half the port's step: MuJoCo holds a constraint's time constant to two steps or more, and the
     # cloth's are 0.02 s. How much this matters for the task is not established (migration doc, 12)
-    TIME_STEP = 0.01
-    N_SUBSTEPS = 10
+    # ``ASSISTIVE_SLEEVE=...,step=0.005``: a finer one, to see whether it matters (card #408)
+    TIME_STEP = float(sleeve_setting()[1].get('step', 0.01))
+    N_SUBSTEPS = round(0.1 / TIME_STEP)
     BULLET_SUBSTEPS = 8                # upstream: numSubSteps=8
     MOTOR_GAIN = 0.01                  # upstream: robot.motor_gains = human.motor_gains = 0.01
 

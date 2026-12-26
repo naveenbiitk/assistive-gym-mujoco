@@ -1,0 +1,31 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,cotton,script,446020,Baxter,large,1,0,0.191,9.54,9.54,0.0,300,115,female,39.1,,20.9
+on,cotton,script,446005,Baxter,elbow bends mid-pull,1,0,0.0,11.51,11.51,0.0,300,89,male,43.0,,23.2
+on,cotton,script,446025,Baxter,posture+,1,0,0.402,12.26,12.26,0.0,300,223,female,35.5,,23.8
+on,cotton,script,446010,Baxter,nominal,1,0,0.0,10.15,10.15,0.0,300,98,male,43.0,,25.1
+on,cotton,script,446000,Baxter,posture-,1,0,0.0,12.19,12.19,0.0,300,75,male,43.0,,17.3
+on,cotton,script,446006,Jaco,elbow bends mid-pull,1,0,0.0,0.65,0.65,0.0,300,14,female,35.5,,16.9
+on,cotton,script,446015,Baxter,small,1,0,0.0,9.25,9.25,0.0,300,101,male,38.7,,21.7
+on,cotton,script,446011,Jaco,nominal,1,0,0.201,9.74,9.74,0.0,300,124,male,43.0,,17.2
+on,cotton,script,446001,Jaco,posture-,1,0,0.0,9.7,9.7,0.0,300,96,male,43.0,,20.8
+on,cotton,script,446016,Jaco,small,1,0,0.0,9.14,9.14,0.0,300,103,female,31.9,,17.1
+on,cotton,script,446021,Jaco,large,1,0,0.142,10.6,10.6,0.0,300,140,male,47.3,,48.8
+on,cotton,script,446026,Jaco,posture+,1,0,0.0,10.46,10.46,0.0,300,108,male,43.0,,36.6
+on,cotton,script,446007,PR2,elbow bends mid-pull,1,0,0.0,9.34,9.34,0.0,300,87,female,35.5,,17.6
+on,cotton,script,446012,PR2,nominal,1,0,0.0,0.46,0.46,0.0,300,25,female,35.5,,16.0
+on,cotton,script,446022,PR2,large,1,0,0.0,10.11,10.11,0.0,300,131,female,39.1,,19.0
+on,cotton,script,446027,PR2,posture+,1,0,0.23,9.68,9.68,0.0,300,133,male,43.0,,22.7
+on,cotton,script,446002,PR2,posture-,1,0,0.0,3.23,3.23,0.0,300,63,female,35.5,,18.2
+on,cotton,script,446017,PR2,small,1,0,0.0,10.43,10.43,0.0,300,122,female,31.9,,18.0
+on,cotton,script,446008,Panda,elbow bends mid-pull,1,0,0.0,12.29,12.29,0.0,300,90,male,43.0,,27.5
+on,cotton,script,446023,Panda,large,1,0,0.245,9.41,9.41,0.0,300,158,female,39.1,,28.8
+on,cotton,script,446028,Panda,posture+,1,0,0.673,29.7,10.09,24.22,300,204,female,35.5,,23.6
+on,cotton,script,446003,Panda,posture-,1,0,0.0,9.2,9.2,0.0,300,103,female,35.5,,27.7
+on,cotton,script,446013,Panda,nominal,1,0,0.267,11.91,11.91,0.0,300,120,male,43.0,,48.6
+on,cotton,script,446018,Panda,small,1,0,0.291,9.46,9.46,0.0,300,258,male,38.7,,22.5
+on,cotton,script,446024,Sawyer,large,1,0,0.245,9.32,9.32,0.0,300,119,female,39.1,,22.0
+on,cotton,script,446009,Sawyer,elbow bends mid-pull,1,0,0.0,14.74,14.74,0.0,300,91,male,43.0,,37.7
+on,cotton,script,446014,Sawyer,nominal,1,0,0.238,9.91,9.91,0.0,300,107,male,43.0,,24.1
+on,cotton,script,446019,Sawyer,small,1,0,0.0,9.36,9.36,0.0,300,101,male,38.7,,19.9
+on,cotton,script,446004,Sawyer,posture-,1,0,0.0,9.33,9.33,0.0,300,104,female,35.5,,20.5
+on,cotton,script,446029,Sawyer,posture+,1,0,0.34,11.59,11.59,0.0,300,274,female,35.5,,42.8

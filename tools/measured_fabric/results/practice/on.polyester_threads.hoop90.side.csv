@@ -1,0 +1,21 @@
+task,sleeve,method,person,robot,cond,counted,good,up,peak_n,cloth_n,robot_n,steps,at,gender,arm_mm,error,seconds
+on,"polyester threads,hoop=90,side",around,446000,Baxter,posture-,1,0,0.152,4.02,4.02,0.0,300,122,male,43.0,,13.8
+on,"polyester threads,hoop=90,side",around,446005,Baxter,elbow bends mid-pull,1,1,0.667,7.36,7.36,0.0,300,122,male,43.0,,14.3
+on,"polyester threads,hoop=90,side",around,446015,Baxter,small,1,1,0.67,6.9,6.9,0.0,300,103,male,38.7,,17.6
+on,"polyester threads,hoop=90,side",around,446010,Baxter,nominal,1,1,0.693,4.32,4.32,0.0,300,98,male,43.0,,26.3
+on,"polyester threads,hoop=90,side",around,446006,Jaco,elbow bends mid-pull,1,1,0.682,2.94,2.94,0.0,300,84,female,35.5,,15.2
+on,"polyester threads,hoop=90,side",around,446001,Jaco,posture-,1,1,0.682,5.36,5.36,0.0,300,105,male,43.0,,16.0
+on,"polyester threads,hoop=90,side",around,446011,Jaco,nominal,1,1,0.658,7.13,7.13,0.0,300,129,male,43.0,,19.3
+on,"polyester threads,hoop=90,side",around,446016,Jaco,small,1,1,0.682,5.45,5.45,0.0,300,107,female,31.9,,15.8
+on,"polyester threads,hoop=90,side",around,446007,PR2,elbow bends mid-pull,1,1,0.655,4.21,4.21,0.0,300,94,female,35.5,,14.6
+on,"polyester threads,hoop=90,side",around,446002,PR2,posture-,1,1,0.689,3.88,3.88,0.0,300,109,female,35.5,,14.9
+on,"polyester threads,hoop=90,side",around,446012,PR2,nominal,1,1,0.657,3.52,3.52,0.0,300,138,female,35.5,,16.1
+on,"polyester threads,hoop=90,side",around,446017,PR2,small,1,1,0.67,1.93,1.93,0.0,300,92,female,31.9,,11.4
+on,"polyester threads,hoop=90,side",around,446008,Panda,elbow bends mid-pull,1,1,0.677,5.73,5.73,0.0,300,83,male,43.0,,14.3
+on,"polyester threads,hoop=90,side",around,446018,Panda,small,1,1,0.661,7.17,7.17,0.0,300,123,male,38.7,,14.6
+on,"polyester threads,hoop=90,side",around,446003,Panda,posture-,1,1,0.677,4.47,4.47,0.0,300,84,female,35.5,,18.9
+on,"polyester threads,hoop=90,side",around,446014,Sawyer,nominal,1,1,0.667,7.13,7.13,0.0,300,121,male,43.0,,12.2
+on,"polyester threads,hoop=90,side",around,446004,Sawyer,posture-,1,1,0.678,3.88,3.88,0.0,300,111,female,35.5,,12.9
+on,"polyester threads,hoop=90,side",around,446013,Panda,nominal,1,1,0.699,5.16,5.16,0.0,300,125,male,43.0,,35.7
+on,"polyester threads,hoop=90,side",around,446009,Sawyer,elbow bends mid-pull,1,1,0.641,7.03,7.03,0.0,300,60,male,43.0,,26.4
+on,"polyester threads,hoop=90,side",around,446019,Sawyer,small,1,1,0.672,7.03,7.03,0.0,300,127,male,38.7,,12.5
