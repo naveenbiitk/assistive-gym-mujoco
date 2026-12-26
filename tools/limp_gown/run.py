@@ -18,7 +18,7 @@ from tools.cotton_gown.run import people, settings                              
 LOCKED = range(500000, 500300)                                                                            # for the paper's final test
 PULL, RAISED = 1.2, 90.0                                                                                  # the shoulder's pull (times the arm's weight), degrees
 FIELDS = ('way', 'person', 'group', 'rest', 'gender', 'height', 'thickness', 'round_cm', 'wide', 'good', 'good15', 'strict', 'strict15', 'held_l', 'held_r', 'mid_l', 'mid_r', 'locked', 'tips_mm', 'magnet', 'low_l', 'low_r', 'hole_l', 'hole_r', 'after_l', 'after_r',
-          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'stages', 'why', 'wall')
+          'peak', 'when', 'what', 'cloth', 'robot', 'alone', 'over10', 'part', 'part_of', 'hold', 'edge', 'traction', 'raised', 'turns', 'tries', 'takes', 'time', 'n_push', 'n_both', 'n_part', 'n_part_of', 'n_part_when', 'n_spot', 'n_strap', 'rest_strap', 'snag', 'stages', 'why', 'wall')
 
 
 def judge(r, most):
@@ -40,7 +40,10 @@ def episode(job, watch=None):
             from tools.limp_gown.robots import Arms as Way
         else:
             from tools.limp_gown.dress import ThreeHands as Way
-        row.update(Way(who, watch, **given).run().row())
+        h = Way(who, watch, **given).run()
+        row.update(h.row())
+        if os.environ.get('TRACES') and hasattr(h, 'counts'):                                             # the force over time, card #442
+            h.counts.save(os.path.join(os.environ['TRACES'], '%s_%d.npz' % (''.join(c if c.isalnum() or c in '.=-_' else '_' for c in way) or 'usual', person)))
     except Exception as err:                                                                              # noqa: BLE001
         if os.environ.get('LOUD'):
             raise
@@ -89,8 +92,9 @@ def main():
             seen = {(r['way'], int(r['person'])) for r in csv.DictReader(f)}
     jobs = [j for n in people(a.people) for w in a.ways.split(';') for j in [(w, n)] if j not in seen]
     from tools.limp_gown.scene import SIZES, threaded
-    for size in SIZES:                                                                                    # the stored hanging gowns, before the workers start
-        threaded(*size)
+    for w in map(settings, a.ways.split(';')):                                                            # the stored hanging gowns, before the workers start
+        for size in SIZES if not w.get('g_wide') else [(w['g_wide'], w.get('g_front') or w['g_wide'])]:
+            threaded(size[0], w.get('g_front') or size[1], w.get('g_cuff', 0.0), w.get('g_slit', 0.0), w.get('g_hook_low', 0.02), w.get('g_scoop', 0))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=1) as pool:
         out = csv.DictWriter(f, FIELDS)
         if f.tell() == 0:

@@ -37,8 +37,8 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0, front=None, gathered=False):
-        self.data, self.front = pattern.make(wide, front), front or wide
+    def __init__(self, fabric='cotton', wide=1.0, front=None, gathered=False, data=None, hook_low=0.02):
+        self.data, self.front = data or pattern.make(wide, front), front or wide
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
         self.mass = np.zeros(len(self.vertices))
@@ -60,7 +60,7 @@ class CottonGown(Gown):
                     d = 0.01 * (i == HOOKED[0])
                     self.on_hook[s][at['%s back %d 6' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.05, -(0.015 + d) * UP[s]])
                     self.on_hook[s][at['%s back %d 3' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.025, -(0.015 + d) * UP[s]])
-                    self.on_hook[s][at['%s seam %d' % (s, i)]] = np.array([0.01, -0.02, -UP[s] * (self.r + OUT + 0.02 + d)])      # the seam at the hoop's lower end: the front between the two sides stays slack
+                    self.on_hook[s][at['%s seam %d' % (s, i)]] = np.array([0.01, -0.02, -UP[s] * (self.r + OUT + hook_low + d)])      # the seam at the hoop's lower end, ``hook_low`` m below it: the front between the two sides stays slack
 
     def corner(self, side):
         return int(self.data['top_' + side][-1])
