@@ -16,6 +16,7 @@ from tools.limp_arm.robots import ARMS, SLIM_ON_FLANGE, Robot
 from tools.limp_arm.scene import TOOL_BIT, norm
 from tools.limp_gown.dress import Light, ThreeHands, Tools
 
+PEDESTAL = 0.18                                             # m, a Sawyer's: how far it reaches round its middle
 BIT = 16                                                     # the iiwa's; the Sawyers have 8 and 16 of their own and look for 8 or 16 of the others
 
 
@@ -86,7 +87,7 @@ class ArmTools(Tools, ArmDresser):
     def __init__(self, h, armway=None, **v):
         self.armway = dict(sawyers.WAY, spare=0.6, worth=1.5, enough=2.35, tries=100, **(armway or {}))
         self.miss, self.near, self.off, self.reached = 0.0, 9.0, 0, True
-        super().__init__(h, **dict(dict(lag=0.08), **v))      # a robot's joints give way more than an ideal hand
+        super().__init__(h, **dict(dict(lag=0.08, gentle=1.5, follow_good=0.0, entry=0.0, least=0.08), **v))      # a robot's joints give way more than an ideal hand
         self.side_of = np.zeros(self.m.ngeom + 1, int)
 
     def chair_points(self):
@@ -107,11 +108,35 @@ class ArmTools(Tools, ArmDresser):
         A.append(x.copy()), B.append(x - self.h.arms['long'] * X[:, 1]), Q.append(self.h.way['tube'])
         return np.vstack([a, A]), np.vstack([b, B]), np.concatenate([r, Q]), head
 
+    def may_stand(self, p):
+        """Not where the arm that holds the limp hand is, nor on its track (card #442: a pedestal had stood 15 mm inside that arm's elbow and pushed it, which pulled the shoulder with four times
+        the arm's weight)."""
+        m, d, h = self.m, self.d, self.h
+        g = m.geom('a_track').id
+        if np.all(np.abs(p[:2] - d.geom_xpos[g][:2]) < m.geom_size[g][:2] + PEDESTAL):
+            return False
+        for g in np.flatnonzero(h.a.links[:-1]):
+            long = m.geom_type[g] in (mujoco.mjtGeom.mjGEOM_CAPSULE, mujoco.mjtGeom.mjGEOM_CYLINDER)
+            z = d.geom_xmat[g].reshape(3, 3)[:, 2] * (m.geom_size[g][1] if long else 0.0)
+            for x in np.linspace(d.geom_xpos[g] - z, d.geom_xpos[g] + z, 5):
+                if x[2] < p[2] + 0.10 and norm(x[:2] - p[:2]) < PEDESTAL + (m.geom_size[g][0] if long else m.geom_rbound[g]) + 0.06:
+                    return False
+        return True
+
     def expected(self, s):
         """As card #425's, with the place where the good side's tool waits."""
         way = super().expected(s)
         if s == 'right':
             way[0:1] = [way[0], self.wait_goal()[:2]]
+        v = self.v
+        if v['haul']:                                        # and with the way up onto the shoulder, before it leaves (card #442)
+            end = self.goal_on_arm(s, 0.0)[-1][-1]
+            first, tab, up, out = self.tip_of(s, *self.goal_on_arm(s, end)[:3]), v['tab'], [], len(self.way_out(s, *self.goal_on_arm(s, end)[:3]))
+            for x in (0.0, 0.5, 1.0):
+                v['tab'], self.leaning = tab + x * min(0.0, v['haul'] - tab), v['haul_lean']
+                up.append(self.lock_goal(s, end, 1.0, first, np.zeros(3)))
+            way = way[:-out] + [u[:2] for u in up] + [w[:2] for w in self.way_out(s, *up[-1][:3])]
+            v['tab'], self.leaning = tab, 0.0
         self.planned = {**getattr(self, 'planned', {}), s: way}
         return way
 

@@ -21,10 +21,11 @@ SCOOP = 4                                                         # squares that
 SIDES = ('left', 'right')
 
 
-def make(wide=1.0, front=None):
+def make(wide=1.0, front=None, cuff=None, scoop=SCOOP):
     """Points (flat), triangles, for each triangle the places of its corners along the threads, and which points are what. ``wide``: armholes, sleeves and body this many times as wide; ``front``: the front's
-    width by itself, if it is another one (card #405)."""
-    base, cuff, half_front = wide * BASE, wide * CUFF, HALF * (front or wide)
+    width by itself, if it is another one (card #405); ``cuff``: the cuff's radius (m) by itself, another one than CUFF times ``wide``; ``scoop``: how
+    many squares the front is lower at the neck (card #442)."""
+    base, cuff, half_front = wide * BASE, cuff or wide * CUFF, HALF * (front or wide)
     depth, half = np.pi * base, AROUND // 2                       # an armhole lying flat is half its round deep
     z = np.concatenate([-np.linspace(0, depth, half + 1), -depth - np.linspace(0, LONG - depth, 9)[1:]])
     front = np.concatenate([np.linspace(0, SEAM, 5), [SEAM + 0.5 * (half_front - SEAM), half_front]])      # from the armhole to the middle
@@ -85,7 +86,7 @@ def make(wide=1.0, front=None):
                 q = [back(*a) for a in k]
                 square(q, [(V[p][0], V[p][2]) for p in q], (i + c) % 2)
             for c in range(len(front) - 1):
-                if i < SCOOP and c >= 4:
+                if i < scoop and c >= 4:
                     continue
                 k = [(i, c), (i, c + 1), (i + 1, c + 1), (i + 1, c)]
                 q = [fore(*a) for a in k]

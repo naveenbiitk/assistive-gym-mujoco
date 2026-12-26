@@ -9,12 +9,13 @@ import mujoco
 import numpy as np
 
 from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
-from tools.limp_arm.scene import TOOL_BIT
+from tools.limp_arm.scene import PREFIX, TOOL_BIT
 
 BAR, SPREAD, FROM, TO = 0.006, np.radians(34), np.radians(-62), np.radians(40)      # m: the bars' radius; how far each is above or below the middle; where they begin and end round the hand
 PIVOT, SPEED, SQUEEZE, LOCK = 0.014, 0.5, (0.6, 1.5), 15.0                              # m; rad/s; Nm: it closes with the first of these (about 8 N at the bars) and holds on with the second; Nm: what the closed drive holds
 ROOT, WRIST = 0.022, np.radians(110)                                               # m: from the cup's edge back to the wrist joint; how far that bends
 FRICTION = [0.9, 0.01, 0.0001]                                                     # rubber on skin
+CUFF = 0.0                                                                         # m: how far each bar goes on along the forearm behind the hand, so that the arm lies in a cuff (card #442), 0: not
 
 
 def cup(r):
@@ -47,6 +48,9 @@ def add(spec, body, c, tube, long, touch=True, name='slim', bits=0):
         q.armature, q.damping = 0.002, [0.02, 0, 0]
         for up in (-1, 1):
             p = [np.array([side * PIVOT, root, up * 0.006])] + [np.array([side * (c + BAR) * np.cos(a) * np.cos(SPREAD), (c + BAR) * np.sin(a), up * (c + BAR) * np.cos(a) * np.sin(SPREAD)]) for a in np.linspace(FROM, TO, 5)]
+            if CUFF:
+                near, y = float(spec.geom(PREFIX + 'left_forearm').size[0]) + BAR + 0.002, (c + BAR) * np.sin(TO) + 0.015
+                p += [np.array([side * near * np.cos(SPREAD), y + k, up * near * np.sin(SPREAD)]) for k in (0.0, CUFF)]
             for i, (a, b) in enumerate(zip(p, p[1:])):
                 j.add_geom(name='%s_bar%d%d%d' % (name, side > 0, up > 0, i), type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*(a - [side * PIVOT, root, 0]), *(b - [side * PIVOT, root, 0])], size=[BAR, 0, 0], mass=0.010, **look)
         a = spec.add_actuator(name='%s_jaw%d' % (name, side > 0), trntype=mujoco.mjtTrn.mjTRN_JOINT, target=q.name)

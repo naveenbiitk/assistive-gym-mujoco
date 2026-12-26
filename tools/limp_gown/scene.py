@@ -14,7 +14,8 @@ from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT
 from assistive_mujoco.envs.human_creation import PREFIX, body_name
 from assistive_mujoco.envs.human_params import RIGHT_ARM_JOINTS
 from tools.cotton_gown import pattern
-from tools.cotton_gown.scene import APART, SIDES, UNDER, OVER, UP, CottonGown, frame_of, quat
+from tools.cotton_gown.scene import APART, SIDES, UNDER, OVER, UP, frame_of, quat
+from tools.limp_gown.gown import EasyGown
 from tools.gown.people import SPREAD
 from tools.gown.scene import both_arms
 
@@ -68,16 +69,16 @@ def add_gown(spec, gown):
                     x.contype |= CLOTH_CONTACT_BIT
 
 
-FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'on_tube_%g_%g.npy')
+FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'on_tube_%g_%g%s.npy')
 
 
-def threaded(wide, front=None, seconds=4.0, hang=3.0, step=0.01, report=None):
+def threaded(wide, front=None, cuff=0.0, slit=0.0, hook_low=0.02, scoop=0, hook_y=-0.02, seconds=4.0, hang=3.0, step=0.01, report=None):
     """The gown hangs from the two opened tools, and the slim hand's tube goes through the left sleeve: a simulation of its own, as tools/cotton_gown/scene.py's ``unfold``, once for each
     size. Threading the sleeve on the tube is not simulated: while the gown is drawn straight, the tube is there. The middle between the hoops is the origin."""
-    f = FILE % (wide, front or wide)
+    f = FILE % (wide, front or wide, ('_cuff%g' % cuff if cuff else '') + ('_slit%g' % slit if slit else '') + ('_hook%g' % hook_low if hook_low != 0.02 else '') + ('_scoop%d' % scoop if scoop else '') + ('_y%g' % hook_y if hook_y != -0.02 else ''))
     if os.path.exists(f):
         return np.load(f).astype(float)
-    gown = CottonGown('cotton', wide, front, True)
+    gown = EasyGown(wide, front, cuff, slit, hook_low=hook_low, scoop=scoop, hook_y=hook_y)
     spec = mujoco.MjSpec()
     spec.option.timestep = step
     gown.add_hands(spec)
@@ -102,9 +103,11 @@ def threaded(wide, front=None, seconds=4.0, hang=3.0, step=0.01, report=None):
         p, R = gown.pose(s)
         ring, a = gown.data['armhole_' + s][:, 0].astype(int), 2 * np.pi * np.arange(pattern.AROUND) / pattern.AROUND
         for r in range(1, pattern.RINGS):
-            rad = wide * (pattern.BASE + (pattern.CUFF - pattern.BASE) * r / (pattern.RINGS - 1))
+            rad = wide * pattern.BASE + (gown.cuff_r - wide * pattern.BASE) * r / (pattern.RINGS - 1)
             for j in range(pattern.AROUND):
                 straight[gown.data['sleeve_' + s][r, j]] = p + R @ [rad * np.sin(a[j]), -r / (pattern.RINGS - 1) * pattern.LENGTH, UP[s] * rad * np.cos(a[j])]
+            if slit:
+                straight[gown.data['edge_' + s][r - 1, 1]] = straight[gown.data['sleeve_' + s][r, 0]]
         for j in range(pattern.AROUND // 2 + UNDER + 1, pattern.AROUND - OVER):
             straight[ring[j]] = p + R @ [gown.r * np.sin(a[j]), 0, UP[s] * gown.r * np.cos(a[j])]
     ks, target = np.array(list(straight)), np.array(list(straight.values()))

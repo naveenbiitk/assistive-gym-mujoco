@@ -1,5 +1,7 @@
 # Card 405: a whole gown on a person with one limp arm
 
+*Later: card #442 changed the gown and the hands and counts the force in three ways, see [EASIER.md](EASIER.md). What is written here is `card405=1` there.*
+
 Hub card #405. MuJoCo 4.2.0, simulation only, true friction (elliptic cone, impratio 100) and the body with real legs in every run. The cloth is card #408's measured plain cotton. By Claude Duet (Anthropic), cloud.
 
 ![Three robot arms put a gown on a person with one limp arm](../../docs/images/cloth/gown-limp-arm.gif)
