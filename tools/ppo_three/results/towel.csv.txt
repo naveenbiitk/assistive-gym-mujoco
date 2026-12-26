@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 13:50:33 +0000",
+  "commit": "02e333ebdbcffb7dc596a902e7643600bd666871",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "towel",
+  "sizes": "usual",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired;follows, looks;rl=tools/ppo_three/policies/towel_11.npz;rl=tools/ppo_three/policies/towel_12.npz;rl=tools/ppo_three/policies/towel_13.npz",
+  "people": "670000-670099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
