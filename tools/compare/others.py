@@ -109,7 +109,7 @@ def episode(job):
         if name.startswith(('rl=', 'copy=', 'through=')):               # card 431: a policy leads the hand from where the script begins to take the sleeve off; card 455: a copy of the script, and the script through that hand
             from tools.compare import copying_off, rl_off
             assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
-            script, hand = run.undress, copying_off.undress(name) if name.startswith('through=') else rl_off.undress(name.partition('=')[2], copying_off.STEPS if name.startswith('copy=') else rl_off.STEPS)
+            script, hand = run.undress, rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))

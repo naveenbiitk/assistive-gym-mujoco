@@ -1,11 +1,14 @@
-"""Sleeve off, learned by copying our script, with everything else as in learning by trial and error (card 455): PPO's network, its senses, its hand and fingers, its slow-down rule (rl_off.py).
+"""Sleeve off, learned by copying our script, with everything else as in learning by trial and error (card 455): PPO's network, its senses, its slow-down rule (rl_off.py).
 
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.copying_off --out RUNS/0 --people 570000-571499 --workers 8         # the script drives and is written down
     python -m tools.compare.copying fit --runs RUNS/0 --out copy_0.npz --seed 0                                                            # needs torch, no simulation
     python tools/friction/friction.py cone=1,impratio=100 tools.compare.run --task "sleeve off" --step 0.005 --methods "script;through=1|slow=0.03;copy=copy_0.npz|slow=0.03" --people 446000-446099 --out rows.csv
 
-The script says where its hand would go and when it closes or opens its fingers; the hand and the fingers of the network do it. So what is written down is what the network will meet. That the script
-loses nothing on this way is seen in the method ``through=1``. In half of the runs its moves are shaken, so that it shows how to come back. Started again with the same --out it goes on.
+The script says where its hand would go, when it closes or opens its fingers and where between them it wants the edge; the hand of the network does it. So what is written down is what the network will
+meet. That the script loses nothing on this way is seen in the method ``through=1``. In half of the runs its moves are shaken, so that it shows how to come back. Started again with the same --out it goes on.
+
+One difference to PPO: PPO's fingers take the edge that is nearest to the hand. The script's hand stands 7 cm over the edge it wants, and there the other edge is often nearer: the script through PPO's
+hand was good for 54 % of 95 used people instead of 86 % (commit 9a7157d). So this network says three numbers more: how far from the hand the fingers close. They take what is within 5 cm of there, the script's own rule.
 """
 import argparse
 import json
@@ -17,58 +20,73 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
+from tools.compare import rl_off                                                                         # noqa: E402
+
 SLOW, SHAKEN, TOGETHER, STEPS = 0.03, 0.2, 10, 500                    # STEPS: 50 s, because the script needs 23 to 29 s; PPO found a faster way and has 30 s
 OPEN, LET_GO = -1.0, -2.6                                               # what the network learns for open fingers: half way to 'closed' lies where rl_off's fingers close (0) and, from closed ones, where they open (-0.8)
+FAR_AWAY, REACH, DOES = 0.1, 0.05, 7                                    # m: how far from the hand its fingers can close; how near the edge has to be there
 
 
-def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, keep=None, takes='near'):
-    """The script takes the sleeve off through the network's hand. ``keep(seen, order)`` gets every moment. Returns how far the hand was behind at the end."""
-    from tools.compare import rl_off
+class Fingers(rl_off.Fingers):
+    """Orders of seven: the way of the hand, close or open, and where from the hand the fingers close."""
+    place = np.zeros(3)
+
+    def takes(self):
+        s, at = self.u.sleeve, self.at() + self.place
+        found = [s.within([k], at, REACH) for k in (0, len(s.positions()) - s.N_AROUND)]                 # one point of each edge
+        found = [f[0] for f in found if f]
+        if not found:
+            return []
+        k, n = min(found, key=lambda k: np.linalg.norm(s.positions()[k] - at)), s.N_AROUND
+        first = 0 if k < n else len(s.positions()) - n
+        return [first + (k - first + i) % n for i in (-1, 0, 1)]
+
+    def joints(self, a):
+        self.place = FAR_AWAY * np.asarray(a[4:7], float)
+        return super().joints(a[:4])
+
+
+def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
+    """The script takes the sleeve off through the network's hand. ``book``: two lists that get what was seen and what was ordered. Returns how far the hand was behind at the end."""
     from tools.compare.rl import FAR
     from tools.sleeve_off import run as off
     s, toward = u.sleeve, off.toward
-    fingers, wish = rl_off.Fingers(u, t, slow), []
-    near = fingers.takes
-    senses, own, inside, closed = rl_off.Senses(u, robot, fingers), {k: getattr(s, k) for k in ('hold', 'release', 'let_go')}, False, False
+    fingers = Fingers(u, t, slow)
+    senses, own, inside, closed, place, open_since = rl_off.Senses(u, robot, fingers), {k: getattr(s, k) for k in ('hold', 'release', 'let_go', 'within')}, False, False, np.zeros(3), 0
 
     def goes(_u, _t, goal):                                             # in place of the joints' speeds: the way to the goal, m
         return toward(_u, _t, goal) if inside else np.asarray(goal, float) - fingers.at()
 
     def says(name):
         def f(*a):
-            nonlocal closed
+            nonlocal closed, place, open_since
             if inside:
                 return own[name](*a)
+            if name == 'within':                                        # where it closes; so all the moments since the fingers opened were on the way to this place
+                place = np.clip((np.asarray(a[1], float) - fingers.at()) / FAR_AWAY, -1, 1)
+                for order in book[1][open_since:] if book else ():
+                    order[4:7] = place
+                return own[name](*a)
             closed = bool(a[0]) if name == 'hold' else False if name == 'let_go' else closed
-            wish[:] = a[0] if name == 'hold' else wish
+            open_since = len(book[1]) if book and name == 'let_go' else open_since
         return f
 
     def moves(way_there):
         nonlocal inside
-        seen, order = senses.see(), np.append(np.clip(np.asarray(way_there, float) / FAR, -1, 1), 1.0 if closed else LET_GO if fingers.held else OPEN)
-        if keep and senses.on:                                          # with the arm out the network is not asked any more
-            keep(seen, order)
-        senses.act = np.clip(order + (shaken * np.append(rng.standard_normal(3), 0.0) if shaken else 0.0), -1, 1)
-        inside = True
+        seen, order = senses.see(), np.concatenate([np.clip(np.asarray(way_there, float) / FAR, -1, 1), [1.0 if closed else LET_GO if fingers.held else OPEN], place])
+        if book and senses.on:                                          # with the arm out the network is not asked any more
+            if not np.isfinite(seen).all():
+                raise FloatingPointError('nonfinite step')
+            book[0].append(seen)
+            book[1].append(order)
+        done = np.clip(order + (shaken * np.append(rng.standard_normal(3), np.zeros(4)) if shaken else 0.0), -1, 1)
+        senses.act, inside = done[:4], True
         try:
-            go(fingers.joints(senses.act))
+            go(fingers.joints(done))
         finally:
             inside = False
         senses.k += 1
         senses.force = u.cloth_force_newtons
-    def takes_it():                                                     # only to find out what the network's fingers do otherwise than the script's
-        n, got = s.N_AROUND, near()
-        if takes == 'edge':
-            k = np.arange(n) + (0 if wish[0] < n else len(s.positions()) - n)
-            j = int(np.argmin(np.linalg.norm(s.positions()[k] - fingers.at(), axis=1)))
-            got = [int(k[(j + i) % n]) for i in (-1, 0, 1)]
-        elif takes == 'points':
-            got = list(wish)
-        if os.environ.get('SAY'):
-            x = near()
-            print('TAKES', robot, 'script', wish, 'fingers', x, 'edge', 'same' if x and (x[0] < n) == (wish[0] < n) else 'OTHER', flush=True)
-        return got
-    fingers.takes = takes_it
     off.toward = goes
     for k in own:
         setattr(s, k, says(k))
@@ -89,10 +107,32 @@ SCRIPT = script()
 
 
 def undress(name):
-    """The method ``through=1|slow=0.03``: the script with the network's hand and fingers."""
+    """The methods ``through=1|slow=0.03``, the script with the network's hand and fingers, and ``copy=net.npz|slow=0.03``, the network."""
     from tools.compare.others import OFF
-    v = dict(x.split('=') for x in name.split('|')[1:])
-    return lambda u, t, go, robot: drive(u, t, go, robot, OFF, float(v['slow']) if 'slow' in v else None, takes=v.get('takes', 'near'))
+    from tools.compare.rl import layers
+    (kind, _, path), *more = name.split('|')[0].partition('='), *name.split('|')[1:]
+    slow = dict(x.split('=') for x in more).get('slow')
+    slow = float(slow) if slow else None
+    if kind == 'through':
+        return lambda u, t, go, robot: drive(u, t, go, robot, OFF, slow)
+    w = dict(np.load(path))
+    assert len(w['mean']) == rl_off.SEES and len(w['b2']) == DOES
+
+    def run(u, t, go, robot):
+        fingers = Fingers(u, t, slow)
+        senses, clear, t.phase = rl_off.Senses(u, robot, fingers), 0, 'pull'
+        for _ in range(STEPS):
+            x = senses.see()
+            clear = clear + 1 if senses.on == 0 else 0                  # as in rl_off.undress: with the arm out it stands still and watches for a second
+            if clear > 10:
+                break
+            a = np.zeros(DOES) if clear else np.clip(layers(w, x), -1, 1)
+            senses.act = a[:4]
+            go(np.zeros(u.action_robot_len, np.float32) if clear else fingers.joints(a))
+            senses.k += 1
+            senses.force = u.cloth_force_newtons
+        return 0.0
+    return run
 
 
 def some(job):
@@ -125,14 +165,8 @@ def some(job):
                 nonlocal peak
                 info = u.step(np.clip(joints, -1, 1))[4]
                 peak = max(peak, float(info['largest_forces_newtons'][0]))
-
-            def keep(seen, order):
-                if not np.isfinite(seen).all():
-                    raise FloatingPointError('nonfinite step')
-                S.append(seen)
-                A.append(order)
             try:
-                drive(u, t, go, env.robot, OFF, SLOW, rng, SHAKEN * ((p // 20 + again) % 2), keep)
+                drive(u, t, go, env.robot, OFF, SLOW, rng, SHAKEN * ((p // 20 + again) % 2), (S, A))
                 row.update(left=off.rings(u), peak=round(peak, 2), steps=len(S))
             except Exception as x:                                                                       # noqa: BLE001
                 row['error'] = '%s: %s' % (type(x).__name__, str(x)[:90])

@@ -14,12 +14,14 @@ def test_the_script_takes_the_sleeve_off_through_the_networks_hand():
 
     def go(joints):
         most[0] = max(most[0], u.step(np.clip(joints, -1, 1))[4]['largest_forces_newtons'][0])
-    copying_off.drive(u, env.teacher, go, env.robot, OFF, keep=lambda x, a: (S.append(x), A.append(a)))
+    copying_off.drive(u, env.teacher, go, env.robot, OFF, book=(S, A))
     S, A = np.array(S), np.array(A)
     assert off.rings(u) == 0 and most[0] <= 10 and len(S) < copying_off.STEPS
-    assert S.shape[1] == rl_off.SEES and A.shape[1] == rl_off.DOES and np.abs(A[:, :3]).max() <= 1
+    assert S.shape[1] == rl_off.SEES and A.shape[1] == copying_off.DOES and np.abs(np.delete(A, 3, 1)).max() <= 1
     assert set(np.unique(A[:, 3])) == {copying_off.LET_GO, copying_off.OPEN, 1.0}
-    assert off.toward is toward and not {'hold', 'release', 'let_go'} & set(vars(u.sleeve))
+    far = np.linalg.norm(A[:, 4:7], axis=1) * copying_off.FAR_AWAY        # where the fingers close: once for the shoulder end, once for the cuff, known from the first moment on
+    assert far.min() > 0.05 and far.max() < 0.12 and len(np.unique(A[:, 4:7], axis=0)) == 2
+    assert off.toward is toward and not {'hold', 'release', 'let_go', 'within'} & set(vars(u.sleeve))
 
 
 def test_half_way_between_two_orders_the_fingers_change():
