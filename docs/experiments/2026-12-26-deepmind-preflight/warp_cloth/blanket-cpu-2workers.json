@@ -1,0 +1,46 @@
+{
+  "mode": "cpu_native_throughput",
+  "native_task": {
+    "neck_end": 0.045454545454545456,
+    "cover_end": 0.9965603502188868,
+    "cover_min": 0.9965603502188868,
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 8.426294600884656,
+    "cloth_rest_n": 6.1332495365728805,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 5.48228512125669,
+    "seconds_task": 26.6,
+    "bare_chest": 0.0034396497811131957,
+    "bare_arms": 0.0,
+    "bare_middle": 0.0,
+    "bare_shins": 0.0,
+    "bare_feet": 0.0
+  },
+  "first_contact_step": 838,
+  "workers": 2,
+  "durations_s": [
+    0.443010482005775,
+    0.280019842000911
+  ],
+  "aggregate_steps_per_s": [
+    288.9322153743789,
+    457.11046433482227
+  ],
+  "task": "blanket",
+  "seed": 441003,
+  "steps": 64,
+  "python": "3.12.16",
+  "mujoco": "4.2.0",
+  "capacities": {
+    "nconmax": 1024,
+    "njmax": 3000,
+    "njmax_nnz": 200000
+  },
+  "friction": "elliptic/impratio100",
+  "body": "real",
+  "scene_branch": "card-448-ppo-three-trainings",
+  "scene_commit": "1bdcd4410caabf19a4df23b07330a6bb7655b836"
+}

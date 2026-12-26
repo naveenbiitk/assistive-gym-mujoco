@@ -1,0 +1,16 @@
+test_coincident_pairs_not_same_geom_only (test_preflight.Tests.test_coincident_pairs_not_same_geom_only) ... ok
+test_development_seeds_only (test_preflight.Tests.test_development_seeds_only) ... ok
+test_warp_device_input_and_overflow_kernels_on_cpu (test_preflight.Tests.test_warp_device_input_and_overflow_kernels_on_cpu) ... Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.227s
+
+OK
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     [temporary kernel cache]
+Module preflight d4776bf load on device 'cpu' took 2893.92 ms  (compiled)
