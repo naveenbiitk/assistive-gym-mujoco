@@ -22,6 +22,7 @@ import numpy as np
 
 KINDS = {'relaxed': (10.0, 1.1), 'weak': (20.0, 5.0), 'held': (40.0, 20.0)}
 _CHANGED = []                                                           # (model, what it had before)
+_LED = []                                                               # the scenes whose person moves the arm by themself while it gives way
 
 
 def restore():
@@ -29,6 +30,8 @@ def restore():
     while _CHANGED:
         m, j, dof, had = _CHANGED.pop()
         m.jnt_stiffness[j], m.dof_damping[dof], m.qpos_spring[m.jnt_qposadr[j]] = had
+    while _LED:
+        _LED.pop().__dict__.pop('update_human_targets', None)
 
 
 def let(u, kind):
@@ -49,6 +52,21 @@ def let(u, kind):
     ids = np.asarray(u.human_actuators)
     u.set_servo_gains(ids, rate, np.where(use, 0.0, force))
     d.qvel[dof] = 0.0
+    at, ctrl, rest, spare = m.jnt_qposadr[j], ids[use], d.qpos[m.jnt_qposadr[j]].copy(), mujoco.MjData(m)
+    first, usual = np.asarray(h.target_angles)[use].copy(), u.update_human_targets
+
+    def led():
+        """A person who moves the arm by themself (the elbow that bends mid-pull) moves the place where the springs rest; what holds the weight there is worked out again."""
+        usual()
+        moved = d.ctrl[ctrl] - first
+        if np.abs(moved).max() < 1e-9:
+            return
+        spare.qpos[:] = d.qpos
+        spare.qpos[at] = rest + moved
+        mujoco.mj_forward(m, spare)
+        m.qpos_spring[at] = rest + moved + (spare.qfrc_bias[dof] - spare.qfrc_gravcomp[dof]) / k
+    u.update_human_targets = led
+    _LED.append(u)
 
 
 def push(u, newtons, seconds=2.0):
