@@ -7,6 +7,8 @@ Started again with the same --out it goes on from the last saved state. The work
 
 Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
 
+Card 468: --mixed draws the skin (dry, moist or between) and the arm (usual or straighter) anew after every 12 people; the network is not told.
+
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
@@ -29,12 +31,22 @@ from tools.compare.sleeve import start                                          
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 from tools.tuned_script.run import HAND, teacher_with                                                    # noqa: E402
 
-FAR, UP, PEOPLE, AGAIN = 0.06, 0.65, 470000, 6
+FAR, UP, PEOPLE, AGAIN, MOIST = 0.06, 0.65, 470000, 6, 0.65
 
 
 def real():
     """Real body sizes (card 417), chosen for this process and the ones it starts."""
     return os.environ.get('ASSISTIVE_SIZES') == 'real'
+
+
+def mixed(number, block):
+    """(friction of the sleeve, kind of arm) of these 12 people with --mixed, card 468: 40 % dry, 40 % moist, 20 % between; 35 % of the arms are straighter. The same in every training."""
+    from tools.compare.run import DRY
+    if not os.environ.get('ASSISTIVE_RL_MIXED'):
+        return DRY, os.environ.get('ASSISTIVE_ARM', '')
+    rng = np.random.default_rng([468, number, block])
+    which, between, arm = rng.random(), rng.uniform(DRY, MOIST), rng.random()
+    return DRY if which < 0.4 else MOIST if which < 0.8 else between, 'limits=0.5' if arm < 0.35 else ''
 
 
 def strain(f):
@@ -104,15 +116,18 @@ class SleeveOn(gym.Env):
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (3,), np.float32), gym.spaces.Box(-np.inf, np.inf, (see(),), np.float32)
 
     def reset(self, *, seed=None, options=None):
+        from assistive_mujoco.envs.agents.sleeve import Sleeve
         for _ in range(60):
+            self.friction, arm = mixed(self.number, self.n // 12)
             person, cond, again = self.first + 1000 * self.number + self.n % 1000, SIX[(self.number // 5 + self.n // 12) % 6], 0      # another kind of arm after 12 people: building the scene takes a while
             if real():                                                  # 12 runs with one body: two people, each from the same start six times, with another measuring error each time
                 again = self.n % AGAIN
                 person -= again
             self.n += 1
-            if cond != self.cond:
+            if (cond, self.friction, arm) != self.cond:
                 self.forget()
-                self.cond = cond
+                self.cond = cond, self.friction, arm
+                Sleeve.FRICTION, os.environ['ASSISTIVE_ARM'] = self.friction, arm
             if again:
                 if self.way is None:                                    # no start was found for this person
                     continue
@@ -127,6 +142,7 @@ class SleeveOn(gym.Env):
         self.u = self.env.unwrapped
         o = self.u.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
+        assert abs(self.u.sim.model.flex_friction[self.u.sleeve.flex_id, 0] - self.friction) < 1e-9, 'not the skin that was drawn'
         self.hand = Hand(self.u, person, self.way)
         if again:
             e = np.random.default_rng([417, person, again]).normal(size=3)
@@ -177,7 +193,7 @@ class SleeveOn(gym.Env):
         self.at, up, hard = at, self.senses.ring >= UP, f > 10 or not np.isfinite(obs).all()
         over = up or hard or term or trunc
         r += 5.0 * (up and not hard) - 3.0 * hard
-        return np.nan_to_num(obs), float(r), bool(up or hard), bool((term or trunc) and not (up or hard)), dict(done=dict(good=int(up and not hard), hard=int(hard), at=at, robot=self.robot)) if over else {}
+        return np.nan_to_num(obs), float(r), bool(up or hard), bool((term or trunc) and not (up or hard)), dict(done=dict(good=int(up and not hard), hard=int(hard), at=at, robot=self.robot, case=('moist' if self.friction > 0.52 else 'dry') + (', straighter' if self.cond[2] else ''))) if over else {}
 
 
 def layers(w, seen):
@@ -252,10 +268,13 @@ def main():
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
+    a.add_argument('--mixed', action='store_true', help='card 468, sleeve on: skin and arm are drawn anew after every 12 people')
     a = a.parse_args()
+    assert not a.mixed or a.task == 'sleeve on', 'made for sleeve on'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
+    os.environ['ASSISTIVE_RL_MIXED'] = '1' if a.mixed else ''
     scene, sees, does = task()
     import multiprocessing as mp
     if a.python:
@@ -357,6 +376,9 @@ def main():
             last, n = self.ends[-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3))
+            if a.mixed:                                                 # good runs of every kind among the last 1,500
+                kinds = {e['case'] for e in self.ends[-1500:]}
+                row['cases'] = {k: [round(float(np.mean([e['good'] for e in self.ends[-1500:] if e['case'] == k])), 3), sum(e['case'] == k for e in self.ends[-1500:])] for k in sorted(kinds)}
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
