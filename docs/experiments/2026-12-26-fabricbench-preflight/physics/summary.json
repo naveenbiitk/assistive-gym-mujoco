@@ -1,0 +1,346 @@
+{
+  "expected": 20,
+  "actual": 20,
+  "failed_attempts": 6,
+  "modes": {
+    "pinch": {
+      "attempts": 10,
+      "numerically_valid": 10,
+      "passes": 4,
+      "fail_reasons": {
+        "penetration": 6
+      },
+      "stage_gate_passes": {
+        "contact": 10,
+        "lift": 10,
+        "hold_slip": 10,
+        "release_drop": 10,
+        "release_no_grasp_force": 10,
+        "release_table": 10,
+        "pad_force": 10,
+        "penetration": 4,
+        "pad_table_floor_force": 10,
+        "attachment_force": 10,
+        "no_physical_grip_equality": 10
+      },
+      "max_pad_force_n": {
+        "n": 10,
+        "min": 2.97639277672951,
+        "median": 4.324999273504844,
+        "max": 6.5407848244208315
+      },
+      "max_pad_penetration_m": {
+        "n": 10,
+        "min": 0.0013607053806228991,
+        "median": 0.0032393524776036277,
+        "max": 0.004912041188631364
+      },
+      "worst_grip_lift_min_m": {
+        "n": 10,
+        "min": 0.3150853293296977,
+        "median": 0.31850557549214276,
+        "max": 0.32717511378678393
+      },
+      "worst_grip_slip_m": {
+        "n": 10,
+        "min": 0.001142116347932192,
+        "median": 0.0018016390031915662,
+        "max": 0.004622558558644095
+      },
+      "worst_grip_drop_min_m": {
+        "n": 10,
+        "min": 0.2860120265123226,
+        "median": 0.2950650462900289,
+        "max": 0.30252819013064614
+      },
+      "max_attachment_n": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "final_contact_window_steps": {
+        "n": 10,
+        "min": 152,
+        "median": 168.0,
+        "max": 280
+      },
+      "min_hold_clear_fraction": {
+        "n": 10,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "final_table_projection_fraction": {
+        "n": 10,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "release_force_max_n": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "attach": {
+      "attempts": 10,
+      "numerically_valid": 10,
+      "passes": 10,
+      "fail_reasons": {},
+      "stage_gate_passes": {
+        "contact": 10,
+        "lift": 10,
+        "hold_slip": 10,
+        "release_drop": 10,
+        "release_no_grasp_force": 10,
+        "release_table": 10,
+        "pad_force": 10,
+        "penetration": 10,
+        "pad_table_floor_force": 10,
+        "attachment_force": 10,
+        "no_physical_grip_equality": 10
+      },
+      "max_pad_force_n": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "max_pad_penetration_m": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "worst_grip_lift_min_m": {
+        "n": 10,
+        "min": 0.31558948420743355,
+        "median": 0.31622697133145306,
+        "max": 0.3165122250309604
+      },
+      "worst_grip_slip_m": {
+        "n": 10,
+        "min": 0.0030586226942562094,
+        "median": 0.003324759083278296,
+        "max": 0.003770839116606237
+      },
+      "worst_grip_drop_min_m": {
+        "n": 10,
+        "min": 0.27843522367361523,
+        "median": 0.285589675911607,
+        "max": 0.299441240953622
+      },
+      "max_attachment_n": {
+        "n": 10,
+        "min": 0.6243116227728369,
+        "median": 0.7904355195883885,
+        "max": 0.8396581124712014
+      },
+      "final_contact_window_steps": {
+        "n": 10,
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "min_hold_clear_fraction": {
+        "n": 10,
+        "min": 0.9333333333333333,
+        "median": 0.9725490196078431,
+        "max": 1.0
+      },
+      "final_table_projection_fraction": {
+        "n": 10,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "release_force_max_n": {
+        "n": 10,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "placement": "E00",
+      "dx_mm": 0.0,
+      "dy_mm": 0.0,
+      "yaw_deg": 0.0,
+      "pinch_pass": true,
+      "attach_pass": true,
+      "pinch_failure": [],
+      "attach_failure": [],
+      "pinch_max_pad_n": 2.97639277672951,
+      "pinch_max_penetration_mm": 1.360705380622899,
+      "pinch_min_lift_mm": 315.0853293296977,
+      "pinch_worst_slip_mm": 1.3286649764165455,
+      "pinch_min_drop_mm": 286.6396766685786,
+      "attach_max_force_n": 0.7925730287675129
+    },
+    {
+      "placement": "E01",
+      "dx_mm": -4.0,
+      "dy_mm": 3.0,
+      "yaw_deg": 0.0,
+      "pinch_pass": true,
+      "attach_pass": true,
+      "pinch_failure": [],
+      "attach_failure": [],
+      "pinch_max_pad_n": 4.811608560477979,
+      "pinch_max_penetration_mm": 1.8999864501250958,
+      "pinch_min_lift_mm": 327.1751137867839,
+      "pinch_worst_slip_mm": 1.3483147400691846,
+      "pinch_min_drop_mm": 302.5281901306461,
+      "attach_max_force_n": 0.6729961249729345
+    },
+    {
+      "placement": "E02",
+      "dx_mm": 4.0,
+      "dy_mm": -3.0,
+      "yaw_deg": 0.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 6.5407848244208315,
+      "pinch_max_penetration_mm": 3.851327249182035,
+      "pinch_min_lift_mm": 317.1941683305181,
+      "pinch_worst_slip_mm": 4.622558558644095,
+      "pinch_min_drop_mm": 296.8354146312256,
+      "attach_max_force_n": 0.7648793493408663
+    },
+    {
+      "placement": "E03",
+      "dx_mm": 0.0,
+      "dy_mm": 4.0,
+      "yaw_deg": 3.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 4.13317746126704,
+      "pinch_max_penetration_mm": 3.3082704522436743,
+      "pinch_min_lift_mm": 321.99578982243173,
+      "pinch_worst_slip_mm": 1.2770943815831277,
+      "pinch_min_drop_mm": 290.88933223624167,
+      "attach_max_force_n": 0.6243116227728369
+    },
+    {
+      "placement": "E04",
+      "dx_mm": 0.0,
+      "dy_mm": -4.0,
+      "yaw_deg": -3.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 3.7907994985578073,
+      "pinch_max_penetration_mm": 3.880522495522895,
+      "pinch_min_lift_mm": 315.85405000679845,
+      "pinch_worst_slip_mm": 3.1272489515970876,
+      "pinch_min_drop_mm": 289.5107655059793,
+      "attach_max_force_n": 0.7882980104092642
+    },
+    {
+      "placement": "E05",
+      "dx_mm": -5.0,
+      "dy_mm": 0.0,
+      "yaw_deg": 4.0,
+      "pinch_pass": true,
+      "attach_pass": true,
+      "pinch_failure": [],
+      "attach_failure": [],
+      "pinch_max_pad_n": 4.816714736784221,
+      "pinch_max_penetration_mm": 2.443696859666019,
+      "pinch_min_lift_mm": 318.6485448387804,
+      "pinch_worst_slip_mm": 1.142116347932192,
+      "pinch_min_drop_mm": 293.2946779488322,
+      "attach_max_force_n": 0.8396581124712014
+    },
+    {
+      "placement": "E06",
+      "dx_mm": 5.0,
+      "dy_mm": 0.0,
+      "yaw_deg": -4.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 4.516821085742646,
+      "pinch_max_penetration_mm": 4.912041188631364,
+      "pinch_min_lift_mm": 319.18267166022895,
+      "pinch_worst_slip_mm": 3.1420767086977834,
+      "pinch_min_drop_mm": 297.47984542202306,
+      "attach_max_force_n": 0.7771847136766376
+    },
+    {
+      "placement": "E07",
+      "dx_mm": -4.0,
+      "dy_mm": -3.0,
+      "yaw_deg": 4.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 3.7095706114368268,
+      "pinch_max_penetration_mm": 3.170434502963581,
+      "pinch_min_lift_mm": 321.4789878476769,
+      "pinch_worst_slip_mm": 2.254963266313948,
+      "pinch_min_drop_mm": 286.0120265123226,
+      "attach_max_force_n": 0.8228172998810658
+    },
+    {
+      "placement": "E08",
+      "dx_mm": 4.0,
+      "dy_mm": 3.0,
+      "yaw_deg": -4.0,
+      "pinch_pass": false,
+      "attach_pass": true,
+      "pinch_failure": [
+        "penetration"
+      ],
+      "attach_failure": [],
+      "pinch_max_pad_n": 4.859154277036046,
+      "pinch_max_penetration_mm": 3.9235174468145684,
+      "pinch_min_lift_mm": 316.85564497618515,
+      "pinch_worst_slip_mm": 4.18789856112714,
+      "pinch_min_drop_mm": 297.9124941966743,
+      "attach_max_force_n": 0.8151805901524039
+    },
+    {
+      "placement": "E09",
+      "dx_mm": 2.0,
+      "dy_mm": -2.0,
+      "yaw_deg": 2.0,
+      "pinch_pass": true,
+      "attach_pass": true,
+      "pinch_failure": [],
+      "attach_failure": [],
+      "pinch_max_pad_n": 2.991718057650399,
+      "pinch_max_penetration_mm": 2.2781885416536745,
+      "pinch_min_lift_mm": 318.362606145505,
+      "pinch_worst_slip_mm": 1.3166499382117494,
+      "pinch_min_drop_mm": 297.5473645019061,
+      "attach_max_force_n": 0.8332945043867287
+    }
+  ],
+  "discordant_pairs": {
+    "pinch_only": 0,
+    "attach_only": 6,
+    "exact_mcnemar_two_sided_p": 0.03125
+  }
+}

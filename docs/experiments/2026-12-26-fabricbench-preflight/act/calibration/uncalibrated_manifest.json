@@ -1,0 +1,155 @@
+{
+  "schema": "fabricbench-act-unverified-coordinate-reference-v1",
+  "status": "unverified_missing_source_conventions_and_independent_pairs",
+  "source_model_revision": "e7312e4f67f3ccfa3fda0c40e47967eed3daf19d",
+  "source_dataset_revision": "12bbfd8131a3a76efa991fc6080a91073db99a67",
+  "source_fps": 25,
+  "action_chunk_steps": 100,
+  "source_arm_units": null,
+  "source_gripper_units": "normalized_open_fraction",
+  "source_axes_signs_zero_verified": false,
+  "exact_source_embodiment_model_sha256": null,
+  "target_robot": null,
+  "target_model_sha256": null,
+  "calibration_pair_evidence": null,
+  "reviewer": null,
+  "ready_for_offline_review": false,
+  "execution_authorized": false,
+  "conditional_reference_only": {
+    "description": "manufacturer Piper ROS reference (NOT FabricBench exact model and NOT a validated target mapping)",
+    "reference_limits": {
+      "target_units": [
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "m",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "m"
+      ],
+      "lower": [
+        -2.618,
+        0.0,
+        -2.697,
+        -1.745,
+        -1.22,
+        -2.0944,
+        0.0,
+        -2.618,
+        0.0,
+        -2.697,
+        -1.745,
+        -1.22,
+        -2.0944,
+        0.0
+      ],
+      "upper": [
+        2.168,
+        3.14,
+        0.0,
+        1.745,
+        1.22,
+        2.0944,
+        0.07,
+        2.168,
+        3.14,
+        0.0,
+        1.745,
+        1.22,
+        2.0944,
+        0.07
+      ],
+      "velocity": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0
+      ],
+      "acceleration": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        null,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        null
+      ]
+    },
+    "source_refs": [
+      {
+        "repo": "agilexrobotics/piper_ros",
+        "revision": "ac41fcbcdda598f01b51cf6175ed9a24d0dacadc",
+        "paths": [
+          {
+            "path": "src/piper_description/mujoco_model/piper_description.xml",
+            "local_name": "mujoco.xml",
+            "sha256": "964896663baf7542380b38d7e542457e8bc1de051563b59756a3e0959d8efd8f"
+          },
+          {
+            "path": "src/piper_description/urdf/piper_description.urdf",
+            "local_name": "piper.urdf",
+            "sha256": "c1a5c29ae9b91160557ed02bddd47365a71f0eb1653abb4997eb34f124021486"
+          },
+          {
+            "path": "src/piper_moveit/README(EN).md",
+            "local_name": "moveit.md",
+            "sha256": "ef37ca453b589ccd95cf9ce7f9462afa0c0b883d71f3cd816324c19c546e0164"
+          },
+          {
+            "path": "src/piper_moveit/piper_with_gripper_moveit/config/joint_limits.yaml",
+            "local_name": "limits.yaml",
+            "sha256": "12c2bee76e644f388865b9fdd741209184099c07f6b5f4293ffd79fdb16e0254"
+          }
+        ]
+      },
+      {
+        "repo": "agilexrobotics/piper_sdk",
+        "revision": "b847e5393a7ce6ff8508d713eca7bdd3a42421b4",
+        "paths": [
+          {
+            "path": "assets/double_piper.MD",
+            "local_name": "double_piper.MD",
+            "sha256": "763f3dcbc686d071209f563d512b5bb571e19e9a3515ffd8375d3d8ec1999462"
+          },
+          {
+            "path": "piper_sdk/demo/V2/piper_ctrl_joint.py",
+            "local_name": "sdk_joint.py",
+            "sha256": "ffbd5ff79d672787999cda2881a932ac8b75dfa6279d733a44a446c9ed021a78"
+          }
+        ]
+      }
+    ],
+    "scale_assumption": "source native joint values assumed rad and same direction/zero, gripper 0..1 to .07 m full gap",
+    "mapping_verified": false
+  },
+  "next_required_measurements": [
+    "source exact joint/model XML, action actuator semantics, 14 channel units, signs and zeros",
+    "target model digest, documented same kinematic chain correspondence, per-channel type and limits",
+    "synchronized independent source and target measurements, varied pose/excitation, train and holdout pairs, gripper near fully open and closed",
+    "current measured source+target state, target velocity, synchronized timestamps, explicit offline-review digest confirmation"
+  ]
+}

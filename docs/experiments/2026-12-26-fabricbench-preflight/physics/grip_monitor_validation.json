@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "steps": 3900,
+  "max_discrepancy": 0.0,
+  "hold_slip_m": [
+    0.0013286649764165455,
+    0.001088052864157893
+  ],
+  "fixture_hold_slip_m": [
+    0.0013286649764165455,
+    0.0010880528641578932
+  ],
+  "final_clear_steps": [
+    960,
+    956
+  ],
+  "max_consecutive_bilateral_steps": [
+    1892,
+    1894
+  ],
+  "peak_pad_tangent_n": [
+    [
+      1.9311398464349432,
+      1.9899266898360415
+    ],
+    [
+      2.2024958334927134,
+      1.9652090861651448
+    ]
+  ],
+  "fixture_passed": true,
+  "fixture_error": ""
+}

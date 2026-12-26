@@ -1,0 +1,533 @@
+{
+  "profile": "v3",
+  "placement": "VISUAL_REPLAY_CENTER",
+  "dx": 0.0,
+  "dy": 0.0,
+  "yaw": 0.0,
+  "mode": "pinch",
+  "steps": 3900,
+  "runtime_s": 27.207721565995598,
+  "warning_increments": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "numerical_valid": true,
+  "error": "",
+  "target_indices": [
+    [
+      52,
+      69,
+      53
+    ],
+    [
+      188,
+      171,
+      189
+    ]
+  ],
+  "grip_attached_vertices": [],
+  "peak_pad_normal_n": [
+    1.8868886508716582,
+    2.047905175039828,
+    2.0237508420374133,
+    1.9858294996923007
+  ],
+  "peak_pad_resultant_n": [
+    2.684200152156398,
+    2.8856826981398607,
+    2.97639277672951,
+    2.567530601690584
+  ],
+  "peak_penetration_m": [
+    0.0009411481117865854,
+    0.0013607053806228991,
+    0.0009300493189515245,
+    0.001223467714015908
+  ],
+  "peak_pad_table_floor_n": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "peak_attachment_n": [
+    0.0,
+    0.0
+  ],
+  "close_max_bilateral_steps": [
+    166,
+    169
+  ],
+  "close_max_both_grippers_steps": 166,
+  "initial_active_cloth_edge_equalities": 1,
+  "peak_active_equalities": 1,
+  "stage_summary": [
+    {
+      "stage": "settle",
+      "steps": 325,
+      "start_time_s": 0.002,
+      "end_time_s": 0.6500000000000005,
+      "peak_pad_normal_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_resultant_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_penetration_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 313,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 0,
+      "target_height_start_m": [
+        0.10600000000000002,
+        0.10600000000000002
+      ],
+      "target_height_end_m": [
+        0.09018893102132029,
+        0.09014124835122513
+      ]
+    },
+    {
+      "stage": "close",
+      "steps": 350,
+      "start_time_s": 0.6520000000000005,
+      "end_time_s": 1.350000000000001,
+      "peak_pad_normal_n": [
+        0.9376514092929176,
+        1.804282325951743,
+        0.937670754465737,
+        1.6513642016422685
+      ],
+      "peak_pad_resultant_n": [
+        1.3015305729653939,
+        2.578452728538151,
+        1.20329915877162,
+        2.567530601690584
+      ],
+      "peak_pad_penetration_m": [
+        0.0007199308834516262,
+        0.0013607053806228991,
+        0.0007640902458166542,
+        0.001223467714015908
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 350,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 41,
+      "target_height_start_m": [
+        0.09019029477868307,
+        0.0901426938345381
+      ],
+      "target_height_end_m": [
+        0.08808170913115743,
+        0.08782607448255271
+      ]
+    },
+    {
+      "stage": "confirm",
+      "steps": 125,
+      "start_time_s": 1.352000000000001,
+      "end_time_s": 1.6000000000000012,
+      "peak_pad_normal_n": [
+        0.952608029853929,
+        1.7482107363325172,
+        0.9464097822928152,
+        1.6029848667647713
+      ],
+      "peak_pad_resultant_n": [
+        1.2822742515145173,
+        2.5217560531693093,
+        1.1975200415910772,
+        2.4692777533456827
+      ],
+      "peak_pad_penetration_m": [
+        0.0007211988205747684,
+        0.0013020336006070658,
+        0.0007712939034919151,
+        0.0011744294449227012
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 125,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 125,
+      "target_height_start_m": [
+        0.08806584949781628,
+        0.08781146990690987
+      ],
+      "target_height_end_m": [
+        0.08767621593991766,
+        0.08745796034859961
+      ]
+    },
+    {
+      "stage": "lift",
+      "steps": 800,
+      "start_time_s": 1.6020000000000012,
+      "end_time_s": 3.199999999999869,
+      "peak_pad_normal_n": [
+        1.8868886508716582,
+        2.047905175039828,
+        2.0237508420374133,
+        1.9858294996923007
+      ],
+      "peak_pad_resultant_n": [
+        2.684200152156398,
+        2.8856826981398607,
+        2.97639277672951,
+        2.5467804038797976
+      ],
+      "peak_pad_penetration_m": [
+        0.000928537789764052,
+        0.0012589070739267843,
+        0.0009300493189515245,
+        0.0011116923469853318
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 660,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 800,
+      "target_height_start_m": [
+        0.0876747102310088,
+        0.08745685103548377
+      ],
+      "target_height_end_m": [
+        0.4050333987338635,
+        0.40505864334371716
+      ]
+    },
+    {
+      "stage": "carry",
+      "steps": 400,
+      "start_time_s": 3.201999999999869,
+      "end_time_s": 3.999999999999781,
+      "peak_pad_normal_n": [
+        1.7861549467396356,
+        0.8612677966436141,
+        1.9066448503479467,
+        0.8412462437352568
+      ],
+      "peak_pad_resultant_n": [
+        2.133918813473376,
+        1.0021377608269444,
+        2.2205511779686913,
+        0.9689061933057233
+      ],
+      "peak_pad_penetration_m": [
+        0.0009411481117865854,
+        0.0008953032727262358,
+        0.000919199664621582,
+        0.0008234406743541835
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 0,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 400,
+      "target_height_start_m": [
+        0.4050767058283656,
+        0.40510275603762036
+      ],
+      "target_height_end_m": [
+        0.4052943767651193,
+        0.405428055456903
+      ]
+    },
+    {
+      "stage": "hold",
+      "steps": 500,
+      "start_time_s": 4.001999999999781,
+      "end_time_s": 4.999999999999671,
+      "peak_pad_normal_n": [
+        1.8243280917184128,
+        0.8284837299212127,
+        1.8900643731742772,
+        0.8153763988332045
+      ],
+      "peak_pad_resultant_n": [
+        2.057467492161481,
+        0.8903591957736213,
+        2.1224984706259606,
+        0.8946132125952394
+      ],
+      "peak_pad_penetration_m": [
+        0.0008424459806787481,
+        0.0009196712822284094,
+        0.000767241406574329,
+        0.0008440714329288525
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 0,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 500,
+      "target_height_start_m": [
+        0.4052935278573,
+        0.405427570570886
+      ],
+      "target_height_end_m": [
+        0.40531684826014597,
+        0.40544510350535123
+      ]
+    },
+    {
+      "stage": "open",
+      "steps": 200,
+      "start_time_s": 5.001999999999671,
+      "end_time_s": 5.399999999999627,
+      "peak_pad_normal_n": [
+        1.5890963158185463,
+        0.8245156696299323,
+        1.5168785770882565,
+        0.8065882931769407
+      ],
+      "peak_pad_resultant_n": [
+        1.7995557973307692,
+        0.8903238372980555,
+        1.7596095493176325,
+        0.9017446003370944
+      ],
+      "peak_pad_penetration_m": [
+        0.0008502085465745333,
+        0.0009190780144532253,
+        0.0007696782651976097,
+        0.0008443632074416809
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 70,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 25,
+      "target_height_start_m": [
+        0.40531662114547823,
+        0.40544512258131576
+      ],
+      "target_height_end_m": [
+        0.37717985491072303,
+        0.37639370539740574
+      ]
+    },
+    {
+      "stage": "tilt_release",
+      "steps": 300,
+      "start_time_s": 5.401999999999627,
+      "end_time_s": 5.999999999999561,
+      "peak_pad_normal_n": [
+        0.5750863259580071,
+        0.0,
+        0.7993622174555912,
+        0.0
+      ],
+      "peak_pad_resultant_n": [
+        0.8191350645007599,
+        0.0,
+        1.0547915525374674,
+        0.0
+      ],
+      "peak_pad_penetration_m": [
+        0.0006870081163920282,
+        0.0,
+        0.0005678451012763202,
+        0.0
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 300,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 0,
+      "target_height_start_m": [
+        0.37714065215056225,
+        0.3763556525218387
+      ],
+      "target_height_end_m": [
+        0.2635374926278519,
+        0.25285412081314135
+      ]
+    },
+    {
+      "stage": "release",
+      "steps": 900,
+      "start_time_s": 6.001999999999561,
+      "end_time_s": 7.799999999999363,
+      "peak_pad_normal_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_resultant_n": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_penetration_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_pad_pad_force_n": 0.0,
+      "cloth_table_contact_steps": 900,
+      "cloth_floor_contact_steps": 0,
+      "peak_attachment_n": [
+        0.0,
+        0.0
+      ],
+      "both_grippers_bilateral_steps": 0,
+      "target_height_start_m": [
+        0.261630520997922,
+        0.25060318010815036
+      ],
+      "target_height_end_m": [
+        0.11187419313385623,
+        0.11880661947175268
+      ]
+    }
+  ],
+  "checks": {
+    "contact": true,
+    "lift": true,
+    "hold_slip": true,
+    "release_drop": true,
+    "release_no_grasp_force": true,
+    "release_table": true,
+    "pad_force": true,
+    "penetration": true,
+    "pad_table_floor_force": true,
+    "attachment_force": true,
+    "no_physical_grip_equality": true
+  },
+  "passed": true,
+  "fail_reasons": [],
+  "hold_lift_min_m": [
+    0.3150853293296977,
+    0.31529137689012343
+  ],
+  "hold_slip_max_m": [
+    0.0013286649764165455,
+    0.0010880528641578932
+  ],
+  "release_drop_min_m": [
+    0.2934268550007411,
+    0.2866396766685786
+  ],
+  "release_force_max_n": 0.0,
+  "release_table_steps": 250,
+  "hold_clear_fraction_min": 1.0,
+  "hold_table_steps": 0,
+  "final_pad_center_vertical_separation_m": [
+    0.10039239999999999,
+    0.10039239999999999
+  ],
+  "final_tilt_angle_rad": [
+    -1.5000000000000024,
+    -1.5000000000000024
+  ],
+  "final_table_projection_fraction": 1.0,
+  "release_floor_steps": 0,
+  "close_pad_gap_m": [
+    0.006049448764075578,
+    0.00559055192097793
+  ],
+  "lift_carriage_displacement_m": [
+    0.3188455492952314,
+    0.3190178098701339
+  ],
+  "actuator_peak_abs_n": [
+    2.3432661784136,
+    2.1110852563450813,
+    4.764238811682304,
+    1.6563352448356239,
+    0.09471650121084531,
+    2.47322327064677,
+    1.8168225549593338,
+    5.112143926132585,
+    1.8714625005221397,
+    0.11426186740595895
+  ],
+  "hinge_peak_torque_nm": [
+    0.10499590401654624,
+    0.10608199858233236
+  ],
+  "hold_bilateral_contact_steps": [
+    250,
+    250
+  ],
+  "close_final_both_grippers_steps": 166,
+  "hold_release_carriage_z_delta_m": [
+    0.0005111900206630215,
+    0.0004563826636270196
+  ],
+  "minimum_target_height_settle_m": [
+    0.09018893102132029,
+    0.09014124835122513
+  ],
+  "closure_xyz": [
+    [
+      -0.06542209418121527,
+      -0.01441996202051063,
+      0.08767621593991766
+    ],
+    [
+      0.06744992594196886,
+      -0.014150222666659771,
+      0.08745796034859961
+    ]
+  ],
+  "final_target_xyz": [
+    [
+      -0.07204303436409203,
+      0.12383609351094475,
+      0.11187419313385623
+    ],
+    [
+      0.033781596930962034,
+      0.17004005166465977,
+      0.11880661947175268
+    ]
+  ]
+}

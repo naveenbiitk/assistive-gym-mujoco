@@ -1,0 +1,63 @@
+{
+  "estimates": [
+    {
+      "trial": "C00",
+      "valid": true,
+      "onset_time_s": 2.1779999999999817,
+      "mu_estimate": 0.21348706618243996,
+      "loaded_gap_m": 0.0055927601044440944,
+      "nominal_radius_starting_guess_m": 0.0027963800522220472,
+      "summed_normal_at_onset_n": 1.1811312249919372
+    },
+    {
+      "trial": "C01",
+      "valid": true,
+      "onset_time_s": 2.147999999999985,
+      "mu_estimate": 0.20796253397690884,
+      "loaded_gap_m": 0.005339124285230354,
+      "nominal_radius_starting_guess_m": 0.002669562142615177,
+      "summed_normal_at_onset_n": 2.176231128488999
+    },
+    {
+      "trial": "C02",
+      "valid": true,
+      "onset_time_s": 2.1539999999999844,
+      "mu_estimate": 0.4930974361690827,
+      "loaded_gap_m": 0.005592751266401342,
+      "nominal_radius_starting_guess_m": 0.002796375633200671,
+      "summed_normal_at_onset_n": 1.2569438705973575
+    },
+    {
+      "trial": "C03",
+      "valid": true,
+      "onset_time_s": 2.1339999999999866,
+      "mu_estimate": 0.50725689816558,
+      "loaded_gap_m": 0.005339128121627509,
+      "nominal_radius_starting_guess_m": 0.0026695640608137543,
+      "summed_normal_at_onset_n": 2.2081627752144883
+    },
+    {
+      "trial": "C04",
+      "valid": true,
+      "onset_time_s": 2.1439999999999855,
+      "mu_estimate": 0.6860167747891723,
+      "loaded_gap_m": 0.005592743834851942,
+      "nominal_radius_starting_guess_m": 0.002796371917425971,
+      "summed_normal_at_onset_n": 1.4352565654135676
+    },
+    {
+      "trial": "C05",
+      "valid": true,
+      "onset_time_s": 2.1279999999999872,
+      "mu_estimate": 0.80932511286947,
+      "loaded_gap_m": 0.005339112640205784,
+      "nominal_radius_starting_guess_m": 0.002669556320102892,
+      "summed_normal_at_onset_n": 2.2047996925158966
+    }
+  ],
+  "valid": 6,
+  "expected": 6,
+  "caution": "Estimate per physical trial; do not identify measured compressed gap directly with simulator radius. Fit across calibrated loads/hold out a load or textile. No clinical inference.",
+  "source_kind": "synthetic_coupon_trace_csv_ingestion_smoke_not_real_measurements",
+  "input_sha256": "3bd434b5a9eff668fd70b4193a4199931c9d01c3f453fdc2c012e31c4983e6f9"
+}

@@ -1,0 +1,131 @@
+{
+  "profile": "v3",
+  "reason": "First paired central development result meeting all predeclared gates; all 8 development-mode attempts archived, no evaluation placement other than central geometry examined. Extra summary metrics only added after DEV3.",
+  "profile_values": {
+    "overhang": 0.04,
+    "pad_y": 0.019,
+    "pad_x": 0.028,
+    "base_z": 0.09,
+    "open_low": -0.04,
+    "open_high": 0.06,
+    "closed_low": -0.007,
+    "closed_high": 0.007,
+    "pad_z": 0.007,
+    "jaw_kp": 500.0,
+    "jaw_damp": 8.0,
+    "jaw_limit": 12.0,
+    "pad_mu": 1.2,
+    "selfcollide": "auto",
+    "lift": 0.32,
+    "settle_s": 0.65,
+    "close_s": 0.7,
+    "confirm_s": 0.25,
+    "lift_s": 1.6,
+    "hold_s": 1.0,
+    "open_s": 0.4,
+    "release_s": 1.8,
+    "travel_y": 0.15,
+    "travel_s": 0.8,
+    "retreat_x": 0.0,
+    "retreat_s": 0.0,
+    "distributed_attach": true,
+    "tilt_rad": -1.5,
+    "tilt_s": 0.6,
+    "tilt_armature": 0.002,
+    "tilt_kp": 1.0,
+    "tilt_kv": 0.05,
+    "tilt_damping": 0.03
+  },
+  "gates": {
+    "contact_n": 0.1,
+    "consecutive_steps": 20,
+    "lift_m": 0.1,
+    "hold_tail_s": 0.5,
+    "slip_m": 0.025,
+    "drop_m": 0.08,
+    "release_force_n": 0.05,
+    "max_force_n": 15.0,
+    "max_penetration_m": 0.003,
+    "max_pad_table_n": 0.5
+  },
+  "placements": [
+    [
+      "E00",
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "E01",
+      -0.004,
+      0.003,
+      0.0
+    ],
+    [
+      "E02",
+      0.004,
+      -0.003,
+      0.0
+    ],
+    [
+      "E03",
+      0.0,
+      0.004,
+      3.0
+    ],
+    [
+      "E04",
+      0.0,
+      -0.004,
+      -3.0
+    ],
+    [
+      "E05",
+      -0.005,
+      0.0,
+      4.0
+    ],
+    [
+      "E06",
+      0.005,
+      0.0,
+      -4.0
+    ],
+    [
+      "E07",
+      -0.004,
+      -0.003,
+      4.0
+    ],
+    [
+      "E08",
+      0.004,
+      0.003,
+      -4.0
+    ],
+    [
+      "E09",
+      0.002,
+      -0.002,
+      2.0
+    ]
+  ],
+  "fixture_sha256": "22d9b08a198fdfbc15726ce39cb9c91d25a5e4a8d92a95540d5c82b838f97439",
+  "plan_sha256": "ac63410f82c6109242affeba83078505320f5b5ac0a8fa89cc9008518e1118a9",
+  "development": {
+    "DEV0.json": "952aa8600917f94d33f63e67ef00bc6ff3ecc64ce215bec6f4a740dfacaa44ab",
+    "DEV1.json": "259e3912667ee226a34eaeff4710fd1914a755e689c33dcbd3ca6024e30c6ac2",
+    "DEV2.json": "68c9b79b95380305451e3f56e769f29675ddfd0fb2ce91adaadcba7fdddccd05",
+    "DEV3.json": "c3decf705c6e81e56ed44ba4b56867e87a3cef3008d4ec47e66d2058c8dd51c8",
+    "v0_fixture.py": "7d7d598e193ff2bc7f663e285336ad03b529088aedb441d2ffb32d61b82455cc",
+    "v1_fixture.py": "a10922263f2533ae5016e83d60380384930687ee5d75fd43b960e8a1afbb6ee3",
+    "v2_fixture.py": "2df65a0b836389677b723f3e6f10eb3af22831f520a89c56302ae1f7d4ec82d8",
+    "v3_fixture.py": "f99d5277268747a67d59b19236db3d97373211f986f8b3517352bbe8d05b703d"
+  },
+  "evaluation_policy": "Every one of 10 placements x both modes exactly once; E00 shares central development placement, nine perturbations had not been run; all failures count; no retuning/retry after freeze.",
+  "expected_rows": 20,
+  "expected_steps_per_full_trial": 3900,
+  "python": "3.12.16",
+  "mujoco": "4.2.0",
+  "numpy": "2.3.5"
+}
