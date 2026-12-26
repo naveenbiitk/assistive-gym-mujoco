@@ -8,7 +8,7 @@ SHA-256 are in [FILES.txt](FILES.txt).
 | Practice, no chance tries, good at 10 N (15 N) | Training 11 | Training 12 | Training 13 |
 |---|---:|---:|---:|
 | Towel, 441000 to 441027, three places | 66 of 84 (69) | 64 of 84 (67) | 69 of 84 (72) |
-| Blanket, 441000 to 441027 and 446000 to 446021 | 34 of 50 (40) | still training | still training |
+| Blanket, 441000 to 441027 and 446000 to 446021 | 34 of 50 (40) | 39 of 50 (45) | still training |
 
 **On whom.** People 670000 to 670099, whom no card has used, once. Towel: three places on each (300 runs a method). Blanket: one run each.
 
