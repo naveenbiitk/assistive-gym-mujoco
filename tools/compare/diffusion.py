@@ -73,7 +73,7 @@ def main():
     R = [r for r in R if r[1] // 30 % 20 != 7]
     print('%d good runs, %d held out, %d moments' % (len(R), len(held), sum(len(r[2]) for r in R)), flush=True)
     net = train(R, 'diffusion', a.seed, a.steps, 384, held=held, says='plan')
-    if a.fingers:
+    if a.fingers and held:                                              # the people of a block can miss the ones that are held out (577000 to 577374, card 470)
         rng, (S, A) = np.random.default_rng(1), (np.concatenate([r[k] for r in held]) for k in (2, 3))
         copying_off.tell(S, A, np.concatenate([net.plans(PAIR, s, rng)[:, 0] for s in np.array_split(S, len(S) // 2000 + 1)]))
     net.save(a.out)
