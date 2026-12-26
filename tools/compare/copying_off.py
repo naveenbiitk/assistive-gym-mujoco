@@ -25,6 +25,7 @@ from tools.compare import rl_off                                                
 
 SLOW, SHAKEN, TOGETHER, STEPS = 0.03, 0.2, 10, 500                    # STEPS: 50 s, because the script needs 23 to 29 s; PPO found a faster way and has 30 s
 OPEN, LET_GO = -1.0, -2.6                                               # what the network learns for open fingers: half way to 'closed' lies where rl_off's fingers close (0) and, from closed ones, where they open (-0.8)
+NEAR = 0.015                                                            # m: so near to the place where the script closes or opens its fingers the network learns to do the same
 FAR_AWAY, REACH, DOES = 0.1, 0.05, 8                                    # m: how far from the hand its fingers can close; how near the edge has to be there
 
 
@@ -99,6 +100,37 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, book=None):
             delattr(s, k)
 
 
+HOLDS = 59                                                              # in rl_off.Senses: whether the fingers have the edge
+
+
+def clearer(S, A):
+    """One run as the network learns it. The script closes its fingers in one moment of about 80, and a network that is taught that says 'open' in all of them: the first one never closed them (card 455).
+    So all the moments just before, in which the hand is already nearly there, say the same, and the place where the fingers close is told from where the hand is at each moment."""
+    A, held, there = A.copy(), S[:, HOLDS] > 0.5, S[:, :9].reshape(-1, 3, 3).mean(axis=1)                  # there: from the hand to the arm as told, so it tells how the hand moves
+    begin = 0
+    for k in range(len(S)):
+        if held[k] == (A[k, 3] > 0):                                    # the fingers stay as they are
+            continue
+        far = there[begin:k + 1] - there[k]                             # from the hand then to where it changes the grip
+        near = np.linalg.norm(far, axis=1) < NEAR
+        first = begin + (np.flatnonzero(~near)[-1] + 1 if (~near).any() else 0)
+        A[first:k + 1, 3] = A[k, 3]
+        if not held[k]:
+            A[begin:k + 1, 4:7] = np.clip(A[k, 4:7] + far / FAR_AWAY, -1, 1)
+        begin = k + 1
+    return A
+
+
+def changes(S, A, says):
+    """Of the grips and of the let-gos of the script: how many the network does too, within the moments in which the hand is nearly there; and how often it does so elsewhere, of all other moments."""
+    held, out = S[:, HOLDS] > 0.5, {}
+    for name, now, wants, does in (('closes', ~held, A[:, 3] > 0, says[:, 3] > 0), ('opens', held, A[:, 3] < rl_off.OPENS, says[:, 3] < rl_off.OPENS)):
+        w = np.append(False, now & wants)
+        part = np.cumsum(w[1:] & ~w[:-1]) * w[1:]                       # the moments that belong together
+        out[name] = (len({p for p in part[does] if p}), int(part.max(initial=0)), float((does & now & ~wants).sum() / max(1, (now & ~wants).sum())))
+    return out
+
+
 def script():
     from tools.sleeve_off.run import undress
     return undress
@@ -128,8 +160,8 @@ def undress(name):
             if clear > 10:
                 break
             a = np.zeros(DOES) if clear else np.clip(layers(w, x), -1, 1)
-            senses.act = a[:4]
             go(np.zeros(u.action_robot_len, np.float32) if clear else fingers.joints(a))
+            senses.act = np.append(a[:3], 1.0 if fingers.held else -1.0)          # as in the script's runs, where an order to close never came to nothing
             senses.k += 1
             senses.force = u.cloth_force_newtons
         return 0.0
