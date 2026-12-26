@@ -1,0 +1,239 @@
+{
+  "per_person": [
+    {
+      "person": 421004,
+      "phases": {
+        "down": 42,
+        "reach": 17
+      },
+      "acquired": [
+        {
+          "decision": 21,
+          "edge": "top",
+          "distance_m": 0.06999393813207272
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 21,
+      "commanded_travel_m": 1.5852491580463615,
+      "net_tick_path_m": 1.5852491759650715,
+      "end_rings": 9,
+      "peak_force_n": 0.7454243590767325,
+      "budget": true
+    },
+    {
+      "person": 421006,
+      "phases": {
+        "down": 59
+      },
+      "acquired": [
+        {
+          "decision": 36,
+          "edge": "top",
+          "distance_m": 0.0708284296273038
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 15,
+      "commanded_travel_m": 1.4575681826187168,
+      "net_tick_path_m": 1.4574584412011848,
+      "end_rings": 9,
+      "peak_force_n": 1.46300390846295,
+      "budget": true
+    },
+    {
+      "person": 421007,
+      "phases": {
+        "down": 39,
+        "reach": 14,
+        "pull": 6
+      },
+      "acquired": [
+        {
+          "decision": 17,
+          "edge": "top",
+          "distance_m": 0.055242278548983545
+        },
+        {
+          "decision": 53,
+          "edge": "cuff",
+          "distance_m": 0.08006039537293193
+        }
+      ],
+      "close_attempts": 2,
+      "close_misses": 0,
+      "saturated_commands": 15,
+      "commanded_travel_m": 1.5860551771028186,
+      "net_tick_path_m": 1.5616608276684028,
+      "end_rings": 9,
+      "peak_force_n": 7.629310244314796,
+      "budget": true
+    },
+    {
+      "person": 421008,
+      "phases": {
+        "down": 56,
+        "reach": 3
+      },
+      "acquired": [
+        {
+          "decision": 31,
+          "edge": "top",
+          "distance_m": 0.06936944288386526
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 18,
+      "commanded_travel_m": 1.5934944840452103,
+      "net_tick_path_m": 1.59179273931137,
+      "end_rings": 9,
+      "peak_force_n": 39.720607873284955,
+      "budget": true
+    },
+    {
+      "person": 421009,
+      "phases": {
+        "down": 48,
+        "reach": 11
+      },
+      "acquired": [
+        {
+          "decision": 27,
+          "edge": "top",
+          "distance_m": 0.05490599877476274
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 17,
+      "commanded_travel_m": 1.758185376599239,
+      "net_tick_path_m": 1.7463180411541512,
+      "end_rings": 9,
+      "peak_force_n": 4.84952275752142,
+      "budget": true
+    },
+    {
+      "person": 421010,
+      "phases": {
+        "down": 39,
+        "reach": 20
+      },
+      "acquired": [
+        {
+          "decision": 19,
+          "edge": "top",
+          "distance_m": 0.0700033472051964
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 22,
+      "commanded_travel_m": 1.6728002166769786,
+      "net_tick_path_m": 1.6630951409199048,
+      "end_rings": 9,
+      "peak_force_n": 0.6689077532439036,
+      "budget": true
+    },
+    {
+      "person": 421011,
+      "phases": {
+        "down": 53,
+        "reach": 6
+      },
+      "acquired": [
+        {
+          "decision": 30,
+          "edge": "top",
+          "distance_m": 0.06999545513354113
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 18,
+      "commanded_travel_m": 1.3600010089299657,
+      "net_tick_path_m": 1.3599962905118974,
+      "end_rings": 9,
+      "peak_force_n": 0.6269072475966111,
+      "budget": true
+    },
+    {
+      "person": 421012,
+      "phases": {
+        "down": 37,
+        "reach": 22
+      },
+      "acquired": [
+        {
+          "decision": 16,
+          "edge": "top",
+          "distance_m": 0.07000460212936775
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 19,
+      "commanded_travel_m": 1.703483558165843,
+      "net_tick_path_m": 1.7034842365284761,
+      "end_rings": 9,
+      "peak_force_n": 0.9903577836375449,
+      "budget": true
+    },
+    {
+      "person": 421013,
+      "phases": {
+        "down": 46,
+        "reach": 13
+      },
+      "acquired": [
+        {
+          "decision": 24,
+          "edge": "top",
+          "distance_m": 0.07000138040351493
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 19,
+      "commanded_travel_m": 1.4286920349070988,
+      "net_tick_path_m": 1.4286913507491077,
+      "end_rings": 9,
+      "peak_force_n": 0.8662294097724338,
+      "budget": true
+    },
+    {
+      "person": 421014,
+      "phases": {
+        "down": 56,
+        "reach": 3
+      },
+      "acquired": [
+        {
+          "decision": 35,
+          "edge": "top",
+          "distance_m": 0.07000424185519594
+        }
+      ],
+      "close_attempts": 1,
+      "close_misses": 0,
+      "saturated_commands": 20,
+      "commanded_travel_m": 1.419873541393464,
+      "net_tick_path_m": 1.4198735669839961,
+      "end_rings": 9,
+      "peak_force_n": 0.6366011771558898,
+      "budget": true
+    }
+  ],
+  "runs": 10,
+  "acquired_any": 10,
+  "acquired_cuff": 1,
+  "budget": 10,
+  "reached_pull_phase": 1,
+  "total_saturated": 184,
+  "median_down": 47.0,
+  "median_reach": 12.0,
+  "median_pull": 0.0,
+  "median_tick_path_m": 1.573455001816737
+}
