@@ -4,6 +4,23 @@ A run counts at a limit of x N when the task is done and nothing ever pressed th
 
 Percent of runs done with at most that force; in brackets the runs at 10 N. "Middle": the middle case of the largest force among the runs that were done.
 
+## Sleeve on, usual body, with the simple controller
+
+Practice, 200 used people, 0.005 s; our script is `way`, two changes before the plan's.
+
+| | 5 N | 7.5 N | 10 N | 12.5 N | 15 N | 20 N | no limit | middle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| our script | 66 | 77 | 90 (181) | 90 | 90 | 90 | 92 | 2.7 N |
+| PPO | 72 | 84 | 88 (177) | 91 | 91 | 91 | 92 | 2.2 N |
+| simple controller | 54 | 71 | 76 (152) | 80 | 82 | 84 | 86 | 3.8 N |
+| our oldest script | 47 | 60 | 72 (144) | 72 | 72 | 73 | 74 | 3.8 N |
+
+| our script against, points | 5 N | 10 N | 15 N | no limit |
+|---|---:|---:|---:|---:|
+| PPO | -6.0 (-12.3 to +0.3) | +2.0 (-1.4 to +5.4) | -0.5 (-4.0 to +3.0) | +0.0 (-3.7 to +3.7) |
+| simple controller | +12.0 (+5.1 to +18.9) | +14.5 (+9.2 to +19.8) | +8.5 (+4.2 to +12.8) | +6.0 (+1.7 to +10.3) |
+| our oldest script | +19.0 (+12.0 to +26.0) | +18.5 (+12.9 to +24.1) | +18.0 (+12.5 to +23.5) | +18.0 (+12.3 to +23.7) |
+
 ## Sleeve on, usual body, dry skin
 
 Test, 300 new people, 0.005 s.
@@ -65,6 +82,21 @@ Test, 577 new people, 0.01 s; the simple controller before its last search.
 | PPO | +22.0 (+17.6 to +26.4) | +1.0 (-1.7 to +3.8) | -0.2 (-1.8 to +1.5) | +0.5 (-0.9 to +1.9) |
 | simple controller | +68.1 (+64.3 to +71.9) | +35.2 (+30.8 to +39.6) | +2.9 (+0.9 to +4.9) | +0.2 (-1.1 to +1.4) |
 | our script without the slow-down rule | +4.0 (+2.4 to +5.6) | +5.0 (+3.2 to +6.9) | +4.5 (+2.8 to +6.2) | -0.2 (-0.5 to +0.2) |
+
+## Sleeve off, usual body, simple controller after its last search
+
+Practice, 190 used people, 0.01 s.
+
+| | 5 N | 7.5 N | 10 N | 12.5 N | 15 N | 20 N | no limit | middle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| our script | 64 | 72 | 87 (165) | 89 | 91 | 92 | 93 | 2.5 N |
+| PPO | 45 | 63 | 84 (160) | 93 | 93 | 96 | 96 | 5.4 N |
+| simple controller | 3 | 12 | 52 (99) | 84 | 96 | 97 | 97 | 9.7 N |
+
+| our script against, points | 5 N | 10 N | 15 N | no limit |
+|---|---:|---:|---:|---:|
+| PPO | +18.9 (+11.0 to +26.9) | +2.6 (-3.3 to +8.6) | -2.6 (-7.8 to +2.5) | -3.2 (-7.3 to +1.0) |
+| simple controller | +61.1 (+53.9 to +68.2) | +34.7 (+26.5 to +43.0) | -5.3 (-9.6 to -0.9) | -4.2 (-7.4 to -1.0) |
 
 ## Sleeve off, usual body, three copying networks
 

@@ -17,10 +17,12 @@ C, P, F = 'tools/compare/results/', 'tools/paper/rows/', 'tools/fair/results/com
 SCRIPT, PPO, SIMPLE = 'our script', 'PPO', 'simple controller'
 #: name: (files, {method in the rows: its name here}, what the reader has to know)
 TESTS = collections.OrderedDict([
+    ('Sleeve on, usual body, with the simple controller', ((F + 'sleeve_on.csv',), {'way': SCRIPT, 'rl=sleeve_on_ppo0': PPO, 'follows': SIMPLE, 'script|on=0|sway=0': 'our oldest script'}, 'practice, 200 used people, 0.005 s; our script is `way`, two changes before the plan\'s')),
     ('Sleeve on, usual body, dry skin', ((C + 'by_elbow/test_dry.csv',), {'way, by the elbow': SCRIPT, 'way|turns=2|straighter=1': 'our script before the elbow choice', 'rl=sleeve_on_ppo0': PPO}, 'test, 300 new people, 0.005 s')),
     ('Sleeve on, usual body, moist skin', ((C + 'by_elbow/test_moist.csv',), {'way, by the elbow': SCRIPT, 'way|turns=2|straighter=1': 'our script before the elbow choice', 'rl=sleeve_on_ppo0': PPO}, 'test, the same 300 people, 0.005 s')),
     ('Sleeve on, real US sizes, dry skin', ((C + 'by_elbow/test_real_dry.csv',), {'way, by the elbow': SCRIPT, 'way|turns=2|straighter=1': 'our script before the elbow choice', 'rl=sleeve_on_repaired_body_ppo0': PPO}, 'test, the same 300 people, 0.005 s, repaired body')),
     ('Sleeve off, usual body', ((C + 'ppo_off/test_585000_585599.csv',), {"ours|moment=True|side='outer'|around=0.1|wrong=0.02": SCRIPT, 'rl=sleeve_off_ppo0': PPO, 'follows|damper=0.03': SIMPLE, 'script': 'our script without the slow-down rule'}, 'test, 577 new people, 0.01 s; the simple controller before its last search')),
+    ('Sleeve off, usual body, simple controller after its last search', ((F + 'sleeve_off.csv',), {'script': SCRIPT, 'rl=sleeve_off_ppo0': PPO, 'follows': SIMPLE}, 'practice, 190 used people, 0.01 s')),
     ('Sleeve off, usual body, three copying networks', ((P + 'sleeve_off_usual_603000.csv',), {'script': SCRIPT, 'rl=sleeve_off_ppo0': PPO, 'copy=sleeve_off_copied0': 'copying, training 1', 'copy=sleeve_off_copied1': 'copying, training 2', 'copy=sleeve_off_copied2': 'copying, training 3'}, 'test, 285 new people, 0.005 s; the copies with the hand that stopped too early')),
     ('Sleeve off, real US sizes', ((P + 'sleeve_off_real_602000.csv', P + 'sleeve_off_real_602000_training3.csv'), {'script, thick bodies': SCRIPT, 'rl=sleeve_off_real_sizes_ppo0': 'PPO, training 1', 'rl=sleeve_off_real_sizes_ppo1': 'PPO, training 2', 'rl=sleeve_off_real_sizes_ppo2': 'PPO, training 3'}, 'test, 282 new people, 0.005 s, repaired body')),
     ('Bib, usual body', ((F + 'bib.csv',), {'script, repaired': SCRIPT, 'follows': SIMPLE}, 'practice, 200 used people')),
@@ -110,9 +112,10 @@ def figure(curves, path):
     INK, SOFT, GRID = '#0b0b0b', '#52514e', '#e1e0d9'
     look = {SCRIPT: ('#2a78d6', '-'), PPO: ('#eb6834', '-'), SIMPLE: ('#1baf7a', '-'), 'our script before the elbow choice': ('#2a78d6', (0, (4, 2)))}
     look.update({'PPO, training %d' % k: ('#eb6834', s) for k, s in ((1, '-'), (2, (0, (4, 2))), (3, (0, (1, 1.5))))})
-    panels = ['Sleeve on, usual body, dry skin', 'Sleeve on, usual body, moist skin', 'Sleeve off, usual body', 'Sleeve off, real US sizes']
+    panels = {'Sleeve on, usual body, with the simple controller': 'Sleeve on, dry skin (practice, 200)', 'Sleeve on, usual body, moist skin': 'Sleeve on, moist skin (test, 300)', 'Sleeve on, real US sizes, dry skin': 'Sleeve on, real US sizes (test, 300)',
+              'Sleeve off, usual body': 'Sleeve off, usual body (test, 577)', 'Sleeve off, real US sizes': 'Sleeve off, real US sizes (test, 282)', 'Towel, usual body': 'Towel, usual body (practice, 200)'}
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'text.color': INK, 'axes.labelcolor': SOFT, 'xtick.color': SOFT, 'ytick.color': SOFT})
-    fig, axes = plt.subplots(2, 2, figsize=(9, 7), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 3, figsize=(12, 7), sharex=True, sharey=True)
     for ax, name in zip(axes.flat, panels):
         for x in (10, 15):
             ax.axvline(x, color='#c3c2b7', lw=1, zorder=0)
@@ -122,7 +125,7 @@ def figure(curves, path):
                 by.setdefault(c['method'], []).append((c['limit'], c['percent']))
         for m, xy in by.items():
             ax.plot(*zip(*xy), color=look[m][0], ls=look[m][1], lw=2, label=m, solid_capstyle='round')
-        ax.set_title(name, loc='left', fontsize=10, color=INK)
+        ax.set_title(panels[name], loc='left', fontsize=10, color=INK)
         ax.grid(axis='y', color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         for s in ('top', 'right', 'left'):
@@ -134,7 +137,7 @@ def figure(curves, path):
     for ax in axes[1]:
         ax.set_xlabel('largest force allowed on the person (N)')
     for ax in axes[:, 0]:
-        ax.set_ylabel('people served (%)')
+        ax.set_ylabel('runs done within the limit (%)')
     fig.tight_layout()
     fig.savefig(path, dpi=160, facecolor='white')
     return fig
