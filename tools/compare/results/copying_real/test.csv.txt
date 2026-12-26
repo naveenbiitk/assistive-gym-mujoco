@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 05:54:40 -0500",
+  "commit": "64c563aec33e8fea3ee8b8ef40a56834e2e757d0",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "copy=tools/compare/policies/sleeve_on_real_sizes_copied0.npz|slow=0.03;diffusion=tools/compare/policies/sleeve_on_real_sizes_diffusion0.npz|slow=0.03;copy=tools/compare/policies/sleeve_on_real_sizes_copied1.npz|slow=0.03;diffusion=tools/compare/policies/sleeve_on_real_sizes_diffusion1.npz|slow=0.03;copy=tools/compare/policies/sleeve_on_real_sizes_copied2.npz|slow=0.03;diffusion=tools/compare/policies/sleeve_on_real_sizes_diffusion2.npz|slow=0.03",
+  "people": "599000-599299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

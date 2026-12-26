@@ -1,0 +1,9 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds,raw
+sleeve on,Panda,posture-,way,599003,1,1,0.667,8.21,300,,8.21,0.0,male,46.4,103,,"real, measured chest",real,,0.005,10,29.2,83.2,13,
+sleeve on,Sawyer,posture-,way,599004,0,0,0.508,9.46,300,,9.46,0.0,male,48.2,71,,"real, measured chest",real,,0.005,18,30.3,87.8,14,
+sleeve on,Baxter,elbow bends mid-pull,way,599005,1,1,0.732,1.76,300,,1.76,0.0,female,40.5,60,,"real, measured chest",real,,0.005,8,25.4,75.1,15,
+sleeve on,PR2,elbow bends mid-pull,way,599007,1,1,0.796,3.17,300,,3.17,0.0,female,41.5,57,,"real, measured chest",real,,0.005,12,26.1,77.8,15,
+sleeve on,Jaco,elbow bends mid-pull,way,599006,0,1,0.698,10.39,300,,10.39,0.0,female,54.3,50,,"real, measured chest",real,,0.005,66,34.1,104.1,16,
+sleeve on,PR2,posture-,way,599002,0,0,0.289,9.47,300,,9.47,0.0,female,60.7,96,,"real, measured chest",real,,0.005,86,38.1,117.2,18,
+sleeve on,Baxter,posture-,way,599000,0,0,0.599,8.33,300,,8.33,0.0,male,51.2,212,,"real, measured chest",real,,0.005,33,32.2,94.6,18,
+sleeve on,Jaco,posture-,way,599001,0,1,0.659,10.98,300,,10.98,0.0,female,54.7,46,,"real, measured chest",real,,0.005,67,34.4,105.5,22,
