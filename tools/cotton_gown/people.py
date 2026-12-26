@@ -18,6 +18,8 @@ from tools.hoop_off import sizes
 LOCKED = {*range(500000, 500300), *range(620000, 620300)}       # the paper's final test
 SIZES, ROOM = (1.0, 1.2), 2.2                                   # times the usual armhole of 11 cm radius, and the armhole's radius over the arm's that is asked for (card #421)
 
+LARGE, LARGE_FROM = 1.4, 0.0557                               # card #457: the gown for thick arms, and from which arm on (m, 35 cm around): hem 171 cm, sleeve opening 66 cm around (LARGER.md: gowns that are sold)
+
 
 class Person(VariantHuman):
     def __init__(self, number, kind, pose):
@@ -46,13 +48,15 @@ def arm_radius(number, kind, gender):
     return sizes.ARM[gender] / (200 * np.pi) * (sizes.body(number, gender)[0] if kind == 'real' else person_of(number)[3])
 
 
-def size_for(radius):
+def size_for(radius, large=False):
+    if large and radius >= LARGE_FROM - 1e-4:
+        return LARGE
     return next((s for s in SIZES if 0.11 * s >= ROOM * radius), SIZES[-1])
 
 
 class Scene(GownEnv):
     """What stays the same for everybody; ``scene_of`` makes one for each person."""
-    WHO, WIDE, FRONT, FABRIC, ARMS = None, 1.0, None, 'cotton', None
+    WHO, WIDE, FRONT, BACK, LINING, CUFF, FABRIC, ARMS = None, 1.0, None, None, 0.0, None, 'cotton', None
 
     @classmethod
     def make_human(cls):
@@ -60,7 +64,7 @@ class Scene(GownEnv):
 
     @classmethod
     def add_task_objects(cls, spec):
-        g = CottonGown(cls.FABRIC, cls.WIDE, cls.FRONT)
+        g = CottonGown(cls.FABRIC, cls.WIDE, cls.FRONT, cls.BACK, cls.LINING, cls.CUFF)
         if cls.ARMS is None:
             g.add_hands(spec)
         else:
@@ -80,14 +84,14 @@ class Scene(GownEnv):
 
     def _resolve_ids(self):
         super(GownEnv, self)._resolve_ids()
-        self.gown = CottonGown(self.FABRIC, self.WIDE, self.FRONT)
+        self.gown = CottonGown(self.FABRIC, self.WIDE, self.FRONT, self.BACK, self.LINING, self.CUFF)
         self.gown.bind(self.sim)
 
 
-def scene_of(number, kind='usual', pose='level', wide=1.0, fabric='cotton', arms=None, front=None):
+def scene_of(number, kind='usual', pose='level', wide=1.0, fabric='cotton', arms=None, front=None, back=None, lining=0.0, cuff=None):
     assert number not in LOCKED, 'locked for the final test'
-    name = 'Cotton_%d_%s_%s_%g_%g' % (number, kind, pose, wide, front or wide)
-    return type(name, (Scene,), dict(WHO=(number, kind, pose), WIDE=wide, FRONT=front, FABRIC=fabric, ARMS=arms, __module__=__name__, __qualname__=name))
+    name = 'Cotton_%d_%s_%s_%g_%g_%g_%g_%g' % (number, kind, pose, wide, front or wide, back or wide, lining, cuff or 0)
+    return type(name, (Scene,), dict(WHO=(number, kind, pose), WIDE=wide, FRONT=front, BACK=back, LINING=lining, CUFF=cuff, FABRIC=fabric, ARMS=arms, __module__=__name__, __qualname__=name))
 
 
 class Alone(Scene):
