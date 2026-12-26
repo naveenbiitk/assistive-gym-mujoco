@@ -79,7 +79,7 @@ Written anew on 25 December from card 433's 200 used people a task (usual body, 
 | 5 | Blanket: script and simple controller within 5 points at 10 and at 15 N | +1, +1 |
 | 6 | Towel: script and simple controller within 5 points at 10 and at 15 N | +2, +2 |
 
-**A task without a question left:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as". Taking it out of the seven would make the other six easier to prove (Holm); whoever owns the plan decides that before the first run.
+**The bib:** both ways do the bib for everybody (200 of 200). Its main question can only end in "as good as" or "not shown". **It keeps its question all the same (Naveen, 26 December, as Codex advised):** that a simple controller is enough for a task is a result too, and taking a question out after seeing practice would make the other six easier to prove (Holm).
 
 They say what used people showed. A missed mark is written down as missed.
 
