@@ -3,7 +3,7 @@
 **In short: tuned fairly, the simple controller is as good as our script, within 5 points at 10 N, for the bib, the blanket and the towel as a whole; on the chest alone the script does the towel better (97 against 90 %). Our old script for
 sleeve on is not ahead of the simple controller any more; PPO and the new script of card 434 (made from PPO's way) are. The script is much gentler when the sleeve comes off, but not more successful.** Practice on used people, not the test.
 Simulation only. Every search was for a limit of **10 N**; no setting was chosen for 15 N. On real US body sizes the bib, the blanket and the towel
-come out the same way on the old body model. On the repaired one (card 453) both sleeves and the blanket were searched again: [SEARCH_REPAIRED.md](SEARCH_REPAIRED.md) (card 458).
+come out the same way on the old body model. On the repaired one (card 453) both sleeves and the blanket were searched again; there the simple controller stays behind in both sleeves: [SEARCH_REPAIRED.md](SEARCH_REPAIRED.md) (card 458).
 
 | 200 used people a task, usual body | Simple controller, 10 N / 15 N | Our script | Learned (PPO) | Simple against script at 10 N (95 %) | Word the plan would give the script |
 |---|---:|---:|---:|---:|---|
