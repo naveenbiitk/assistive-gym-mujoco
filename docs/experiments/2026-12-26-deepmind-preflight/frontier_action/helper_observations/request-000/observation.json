@@ -1,0 +1,35 @@
+{
+  "task": "Lay the towel over the person's lower legs.",
+  "control_step": 0,
+  "hand_tip_xyz_m": [
+    [
+      -0.550303877784824,
+      -1.2994633527794033,
+      1.048472905323376
+    ],
+    [
+      0.2503038777848242,
+      -1.3005366472205966,
+      1.048472905323376
+    ]
+  ],
+  "last_action": {
+    "hands": [
+      {
+        "forward_cm_s": 0.0,
+        "side_offset_cm": 0.0,
+        "up_offset_cm": 0.0
+      },
+      {
+        "forward_cm_s": 0.0,
+        "side_offset_cm": 0.0,
+        "up_offset_cm": 0.0
+      }
+    ],
+    "release": false
+  },
+  "camera_files": [
+    "camera0.jpg",
+    "camera1.jpg"
+  ]
+}

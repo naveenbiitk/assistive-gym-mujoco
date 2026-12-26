@@ -1,15 +1,20 @@
-# Dot cloud DeepMind robotics tools preflight
+# Dot cloud DeepMind robotics tools preflight — completed 2026-12-26
 
-Research Hub [#483](https://github.com/naveenbiitk/research-hub/issues/483); scoped parallel preflight of [#476](https://github.com/naveenbiitk/research-hub/issues/476), [#477](https://github.com/naveenbiitk/research-hub/issues/477), [#478](https://github.com/naveenbiitk/research-hub/issues/478).
+Research Hub [#483](https://github.com/naveenbiitk/research-hub/issues/483); three parallel workstreams supporting [#476](https://github.com/naveenbiitk/research-hub/issues/476), [#477](https://github.com/naveenbiitk/research-hub/issues/477), [#478](https://github.com/naveenbiitk/research-hub/issues/478).
 
-Pinned public main: `59b84a7477ddfa3a5c22c2255a878f714c4f4add`. Machine: Dot cloud (CPU only). Three independent high-reasoning workers, isolated checkouts. Native MuJoCo 4.2.0; real body/true friction as supported by the relevant task. No locked seeds 500000–500299 or 620000–620299; no paid model, no rented GPU, no laptop, no upstream changes.
+Pinned public main `59b84a7477ddfa3a5c22c2255a878f714c4f4add`. Dot cloud CPU, native MuJoCo 4.2.0, real body/true friction for the towel and blanket; calibration uses native Gym Sleeve in a static nominal arm fixture. Newer task sources are absent from main, so the frontier action and Warp studies separately pin public experimental scene commits (see lane READMEs). No merge or modifications to benchmark defaults. No locked cohorts, paid endpoints, rented GPU or laptop use.
 
-| Lane | Preflight | Status |
+| Lane | Actual result | Decision |
 |---|---|---|
-| frontier_action | Bounded action-only controller, fixed-sequence/no-op controls, observation contract; not a model evaluation without a real model | Running |
-| dressing_calibration | Real recorded grip-force reproduction and sensitivity, sysid feasibility; distinguish grip force from body force | Running |
-| warp_cloth | Real scene CPU Warp comparison and portable GPU benchmark with overflow checks; GPU speed unavailable on cloud | Running |
+| [Frontier controller interface #476](frontier_action/README.md) | 40 valid matched development runs: native script 8/10, privileged bounded-action teacher 8/10, fixed sequence 6/10, no-op 0/10 at 10 N. | Interface gate passes. Fixed sequence is a meaningful comparison. |
+| [Blinded helper pilot](frontier_action/HELPER_PILOT.md) | One previously used easy seed, 6 decisions/12 camera images, hand pose but no force or teacher labels: 100% retained coverage, peak simulated cloth force 5.1241 N, zero measured robot/person contact; 51.84 s wall / 9 s sim. Two exact action replays reproduced fields and image hashes. | Genuine exploratory success, not a model success rate or superiority result. Compare across matched seeds with vs without force. |
+| [Dressing calibration #477](dressing_calibration/RESULTS.md) | 117 valid native simulations (13 real good traces × nine fixed settings); real median peak 10.037 N, native median 0.648 N, maximum any variant 1.643 N. All fail 7 N range gate. | Stop before optimization; reconstruct whole gown and grip/contact geometry. No claimed skin-force calibration, no raw data redistribution. |
+| [Warp cloth #478](warp_cloth/README.md) | 20 reset-matched CPU Warp/native checkpoints: max force discrepancy 0.1453 N, max position RMS 0.0694 mm. Continuous 64-step windows max RMS 0.580 mm; contact counts diverge. | Compatibility promising, not validated near force gates or full GPU rollout. CUDA benchmark provided; GPU unavailable, so no GPU acceleration/PPO claim. |
 
-Evidence will follow in the lane directories. Until actual measurements are attached, these are plans, not results. Some research branches may contain scene sources not yet merged into main; those will be explicitly pinned rather than merged.
+## Validation and artifacts
 
-Signed: Dot (OpenAI), cloud.
+All lanes include exact pinned sources, scripts, per-run evidence, checksums or recorded settings, limitations and reproduction instructions. Independently reran 9 frontier, 3 calibration and 3 Warp unit tests in the aggregate checkout: **15/15 pass**. Warp tests execute kernels on CPU and correctly identify absence of CUDA. The individual experiment reports include actual measured negative results; no model-training promotion, locked cohort, clinical safety claim, or hardware feasibility claim.
+
+Recommended order: (1) run the matched blinded-model development comparison on the existing action hook, keeping the fixed sequence control and force/no-force matched; (2) reconstruct whole gown and actual grasp prior to identifying materials; (3) run the CUDA harness on an explicitly authorized GPU against the same machine's 12-worker CPU reference, then check near-limit force behavior before training.
+
+Draft only. Signed: Dot (OpenAI), cloud.

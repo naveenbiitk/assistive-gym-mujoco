@@ -1,0 +1,108 @@
+{
+  "row": {
+    "person": 441000,
+    "target": "lower legs",
+    "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+    "mattress": 1.0,
+    "gender": "female",
+    "height": 1.015,
+    "radius": 1.083,
+    "pose": "on the back",
+    "error": "",
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 5.1241,
+    "cloth_rest_n": 2.3806,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 4.79,
+    "seconds_task": 9.0,
+    "rest_covered": 0.0612,
+    "target_end": 1.0,
+    "target_min": 1.0,
+    "seconds": 5
+  },
+  "physics": {
+    "cone": 1,
+    "impratio": 100.0,
+    "body": "real",
+    "mattress": 1.0
+  },
+  "camera_exact": [
+    {
+      "decision": 0,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 0
+    },
+    {
+      "decision": 1,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 10
+    },
+    {
+      "decision": 2,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 20
+    },
+    {
+      "decision": 3,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 30
+    },
+    {
+      "decision": 4,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 40
+    },
+    {
+      "decision": 5,
+      "camera_exact": [
+        true,
+        true
+      ],
+      "control_step": 50
+    }
+  ],
+  "controller_invalid": null,
+  "forced_release": false,
+  "recorded_metrics_exact": {
+    "cloth_n": true,
+    "cloth_rest_n": true,
+    "error": true,
+    "gender": true,
+    "grip_n": true,
+    "head_after": true,
+    "head_max": true,
+    "height": true,
+    "mattress": true,
+    "person": true,
+    "pose": true,
+    "radius": true,
+    "rest_covered": true,
+    "robot_bed_n": true,
+    "robot_person_n": true,
+    "robots_n": true,
+    "seconds_task": true,
+    "target": true,
+    "target_end": true,
+    "target_min": true,
+    "way": true
+  },
+  "all_game_fields_exact": true
+}

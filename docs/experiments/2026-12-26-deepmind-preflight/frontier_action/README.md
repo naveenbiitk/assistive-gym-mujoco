@@ -1,6 +1,6 @@
 # Frontier-model action interface: cloud preflight (card 476)
 
-**Outcome: passed the original interface gate, not a frontier model benchmark.** 40/40 simulations completed with no errors on ten matched practice people. The teacher-script adapter achieved 8/10 successful lower-leg towel placements, native script 8/10, idle 0/10, and a fixed-action sequence 6/10, at the agreed 10 N simulated cloth-force threshold. Seven unit tests pass. No model endpoint was accessed.
+**Outcome: passed the original interface gate, not a frontier model benchmark.** A separate [one-episode blinded helper pilot](HELPER_PILOT.md) was subsequently completed; it is not part of the 40-run table below. 40/40 simulations completed with no errors on ten matched practice people. The teacher-script adapter achieved 8/10 successful lower-leg towel placements, native script 8/10, idle 0/10, and a fixed-action sequence 6/10, at the agreed 10 N simulated cloth-force threshold. Seven unit tests pass. No model endpoint was accessed.
 
 | method | successful (10 N) | successful (15 N) | over 10 N | median / maximum cloth-person force (N) | mean retained coverage |
 | --- | ---: | ---: | ---: | ---: | ---: |
