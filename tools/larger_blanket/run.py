@@ -4,8 +4,9 @@
     python -m tools.larger_blanket.run --people 541100-541169 --bodies real --ways "|moist|softer;ideal|moist|softer" --out rows.csv
     python -m tools.larger_blanket.run --summarize rows.csv
 
-Bodies and ways are those of tools/thick_bodies/run.py, and a way may name a blanket of ``SIZES`` ('|moist|softer|bath70'). New columns: what is bare at the end, as shares of the body: ``above`` lies on the head's side of the blanket's front edge,
+Bodies and ways are those of tools/thick_bodies/run.py, and a way may name a blanket of ``SIZES`` ('|moist|softer|bath70') and card 450's path, 'stays' ('|moist|softer|bath70|stays'). New columns: what is bare at the end, as shares of the body: ``above`` lies on the head's side of the blanket's front edge,
 ``beside`` lies beside it; ``gap_go`` and ``gap_end``: from the front edge to the chin when the hands let go and at the end, m; ``off_middle``: the blanket's middle from the body's middle, m.
+Card 450: ``gap_least``: the smallest gap in the whole run, without the camera's error; ``over_chin``: how far the hands were past the chin, m; ``chest``: ASSISTIVE_CHEST, 'measured' is the real-size body repaired in card 453.
 """
 import argparse
 import csv
@@ -19,7 +20,8 @@ import numpy as np                                                              
 from tools.blanket_cover.run import people_of                                                            # noqa: E402
 from tools.thick_bodies import run as thick                                                              # noqa: E402
 
-MORE = ('above', 'beside', 'gap_go', 'gap_end', 'off_middle', 'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet')
+MORE = ('above', 'beside', 'gap_go', 'gap_end', 'off_middle', 'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet',
+        'gap_least', 'over_chin', 'chest')                                  # card 450
 FIELDS = tuple(f for f in thick.FIELDS if f not in ('task', 'target', 'neck_n', 'magnet')) + MORE
 # Real hospital blankets, to the next 10 cm of the cloth's net; ``inset``: how far inside its corners the hands hold the front edge. Products and sources: RESULTS.md
 SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotton bath blanket 90 x 90 inches, 2.25 lb
@@ -28,21 +30,31 @@ SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotto
          'thermal66': 'width=1.7|length=2.3|inset=0.3|density=0.296',    # cotton thermal blanket 66 x 90 inches, 2.5 lb
          'thermal74': 'width=1.9|length=2.5|inset=0.3|density=0.333',    # cotton thermal blanket 74 x 100 inches, 3.5 lb
          'old light': 'density=0.195'}                                   # today's 1.3 x 1.8 m, as light as the bath blankets
-NEW = range(587000, 587500)
+# Card 450: the edge stays off the face. The bed goes down by up to 25 instead of 12 cm, so that less cloth is caught. The hands stop 3 cm before the chin the camera sees, go down 16 cm there, so that the edge lies on the chest, bring it on from there unless they
+# feel that the cloth is caught, go back to loosen it, and go down the rest. Where the edge comes too near to the chin they go back
+STAYS = 'bed_down=0.25|limit=-0.03|retreat=0.2|follow=0.2|first=0.16|caught=4.5'
+NEW = (*range(610000, 610500),)                                         # card 450's, for its one test; 587000 to 587099 and 587200 to 587279 were card 429's and are used now
 LOCKED = (*range(500000, 500300), *range(620000, 620300))
+
+
+def full(way):
+    """The way with the blankets' names spelled out."""
+    return '|'.join({**SIZES, 'stays': STAYS}.get(w, w) for w in way.split('|'))
 
 
 def episode(job):
     body, way, seed = job
-    text, seen = '|'.join(SIZES.get(w, w) for w in way.split('|')), {}
+    text, seen = full(way), {}
 
     def watch(c, phase):
         seen['cover'] = c
+        seen['least'] = min(seen.get('least', 9.0), c.gap() - float(c.eye[1]))
+        seen['over'] = max(seen.get('over', -9.0), max(b.tip()[1] for b in c.bases) - float(c.area.chin.min()))
         if phase != 'let go':
             seen['gap'] = c.gap()
 
     r = thick.episode(('blanket', '', body, text, seed), watch)
-    r['way'] = way
+    r.update(way=way, chest=os.environ.get('ASSISTIVE_CHEST', 'trunk'), gap_least=seen.get('least', ''), over_chin=seen.get('over', ''))
     c = seen.get('cover')
     if c is not None and not r['error']:
         a, V = c.area, c.sim.data.flexvert_xpos[c.ny - 1::c.ny]
@@ -79,7 +91,7 @@ def main():
     a.add_argument('--bodies', default='real')
     a.add_argument('--ways', default='|moist|softer')
     a.add_argument('--workers', type=int, default=4)
-    a.add_argument('--test', action='store_true', help='the one test: only this may run people 587000 to 587499')
+    a.add_argument('--test', action='store_true', help='the one test: only this may run people 610000 to 610499')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a = a.parse_args()
