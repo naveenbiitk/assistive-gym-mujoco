@@ -3,7 +3,8 @@
     python -m tools.compare.analysis --plan tools/compare/final_plan.json --rows "final/*.csv"
 
 One person counts once: the towel's three places of a person are added up. The test between two methods is exact: every person's difference could as well have had the other sign (with one run a person
-this is the sign test). The p values of the plan's questions are taken together by Holm's rule, at 10 N; all other methods stand beside the part's script with their interval and without a verdict. Differences are given in points with a 95 % interval over the persons (approximate: normal).
+this is the sign test). Networks that were trained several times (``together`` in the plan) are judged as one method: a person's share of good runs over all trainings, against the other method on the same
+person; each training stands beside it by itself. This says something about these trainings, not about how much another one would differ. The p values of the plan's questions are taken together by Holm's rule, at 10 N; all other methods stand beside the part's script with their interval and without a verdict. Differences are given in points with a 95 % interval over the persons (approximate: normal).
 A person whose sleeve was not on at the start counts for no method. No starting posture, or a method that crashed: a miss; it counts as pressed only with a force that was measured (99 N is a placeholder).
 It reads only the whole test: every part of the frozen plan, every run once, one commit and one machine. ``--practice`` reads what is there, and says so.
 """
@@ -48,11 +49,26 @@ def persons(rows, column):
     return G
 
 
+def join(G, groups):
+    """The trainings of one method as one more method: a person's good runs and runs of all of them. ``groups``: {name: its methods}; a group that is not whole is left out."""
+    for name, members in groups.items():
+        if all(m in G for m in members):
+            assert all(set(G[m]) == set(G[members[0]]) for m in members), 'not the same persons: ' + name
+            G[name] = {p: [sum(G[m][p][i] for m in members) for i in (0, 1)] for p in G[members[0]]}
+    return G
+
+
 def pair(G, a, b):
-    """a against b on the same persons: points, their 95 % interval, how many persons each was better for, exact p."""
-    assert set(G[a]) == set(G[b]) and all(G[a][p][1] == G[b][p][1] for p in G[a]), 'not the same persons: %s, %s' % (a, b)
-    d, runs = [G[a][p][0] - G[b][p][0] for p in G[a]], [G[a][p][1] for p in G[a]]
-    x, m = [100 * u / v for u, v in zip(d, runs)], 100 * sum(d) / sum(runs)
+    """a against b on the same persons: points, their 95 % interval, how many persons each was better for, exact p. ``a`` may have more runs a person than ``b`` (three trainings against one script), the same number of times for everybody."""
+    assert set(G[a]) == set(G[b]) and len({G[a][p][1] / G[b][p][1] for p in G[a]}) <= 1, 'not the same persons: %s, %s' % (a, b)
+    d, runs, x = [], [], []
+    for p in G[a]:
+        (good, n), (other, k) = G[a][p], G[b][p]
+        shared = math.gcd(n, k)
+        d.append((good * k - other * n) // shared)                      # whole numbers: with as many runs on both sides the difference of the good ones
+        runs.append(k)
+        x.append(100 * (good / n - other / k))
+    m = sum(u * v for u, v in zip(x, runs)) / sum(runs)
     half = 1.96 * math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x)) if len(x) > 1 else math.inf      # one person says nothing about the others
     return dict(points=m, low=m - half, high=m + half, better=sum(v > 0 for v in d), worse=sum(v < 0 for v in d), p=signs(d))
 
@@ -85,11 +101,11 @@ def pressed(r, most):
     return n > most and not (r['error'] and n == 99)
 
 
-def table(rows, methods):
+def table(rows, methods, groups={}):
     lines = ['| Method | 10 N | 15 N | over 10 N | over 15 N | no start or crash |', '|---|---|---|---|---|---|']
-    for m in methods:
-        S = [r for r in rows if r['method'] == m]
-        if not S:
+    for m in [*methods, *groups]:
+        S = [r for r in rows if r['method'] in groups.get(m, [m])]
+        if not S or not {*groups.get(m, [m])} <= {r['method'] for r in S}:
             lines.append('| %s | not made | | | | |' % m.replace('|', ', '))
             continue
         rate = ['%.0f %% (%d of %d)' % (100 * n / len(S), n, len(S)) for n in (sum(int(r[c]) for r in S) for c, _ in LIMITS)]
@@ -117,15 +133,16 @@ def report(plan, rows):
             out.append('not made')
             continue
         R, left = started(R)
-        out += table(R, part['methods'])
+        groups = part.get('together', {})
+        out += table(R, part['methods'], groups)
         if left:
             out += ['', 'The sleeve of %d people was not on at the start; they count for no method.' % left]
         if part['task'] == 'bib':
             out += ['', 'The magnet behind the neck:', *clasp(R, part['methods'])]
-        at = {c: persons(R, c) for c, _ in LIMITS}
+        at = {c: join(persons(R, c), groups) for c, _ in LIMITS}
         if part.get('against') in at['good']:
             out += ['', 'Against %s, in points, with the 95 %% interval; no verdict:' % part['against'].replace('|', ', ')]
-            for m in part['methods']:
+            for m in [*part['methods'], *groups]:
                 if m != part['against'] and m in at['good']:
                     x, y = (pair(at[c], m, part['against']) for c, _ in LIMITS)
                     out.append('- %s: 10 N %+.1f [%+.1f, %+.1f], 15 N %+.1f [%+.1f, %+.1f]' % (m.replace('|', ', '), x['points'], x['low'], x['high'], y['points'], y['low'], y['high']))

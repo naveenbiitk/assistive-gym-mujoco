@@ -150,7 +150,11 @@ def test_the_plan_in_the_repository():
         parts = json.load(f)['parts']
     assert len(parts) == 10 and sum(len(p['questions']) for p in parts.values()) == 7       # Naveen, 24 December: judged on the usual body
     for name, p in parts.items():
-        assert all(m in p['methods'] for q in p['questions'] for m in q), name
+        groups = p.get('together', {})
+        assert all(m in p['methods'] or m in groups for q in p['questions'] for m in q) and all(len(set(g)) == 3 and set(g) <= set(p['methods']) for g in groups.values()), name
+        alone = [m for m in p['methods'] if m.startswith(('rl=', 'copy=', 'diffusion=')) and not any(m in g for g in groups.values())]
+        assert not alone, 'all three trainings run (Naveen, 26 December): %s' % alone
+        assert not any(m.startswith('rl=') for q in p['questions'] for m in q), name                 # and PPO's questions are asked of the three together
         assert jobs_of(p['task'], p['methods'], range(100, 101)), name
         assert p['against'] in p['methods'] and (not p['questions'] or p.get('sizes', 'usual') == 'usual'), name
         assert (p.get('scene') == 'final') == (p['task'] in ('bib', 'blanket', 'towel')), name
