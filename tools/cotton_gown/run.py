@@ -104,12 +104,12 @@ def main():
         with open(a.out) as f:
             seen = {(r['way'], r['kind'], int(r['person'])) for r in csv.DictReader(f)}
     jobs = [j for n in people(a.people) for k in a.kind.split(',') for w in a.ways.split(';') for j in [(w, k, n)] if j not in seen]
-    from tools.cotton_gown.people import SIZES, SOLD
+    from tools.cotton_gown.people import LARGE, SIZES
     from tools.cotton_gown.scene import CottonGown, opened
     asked = [settings(w) for w in a.ways.split(';')]
     for v in asked:                                                      # the stored hanging gowns, before the workers start
-        for k in SOLD.values() if v.get('sold') and not v.get('wide') else [dict(v, wide=w) for w in ([v['wide']] if v.get('wide') else SIZES)]:
-            opened(CottonGown('cotton', k['wide'], k.get('front') or None, k.get('rear') or None, cuff=k.get('cuff') or None))
+        for w in [v['wide']] if v.get('wide') else (*SIZES, LARGE) if v.get('large') == 1 else SIZES:
+            opened(CottonGown('cotton', w, v.get('front') or None, v.get('rear') or None, cuff=v.get('cuff') or None))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         out = csv.DictWriter(f, FIELDS)
         if not seen and f.tell() == 0:

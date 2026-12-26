@@ -18,14 +18,7 @@ from tools.hoop_off import sizes
 LOCKED = {*range(500000, 500300), *range(620000, 620300)}       # the paper's final test
 SIZES, ROOM = (1.0, 1.2), 2.2                                   # times the usual armhole of 11 cm radius, and the armhole's radius over the arm's that is asked for (card #421)
 
-# Gowns that are sold (card #457), by the maker's data sheets (Interweave Textiles, 50/50 polycotton): "one size", a standard large that fits most adults: hem 155 cm around, cuff 48; 4XL: hem 180, cuff 56. The armholes are in no data sheet: ours, 1.2 and 1.4 times 69 cm around
-SOLD = {'standard large': dict(wide=1.2, front=1.27, rear=1.27, cuff=0.0764), '4XL': dict(wide=1.4, front=1.475, rear=1.475, cuff=0.089)}
-THICK = 0.0557                                                  # m, 35 cm around: from here on 4XL
-
-
-def sold_for(radius):
-    """Which of the gowns that are sold: by the tape measure round the upper arm."""
-    return '4XL' if radius >= THICK - 1e-4 else 'standard large'
+LARGE, LARGE_FROM = 1.4, 0.0557                               # card #457: the gown for thick arms, and from which arm on (m, 35 cm around): hem 171 cm, sleeve opening 66 cm around (LARGER.md: gowns that are sold)
 
 
 class Person(VariantHuman):
@@ -55,7 +48,9 @@ def arm_radius(number, kind, gender):
     return sizes.ARM[gender] / (200 * np.pi) * (sizes.body(number, gender)[0] if kind == 'real' else person_of(number)[3])
 
 
-def size_for(radius):
+def size_for(radius, large=False):
+    if large and radius >= LARGE_FROM - 1e-4:
+        return LARGE
     return next((s for s in SIZES if 0.11 * s >= ROOM * radius), SIZES[-1])
 
 

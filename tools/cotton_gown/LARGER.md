@@ -4,25 +4,40 @@ Simulation only, MuJoCo 4.2.0, true friction, physics step 0.005 s, the cotton o
 
 **The question.** Cards 425 and 453: a cotton gown goes on usual bodies, but on arms from 35 cm around the sleeves slide to the elbow (1 of 15 good). Does a larger gown stay up there, without pressing harder?
 
-## The gown: sizes that are sold
+## The gown, and gowns that are sold
 
-Our gown was too narrow. Round the hem it measured 122 cm, and 146 cm for arms over 31 cm; the ordinary gowns in Medline's catalogue measure 137 to 183 cm (54 to 72 inches, most of them 66), 3XL 198, 5XL 244 and more.
+Our gowns were too narrow for thick people: 122 cm round the hem, and 146 cm for arms over 31 cm. Ordinary gowns "for most adults" measure 155 to 168 cm. The larger one is 1.4 times card 425's cut.
 
-| | hem around | sleeve opening around | chest around | length | armhole around |
-|---|---:|---:|---:|---:|---:|
-| Interweave, "one size", a standard large that fits most adults | 155 cm | 48 cm | 137 cm | 120 cm | not given |
-| **ours for arms under 35 cm** | 155 | 48 | (cut straight) | 90 | 83, assumed |
-| Interweave, 4XL | 180 | 56 | 164 | 122 | not given |
-| **ours for arms from 35 cm on** | 180 | 56 | (cut straight) | 90 | 97, assumed |
-| Interweave, 10XL, for comparison | 263 | 84 | 244 | 120 | not given |
+| | hem around | sleeve opening around | armhole around |
+|---|---:|---:|---:|
+| card 425, arms up to 31 cm / thicker | 122 / 146 cm | 47 / 57 cm | 69 / 83 cm |
+| **the larger one, arms from 35 cm on** | **171** | **66** | 97 |
+| Interweave, "one size", a standard large | 155 | 48 | not given |
+| Medline, most of its ordinary gowns | 168 (66 in) | not given | not given |
+| Assisted Living Store, bariatric 3XL | 175 (69 in) | not given | not given |
+| MIP Solus, bariatric 3XL | 183 (72 in) | not given | not given |
+| Interweave, 4XL | 180 | 56 | not given |
+| Care Outfit, "fits Large to 5XL" | 264 (104 in) | 71 (14 in flat) | not given |
+| Interweave, 10XL | 263 | 84 | not given |
 
-Sources, read on 26 December: Interweave Textiles' data sheets for the [lapover gown](https://www.interweavetextiles.com/wp-content/uploads/2018/09/lapover-hospital-gowns-1.pdf), the [4XL](https://www.interweavetextiles.com/wp-content/uploads/2018/08/bariatric-hospital-gowns-4xl.pdf) and the [10XL](https://www.interweavetextiles.com/wp-content/uploads/2018/08/bariatric-hospital-gowns-10xl.pdf) gown; [Medline's catalogue](https://www.unitedmedsupply.com/ASSETS/DOCUMENTS/ITEMS/EN/MEDLINE_MDT211218BARI_Catalog.pdf) (hem and length only).
+So its hem is that of an ordinary gown or a 3XL, within 3 %, and its sleeve opening lies in the middle of what is sold in large sizes. **No data sheet gives exactly this pair of numbers for one gown, and none gives an armhole.** The gown is 90 cm long, sold ones 107 to 140: it hangs in front of a sitting person and would lie on the floor (carers gather it up). Cotton in place of polycotton.
 
-**Assumed, because no maker gives it:** how wide the armhole is. **Not as sold:** the gown is 90 cm long and not 120, as it hangs in front of a sitting person and would lie on the floor (carers gather it up); the short sleeves are 22 cm from the armhole; cotton in place of the maker's polycotton.
+Sources, read on 26 December: Interweave Textiles' data sheets for the [one-size](https://www.interweavetextiles.com/wp-content/uploads/2018/09/lapover-hospital-gowns-1.pdf), [4XL](https://www.interweavetextiles.com/wp-content/uploads/2018/08/bariatric-hospital-gowns-4xl.pdf) and [10XL](https://www.interweavetextiles.com/wp-content/uploads/2018/08/bariatric-hospital-gowns-10xl.pdf) gowns; [Medline's catalogue](https://www.unitedmedsupply.com/ASSETS/DOCUMENTS/ITEMS/EN/MEDLINE_MDT211218BARI_Catalog.pdf); [Assisted Living Store](https://assistedlivingstore.com/c-6-hospital-gowns.aspx); [MIP](https://www.mip.ca/products/categories/apparel/patient-apparel/specialty-gowns/solus%E2%84%A2-iv-bariatric-gowns.html); [Care Outfit](https://careoutfit.com/products/5xl-hospital-gown-oversized-hospital-gown-washable-patient-robe-with-back-ties-reusable-big-size-hospital-gown).
 
-**Who gets which:** a tape measure round the upper arm, 35 cm or more: 4XL. The robot needs that number anyway, for the way of its hoops.
+**What about the gown matters: a wide sleeve, not a wide body** (used people, arms from 35 cm on, two robots):
 
-## The way: what changed (`sold=1`)
+| gown | sleeves up after ten seconds | good, push and hardest part, 10 N |
+|---|---:|---:|
+| hem 171, sleeve opening 66 | 15 of 15 | 13 of 15 |
+| exact 4XL, hem 180, sleeve opening 56, armhole 97 | 8 of 11 | 5 of 11 |
+| exact 4XL with a smaller armhole, 83 | 2 of 3 | 1 of 3 |
+| a wider body, hem 195, sleeve opening 66 (ideal hands) | 1 of 1, at 0.06 of the upper arm after 137 s | 1 of 1 |
+
+In the 4XL the hand runs into the sleeve where it narrows and gets caught in its folds. These are few people, and the script was changed a little between the rows.
+
+**Who gets which:** a tape measure round the upper arm, 35 cm or more: the larger gown. The robot needs that number anyway, for the way of its hoops.
+
+## The way: what changed (`large=1`)
 
 Of the three things that pressed less on the gown for a limp arm (card 442), one was here already: the hoops let go of the armholes before the neck closes. The two others:
 
