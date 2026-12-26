@@ -59,6 +59,8 @@ The same 40 people do better with the usual body in 20 cases and worse in none.
 
 This was looked at only after the test, thick arms and jammed arms are mostly the same people, and nothing was taken out of the count. But the rate for thick arms says something about the model as well as about the gown. The body should be repaired before anybody quotes it (`tools/hoop_off/sizes.py`, cards 418 and 421 use the same body).
 
+**Repaired on card 453** ([results](../own_arm/RESULTS.md)): the same 40 people in the repaired body are good in 22 cases instead of 19, and thick arms still fail, so the body was not the reason.
+
 ## What the lock does
 
 | 12 usual people, two robots | With the lock | Without |
