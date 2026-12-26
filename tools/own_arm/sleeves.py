@@ -30,10 +30,10 @@ def one(p):
         u.update_human_targets(); u.sim.step(); b=max(0,press())
     b=press(); mv2=1000*np.linalg.norm(u.sim.data.xpos[J]-seen,axis=1)
     A=sizes.about(p,u.gender)
-    return p,robot,cond,u.gender,A['arm_cm'],A['waist_cm'],round(a),round(b),*mv.round().astype(int),*mv2.round().astype(int)
+    return p,robot,cond,u.gender,A['arm_cm'],A['waist_cm'],round(a),round(b),*mv.round().astype(int),*mv2.round().astype(int),getattr(u.human,'opened',{}).get('left',0.0)
 if __name__=='__main__':
     from multiprocessing import get_context
     lo,hi=map(int,sys.argv[1].split('-'))
-    print('person,robot,posture,gender,arm_cm,waist_cm,press_start,press_after_2s,elbow_mm,wrist_mm,elbow2_mm,wrist2_mm')
+    print('person,robot,posture,gender,arm_cm,waist_cm,press_start,press_after_2s,elbow_mm,wrist_mm,elbow2_mm,wrist2_mm,opened')
     with get_context('spawn').Pool(4) as pool:
         for r in pool.imap(one,range(lo,hi+1)): print(*r,sep=',',flush=True)
