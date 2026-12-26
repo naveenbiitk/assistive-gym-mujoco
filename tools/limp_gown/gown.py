@@ -14,7 +14,7 @@ import numpy as np
 from assistive_mujoco.envs.agents.sleeve import Sleeve
 from tools.cotton_gown import pattern
 from tools.cotton_gown.pattern import AROUND, RINGS, SIDES
-from tools.cotton_gown.scene import CottonGown
+from tools.cotton_gown.scene import OVER, UNDER, CottonGown
 
 LACED = (2, 4, 6, 8)                                         # the sleeve's rings, 2.75 cm apart, that a lace closes; the last is the cuff
 
@@ -70,6 +70,14 @@ class EasyGown(CottonGown):
     def bind(self, sim):
         super().bind(sim)
         self.laces = [mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_TENDON, self.n('lace_%s_%d' % (s, r))) for s in SIDES for r in LACED] if self.slit else []
+
+    def free_hoop(self, side):
+        """The opened hoop lets go of the next two points of the armhole, from its lower end up; the clamp still holds the shoulder seam. False when there is none left (as card #425's)."""
+        ring, on = self.data['armhole_' + side][:, 0].astype(int), self.sim.data.eq_active
+        free = [k for k in (int(ring[j]) for j in (*range(AROUND // 2 + UNDER, 0, -1), *range(-OVER, 0))) if on[self.hold[side][k]]][:2]
+        on[[self.hold[side][k] for k in free]] = 0
+        self.weigh(free)
+        return bool(free)
 
     def lace_pull(self):
         """N in each lace."""

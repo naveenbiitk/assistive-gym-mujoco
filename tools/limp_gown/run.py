@@ -94,7 +94,7 @@ def main():
     from tools.limp_gown.scene import SIZES, threaded
     for w in map(settings, a.ways.split(';')):                                                            # the stored hanging gowns, before the workers start
         for size in SIZES if not w.get('g_wide') else [(w['g_wide'], w.get('g_front') or w['g_wide'])]:
-            threaded(size[0], w.get('g_front') or size[1], w.get('g_cuff', 0.0), w.get('g_slit', 0.0), w.get('g_hook_low', 0.02), w.get('g_scoop', 0))
+            threaded(size[0], w.get('g_front') or size[1], w.get('g_cuff', 0.0), w.get('g_slit', 0.0), w.get('g_hook_low', 0.02 if w.get('card405') else 0.08), w.get('g_scoop', 0))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=1) as pool:
         out = csv.DictWriter(f, FIELDS)
         if f.tell() == 0:
