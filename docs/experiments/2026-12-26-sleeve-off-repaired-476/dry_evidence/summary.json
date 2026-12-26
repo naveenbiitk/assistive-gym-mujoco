@@ -1,0 +1,44 @@
+{
+  "physics_preparation_count": 10,
+  "proxy": "perfect hand and rigid grasped-cloth translation, zero removal dynamics",
+  "attempts": [
+    {
+      "attempt": 1,
+      "passed": 9,
+      "orders": {
+        "421004": 50,
+        "421006": 49,
+        "421007": 42,
+        "421008": 59,
+        "421009": 53,
+        "421010": 50,
+        "421011": 52,
+        "421012": 50,
+        "421013": 59,
+        "421014": 57
+      },
+      "failed": {
+        "421013": "budget"
+      },
+      "dry_removal_physics_seconds": 0
+    },
+    {
+      "attempt": 2,
+      "passed": 10,
+      "orders": {
+        "421004": 45,
+        "421006": 45,
+        "421007": 38,
+        "421008": 53,
+        "421009": 50,
+        "421010": 45,
+        "421011": 48,
+        "421012": 43,
+        "421013": 56,
+        "421014": 55
+      },
+      "failed": {},
+      "dry_removal_physics_seconds": 0
+    }
+  ]
+}

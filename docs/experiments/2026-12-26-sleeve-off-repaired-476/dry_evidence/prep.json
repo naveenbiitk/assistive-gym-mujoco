@@ -1,0 +1,302 @@
+[
+  {
+    "person": 421004,
+    "stage": {
+      "on_up": 0.663,
+      "on_n": 1.31,
+      "on_steps": 159,
+      "bend": 90,
+      "raised": 45,
+      "moved_n": 1.1,
+      "up_moved": 0.712,
+      "rings_on": 9,
+      "before_n": 0.84,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 16.351,
+      "prep_sim_seconds": 31.699999999997978
+    },
+    "digest": "fcba383685b88de5301b2e9952bf2d531d357423a252cc7e511f654e77a89834"
+  },
+  {
+    "person": 421006,
+    "stage": {
+      "on_up": 0.653,
+      "on_n": 0.92,
+      "on_steps": 154,
+      "bend": 91,
+      "raised": 17,
+      "moved_n": 1.48,
+      "up_moved": 0.67,
+      "rings_on": 9,
+      "before_n": 1.01,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 22.53,
+      "prep_sim_seconds": 36.40000000000017
+    },
+    "digest": "799b65ac6e655029efe2ef9b2b1ef7ba2f58b26b17a7620e900e92eb435676eb"
+  },
+  {
+    "person": 421007,
+    "stage": {
+      "on_up": 0.664,
+      "on_n": 0.85,
+      "on_steps": 161,
+      "bend": 90,
+      "raised": 20,
+      "moved_n": 0.86,
+      "up_moved": 0.704,
+      "rings_on": 9,
+      "before_n": 0.74,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 16.19,
+      "prep_sim_seconds": 30.999999999998117
+    },
+    "digest": "5635f9f3686c6c13e4d1ddea2971ad5f1162f5c8fef8e0606512dc17994f3f89"
+  },
+  {
+    "person": 421008,
+    "stage": {
+      "on_up": 0.75,
+      "on_n": 6.1,
+      "on_steps": 168,
+      "bend": 90,
+      "raised": 20,
+      "moved_n": 3.11,
+      "up_moved": 0.826,
+      "rings_on": 9,
+      "before_n": 2.86,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 22.365,
+      "prep_sim_seconds": 33.89999999999889
+    },
+    "digest": "d4a43872647fa8792d1f874ee9d28f660650d4da083462eed9be37fe4c57e53f"
+  },
+  {
+    "person": 421009,
+    "stage": {
+      "on_up": 0.569,
+      "on_n": 4.75,
+      "on_steps": 200,
+      "bend": 90,
+      "raised": 21,
+      "moved_n": 5.04,
+      "up_moved": 0.595,
+      "rings_on": 9,
+      "before_n": 4.86,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 21.08,
+      "prep_sim_seconds": 35.69999999999981
+    },
+    "digest": "2b3b8244ae920bc015e161fbefbecc93f59656a585e32bc5454893b285ffe7e2"
+  },
+  {
+    "person": 421010,
+    "stage": {
+      "on_up": 0.714,
+      "on_n": 2.81,
+      "on_steps": 162,
+      "bend": 120,
+      "raised": 45,
+      "moved_n": 0.89,
+      "up_moved": 0.724,
+      "rings_on": 9,
+      "before_n": 0.88,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 15.763,
+      "prep_sim_seconds": 31.199999999998077
+    },
+    "digest": "0b10d39da09a625a4400b7260232a11ba34a4e3a967bd966038c586d6019377b"
+  },
+  {
+    "person": 421011,
+    "stage": {
+      "on_up": 0.664,
+      "on_n": 1.78,
+      "on_steps": 156,
+      "bend": 94,
+      "raised": 45,
+      "moved_n": 0.85,
+      "up_moved": 0.709,
+      "rings_on": 9,
+      "before_n": 0.63,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 15.338,
+      "prep_sim_seconds": 32.39999999999812
+    },
+    "digest": "d3d4d7f4d7f00f3c17d1171d85e1fb221ae5a14832044d6a4a2ca66c9b8ef7a7"
+  },
+  {
+    "person": 421012,
+    "stage": {
+      "on_up": 0.847,
+      "on_n": 1.54,
+      "on_steps": 200,
+      "bend": 122,
+      "raised": 44,
+      "moved_n": 0.79,
+      "up_moved": 0.851,
+      "rings_on": 8,
+      "before_n": 0.46,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 8,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 23.63,
+      "prep_sim_seconds": 40.50000000000227
+    },
+    "digest": "23eab8964f85c67f9fb77eaca6583f66367ccb2f826b33681081f93b1587d443"
+  },
+  {
+    "person": 421013,
+    "stage": {
+      "on_up": 0.669,
+      "on_n": 2.27,
+      "on_steps": 158,
+      "bend": 120,
+      "raised": 45,
+      "moved_n": 0.89,
+      "up_moved": 0.694,
+      "rings_on": 9,
+      "before_n": 0.84,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 15.013,
+      "prep_sim_seconds": 32.599999999998225
+    },
+    "digest": "474d629b261f542bcf9cc18f4ef75c039c69ca8f692567cadde53ecb9716938c"
+  },
+  {
+    "person": 421014,
+    "stage": {
+      "on_up": 0.66,
+      "on_n": 1.07,
+      "on_steps": 159,
+      "bend": 120,
+      "raised": 45,
+      "moved_n": 0.7,
+      "up_moved": 0.675,
+      "rings_on": 9,
+      "before_n": 0.68,
+      "physics": {
+        "engine": "4.2.0",
+        "body": "tubes",
+        "cone": 1,
+        "impratio": 100.0,
+        "sleeve_friction": 0.39,
+        "physics_dt": 0.005,
+        "control_dt": 0.1,
+        "full_substep_forces": true
+      },
+      "start_rings_left": 9,
+      "start_grab_active": 0,
+      "start_shoulder_active": 3,
+      "setup_wall_s": 13.807,
+      "prep_sim_seconds": 31.899999999997938
+    },
+    "digest": "d17fc5740561bd7204eee5a3f77d2db938e72e51e856df0662a30cc3c8261aa0"
+  }
+]

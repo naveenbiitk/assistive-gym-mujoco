@@ -1,0 +1,892 @@
+{
+  "methods": {
+    "native_script": {
+      "total": 10,
+      "eligible_starts": 10,
+      "execution_errors": 0,
+      "geometric_off": 10,
+      "native_endpoint10": 10,
+      "native_endpoint15": 10,
+      "strict_retained10": 10,
+      "strict_retained15": 10,
+      "median_combined_N": 2.624826383201633,
+      "max_combined_N": 8.898735260357967,
+      "causes10": {},
+      "causes15": {},
+      "active_order_median": null,
+      "wall_s": 217.606
+    },
+    "bounded_teacher": {
+      "total": 10,
+      "eligible_starts": 10,
+      "execution_errors": 0,
+      "geometric_off": 7,
+      "native_endpoint10": 5,
+      "native_endpoint15": 6,
+      "strict_retained10": 5,
+      "strict_retained15": 6,
+      "median_combined_N": 4.8471913790953565,
+      "max_combined_N": 15.790635982132892,
+      "causes10": {
+        "sleeve stayed on or returned during retention": 3,
+        "cloth force": 3
+      },
+      "causes15": {
+        "sleeve stayed on or returned during retention": 3,
+        "cloth force": 1
+      },
+      "active_order_median": 42.5,
+      "wall_s": 349.349
+    },
+    "fixed_path": {
+      "total": 10,
+      "eligible_starts": 10,
+      "execution_errors": 0,
+      "geometric_off": 7,
+      "native_endpoint10": 2,
+      "native_endpoint15": 6,
+      "strict_retained10": 2,
+      "strict_retained15": 6,
+      "median_combined_N": 10.21517710809807,
+      "max_combined_N": 19.384897715402676,
+      "causes10": {
+        "sleeve stayed on or returned during retention": 3,
+        "cloth force": 5
+      },
+      "causes15": {
+        "sleeve stayed on or returned during retention": 3,
+        "cloth force": 1
+      },
+      "active_order_median": 24.0,
+      "wall_s": 195.928
+    },
+    "no_motion": {
+      "total": 10,
+      "eligible_starts": 10,
+      "execution_errors": 0,
+      "geometric_off": 0,
+      "native_endpoint10": 0,
+      "native_endpoint15": 0,
+      "strict_retained10": 0,
+      "strict_retained15": 0,
+      "median_combined_N": 0.866544623677554,
+      "max_combined_N": 4.860198513160872,
+      "causes10": {
+        "sleeve stayed on or returned during retention": 10
+      },
+      "causes15": {
+        "sleeve stayed on or returned during retention": 10
+      },
+      "active_order_median": 59.0,
+      "wall_s": 497.145
+    }
+  },
+  "comparator_valid": true,
+  "bridge_gate_pass": false,
+  "decision": "bridge fails; close, no third version",
+  "people": [
+    {
+      "person": 421004,
+      "robot": "Sawyer",
+      "arm": "same",
+      "method": "bounded_teacher",
+      "peak": 2.433661498476016,
+      "cloth": 2.433661498476016,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 41,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421004,
+      "robot": "Sawyer",
+      "arm": "same",
+      "method": "fixed_path",
+      "peak": 9.93431616255976,
+      "cloth": 9.93431616255976,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421004,
+      "robot": "Sawyer",
+      "arm": "same",
+      "method": "native_script",
+      "peak": 2.3864276476609128,
+      "cloth": 2.3864276476609128,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421004,
+      "robot": "Sawyer",
+      "arm": "same",
+      "method": "no_motion",
+      "peak": 0.844467921770059,
+      "cloth": 0.844467921770059,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421006,
+      "robot": "Jaco",
+      "arm": "low",
+      "method": "bounded_teacher",
+      "peak": 6.320788944540066,
+      "cloth": 6.320788944540066,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 42,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421006,
+      "robot": "Jaco",
+      "arm": "low",
+      "method": "fixed_path",
+      "peak": 1.631008500072382,
+      "cloth": 1.631008500072382,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421006,
+      "robot": "Jaco",
+      "arm": "low",
+      "method": "native_script",
+      "peak": 5.755742836863155,
+      "cloth": 5.755742836863155,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421006,
+      "robot": "Jaco",
+      "arm": "low",
+      "method": "no_motion",
+      "peak": 1.631008500072382,
+      "cloth": 1.631008500072382,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421007,
+      "robot": "PR2",
+      "arm": "low",
+      "method": "bounded_teacher",
+      "peak": 4.834184245029841,
+      "cloth": 4.834184245029841,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 35,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421007,
+      "robot": "PR2",
+      "arm": "low",
+      "method": "fixed_path",
+      "peak": 0.7401155436248998,
+      "cloth": 0.7401155436248998,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 23,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421007,
+      "robot": "PR2",
+      "arm": "low",
+      "method": "native_script",
+      "peak": 7.621544025693674,
+      "cloth": 7.621544025693674,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421007,
+      "robot": "PR2",
+      "arm": "low",
+      "method": "no_motion",
+      "peak": 0.7401155436248998,
+      "cloth": 0.7401155436248998,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421008,
+      "robot": "Panda",
+      "arm": "low",
+      "method": "bounded_teacher",
+      "peak": 13.632416932050862,
+      "cloth": 13.632416932050862,
+      "robot_force": 0.0,
+      "endpoint_rings": 1,
+      "final_rings": 4,
+      "retained": false,
+      "orders": 52,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention",
+        "cloth force"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421008,
+      "robot": "Panda",
+      "arm": "low",
+      "method": "fixed_path",
+      "peak": 10.49603805363638,
+      "cloth": 10.49603805363638,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": true,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": []
+    },
+    {
+      "person": 421008,
+      "robot": "Panda",
+      "arm": "low",
+      "method": "native_script",
+      "peak": 2.8632251187423536,
+      "cloth": 2.8632251187423536,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421008,
+      "robot": "Panda",
+      "arm": "low",
+      "method": "no_motion",
+      "peak": 2.8632251187423536,
+      "cloth": 2.8632251187423536,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421009,
+      "robot": "Sawyer",
+      "arm": "low",
+      "method": "bounded_teacher",
+      "peak": 4.860198513160872,
+      "cloth": 4.860198513160872,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 48,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421009,
+      "robot": "Sawyer",
+      "arm": "low",
+      "method": "fixed_path",
+      "peak": 4.860198513160872,
+      "cloth": 4.860198513160872,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421009,
+      "robot": "Sawyer",
+      "arm": "low",
+      "method": "native_script",
+      "peak": 4.860198513160872,
+      "cloth": 4.860198513160872,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421009,
+      "robot": "Sawyer",
+      "arm": "low",
+      "method": "no_motion",
+      "peak": 4.860198513160872,
+      "cloth": 4.860198513160872,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421010,
+      "robot": "Baxter",
+      "arm": "bent",
+      "method": "bounded_teacher",
+      "peak": 14.781764962673632,
+      "cloth": 14.781764962673632,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 42,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": true,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": []
+    },
+    {
+      "person": 421010,
+      "robot": "Baxter",
+      "arm": "bent",
+      "method": "fixed_path",
+      "peak": 11.863010135345236,
+      "cloth": 11.863010135345236,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 23,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": true,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": []
+    },
+    {
+      "person": 421010,
+      "robot": "Baxter",
+      "arm": "bent",
+      "method": "native_script",
+      "peak": 2.36694155982277,
+      "cloth": 2.36694155982277,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421010,
+      "robot": "Baxter",
+      "arm": "bent",
+      "method": "no_motion",
+      "peak": 0.8886213255850491,
+      "cloth": 0.8886213255850491,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421011,
+      "robot": "Jaco",
+      "arm": "bent",
+      "method": "bounded_teacher",
+      "peak": 1.9800872393742903,
+      "cloth": 1.9800872393742903,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 43,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421011,
+      "robot": "Jaco",
+      "arm": "bent",
+      "method": "fixed_path",
+      "peak": 9.546792066433172,
+      "cloth": 9.546792066433172,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421011,
+      "robot": "Jaco",
+      "arm": "bent",
+      "method": "native_script",
+      "peak": 1.7891237058127212,
+      "cloth": 1.7891237058127212,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421011,
+      "robot": "Jaco",
+      "arm": "bent",
+      "method": "no_motion",
+      "peak": 0.6255703655771084,
+      "cloth": 0.6255703655771084,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421012,
+      "robot": "PR2",
+      "arm": "bent",
+      "method": "bounded_teacher",
+      "peak": 15.790635982132892,
+      "cloth": 15.790635982132892,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 42,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": [
+        "cloth force"
+      ]
+    },
+    {
+      "person": 421012,
+      "robot": "PR2",
+      "arm": "bent",
+      "method": "fixed_path",
+      "peak": 12.027818864497863,
+      "cloth": 12.027818864497863,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 23,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": true,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": []
+    },
+    {
+      "person": 421012,
+      "robot": "PR2",
+      "arm": "bent",
+      "method": "native_script",
+      "peak": 0.9253247982488781,
+      "cloth": 0.9253247982488781,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421012,
+      "robot": "PR2",
+      "arm": "bent",
+      "method": "no_motion",
+      "peak": 0.9254334376044215,
+      "cloth": 0.9254334376044215,
+      "robot_force": 0.0,
+      "endpoint_rings": 8,
+      "final_rings": 8,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421013,
+      "robot": "Panda",
+      "arm": "bent",
+      "method": "bounded_teacher",
+      "peak": 0.840087419667948,
+      "cloth": 0.840087419667948,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 56,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421013,
+      "robot": "Panda",
+      "arm": "bent",
+      "method": "fixed_path",
+      "peak": 19.384897715402676,
+      "cloth": 19.384897715402676,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 24,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": [
+        "cloth force"
+      ]
+    },
+    {
+      "person": 421013,
+      "robot": "Panda",
+      "arm": "bent",
+      "method": "native_script",
+      "peak": 8.898735260357967,
+      "cloth": 8.898735260357967,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421013,
+      "robot": "Panda",
+      "arm": "bent",
+      "method": "no_motion",
+      "peak": 0.840087419667948,
+      "cloth": 0.840087419667948,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421014,
+      "robot": "Sawyer",
+      "arm": "bent",
+      "method": "bounded_teacher",
+      "peak": 0.6880379290845352,
+      "cloth": 0.6880379290845352,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 49,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    },
+    {
+      "person": 421014,
+      "robot": "Sawyer",
+      "arm": "bent",
+      "method": "fixed_path",
+      "peak": 11.083625387532658,
+      "cloth": 11.083625387532658,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": 23,
+      "stop": "path_complete",
+      "good10": false,
+      "good15": true,
+      "failures10": [
+        "cloth force"
+      ],
+      "failures15": []
+    },
+    {
+      "person": 421014,
+      "robot": "Sawyer",
+      "arm": "bent",
+      "method": "native_script",
+      "peak": 1.4530067150785326,
+      "cloth": 1.4530067150785326,
+      "robot_force": 0.0,
+      "endpoint_rings": 0,
+      "final_rings": 0,
+      "retained": true,
+      "orders": null,
+      "stop": "native_script_return",
+      "good10": true,
+      "good15": true,
+      "failures10": [],
+      "failures15": []
+    },
+    {
+      "person": 421014,
+      "robot": "Sawyer",
+      "arm": "bent",
+      "method": "no_motion",
+      "peak": 0.6880379290845352,
+      "cloth": 0.6880379290845352,
+      "robot_force": 0.0,
+      "endpoint_rings": 9,
+      "final_rings": 9,
+      "retained": false,
+      "orders": 59,
+      "stop": "planned_idle_horizon",
+      "good10": false,
+      "good15": false,
+      "failures10": [
+        "sleeve stayed on or returned during retention"
+      ],
+      "failures15": [
+        "sleeve stayed on or returned during retention"
+      ]
+    }
+  ]
+}
