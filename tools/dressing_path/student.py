@@ -95,8 +95,9 @@ def train(a):
     torch.manual_seed(a.seed)
     torch.set_num_threads(8)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-    out, t0, bodies = Path(a.out), time.time(), BODIES[a.bodies]
-    out.mkdir(parents=True)
+    out, t0, bodies, first = Path(a.out), time.time(), BODIES[a.bodies], TRAIN + 10000 * a.seed      # other people for every seed
+    out.mkdir(parents=True, exist_ok=True)
+    state = out / 'state.npz'                      # an interrupted run goes on after its last finished round
 
     def log(m):
         print('%s %s' % (time.strftime('%H:%M:%S'), m), flush=True)
@@ -108,13 +109,21 @@ def train(a):
                 j['noise'] = 0.15 if kw.get('policy') is None and i % 2 else 0.0
             jobs.sort(key=lambda j: (j['pair'], j['body']))
             return list(pool.imap_unordered(rollout, jobs, chunksize=2))
-        rows = go(a.teacher_eps, TRAIN, path=a.path, beta=1.0)
-        log('teacher dressed %s, errors %d' % (rate(rows, 'success'), sum(bool(r['error']) for r in rows)))
-        data = {p: [np.concatenate([r[k] for r in rows if r['pair'] == p and k in r]) for k in 'XY'] for p in PAIRS}
-        dims = {p: (data[p][0].shape[1], data[p][1].shape[1]) for p in PAIRS}
-        norm = {p: (data[p][0].mean(0), np.maximum(data[p][0].std(0), 1e-3)) for p in PAIRS}
-        student, best, hist = dd.Student(PAIRS, dims, norm, 1024, 4), -1, []
-        for k in range(a.rounds + 1):
+        if state.exists():
+            z, old = np.load(state), json.loads((out / 'summary.json').read_text())
+            start, hist = int(z['next']), old['rounds'][:int(z['next'])]
+            data = {p: [z[p + q] for q in 'XY'] for p in PAIRS}
+            student, best = dd.Student.from_checkpoint(torch.load(out / ('r%d.pt' % (start - 1)), map_location='cpu', weights_only=False)), max(h['dev_clean'] for h in hist)
+            log('going on at round %d' % start)
+        else:
+            start = 0
+            rows = go(a.teacher_eps, first, path=a.path, beta=1.0)
+            log('teacher dressed %s, errors %d' % (rate(rows, 'success'), sum(bool(r['error']) for r in rows)))
+            data = {p: [np.concatenate([r[k] for r in rows if r['pair'] == p and k in r]) for k in 'XY'] for p in PAIRS}
+            dims = {p: (data[p][0].shape[1], data[p][1].shape[1]) for p in PAIRS}
+            norm = {p: (data[p][0].mean(0), np.maximum(data[p][0].std(0), 1e-3)) for p in PAIRS}
+            student, best, hist = dd.Student(PAIRS, dims, norm, 1024, 4), -1, []
+        for k in range(start, a.rounds + 1):
             loss = dd.fit(student, {p: tuple(v) for p, v in data.items()}, 30 if k == 0 else 12, 1024, 1e-3, dev, log)
             ck = str(out / ('r%d.pt' % k))
             torch.save(student.checkpoint(), ck)
@@ -127,11 +136,15 @@ def train(a):
                 shutil.copy(ck, out / 'best.pt')
             if k < a.rounds:
                 beta = 0.5 ** (k + 1)
-                for r in go(a.eps, TRAIN + 1000 * (k + 1), policy=ck, path=a.path, beta=beta if beta >= 0.05 else 0.0):
+                for r in go(a.eps, first + 1000 * (k + 1), policy=ck, path=a.path, beta=beta if beta >= 0.05 else 0.0):
                     if 'X' in r:
                         for i, q in enumerate('XY'):
                             data[r['pair']][i] = np.concatenate([data[r['pair']][i], r[q]])
             (out / 'summary.json').write_text(json.dumps(dict(args=vars(a), bodies=bodies, rounds=hist, seconds=time.time() - t0), indent=1))
+            if k < a.rounds:
+                np.savez(out / 'part.npz', next=k + 1, **{p + q: data[p][i] for p in PAIRS for i, q in enumerate('XY')})
+                os.replace(out / 'part.npz', state)
+    state.unlink(missing_ok=True)
     log('done, best dev within limit %d, %.0f s' % (best, time.time() - t0))
 
 
