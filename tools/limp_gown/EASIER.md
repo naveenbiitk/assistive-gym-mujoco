@@ -6,13 +6,13 @@ Hub card #442, on card #405's branch. MuJoCo 4.2.0, simulation only, true fricti
 
 With a gown that presses less and gentler tools, ideal hands get the whole gown on, closed and still up 10 s later for **20 of 24 practice people** (card #405's way on the same people and at the same physics step: 9). How many of them are good at 10 N depends on what the 10 N count:
 
-| good at 10 N (15 N), of 24 | card #405's way | new way |
+| good at 10 N (15 N), of 24 | card #405's way | new way, best for this count |
 |---|---:|---:|
-| all presses added up (the present rule) | 5 (9) | 1 (9) |
+| all presses added up (the present rule) | 5 (9) | 7 (16) |
 | what the robot adds | 9 (9) | 18 (19) |
 | the robot's push **and** the hardest pressed part of the body | 9 (9) | 16 (19) |
 
-By the present rule the new way is *worse*, though the gown sits better, because a gown that sits well uses up most of the 10 N by its own rest. That is the open question of this card.
+The card goes on to robot arms and a test only if at least 12 are good. By the present rule that is not reached at 10 N, though six more people miss it by less than 1 N; by the two others it is. Which count is right for a gown is Naveen's choice, and no mark is set before it.
 
 ![Two hoops and a slim hand put a gown on a person with one limp arm](../../docs/images/cloth/gown-less-push.gif)
 
@@ -22,13 +22,15 @@ These are practice people on whom the way was tuned. **There is no test on new p
 
 ## The same runs, counted three ways
 
-| good, of 24, at 10 N (15 N) | card #405's way | new way | @@SUMHEAD@@ |
+| good, of 24, at 10 N (15 N) | card #405's way | new way, tools go by the wrists' force | new way, tools go by all presses (`g_by=0\|g_haul_hard=8.8`) |
 |---|---:|---:|---:|
-| all presses added up (the present rule) | 5 (9) | **1 (9)** | @@S1@@ |
-| what the robot adds | 9 (9) | **18 (19)** | @@S2@@ |
-| hardest pressed part of the body | 9 (9) | **16 (19)** | @@S3@@ |
-| the robot's push and the hardest part | 9 (9) | **16 (19)** | @@S4@@ |
-| on, closed and up after 10 s, whatever the force | 9 | **20** | @@S5@@ |
+| all presses added up (the present rule) | 5 (9) | **1 (9)** | **7 (16)** |
+| what the robot adds | 9 (9) | **18 (19)** | 14 (17) |
+| hardest pressed part of the body | 9 (9) | **16 (19)** | 14 (17) |
+| the robot's push and the hardest part | 9 (9) | **16 (19)** | 12 (16) |
+| on, closed and up after 10 s, whatever the force | 9 | **20** | 19 |
+
+The new way was run twice, because tools have to stop by something. The first of the two columns is the script as it stands: they stop by what a force sensor in their wrists feels, which a real robot can do. In the second they stop by the sum of all presses, which only a simulation knows; that is the fair one for the present rule.
 
 Good means as in card #405 ([PLAN.md](PLAN.md)): locked behind the neck, both sleeves' middles above the elbow for 10 s after everybody has let go, the limp shoulder never pulled with more than 1.2 times the arm's weight, that arm never above 90 degrees, and the force. Card #405 found 7 (10) for its way at 10 ms steps; at 5 ms it is 5 (9).
 
@@ -40,7 +42,7 @@ The rows are in [results/card442](results/card442).
 
 ## What should 10 N mean for clothes that rest on the person?
 
-Our rule adds up every press on the person, wherever it is and whatever its direction. For a robot arm that touches one spot this is the push of the robot. For a gown it is not: a gown that hangs on the shoulders, tied at the neck, with nobody touching it, counts 5 to 11 N on 20 practice people (median 7.8 N), though it weighs only 2.3 to 3.1 N and no part of the body feels more than 2.8 N. A ribbon that pulls with 1 N at each end counts twice, folds that lean against the chest and the arm count both, and cloth that lies round a shoulder presses from all sides. **The better the gown sits, the more it counts:** with the sleeves at the elbow the resting gown counts 6 N, up on the shoulders 8 N.
+Our rule adds up every press on the person, wherever it is and whatever its direction. For a robot arm that touches one spot this is the push of the robot. For a gown it is not: a gown that hangs on the shoulders, tied at the neck, with nobody touching it, counts 5 to 11 N on 20 practice people (median 7.8 N; 6.8 N where the tools stop by all presses and draw the gown up less far), though it weighs only 2.3 to 3.1 N and no part of the body feels more than 2.8 N. A ribbon that pulls with 1 N at each end counts twice, folds that lean against the chest and the arm count both, and cloth that lies round a shoulder presses from all sides. **The better the gown sits, the more it counts:** the old way's resting gown counts 6.1 N, the new way's, which sits higher, 7.8 N.
 
 Three ways to count, on the same runs ([counts.py](counts.py)):
 
@@ -91,7 +93,17 @@ A KUKA iiwa 14 holds the limp arm, two Sawyers carry the hoops (`robot=1`), four
 ## What this does not show
 
 - **No rate for new people**, and people 583000 to 583299 are still unused. Before the tables above: 86 single runs with the gown while the way was found, about 15 more that were stopped, 60 of only taking and lifting the arm, 6 with robots.
-
-- Ideal hands reach everything. No robot has done this gown yet.
+- Ideal hands reach everything. Robot arms have done it for four people only, as a first look.
 - The winding hoop and the slippery lining are assumed, not measured: how the steel slides on the cloth while it winds in is not simulated.
 - The hands go by the wrists' force. The count "hardest part of the body" is known only in the simulation.
+
+## Run it again
+
+```
+python -m tools.limp_gown.run --ways '' --people 1000000-1000023 --out new_gown.csv
+python -m tools.limp_gown.run --ways 'g_by=0|g_haul_hard=8.8' --people 1000000-1000023 --out new_gown_present_rule.csv
+python -m tools.limp_gown.run --ways 'card405=1' --people 1000000-1000023 --out old_way.csv        # card #405's own rows: also |dress_step=0.01
+python -m tools.limp_gown.run --table new_gown.csv                                                  # by every count
+```
+
+With `TRACES=folder` before it, the force over time of each run is kept, so that another way to count needs no new run. A run takes 7 to 12 minutes on one core.
