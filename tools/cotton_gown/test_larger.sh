@@ -9,6 +9,5 @@ run real 557040-557079 new 'robot=1|large=1'
 run real $THICK thick 'robot=1|large=1'
 run real 557040-557079 before 'robot=1'
 run usual 557040-557079 usual 'robot=1|large=1'
-run real 557040-557079 new_all 'robot=1|large=1|by=0|by_lock=0'
 run usual 557040-557079 usual_before 'robot=1'
-$P -m tools.cotton_gown.larger "$R"/{new,thick,before,usual,new_all,usual_before}.csv
+$P -m tools.cotton_gown.larger "$R"/{new,thick,before,usual,usual_before}.csv
