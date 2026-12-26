@@ -16,6 +16,7 @@ from tools.limp_arm.robots import ARMS, SLIM_ON_FLANGE, Robot
 from tools.limp_arm.scene import TOOL_BIT, norm
 from tools.limp_gown.dress import Light, ThreeHands, Tools
 
+PEDESTAL = 0.18                                             # m, a Sawyer's: how far it reaches round its middle
 BIT = 16                                                     # the iiwa's; the Sawyers have 8 and 16 of their own and look for 8 or 16 of the others
 
 
@@ -106,6 +107,21 @@ class ArmTools(Tools, ArmDresser):
         x, X = h.tube_at()
         A.append(x.copy()), B.append(x - self.h.arms['long'] * X[:, 1]), Q.append(self.h.way['tube'])
         return np.vstack([a, A]), np.vstack([b, B]), np.concatenate([r, Q]), head
+
+    def may_stand(self, p):
+        """Not where the arm that holds the limp hand is, nor on its track (card #442: a pedestal had stood 15 mm inside that arm's elbow and pushed it, which pulled the shoulder with four times
+        the arm's weight)."""
+        m, d, h = self.m, self.d, self.h
+        g = m.geom('a_track').id
+        if np.all(np.abs(p[:2] - d.geom_xpos[g][:2]) < m.geom_size[g][:2] + PEDESTAL):
+            return False
+        for g in np.flatnonzero(h.a.links[:-1]):
+            long = m.geom_type[g] in (mujoco.mjtGeom.mjGEOM_CAPSULE, mujoco.mjtGeom.mjGEOM_CYLINDER)
+            z = d.geom_xmat[g].reshape(3, 3)[:, 2] * (m.geom_size[g][1] if long else 0.0)
+            for x in np.linspace(d.geom_xpos[g] - z, d.geom_xpos[g] + z, 5):
+                if x[2] < p[2] + 0.10 and norm(x[:2] - p[:2]) < PEDESTAL + (m.geom_size[g][0] if long else m.geom_rbound[g]) + 0.06:
+                    return False
+        return True
 
     def expected(self, s):
         """As card #425's, with the place where the good side's tool waits."""

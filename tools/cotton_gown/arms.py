@@ -163,6 +163,10 @@ class ArmDresser(Dresser):
         p, R = base
         return (shape[0] - p) @ R, (shape[1] - p) @ R, shape[2], cKDTree((shape[3] - p) @ R), cKDTree((self.chair - p) @ R)
 
+    def may_stand(self, p):
+        """Is there room for the pedestal at ``p``? Here nothing else stands on the floor."""
+        return True
+
     def choose(self, s, model, shape):
         """The best of several stands and postures: (score, base place, base axes, joints at the start)."""
         rng, best, way = np.random.default_rng([425, self.person, s == 'left']), None, self.expected(s)
@@ -174,6 +178,8 @@ class ArmDresser(Dresser):
             if count >= self.armway['tries'] and best is not None or count >= 4 * self.armway['tries']:
                 break
             p = np.array([UP[s] * rng.uniform(*xs), rng.uniform(*ys), rng.uniform(*zs)])
+            if not self.may_stand(p):
+                continue
             yaw = np.arctan2(*(way[mid][0] - p)[[1, 0]]) + rng.uniform(-away, away)
             R = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
             goals = [((q - p) @ R, R.T @ Q) for q, Q in way]
