@@ -1,0 +1,10 @@
+{
+ "way": "jaco-fingers-friction0.8",
+ "first": 600188,
+ "n": 40,
+ "mujoco": "4.2.0",
+ "python": "3.13.18",
+ "commit": "77d3c6ce35897e564d8a1ef71627622f0d508708",
+ "changed_files": "D  tools/drinking/baseline.py\n M tools/drinking/compare.py\n M tools/drinking/grip.py\n?? tools/drinking/gif.py",
+ "minutes": 0.9
+}
