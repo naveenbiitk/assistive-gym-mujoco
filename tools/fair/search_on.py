@@ -70,10 +70,10 @@ def run(x):
     return dict(r, phase=phase, task=task, method=method, score=round(s, 4))
 
 
-def settings(task, sizes='usual', step='', scene='final'):
-    """The final test's: for this process and the workers it starts. Real sizes, sleeve off: card 418's script puts the sleeve on, for every method (``--start today``)."""
+def settings(task, sizes='usual', step='', scene='final', start=''):
+    """The final test's: for this process and the workers it starts. Real sizes, sleeve off: card 418's script puts the sleeve on, for every method (``--start today``), or the one of card 434 (``way``)."""
     from tools.compare import sizes as S
-    os.environ.update(ASSISTIVE_SCENE=scene, ASSISTIVE_STEP=step, ASSISTIVE_START='today' if (task, sizes) == ('sleeve off', 'real') else '', ASSISTIVE_MORE='', ASSISTIVE_WRONG='')
+    os.environ.update(ASSISTIVE_SCENE=scene, ASSISTIVE_STEP=step, ASSISTIVE_START=start or 'today' if (task, sizes) == ('sleeve off', 'real') else '', ASSISTIVE_MORE='', ASSISTIVE_WRONG='')
     S.choose('', sizes)
 
 
@@ -111,11 +111,13 @@ def main():
     p.add_argument('--first', default='', help="settings it may start from, 'speed=0.1|...;speed=0.2|...', '' the one of tools/classic/numbers.py: the best of them on the people of the check")
     p.add_argument('--range', default='', help="wider limits for some numbers, 'high=0:0.28;over=0.03:0.25'")
     p.add_argument('--place', default='', help="towel: only this part of the body, 'chest': the script has numbers of its own for it (card 424)")
+    p.add_argument('--start', default='', choices=('', 'today', 'way'), help='sleeve off, real sizes: who puts the sleeve on, for every method alike (card 446)')
     p.add_argument('--most', type=int, default=8, help='rounds at most')
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--tell')
     a = p.parse_args()
     assert not a.place or a.task == 'towel'
+    assert not a.start or (a.task, a.sizes) == ('sleeve off', 'real')
     if a.tell:
         return tell(a.tell)
     from assistive_mujoco.handover.cmaes import CMAES
@@ -123,7 +125,8 @@ def main():
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true', 'ASSISTIVE_FRICTION=true'
     if a.task in ('bib', 'blanket', 'towel'):
         os.environ['ASSISTIVE_BODY'] = 'real'
-    settings(a.task, a.sizes, a.step)
+    settings(a.task, a.sizes, a.step, start=a.start)
+    from tools.compare.sizes import body
     os.environ['ASSISTIVE_PLACE'] = a.place
     Path(a.out).mkdir(parents=True, exist_ok=True)
     R, base, (people, check) = dict(RANGE[a.task]), base_of(a.task), PEOPLE[a.task]
@@ -136,11 +139,11 @@ def main():
     path = Path(a.out, 'state.pkl')
     if path.exists():
         s = pickle.loads(path.read_bytes())
-        assert s.get('range', dict(RANGE[a.task])) == R and s.get('place', '') == a.place, 'this search began with other limits'
+        assert s.get('range', dict(RANGE[a.task])) == R and s.get('place', '') == a.place and s.get('start', '') == a.start and s.get('body', body()) == body(), 'this search began with other limits, another start or another body'
     else:
         s = None
         X = [(np.array([numbers(a.task, base, f)[k] for k in R]) - lo) / (hi - lo) for f in a.first.split(';')]
-        new = lambda x: dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, range=R, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))      # noqa: E731
+        new = lambda x: dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, start=a.start, body=body(), range=R, best=text(x), at=x, first=text(x), round=0, generation=0, idle=0, history=[], es=CMAES(x, 0.15, np.random.default_rng([433, len(a.task), a.sizes == 'real']), SETTINGS))      # noqa: E731
     keep = lambda: path.write_bytes(pickle.dumps(s))                                                     # noqa: E731
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         if s is None:
@@ -169,7 +172,7 @@ def main():
             if not gained:
                 s['es'] = CMAES(s['at'], 0.25, np.random.default_rng([433, len(a.task), a.sizes == 'real', s['round']]), SETTINGS)
             keep()
-            Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, range=R, at_border=[k for k, v in zip(R, s['at']) if not 0.05 < v < 0.95], first=s['first'], best=s['best'], ended=s['idle'] >= 2, rounds=s['round'], history=s['history']), indent=1))
+            Path(a.out, 'found.json').write_text(json.dumps(dict(task=a.task, sizes=a.sizes, step=a.step, place=a.place, start=a.start, body=body(), range=R, at_border=[k for k, v in zip(R, s['at']) if not 0.05 < v < 0.95], first=s['first'], best=s['best'], ended=s['idle'] >= 2, rounds=s['round'], history=s['history']), indent=1))
             print('%s round %d done: found %d, best before %d of %d%s' % (a.task, s['round'], g, b, n, '' if s['idle'] < 2 else ': two rounds without a gain, the end'), flush=True)
     tell(a.out)
 
@@ -177,7 +180,7 @@ def main():
 def tell(folder):
     I = json.loads(Path(folder, 'found.json').read_text())
     R = list(csv.DictReader(open(Path(folder, 'runs.csv'))))
-    print('%s, %s bodies%s: %d runs, %d rounds, %s' % (I['task'], I['sizes'], ', step ' + I['step'] if I['step'] else '', len(R), I['rounds'], 'ended' if I['ended'] else 'NOT at its end'))
+    print('%s, %s bodies%s%s: %d runs, %d rounds, %s' % (I['task'], I['sizes'], ' (%s)' % I['body'] if I.get('body') else '', ', step ' + I['step'] if I['step'] else '', len(R), I['rounds'], 'ended' if I['ended'] else 'NOT at its end'))
     for h in I['history']:
         print('   found %d (15 N: %d), best before %d (%d) of %d%s' % (h['good'], h['good15'], h['best_good'], h['best_good15'], h['of'], ', gained' if h['gained'] else ''))
     C = {(r['method'], r['person']): r for r in R if r['phase'] == 'check' and not r['start']}
