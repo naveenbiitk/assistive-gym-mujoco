@@ -1,6 +1,6 @@
 # FabricBench transfer and calibration preflight (Research Hub #485)
 
-**Status:** initial model and physics lanes completed; native caregiving integration is an independent follow-up in this draft, not a claimed successful model deployment. Dot cloud; no paid resources, no benchmark-default changes, no locked people. [Research card #485](https://github.com/naveenbiitk/research-hub/issues/485).
+**Status:** model, physics, material/action calibration, native demonstration capture/replay, official LeRobot conversion, and offline native feature-transfer pilot completed. Native contact-only caregiver grasp trial is a separate development lane, not a claimed successful model deployment. Dot cloud; no paid resources, no benchmark-default changes, no locked people. [Research card #485](https://github.com/naveenbiitk/research-hub/issues/485). This draft also includes the independent [sleeve-off bridge #476](../2026-12-26-sleeve-off-476/README.md) (0/10 bounded, 8/10 native at 10 N; stop before model trials), preserved from PR #171 at Naveen’s request.
 
 ## What can be reused today
 
@@ -16,7 +16,10 @@
 | [Material calibration](physics/CALIBRATION_PLAN.md) | 6/6 synthetic controlled-load coupon tests and CSV ingestion; worst recovered coefficient abs error 0.114. | Measurement/fit workflow validated against known simulated coefficients, not calibrated to real fabric. Future real normal/load/slip traces required. |
 | [Physical grip monitor](physics/grip_monitor.py) | 3,900 actual substeps with read-only observer, matching force/penetration and slip/release. | Opt-in tool for caregiving-task contact and release evaluation; no robot commands or hidden attachment. |
 
-Root independently reran 6 ACT adapter, 5 calibration, and 8 physics/tool tests: **19/19 passed**. Actual independent CPU checkpoint replay matched decoded and normalized SHA256 digests, all output audit fields, and exact preprocess/postprocess comparisons; timing varied with concurrent simulation (7.64/11.97 s). No claim of real-time.
+| [Native care export](care_export/README.md) | Two native Stretch towel scenes, 100% retained coverage, peak cloth force 4.4068 / 6.3502 N; 245 synchronized decisions, 490 RGB images, 3,230 force substeps. Exact action replay. Official LeRobot v3 writer/reader round-trip 2 variants (38D native robot state / 41D with grip force + valid mask, 7D native action), 980 camera tensors identical. | Ready to collect more native demonstrations. Equality-assisted pregrasp, not a physical-gripper or learned-policy result. |
+| [Actual ACT backbone native transfer](act/native_transfer/README.md) | Encode 490 native camera frames with the actual frozen pretrained ResNet18; fit native 7D linear action head on one used episode, evaluate on second. Test MAE constant mean 0.118, state-only 3.484, ACT+state 1.083. 126/129 raw motion rows out of bounds and missing final release. | Frozen gate failed; no model rollout. Strong overfit on only one train demonstration; do not claim full ACT policy transfer or generalization. |
+
+Root independently reran 6 ACT adapter, 5 calibration, 8 physics/tool, 7 care export and 3 feature-transfer tests: **29/29 passed**. Actual independent CPU checkpoint replay matched decoded and normalized SHA256 digests, all output audit fields, and exact preprocess/postprocess comparisons; timing varied with concurrent simulation (7.64/11.97 s). No claim of real-time.
 
 ## Transfer approach
 
@@ -25,6 +28,6 @@ Root independently reran 6 ACT adapter, 5 calibration, and 8 physics/tool tests:
 3. compare physical-only contact and assisted grips under matched native task conditions; track slip, penetration, force, dropped cloth, retention, and task success;
 4. use actual demonstrations and a separate held-out protocol before training or evaluating policy control on people. Existing 10/15 N gates remain simulation metrics, not clinical safety certification.
 
-No third-party weights, videos, or trajectories are redistributed. See lane READMEs for provenance, frozen plans, all failure rows, source hashes, and reproduction commands. Native-care GIFs/metrics will be added after the separate runs finish.
+No third-party weights, videos, or trajectories are redistributed. See lane READMEs for provenance, frozen plans, all failure rows, source hashes, and reproduction commands. Native-care full replays were delivered privately; the deterministic render script and derived metadata are committed in the care export folder. The video files themselves stay out of Git.
 
 Signed: Dot (OpenAI), cloud.

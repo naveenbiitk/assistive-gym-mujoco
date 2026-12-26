@@ -1,0 +1,108 @@
+{
+  "signature": "subagent of Dot (OpenAI), cloud",
+  "source_manifest_sha256": "4f0981fb974a5aac7ddc5d7affcbf7743bbaaa989815f4d55bf01d516d647978",
+  "lerobot": "0.4.4",
+  "torch": "2.8.0+cpu",
+  "local_only": true,
+  "records": [
+    {
+      "with_grip_force": false,
+      "official_codebase_version": "v3.0",
+      "episodes": 2,
+      "frames": 245,
+      "fps": 10,
+      "state_dim": 38,
+      "action_dim": 7,
+      "images_chw": [
+        3,
+        256,
+        256
+      ],
+      "all_camera_tensors_exact": true,
+      "camera_tensors_exact": 490,
+      "camera_tensors": 490,
+      "max_abs_error": {
+        "state": 0.0,
+        "action": 0.0,
+        "timestamp_s": 3.8146995073873313e-07,
+        "rgb": 0.0
+      },
+      "terminal_global_indices": [
+        115,
+        244
+      ],
+      "feature_names": [
+        "observation.state",
+        "action",
+        "observation.images.overhead",
+        "observation.images.oblique",
+        "timestamp",
+        "frame_index",
+        "episode_index",
+        "index",
+        "task_index"
+      ],
+      "own_manifest_sha256": "09b67d70a1e2bf025fba5c497ca255c4d8018125eb32997cb8f6f8522845c54a",
+      "data_files": [
+        {
+          "file": "data/chunk-000/file-000.parquet",
+          "sha256": "4f733c42e0a7ad775825f75b7defb61f2c0fea886eff2262a95a277242d30b7c",
+          "bytes": 19638775
+        }
+      ],
+      "reader_wall_s": 3.7052808290027315,
+      "normalization_warning": "meta/stats contains both development episodes; recompute using training-only split for any evaluation",
+      "pass": true
+    },
+    {
+      "with_grip_force": true,
+      "official_codebase_version": "v3.0",
+      "episodes": 2,
+      "frames": 245,
+      "fps": 10,
+      "state_dim": 41,
+      "action_dim": 7,
+      "images_chw": [
+        3,
+        256,
+        256
+      ],
+      "all_camera_tensors_exact": true,
+      "camera_tensors_exact": 490,
+      "camera_tensors": 490,
+      "max_abs_error": {
+        "state": 0.0,
+        "action": 0.0,
+        "timestamp_s": 3.8146995073873313e-07,
+        "rgb": 0.0
+      },
+      "terminal_global_indices": [
+        115,
+        244
+      ],
+      "feature_names": [
+        "observation.state",
+        "action",
+        "observation.images.overhead",
+        "observation.images.oblique",
+        "timestamp",
+        "frame_index",
+        "episode_index",
+        "index",
+        "task_index"
+      ],
+      "own_manifest_sha256": "08f69df9b1d7f6d210f6b0075aa75300f38246efc5609bcddc193b8bd96dc2dd",
+      "data_files": [
+        {
+          "file": "data/chunk-000/file-000.parquet",
+          "sha256": "bc286e079bb6c5bef1f050b6d5a0fc336a273012caf013cc4c7fb16c5f6a3a0d",
+          "bytes": 19641930
+        }
+      ],
+      "reader_wall_s": 3.0978601409879047,
+      "normalization_warning": "meta/stats contains both development episodes; recompute using training-only split for any evaluation",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

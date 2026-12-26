@@ -1,0 +1,12 @@
+test_all_rgb_and_actions (test_export.CaptureTests.test_all_rgb_and_actions) ... ok
+test_chunk_never_crosses_episode (test_export.CaptureTests.test_chunk_never_crosses_episode) ... ok
+test_force_ablation_only_grip (test_export.CaptureTests.test_force_ablation_only_grip) ... ok
+test_manifest_fails_on_tamper (test_export.CaptureTests.test_manifest_fails_on_tamper) ... ok
+test_actions_fail_closed (test_export.SchemaTests.test_actions_fail_closed) ... ok
+test_camera_contract (test_export.SchemaTests.test_camera_contract) ... ok
+test_no_fabricated_piper_shape (test_export.SchemaTests.test_no_fabricated_piper_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.109s
+
+OK

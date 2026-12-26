@@ -1,0 +1,563 @@
+{
+  "status": "actual frozen FabricBench ACT vision-backbone/native-action ridge experiment completed",
+  "model_id": "deformable-bench/act-flatten-tshirt",
+  "model_revision": "e7312e4f67f3ccfa3fda0c40e47967eed3daf19d",
+  "checkpoint_sha256": "4640b3d8c3fc3b1899da444ed29dcc7b34d3dc5710d099470d760634f5a5f839",
+  "backbone_tensors_exact_match": 100,
+  "native_capture_sha": "bf9833666927a14460e495183449c11000d7a835",
+  "native_manifest_sha256": "4f0981fb974a5aac7ddc5d7affcbf7743bbaaa989815f4d55bf01d516d647978",
+  "native_used_train_seed": 441000,
+  "native_used_eval_seed": 441003,
+  "frames": {
+    "441000": {
+      "rows": 116,
+      "frame_sha256": "0868c4d757454ff0ba17f1446791417821a2d085bd7f541581a65f724946a6dd",
+      "feature_sha256": "d5815c72edce4a926037534d29f9942e8c1b3177af82de6df4a09c7648e07803"
+    },
+    "441003": {
+      "rows": 129,
+      "frame_sha256": "ba87c964dcec306fdcb63dbbebdaec97a738d813f5019cf6591fada402e52e8b",
+      "feature_sha256": "03221ee5950751e003ab4d69e705db6ad689fb4d25ab6952b56f60c751dbbc8e"
+    }
+  },
+  "feature_map_shape_chw": [
+    512,
+    8,
+    8
+  ],
+  "vision_features_per_camera": 512,
+  "vision_features_raw_total": 1024,
+  "native_camera_order": [
+    "observation.images.overhead",
+    "observation.images.oblique"
+  ],
+  "image_input_shape_chw": [
+    3,
+    256,
+    256
+  ],
+  "image_resized": false,
+  "state_names_units": [
+    [
+      "robot/joint_right_wheel",
+      "rad"
+    ],
+    [
+      "robot/joint_left_wheel",
+      "rad"
+    ],
+    [
+      "robot/joint_lift",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l3",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l2",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l1",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l0",
+      "m"
+    ],
+    [
+      "robot/joint_wrist_yaw",
+      "rad"
+    ],
+    [
+      "robot/base_com_x",
+      "m"
+    ],
+    [
+      "robot/base_com_y",
+      "m"
+    ],
+    [
+      "robot/base_com_z",
+      "m"
+    ],
+    [
+      "robot/base_com_quat_w",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_x",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_y",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_z",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/grasp_center_world_x",
+      "m"
+    ],
+    [
+      "robot/grasp_center_world_y",
+      "m"
+    ],
+    [
+      "robot/grasp_center_world_z",
+      "m"
+    ],
+    [
+      "robot/equality_grip_active",
+      "boolean_0_1"
+    ],
+    [
+      "robot2/joint_right_wheel",
+      "rad"
+    ],
+    [
+      "robot2/joint_left_wheel",
+      "rad"
+    ],
+    [
+      "robot2/joint_lift",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l3",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l2",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l1",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l0",
+      "m"
+    ],
+    [
+      "robot2/joint_wrist_yaw",
+      "rad"
+    ],
+    [
+      "robot2/base_com_x",
+      "m"
+    ],
+    [
+      "robot2/base_com_y",
+      "m"
+    ],
+    [
+      "robot2/base_com_z",
+      "m"
+    ],
+    [
+      "robot2/base_com_quat_w",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_x",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_y",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_z",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/grasp_center_world_x",
+      "m"
+    ],
+    [
+      "robot2/grasp_center_world_y",
+      "m"
+    ],
+    [
+      "robot2/grasp_center_world_z",
+      "m"
+    ],
+    [
+      "robot2/equality_grip_active",
+      "boolean_0_1"
+    ]
+  ],
+  "action_names_units_scales": [
+    [
+      "robot/bed_forward",
+      "normalized_-1_1",
+      0.3,
+      "m/s (+y world)"
+    ],
+    [
+      "robot/side_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+x world)"
+    ],
+    [
+      "robot/up_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+z world)"
+    ],
+    [
+      "robot2/bed_forward",
+      "normalized_-1_1",
+      0.3,
+      "m/s (+y world)"
+    ],
+    [
+      "robot2/side_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+x world)"
+    ],
+    [
+      "robot2/up_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+z world)"
+    ],
+    [
+      "release_both",
+      "-1=hold,+1=release",
+      1,
+      "boolean_signed"
+    ]
+  ],
+  "fps": 10,
+  "state_features_retained": 36,
+  "vision_features_retained": 1022,
+  "ridge_alpha": 0.1,
+  "train_metrics": {
+    "teacher_mean": {
+      "motion_rows": 115,
+      "normalized_motion_mae": 0.12198705594516923,
+      "normalized_motion_mae_per_action": [
+        0.14835892401846965,
+        0.08641402748239868,
+        0.15777242504876124,
+        0.14663958653362225,
+        0.03479500365564016,
+        0.1579423689321234
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.04450767720554089,
+        0.008641402748239869,
+        0.015777242504876124,
+        0.04399187596008667,
+        0.003479500365564016,
+        0.01579423689321234
+      ],
+      "motion_sign_relevant_coordinates": 304,
+      "motion_sign_mismatch_coordinates": 28,
+      "motion_sign_mismatch_fraction": 0.09210526315789473,
+      "continuous_raw_out_of_range_coordinates": 0,
+      "continuous_raw_out_of_range_rows": 0,
+      "continuous_raw_range": [
+        -0.053854092955589294,
+        0.32206177711486816
+      ],
+      "release_raw_range": [
+        -0.982758641242981,
+        -0.982758641242981
+      ],
+      "release_raw_out_of_range_scores": 0,
+      "release_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 115
+      },
+      "release_recall": 0.0,
+      "release_precision": null,
+      "release_predicted_count": 0,
+      "first_release_frame": null,
+      "release_final_correct": false,
+      "premature_releases": 0,
+      "exact_release_schedule": false,
+      "prediction_sha256": "342c06bf8c08cc5380e65ee7ad6f65b86dae8f7dc3d582103a837b6a15e316db",
+      "execution_authorized": false
+    },
+    "state_only": {
+      "motion_rows": 115,
+      "normalized_motion_mae": 0.03413578249287095,
+      "normalized_motion_mae_per_action": [
+        0.03335049691702045,
+        0.01626454804040492,
+        0.054790760359904475,
+        0.03306741357954664,
+        0.01252530807957598,
+        0.054816167980773225
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.010005149075106136,
+        0.001626454804040492,
+        0.005479076035990448,
+        0.009920224073863991,
+        0.0012525308079575981,
+        0.005481616798077323
+      ],
+      "motion_sign_relevant_coordinates": 304,
+      "motion_sign_mismatch_coordinates": 0,
+      "motion_sign_mismatch_fraction": 0.0,
+      "continuous_raw_out_of_range_coordinates": 1,
+      "continuous_raw_out_of_range_rows": 1,
+      "continuous_raw_range": [
+        -1.0282790367334493,
+        0.794970487838076
+      ],
+      "release_raw_range": [
+        -1.0411212924617286,
+        -0.7046712633878556
+      ],
+      "release_raw_out_of_range_scores": 57,
+      "release_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 115
+      },
+      "release_recall": 0.0,
+      "release_precision": null,
+      "release_predicted_count": 0,
+      "first_release_frame": null,
+      "release_final_correct": false,
+      "premature_releases": 0,
+      "exact_release_schedule": false,
+      "prediction_sha256": "eb44610f756605449017222cfb53a3fd02c3863bc161bbf62296aa7afeffdcf0",
+      "execution_authorized": false
+    },
+    "state_act_visual": {
+      "motion_rows": 115,
+      "normalized_motion_mae": 0.012766141748687192,
+      "normalized_motion_mae_per_action": [
+        0.01393725034128126,
+        0.006058682435967447,
+        0.0190698117295169,
+        0.013950496989355205,
+        0.004480045217518926,
+        0.019100563778483425
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.0041811751023843775,
+        0.0006058682435967447,
+        0.0019069811729516902,
+        0.004185149096806561,
+        0.0004480045217518926,
+        0.0019100563778483425
+      ],
+      "motion_sign_relevant_coordinates": 304,
+      "motion_sign_mismatch_coordinates": 0,
+      "motion_sign_mismatch_fraction": 0.0,
+      "continuous_raw_out_of_range_coordinates": 1,
+      "continuous_raw_out_of_range_rows": 1,
+      "continuous_raw_range": [
+        -1.014918997457605,
+        0.672296473351877
+      ],
+      "release_raw_range": [
+        -1.0519991187038382,
+        0.18002846602576328
+      ],
+      "release_raw_out_of_range_scores": 61,
+      "release_confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 115
+      },
+      "release_recall": 1.0,
+      "release_precision": 1.0,
+      "release_predicted_count": 1,
+      "first_release_frame": 115,
+      "release_final_correct": true,
+      "premature_releases": 0,
+      "exact_release_schedule": true,
+      "prediction_sha256": "8382e7826bdf104c91b0f9d80075a58591bc58bf758495615eb9ec3c5a70d543",
+      "execution_authorized": false
+    }
+  },
+  "eval_metrics": {
+    "teacher_mean": {
+      "motion_rows": 128,
+      "normalized_motion_mae": 0.11778100680156034,
+      "normalized_motion_mae_per_action": [
+        0.14391786361875347,
+        0.05328451663282152,
+        0.1431523784830997,
+        0.14239702626582584,
+        0.08083738871308688,
+        0.14309686709577463
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.04317535908562604,
+        0.005328451663282153,
+        0.01431523784830997,
+        0.04271910787974775,
+        0.008083738871308688,
+        0.014309686709577463
+      ],
+      "motion_sign_relevant_coordinates": 327,
+      "motion_sign_mismatch_coordinates": 28,
+      "motion_sign_mismatch_fraction": 0.0856269113149847,
+      "continuous_raw_out_of_range_coordinates": 0,
+      "continuous_raw_out_of_range_rows": 0,
+      "continuous_raw_range": [
+        -0.053854092955589294,
+        0.32206177711486816
+      ],
+      "release_raw_range": [
+        -0.982758641242981,
+        -0.982758641242981
+      ],
+      "release_raw_out_of_range_scores": 0,
+      "release_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 128
+      },
+      "release_recall": 0.0,
+      "release_precision": null,
+      "release_predicted_count": 0,
+      "first_release_frame": null,
+      "release_final_correct": false,
+      "premature_releases": 0,
+      "exact_release_schedule": false,
+      "prediction_sha256": "e71e4fd009f96bb0e5a4d9939a871a923b05e3988175720805ac4be941a9dea4",
+      "execution_authorized": false
+    },
+    "state_only": {
+      "motion_rows": 128,
+      "normalized_motion_mae": 3.484244764801801,
+      "normalized_motion_mae_per_action": [
+        1.2068456494186492,
+        2.2621085485035777,
+        7.658489714204678,
+        1.2036527020737748,
+        0.9168989153455203,
+        7.6574730592646105
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.36205369482559474,
+        0.22621085485035777,
+        0.7658489714204678,
+        0.3610958106221324,
+        0.09168989153455204,
+        0.7657473059264611
+      ],
+      "motion_sign_relevant_coordinates": 327,
+      "motion_sign_mismatch_coordinates": 268,
+      "motion_sign_mismatch_fraction": 0.8195718654434251,
+      "continuous_raw_out_of_range_coordinates": 438,
+      "continuous_raw_out_of_range_rows": 129,
+      "continuous_raw_range": [
+        -8.517547224688652,
+        1.0691488323365719
+      ],
+      "release_raw_range": [
+        -2.9295624219183263,
+        -1.014821250804809
+      ],
+      "release_raw_out_of_range_scores": 129,
+      "release_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 128
+      },
+      "release_recall": 0.0,
+      "release_precision": null,
+      "release_predicted_count": 0,
+      "first_release_frame": null,
+      "release_final_correct": false,
+      "premature_releases": 0,
+      "exact_release_schedule": false,
+      "prediction_sha256": "f1fd4f93401518a9f089546b964076cb8ec52c1a07d332a3b939e4e6507a11b5",
+      "execution_authorized": false
+    },
+    "state_act_visual": {
+      "motion_rows": 128,
+      "normalized_motion_mae": 1.0829297647997078,
+      "normalized_motion_mae_per_action": [
+        0.6001672401275824,
+        0.8324835976674161,
+        2.073128869325775,
+        0.5915546335712638,
+        0.3275073318310242,
+        2.072736916275184
+      ],
+      "physical_scaled_motion_mae_per_action": [
+        0.1800501720382747,
+        0.08324835976674161,
+        0.20731288693257752,
+        0.17746639007137913,
+        0.03275073318310242,
+        0.2072736916275184
+      ],
+      "motion_sign_relevant_coordinates": 327,
+      "motion_sign_mismatch_coordinates": 266,
+      "motion_sign_mismatch_fraction": 0.8134556574923547,
+      "continuous_raw_out_of_range_coordinates": 248,
+      "continuous_raw_out_of_range_rows": 126,
+      "continuous_raw_range": [
+        -2.652930597927205,
+        0.5319021500052968
+      ],
+      "release_raw_range": [
+        -1.5089710211736733,
+        -0.4202374331929526
+      ],
+      "release_raw_out_of_range_scores": 90,
+      "release_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 128
+      },
+      "release_recall": 0.0,
+      "release_precision": null,
+      "release_predicted_count": 0,
+      "first_release_frame": null,
+      "release_final_correct": false,
+      "premature_releases": 0,
+      "exact_release_schedule": false,
+      "prediction_sha256": "5b642e32f46be3f073901fc72b5564f9221facde6cdf6eb1188c9fd21676697a",
+      "execution_authorized": false
+    }
+  },
+  "gate": {
+    "pass": false,
+    "conditions": {
+      "mae_improves_state_by_10percent": true,
+      "mae_improves_mean_by_10percent": false,
+      "normalized_motion_mae_at_most_point10": false,
+      "no_raw_continuous_bound_violations": false,
+      "exact_release_schedule": false
+    },
+    "relative_mae_reduction_over_state": 0.6891923966595068,
+    "relative_mae_reduction_over_mean": -8.194434605438959,
+    "decision": "STOP before rollout; no model-result GIF"
+  },
+  "wall_s": 39.4604365510022,
+  "rss_peak_kib": 1029448,
+  "limitations": [
+    "Frozen ACT visual backbone only; new native 7D head, no Piper action-head transfer",
+    "Two already-used scenes, one each for train and eval; no generalization or seed-level uncertainty claim",
+    "Teacher uses ideal equality grip and privileged scripted labels, policy does not receive true cloth geometry, person force or teacher future actions",
+    "Offline same-index teacher imitation only; no executed actions or model-result GIF",
+    "no threshold tuning"
+  ],
+  "execution_authorized": false
+}
