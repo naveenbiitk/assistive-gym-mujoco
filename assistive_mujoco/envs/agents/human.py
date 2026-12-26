@@ -33,7 +33,7 @@ from gymnasium import spaces
 from ...core.sim import geoms_of_bodies, subtree_body_ids
 from ...reference import REFERENCE_DIR
 from ..human_creation import GENDERS, PREFIX, SeatedPoser, add_human, body_name
-from ..human_params import RIGHT_ARM_JOINTS, human_params
+from ..human_params import FREE, RIGHT_ARM_JOINTS, human_params
 from .agent import Agent
 
 IMPAIRMENTS = ('none', 'limits', 'weakness', 'tremor')
@@ -503,6 +503,7 @@ class Human(Agent):
         self.impairment = impairment
         self.target_angles = self.poser.apply(limit_scale, angles)
         d.qpos[self.qadr] = self.target_angles
+        self.make_room([0.0, tremors, -tremors] if impairment == 'tremor' else [0.0])
         # upstream enforce_joint_limits after every physics substep: live joints past a (scaled)
         # limit are set back to it with velocity 0 (card #85 run 4). Upstream does this only for
         # a human in env.agents, and a non-controllable human is added there only with a tremor
@@ -512,6 +513,39 @@ class Human(Agent):
             self.sim.set_joint_clamp(self.joint_ids)
         d.ctrl[self.actuators] = self.target_angles
         self.tremors = tremors
+
+    def make_room(self, shakes, step: float = 0.5, most: float = 45.0):
+        """Nobody holds an arm inside their own chest: where a live arm of a body with an armpit (``BodySize(chest='measured')``, card #453) would start there, the upper arm turns away from
+        the trunk about the shoulder, the shortest way, by ``step`` degrees until they no longer overlap at any of the ``shakes`` (rad, what is
+        added to the posture: the ends of a tremor), and the person holds it there. ``opened``: degrees for each arm that was looked at."""
+        m, d, self.opened = self.sim.model, self.sim.data, {}
+        for side, s in (('left', 1.0), ('right', -1.0)):
+            free = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, PREFIX + side + FREE)
+            if free < 0 or not {'j_%s_shoulder_x' % side, 'j_%s_shoulder_y' % side} <= set(self.live_joints):
+                continue
+            x, y = (self.live_joints.index('j_%s_shoulder_%s' % (side, a)) for a in 'xy')
+            chest = self.name2id(mujoco.mjtObj.mjOBJ_GEOM, 'chest')
+            pecs, line = m.body(PREFIX + side + '_pecs').id, np.zeros(6)
+            self.opened[side] = 0.0
+            while self.opened[side] < most:
+                for shake in shakes:                                                                     # the first of these places where they overlap
+                    d.qpos[self.qadr] = self.target_angles + shake
+                    mujoco.mj_kinematics(m, d)
+                    if mujoco.mj_geomDistance(m, d, chest, free, 0.05, line) < 0:
+                        break
+                else:
+                    break
+                a, b = self.target_angles[x], self.target_angles[y]
+                down = np.array([-np.cos(b) * np.sin(a), np.sin(b), -np.cos(b) * np.cos(a)])           # where the upper arm points, seen from the shoulder girdle
+                away = d.xmat[pecs].reshape(3, 3).T @ (line[:3] - line[3:])                              # overlapping: from the arm's deepest point to the chest's surface
+                away -= (away @ down) * down
+                away[0] = s * abs(away[0])                                                              # never across the chest
+                t = np.radians(step)
+                u = np.cos(t) * down + np.sin(t) * away / max(np.linalg.norm(away), 1e-9)
+                new = np.arctan2(-u[0], -u[2]), np.arcsin(np.clip(u[1], -1, 1))
+                self.target_angles[[x, y]] = np.clip(new, *m.jnt_range[np.array(self.joint_ids)[[x, y]]].T)
+                self.opened[side] += step
+        d.qpos[self.qadr] = self.target_angles
 
     def update_targets(self, iteration: int):
         """Upstream take_step for a tremor human: the seated pose plus the tremor offsets, with

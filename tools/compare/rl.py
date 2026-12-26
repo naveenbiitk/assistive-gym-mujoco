@@ -257,7 +257,6 @@ def main():
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
     scene, sees, does = task()
-    assert a.task == 'sleeve on' or a.sizes == 'usual', 'sleeve off: not made for real sizes yet'
     import multiprocessing as mp
     if a.python:
         from multiprocessing import spawn

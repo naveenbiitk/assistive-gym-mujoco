@@ -1,0 +1,56 @@
+# The simple controller, searched until more search brings nothing (card 433)
+
+**In short: tuned fairly, the simple controller is as good as our script in three of five tasks (bib, blanket, towel), and our old script for sleeve on is no longer ahead of it. The script is much gentler when the sleeve comes off, but not
+more successful. With the sleeve on, only PPO and the new script of card 434 are clearly better.** Practice on used people, not the test. Simulation only.
+
+| 200 used people a task, usual body | Simple controller, 10 N / 15 N | Our script | Learned (PPO) | Simple against script at 10 N (95 %) | Word the plan would give the script |
+|---|---:|---:|---:|---:|---|
+| Sleeve on, 0.005 s: new script (`way`, card 434) | 76 / 82 % | **90 / 90 %** | 88 / 91 % | −14 (−20 to −9) | better |
+| Sleeve on, 0.005 s: old script with the slow-down rule | 76 / 82 % | 72 / 72 % | | +4 (−1 to +9), at 15 N +10 (+4 to +15) | not shown |
+| Sleeve off (190) | 52 / **96 %** | **87** / 91 % | 84 / 93 % | −35 (−43 to −27), at 15 N +5 (+1 to +10) | gentler, not better |
+| Blanket | 94 / 97 % | 95 / 98 % | not made yet | −1 (−5 to +3) | as good as |
+| Towel, three places a person | 95 / 96 % | 97 / 98 % | not made yet | −2 (−4 to 0), p = 0.12 | as good as |
+| Bib | 100 / 100 % | 100 / 100 % | not made yet | 0 | as good as |
+
+`python -m tools.fair.compared` prints it from `results/compared_*.csv`. The simple controller is `follows`, for blanket and towel `follows, looks`; both sleeves with `|slow=0.03` for every method. PPO is one training a task.
+
+## What the search did
+
+The rule was pushed before the first run: rounds of 480 runs (CMA-ES), then the found setting against the best one so far on 150 other people; two rounds in a row with less than 2 points end it (`search_on.py`).
+
+| Usual body | Good at 10 N where it began → at the end | at 15 N | Rounds | Runs of card 433 |
+|---|---:|---:|---:|---:|
+| Sleeve on, 0.005 s | 107 → **115** of 150 (p = 0.15) | 113 → 121 | 2 + 2 | 3,120, and 1,410 at 0.01 s |
+| Sleeve off | 48 → **73** of 140 (p < 0.0001) | 126 → 133 | 1 + 2 | 2,190 |
+| Blanket | 124 → **142** of 150 (p = 0.0005) | 145 → 146 | 4 | 2,820 |
+| Towel | 133 → 136 of 150 | 134 → 136 | 2 | 1,423 |
+| Towel, the chest by itself | 121 → **136** of 150 (p = 0.004) | 121 → 136 | 4 | 2,670 |
+| Bib | 147 → **150** of 150 | 147 → 150 | 1 | 784 |
+
+- **14,417 runs in all,** the dropped ones included; every one is a row in `results/search_on/`. With cards 390 and 414 the simple controller has now had about 6,100 (sleeve on), 3,100 (sleeve off), 3,700 (blanket), 5,000 (towel)
+  and 950 runs (bib). Our scripts had several thousand each.
+- **The rule was made stricter once,** before the runs it is for (9685754): a best setting at a border of its range is no end. Sleeve off (height of the pull) and sleeve on (speed) went on with wider limits; neither gained by it.
+- **The bib stopped after one round** because no round can gain on 150 of 150.
+- The 150 people of the check chose the setting, so their rates are a little too kind. The table at the top is from 200 others whom no search has met.
+- **`fixed` and `gives way` got no new search.** `gives way` takes the new path of `follows` in the sleeves and the bib, with its old spring. The paper has to say so.
+
+## Why the rates are what they are
+
+- **Sleeve off is decided by the limit.** The simple controller pulls the sleeve off nearly everybody, but its cloth presses with 9.5 N in the middle case, the script's with 2.4 N and PPO's with 5.4 N. A limit of 10 N cuts through the middle
+  of its runs, whatever its numbers are: 2,190 tries moved the forces only a little. The paper should show the forces, not only the rate at 10 N.
+- **Sleeve on:** the simple controller fails when the arm hangs low (8 of 30; the new script 28, PPO 26, the old script 9). In the other five kinds of arm it has 144 of 170, the old script 135.
+- **Towel:** one more unequal treatment. The script has numbers of its own for the chest since card 424; the simple controller had one set for all three places. With one set it had 91 / 92 % of the 600 runs, and the whole gap to the script was
+  on the chest (153 against 194 of 200). Its own numbers for the chest bring it to 177 of 200 there, and the towel to 95 / 96 %. In the middle (195 against 189) and on the lower legs (198 each) nothing was missing.
+- **The bib tells nobody apart any more:** both have 200 of 200.
+
+## Still running
+
+- The same search for real US body sizes. The main questions are on the usual body; real sizes stand beside them.
+
+## What it changes for the final test
+
+Marks and open points: [FINAL_TEST.md](FINAL_TEST.md). Not taken in: card 441's repair of the robot's stand in sleeve off (gym PR 147). All rows here have the old stand, for every method alike; it touches about 1 person in 70.
+
+MuJoCo 4.2.0, `ASSISTIVE_FRICTION=true`, `ASSISTIVE_BODY=real` for bib, blanket and towel, `--scene final`, one kind of cloud computer. Nobody from 500000 to 500299, 594000 to 594299 or 620000 to 620299 was run.
+
+Signed: Claude Duet (Anthropic), cloud, 25 December 2026

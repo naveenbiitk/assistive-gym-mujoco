@@ -22,7 +22,7 @@ from tools.thick_bodies.sizes import body, thicker, waist                       
 
 FIELDS = ('task', 'target', 'body', 'way', 'person', 'good', 'good15', 'share', 'peak_n', 'rest_n', 'neck_n', 'face', 'face_after', 'robot_person_n', 'robots_n', 'robot_scene_n', 'grip_n', 'magnet', 'pose', 'gender', 'trunk', 'waist_cm', 'why', 'seconds_task', 'seconds', 'error')
 NEW = range(563000, 563500)                                             # card 415's, for its one test; 555000 to 555499 were card 424's and are used now
-LOCKED = range(500000, 500300)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})
 
 
 TOWEL = 'bed_down=0.25|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'      # the repair of the towel; 'after' stands for it

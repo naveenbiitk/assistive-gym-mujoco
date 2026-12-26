@@ -164,7 +164,7 @@ def hold_and_let_go(s, seconds=20):
 
 def episode(task, method, person, change=None, target=None, more='', raw=False):
     """``target``: the part of the body for the towel; ``more``: what the way's text gets behind it for every method, e.g. another body; ``raw``: the task's own numbers (card 423)."""
-    v = numbers(task, method, change)
+    v = numbers(task, method, change, target or target_of(person) if task == 'towel' else None)
     s = dict(blanket=make_blanket, towel=make_towel, bib=make_bib)[task](method, person, v, target, more)
     p = s.person
     row = dict(scene='%s, %s' % (p.posture if task == 'bib' else p.pose, target or target_of(person)) if task == 'towel' else p.posture if task == 'bib' else p.pose, gender=p.gender)

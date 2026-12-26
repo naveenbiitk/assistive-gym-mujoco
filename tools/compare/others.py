@@ -26,12 +26,21 @@ TASKS = {
 CLASSIC = ('nothing', 'fixed', 'follows', 'gives way', 'follows, looks')      # card 390: the floor and the simple controllers, each tuned on used people; 'follows' is the classic controller of the table, for blanket and towel with a look at the cloth's edge (card 414)
 SIMPLE = {**{k: k for k in CLASSIC}, 'ideal': 'ideal'}
 CAMERA, TUNED = 'script, camera', 'follows, tuned for real sizes'
-#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck.
-FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True', 'bib': ''}
+TUNED_LOOKS = 'follows, looks, tuned for real sizes'                      # blanket and towel: the simple controller that sees the cloth's edge, searched on real sizes (card 433)
+#: ``--scene final`` (card 433): what cards 415 and 424 changed in the scene, for every method alike. The person lies in the bed, the robots stay clear of a wide body, the bed goes down, the chest's towel has a cut-out for the neck. The bed is
+#: let down as far as the scripts' own carry height needs it (``bed_for``), so that a method which carries higher does not get another bed.
+FINAL = {'blanket': '|in_bed=True|clear=0.06|bed_down=0.12|bed_for=0.25', 'towel': '|in_bed=True|clear=0.06|bed_down=0.25|only_high=True|bed_for=0.15', 'bib': ''}
 CUT = {('towel', 'chest'): '|notch=(0.10,0.1,0.3)'}
 REPAIRED = 'script, repaired'                                           # and what the same cards changed in the scripts' paths; with --scene final these are the scripts of cards 415 ('higher', 'softer') and 424 ('cut2')
 PATHS = {'bib': '|over=0.1', 'blanket': '|spread=-0.08|taut=0.0|above_body=0.25', 'towel': '|lay_ridge=0.4|follow=0.2|early=0.08|chin=0.04|fit=0.95'}
 CHEST = '|lay_ridge=0.25|follow=0.2|early=0.08|chin=0.055|fit=0.98|least=0.03|yields=5'
+
+#: Card 432: scripts that hold for dry and for moist skin and are not told which. Towel: over hips and thighs (``middle``) the hands start further apart, go slower and come together while they go down; chest and lower legs need nothing. Sleeve
+#: off: when the hand feels that the sleeve sticks at the elbow it lets go, brings the cuff's back side round the elbow and takes the cuff again (``stuck`` in tools/sleeve_off/run.py). Sleeve on: by_way.py, ``way, both skins``.
+BOTH = 'script, both skins'
+SIMPLE_BOTH = {'sleeve off': 'follows, both skins', 'towel': 'follows, looks, both skins'}      # the simple controllers with numbers searched on both skins (tools/classic/numbers.py)
+STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0"
+MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 
 def scene_text(task, cond):
@@ -56,6 +65,17 @@ def split(task, name, cond=''):
     if base == TUNED:
         from tools.real_sizes.numbers import FOLLOWS
         return 'follows', '|'.join(x for x in (FOLLOWS[task], rule(change)) if x), ''
+    if base == TUNED_LOOKS:
+        from tools.real_sizes.numbers import LOOKS
+        return 'follows, looks', '|'.join(x for x in (LOOKS.get((task, cond)) or LOOKS[task], rule(change)) if x), ''
+    if base == SIMPLE_BOTH.get(task):
+        from tools.classic.numbers import BOTH_SKINS
+        return base[:-len(', both skins')], '|'.join(x for x in (BOTH_SKINS[task], rule(change)) if x), ''
+    if base == BOTH and task == 'towel':
+        return split(task, '|'.join([REPAIRED] + ([MIDDLE] if cond == 'middle' else []) + ([change] if change else [])), cond)
+    if base == BOTH and task == 'sleeve off':
+        real = os.environ.get('ASSISTIVE_START') == 'today'             # real sizes: card 418's script as it is. It goes round the elbow for everybody; STUCK behind it changed nothing (22 used people)
+        return None, '', '|'.join([more_ways()[task]['script, thick bodies'] if real else TASKS[task]['methods']['script'] + '|' + STUCK] + ([change] if change else []))
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
@@ -66,9 +86,9 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({REPAIRED} if task in PATHS else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ())}
     for m in methods:
-        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert (m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -81,35 +101,44 @@ def _nothing(u, t, go, steps):
     return 0.0
 
 
+def leads(name):
+    """Sleeve off: what takes the place of the script's hand from where it begins, or None: a policy (card 431), a copy of the script, the script through the copy's hand (card 455)."""
+    if not name.startswith(('rl=', 'copy=', 'through=')):
+        return None
+    from tools.compare import copying_off, rl_off
+    return rl_off.undress(name[3:]) if name.startswith('rl=') else copying_off.undress(name)
+
+
 def sleeve_off(robot, arm, name, person):
-    """One run with today's start (``--start today``), for the script and the simple paths alike."""
+    """One run with today's start (``--start today`` or ``way``), for the script and the simple paths alike."""
     from tools.classic import sleeves
     from tools.classic.numbers import numbers
-    from tools.compare.sizes import scene
+    from tools.compare.sizes import puts_on, scene
     from tools.sleeve_off import run as off
     from tools.thick_bodies import off as thick
-    simple, change, way = split('sleeve off', name)
+    policy = leads(name)                                                # card 446: a policy leads the hand from here on
+    simple, change, way = (None, '', OFF + '|wrong=0.02') if policy else split('sleeve off', name)
     script, cond = off.undress, scene(robot, 'nominal', person)
     if simple in ('fixed', 'follows', 'gives way'):
         off.undress = lambda u, t, go, **kw: sleeves.pull_off(u, t, go, person, numbers('sleeve off', simple, change), simple)
     elif simple == 'nothing':
         off.undress = lambda u, t, go, **kw: _nothing(u, t, go, off.STEPS)
+    elif policy:
+        off.undress = lambda u, t, go, **kw: policy(u, t, go, robot)
     try:
-        return thick.episode((None, 'new2 ideal|' if simple == 'ideal' else 'new2|', person), cond=cond, text=way or OFF)
+        return thick.episode((None, puts_on() + (' ideal|' if simple == 'ideal' else '|'), person), cond=cond, text=way or OFF)
     finally:
         off.undress = script
 
 
 def episode(job):
-    from tools.compare.sizes import text
+    from tools.compare.sizes import puts_on, text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith('rl=') else split(task, name, cond)
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith(('rl=', 'copy=', 'through=')) else split(task, name, cond)
     if task == 'sleeve off':
-        if name.startswith('rl='):                                      # card 431: a policy leads the hand from where the script begins to take the sleeve off
-            from tools.compare.rl_off import undress
-            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
-            script, hand = run.undress, undress(name[3:])
+        if name.startswith(('rl=', 'copy=', 'through=')) and not puts_on():      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+            script, hand = run.undress, leads(name)
             run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
             try:
                 r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))
@@ -117,9 +146,9 @@ def episode(job):
                 run.undress = script
         elif name.startswith('posture='):                               # card 419: the whole arm's posture is planned first. The sleeve is tied at the start as for every other method here
             from tools.posture import off as planned
-            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
+            assert not puts_on() and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
             r = planned.episode(robot, cond, name[8:].replace('|old ties', '') + '|old ties', person)
-        elif os.environ.get('ASSISTIVE_START') == 'today':
+        elif puts_on():
             r = sleeve_off(robot, cond, name, person)
         elif simple:                                                    # on the scene of the script; what the controller is told is 2 cm wrong all the same
             from tools.classic import sleeves

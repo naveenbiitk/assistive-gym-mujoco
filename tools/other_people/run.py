@@ -23,7 +23,7 @@ SIZE = {'1.3 times thicker': dict(thick=1.3), '1.6 times thicker': dict(thick=1.
 GROUPS = {'sleeve on': tuple(ARM), 'sleeve off': tuple(ARM), 'blanket': ('usual', 'on the front', *SIZE), 'towel': ('usual', 'on the front', *SIZE), 'bib': ('usual', '1.3 times thicker', '1.6 times thicker', 'head not still')}
 BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'blanket': 'real', 'towel': 'real', 'bib': 'real'}
 FIELDS = ('task', 'group', 'person', 'robot', 'scene', 'good', 'share', 'peak_n', 'cloth_n', 'robot_n', 'steps', 'at', 'good_own_limit', 'why', 'start', 'moved_mm', 'gender', 'size_mm', 'seconds', 'error')
-LOCKED = range(500000, 500300)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})
 WRONG = 0.02
 _BUSY = {}
 
@@ -276,7 +276,7 @@ def main():
     a = a.parse_args()
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY') == BODY[a.task], 'set ASSISTIVE_FRICTION=true ASSISTIVE_BODY=%s' % BODY[a.task]
     lo, hi = map(int, (a.people.split('-') * 2)[:2])
-    assert not (lo <= LOCKED[-1] and hi >= LOCKED[0]), 'these people are locked for the final test'
+    assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     groups = a.groups.split(';') if a.groups else GROUPS[a.task]
     assert all(g in GROUPS[a.task] for g in groups), groups
     done, new = set(), not os.path.exists(a.out)

@@ -15,11 +15,13 @@ FIRST = {
     'bib': dict(speed=0.10, beside=0.13, high=0.09, behind=0.10, down=0.0, **SOFT),
 }
 BEST = {                                                                # (task, method): what practice chose (search.py)
-    ('bib', 'follows'): dict(speed=0.0972, beside=0.145, high=0.108, behind=0.139, down=0.00364),
+    ('bib', 'follows'): dict(speed=0.09047, beside=0.1395, high=0.1337, behind=0.1286, down=0.006655),      # card 433, tools/fair/search_on.py: searched until more search brought nothing; so are the other lines with this number
     ('towel', 'follows'): dict(speed=0.0844, taut=0.0311, lay=0.314, spread=0.051, above=0.137, before=-0.00266, chin=0.0762),
-    ('sleeve on', 'follows'): dict(speed=0.09231, front=0.04924, past=0.1481, higher=-0.00491, end=0.7891),      # card 414, tools/fair/tune.py: 960 runs of search
-    ('blanket', 'follows, looks'): dict(speed=0.1517, taut=0.003814, lay=0.2333, spread=0.01672, above=0.0508, before=0.006287),      # card 414: 480 runs
-    ('sleeve off', 'follows'): dict(cuff=1.0, speed=0.106, over=0.0777, high=0.075),
+    ('sleeve on', 'follows'): dict(speed=0.1825, front=0.06367, past=0.2054, higher=-0.0004233, end=0.9872),      # card 433, at a physics step of 0.005 s
+    ('blanket', 'follows, looks'): dict(speed=0.1749, taut=0.006974, lay=0.1711, spread=-0.07339, above=0.3092, before=0.07397),      # card 433
+    ('towel', 'follows, looks'): dict(speed=0.05867, taut=0.005531, lay=0.2337, spread=-0.03927, above=0.1663, before=-0.009385, chin=0.05305),      # card 433
+    ('towel', 'follows, looks', 'chest'): dict(speed=0.1078, taut=0.06108, lay=0.2852, spread=-0.04945, above=0.1011, before=-0.02426, chin=0.091),      # card 433: the chest by itself, as the script has it since card 424
+    ('sleeve off', 'follows'): dict(cuff=1.0, speed=0.07371, over=0.1229, high=0.1388),                  # card 433
     ('blanket', 'follows'): dict(speed=0.173, taut=0.0206, lay=0.335, spread=0.0322, above=0.0774, before=-0.00629),
     ('bib', 'fixed'): dict(speed=0.114, beside=0.125, high=0.115, behind=0.111, down=0.0332),
     ('towel', 'fixed'): dict(speed=0.182, taut=0.0769, lay=0.321, spread=0.0183, above=0.141, before=-0.0178, chin=0.0447),
@@ -33,11 +35,19 @@ BEST = {                                                                # (task,
     ('blanket', 'gives way'): dict(stiff=251.0, slow=0.755, dead=2.21),
 }
 
+#: Card 432: the simple controllers searched on dry and on moist skin at once (tools/moist_skin/search.py): 'follows, both skins' and 'follows, looks, both skins'.
+BOTH_SKINS = {
+    'sleeve on': 'speed=0.1659|front=0.05735|past=0.2272|higher=-0.01637|end=1.073',
+    'sleeve off': 'speed=0.05367|over=0.138|high=0.2767',
+    'towel': 'speed=0.05156|taut=0.02263|lay=0.2919|spread=-0.06655|above=0.1593|before=-0.04076|chin=0.0515',
+}
 
-def numbers(task, method, change=None):
-    """``change``: 'speed=0.08|past=0.1' for practice."""
+
+def numbers(task, method, change=None, place=None):
+    """``change``: 'speed=0.08|past=0.1' for practice. ``place``: the towel's part of the body, which can have its own numbers, as it has in the script (card 433)."""
     v = dict(FIRST[task], **BEST.get((task, 'follows' if method in ('gives way', 'follows, looks') else method), {}))      # the hand that gives way goes the same path as 'follows'
     v.update(BEST.get((task, method), {}))
+    v.update(BEST.get((task, method, place), {}))
     v.setdefault('damper', 0.0)                                         # m, card 428: 'damper=0.03' for a part of the robot that comes close only slowly; 'slow' is the hand that gives way
     for m in filter(None, (change or '').split('|')):
         k, x = m.split('=')

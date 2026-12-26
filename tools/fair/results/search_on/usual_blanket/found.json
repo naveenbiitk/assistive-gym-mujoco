@@ -1,0 +1,51 @@
+{
+ "task": "blanket",
+ "sizes": "usual",
+ "step": "",
+ "first": "follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",
+ "best": "follows, looks|speed=0.1749|taut=0.006974|lay=0.1711|spread=-0.07339|above=0.3092|before=0.07397",
+ "ended": true,
+ "rounds": 4,
+ "history": [
+  {
+   "found": "follows, looks|speed=0.158|taut=-0.04402|lay=0.1904|spread=-0.02259|above=0.2219|before=0.06339",
+   "good": 135,
+   "good15": 142,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.1517|taut=0.003814|lay=0.2333|spread=0.01672|above=0.0508|before=0.006287",
+   "best_good": 124,
+   "best_good15": 145,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.1749|taut=0.006974|lay=0.1711|spread=-0.07339|above=0.3092|before=0.07397",
+   "good": 142,
+   "good15": 146,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.158|taut=-0.04402|lay=0.1904|spread=-0.02259|above=0.2219|before=0.06339",
+   "best_good": 135,
+   "best_good15": 142,
+   "gained": true
+  },
+  {
+   "found": "follows, looks|speed=0.167|taut=0.02845|lay=0.1639|spread=-0.1199|above=0.35|before=0.09531",
+   "good": 137,
+   "good15": 141,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.1749|taut=0.006974|lay=0.1711|spread=-0.07339|above=0.3092|before=0.07397",
+   "best_good": 142,
+   "best_good15": 146,
+   "gained": false
+  },
+  {
+   "found": "follows, looks|speed=0.1734|taut=-0.007693|lay=0.1846|spread=-0.1172|above=0.3164|before=0.04937",
+   "good": 142,
+   "good15": 145,
+   "of": 150,
+   "best_before": "follows, looks|speed=0.1749|taut=0.006974|lay=0.1711|spread=-0.07339|above=0.3092|before=0.07397",
+   "best_good": 142,
+   "best_good15": 146,
+   "gained": false
+  }
+ ]
+}

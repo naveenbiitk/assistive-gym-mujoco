@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 07:26:44 -0500",
+  "commit": "a4de99c6280b5d0c0c0401156a180f99791e0225",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "rl=tools/compare/policies/sleeve_on_repaired_body_ppo0.npz|slow=0.03;rl=tools/compare/policies/sleeve_on_repaired_body_ppo1.npz|slow=0.03;rl=tools/compare/policies/sleeve_on_repaired_body_ppo2.npz|slow=0.03",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
