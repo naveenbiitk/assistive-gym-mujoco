@@ -49,7 +49,7 @@ def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
     ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ())}
     for m in methods:
-        assert m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
+        assert m.partition('|')[0] in ways or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith('rl=') and task == 'sleeve off', '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':
         return [(task, ROBOTS[p % 5], ARMS[p // 5 % 4], m, p) for p in people for m in methods]
     return [(task, '', c, m, p) for p in people for c in TASKS[task].get('conds', ('',)) for m in methods]
@@ -85,16 +85,25 @@ def episode(job):
     from tools.compare.sizes import text
     task, robot, cond, name, person = job
     t, more = TASKS[task], '' if task == 'sleeve off' else text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
-    run, (simple, change, way) = importlib.import_module(t['module']), split(task, name)
+    run, (simple, change, way) = importlib.import_module(t['module']), (None, '', name) if name.startswith('rl=') else split(task, name)
     if task == 'sleeve off':
-        if os.environ.get('ASSISTIVE_START') == 'today':
+        if name.startswith('rl='):                                      # card 431: a policy leads the hand from where the script begins to take the sleeve off
+            from tools.compare.rl_off import undress
+            assert os.environ.get('ASSISTIVE_START') != 'today' and os.environ.get('ASSISTIVE_SIZES', 'usual') == 'usual', 'not made for this start yet'
+            script, hand = run.undress, undress(name[3:])
+            run.undress = lambda u, t, go, **kw: hand(u, t, go, robot)
+            try:
+                r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))
+            finally:
+                run.undress = script
+        elif os.environ.get('ASSISTIVE_START') == 'today':
             r = sleeve_off(robot, cond, name, person)
         elif simple:                                                    # on the scene of the script; what the controller is told is 2 cm wrong all the same
             from tools.classic import sleeves
             from tools.classic.numbers import numbers
             script, run.undress = run.undress, lambda u, t, go, **kw: _nothing(u, t, go, run.STEPS) if simple == 'nothing' else sleeves.pull_off(u, t, go, person, numbers(task, simple, change), simple)
             try:
-                r = run.episode((robot, 'nominal', cond, OFF, person))
+                r = run.episode((robot, 'nominal', cond, OFF + '|wrong=0.02', person))      # for its slow-down rule; its path has the same 2 cm by itself
             finally:
                 run.undress = script
         else:
