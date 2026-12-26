@@ -21,13 +21,14 @@ SLOW, SHAKEN, TOGETHER, STEPS = 0.03, 0.2, 10, 500                    # STEPS: 5
 OPEN, LET_GO = -1.0, -2.6                                               # what the network learns for open fingers: half way to 'closed' lies where rl_off's fingers close (0) and, from closed ones, where they open (-0.8)
 
 
-def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, keep=None):
+def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, keep=None, takes='near'):
     """The script takes the sleeve off through the network's hand. ``keep(seen, order)`` gets every moment. Returns how far the hand was behind at the end."""
     from tools.compare import rl_off
     from tools.compare.rl import FAR
     from tools.sleeve_off import run as off
     s, toward = u.sleeve, off.toward
-    fingers = rl_off.Fingers(u, t, slow)
+    fingers, wish = rl_off.Fingers(u, t, slow), []
+    near = fingers.takes
     senses, own, inside, closed = rl_off.Senses(u, robot, fingers), {k: getattr(s, k) for k in ('hold', 'release', 'let_go')}, False, False
 
     def goes(_u, _t, goal):                                             # in place of the joints' speeds: the way to the goal, m
@@ -39,6 +40,7 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, keep=None):
             if inside:
                 return own[name](*a)
             closed = bool(a[0]) if name == 'hold' else False if name == 'let_go' else closed
+            wish[:] = a[0] if name == 'hold' else wish
         return f
 
     def moves(way_there):
@@ -54,6 +56,19 @@ def drive(u, t, go, robot, way, slow=SLOW, rng=None, shaken=0.0, keep=None):
             inside = False
         senses.k += 1
         senses.force = u.cloth_force_newtons
+    def takes_it():                                                     # only to find out what the network's fingers do otherwise than the script's
+        n, got = s.N_AROUND, near()
+        if takes == 'edge':
+            k = np.arange(n) + (0 if wish[0] < n else len(s.positions()) - n)
+            j = int(np.argmin(np.linalg.norm(s.positions()[k] - fingers.at(), axis=1)))
+            got = [int(k[(j + i) % n]) for i in (-1, 0, 1)]
+        elif takes == 'points':
+            got = list(wish)
+        if os.environ.get('SAY'):
+            x = near()
+            print('TAKES', robot, 'script', wish, 'fingers', x, 'edge', 'same' if x and (x[0] < n) == (wish[0] < n) else 'OTHER', flush=True)
+        return got
+    fingers.takes = takes_it
     off.toward = goes
     for k in own:
         setattr(s, k, says(k))
@@ -76,8 +91,8 @@ SCRIPT = script()
 def undress(name):
     """The method ``through=1|slow=0.03``: the script with the network's hand and fingers."""
     from tools.compare.others import OFF
-    slow = name.partition('|slow=')[2]
-    return lambda u, t, go, robot: drive(u, t, go, robot, OFF, float(slow) if slow else None)
+    v = dict(x.split('=') for x in name.split('|')[1:])
+    return lambda u, t, go, robot: drive(u, t, go, robot, OFF, float(v['slow']) if 'slow' in v else None, takes=v.get('takes', 'near'))
 
 
 def some(job):

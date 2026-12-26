@@ -80,14 +80,19 @@ class Fingers:
         j = int(np.argmin(far))
         return int(k[j]), float(far[j]), p[j]
 
+    def takes(self):
+        """What the fingers get hold of when they close here."""
+        k, far, _ = self.nearest()
+        n = self.u.sleeve.N_AROUND
+        first = 0 if k < n else len(self.u.sleeve.positions()) - n
+        return [first + (k - first + i) % n for i in (-1, 0, 1)] if far <= REACH else []
+
     def joints(self, a):
         from tools.sleeve_off.run import toward
-        a, s, n = np.clip(np.asarray(a, float), -1, 1), self.u.sleeve, self.u.sleeve.N_AROUND
+        a, s = np.clip(np.asarray(a, float), -1, 1), self.u.sleeve
         if not self.held and a[3] > 0:
-            k, far, _ = self.nearest()
-            if far <= REACH:
-                first = 0 if k < n else len(s.positions()) - n
-                self.held = [first + (k - first + i) % n for i in (-1, 0, 1)]
+            self.held = self.takes()
+            if self.held:
                 s.release()                                             # the garment lets go of the shoulder end, as for the script
                 s.hold(self.held, self.at())
         elif self.held and a[3] < OPENS:
