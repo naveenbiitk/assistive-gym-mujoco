@@ -86,7 +86,7 @@ class ArmTools(Tools, ArmDresser):
     def __init__(self, h, armway=None, **v):
         self.armway = dict(sawyers.WAY, spare=0.6, worth=1.5, enough=2.35, tries=100, **(armway or {}))
         self.miss, self.near, self.off, self.reached = 0.0, 9.0, 0, True
-        super().__init__(h, **dict(dict(lag=0.08), **v))      # a robot's joints give way more than an ideal hand
+        super().__init__(h, **dict(dict(lag=0.08, gentle=1.5), **v))      # a robot's joints give way more than an ideal hand
         self.side_of = np.zeros(self.m.ngeom + 1, int)
 
     def chair_points(self):
@@ -112,6 +112,15 @@ class ArmTools(Tools, ArmDresser):
         way = super().expected(s)
         if s == 'right':
             way[0:1] = [way[0], self.wait_goal()[:2]]
+        v = self.v
+        if v['haul']:                                        # and with the way up onto the shoulder, before it leaves (card #442)
+            end = self.goal_on_arm(s, 0.0)[-1][-1]
+            first, tab, up, out = self.tip_of(s, *self.goal_on_arm(s, end)[:3]), v['tab'], [], len(self.way_out(s, *self.goal_on_arm(s, end)[:3]))
+            for x in (0.0, 0.5, 1.0):
+                v['tab'], self.leaning = tab + x * min(0.0, v['haul'] - tab), v['haul_lean']
+                up.append(self.lock_goal(s, end, 1.0, first, np.zeros(3)))
+            way = way[:-out] + [u[:2] for u in up] + [w[:2] for w in self.way_out(s, *up[-1][:3])]
+            v['tab'], self.leaning = tab, 0.0
         self.planned = {**getattr(self, 'planned', {}), s: way}
         return way
 

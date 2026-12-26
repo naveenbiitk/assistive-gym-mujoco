@@ -24,9 +24,10 @@ from tools.limp_gown.counts import Counts
 from tools.limp_gown.gown import EasyGown
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
-GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.04, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.2, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=-0.05, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, haul_off=0.02, wind_in=4, by=1.3)
+GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.04, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.2, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=-0.05, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, haul_off=0.02, wind_in=4, by=1.3, gentle=1.0)
 # by: what the tools slow down and stop for: 0: all presses on the person added up, which no sensor on a robot can feel; 1: what the robot adds, as force sensors in its wrists feel it once the gown's weight is taken off (counts.py), times this: with 1.3 they stop at 6.5 N
 # wind_in: how many of the ten pieces of each hoop, from its lower end up, wind back into the motor's box once the armhole is free, as the tape of a tape measure does: a hoop that is moved up to the shoulder would jam the arm between its lower end and the clamp (31 N)
+# gentle: how many times slower a hoop passes over the hand, and how many times earlier it stops there: the hand slips off a fold and knocks against the steel (23 N for 0.1 s with a robot); 1.5 with robot arms
 # haul_hard, haul_s, haul_stir: N at which that stops, s that it goes on without getting further, m, the circles in which the tools go meanwhile; haul_feel: N with which a tool may press through the gown before it goes back; haul_off: m that the clamps' ends move back and aside meanwhile, away from the back of the head
 # lean: rad that the hoop's top leans over the shoulder while the neck closes, its lower end staying in the armpit (card #425); 0.4 here pressed the front onto the chest and the neck stayed open; haul: once the lock has caught, the clamps, which still hold the shoulder seams, draw the gown up onto the shoulders until their ends are this near (m) to the lock, 0: not; haul_lean: rad that the hoops lean further for that
 # exit: 2: the opened hoops go back down the arms the way they came, ``exit_far`` m, until the cuffs are behind them, and only then aside: the gown's lower part, which hangs outside round them, stays where it is; 1: they leave straight aside: the clamp swings out over the shoulder, the hoop goes down by ``exit_down`` m, so that the cloth no longer lies on its lower end (below 0: up, for a hoop whose lower half is wound in), and aside; 0: card #405's way, turning out from under the arm, which lifted the gown (11 to 15 N); exit_back: m back along the clamp first
@@ -88,7 +89,7 @@ class Bare(limp.Scene):
 
 class Tools(Dresser):
     """The two hoops with their clamps."""
-    shift, aside, following, touched, turn = {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, True, False, None
+    shift, aside, following, touched, turn, leaning, at_hand = {s: np.zeros(3) for s in SIDES}, {s: np.zeros(3) for s in SIDES}, True, False, None, 0.0, False
 
     def __init__(self, h, **v):
         self.h, self.g, self.m, self.d, self.person = h, h.gown, h.m, h.d, h.who['person']
@@ -193,7 +194,8 @@ class Tools(Dresser):
 
     def force(self):
         """What the tools go by (N)."""
-        return self.v['by'] * self.h.counts.push if self.v['by'] else self.h.now['all']
+        f = self.v['by'] * self.h.counts.push if self.v['by'] else self.h.now['all']
+        return f * self.v['gentle'] if self.at_hand else f
 
     def wave(self):
         return 2 * np.pi * self.v['stir_hz'] * self.t / 10
@@ -230,13 +232,15 @@ class Tools(Dresser):
             self.turn = s
             first, slow, last, turns[s] = at[s], 0, s, turns[s] + 1
             while at[s] < first + v['bite'] and slow < 10 * v['slow'] and left[s] > v['there'] and self.t < start + 10 * v['limit']:
-                pace = self.pace()
+                far = self.goal_on_arm(s, at[s])[3]
+                pace, self.at_hand = self.pace(), far[1] - 0.05 < at[s] < far[2] + 0.03
                 self.backing = pace < 0
                 if self.behind(s) < v['lag'] or pace < 0:
-                    at[s] = float(np.clip(at[s] + v['speed'] * 0.1 * pace, 0, at[s] + left[s]))
+                    at[s] = float(np.clip(at[s] + v['speed'] / (v['gentle'] if self.at_hand else 1) * 0.1 * pace, 0, at[s] + left[s]))
                 slow = slow + 1 if pace < 0.2 else 0
                 left = {k: self.ask(k, at[k]) for k in SIDES}
                 self.step()
+            self.at_hand = False
             idle[s] = v['tries'] if left[s] <= v['there'] else 0 if at[s] > most[s] + 0.01 else idle[s] + 1
             most[s] = max(most[s], at[s])
             if idle[s] and self.caught_hand(s, at[s]) and self.undone[s] < v['again']:
