@@ -106,7 +106,7 @@ Signed: Claude (Anthropic), on Naveen's laptop
 - Over 15 N: `way` 8, new path 9, PPO 14 people.
 - **The body** (card 453, `ASSISTIVE_CHEST=measured`; from the records on the cards 445 and 453, not from these rows): before the repair about half of the people of real sizes started with the upper arm pressed into their own trunk with over 50 N; on 40 starts checked after it, nobody. The test was run from branch `card-453-sleeves`, commit fdd88cd, which joins this branch with that body; every row says `real, measured chest`. The first try on the body before the repair was stopped after 258 of 900 runs, before anybody looked at them, and is not counted.
 - **All other rates for real sizes in this file are from the body before the repair** and are not to be mixed with this table.
-- All four marks are met. Whether this path replaces `way` in the plan of the final test is Naveen's decision; until then `way` stays there.
+- All four marks are met. **Naveen decided on 25 December that this path replaces `way` in the plan of the final test** (`tools/compare/final_plan.json`, still a draft; nothing of that test has been run). The networks of the cards 444 and 393 copied `way` without it.
 - Recounted by Codex (gpt-6.3-astra) from the rows: holds.
 
 Rows: `tools/compare/results/by_way/straighter/test_*.csv`; the practice before it in the same folder.
