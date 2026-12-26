@@ -9,7 +9,7 @@ with open(os.path.join(os.path.dirname(__file__), 'mean_person.json')) as f:
 SOFT = dict(stiff=150.0, slow=0.3, dead=0.5)
 FIRST = {
     'sleeve on': dict(speed=0.06, front=0.03, past=0.0, higher=0.0, end=0.9, **SOFT),
-    'sleeve off': dict(cuff=1.0, speed=0.10, over=0.06, high=0.03, **SOFT),
+    'sleeve off': dict(cuff=1.0, speed=0.10, over=0.06, high=0.03, steps=240.0, **SOFT),      # steps: of 0.1 s, the most for the pull (run.STEPS); a slower hand needs more (card 463)
     'blanket': dict(speed=0.10, taut=0.04, lay=0.20, spread=0.03, above=0.15, before=0.0, **SOFT),
     'towel': dict(speed=0.10, taut=0.08, lay=0.20, spread=0.03, above=0.15, before=0.0, chin=0.05, **SOFT),
     'bib': dict(speed=0.10, beside=0.13, high=0.09, behind=0.10, down=0.0, **SOFT),

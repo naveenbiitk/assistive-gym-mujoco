@@ -43,6 +43,10 @@ STUCK = "stuck=(2.0,{'drop':0.24,'behind':1.0,'ahead':0.10,'feel':5.0})|feel=6.0
 #: Card 454, sleeve off, usual body: the same, and when the sleeve still sticks the shoulder end is brought round the elbow too, and a hand that feels more than 7 N, or comes to its end with the sleeve still on, takes the cuff again (``tail``, ``most``, ``retry``).
 ENDS = 'script, both ends'
 TAIL = "tail=(3.0,{'drop':0.10,'behind':1.0,'ahead':0.10,'feel':5.0})|retry=3|most=7.0"
+#: Card 463, sleeve off, usual body: the same script, and a slow pull that lifts the cuff off the elbow (``slow_pull``: the simple controller's path, higher, by a hand that holds 5 N): at once where the robot is told that the elbow is bent more than
+#: 105 degrees, and for the others as soon as one of the script's grips ended with the sleeve still on.
+LIFTS = 'script, lifts'
+LIFT = "late=(1,{'high':0.42,'more':1.5},3)|bent=105"
 MIDDLE = 'spread=-0.08|speed=0.05|taut=0.12'
 
 
@@ -82,6 +86,8 @@ def split(task, name, cond=''):
     if base == ENDS and task == 'sleeve off':
         assert os.environ.get('ASSISTIVE_START') != 'today', 'not tried on real sizes yet'
         return split(task, '|'.join([BOTH, TAIL] + ([change] if change else [])), cond)
+    if base == LIFTS and task == 'sleeve off':
+        return split(task, '|'.join([ENDS, LIFT] + ([change] if change else [])), cond)
     if base in SIMPLE:
         return SIMPLE[base], rule(change), ''
     if base == REPAIRED and task in PATHS:
@@ -92,7 +98,7 @@ def split(task, name, cond=''):
 
 def jobs(task, methods, people):
     from tools.dressing_path.run import ROBOTS
-    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS} if task == 'sleeve off' else ())}
+    ways = {*TASKS[task]['methods'], *more_ways().get(task, {}), TUNED, *SIMPLE, *({CAMERA} if task == 'blanket' else ()), *({TUNED_LOOKS} if task in ('blanket', 'towel') else ()), *({REPAIRED} if task in PATHS else ()), *({BOTH, SIMPLE_BOTH[task]} if task in SIMPLE_BOTH else ()), *({ENDS, LIFTS} if task == 'sleeve off' else ())}
     for m in methods:
         assert (m.partition('|')[0] in ways or m.startswith(IDEAL) and task == 'sleeve off' or '|' in m or m.startswith('net=') and task != 'sleeve off' or m.startswith(('rl=', 'copy=', 'through=', 'posture=')) and task == 'sleeve off') and (not m.startswith('follows, looks') or task in ('blanket', 'towel')), '%s has no method %s, only %s' % (task, m, ', '.join(sorted(ways)))
     if task == 'sleeve off':

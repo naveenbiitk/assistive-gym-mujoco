@@ -256,11 +256,11 @@ def took(u, *why):
     u.__dict__.setdefault('took', []).append(why)
 
 
-def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=None, back=0.0, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, most=None, steps=STEPS, tail=None):
+def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=5.0, back=0.5, ahead=0.04, above=0.07, turn=0.7, beyond=0.32, grips=0.05, steps=500, more=0.0, after=200):
     """One grip of the simple controller (tools/classic/sleeves.py ``pull_off``, its numbers for both skins): the hand takes the cuff at its top and goes slowly (``speed``, share of 0.12 m/s) in one straight line to a place ``high`` (m)
-    above the finger tips, then on past them. The cuff is lifted off the elbow instead of dragged along the forearm (card 463). It looks whether the arm is out, as ``undress`` does. ``most``: above so many N it lets go.
-    ``tail``: (N, {numbers of ``round_the_elbow``}): when it has felt more than this for 3 steps and part of the shoulder end is not round the elbow yet, it lets go and brings that round first.
-    Returns how far it was behind its goal, and whether the arm is out ('tail': not yet, the shoulder end was brought round the elbow)."""
+    above the finger tips, then on past them. The cuff is lifted off the elbow instead of dragged along the forearm. ``feel``, ``back``: from half of ``feel`` N on it goes slower, above ``feel`` back again, so that it holds that force while the cloth creeps along (card 463). It looks whether the arm is out, as ``undress`` does. ``more``: after ``after`` steps of 0.1 s with the sleeve still on, ``feel`` grows by so many N in every
+    10 s, by at most 4 N: some sleeves do not come at 5 N.
+    Returns how far it was behind its goal, and whether the arm is out."""
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     s, e, w, tip = told_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
@@ -279,32 +279,23 @@ def slow_pull(u, t, go, over=0.138, high=0.2767, speed=0.447, feel=None, back=0.
     base = u.robot_base_frame()[0] - tip
     out = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
     end = tip + away + [0, 0, high]
-    walk, clear, empty = Walk(u, t, [end, end + beyond * out / np.linalg.norm(out)], speed, feel=feel, back=back), 0, 0
-    t.phase, hard = 'pull', 0
-    for _ in range(steps):
+    out = beyond * out / np.linalg.norm(out)
+    walk, clear, empty, stands, lifts = Walk(u, t, [end, end + out], speed, feel=feel, back=back), 0, 0, 0, True
+    t.phase = 'pull'
+    for k in range(steps):
+        before, walk.feel = walk.at, feel + float(np.clip(more * (k - after) / 100, 0, 4))
         go(walk.action())
-        hard = hard + 1 if tail and u.sleeve.pull() > tail[0] else 0
-        if hard >= 3:
-            s, e, w, tip = told_line(u)
-            along, ua = (tip - e) / np.linalg.norm(tip - e), (s - e) / np.linalg.norm(s - e)
-            if ((u.sleeve.positions()[:u.sleeve.N_AROUND] - e) @ (along - ua)).min() < 0:
-                u.sleeve.let_go()
-                t.phase = 'down'
-                lift = Walk(u, t, [ee() + [0, 0, 0.05]])
-                for _ in range(15):
-                    go(lift.action())
-                    if lift.done:
-                        break
-                round_the_elbow(u, t, go, 0.06, above, grips=grips, edge='top', **tail[1])
-                return walk.miss, 'tail'
+        stands = stands + 1 if walk.at <= before and u.sleeve.pull() < feel / 2 else 0
+        if stands >= 10 and lifts:                                      # the robot does not reach so high, and it is not the cloth that holds it: from here straight on past the finger tips
+            walk, lifts = Walk(u, t, [ee() + out], speed, feel=feel, back=back), False
         clear = clear + 1 if seems_on(u) == 0 else 0
         empty = empty + 1 if u.sleeve.pull() < 0.05 else 0
-        if walk.done or clear > 10 or clear == 0 and (empty >= 10 or most and u.sleeve.pull() > most):
+        if walk.done or clear > 10 or clear == 0 and empty >= 10:
             break
     return walk.miss, clear > 0
 
 
-def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None, tail=None, retry=0, most=None, late=None, taken=0):
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0, grips=None, heel=None, stuck=None, tail=None, retry=0, most=None, late=None, bent=None, failed=0):
     """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
     path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
     ``grips``: the hand closes on the edge's nearest piece within this distance of the place between its fingers (m), or on nothing; None: it holds the piece it went for, however far it is (card 414).
@@ -313,23 +304,23 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
     ``tail``: (N, {numbers of ``round_the_elbow``}[, times]): the same with the shoulder end: when the hand feels more than this while part of the sleeve is still round the elbow, it brings the shoulder end round the elbow and
     takes the cuff again. The cuff's pull stretches the sleeve tight over the elbow; the shoulder end pushes it over, slack (card 454).
     ``retry``: so many times it takes the cuff again when the pull ends with the sleeve still on: the hand came to the end of its way, stood still for 2 s, or feels nothing in its fingers for 1 s, or more than ``most`` (N) (card 454).
-    ``late``: (n, {numbers of ``slow_pull``}[, times]): the grip after the first ``n`` is the simple controller's slow, high pull, and so are the next ones, ``times`` in all (card 463). ``taken``: how many grips there were.
+    ``late``: (n, {numbers of ``slow_pull``}, times): after ``n`` grips that ended like that (``failed``) one long, slow pull that lifts the cuff instead, at most so many times. ``bent`` (degrees): with an elbow that the robot is told is bent more, that
+    pull is the first thing it does, and the script's grips come after it (card 463).
     Returns how far it was behind its goal at the end."""
-    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips, tail=tail, retry=retry, most=most, late=late, taken=taken + 1)
+    again = dict(edge=edge, side=side, ahead=ahead, above=above, over=over, speed=speed, past=past, lift=lift, up=up, turn=turn, beyond=beyond, feel=feel, out=out, until=until, room=room, high=high, pinch=pinch, gain=gain, gentle=gentle, moment=moment, around=around, grips=grips, tail=tail, retry=retry, most=most, late=late, bent=bent, failed=failed)
     ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
     t.room, t.gain = room, gain
     s, e, w, tip = told_line(u)
     along = (tip - e) / np.linalg.norm(tip - e)
-    if late and taken >= late[0]:
-        if heel:
-            round_the_elbow(u, t, go, over, above, grips=grips, **heel)
-        for k in range(late[2] if len(late) > 2 else 1):
-            miss, out_of_it = slow_pull(u, t, go, **dict(late[1], **({} if k == 0 or 'tail' not in late[1] else dict(tail=None))))
+    from tools.dressing_path.teacher import bend as degrees
+    if late and (failed >= late[0] or bent and degrees(s, e, w) > bent):
+        for _ in range(late[2]):
+            miss, out_of_it = slow_pull(u, t, go, **late[1])
             took(u, 'slow', out_of_it)
-            if out_of_it is True:
-                break
+            if out_of_it:
+                return miss
             u.sleeve.let_go()
-        return miss
+        return miss if failed >= late[0] else undress(u, t, go, **dict(again, late=None))      # it began with the slow pull: now the script's own grips
     if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
         push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both', grips)
     if heel:                                                            # then bring the cuff's back side down past the tip of the elbow (card 418)
@@ -420,7 +411,7 @@ def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=
             if clear == 0 and (walk.done or empty >= 10 or stands >= 20 or k == STEPS - 1 or most and u.sleeve.pull() > most):
                 took(u, 'retry', k, round(u.sleeve.pull(), 1), 'end' if walk.done else 'empty' if empty >= 10 else 'stands' if stands >= 20 else 'steps' if k == STEPS - 1 else 'most')
                 let_go()
-                return undress(u, t, go, **dict(again, retry=retry - 1))
+                return undress(u, t, go, **dict(again, retry=retry - 1, failed=failed + 1))
         if walk.done or clear > 10:
             break
     return walk.miss
