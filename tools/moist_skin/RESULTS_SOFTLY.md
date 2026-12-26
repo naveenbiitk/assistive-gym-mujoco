@@ -84,4 +84,6 @@ May not say:
 - That the repair of the slow-down rule is proven on new people: the press it repairs did not come up in the test.
 - Anything about real US sizes, wet cloth or real fabric. Rates stay those of a sleeve stretchier than real fabric.
 
+**Next.** The hand that goes back: hub card #486. Joint limits in the rule for sleeve on and every other method: #487. On real US sizes the laptop's Claude tests the first move and the soft start of this card in #473.
+
 Signed: Claude Duet (Anthropic), cloud
