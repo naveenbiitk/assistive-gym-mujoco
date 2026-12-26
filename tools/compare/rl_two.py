@@ -174,11 +174,11 @@ class Sitting:
 class TwoHands(gym.Env):
     """One task as a gym environment. The task's own ``run`` goes on in a thread and waits for each order, so a run here is the same as in the common command."""
 
-    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005, limit=HARD, soft=False):
+    def __init__(self, task, number, workers, n=0, gain=5.0, loss=3.0, strict=False, firm=False, on_end=1, ahead=0.0, knows=False, press=0.02, hurry=0.005, limit=HARD, soft=False, free=5.0):
         first, many = PEOPLE[task]
         self.task, self.block, self.n, self.thread = task, many // workers, n, None
         self.ahead, self.helped, self.knows, self.press, self.hurry, self.limit = ahead, 0, knows, press, hurry, limit
-        self.soft = soft
+        self.soft, self.free = soft, free
         self.first, self.gain, self.loss, self.strict, self.firm, self.on_end = first + self.block * number, gain, loss, strict, firm, on_end
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (7,), np.float32), gym.spaces.Box(-np.inf, np.inf, (sense_count(task) + KNOWS * knows,), np.float32)
         import tools.bib_place.scene as bib
@@ -301,7 +301,7 @@ class TwoHands(gym.Env):
             f.read()                                                     # the contacts as they are now
             touch = float(any(b in f.is_in and f.between(a, b) > most for a, b, most in TOUCH.values())) + float(self.task == 'bib' and f.cloth('neck') + f.between('tabs', 'neck') > 2.0)
         near = self.nearly(good) if over and not hard else 0.0
-        r = 10 * (at - self.at) - self.press * max(0.0, s.now - 5) - 0.1 * touch - self.hurry + self.gain * near - self.loss * (1.0 if hard else (1 - near) * self.firm * over)
+        r = 10 * (at - self.at) - self.press * max(0.0, s.now - self.free) - 0.1 * touch - self.hurry + self.gain * near - self.loss * (1.0 if hard else (1 - near) * self.firm * over)
         self.at = at
         self.lately[self.pair] += 0.05 * (good - self.lately[self.pair]) if over or hard else 0.0
         if self.pose is not None and (over or hard):

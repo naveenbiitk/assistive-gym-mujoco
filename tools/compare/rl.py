@@ -273,7 +273,8 @@ def main():
     a.add_argument('--loss', type=float, default=3.0, help='two robots: what a run over 10 N costs')
     a.add_argument('--ahead', type=float, default=0.0, help='two robots: this share of the practice runs begins with the hands part of the way along the script\'s path; the log counts only the others as good')
     a.add_argument('--knows', action='store_true', help='two robots: in training the guess of what is still to come also gets forces and distances that the policy never sees')
-    a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over 5 N on the person, each step')
+    a.add_argument('--press', type=float, default=0.02, help='two robots: cost of each N over --free on the person, each step')
+    a.add_argument('--free', type=float, default=5.0, help='two robots: so many N on the person cost nothing. A blanket at rest already presses with about 7 N')
     a.add_argument('--hurry', type=float, default=0.005, help='two robots: cost of each step')
     a.add_argument('--mirror', action='store_true', help='two robots: every step also counts with left and right exchanged')
     a.add_argument('--twin', action='store_true', help='two robots: a policy that is the same on both sides by its build (tools/ppo_two/twin.py), in place of --mirror')
@@ -324,7 +325,7 @@ def main():
     class Processes(VecEnv):
         """Holds the processes for the library; it never steps them itself."""
         def __init__(self):
-            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit, soft=a.soft) if a.task in TWO else {}
+            pay = dict(gain=a.gain, loss=a.loss, strict=a.strict, firm=a.firm or a.strict, on_end=a.on_end, ahead=a.ahead, knows=a.knows, press=a.press, hurry=a.hurry, limit=a.limit, soft=a.soft, free=a.free) if a.task in TWO else {}
             space, self.pipes = make(a.task, 0, a.workers, **pay), []
             for i in range(a.workers):
                 here, there = mp.get_context('spawn').Pipe()
