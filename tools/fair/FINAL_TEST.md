@@ -24,7 +24,7 @@ First the conditions (rows 2 to 4), then the search for the controllers and the 
 
 | Table | Who is in it | What it may know |
 |---|---|---|
-| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way` with the old `script` beside it, `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
+| **A, the main one** | `nothing`, `fixed`, `follows`, `gives way`, `script`; blanket and towel also `follows, looks`; both sleeves also PPO (`rl=`) and `posture=plan`; sleeve on also the new script `way\|turns=2\|straighter=1` with the old `script` beside it, `foresee=joints\|least=0.02` and the taught network (`net=`); bib, blanket, towel also PPO and taught network | the person 2 cm wrong, the cloth, the cloth's force, its own joints |
 | **B, other senses** | the ways by camera (394), SmolVLA (403) | what they see. Never ranked against table A |
 | **C, the ceiling** | `script, exact` (sleeve on: `script, exact arm`) | everything exactly. Not a method |
 
@@ -50,7 +50,7 @@ python -m tools.compare.analysis --plan $P --rows "final/*.csv"
 - **Dry skin** (friction 0.45, sleeves 0.39) stands beside every rate.
 - **Pairs:** the same people for both methods, exact sign test, two-sided. Towel: the three places of one person count together (random signs), so 300 people and not 900.
 
-**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. **In sleeve on "our script" is the new one, `way`** (Naveen, 25 December); the old one stands beside it with its interval. The paper says that the way of `way` was taken from PPO's good runs, so this pair asks whether a simple script can follow what PPO found, and not whether an independent script beats learning. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
+**The seven main questions,** on the usual body at 10 N, their p values together by Holm's rule: in each of the five tasks our script against the tuned simple controller (blanket and towel: the one that sees the edge), and in both sleeve tasks PPO against our script. The script and PPO have the slow-down rule in the sleeves, the simple controller too. **In sleeve on "our script" is the new one, with the path that turns with the upper arm where the elbow is bent less than 90 degrees: `way|turns=2|straighter=1`** (Naveen, 25 December, in two decisions: PPO is compared with the new script `way`; after card 445 met its four marks this path replaces `way`); the old one stands beside it with its interval. The copying and diffusion networks were taught by `way` without this path; the paper says so. The paper says that the way of `way` was taken from PPO's good runs, so this pair asks whether a simple script can follow what PPO found, and not whether an independent script beats learning. Every other method, and the whole table of real sizes, stands beside the script with its interval and without a verdict.
 
 | Word in the paper | Only if |
 |---|---|

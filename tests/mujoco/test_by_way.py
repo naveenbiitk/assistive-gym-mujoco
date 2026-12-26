@@ -47,3 +47,34 @@ def test_it_goes_back_when_the_cloth_holds_the_hand_and_then_on_again():
         assert t.at > far
     finally:
         by_way_ring.ring_up = real
+
+
+def test_the_last_points_turn_with_the_upper_arm():
+    """A person whose elbow is bent less has the shoulder further away along the forearm's line; at 90 degrees nothing changes (card 445)."""
+    from types import SimpleNamespace as N
+
+    from tools.compare import by_way
+
+    def last(bend, turns, straighter=0):
+        b = np.radians(bend)
+        e, w = np.array([0.0, 0.0, 0.8]), np.array([0.0, -0.25, 0.8])
+        s = e + 0.28 * np.array([np.sin(b), -np.cos(b) * -1, 0.0])
+        t = by_way.ByWay.__new__(by_way.ByWay)
+        d = N(xpos=np.array([s, e, w]), site_xpos=np.array([w + [0, 0, 0.2]]))
+        t.env = N(sim=N(data=d), shoulder_id=0, elbow_id=1, wrist_id=2, ee_site=0, action_robot_len=7, cloth_force_newtons=1.0, gender='male')
+        t.n, t.wrong, t.still, t.until, t.out, t.at, t.points, t.thread = dict(NUMBERS, turns=turns, straighter=straighter), np.zeros(3), 0, None, None, 0.0, None, None
+        t._move = lambda err, d: None
+        from tools.dressing_path import ring
+        real, ring.ring_up = ring.ring_up, lambda u: (0.0, 0.0)
+        try:
+            t.action()
+        finally:
+            ring.ring_up = real
+        M = by_way.frame(s, e, w, t.out)
+        a = (M.T @ (s - e))[:2] / np.linalg.norm(s - e)
+        return t.points[-1, :2] @ a, t.points
+    assert np.allclose(last(90, 0)[1], last(90, 2)[1])
+    assert np.isclose(last(90, 0)[0], NUMBERS['on']) and np.isclose(last(60, 1)[0], NUMBERS['on'])      # as far up the upper arm as at 90 degrees
+    assert last(60, 0)[0] > NUMBERS['on'] + 1
+    assert np.allclose(last(105, 0)[1], last(105, 2, 1)[1]) and not np.allclose(last(105, 0)[1], last(105, 2)[1])      # bent more: only left alone with straighter=1
+    assert np.allclose(last(60, 2)[1], last(60, 2, 1)[1])

@@ -4,6 +4,7 @@ import sys
 import pytest
 
 from tools.compare import run as command
+from tools.compare.plan import NotThePlan
 from tools.fair import changes, check, measure
 
 
@@ -32,22 +33,23 @@ def test_an_unknown_change_stops():
 def test_the_locked_people_stay_locked(monkeypatch):
     monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
     monkeypatch.setenv('ASSISTIVE_BODY', 'real')
-    assert not set(range(446000, 446300)) & set(command.LOCKED)
+    assert not any(set(range(446000, 446300)) & set(x) for x in command.LOCKED)
     for module, more in ((command, ['--out', 'no.csv']), (measure, ['--out', 'no.csv']), (check, [])):
-        with pytest.MonkeyPatch.context() as p, pytest.raises(AssertionError, match='locked'):
-            p.setattr(sys, 'argv', ['x', '--task', 'towel', '--methods', 'script', '--people', '499990-500000', *more])
-            module.main()
+        for people in ('499990-500000', '620299-620300'):
+            with pytest.MonkeyPatch.context() as p, pytest.raises((AssertionError, NotThePlan), match='locked'):
+                p.setattr(sys, 'argv', ['x', '--task', 'towel', '--methods', 'script', '--people', people, *more])
+                module.main()
 
 
 def test_the_final_test_asks_for_its_settings(monkeypatch):
     monkeypatch.delenv('ASSISTIVE_FRICTION', raising=False)
     monkeypatch.delenv('FRICTION', raising=False)
     monkeypatch.setenv('ASSISTIVE_BODY', '')
-    with pytest.raises(AssertionError, match='friction is not true.*body is tubes, not real'):
-        command.made_by('towel', final=True)
+    with pytest.raises(RuntimeError, match='friction is not true.*body is tubes, not real'):
+        command.made_by('towel', 'usual', final=True)
     monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
     monkeypatch.setenv('ASSISTIVE_BODY', 'real')
-    wrong = command.made_by('towel', final=False)['not_as_the_comparison']
+    wrong = command.made_by('towel', 'usual', final=False)['not_as_the_comparison']
     assert not [x for x in wrong if 'committed' not in x]
 
 

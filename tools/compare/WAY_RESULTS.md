@@ -38,12 +38,75 @@ MuJoCo 4.2.0, physics step 0.005 s, true friction, five robots, six postures and
 - PPO's step is limited to 6 cm in each direction per 0.1 s; the script has no such limit, but moves at 20 cm/s at most until the turn.
 - One simulator, one sleeve, no real robot. One PPO training on real sizes.
 
-## Beside it, practice: PPO on the usual body when the arm is told wrong
+## Beside it, practice: when the robot is told the arm further off
 
-100 used people (446000 to 446099), Nano, 10 / 15 N: 0 cm 91 / 94 %, 2 cm 93 / 94 %, 4 cm 79 / 83 %, 6 cm 40 / 44 %. The new script on the same people is running.
+100 used people (446000 to 446099), Nano, the same start, only the place the robot is told moves, in a random direction. Good at 10 / 15 N:
+
+| told wrong by | 0 cm | 2 cm (usual) | 4 cm | 6 cm |
+|---|---|---|---|---|
+| **usual body: new script** | 94 / 96 % | 93 / 94 % | 78 / 80 % | **70 / 72 %** |
+| PPO, first training | 91 / 94 % | 93 / 94 % | 79 / 83 % | 40 / 44 % |
+| planned posture, on the old path | 76 / 76 % | 73 / 76 % | 55 / 57 % | 32 / 35 % |
+| old script | 74 / 74 % | 67 / 69 % | 54 / 55 % | 29 / 32 % |
+| **real sizes: new script** | 70 / 80 % | 71 / 79 % | 57 / 63 % | **50 / 54 %** |
+| PPO, first training | 84 / 85 % | 79 / 86 % | 63 / 77 % | 35 / 48 % |
+| planned posture, on the old path | 34 / 35 % | 35 / 35 % | 27 / 30 % | 15 / 16 % |
+| old script | 31 / 31 % | 31 / 31 % | 24 / 27 % | 14 / 15 % |
+
+At 6 cm the new script is ahead of PPO: usual body 35 people better and 5 worse (p < 0.0001), real sizes 29 and 14 at 10 N (p = 0.03), at 15 N not shown. PPO trained with 2 cm only. Rows: `tools/compare/results/by_way/told_wrong_*.csv`, PPO's in `ppo_usual_told_wrong_*.csv` and, for real sizes, in gym PR 140.
+
+## Beside it, practice: other kinds of arms
+
+100 used people (446000 to 446099), laptop, the same people with another arm (`--more arm=...`), good at 10 / 15 N:
+
+| arm | usual body: new script | PPO | planned posture | old script | real sizes: new script | PPO |
+|---|---|---|---|---|---|---|
+| healthy | 93 / 94 % | 94 / 94 % | 73 / 73 % | 67 / 67 % | 73 / 77 % | 75 / 84 % |
+| weak, a quarter of the strength | 91 / 92 % | 92 / 93 % | 69 / 70 % | 63 / 64 % | 72 / 75 % | 81 / 88 % |
+| usual tremor | 92 / 95 % | 93 / 95 % | 76 / 76 % | 72 / 73 % | 64 / 76 % | 71 / 84 % |
+| twice the tremor | 83 / 86 % | 80 / 88 % | 71 / 73 % | 66 / 69 % | 62 / 75 % | 66 / 77 % |
+| **stiff, half the range in every joint** | **58 / 84 %** | **69 / 74 %** | 83 / 84 % | **85 / 85 %** | 50 / 79 % | 59 / 59 % |
+
+**Stiff arms turn the order round:** the new script and PPO lose 35 and 25 points at 10 N on the usual body, the old script gains 18 (each p <= 0.001). The new script then presses 10 to 13.5 N with the cloth on the way up the upper arm, mostly with the sleeve on in the end. So the rates of the test hold for arms that give way. A gentler version is card 445. Rows: `tools/compare/results/by_way/arms/`.
 
 Again: `ASSISTIVE_FRICTION=true python -m tools.compare.run --task "sleeve on" --step 0.005 --people 594000-594299 --methods "way;script|on=0|sway=0|slow=0.03;posture=plan;rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03" --out rows.csv`, for real sizes with `ASSISTIVE_BODY=real` and `--sizes real`. Rows: `tools/compare/results/by_way/`.
 
 Checked by Codex (gpt-6.3-astra): script and plan before the test (two mistakes in the going back and the side of the arm, repaired before), all 3,000 rows after it: no wrong number, claim narrowed to "within five points".
 
 Signed: Claude (Anthropic), on Naveen's laptop
+
+## Straighter arms: the points turn with the upper arm (card 445)
+
+`way|turns=2|straighter=1`: where the elbow is bent less than 90 degrees, the last three points of the path turn with the person's upper arm. Nothing changes for other elbows. Chosen on people used before by a rule posted before.
+
+"Straighter arms" is the simulator's limited movement (`limits=0.5`): every joint of the arm has half its range, and the elbow therefore rests at 64 instead of 75 to 105 degrees. It is not a test of the elbow alone.
+
+**One test, 300 new people (599000 to 599299), usual body, laptop, 0.005 s, true friction,** good at 10 N / 15 N:
+
+| | straighter arms (elbow 64 degrees) | usual mix |
+|---|---:|---:|
+| `way` as it is | 61 / 87 % (184, 260) | 93 / 94 % (278, 282) |
+| **with the new path** | **91 / 91 %** (273, 273) | 93 / 94 % (280, 282) |
+| PPO, first training | 72 / 77 % (215, 232) | 94 / 95 % (281, 285) |
+| old script + rule | 83 / 83 % (249, 249) | not run |
+
+- Straighter arms at 10 N: 89 people better, 0 worse (p < 0.0001). Usual mix: +0.7 points, 95 % interval -1.0 to +2.3. The three marks for the usual body, fixed beforehand, are met.
+- On the usual body the three marks were judged first; the fourth, real US sizes, had to wait for the repaired body.
+
+**Real US sizes on the repaired body, the same 300 people, once, laptop,** good at 10 N / 15 N:
+
+| | all 300 | arm under 34 cm (168) | 34 to 38 cm (72) | 38 cm and more (60) |
+|---|---:|---:|---:|---:|
+| `way` as it is | 67 / 77 % (201, 230) | 137, 143 | 45, 57 | 19, 30 |
+| **with the new path** | **69 / 77 %** (206, 231) | 137, 143 | 48, 59 | 21, 29 |
+| PPO, first training, learned on the body before the repair | 79 / 89 % (236, 268) | 142, 151 | 59, 68 | 35, 49 |
+
+- **The fourth mark is met:** at 10 N the new path is +1.7 points from `way`, 95 % interval -0.1 to +3.4 (6 people better, 1 worse); it had to stay above -5. This says "not more than five points behind", not "better" and not "the same".
+- **PPO stays ahead on real sizes:** +10.0 points on the new path at 10 N (+4.1 to +15.9), +12.3 at 15 N (+7.1 to +17.6). No mark. On most of the people that the script loses the sleeve is not up (65 of 300, PPO 24).
+- Over 15 N: `way` 8, new path 9, PPO 14 people.
+- **The body** (card 453, `ASSISTIVE_CHEST=measured`; from the records on the cards 445 and 453, not from these rows): before the repair about half of the people of real sizes started with the upper arm pressed into their own trunk with over 50 N; on 40 starts checked after it, nobody. The test was run from branch `card-453-sleeves`, commit fdd88cd, which joins this branch with that body; every row says `real, measured chest`. The first try on the body before the repair was stopped after 258 of 900 runs, before anybody looked at them, and is not counted.
+- **All other rates for real sizes in this file are from the body before the repair** and are not to be mixed with this table.
+- All four marks are met. **Naveen decided on 25 December that this path replaces `way` in the plan of the final test** (`tools/compare/final_plan.json`, still a draft; nothing of that test has been run). The networks of the cards 444 and 393 copied `way` without it.
+- Recounted by Codex (gpt-6.3-astra) from the rows: holds.
+
+Rows: `tools/compare/results/by_way/straighter/test_*.csv`; the practice before it in the same folder.
