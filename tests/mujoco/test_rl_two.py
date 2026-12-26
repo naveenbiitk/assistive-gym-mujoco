@@ -25,7 +25,8 @@ def main():
         got[name] = total, info['done'], dict(env.row)
     row = episode(('towel', '', 'lower legs', 'script', 441000))
     assert seen.shape == (sense_count('towel'),)
-    assert got['script'][1]['good'] == 1 and got['script'][0] > 10 and got['lets go at once'][0] < 0
+    assert got['script'][1]['good'] == 1 and got['script'][0] > 10, got
+    assert got['lets go at once'][1]['good'] == 0 and got['lets go at once'][0] < 1, got             # one step: the hands hardly moved, so near zero on either side
     print(got['script'], row)
     assert row['good'] == 1 and abs(got['script'][2]['cloth_n'] - row['peak_n']) < 1.5              # the script's orders sent as seven numbers give nearly its own run
     # a policy drives the same run in the training and in the common command
