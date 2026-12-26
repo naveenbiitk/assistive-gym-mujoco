@@ -1,6 +1,8 @@
 """The simple controller after the long search beside our scripts and the learned methods, on used people whom no search has met (card 433).
 
     python -m tools.fair.compared                                       # tools/fair/results/compared_*.csv
+    python -m tools.fair.compared --ours "speed=0.2137" tools/fair/results/repaired_sleeve_on.csv                 # which simple controller stands against the others
+    python -m tools.fair.compared A.csv+B.csv                           # two files with the same people, one table
 
 One person counts once (the towel's three places are added up), intervals and exact p as in the final analysis (tools/compare/analysis.py), not corrected for their number: practice, not the test.
 """
@@ -17,11 +19,12 @@ HERE = Path(__file__).parent / 'results'
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('files', nargs='*', default=sorted(glob.glob(str(HERE / 'compared_*.csv'))))
+    a.add_argument('--ours', default='', help='part of the name of the simple controller the others are held against')
     a = a.parse_args()
     print('| Task, body | Method | People | Good, 10 N | 15 N | Simple controller ahead, 10 N (95 %) | better, worse, p | ahead, 15 N (95 %) |\n|---|---|---:|---:|---:|---:|---|---:|')
     for f in a.files:
-        R = [r for r in csv.DictReader(open(f)) if not r['start']]
-        ours = min((m for m in dict.fromkeys(r['method'] for r in R) if m.startswith('follows')), key=lambda m: '=' in m)      # the numbers of the repository, if they were run under their plain name
+        R = [r for x in f.split('+') for r in csv.DictReader(open(x)) if not r['start']]
+        ours = min((m for m in dict.fromkeys(r['method'] for r in R) if m.startswith('follows') and a.ours in m), key=lambda m: '=' in m)      # the numbers of the repository, if they were run under their plain name
         g10, g15 = persons(R, 'good'), persons(R, 'good15')
         only = {r['cond'] for r in R}                                   # the towel on one part of the body alone
         what = R[0]['task'] + (', only the ' + only.pop() if R[0]['task'] == 'towel' and len(only) == 1 else '')
