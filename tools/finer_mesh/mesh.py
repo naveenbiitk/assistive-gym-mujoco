@@ -1,0 +1,122 @@
+"""The same cotton gown on a finer mesh (hub card #508): every triangle of ``tools/cotton_gown/pattern.py`` cut into n * n.
+
+The old points keep their numbers, so everything that the script and the counting look up (armholes, sleeves, cuffs, corners) stays what it was. A new point on the edge between two points that
+the same tool holds side by side is held there too, lies where the hoop's bow or the clamp's line has it, and is let go together with them. The held points of one tool weigh together what they
+weighed before.
+"""
+import numpy as np
+
+from assistive_mujoco.envs.agents.sleeve import Sleeve
+from tools.cotton_gown import pattern, scene
+from tools.cotton_gown.scene import OVER, SIDES, UNDER, UP, CottonGown
+
+
+def cut(vertices, elements, uv, n):
+    """Points, triangles, places along the threads with every triangle cut into n * n, and for each new point (first number: the one after the last old one) the old points it lies between with their shares."""
+    V, T, UV, at, of = [np.asarray(p, float) for p in vertices], [], [], {}, []
+
+    def point(ids, shares):
+        key = tuple(sorted((int(a), int(s)) for a, s in zip(ids, shares) if s))
+        if len(key) == 1:
+            return key[0][0]
+        if key not in at:
+            at[key] = len(V)
+            V.append(sum(s / n * np.asarray(vertices[a], float) for a, s in key))
+            of.append({a: s / n for a, s in key})
+        return at[key]
+    for t, w in zip(elements, uv):
+        k = {(i, j): point(t, (n - i - j, i, j)) for i in range(n + 1) for j in range(n + 1 - i)}
+        x = {(i, j): ((n - i - j) * w[0] + i * w[1] + j * w[2]) / n for i, j in k}
+        for i in range(n):
+            for j in range(n - i):
+                for c in ([(i, j), (i + 1, j), (i, j + 1)], [(i + 1, j), (i + 1, j + 1), (i, j + 1)] if i + j < n - 1 else None):
+                    if c:
+                        T.append([k[q] for q in c])
+                        UV.append([x[q] for q in c])
+    return np.array(V), np.array(T), np.array(UV), of
+
+
+def between(places, of):
+    """Values of the old points carried over to the new ones."""
+    return np.vstack([places, [sum(s * places[a] for a, s in w.items()) for w in of]]) if of else places
+
+
+class FineGown(CottonGown):
+    MESH = 2
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.coarse = len(self.vertices)
+        V, T, UV, self.of = cut(self.vertices, self.elements, self.data['uv'], self.MESH)
+        self.data = dict(self.data, vertices=V, elements=T, uv=UV)
+        self.vertices, self.elements = V, T
+        from assistive_mujoco.envs.agents.woven import FABRICS
+        self.mass = np.zeros(len(V))
+        for j in range(3):
+            np.add.at(self.mass, T[:, j], FABRICS[self.fabric]['weight'] * pattern.areas(self.data) / 3)
+        self.with_ = {}                                       # new held point: the two old ones that it lies between
+        before = {s: len(self.on_hoop[s]) + len(self.on_clamp[s]) for s in SIDES}
+        for s in SIDES:
+            ring, top = [int(x) for x in self.data['armhole_' + s][:, 0]], [int(x) for x in self.data['top_' + s]]
+            bow = {ring[j]: j for j in range(-OVER, pattern.AROUND // 2 + UNDER + 1)}
+            line = {k: i for i, k in enumerate(top)}
+            along = {top[0]: 0.0, **self.on_clamp[s]}
+            for i, w in enumerate(self.of):
+                if len(w) != 2:
+                    continue
+                (p, x), (q, y) = w.items()
+                if p in bow and q in bow and abs(bow[p] - bow[q]) == 1:
+                    c = 2 * np.pi * (x * bow[p] + y * bow[q]) / pattern.AROUND
+                    self.on_hoop[s][self.coarse + i] = np.array([self.r * np.sin(c), 0, UP[s] * self.r * np.cos(c)])
+                elif p in line and q in line and abs(line[p] - line[q]) == 1:
+                    self.on_clamp[s][self.coarse + i] = x * along[p] + y * along[q]
+                else:
+                    continue
+                self.with_[self.coarse + i] = (p, q)
+        self.held_kg = {s: 0.6 * Sleeve.HOLD_MASS * before[s] / (len(self.on_hoop[s]) + len(self.on_clamp[s])) for s in SIDES}
+
+    def add_cloth(self, spec):
+        super().add_cloth(spec)
+        for s in SIDES:
+            for k in (*self.on_hoop[s], *self.on_clamp[s]):
+                spec.body(self.n('v%d' % k)).mass = self.held_kg[s]
+
+    def free_hoop(self, side):
+        more = super().free_hoop(side)
+        d = self.sim.data
+        free = [k for k in self.on_hoop[side] if k in self.with_ and d.eq_active[self.hold[side][k]] and not all(self.still(side, p) for p in self.with_[k])]
+        d.eq_active[[self.hold[side][k] for k in free]] = 0
+        self.weigh(free)
+        return more
+
+    def still(self, side, k):
+        """Is this old point still held by a tool?"""
+        return k in self.hold[side] and bool(self.sim.data.eq_active[self.hold[side][k]])
+
+
+class Firm:
+    """Goes before a gown: contacts of the cloth that give less (both ends of solimp), so that it doesn't sink into the arm."""
+    FIRM = 0.0
+
+    def bind(self, sim):
+        super().bind(sim)
+        if self.FIRM:
+            sim.model.flex_solimp[:, :2] = self.FIRM
+
+
+def gown_of(n, firm=0.0):
+    return type('Gown_%d_%g' % (n, firm), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm))
+
+
+def opened(gown):
+    """The stored hanging gown of the coarse mesh with the new points between the old ones: both meshes start from the same place. The script lets it hang for more than a second before it moves."""
+    old = CottonGown(gown.fabric, gown.wide, gown.front, gown.back, cuff=gown.cuff)
+    p = scene.opened(old)
+    return between(p, gown.of) if isinstance(gown, FineGown) else p
+
+
+def use(n, firm=0.0):
+    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) and with contacts this firm (0: as they are)."""
+    from tools.cotton_gown import dress, people
+    people.CottonGown = gown_of(n, firm)
+    dress.opened = opened
