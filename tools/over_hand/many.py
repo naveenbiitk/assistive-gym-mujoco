@@ -4,7 +4,7 @@
 
 Until the robot begins to take the sleeve off, a run is the same for every method: the sleeve goes on, the robot goes back, the person moves the arm. That is about half of a run's time. Here every person's start is made once, and every
 method goes on from it in a process of its own (fork), so nothing passes from one method to the next. The rows are those of tools/over_hand/run.py (``--check`` compares).
-Goes on where it stopped. ``--more friction=0.65``: moist skin.
+``--clear 30``: the person holds the arm at least so many mm over the wheelchair's armrest (``lifted``); without it the low arms lie on it. Goes on where it stopped. ``--more friction=0.65``: moist skin.
 """
 import argparse
 import csv
@@ -17,7 +17,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.over_hand import run                                            # noqa: E402
 
-FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
+FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'clear', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
 
 
 def chair(u):
@@ -28,6 +28,31 @@ def chair(u):
     near = lambda g: m.geom_contype[g] or m.geom_conaffinity[g]                                          # noqa: E731
     A = [g for g in u.human_geoms if near(g) and m.body(int(m.geom_bodyid[g])).name.split('/')[-1] in ('left_upperarm', 'left_elbow', 'left_forearm', 'left_wrist', 'left_hand')]
     return round(1000 * min(mujoco.mj_geomDistance(m, d, int(a), int(c), 0.3, seg) for a in A for c in u.furniture_geoms if near(c)), 1)
+
+
+def lifted(u, arm, person, least):
+    """The posture ``arm`` with the upper arm lowered only so far (in steps of 2.5 degrees) that the arm stays ``least`` mm off the wheelchair: a person who holds the arm over the armrest and does not lay it down.
+    Returns the change of the joints and the gap (mm) that it leaves by the geometry alone."""
+    import mujoco
+    import numpy as np
+
+    from tools.sleeve_off import run as off
+    from tools.sleeve_off.stand import postures
+    if getattr(u, 'stand', None):
+        u.stand.back()
+    u.reset(seed=person)
+    m, d, seg, asked = u.sim.model, u.sim.data, np.zeros(6), off.ARMS[arm]
+    chair_ = [g for g in u.furniture_geoms if m.geom_contype[g] or m.geom_conaffinity[g]]
+    for x in np.arange(asked.get('shoulder_x', 0.0), -40.1, -2.5):
+        change = dict(asked, shoulder_x=float(x))
+        H, some = postures(u, change, (1.0,))
+        there = d.geom_xpos[H].copy(), d.geom_xmat[H].copy()
+        d.geom_xpos[H], d.geom_xmat[H] = some[0]
+        gap = 1000 * min(mujoco.mj_geomDistance(m, d, int(h), int(c), 0.3, seg) for h in H for c in chair_)
+        d.geom_xpos[H], d.geom_xmat[H] = there
+        if gap >= least:
+            return change, gap
+    return asked, gap
 
 
 def begin(job):
@@ -46,6 +71,9 @@ def begin(job):
         u.sleeve.hold_again()
     if getattr(u, 'stand', None):
         u.stand.back()
+    if os.environ.get('OVER_HAND_CLEAR'):
+        off.ARMS[arm], gap = lifted(u, arm, person, float(os.environ['OVER_HAND_CLEAR']))
+        row.update(clear_mm=round(gap, 1), shoulder_x=off.ARMS[arm].get('shoulder_x', 0.0))
     t = off.ready(u, arm, person, row)
     row['chair_mm'] = chair(u)
     u.sleeve.hold_again = lambda: None                                     # only in the children: this process does nobody else
@@ -73,7 +101,7 @@ def person(jobs, step, friction, put):
     for j in jobs:
         a, b = mp.Pipe(False)
         if bad:
-            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, error=bad, step=step, moist=friction))
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, error=bad, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR']))
             continue
         pid = os.fork()
         if not pid:
@@ -81,17 +109,17 @@ def person(jobs, step, friction, put):
             try:
                 r = run.one(j)
                 raw = json.loads(r['raw'])
-                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction,
+                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction, 'clear': os.environ['OVER_HAND_CLEAR'],
                         'seconds': round(time.time() - t1 + first / len(jobs)), 'raw': r['raw']})
             except BaseException as x:                                     # noqa: BLE001
-                b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, error='%s: %s' % (type(x).__name__, str(x)[:100])))
+                b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], error='%s: %s' % (type(x).__name__, str(x)[:100])))
             finally:
                 os._exit(0)
         b.close()
         try:
             put(a.recv())
         except EOFError:
-            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, error='the process ended'))
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], error='the process ended'))
         os.waitpid(pid, 0)
 
 
@@ -118,7 +146,9 @@ def main():
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--step', default='0.0025')
     a.add_argument('--more', default='')
+    a.add_argument('--clear', default='')
     a = a.parse_args()
+    os.environ['OVER_HAND_CLEAR'] = a.clear
     from tools.compare.others import jobs
     from tools.compare.run import LOCKED
     people = people_of(a.people)
