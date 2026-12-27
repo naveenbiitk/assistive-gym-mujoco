@@ -29,7 +29,8 @@ from tools.limp_gown.taking import Taking
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
 GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.04, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.2, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=-0.05, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, haul_off=0.02, wind_in=4, by=1.3, gentle=1.0, follow_good=1.0,
-            by_lock=0.0, shun=0.0, upto=0.0, neck_room=0.0, neck_push=0.03, come=0.0, firm=0.0, tol=0.0, own=0.0, out_first=0.0, free=0, stir_free=0.02)
+            by_lock=0.0, shun=0.0, upto=0.0, neck_room=0.0, neck_push=0.03, come=0.0, firm=0.0, skin=0, tol=0.0, own=0.0, out_first=0.0, free=0, stir_free=0.02)
+# skin: contacts that give way like a measured body (card #513): 0: as before, 1: arm, 2: its soft end, 3: bone; with ``dress_step=0.0025|lay_step=0.0025``
 # firm: how firm the cloth's contacts are (both ends of MuJoCo's solimp), 0: as before, 0.9 to 0.95, with which light cloth sinks 1 to 3 cm into the arm; 0.999: 1 to 3 mm (cards #508, #469); own: 1: a hoop does not follow what draws it to the other hoop: that is the gown between them, not the arm. It had come 3 cm off the arm's middle that way, and the gown's back then lay against the arm's outer side (card #469); out_first: 1: the clamps point sideways from the start, so that the gown's back hangs beside the arms and not across the hand, and the gown appears without lying in the arm (see ``hang_up``); free: how often a hoop that is stuck anywhere on the arm, not only at the hand, goes back by ``undo`` m, and comes again in circles of ``stir_free`` m (card #469); tol: the solver's tolerance, 0: MuJoCo's usual 1e-8
 # by_lock, shun, upto, neck_room, neck_push, come: cards #457's and #492's gentler way (cotton_gown/dress.py says what each is), off by default; ``gentler=1`` turns them on (card #469)
 # by: what the tools slow down and stop for: 0: all presses on the person added up, which no sensor on a robot can feel; 1: what the robot adds, as force sensors in its wrists feel it once the gown's weight is taken off (counts.py), times this: with 1.3 they stop at 6.5 N
@@ -52,7 +53,8 @@ GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.04,
 # tips go back when the gown presses too hard; out: rad that the clamps swing
 # outwards when the tools leave, away from the neck, after they have risen by ``lift`` (m) and gone back along themselves by ``draw_back``; lead: m, the limp arm's hoop is this far ahead of the other; sideways: rad that the clamps point outwards on the way, up to the share ``turn_in`` of the upper arm: pointing ahead they
 # run into the upper arm of a bent elbow, and the gown's back hangs from them across the arm
-MINE = dict(step=0.002, dress_step=0.005, lay_step=0.005, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.34, long=0.60, cover=1, further=0.0, squeeze=1.5, quick=1, spread=0.0, round_to=0.0, wrap=0.0, soft_open=1, careful=1, give_in=1.5, centre=2.0)
+MINE = dict(step=0.002, dress_step=0.005, lay_step=0.005, late=1, fuse=1, back=0.45, wait=0.10, straight=0.94, below=-10.0, raise_to=1.34, long=0.60, cover=1, further=0.0, squeeze=1.5, quick=1, spread=0.0, round_to=0.0, wrap=0.0, soft_open=1, careful=1, give_in=1.5, centre=2.0, rim=0)
+# rim: 1: the lap cushion's edges are round for the cloth, as a cushion's are; the seam of the gown had caught on the sharp edge of the box (card #469: 10 to 39 N)
 # careful: 1: the slim hand goes by touch (taking.py, card #469), 0: card #442's way; give_in: N with which it leans forward while its jaws close round a hand that they have touched; centre: N with which it goes up or down where only the upper or only the lower bars feel the hand
 # spread, round_to: degrees, how far each bar of a jaw is above or below the middle and how far it goes round behind the hand, 0: card #369's 34 and 40; wrap: m that the bars go on along the forearm, as a cuff; soft_open: 1: the opened jaws give way (1 Nm) and the hand rises as soon as it feels the lap cushion (card #442)
 # quick: 1: conjugate gradients in place of Newton's method while the gown is there, to the same tolerance (card #425); squeeze: Nm with which each jaw holds on (card #369: 1.5); further: m that the gown waits further behind the hand than card #369's sleeve
@@ -62,10 +64,12 @@ MINE = dict(step=0.002, dress_step=0.005, lay_step=0.005, late=1, fuse=1, back=0
 # is over the jaws and the hand, so that the sleeve does not catch on the bars (carers put a plastic bag over the hand)
 
 
+SKINS = ('', 'arm', 'soft end', 'bone')
 CARD_405 = dict(soft_open=0, g_hook_low=0.02, g_hook_y=-0.02, g_rest=0.09, g_near=0.015, g_aside_out=0.0, g_exit=0, g_unhoop=9.0, g_lean=0.0, g_haul=0.0, g_again=0, g_wind_in=0, g_by=0, g_lining=0.0, g_gap=0.02)      # way card405=1: the gown and the hands as they were in that card
 
 
 GENTLER = dict(by_lock=1.8, shun=1.0, upto=0.35, neck_room=0.035, neck_push=0.03, come=0.1)      # way gentler=1
+CARD_469 = dict(rim=1, g_own=1, g_out_first=1, further=0.04, g_haul_feel=5, g_free=2, g_least=0.08, g_neck_room=0.035, g_by=1.1, g_by_lock=1.3, g_limit=140)      # way card469=1; with robots and careful hands
 CARD_442 = dict(careful=0, raise_to=1.48)      # way card442=1: the hands as they were in that card
 
 
@@ -602,6 +606,8 @@ class ThreeHands(Taking, Hands):
             way = dict(CARD_442, **way)
         if way.pop('card405', 0):
             way = dict(CARD_405, **way)
+        if way.pop('card469', 0):
+            way = dict(CARD_469, **way)
         if way.pop('gentler', 0):
             way = dict({'g_' + k: v for k, v in GENTLER.items()}, **way)
         mine = {k: way.pop(k, v) for k, v in MINE.items()}
@@ -678,8 +684,13 @@ class ThreeHands(Taking, Hands):
         wide, front = size_for(float(spec.geom(PREFIX + 'left_upperarm').size[0]))
         w = self.gownway
         self.gown = EasyGown(w.get('wide') or wide, w.get('front') or front, w.get('cuff', 0.0), w.get('slit', 0.0), w.get('lining', GOWN['lining']), w.get('hook_low', GOWN['hook_low']), w.get('scoop', 0), w.get('hook_y', GOWN['hook_y']))
-        self.gown.firm = w.get('firm', GOWN['firm'])
+        self.gown.firm, self.gown.skin = w.get('firm', GOWN['firm']), SKINS[int(w.get('skin', GOWN['skin']))]
         self.add_carriers(spec)
+        if self.mine['rim']:
+            c = spec.geom(PREFIX + 'cushion')
+            (a, t, b), x = c.size, np.array(c.pos)
+            for k, (p, q) in enumerate((((-a, -b), (a, -b)), ((a, -b), (a, b)), ((a, b), (-a, b)), ((-a, b), (-a, -b)))):
+                c.parent.add_geom(name=PREFIX + 'cushion_rim%d' % k, type=mujoco.mjtGeom.mjGEOM_CAPSULE, fromto=[*(x + [p[0], 0, p[1]]), *(x + [q[0], 0, q[1]])], size=[t, 0, 0], mass=0.0, contype=CLOTH_CONTACT_BIT, conaffinity=0, rgba=c.rgba)
         add_gown(spec, self.gown)
         self.good = good_arm(self.who['person'])
         hold_out(spec, self.good)

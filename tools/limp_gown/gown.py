@@ -17,6 +17,7 @@ from assistive_mujoco.envs.agents.sleeve import Sleeve
 from tools.cotton_gown import pattern
 from tools.cotton_gown.pattern import AROUND, RINGS, SIDES
 from tools.cotton_gown.scene import OVER, PIECES, UNDER, CottonGown
+from tools.skin_contact.skin import BODIES, shares
 
 LACED = (2, 4, 6, 8)                                         # the sleeve's rings, 2.75 cm apart, that a lace closes; the last is the cuff
 
@@ -39,7 +40,7 @@ def cut_open(data):
 
 
 class EasyGown(CottonGown):
-    TILTS, firm = False, 0.0
+    TILTS, firm, skin, give = False, 0.0, '', None
 
     def __init__(self, wide=1.0, front=None, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.02, scoop=0, hook_y=-0.02):
         data = pattern.make(wide, front, cuff or None, int(scoop) or pattern.SCOOP)
@@ -61,7 +62,35 @@ class EasyGown(CottonGown):
         super().bind(sim)
         if self.firm:
             sim.model.flex_solimp[:, :2] = self.firm
+        if self.skin:
+            self.like_skin(*BODIES[self.skin])
         self.laces = [mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_TENDON, self.n('lace_%s_%d' % (s, r))) for s in SIDES for r in LACED] if self.slit else []
+
+    def like_skin(self, bed, line):
+        """Contacts that give way as a measured arm does (card #513, tools/skin_contact/skin.py). Its own function takes each cloth of the model alone; here gown and lined sleeves are two on the same
+        points, and points are let go on the way, so it is done once for both, and ``weigh`` keeps it."""
+        m, X = self.sim.model, np.array(self.data['vertices'])
+        area, edge = shares(X, np.asarray(self.elements).reshape(-1, 3))
+        want = np.where(edge > 0, line * edge, bed * area)
+        T, body = float(m.flex_solref[0, 0]), np.asarray(self.vbody)[:len(X)]
+        soft = float(np.clip(np.median(self.mass[:len(X)][edge == 0] / want[edge == 0]) / T ** 2, 1e-4, 0.5))
+        soft = 1e-3 if soft <= 1e-4 else soft
+        m.flex_solimp[:, :2] = 1 - soft
+        old = m.body_invweight0[:, 0].copy()
+        self.give = 1 / (want * soft * T ** 2)
+        m.body_invweight0[body, 0] = self.give
+        mine = set(int(b) for b in body)
+        for q in range(m.neq):                               # what holds the cloth stays as soft as it was
+            if m.eq_type[q] == mujoco.mjtEq.mjEQ_CONNECT and m.eq_objtype[q] == mujoco.mjtObj.mjOBJ_BODY and mine & {int(m.eq_obj1id[q]), int(m.eq_obj2id[q])}:
+                i, j = m.eq_obj1id[q], m.eq_obj2id[q]
+                x = (1 - m.eq_solimp[q, :2]) / m.eq_solimp[q, :2] * (old[i] + old[j]) / (m.body_invweight0[i, 0] + m.body_invweight0[j, 0])
+                m.eq_solimp[q, :2] = np.clip(1 / (1 + x), 1e-4, 0.9999)
+
+    def weigh(self, points):
+        super().weigh(points)
+        if self.give is not None:
+            for k in points:
+                self.sim.model.body_invweight0[self.vbody[k], 0] = self.give[k]
 
     def wind_in(self, side, k):
         """The ``k``-th piece of the hoop from its lower end is drawn along its own arc into the box on the stem. How the steel slides on the cloth meanwhile is not simulated."""
