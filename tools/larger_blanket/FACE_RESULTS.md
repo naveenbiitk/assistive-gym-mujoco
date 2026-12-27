@@ -1,5 +1,7 @@
 # The larger blanket and the face
 
+> **Asked again with enough people (card 493): fewer covered faces is now shown,** on 800 new people on the back: [FACE_TEST_RESULTS.md](FACE_TEST_RESULTS.md).
+
 Hub card #450. MuJoCo 4.2.0, physics step 0.01 s, simulation, true cloth friction, `ASSISTIVE_BODY=real`, real US sizes on the body repaired in card 453 (`ASSISTIVE_CHEST=measured`), 26 December 2026, one cloud computer. Plan and marks, pushed before the test: [FACE_PLAN.md](FACE_PLAN.md) (40f4119). New people 610000 to 610199 and 610300 to 610379, each once per way. The blanket is card 429's: 1.8 x 2.3 m, 0.195 kg per square metre, 0.81 kg.
 
 **Question.** The larger blanket slid onto the face in 3 % of card 429's test runs. Why, and can it be kept off?
