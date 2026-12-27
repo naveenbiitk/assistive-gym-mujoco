@@ -31,7 +31,7 @@ Three trainings together, 450 runs in a cell; in brackets the single trainings.
 
 - **Where the gain comes from:** the sleeve gets up more often. In the two moist cases it stays below 60 % of the upper arm in 144 of 900 runs instead of 270. The number of runs over 15 N hardly changes (28 and 27 of 900).
 - **On moist skin alone only two of the three trainings are clearly better** (+17.3, +11.3, +2.0, seed against seed). With both changes together all three are (+22.7, +14.0, +21.3).
-- **Hard presses:** 44 of 1,800 runs over 15 N (taught on dry: 34), nearly all by the cloth (35 and 26). 9 runs come to more than 30 N in all (6). Eight of the nine are two people with a Panda (611068, 611128), pressed by the robot's own arm with 28 to 33 N; it happens to both kinds of training. The ninth is the cloth: 48.5 N, 611017, moist and straighter.
+- **Hard presses:** 44 of 1,800 runs over 15 N (taught on dry: 34), mostly by the cloth (35 and 26). 9 runs come to more than 30 N in all (6). Eight of the nine are two people with a Panda (611068, 611128), pressed by the robot's own arm with 29 to 33 N; it happens to both kinds of training. The ninth is the cloth: 48.5 N, 611017, moist and straighter.
 - **The intervals are over people.** How much a fourth training would differ is not in them.
 
 ## What this does not say
