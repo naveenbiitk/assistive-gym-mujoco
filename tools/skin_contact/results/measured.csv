@@ -1,0 +1,91 @@
+place,kind,from,quantity,low,middle,high
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",E,12.6,26.6,70.6
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",probe10,3.31,6.58,10.4
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",edge,2.3,5.75,11.2
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.113,0.325,0.675
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.0741,0.243,0.566
+"forearm, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.0442,0.142,0.341
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",E,13.5,28.9,63.6
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",probe10,4.19,6.8,9.72
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",edge,2.88,5.76,10.5
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.143,0.397,0.795
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.0939,0.347,0.824
+"upper arm, side",soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.056,0.213,0.592
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",E,7.35,15.5,43.7
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",probe10,6.32,13.7,22.3
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",edge,4.34,11.5,22.1
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.288,0.923,1.98
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.242,0.922,2.2
+"upper arm, deltoid",soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.145,0.633,1.74
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",E,10.5,21.8,59
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",probe10,3.96,8.02,12.5
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",edge,2.76,7.01,13.4
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.135,0.396,0.81
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.0888,0.296,0.68
+"elbow, inner fold",soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.053,0.174,0.409
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",E,9.36,17.8,42.3
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",probe10,6.79,12.9,20.2
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",edge,4.68,10.9,20.2
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.399,1.01,1.98
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.423,1.15,2.37
+thigh,soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.313,0.943,2.12
+calf,soft,"FP430 at first pain, brought down to 1.4 N",E,10.4,18.9,40
+calf,soft,"FP430 at first pain, brought down to 1.4 N",probe10,6.91,11.4,16.7
+calf,soft,"FP430 at first pain, brought down to 1.4 N",edge,4.75,9.63,16.5
+calf,soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.349,0.797,1.49
+calf,soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.324,0.822,1.65
+calf,soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.207,0.586,1.31
+belly,soft,"FP430 at first pain, brought down to 1.4 N",E,3.92,7.77,20.9
+belly,soft,"FP430 at first pain, brought down to 1.4 N",probe10,14.4,30.6,48.1
+belly,soft,"FP430 at first pain, brought down to 1.4 N",edge,9.93,26.5,50
+belly,soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.848,2.65,5.47
+belly,soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.899,3.24,7.21
+belly,soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.664,3,7.65
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",E,9.3,19.3,55.6
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",probe10,4.84,10.8,17.6
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",edge,3.33,9.08,17.5
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat25,0.221,0.698,1.48
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat50,0.185,0.673,1.56
+"chest, muscle",soft,"FP430 at first pain, brought down to 1.4 N",flat100,0.111,0.445,1.16
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",E,13.2,31.3,95
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",probe10,1.6,3.37,5.44
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",edge,1.33,3.77,8.08
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",flat25,0.0325,0.0991,0.214
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",flat50,0.0194,0.058,0.128
+forearm over the radius,bony,"FP430 at first pain, brought down to 1.4 N",flat100,0.0146,0.0397,0.0817
+shin,bony,"FP430 at first pain, brought down to 1.4 N",E,15,39.3,161
+shin,bony,"FP430 at first pain, brought down to 1.4 N",probe10,0.939,2.69,4.81
+shin,bony,"FP430 at first pain, brought down to 1.4 N",edge,0.785,3,7.15
+shin,bony,"FP430 at first pain, brought down to 1.4 N",flat25,0.0191,0.0789,0.19
+shin,bony,"FP430 at first pain, brought down to 1.4 N",flat50,0.0114,0.0462,0.113
+shin,bony,"FP430 at first pain, brought down to 1.4 N",flat100,0.00861,0.0316,0.0723
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",E,20.1,51.2,161
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",probe10,0.874,1.86,3.07
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",edge,0.76,2.2,4.99
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",flat25,0.0163,0.0504,0.113
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",flat50,0.00997,0.0297,0.0667
+kneecap,bony,"FP430 at first pain, brought down to 1.4 N",flat100,0.00801,0.0212,0.044
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",E,8.61,25,298
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",probe10,0.509,4.22,8.37
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",edge,0.425,4.71,12.4
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",flat25,0.0104,0.124,0.33
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",flat50,0.00618,0.0725,0.197
+breastbone,bony,"FP430 at first pain, brought down to 1.4 N",flat100,0.00466,0.0496,0.126
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,E,9,14,19
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,probe10,nan,nan,nan
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,edge,7.41,10.5,16.8
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,flat25,0.335,0.529,0.933
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,flat50,0.22,0.369,0.689
+"forearm over the radius muscles, relaxed (Zheng 1999)",soft,modulus,flat100,0.131,0.217,0.403
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,E,57.1,58.8,60.5
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,probe10,nan,nan,nan
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,edge,2.33,2.49,2.66
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,flat25,0.105,0.126,0.147
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,flat50,0.0692,0.0878,0.109
+"forearm over the radius muscles, tense (Zheng 1999)",soft,modulus,flat100,0.0413,0.0516,0.0636
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,E,10.4,30,89.2
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,probe10,nan,nan,nan
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,edge,1.32,5.82,19.3
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,flat25,0.0348,0.444,1.86
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,flat50,0.0204,0.425,2.2
+"lower limb, 8 adults (Zheng and Mak 1999)",soft,modulus,flat100,0.0139,0.279,1.93
