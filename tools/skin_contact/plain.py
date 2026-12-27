@@ -5,6 +5,8 @@
 flat   the cloth lies on a level body under an even pressure (kPa) that is added as a force, not as weight. mm per kPa
 edge   the same, with 100 N per m on one free edge alone (10 N along 10 cm). mm
 held   the same edge with the points as the hand holds them: 5 g each. mm
+round  the same three on the upper third of a round body of 5 cm radius (flat: 1 kPa towards its axis). There a contact belongs to a triangle, not to a point, and the triangles are chords: they dip into the
+       body by up to square^2 / (8 x radius) while their points stay above it. The depth is the mean of the contacts weighted by force for flat cloth, and of the edge's points for the two edges
 strap  a strip with unyielding edges over a round body of 5 cm radius, a load on one end, drawn at the other: pull over load against a rope's exp(pi x friction), the depth, and how much the force on the
        body trembles (standard deviation / mean over the last 0.4 s)
 
@@ -146,6 +148,33 @@ def lying(name, n, kind, step, load, test):
     return p, dict(depth_mm=inside / load if test == 'flat' else inside, deepest_mm=z.max(), trembles=F[:, 1].std() / F[:, 1].mean())
 
 
+def round_body(name, n, kind, step, what):
+    c, r = CLOTHS[name], 0.05
+    R = r + c['radius'] - 1e-4
+    turn = np.zeros(4)
+    mujoco.mju_quatZ2Vec(turn, np.array([0.0, 1.0, 0.0]))
+    nx = max(2, round(math.radians(120) * R / c['along']))
+    a = nx * c['along']
+    p = Piece(name, nx, 4, n, kind, lambda x, y: (R * math.sin((x - a / 2) / R), y, R * math.cos((x - a / 2) / R)), (mujoco.mjtGeom.mjGEOM_CAPSULE, [r, 1.0, 0], [0, 0, 0], turn), step, heavy=what == 'held')
+    N = p.d.xpos[p.v] * [1, 0, 1]
+    N /= np.linalg.norm(N, axis=1)[:, None]
+    full = np.zeros_like(N)
+    if what == 'flat':
+        w = lambda k: np.r_[0.5, np.ones(k - 1), 0.5]                                                    # noqa: E731
+        full = -1000 * p.a * p.b * np.outer(w(p.nx), w(p.ny)).ravel()[:, None] * N
+    else:
+        L = np.full(p.ny + 1, p.b)
+        L[[0, -1]] /= 2
+        full[p.grid[0]] = -100 * L[:, None] * N[p.grid[0]]
+    for i in range(50):
+        p.d.xfrc_applied[p.v, :3] = full * (i + 1) / 50
+        p.go(0.01, calm=20)
+    p.go(1.0, calm=20)
+    F = p.go(0.3, read=p.pressed)
+    z = 1000 * (r + c['radius'] - np.linalg.norm(p.d.xpos[p.v][:, [0, 2]], axis=1)).reshape(p.nx + 1, p.ny + 1)
+    return p, dict(depth_mm=F[:, 0].sum() / F[:, 1].sum() if what == 'flat' else z[0, n:-n].mean(), deepest_mm=F[:, 2].max(), trembles=F[:, 1].std() / F[:, 1].mean())
+
+
 def strap(name, n, kind, step, load):
     c = CLOTHS[name]
     r = 0.05
@@ -174,7 +203,7 @@ def one(job):
     name, test, n, kind, step, load = job
     t = time.time()
     with np.errstate(all='ignore'):
-        p, r = strap(name, n, kind, step, load) if test == 'strap' else lying(name, n, kind, step, load, test)
+        p, r = strap(name, n, kind, step, load) if test == 'strap' else round_body(name, n, kind, step, load) if test == 'round' else lying(name, n, kind, step, load, test)
     r = {k: float('%.4g' % v) for k, v in r.items()}
     return dict(r, cloth=name, test=test, mesh=n, contact=kind, step=step, load=load, solver_full=p.full, seconds=round(time.time() - t, 2))
 
@@ -183,6 +212,7 @@ def jobs():
     kinds = ('today', '0.99', '0.999', 'arm', 'bone', 'leg', 'soft end', 'hard end')
     J = [(c, 'flat', n, k, 1.0, p) for c in CLOTHS for n in (1, 2) for k in kinds for p in (0.5, 5.0)]
     J += [(c, t, n, k, 1.0, 100.0) for c in CLOTHS for t in ('edge', 'held') for n in (1, 2) for k in kinds]
+    J += [(c, 'round', n, k, 0.5, what) for c in CLOTHS for n in (1, 2) for k in kinds for what in ('flat', 'edge', 'held')]
     J += [(c, 'strap', n, k, s, l) for c in CLOTHS for n in (1, 2) for k in kinds for s in (1.0, 0.5, 0.25) for l in (5.0, 25.0)]
     return J
 

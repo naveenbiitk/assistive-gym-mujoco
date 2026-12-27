@@ -1,0 +1,193 @@
+cloth,test,mesh,contact,step,load,depth_mm,deepest_mm,pull,by_hand,trembles,solver_full,seconds
+sleeve,round,1,today,0.5,flat,nan,0.0,,,nan,0,0.05
+sleeve,round,1,today,0.5,edge,-747300.0,0.0,,,nan,0,0.07
+sleeve,round,1,0.99,0.5,edge,-727000.0,0.0,,,nan,0,0.04
+sleeve,round,1,today,0.5,held,-78940.0,0.0,,,nan,0,0.16
+sleeve,round,1,0.99,0.5,flat,11.57,13.88,,,2.865e-05,0,0.28
+sleeve,round,1,0.999,0.5,flat,1.725,2.164,,,9.385e-05,0,0.19
+sleeve,round,1,0.999,0.5,edge,15.65,15.83,,,2.095e-06,0,0.17
+sleeve,round,1,0.99,0.5,held,3.89,3.896,,,2.35e-06,0,0.28
+sleeve,round,1,arm,0.5,flat,0.4707,1.083,,,2.92e-05,0,0.27
+sleeve,round,1,0.999,0.5,held,0.3039,0.3895,,,1.942e-06,0,0.44
+sleeve,round,1,bone,0.5,flat,0.2104,0.5605,,,1.073e-05,0,0.29
+sleeve,round,1,arm,0.5,edge,5.991,6.001,,,1.292e-05,0,0.52
+sleeve,round,1,arm,0.5,held,6.019,6.033,,,7.135e-05,0,0.51
+sleeve,round,1,leg,0.5,flat,0.8544,1.61,,,4.405e-05,0,0.22
+sleeve,round,1,leg,0.5,edge,9.98,10.0,,,7.39e-06,0,0.42
+sleeve,round,1,bone,0.5,held,3.013,3.016,,,0.0001369,0,0.51
+sleeve,round,1,bone,0.5,edge,2.998,3.0,,,4.506e-05,0,0.68
+sleeve,round,1,soft end,0.5,flat,0.9793,1.962,,,4.157e-05,0,0.26
+sleeve,round,1,leg,0.5,held,10.04,10.05,,,2.602e-05,0,0.5
+sleeve,round,1,soft end,0.5,edge,12.71,12.78,,,1.46e-06,0,0.23
+sleeve,round,1,soft end,0.5,held,12.71,12.77,,,1.707e-06,0,0.41
+sleeve,round,1,hard end,0.5,flat,0.1454,0.3807,,,1.071e-05,0,0.38
+sleeve,round,1,hard end,0.5,edge,1.999,2.0,,,3.724e-05,0,0.45
+sleeve,round,1,hard end,0.5,held,2.01,2.011,,,6.173e-05,0,0.47
+sleeve,round,2,today,0.5,edge,-747600.0,0.0,,,nan,0,0.32
+sleeve,round,2,today,0.5,flat,nan,0.0,,,nan,0,0.6
+sleeve,round,2,0.99,0.5,edge,-735100.0,0.0,,,nan,0,0.38
+sleeve,round,2,0.99,0.5,flat,11.89,30.42,,,7.15e-05,0,0.7
+sleeve,round,2,today,0.5,held,9.777,9.777,,,3.155e-06,0,0.89
+sleeve,round,2,0.999,0.5,flat,1.104,1.307,,,5.591e-06,0,0.81
+sleeve,round,2,0.999,0.5,edge,25.27,26.42,,,2.541e-06,0,1.27
+sleeve,round,2,0.99,0.5,held,1.958,1.958,,,6.142e-07,0,2.06
+sleeve,round,2,arm,0.5,flat,0.217,0.4525,,,8.737e-06,0,1.42
+sleeve,round,2,bone,0.5,flat,0.07426,0.2758,,,3.197e-06,0,0.89
+sleeve,round,2,0.999,0.5,held,0.1695,0.1958,,,1.861e-05,0,3.08
+sleeve,round,2,arm,0.5,edge,5.999,5.999,,,4.139e-05,0,4.6
+sleeve,round,2,arm,0.5,held,6.064,6.064,,,9.608e-05,0,5.15
+sleeve,round,2,bone,0.5,held,3.033,3.033,,,0.0001158,0,3.88
+sleeve,round,2,leg,0.5,flat,0.4372,0.6165,,,6.561e-06,0,1.39
+sleeve,round,2,bone,0.5,edge,3.0,3.0,,,3.215e-05,0,5.16
+sleeve,round,2,soft end,0.5,flat,0.4579,0.7468,,,4.592e-06,0,0.96
+sleeve,round,2,leg,0.5,held,10.1,10.11,,,2.459e-05,0,2.24
+sleeve,round,2,soft end,0.5,edge,12.62,12.75,,,1.203e-05,0,2.32
+sleeve,round,2,hard end,0.5,flat,0.05393,0.1876,,,2.854e-06,0,1.19
+sleeve,round,2,soft end,0.5,held,12.68,12.74,,,2.161e-05,0,2.69
+bib,round,1,today,0.5,flat,nan,0.0,,,nan,0,0.08
+bib,round,1,today,0.5,edge,-283100.0,0.0,,,nan,0,0.05
+bib,round,1,today,0.5,held,-72350.0,0.0,,,nan,0,0.05
+bib,round,1,0.99,0.5,flat,7.743,9.869,,,0.0001593,0,0.1
+sleeve,round,2,leg,0.5,edge,9.984,9.986,,,2.008e-05,0,4.39
+bib,round,1,0.99,0.5,edge,-238600.0,0.0,,,nan,0,0.07
+bib,round,1,0.999,0.5,flat,1.324,1.757,,,0.000439,0,0.12
+bib,round,1,0.99,0.5,held,6.273,6.287,,,7.778e-06,0,0.24
+bib,round,1,0.999,0.5,edge,5.577,5.584,,,4.278e-06,0,0.18
+bib,round,1,arm,0.5,flat,0.8666,1.363,,,0.0002854,0,0.15
+bib,round,1,0.999,0.5,held,0.2119,0.2126,,,1.898e-05,0,0.37
+bib,round,1,arm,0.5,edge,5.996,6.004,,,2.017e-05,0,0.21
+bib,round,1,bone,0.5,flat,0.4526,0.719,,,0.000183,0,0.2
+bib,round,1,arm,0.5,held,6.022,6.036,,,5.052e-06,0,0.33
+bib,round,1,bone,0.5,edge,2.331,2.997,,,1.134e-05,0,0.23
+bib,round,1,leg,0.5,flat,1.443,2.194,,,0.0004536,0,0.13
+bib,round,1,bone,0.5,held,2.343,3.012,,,2.517e-05,0,0.36
+bib,round,1,leg,0.5,edge,9.825,9.85,,,4.448e-06,0,0.1
+bib,round,1,leg,0.5,held,9.858,9.92,,,3.837e-07,0,0.14
+bib,round,1,soft end,0.5,flat,1.797,2.811,,,0.0004924,0,0.11
+bib,round,1,soft end,0.5,edge,12.5,12.55,,,1.396e-05,0,0.12
+bib,round,1,soft end,0.5,held,12.5,12.6,,,5.364e-06,0,0.11
+bib,round,1,hard end,0.5,flat,0.3235,0.4908,,,0.0001636,0,0.24
+bib,round,1,hard end,0.5,edge,1.111,1.999,,,1.485e-05,0,0.25
+bib,round,1,hard end,0.5,held,1.117,2.009,,,3.652e-05,0,0.28
+bib,round,2,today,0.5,flat,nan,0.0,,,nan,0,0.28
+bib,round,2,today,0.5,edge,-284200.0,0.0,,,nan,0,0.15
+bib,round,2,today,0.5,held,-42290.0,0.0,,,nan,0,0.21
+sleeve,round,2,hard end,0.5,held,2.021,2.022,,,0.0005003,0,3.15
+bib,round,2,0.99,0.5,edge,-257200.0,0.0,,,nan,0,0.27
+bib,round,2,0.99,0.5,flat,5.632,6.572,,,0.0008138,0,0.55
+bib,round,2,0.999,0.5,flat,1.028,1.145,,,0.0001331,0,0.34
+bib,round,2,0.99,0.5,held,2.741,3.162,,,1.431e-05,0,0.57
+bib,round,2,arm,0.5,flat,0.3233,0.6831,,,8.183e-05,0,0.43
+bib,round,2,0.999,0.5,edge,8.388,8.389,,,4.266e-06,0,0.7
+bib,round,2,0.999,0.5,held,0.1083,0.1094,,,3.222e-05,0,1.27
+bib,round,2,arm,0.5,held,6.071,6.072,,,4.155e-05,0,1.06
+bib,round,2,arm,0.5,edge,6.004,6.004,,,2.361e-05,0,1.09
+sleeve,round,2,hard end,0.5,edge,2.0,2.0,,,7.642e-05,1,5.53
+bib,round,2,bone,0.5,flat,0.1306,0.3528,,,5.129e-05,0,0.55
+bib,round,2,leg,0.5,flat,0.6438,1.107,,,0.0001035,0,0.44
+bib,round,2,leg,0.5,edge,9.795,9.802,,,2.534e-06,0,0.81
+bib,round,2,bone,0.5,held,2.626,3.035,,,0.0001141,0,1.49
+bib,round,2,leg,0.5,held,9.901,9.907,,,7.314e-06,0,0.86
+bib,round,2,soft end,0.5,flat,0.7372,1.294,,,9.543e-05,0,0.5
+bib,round,2,bone,0.5,edge,3.001,3.002,,,2.47e-05,0,1.68
+bib,round,2,hard end,0.5,flat,0.0917,0.2385,,,3.994e-05,0,0.75
+bib,round,2,soft end,0.5,held,12.39,12.4,,,5.109e-06,0,0.79
+bib,round,2,soft end,0.5,edge,12.3,12.31,,,9.451e-06,0,0.82
+blanket,round,1,today,0.5,flat,nan,0.0,,,nan,0,0.04
+blanket,round,1,today,0.5,edge,-182900.0,0.0,,,nan,0,0.04
+blanket,round,1,today,0.5,held,-104200.0,0.0,,,nan,0,0.04
+blanket,round,1,0.99,0.5,edge,-167900.0,0.0,,,nan,0,0.04
+blanket,round,1,0.99,0.5,flat,27.16,39.11,,,0.004247,0,0.07
+blanket,round,1,0.999,0.5,flat,nan,0.0,,,nan,0,0.06
+blanket,round,1,0.99,0.5,held,12.47,12.51,,,2.274e-06,0,0.11
+blanket,round,1,0.999,0.5,edge,3.562,3.57,,,4.653e-05,0,0.15
+blanket,round,1,0.999,0.5,held,1.043,1.248,,,3.45e-06,0,0.14
+blanket,round,1,arm,0.5,flat,nan,0.0,,,nan,0,0.07
+blanket,round,1,arm,0.5,edge,5.83,5.844,,,8.428e-05,0,0.11
+blanket,round,1,bone,0.5,flat,nan,0.0,,,nan,0,0.05
+blanket,round,1,arm,0.5,held,5.991,5.996,,,8.685e-07,0,0.14
+blanket,round,1,bone,0.5,held,2.996,2.998,,,0.0001333,0,0.1
+bib,round,2,hard end,0.5,edge,1.465,2.001,,,6.077e-05,0,1.32
+blanket,round,1,bone,0.5,edge,2.433,2.925,,,3.545e-05,0,0.17
+blanket,round,1,leg,0.5,flat,0.6962,1.898,,,8.229e-05,0,0.13
+blanket,round,1,leg,0.5,edge,9.705,9.739,,,0.0001644,0,0.11
+blanket,round,1,leg,0.5,held,9.981,9.999,,,9.206e-07,0,0.11
+blanket,round,1,soft end,0.5,flat,nan,0.0,,,nan,0,0.05
+blanket,round,1,soft end,0.5,edge,12.6,12.65,,,0.000231,0,0.09
+blanket,round,1,hard end,0.5,flat,nan,0.0,,,nan,0,0.06
+blanket,round,1,soft end,0.5,held,12.97,13.01,,,2.014e-06,0,0.09
+blanket,round,1,hard end,0.5,edge,1.616,1.95,,,2.662e-05,0,0.12
+blanket,round,1,hard end,0.5,held,1.997,1.999,,,0.0001682,0,0.14
+blanket,round,2,today,0.5,edge,-184300.0,0.0,,,nan,0,0.1
+blanket,round,2,today,0.5,flat,nan,0.0,,,nan,0,0.2
+blanket,round,2,today,0.5,held,-64290.0,0.0,,,nan,0,0.15
+blanket,round,2,0.99,0.5,edge,-129800.0,0.0,,,nan,0,0.2
+blanket,round,2,0.99,0.5,flat,7.153,8.729,,,0.001964,0,0.23
+bib,round,2,hard end,0.5,held,1.752,2.024,,,9.408e-05,0,1.58
+blanket,round,2,0.99,0.5,held,6.241,6.241,,,2.449e-06,0,0.36
+blanket,round,2,0.999,0.5,flat,1.397,1.799,,,0.00028,0,0.27
+blanket,round,2,0.999,0.5,edge,5.482,5.492,,,2.244e-05,0,0.44
+blanket,round,2,arm,0.5,flat,0.4893,1.303,,,0.0002314,0,0.3
+blanket,round,2,0.999,0.5,held,0.2122,0.2166,,,5.143e-05,0,0.6
+blanket,round,2,bone,0.5,flat,0.2101,0.6478,,,0.000118,0,0.34
+blanket,round,2,arm,0.5,held,5.991,5.992,,,5.344e-05,0,0.47
+blanket,round,2,arm,0.5,edge,5.901,5.998,,,4.164e-05,0,0.67
+blanket,round,2,leg,0.5,flat,0.9338,2.158,,,0.000368,0,0.24
+blanket,round,2,bone,0.5,edge,2.996,2.999,,,6.342e-05,0,0.54
+blanket,round,2,leg,0.5,edge,9.999,10.0,,,2.143e-06,0,0.46
+blanket,round,2,bone,0.5,held,2.596,2.995,,,0.0001219,0,0.53
+blanket,round,2,soft end,0.5,flat,1.096,2.766,,,0.0004156,0,0.19
+blanket,round,2,leg,0.5,held,9.987,9.988,,,3.317e-05,0,0.55
+blanket,round,2,soft end,0.5,edge,13.0,13.01,,,5.899e-06,0,0.35
+blanket,round,2,soft end,0.5,held,12.99,12.99,,,2.527e-06,0,0.34
+towel,round,1,today,0.5,flat,nan,0.0,,,nan,0,0.04
+towel,round,1,today,0.5,edge,-128900.0,0.0,,,nan,0,0.04
+towel,round,1,today,0.5,held,-91000.0,0.0,,,nan,0,0.04
+towel,round,1,0.99,0.5,flat,19.84,30.65,,,0.0007968,0,0.07
+towel,round,1,0.99,0.5,edge,-109800.0,0.0,,,nan,0,0.05
+blanket,round,2,hard end,0.5,flat,0.1486,0.4324,,,0.0001737,0,0.53
+towel,round,1,0.99,0.5,held,12.43,12.46,,,2.624e-05,0,0.1
+towel,round,1,0.999,0.5,flat,1.305,2.241,,,1.311e-05,0,0.07
+towel,round,1,0.999,0.5,edge,1.08,1.239,,,3.361e-05,0,0.07
+towel,round,1,arm,0.5,flat,nan,0.0,,,nan,0,0.06
+towel,round,1,0.999,0.5,held,1.23,1.245,,,3.798e-05,0,0.16
+towel,round,1,arm,0.5,edge,3.83,5.777,,,9.016e-05,0,0.1
+blanket,round,2,hard end,0.5,held,1.997,1.997,,,0.0001852,0,0.63
+blanket,round,2,hard end,0.5,edge,1.466,1.999,,,0.0001203,0,0.68
+towel,round,1,bone,0.5,flat,nan,0.0,,,nan,0,0.07
+towel,round,1,bone,0.5,edge,1.242,1.424,,,3.868e-05,0,0.08
+towel,round,1,arm,0.5,held,5.953,5.976,,,0.0001448,0,0.15
+towel,round,1,leg,0.5,flat,nan,0.0,,,nan,0,0.06
+towel,round,1,leg,0.5,edge,9.528,9.614,,,0.0002516,0,0.1
+towel,round,1,soft end,0.5,flat,0.8296,2.072,,,1.984e-05,0,0.08
+towel,round,1,bone,0.5,held,2.947,2.988,,,6.669e-05,0,0.16
+towel,round,1,leg,0.5,held,9.943,9.958,,,2.32e-05,0,0.12
+towel,round,1,hard end,0.5,flat,nan,0.0,,,nan,0,0.06
+towel,round,1,soft end,0.5,edge,12.36,12.48,,,0.0003508,0,0.09
+towel,round,1,hard end,0.5,edge,0.8273,0.9499,,,2.568e-05,0,0.08
+towel,round,1,soft end,0.5,held,12.92,12.95,,,3.283e-05,0,0.11
+towel,round,1,hard end,0.5,held,1.966,1.992,,,5.273e-05,0,0.08
+towel,round,2,today,0.5,edge,-130200.0,0.0,,,nan,0,0.11
+towel,round,2,today,0.5,flat,nan,0.0,,,nan,0,0.15
+towel,round,2,today,0.5,held,-56140.0,0.0,,,nan,0,0.14
+towel,round,2,0.99,0.5,flat,5.719,6.905,,,0.001974,0,0.26
+towel,round,2,0.99,0.5,edge,37.55,38.11,,,0.001803,0,0.23
+towel,round,2,0.99,0.5,held,6.241,6.242,,,0.0001168,0,0.27
+towel,round,2,0.999,0.5,flat,1.003,1.324,,,0.0003106,0,0.27
+towel,round,2,arm,0.5,flat,0.4864,1.302,,,0.0002937,0,0.2
+towel,round,2,0.999,0.5,edge,3.381,3.904,,,7.34e-06,0,0.44
+towel,round,2,0.999,0.5,held,0.2129,0.2174,,,4.432e-05,0,0.54
+towel,round,2,arm,0.5,edge,5.997,5.998,,,6.266e-05,0,0.58
+towel,round,2,arm,0.5,held,5.991,5.992,,,0.0001233,0,0.45
+towel,round,2,bone,0.5,flat,0.2094,0.6488,,,0.0002567,0,0.34
+towel,round,2,leg,0.5,edge,9.997,9.998,,,3.521e-05,0,0.27
+towel,round,2,leg,0.5,flat,0.9258,2.151,,,0.0005258,0,0.33
+towel,round,2,bone,0.5,edge,1.796,2.998,,,0.0001244,0,0.78
+towel,round,2,leg,0.5,held,9.989,9.991,,,6.446e-06,0,0.33
+towel,round,2,soft end,0.5,flat,1.086,2.752,,,0.0005041,0,0.29
+towel,round,2,bone,0.5,held,2.596,2.996,,,0.0001815,0,0.74
+towel,round,2,soft end,0.5,held,12.91,12.99,,,0.0003385,0,0.3
+towel,round,2,soft end,0.5,edge,13.0,13.0,,,1.266e-05,0,0.37
+towel,round,2,hard end,0.5,flat,0.1479,0.433,,,0.0002738,0,0.45
+towel,round,2,hard end,0.5,edge,0.9324,1.999,,,0.0001483,0,0.54
+towel,round,2,hard end,0.5,held,1.198,1.997,,,0.0001342,0,0.46

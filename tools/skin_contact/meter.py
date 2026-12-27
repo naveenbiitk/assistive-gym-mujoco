@@ -22,8 +22,8 @@ class Meter:
             f = 0
             e0, a, n = m.flex_elemdataadr[f], m.flex_vertadr[f], m.flex_vertnum[f]
             T = m.flex_elem[e0:e0 + 3 * m.flex_elemnum[f]].reshape(-1, 3)
-            self.of[id(m)] = np.array([m.body(int(b)).name.startswith('human/') for b in m.geom_bodyid]), skin.shares(d.flexvert_xpos[a:a + n], T)[1] > 0
-        human, edge = self.of[id(m)]
+            self.of[id(m)] = np.array([m.body(int(b)).name.startswith('human/') for b in m.geom_bodyid]), skin.shares(d.flexvert_xpos[a:a + n], T)[1] > 0, T, a
+        human, edge, T, a = self.of[id(m)]
         c = d.contact
         geom = c.geom
         k = np.flatnonzero((c.flex >= 0).any(axis=1) & (c.efc_address >= 0) & (geom >= 0).any(axis=1))
@@ -36,8 +36,10 @@ class Meter:
         self.force += float(f.sum())
         i = int(np.argmax(f))
         if f[i] > self.hard[0]:
-            v = int(c.vert[k[i]].max())
-            self.hard = float(f[i]), float(deep[i]), int(v >= 0 and edge[v])
+            v, e = int(c.vert[k[i]].max()), int(c.elem[k[i]].max())
+            if v < 0:                                                      # a contact of a triangle: its corner that is nearest
+                v = int(T[e][np.argmin(np.linalg.norm(d.flexvert_xpos[a + T[e]] - c.pos[k[i]], axis=1))])
+            self.hard = float(f[i]), float(deep[i]), int(edge[v])
 
     def row(self):
         return dict(sink_most_mm=round(self.deepest, 2), sink_by_force_mm=round(self.work / self.force, 2) if self.force else '', hard_n=round(self.hard[0], 2), hard_mm=round(self.hard[1], 2), hard_edge=self.hard[2])
