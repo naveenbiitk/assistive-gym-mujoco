@@ -73,3 +73,14 @@ def test_some_rings_through(monkeypatch, n):
     poses[5] = [p + [5.0, 0, 0] for p in poses[5]]
     _, bad = follow(poses, monkeypatch)
     assert bad == n
+
+
+def test_a_low_arm_lies_on_the_armrest(monkeypatch):
+    """Hub card #516: a woman's low arm stands on the wheelchair's armrest; held 3 cm over it the upper arm hangs less low."""
+    from tools.over_hand.many import lifted, room
+    from tools.sleeve_off import run as off
+    u = off.scene('Jaco', 'nominal')
+    change, now, asked = lifted(u, 'low', 446006, 30)
+    assert asked < 0 and now >= 30 and change['shoulder_x'] < 25
+    assert lifted(u, 'same', 446006, 30)[0] == dict(shoulder_x=0.0)       # nothing changes where there is room
+    assert abs(room(u, off.ARMS['low']) - asked) < 1e-6
