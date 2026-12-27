@@ -125,7 +125,7 @@ def start(robot, cond, person, name='script', body_of=None):
 
 
 def episode(job, watch=None):
-    from tools.dressing_path import ring
+    from tools.dressing_path import damper, ring
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
@@ -133,11 +133,14 @@ def episode(job, watch=None):
     try:
         env, way, size = start(robot, cond, person, name)
         u, e = env.unwrapped, np.random.default_rng([341, person]).normal(size=3)
+        u.asked_the_rule = None
         u.told_wrong = float(dict(x.split('=') for x in way.split('|')[1:]).get('wrong', WRONG)) * e / np.linalg.norm(e)      # the rule that keeps the robot's links away takes the person to be there too
         m = method(name, u, way, person, robot)
         while True:
             with ring.as_told(u):                                       # how far up the sleeve is: seen on the arm where the robot takes it to be (card 414)
                 act = m.action()
+            if damper.kept():                                           # a method with the slow-down rule keeps it when it is done (card 499)
+                act = damper.when_done(u, act)
             _, _, term, trunc, info = env.step(np.clip(act, -1, 1))
             steps += 1
             force, *each = info['largest_forces_newtons']

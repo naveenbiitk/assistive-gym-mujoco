@@ -43,7 +43,7 @@ def test_every_sleeve_method_of_the_final_test_asks_the_same_rule():
     """Nobody has a rule of their own beside damper.py but ``both=`` (tools/compare/both.py), which is not in the final test."""
     import subprocess
     out = subprocess.run(['git', 'grep', '-lE', r'\bdamped\(', '--', 'tools/*.py'], capture_output=True, text=True).stdout.split()
-    assert set(out) <= {'tools/classic/hands.py', 'tools/compare/both.py', 'tools/dressing_path/damper.py', 'tools/dressing_path/limits_run.py', 'tools/dressing_path/teacher.py', 'tools/sleeve_off/run.py'}, out
+    assert set(out) <= {'tools/classic/hands.py', 'tools/compare/both.py', 'tools/dressing_path/damper.py', 'tools/dressing_path/limits_run.py', 'tools/dressing_path/teacher.py', 'tools/dressing_path/trace_presses.py', 'tools/sleeve_off/run.py'}, out
 
 
 def test_the_switch_says_what_it_does_and_stands_in_the_note(monkeypatch):
@@ -51,7 +51,7 @@ def test_the_switch_says_what_it_does_and_stands_in_the_note(monkeypatch):
 
     from tools.compare.run import made_by
     monkeypatch.delenv('ASSISTIVE_BODY', raising=False)
-    for x, is_ in (('', False), ('0', False), ('1', True), ('needed', 'needed')):
+    for x, is_ in (('', False), ('0', False), ('1', True), ('needed', 'needed'), ('all', 'all')):
         monkeypatch.setenv('ASSISTIVE_LIMITS', x)
         assert damper.switch() == is_ and made_by('sleeve on', 'usual', False)['limits'] == str(is_)
     monkeypatch.setenv('ASSISTIVE_LIMITS', 'no')

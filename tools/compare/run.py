@@ -100,14 +100,14 @@ def made_by(task, size, final):
     import mujoco
 
     from tools.compare.sizes import BODY, body
-    from tools.dressing_path.damper import switch
+    from tools.dressing_path.damper import noted
 
     def git(*x):
         return subprocess.run(('git', *x), capture_output=True, text=True).stdout.strip()
     old = dict(x.split('=') for x in os.environ.get('FRICTION', '').split(',') if x)                     # tools/friction/friction.py
     true = os.environ.get('ASSISTIVE_FRICTION') == 'true' or (old.get('cone'), old.get('impratio')) == ('1', '100')
     r = dict(time=time.strftime('%Y-%m-%d %H:%M:%S %z'), commit=git('rev-parse', 'HEAD'), changed=git('status', '--porcelain', '--untracked-files=no').splitlines(), machine='%s, %s' % (platform.node(), platform.machine()),
-             mujoco=mujoco.__version__, friction='true' if true else 'old', body=body(), limits=str(switch()))
+             mujoco=mujoco.__version__, friction='true' if true else 'old', body=body(), limits=noted())
     want = 'real, measured chest' if size == 'real' else BODY[task]
     wrong = [x for x in ('MuJoCo is %s, not 4.2.0' % r['mujoco'] if r['mujoco'] != '4.2.0' else '', 'friction is not true: ASSISTIVE_FRICTION=true' if not true else '',
                          'body is %s, not %s' % (r['body'], want) if r['body'] != want else '', 'code is not committed: %s' % r['changed'] if r['changed'] or not r['commit'] else '') if x]
