@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 14:53:07 +0000",
+  "commit": "53eaa856ca963fbfb3db0dc2e2ecec3be5fc8f10",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "follows, both skins|slow=0.03",
+  "people": "690000-690099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

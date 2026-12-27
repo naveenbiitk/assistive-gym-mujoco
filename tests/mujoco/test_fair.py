@@ -8,20 +8,35 @@ from tools.compare.plan import NotThePlan
 from tools.fair import changes, check, measure
 
 
-@pytest.mark.parametrize('task,names', [('sleeve on', ['links free', 'real up', 'stop', 'own start']), ('sleeve off', ['any', 'far', 'exact']), ('sleeve on', ['a hair']), ('towel', ['a hair']), ('blanket', ['half step'])])
+@pytest.mark.parametrize('task,names', [('sleeve on', ['links free', 'real up', 'stop', 'own start']), ('sleeve off', ['any', 'far', 'exact', 'grip 5']), ('sleeve on', ['a hair']), ('towel', ['a hair']), ('blanket', ['half step'])])
 def test_a_change_is_taken_away_again(task, names):
     from assistive_mujoco.envs.dressing import DressingEnv
     from tools.blanket_cover import scene as bed
     from tools.classic import sleeves
-    from tools.compare import sleeve
+    from tools.compare import rl_off, sleeve
     from tools.dressing_path import aside, ring, starts
     from tools.sleeve_off import grip
-    places = [(DressingEnv, 'TIME_STEP'), (DressingEnv, 'step'), (bed, 'DT'), (bed.Base, 'command'), (sleeves, 'ROOM'), (sleeves, 'GRIPS'), (sleeve, 'method'), (aside, 'push'),
+    places = [(rl_off, 'REACH'), (DressingEnv, 'TIME_STEP'), (DressingEnv, 'step'), (bed, 'DT'), (bed.Base, 'command'), (sleeves, 'ROOM'), (sleeves, 'GRIPS'), (sleeve, 'method'), (aside, 'push'),
               (ring, 'as_told'), (starts, 'best_start'), (starts, 'look_along'), (grip.TwoGripSleeve, 'within')]
     before = [getattr(*p) for p in places]
     with changes.changed(task, names):
         assert [getattr(*p) for p in places] != before
     assert [getattr(*p) for p in places] == before
+
+
+@pytest.mark.parametrize('task', ['sleeve on', 'sleeve off'])
+def test_without_the_force_a_network_reads_zero(task):
+    from tools.compare import rl, rl_off
+    kind = rl.Senses if task == 'sleeve on' else rl_off.Senses
+    s = kind.__new__(kind)
+    with changes.changed(task, ['no force']):
+        s.force = 12.5
+        assert s.force == 0.0
+    s.force = 12.5
+    assert s.force == 12.5 and 'force' not in vars(kind)
+    with pytest.raises(AssertionError):
+        with changes.changed('towel', ['no force']):
+            pass
 
 
 def test_an_unknown_change_stops():

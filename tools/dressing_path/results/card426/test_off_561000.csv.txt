@@ -1,0 +1,22 @@
+[
+ {
+  "time": "2026-12-25 01:47:28 +0000",
+  "commit": "0447d872b1ded276925c9fe445b0fd574f7aae92",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "usual",
+  "step": "",
+  "more": "",
+  "start": "",
+  "methods": "script;script|slow=0.03;script|watch=1",
+  "people": "561000-561599",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

@@ -57,17 +57,20 @@ GENDERS = ('male', 'female')
 DEFAULT_MASS = {'male': 78.4, 'female': 62.5}   # config.ini [human_male] / [human_female]
 
 
-def set_inertia_from_geometry(spec: mujoco.MjSpec, masses: Dict[str, float]):
+def set_inertia_from_geometry(spec: mujoco.MjSpec, masses: Dict[str, float], weighed: Optional[Dict[str, float]] = None):
     """Give each named body of ``spec`` the given mass, with the centre of mass and inertia
     of its collision geoms as uniform solids (visual geoms do not count).
 
     MuJoCo computes the geometry part (a compile with unit density on the collision geoms);
-    the result is written as an explicit inertial, so the mass is exact in the file."""
+    the result is written as an explicit inertial, so the mass is exact in the file.
+    ``weighed``: capsules that weigh only to this length (:class:`GeomDef`)."""
     probe = spec.copy()
     for b in probe.bodies:
         b.explicitinertial = False
     for g in probe.geoms:
         g.density = 1000.0 if (g.contype or g.conaffinity) else 0.0
+        if g.name in (weighed or {}):
+            g.size, g.pos = [g.size[0], weighed[g.name] / 2.0, 0], [0, 0, -weighed[g.name] / 2.0]
     probe.compiler.inertiafromgeom = mujoco.mjtInertiaFromGeom.mjINERTIAFROMGEOM_TRUE
     model = probe.compile()
     for name, mass in masses.items():
@@ -135,7 +138,8 @@ def build_human_spec(params: HumanParams, head_collision_files: List[str], head_
     assert head_scale is not None, 'params define no head mesh'
     if meshdir is not None:
         spec.meshdir = meshdir
-    set_inertia_from_geometry(spec, {b.name: b.mass_fraction * params.mass for b in params.bodies})
+    set_inertia_from_geometry(spec, {b.name: b.mass_fraction * params.mass for b in params.bodies},
+                              {g.name: g.weighed for b in params.bodies for g in b.geoms if g.weighed is not None})
     return spec
 
 
@@ -166,6 +170,7 @@ class BodySize:
     shoulders: Optional[float] = None
     chest: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_CHEST', 'trunk'))       # 'measured': card #453
     armpit: Optional[bool] = field(default_factory=lambda: {'true': True, 'false': False}.get(os.environ.get('ASSISTIVE_ARMPIT')))        # None: with the measured chest
+    wrist: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_WRIST') or 'none')       # 'measured': card #517
 
     def resolved_mass(self, gender: str) -> float:
         return float(self.mass) if self.mass is not None else DEFAULT_MASS[gender]
@@ -175,11 +180,11 @@ class BodySize:
 
     def is_default(self, gender: str) -> bool:
         return (self.resolved_mass(gender) == DEFAULT_MASS[gender] and self.radius_scale == 1.0
-                and self.height_scale == 1.0 and self.shape == 'tubes')
+                and self.height_scale == 1.0 and self.shape == 'tubes' and self.wrist == 'none')
 
     def key(self, gender: str) -> tuple:
         return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale)) + (
-            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders)) + (() if (self.chest, self.has_armpit()) == ('trunk', False) else (self.chest, self.has_armpit()))
+            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders)) + (() if (self.chest, self.has_armpit()) == ('trunk', False) else (self.chest, self.has_armpit())) + (() if self.wrist == 'none' else (self.wrist,))
 
 
 DEFAULT_SIZE = BodySize()
@@ -204,7 +209,7 @@ def params_for(gender: str, size: Optional[BodySize] = None) -> HumanParams:
         raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
     return human_params(gender, mass=size.resolved_mass(gender), radius_scale=size.radius_scale,
                         height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs,
-                        neck=size.neck, shoulders=size.shoulders, **({} if size.shape == 'tubes' or size.trunk is None else dict(chest=size.chest, armpit=size.has_armpit())))
+                        neck=size.neck, shoulders=size.shoulders, wrist=size.wrist, **({} if size.shape == 'tubes' or size.trunk is None else dict(chest=size.chest, armpit=size.has_armpit())))
 
 
 def human_spec(gender: str, size: Optional[BodySize] = None, limit_scale: float = 1.0,

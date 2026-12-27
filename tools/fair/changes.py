@@ -14,6 +14,9 @@ Sleeve on
 Sleeve off
     any        the script's hand holds the piece it went for however far that is, as in every row from before this card
     far        the simple controller's hand holds the nearest piece of the edge however far it is, as the script's
+    grip 5     PPO's hand closes on what is within 5 cm, as the script's and the copies' hands do; it learned with 8.5 cm (card 479)
+Both sleeves
+    no force   a network reads 0 where it otherwise reads the exact force of the cloth on the person, which no real robot can measure; the recorded force stays the real one (card 479)
 All
     half step  the physics in steps half as long
     a hair     every order of the robot is wrong by at most a millionth of the largest one: how much of a difference between two rows is nothing but rounding
@@ -156,6 +159,25 @@ def far():
 
 
 @contextlib.contextmanager
+def grip_5():
+    from tools.compare import copying_off, rl_off
+    with put(rl_off, 'REACH', copying_off.REACH):
+        yield
+
+
+@contextlib.contextmanager
+def no_force(task):
+    from tools.compare import rl, rl_off
+    kind = rl_off.Senses if task == 'sleeve off' else rl.Senses
+    assert task.startswith('sleeve') and 'force' not in vars(kind), 'no force: only the sleeves'
+    kind.force = property(lambda self: 0.0, lambda self, newtons: None)
+    try:
+        yield
+    finally:
+        del kind.force
+
+
+@contextlib.contextmanager
 def half_step(task):
     if task.startswith('sleeve'):
         from assistive_mujoco.envs.dressing import DressingEnv
@@ -187,6 +209,7 @@ def a_hair(task):
 def changed(task, names):
     """All these changes for one run."""
     has = {'links free': links_free, 'exact': exact, 'real up': real_arm, 'stop': stop, 'start': scenes_own_start, 'own start': own_start, 'any': any_piece, 'far': far,
+           'grip 5': grip_5, 'no force': lambda: no_force(task),
            'half step': lambda: half_step(task), 'a hair': lambda: a_hair(task)}
     with contextlib.ExitStack() as all_of:
         for n in filter(None, names):
