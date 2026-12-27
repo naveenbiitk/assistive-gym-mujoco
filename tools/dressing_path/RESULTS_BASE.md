@@ -43,7 +43,7 @@ Good runs of 51 on each body. Of the learned methods only the first of three tra
 | Panda, usual body | 10 (1.0 %) | 4 to 8 cm | 0 |
 | Panda, real sizes | 7 (0.7 %) | 4 to 8 cm | 1 |
 
-- The Panda's hand press (740338, real sizes, 21 to 30 N, its second link) is the first one seen; no used person had it.
+- The Panda's hand press (740338, real sizes, 21 to 30 N, by the second link, in one run also by the first) is the first one seen; no used person had it.
 - Ways: 62 of 102 to the front, 22 down, the rest slanting or to the side.
 - **Nearly nine in ten of the moved scenes (89 of 102) have no press over 10 N today.** The robot cannot know who will bend the arm. They are not worse off: of the 437 runs in which the robot touches nobody today, 284 are good at 15 N and 340 with the check.
 - Whose base stays: all with a Jaco who had less than 5 cm of room, and 10 of each posture, 161 scenes, 805 runs. The robot touched none of them. 120 of 120 runs came out identical with the check on. People with a Panda whose base stays were not run.
