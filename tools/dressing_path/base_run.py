@@ -2,7 +2,7 @@
 
     python -m tools.dressing_path.base_run run OUT.csv usual|real 4 JOBS.json      # each job: [method, person, skin, version]; goes on where it stopped
     python -m tools.dressing_path.base_run scan OUT.jsonl usual|real 4 740000-744999 Jaco,Panda      # only the start of everybody: whose base moves
-    python -m tools.dressing_path.base_run jobs OUT.jsonl JOBS.json Jaco      # what the test runs of them (PLAN_BASE.md)
+    python -m tools.dressing_path.base_run jobs OUT.jsonl JOBS.json      # what the test runs of them (PLAN_BASE.md)
 
 version: old (today's place), clear (the check), aside (its control: the base moved as far, for the same people, to where the least room is left), shake (today's place, every movement of the slow-down rule shaken by a
 thousandth of the largest), or text for the start, e.g. down=0.1 (the base 10 cm lower for everybody). All with card 499's slow-down rule (ASSISTIVE_LIMITS=all).
@@ -83,8 +83,14 @@ def one(job):
     return {k: ' '.join(v.split()) if isinstance(v, str) else v for k, v in r.items()}
 
 
+def reach(u, p, way):
+    from tools.dressing_path.starts import look_along
+    return [round(100 * float(x), 1) for x in look_along(u, u.sim.data.qpos[u.robot_qadr].copy(), p, way)]
+
+
 def begun(p):
-    """Only the start, with the check: what it finds and does."""
+    """Only the start, with the check: what it finds and does. For whom the base moves also, from today's place and from the new one, how far the hand falls behind the script's whole path and how near the links come
+    to the person on it (cm), both with the joints alone (``starts.look_along``): can the robot reach everything from there?"""
     from tools.compare import run, sizes, sleeve
     from tools.dressing_path.run import ROBOTS, SIX
     from tools.tuned_script.run import arm_radius
@@ -97,8 +103,15 @@ def begun(p):
         from tools.tuned_script.run import env_of
         u = env_of(r['robot'], sizes.scene(r['robot'], r['cond'], p)).unwrapped
         u.base_row = {}
-        sleeve.start(r['robot'], r['cond'], p)
+        _, way, _ = sleeve.start(r['robot'], r['cond'], p)
         r['arm_mm'] = round(1000 * arm_radius(u), 1)
+        found = dict(u.base_row)
+        if found.get('base_moved'):
+            r.update(zip(('near_new', 'behind_new'), reach(u, p, way)))
+            os.environ['ASSISTIVE_ARM'] = ''
+            _, way, _ = sleeve.start(r['robot'], r['cond'], p)
+            r.update(zip(('near_old', 'behind_old'), reach(u, p, way)))
+            u.base_row = found
     except Exception as err:                                            # noqa: BLE001
         r['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
     return dict(r, **(u.__dict__.get('base_row') or {} if u is not None else {}))
@@ -119,20 +132,21 @@ def scan(out, size, workers, people, robots):
             f.flush()
 
 
-def jobs(seen, out, robot, sample=10):
-    """Everybody whose base moves, both ways. Of those whose base stays: all who have less than 5 cm of room and the first ``sample`` of each posture as today, and every sixth of these both ways, who must come out identical."""
+def jobs(seen, out, sample=10):
+    """Everybody whose base moves, both ways. Of those with a Jaco whose base stays: all who have less than 5 cm of room and the first ``sample`` of each posture as today, and every sixth of these both ways, who must come
+    out identical."""
     from tools.dressing_path.limits_run import METHODS
     with open(seen) as f:
-        R = sorted((r for r in map(json.loads, f) if r['robot'] == robot), key=lambda r: r['person'])
+        R = sorted(map(json.loads, f), key=lambda r: r['person'])
     J, n = [], {}
     for r in R:
         M = METHODS['sleeve on', r['sizes']]
         if r.get('base_moved') or r.get('base_way') == 'none found':
             J += [[m, r['person'], 'dry', v] for m in M for v in ('old', 'clear')]
-            continue
-        k = n[r['cond']] = n.get(r['cond'], 0) + 1
-        if k <= sample or r.get('base_room', 9) < 5:
-            J += [[m, r['person'], 'dry', v] for m in M for v in (('old', 'clear') if k <= sample and k % 6 == 1 else ('old',))]
+        elif r['robot'] == 'Jaco':
+            k = n[r['cond']] = n.get(r['cond'], 0) + 1
+            if k <= sample or r.get('base_room', 9) < 5:
+                J += [[m, r['person'], 'dry', v] for m in M for v in (('old', 'clear') if k <= sample and k % 6 == 1 else ('old',))]
     with open(out, 'w') as f:
         json.dump(J, f)
     print(len(J), 'runs')
@@ -175,4 +189,4 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'scan':
         scan(sys.argv[2], sys.argv[3], int(sys.argv[4]), *sys.argv[5:7])
     else:
-        jobs(*sys.argv[2:5])
+        jobs(*sys.argv[2:4])

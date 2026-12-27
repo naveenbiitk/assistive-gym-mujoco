@@ -81,6 +81,10 @@ def main(scans, paths):
         M = [r for r in A if r.get('base_moved')]
         print('%s: %d people looked at, %d moved (%.1f %%), %d without a place, %d without a start; moved by %s cm, ways %s' % (s, len(A), len(M), 100 * len(M) / len(A), sum(r.get('base_way') == 'none found' for r in A),
               sum(bool(r['error']) for r in A), '%.0f to %.0f' % (min(r['base_moved'] for r in M), max(r['base_moved'] for r in M)) if M else '-', {w: sum(r['base_way'] == w for r in M) for w in {r['base_way'] for r in M}}))
+        M = [r for r in M if 'behind_new' in r and 'behind_old' in r]
+        if M:
+            print('   the hand falls behind the script\'s path by at most (cm), median and largest: today %.1f, %.1f; new place %.1f, %.1f; links nearest the person, median: %.1f, %.1f' % (
+                *(f([r[k] for r in M]) for k in ('behind_old', 'behind_new') for f in (np.median, max)), *(np.median([r[k] for r in M]) for k in ('near_old', 'near_new'))))
     moved = {k for k, r in S.items() if r.get('base_moved')}
     if S:
         stay = {k: v for k, v in T.items() if (k[0], k[-1]) not in moved}
