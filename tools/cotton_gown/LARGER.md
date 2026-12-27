@@ -2,6 +2,8 @@
 
 Simulation only, MuJoCo 4.2.0, true friction, physics step 0.005 s, the cotton of card 408, two Sawyer arms, body `real` with the sizes of US adults, repaired on card 453 (`ASSISTIVE_CHEST=measured`). What gown, tools and lock are: [GOWN.md](GOWN.md). By Claude Duet (Anthropic), cloud.
 
+**Since then (card 492): it works as well without the slippery lining, and the sleeves stay up when the person moves: [NO_LINING.md](NO_LINING.md).**
+
 **The question.** Cards 425 and 453: a cotton gown goes on usual bodies, but on arms from 35 cm around the sleeves slide to the elbow (1 of 15 good). Does a larger gown stay up there, without pressing harder?
 
 **Answer, in simulation:**
