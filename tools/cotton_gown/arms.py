@@ -115,7 +115,9 @@ class Model:
         J = np.vstack([self.jp, 0.2 * self.jr])
         e = np.concatenate([ep, 0.2 * er])
         e = e * min(1.0, 0.15 / max(np.linalg.norm(e), 1e-9))
-        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2 if like is None else self.way['keep'] * (like - q)
+        g = 0.08 * (0.5 * (self.lo + self.hi) - q) / (self.hi - self.lo) ** 2 if like is None or self.way.get('both') else 0.0      # both: towards the joints' middles as well as after the plan (card #405)
+        if like is not None:
+            g = g + self.way['keep'] * (like - q)
         rows, (near, worst) = self.rooms(around)
         if near < self.way['clear']:
             mujoco.mj_jac(self.m, self.d, self.jk, None, worst[0], worst[1])
