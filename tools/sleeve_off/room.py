@@ -8,7 +8,7 @@ ASSISTIVE_ROOM=arm,sleeve,start switches all three on, or some of them; without 
 
 - ``free``: sleeve off. The person lowers the arm as asked (``run.ARMS``), but only so far that ``CHAIR`` is left to the wheelchair (Duet's rule, card 516) and ``TRUNK`` between the trunk and the part of the upper arm that is in the
   sleeve. Not lowering it is tried first; if that is not enough, the arm goes up, two parts in the shoulder and one in the shoulder girdle.
-- 'start': sleeve off, real US sizes. The script that puts the sleeve on doesn't stop for the force: the person who is undressed already wears the sleeve, and how it got there is not what is counted.
+- 'start': sleeve off, real US sizes. Where the sleeve is still below the elbow at the end, the script puts it on once more and goes back only from 30 N: the person who is undressed already wears the sleeve, and how it got there is not what is counted.
 - ``width``: sleeve on and off, real US sizes. The smallest of the sleeves of card 358 whose narrow end is ``EASY`` wider all round than the arm.
 """
 import copy

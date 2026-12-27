@@ -56,10 +56,11 @@ def teller(person):
     return error_of(person)
 
 
-def put_on_new(robot, cond, told=False, by_way=False):
+def put_on_new(robot, cond, told=False, by_way=False, hold=None):
     def put_on(u, person, watch=None):
         from tools.compare import sizes, sleeve
         from tools.compare.by_way import ByWay
+        from tools.dressing_path.ring import ring_up
         from tools.dressing_path.teacher import PATHS, PathTeacher
         from tools.sleeve_off.room import wanted
         from tools.sleeve_off.run import ON
@@ -70,7 +71,7 @@ def put_on_new(robot, cond, told=False, by_way=False):
         if told and not by_way:                                         # also the rule that keeps the robot's links away goes by the told place (card 422)
             u.told_wrong = teller(person)
         u.human.before = np.array(u.human.target_angles, float)
-        later, m, trail, peak = PathTeacher(u, **PATHS[ON]), ByWay(u, person, 'wrong=0|hold=99' if wanted('start') else 'wrong=0') if by_way else script.teacher_with(u, script.HAND, way, person), [], 0.0
+        later, m, trail, peak = PathTeacher(u, **PATHS[ON]), ByWay(u, person, 'wrong=0' + ('|hold=%g' % hold if hold else '')) if by_way else script.teacher_with(u, script.HAND, way, person), [], 0.0
         later.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
         later.thread, later.room = 0.08, 0.06
         for k in range(u.EPISODE_STEPS):
@@ -82,6 +83,8 @@ def put_on_new(robot, cond, told=False, by_way=False):
             peak = max(peak, info['total_force_on_human_newtons'])
             if watch:
                 watch(u)
+        if by_way and not hold and wanted('start') and ring_up(u)[0] < 0.4:      # card 522: at a thick elbow this script goes back from every force over 8 N until its time is over; once more, and it goes back only from 30 N
+            return put_on_new(robot, cond, told, by_way, 30.0)(u, person, watch)
         return later, trail, peak, k
     return put_on
 
