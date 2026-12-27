@@ -3,7 +3,7 @@
     python -m tools.dressing_path.limits_run jobs "sleeve on" usual 692000-692199 BASE.csv JOBS.json      # what runs: PLAN_LIMITS.md; as long as BASE.csv is not there the rule as it was, then the repair
     python -m tools.dressing_path.limits_run run OUT.csv usual|real 4 JOBS.json      # each job: [task, method, person, skin, version]; goes on where it stopped
 
-version: base (the rule as it was), limits (card 472's repair in every step), needed (only in steps in which the old rule counts on a joint that cannot go so far), sham:K (the old rule, every movement it hands out
+version: base (the rule as it was), limits (card 472's repair in every step), needed (only in steps in which the old rule counts on a joint that cannot go so far), needed+chair, needed+done, needed+free, or several together (card 499), sham:K (the old rule, every movement it hands out
 shaken by 1e-3 of the largest: what vanishes by itself when anything changes).
 Beside what every row has: calls (steps in which the rule had a part of the robot within 8 cm of the person), past (those in which the old rule's answer counts on a joint that cannot go so far), press_* (steps that
 began with more than 5 N by the robot itself), and at the hardest of them who pressed whom and how far the robot was told it was.
@@ -36,9 +36,11 @@ def watch():
     rule = damper.as_written = damper.damped
 
     def damped(u, act, J, *a, **k):
-        m, d, v = u.sim.model, u.sim.data, NOW['version']
+        m, d, v = u.sim.model, u.sim.data, NOW['version'].partition('+')[0]
         low, up = damper.can_go(u, damper.SHARE * u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale())
+        os.environ['ASSISTIVE_CHAIR'], os.environ['ASSISTIVE_FREE'] = '', ''
         x = rule(u, act, J, *a, **{**k, 'limits': False})
+        os.environ['ASSISTIVE_CHAIR'], os.environ['ASSISTIVE_FREE'] = 'needed' if '+chair' in NOW['version'] else '', '0.001' if '+free1' in NOW['version'] else '0.002' if '+free' in NOW['version'] else ''
         near = x is not act
         row = [float(getattr(u, 'robot_force_newtons', 0) or 0), int(near), int(near and bool((x > up + 1e-6).any() or (x < low - 1e-6).any())), int(bool(((up < 0.05) | (low > -0.05)).any()))]
         if row[0] > 5:
@@ -65,6 +67,7 @@ def one(job):
     assert p not in run.LOCKED
     os.environ['ASSISTIVE_MORE'] = '|friction=0.65' if skin == 'moist' else ''
     os.environ['ASSISTIVE_START'] = 'way' if task == 'sleeve off' and sizes.chosen() == 'real' else ''
+    os.environ['ASSISTIVE_DONE'] = '1' if '+done' in version else ''
     watch()
     SEEN.clear()
     NOW.update(version=version, rng=np.random.default_rng([487, p, int(version.partition(':')[2] or 0)]))

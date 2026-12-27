@@ -11,12 +11,15 @@ import numpy as np
 SHARE = 0.33                                                             # of the movement that is asked for, the servos make about a third in a step
 
 
-def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False):
+def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False, chair=False):
     """The movement next to ``act`` (-1 to 1 for each joint) in which no link comes closer to the person than ``slow`` (m), and closer only by ``rate`` of what is left to that in a step.
     ``J``: the hand's position Jacobian for the arm's joints. The person is where the robot is told (``u.told_wrong``).
     ``limits``: it also knows how far each joint can still go (``_within_limits``); 'needed': only where it would otherwise count on a joint that cannot go so far, every other step stays bit by bit as it was.
-    ``ASSISTIVE_LIMITS=1`` or ``needed`` in the environment: the same for every method at once (card 487)."""
-    limits = limits or os.environ.get('ASSISTIVE_LIMITS', '')
+    ``ASSISTIVE_LIMITS=1`` or ``needed`` in the environment: the same for every method at once (card 487).
+    ``chair`` or ``ASSISTIVE_CHAIR=needed``: it also knows the person's wheelchair (``_chair``, card 499), only where its answer would take a link into it, every other step stays bit by bit as it was."""
+    limits, chair = limits or os.environ.get('ASSISTIVE_LIMITS', ''), chair or os.environ.get('ASSISTIVE_CHAIR', '')
+    free = float(os.environ.get('ASSISTIVE_FREE') or 0)                 # m: a link that all joints together cannot take away by this much in a step is left out: the rule turned the whole arm for it and took the sleeve off again (card 499)
+    u.asked_the_rule = u.iteration, slow                                # ``when_done``
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
     links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]]]          # the gripper too: when the sleeve comes off it is the one that presses most
     H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])
@@ -29,14 +32,23 @@ def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False):
             x = mujoco.mj_geomDistance(m, d, int(g), int(h), sees, seg)
             if x < sees and abs(x) > 1e-6:
                 mujoco.mj_jac(m, d, Jp, None, seg[:3], m.geom_bodyid[g])
-                A.append((seg[:3] - seg[3:]) / x @ Jp[:, dof] * step)
+                a = (seg[:3] - seg[3:]) / x @ Jp[:, dof] * step
+                if free and np.abs(a).sum() < free:
+                    continue
+                A.append(a)
                 b.append(-rate * (x - slow))
     d.geom_xpos[H] -= wrong
     if not A:
         return act
-    if limits and limits != 'needed':
-        return _within_limits(u, act, J, A, b, step)
+    beside = _chair(u, links, step) if chair else ([], [])
+
+    def round_it(x):                                                    # an answer that takes a link into the wheelchair: the same question again, with the chair in it
+        if not beside[0] or (np.array(beside[0]) @ x - beside[1]).min() > -3e-4:
+            return x
+        return _within_limits(u, act, J, [*A0, *beside[0]], [*b0, *beside[1]], step)
     A0, b0 = A, b
+    if limits and limits != 'needed':
+        return round_it(_within_limits(u, act, J, A, b, step))
     A, b, W = np.array(A), np.array(b), np.linalg.inv(J.T @ J + 0.005 * np.eye(len(act)))                # the hand's movement counts most
     G, push, x = A @ W, np.zeros(len(b)), np.clip(act, -1, 1).astype(float)
     size = np.maximum((G * A).sum(1), 1e-12)
@@ -49,8 +61,38 @@ def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False):
     if limits:
         low, up = can_go(u, step)
         if (x > up + 1e-6).any() or (x < low - 1e-6).any():
-            return _within_limits(u, act, J, A0, b0, step)
-    return x
+            return round_it(_within_limits(u, act, J, A0, b0, step))
+    return round_it(x)
+
+
+def _chair(u, links, step, sees=0.05, gap=0.005, rate=0.3):
+    """What the links may do beside the wheelchair the person sits in: come closer than ``gap`` (m) never, and only slowly before; nobody has to leave it. Without this the rule sent a link through the chair to
+    take the next one off the person's arm; the chair held it, the motors pushed with all they had, and the arm between them stayed pressed with up to 66 N. The chair does not move and the robot stands
+    beside it: where it is is known, not measured 2 cm wrong as the person is."""
+    m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
+    C = [g for g in range(m.ngeom) if m.geom_contype[g] and m.geom(g).name.startswith('furniture/wheelchair')] if 'chair_geoms' not in u.__dict__ or u.chair_geoms[0] is not m else u.chair_geoms[1]
+    u.chair_geoms, C, A, b, seg, Jp = (m, C), np.array(C, int), [], [], np.zeros(6), np.zeros((3, m.nv))
+    for g in links if len(C) else ():
+        for h in C[((d.geom_xpos[C] - d.geom_xpos[g]) ** 2).sum(1) < (m.geom_rbound[C] + m.geom_rbound[g] + sees) ** 2]:
+            x = mujoco.mj_geomDistance(m, d, int(g), int(h), sees, seg)
+            if x < sees and abs(x) > 1e-6:
+                mujoco.mj_jac(m, d, Jp, None, seg[:3], m.geom_bodyid[g])
+                a = (seg[:3] - seg[3:]) / x @ Jp[:, dof] * step
+                if np.abs(a).sum() > 1e-4:                              # a link that no joint moves
+                    A.append(a)
+                    b.append(-rate * max(x - gap, 0.0))
+    return A, b
+
+
+def when_done(u, act):
+    """A method that has the rule keeps it when it is done and stands still (card 499): the person's arm goes on moving and came to rest on the robot. ``act`` as it is while the method asks the rule by itself."""
+    asked = u.__dict__.get('asked_the_rule')
+    if asked is None or asked[0] == u.iteration or np.any(act):
+        return act
+    J = np.zeros((3, u.sim.model.nv))
+    mujoco.mj_jacSite(u.sim.model, u.sim.data, J, None, u.ee_site)
+    x = damped(u, np.zeros(len(act)), J[:, u.robot_dofadr], asked[1])
+    return np.asarray(x, np.float32)
 
 
 def can_go(u, step):
