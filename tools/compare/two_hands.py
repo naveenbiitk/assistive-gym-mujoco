@@ -7,6 +7,14 @@ Each step the network gives 7 numbers: for each hand its speed along the bed and
 2 cm from where the person is, the cloth's edge as a camera sees it, the pull on each hand, the time. What happens after letting go is the same for every method. Round 0 is plain copying; in every
 later round the network drives, the script says what it would have ordered, and the network learns from that too (DAgger). One network for the five tasks here (three places for the towel), each with
 its own scale of what it sees; ``--tasks`` with one name gives a network of its own. The rollouts need no torch: only ``--fit``'s python does.
+
+For the paper (E9): plain copying of today's scripts on the scene of the final test, only good runs, no corrections, people of its own for every training:
+
+    ASSISTIVE_FRICTION=true python -m tools.compare.two_hands --out DIR --tasks "towel chest;towel middle;towel lower legs" --script "script, repaired" --scene final --sizes usual --good --first 300 --rounds 0 --dev 0
+        --people 640000 --seed 0 --fit ~/research/envs/card215-cuda/bin/python
+    ASSISTIVE_FRICTION=true python -m tools.compare.run --task towel --scene final --methods "script, repaired;net=DIR/net_0.npz" --people 446000-446099 --out rows.csv
+
+The network keeps the name of the script it copied: its cloth, its senses and what happens after letting go are that script's in use too.
 """
 import argparse
 import importlib
@@ -80,7 +88,7 @@ class Net:
     def __init__(self, path):
         if path not in self._seen:
             self._seen.clear()
-            c = dict(np.load(path, allow_pickle=False))
+            c = {k: v.astype(np.float32) if v.dtype == np.float16 else v for k, v in np.load(path, allow_pickle=False).items()}      # kept small on disk
             self._seen[path] = c, json.loads(str(c['about']))
         self.w, self.about = self._seen[path]
         self.pairs, self.n_obs = self.about['pairs'], self.about['n_obs']
@@ -163,7 +171,7 @@ def rollout(job):
             act[:6] = np.clip(act[:6] + drift, -1, 1)
         s['eyes'].act = np.clip(act, -1, 1)
         return s['eyes'].act
-    row = run.episode(*job_of(task, cond, t, person), pilot=pilot)
+    row = run.episode(*job_of(task, cond, t, person, job.get('script', 'script')), pilot=pilot)
     ok = False
     try:
         ok = bool(run.good({**dict.fromkeys(run.FIELDS, ''), **row}, force=10.0))
@@ -173,8 +181,11 @@ def rollout(job):
                 **({k: np.array(v, np.float32) for k, v in K.items()} if job.get('teach') else {}))
 
 
-def job_of(task, cond, t, person):
-    way = t['methods']['script']
+def job_of(task, cond, t, person, script='script'):
+    """What the task's episode() wants: the script with the scene and the body of this person, as others.episode has it."""
+    from tools.compare.others import scene_text, split
+    from tools.compare.sizes import text
+    way = split(task, script, cond)[2] + scene_text(task, cond) + text(task, person) + os.environ.get('ASSISTIVE_MORE', '')
     return ((person, cond, way) if task == 'towel' else (person, way),)
 
 
@@ -183,7 +194,7 @@ def fit_main(a):
     import torch
     from torch import nn
     F, dev = torch.nn.functional, 'cuda' if torch.cuda.is_available() else 'cpu'
-    torch.manual_seed(0)
+    torch.manual_seed(a.seed)
     files = sorted(Path(a.out).glob('runs_*.npz'))
     pairs, X, Y, which, first, weight, n = a.tasks.split(';'), {}, {}, [], [], [], 0
     got = {p: ([], [], []) for p in pairs}
@@ -255,8 +266,8 @@ def fit_main(a):
                 p.lerp_(q, 1 - r)
         if done >= total - 200:
             seen.append(float(loss.detach()))
-    about = dict(pairs=pairs, n_obs=n_obs, memory=bool(a.memory), moments=n, loss=float(np.mean(seen)))
-    np.savez(a.net, about=json.dumps(about), **{k: v.cpu().numpy() for k, v in mean.state_dict().items()}, **{'mean:' + p: m for p, (m, _) in norm.items()}, **{'std:' + p: s for p, (_, s) in norm.items()})
+    about = dict(pairs=pairs, n_obs=n_obs, memory=bool(a.memory), moments=n, runs=sum(len(got[p][0]) for p in pairs), loss=float(np.mean(seen)), script=a.script, scene=a.scene, sizes=a.sizes, seed=a.seed)
+    np.savez_compressed(a.net, about=json.dumps(about), **{k: v.cpu().numpy().astype(np.float16) for k, v in mean.state_dict().items()}, **{'mean:' + p: m for p, (m, _) in norm.items()}, **{'std:' + p: s for p, (_, s) in norm.items()})
     print('learned from %d moments on %s, copied %.5f' % (n, dev, about['loss']), flush=True)
 
 
@@ -278,22 +289,26 @@ def tell(rows, pairs):
 
 def train(a):
     out, t0, pairs = Path(a.out), time.time(), a.tasks.split(';')
-    out.mkdir(parents=True)
+    assert not (out / 'net_0.npz').exists(), 'there is a finished network in ' + a.out
+    out.mkdir(parents=True, exist_ok=True)                              # a training that was stopped before it had a network writes the same files again
 
     def log(*m):
         print(time.strftime('%H:%M:%S'), *m, flush=True)
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=40) as pool:
         def go(first, each, **kw):
-            jobs = [dict(pair=p, person=first + k, noise=a.noise if k % 2 else 0.0, **kw) for k in range(each) for p in pairs]
+            jobs = [dict(pair=p, person=first + k, noise=a.noise if k % 2 else 0.0, script=a.script, **kw) for k in range(each) for p in pairs]
             return list(pool.imap_unordered(rollout, jobs))
-        rows, checks, best = go(TRAIN, a.first, teach=True, hold=4), [], -1
+        rows, checks, best = go(a.people, a.first, teach=True, hold=4), [], -1
         log('script, every second run with noise:', tell(rows, pairs))
-        keep(out / 'runs_0.npz', rows)
+        keep(out / 'runs_0.npz', [r for r in rows if r['good'] or not a.good])
         script = go(DEV, a.dev, teach=False)
         log('script on the practice people (every second with noise):', tell(script, pairs))
         for k in range(a.rounds + 1):
             net = str(out / ('net_%d.npz' % k))
-            subprocess.run([os.path.expanduser(a.fit), '-m', 'tools.compare.two_hands', '--what', 'fit', '--out', a.out, '--net', net, '--tasks', a.tasks, '--steps', str(a.steps), '--width', str(a.width), '--memory', str(a.memory)], check=True)
+            subprocess.run([os.path.expanduser(a.fit), '-m', 'tools.compare.two_hands', '--what', 'fit', '--out', a.out, '--net', net, '--tasks', a.tasks, '--steps', str(a.steps), '--width', str(a.width), '--memory', str(a.memory), '--seed', str(a.seed),
+                            '--script', a.script, '--scene', a.scene, '--sizes', a.sizes], check=True)
+            if not a.dev:                                               # the practice people are run with tools.compare.run, beside the script
+                continue
             d = tell(go(DEV, a.dev, net=net, teach=False), pairs)
             checks.append(dict(d, round=k, hours=round((time.time() - t0) / 3600, 2)))
             (out / 'checks.json').write_text(json.dumps(dict(args=vars(a), checks=checks), indent=1))
@@ -302,10 +317,10 @@ def train(a):
                 best = d['good']
                 shutil.copy(net, out / 'best.npz')
             if k < a.rounds:
-                rows = go(TRAIN + 5000 + a.more * k, a.more, net=net, teach=True, beta=0.5 ** (k + 1) if k < 4 else 0.0)
+                rows = go(a.people + 5000 + a.more * k, a.more, net=net, teach=True, beta=0.5 ** (k + 1) if k < 4 else 0.0)
                 log('round %d, the network drove with the script beside it:' % k, tell(rows, pairs))
                 keep(out / ('runs_%d.npz' % (k + 1)), rows)
-    log('done, best on the practice people %.0f %%, %.1f h' % (100 * best / (a.dev * len(pairs)), (time.time() - t0) / 3600))
+    log('done, best on the practice people %.0f %%, %.1f h' % (100 * best / max(1, a.dev * len(pairs)), (time.time() - t0) / 3600))
 
 
 def main():
@@ -324,7 +339,19 @@ def main():
     p.add_argument('--memory', type=int, default=1)
     p.add_argument('--noise', type=float, default=0.08)
     p.add_argument('--workers', type=int, default=8)
+    p.add_argument('--script', default='script', help="the script it copies: 'script', or 'script, repaired' (cards 415, 424)")
+    p.add_argument('--scene', default='', choices=('', 'final'))
+    p.add_argument('--sizes', default='usual', choices=('usual', 'real'))
+    p.add_argument('--good', action='store_true', help='learns only from good runs of the script')
+    p.add_argument('--people', type=int, default=TRAIN, help='the first person of the training')
+    p.add_argument('--seed', type=int, default=0)
     a = p.parse_args()
+    assert not (a.good and a.rounds), 'in the rounds of correction the runs that fail are the ones to learn from'
+    from tools.compare import sizes
+    for t in {x.partition(' ')[0] for x in a.tasks.split(';')}:
+        sizes.choose(t, a.sizes)
+        os.environ['ASSISTIVE_BODY'] = sizes.BODY[t] if a.scene else os.environ.get('ASSISTIVE_BODY', '')
+    os.environ['ASSISTIVE_SCENE'], os.environ['ASSISTIVE_MORE'] = a.scene, ''
     (fit_main if a.what == 'fit' else train)(a)
 
 
