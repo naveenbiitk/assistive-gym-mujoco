@@ -21,7 +21,7 @@ from tools.blanket_cover.run import people_of                                   
 from tools.thick_bodies import run as thick                                                              # noqa: E402
 
 MORE = ('above', 'beside', 'gap_go', 'gap_end', 'off_middle', 'bare_chest', 'bare_arms', 'bare_middle', 'bare_shins', 'bare_feet',
-        'gap_least', 'over_chin', 'chest')                                  # card 450
+        'gap_least', 'over_chin', 'chest', 'acted')                         # card 450; ``acted``: its path did something the old one would not (card 493)
 FIELDS = tuple(f for f in thick.FIELDS if f not in ('task', 'target', 'neck_n', 'magnet')) + MORE
 # Real hospital blankets, to the next 10 cm of the cloth's net; ``inset``: how far inside its corners the hands hold the front edge. Products and sources: RESULTS.md
 SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotton bath blanket 90 x 90 inches, 2.25 lb
@@ -34,6 +34,7 @@ SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotto
 # (``springs`` and ``retreat`` in tools/blanket_cover/scene.py)
 STAYS = 'springs=True|retreat=0.2'
 NEW = (*range(610000, 610500),)                                         # card 450's, for its one test; 587000 to 587099 and 587200 to 587279 were card 429's and are used now
+NEW_493 = range(730000, 740000)                                         # card 493's, for its one test (tools/larger_blanket/face_test.py)
 LOCKED = (*range(500000, 500300), *range(620000, 620300))
 
 
@@ -56,6 +57,7 @@ def episode(job):
     r = thick.episode(('blanket', '', body, text, seed), watch)
     r.update(way=way, chest=os.environ.get('ASSISTIVE_CHEST', 'trunk'), gap_least=seen.get('least', ''), over_chin=seen.get('over', ''))
     c = seen.get('cover')
+    r['acted'] = int(c.acted) if c is not None else 1
     if c is not None and not r['error']:
         a, V = c.area, c.sim.data.flexvert_xpos[c.ny - 1::c.ny]
         k = np.argsort(V[:, 0])
@@ -100,6 +102,7 @@ def main():
     people = people_of(a.people)
     assert not set(people) & set(LOCKED), 'locked for the final test'
     assert a.test or not set(people) & set(NEW), 'new people are for the one test'
+    assert not set(people) & set(NEW_493), 'only tools/larger_blanket/face_test.py runs these'
     assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
     done, new = set(), not os.path.exists(a.out)
     if not new:

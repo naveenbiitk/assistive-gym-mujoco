@@ -350,6 +350,7 @@ class Cover:
         self.eye = self.off if way.sees is None else shift(seed + 10 ** 6, way.sees)      # the same for the place where the edge has to stop
         self.peak = dict.fromkeys(('cloth', 'robot_person', 'robot_bed', 'robots', 'grip'), 0.0)
         self.now = self.pull = 0.0
+        self.acted = False                                               # ``springs`` or ``retreat`` changed something in this run: where not, it is the run without them, step for step (card 493)
         self.forces, self.sim.on_substep = None, self._feel
 
     def _build(self):
@@ -532,6 +533,7 @@ class Cover:
         furthest, safe, tight_n = self.stops(1.075 if w.above_body is None else high_at(head_y)) if w.springs and flat else (head_y + 0.25, np.inf, np.inf)
         end = min(head_y + 0.25, furthest) if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
         high = 1.075 if w.above_body is None else high_at(min(end, head_y))
+        self.acted = w.above_body is not None and high != high_at(head_y)      # only ``springs`` stops below the chin
         goal[:, 2] = high
         ridge = highest(head_y) > high - 0.03 or (self.low > 0 and highest(head_y) + self.low > HIGHEST - 0.03)      # a body this high over the mattress, also after the bed went down
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
@@ -550,6 +552,7 @@ class Cover:
                 v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
                 go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
                 goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
+                self.acted |= bool(w.springs and goal[:, 1].max() >= end)
                 step('carry', v if goal[0, 1] < end else 0.0)
                 if w.edge is not None and self.gap() <= w.edge + w.early:
                     goal[:, 1] = [b.tip()[1] for b in self.bases]
@@ -557,23 +560,26 @@ class Cover:
                 if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                     break
                 if self.pull > tight_n and min(b.tip()[1] for b in self.bases) > safe:
+                    self.acted = True
                     goal[:, 1] = [b.tip()[1] for b in self.bases]
                     break
             line = min(self.area.head_y + self.off[1] - (w.edge or 0.0), goal[0, 1])     # by now a camera may know better where the head is
             last, (near, enough) = line - w.retreat, NEAR[flat]
             if w.back:
                 want = near
-                for _ in range(120 if w.retreat else 60):
+                for i in range(120 if w.retreat else 60):
+                    self.acted |= i >= 60
                     goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                     step('back')
                     if max(b.tip()[1] for b in self.bases) < line + 0.02:
                         if line <= last or self.gap() >= want:
                             break
-                        line, want = max(line - 0.02, last), enough
+                        line, want, self.acted = max(line - 0.02, last), enough, True
             goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
             goal[:, 0] += np.array([-1, 1]) * w.spread
             stop, down = goal[:, 1].copy(), goal[:, 2].copy()
             if w.springs and flat and self.gap() > w.edge + 0.03 and self.chest() + self.off[2] + RESTS < high:
+                self.acted = True
                 goal[:, 2] = np.maximum(self.chest() + self.off[2] + RESTS, down)
                 far = self.area.head_y + self.eye[1] + 0.05              # an edge that rests on the chest springs to 4 cm behind the hands
                 for _ in range(60):
@@ -592,6 +598,7 @@ class Cover:
                 if tight.any():
                     goal[tight, 2] = [b.tip()[2] + 0.005 for b, x in zip(self.bases, tight) if x]
                 elif w.retreat and self.gap() < near:
+                    self.acted = True
                     goal[:, 1] = np.maximum(goal[:, 1] - 0.02, last)
                 elif w.follow:
                     goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), last if w.retreat else stop - 0.03, stop + w.follow)
