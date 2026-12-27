@@ -8,8 +8,10 @@ method goes on from it in a process of its own (fork), so nothing passes from on
 """
 import argparse
 import csv
+import fcntl
 import json
 import multiprocessing as mp
+import multiprocessing.connection
 import os
 import time
 
@@ -146,12 +148,17 @@ def people_of(text):
     return out
 
 
-def work(todo, rows, step, friction):
-    for jobs in iter(todo.get, None):
-        p = mp.get_context('fork').Process(target=person, args=(jobs, step, friction, rows.put))         # the scene's modules are loaded once, by this process
-        p.start()
-        p.join()
-        rows.put(len(jobs))
+def writes(path):
+    """A row goes straight into the file, one process at a time. (A queue between processes that fork stood still for half an hour: a lock held at the fork never opened again.)"""
+    def put(r):
+        with open(path, 'a', newline='') as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            csv.DictWriter(f, FIELDS, restval='').writerow(r)
+    return put
+
+
+def alone(jobs, step, friction, path):
+    person(jobs, step, friction, writes(path))
 
 
 def main():
@@ -174,29 +181,19 @@ def main():
             r = csv.DictReader(f)
             assert tuple(r.fieldnames or FIELDS) == FIELDS, 'other columns: another file, please'
             have = {(x['method'], int(x['person'])) for x in r}
-    ctx = mp.get_context('spawn')
-    todo, rows, n = ctx.Queue(), ctx.Queue(), 0
-    for p in people:
-        J = [j for j in jobs('sleeve off', a.methods.split(';'), [p]) if (j[3], p) not in have]
-        if J:
-            todo.put(J)
-            n += len(J)
-    for _ in range(a.workers):
-        todo.put(None)
-    W = [ctx.Process(target=work, args=(todo, rows, a.step, a.more[9:])) for _ in range(a.workers)]
-    for w in W:
-        w.start()
-    with open(a.out, 'a', newline='') as f:
-        w = csv.DictWriter(f, FIELDS, restval='')
-        if not have:
-            w.writeheader()
-        while n:
-            r = rows.get()
-            if isinstance(r, int):
-                n -= r
-            else:
-                w.writerow(r)
-                f.flush()
+    else:
+        with open(a.out, 'w', newline='') as f:
+            csv.DictWriter(f, FIELDS).writeheader()
+    todo = [J for p in people if (J := [j for j in jobs('sleeve off', a.methods.split(';'), [p]) if (j[3], p) not in have])]
+    ctx, runs = mp.get_context('spawn'), []
+    while todo or runs:
+        while todo and len(runs) < a.workers:
+            runs.append(ctx.Process(target=alone, args=(todo.pop(0), a.step, a.more[9:], a.out)))
+            runs[-1].start()
+        mp.connection.wait([r.sentinel for r in runs])
+        for r in [r for r in runs if r.exitcode is not None]:
+            assert r.exitcode == 0, 'a process ended with %s; the same command goes on' % r.exitcode
+            runs.remove(r)
 
 
 if __name__ == '__main__':
