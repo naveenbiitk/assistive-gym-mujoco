@@ -57,17 +57,20 @@ GENDERS = ('male', 'female')
 DEFAULT_MASS = {'male': 78.4, 'female': 62.5}   # config.ini [human_male] / [human_female]
 
 
-def set_inertia_from_geometry(spec: mujoco.MjSpec, masses: Dict[str, float]):
+def set_inertia_from_geometry(spec: mujoco.MjSpec, masses: Dict[str, float], weighed: Optional[Dict[str, float]] = None):
     """Give each named body of ``spec`` the given mass, with the centre of mass and inertia
     of its collision geoms as uniform solids (visual geoms do not count).
 
     MuJoCo computes the geometry part (a compile with unit density on the collision geoms);
-    the result is written as an explicit inertial, so the mass is exact in the file."""
+    the result is written as an explicit inertial, so the mass is exact in the file.
+    ``weighed``: capsules that weigh only to this length (:class:`GeomDef`)."""
     probe = spec.copy()
     for b in probe.bodies:
         b.explicitinertial = False
     for g in probe.geoms:
         g.density = 1000.0 if (g.contype or g.conaffinity) else 0.0
+        if g.name in (weighed or {}):
+            g.size, g.pos = [g.size[0], weighed[g.name] / 2.0, 0], [0, 0, -weighed[g.name] / 2.0]
     probe.compiler.inertiafromgeom = mujoco.mjtInertiaFromGeom.mjINERTIAFROMGEOM_TRUE
     model = probe.compile()
     for name, mass in masses.items():
@@ -135,7 +138,8 @@ def build_human_spec(params: HumanParams, head_collision_files: List[str], head_
     assert head_scale is not None, 'params define no head mesh'
     if meshdir is not None:
         spec.meshdir = meshdir
-    set_inertia_from_geometry(spec, {b.name: b.mass_fraction * params.mass for b in params.bodies})
+    set_inertia_from_geometry(spec, {b.name: b.mass_fraction * params.mass for b in params.bodies},
+                              {g.name: g.weighed for b in params.bodies for g in b.geoms if g.weighed is not None})
     return spec
 
 

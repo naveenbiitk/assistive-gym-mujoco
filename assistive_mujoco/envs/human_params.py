@@ -35,6 +35,7 @@ class GeomDef:
     collide: bool = True
     half: Vec3 = (0.0, 0.0, 0.0)   # half sizes of an ellipsoid
     points: Tuple[Vec3, ...] = ()  # corners of a convex hull, in the body frame
+    weighed: Optional[float] = None  # length of a capsule from the body's origin down as far as its weight goes, if it is drawn longer (card #517)
 
 
 @dataclass(frozen=True)
@@ -170,7 +171,7 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
     waist. ``armpit``: the person's own chest and neck meet the upper arm only from the armpit on (:data:`human_shape.ARMPIT`).
 
     ``wrist='measured'`` (card #517): forearm and hand of the reference touch in one point, so that cloth slips through between them. The forearm's round end then reaches
-    into the hand until the thinnest place has the girth of a measured wrist (:data:`human_shape.WRIST`)."""
+    into the hand until the thinnest place has the girth of a measured wrist (:data:`human_shape.WRIST`). Its weight stays where it was."""
     if wrist not in ('none', 'measured'):
         raise ValueError("wrist must be 'none' or 'measured', got %r" % (wrist,))
     if chest not in ('trunk', 'measured'):
@@ -231,7 +232,7 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
             BodyDef(p + '_forearm', p + '_upperarm', d['forearm_p'], 0.019, f + 7, joints=(
                 J('j_%s_elbow' % p, f + 6, _X, *arm_lim[3]),
                 J('j_%s_forearm' % p, f + 7, _Z, *arm_lim[4])),
-                geoms=(GeomDef(p + '_forearm', 'capsule', r_fa, l_in, (0, 0, -l_in / 2.0)),
+                geoms=(GeomDef(p + '_forearm', 'capsule', r_fa, l_in, (0, 0, -l_in / 2.0), weighed=l_fa),
                        GeomDef(p + '_elbow_visual', 'sphere', d['elbow_visual'], pos=(0, 0.01, 0), collide=False))),
             BodyDef(p + '_hand', p + '_forearm', d['hand_p'], 0.0065, f + 9, joints=(
                 J('j_%s_wrist_x' % p, f + 8, _X, *arm_lim[5]),

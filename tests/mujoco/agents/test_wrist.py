@@ -30,7 +30,9 @@ def test_the_thinnest_place_is_a_measured_wrist(gender, size):
         assert girth == pytest.approx(human_shape.WRIST[gender] * grown, abs=5e-4) and 0 < at < 0.02
     changed = {without.geom(g).name for g in range(without.ngeom) if not (np.array_equal(without.geom_size[g], with_one.geom_size[g]) and np.array_equal(without.geom_pos[g], with_one.geom_pos[g]))}
     assert changed == {'left_forearm', 'right_forearm'}
-    assert np.array_equal(without.body_mass, with_one.body_mass) and np.array_equal(without.body_pos, with_one.body_pos) and np.array_equal(without.jnt_range, with_one.jnt_range)
+    for name in ('body_mass', 'body_inertia', 'body_ipos', 'body_iquat'):                  # nothing weighs more, or elsewhere
+        assert np.allclose(getattr(without, name), getattr(with_one, name), rtol=0, atol=1e-12), name
+    assert np.array_equal(without.body_pos, with_one.body_pos) and np.array_equal(without.jnt_range, with_one.jnt_range)
 
 
 def test_nothing_changes_without_asking(monkeypatch):
