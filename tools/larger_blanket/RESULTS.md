@@ -45,6 +45,8 @@ Sizes and weights are the sellers'; we weighed nothing. Sizes are rounded to the
 
 ## The new mistake: the face
 
+*Later: card 450 found why and changed the path, on the repaired body: [FACE_RESULTS.md](FACE_RESULTS.md).*
+
 Over 2 % of the head was covered after letting go in 8 of 194 runs on real sizes and 3 of 160 on the usual body with the larger blanket, against 0 of 193 and 1 of 160 with today's. The most was 18 % of the head. In the one practice run we looked at closely (held 1.2 m apart) the wide cloth sagged 19 cm between the hands, caught on a bent knee, came free after the hands had stopped, and swung over the chin. We did not check that all test runs have this cause. The rule counts each of them as a miss, so they are inside the rates above.
 
 ## Marks

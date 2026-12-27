@@ -19,7 +19,7 @@ def line(v):
 def main(paths, misses):
     for path in paths:
         with open(path) as f:
-            rows = list(csv.DictReader(f))
+            rows = [dict(r, face_free=int('face' not in r['why'])) for r in csv.DictReader(f)]
         print('\n##', path, len(rows), 'rows')
         for body in dict.fromkeys(r['body'] for r in rows):
             by = {w: {r['person']: r for r in rows if (r['body'], r['way']) == (body, w)} for w in sorted({r['way'] for r in rows if r['body'] == body})}
@@ -33,7 +33,7 @@ def main(paths, misses):
                 if a in by and b in by:
                     both = by[a].keys() & by[b].keys()
                     x, y = ({k: by[w][k] for k in both} for w in (a, b))
-                    print('    %s -> %s, %d people: %s' % (a, b, len(both), '; '.join('%s %d better, %d worse, p = %.2g' % (n, *paired(x, y, k)) for k, n in (('good', '10 N'), ('good15', '15 N')))))
+                    print('    %s -> %s, %d people: %s' % (a, b, len(both), '; '.join('%s %d better, %d worse, p = %.2g' % (n, *paired(x, y, k)) for k, n in (('good', '10 N'), ('good15', '15 N'), ('face_free', 'face')))))
         if misses:
             for r in rows:
                 if not int(r['good']):
