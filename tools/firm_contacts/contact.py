@@ -5,8 +5,8 @@ ASSISTIVE_CLOTH_CONTACT: empty is today's contacts; a number is both ``dmin`` an
 MuJoCo makes a contact's stiffness from the mass it moves: at rest a cloth point of mass m that carries the force f sinks in by about f T^2 dmax (1 - d) / m, T the contact's time constant (``solref``), d its
 impedance (``solimp``). The points of a cloth are light, so they sink where the cloth is drawn over the body. With d = 0.999 in place of 0.95 the same force sinks in 50 times less.
 
-In the bib's, the blanket's and the towel's scenes MuJoCo mixes the contact's numbers half and half from the cloth's and the body's; there the cloth's numbers are given all the weight, with the mixed time constant
-kept, so that only d changes. The mattress keeps its own softness: see ``firm``.
+In the bib's, the blanket's and the towel's scenes MuJoCo mixes the contact's numbers half and half from the cloth's and the body's; there the cloth's numbers are made to count alone, with the
+mixed time constant kept, so that only d changes. The mattress keeps its own numbers, as today.
 """
 import os
 
@@ -27,11 +27,16 @@ def chosen():
 def firm(m, d):
     """Contacts of the cloth with impedance ``d``. Sleeve: the cloth's own numbers count already (priority 1)."""
     for f in range(m.nflex):
-        name = m.flex(f).name
+        name = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_FLEX, f)
         m.flex_solimp[f, :2] = d
         if name in TIMES:
             assert m.flex_priority[f] == 0
-            m.flex_solmix[f], m.flex_solref[f] = 1e6, (TIMES[name], 1.0)
+            m.flex_priority[f], m.flex_solref[f] = 1, (TIMES[name], 1.0)
+            for g in np.flatnonzero(m.geom_contype & m.flex_conaffinity[f]):
+                if m.geom_priority[g]:                                    # the mattress and a smooth tray, whose own numbers count today
+                    m.geom_priority[g] += 1
+                elif m.geom_bodyid[g]:                                    # everything else: the larger friction counts today, and that is the cloth's
+                    assert m.geom_friction[g, 0] <= m.flex_friction[f, 0] and m.geom_condim[g] <= 3, mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, int(g))
         else:
             assert m.flex_priority[f] == 1, name
 
