@@ -31,3 +31,5 @@ The one command with the methods, scenes and body of `tools/compare/final_plan.j
 - **B against C and A against D** say how much is the step and not the contact.
 - **Cloth or script:** a lower rate with firm contacts is not yet the cloth's fault, because the scripts were tuned on soft ones. For the people who get lost: which rule broke (task not done, or force), where, and whether the simple controller loses the same people.
 - A test on new people (630000 to 630299) only if a main question of the final test is left open by this.
+
+*Added on 27 December after the first 18 people of sleeve on (firm contacts, the plan's step: our script 17 to 11 of 18):* a contact in between, d = 0.99, at half the step for both sleeves. By force the sleeve sinks in 4 mm today; with 0.99 it should be about 1 mm, with firm 0.1 to 0.3. Flesh under a sleeve gives way by roughly 1 mm (by hand: 1 kPa on 2 cm of tissue of 10 to 30 kPa: 0.7 to 2 mm), so 0.99 is the nearest to a person and firm nearest to a hard dummy.
