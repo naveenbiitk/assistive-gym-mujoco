@@ -14,7 +14,8 @@ import sys
 
 import numpy as np
 
-STAGES = ((40, '446001,446013,446022,446008', ''), (14, '446003,446027,446033,446051', '0.65'), (6, '446030,446037,446044,446046,446049,446053,446055,446059', ''), (3, '446031,446034,446035,446042,446047,446056,446057,446058', '0.65'))
+STAGES = ((40, '446001,446013,446022,446008', ''), (10, '446003,446027,446033,446051', '0.65'), (4, '446030,446037,446044,446046,446049,446053,446055,446059', ''))
+NEAR = 24                                                                  # settings of the second search
 OLD = ('follows|slow=0.03', 'follows|cuff=0|slow=0.03', 'follows, both skins|slow=0.03', 'gives way, both skins|slow=0.03', 'gives way|slow=0.03')
 
 GOOD = ('follows|cuff=0|slow=0.03', 'gives way|speed=0.033|over=0.117|high=0.102|cuff=0|stiff=40.4|dead=0.63|steps=700|slow=0.03')      # of the first look
@@ -48,7 +49,7 @@ def main():
     a.add_argument('--near', action='store_true')
     a = a.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    env, ways, S = dict(os.environ, OVER_HAND_STOP='25'), [*OLD, *drawn(STAGES[0][0] - len(OLD))] if not a.near else [*GOOD, *drawn(STAGES[0][0] - len(GOOD), 517, True)], {}
+    env, ways, S = dict(os.environ, OVER_HAND_STOP='25'), [*OLD, *drawn(STAGES[0][0] - len(OLD))] if not a.near else [*GOOD, *drawn(38, 517, True)][:NEAR], {}
     for k, (n, people, friction) in enumerate(STAGES):
         ways, path = ways[:n], '%s/stage%d.csv' % (a.out, k)
         subprocess.run([sys.executable, '-W', 'ignore', '-m', 'tools.over_hand.many', '--people', people, '--methods', ';'.join(ways), '--clear', '30', '--workers', a.workers, '--out', path] + (['--more', 'friction=' + friction] if friction else []), env=env, check=True)
