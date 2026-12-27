@@ -65,3 +65,34 @@ def test_the_sleeve_fits_the_arm_that_the_scene_has(real):
     assert sizes.fitting(612007) == 1.15 and u.sleeve.CUFF_RADIUS == pytest.approx(1.15 * 0.075)
     from tools.thick_arms.hand import two_grips
     assert two_grips('PR2', sizes.scene('PR2', 'nominal', 612007)).unwrapped.sleeve_class.CUFF_RADIUS == pytest.approx(1.15 * 0.075)
+
+
+def on(robot, cond, person):
+    from tools.compare import sizes, sleeve
+    sizes.choose('sleeve on', 'real')
+    return sleeve.start(robot, cond, person)[0].unwrapped
+
+
+def test_sleeve_on_the_arm_is_held_with_room(real):
+    real.setenv('ASSISTIVE_ROOM', 'arm')
+    u = on('PR2', 'nominal', 604052)                                    # an arm of 68 mm that lies against the trunk
+    assert u.human.apart['change'] and min(np.subtract(room.Gaps(u).at({}), (room.CHAIR, room.TRUNK))) >= -0.001
+
+
+def test_sleeve_on_the_own_movement_stops_where_the_sleeve_has_room(real):
+    u = on('PR2', 'elbow bends mid-pull', 604047)                       # room at the start, none once the arm has come down
+    assert u.moves_to is None and u.asked_move == dict(shoulder_x=15, elbow=-15)
+    first, usual = u.sim.data.qpos.copy(), room.Gaps(u).at(u.asked_move)
+    assert usual[1] < 0
+    from tools.tuned_script import run as script
+    script._ENVS.clear()
+    real.setenv('ASSISTIVE_ROOM', 'arm')
+    u = on('PR2', 'elbow bends mid-pull', 604047)
+    np.testing.assert_array_equal(u.sim.data.qpos, first)               # the start had room: nothing changes there
+    assert 0 <= u.moves_to['shoulder_x'] < 15 and u.moves_to['elbow'] == -15
+    assert min(np.subtract(room.Gaps(u).at(u.moves_to), (room.CHAIR, room.TRUNK))) >= -0.001
+    u.iteration = 150
+    u.update_human_targets()
+    h = u.human
+    held = dict(zip((j.replace('j_left_', '') for j in h.live_joints), np.degrees(u.sim.data.ctrl[h.actuators] - h.target_angles)))
+    assert held['shoulder_x'] == pytest.approx(u.moves_to['shoulder_x'], abs=0.01) and held['elbow'] == pytest.approx(-15, abs=0.01)
