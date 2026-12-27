@@ -156,7 +156,9 @@ def main():
     have = set()
     if os.path.exists(a.out):
         with open(a.out) as f:
-            have = {(r['method'], int(r['person'])) for r in csv.DictReader(f)}
+            r = csv.DictReader(f)
+            assert tuple(r.fieldnames or FIELDS) == FIELDS, 'other columns: another file, please'
+            have = {(x['method'], int(x['person'])) for x in r}
     ctx = mp.get_context('spawn')
     todo, rows, n = ctx.Queue(), ctx.Queue(), 0
     for p in people:

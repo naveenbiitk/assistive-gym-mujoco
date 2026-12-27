@@ -5,6 +5,10 @@ import numpy as np
 
 from assistive_mujoco.core.sim import Simulator
 
+class TooHard(Exception):
+    """OVER_HAND_STOP=25: a practice run ends where the cloth presses with more (N); it is a miss at 10 and at 15 N either way."""
+
+
 FAR, MOST = 5.0, 1                                                         # cm from the finger tips; rings that may leave further up
 
 
@@ -32,7 +36,8 @@ class Rings:
     """After every physics step: which rings have the arm in them, and where on the arm each had it last."""
 
     def __init__(self):
-        self.u, self.trace = None, os.environ.get('OVER_HAND_TRACE')
+        self.u, self.trace, self.of = None, os.environ.get('OVER_HAND_TRACE'), {}
+        self.stop, self.tick = float(os.environ.get('OVER_HAND_STOP') or 0), 0
 
     def begin(self, u, teacher):
         n = u.sleeve.N_ALONG
@@ -55,8 +60,20 @@ class Rings:
             k = np.minimum(at[on].astype(int), len(long) - 1)
             self.last[on] = 100 * (to_tip[k] - (at[on] - k) * long[k])
         self.now = on
+        self.tick += 1
+        if self.stop and self.tick % 8 == 0 and self.pressed(sim) > self.stop:
+            raise TooHard('stopped: over %g N' % self.stop)
         if self.trace:
             self.see(sim, p, line, off)
+
+    def pressed(self, sim):
+        m, d = sim.model, sim.data
+        if id(m) not in self.of:
+            self.of[id(m)] = np.array([m.body(int(b)).name.startswith('human/') for b in m.geom_bodyid])
+        c = d.contact
+        geom = c.geom
+        k = np.flatnonzero((c.flex >= 0).any(axis=1) & (c.efc_address >= 0) & (geom >= 0).any(axis=1))
+        return float(d.efc_force[c.efc_address[k[self.of[id(m)][geom[k].max(axis=1)]]]].sum())
 
     def see(self, sim, p, line, off):
         m, d = sim.model, sim.data
