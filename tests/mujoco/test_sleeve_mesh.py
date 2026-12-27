@@ -58,3 +58,11 @@ def test_air_holds_back_what_moves_and_nothing_else():
     N = np.cross(x[T[:, 1]] - x[T[:, 0]], x[T[:, 2]] - x[T[:, 0]]) / 2
     by_hand = 0.5 * 1.2 * 1.2 * 4.0 * (np.abs(N[:, 2]) ** 3 / np.linalg.norm(N, axis=1) ** 2).sum()
     assert abs(F[:, 2].sum() / by_hand - 1) < 1e-6 and abs(F[:, 0].sum()) < 1e-3 * by_hand
+
+
+def test_a_bar_holds_every_new_point_between_the_held_ones(monkeypatch):
+    monkeypatch.setenv('ASSISTIVE_GRIP', 'bar')
+    a, b = hung(2)[1], hung(3)[1]
+    monkeypatch.delenv('ASSISTIVE_GRIP')
+    c = hung(3)[1]
+    assert (a.neq, b.neq, c.neq) == (6, 8, 4)
