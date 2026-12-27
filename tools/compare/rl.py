@@ -7,6 +7,9 @@ Started again with the same --out it goes on from the last saved state. The work
 
 Card 417: --sizes real --slow 0.03 trains on bodies as thick as US adults have them, with the rule of card 428; it is told how thick the upper arm is and feels only the cloth.
 
+Card 468: --mixed draws the skin (dry, moist or between) and the arm (usual or straighter) anew after every 12 people; the network is not told. --memory lets it also see the five
+moments before, so that it can feel how the cloth slides. --go-on-from DIR starts with the network of a finished training; what it did not see there (the memory) counts nothing at first.
+
 Nobody shows it anything. It gets what every method gets (sleeve.py) and says where the robot's hand goes, up to 6 cm ahead, ten times a second; the script's own classical layer turns this
 into the joints' speeds and keeps the links away from the person, so that one policy serves all five robots. Reward, in training only: the way the sleeve has come along the arm, less for more
 than 5 N; over 10 N the run ends with a loss, with the sleeve up it ends with a gain. In use it stands still once the sleeve is up, as the script does.
@@ -29,12 +32,23 @@ from tools.compare.sleeve import start                                          
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 from tools.tuned_script.run import HAND, teacher_with                                                    # noqa: E402
 
-FAR, UP, PEOPLE, AGAIN = 0.06, 0.65, 470000, 6
+FAR, UP, PEOPLE, AGAIN, MOIST, BEFORE = 0.06, 0.65, 470000, 6, 0.65, 5
+MOMENT = [*range(9, 18), *range(48, 51), *range(52, 55)]                 # what of a moment stays in the memory: opening, middle and usual lag seen from the hand, the order, how far, the force
 
 
 def real():
     """Real body sizes (card 417), chosen for this process and the ones it starts."""
     return os.environ.get('ASSISTIVE_SIZES') == 'real'
+
+
+def mixed(number, block):
+    """(friction of the sleeve, kind of arm) of these 12 people with --mixed, card 468: 40 % dry, 40 % moist, 20 % between; 35 % of the arms are straighter. The same in every training."""
+    from tools.compare.run import DRY
+    if not os.environ.get('ASSISTIVE_RL_MIXED'):
+        return DRY, os.environ.get('ASSISTIVE_ARM', '')
+    rng = np.random.default_rng([468, number, block])
+    which, between, arm = rng.random(), rng.uniform(DRY, MOIST), rng.random()
+    return DRY if which < 0.4 else MOIST if which < 0.8 else between, 'limits=0.5' if arm < 0.35 else ''
 
 
 def strain(f):
@@ -45,7 +59,7 @@ def strain(f):
 
 def see():
     """How many numbers it gets."""
-    return 63 if real() else 62
+    return (63 if real() else 62) + (BEFORE * len(MOMENT) if os.environ.get('ASSISTIVE_RL_MEMORY') else 0)
 
 
 def task():
@@ -59,7 +73,8 @@ def task():
 class Senses:
     """All from the robot's hand, in the room's directions: the arm as told, the sleeve, the hand's direction, how all this moved, the force, the time, which robot."""
 
-    def __init__(self, u, robot, wrong, thick=False):
+    def __init__(self, u, robot, wrong, thick=False, memory=False):
+        self.memory, self.before = memory, None                         # card 468: the last BEFORE moments, the latest first; a new person starts with an empty memory
         self.thick = thick                                              # card 417: it is told how thick the upper arm is, as the script is
         self.u, self.wrong, self.robot, self.hang, self.last, self.act, self.force = u, wrong, [float(r == robot) for r in ROBOTS], None, None, np.zeros(3), 0.0
 
@@ -81,7 +96,13 @@ class Senses:
         now = np.concatenate([*[a - ee for a in arm], opening - ee, middle - ee, self.hang, R.reshape(3, 3)[:, :2].T.ravel()])
         move = now - self.last if self.last is not None else np.zeros_like(now)
         self.last, self.ring = now, ring_up(u)[0]
-        return np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
+        x = np.concatenate([now, 10 * move, self.act, [human_params(u.gender).hand_radius, up_the_arm(u.sleeve_state), self.ring, min(self.force, 30.0) / 10, u.iteration / 300, bend(*arm) / 90], self.robot, [10 * arm_radius(u)] if self.thick else []]).astype(np.float32)
+        if not self.memory:
+            return x
+        moment = x[MOMENT]
+        self.before = [moment] * BEFORE if self.before is None else self.before
+        x, self.before = np.concatenate([x, *self.before]), [moment, *self.before[:-1]]
+        return x
 
 
 class Hand:
@@ -104,15 +125,18 @@ class SleeveOn(gym.Env):
         self.action_space, self.observation_space = gym.spaces.Box(-1, 1, (3,), np.float32), gym.spaces.Box(-np.inf, np.inf, (see(),), np.float32)
 
     def reset(self, *, seed=None, options=None):
+        from assistive_mujoco.envs.agents.sleeve import Sleeve
         for _ in range(60):
+            self.friction, arm = mixed(self.number, self.n // 12)
             person, cond, again = self.first + 1000 * self.number + self.n % 1000, SIX[(self.number // 5 + self.n // 12) % 6], 0      # another kind of arm after 12 people: building the scene takes a while
             if real():                                                  # 12 runs with one body: two people, each from the same start six times, with another measuring error each time
                 again = self.n % AGAIN
                 person -= again
             self.n += 1
-            if cond != self.cond:
+            if (cond, self.friction, arm) != self.cond:
                 self.forget()
-                self.cond = cond
+                self.cond = cond, self.friction, arm
+                Sleeve.FRICTION, os.environ['ASSISTIVE_ARM'] = self.friction, arm
             if again:
                 if self.way is None:                                    # no start was found for this person
                     continue
@@ -127,11 +151,12 @@ class SleeveOn(gym.Env):
         self.u = self.env.unwrapped
         o = self.u.sim.model.opt
         assert o.cone == 1 and o.impratio == 100, 'not the true friction'
+        assert abs(self.u.sim.model.flex_friction[self.u.sleeve.flex_id, 0] - self.friction) < 1e-9, 'not the skin that was drawn'
         self.hand = Hand(self.u, person, self.way)
         if again:
             e = np.random.default_rng([417, person, again]).normal(size=3)
             self.hand.t.wrong = np.linalg.norm(self.hand.t.wrong) * e / np.linalg.norm(e)
-        self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real())
+        self.senses = Senses(self.u, self.robot, self.hand.t.wrong, real(), bool(os.environ.get('ASSISTIVE_RL_MEMORY')))
         self.hand.t.slow, self.u.told_wrong = float(os.environ.get('ASSISTIVE_RL_SLOW') or 0) or None, self.hand.t.wrong if real() else None
         obs = self.senses.see()
         self.at, self.peak = self.along(), 0.0
@@ -177,7 +202,7 @@ class SleeveOn(gym.Env):
         self.at, up, hard = at, self.senses.ring >= UP, f > 10 or not np.isfinite(obs).all()
         over = up or hard or term or trunc
         r += 5.0 * (up and not hard) - 3.0 * hard
-        return np.nan_to_num(obs), float(r), bool(up or hard), bool((term or trunc) and not (up or hard)), dict(done=dict(good=int(up and not hard), hard=int(hard), at=at, robot=self.robot)) if over else {}
+        return np.nan_to_num(obs), float(r), bool(up or hard), bool((term or trunc) and not (up or hard)), dict(done=dict(good=int(up and not hard), hard=int(hard), at=at, robot=self.robot, case=('moist' if self.friction > 0.52 else 'dry') + (', straighter' if self.cond[2] else ''))) if over else {}
 
 
 def layers(w, seen):
@@ -225,7 +250,8 @@ class Policy:
             self._seen[path] = dict(np.load(path))
         self.w, self.hand, self.u = self._seen[path], Hand(u, person, way), u
         self.hand.t.slow = float(slow) if slow else None
-        self.senses = Senses(u, robot, self.hand.t.wrong, len(self.w['mean']) == 63)
+        n = len(self.w['mean'])
+        self.senses = Senses(u, robot, self.hand.t.wrong, n in (63, 63 + BEFORE * len(MOMENT)), n > 63)
 
     def action(self):
         x = self.senses.see()
@@ -236,6 +262,30 @@ class Policy:
 
     def felt(self, info):
         self.senses.force = float(info['cloth_force_on_human_newtons'])      # it learned with the force of the robot's arm added; the script does not get that, so neither does the network
+
+
+def go_on_from(folder, model, envs):
+    """Card 468: the new network starts as the one in the folder and does the same. The numbers that are new, the memory, get zero weights and the means of the same numbers of the moment."""
+    import io
+    import pickle
+    import zipfile
+
+    import torch
+    old = torch.load(io.BytesIO(zipfile.ZipFile(os.path.join(folder, 'last.zip')).read('policy.pth')), map_location='cpu')
+    with open(os.path.join(folder, 'last_norm.pkl'), 'rb') as f:
+        was = pickle.load(f)
+    new = model.policy.state_dict()
+    assert new.keys() == old.keys()
+    with torch.no_grad():
+        for k, v in new.items():
+            v.zero_()
+            v[tuple(slice(n) for n in old[k].shape)] = old[k]
+    n = len(envs.obs_rms.mean)
+    for k in ('mean', 'var'):
+        x = getattr(was.obs_rms, k)
+        setattr(envs.obs_rms, k, np.concatenate([x, *[x[MOMENT]] * BEFORE])[:n].copy())
+        assert len(getattr(envs.obs_rms, k)) == n
+    envs.obs_rms.count, envs.ret_rms = was.obs_rms.count, was.ret_rms
 
 
 def main():
@@ -252,10 +302,15 @@ def main():
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
+    a.add_argument('--mixed', action='store_true', help='card 468, sleeve on: skin and arm are drawn anew after every 12 people')
+    a.add_argument('--memory', action='store_true', help='card 468, sleeve on: it also sees the five moments before')
+    a.add_argument('--go-on-from', default='', help='the folder of a finished training: starts with its network and its means, not from zero')
     a = a.parse_args()
+    assert not (a.mixed or a.memory) or a.task == 'sleeve on', 'made for sleeve on'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
+    os.environ['ASSISTIVE_RL_MIXED'], os.environ['ASSISTIVE_RL_MEMORY'] = '1' if a.mixed else '', '1' if a.memory else ''
     scene, sees, does = task()
     import multiprocessing as mp
     if a.python:
@@ -357,6 +412,9 @@ def main():
             last, n = self.ends[-300:], self.num_timesteps
             row = dict(steps=n, runs=self.runs + len(self.ends), hours=round((time.time() - self.t0) / 3600, 2), good=round(np.mean([e['good'] for e in last]), 3) if last else 0, hard=round(np.mean([e['hard'] for e in last]), 3) if last else 0,
                        at=round(np.mean([e['at'] for e in last]), 3) if last else 0, spread=round(float(self.model.policy.log_std.exp().mean()), 3))
+            if a.mixed:                                                 # good runs of every kind among the last 1,500
+                kinds = {e['case'] for e in self.ends[-1500:]}
+                row['cases'] = {k: [round(float(np.mean([e['good'] for e in self.ends[-1500:] if e['case'] == k])), 3), sum(e['case'] == k for e in self.ends[-1500:])] for k in sorted(kinds)}
             with open(log, 'a') as f:
                 f.write(json.dumps(row) + '\n')
             if n >= self.saved + a.save or n + self.model.n_steps * a.workers > a.steps:
@@ -375,6 +433,8 @@ def main():
 
     model = Apart.load(last, envs, device='cpu') if again else Apart('MlpPolicy', envs, n_steps=512, batch_size=1024, n_epochs=8, learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, seed=a.seed, device='cpu',
                 policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256]), log_std_init=-0.7))
+    if a.go_on_from and not again:
+        go_on_from(a.go_on_from, model, envs)
     model.learn(a.steps - model.num_timesteps, callback=Log(), reset_num_timesteps=not again)
     print('done', a.steps, flush=True)
     envs.close()
