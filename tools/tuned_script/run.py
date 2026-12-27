@@ -300,7 +300,11 @@ def begin(robot, cond, way, person, x):
         env.unwrapped.__dict__.pop('init_robot_pose', None)
         env.reset(seed=person, options=arm)
         if room_at_base(env.unwrapped) < more['fit']:
-            other_mount(env.unwrapped, {**more, 'front': more.get('front', 0.0) + 0.05})
+            more['front'] = more.get('front', 0.0) + 0.05
+            other_mount(env.unwrapped, more)
+    if more.get('clear'):                                           # and out of the way of the arm if the person bends it further (card 505)
+        from tools.dressing_path.base import clear
+        clear(env, person, arm, more)
     if look:                                                        # the starting posture with the most room along the path, of so many others (card 350)
         from tools.dressing_path.starts import best_start
         best_start(env, person, way, x, look[0], arm)

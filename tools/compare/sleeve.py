@@ -17,6 +17,7 @@ from tools.tuned_script.run import FIELDS, HAND, WRONG, good, teacher_with
 
 START = 'look=12|fit=0.08|thick=1|keep=1|longer=100'                    # of the scene, for all; keep: thick arms get the turn at the elbow like everybody else (card 411)
 OURS = 'hand|thread=0.08|by_length=1|climb=0.04|on=0.1|ring=1|shift=0.15|room=0.08|hold=8|sway=0.03|see=0.05|ease=0.05|' + START
+CLEAR = ''                                                              # '|clear=1': the foot of a robot on the wheelchair out of the way of an arm that bends further, for every method alike (card 505, dressing_path/base.py). Not in START: sleeve off has a check of its own
 SCRIPTS = {'script': '', 'script, exact arm': '|wrong=0', 'script, no force': '|hold=99|ease=0', 'script, turns at the elbow': '|shift=0|see=0|ease=0', 'script, links free': '|room=0.001',
            'script, no longer pull': '|on=0', 'script, no sway': '|sway=0', 'script, blind to the elbow': '|see=0|ease=0'}      # the script, and what each of its parts is worth
 
@@ -111,7 +112,7 @@ def start(robot, cond, person, name='script', body_of=None):
     from tools.compare import gives_way, sizes
     gives_way.restore()
     arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
-    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else ''), person, HAND)
+    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + CLEAR + ('|' + arm if arm else ''), person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '|' + '|'.join(m for m in name.split('|')[1:] if m.split('=')[0] in ('on', 'sway')) if name.startswith('watch=') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])

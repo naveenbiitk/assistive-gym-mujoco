@@ -44,10 +44,10 @@ def postures(u, delta, shares=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0)):
     return H, some
 
 
-def room(u, arm, wrong, moved=(0.0, 0.0, 0.0), most=0.3):
-    """The smallest distance (m, negative: inside) between the robot's base with its first links, ``moved`` that far, and the arm on its way (``postures``)."""
+def room(u, arm, wrong, moved=(0.0, 0.0, 0.0), most=0.3, foot=None):
+    """The smallest distance (m, negative: inside) between the robot's base with its first links, ``moved`` that far, and the arm on its way (``postures``). ``foot``: only these parts of it."""
     m, d, seg, (H, some) = u.sim.model, u.sim.data, np.zeros(6), arm
-    G, least, now = [g for g in u.robot.mount_geoms if _touches(m, g)], most, (d.geom_xpos[H].copy(), d.geom_xmat[H].copy())
+    G, least, now = foot or [g for g in u.robot.mount_geoms if _touches(m, g)], most, (d.geom_xpos[H].copy(), d.geom_xmat[H].copy())
     for x, axes in some:
         d.geom_xpos[H], d.geom_xmat[H] = x + wrong - np.asarray(moved), axes
         least = min([least, *(mujoco.mj_geomDistance(m, d, int(g), int(h), most, seg) for g in G for h in H)])
@@ -55,10 +55,10 @@ def room(u, arm, wrong, moved=(0.0, 0.0, 0.0), most=0.3):
     return float(least)
 
 
-def places(u, arm, wrong, ways=tuple(WAYS)):
+def places(u, arm, wrong, ways=tuple(WAYS), foot=None):
     """The moves of the base that leave enough room, the smallest first, as far as the posture the robot stands in now can tell: [(m, name)]. Not into the wheelchair, and not closer to the person as they sit there."""
     m, d, seg = u.sim.model, u.sim.data, np.zeros(6)
-    G = [g for g in u.robot.mount_geoms if _touches(m, g)]
+    G = foot or [g for g in u.robot.mount_geoms if _touches(m, g)]
     body, chair = [g for g in u.human_geoms if _touches(m, g)], [g for g in u.furniture_geoms if _touches(m, g)]
 
     def near(others, move, most):
@@ -73,7 +73,7 @@ def places(u, arm, wrong, ways=tuple(WAYS)):
     for far in MOVES:
         for w in ways:
             move = far * np.array(WAYS[w])
-            if room(u, arm, wrong, move) >= ENOUGH and near(chair, move, 0.01) > 0.002 and near(body, move, ENOUGH) >= sits - 1e-6:
+            if room(u, arm, wrong, move, foot=foot) >= ENOUGH and near(chair, move, 0.01) > 0.002 and near(body, move, ENOUGH) >= sits - 1e-6:
                 some.append((float(far), w))
     return some
 
