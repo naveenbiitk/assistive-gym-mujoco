@@ -83,6 +83,9 @@ class Way:
     yields: Optional[float] = None         # while they go down: a hand that feels more pull than this, N, goes no further, and 5 mm back up; both hands stop going on towards the head (card 424)
     notch: tuple = ()                      # a cut-out for the neck in the middle of the front edge: (depth, half its width at the bottom, half its width at the mouth), m (card 424)
     clear: Optional[float] = None          # the robots stay clear of a wide body: a hand goes down only to this far (m) above what lies under it and under its arm, the bases drive further out where the body reaches over the edge, and a robot that touches the person stops (card 424)
+    springs: bool = False                  # with ``edge``, for a person on the back: the hands go no further than to where the edge would spring about to the chin if cloth that is caught on the body came free now. Where the edge then lies too low on the chest they go down until it rests on
+                                           # it, bring it on from there, go back to loosen the cloth and go down the rest (card 450)
+    retreat: float = 0.0                   # with ``edge``: when the edge lies too near to the chin (``NEAR``), the hands go on back, by at most this much (m), until it does not, and so also while they go down (card 450)
     body: Optional[tuple] = None           # thickness of arms, trunk, legs, neck and shoulders apart (tools/thick_bodies/sizes.py); None: all as ``thick``
 
 
@@ -270,6 +273,14 @@ def _settle(s, p, aside=0.0, above=0.0, arm=False):
     return r, want, float(low / heavy > 0.03) + float(np.linalg.norm(err) > ROLLED) + float(abs(side / heavy) > 0.25) + float(props), props
 
 
+# With ``springs`` (card 450), for a person on the back and hands so far (m) above the chest. When caught cloth comes free, the edge comes to lie 5 cm before hands high above the chest. In 139 practice runs without these stops they would have stopped 22 in which
+# nothing swung (9 with the edge more than 7 cm from the chin), and all 12 in which the edge swung over more than 5 % of the head
+ABOVE = (0.08, 0.12, 0.17, 0.22)
+PAST = (0.085, 0.07, 0.04, 0.005)           # the hands go at most so far (m) past the chin
+TIGHT = (4.4, 4.2, 3.8, 3.4)                # N on one hand: the cloth is caught, and the hands go no further than to
+SAFE = (0.03, 0.0, -0.03, -0.04)            # here (m past the chin)
+RESTS, TUG = 0.15, 4.6                      # hands so far (m) above the chest: the edge between them rests on it; and they bring it no further on when one feels so much, N
+NEAR = {True: (0.035, 0.06), False: (0.01, 0.015)}      # with ``retreat``: an edge nearer to the chin than the first is brought back to the second, m; on the back (True) more, because there it falls forwards by up to 3 cm when the hands go down
 ROLLED, PROPPED = math.radians(30), 0.04     # further than this from how the person should lie, m of air under the whole trunk: laid again
 TRUNK = ('chest', 'waist', 'hips', 'neck', 'right_pecs', 'left_pecs')
 
@@ -484,6 +495,16 @@ class Cover:
         k = np.argsort(V[:, 0])
         return float((self.area.chin + self.eye[1] - np.interp(self.area.chin_x + self.eye[0], V[k, 0], V[k, 1])).min())
 
+    def chest(self):
+        """The chest's highest point in the 20 cm below the head, m."""
+        a = self.area
+        return float(a.top[a.body & (np.abs(a.x[:, None] - a.middle) < 0.25) & (a.y[None, :] > a.head_y - 0.20) & (a.y[None, :] < a.head_y)].max())
+
+    def stops(self, high):
+        """For hands at this height: how far (y) they go at most, how far when they feel that the cloth is caught, and which pull says so, N."""
+        chin, over = self.area.head_y + self.eye[1], high - self.chest() - self.off[2]
+        return chin + float(np.interp(over, ABOVE, PAST)), chin + float(np.interp(over, ABOVE, SAFE)), float(np.interp(over, ABOVE, TIGHT))
+
     def run(self, watch=None, pilot=None):
         """One whole try; returns the numbers of a row. ``watch(self, phase)`` is called after every control step.
         ``pilot(self, orders)``: another method moves the hands until they let go; it gets the script's orders and gives its own, or None to let go (card 401)."""
@@ -506,8 +527,11 @@ class Cover:
                 raise RuntimeError('stopped: stuck, cloth %.0f N, robot on the bed %.0f N' % (self.peak['cloth'], self.peak['robot_bed']))
 
         head_y, highest = self.area.head_y + self.off[1], lambda y: self.area.highest(y - self.off[1]) + self.off[2]
-        end = head_y + 0.25 if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
-        high = 1.075 if w.above_body is None else float(np.clip(highest(min(end, head_y)) + w.above_body, 0.95 - self.low, HIGHEST))
+        high_at = lambda y: float(np.clip(highest(y) + w.above_body, 0.95 - self.low, HIGHEST))         # noqa: E731
+        flat = abs(self.person.roll) < 45                                # on the back; on the side the chest is as high as the hands, and the edge rests on it all the time
+        furthest, safe, tight_n = self.stops(1.075 if w.above_body is None else high_at(head_y)) if w.springs and flat else (head_y + 0.25, np.inf, np.inf)
+        end = min(head_y + 0.25, furthest) if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
+        high = 1.075 if w.above_body is None else high_at(min(end, head_y))
         goal[:, 2] = high
         ridge = highest(head_y) > high - 0.03 or (self.low > 0 and highest(head_y) + self.low > HIGHEST - 0.03)      # a body this high over the mattress, also after the bed went down
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
@@ -532,26 +556,49 @@ class Cover:
                     break
                 if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
                     break
+                if self.pull > tight_n and min(b.tip()[1] for b in self.bases) > safe:
+                    goal[:, 1] = [b.tip()[1] for b in self.bases]
+                    break
+            line = min(self.area.head_y + self.off[1] - (w.edge or 0.0), goal[0, 1])     # by now a camera may know better where the head is
+            last, (near, enough) = line - w.retreat, NEAR[flat]
             if w.back:
-                line = min(self.area.head_y + self.off[1] - w.edge, goal[0, 1])     # by now a camera may know better where the head is
-                for _ in range(60):
+                want = near
+                for _ in range(120 if w.retreat else 60):
                     goal[:, 1] = np.maximum(goal[:, 1] - 0.02, line)
                     step('back')
                     if max(b.tip()[1] for b in self.bases) < line + 0.02:
-                        break
+                        if line <= last or self.gap() >= want:
+                            break
+                        line, want = max(line - 0.02, last), enough
             goal[:, 2] = 0.99 if lay is None else MATTRESS - self.low + lay
             goal[:, 0] += np.array([-1, 1]) * w.spread
-            stop = goal[:, 1].copy()
+            stop, down = goal[:, 1].copy(), goal[:, 2].copy()
+            if w.springs and flat and self.gap() > w.edge + 0.03 and self.chest() + self.off[2] + RESTS < high:
+                goal[:, 2] = np.maximum(self.chest() + self.off[2] + RESTS, down)
+                far = self.area.head_y + self.eye[1] + 0.05              # an edge that rests on the chest springs to 4 cm behind the hands
+                for _ in range(60):
+                    goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.02, 0.01), last, np.maximum(stop, far))
+                    step('lay down')
+                    if max(abs(b.tip()[2] - goal[0, 2]) for b in self.bases) < 0.02 and (self.gap() < w.edge + 0.01 or min(b.tip()[1] for b in self.bases) > far - 0.02) or self.pull > TUG:
+                        break
+                for _ in range(40):                                     # and back, so that they do not go down with the cloth drawn tight
+                    goal[:, 1] = np.maximum(goal[:, 1] - 0.02, np.minimum(line, goal[:, 1]))
+                    step('lay down')
+                    if max(b.tip()[1] for b in self.bases) < line + 0.02:
+                        break
+                goal[:, 2] = down
             for i in range(60):
                 tight = self.pulls() > w.yields if w.yields else np.zeros(2, bool)
                 if tight.any():
                     goal[tight, 2] = [b.tip()[2] + 0.005 for b, x in zip(self.bases, tight) if x]
+                elif w.retreat and self.gap() < near:
+                    goal[:, 1] = np.maximum(goal[:, 1] - 0.02, last)
                 elif w.follow:
-                    goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), stop - 0.03, stop + w.follow)
+                    goal[:, 1] = np.clip(goal[:, 1] + np.clip(self.gap() - w.edge, -0.01, 0.01), last if w.retreat else stop - 0.03, stop + w.follow)
                 step('lay down')
                 if w.feel is not None and self.pull > w.feel:
                     goal[:, 2] = np.maximum(goal[:, 2], [b.tip()[2] for b in self.bases])
-                if i >= 14 and (tight.any() and i >= 25 or max(np.abs(b.tip() - (g if w.clear is None else [g[0], g[1], max(g[2], min(self.under(b, b.tip()) + w.clear, HIGHEST))]))[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001)):
+                if i >= 14 and (tight.any() and i >= 25 or max(np.abs(b.tip() - (g if w.clear is None else [g[0], g[1], max(g[2], min(self.under(b, b.tip()) + w.clear, HIGHEST))]))[[0, 2]].max() for b, g in zip(self.bases, goal)) < 0.015 and not (w.follow and self.gap() > w.edge + 0.005 and goal[0, 1] < stop[0] + w.follow - 0.001) and not (w.retreat and self.gap() < near and goal[0, 1] > last + 0.001)):
                     break
             while pilot is not None:                                    # the script would let go now
                 step('hold on')
