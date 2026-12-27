@@ -17,6 +17,7 @@ CORNER = 0.18                                                     # m: from the 
 HALF = 0.31                                                       # m: half the width of the front
 BACK = 0.30                                                       # m: width of each half of the back from the armpit down
 LONG = 0.90                                                       # m: shoulder to hem
+LOWER = 9                                                         # rows of points from the armpit to the hem
 SCOOP = 4                                                         # squares that the front is lower at the neck
 SIDES = ('left', 'right')
 
@@ -26,7 +27,7 @@ def make(wide=1.0, front=None, cuff=None, scoop=SCOOP, back=None):
     ``cuff``: the cuff's radius (m) by itself, ``scoop``: how many squares the front is lower at the neck (card #442); ``back``: the back halves' width by itself (card #457)."""
     base, cuff, half_front = wide * BASE, cuff or wide * CUFF, HALF * (front or wide)
     depth, half = np.pi * base, AROUND // 2                       # an armhole lying flat is half its round deep
-    z = np.concatenate([-np.linspace(0, depth, half + 1), -depth - np.linspace(0, LONG - depth, 9)[1:]])
+    z = np.concatenate([-np.linspace(0, depth, half + 1), -depth - np.linspace(0, LONG - depth, LOWER)[1:]])
     front = np.concatenate([np.linspace(0, SEAM, 5), [SEAM + 0.5 * (half_front - SEAM), half_front]])      # from the armhole to the middle
     V, T, UV, at = [], [], [], {}
 
