@@ -8,7 +8,7 @@ SHA-256 are in [FILES.txt](FILES.txt).
 | Practice, no chance tries, good at 10 N (15 N) | Training 11 | Training 12 | Training 13 |
 |---|---:|---:|---:|
 | Towel, 441000 to 441027, three places | 66 of 84 (69) | 64 of 84 (67) | 69 of 84 (72) |
-| Blanket, 441000 to 441027 and 446000 to 446021 | 34 of 50 (40) | 39 of 50 (45) | still training |
+| Blanket, 441000 to 441027 and 446000 to 446021 | 34 of 50 (40) | 39 of 50 (45) | 26 of 50 (40) |
 
 **On whom.** People 670000 to 670099, whom no card has used, once. Towel: three places on each (300 runs a method). Blanket: one run each.
 
@@ -28,7 +28,7 @@ blanket's files and practice numbers are added here before its test.
 
 A missed mark is a result. Nobody of these 100 is run again. Nobody from 500000 to 500299 or 620000 to 620299 is run.
 
-What I expect from practice: the towel meets marks 1, 3 and 4 and misses mark 2 because of the chest (15, 13 and 20 of 28 in practice). The blanket is near two thirds good (one training so far): mark 1 and perhaps 4 met, mark 2 missed.
+What I expect from practice: the towel meets marks 1, 3 and 4 and misses mark 2 because of the chest (15, 13 and 20 of 28 in practice). The blanket is near two thirds good (one training so far): mark 1 and perhaps 4 met, mark 2 missed. *(That was written before the towel's test, with one blanket training done. With all three, 27 December, before the blanket's test: 34, 39 and 26 of 50 in practice, so mark 1 is near the edge for training 13 and mark 4 will probably be missed. The marks stay as they are.)*
 
 ## What was fixed when
 
