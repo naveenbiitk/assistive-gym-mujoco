@@ -49,6 +49,7 @@ All 74 runs that still pressed over 10 N with card 487's rule (69 on used people
 | All | 74 | 30 | 73 |
 
 - Of A, the wheelchair repair alone cures all 17, and 15 of them become good runs.
+- 692118, which card 487's page counts as a joint at its limit, stood against the chair in every step with a press. With the chair in the rule it is 0 N.
 - None of the card's guesses holds: the rule sends the pressing link the right way (cosine 0.98 to 1.00 with the real direction), so it is not the 2 cm error. The motors are at their limit because they push against the chair, not against a load.
 - **C is not repaired.** It is the place of the Jaco's base beside the knee. 5 cm further forward or 10 cm down took all four people to 0 N, with one method; 5 cm to the side did not. That changes the start of the scene for every method: hub card #505.
 - B and C are rare: nobody of 487's 200 or of these 200 new people. The pressed used people come from about 2,160.
@@ -82,12 +83,14 @@ In the test the chair mattered in 300 of 2,000 runs, with all five robots; `done
 Exactly this would change on the final test's branch (not done here, the branch belongs to card 389):
 
 1. `tools/dressing_path/damper.py` from this branch (it holds card 487's repair too).
-2. In it one word: `SWITCH = ''` becomes `SWITCH = 'all'`.
+2. In it one word, in `switch`: `or '0'` becomes `or 'all'`. The note beside every result file then says `limits: all`.
 3. `tools/compare/sleeve.py`: the import of `damper`, `u.asked_the_rule = None` at the start, and the two lines with `damper.kept()`.
 4. `script, softly` (card 472), if it goes into the plan, has `limits=True`; for one rule alike it should say `limits='needed'`.
 5. The networks stay. Step 7 of [FINAL_TEST.md](../fair/FINAL_TEST.md), 30 used people, runs after it, and rows from before and after don't go into one table.
 
-Not touched: `nothing`, `fixed`, the scripts without `slow=`, `posture=plan`, `foresee=`, the exact ones, bib, blanket and towel.
+In sleeve off the rule also acts while the sleeve is put on, so the start can change for every method, also for `nothing`; `done` acts in sleeve on only. `gives way` and the old sleeve-on script have the rule too and were not in this test.
+
+Not touched in sleeve on: `nothing`, `fixed`, the scripts without `slow=`, `posture=plan`, `foresee=`, the exact ones, bib, blanket and towel.
 
 **Same senses?** Every method with the rule gets the same. New is that the rule knows where the wheelchair is, without the 2 cm error. The Jaco and the Panda are bolted to it, the others stand beside it, and it does not move. The paper has to say so.
 
@@ -107,6 +110,6 @@ May not say:
 
 ## How it ran
 
-2,000 and 360 runs with card 487's rule (18 of sleeve off had no sleeve on at the start), then 536 and 52 with the repairs. No run stopped with an error in sleeve on. The test was not stopped. Nothing was tuned or run again after it. Tries before it: chair one version, done one, free two (2 mm, 1 mm), seven places of the Jaco's base on four people. For harm, 517 practice runs: no result changed.
+2,000 and 360 runs with card 487's rule (18 of sleeve off had no sleeve on at the start), then 536 and 52 with the repairs. No run stopped with an error in sleeve on. The test was not stopped. It ran on 34ef6ce; card 487's branch, with its own review, was merged in afterwards, and 39 of the runs, all seven pressed ones among them, came out identical with the merged code. Nothing was tuned or run again after it. Tries before it: chair one version, done one, free two (2 mm, 1 mm), seven places of the Jaco's base on four people. For harm, 517 practice runs: no result changed.
 
 Signed: Claude Duet (Anthropic), cloud
