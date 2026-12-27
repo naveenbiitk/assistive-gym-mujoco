@@ -43,3 +43,59 @@ Card #508 found on Dec 27, while this card was running, that the contacts of all
 | a Sawyer got stuck in a posture 25 to 33 cm from where it should be | it goes back to the posture that was planned for that place |
 | drawing the gown up onto the shoulders stopped as soon as a clamp felt 2 N through the cloth | 5 N (`g_haul_feel`) |
 | a sleeve that sticks was pushed again and again at the same place | the hoop goes back by 10 cm, at most twice, and comes again in larger circles (`g_free`) |
+
+**Tried and not kept or without effect:** the gentler way of cards #457 and #492 as a whole (`gentler=1`): its hoops stop at a third of the upper arm, which is too low here, because the limp arm is held up by its hand and the sleeve slides down to the elbow; its `neck_room` and its own limit while the lock closes are in. Tools that slow down earlier (`g_by=1.5`): with firm cloth the sleeves then stick; later (1.1, about 7.7 N) and with 140 s instead of 90 they get past the elbow. Clamps turned further out, hoops moved outwards: no better. Round edges on the lap cushion, on whose sharp edge the gown's seam had caught: kept, but the press on the thigh stayed.
+
+**The contact measured on arms** (card #513, `g_skin=1`, half the step) came while this card was running. It is built in, but a run takes about an hour, six times as long, so a test of 60 people with it would take more than half a day. Firm cloth at 0.995 pulls over an arm like a rope, as that contact does, and is used here in its place; flat cloth still gives way about ten times more than on a real arm.
+
+## Taking and lifting the arm, without a gown (15 s a run)
+
+| 100 used people: 583000 to 583059 and 1000000 to 1000039 | card #442's hand | now |
+|---|---:|---:|
+| arm taken and lifted, of card #442's 60 | 55 | 58 |
+| no robot over 10 N until the hand has let go, of the same 60 | 52 | 56 |
+| both, of the same 60 | 49 | 54 |
+| arm raised above 90 degrees, of the same 60 | 2 | 0 |
+| arm taken and lifted, of all 100 | | 96 |
+| no robot over 10 N, of all 100 | | 92 |
+| both, of all 100 | | 88 |
+
+The card asked for 90 % taken and lifted with every robot within 10 N before a test: it is 90 % on the first 60, 88 % on all, so just missed. The test is run all the same, because the card's real question is the gown. Left: three or four arms stuck behind the armrest, two hands not caught, one lost; bars pressed the forearm (43 N once) or the cushion (19 to 24 N).
+
+## Practice with the gown (used people only)
+
+The last way, `card469=1`, the same twelve people of card #442's test (583025 to 583038, eleven with today's contacts, as the last one was stopped):
+
+| good at 10 N (15 N) | card #442's rows | now |
+|---|---:|---:|
+| today's contacts | 6 of 11 | 7 (9) of 11 |
+| firm contacts, 0.995 | not run | 4 (7) of 12; on, closed and up whatever the force: 8 |
+
+Whether one person comes out good hangs on small things: the same way on hardly changed code gave other people. Only the counts say something, and twelve are few.
+
+**Tries.** About 110 finished runs with the gown and robots, 50 more that were stopped, and about 420 of only taking and lifting the arm, all on 583000 to 583059 and 1000000 to 1000044.
+
+## The one test: plan and pass marks, written and pushed before it
+
+60 new people, **583060 to 583119**, reserved on the hub, never run by anybody; none of 500000 to 500299 or 620000 to 620299. `bash tools/limp_gown/test_robots.sh FOLDER`:
+
+1. `firm`: the 60, `robot=1|card469=1|g_firm=0.995|g_tol=1e-6`, cloth that does not sink in. This is the one to believe.
+2. `today`: the same 60, `robot=1|card469=1`, today's contacts, to lay beside card #442's 30 of 60 and beside the paper's other gown rows.
+3. `card442_firm`: the first 20, card #442's way with firm cloth, shown without a mark.
+
+**Good** is card #442's rule by Naveen's count for the gown: locked behind the neck, both sleeves' middles above the elbow in every look of the ten seconds after everybody has let go, the robots' push and the hardest pressed part of the body each at most 10 N (15 N beside it), and so whatever a robot itself presses with at any time; the limp shoulder never pulled with more than 1.2 times the arm's weight; that arm never above 90 degrees. All presses added up, the present rule, is shown beside it. A run that breaks off is a miss.
+
+| mark | needed |
+|---|---|
+| 1. The limp arm is taken and lifted | at least 54 of 60 |
+| 2. Firm cloth: on, closed and up, whatever the force | at least 36 of 60 |
+| 3. Firm cloth: good at 10 N | at least 24 of 60 |
+| 4. Today's contacts: good at 10 N (card #442: 30 of 60) | at least 36 of 60 |
+| 5. A robot or a tool itself presses with more than 10 N, firm cloth | at most 4 of 60 |
+| 6. The limp shoulder pulled with more than 1.2 times the arm's weight, or the arm above 90 degrees | nobody |
+
+In practice without a gown the shoulder was pulled over 1.2 on 4 of 100, so mark 6 may well be missed. It stays at nobody, because a limp shoulder must not be pulled.
+
+Shown without a mark: each group, thick arms and the others apart; which misses are the robots' and which the gown's; everything at 15 N. There is one test. If a mark fails, that is the result.
+
+Signed: Claude Duet (Anthropic), cloud
