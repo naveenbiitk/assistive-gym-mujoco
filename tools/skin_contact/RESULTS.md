@@ -6,12 +6,16 @@ Hub card #513. MuJoCo 4.2.0, simulation, cloud computer, 27 December 2026. Plan:
 
 ## 1. What was measured on living people
 
-Read on 27 December through a fetch tool that returns a summary of the page; the numbers that decide anything here were asked for twice. Nobody has compared them with the papers' own pages by eye yet.
+First read on 27 December through a fetch tool that returns a summary of the page. The numbers that set the contact were then checked against the originals, page by page, the same day:
+
+- **Checked, all as used here:** force and depth of all 12 places in `measured.py` (FP430, table 12, page 27, and table 13, page 29); the probe, 14 x 14 mm with 2 mm round edges (FP430, figure 5, page 11); the impact slopes (second report, table 2, page 15).
+- **Not checked:** Zheng, Mak and Lue 1999 (14.0 ± 5.0 and 58.8 ± 1.7 kPa, 0.353 N per mm, 16 to 20 mm of tissue), because the site wanted proof of a human visitor. The contact and the arm's range come from FP430 alone; this paper is the second opinion, the check of the hand calculation and the lower end of the layer's thickness.
+- **Not checked either:** the other papers in the table.
 
 | Source | People | What |
 |---|---|---|
-| Behrens and others, report FP430 of the German accident insurance (DGUV), 2019, tables 12 and 13. <https://www.dguv.de/projektdatenbank/0430/ab_18.12.2019_fp430_englisch.pdf> | 35 to 39 values a place (18 on the chest muscle); the report gives 10 or 11 people for this group and doesn't explain the difference | metal face 14 x 14 mm with a 2 mm round edge, pressed slowly until it first hurt: force and depth. Force and depth are two lists with their own medians, not pairs |
-| Final report on skin stiffness of the same institute, table 2. <https://presse.dguv.de/medien/ifa/en/fac/kollaborierende_roboter/ifa-skl_final_report.pdf> | over 100 | the same face, but as an **impact**: slope of the first part. Says itself that slow pressing gives lower slopes, so it is only a bound here |
+| Behrens and others, report FP430 of the German accident insurance (DGUV), 2019, tables 12 and 13. <https://www.dguv.de/projektdatenbank/0430/ab_18.12.2019_fp430_englisch.pdf> | 36 to 39 values a place on the limbs (18 on the chest muscle), from about a dozen people: the second report's table 1 (page 13) gives this group as 10 people with 3 repeats | metal face 14 x 14 mm with a 2 mm round edge, pressed slowly until it first hurt: force and depth. Force and depth are two lists with their own medians, not pairs |
+| Behrens and Zimmermann, final report on biomechanical corridors, 2021, table 2. <https://presse.dguv.de/medien/ifa/en/fac/kollaborierende_roboter/ifa-skl_final_report.pdf> | over 100 | the same face, but as an **impact**: slope of the first part, scaled up by the authors to a round body of 30 mm (page 12; 1.44 times for the forearm). Says itself that slow pressing gives lower slopes (page 11). Not used in any number here |
 | Zheng, Mak and Lue 1999, J Rehabil Res Dev 36(2), 71-85. <https://core.ac.uk/download/61011631.pdf> | 3 men (forearm) | flat 9 mm probe, up to 5 N: Young's modulus 14.0 ± 5.0 kPa relaxed, 58.8 ± 1.7 tense; one curve with 0.353 N per mm |
 | Zheng and Mak 1999, IEEE Trans Rehabil Eng 7(3). <https://scispace.com/pdf/effective-elastic-properties-for-lower-limb-soft-tissues-49aa7xnwo2.pdf> | 8 adults (leg) | the same probe: 10.4 to 89.2 kPa; standard deviation between people 23 to 43 % |
 | Remus and others 2024, <https://pmc.ncbi.nlm.nih.gov/articles/PMC11157078/> | 10 men (belly) | ball of 10 mm radius: 10 N at roughly 9 to 25 mm; force grows with depth to the power 1.3 to 1.7 |
@@ -33,7 +37,7 @@ A probe of 2 cm² is neither an edge nor flat cloth. `measured.py` goes over by 
 | Thigh and calf | 9 to 42 | 5 to 20 mm, middle 10 | 0.2 to 2.4 mm, middle 0.8 |
 | Chest muscle; belly | 9 to 56; 4 to 21 | 3 to 17, middle 9; 10 to 50, middle 26 | 0.1 to 1.6, middle 0.7; 0.7 to 7.6, middle 3 |
 
-The ranges hold one standard deviation between people, the layer's thickness and the way force grows with depth. Two independent sources agree on the forearm (13 to 71 and 9 to 61 kPa).
+The ranges hold one standard deviation (it mixes people with repeats on the same person), the layer's thickness and the way force grows with depth. Two independent sources agree on the forearm (13 to 71 and 9 to 61 kPa).
 
 **Assumed, not measured:** the layer's thickness at most places; that force grows with depth to the power 1.3 to 1.7 on the arm as on the belly; a layer of one material; nothing slides. Above about 200 N per m the skin stiffens and the numbers are too deep.
 
@@ -132,7 +136,7 @@ For all cloth tasks: `ASSISTIVE_CLOTH_SKIN=arm`, half the plan's step, with "sof
 |---|---|
 | Today's contact is far too soft for flat cloth | sure: a factor of hundreds against a spread of 16 |
 | One `solimp` can't fit held and free points | sure: mechanics, checked |
-| The middle value for a soft arm | fair: two sources, a factor of 2 either way |
+| The middle value for a soft arm | fair: about a dozen people in one source and 3 in the other, a factor of 2 either way |
 | Skin over bone, and above all the elbow | weak |
 | The rates in section 5 | a hint: 30 used people, scripts tuned on the soft contact |
 

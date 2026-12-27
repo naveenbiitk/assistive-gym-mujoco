@@ -18,7 +18,7 @@ from scipy.special import j1
 
 EDGE, FLAT = 100.0, 1.0                                                    # N per m; kPa
 A14 = 14 / np.sqrt(np.pi)                                                  # mm: a round face as large as the 14 x 14 mm one
-# place: kind, (force N, depth mm) at first pain (medians, DGUV FP430 tables 12 and 13), spread of the depth between people (standard deviation / mean, table 13), thickness of the soft layer (mm, low to high)
+# place: kind, (force N, depth mm) at first pain (medians, DGUV FP430 tables 12 and 13, pages 27 and 29; checked against the report), spread of the depth between people (standard deviation / mean, table 13), thickness of the soft layer (mm, low to high)
 PLACES = {
     'forearm, muscle': ('soft', 35.1, 15.2, 6.0 / 14.0, (16, 25)),
     'upper arm, side': ('soft', 30.5, 14.3, 4.8 / 15.5, (16, 38)),
