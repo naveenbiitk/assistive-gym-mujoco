@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 14:56:59 +0000",
+  "commit": "b6c826209e52714762e25668ed70cdcc30cb4460",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "blanket",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "follows, looks;script, repaired",
+  "people": "446000-446004",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
