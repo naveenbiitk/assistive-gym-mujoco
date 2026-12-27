@@ -1,6 +1,7 @@
 """Air for the sleeve (hub card #518). ASSISTIVE_AIR=1: every triangle that moves is held back along its own normal by the still air, half x density x C x area x speed^2, C = 1.2 (a flat plate across the
 stream), 1.2 kg/m^3. In MuJoCo a flex moves as in a vacuum, so the sleeve, hung up level at the start, swings under the hand like a pendulum and doesn't stop.
 ASSISTIVE_HANG=still: before the robot begins the sleeve comes to rest, 2 s under its whole weight with a brake on its points; today it falls for 1 s under half its weight and is in full swing when the robot begins.
+ASSISTIVE_HANG=0.3: as today, but the robot begins 0.3 s later, at another moment of the swing.
 """
 import os
 
@@ -36,7 +37,10 @@ def hang_still():
     """The start alone. The brake is off before the robot moves."""
     from assistive_mujoco.envs import dressing
     from assistive_mujoco.envs.agents.sleeve import Sleeve
-    if os.environ.get('ASSISTIVE_HANG') != 'still' or getattr(Sleeve, 'hangs_still', None):
+    how = os.environ.get('ASSISTIVE_HANG', '')
+    if how not in ('', '-', 'still'):
+        dressing.SETTLE_TIME = 1.0 + float(how)
+    if how != 'still' or getattr(Sleeve, 'hangs_still', None):
         return
     dressing.SETTLE_TIME, gravity = 2.0, Sleeve.set_gravity_scale
 
