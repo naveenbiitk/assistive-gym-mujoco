@@ -25,6 +25,7 @@ from assistive_mujoco.envs.human_creation import BodySize, SeatedPoser, add_huma
 from assistive_mujoco.envs.human_setups import BedSettler, human_gravcomp
 
 DT, SUBSTEPS = 0.01, 10                    # physics step; physics steps per control step (0.1 s)
+CELL = 0.1                                 # the cloth's net, m (card 510 also runs 0.05)
 CENTRE, START_Y = -0.15, -1.30             # the bed's middle line; where the front edge starts, beyond the feet
 DENSITY = 0.8 / (0.9 * 1.3)                # kg per square metre, Dot's blanket
 MATTRESS = 0.76                            # height of the mattress at the person's sides, m
@@ -78,6 +79,8 @@ class Way:
     early: float = 0.0                     # with ``follow``: the hands start to go down this much (m) before that place and bring the edge there on the way down. The cloth stays straight; else it lies in folds, and they push the edge up to 7 cm on when the hands let go
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
     bed_for: Optional[float] = None        # how far it goes down is reckoned for hands this far (m) above the body, whatever ``above_body`` says: the same bed for every method; None: for the way's own height (card 433)
+    bed_side: Optional[float] = None       # the same as bed_down for a person on the side, who lies as high as the hands can go: the cloth then passes over arm, hip and shoulder in place of hooking on them (card 510); None: bed_down
+    loosen: tuple = ()                     # for a person on the side: (N, m, times): when one hand feels more pull than this on the way, both go back by so much to loosen the cloth and then go on; after so many times they stop there and lay it down (card 510)
     only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
     in_bed: bool = False                   # the person starts above the mattress and lies in the middle of the bed; without it a very thick person can fall out of it (card 424)
     yields: Optional[float] = None         # while they go down: a hand that feels more pull than this, N, goes no further, and 5 mm back up; both hands stop going on towards the head (card 424)
@@ -342,7 +345,7 @@ def follow(task, order):
 class Cover:
     def __init__(self, seed: int, way: Way = Way()):
         self.way, self.person = way, resized(person(seed), way)
-        self.nx, self.ny = round(way.width / 0.1) + 1, round(way.length / 0.1) + 1
+        self.nx, self.ny = round(way.width / CELL) + 1, round(way.length / CELL) + 1
         self._build()
         self._stage()
         self.area = Area(self)
@@ -380,7 +383,7 @@ class Cover:
                 for g in [g for g in b.geoms if g.name.startswith('furniture/bed_collision')]:
                     g.contype &= ~CLOTH_BIT
                     b.add_geom(name=g.name.replace('bed_collision', 'cloth_bed'), type=g.type, meshname=g.meshname, pos=g.pos, quat=g.quat, group=3, contype=CLOTH_BIT, conaffinity=0, density=0)
-        kind, mass = 'type="grid" count="%d %d 1" spacing="0.1 0.1 0.1"' % (self.nx, self.ny), w.density * w.width * w.length
+        kind, mass = 'type="grid" count="%d %d 1" spacing="%g %g %g"' % (self.nx, self.ny, CELL, CELL, CELL), w.density * w.width * w.length
         self.short = np.zeros(self.nx)                                  # how much shorter each strip of the sheet is
         if w.notch:                                                     # the same net, its strips in the middle shorter: a clean edge and no thin triangles
             deep, bottom, mouth = w.notch
@@ -396,7 +399,7 @@ class Cover:
         s.attach(mujoco.MjSpec.from_string(xml), frame=s.worldbody.add_frame(), prefix='blanket/')
         tray = s.worldbody.add_body(name='tray', pos=[CENTRE, START_Y - 0.05 - w.length / 2, 0.70])
         tray.add_geom(name='tray', type=mujoco.mjtGeom.mjGEOM_BOX, size=[w.width / 2 + 0.02, w.length / 2 - 0.01, 0.035], rgba=[0.45, 0.48, 0.5, 1], contype=1 | CLOTH_BIT, conaffinity=1)
-        k = round(w.inset / 0.1)
+        k = round(w.inset / CELL)
         self.corners = [(k + 1) * self.ny - 1, (self.nx - k) * self.ny - 1]              # the held points of the front edge, at the person's right and left
         for i, (robot, v) in enumerate(zip(self.robots, self.corners)):
             e = s.add_equality(name='grip%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=robot.n(robot.end_effector_body), name2='blanket/sheet_%d' % v, active=False)
@@ -418,11 +421,12 @@ class Cover:
         lies = settle(p, size, w.in_bed)
         self.human.lie(lies, 1.0, 'none', np.zeros(0))
         self.low = 0.0
-        if w.bed_down:
+        down = w.bed_side if w.bed_side is not None and abs(p.roll) > 45 else w.bed_down
+        if down:
             sim.forward()
             top = Area(self).highest(np.inf)                             # as high as the hands have to go over it, against as high as they go
             missing = top + ((w.above_body or 0.0) if w.bed_for is None else w.bed_for) - HIGHEST
-            self.low = float(min(missing, w.bed_down)) if (top > HIGHEST - 0.03 if w.only_high else missing >= 0.05) else 0.0      # for less than 5 cm nobody moves a bed
+            self.low = float(min(missing, down)) if (top > HIGHEST - 0.03 if w.only_high else missing >= 0.05) else 0.0      # for less than 5 cm nobody moves a bed
             for b in range(1, m.nbody):
                 if m.body_parentid[b] == 0 and (m.body(b).name == 'tray' or m.body(b).name.startswith('furniture/')):
                     m.body_pos[b, 2] -= self.low
@@ -548,7 +552,18 @@ class Cover:
         try:
             for _ in range(10):
                 step('lift', drive=False)
+            again = 0
             for _ in range(400):
+                if w.loosen and not flat and self.pull > w.loosen[0] and min(b.tip()[1] for b in self.bases) > 0.0:
+                    goal[:, 1] = [b.tip()[1] for b in self.bases]
+                    if again >= w.loosen[2]:
+                        break
+                    again += 1
+                    for _ in range(round(w.loosen[1] / 0.02)):
+                        goal[:, 1] -= 0.02
+                        step('loosen')
+                    for _ in range(3):
+                        step('loosen')
                 v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
                 go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
                 goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
