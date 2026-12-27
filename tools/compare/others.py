@@ -226,8 +226,8 @@ def episode(job):
     else:
         pilot = {}
         if name.startswith('net='):                                     # a trained network moves the hands (two_hands.py), with the script's cloth and senses
-            from tools.compare.two_hands import Pilot
-            way, pilot = t['methods']['script'], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
+            from tools.compare.two_hands import Net, Pilot
+            way, pilot = split(task, Net(name[4:]).about.get('script', 'script'), cond)[2], dict(pilot=Pilot(name[4:], (task + ' ' + cond).strip()))
         r = run.episode((person, cond, way + more) if task == 'towel' else (person, way + more), **pilot)
     row = dict(arm_mm=r.get('size_mm', ''), raw=json.dumps({k: v for k, v in r.items() if v not in ('', None)}, default=float), robot=robot, cond=cond or r.get('posture') or r.get('pose') or '', method=name, person=person, error=r.get('error', ''), gender=r.get('gender', ''), up=r.get(t['share'], ''), peak_n=r.get(t['force'], ''),
                cloth_n=r.get('off_cloth_n', r.get('cloth_n', '')), robot_n=r.get('off_robot_n', r.get('robot_person_n', '')))

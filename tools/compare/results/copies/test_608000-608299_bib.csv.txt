@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 00:30:05 -0500",
+  "commit": "b5a940c65f1c71574767891eafbef9df256f715c",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "bib",
+  "sizes": "usual",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired;net=/home/naveenb/research/data/card401/paper/usual/bib_0/net_0.npz;net=/home/naveenb/research/data/card401/paper/usual/bib_1/net_0.npz;net=/home/naveenb/research/data/card401/paper/usual/bib_2/net_0.npz",
+  "people": "608000-608299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
