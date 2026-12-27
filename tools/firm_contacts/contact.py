@@ -7,6 +7,8 @@ impedance (``solimp``). The points of a cloth are light, so they sink where the 
 
 In the bib's, the blanket's and the towel's scenes MuJoCo mixes the contact's numbers half and half from the cloth's and the body's; there the cloth's numbers are made to count alone, with the
 mixed time constant kept, so that only d changes. The mattress keeps its own numbers, as today.
+
+The variable counts only where ``install()`` was called: tools.firm_contacts.run and .through do it. tools.compare.run doesn't, and then the variable does nothing.
 """
 import os
 

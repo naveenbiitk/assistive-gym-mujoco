@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 11:25:45 +0000",
+  "commit": "f9b490c33eb77fc30e9e7b99c8b6b1ce09035282",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "bib",
+  "sizes": "usual",
+  "step": "0.0025",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "follows;script, repaired",
+  "people": "446000-446029",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

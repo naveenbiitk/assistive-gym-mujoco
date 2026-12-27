@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 15:34:48 +0000",
+  "commit": "b6c826209e52714762e25668ed70cdcc30cb4460",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "usual",
+  "step": "0.00125",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "way, by the elbow;follows|slow=0.03",
+  "people": "446001-446010",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

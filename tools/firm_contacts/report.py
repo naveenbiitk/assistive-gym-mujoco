@@ -94,8 +94,9 @@ def main():
         r.setdefault('raw', '')
     for m in sorted({k[0] for k in firm}):
         line({k: r for k, r in today.items() if k[0] == m}, {k: r for k, r in firm.items() if k[0] == m}, m)
+    half = {short(r): r for r in rows('todaysmall_sleeve_on') if 'ppo' in r['method']}
     for task, script in (('sleeve_on', 'way, by the elbow'), ('sleeve_off', 'script|slow=0.03')):
-        for name, nets, cell in (('today', today, 'today'), ('firm', firm, 'firmsmall'), ('like an arm', arm, 'arm')):
+        for name, nets, cell in (('today', today, 'today'), ('today, half the step', half, 'todaysmall'), ('firm', firm, 'firmsmall'), ('like an arm', arm, 'arm')):
             S = {r['person']: int(r['good']) for r in rows('%s_%s' % (cell, task)) if r['method'] == script}
             P = [p for p in S if all(('%s_ppo%d' % (task, i), '', p) in nets for i in range(3))]
             by = [3 * S[p] - sum(int(nets['%s_ppo%d' % (task, i), '', p]['good']) for i in range(3)) for p in P]
@@ -116,6 +117,20 @@ def main():
         print('  %-46s n %2d | good %d (15 N %d) | five or more rings lost it above 5 cm: %d, above 12 cm: %d, any ring above 12 cm: %d | good and over the hand (12 cm): %d (15 N %d)' % (
             m.replace('tools/compare/policies/', '')[:46], len(S), sum(int(r['good']) for r in S), sum(int(r['good15']) for r in S), len(S) - len(ok), sum(far(r, 12) >= 5 for r in S), sum(far(r, 12) > 0 for r in S),
             sum(int(r['good']) and not far(r, 12) for r in S), sum(int(r['good15']) and not far(r, 12) for r in S)))
+    print('\nsleeve off: good and over the hand (at most one ring lost more than 5 cm from the finger tips)')
+    for name, files in (('today', ('through_main', 'through_ppo')), ('today, half the step', ('through_todaysmall',)), ('firm, half the step', ('through_firmsmall',))):
+        T, D = [r for f in files for r in rows(f) if r['method'] in ('follows|slow=0.03', 'script|slow=0.03') or 'ppo' in r['method']], {}
+        for r in T:
+            D.setdefault(r['method'].split('/')[-1], {})[r['person']] = r
+        over = lambda r: int(r['good']) * (sum(q not in ('on', '-') and float(q) > 5 for q in r['left_at_cm'].split()) <= 1)      # noqa: E731
+        for m, d in D.items():
+            print('  %-21s %-32s n %2d | good %2d (15 N %2d) | good and over the hand %2d' % (name, m, len(d), sum(int(r['good']) for r in d.values()), sum(int(r['good15']) for r in d.values()), sum(map(over, d.values()))))
+        nets, S = [D[m] for m in D if 'ppo' in m], D.get('script|slow=0.03', {})
+        P = [p for p in S if nets and all(p in d for d in nets)]
+        for what, g in (('good', lambda r: int(r['good'])), ('good and over the hand', over)):
+            by = [len(nets) * g(S[p]) - sum(g(d[p]) for d in nets) for p in P]
+            if P:
+                print('  %-21s script against PPO, %s: n %d, %d and %.1f, p %.2g' % (name, what, len(P), sum(g(S[p]) for p in P), sum(g(S[p]) for p in P) - sum(by) / len(nets), chance(by)))
     print('\nsleeve on: rings that got the arm above the hand')
     T = rows('through_on')
     for m in dict.fromkeys(r['method'] for r in T):

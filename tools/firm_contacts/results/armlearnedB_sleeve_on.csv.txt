@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 16:10:58 +0000",
+  "commit": "41413f23511c3b306bf1651cbfed1a3b1ed9566e",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "usual",
+  "step": "0.0025",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03;rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03;rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03;copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03;diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03",
+  "people": "446022-446029",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
