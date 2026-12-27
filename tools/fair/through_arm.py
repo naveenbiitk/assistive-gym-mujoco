@@ -2,11 +2,16 @@
 
     ASSISTIVE_FRICTION=true python -m tools.fair.through_arm --task "sleeve on" --people 604000-604099 --methods "way, by the elbow" --workers 8 --out rows.csv
 
+ASSISTIVE_CLOTH_SKIN=arm: with the contact that gives way like a person (tools/skin_contact/skin.py, card 513); then --step 0.0025.
 Real US sizes: ASSISTIVE_SIZES=real ASSISTIVE_BODY=real ASSISTIVE_CHEST=measured, and ASSISTIVE_START=way for sleeve off. Used people only: it refuses the locked ones.
 """
 import numpy as np
 
 from tools.firm_contacts import through as count
+from tools.skin_contact import skin
+from tools.skin_contact.meter import install
+
+install()                                                                 # does nothing to a scene unless ASSISTIVE_CLOTH_SKIN is set
 
 
 def through(loop, line):
@@ -26,7 +31,15 @@ def through(loop, line):
     return net, at
 
 
-count.through = through
+inner = count.one
+
+
+def one(job):
+    r = inner(job)
+    return dict(r, contact='skin, ' + skin.chosen()) if skin.chosen() else r
+
+
+count.through, count.one = through, one
 
 if __name__ == '__main__':
     count.main()
