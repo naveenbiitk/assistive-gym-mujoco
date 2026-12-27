@@ -5,13 +5,15 @@ lock meet behind the neck. Only when the lock has caught do the grippers open, a
 
 What it knows: the person's joints, all wrong by the same 2 cm, how thick the arm is (a tape measure), where its own tools are, and how hard cloth and tool press.
 """
+import os
+
 import mujoco
 import numpy as np
 
 from assistive_mujoco.envs.human_creation import body_name
 from tools.cotton_gown.counts import Counts
 from tools.cotton_gown.pattern import AROUND, BASE, HALF
-from tools.cotton_gown.people import arm_radius, at_rest, scene_of, size_for
+from tools.cotton_gown.people import THIN, arm_radius, at_rest, scene_of, size_for
 from tools.cotton_gown.scene import APART, OUT, OVER, PITCH, SIDES, UNDER, UP, frame_of, opened
 from tools.gown.scene import Arm, up_the_arm
 from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
@@ -19,7 +21,7 @@ from tools.gown.lock import CATCH, GRAMS, HOLD, TIP
 V = dict(pose='level', wrong=0.02, start=0.22, side=0.30, near=0.05, before_feet=0.35, yaw=0.8, into=0.07, speed=0.09, rise=0.03, aside=0.5, inwards=0.1, inner=0.02, end=-0.015, entry=0.045, gap=0.003, back_turn=0.2, before=0.07, turn=0.11, soft=5.0, hard=9.0, together=0.05, lead=0.08, vmax=0.25, wmax=1.0,
          tab=0.0, back=0.075, high=0.115, vlock=0.10, tie=90.0, limit=60.0, patience=3.0, clear=0.012, give=0.4, side_out=0.30, door=0.6, vout=0.06, after=10.0, magnet=HOLD, fabric='cotton', wide=0.0, front=0.0, lock=1.0, hoop=1.0, stir=0.007, stir_hz=1.2, stir_lock=0.0, elbow=0.5,
          turns=0.0, bite=0.06, inch=0.04, slow=0.6, tries=12, freeze=1.0, relax=0.03, loose=0.12, more_back=0.015, follow=0.0, follow_most=0.03, hangs=3.2, fine=2, even=0.002, even_most=0.04, room=0.0, over_shoulder=0.035, above=0.03, lean=0.4, further=0.4, less=1.5, unhoop=0.15, least=0.12, yield_=0.002, notch_after=1.2, draw_back=0.0, lift=0.0, raised=0.1, out=1.3, reflex=0.03, vout_near=0.05, stir_to=0.12, spread=0.0, spread_most=0.45, elastic=2.0, slack=0.5, lead_hands=0.3, stuck=2.0, again=3, undo=0.05, stir_again=0.015, enough=0.5, less_again=1.0, limp=0.25, quick=1.0, wout=0.4, taut=0.8, then_turns=1.0,
-         rear=0.0, lining=0.0, by=0.0, haul=0.0, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_feel=2.0, haul_off=0.02, wind_in=0, exit=0, exit_up=0.05, aside_out=0.40, ribbon=0.0, slip=1.5, rest=0.03, shun=0.0, upto=0.0, by_lock=0.0, cuff=0.0, large=0.0, neck_room=0.0, gentle=0.0, neck_least=0.0, come=0.0, neck_push=0.0)
+         rear=0.0, lining=0.0, by=0.0, haul=0.0, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_feel=2.0, haul_off=0.02, wind_in=0, exit=0, exit_up=0.05, aside_out=0.40, ribbon=0.0, slip=1.5, rest=0.03, shun=0.0, upto=0.0, by_lock=0.0, cuff=0.0, large=0.0, neck_room=0.0, gentle=0.0, neck_least=0.0, come=0.0, neck_push=0.0, rule=0.0)
 # from ``rear`` on: card #457, all off by default, so that cards #425 and #453 can be repeated. rear: times the usual width of the back halves, 0: as wide; cuff: the cuff's radius (m), 0: 7.5 cm times ``wide``; lining: friction of the sleeves' inside on skin, 0: as the gown. The others are card #442's: by: what the tools slow down and stop for, 0: all presses on the person added up, which no sensor on a robot can feel, else what force sensors in the robots' wrists feel of it (counts.py), times this;
 # haul: once the lock has caught, the clamps, which still hold the shoulder seams, draw the gown up onto the shoulders until their ends are this near (m) to the lock; haul_lean: rad that the hoops lean further for that; haul_hard, haul_s: N at which it stops, s that it goes on without getting further; haul_feel: N with which a tool may press through the gown before it goes back; haul_off: m that the clamps' ends move back and aside meanwhile, away from the back of the head;
 # wind_in: how many of the ten pieces of each hoop, from its lower end up, wind back into the box on the stem once the armhole is free; exit: 1: the tools leave off the shoulder and up (exit_up, m), away from neck and chin, then ``aside_out`` m aside, for a hoop whose lower half is wound in; ribbon: N with which small reels wind the lock's tabs in once it has caught, down to ``rest`` m, and give out again above ``slip`` N, in place of the elastic; shun: N with which a tool itself may touch the person: on the way up the hoop goes back 1 cm, moves away from where it touches, and its way ends there; while the lock closes both tips go back, and the place where they meet moves away (card #457), 0: it only slows down as for any press; upto: share of the upper arm at which the way up ends, 0: at the shoulder; closing the lock draws the gown further up; by_lock: as ``by``, while the lock closes: a gown drawn tight squeezes a thick upper arm with more than the robots feel; 0: as ``by``; neck_room: m kept free between each clamp, where it really is, and the neck, where it was told that it is: nearer than that, the hoop's end moves away and the tips go at a third of their speed (card #457); neck_push: m, at most so far, 0: 8 cm; neck_least: m, notches with which a clamp would come nearer than this to the neck's skin are not tried; come: share of a tip's miss, each 0.1 s, by which the place where both tips meet comes to where that tip can get, at most 6 cm: a robot that has to keep clear of the person cannot always reach it (card #457); gentle: how many times earlier the tools slow down and stop while a hand passes through its sleeve, 0: as elsewhere: a hand in the folds is pressed with more than the robots feel (card #442); large: 1: the gentler way (GENTLE), and the larger gown for thick arms (people.LARGE); 2: the gentler way with card #425's gowns
@@ -34,6 +36,7 @@ V = dict(pose='level', wrong=0.02, start=0.22, side=0.30, near=0.05, before_feet
 # elbow to this far after it; soft, hard: N, slower from here on, standing still there; together: m that one side may be ahead; lead: m that the left hoop goes ahead of the right one, so that the two hands and the two elbows do not press at the same time; tab: m, length of each tab of the lock up to the pair of magnets that is used, 0: the tightest of ``NOTCHES`` that closes gently; back, high: where the tips meet, behind the neck's skin and above its joint; clear: m between
 # clamp and person; door: rad that the hoop swings out from under the arm; side_out: m that the tools go aside when they leave; wide, front: times the usual armhole and front, 0: by the arm's thickness; lock: 0: nothing closes behind the neck; hoop: 0: only the clamp along the shoulder holds the gown, as in card #407
 
+# rule: 1: the way goes by the arm (card #492): card #425's way and gown up to 31 cm around, from there on the gentler way without the lining
 GENTLE = dict(by=1.3, by_lock=1.8, lining=0.2, wind_in=4, exit=1, ribbon=1.0, shun=1.0, enough=0.33, upto=0.35, yield_=0.004, room=0.02, neck_room=0.035, come=0.1, neck_push=0.03)      # card #457: from card #442's limp-arm gown, and a way up that ends before the hoop meets the chest
 
 
@@ -78,10 +81,13 @@ class Dresser:
 
     def __init__(self, person, kind='usual', watch=None, **v):
         assert not set(v) - set(V), v
+        from tools.hoop_off.people import gender
+        self.asked = dict(v)
+        if v.get('rule') and arm_radius(person, kind, gender(person)) > THIN:
+            v = {**dict(large=1, lining=0.0), **v}
         self.v = v = {**V, **(GENTLE if v.get('large') else {}), **v}
         self.person, self.kind, self.watch = person, kind, watch
         from gymnasium.utils import seeding
-        from tools.hoop_off.people import gender
         self.gender = gender(person)
         self.arm_r = arm_radius(person, kind, self.gender)
         self.wide = v['wide'] or size_for(self.arm_r, v['large'] == 1)
@@ -730,6 +736,19 @@ class Dresser:
             self.step()
             low = [min(a, up_the_arm(self.env, s)) for a, s in zip(low, SIDES)]
         self.row.update(low_l=low[0], low_r=low[1], after_l=up_the_arm(self.env, 'left'), after_r=up_the_arm(self.env, 'right'), hem_l=up_the_arm(self.env, 'left', 'armhole'), hem_r=up_the_arm(self.env, 'right', 'armhole'))
+        if os.environ.get('ENDS'):
+            self.keep(os.environ['ENDS'])
+
+    def keep(self, folder):
+        """Where person and gown are now, for the movements that follow (moves.py, card #492)."""
+        m, d, v, k = self.m, self.d, self.v, self.g.neck
+        j = [i for i in range(m.njnt) if m.joint(i).name.startswith('human/')]
+        b = [i for i in range(m.nbody) if m.body(i).name.startswith('human/')]
+        name = '%d_%s_%s.npz' % (self.person, self.kind, '_'.join('%s%s' % x for x in sorted(self.asked.items())) or 'as_it_stands')
+        np.savez_compressed(os.path.join(folder, name), person=self.person, kind=self.kind, gender=self.gender, pose=v['pose'], wide=self.wide, front=self.front, rear=v['rear'], lining=v['lining'], cuff=v['cuff'], fabric=v['fabric'], fine=v['fine'],
+                            joints=[m.joint(i).name for i in j], q=[d.qpos[m.jnt_qposadr[i]] for i in j], bodies=[m.body(i).name for i in b], pos=d.xpos[b], quat=d.xquat[b], cloth=d.qpos[self.g.qadr], cloth_v=d.qvel[self.g.dofadr], caught=self.caught, gave=self.gave,
+                            neck_range=m.tendon_range[k], neck_spring=m.tendon_lengthspring[k], neck_stiffness=m.tendon_stiffness[k].flat[0], neck_damping=m.tendon_damping[k].flat[0], longest=getattr(self, 'longest', 0.0), magnet=v['magnet'], ribbon=v['ribbon'], slip=v['slip'], least=v['rest'],
+                            solver=int(m.opt.solver), iterations=m.opt.iterations, tremor=np.asarray(self.env.human.tremors), live=list(self.env.human.live_joints), impairment=self.env.impairment, arm_r=self.arm_r)
 
     def run(self):
         self.dress()
