@@ -4,7 +4,7 @@
 
 Until the robot begins to take the sleeve off, a run is the same for every method: the sleeve goes on, the robot goes back, the person moves the arm. That is about half of a run's time. Here every person's start is made once, and every
 method goes on from it in a process of its own (fork), so nothing passes from one method to the next. The rows are those of tools/over_hand/run.py (``--check`` compares).
-``--clear 30``: the person holds the arm at least so many mm over the wheelchair's armrest (``lifted``); without it the low arms lie on it. Goes on where it stopped. ``--more friction=0.65``: moist skin.
+``--clear 30``: the person holds the arm at least so many mm over the wheelchair's armrest (``lifted``); without it the low arms lie on it. Goes on where it stopped. ``--more friction=0.65``: moist skin. ASSISTIVE_WRIST=measured: the wrist of card #517.
 """
 import argparse
 import csv
@@ -19,7 +19,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.over_hand import run                                            # noqa: E402
 
-FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'clear', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
+FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'clear', 'wrist', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
 
 
 def chair(u):
@@ -89,6 +89,8 @@ def begin(job):
         u.stand.back()
     least = os.environ.get('OVER_HAND_CLEAR')
     change, now, first = lifted(u, arm, person, float(least or -1000))
+    if float(os.environ.get('OVER_HAND_ONLY') or 1e9) <= first:
+        return False                                                       # room enough: this person is the same in both scenes
     off.ARMS[arm] = change                                                 # this process does nobody else
     row.update(room_mm=round(now, 1), room_as_asked_mm=round(first, 1), shoulder_x=change.get('shoulder_x', 0.0))
     t = off.ready(u, arm, person, row)
@@ -111,14 +113,15 @@ def person(jobs, step, friction, put):
     os.environ['ASSISTIVE_MORE'] = '|friction=' + friction if friction else ''
     t0, bad = time.time(), ''
     try:
-        begin(jobs[0])
+        if begin(jobs[0]) is False:
+            return
     except Exception as x:                                                 # noqa: BLE001
         bad = '%s: %s' % (type(x).__name__, str(x)[:100])
     first = time.time() - t0
     for j in jobs:
         a, b = mp.Pipe(False)
         if bad:
-            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, error=bad, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR']))
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, error=bad, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], wrist=os.environ.get('ASSISTIVE_WRIST', '')))
             continue
         pid = os.fork()
         if not pid:
@@ -126,17 +129,17 @@ def person(jobs, step, friction, put):
             try:
                 r = run.one(j)
                 raw = json.loads(r['raw'])
-                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction, 'clear': os.environ['OVER_HAND_CLEAR'],
+                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction, 'clear': os.environ['OVER_HAND_CLEAR'], 'wrist': os.environ.get('ASSISTIVE_WRIST', ''),
                         'seconds': round(time.time() - t1 + first / len(jobs)), 'raw': r['raw']})
             except BaseException as x:                                     # noqa: BLE001
-                b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], error='%s: %s' % (type(x).__name__, str(x)[:100])))
+                b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], wrist=os.environ.get('ASSISTIVE_WRIST', ''), error='%s: %s' % (type(x).__name__, str(x)[:100])))
             finally:
                 os._exit(0)
         b.close()
         try:
             put(a.recv())
         except EOFError:
-            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], error='the process ended'))
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], wrist=os.environ.get('ASSISTIVE_WRIST', ''), error='the process ended'))
         os.waitpid(pid, 0)
 
 
@@ -169,8 +172,9 @@ def main():
     a.add_argument('--step', default='0.0025')
     a.add_argument('--more', default='')
     a.add_argument('--clear', default='')
+    a.add_argument('--only', default='', help='a number of mm: only the people with less room than this in the posture as asked')
     a = a.parse_args()
-    os.environ['OVER_HAND_CLEAR'] = a.clear
+    os.environ['OVER_HAND_CLEAR'], os.environ['OVER_HAND_ONLY'] = a.clear, a.only
     from tools.compare.others import jobs
     from tools.compare.run import LOCKED
     people = people_of(a.people)

@@ -22,7 +22,17 @@ def read(paths):
                 j = json.loads(r['raw'] or '{}')
                 r['room'] = j.get('room_as_asked_mm')
                 r['j'] = j
-                W.setdefault((r['skin'] or 'arm', 'moist' if r['moist'] else 'dry', 'arm off the chair' if r['clear'] else 'arm as asked', r['method']), {})[int(r['person'])] = r
+                W.setdefault(((r['skin'] or 'arm') + (', wrist' if r.get('wrist') else ''), 'moist' if r['moist'] else 'dry', 'arm off the chair' if r['clear'] else 'arm as asked', r['method']), {})[int(r['person'])] = r
+    return W
+
+
+def same_in_both(W):
+    """Whoever has 30 mm of room as the task asks is the same person in both scenes and ran once, off the chair."""
+    for (skin, wet, where, m), v in list(W.items()):
+        if where == 'arm off the chair' and (skin, wet, 'arm as asked', m) in W:
+            for p, r in v.items():
+                if r['room'] is not None and r['room'] >= 30:
+                    W[skin, wet, 'arm as asked', m].setdefault(p, r)
     return W
 
 
@@ -46,7 +56,7 @@ def versus(a, b, key):
 
 
 def main(paths, misses):
-    W = read(paths)
+    W = same_in_both(read(paths))
     for where in dict.fromkeys(k[:3] for k in W):
         print('\n## contact %s, %s skin, %s   (good at 10 N | at 15 N)' % where)
         T = {k[3]: v for k, v in W.items() if k[:3] == where}
