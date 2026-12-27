@@ -133,6 +133,13 @@ def _job(x):
     return x
 
 
+@pytest.mark.skipif(not os.path.isdir('/proc/self/fd'), reason='counts the open files of Linux')
+def test_workers_that_ended_keep_no_files_open(monkeypatch):
+    monkeypatch.setattr(run, 'several', _job)
+    files = [len(os.listdir('/proc/self/fd')) for _ in run.made([[k] for k in range(24)], 2, 1)]
+    assert len(files) == 24 and files[-1] <= files[1] + 6, files
+
+
 def test_a_killed_worker_stops_everything(monkeypatch):
     monkeypatch.setattr(run, 'several', _job)
     assert sorted(run.made([[1], [2], [3]], 2, 1)) == [[1], [2], [3]]
