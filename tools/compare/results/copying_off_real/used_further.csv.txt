@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 17:25:59 -0500",
+  "commit": "d4d957333ca2890d159d22d34f7e5749bdaa92a2",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "",
+  "start": "way",
+  "scene": "",
+  "methods": "copy=/home/naveenb/research/data/card470/copied0.npz|slow=0.03|further=1;copy=/home/naveenb/research/data/card470/copied1.npz|slow=0.03|further=1;copy=/home/naveenb/research/data/card470/copied2.npz|slow=0.03|further=1",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]

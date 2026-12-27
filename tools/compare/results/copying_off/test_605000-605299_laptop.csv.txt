@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 15:04:42 -0500",
+  "commit": "3397aa66cb70847932f3ae727a0973cdfedfd21a",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "tubes",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "usual",
+  "step": "0.005",
+  "more": "",
+  "start": "",
+  "scene": "",
+  "methods": "script|slow=0.03;rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03;copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1;copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1;copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1;diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1;diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1;diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1",
+  "people": "605000-605299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
