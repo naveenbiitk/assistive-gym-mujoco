@@ -7,18 +7,43 @@ import os
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
+import numpy as np                                                         # noqa: E402
+
 from tools.compare import run as command                                   # noqa: E402
 from tools.skin_contact import run as skins                                # noqa: E402  (installs #513's contact and its meter)
-from tools.sleeve_mesh import mesh                                         # noqa: E402
+from tools.sleeve_mesh import air, mesh                                    # noqa: E402
 
 mesh.install()
+air.install()
+
+
+def stop_early():
+    """ASSISTIVE_STOP=2: a run ends when the method has asked for no move at all for so many seconds, not after 30 s. Saves more than half of the time; on today's mesh checked against the whole runs."""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    seconds = float(os.environ.get('ASSISTIVE_STOP') or 0)
+    if not seconds or getattr(DressingEnv, 'stops', None):
+        return
+    step, reset = DressingEnv.step, DressingEnv.reset
+
+    def step_or_stop(self, action):
+        obs, reward, term, trunc, info = step(self, action)
+        self.idle = 0 if np.any(action) else getattr(self, 'idle', 0) + 1
+        return obs, reward, term, trunc or self.idle >= 10 * seconds, info
+
+    def begin(self, **k):
+        self.idle = 0
+        return reset(self, **k)
+    DressingEnv.step, DressingEnv.reset, DressingEnv.stops = step_or_stop, begin, True
+
+
+stop_early()
 inner = skins.one
 
 
 def one(job):
     r = inner(job)
     raw = json.loads(r['raw']) if r.get('raw') else {}
-    r['raw'] = json.dumps(dict(raw, mesh=mesh.chosen(), wrist=os.environ.get('ASSISTIVE_WRIST', '')), default=float)
+    r['raw'] = json.dumps(dict(raw, mesh=mesh.chosen(), air=air.chosen(), hang=os.environ.get('ASSISTIVE_HANG', ''), wrist=os.environ.get('ASSISTIVE_WRIST', '')), default=float)
     return r
 
 

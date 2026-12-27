@@ -18,6 +18,7 @@ from tools.compare import sizes, sleeve                                   # noqa
 from tools.compare.run import skin as friction                            # noqa: E402
 from tools.sleeve_mesh import mesh, run                                   # noqa: E402,F401  (contact and mesh)
 
+WAIT = float(os.environ.get('WAIT') or 0)                                 # s: the hand sets out so much later, and the sleeve, which swings from its start, meets the arm at another point of its swing
 PARTS = ('upperarm', 'forearm', 'hand', 'other')
 
 
@@ -43,7 +44,7 @@ def one(robot, cond, method, person, step, way=None):
 
     def move_kept(self, gripper):
         if way is not None:
-            t = len(kept['way']) * float(step) / way[1]                    # the way was kept at every physics step of the first run
+            t = max(0.0, len(kept['way']) * float(step) - WAIT) / way[1]      # the way was kept at every physics step of the first run
             gripper = np.array([np.interp(t, np.arange(len(way[0])), way[0][:, i]) for i in range(3)])
         kept['way'].append(np.array(gripper))
         move(self, gripper)
