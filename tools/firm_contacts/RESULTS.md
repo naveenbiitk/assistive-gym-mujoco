@@ -82,7 +82,16 @@ Bold: p < 0.05 in pairs, sign test. The sleeves' "like an arm" rows of script an
 | Towel | 5.2 to 5.7 N, worst 24 to 47 | 4.6 to 5.1 N, worst 8 to 17 |
 
 - **The middle hides that most presses rise:** bib for 26 of 30 people with both methods, blanket 24 of 30, towel 48 and 46 of 60 runs. The worst press doubles in the towel (both methods) and in the blanket (simple controller).
-- **Contact or step?** For bib, towel and sleeve on (script and simple controller) it is mostly the contact; in the sleeves' other cells both were changed together. Firm at the plan's step gives 22 and 19 of 30 in sleeve on, 28 and 29 in the bib, 26 and 26 in the blanket, 54 and 57 of 60 with the towel. Today's contact at half the step: bib 30 and 30, towel 54 and 58 of 60. Not run when this was written: today's contact at half the step in the sleeves and the blanket, and sleeve off with firm contacts at the plan's step, which `PLAN.md` had asked for. The first is running now for the sleeves.
+- **It is the contact, not the step.** The step alone (today's contact at half of it) changes nothing that we can see:
+
+  | Good at 10 N, today's contact | Plan's step | Half the step | Firm, half the step |
+  |---|---|---|---|
+  | Sleeve on, 30: script / simple / PPO | 28 / 22 / 27.7 | 28 / 23 / 27.3 | 24 / 19 / 15.3 |
+  | Sleeve off, 28 (firm 25): script / simple / PPO | 25 / 17 / 26.3 | 24 / 16 / 25.0 | 14 / 0 / 6.3 |
+  | Bib, 30: script / simple | 30 / 30 | 30 / 30 | 28 / 29 |
+  | Towel, 60 runs: script / simple | 56 / 59 | 54 / 58 | 51 / 57 |
+
+  On the same 25 people of sleeve off, all at half the step, the contact alone takes PPO's trainings from 20, 24, 23 to 3, 8, 8 (p < 0.001 each), our script from 21 to 14 (p = 0.07; at 15 N 23 to 15, p = 0.02). Firm at the plan's step gives 22 and 19 of 30 in sleeve on, 28 and 29 in the bib, 26 and 26 in the blanket, 54 and 57 of 60 with the towel. Not run: the blanket and the copying networks with today's contact at half the step, and sleeve off with firm contacts at the plan's step, which `PLAN.md` had asked for.
 - **0.99** loses as much as firm: sleeve on 23 and 19 of 30, sleeve off 24 to 15 and 16 to 1 of 27.
 - **Blanket:** nearly all that is lost at 10 N comes back at 15 N, so it is a press a little over the limit.
 - **Bib:** the two or fewer losses are all in "head down".
@@ -114,6 +123,7 @@ Sleeve off, today's contacts. The sleeve has nine rings. For each one the place 
 | PPO 1, 2, 3 | 28 each | 4, 1, 1 | 25, 27, 27 | 21, 26, 26 |
 | Plain copying, Diffusion Policy (first trainings) | 12 each | 1, 1 | 10, 11 | 10, 10 |
 
+- **With firm contacts every good sleeve leaves over the hand** (at most one ring lost more than 5 cm from the finger tips): our script 14 of 14, PPO 3, 8 and 8 of 3, 8 and 8. At half the step with today's contact the picture is as above: simple controller 1 of 16, script 23 of 24, PPO 11, 14, 15 of 23, 27, 25.
 - The search of card #433 chose the simple controller by its rate, and so it chose the way through the arm.
 - PPO's three trainings lose rings between 5 and 12 cm from the finger tips, at the wrist and the hand, for 16, 12 and 11 of 28 people. The laptop's stricter count, at most one ring more than 5 cm away, is the better rule for a new test.
 - The laptop found the same on real sizes (its comments on this card), and why the networks lose rings at the wrist: **the simulated person has none**. Forearm and hand touch in one point, and cloth slips between them (card #517, `ASSISTIVE_WRIST=measured`).
