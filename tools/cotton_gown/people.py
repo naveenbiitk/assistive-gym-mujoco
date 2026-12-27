@@ -20,6 +20,8 @@ SIZES, ROOM = (1.0, 1.2), 2.2                                   # times the usua
 
 LARGE, LARGE_FROM = 1.4, 0.0557                               # card #457: the gown for thick arms, and from which arm on (m, 35 cm around): hem 171 cm, sleeve opening 66 cm around (LARGER.md: gowns that are sold)
 
+THIN = 0.11 * SIZES[0] / ROOM + 1e-6                            # m: up to this arm (31.4 cm around) people get the smallest gown, and by the rule of card #492 card #425's way
+
 
 class Person(VariantHuman):
     def __init__(self, number, kind, pose):

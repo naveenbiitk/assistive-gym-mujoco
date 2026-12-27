@@ -1,0 +1,7 @@
+test,mesh,value,theory,more,seconds
+along,4,1717.258,,,4
+askew,4,617.107,,,5
+short,4,5.467,5.111,reach=1.41 reach_theory=1.86,10
+droop,4,11.469,11.167,reach=0.71 reach_theory=1.07,14
+strap,4,-0.801,3.405,sinks_mm=0.00 contacts=147.18,38
+crush,4,0.503,,most=1.65,93
