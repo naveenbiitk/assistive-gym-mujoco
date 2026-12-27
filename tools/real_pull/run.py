@@ -2,7 +2,7 @@
 
     ASSISTIVE_FRICTION=true python -m tools.real_pull.run OUT.csv 0-11 'where=on' 'where=beside' ...
 
-Each number is one arm: the length from the elbow's inside to the end of the fist, 0.288 to 0.35 m as measured there; everything else within what is not known: arm 0.9 to 1.1 times as thick,
+TRAVEL (environment): m, a shorter way for runs that are only compared up to 0.50 m. Each number is one arm: the length from the elbow's inside to the end of the fist, 0.288 to 0.35 m as measured there; everything else within what is not known: arm 0.9 to 1.1 times as thick,
 plate 1.5 cm higher or lower and 1 cm to a side, the gown's points moved by a millimetre before it is hung up. The same number is the same arm for every way.
 """
 import csv
@@ -13,7 +13,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from tools.real_pull.fixture import BASE, Pull, at
+from tools.real_pull.fixture import BASE, TRAVEL, Pull, at
 
 GRID = [round(0.05 * k, 2) for k in range(1, 16)]
 HEAD = ['way', 'arm', 'forearm', 'thick', 'up_m', 'side_m', 'end_m', 'end_n', 'top_n', 'rings', 'armhole', 'weight_n', 'seconds'] + ['%s_%02d' % (c, round(100 * x)) for c in ('pull', 'lift', 'press') for x in GRID] + ['curve']
@@ -38,7 +38,7 @@ def one(job):
     head = [way, n] + ['%.4f' % v[k] for k in ('forearm', 'thick', 'up', 'side')]
     try:
         p = Pull(**v)
-        r = p.run()
+        r = p.run(travel=float(os.environ.get('TRAVEL', TRAVEL)))
     except Exception as e:                                   # a run that breaks down is written down as such
         return head + ['nan'] * 3 + [repr(e)[:60]] + [''] * (len(HEAD) - len(head) - 4)
     grid = [['%.3f' % at(r, x, c) for x in GRID] for c in (1, 2, 4)]

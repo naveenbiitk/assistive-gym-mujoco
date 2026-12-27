@@ -1,6 +1,8 @@
 """How far our gown's pull is from the recordings' (hub card #477).
 
-    REAL_PULLS=... python -m tools.real_pull.compare runs.csv [more.csv]        # one line for each way: median pull, and the error on the people fitted to and kept back
+    REAL_PULLS=... python -m tools.real_pull.compare runs.csv [more.csv] [--kept]
+
+One line for each way: median pull, and the error on the people fitted to; on the four kept back only when asked, for the one test.
 
 The error of a way: for each recording, the root mean square difference between it and our median curve (over our arms) from 0.05 to 0.50 m; then the mean over the recordings of the sleeve
 that goes on, the mean over those of the hand that passes beside it, and the mean of the two. ``people``: the same with the median of the fitted people's own recordings in place of ours,
@@ -39,13 +41,17 @@ def both(q, people):
 
 
 if __name__ == '__main__':
+    kept = '--kept' in sys.argv
     print('%-46s %s' % ('median pull, N, at m', ' '.join('%4.2f' % x for x in GRID)))
     for k in ('on', 'beside'):
         print('%-46s %s' % ('real, ' + k, ' '.join('%4.1f' % x for x in np.median(curves(k), axis=0))))
     flat = {k: np.median(curves(k, FIT), axis=0) for k in KINDS}
-    print('%-46s %s | error fitted %.2f %.2f, kept back %.2f %.2f' % ('people', ' ' * 49, *[error(flat[k], k, p) for p in (FIT, KEPT) for k in ('on', 'beside')]))
-    runs, through = ours(sys.argv[1:])
+    sides = (('fitted', FIT), ('kept back', KEPT)) if kept else (('fitted', FIT),)
+    show = lambda c, k: ', '.join('%s %.2f' % (n, error(c, k, p)) for n, p in sides)      # noqa: E731
+    for k in ('on', 'beside'):
+        print('%-46s %s | error %s' % ('people, ' + k, ' ' * 49, show(flat[k], k)))
+    runs, through = ours([a for a in sys.argv[1:] if a != '--kept'])
     for w, q in runs.items():
         for k in q:
-            e = [error(np.median(q[k], axis=0), k, p) for p in (FIT, KEPT)]
-            print('%-46s %s | error fitted %.2f, kept back %.2f | n %d, through the sleeve %d' % ((w or 'gown of #425') + ', ' + k, ' '.join('%4.1f' % x for x in np.median(q[k], axis=0)), *e, len(q[k]), sum(through[w][k])))
+            c = np.median(q[k], axis=0)
+            print('%-46s %s | error %s | n %d, through the sleeve %d' % ((w or 'gown of #425') + ', ' + k, ' '.join('%4.1f' % x for x in c), show(c, k), len(q[k]), sum(through[w][k])))
