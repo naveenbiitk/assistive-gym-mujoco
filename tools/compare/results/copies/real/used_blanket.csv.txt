@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 00:01:28 -0500",
+  "commit": "b5a940c65f1c71574767891eafbef9df256f715c",
+  "changed": [],
+  "machine": "naveenb-ASUS-TUF, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "blanket",
+  "sizes": "real",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired;net=/home/naveenb/research/data/card401/paper/real/blanket_0/net_0.npz;net=/home/naveenb/research/data/card401/paper/real/blanket_1/net_0.npz;net=/home/naveenb/research/data/card401/paper/real/blanket_2/net_0.npz",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
