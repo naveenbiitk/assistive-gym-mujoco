@@ -3,8 +3,11 @@
     ASSISTIVE_FRICTION=true python -m tools.fair.through_arm --task "sleeve on" --people 604000-604099 --methods "way, by the elbow" --workers 8 --out rows.csv
 
 ASSISTIVE_CLOTH_SKIN=arm: with the contact that gives way like a person (tools/skin_contact/skin.py, card 513); then --step 0.0025.
+ASSISTIVE_WRIST=measured: a person with a wrist (card 517).
 Real US sizes: ASSISTIVE_SIZES=real ASSISTIVE_BODY=real ASSISTIVE_CHEST=measured, and ASSISTIVE_START=way for sleeve off. Used people only: it refuses the locked ones.
 """
+import os
+
 import numpy as np
 
 from tools.firm_contacts import through as count
@@ -36,7 +39,7 @@ inner = count.one
 
 def one(job):
     r = inner(job)
-    return dict(r, contact='skin, ' + skin.chosen()) if skin.chosen() else r
+    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else ''))
 
 
 count.through, count.one = through, one

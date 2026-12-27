@@ -65,6 +65,17 @@ def chest(gender: str, waist: float):
     return float(d) / 200, float(b - d) / 100
 
 
+# girth of the wrist, m: means of 4,082 men and 1,986 women, US Army 2012 (Gordon et al., NATICK/TR-15/007, measurement 92)
+WRIST = {'male': 0.1759, 'female': 0.1548}
+
+
+def into_the_hand(gender: str, forearm: float, hand: float, scale: float = 1.0) -> float:
+    """How far (m) the forearm's round end (radius ``forearm``) must reach past the wrist joint, where the hand's ball (radius ``hand``) begins, for the thinnest place
+    between the two to have the measured girth times ``scale``: there both are as thick as the wrist."""
+    r = min(WRIST[gender] * scale / (2 * np.pi), forearm, hand)
+    return float(hand - np.sqrt(hand ** 2 - r ** 2) + forearm - np.sqrt(forearm ** 2 - r ** 2))
+
+
 def less(scale: float, share: float) -> float:
     """A part that grows only by ``share`` of what the scale says (bones: ankle, foot, hand)."""
     return 1.0 + (scale - 1.0) * share

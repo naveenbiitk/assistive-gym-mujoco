@@ -166,6 +166,7 @@ class BodySize:
     shoulders: Optional[float] = None
     chest: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_CHEST', 'trunk'))       # 'measured': card #453
     armpit: Optional[bool] = field(default_factory=lambda: {'true': True, 'false': False}.get(os.environ.get('ASSISTIVE_ARMPIT')))        # None: with the measured chest
+    wrist: str = field(default_factory=lambda: os.environ.get('ASSISTIVE_WRIST') or 'none')       # 'measured': card #517
 
     def resolved_mass(self, gender: str) -> float:
         return float(self.mass) if self.mass is not None else DEFAULT_MASS[gender]
@@ -175,11 +176,11 @@ class BodySize:
 
     def is_default(self, gender: str) -> bool:
         return (self.resolved_mass(gender) == DEFAULT_MASS[gender] and self.radius_scale == 1.0
-                and self.height_scale == 1.0 and self.shape == 'tubes')
+                and self.height_scale == 1.0 and self.shape == 'tubes' and self.wrist == 'none')
 
     def key(self, gender: str) -> tuple:
         return (self.resolved_mass(gender), float(self.radius_scale), float(self.height_scale)) + (
-            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders)) + (() if (self.chest, self.has_armpit()) == ('trunk', False) else (self.chest, self.has_armpit()))
+            () if self.shape == 'tubes' else (self.shape, self.arms, self.trunk, self.legs, self.neck, self.shoulders)) + (() if (self.chest, self.has_armpit()) == ('trunk', False) else (self.chest, self.has_armpit())) + (() if self.wrist == 'none' else (self.wrist,))
 
 
 DEFAULT_SIZE = BodySize()
@@ -204,7 +205,7 @@ def params_for(gender: str, size: Optional[BodySize] = None) -> HumanParams:
         raise ValueError("gender must be 'male' or 'female', got %r" % (gender,))
     return human_params(gender, mass=size.resolved_mass(gender), radius_scale=size.radius_scale,
                         height_scale=size.height_scale, shape=size.shape, arms=size.arms, trunk=size.trunk, legs=size.legs,
-                        neck=size.neck, shoulders=size.shoulders, **({} if size.shape == 'tubes' or size.trunk is None else dict(chest=size.chest, armpit=size.has_armpit())))
+                        neck=size.neck, shoulders=size.shoulders, wrist=size.wrist, **({} if size.shape == 'tubes' or size.trunk is None else dict(chest=size.chest, armpit=size.has_armpit())))
 
 
 def human_spec(gender: str, size: Optional[BodySize] = None, limit_scale: float = 1.0,
