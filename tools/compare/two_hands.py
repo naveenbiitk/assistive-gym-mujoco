@@ -120,6 +120,12 @@ class Net:
         return np.clip(self.tower('eye', here)[:7], -1, 1)
 
 
+def as_done(act):
+    """The order as it is carried out: letting go is yes or no. The script says -1 or 1 only, so a network that said -0.97 saw a number in its next moment that it had never met, blown up to the limit of the scale: a bib network lost 29 of 30
+    good runs to that."""
+    return np.r_[act[:6], 1.0 if act[6] > 0 else -1.0]
+
+
 class Pilot:
     """A trained network as a method for ``run(pilot=...)``."""
 
@@ -131,7 +137,7 @@ class Pilot:
         self.seen.append(self.net.scaled(self.pair, self.eyes.see()))
         if len(self.seen) > LONGEST:
             return None
-        self.eyes.act = self.net.act(self.pair, self.seen)
+        self.eyes.act = as_done(self.net.act(self.pair, self.seen))
         return self.eyes.act
 
 
@@ -169,7 +175,7 @@ def rollout(job):
             act[6] = 1.0 if s['held'] > job.get('hold', 0) else -1.0     # the script holds on for a moment, so that there is enough to learn when to let go
             drift[:] = 0.9 * drift + noise * rng.normal(size=6)
             act[:6] = np.clip(act[:6] + drift, -1, 1)
-        s['eyes'].act = np.clip(act, -1, 1)
+        s['eyes'].act = as_done(np.clip(act, -1, 1))
         return s['eyes'].act
     row = run.episode(*job_of(task, cond, t, person, job.get('script', 'script')), pilot=pilot)
     ok = False
@@ -294,7 +300,7 @@ def train(a):
 
     def log(*m):
         print(time.strftime('%H:%M:%S'), *m, flush=True)
-    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=40) as pool:
+    with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:         # every person is a scene of their own and stays in memory: a worker grew by 30 MB a run
         def go(first, each, **kw):
             jobs = [dict(pair=p, person=first + k, noise=a.noise if k % 2 else 0.0, script=a.script, **kw) for k in range(each) for p in pairs]
             return list(pool.imap_unordered(rollout, jobs))

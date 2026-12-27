@@ -29,3 +29,9 @@ def test_teacher_and_network_get_the_scene_of_the_script_they_stand_beside(monke
         assert others.PATHS[task] in got[0][0][-1] or cond == 'chest'
         assert (size == 'real') == ('|body=' in got[0][0][-1])
         importlib.reload(run)
+
+
+def test_a_network_sees_its_last_order_as_it_was_carried_out():
+    """In what it learned from, letting go is -1 or 1. A network says -0.97; fed back like that it stood 30 spreads away from everything it knew."""
+    said = np.array([0.3, -0.2, 0.0, 0.1, 0.5, -1.0, -0.97])
+    assert (two_hands.as_done(said) == np.array([0.3, -0.2, 0.0, 0.1, 0.5, -1.0, -1.0])).all() and two_hands.as_done(np.r_[said[:6], 0.4])[6] == 1.0
