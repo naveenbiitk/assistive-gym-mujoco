@@ -93,6 +93,9 @@ def method(name, u, way, person, robot=''):
     if name.startswith('posture='):
         from tools.posture.method import Posture                        # card 413
         return Posture(name[8:], u, way, person)
+    if name.startswith('watch='):
+        from tools.dressing_path.watch import SleeveOn                  # card 426
+        return SleeveOn(u, way, person, {k: float(x) for k, x in (m.split('=') for m in name.split('|')[1:]) if k in ('link', 'hand', 'soft', 'swing')})
     if name.startswith('both='):
         from tools.compare.both import Both                             # card 422
         return Both(name[5:], u, way, person, robot)
@@ -106,7 +109,7 @@ def start(robot, cond, person, name='script', body_of=None):
     gives_way.restore()
     arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
     env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else ''), person, HAND)
-    extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '')
+    extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '|' + '|'.join(m for m in name.split('|')[1:] if m.split('=')[0] in ('on', 'sway')) if name.startswith('watch=') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])
         v.update(m.split('=') for m in extra.split('|') if m)
