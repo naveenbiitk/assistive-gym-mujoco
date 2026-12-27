@@ -14,7 +14,7 @@ import json
 import os
 import re
 
-SAME = ('commit', 'machine', 'mujoco', 'friction', 'body', 'task', 'sizes', 'step', 'more', 'start', 'scene', 'methods', 'people', 'plan', 'files')
+SAME = ('commit', 'machine', 'mujoco', 'friction', 'body', 'task', 'sizes', 'step', 'more', 'start', 'scene', 'methods', 'people', 'plan', 'files', 'limits')
 
 
 class NotThePlan(Exception):

@@ -87,7 +87,7 @@ def rows(path):
 
 
 def run(out, size, workers, jobs):
-    os.environ.update(ASSISTIVE_FRICTION='true', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', ASSISTIVE_STEP='0.005', ASSISTIVE_SIZES=size, ASSISTIVE_LIMITS='',
+    os.environ.update(ASSISTIVE_FRICTION='true', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', ASSISTIVE_STEP='0.005', ASSISTIVE_SIZES=size, ASSISTIVE_LIMITS='0',
                       **{k: '' for k in ('ASSISTIVE_ARM', 'ASSISTIVE_GIVES', 'ASSISTIVE_WRONG', 'ASSISTIVE_SCENE')})
     os.environ.pop('ASSISTIVE_BODY', None)
     if size == 'real':

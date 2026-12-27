@@ -11,12 +11,20 @@ import numpy as np
 SHARE = 0.33                                                             # of the movement that is asked for, the servos make about a third in a step
 
 
+def switch():
+    """ASSISTIVE_LIMITS in the environment: what every method's rule knows of the joints' limits. Nothing or 0: nothing, as before card 487; needed: the repair; 1: card 472's, in every step."""
+    x = os.environ.get('ASSISTIVE_LIMITS') or '0'
+    if x not in ('0', '1', 'needed'):
+        raise ValueError('ASSISTIVE_LIMITS is %r, not 0, 1 or needed' % x)
+    return {'0': False, '1': True}.get(x, x)
+
+
 def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False):
     """The movement next to ``act`` (-1 to 1 for each joint) in which no link comes closer to the person than ``slow`` (m), and closer only by ``rate`` of what is left to that in a step.
     ``J``: the hand's position Jacobian for the arm's joints. The person is where the robot is told (``u.told_wrong``).
     ``limits``: it also knows how far each joint can still go (``_within_limits``); 'needed': only where it would otherwise count on a joint that cannot go so far, every other step stays bit by bit as it was.
-    ``ASSISTIVE_LIMITS=1`` or ``needed`` in the environment: the same for every method at once (card 487)."""
-    limits = limits or os.environ.get('ASSISTIVE_LIMITS', '')
+    ``switch``: the same for every method at once (card 487)."""
+    limits = limits or switch()
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
     links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]]]          # the gripper too: when the sleeve comes off it is the one that presses most
     H = np.array([g for g in u.human_geoms if m.geom_contype[g] or m.geom_conaffinity[g]])

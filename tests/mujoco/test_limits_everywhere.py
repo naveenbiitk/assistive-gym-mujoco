@@ -31,7 +31,7 @@ def calls_of(monkeypatch, limits):
 
 
 def test_the_switch_reaches_the_rule_and_the_press_goes(monkeypatch):
-    old, a = calls_of(monkeypatch, '')
+    old, a = calls_of(monkeypatch, '0')
     new, b = calls_of(monkeypatch, 'needed')
     assert old['robot_n'] > 10 and new['robot_n'] == 0 and new['good']
     assert any(past for near, past, _ in a if near) and not any(past for near, past, _ in b if near)
@@ -44,3 +44,16 @@ def test_every_sleeve_method_of_the_final_test_asks_the_same_rule():
     import subprocess
     out = subprocess.run(['git', 'grep', '-lE', r'\bdamped\(', '--', 'tools/*.py'], capture_output=True, text=True).stdout.split()
     assert set(out) <= {'tools/classic/hands.py', 'tools/compare/both.py', 'tools/dressing_path/damper.py', 'tools/dressing_path/limits_run.py', 'tools/dressing_path/teacher.py', 'tools/sleeve_off/run.py'}, out
+
+
+def test_the_switch_says_what_it_does_and_stands_in_the_note(monkeypatch):
+    import pytest
+
+    from tools.compare.run import made_by
+    monkeypatch.delenv('ASSISTIVE_BODY', raising=False)
+    for x, is_ in (('', False), ('0', False), ('1', True), ('needed', 'needed')):
+        monkeypatch.setenv('ASSISTIVE_LIMITS', x)
+        assert damper.switch() == is_ and made_by('sleeve on', 'usual', False)['limits'] == str(is_)
+    monkeypatch.setenv('ASSISTIVE_LIMITS', 'no')
+    with pytest.raises(ValueError):
+        damper.switch()

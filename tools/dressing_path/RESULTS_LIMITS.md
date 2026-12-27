@@ -45,7 +45,7 @@ One method alone shows nothing: the changes are 0 to 7 runs of 200.
 | Runs in which the cloth alone pressed over 15 N | 62 | 55 |
 
 - **Robot, joint at its limit: 6 runs before, 1 after** (Baxter 692020 and 692175, PR2 692097; Panda 692118 stays, 18 and 19 N).
-- **Robot, another cause: 5 before, 4 after.** All four are the simple controller: a Panda's link 5 (692088 19 N, 692178 66 N) and a Jaco's link 4 (692051, 692071, 33 and 32 N) on the upper arm. The largest press by the robot is one of them, so it stays at 66 N.
+- **Robot, another cause: 5 before, 4 after.** All four are the simple controller: a Panda's link 5 (692088 19 N, 692178 66 N) and a Jaco's link 4 (692051, 692071, 33 and 32 N) on the upper arm. The largest press by the robot is one of them, so it stays at 66 N. So of the 5 that are left, 4 have another cause and one is still a joint at its limit.
 - **The cloth can press harder with the repair in a single run.** Diffusion Policy, 692145, Baxter, real sizes: 38 N before, 64 N now, a miss both times. Seven runs of sleeve on got worse at one of the two limits, all by the cloth: five by at most 4 N, PPO with 692183 from 5 to 14 N, Diffusion Policy with 692175 from 7 to 18 N.
 - In sleeve off the robot itself pressed nobody, with either rule. The cloth's largest press went from 52 to 24 N (692021).
 
@@ -62,7 +62,7 @@ So the presses don't vanish because something changed; they vanish because of th
 
 **What the repair does.** `needed`: only in a step in which the old rule's answer asks a joint past its limit, the answer is worked out again with the limits. Every other step stays bit by bit the same. In the test the old rule asked for that in 481 of 2,343 runs (21 %), and 441 came out different. 165 runs in which it never did ran with the repair as well: all 165 identical.
 
-**What is left.** Traced on seven people: the rule tells the Panda's link 5 or the Jaco's link 4 to leave the arm by 5 to 11 mm in a step, and it does not go; why is not known (the plan's remark about servos under load is a guess). The Jaco's first link turns about its own axis, so no joint can take it away when a bending arm's hand comes down on it. And 599096 is pressed with 17 N after the method is done, when the rule is not asked any more.
+**What is left.** Traced on seven people: the rule tells the Panda's link 5 or the Jaco's link 4 to leave the arm by 5 to 11 mm in a step, and it does not go; why is not known (the plan's remark about servos under load is a guess). Our own script is not free of it either: with the repair `way, by the elbow` still pressed a used person with 82 N (606231, Jaco, real sizes, moist skin), PPO the same one with 79 N. The Jaco's first link turns about its own axis, so no joint can take it away when a bending arm's hand comes down on it. And 599096 is pressed with 17 N after the method is done, when the rule is not asked any more.
 
 ## Marks
 
@@ -79,11 +79,13 @@ So the presses don't vanish because something changed; they vanish because of th
 **The repair, for every method alike, on both bodies.** It changes about every fifth sleeve run, by little. Exactly this would change on the final test's branch (not done here, the branch belongs to card 389):
 
 1. `tools/dressing_path/damper.py` from this branch.
-2. In it one word: `limits = limits or os.environ.get('ASSISTIVE_LIMITS', '')` becomes `limits = limits or os.environ.get('ASSISTIVE_LIMITS', 'needed')`. All methods of the plan with `slow=0.03`, and `way, by the elbow`, ask this one function; `tests/mujoco/test_limits_everywhere.py` checks that nobody has another.
+2. In its function `switch` one word: `os.environ.get('ASSISTIVE_LIMITS') or '0'` becomes `os.environ.get('ASSISTIVE_LIMITS') or 'needed'`. With `tools/compare/run.py` and `plan.py` from this branch the note beside every result file (OUT.csv.txt) says which rule made the rows, and rows of two rules are not put into one file. All methods of the plan with `slow=0.03`, and `way, by the elbow`, ask this one function; `tests/mujoco/test_limits_everywhere.py` checks that nobody has another.
 3. `script, softly` (card 472), if it goes into the plan, has `limits=True`, the version that acts in every step. For one rule alike it should say `limits='needed'`.
 4. The networks stay as they are. Step 7 of [FINAL_TEST.md](../fair/FINAL_TEST.md), 30 used people, runs with the new rule, and the marks are written from that.
 
-Not touched by it: `nothing`, `fixed`, the scripts without `slow=`, `posture=plan`, `foresee=`, the exact ones, and bib, blanket and towel.
+`gives way|slow=0.03` and the old sleeve-on script (`script|on=0|sway=0|slow=0.03`) get the rule in the final test too. They were not in this test, so what it does to them on new people is not known.
+
+Not touched by it in the run itself: `nothing`, `fixed`, the scripts without `slow=`, `posture=plan`, `foresee=`, the exact ones, and bib, blanket and towel. **But in sleeve off on real sizes the new sleeve-on script puts the sleeve on first (`start: way`), with this rule. So there every method's start can change, also that of `nothing`.** It changes for all alike. Here nobody of the 60 had the sleeve on with one rule and not with the other.
 
 ## What the paper may and may not say
 
@@ -96,7 +98,7 @@ May not say:
 - That one method gains from the repair and another does not: a method has 0 to 7 changed results of 200.
 - That 11 against 5 proves the size of the effect: that is 6 fewer, on 3 people. The proof is the used people and their control.
 - Rates from before and after the repair in one table.
-- Anything about moist skin on new people, second and third trainings, or a real robot.
+- Anything about `gives way`, the old sleeve-on script, moist skin on new people, second and third trainings, or a real robot.
 
 ## How it ran
 
