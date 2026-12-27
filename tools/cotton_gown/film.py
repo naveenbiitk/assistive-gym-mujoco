@@ -1,6 +1,7 @@
 """Pictures or a film of one run: the whole scene, and beside it from behind. Needs ffmpeg.
 
     MUJOCO_GL=glfw xvfb-run -a python -m tools.cotton_gown.film 'robot=1' real 518002 out.gif       # or out.png: ten pictures of the run
+    MUJOCO_GL=glfw xvfb-run -a python -m tools.cotton_gown.film moves END.npz all out.gif           # the person moves afterwards (moves.py)
 """
 import os
 import subprocess
@@ -11,8 +12,8 @@ import numpy as np
 
 
 def main():
-    from tools.cotton_gown import run
-    way, kind, person, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+    from tools.cotton_gown import moves, run
+    later, out = sys.argv[1] == 'moves', sys.argv[4]
     os.environ.update(ASSISTIVE_FRICTION='true', ASSISTIVE_BODY='real')
     W, H, state = 420, 440, dict(frames=[], alone=0)
 
@@ -38,7 +39,17 @@ def main():
             p[p.sum(axis=2) == 0] = (232, 239, 247)
             views.append(((p[::2, ::2] + p[1::2, ::2] + p[::2, 1::2] + p[1::2, 1::2]) // 4).astype(np.uint8))
         state['frames'].append(np.concatenate(views, axis=1))
-    print(run.episode((way, kind, person), watch))
+    if later:
+        x = moves.Mover(sys.argv[2])
+        x.t = 0
+
+        def look(x, *when):
+            x.t += 1
+            watch(x)
+        x.phase = ''
+        print(x.run(sys.argv[3], look))
+    else:
+        print(run.episode((sys.argv[1], sys.argv[2], int(sys.argv[3])), watch))
     f = state['frames']
     size = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (2 * W, H), '-r', '12', '-i', '-']
     if out.endswith('.png'):

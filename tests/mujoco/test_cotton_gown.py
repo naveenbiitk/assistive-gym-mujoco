@@ -70,3 +70,35 @@ def test_two_arms_bring_the_tools_to_the_hands_and_no_joint_ends_at_its_stop():
     assert out.returncode == 0, out.stderr[-2000:]
     r = eval(out.stdout.split('ROW')[1])                                # our own print
     assert r['behind'] < 0.04 and r['stop'] > 0.05 and r['tilt'] == 0 and r['near'] > 0.02
+
+
+MOVES = '''
+import os
+os.environ.update(ASSISTIVE_FRICTION="true", ASSISTIVE_BODY="real", ASSISTIVE_CHEST="measured")
+import mujoco
+import numpy as np
+import tools.cotton_gown.moves as M
+x = M.Mover("tools/cotton_gown/an_end.npz")
+x.back()
+row = dict(start=x.ups())
+for part, at in (("lap", M.HELD), ("reach", M.HELD), ("lean", M.HELD)):      # the paths: they end where they begin, and nobody's limbs get longer
+    P, R = x.path(part, 0.0)
+    Q, S = x.path(part, at)
+    row[part] = max(np.abs(P - x.pos).max(), np.abs(x.path(part, 10.0)[0] - x.pos).max()), float(np.abs(Q - P).max())
+    for s in M.SIDES:
+        for a, b in (("_upperarm", "_forearm"), ("_forearm", "_hand")):
+            i, j = x.i(s + a), x.i(s + b)
+            assert abs(np.linalg.norm(Q[i] - Q[j]) - np.linalg.norm(P[i] - P[j])) < 1e-9
+row["thigh"] = x.info["hand_thigh_mm"]
+M.SECONDS = 1.0
+row["still"] = {k: v for k, v in x.run("still").items() if k in ("end_l", "end_r", "locked", "part_n")}
+print("ROW", row)
+'''
+
+
+def test_the_person_moves_and_a_still_one_keeps_the_gown():
+    out = subprocess.run([sys.executable, '-c', MOVES], capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1'))
+    assert out.returncode == 0, out.stderr[-2000:]
+    r = eval(out.stdout.split('ROW')[1], dict(np=np))                   # our own print
+    assert all(r[k][0] < 1e-9 and r[k][1] > 0.1 for k in ('lap', 'reach', 'lean')) and 10 < r['thigh'] < 40
+    assert max(abs(r['still']['end_' + s[0]] - a) for s, a in zip(('left', 'right'), r['start'])) < 0.01 and r['still']['locked'] == 1 and r['still']['part_n'] < 4
