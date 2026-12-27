@@ -21,6 +21,7 @@ STEM, ROD, GAP, OUT = 0.08, 0.005, 0.006, 0.011              # m: stem from the 
 OPEN = 0.015                                                 # m: before and behind the seam when the gripper has opened
 PIECES = 10
 OVER, UNDER = 3, 1                                           # points of the armhole (15 degrees each) that the hoop reaches over its top to the front, and under the armpit
+HOOKED = (16, 20)                                             # rows of the gown's points that the hook carries: 62 and 90 cm below the shoulder (card #405)
 HOOP_KG, STEM_KG, CLAMP_KG, MOTOR_KG = 0.110, 0.050, 0.060, 0.077      # as in cards #359, #420, #421
 SWING_NM, SWING_KP, SWING_KV = 3.0, 30.0, 1.5
 UP = {'left': 1.0, 'right': -1.0}
@@ -37,9 +38,11 @@ def quat(R):
 class CottonGown(Gown):
     """The cut of pattern.py as an elastic sheet, tied to the two tools."""
 
-    def __init__(self, fabric='cotton', wide=1.0, front=None, back=None, lining=0.0, cuff=None):
+    TILTS = True                                             # the clamp has a second motor (PITCH); card #405's tools don't
+
+    def __init__(self, fabric='cotton', wide=1.0, front=None, back=None, lining=0.0, cuff=None, gathered=False, data=None, hook_low=0.02, hook_y=-0.02):
         self.cuff = cuff or wide * pattern.CUFF
-        self.data, self.front, self.back, self.lining = pattern.make(wide, front, cuff, back=back), front or wide, back or wide, lining      # lining: friction of the sleeves' inside on skin, 0: as the rest of the gown (card #442)
+        self.data, self.front, self.back, self.lining = data or pattern.make(wide, front, cuff, back=back), front or wide, back or wide, lining      # lining: friction of the sleeves' inside on skin, 0: as the rest of the gown (card #442)
         self.fabric, self.wide, self.r = fabric, wide, wide * pattern.BASE
         self.vertices, self.elements = self.data['vertices'], self.data['elements']
         self.mass = np.zeros(len(self.vertices))
@@ -53,6 +56,15 @@ class CottonGown(Gown):
             x = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.vertices[top], axis=0), axis=1))])
             self.on_clamp[s] = {int(k): float(d) for k, d in zip(top[1:], x[1:])}
             self.long = float(x[-1])
+        self.on_hook = {s: {} for s in SIDES}                 # gathered (card #405): a hook on the stem and one at the hoop's lower end carry the lower part of the back half and of the side seam, as carers gather a gown up
+        if gathered:
+            at = {w: k for k, w in enumerate(self.data['what'])}
+            for s in SIDES:
+                for i in HOOKED:
+                    d = 0.01 * (i == HOOKED[0])
+                    self.on_hook[s][at['%s back %d 6' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.05, -(0.015 + d) * UP[s]])
+                    self.on_hook[s][at['%s back %d 3' % (s, i)]] = np.array([self.r + OUT + 0.9 * STEM, 0.025, -(0.015 + d) * UP[s]])
+                    self.on_hook[s][at['%s seam %d' % (s, i)]] = np.array([0.01, hook_y, -UP[s] * (self.r + OUT + hook_low + d)])      # the seam at the hoop's lower end, ``hook_low`` m below it and ``hook_y`` m towards the shoulder: the front between the two sides stays slack
 
     def corner(self, side):
         return int(self.data['top_' + side][-1])
@@ -60,7 +72,7 @@ class CottonGown(Gown):
     # ---------------------------------------------------------------- model
     def add_cloth(self, spec):
         world, names = spec.worldbody, []
-        held = {k: s for s in SIDES for k in (*self.on_hoop[s], *self.on_clamp[s])}
+        held = {k: s for s in SIDES for k in (*self.on_hoop[s], *self.on_clamp[s], *self.on_hook[s])}
         for k, p in enumerate(self.vertices + FAR):
             b = world.add_body(name=self.n('v%d' % k), pos=list(p))
             b.explicitinertial, b.mass, b.inertia = True, 0.6 * Sleeve.HOLD_MASS if k in held else float(self.mass[k]), [1e-8] * 3
@@ -80,14 +92,14 @@ class CottonGown(Gown):
             self.line(spec, f)
         for k, s in held.items():
             q = spec.add_equality(name=self.n('hold_%s_%d' % (s, k)), type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=names[k],
-                                  name2=self.n(('hoop_' if k in self.on_hoop[s] else 'clamp_') + s))
+                                  name2=self.n(('clamp_' if k in self.on_clamp[s] else 'hoop_') + s))
             q.solref, q.solimp, q.data = list(Sleeve.EDGE_SOLREF), list(Sleeve.EDGE_SOLIMP), np.zeros(len(q.data))
         spec.option.integrator = mujoco.mjtIntegrator.mjINT_DISCRETE
         spec.memory = max(spec.memory, 2 ** 30)
 
     def line(self, spec, f):
         """The sleeves become a second piece of cloth on the same points, so that they can have a friction of their own (as card #442's gown)."""
-        inside = set(int(k) for s in SIDES for k in self.data['sleeve_' + s].ravel())
+        inside = set(int(k) for s in SIDES for k in (*self.data['sleeve_' + s].ravel(), *self.data.get('edge_' + s, np.zeros((0, 2))).ravel()))      # edge: of a sleeve that is open along the top (card #442)
         sleeve, uv = np.array([all(int(k) in inside for k in t) for t in self.elements]), self.data['uv']
         g = spec.add_flex(name=self.n('lined'), dim=2, radius=Sleeve.RADIUS, vertbody=list(f.vertbody), elem=self.elements[sleeve].ravel().tolist())
         g.vert, g.selfcollide = np.zeros(3 * len(self.vertices)).tolist(), f.selfcollide
@@ -123,11 +135,14 @@ class CottonGown(Gown):
                 rod.add_geom(name=self.n('%s%d_%s' % (side, k, s)), type=capsule, fromto=[*P[k], *P[k + 1]], size=[ROD, 0, 0], mass=HOOP_KG / PIECES / 2, **cloth_feels)
         clamp = body.add_body(name=self.n('clamp_' + s), pos=[0, 0, UP[s] * self.r], gravcomp=1.0)
         j = clamp.add_joint(name=self.n('swing_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1.0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-1.6, 1.9])
-        i = clamp.add_joint(name=self.n('tilt_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[UP[s], 0, 0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-0.3, 0.8])
-        j.armature = i.armature = 2e-3
+        joints = [j]
+        if self.TILTS:
+            joints.append(clamp.add_joint(name=self.n('tilt_' + s), type=mujoco.mjtJoint.mjJNT_HINGE, axis=[UP[s], 0, 0], limited=mujoco.mjtLimited.mjLIMITED_TRUE, range=[-0.3, 0.8]))
+        for x in joints:
+            x.armature = 2e-3
         for k in (-1, 1):                                     # two flat fingers side by side pinch the ridge of the seam from outside: they lie above the cloth and can leave upwards
             clamp.add_geom(name=self.n('finger%d_%s' % (k > 0, s)), type=box, pos=[0.007 * k, 0.5 * self.long + 0.01, 0.014 * UP[s]], size=[0.004, 0.5 * self.long - 0.005, 0.008], mass=CLAMP_KG / 2, **look)
-        for x in (j, i):
+        for x in joints:
             u = spec.add_actuator(name=x.name, target=x.name, trntype=mujoco.mjtTrn.mjTRN_JOINT)
             u.set_to_position(kp=SWING_KP, kv=SWING_KV)
             u.forcelimited, u.forcerange = mujoco.mjtLimited.mjLIMITED_TRUE, [-SWING_NM, SWING_NM]
@@ -171,12 +186,12 @@ class CottonGown(Gown):
         for s in SIDES:
             self.hoop[s], self.clamp[s] = ident(obj.mjOBJ_BODY, 'hoop_' + s), ident(obj.mjOBJ_BODY, 'clamp_' + s)
             self.swing[s] = int(m.jnt_qposadr[ident(obj.mjOBJ_JOINT, 'swing_' + s)])
-            self.motor[s], self.raiser[s] = (ident(obj.mjOBJ_ACTUATOR, k + s) for k in ('swing_', 'tilt_'))
+            self.motor[s], self.raiser[s] = ident(obj.mjOBJ_ACTUATOR, 'swing_' + s), ident(obj.mjOBJ_ACTUATOR, 'tilt_' + s) if self.TILTS else -1
             self.rods[s] = [ident(obj.mjOBJ_BODY, 'rod_%s_%s' % (k, s)) for k in ('front', 'rear')]
             mine = {self.hoop[s], self.clamp[s], *self.rods[s]}
             self.geoms[s] = [g for g in range(m.ngeom) if int(m.geom_bodyid[g]) in mine and m.geom(g).name.startswith(self.prefix)]
-            self.hold[s] = {k: ident(obj.mjOBJ_EQUALITY, 'hold_%s_%d' % (s, k)) for k in (*self.on_hoop[s], *self.on_clamp[s])}
-            for k, p in self.on_hoop[s].items():
+            self.hold[s] = {k: ident(obj.mjOBJ_EQUALITY, 'hold_%s_%d' % (s, k)) for k in (*self.on_hoop[s], *self.on_clamp[s], *self.on_hook[s])}
+            for k, p in (*self.on_hoop[s].items(), *self.on_hook[s].items()):
                 m.eq_data[self.hold[s][k], :6] = [0, 0, 0, *p]
             for k, x in self.on_clamp[s].items():
                 m.eq_data[self.hold[s][k], :6] = [0, 0, 0, 0, x, 0]
