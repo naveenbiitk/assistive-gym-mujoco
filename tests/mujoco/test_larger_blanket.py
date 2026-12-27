@@ -54,3 +54,29 @@ def test_the_edge_stays_off_the_face(monkeypatch):
     monkeypatch.setenv('ASSISTIVE_CHEST', 'measured')
     r = run.episode(('real', '|dry|softer|bath70|stays', 587071))
     assert r['good'] and r['face'] <= 0.02 and r['chest'] == 'measured'
+
+
+def test_the_larger_test_counts_people(monkeypatch):
+    """Card 493: everybody on the back, half of those on the side, only new people; and the exact paired test and interval."""
+    from tools.larger_blanket import face_test
+    who = face_test.people()
+    assert len(who) == len(set(who)) == 1100 and sum(face_test.pose(p) not in face_test.SIDE for _, p in who) == 800
+    assert all(p in run.NEW_493 for _, p in who) and not set(run.NEW_493) & {*run.LOCKED, *run.NEW}
+    assert face_test.chance(5, 1) == pytest.approx(0.21875) and face_test.chance(0, 0) == 1.0
+    assert face_test.most(0, 100) == (0.0, pytest.approx(0.0362, abs=1e-4)) and face_test.most(2, 560) == pytest.approx((0.00043, 0.01284), abs=1e-4)
+
+
+def test_a_path_that_did_nothing_is_not_run_twice(monkeypatch):
+    from tools.larger_blanket import face_test
+    ran = []
+    monkeypatch.setattr(face_test, 'episode', lambda job: ran.append(job) or dict(way=job[1], acted=int(job[2] == 730001), error=''))
+    a, b = face_test.pair(('real', 730000, 'dry'))
+    assert len(ran) == 1 and (a['copied'], b['copied']) == (0, 1) and b['way'] == '|dry|softer|bath70'
+    face_test.pair(('real', 730001, 'dry')), face_test.pair(('real', 730003, 'dry'))
+    assert len(ran) == 5
+
+
+def test_new_people_of_card_493_run_only_in_its_test(monkeypatch, tmp_path):
+    monkeypatch.setattr('sys.argv', ['run', '--test', '--people', '730000', '--out', str(tmp_path / 'rows.csv')])
+    with pytest.raises(AssertionError):
+        run.main()
