@@ -1,0 +1,22 @@
+test,mesh,value,theory,more,seconds
+across,1,1696.784,,,0
+along,1,1696.784,,,0
+askew,1,641.247,,,0
+strap,1,1.217,3.405,sinks_mm=40.26 contacts=42.41,0
+droop,1,11.598,11.167,reach=0.30 reach_theory=1.07,1
+along,2,1709.153,,,0
+short,1,5.745,5.111,reach=0.77 reach_theory=1.86,1
+askew,2,626.061,,,0
+across,2,1709.154,,,0
+crush,1,1.686,,most=5.39,1
+droop,2,11.556,11.167,reach=0.50 reach_theory=1.07,1
+short,2,5.631,5.111,reach=1.10 reach_theory=1.86,1
+along,3,1714.479,,,1
+across,3,1714.478,,,1
+askew,3,620.165,,,1
+strap,2,0.594,3.405,sinks_mm=34.45 contacts=88.92,2
+short,3,5.533,5.111,reach=1.30 reach_theory=1.86,1
+droop,3,11.508,11.167,reach=0.63 reach_theory=1.07,2
+crush,2,0.766,,most=1.98,8
+strap,3,-0.426,3.405,sinks_mm=32.24 contacts=128.54,6
+crush,3,0.415,,most=1.69,31

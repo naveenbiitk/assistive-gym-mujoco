@@ -1,0 +1,4 @@
+test,mesh,value,theory,more,seconds
+strap,1,3.746,3.405,sinks_mm=12.04 contacts=68.17,0
+strap,2,3.956,3.405,sinks_mm=12.30 contacts=228.51,1
+strap,3,4.042,3.405,sinks_mm=13.05 contacts=451.38,4

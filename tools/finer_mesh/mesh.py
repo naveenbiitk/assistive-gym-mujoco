@@ -96,16 +96,18 @@ class FineGown(CottonGown):
 
 class Firm:
     """Goes before a gown: contacts of the cloth that give less (both ends of solimp), so that it doesn't sink into the arm."""
-    FIRM = 0.0
+    FIRM, TOL = 0.0, 0.0
 
     def bind(self, sim):
         super().bind(sim)
         if self.FIRM:
             sim.model.flex_solimp[:, :2] = self.FIRM
+        if self.TOL:
+            sim.model.opt.tolerance = self.TOL
 
 
-def gown_of(n, firm=0.0):
-    return type('Gown_%d_%g' % (n, firm), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm))
+def gown_of(n, firm=0.0, tol=0.0):
+    return type('Gown_%d_%g_%g' % (n, firm, tol), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm, TOL=tol))
 
 
 def opened(gown):
@@ -115,8 +117,8 @@ def opened(gown):
     return between(p, gown.of) if isinstance(gown, FineGown) else p
 
 
-def use(n, firm=0.0):
-    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) and with contacts this firm (0: as they are)."""
+def use(n, firm=0.0, tol=0.0):
+    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) with contacts this firm (0: as they are), solved to this tolerance (0: MuJoCo's usual 1e-8)."""
     from tools.cotton_gown import dress, people
-    people.CottonGown = gown_of(n, firm)
+    people.CottonGown = gown_of(n, firm, tol)
     dress.opened = opened
