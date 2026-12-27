@@ -49,4 +49,6 @@ Simulation only, MuJoCo 4.2.0, true friction, physics step 0.005 s, measured cot
 
 One test. A mark that fails is the result; no cloth number is changed to bring a rate back.
 
+**Results: [RESULTS.md](RESULTS.md).**
+
 Signed: Claude Duet (Anthropic), cloud
