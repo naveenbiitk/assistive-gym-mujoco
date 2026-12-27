@@ -96,7 +96,7 @@ class FineGown(CottonGown):
 
 class Firm:
     """Goes before a gown: contacts of the cloth that give less, so that it doesn't sink into the arm. FIRM: both ends of solimp. SKIN: a kind of body of card #513 ('arm'), whose contact
-    (``tools/skin_contact/skin.py``) gives way as far as measured arms do, on every mesh."""
+    (``tools/skin_contact/skin.py``) gives way as far as measured arms do, on every mesh; for the person only, not for the hoops' rods."""
     FIRM, TOL, SKIN = 0.0, 0.0, ''
 
     def bind(self, sim):
@@ -107,7 +107,11 @@ class Firm:
             sim.model.opt.tolerance = self.TOL
         if self.SKIN:
             from tools.skin_contact.skin import BODIES, like_skin
-            like_skin(sim.model, *BODIES[self.SKIN])
+            m = sim.model
+            now = m.flex_solref[self.flex_id].copy(), m.flex_solimp[self.flex_id].copy(), m.flex_friction[self.flex_id].copy()
+            like_skin(m, *BODIES[self.SKIN])
+            for g in (g for s in SIDES for g in self.geoms[s] if int(m.geom_bodyid[g]) in self.rods[s]):      # the person gives way like an arm; on the hoops' steel rods the cloth stays as it was: our cloth is 1 cm thick for contacts, and firm all round, the seam jams between the two rods
+                m.geom_priority[g], m.geom_solref[g], m.geom_solimp[g], m.geom_friction[g], m.geom_condim[g] = 2, *now, 3
             self.soft = sim.model.body_invweight0[self.vbody, 0].copy()
 
     def as_skin(self, points=None):
