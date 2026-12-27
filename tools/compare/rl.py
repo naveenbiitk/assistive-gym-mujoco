@@ -252,10 +252,13 @@ def main():
     a.add_argument('--step', default='', help='the physics step in seconds, in place of 0.01; card 423: arms of real size need 0.005')
     a.add_argument('--gentle', default='', help='N; card 431: from here on every newton costs 0.5 more in a step')
     a.add_argument('--slow', default='', help='m; card 428: a part of the robot that is close to the person comes closer only slowly, and not closer than this')
+    a.add_argument('--before', default='', help='N; card 474, sleeve off on real sizes: people whose sleeve already presses more than this are left out of the training; else 5')
     a = a.parse_args()
+    assert not a.before or (a.task, a.sizes) == ('sleeve off', 'real'), '--before: only sleeve off on real sizes'
     from tools.compare import sizes
     sizes.choose(a.task, a.sizes)
     os.environ['ASSISTIVE_RL_SLOW'], os.environ['ASSISTIVE_RL_TASK'], os.environ['ASSISTIVE_RL_GENTLE'], os.environ['ASSISTIVE_STEP'] = a.slow, a.task, a.gentle, a.step
+    os.environ['ASSISTIVE_RL_BEFORE'] = a.before
     scene, sees, does = task()
     import multiprocessing as mp
     if a.python:

@@ -182,7 +182,8 @@ class SleeveOff(gym.Env):
                 self.u = None
                 SleeveOn.forget()
                 u, self.teacher = begin_real(self.robot, ARMS[person // 5 % 4], person)
-                if ring_up(u)[0] >= 0.4 and u.cloth_force_newtons + u.robot_force_newtons <= 5:
+                most = float(os.environ.get('ASSISTIVE_RL_BEFORE') or 5)                                 # card 474: with 5 it never meets the people whose sleeve presses more before the robot comes: a quarter of real sizes, mostly thick arms
+                if ring_up(u)[0] >= 0.4 and u.cloth_force_newtons + u.robot_force_newtons <= most:
                     self.u, self.kept = u, Kept(u, self.teacher)
                 return
             u = off.scene(self.robot, 'nominal')
