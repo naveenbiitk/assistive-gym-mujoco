@@ -27,7 +27,27 @@ STEP = 0.005                                                 # s
 ALONG, ACROSS = 2, 2                                         # squares of the gown (about 2.5 by 2.9 cm) that the plate holds: up the shoulder seam from the armhole, and to each side; and one ring of the sleeve
 
 BASE = dict(where='on', fabric='cotton', wide=1.0, long=0.0, friction=Sleeve.FRICTION, weight=0.0, along=0.0, askew=0.0, bend=0.0, damping=0.01, radius=Sleeve.RADIUS,
-            forearm=FOREARM, thick=1.0, up=0.0, side=0.0, ahead=0.0, speed=SPEED, nudge=0.0, seed=0, step=STEP, settle=3.5, solref=0.02, cuff=0.0)
+            forearm=FOREARM, thick=1.0, up=0.0, side=0.0, ahead=0.0, speed=SPEED, nudge=0.0, seed=0, step=STEP, settle=3.5, solref=0.02, cuff=0.0, fine=0)
+
+
+def finer(g):
+    """The same gown with every triangle cut in four."""
+    V, T, UV, what, of, between = list(g['vertices']), [], [], list(g['what']), {}, dict(g.get('between', {}))
+
+    def middle(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in of:
+            of[k] = len(V)
+            V.append(0.5 * (g['vertices'][a] + g['vertices'][b]))
+            what.append(what[k[0]] + '+' + what[k[1]])
+            between[of[k]] = k
+        return of[k]
+    for t, uv in zip(g['elements'], g['uv']):
+        a, b, c = (int(x) for x in t)
+        ab, bc, ca, p, q, r = middle(a, b), middle(b, c), middle(c, a), 0.5 * (uv[0] + uv[1]), 0.5 * (uv[1] + uv[2]), 0.5 * (uv[2] + uv[0])
+        T += [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]
+        UV += [[uv[0], p, r], [p, uv[1], q], [r, q, uv[2]], [p, q, r]]
+    return dict(g, vertices=np.array(V), elements=np.array(T), uv=np.array(UV), what=what, between=between)
 
 
 class Pull:
@@ -37,12 +57,16 @@ class Pull:
         self.v = v = dict(BASE, **way)
         unknown = set(way) - set(BASE)
         assert not unknown, unknown
-        cut = pattern.LONG
+        cut = pattern.LONG, pattern.LOWER
         try:
-            pattern.LONG = v['long'] or cut                  # the gown's length, shoulder to hem
+            if v['long']:                                    # the gown's length, shoulder to hem, with rows as far apart as before
+                pattern.LONG = v['long']
+                pattern.LOWER = 1 + round((v['long'] - np.pi * pattern.BASE) / (cut[0] - np.pi * pattern.BASE) * (cut[1] - 1))
             self.gown = g = pattern.make(v['wide'], cuff=v['cuff'] or None)
         finally:
-            pattern.LONG = cut
+            pattern.LONG, pattern.LOWER = cut
+        for _ in range(v['fine']):
+            self.gown = g = finer(g)
         fabric = dict(FABRICS[v['fabric']])
         fabric.update({k: v[k] for k in ('weight', 'along', 'askew', 'bend') if v[k]}, damping=v['damping'])
         self.fabric, self.flat, tri = fabric, g['vertices'], g['elements']
@@ -52,6 +76,11 @@ class Pull:
             np.add.at(self.mass, tri[:, k], fabric['weight'] * area / 3)
         self.what = {n: k for k, n in enumerate(g['what'])}
         self.held = self.on_plate()
+        for n, k in list(self.what.items()):                 # the points between two that the plate holds, on a finer mesh
+            if '+' in n:
+                a, b = g['between'][k]
+                if a in self.held and b in self.held:
+                    self.held[k] = 0.5 * (self.held[a] + self.held[b])
         self.build(tri, g['uv'])
 
     def on_plate(self):
@@ -96,7 +125,7 @@ class Pull:
         names = []
         for k, p in enumerate(far):
             b = w.add_body(name='v%d' % k, pos=list(p))
-            b.explicitinertial, b.mass, b.inertia = True, 0.6 * Sleeve.HOLD_MASS if k in self.held else float(self.mass[k]), [1e-8] * 3
+            b.explicitinertial, b.mass, b.inertia = True, 12 * Sleeve.HOLD_MASS / len(self.held) if k in self.held else float(self.mass[k]), [1e-8] * 3
             for a, c in zip(np.eye(3), 'xyz'):
                 b.add_joint(name='v%d%s' % (k, c), type=mujoco.mjtJoint.mjJNT_SLIDE, axis=list(a))
             names.append(b.name)
@@ -162,7 +191,7 @@ class Pull:
         m, d, v = self.m, self.d, self.v
         m.geom_contype[self.arm_geoms] = 0
         n, reads = round(v['settle'] / v['step']), []
-        rows = np.array(['front' in n_ or n_.startswith('left') for n_ in self.gown['what']], float) - np.array([n_.startswith('right back') for n_ in self.gown['what']], float)
+        rows = np.array([np.mean([('front' in q or q.startswith('left')) - 1.0 * q.startswith('right back') for q in n_.split('+')]) for n_ in self.gown['what']])
         for i in range(n):
             t = i * v['step']
             x = min(1.0, t / 0.5)
