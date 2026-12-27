@@ -1,0 +1,4 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds,raw
+sleeve on,Sawyer,posture-,"way, by the elbow",446004,1,1,0.735,8.02,300,,8.02,0.0,female,35.5,97,,tubes,usual,,0.005,,,,18,"{""skin"": """", ""sink_most_mm"": 41.42, ""sink_by_force_mm"": 10.61, ""hard_n"": 0.36, ""hard_mm"": 41.42, ""hard_edge"": 0}"
+sleeve on,Baxter,elbow bends mid-pull,"way, by the elbow",446005,1,1,0.753,5.3,300,,5.3,0.0,male,43.0,53,,tubes,usual,,0.005,,,,19,"{""skin"": """", ""sink_most_mm"": 16.4, ""sink_by_force_mm"": 4.19, ""hard_n"": 3.18, ""hard_mm"": 9.14, ""hard_edge"": 0}"
+sleeve on,Jaco,elbow bends mid-pull,"way, by the elbow",446006,1,1,0.735,2.38,300,,2.38,0.0,female,35.5,53,,tubes,usual,,0.005,,,,18,"{""skin"": """", ""sink_most_mm"": 11.41, ""sink_by_force_mm"": 5.4, ""hard_n"": 0.13, ""hard_mm"": 6.98, ""hard_edge"": 0}"
