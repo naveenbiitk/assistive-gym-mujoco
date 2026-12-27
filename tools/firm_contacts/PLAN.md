@@ -12,10 +12,12 @@ Written on 27 December before any run with firm contacts and a person. Used peop
 
 The one command with the methods, scenes and body of `tools/compare/final_plan.json` (branch of draft PR 180), usual body, dry skin. The same people in every cell. Nothing is tuned.
 
-| | step of the final plan (sleeves and bib 0.005 s, blanket and towel 0.01 s) | a quarter of it |
+| | step of the final plan (sleeves and bib 0.005 s, blanket and towel 0.01 s) | half of it |
 |---|---|---|
 | today's contacts | A | D |
 | firm contacts | B | C |
+
+*Changed on 27 December before any run with firm contacts and a person: half the step in place of a quarter, because a run of sleeve off takes 50 s and not 10. By the rule above half the step holds 17 N per m in the sleeve, 128 to 180 in blanket, towel and bib. In both sleeves ten people also at a quarter.*
 
 - **Methods:** in every task our script and the simple controller of the plan's main question. In both sleeves also PPO, plain copying and Diffusion Policy, as far as their files are in the repository.
 - **People:** 446000 to 446099 (towel 446000 to 446059, three places each). A first look after 30; a cell that is too dear stops there, and that is written down.

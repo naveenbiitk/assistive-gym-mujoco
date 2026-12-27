@@ -10,9 +10,11 @@ import os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.compare import run as command                                   # noqa: E402
+from tools.firm_contacts import finer                                     # noqa: E402
 from tools.firm_contacts.contact import METER, NAME, install               # noqa: E402
 
 install()
+finer.install()
 inner = command.one
 
 
@@ -31,7 +33,7 @@ def one(job):
     finally:
         off.ready = ready
     raw = json.loads(r['raw']) if r.get('raw') else {}
-    r['raw'] = json.dumps(dict(raw, contact=os.environ.get(NAME, ''), **METER.row()), default=float)
+    r['raw'] = json.dumps(dict(raw, contact=os.environ.get(NAME, ''), mesh=finer.chosen(), **METER.row()), default=float)
     return r
 
 
