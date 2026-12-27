@@ -73,9 +73,11 @@ def made(jobs, workers, few):
         rows, seen, left = pool.imap_unordered(several, jobs), {}, len(jobs)
         while left:
             seen.update((w.pid, w) for w in list(pool._pool))
-            dead = [w.exitcode for w in seen.values() if w.exitcode not in (None, 0)]
-            if dead:
-                raise RuntimeError('a worker was killed (%s); nothing is lost: the same command goes on' % dead[0])
+            ended = {p: w.exitcode for p, w in seen.items() if w.exitcode is not None}
+            if any(ended.values()):
+                raise RuntimeError('a worker was killed (%s); nothing is lost: the same command goes on' % next(c for c in ended.values() if c))
+            for p in ended:                                             # each one kept two files open: after 500 workers a long run stood still (27 December)
+                del seen[p]
             try:
                 some = rows.next(timeout=1)
             except mp.TimeoutError:
