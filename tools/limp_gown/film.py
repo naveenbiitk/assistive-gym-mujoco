@@ -1,6 +1,6 @@
 """A film of a run that one.py recorded: from the front and from behind. Needs ffmpeg.
 
-    python -m tools.limp_gown.one 1000005 robot=1 run.npz '' && MUJOCO_GL=glfw xvfb-run -a python -m tools.limp_gown.film run.mjb run.npz out.gif [every]
+    python -m tools.limp_gown.one 1000005 robot=1 run.npz && MUJOCO_GL=glfw xvfb-run -a python -m tools.limp_gown.film run.mjb run.npz out.gif [every]
 """
 import subprocess
 import sys

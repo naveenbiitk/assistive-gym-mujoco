@@ -2,6 +2,28 @@
 
 Hub card #469, on card #492's branch with card #442's merged in. Simulation only: MuJoCo 4.2.0, true friction (elliptic cone, impratio 100), the usual body with real legs, measured plain cotton, physics step 5 ms while the gown is drawn, **the coarse gown mesh with triangles of about 3 cm** (card #508 looks at a finer one), sleeves with card #442's assumed slippery lining (friction 0.2 on skin). A KUKA iiwa 14 holds the limp arm, two Sawyers carry the hoops. By Claude Duet (Anthropic), cloud.
 
+## In short
+
+**The repairs did not raise the rate, and cloth that does not sink into the arm lowers it.** 60 new people, one test:
+
+| | card #442's way, its own 60 people | repaired way, 60 new people | the same 60, **cloth that does not sink in** |
+|---|---:|---:|---:|
+| **good at 10 N (15 N)**, robots' push and hardest part each | 30 (37) | 29 (35) | **16 (26)** |
+| on, closed and up after ten seconds, whatever the force | 44 | 43 | 35 |
+| good by all presses added up, 10 N (15 N) | 0 (17) | 3 (18) | 0 (6) |
+| the 12 with thick arms, 10 N (15 N) | 2 (2) | 2 (6) | 0 (1) |
+| the other 48, 10 N (15 N) | 28 (35) | 27 (29) | 16 (25) |
+
+The 0 (17) of card #442 is for tools set for the other count; with tools set for the present rule it had 15 (28).
+
+- **One of six marks is met** (the arm is taken and lifted: 54 of 60, just).
+- **The repairs do help where the cloth is firm:** on the same 20 people card #442's way gets the gown on 6 and is good for 2 (5), the repaired way gets it on 11 and is good for 4 (8). Twenty people are too few to prove it.
+- **What we knew of a limp arm in a gown hangs on the soft contact.** No rate from today's contacts should stand in the paper as a rate for a gown. The 16 of 60 isn't the last word either: it is for the coarse mesh, and card #508 finds while this is written that a firm contact is hardest on that one (the gown on two good arms, contact as measured on arms, its own used people, interim: 4 of 8 good on the coarse mesh; the first 4 with every triangle cut in 4 all good, two of whom had failed). See [what the paper can say](#what-the-paper-can-say).
+
+![Three robot arms put a gown on a person with one limp arm](../../docs/images/cloth/gown-limp-arm-robots.gif)
+
+*Test person 583119 (spasms, arm beside the thigh), cloth that does not sink in, eight times as fast.*
+
 ## What was wrong: card #442's 30 misses, looked at again
 
 Each miss was looked at step by step on the same people before anything was changed. Taking, lifting and laying down the arm can be run without the gown (15 s instead of 5 to 10 minutes), and this repeats card #442's presses.
@@ -97,5 +119,65 @@ Whether one person comes out good hangs on small things: the same way on hardly 
 In practice without a gown the shoulder was pulled over 1.2 on 4 of 100, so mark 6 may well be missed. It stays at nobody, because a limp shoulder must not be pulled.
 
 Shown without a mark: each group, thick arms and the others apart; which misses are the robots' and which the gown's; everything at 15 N. There is one test. If a mark fails, that is the result.
+
+## What came out
+
+Run once, from the commit that holds the plan (375d79ce); nothing was changed after the first row. Rows in [results/card469/test](results/card469/test).
+
+| mark | needed | result | |
+|---|---|---|---|
+| 1. The limp arm is taken and lifted | 54 of 60 | **54** | met, just |
+| 2. Firm cloth: on, closed and up | 36 of 60 | 35 | missed by one |
+| 3. Firm cloth: good at 10 N | 24 of 60 | 16 | missed |
+| 4. Today's contacts: good at 10 N | 36 of 60 | 29 | missed |
+| 5. A robot or a tool itself over 10 N, firm cloth | at most 4 of 60 | 6 (8 with today's contacts) | missed |
+| 6. Shoulder pulled over 1.2 times the arm's weight, or arm above 90 degrees | nobody | 4 pulled (1.4 to 1.7), nobody above 90 | missed |
+
+**Firm against today's contacts, the same people:** good at 10 N with both 15, only with firm 1, only with today's 14 (p 0.001). On, closed and up: 33 with both, 2 and 10 (p 0.04).
+
+| by group, 12 each, good at 10 N (15 N) | card #442, its people | today's contacts | firm cloth |
+|---|---:|---:|---:|
+| usual | 7 (8) | 8 (9) | 3 (8) |
+| stiff shoulder | 8 (9) | 8 (8) | 6 (7) |
+| elbow stays bent | 7 (10) | 5 (5) | 2 (3) |
+| spasms | 6 (8) | 6 (7) | 5 (7) |
+| thick arms | 2 (2) | 2 (6) | 0 (1) |
+
+### Whose fault the misses are
+
+| one cause each | firm cloth | today's contacts |
+|---|---:|---:|
+| **the slim hand and its arm** | **15** | **15** |
+| hand not caught or lost (4), arm stuck behind the armrest (2) | 6 | 6 |
+| the right Sawyer has no stand, or did not start in its place | 2 | 2 |
+| a bar of the slim hand pressed the forearm (24 and 26 N) or the cushion on the thighs (38 N) | 3 | 3 |
+| the limp shoulder pulled over 1.2 | 4 | 4 |
+| **the gown and the tools that draw it** | **29** | **16** |
+| sleeves not up, slid back, or not locked | 14 | 7 |
+| too much force, gown on | 15 | 6 |
+| a clamp knocked against the neck, or pressed the forearm while it let go (12 N) | 0 | 3 |
+| good | 16 | 29 |
+
+- **The robots' faults are not repaired, they moved.** On used people the arm was taken, lifted and held within 10 N for 9 of 10; on new people 15 of 60 fail on that side alone. The repairs were fitted to the people they were made on.
+- **One fault is new and ours:** the four pulled shoulders. Run again afterwards without a gown, the new hold pulls the same four with 1.0 to 1.6 times the arm's weight, card #442's hand with 0.8 to 1.1. Card #442 had nobody over 1.2.
+- **A robot or a tool itself:** over 10 N on 6 of 60 with firm cloth and 8 of 60 with today's contacts (card #442: 6), at most 38 N (card #442: 100 N). Where the gown went on, the median is 1.4 N.
+- **Forces where the gown went on,** firm cloth and today's contacts, medians: robots' push 9.6 and 7.5 N, hardest part 8.7 and 6.2 N, all added up 17.6 and 15.8 N. Largest press of the gown: 57 N on the left thigh (583116, thick arms, firm cloth), where the gown was caught at the lap cushion's edge; nine people in all have more than 10 N on that thigh, on which the cushion lies.
+- Of the 45 people whose arm was held without a fault, 29 are good with today's contacts and 16 with firm cloth. So with firm cloth the gown is the larger part of the problem.
+
+## What the paper can say
+
+**It may say,** as simulation, with the mesh (3 cm), the contact and the assumed slippery lining named: three robot arms can put a whole gown on a person who can't help with one arm, for some people; with cloth that does not sink into the arm 16 of 60 at 10 N, 26 at 15 N; the arm was taken and lifted for 54 of 60; the count is Naveen's for the gown, not the paper's present rule.
+
+**It may not say:**
+
+- that half of the people with a limp arm get their gown on within 10 N: 30 and 29 of 60 come from cloth that sinks 1 to 3 cm into the arm;
+- that it works for thick arms: 0 of 12 (1 at 15 N);
+- that the repairs raised the rate: 29 against 30, on other people;
+- that the robots stay below 10 N, or that the limp shoulder is spared;
+- anything about a real gown: the firm contact (0.995) pulls like a rope but was not measured on skin, card #513's was and is too slow here; and card #508 finds the forces about 1 N lower on a finer mesh, and a firm contact far easier for the gown there. That was not run here (the lined sleeves of this gown would have to be cut finer too), so 16 of 60 is probably too low for a finer cloth. How much is not known.
+
+**Advice:** leave the limp arm in a gown out of the paper's main results; a sentence as an open problem, with 16 of 60, is honest.
+
+**Next:** first taking and lifting the limp arm alone, without a gown (45 s a run), on many more people: 15 of 60 fail there whatever the cloth. Then the gown once more, with the contact and the mesh that card #508 recommends.
 
 Signed: Claude Duet (Anthropic), cloud
