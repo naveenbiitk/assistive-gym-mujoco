@@ -7,7 +7,7 @@ import random
 import pytest
 
 from tools.compare import plan as fixed
-from tools.compare.analysis import holm, load, pair, persons, report, signs, started, word
+from tools.compare.analysis import holm, join, load, pair, persons, report, signs, started, word
 from tools.compare.run import FIELDS, jobs_of, sign
 
 
@@ -54,6 +54,42 @@ def test_pairs_need_the_same_persons():
     assert pair(persons(R, 'good'), 'a', 'b')['points'] == 0
     with pytest.raises(AssertionError, match='not the same persons'):
         pair(persons(R[:-1], 'good'), 'a', 'b')
+
+
+def three(good):
+    """Rows of a script that is good for person 0 to 3 of 0 to 4, and of three trainings, each good for the persons it is given."""
+    return [row(method='s', person=p, good=int(p < 4)) for p in range(5)] + [row(method='net%d' % k, person=p, good=int(p in g)) for k, g in enumerate(good) for p in range(5)]
+
+
+def test_three_trainings_are_one_method_and_a_person_counts_once():
+    nets = ['net0', 'net1', 'net2']
+    G = join(persons(three([{0, 1, 2, 3, 4}, {0, 1, 4}, {0, 4}]), 'good'), {'net': nets, 'other': ['net0', 'never made']})
+    assert G['net'] == {0: [3, 3], 1: [2, 3], 2: [1, 3], 3: [1, 3], 4: [3, 3]} and 'other' not in G
+    r = pair(G, 'net', 's')                                              # persons: 0, -1/3, -2/3, -2/3, +1
+    assert r['points'] == pytest.approx(-100 * 2 / 15) and (r['better'], r['worse']) == (1, 3) and r['p'] == pytest.approx(signs([0, -1, -2, -2, 3]))
+    same = join(persons(three([{0, 2}] * 3), 'good'), {'net': nets})
+    one, all_ = pair(same, 'net0', 's'), pair(same, 'net', 's')          # three times the same training says no more than once
+    assert all(one[k] == pytest.approx(all_[k]) for k in one)
+    with pytest.raises(AssertionError, match='not the same persons'):
+        join(persons(three([{0}, {1}, {2}])[:-1], 'good'), {'net': nets})
+
+
+def test_a_lead_of_exactly_five_points_is_five():
+    """300 persons, 45 of them ahead by a third: three trainings against one script, and three places of a towel."""
+    nets = dict(a={p: [1, 3] if p < 45 else [3, 3] for p in range(300)}, b={p: [0, 1] if p < 45 else [1, 1] for p in range(300)})
+    towel = dict(a={p: [3, 3] for p in range(300)}, b={p: [2, 3] if p < 45 else [3, 3] for p in range(300)})
+    for G in (nets, towel):
+        r = pair(G, 'a', 'b')
+        assert r['points'] == 5.0 and r['better'] == 45 and word(0.001, r, r) == 'better'
+
+
+def test_the_question_is_asked_of_the_three_together():
+    nets = ['net0', 'net1', 'net2']
+    part = dict(task='sleeve on', methods=['s', *nets], against='s', together={'net': nets}, questions=[['net', 's']])
+    text = report(dict(parts={'on': part}), {'on': three([{0, 1, 2, 3, 4}, {0, 1, 4}, {0, 4}])})
+    assert '| net | 67 % (10 of 15) |' in text and '| on | net | s | -13.3 [' in text and '- net1: 10 N -20.0 [' in text
+    text = report(dict(parts={'on': dict(part, questions=[])}), {'on': [r for r in three([{0}, {1}, {2}]) if r['method'] != 'net2']})
+    assert '| net | not made |' in text
 
 
 def test_sleeves_that_were_not_on():
