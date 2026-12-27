@@ -89,6 +89,14 @@ class Clear:
 
     def start(self, begin, tries=6):
         """``begin`` resets the scene to its start, robot and all. If there is room, that was all. Else it begins again with the base aside; the robot then finds another posture, so the room is looked at again."""
+        from tools.sleeve_off.room import free, wanted
+        if wanted('arm'):                                               # card 522: how far down the arm goes is settled first, from how the person sits there; the robot's place doesn't change it
+            usual, asked = begin, self.delta
+
+            def begin():
+                out = usual()
+                self.delta = free(self.u, asked, self.row)
+                return out
         if not self.on:
             return begin()
         from assistive_mujoco.envs.agents.robot import InitialPoseError

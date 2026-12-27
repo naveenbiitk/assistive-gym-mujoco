@@ -4,6 +4,7 @@
 
 ASSISTIVE_CLOTH_SKIN=arm: with the contact that gives way like a person (tools/skin_contact/skin.py, card 513); then --step 0.0025.
 ASSISTIVE_WRIST=measured: a person with a wrist (card 517).
+ASSISTIVE_ROOM=arm,sleeve,start: the lowered arm leaves room for the sleeve, the sleeve fits the arm, and it is put on whatever the force (card 522, tools/sleeve_off/room.py).
 Real US sizes: ASSISTIVE_SIZES=real ASSISTIVE_BODY=real ASSISTIVE_CHEST=measured, and ASSISTIVE_START=way for sleeve off. Used people only: it refuses the locked ones.
 """
 import os
@@ -39,7 +40,7 @@ inner = count.one
 
 def one(job):
     r = inner(job)
-    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else ''))
+    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else ''))
 
 
 count.through, count.one = through, one
