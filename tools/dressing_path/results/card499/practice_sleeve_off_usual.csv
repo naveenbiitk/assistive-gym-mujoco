@@ -1,0 +1,70 @@
+task,sizes,body,skin,step,version,method,person,robot,cond,good,good15,up,peak_n,cloth_n,robot_n,at,start,arm_cm,error,seconds,calls,past,press_steps,press_past,press_near,pair,told_cm,true_cm,trace,chair,free,done
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692000,Baxter,same,1,1,0,8.19,8.19,0.0,,,,,15,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692000,Baxter,same,1,1,0,0.73,0.73,0.0,,,,,20,21,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692000,Baxter,same,1,1,0,1.39,1.39,0.0,,,,,12,3,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692001,Jaco,same,1,1,0,1.78,1.78,0.0,,,,,20,94,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692001,Jaco,same,0,1,0,11.14,11.14,0.0,,,,,15,24,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692001,Jaco,same,1,1,0,5.29,5.29,0.0,,,,,11,24,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692002,PR2,same,1,1,0,1.72,1.72,0.0,,,,,16,29,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692002,PR2,same,0,1,0,10.6,10.6,0.0,,,,,14,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692002,PR2,same,1,1,0,5.72,5.72,0.0,,,,,9,17,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692003,Panda,same,1,1,0,8.05,8.05,0.0,,,,,15,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692003,Panda,same,1,1,0,0.68,0.68,0.0,,,,,21,27,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692003,Panda,same,1,1,0,3.2,3.2,0.0,,,,,12,13,8,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692004,Sawyer,same,0,1,0,12.38,12.38,0.0,,was not on,,,16,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692004,Sawyer,same,0,1,0,12.39,12.39,0.0,,was not on,,,25,20,4,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692004,Sawyer,same,0,1,0,12.37,12.37,0.0,,was not on,,,15,20,20,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692005,Baxter,low,1,1,0,2.65,2.65,0.0,,,,,22,65,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692005,Baxter,low,0,1,0,12.05,12.05,0.0,,,,,16,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692005,Baxter,low,1,1,0,5.63,5.63,0.0,,,,,15,4,4,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692006,Jaco,low,1,1,0,9.17,9.17,0.0,,,,,21,134,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692006,Jaco,low,1,1,0,9.17,9.17,0.0,,,,,35,325,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692006,Jaco,low,1,1,0,9.74,9.74,0.0,,,,,14,39,3,0,0,0,,,,,0,3,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692007,PR2,low,1,1,0,1.58,1.58,0.0,,,,,18,48,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692007,PR2,low,1,1,0,1.73,1.73,0.0,,,,,13,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692007,PR2,low,1,1,0,9.84,9.84,0.0,,,,,9,1,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692008,Panda,low,0,1,0,11.43,11.43,0.0,,,,,20,236,26,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692008,Panda,low,1,1,0,6.81,6.81,0.0,,,,,14,135,36,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692008,Panda,low,1,1,0,8.93,8.93,0.0,,,,,11,38,24,0,0,0,,,,,0,2,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692009,Sawyer,low,1,1,0,2.54,2.54,0.0,,,,,15,54,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692009,Sawyer,low,1,1,0,7.57,7.57,0.0,,,,,11,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692009,Sawyer,low,1,1,0,9.19,9.19,0.0,,,,,8,2,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692010,Baxter,bent,1,1,0,7.21,7.21,0.0,,,,,12,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692010,Baxter,bent,1,1,0,3.2,3.2,0.0,,,,,18,49,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692010,Baxter,bent,1,1,0,3.29,3.29,0.0,,,,,11,7,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692011,Jaco,bent,1,1,0,8.42,8.42,0.0,,,,,30,64,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692011,Jaco,bent,1,1,0,9.85,9.85,0.0,,,,,22,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692011,Jaco,bent,1,1,0,7.88,7.88,0.0,,,,,20,10,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692012,PR2,bent,1,1,0,3.46,3.46,0.0,,,,,36,44,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692012,PR2,bent,1,1,0,9.78,9.78,0.0,,,,,23,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692012,PR2,bent,1,1,0,4.29,4.29,0.0,,,,,13,12,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692013,Panda,bent,1,1,0,6.46,6.46,0.0,,,,,14,148,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692013,Panda,bent,1,1,0,0.87,0.87,0.0,,,,,23,324,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692013,Panda,bent,1,1,0,5.37,5.37,0.0,,,,,11,38,10,0,0,0,,,,,0,10,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692014,Sawyer,bent,1,1,0,1.37,1.37,0.0,,,,,14,7,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692014,Sawyer,bent,1,1,0,2.75,2.75,0.0,,,,,9,10,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692014,Sawyer,bent,0,0,0,16.26,16.26,0.0,,,,,14,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692015,Baxter,bent and low,0,1,0,10.74,10.74,0.0,,,,,15,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692015,Baxter,bent and low,1,1,0,1.71,1.71,0.0,,,,,20,51,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692015,Baxter,bent and low,1,1,0,3.53,3.53,0.0,,,,,11,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692016,Jaco,bent and low,1,1,0,8.67,8.67,0.0,,,,,17,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692016,Jaco,bent and low,0,1,0,12.31,12.31,0.0,,,,,14,1,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692016,Jaco,bent and low,1,1,0,8.67,8.67,0.0,,,,,39,119,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692017,PR2,bent and low,1,1,0,1.38,1.38,0.0,,,,,20,31,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692017,PR2,bent and low,0,1,0,14.19,14.19,0.0,,,,,19,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692017,PR2,bent and low,0,1,0,13.4,13.4,0.0,,,,,11,6,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692018,Panda,bent and low,1,1,0,6.54,6.54,0.0,,,,,21,130,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692018,Panda,bent and low,1,1,0,8.66,8.66,0.0,,,,,15,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692018,Panda,bent and low,1,1,0,9.34,9.34,0.0,,,,,12,14,10,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,follows|slow=0.03,692019,Sawyer,bent and low,1,1,0,8.93,8.93,0.0,,,,,22,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,script|slow=0.03,692019,Sawyer,bent and low,1,1,0,7.86,7.86,0.0,,,,,31,46,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692019,Sawyer,bent and low,1,1,0,9.56,9.56,0.0,,,,,15,4,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,follows|slow=0.03,692000,Baxter,same,1,1,0,8.19,8.19,0.0,,,,,18,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,script|slow=0.03,692000,Baxter,same,1,1,0,0.73,0.73,0.0,,,,,24,21,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692000,Baxter,same,1,1,0,1.39,1.39,0.0,,,,,11,3,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692006,Jaco,low,1,1,0,9.82,9.82,0.0,,,,,14,39,3,0,0,0,,,,,0,3,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692008,Panda,low,1,1,0,9.26,9.26,0.0,,,,,12,56,42,0,0,0,,,,,0,2,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,follows|slow=0.03,692010,Baxter,bent,1,1,0,7.21,7.21,0.0,,,,,15,0,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,script|slow=0.03,692010,Baxter,bent,1,1,0,3.2,3.2,0.0,,,,,19,49,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692010,Baxter,bent,1,1,0,3.29,3.29,0.0,,,,,12,7,0,0,0,0,,,,,0,0,0
+sleeve off,usual,tubes,dry,0.005,needed+chair+free+done,rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03,692013,Panda,bent,1,1,0,5.33,5.33,0.0,,,,,12,39,12,0,0,0,,,,,0,12,0

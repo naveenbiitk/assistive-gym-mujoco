@@ -125,7 +125,7 @@ def start(robot, cond, person, name='script', body_of=None):
 
 
 def episode(job, watch=None):
-    from tools.dressing_path import ring
+    from tools.dressing_path import damper, ring
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
@@ -139,9 +139,8 @@ def episode(job, watch=None):
         while True:
             with ring.as_told(u):                                       # how far up the sleeve is: seen on the arm where the robot takes it to be (card 414)
                 act = m.action()
-            if os.environ.get('ASSISTIVE_DONE'):                        # a method with the slow-down rule keeps it when it is done (card 499)
-                from tools.dressing_path.damper import when_done
-                act = when_done(u, act)
+            if damper.kept():                                           # a method with the slow-down rule keeps it when it is done (card 499)
+                act = damper.when_done(u, act)
             _, _, term, trunc, info = env.step(np.clip(act, -1, 1))
             steps += 1
             force, *each = info['largest_forces_newtons']

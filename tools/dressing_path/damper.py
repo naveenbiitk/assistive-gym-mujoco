@@ -10,15 +10,19 @@ import numpy as np
 
 SHARE = 0.33                                                             # of the movement that is asked for, the servos make about a third in a step
 
+FREE = 0.001                                                             # m in a step
+
 
 def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False, chair=False):
     """The movement next to ``act`` (-1 to 1 for each joint) in which no link comes closer to the person than ``slow`` (m), and closer only by ``rate`` of what is left to that in a step.
     ``J``: the hand's position Jacobian for the arm's joints. The person is where the robot is told (``u.told_wrong``).
     ``limits``: it also knows how far each joint can still go (``_within_limits``); 'needed': only where it would otherwise count on a joint that cannot go so far, every other step stays bit by bit as it was.
     ``ASSISTIVE_LIMITS=1`` or ``needed`` in the environment: the same for every method at once (card 487).
-    ``chair`` or ``ASSISTIVE_CHAIR=needed``: it also knows the person's wheelchair (``_chair``, card 499), only where its answer would take a link into it, every other step stays bit by bit as it was."""
-    limits, chair = limits or os.environ.get('ASSISTIVE_LIMITS', ''), chair or os.environ.get('ASSISTIVE_CHAIR', '')
-    free = float(os.environ.get('ASSISTIVE_FREE') or 0)                 # m: a link that all joints together cannot take away by this much in a step is left out: the rule turned the whole arm for it and took the sleeve off again (card 499)
+    ``chair`` or ``ASSISTIVE_CHAIR=needed``: it also knows the person's wheelchair (``_chair``, card 499), only where its answer would take a link into it, every other step stays bit by bit as it was.
+    ``ASSISTIVE_LIMITS=all``: the limits and the chair where needed, no link that no joint can take away, and ``when_done``: what card 499 proposes for every method."""
+    everything = os.environ.get('ASSISTIVE_LIMITS') == 'all'
+    limits, chair = limits or ('needed' if everything else os.environ.get('ASSISTIVE_LIMITS', '')), chair or everything or os.environ.get('ASSISTIVE_CHAIR', '')
+    free = float(os.environ.get('ASSISTIVE_FREE') or (FREE if everything else 0))                 # m: a link that all joints together cannot take away by this much in a step is left out: the rule turned the whole arm for it and took the sleeve off again (card 499)
     u.asked_the_rule = u.iteration, slow                                # ``when_done``
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
     links = [g for g in u.robot_geoms if m.geom_contype[g] and m.body_weldid[m.geom_bodyid[g]]]          # the gripper too: when the sleeve comes off it is the one that presses most
@@ -82,6 +86,11 @@ def _chair(u, links, step, sees=0.05, gap=0.005, rate=0.3):
                     A.append(a)
                     b.append(-rate * max(x - gap, 0.0))
     return A, b
+
+
+def kept():
+    """Whether a method that is done keeps the rule."""
+    return os.environ.get('ASSISTIVE_LIMITS') == 'all' or bool(os.environ.get('ASSISTIVE_DONE'))
 
 
 def when_done(u, act):
