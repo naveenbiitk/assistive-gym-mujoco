@@ -27,7 +27,7 @@ STEP = 0.005                                                 # s
 ALONG, ACROSS = 2, 2                                         # squares of the gown (about 2.5 by 2.9 cm) that the plate holds: up the shoulder seam from the armhole, and to each side; and one ring of the sleeve
 
 BASE = dict(where='on', fabric='cotton', wide=1.0, long=0.0, friction=Sleeve.FRICTION, weight=0.0, along=0.0, askew=0.0, bend=0.0, damping=0.01, radius=Sleeve.RADIUS,
-            forearm=FOREARM, thick=1.0, up=0.0, side=0.0, ahead=0.0, speed=SPEED, nudge=0.0, seed=0, step=STEP, settle=3.5, solref=0.02, cuff=0.0, fine=0)
+            forearm=FOREARM, thick=1.0, up=0.0, side=0.0, ahead=0.0, speed=SPEED, nudge=0.0, seed=0, step=STEP, settle=3.5, solref=0.02, cuff=0.0, fine=0, seam=0.0, hole=0.0)
 
 
 def finer(g):
@@ -57,14 +57,19 @@ class Pull:
         self.v = v = dict(BASE, **way)
         unknown = set(way) - set(BASE)
         assert not unknown, unknown
-        cut = pattern.LONG, pattern.LOWER
+        cut = {k: getattr(pattern, k) for k in ('LONG', 'LOWER', 'SEAM', 'CORNER', 'BASE')}
         try:
             if v['long']:                                    # the gown's length, shoulder to hem, with rows as far apart as before
                 pattern.LONG = v['long']
-                pattern.LOWER = 1 + round((v['long'] - np.pi * pattern.BASE) / (cut[0] - np.pi * pattern.BASE) * (cut[1] - 1))
-            self.gown = g = pattern.make(v['wide'], cuff=v['cuff'] or None)
+                pattern.LOWER = 1 + round((v['long'] - np.pi * pattern.BASE) / (cut['LONG'] - np.pi * pattern.BASE) * (cut['LOWER'] - 1))
+            if v['seam']:                                    # the shoulder seam, from the armhole to the neck
+                pattern.SEAM, pattern.CORNER = v['seam'], v['seam'] + cut['CORNER'] - cut['SEAM']
+            pattern.BASE = v['hole'] or cut['BASE']          # the armhole's radius
+            self.gown = g = pattern.make(v['wide'], cuff=v['cuff'] or pattern.CUFF * v['wide'])
+            self.squares = 2 * np.pi * pattern.BASE * v['wide'] / pattern.AROUND, pattern.SEAM / 4
         finally:
-            pattern.LONG, pattern.LOWER = cut
+            for k, x in cut.items():
+                setattr(pattern, k, x)
         for _ in range(v['fine']):
             self.gown = g = finer(g)
         fabric = dict(FABRICS[v['fabric']])
@@ -86,13 +91,13 @@ class Pull:
     def on_plate(self):
         """The points under the plate, and where on it: laid flat, x from the armhole's seam out along the sleeve, y towards the front. The right sleeve."""
         w, out, half = self.what, {}, pattern.AROUND
-        arc = 2 * np.pi * pattern.BASE * self.v['wide'] / pattern.AROUND
+        arc, up = self.squares
         for j in range(-ACROSS, ACROSS + 1):
             for r in (0, 1):
                 out[w['right sleeve %d %d' % (r, j % half)]] = (r * pattern.LENGTH / (pattern.RINGS - 1), -j * arc)        # the back is j > 0
-            for c in range(1, ALONG + 1):
+            for c in range(1, 1 + max(1, round(ALONG * pattern.SEAM / 4 / up))):
                 name = 'right shoulder %d' % c if j == 0 else 'right %s %d %d' % ('back' if j > 0 else 'front', abs(j), c)
-                out[w[name]] = (-c * pattern.SEAM / 4, -j * arc)
+                out[w[name]] = (-c * up, -j * arc)
         xy = np.array(list(out.values()))
         mid = 0.5 * (xy.min(axis=0) + xy.max(axis=0))
         self.plate = np.ptp(xy, axis=0)
