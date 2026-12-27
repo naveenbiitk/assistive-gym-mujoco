@@ -39,7 +39,7 @@ def cut_open(data):
 
 
 class EasyGown(CottonGown):
-    TILTS = False
+    TILTS, firm = False, 0.0
 
     def __init__(self, wide=1.0, front=None, cuff=0.0, slit=0.0, lining=0.0, hook_low=0.02, scoop=0, hook_y=-0.02):
         data = pattern.make(wide, front, cuff or None, int(scoop) or pattern.SCOOP)
@@ -59,6 +59,8 @@ class EasyGown(CottonGown):
 
     def bind(self, sim):
         super().bind(sim)
+        if self.firm:
+            sim.model.flex_solimp[:, :2] = self.firm
         self.laces = [mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_TENDON, self.n('lace_%s_%d' % (s, r))) for s in SIDES for r in LACED] if self.slit else []
 
     def wind_in(self, side, k):

@@ -162,7 +162,7 @@ class ArmTools(Tools, ArmDresser):
     """The two hoops on two Sawyers."""
 
     def __init__(self, h, armway=None, **v):
-        self.armway = dict(sawyers.WAY, both=1, spare=0.6, worth=1.5, enough=2.35, tries=100, **(armway or {}))
+        self.armway = dict(sawyers.WAY, both=1, spare=0.6, worth=1.5, enough=2.35, tries=100, fair=1.6, **(armway or {}))
         self.miss, self.near, self.off, self.reached = 0.0, 9.0, 0, True
         super().__init__(h, **dict(dict(lag=0.08, gentle=1.5, follow_good=0.0, entry=0.0, least=0.08), **v))      # a robot's joints give way more than an ideal hand
         self.side_of = np.zeros(self.m.ngeom + 1, int)
@@ -229,18 +229,25 @@ class ArmTools(Tools, ArmDresser):
         order = (range(mid, len(way)), range(mid - 1, -1, -1))
         xs, ys, zs, away = STAND
         most, count = np.full(7, 0.2), 0
-        for _ in range(int(40 * self.armway['tries'])):
-            if count >= self.armway['tries'] and best is not None or count >= 4 * self.armway['tries']:
+        look, fair = self.h.mine['careful'], self.armway['fair']      # card #469: a poor stand is not taken before the search has gone on, every other time near the best one so far
+        for k in range(int((200 if look else 40) * self.armway['tries'])):
+            enough = best is not None and (not look or best[0] > fair)
+            if count >= self.armway['tries'] and enough or count >= 4 * self.armway['tries']:
                 break
+            near_best = look and best is not None and k % 2
             p = np.array([UP[s] * rng.uniform(*xs), rng.uniform(*ys), rng.uniform(*zs)])
+            if near_best:
+                p = np.clip(best[1] + rng.normal(size=3) * 0.08, *np.sort([[UP[s] * xs[0], ys[0], zs[0]], [UP[s] * xs[1], ys[1], zs[1]]], axis=0))
             if not self.may_stand(p):
                 continue
             yaw = np.arctan2(*(way[mid][0] - p)[[1, 0]]) + rng.uniform(-away, away)
+            if near_best:
+                yaw = best[6] + rng.normal() * 0.2
             R = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
             goals = [((q - p) @ R, R.T @ Q) for q, Q in way]
             around = self.seen_from((p, R), shape)
-            q = rng.uniform(model.lo, model.hi)
-            for k in range(40):
+            q = rng.uniform(model.lo, model.hi) if not near_best else best[7] + rng.normal(size=7) * 0.1
+            for _ in range(40):
                 q, e, t, near = model.turn(q, *goals[mid], around, np.full(7, 0.3), 0.6)
                 if e < 0.004 and t < 0.02:
                     break
@@ -267,7 +274,7 @@ class ArmTools(Tools, ArmDresser):
             else:
                 score = min(room, 0.12) / 0.12 + self.armway['worth'] * min(margin, self.armway['spare']) / self.armway['spare'] - 20 * max(0, miss - 0.01) - 4 * max(0, bend - 0.05)
                 if best is None or score > best[0]:
-                    best = (score, p, R, first, dict(room=round(room, 3), margin=round(margin, 2), miss=round(miss, 3), bend=round(bend, 3), stand=p.round(2).tolist(), tried=count), [posture[i] for i in range(len(way))])
+                    best = (score, p, R, first, dict(room=round(room, 3), margin=round(margin, 2), miss=round(miss, 3), bend=round(bend, 3), stand=p.round(2).tolist(), tried=count), [posture[i] for i in range(len(way))], yaw, half)
                 if score > self.armway['enough']:
                     break
         if best is None:

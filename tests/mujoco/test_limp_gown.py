@@ -49,3 +49,39 @@ def test_thicker_arms_get_a_wider_armhole():
 def test_the_stored_hanging_gown_belongs_to_todays_pattern(size):
     from tools.cotton_gown.scene import CottonGown
     assert threaded(*size).shape == CottonGown('cotton', *size, True).vertices.shape
+
+
+def test_the_ways_of_the_earlier_cards_stay_as_they_were():
+    """Card #469 changed how the arm is taken and brought card #457's gentler way in; the earlier cards' ways are still there."""
+    ways = {}
+
+    class Told(ThreeHands):
+        def __init__(self, **way):
+            try:
+                super().__init__(draw(1000000), None, **way)
+            except StopIteration:
+                pass
+
+        def build(self):
+            ways['mine'], ways['gown'] = self.mine, self.gownway
+            raise StopIteration
+
+    Told()
+    assert ways['mine']['careful'] == 1 and not ways['gown']
+    Told(card442=1)
+    assert ways['mine']['careful'] == 0 and ways['mine']['raise_to'] == 1.48 and not ways['gown']
+    Told(gentler=1, g_upto=0.5)
+    assert ways['gown']['by_lock'] == 1.8 and ways['gown']['upto'] == 0.5
+    assert all(dress.GOWN[k] == 0 for k in ('by_lock', 'shun', 'upto', 'neck_room', 'come'))
+
+
+def test_the_arm_that_holds_the_limp_hand_starts_within_its_reach():
+    """Card #469: for this person of card #442's test the slim hand was to start 24 cm out of the iiwa's reach, and the gown came to stand across the body."""
+    from tools.limp_arm.scene import norm
+    from tools.limp_gown.robots import LIMIT, LightArm
+
+    h = LightArm(draw(583036), None, late=0)
+    mujoco.mj_forward(h.m, h.d)
+    assert norm(h.slim_at()[0] - h.at) < 0.02
+    assert np.all(np.abs(h.d.qpos[h.a.adr]) < 0.95 * LIMIT)
+    assert norm(h.near - h.at) >= 0.09

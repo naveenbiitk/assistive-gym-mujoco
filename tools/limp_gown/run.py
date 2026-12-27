@@ -56,6 +56,8 @@ def episode(job, watch=None):
         if os.environ.get('LOUD'):
             raise
         row['why'] = '%s: %s' % (type(err).__name__, str(err)[:120])
+        if hasattr(err, 'pressed'):
+            row.update(n_robot=round(float(err.pressed), 2), peak=round(float(err.pressed), 2))
     late = dict(row, peak=max(float(row.get('peak') or 0), float(row.get('alone') or 0)))                 # strict: also what presses once everybody has let go, the limp arm's own weight in the gown
     row.update(good=judge(row, 10), good15=judge(row, 15), strict=judge(late, 10), strict15=judge(late, 15), wall=time.time() - t0)
     return {k: (round(x, 3) if isinstance(x, float) else x) for k, x in ((k, row.get(k, '')) for k in FIELDS)}
