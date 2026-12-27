@@ -108,7 +108,7 @@ def main():
     from tools.cotton_gown.scene import CottonGown, opened
     asked = [settings(w) for w in a.ways.split(';')]
     for v in asked:                                                      # the stored hanging gowns, before the workers start
-        for w in [v['wide']] if v.get('wide') else (*SIZES, LARGE) if v.get('large') == 1 else SIZES:
+        for w in [v['wide']] if v.get('wide') else (*SIZES, LARGE) if v.get('large') == 1 or v.get('rule') else SIZES:
             opened(CottonGown('cotton', w, v.get('front') or None, v.get('rear') or None, cuff=v.get('cuff') or None))
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=6) as pool:
         out = csv.DictWriter(f, FIELDS)
