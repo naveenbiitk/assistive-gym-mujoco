@@ -9,8 +9,8 @@ import mujoco
 import numpy as np
 
 SHARE = 0.33                                                             # of the movement that is asked for, the servos make about a third in a step
-
 FREE = 0.001                                                             # m in a step
+SWITCH = ''                                                              # what holds for every method where ASSISTIVE_LIMITS is not set: '' (as before card 487), 'needed' (card 487) or 'all' (card 499)
 
 
 def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False, chair=False):
@@ -20,8 +20,9 @@ def damped(u, act, J, slow=0.015, sees=0.08, rate=0.3, turns=60, limits=False, c
     ``ASSISTIVE_LIMITS=1`` or ``needed`` in the environment: the same for every method at once (card 487).
     ``chair`` or ``ASSISTIVE_CHAIR=needed``: it also knows the person's wheelchair (``_chair``, card 499), only where its answer would take a link into it, every other step stays bit by bit as it was.
     ``ASSISTIVE_LIMITS=all``: the limits and the chair where needed, no link that no joint can take away, and ``when_done``: what card 499 proposes for every method."""
-    everything = os.environ.get('ASSISTIVE_LIMITS') == 'all'
-    limits, chair = limits or ('needed' if everything else os.environ.get('ASSISTIVE_LIMITS', '')), chair or everything or os.environ.get('ASSISTIVE_CHAIR', '')
+    asked = os.environ.get('ASSISTIVE_LIMITS', SWITCH)
+    everything = asked == 'all'
+    limits, chair = limits or ('needed' if everything else asked), chair or everything or os.environ.get('ASSISTIVE_CHAIR', '')
     free = float(os.environ.get('ASSISTIVE_FREE') or (FREE if everything else 0))                 # m: a link that all joints together cannot take away by this much in a step is left out: the rule turned the whole arm for it and took the sleeve off again (card 499)
     u.asked_the_rule = u.iteration, slow                                # ``when_done``
     m, d, dof = u.sim.model, u.sim.data, u.robot_dofadr
@@ -90,7 +91,7 @@ def _chair(u, links, step, sees=0.05, gap=0.005, rate=0.3):
 
 def kept():
     """Whether a method that is done keeps the rule."""
-    return os.environ.get('ASSISTIVE_LIMITS') == 'all' or bool(os.environ.get('ASSISTIVE_DONE'))
+    return os.environ.get('ASSISTIVE_LIMITS', SWITCH) == 'all' or bool(os.environ.get('ASSISTIVE_DONE'))
 
 
 def when_done(u, act):

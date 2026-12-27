@@ -6,7 +6,7 @@ MuJoCo 4.2.0, true cloth friction, physics step 0.005 s, every robot told the pe
 
 ## The causes, measured on used people
 
-All 74 runs that still pressed (69 of card 487's used people, 5 of its test) ran again, and every step with a press was written down: what the rule asks, what the joints are told, what link and arm do, how hard the motors push, what else the link touches (`results/card499/trace.py`). Every run came back with the recorded force.
+All 74 runs that still pressed (69 of card 487's used people, 5 of its test) ran again, and every step with a press was written down: what the rule asks, what the joints are told, what link and arm do, how hard the motors push, what else the link touches (`trace_presses.py`). Every run came back with the recorded force.
 
 | Cause | Runs | People | What was measured |
 |---|---:|---:|---|

@@ -1,7 +1,12 @@
-"""python trace.py OUTDIR size workers JOBS.json: traces every control step with >3 N by the robot: what the rule asks, what the joints are told, what they do, the servos' load.
-job: [task, method, person, skin, version]"""
+"""Card 499: every control step in which the robot presses the person: what the rule asks, what the joints are told, what link and arm do, how hard the motors push, what else the link touches.
+
+    python tools/dressing_path/trace_presses.py OUTDIR usual|real WORKERS JOBS.json      # jobs as in limits_run.py; one pickle a run: (job, row, [step, ...])
+
+Only for looking: rougher than the rest. ``pairs`` has for every contact the force (N), the real direction ``n``, the direction ``nt`` the robot is told, their cosine, and in mm a step what was wanted and what link and
+person did along ``n``.
+"""
 import os,sys,json,pickle,multiprocessing as mp
-GYM=os.environ.get('GYM','/home/claude/assistive-gym-mujoco')
+GYM=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0,GYM)
 S={}
 def install():
