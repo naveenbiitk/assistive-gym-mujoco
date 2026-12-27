@@ -1,0 +1,16 @@
+[
+ {
+  "time": "2026-12-25 11:45:11 +0000",
+  "commit": "614c6958a9708462ddd5d07bab80dfef77157f20",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "towel",
+  "methods": "script;follows, looks;rl=tools/ppo_two/policies/towel.npz",
+  "people": "544000-544099",
+  "rows_before": 0
+ }
+]

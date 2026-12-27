@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-27 00:52:46 +0000",
+  "commit": "d3ee682e7a428815c5470f304c7b81db2f9133dc",
+  "changed": [],
+  "machine": "vm, x86_64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real",
+  "not_as_the_comparison": [],
+  "task": "blanket",
+  "sizes": "usual",
+  "step": "",
+  "more": "",
+  "start": "",
+  "scene": "final",
+  "methods": "script, repaired;follows, looks;rl=tools/ppo_three/policies/blanket_11.npz;rl=tools/ppo_three/policies/blanket_12.npz;rl=tools/ppo_three/policies/blanket_13.npz",
+  "people": "670000-670099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
