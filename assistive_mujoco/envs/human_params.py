@@ -35,6 +35,7 @@ class GeomDef:
     collide: bool = True
     half: Vec3 = (0.0, 0.0, 0.0)   # half sizes of an ellipsoid
     points: Tuple[Vec3, ...] = ()  # corners of a convex hull, in the body frame
+    weighed: Optional[float] = None  # length of a capsule from the body's origin down as far as its weight goes, if it is drawn longer (card #517)
 
 
 @dataclass(frozen=True)
@@ -158,7 +159,7 @@ def _real_shape(bodies: List[BodyDef], gender: str, trunk: float, legs: float, h
 def human_params(gender: str, mass: Optional[float] = None, radius_scale: float = 1.0,
                  height_scale: float = 1.0, shape: str = 'tubes', arms: Optional[float] = None,
                  trunk: Optional[float] = None, legs: Optional[float] = None, neck: Optional[float] = None,
-                 shoulders: Optional[float] = None, chest: str = 'trunk', armpit: bool = False) -> HumanParams:
+                 shoulders: Optional[float] = None, chest: str = 'trunk', armpit: bool = False, wrist: str = 'none') -> HumanParams:
     """The capsule human of the reference, as data. Default sizes are the reference's
     (config.ini: male 78.4 kg, female 62.5 kg, scales 1.0).
 
@@ -167,7 +168,12 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
     ``legs`` then set the thickness of each apart (None: ``radius_scale``), ``neck`` and ``shoulders`` theirs (None: the trunk's).
 
     ``chest='measured'`` (card #453): a chest as deep and broad as measured on people with this waist, instead of one that is as many times thicker as the
-    waist. ``armpit``: the person's own chest and neck meet the upper arm only from the armpit on (:data:`human_shape.ARMPIT`)."""
+    waist. ``armpit``: the person's own chest and neck meet the upper arm only from the armpit on (:data:`human_shape.ARMPIT`).
+
+    ``wrist='measured'`` (card #517): forearm and hand of the reference touch in one point, so that cloth slips through between them. The forearm's round end then reaches
+    into the hand until the thinnest place has the girth of a measured wrist (:data:`human_shape.WRIST`). Its weight stays where it was."""
+    if wrist not in ('none', 'measured'):
+        raise ValueError("wrist must be 'none' or 'measured', got %r" % (wrist,))
     if chest not in ('trunk', 'measured'):
         raise ValueError("chest must be 'trunk' or 'measured', got %r" % (chest,))
     if shape not in ('tubes', 'real'):
@@ -203,6 +209,7 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
         r_sh, l_sh, off_sh = d['shoulders']
         r_ua, l_ua = d['upperarm']
         r_fa, l_fa = d['forearm']
+        l_in = l_fa + (human_shape.into_the_hand(gender, r_fa, d['hand'], d['hand'] / _dims(gender, 1.0, 1.0)['hand']) if wrist == 'measured' else 0.0)
         pecs_lim = [(-10, 10), (-10, 30), (-35, 35)] if side == 'right' else [(-10, 10), (-30, 10), (-35, 35)]
         arm_lim = ([(5, 198), (-188, 61), (-90, 90), (-128, 0), (-90, 90), (-81, 90), (-27, 47)] if side == 'right'
                    else [(-198, -5), (-188, 61), (-90, 90), (-128, 0), (-90, 90), (-81, 90), (-47, 27)])
@@ -225,7 +232,7 @@ def human_params(gender: str, mass: Optional[float] = None, radius_scale: float 
             BodyDef(p + '_forearm', p + '_upperarm', d['forearm_p'], 0.019, f + 7, joints=(
                 J('j_%s_elbow' % p, f + 6, _X, *arm_lim[3]),
                 J('j_%s_forearm' % p, f + 7, _Z, *arm_lim[4])),
-                geoms=(GeomDef(p + '_forearm', 'capsule', r_fa, l_fa, (0, 0, -l_fa / 2.0)),
+                geoms=(GeomDef(p + '_forearm', 'capsule', r_fa, l_in, (0, 0, -l_in / 2.0), weighed=l_fa),
                        GeomDef(p + '_elbow_visual', 'sphere', d['elbow_visual'], pos=(0, 0.01, 0), collide=False))),
             BodyDef(p + '_hand', p + '_forearm', d['hand_p'], 0.0065, f + 9, joints=(
                 J('j_%s_wrist_x' % p, f + 8, _X, *arm_lim[5]),

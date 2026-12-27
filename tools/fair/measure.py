@@ -18,14 +18,14 @@ from tools.compare.run import FIELDS, LOCKED, jobs_of, sign                     
 
 def one(job):
     """One run of the one command with this method's changes."""
-    from tools.compare import others, sleeve
+    from tools.compare import others, run
     from tools.fair.changes import changed
     off = job[0] in others.TASKS
     task, name = (job[0], job[3]) if off else ('sleeve on', job[2])
     plain, _, more = name.partition('@')
     job, t = tuple(plain if x == name else x for x in job), time.time()
     with changed(task, more.split('+')):
-        r = others.episode(job) if off else sleeve.episode(job)
+        r = run.one(job)                                                # with the physics step and the reading of the largest force that every row of the comparison has
     return dict(r, method=name, seconds=round(time.time() - t, 1), asked=job[2] if off else '')
 
 
@@ -66,6 +66,9 @@ def main():
     a.add_argument('--methods')
     a.add_argument('--people')
     a.add_argument('--workers', type=int, default=4)
+    a.add_argument('--step', default='', help='the physics step in seconds, as in the one command')
+    a.add_argument('--sizes', default='usual', choices=('usual', 'real'))
+    a.add_argument('--start', default='', choices=('', 'today', 'way'), help='sleeve off: who puts the sleeve on')
     a.add_argument('--out')
     a.add_argument('--summarize')
     a.add_argument('--against', default='script')
@@ -73,8 +76,11 @@ def main():
     if a.summarize:
         return summarize(a.summarize, a.against)
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true', 'ASSISTIVE_FRICTION=true'
-    body = 'tubes' if a.task.startswith('sleeve') else 'real'
-    assert (os.environ.get('ASSISTIVE_BODY') or 'tubes') == body or a.task.startswith('sleeve'), 'ASSISTIVE_BODY=real'
+    from tools.compare import sizes
+    sizes.choose(a.task, a.sizes)
+    assert (os.environ.get('ASSISTIVE_BODY') or 'tubes') == ('tubes' if a.task.startswith('sleeve') and a.sizes == 'usual' else 'real'), 'not the body of the comparison: ASSISTIVE_BODY'
+    assert a.task != 'sleeve off' or a.sizes == 'usual' or a.start, 'sleeve off on real sizes needs --start'
+    os.environ.update(ASSISTIVE_STEP=a.step, ASSISTIVE_START=a.start, ASSISTIVE_MORE='', ASSISTIVE_SCENE='')
     lo, hi = map(int, a.people.split('-'))
     assert not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test'
     new = not os.path.exists(a.out)
@@ -91,7 +97,7 @@ def main():
         k = at[scene] = at.get(scene, -1) + 1
         m = names[k]
         if (m, str(j[-1]), j[2] if a.task == 'towel' else '') not in have:
-            todo.setdefault(scene[:2] if a.task == 'sleeve on' else scene[:3] if a.task == 'sleeve off' else scene, []).append((*j[:n], m, *j[n + 1:]))
+            todo.setdefault(scene if a.sizes == 'real' else scene[:2] if a.task == 'sleeve on' else scene[:3] if a.task == 'sleeve off' else scene, []).append((*j[:n], m, *j[n + 1:]))
     pieces = [v[i:i + 8] for v in todo.values() for i in range(0, len(v), 8)]
     with open(a.out, 'a', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=4) as pool:
         w = csv.DictWriter(f, (*FIELDS, 'seconds', 'asked'), restval='', extrasaction='ignore')
@@ -99,7 +105,7 @@ def main():
             w.writeheader()
             f.flush()
         for rows in pool.imap_unordered(several, pieces):
-            w.writerows(dict(r, task=a.task, body=os.environ.get('ASSISTIVE_BODY') or 'tubes') for r in rows)
+            w.writerows(dict(r, task=a.task, body=sizes.body(), sizes=a.sizes, step=a.step) for r in rows)
             f.flush()
     summarize(a.out, a.against)
 
