@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 16:04:00 -0500",
+  "commit": "0ca115bc34ea1361a64d93d3fd2a49aa93ff8ff2",
+  "changed": [],
+  "machine": "ubuntu, aarch64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve off",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "",
+  "start": "way",
+  "scene": "",
+  "methods": "script, thick bodies|slow=0.03;script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10;rl=tools/compare/policies/sleeve_off_real_sizes_ppo0.npz|slow=0.03",
+  "people": "607000-607299",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
