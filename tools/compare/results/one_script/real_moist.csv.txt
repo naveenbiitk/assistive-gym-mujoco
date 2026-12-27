@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-26 05:45:21 -0500",
+  "commit": "ee8a92c7874702e9d3bc92854092668b02c74bac",
+  "changed": [],
+  "machine": "ubuntu, aarch64",
+  "mujoco": "4.2.0",
+  "friction": "true",
+  "body": "real, measured chest",
+  "not_as_the_comparison": [],
+  "task": "sleeve on",
+  "sizes": "real",
+  "step": "0.005",
+  "more": "friction=0.65",
+  "start": "",
+  "scene": "",
+  "methods": "way|turns=2|straighter=1;way, both skins;rl=tools/compare/policies/sleeve_on_real_sizes_ppo0.npz|slow=0.03",
+  "people": "446000-446099",
+  "plan": "",
+  "files": {},
+  "rows_before": 0
+ }
+]
