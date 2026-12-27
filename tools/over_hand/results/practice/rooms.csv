@@ -1,0 +1,100 @@
+446000,Baxter,same,m,none,114.6,114.6,0.0
+446001,Jaco,same,m,limits,114.6,114.6,0.0
+446002,PR2,same,f,limits,81.0,81.0,0.0
+446003,Panda,same,f,none,81.0,81.0,0.0
+446004,Sawyer,same,f,weakness,81.0,81.0,0.0
+446005,Baxter,low,m,limits,17.0,31.0,20.0
+446006,Jaco,low,f,none,-2.4,38.8,10.0
+446007,PR2,low,f,weakness,-2.4,38.8,10.0
+446008,Panda,low,m,weakness,17.0,31.0,20.0
+446009,Sawyer,low,m,tremor,-0.9,35.0,17.5
+446010,Baxter,bent,m,tremor,62.9,62.9,0.0
+446011,Jaco,bent,m,limits,114.5,114.5,0.0
+446012,PR2,bent,f,limits,74.6,74.6,0.0
+446013,Panda,bent,m,tremor,105.1,105.1,0.0
+446014,Sawyer,bent,m,limits,116.3,116.3,0.0
+446015,Baxter,bent and low,m,none,31.1,31.1,25.0
+446016,Jaco,bent and low,f,weakness,12.3,32.0,15.0
+446017,PR2,bent and low,f,limits,-51.2,38.0,7.5
+446018,Panda,bent and low,m,none,31.1,31.1,25.0
+446019,Sawyer,bent and low,m,limits,31.1,31.1,25.0
+446020,Baxter,same,f,weakness,81.0,81.0,0.0
+446021,Jaco,same,m,tremor,44.7,44.7,0.0
+446022,PR2,same,f,limits,81.0,81.0,0.0
+446023,Panda,same,f,none,81.0,81.0,0.0
+446024,Sawyer,same,f,weakness,81.0,81.0,0.0
+446025,Baxter,low,f,none,-2.4,38.8,10.0
+446026,Jaco,low,m,tremor,-33.3,39.5,-5.0
+446027,PR2,low,m,weakness,17.0,31.0,20.0
+446028,Panda,low,f,none,-2.4,38.8,10.0
+446029,Sawyer,low,f,tremor,-20.8,32.1,5.0
+446030,Baxter,bent,m,tremor,114.3,114.3,0.0
+446031,Jaco,bent,f,weakness,84.9,84.9,0.0
+446032,PR2,bent,f,limits,82.0,82.0,0.0
+446033,Panda,bent,m,none,118.3,118.3,0.0
+446034,Sawyer,bent,f,limits,84.9,84.9,0.0
+446035,Baxter,bent and low,f,limits,12.3,32.0,15.0
+446036,Jaco,bent and low,m,weakness,31.1,31.1,25.0
+446037,PR2,bent and low,m,tremor,9.1,36.6,2.5
+446038,Panda,bent and low,f,weakness,12.3,32.0,15.0
+446039,Sawyer,bent and low,f,none,12.3,32.0,15.0
+446040,Baxter,same,m,none,114.6,114.6,0.0
+446041,Jaco,same,f,tremor,38.1,38.1,0.0
+446042,PR2,same,f,tremor,28.3,38.3,-2.5
+446043,Panda,same,f,tremor,22.5,33.8,-5.0
+446044,Sawyer,same,f,weakness,81.0,81.0,0.0
+446045,Baxter,low,f,weakness,-2.4,38.8,10.0
+446046,Jaco,low,m,limits,17.0,31.0,20.0
+446047,PR2,low,f,none,-2.4,38.8,10.0
+446048,Panda,low,m,tremor,4.9,31.3,15.0
+446049,Sawyer,low,m,none,17.0,31.0,20.0
+446050,Baxter,bent,f,limits,84.9,84.9,0.0
+446051,Jaco,bent,f,tremor,47.7,47.7,0.0
+446052,PR2,bent,f,limits,84.9,84.9,0.0
+446053,Panda,bent,f,tremor,28.6,36.9,-2.5
+446054,Sawyer,bent,f,weakness,84.9,84.9,0.0
+446055,Baxter,bent and low,m,none,31.1,31.1,25.0
+446056,Jaco,bent and low,m,limits,-31.4,40.9,12.5
+446057,PR2,bent and low,m,tremor,-0.8,38.2,0.0
+446058,Panda,bent and low,m,tremor,16.5,38.4,-7.5
+446059,Sawyer,bent and low,m,tremor,16.0,36.9,17.5
+446060,Baxter,same,f,tremor,21.9,30.7,-2.5
+446061,Jaco,same,f,weakness,81.0,81.0,0.0
+446062,PR2,same,f,none,81.0,81.0,0.0
+446063,Panda,same,f,tremor,-5.6,33.5,-7.5
+446064,Sawyer,same,f,limits,81.0,81.0,0.0
+446065,Baxter,low,f,none,-2.4,38.8,10.0
+446066,Jaco,low,f,limits,-2.4,38.8,10.0
+446067,PR2,low,f,weakness,-2.4,38.8,10.0
+446068,Panda,low,f,tremor,-5.0,32.9,2.5
+446069,Sawyer,low,m,none,17.0,31.0,20.0
+446070,Baxter,bent,m,limits,110.9,110.9,0.0
+446071,Jaco,bent,f,weakness,84.9,84.9,0.0
+446072,PR2,bent,f,weakness,84.9,84.9,0.0
+446073,Panda,bent,m,weakness,118.3,118.3,0.0
+446074,Sawyer,bent,f,none,84.9,84.9,0.0
+446075,Baxter,bent and low,m,limits,31.1,31.1,25.0
+446076,Jaco,bent and low,f,none,12.3,32.0,15.0
+446077,PR2,bent and low,m,tremor,11.8,34.2,10.0
+446078,Panda,bent and low,m,none,31.1,31.1,25.0
+446079,Sawyer,bent and low,m,limits,28.8,34.3,22.5
+446080,Baxter,same,f,tremor,13.8,37.4,-7.5
+446081,Jaco,same,m,weakness,114.6,114.6,0.0
+446082,PR2,same,m,weakness,114.6,114.6,0.0
+446083,Panda,same,m,tremor,57.3,57.3,0.0
+446084,Sawyer,same,f,tremor,7.1,31.4,-5.0
+446085,Baxter,low,m,limits,-10.6,36.0,15.0
+446086,Jaco,low,m,tremor,-58.9,37.2,-2.5
+446087,PR2,low,f,weakness,-2.4,38.8,10.0
+446088,Panda,low,m,weakness,17.0,31.0,20.0
+446089,Sawyer,low,f,limits,-2.4,38.8,10.0
+446090,Baxter,bent,m,limits,118.3,118.3,0.0
+446091,Jaco,bent,m,weakness,118.3,118.3,0.0
+446092,PR2,bent,m,limits,118.3,118.3,0.0
+446093,Panda,bent,m,none,118.3,118.3,0.0
+446094,Sawyer,bent,m,none,118.3,118.3,0.0
+446095,Baxter,bent and low,f,tremor,-11.3,35.8,0.0
+446096,Jaco,bent and low,f,weakness,12.3,32.0,15.0
+446097,PR2,bent and low,f,weakness,12.3,32.0,15.0
+446098,Panda,bent and low,m,weakness,31.1,31.1,25.0
+446099,Sawyer,bent and low,m,none,31.1,31.1,25.0
