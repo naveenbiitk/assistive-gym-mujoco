@@ -38,9 +38,31 @@ People 607000 to 607299, whom nobody had met; 283 had the sleeve on at the start
 
 ## What is not better
 
-- **607203, Panda, arm of 28 cm: 46 N by the cloth and five rings of the sleeve left on.** The script by itself had 6 N there and took it off. The cause is not looked for yet.
+- **607203, Panda, arm of 28 cm: 46 N by the cloth and five rings of the sleeve left on.** The script by itself had 6 N there and took it off. The cause stands below.
 - **Six people keep part of the sleeve on** with the gentler move and not with the script: 607009, 607078, 607112, 607167, 607203 and 607287. For two others it is the other way round.
 - At 10 N 50 of 283 still fail, all by the force of the cloth or a sleeve that stays on; the robot itself never made the larger part.
+
+## Why, looked at afterwards (27 December)
+
+Nine runs of these people were recorded at every step on the Nano, then nine people were run again on the laptop with single repairs. All nine had failed with the gentler script in the test, so the counts show causes and no rates; some succeed on the other computer without any change.
+
+**The 46 N come from the second move, not from the one that was made gentler.** After the first move the hand brings the cuff round the elbow (`heel=` in `tools/thick_bodies/off.py`). This move has no force limit in either script. The hand went on at full speed for 0.8 s while the pull it felt rose to 26 N and the cloth pressed the forearm with 28 to 37 N (46 N at a single physics step). Then it slipped free. The gentler script only took the cuff at a slightly different place (26.5 instead of 23.9 cm from the wrist).
+
+**It hangs on very little.** On the laptop the same script and the same person had 9.9 N and the sleeve came off. The weak spot is in both scripts; which run it hits is chance.
+
+**The sleeves left on: the hand stops with almost no force.** In the four recorded runs without a hard press (607009, 607112, 607167, 607287) the hand stands still at the end of the pull for 10 s or more, some centimetres short, with 0.3 to 1.2 N in the hand.
+
+| On the laptop, of 9 people | good at 10 N | at 15 N |
+|---|---:|---:|
+| gentler script | 2 | 3 |
+| and the slow-down rule knows the joints' limits (`limits=True`, card 487) | 3 | 5 |
+| and it takes the cuff again once (`retry=1`) | 5 | 6 |
+| and the move round the elbow has a force limit (`feel=6`) | 3 | 4 |
+| all three | 6 | 8 |
+
+Two of the sleeves left on (607009, 607094) come off when the rule knows the joints' limits: there a joint stood at its limit. Three (607009, 607112, 607287) come off when the hand takes the cuff once more.
+
+**Nothing is changed or tuned here.** A fuller version with the joints' limits was already in the practice on 96 people and was not better there (83 against 85 good at 10 N). The repair of the slow-down rule was tested by Duet for all methods (card 487) and is proposed for the whole final test.
 
 ## What this does not say
 
@@ -51,4 +73,4 @@ People 607000 to 607299, whom nobody had met; 283 had the sleeve on at the start
 
 Codex (gpt-6.3-astra) counted all of it again from the rows.
 
-Rows: `results/softly_real/`, the test and the practice.
+Rows: `results/softly_real/`, the test and the practice; `why/` holds the recording and the nine people of the repairs.
