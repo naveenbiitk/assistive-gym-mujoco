@@ -75,3 +75,14 @@ def test_gives_way_like_an_arm():
         per_area.append(np.median(stiff[k] / (g.mass[k] / 0.175)))
     assert abs(per_area[1] / per_area[0] - 1) < 0.1
     assert abs(per_area[0] / (1000 / 0.3e-3) - 1) < 0.3      # 0.3 mm for each kPa
+
+
+def test_arm_through_the_cloth_is_seen():
+    from tools.cotton_gown import pattern
+    from tools.finer_mesh.mesh import cut
+    from tools.finer_mesh.through_cloth import crossings
+    g = pattern.make()
+    V, T, *_ = cut(g['vertices'], g['elements'], g['uv'], 2)
+    a = np.array([0.013, -0.2, -0.6])
+    assert crossings(a, a + [0, 0.1, 0], V, T) == 0          # ends before the cloth
+    assert crossings(a, a + [0, 0.4, 0], V, T) == 2          # through the front and the back, which lie on each other

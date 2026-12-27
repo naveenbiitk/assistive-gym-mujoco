@@ -2,7 +2,7 @@
 
     ASSISTIVE_FRICTION=true python -m tools.finer_mesh.pull OUT.csv ARMS 'WAY' ...
 
-As ``tools/real_pull/run.py``, whose rows it writes, with two more numbers in a way: ``firm=0.999``, both ends of the contacts' solimp (MuJoCo's usual 0.9 to 0.95 without it), ``tol``, the solver's tolerance (1e-8); ``fine=1`` cuts every
+As ``tools/real_pull/run.py``, whose rows it writes, with more in a way: ``firm=0.999``, both ends of the contacts' solimp (MuJoCo's usual 0.9 to 0.95 without it), ``tol``, the solver's tolerance (1e-8), ``skin=arm``, card #513's contact, which gives way as measured arms do; ``fine=1`` cuts every
 triangle in four, ``fine=2`` in sixteen. At the end of a row: how deep the cloth sinks into the arm at 0.50 m, by force (mm) and at the deepest place, and the solver's iterations.
 """
 import csv
@@ -17,7 +17,7 @@ import numpy as np
 from tools.real_pull.fixture import TRAVEL, Pull, at
 from tools.real_pull.run import GRID, HEAD, person, way_of
 
-OWN, MORE = ('firm=', 'tol='), ['sinks_mm', 'deepest_mm', 'iterations']
+OWN, MORE = ('firm=', 'tol=', 'skin='), ['sinks_mm', 'deepest_mm', 'iterations']
 
 
 class Sinks:
@@ -43,14 +43,17 @@ class Sinks:
 
 def one(job):
     way, n = job
-    t, own = time.time(), {q.split('=')[0]: float(q.split('=')[1]) for q in way.split('|') if q.startswith(OWN)}
+    t, own = time.time(), dict(q.split('=') for q in way.split('|') if q.startswith(OWN))
     v = dict(person(n), **way_of('|'.join(q for q in way.split('|') if not q.startswith(OWN))))
     head, look = [way, n] + ['%.4f' % v[k] for k in ('forearm', 'thick', 'up', 'side')], Sinks()
     try:
         p = Pull(**v)
         if 'firm' in own:
-            p.m.flex_solimp[:, :2] = own['firm']
-        p.m.opt.tolerance = own.get('tol', p.m.opt.tolerance)
+            p.m.flex_solimp[:, :2] = float(own['firm'])
+        p.m.opt.tolerance = float(own.get('tol', p.m.opt.tolerance))
+        if 'skin' in own:
+            from tools.skin_contact.skin import BODIES, like_skin
+            like_skin(p.m, *BODIES[own['skin']])
         r = p.run(travel=float(os.environ.get('TRAVEL', TRAVEL)), look=look)
     except Exception as e:                                   # a run that breaks down is written down as such
         return head + ['nan'] * 3 + [repr(e)[:60]] + [''] * (len(HEAD) + len(MORE) - len(head) - 4)
