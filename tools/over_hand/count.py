@@ -83,19 +83,21 @@ class Rings:
         if human is None:
             human = [m.body(int(b)).name for b in m.geom_bodyid]
             self.human = {id(m): human}
-        by, each = {}, []
+        by, each, others = {}, [], {}
         for i in np.flatnonzero((c.flex >= 0).any(axis=1) & (c.efc_address >= 0) & (geom >= 0).any(axis=1)):
             name = human[int(geom[i].max())]
             if name.startswith('human/'):
                 by[name[6:]] = by.get(name[6:], 0.0) + float(d.efc_force[c.efc_address[i]])
                 each.append((float(d.efc_force[c.efc_address[i]]), name[6:], int(c.vert[i].max()), int(c.elem[i].max()), 1000 * float(c.dist[i]), np.round(c.pos[i], 4).tolist(), np.round(c.frame[i, :3], 3).tolist()))
+            else:
+                others[name.split('/')[-1]] = round(others.get(name.split('/')[-1], 0.0) + float(d.efc_force[c.efc_address[i]]), 2)
         if sum(by.values()) > sum(self.most.values()):
             self.most, self.each = by, sorted(each, key=lambda x: -x[0])[:8]
             self.then = dict(pull=round(self.u.sleeve.pull(), 2), line=np.round(line, 4).tolist(), points=np.round(p, 4).tolist(), vel=[round(float(np.linalg.norm(d.cvel[b][3:])), 2) for b in (self.u.elbow_id, self.u.wrist_id)])
         self.count += 1
         if self.count % max(1, round(0.1 / m.opt.timestep)) == 0:
             self.rows.append(dict(t=round(self.count * m.opt.timestep, 2), phase=self.teacher.__dict__.get('phase', ''), pull=round(self.u.sleeve.pull(), 2), on=int(self.now.sum()), press={k: round(v, 2) for k, v in self.most.items() if v > 0.05},
-                                  ee=[round(float(x), 3) for x in d.site_xpos[self.u.ee_site]], line=np.round(line, 3).tolist(), ring=np.round(p.mean(axis=1), 3).tolist(), points=np.round(p, 3).tolist(), each=self.each, then=self.then))
+                                  ee=[round(float(x), 3) for x in d.site_xpos[self.u.ee_site]], line=np.round(line, 3).tolist(), ring=np.round(p.mean(axis=1), 3).tolist(), points=np.round(p, 3).tolist(), each=self.each, then=self.then, others=others, held=np.round(d.mocap_pos[self.u.sleeve.hand2], 3).tolist()))
             self.most, self.each, self.then = {}, [], None
 
     def end(self):
