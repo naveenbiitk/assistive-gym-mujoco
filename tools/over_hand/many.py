@@ -17,7 +17,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.over_hand import run                                            # noqa: E402
 
-FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'clear', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
+FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'clear', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
 
 
 def chair(u):
@@ -30,29 +30,43 @@ def chair(u):
     return round(1000 * min(mujoco.mj_geomDistance(m, d, int(a), int(c), 0.3, seg) for a in A for c in u.furniture_geoms if near(c)), 1)
 
 
-def lifted(u, arm, person, least):
-    """The posture ``arm`` with the upper arm lowered only so far (in steps of 2.5 degrees) that the arm stays ``least`` mm off the wheelchair: a person who holds the arm over the armrest and does not lay it down.
-    Returns the change of the joints and the gap (mm) that it leaves by the geometry alone."""
+def room(u, change):
+    """mm between the wheelchair and the arm in the posture that the joints' ``change`` (degrees, tools/sleeve_off/run.py ARMS) makes, by the geometry alone; a trembling arm at the worst end of its swing."""
     import mujoco
     import numpy as np
 
-    from tools.sleeve_off import run as off
     from tools.sleeve_off.stand import postures
-    if getattr(u, 'stand', None):
-        u.stand.back()
-    u.reset(seed=person)
-    m, d, seg, asked = u.sim.model, u.sim.data, np.zeros(6), off.ARMS[arm]
-    chair_ = [g for g in u.furniture_geoms if m.geom_contype[g] or m.geom_conaffinity[g]]
-    for x in np.arange(asked.get('shoulder_x', 0.0), -40.1, -2.5):
-        change = dict(asked, shoulder_x=float(x))
+    m, d, seg, h, least = u.sim.model, u.sim.data, np.zeros(6), u.human, np.inf
+    parts = [g for g in u.furniture_geoms if m.geom_contype[g] or m.geom_conaffinity[g]]
+    held, swing = np.array(h.target_angles, float), np.array(h.tremors, float) if u.impairment == 'tremor' else 0.0
+    for sign in (-1, 0, 1) if u.impairment == 'tremor' else (0,):
+        h.target_angles = held + sign * swing
         H, some = postures(u, change, (1.0,))
         there = d.geom_xpos[H].copy(), d.geom_xmat[H].copy()
         d.geom_xpos[H], d.geom_xmat[H] = some[0]
-        gap = 1000 * min(mujoco.mj_geomDistance(m, d, int(h), int(c), 0.3, seg) for h in H for c in chair_)
+        least = min(least, *(1000 * mujoco.mj_geomDistance(m, d, int(a), int(c), 0.3, seg) for a in H for c in parts))
         d.geom_xpos[H], d.geom_xmat[H] = there
-        if gap >= least:
-            return change, gap
-    return asked, gap
+    h.target_angles = held
+    return float(least)
+
+
+def lifted(u, arm, person, least):
+    """The posture ``arm`` with the upper arm lowered only so far (in steps of 2.5 degrees) that the arm stays ``least`` mm off the wheelchair: a person who holds the arm over the armrest and does not lay it down.
+    Returns the change of the joints, the room (mm) that it leaves and the room of the posture as the task has it."""
+    import numpy as np
+
+    from tools.sleeve_off import run as off
+    if getattr(u, 'stand', None):
+        u.stand.back()
+    u.reset(seed=person)
+    asked = off.ARMS[arm]
+    first = room(u, asked)
+    for x in np.arange(asked.get('shoulder_x', 0.0), -40.1, -2.5):
+        change = dict(asked, shoulder_x=float(x))
+        now = room(u, change)
+        if now >= least:
+            return change, now, first
+    return asked, first, first
 
 
 def begin(job):
@@ -71,9 +85,10 @@ def begin(job):
         u.sleeve.hold_again()
     if getattr(u, 'stand', None):
         u.stand.back()
-    if os.environ.get('OVER_HAND_CLEAR'):
-        off.ARMS[arm], gap = lifted(u, arm, person, float(os.environ['OVER_HAND_CLEAR']))
-        row.update(clear_mm=round(gap, 1), shoulder_x=off.ARMS[arm].get('shoulder_x', 0.0))
+    least = os.environ.get('OVER_HAND_CLEAR')
+    change, now, first = lifted(u, arm, person, float(least or -1000))
+    off.ARMS[arm] = change                                                 # this process does nobody else
+    row.update(room_mm=round(now, 1), room_as_asked_mm=round(first, 1), shoulder_x=change.get('shoulder_x', 0.0))
     t = off.ready(u, arm, person, row)
     row['chair_mm'] = chair(u)
     u.sleeve.hold_again = lambda: None                                     # only in the children: this process does nobody else
@@ -109,7 +124,7 @@ def person(jobs, step, friction, put):
             try:
                 r = run.one(j)
                 raw = json.loads(r['raw'])
-                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction, 'clear': os.environ['OVER_HAND_CLEAR'],
+                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'room_mm', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction, 'clear': os.environ['OVER_HAND_CLEAR'],
                         'seconds': round(time.time() - t1 + first / len(jobs)), 'raw': r['raw']})
             except BaseException as x:                                     # noqa: BLE001
                 b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, clear=os.environ['OVER_HAND_CLEAR'], error='%s: %s' % (type(x).__name__, str(x)[:100])))
