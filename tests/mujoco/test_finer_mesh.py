@@ -50,3 +50,28 @@ def test_let_go_together():
                     assert not g.still(s, k) or g.still(s, p) and g.still(s, q)
         assert sum(g.still(s, k) for k in g.on_hoop[s]) == 1      # the armhole's top stays with the clamp
         assert all(g.still(s, k) for k in g.on_clamp[s])
+
+
+def test_gives_way_like_an_arm():
+    """The skin's contact stays when points are let go, and is as stiff for each area on both meshes."""
+    from types import SimpleNamespace
+
+    from tools.cotton_gown.scene import SIDES
+    from tools.finer_mesh.mesh import gown_of
+    per_area = []
+    for n in (1, 2):
+        spec = mujoco.MjSpec()
+        g = gown_of(n, skin='arm')('cotton', 1.0)
+        g.add_hands(spec)
+        g.add_cloth(spec)
+        m = spec.compile()
+        g.bind(SimpleNamespace(model=m, data=mujoco.MjData(m)))
+        before = m.body_invweight0[g.vbody, 0].copy()
+        for s in SIDES:
+            g.let_go(s)
+        assert np.allclose(m.body_invweight0[g.vbody, 0], before)
+        stiff = 1 / (before * (1 - m.flex_solimp[0, 0]) * m.flex_solref[0, 0] ** 2)
+        k = g.data['sleeve_left'][4]                         # the sleeve's middle ring
+        per_area.append(np.median(stiff[k] / (g.mass[k] / 0.175)))
+    assert abs(per_area[1] / per_area[0] - 1) < 0.1
+    assert abs(per_area[0] / (1000 / 0.3e-3) - 1) < 0.3      # 0.3 mm for each kPa

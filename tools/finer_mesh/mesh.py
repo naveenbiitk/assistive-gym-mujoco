@@ -95,8 +95,9 @@ class FineGown(CottonGown):
 
 
 class Firm:
-    """Goes before a gown: contacts of the cloth that give less (both ends of solimp), so that it doesn't sink into the arm."""
-    FIRM, TOL = 0.0, 0.0
+    """Goes before a gown: contacts of the cloth that give less, so that it doesn't sink into the arm. FIRM: both ends of solimp. SKIN: a kind of body of card #513 ('arm'), whose contact
+    (``tools/skin_contact/skin.py``) gives way as far as measured arms do, on every mesh."""
+    FIRM, TOL, SKIN = 0.0, 0.0, ''
 
     def bind(self, sim):
         super().bind(sim)
@@ -104,21 +105,37 @@ class Firm:
             sim.model.flex_solimp[:, :2] = self.FIRM
         if self.TOL:
             sim.model.opt.tolerance = self.TOL
+        if self.SKIN:
+            from tools.skin_contact.skin import BODIES, like_skin
+            like_skin(sim.model, *BODIES[self.SKIN])
+            self.soft = sim.model.body_invweight0[self.vbody, 0].copy()
+
+    def as_skin(self, points=None):
+        """The contact's stiffness hangs on a number that the script sets anew when a point is let go or gets the lock's tab: back to the skin's."""
+        if self.SKIN:
+            k = np.arange(len(self.vbody)) if points is None else np.asarray(list(points), int)
+            self.sim.model.body_invweight0[self.vbody[k], 0] = self.soft[k]
+
+    def weigh(self, points):
+        super().weigh(points)
+        self.as_skin(points)
 
 
-def gown_of(n, firm=0.0, tol=0.0):
-    return type('Gown_%d_%g_%g' % (n, firm, tol), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm, TOL=tol))
+def gown_of(n, firm=0.0, tol=0.0, skin=''):
+    return type('Gown_%d_%g_%g_%s' % (n, firm, tol, skin), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm, TOL=tol, SKIN=skin))
 
 
 def opened(gown):
     """The stored hanging gown of the coarse mesh with the new points between the old ones: both meshes start from the same place. The script lets it hang for more than a second before it moves."""
     old = CottonGown(gown.fabric, gown.wide, gown.front, gown.back, cuff=gown.cuff)
     p = scene.opened(old)
+    if isinstance(gown, Firm) and hasattr(gown, 'sim'):
+        gown.as_skin()
     return between(p, gown.of) if isinstance(gown, FineGown) else p
 
 
-def use(n, firm=0.0, tol=0.0):
-    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) with contacts this firm (0: as they are), solved to this tolerance (0: MuJoCo's usual 1e-8)."""
+def use(n, firm=0.0, tol=0.0, skin=''):
+    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) with contacts this firm (0: as they are), solved to this tolerance (0: MuJoCo's usual 1e-8), or with card #513's contact (skin)."""
     from tools.cotton_gown import dress, people
-    people.CottonGown = gown_of(n, firm, tol)
+    people.CottonGown = gown_of(n, firm, tol, skin)
     dress.opened = opened
