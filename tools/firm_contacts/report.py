@@ -1,4 +1,7 @@
-"""The tables of RESULTS.md from the rows in results/: python -m tools.firm_contacts.report"""
+"""The tables of RESULTS.md from the rows in results/: python -m tools.firm_contacts.report
+
+results/arm_sleeve_on.csv and arm_sleeve_off.csv are copies of card #513's rows (tools/skin_contact/results/on_arm.csv, off_arm.csv, draft PR 186).
+"""
 import csv
 import json
 import math
@@ -86,18 +89,20 @@ def main():
     short = lambda r: (r['method'].split('/')[-1].split('.npz')[0], r['cond'] if r.get('task') == 'towel' else '', r['person'])      # noqa: E731
     today.update({short(r): r for n in ('learnedtoday_sleeve_on', 'through_ppo', 'ppotoday_towel', 'ppotoday_blanket') for r in rows(n)})
     firm = {short(r): r for n in ('learnedfirm_sleeve_on', 'ppofirm_sleeve_off', 'ppofirm_towel', 'ppofirm_blanket') for r in rows(n)}
+    arm = {short(r): r for r in rows('armlearned_sleeve_on')}
     for r in today.values():
         r.setdefault('raw', '')
     for m in sorted({k[0] for k in firm}):
         line({k: r for k, r in today.items() if k[0] == m}, {k: r for k, r in firm.items() if k[0] == m}, m)
     for task, script in (('sleeve_on', 'way, by the elbow'), ('sleeve_off', 'script|slow=0.03')):
-        for name, nets, cell in (('today', today, 'today'), ('firm', firm, 'firmsmall')):
+        for name, nets, cell in (('today', today, 'today'), ('firm', firm, 'firmsmall'), ('like an arm', arm, 'arm')):
             S = {r['person']: int(r['good']) for r in rows('%s_%s' % (cell, task)) if r['method'] == script}
             P = [p for p in S if all(('%s_ppo%d' % (task, i), '', p) in nets for i in range(3))]
             by = [3 * S[p] - sum(int(nets['%s_ppo%d' % (task, i), '', p]['good']) for i in range(3)) for p in P]
+            if not P:
+                continue
             print('  %s, %s, %d people: script %d, PPO %.1f (three trainings together), p %.2g' % (task, name, len(P), sum(S[p] for p in P), sum(S[p] for p in P) - sum(by) / 3, chance(by)))
 
-    arm = {short(r): r for r in rows('armlearned_sleeve_on')}
     print('\nlearned methods, sleeve on, today -> like an arm (card 513)')
     for m in sorted({k[0] for k in arm}):
         line({k: r for k, r in today.items() if k[0] == m}, {k: r for k, r in arm.items() if k[0] == m}, m)
