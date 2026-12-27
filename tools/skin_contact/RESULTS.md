@@ -2,7 +2,7 @@
 
 Hub card #513. MuJoCo 4.2.0, simulation, cloud computer, 27 December 2026. Plan: `PLAN.md`, pushed before the runs. Rows: `results/`.
 
-**In short.** At the loads of our tasks a cloth's edge goes 2 to 13 mm into a soft arm and flat cloth less than 1 mm per kPa. Today's contact lets flat cloth in hundreds of times deeper, so deep that a sleeve can be drawn through the arm. The firm contact of cards #508 and #512 is much nearer to a person, but too hard, by a factor of 15, where the robot holds the cloth. `skin.py` hits the measured depths on every cloth and mesh tried. With it, as with the firm contact, both sleeve tasks lose: taking a sleeve off falls from 24 to 16 of 27 used people with our script and from 16 to 0 with the simple controller, at 10 N.
+**In short.** At the loads of our tasks a cloth's edge goes 2 to 13 mm into a soft arm and flat cloth less than 1 mm per kPa. Today's contact lets flat cloth in hundreds of times deeper, so deep that a sleeve can be drawn through the arm. The firm contact of cards #508 and #512 is much nearer to a person, but too hard, by a factor of 15, where the robot holds the cloth. `skin.py` hits the measured depths on a level body with every cloth and mesh tried, and round an arm with squares of 5 cm or less. With it, as with the firm contact, both sleeve tasks lose: taking a sleeve off falls from 24 to 16 of 27 used people with our script and from 16 to 0 with the simple controller, at 10 N.
 
 ## 1. What was measured on living people
 
@@ -105,7 +105,7 @@ The cause is the step: a wave may cross at most one square of the mesh in it (ca
 | **Skin, arm** | **16** (p = 0.008) | **16** (p = 0.002) | **0** (p < 0.001) | **0** (p < 0.001) |
 
 - With the firm contact card #512 finds nearly the same on 25 of them: 14 and 15 with our script, 0 and 1 with the simple controller.
-- **Why the simple controller falls to nothing:** card #512 followed two of its runs and saw the sleeve leave sideways through the arm with today's contact. The rows fit that: the cloth is up to 181 mm inside the person with today's contact, and 16 mm at most with this one.
+- **Why the simple controller falls to nothing:** card #512 counted 17 of its 17 sleeves leaving sideways through the arm with today's contact, and none with our script. The rows fit that: the cloth is up to 181 mm inside the person with today's contact, and 16 mm at most with this one.
 - Our script's misses are hard presses: over 10 N for 10 of 27 people, 106 N at the most.
 
 Not looked at: bib, blanket, towel and the learned methods with this contact. The scripts were tuned on the soft contact, so a lost person is a fault of script and contact together, not proof that the task can't be done.
