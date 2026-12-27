@@ -205,7 +205,7 @@ def fit_main(a):
     pairs, X, Y, which, first, weight, n = a.tasks.split(';'), {}, {}, [], [], [], 0
     got = {p: ([], [], []) for p in pairs}
     for f in files:
-        z = np.load(f)
+        z = dict(np.load(f))                                            # once: every z[...] of the open file is a new copy of all runs, and a run's part of it keeps it alive (20 GB with 900 runs)
         for i, p in enumerate(z['pair']):
             lo, hi = z['at'][i], z['at'][i + 1]
             got[str(p)][0].append(z['X_' + str(p)][z['in'][i]:z['in'][i] + hi - lo])
