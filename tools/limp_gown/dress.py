@@ -29,8 +29,8 @@ from tools.limp_gown.taking import Taking
 from tools.limp_gown.scene import Env, add_gown, good_arm, hold_out, size_for, threaded
 
 GOWN = dict(GOWN, vmax=0.15, lead=0.30, soft=5.0, hard=8.5, relax=0.0, gap=0.04, there=0.02, push_on=0.0, loose=0.12, tie=45.0, mu=0.0, inch=0.02, calm=99.0, far_back=0.06, bite=0.06, stir_to=1.0, stir_lock=0.0, slow=1.5, tries=6, alone=1, limit=90.0, speed=0.12, out=1.3, lift=0.01, draw_back=0.15, sideways=1.3, turn_in=0.7, yield_=0.004, reflex=0.0003, most_off=0.06, room=0.02, follow=0.001, follow_most=0.03, hangs=3.2, tab=0.17, slide=0.28, fit=0.01, rest=0.03, near=0.05, ribbon=1.0, slip=1.5, least=0.15, lag=0.05, unhook=0.5, more_back=0.015, clear=0.05, feels=0, front=0.0, cuff=0.0, slit=0.0, lining=0.2, hook_low=0.08, hook_y=0.04, scoop=0, lace=1.0, aside_out=0.40, unhoop=0.15, exit=1, exit_far=0.34, exit_back=0.03, exit_down=-0.05, again=3, undo=0.10, stir_hand=0.015, lean=0.0, haul=0.09, haul_lean=0.35, haul_hard=8.5, haul_s=4.0, haul_stir=0.0, haul_feel=2.0, haul_off=0.02, wind_in=4, by=1.3, gentle=1.0, follow_good=1.0,
-            by_lock=0.0, shun=0.0, upto=0.0, neck_room=0.0, neck_push=0.03, come=0.0, firm=0.0, tol=0.0)
-# firm: how firm the cloth's contacts are (both ends of MuJoCo's solimp), 0: as before, 0.9 to 0.95, with which light cloth sinks 1 to 3 cm into the arm; 0.999: 1 to 3 mm (cards #508, #469); tol: the solver's tolerance, 0: MuJoCo's usual 1e-8
+            by_lock=0.0, shun=0.0, upto=0.0, neck_room=0.0, neck_push=0.03, come=0.0, firm=0.0, tol=0.0, own=0.0, out_first=0.0)
+# firm: how firm the cloth's contacts are (both ends of MuJoCo's solimp), 0: as before, 0.9 to 0.95, with which light cloth sinks 1 to 3 cm into the arm; 0.999: 1 to 3 mm (cards #508, #469); own: 1: a hoop does not follow what draws it to the other hoop: that is the gown between them, not the arm. It had come 3 cm off the arm's middle that way, and the gown's back then lay against the arm's outer side (card #469); out_first: 1: the clamps point sideways from the start, so that the gown's back hangs beside the arms and not across the hand, and the gown appears without lying in the arm (see ``hang_up``); tol: the solver's tolerance, 0: MuJoCo's usual 1e-8
 # by_lock, shun, upto, neck_room, neck_push, come: cards #457's and #492's gentler way (cotton_gown/dress.py says what each is), off by default; ``gentler=1`` turns them on (card #469)
 # by: what the tools slow down and stop for: 0: all presses on the person added up, which no sensor on a robot can feel; 1: what the robot adds, as force sensors in its wrists feel it once the gown's weight is taken off (counts.py), times this: with 1.3 they stop at 6.5 N
 # wind_in: how many of the ten pieces of each hoop, from its lower end up, wind back into the motor's box once the armhole is free, as the tape of a tape measure does: a hoop that is moved up to the shoulder would jam the arm between its lower end and the clamp (31 N)
@@ -186,7 +186,7 @@ class Tools(Dresser):
 
     def swing_at(self, at, far):
         v = self.v
-        return float(np.interp(at, [far[1], far[2] + 0.02, far[3] + v['turn_in'] * (far[-1] - far[3]), far[-1]], [0, -v['sideways'], -v['sideways'], v['inwards'] - v['back_turn']]))
+        return float(np.interp(at, [far[1], far[2] + 0.02, far[3] + v['turn_in'] * (far[-1] - far[3]), far[-1]], [-v['sideways'] * v['out_first'], -v['sideways'], -v['sideways'], v['inwards'] - v['back_turn']]))
 
     def wait_goal(self):
         """The good side's tool waits in front of the good hand, but no further from the other tool than the gown is wide."""
@@ -219,6 +219,9 @@ class Tools(Dresser):
             for s in SIDES:
                 if self.at[s] > self.path(s)[1][2]:          # the hand is in the sleeve
                     y, f = self.goal[s][1][:, 1], self.drawn(s) + [0, 0, self.v['hangs']]
+                    if self.v['own']:
+                        u = unit((self.p['right' if s == 'left' else 'left'] - self.p[s]) * [1, 1, 0])
+                        f = f - self.v['own'] * max(0.0, float(f @ u)) * u
                     self.shift[s] = capped(0.96 * self.shift[s] + capped(self.v['follow'] * (f - (f @ y) * y), 0.004), self.v['follow_most'] * (1.0 if s == 'left' else self.v['follow_good'] + (1 - self.v['follow_good']) * float(np.clip((self.at[s] - self.path(s)[1][2] - 0.17) / 0.10, 0, 1))))
 
     def force(self):
@@ -277,7 +280,7 @@ class Tools(Dresser):
                 self.backing = pace < 0
                 if self.behind(s) < v['lag'] or pace < 0:
                     at[s] = float(np.clip(at[s] + v['speed'] / (v['gentle'] if self.at_hand else 1) * 0.1 * pace, 0, at[s] + left[s]))
-                slow = slow + 1 if pace < 0.2 else 0
+                slow = slow + 1 if pace < 0.2 or self.h.mine['careful'] and self.behind(s) >= v['lag'] else 0      # a hoop that is held up does not wait for ever
                 left = {k: self.ask(k, at[k]) for k in SIDES}
                 self.step()
             self.at_hand = False
@@ -757,7 +760,7 @@ class ThreeHands(Taking, Hands):
 
     def put(self):
         if self.rides:
-            self.t.goal['left'] = (self.cx, self.cR, 0.0)
+            self.t.goal['left'] = (self.cx, self.cR, -self.t.v['sideways'] * self.t.v['out_first'])
             if self.steps % 25 == 0:
                 self.t.goal['right'] = self.t.wait_goal()
 
@@ -766,6 +769,8 @@ class ThreeHands(Taking, Hands):
         super().control()
         if self.fused and self.mine['careful']:
             self.socket()
+        if len(self.beside_arm):
+            self.lay_aside()
         if not self.t.gone:
             self.t.move()
 
@@ -921,6 +926,49 @@ class ThreeHands(Taking, Hands):
         self.why = 'hand not caught'
         return False
 
+    beside_arm = ()
+
+    def lay_aside(self):
+        """Part of making the start, as threading the sleeve on the tube is: where the gown's back crosses the way of the limp arm it is led outwards, to the side on which the clamp holds it."""
+        d, k = self.d, self.beside_arm
+        S, E, W, H = self.arm()
+        x, line = d.xpos[self.gown.vbody[k]], [self.cx, H + 0.02 * unit(H - W), W, E]
+        off = np.full(len(k), 9.0)
+        for a, b in zip(line, line[1:]):
+            t = np.clip((x - a) @ (b - a) / max(float((b - a) @ (b - a)), 1e-9), 0, 1)
+            off = np.minimum(off, np.linalg.norm(x - a - t[:, None] * (b - a), axis=1))
+        out = unit(self.cR[:, 0] * [1, 1, 0])
+        v = np.array([d.cvel[b, 3:] for b in self.gown.vbody[k]])
+        near = off < 0.12
+        d.xfrc_applied[self.gown.vbody[k], :3] = self.gown.mass[k][:, None] * near[:, None] * (30.0 * np.clip((0.12 - off) / 0.06, 0, 1)[:, None] * out - 8.0 * v)
+
+    def hang_up(self):
+        """The gown comes into the simulation when the arm is up already, and its stored shape knows no arm: its back lay up to 5 cm deep in the forearm (card #469: 22 to 49 N as it came out, and
+        the back then lay across the arm). So nothing of the person and the slim hand touches the cloth until the clamps have swung the back aside, as they would be while the arm is lifted."""
+        m, d = self.m, self.d
+        off = np.flatnonzero((self.is_person | self.is_grip | self.is_tool)[:-1] & (m.geom_contype & CLOTH_CONTACT_BIT > 0))
+        off = np.array([g for g in off if m.geom(g).name != 'slim_tube' and not m.geom(g).name.endswith(('thigh', 'cushion', 'seat'))])
+        had, ok = m.geom_contype[off].copy(), True
+        for _ in range(4):
+            m.geom_contype[off] = had & ~CLOTH_CONTACT_BIT
+            self.beside_arm = np.array([k for k, w in enumerate(self.gown.data['what']) if w.startswith('left back') and k not in self.gown.hold['left']])
+            ok = self.go('hang up', 1.0, clamp=self.riding)
+            self.beside_arm = ()
+            m.geom_contype[off] = had
+            d.xfrc_applied[self.gown.vbody] = 0
+            mujoco.mj_forward(m, d)
+            c = d.contact
+            cloth, who = (c.flex[:d.ncon] >= 0).any(axis=1), c.geom[:d.ncon].max(axis=1)
+            self.inside = -float(min([0.0, *c.dist[:d.ncon][cloth & (self.is_person[who] | self.is_grip[who])]]))
+            if not ok or self.inside < 0.008:
+                break
+            self.mine['further'] += 0.04                     # and further back on the slim hand's tube
+        keep = m.flex_solimp.copy()
+        m.flex_solimp[:, :2] = [0.9, 0.95]                   # what still lies in the hand comes out slowly
+        ok = ok and self.go('hang up', 0.5, clamp=self.riding)
+        m.flex_solimp[:] = keep
+        return ok
+
     def draw(self):
         self.rides = False
         if self.mine['fuse'] and not self.fused:
@@ -942,7 +990,7 @@ class ThreeHands(Taking, Hands):
             if self.mine['fuse']:
                 self.fuse(True)
                 self.pace_to(self.mine['dress_step'])
-            ok = self.go('wait', 1.0, clamp=self.riding) and self.draw()
+            ok = (not self.t.v['out_first'] or self.hang_up()) and self.go('wait', 1.0, clamp=self.riding) and self.draw()
             ok = ok and self.lay_down() and self.leave()
             self.end = self.loose = self.up() if ok else -2.0
         else:
