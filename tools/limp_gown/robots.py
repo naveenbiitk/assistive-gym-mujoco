@@ -295,7 +295,7 @@ class ArmTools(Tools, ArmDresser):
             r['now'], r['miss'], r['bend'], near = self.model.turn(r['now'], (self.p[s] - r['p']) @ r['R'], r['R'].T @ self.R[s], self.seen[s], SPEED * hands.STEP, like=like)
             if self.h.mine['careful']:
                 r['off'] = r['miss'] > 0.04 or r.get('off', False) and r['miss'] > 0.015
-                if r['off']:                                 # it is stuck, 25 cm from its place once (card #469): it goes to the posture that was planned for here
+                if r['off'] and near > 0.04:                 # it is stuck, 25 cm from its place once (card #469): it goes to the posture that was planned for here
                     r['now'] = was + np.clip(like - was, -SPEED * hands.STEP, SPEED * hands.STEP)
             self.d.ctrl[r['u']] = r['now']
             self.near, self.miss = min(self.near, near), max(self.miss, r['miss'])
