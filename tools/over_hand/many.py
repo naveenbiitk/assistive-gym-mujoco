@@ -1,0 +1,156 @@
+"""Many ways to take the sleeve off from one and the same start (hub card #516).
+
+    ASSISTIVE_FRICTION=true ASSISTIVE_CLOTH_SKIN=arm python -m tools.over_hand.many --people 446000-446029 --methods "script|slow=0.03;gives way|slow=0.03" --step 0.0025 --workers 4 --out rows.csv
+
+Until the robot begins to take the sleeve off, a run is the same for every method: the sleeve goes on, the robot goes back, the person moves the arm. That is about half of a run's time. Here every person's start is made once, and every
+method goes on from it in a process of its own (fork), so nothing passes from one method to the next. The rows are those of tools/over_hand/run.py (``--check`` compares).
+Goes on where it stopped. ``--more friction=0.65``: moist skin.
+"""
+import argparse
+import csv
+import json
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+from tools.over_hand import run                                            # noqa: E402
+
+FIELDS = ('method', 'person', 'robot', 'cond', 'skin', 'moist', 'step', 'good', 'good15', 'old10', 'old15', 'start', 'up', 'peak_n', 'cloth_n', 'robot_n', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'steps', 'seconds', 'error', 'raw')
+
+
+def chair(u):
+    """mm between the arm and the wheelchair, where they are nearest (-: inside)."""
+    import mujoco
+    import numpy as np
+    m, d, seg = u.sim.model, u.sim.data, np.zeros(6)
+    near = lambda g: m.geom_contype[g] or m.geom_conaffinity[g]                                          # noqa: E731
+    A = [g for g in u.human_geoms if near(g) and m.body(int(m.geom_bodyid[g])).name.split('/')[-1] in ('left_upperarm', 'left_elbow', 'left_forearm', 'left_wrist', 'left_hand')]
+    return round(1000 * min(mujoco.mj_geomDistance(m, d, int(a), int(c), 0.3, seg) for a in A for c in u.furniture_geoms if near(c)), 1)
+
+
+def begin(job):
+    """The start of this person; ``run.one`` finds it made from now on."""
+    from assistive_mujoco.envs.dressing import DressingEnv
+    from tools.compare import sizes
+    from tools.compare.run import skin
+    from tools.sleeve_off import run as off
+    sizes.finer(os.environ['ASSISTIVE_STEP'])                              # as in tools/compare/run.py ``one``
+    DressingEnv.EVERY_PHYSICS_STEP = True
+    skin('sleeve off')
+    _, robot, arm, _, person = job
+    u, row = off.scene(robot, 'nominal'), {}
+    u.told_wrong = None
+    if getattr(u.sleeve, 'top_eq', None):
+        u.sleeve.hold_again()
+    if getattr(u, 'stand', None):
+        u.stand.back()
+    t = off.ready(u, arm, person, row)
+    row['chair_mm'] = chair(u)
+    u.sleeve.hold_again = lambda: None                                     # only in the children: this process does nobody else
+
+    def made(u2, arm2, person2, row2, watch=None):
+        assert u2 is u and (arm2, person2) == (arm, person)
+        row2.update(row)
+        return t
+    off.ready = made
+
+
+def person(jobs, step, friction, put):
+    """One person, all methods, in a process of its own."""
+    os.environ['ASSISTIVE_STEP'] = step
+    from tools.compare import sizes
+    sizes.choose('sleeve off', 'usual')
+    os.environ.setdefault('ASSISTIVE_START', '')
+    os.environ['ASSISTIVE_MORE'] = '|friction=' + friction if friction else ''
+    t0, bad = time.time(), ''
+    try:
+        begin(jobs[0])
+    except Exception as x:                                                 # noqa: BLE001
+        bad = '%s: %s' % (type(x).__name__, str(x)[:100])
+    first = time.time() - t0
+    for j in jobs:
+        a, b = mp.Pipe(False)
+        if bad:
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, error=bad, step=step, moist=friction))
+            continue
+        pid = os.fork()
+        if not pid:
+            t1 = time.time()
+            try:
+                r = run.one(j)
+                raw = json.loads(r['raw'])
+                b.send({**{k: r.get(k, '') for k in FIELDS}, **{k: raw.get(k, '') for k in ('old10', 'old15', 'before_n', 'chair_mm', 'through', 'left_at_cm', 'skin')}, 'steps': raw.get('off_steps', ''), 'step': step, 'moist': friction,
+                        'seconds': round(time.time() - t1 + first / len(jobs)), 'raw': r['raw']})
+            except BaseException as x:                                     # noqa: BLE001
+                b.send(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, error='%s: %s' % (type(x).__name__, str(x)[:100])))
+            finally:
+                os._exit(0)
+        b.close()
+        try:
+            put(a.recv())
+        except EOFError:
+            put(dict(method=j[3], person=j[4], robot=j[1], cond=j[2], good=0, good15=0, step=step, moist=friction, error='the process ended'))
+        os.waitpid(pid, 0)
+
+
+def people_of(text):
+    out = []
+    for x in text.split(','):
+        lo, _, hi = x.partition('-')
+        out += range(int(lo), int(hi or lo) + 1)
+    return out
+
+
+def work(todo, rows, step, friction):
+    for jobs in iter(todo.get, None):
+        p = mp.get_context('fork').Process(target=person, args=(jobs, step, friction, rows.put))         # the scene's modules are loaded once, by this process
+        p.start()
+        p.join()
+        rows.put(len(jobs))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for x in ('people', 'methods', 'out'):
+        a.add_argument('--' + x, required=True)
+    a.add_argument('--workers', type=int, default=1)
+    a.add_argument('--step', default='0.0025')
+    a.add_argument('--more', default='')
+    a = a.parse_args()
+    from tools.compare.others import jobs
+    from tools.compare.run import LOCKED
+    people = people_of(a.people)
+    assert os.environ.get('ASSISTIVE_FRICTION') == 'true' and not {*people} & LOCKED and a.more[:9] in ('', 'friction=')
+    have = set()
+    if os.path.exists(a.out):
+        with open(a.out) as f:
+            have = {(r['method'], int(r['person'])) for r in csv.DictReader(f)}
+    ctx = mp.get_context('spawn')
+    todo, rows, n = ctx.Queue(), ctx.Queue(), 0
+    for p in people:
+        J = [j for j in jobs('sleeve off', a.methods.split(';'), [p]) if (j[3], p) not in have]
+        if J:
+            todo.put(J)
+            n += len(J)
+    for _ in range(a.workers):
+        todo.put(None)
+    W = [ctx.Process(target=work, args=(todo, rows, a.step, a.more[9:])) for _ in range(a.workers)]
+    for w in W:
+        w.start()
+    with open(a.out, 'a', newline='') as f:
+        w = csv.DictWriter(f, FIELDS, restval='')
+        if not have:
+            w.writeheader()
+        while n:
+            r = rows.get()
+            if isinstance(r, int):
+                n -= r
+            else:
+                w.writerow(r)
+                f.flush()
+
+
+if __name__ == '__main__':
+    main()
