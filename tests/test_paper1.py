@@ -144,3 +144,14 @@ def test_the_early_check_of_a_job(tmp_path):
         (tmp_path / 'check_sleeve_off_real.csv.txt').write_text(json.dumps([dict(commit='abc', mujoco='4.2.0')]))
         assert bool(need(commit='abc')) != fine
     assert need(commit='abd')
+
+
+def test_the_controllers_own_error_must_be_the_same_2_cm():
+    from tools.classic.sleeves import error_of
+    from tools.other_people.run import error_of as scripts
+    e = error_of(612000)
+    assert (e == scripts(612000)).all()
+    check.Guard.same_error(e, e.copy())
+    for found in (None, 0 * e, 1.1 * e, -e, error_of(612001)):
+        with pytest.raises(check.Mismatch):
+            check.Guard.same_error(e, found)
