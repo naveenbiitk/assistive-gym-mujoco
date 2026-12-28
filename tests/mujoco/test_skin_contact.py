@@ -42,3 +42,32 @@ def test_a_straight_edge_across_an_arm_presses_as_by_hand_on_the_finer_mesh():
     fine = [edge.edge('arm, shared', 2, 0.010, off) / by_hand for off in (-0.02, 0.0, 0.01)]
     assert max(abs(x - 1) for x in fine) < 0.15, fine
     assert edge.edge('arm', 1, 0.010, 0.0) / by_hand > 1.5                 # why card 518 changed both
+
+
+@pytest.mark.parametrize('body', ['level', 'round'])
+@pytest.mark.parametrize('inside', [0.0, 0.001])
+def test_a_shape_that_is_there_twice_presses_once(monkeypatch, body, inside):
+    """Card #531: two shapes in each other pressed the same cloth twice (2.00 times the force, and 1.7 with the second 1 mm deeper inside)."""
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    from tools.skin_contact import pressure
+    for cloth in pressure.SETUP:
+        r = pressure.double(cloth, body, 0.003, inside)
+        assert r['over'] == pytest.approx(1, abs=0.1), (cloth, r)
+
+
+def test_shapes_that_press_from_different_sides_keep_their_own():
+    from tools.skin_contact.spots import across
+    up, side, down = np.eye(3)[2], np.eye(3)[0], -np.eye(3)[2]
+    keys, one = np.array([1, 5]), np.ones(2)                               # point 1 of four, pressed by shapes 0 and 1
+    for other, n in ((up, 2), (side, 1), (down, 1)):
+        np.testing.assert_allclose(across(keys, one, 4, np.array([0.002, 0.002]), np.array([up, other])), n)
+    n = across(keys, one, 4, np.array([0.002, 0.001]), np.array([up, up]))  # one half as deep: together still the point's stiffness once
+    assert (1 / n).sum() == pytest.approx(1) and 1 / n[0] == pytest.approx(16 / 17)
+
+
+@pytest.mark.parametrize('cloth', ['sleeve', 'bib', 'blanket', 'towel'])
+def test_depth_and_friction_as_the_paper_runs_them(monkeypatch, cloth):
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    from tools.skin_contact import pressure
+    assert pressure.flat(cloth)['ok']
+    assert all(pressure.slide(cloth, load, speed)['ok'] for load in (0.2, 1.0) for speed in (0.05, 0.2))

@@ -9,7 +9,13 @@ skin.py gives every cloth point the stiffness that the body has under its share 
 
 ASSISTIVE_CLOTH_SKIN='arm, shared': the contacts between one body part and the cloth share every point's stiffness between them, and T is 0.005 s, the least that a step of 0.0025 s allows. Bib, blanket
 and towel keep their time constant: with a shorter one they tremble twice as much. Nothing else
-changes: the stiffness of a point is skin.py's, measured on arms. The new numbers go in after MuJoCo has set up its constraints and before it solves them.
+changes: the stiffness of a point is skin.py's, measured on arms.
+
+3. Two shapes of the body that lie in each other (forearm and hand, upper arm and forearm at the elbow) each pressed the same point back, up to twice the force (card #531). They share it now as well: a point
+   counts another shape's contacts as far as they press the same way (the cosine between the two directions) and by depth (``DEEPER``), so that the deeper shape, whose surface is the body's there, does the
+   pressing. Shapes that press from different sides, as in a fold, keep their own.
+
+The new numbers go in after MuJoCo has set up its constraints and before it solves them.
 """
 import numpy as np
 
@@ -17,6 +23,7 @@ from assistive_mujoco.core.sim import Simulator
 from tools.skin_contact import skin
 
 QUICK = 0.005                                                              # s
+DEEPER = 4                                                                 # two shapes, one half as deep in the cloth as the other: it gets a 16th of the stiffness
 skin.BODIES['arm, shared'] = (*skin.BODIES['arm'], QUICK)
 
 
@@ -44,6 +51,26 @@ def weights(X, T, pos):
     return W / W.sum(axis=1, keepdims=True)
 
 
+def across(keys, count, points, depth, way):
+    """How many contacts each point is in, for every key (shape x points + point), those of other shapes at the same point included: as far as they press the same way, and less the shallower they are."""
+    v = keys % points
+    order = np.argsort(v, kind='stable')
+    v, n, z, u = v[order], count[order], depth[order], way[order]
+    out = n.copy()
+    for by in range(1, len(v)):
+        same = np.flatnonzero(v[by:] == v[:-by])
+        if not len(same):
+            break
+        i, j = same, same + by
+        alike = np.clip((u[i] * u[j]).sum(axis=1), 0, 1)
+        r = np.clip(z[j] / z[i], 0.1, 10) ** DEEPER
+        np.add.at(out, i, alike * r * n[j])
+        np.add.at(out, j, alike / r * n[i])
+    back = np.empty_like(out)
+    back[order] = out
+    return back
+
+
 def share(m, d, known):
     """Sets the softness of the cloth's contacts with the person. Returns the contacts and their stiffness."""
     human, T, a, stiff = known
@@ -64,7 +91,13 @@ def share(m, d, known):
     names, at = np.unique(where, return_inverse=True)
     at = at.reshape(where.shape)
     two = (W ** 2).sum(axis=1, keepdims=True)
-    n = np.bincount(at.ravel(), (W / two).ravel(), len(names))             # how many contacts each point is in: 1 for a contact right at it, on a side of its or in a triangle of its
+    part = W / two
+    n = np.bincount(at.ravel(), part.ravel(), len(names))                  # how many contacts each point is in: 1 for a contact right at it, on a side of its or in a triangle of its
+    if len(np.unique(names % len(stiff))) < len(names):                    # points that more than one shape presses
+        deep = np.maximum(c.includemargin[k] - c.dist[k], 1e-6)[:, None]
+        z = np.bincount(at.ravel(), (part * deep).ravel(), len(names)) / np.maximum(n, 1e-12)
+        way = np.stack([np.bincount(at.ravel(), (part * c.frame[k, j][:, None]).ravel(), len(names)) for j in range(3)], axis=1)
+        n = across(names, n, len(stiff), np.maximum(z, 1e-6), way / np.maximum(np.linalg.norm(way, axis=1), 1e-12)[:, None])
     want = 1 / (W ** 2 * n[at] / stiff[V]).sum(axis=1)                     # so an evenly pressed side, a pressed corner and flat cloth each get the stiffness of their points, once
     row = first[k]
     law = np.asarray(d.efc_KBIP).reshape(-1, 4)[row]

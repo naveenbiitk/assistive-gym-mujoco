@@ -25,6 +25,7 @@ import numpy as np
 
 from assistive_mujoco.core import contact, scene
 from assistive_mujoco.envs.agents.sleeve import CLOTH_CONTACT_BIT, Sleeve
+from tools.skin_contact import spots
 from tools.skin_contact.skin import BODIES, TIMES, like_skin
 
 CLOTHS = {
@@ -56,7 +57,8 @@ class Piece:
         a, b, nx, ny = c['along'] / n, c['across'] / n, nx * n, ny * n
         self.a, self.b, self.nx, self.ny, self.width = a, b, nx, ny, ny * b
         s = scene.new_world(c['dt'] * step, (0, 0, -9.81), name='cloth')
-        s.worldbody.add_geom(name='human/body', type=body[0], size=body[1], pos=body[2], quat=body[3], contype=1 | CLOTH_CONTACT_BIT, conaffinity=1)
+        for i, b_ in enumerate(body if isinstance(body, list) else [body]):    # one shape, or a list of them that may lie in each other
+            s.worldbody.add_geom(name='human/body' + ('%d' % i if i else ''), type=b_[0], size=b_[1], pos=b_[2], quat=b_[3], contype=1 | CLOTH_CONTACT_BIT, conaffinity=1)
         k = lambda i, j: i * (ny + 1) + j                                                                # noqa: E731
         T = [t for i in range(nx) for j in range(ny) for t in ((k(i, j), k(i + 1, j), k(i + 1, j + 1)), (k(i, j), k(i + 1, j + 1), k(i, j + 1)))]
         flat = np.array([(i * a, j * b, 0) for i in range(nx + 1) for j in range(ny + 1)])
@@ -93,6 +95,17 @@ class Piece:
         for i, h in zip(last, self.holds):
             m.eq_data[h, :3], m.eq_data[h, 3:6] = 0, P[i] - d.mocap_pos[0]
         self.home, self.full = d.mocap_pos[0].copy(), 0
+        self.known = None
+        if 'shared' in kind:                                               # as in the runner: spots.py between setting up the contacts and solving them
+            self.known = spots.points(m, *BODIES[kind][:2])
+
+    def step(self):
+        if self.known is None:
+            mujoco.mj_step(self.m, self.d)
+            return
+        mujoco.mj_step1(self.m, self.d)
+        spots.share(self.m, self.d, self.known)
+        mujoco.mj_step2(self.m, self.d)
 
     def go(self, seconds, move=None, calm=0.0, read=None):
         out, dt = [], self.m.opt.timestep
@@ -101,7 +114,7 @@ class Piece:
                 self.d.mocap_pos[0] = self.home + move(i * dt)
             if calm:
                 self.d.qvel[:] *= 1 - calm * dt
-            mujoco.mj_step(self.m, self.d)
+            self.step()
             self.full += int(self.d.solver_niter[0] >= self.m.opt.iterations)
             if read:
                 out.append(read())
