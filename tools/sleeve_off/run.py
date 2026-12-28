@@ -21,7 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
-WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun', 'room_first', 'room_now', 'lifted', 'width')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -524,7 +524,7 @@ def ready(u, arm, person, row, watch=None):
         walked = home.done and k > 20
         if not walked:
             begin = k + 1
-        move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
+        move_arm(u, u.stand.delta, 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
         _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
         peak = max(peak, info['total_force_on_human_newtons'])
         own = max(own, info['largest_forces_newtons'][2]) if walked else 0.0
@@ -535,6 +535,8 @@ def ready(u, arm, person, row, watch=None):
     s, e, w, _ = arm_line(u)
     row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
+    if u.sleeve.CUFF_RADIUS != 0.075:                                   # card 522
+        row['width'] = round(u.sleeve.CUFF_RADIUS / 0.075, 2)
     return teacher
 
 

@@ -82,13 +82,21 @@ class Clear:
     """Starts a person's scene so that the arm has room to come down. ``row`` gets what it did. Off with ASSISTIVE_STAND=fixed (the place of all rows before card 441); ASSISTIVE_STAND=front allows only that way."""
 
     def __init__(self, u, delta, person, row):
-        self.u, self.delta, self.wrong, self.row = u, delta, told(person), row
+        self.u, self.asked, self.delta, self.wrong, self.row = u, delta, delta, told(person), row
         asked = os.environ.get('ASSISTIVE_STAND', '')
         self.on, self.ways = asked != 'fixed' and u.robot.placement == 'wheelchair', tuple(asked.split(',')) if asked not in ('', 'fixed') else tuple(WAYS)
         self.move, self.put = np.zeros(3), None
 
     def start(self, begin, tries=6):
         """``begin`` resets the scene to its start, robot and all. If there is room, that was all. Else it begins again with the base aside; the robot then finds another posture, so the room is looked at again."""
+        from tools.sleeve_off.room import free, wanted
+        if wanted('arm'):                                               # card 522: how far down the arm goes is settled first, from how the person sits there; the robot's place doesn't change it
+            usual = begin
+
+            def begin():
+                out = usual()
+                self.delta = free(self.u, self.asked, self.row)
+                return out
         if not self.on:
             return begin()
         from assistive_mujoco.envs.agents.robot import InitialPoseError

@@ -111,7 +111,9 @@ def start(robot, cond, person, name='script', body_of=None):
     from tools.compare import gives_way, sizes
     gives_way.restore()
     arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
-    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else ''), person, HAND)
+    from tools.sleeve_off.room import wanted
+    apart = '|apart=1' if wanted('arm') and sizes.chosen() == sizes.REAL else ''      # card 522: the arm is held so that the sleeve has room
+    env, way, size = sizes.begin(robot, sizes.scene(robot, cond, person if body_of is None else body_of), OURS + ('|' + arm if arm else '') + apart, person, HAND)
     extra = SCRIPTS.get(name, name[6:] if name.startswith('script|') else '|' + '|'.join(m for m in name.split('|')[1:] if m.split('=')[0] in ('on', 'sway')) if name.startswith('watch=') else '')
     if extra:
         v = dict(m.split('=') for m in way.split('|')[1:])

@@ -220,9 +220,10 @@ def free_arm(u, on):
     u.human.setup_joints = seated
 
 
-def settled_arm(env, person, options=None):
+def settled_arm(env, person, options=None, apart=False):
     """'settle=1' (card 423, after card 421): opening the shoulder alone does not bring every arm out of a thick trunk. The person sits there alone, the robot 5 m away, until the arm lies still
-    beside the trunk, and holds that posture from then on. Only then the robot looks and takes its place."""
+    beside the trunk, and holds that posture from then on. Only then the robot looks and takes its place.
+    ``apart`` ('apart=1', card 522): then the person holds the arm so that the sleeve has room beside the trunk and the wheelchair, also at the end of a movement of their own."""
     import mujoco
     u = env.unwrapped
     u.human.__dict__.pop('setup_joints', None)
@@ -250,6 +251,18 @@ def settled_arm(env, person, options=None):
     finally:
         u.__dict__.pop('init_robot_pose', None)
     u.human.settled = len(lies)
+    if apart:
+        from tools.sleeve_off.room import free
+        h, asked = u.human, getattr(u, 'asked_move', {})
+        h.target_angles, row = lies[-1].copy(), {}
+        change = free(u, {}, row)
+        if change:
+            lies.append(lies[-1] + np.radians([change.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints]))
+            h.target_angles = lies[-1].copy()
+        moves = free(u, asked) if asked else asked
+        if moves != asked:
+            u.moves_to = moves
+        h.apart = dict(row, change=change, moves=moves)                 # for who watches
 
 
 def for_thickness(u, times=1.0, keep=False):
@@ -290,7 +303,7 @@ def begin(robot, cond, way, person, x):
         env = env_of(robot, cond, size, 'ghost' in more)
     free_arm(env.unwrapped, more.get('rest'))
     if more.get('settle'):
-        settled_arm(env, person, arm)
+        settled_arm(env, person, arm, bool(more.get('apart')))
     if 'thick' in more:
         see_person(env, person, arm)
         way = way + for_thickness(env.unwrapped, more['thick'], bool(more.get('keep')))

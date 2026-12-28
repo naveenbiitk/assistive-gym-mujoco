@@ -141,6 +141,19 @@ def fits(row):
     return abs(2 * np.pi * float(row['arm_mm']) / 10 / float(row['arm_cm']) - 1) < 0.01
 
 
+def arm_of(person):
+    """The radius (m) of this person's arm from the tables."""
+    from tools.thick_arms.real_sizes import OURS, gender
+    from tools.thick_bodies.sizes import body
+    return body(person, gender(person))[0] * OURS[gender(person)] / 200 / np.pi
+
+
+def fitting(person):
+    """How many times as wide as the usual one this person's sleeve is: 1 unless ASSISTIVE_ROOM asks for a sleeve that fits (card 522)."""
+    from tools.sleeve_off.room import wanted, width
+    return width(arm_of(person), 0.075) if wanted('sleeve') else 1.0
+
+
 def _make(env_id, cond, person):
     import gymnasium as gym
     from assistive_mujoco.envs.env import _MODEL_CACHE as cache
@@ -174,7 +187,11 @@ def _make(env_id, cond, person):
     name = '%s_real_%d_%s' % (base.__name__, person, 'moves' if cond is None else cond[0].replace('+', 'P').replace('-', 'M').replace(' ', '_'))
     for m in [m for m in cache if '_real_' in str(m[1])]:               # one person's model in memory
         del cache[m]
-    cls = type(name, (base,), dict(make_human=classmethod(make_human), init_robot_pose=init_robot_pose, __qualname__=name, __module__=__name__))
+    more, k = {}, fitting(person)
+    if k != 1.0:                                                        # card 522: a sleeve that fits
+        name, usual = '%s_sleeve_%d' % (name, round(100 * k)), base.sleeve_class
+        more['sleeve_class'] = type(name + '_cloth', (usual,), dict(BASE_RADIUS=k * usual.BASE_RADIUS, CUFF_RADIUS=k * usual.CUFF_RADIUS))
+    cls = type(name, (base,), dict(make_human=classmethod(make_human), init_robot_pose=init_robot_pose, __qualname__=name, __module__=__name__, **more))
     if cond is not None:
         return gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
     usual = motion.base_class                                           # the elbow that bends during the pull

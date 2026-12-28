@@ -20,8 +20,9 @@ from assistive_mujoco.core.sim import Simulator
 from assistive_mujoco.envs.agents.sleeve import Sleeve
 
 NAME = 'ASSISTIVE_CLOTH_SKIN'
+# 'rim twice': on a mesh twice as fine every point of the edge is as hard as on today's (card 518's review)
 # bed (Pa per m), line (Pa): the middle of the measured ranges, results/measured.csv: 1 kPa and 100 N per m over the depth
-BODIES = {'arm': (1000 / 0.3e-3, 100 / 6e-3), 'bone': (1000 / 0.06e-3, 100 / 3e-3), 'leg': (1000 / 0.8e-3, 100 / 10e-3), 'soft end': (1000 / 0.8e-3, 100 / 13e-3), 'hard end': (1000 / 0.05e-3, 100 / 2e-3)}
+BODIES = {'arm': (1000 / 0.3e-3, 100 / 6e-3), 'arm, rim twice': (1000 / 0.3e-3, 200 / 6e-3), 'bone': (1000 / 0.06e-3, 100 / 3e-3), 'leg': (1000 / 0.8e-3, 100 / 10e-3), 'soft end': (1000 / 0.8e-3, 100 / 13e-3), 'hard end': (1000 / 0.05e-3, 100 / 2e-3)}
 TIMES = {'cloth/bib': 0.025, 'blanket/sheet': 0.025}                       # s: what MuJoCo mixes today for cloth on the person
 HARDEST = 1e-4                                                             # MuJoCo keeps 1 - d at this or more
 
