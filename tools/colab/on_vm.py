@@ -1,4 +1,4 @@
-"""What runs on the Colab machine. tools/colab/run.py sends this file; it is not started by hand. DO: setup, start or look."""
+"""What runs on the Colab machine. tools/colab/run.py sends this file; it is not started by hand. DO: processor, setup, start or look."""
 import base64
 import glob
 import json
@@ -17,7 +17,9 @@ def sh(*command, **k):
     return r.stdout.strip()
 
 
-if job['do'] == 'setup':
+if job['do'] == 'processor':
+    print('PROCESSOR ' + next(l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')))
+elif job['do'] == 'setup':
     if not os.path.isdir(HOME):
         sh('git', 'clone', '-q', '--filter=blob:none', '--no-checkout', job['repo'], HOME)
         sh('git', 'sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', '!/legacy/images/', cwd=HOME)
@@ -29,7 +31,6 @@ if job['do'] == 'setup':
         sh('uv', 'venv', '-q', '--python', '3.11', '/content/env')
     sh('uv', 'pip', 'install', '-q', '--python', PY, '-r', '/content/requirements.txt')
     print(sh(PY, '-c', 'import sys,os,mujoco,numpy,scipy; print("python", sys.version.split()[0], "mujoco", mujoco.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__, os.cpu_count(), "processors")'))
-    print(next(l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')))
 elif job['do'] == 'start':
     d = '/content/out/' + job['name']
     os.makedirs(d)                                                        # fails if this name has run here before: nothing is overwritten

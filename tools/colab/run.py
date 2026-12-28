@@ -50,14 +50,28 @@ def say(session, text):
     print(time.strftime('%H:%M:%S'), session, text, flush=True)
 
 
+def machine(a, session, job):
+    """Colab does not let you choose the processor: look at the one it gave, hand the machine back if it is another kind and ask again."""
+    for i in range(1, a.tries + 1):
+        made = colab('new', '-s', session, *(['--high-mem'] if a.high_mem else []))
+        if 'READY' not in made:
+            raise RuntimeError('no machine: ' + made)
+        got = vm(session, dict(job, do='processor')).split('PROCESSOR ', 1)[1].splitlines()[0]
+        if a.processor.lower() in got.lower():
+            return say(session, 'processor: ' + got)
+        if i == a.tries:
+            return say(session, 'processor: %s, NOT %s, after %d tries; going on with it' % (got, a.processor, i))
+        say(session, 'processor: %s, not %s; asking for another machine' % (got, a.processor))
+        colab('stop', '-s', session)
+        time.sleep(5)
+
+
 def one(a, session, people, out):
     """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
     t = time.time()
     try:
-        made = colab('new', '-s', session, *(['--high-mem'] if a.high_mem else []))
-        if 'READY' not in made:
-            raise RuntimeError('no machine: ' + made)
         job = dict(name=a.name, commit=a.commit, repo=REPO, people=people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
+        machine(a, session, job)
         say(session, vm(session, dict(job, do='setup', requirements=open(os.path.join(HERE, 'requirements.txt')).read()), 900).strip())
         say(session, 'ready after %.0f s; people %s' % (time.time() - t, people))
         vm(session, dict(job, do='start'))
@@ -103,6 +117,8 @@ def main():
     a.add_argument('--env', action='append', default=[], metavar='KEY=VALUE')
     a.add_argument('--machines', type=int, default=1)
     a.add_argument('--high-mem', action='store_true', help='8 processors instead of 2; needs compute units')
+    a.add_argument('--processor', default='AMD', help='the kind of processor to ask for; "" takes any')
+    a.add_argument('--tries', type=int, default=5, help='machines to look at before taking another kind of processor')
     a.add_argument('--hours', type=float, default=3, help='stop a machine that takes longer; its rows so far are kept')
     a = argparse.Namespace(**vars(a.parse_args(argv[:argv.index('--')])), command=argv[argv.index('--') + 1:])
     if os.path.exists(a.out):
