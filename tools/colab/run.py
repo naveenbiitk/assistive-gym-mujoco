@@ -1,0 +1,127 @@
+"""Run an experiment command on Google Colab machines and bring its rows back.
+
+    python -m tools.colab.run --name try1 --commit <full sha on GitHub> --people 604000-604009 --out rows.csv \\
+        --env ASSISTIVE_FRICTION=true -- -m tools.fair.through_arm --task "sleeve on" --step 0.0025 \\
+        --methods "way, by the elbow" --workers {workers} --people {people} --out {out}
+
+What follows -- is given to python on the machine, in a fresh checkout of the commit. {people}, {out} and {workers} are filled in;
+with --machines 2 the people are divided over two machines and the rows are put together again. The code comes from the public
+repository, so the commit has to be pushed; nothing else leaves the laptop. Only the --env values given here are set.
+Machines are always stopped at the end. A free account had one machine with 2 processors (28 December 2026).
+Needs the colab command, signed in (Colab CLI 0.8.1).
+"""
+import argparse
+import base64
+import csv
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = 'https://github.com/naveenbiitk/assistive-gym-mujoco.git'
+COLAB = shutil.which('colab') or os.path.join(os.path.dirname(sys.executable), 'colab')
+
+
+def colab(*a, limit=120):
+    r = subprocess.run([COLAB, *a], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=limit)
+    if r.returncode:
+        raise RuntimeError('colab %s: %s' % (a[0], (r.stdout + r.stderr)[-2000:]))
+    return r.stdout
+
+
+def vm(session, job, limit=120):
+    told = base64.b64encode(json.dumps(job).encode()).decode()
+    return colab('exec', '-s', session, '--timeout', '0', '--env', 'JOB=' + told, '-f', os.path.join(HERE, 'on_vm.py'), limit=limit)
+
+
+def divide(people, n):
+    a, b = (int(x) for x in people.split('-'))
+    n = min(n, b - a + 1)
+    cut = [a + (b - a + 1) * i // n for i in range(n + 1)]
+    return ['%d-%d' % (x, y - 1) for x, y in zip(cut[:-1], cut[1:])]
+
+
+def say(session, text):
+    print(time.strftime('%H:%M:%S'), session, text, flush=True)
+
+
+def one(a, session, people, out):
+    """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
+    t = time.time()
+    try:
+        made = colab('new', '-s', session)
+        if 'READY' not in made:
+            raise RuntimeError('no machine: ' + made)
+        job = dict(name=a.name, commit=a.commit, repo=REPO, people=people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
+        say(session, vm(session, dict(job, do='setup', requirements=open(os.path.join(HERE, 'requirements.txt')).read()), 900).strip())
+        say(session, 'ready after %.0f s; people %s' % (time.time() - t, people))
+        vm(session, dict(job, do='start'))
+        t, missed, before = time.time(), 0, -1
+        while True:
+            time.sleep(20)                                                # looking also keeps the machine from being taken as idle
+            try:
+                seen = json.loads(vm(session, dict(job, do='look')).split('LOOK ', 1)[1].splitlines()[0])
+                missed = 0
+            except (RuntimeError, subprocess.TimeoutExpired, IndexError) as e:
+                missed += 1
+                if missed == 5:
+                    raise RuntimeError('lost the machine: %s' % e)
+                continue
+            if seen['rows'] != before:
+                before = seen['rows']
+                say(session, '%d rows after %.0f s' % (before, time.time() - t))
+            if seen['ended'] or time.time() - t > a.hours * 3600:
+                break
+        if seen['rows']:
+            colab('download', '-s', session, '/content/out/%s/rows.csv' % a.name, out)
+        if seen['ended'] != '0':
+            raise RuntimeError('the command ended with %r: %s' % (seen['ended'] or 'the time limit', seen['log']))
+        say(session, 'done: %d rows in %.0f s' % (seen['rows'], time.time() - t))
+        return ''
+    except Exception as e:
+        say(session, 'FAILED: %s' % e)
+        return str(e)
+    finally:
+        try:
+            say(session, colab('stop', '-s', session).strip().replace('\n', ' '))
+        except Exception as e:                                            # also after a refused machine, where there is nothing to stop
+            say(session, 'stop: %s; look with: colab sessions' % e)
+
+
+def main():
+    argv = sys.argv[1:]
+    if '--' not in argv:
+        sys.exit(__doc__)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for x in ('name', 'commit', 'people', 'out'):
+        a.add_argument('--' + x, required=True)
+    a.add_argument('--env', action='append', default=[], metavar='KEY=VALUE')
+    a.add_argument('--machines', type=int, default=1)
+    a.add_argument('--hours', type=float, default=3, help='stop a machine that takes longer; its rows so far are kept')
+    a = argparse.Namespace(**vars(a.parse_args(argv[:argv.index('--')])), command=argv[argv.index('--') + 1:])
+    if os.path.exists(a.out):
+        sys.exit(a.out + ' is there already')
+    if len(a.commit) != 40 or not subprocess.run(['git', 'branch', '-r', '--contains', a.commit], capture_output=True, text=True, cwd=HERE).stdout.strip():
+        sys.exit('the commit has to be a full sha that is on GitHub')
+    parts = divide(a.people, a.machines)
+    files = ['%s.part%d' % (a.out, i) for i in range(len(parts))]
+    with ThreadPoolExecutor(len(parts)) as pool:
+        bad = [e for e in pool.map(lambda i: one(a, '%s-%d' % (a.name, i), parts[i], files[i]), range(len(parts))) if e]
+    rows = [r for f in files if os.path.exists(f) for r in csv.DictReader(open(f, newline=''))]
+    if rows and not bad:
+        with open(a.out, 'w', newline='') as f:
+            w = csv.DictWriter(f, rows[0])
+            w.writeheader()
+            w.writerows(rows)
+        for f in files:
+            os.remove(f)
+        print('%d rows in %s' % (len(rows), a.out))
+    return 1 if bad or not rows else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
