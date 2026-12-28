@@ -64,7 +64,8 @@ SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_star
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
 # The force: the original's three points hold with 3.75 N at 1 mm. With contact 'arm, shared' the hold is 2.76 N on both meshes, also after the repair (card-531-grip, 72a6f1d3), because MuJoCo's impedance stops at 0.9999.
-WAITS = {k: 'card 531, grip on the finer grid' for k in ('grip: mass', 'grip: force', 'grip: weakest')}
+# Mass and equal forces are repaired and checked now; which force is the right one is a question for the check of the plan.
+WAITS = {'grip: force': 'card 531: the original\'s 3.75 N, or 2.76 N as today\'s mesh holds with this contact?'}
 # Questions that the plan leaves open. A rehearsal and the final test do not start while one stands here.
 OPEN = (
     "C on real US sizes, sleeves: final_plan.json says 'follows, tuned for real sizes' with card 433's numbers in tools/real_sizes/numbers.py; the used-people rows that the plan quotes (0/57 and 52/57) used card 458's newer numbers, which are not in this branch.",
