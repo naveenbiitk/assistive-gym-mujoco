@@ -162,6 +162,8 @@ def one(work):
         return dict(stop='%s, person %s, %s: the run went past the check without being read' % (part, job[-1], method))
     if g.start and not only_start and not r.get('error') and float(r.get('cloth_n') or 0) > 0 and not g.shared:
         return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
+    if task == 'sleeve off' and letter == 'C' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
+        return dict(stop='%s, person %s, %s: the controller\'s own 2 cm were never read' % (part, job[-1], method))
     if not only_start:
         good = [int(r[k]) for k in ('good', 'good15')]
         if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:

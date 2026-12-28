@@ -311,13 +311,15 @@ class Guard:
         self.clear()
 
     def clear(self):
+        self.own_seen = False
         self.start, self.model, self.place, self.room, self.times = '', '', '', '', 1.0
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
 
     def begin(self, job, place):
         """The next run."""
         self.clear()
-        self.person, self.place = job[-1], place
+        self.person, self.place, self.own = job[-1], place, None
+        self.simple = job[-2].startswith('follows')
         if self.task == 'sleeve on':
             from tools.dressing_path.run import CONDS
             self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0
@@ -355,6 +357,11 @@ class Guard:
         if bad:
             raise Mismatch(said(bad))
 
+    @staticmethod
+    def same_error(want, found):
+        if want is None or found is None or not np.array_equal(want, found) or abs(float(np.linalg.norm(found)) - table.WRONG) > 1e-9:
+            raise Mismatch('error of the body\'s place that the controller has by itself is %s, the plan says %s m, the same as every method\'s: %s' % (found, table.WRONG, want))
+
     def install(self):
         """Once in a process, after the task's own changes of the simulation."""
         from tools.skin_contact import spots
@@ -377,6 +384,15 @@ class Guard:
         elif self.task == 'sleeve off':
             from tools.sleeve_off import run as off
             from tools.sleeve_off.grip import TwoGripSleeve
+            from tools.classic import sleeves
+            arm = sleeves.Arm.__init__
+
+            def carries(s, u, person, *a, **k):
+                arm(s, u, person, *a, **k)
+                want = u.__dict__.get('told_wrong') if self.own is None else self.own
+                self.same_error(want, s.wrong)
+                self.own_seen = True
+            sleeves.Arm.__init__ = carries
             ready, begins, hold = off.ready, TwoGripSleeve.begins, TwoGripSleeve.hold
 
             def then(u, *a, **k):
@@ -387,7 +403,10 @@ class Guard:
                 begins(s)
                 u = self.u
                 self.measure(u)
-                self.look(s.sim, u.gender, u.told_wrong, None, u.EVERY_PHYSICS_STEP)
+                wrong = u.told_wrong
+                if wrong is None and self.simple:                          # real sizes: the scene tells nothing, the simple controller has the 2 cm by itself; ``carries`` holds it to this
+                    wrong = self.own = sleeves.error_of(self.person)
+                self.look(s.sim, u.gender, wrong, None, u.EVERY_PHYSICS_STEP)
                 if self.only_start:
                     raise Enough()
 

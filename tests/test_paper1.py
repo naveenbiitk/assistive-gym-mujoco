@@ -119,3 +119,14 @@ def test_the_force_of_the_original_hold():
     """5 g, 0.98 to 0.99, 0.02 s: 1.25 N at 1 mm, three of them 3.75 N."""
     assert check.pull_at_1mm((0.02, 1.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)
     assert check.pull_at_1mm((-1 / 0.02 ** 2, -100.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)      # the same hold in MuJoCo's direct form
+
+
+def test_the_controllers_own_error_must_be_the_same_2_cm():
+    from tools.classic.sleeves import error_of
+    from tools.thick_bodies.off import error_of as scripts
+    e = error_of(612000)
+    assert (e == scripts(612000)).all()
+    check.Guard.same_error(e, e.copy())
+    for found in (None, 0 * e, 1.1 * e, -e, error_of(612001)):
+        with pytest.raises(check.Mismatch):
+            check.Guard.same_error(e, found)
