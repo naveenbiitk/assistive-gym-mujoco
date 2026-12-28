@@ -1,5 +1,7 @@
 # The new path covers fewer faces: the larger test
 
+> **People on their side were looked at again (card 510),** with a cloth contact like a measured arm: [SIDE_RESULTS.md](SIDE_RESULTS.md).
+
 Hub card #493. MuJoCo 4.2.0, physics step 0.01 s, simulation, true cloth friction, `ASSISTIVE_BODY=real`, real US sizes on the body repaired in card 453 (`ASSISTIVE_CHEST=measured`), 27 December 2026, one cloud computer. Plan and marks, pushed before the test: [FACE_TEST_PLAN.md](FACE_TEST_PLAN.md) (3a87c38). New people 730000 to 730699 and 731000 to 731699. The blanket is `bath70`: 1.8 x 2.3 m, 0.195 kg per square metre, 0.81 kg. The path is card 450's, not changed.
 
 **Question.** Card 450's new path of the hands left the blanket on fewer faces, but in too few runs to say so (3 against 7 of 560, p = 0.22). Is it really fewer?
