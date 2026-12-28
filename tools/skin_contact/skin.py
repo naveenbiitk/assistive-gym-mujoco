@@ -58,8 +58,8 @@ def like_skin(m, bed, line, T=None):
             for g in np.flatnonzero(m.geom_contype & m.flex_conaffinity[f]):
                 if m.geom_priority[g]:
                     m.geom_priority[g] += 1
-        if T:
-            m.flex_solref[f] = (max(T, 2 * m.opt.timestep), 1.0)                    # MuJoCo takes at least two steps
+        if T and name not in TIMES:                                        # light bed cloths and the bib tremble twice as much with a shorter time (card 518)
+            m.flex_solref[f] = (T, 1.0)
         t = m.flex_solref[f, 0]
         A = m.body_invweight0[body, 0].copy()
         inside = edge == 0

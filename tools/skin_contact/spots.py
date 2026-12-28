@@ -7,7 +7,8 @@ skin.py gives every cloth point the stiffness that the body has under its share 
 2. A contact also resists speed, like a damper: with a time constant T the damper stands for a depth of 2 T v. When cloth slides, the friction cone turns that into extra pressure, friction x 2 T x speed.
    At T = 0.02 s, 0.2 m/s and friction 0.39 that is 3 mm more than the cloth is really in.
 
-ASSISTIVE_CLOTH_SKIN='arm, shared': the contacts between one body part and the cloth share every point's stiffness between them, and T is 0.005 s, the least that a step of 0.0025 s allows (bed cloths at 0.005 s: 0.01 s). Nothing else
+ASSISTIVE_CLOTH_SKIN='arm, shared': the contacts between one body part and the cloth share every point's stiffness between them, and T is 0.005 s, the least that a step of 0.0025 s allows. Bib, blanket
+and towel keep their time constant: with a shorter one they tremble twice as much. Nothing else
 changes: the stiffness of a point is skin.py's, measured on arms. The new numbers go in after MuJoCo has set up its constraints and before it solves them.
 """
 import numpy as np
