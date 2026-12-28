@@ -457,10 +457,16 @@ def scene(robot, cond):
 def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
+    from tools.sleeve_off.room import Dresser, paper
     u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
+    if paper():
+        teacher.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
+        here = u.sim.data.site_xpos[u.ee_site].copy()
+        peak, k = Dresser(u, person).dress(watch)
+        return teacher, [here], peak, k
     for k in range(200):
         _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
         trail.append(u.sim.data.site_xpos[u.ee_site].copy())
