@@ -40,6 +40,52 @@ def shares(X, T):
     return area, edge
 
 
+def softness(A, want, edge, t):
+    """From the points' inverse masses and the stiffness (N per m) each should have: one minus the cloth's impedance, every point's new inverse mass, and whether MuJoCo's limit was met."""
+    inside = edge == 0
+    soft = float(np.median(1 / (A[inside] * want[inside])) / t ** 2)
+    limit = soft < HARDEST                                                 # harder than MuJoCo lets d be: then the inner points need the second number too
+    soft = float(np.clip(soft, 10 * HARDEST if limit else HARDEST, 0.5))
+    new = 1 / (want * soft * t ** 2)
+    if not limit:                                                          # inner points as they are, so that their contact with a mattress stays as it was
+        new = np.where(inside & (A > np.median(A[inside]) / 2), A, new)
+    return soft, new, limit
+
+
+def give(solimp, was, now):
+    """The impedance that keeps an attachment's softness (1 - d) / d x inverse mass."""
+    return np.clip(1 / (1 + (1 - solimp) / solimp * was / now), 1e-4, 0.9999)
+
+
+def direct(solref):
+    """(-stiffness, -damping), MuJoCo's second way to write a time constant and a damping ratio: this one can be multiplied."""
+    T, ratio = solref
+    return np.array([T, ratio] if T < 0 else [-1 / (T * ratio) ** 2, -2 / T])
+
+
+CUT = 'cloth/cut'                                                          # what tools/sleeve_mesh/mesh.py writes into a finer model about the cloth it was cut from
+
+
+def hold_as_before(m, body, new, bed, line, t):
+    """The attachments of a sleeve that was cut finer give and brake as the same ones on the uncut sleeve with the same contact (card #531).
+
+    With ``give`` alone they don't: the edge's points are half as long, so MuJoCo's softness of the hold would have to be below its limit, and each point held with half of the force. So the impedance is the
+    uncut sleeve's, and the ratio of the inverse masses goes into stiffness and damping, which have no limit: the same force at every distance and speed. A point that shares its stretch of edge with new ones
+    has the share its mass has. Only for contacts with a time constant of their own ('arm, shared'): the older ones are 20 times softer in this number, and the damping would be too much for the step."""
+    n, first = int(m.numeric(CUT).data[0]), m.numeric(CUT).data[1:]
+    kg, area, edge = first[:3 * n].reshape(3, n)
+    like = first[3 * n:].astype(int)                                       # for every point the uncut sleeve's one it stands beside
+    _, uncut, _ = softness(1 / kg, np.where(edge > 0, line * edge, bed * area), edge, t)
+    at = {int(b): i for i, b in enumerate(body)}
+    ties = [(q, m.equality(q).name, at[int(m.eq_obj1id[q])]) for q in range(m.neq) if m.eq_type[q] == mujoco.mjtEq.mjEQ_CONNECT and int(m.eq_obj1id[q]) in at]
+    hand = next(i for _, name, i in ties if '/hold' in name)               # sleeve off: a point that is taken gets this one's inverse mass (tools/sleeve_off/grip.py)
+    for q, name, i in ties:
+        k = like[i]
+        later = '/grab' in name or '/bar' in name                          # taken during the run, and only then 5 g; its share is set when it is taken (tools/bent_elbows/bar.py)
+        m.eq_solimp[q, :2] = give(m.eq_solimp[q, :2], 1 / Sleeve.HOLD_MASS if later else 1 / kg[k], uncut[k])
+        m.eq_solref[q] = direct(m.eq_solref[q]) * (new[hand] / uncut[like[hand]] if later else new[i] / uncut[k] * m.body_mass[body[i]] / kg[k])
+
+
 def like_skin(m, bed, line, T=None):
     """Sets every cloth of the model. Returns for each its impedance and the stiffness (N per m) of its points."""
     out = {}
@@ -64,23 +110,20 @@ def like_skin(m, bed, line, T=None):
         t = m.flex_solref[f, 0]
         A = m.body_invweight0[body, 0].copy()
         inside = edge == 0
-        soft = float(np.median(1 / (A[inside] * want[inside])) / t ** 2)
-        limit = soft < HARDEST                                             # harder than MuJoCo lets d be: then the inner points need the second number too
-        soft = float(np.clip(soft, 10 * HARDEST if limit else HARDEST, 0.5))
+        soft, new, limit = softness(A, want, edge, t)
         m.flex_solimp[f, :2] = 1 - soft
-        new = 1 / (want * soft * t ** 2)
-        if not limit:                                                      # inner points as they are, so that their contact with a mattress stays as it was
-            new = np.where(inside & (A > np.median(A[inside]) / 2), A, new)
         old = m.body_invweight0[:, 0].copy()
         m.body_invweight0[body, 0] = new
-        for q in range(m.neq):                                             # the hand's hold keeps its softness (1 - d) / d (A1 + A2)
+        cut = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_NUMERIC, CUT) >= 0 and T
+        if cut:
+            hold_as_before(m, body, new, bed, line, t)
+        for q in range(0 if cut else m.neq):                               # the hand's hold keeps its softness (1 - d) / d (A1 + A2)
             if m.eq_type[q] == mujoco.mjtEq.mjEQ_CONNECT and m.eq_objtype[q] == mujoco.mjtObj.mjOBJ_BODY and set((m.eq_obj1id[q], m.eq_obj2id[q])) & set(body.tolist()):
                 i, j = m.eq_obj1id[q], m.eq_obj2id[q]
                 was = old.copy()
-                if '/grab' in (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_EQUALITY, q) or ''):               # sleeve off: a point weighs 5 g once it is taken (tools/sleeve_off/grip.py)
+                if any(x in (mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_EQUALITY, q) or '') for x in ('/grab', '/bar')):               # sleeve off: a point weighs 5 g once it is taken (tools/sleeve_off/grip.py)
                     was[[i, j]] = np.where(np.isin([i, j], body), 1 / Sleeve.HOLD_MASS, was[[i, j]])
-                r = (1 - m.eq_solimp[q, :2]) / m.eq_solimp[q, :2] * (was[i] + was[j]) / (m.body_invweight0[i, 0] + m.body_invweight0[j, 0])
-                m.eq_solimp[q, :2] = np.clip(1 / (1 + r), 1e-4, 0.9999)
+                m.eq_solimp[q, :2] = give(m.eq_solimp[q, :2], was[i] + was[j], m.body_invweight0[i, 0] + m.body_invweight0[j, 0])
         beds = [g for g in np.flatnonzero(m.geom_contype & m.flex_conaffinity[f]) if m.geom_priority[g] > m.flex_priority[f]]
         if beds and os.environ.get('ASSISTIVE_BED') == 'firm' and not limit:   # the mattress keeps numbers of its own, but the cloth's edge has a larger inverse mass now and would sink in 20 times deeper (card 520)
             m.geom_solimp[beds, :2] = 1 - (1 - m.geom_solimp[beds, :2]) / max(1.0, float(np.median(new[~inside] / A[~inside])))
