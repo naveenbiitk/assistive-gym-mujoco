@@ -4,7 +4,7 @@
     python -m tools.larger_blanket.side --jobs jobs.txt --scenes "today:0.01;arm:0.005" --out rows.csv       # jobs: lines "body way person"
     python -m tools.larger_blanket.side --table rows.csv
 
-A scene is contact:step[:net]. The contact is 'today' or a kind of tools/skin_contact/skin.py ('arm'), for the person, the mattress keeps its own numbers; the robots do not touch the blanket at all. The net is the cloth's cell in m (0.1).
+A scene is contact:step[:net]. The contact is 'today' or a kind of tools/skin_contact/skin.py ('arm', or 'arm, shared' of spots.py), for the person, the mattress keeps its own numbers; the robots do not touch the blanket at all. The net is the cloth's cell in m (0.1).
 New columns: ``steady_n``: the largest mean force over 0.1 s; ``over10_s``, ``over15_s``: how long the cloth pressed with so much, over all steps of 0.1 s; ``when``, ``part``, ``spot_n``: phase of the hardest press, the part of the body that got most of it, and the largest force of one contact point; ``head_s``: how long more than
 a tenth of the head was covered; ``sink_*``: how deep the cloth was in the person, mm.
 """
@@ -125,11 +125,11 @@ def main():
     a = a.parse_args()
     if a.table:
         return table(a.table)
-    from tools.larger_blanket.run import LOCKED, NEW_510
+    from tools.larger_blanket.run import LOCKED, NEW_530
     with open(a.jobs) as f:
         lines = [x.split(' ') for x in f.read().splitlines() if x]
     jobs = [(b, w, int(p), s) for b, w, p in lines for s in a.scenes.split(';')]
-    assert not {j[2] for j in jobs} & {*LOCKED, *NEW_510}, 'locked, or new people for the one test'
+    assert not {j[2] for j in jobs} & {*LOCKED, *NEW_530}, 'locked, or new people for the one test'
     assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_CHEST') == 'measured'
     done, new = set(), not os.path.exists(a.out)
     if not new:

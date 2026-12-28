@@ -31,22 +31,30 @@ def test_the_bed_goes_further_down_on_the_side_only():
     assert low[731003, STAYS] == low[731003, LOWER]
 
 
-def test_the_one_test_has_new_people_only():
-    who = side_test.people()
-    assert len(who) == len({p for _, p, _ in who}) == 400 and all(p in run.NEW_510 for _, p, _ in who)
-    assert not set(run.NEW_510) & {*run.LOCKED, *run.NEW, *run.NEW_493}
-    for b in side_test.GROUPS:
+@pytest.mark.parametrize('card, many, new', [(510, 400, run.NEW_510), (530, 800, run.NEW_530)])
+def test_the_one_test_has_new_people_only(card, many, new):
+    who = side_test.people(card)
+    assert len(who) == len({p for _, p, _ in who}) == many and all(p in new for _, p, _ in who)
+    assert not set(run.NEW_530) & set(run.NEW_510) and not set(new) & {*run.LOCKED, *run.NEW, *run.NEW_493}
+    for b in ('real', 'usual'):
         for q in side_test.SIDE:
             n = [sum(1 for x, p, s in who if (x, s) == (b, skin) and side_test.pose(p) == q) for skin in ('dry', 'moist')]
             assert abs(n[0] - n[1]) <= 1
 
 
-@pytest.mark.parametrize('person', ['750000', '500000'])
+@pytest.mark.parametrize('person', ['780000', '500000'])
 def test_new_and_locked_people_do_not_run_by_accident(monkeypatch, tmp_path, person):
     (tmp_path / 'jobs.txt').write_text('real %s %s\n' % (LOWER, person))
     monkeypatch.setattr('sys.argv', ['side', '--jobs', str(tmp_path / 'jobs.txt'), '--out', str(tmp_path / 'rows.csv')])
     with pytest.raises(AssertionError):
         side.main()
+
+
+def test_the_bed_alone_is_the_old_path_with_a_lower_bed():
+    """Card 530: nothing but the bed's height differs from the old path."""
+    old, new = (scene_of('blanket', '', 'usual', run.full(w % 'dry'), 731261)[1] for w in (side_test.OLD, side_test.CARDS[530][3]))
+    assert new.low == pytest.approx(0.20) and old.low == pytest.approx(0.12) and new.way.tug is None
+    assert {k: v for k, v in vars(new.way).items() if k != 'bed_side'} == {k: v for k, v in vars(old.way).items() if k != 'bed_side'}
 
 
 def test_a_curled_up_person_whose_arm_caught_the_edge():
