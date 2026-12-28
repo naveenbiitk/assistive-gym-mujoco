@@ -29,7 +29,7 @@ def show(path, misses=False):
     print('\n## %s   (good at 10 N | at 15 N)' % path.split('/')[-1])
     T = read(path)
     for m, v in T.items():
-        print('%-46s %s' % ({NEW: 'new', OLD: 'before', SIMPLE: 'simple'}.get(m, m)[:200], line(list(v.values()))))
+        print('%-46s %s' % ({NEW: 'new', OLD: 'earlier', SIMPLE: 'simple'}.get(m, m)[:200], line(list(v.values()))))
     names = list(T)
     for a in names:
         for b in names[names.index(a) + 1:]:
@@ -38,27 +38,33 @@ def show(path, misses=False):
         for p, r in sorted(v.items()):
             if r['good'] != '1':
                 j = r['j']
-                print('     miss | %s | %d %s %s | bend %s | on %s, %s N, %s | took %s' % ({NEW: 'new', OLD: 'before'}.get(m, m[:20]), p, r['robot'], r['cond'], j.get('bend'), r['up'], r['peak_n'], max(('down_n', 'reach_n', 'pull_n'), key=lambda k: j.get(k) or 0), j.get('took')))
+                print('     miss | %s | %d %s %s | bend %s | on %s, %s N, %s | took %s' % ({NEW: 'new', OLD: 'earlier'}.get(m, m[:20]), p, r['robot'], r['cond'], j.get('bend'), r['up'], r['peak_n'], max(('down_n', 'reach_n', 'pull_n'), key=lambda k: j.get(k) or 0), j.get('took')))
+
+
+def against(a, b, better):
+    """On the people of both: how many have ``better`` in b and not in a, the other way round, and the sign test."""
+    P = a.keys() & b.keys()
+    up, down = (sum(better(y[p]) and not better(x[p]) for p in P) for x, y in ((a, b), (b, a)))
+    return len(P), sum(better(a[p]) for p in P), sum(better(b[p]) for p in P), up, down, sign(up, down)
 
 
 def marks(folder):
-    good = lambda v, k='good': sum(int(r[k] or 0) for r in v.values())                                    # noqa: E731
+    good, soft = (lambda r: r['good'] == '1'), (lambda r: not r['error'] and number(r, 'peak_n') <= 10)      # noqa: E731
     met = lambda x: 'met' if x else 'MISSED'                                                             # noqa: E731
+    T = {k: read('%s/%s.csv' % (folder, k)) for k in ('moist_today', 'dry_today', 'moist_half_step', 'moist_fine', 'dry_fine')}
+    n, x, y, up, down, p = against(T['moist_half_step'][OLD], T['moist_fine'][OLD], soft)
+    print('1. moist, earlier way, pressed with at most 10 N: today\'s mesh at half the step %d, finer mesh %d of %d; %d better, %d worse, p = %.2g: %s' % (x, y, n, up, down, p, met(up > down and p < 0.05)))
     for skin in ('moist', 'dry'):
-        T, S = read('%s/%s.csv' % (folder, skin)), read('%s/%s_simple.csv' % (folder, skin))[SIMPLE]
-        new, old = T[NEW], T[OLD]
-        assert new.keys() == old.keys()
-        n, P = len(new), new.keys() & S.keys()
-        up, down = (sum((int(new[p]['good']) - int(old[p]['good'])) * s > 0 for p in new) for s in (1, -1))
-        su, sd = (sum((int(new[p]['good']) - int(S[p]['good'])) * s > 0 for p in P) for s in (1, -1))
-        over = [sum(number(r, 'peak_n') > 15 for r in v.values()) for v in (new, old)]
-        if skin == 'moist':
-            print('1. moist: before %d, new %d of %d; %d better, %d worse, p = %.2g: %s' % (good(old), good(new), n, up, down, sign(up, down), met(up > down and sign(up, down) < 0.01)))
-            print('2. moist: %d of %d, %.0f %%: %s' % (good(new), n, 100 * good(new) / n, met(good(new) >= 0.8 * n)))
-        else:
-            print('4. dry: before %d, new %d of %d; %d better, %d worse: %s' % (good(old), good(new), n, up, down, met(good(new) >= good(old) - 1)))
-        print('3. %s: over 15 N new %d (%.1f %%), before %d of %d: %s' % (skin, over[0], 100 * over[0] / n, over[1], n, met(over[0] <= 0.05 * n)))
-        print('5. %s: new %d, simple %d of %d; %d better, %d worse, p = %.2g: %s' % (skin, sum(int(new[p]['good']) for p in P), sum(int(S[p]['good']) for p in P), len(P), su, sd, sign(su, sd), met(su > sd and sign(su, sd) < 0.01)))
+        R = list(T[skin + '_fine'][OLD].values())
+        k, over = sum(map(good, R)), sum(bool(r['error']) or number(r, 'peak_n') > 15 for r in R)
+        print('2. %s, earlier way, finer mesh: good %d of %d, %.0f %%: %s' % (skin, k, len(R), 100 * k / len(R), met(k >= 0.8 * len(R))))
+        print('3. %s, earlier way, finer mesh: over 15 N %d of %d, %.1f %%: %s' % (skin, over, len(R), 100 * over / len(R), met(over <= 0.05 * len(R))))
+    n, x, y, up, down, p = against(T['moist_fine'][OLD], T['moist_fine'][NEW], good)
+    print('4. moist, finer mesh: earlier way %d, new way %d of %d; %d better, %d worse, p = %.2g: %s' % (x, y, n, up, down, p, met(y - x <= 2)))
+    n, x, y, up, down, p = against(T['moist_today'][OLD], T['moist_today'][NEW], good)
+    print('5. moist, today\'s mesh: earlier way %d, new way %d of %d; %d better, %d worse, p = %.2g: %s' % (x, y, n, up, down, p, met(up > down and p < 0.01)))
+    n, x, y, up, down, p = against(T['dry_today'][OLD], T['dry_today'][NEW], good)
+    print('6. dry, today\'s mesh: earlier way %d, new way %d of %d; %d better, %d worse, p = %.2g: %s' % (x, y, n, up, down, p, met(y >= x - 1)))
 
 
 if __name__ == '__main__':

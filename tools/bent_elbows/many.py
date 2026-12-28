@@ -3,7 +3,6 @@
     ASSISTIVE_FRICTION=true ASSISTIVE_CLOTH_SKIN=arm ASSISTIVE_WRIST=measured python -m tools.bent_elbows.many --people 650010 --clear 30 --more friction=0.65 --methods "script, both ends|slow=0.03;script, both ends|slow=0.03|later=0.4" --out rows.csv
 
 ``|later=0.4`` behind a method: the robot begins 0.4 s later, from the same start. The sleeve that hangs on the arm and an arm that trembles are then at another moment of their movement (card #518 found that this decides in sleeve on).
-ASSISTIVE_CLOTH_THICK=5: a sleeve 5 mm thick instead of 10 (real ones have about 1), for asking how much of a press in the elbow's inside is the cloth's own thickness.
 ASSISTIVE_CLOTH_MESH=2 (with ``--step 0.00125``) and ASSISTIVE_HANG, ASSISTIVE_AIR: card #518's finer sleeve and its start.
 """
 import os
@@ -15,9 +14,6 @@ from tools.sleeve_mesh import air, mesh                                    # noq
 
 mesh.install()
 air.install()
-if os.environ.get('ASSISTIVE_CLOTH_THICK'):
-    from assistive_mujoco.envs.agents.sleeve import Sleeve
-    Sleeve.RADIUS = float(os.environ['ASSISTIVE_CLOTH_THICK']) / 2000
 inner = run.one
 
 

@@ -16,7 +16,7 @@ import numpy as np
 from tools.over_hand.search import drawn, score
 
 BEST = 'follows|speed=0.0962|over=0.124|high=0.154|cuff=0|steps=700|slow=0.03'
-STAGES = ((24, '650013,650016,650032', '0.65'), (7, '650010,650034,650036,650055,650073', '0.65'), (3, '650014,650013,650016,650032,650034,650036,650055,650073', ''))
+STAGES = ((24, '650013,650016,650032', '0.65'), (7, '650010,650034,650036,650055,650073', '0.65'), (3, '650014,650013,650016,650032,650034,650036,650055,650073', ''))      # stopped in the first stage: all 24 settings, 68 runs, 0 good, the sleeve still on in every one
 
 
 def main():
