@@ -29,6 +29,7 @@ if job['do'] == 'setup':
         sh('uv', 'venv', '-q', '--python', '3.11', '/content/env')
     sh('uv', 'pip', 'install', '-q', '--python', PY, '-r', '/content/requirements.txt')
     print(sh(PY, '-c', 'import sys,os,mujoco,numpy,scipy; print("python", sys.version.split()[0], "mujoco", mujoco.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__, os.cpu_count(), "processors")'))
+    print(next(l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')))
 elif job['do'] == 'start':
     d = '/content/out/' + job['name']
     os.makedirs(d)                                                        # fails if this name has run here before: nothing is overwritten
