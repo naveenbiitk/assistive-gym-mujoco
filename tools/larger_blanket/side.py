@@ -125,11 +125,11 @@ def main():
     a = a.parse_args()
     if a.table:
         return table(a.table)
-    from tools.larger_blanket.run import LOCKED
+    from tools.larger_blanket.run import LOCKED, NEW_510
     with open(a.jobs) as f:
         lines = [x.split(' ') for x in f.read().splitlines() if x]
     jobs = [(b, w, int(p), s) for b, w, p in lines for s in a.scenes.split(';')]
-    assert not {j[2] for j in jobs} & set(LOCKED), 'locked for the final test'
+    assert not {j[2] for j in jobs} & {*LOCKED, *NEW_510}, 'locked, or new people for the one test'
     assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_CHEST') == 'measured'
     done, new = set(), not os.path.exists(a.out)
     if not new:

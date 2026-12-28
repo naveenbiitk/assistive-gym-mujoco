@@ -33,14 +33,17 @@ SIZES = {'bath90': 'width=2.3|length=2.3|inset=0.6|density=0.195',       # cotto
 # Card 450, the edge stays off the face: over a person on the back the hands stop where cloth that comes free would not swing onto the face, and when they feel that it is caught; where the edge comes too near to the chin they go back until it does not
 # (``springs`` and ``retreat`` in tools/blanket_cover/scene.py)
 STAYS = 'springs=True|retreat=0.2'
+# Card 510, people on the side: the bed goes down further, so that the cloth passes over arm, hip and foot in place of hooking on them, and the hands stop earlier the harder caught cloth pulls
+LOWER = 'bed_side=0.2|tug=(2.5,0.04,0.1)'
 NEW = (*range(610000, 610500),)                                         # card 450's, for its one test; 587000 to 587099 and 587200 to 587279 were card 429's and are used now
+NEW_510 = range(750000, 760000)                                         # card 510's (tools/larger_blanket/side_test.py)
 NEW_493 = range(730000, 740000)                                         # card 493's, for its one test (tools/larger_blanket/face_test.py)
 LOCKED = (*range(500000, 500300), *range(620000, 620300))
 
 
 def full(way):
     """The way with the blankets' names spelled out."""
-    return '|'.join({**SIZES, 'stays': STAYS}.get(w, w) for w in way.split('|'))
+    return '|'.join({**SIZES, 'stays': STAYS, 'lower': LOWER}.get(w, w) for w in way.split('|'))
 
 
 def episode(job):
@@ -102,7 +105,7 @@ def main():
     people = people_of(a.people)
     assert not set(people) & set(LOCKED), 'locked for the final test'
     assert a.test or not set(people) & set(NEW), 'new people are for the one test'
-    assert not set(people) & set(NEW_493), 'only tools/larger_blanket/face_test.py runs these'
+    assert not set(people) & {*NEW_493, *NEW_510}, 'only tools/larger_blanket/face_test.py and side_test.py run these'
     assert os.environ.get('ASSISTIVE_BODY') == 'real' and os.environ.get('ASSISTIVE_FRICTION') == 'true'
     done, new = set(), not os.path.exists(a.out)
     if not new:

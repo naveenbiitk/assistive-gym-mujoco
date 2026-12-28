@@ -80,7 +80,7 @@ class Way:
     bed_down: float = 0.0                  # the bed is let down by at most this (m) for a body that lies higher than the hands can go; a hospital bed's deck goes from about 0.8 to 0.4 m (card 418)
     bed_for: Optional[float] = None        # how far it goes down is reckoned for hands this far (m) above the body, whatever ``above_body`` says: the same bed for every method; None: for the way's own height (card 433)
     bed_side: Optional[float] = None       # the same as bed_down for a person on the side, who lies as high as the hands can go: the cloth then passes over arm, hip and shoulder in place of hooking on them (card 510); None: bed_down
-    loosen: tuple = ()                     # for a person on the side: (N, m, times): when one hand feels more pull than this on the way, both go back by so much to loosen the cloth and then go on; after so many times they stop there and lay it down (card 510)
+    tug: Optional[tuple] = None            # with ``bed_side``: (N, m per N, m): cloth that is caught springs forward by so much for every N that a hand feels beyond the first number, so the hands stop when the edge would then come to 2 cm from the chin, but not before it is as near as the last number: laid down further off, cloth that is caught on a thick hip presses there and springs back (card 510)
     only_high: bool = False                # but only for a body that lies as high as the hands can go: over a flat body a towel carried higher hangs down behind the hands and catches on the feet (card 418)
     in_bed: bool = False                   # the person starts above the mattress and lies in the middle of the bed; without it a very thick person can fall out of it (card 424)
     yields: Optional[float] = None         # while they go down: a hand that feels more pull than this, N, goes no further, and 5 mm back up; both hands stop going on towards the head (card 424)
@@ -537,7 +537,7 @@ class Cover:
         furthest, safe, tight_n = self.stops(1.075 if w.above_body is None else high_at(head_y)) if w.springs and flat else (head_y + 0.25, np.inf, np.inf)
         end = min(head_y + 0.25, furthest) if w.edge is not None else 0.29 if w.below_head is None else head_y - w.below_head
         high = 1.075 if w.above_body is None else high_at(min(end, head_y))
-        self.acted = w.above_body is not None and high != high_at(head_y)      # only ``springs`` stops below the chin
+        self.acted = self.low > w.bed_down or w.above_body is not None and high != high_at(head_y)      # only ``springs`` stops below the chin
         goal[:, 2] = high
         ridge = highest(head_y) > high - 0.03 or (self.low > 0 and highest(head_y) + self.low > HIGHEST - 0.03)      # a body this high over the mattress, also after the bed went down
         lay = w.lay_ridge if ridge and w.lay_ridge is not None else w.lay
@@ -552,24 +552,16 @@ class Cover:
         try:
             for _ in range(10):
                 step('lift', drive=False)
-            again = 0
             for _ in range(400):
-                if w.loosen and not flat and self.pull > w.loosen[0] and min(b.tip()[1] for b in self.bases) > 0.0:
-                    goal[:, 1] = [b.tip()[1] for b in self.bases]
-                    if again >= w.loosen[2]:
-                        break
-                    again += 1
-                    for _ in range(round(w.loosen[1] / 0.02)):
-                        goal[:, 1] -= 0.02
-                        step('loosen')
-                    for _ in range(3):
-                        step('loosen')
                 v = w.speed * (0.25 if w.near and self.gap() <= w.edge + w.near else 1.0)
                 go = np.ones(2, bool) if w.give is None else self.pulls() <= w.give
                 goal[go, 1] = np.minimum(goal[go, 1] + v * DT * SUBSTEPS, end)
                 self.acted |= bool(w.springs and goal[:, 1].max() >= end)
                 step('carry', v if goal[0, 1] < end else 0.0)
                 if w.edge is not None and self.gap() <= w.edge + w.early:
+                    goal[:, 1] = [b.tip()[1] for b in self.bases]
+                    break
+                if w.tug and self.low > w.bed_down and self.gap() <= min(0.02 + w.tug[1] * (self.pull - w.tug[0]), w.tug[2]):
                     goal[:, 1] = [b.tip()[1] for b in self.bases]
                     break
                 if goal[0, 1] >= end and min(b.tip()[1] for b in self.bases) > end - 0.015:
@@ -579,7 +571,7 @@ class Cover:
                     goal[:, 1] = [b.tip()[1] for b in self.bases]
                     break
             line = min(self.area.head_y + self.off[1] - (w.edge or 0.0), goal[0, 1])     # by now a camera may know better where the head is
-            last, (near, enough) = line - w.retreat, NEAR[flat]
+            last, (near, enough) = line - w.retreat, NEAR[flat or w.tug is not None and self.low > w.bed_down]
             if w.back:
                 want = near
                 for i in range(120 if w.retreat else 60):
