@@ -304,6 +304,9 @@ def begin(robot, cond, way, person, x):
     free_arm(env.unwrapped, more.get('rest'))
     if more.get('settle'):
         settled_arm(env, person, arm, bool(more.get('apart')))
+    elif more.get('apart'):                                         # the usual body (card 531)
+        from tools.sleeve_off.room import held_apart
+        held_apart(env, person, arm)
     if 'thick' in more:
         see_person(env, person, arm)
         way = way + for_thickness(env.unwrapped, more['thick'], bool(more.get('keep')))

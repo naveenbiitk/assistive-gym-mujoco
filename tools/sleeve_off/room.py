@@ -29,6 +29,11 @@ def wanted(what):
     return what in asked
 
 
+def paper():
+    """The first paper's setup (card 531)."""
+    return os.environ.get('ASSISTIVE_CLOTH_SKIN') == 'arm, shared'
+
+
 class Gaps:
     """How much room (m, negative: inside) the arm has in a posture, by geometry alone. Nothing of the scene is touched: the places are worked out in a copy."""
 
@@ -47,30 +52,40 @@ class Gaps:
         seg = np.zeros(6)
         return min((mujoco.mj_geomDistance(self.m, self.d, int(a), int(b), most, seg) for a in A for b in B), default=most)
 
+    def _here(self):
+        """(to the wheelchair, from the sleeve's part of the upper arm to the trunk, from elbow, forearm and hand to the trunk) for the joints that stand in the copy."""
+        u, m, d = self.u, self.m, self.d
+        mujoco.mj_kinematics(m, d)
+        chair, fore, usual = self.least(self.fore + self.upper, self.chair), self.least(self.fore, self.body), m.geom_size[self.upper].copy()
+        s, e = d.xpos[u.shoulder_id].copy(), d.xpos[u.elbow_id].copy()
+        long = float(np.linalg.norm(s - e))
+        try:
+            for g in self.upper:                                        # the capsule only as far up from the elbow as the sleeve goes
+                axis = d.geom_xmat[g].reshape(3, 3)[:, 2]
+                lower, upper = sorted(float((d.geom_xpos[g] + k * m.geom_size[g][1] * axis - e) @ (s - e)) / long for k in (-1, 1))
+                upper = min(upper, SHARE * long)
+                m.geom_size[g][1] = (upper - lower) / 2
+                d.geom_xpos[g] = e + (s - e) / long * (upper + lower) / 2
+            trunk = self.least(self.upper, self.body)
+        finally:
+            m.geom_size[self.upper] = usual
+        return chair, trunk, fore
+
     def at(self, change):
         """(to the wheelchair, from the sleeve's part of the upper arm to the trunk) with the joints ``change`` (degrees) from how they are held; a trembling arm at the worst end of its swing."""
-        u, m, d, h = self.u, self.m, self.d, self.u.human
+        m, d, h = self.m, self.d, self.u.human
         lo, hi = m.jnt_range[h.joint_ids].T
         delta, out = np.radians([change.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints]), []
         for swing in self.swings:
             a = self.held + swing + delta
             d.qpos[h.qadr] = np.where(m.jnt_limited[h.joint_ids], np.clip(a, lo, hi), a)
-            mujoco.mj_kinematics(m, d)
-            chair, usual = self.least(self.fore + self.upper, self.chair), m.geom_size[self.upper].copy()
-            s, e = d.xpos[u.shoulder_id].copy(), d.xpos[u.elbow_id].copy()
-            long = float(np.linalg.norm(s - e))
-            try:
-                for g in self.upper:                                    # the capsule only as far up from the elbow as the sleeve goes
-                    axis = d.geom_xmat[g].reshape(3, 3)[:, 2]
-                    lower, upper = sorted(float((d.geom_xpos[g] + k * m.geom_size[g][1] * axis - e) @ (s - e)) / long for k in (-1, 1))
-                    upper = min(upper, SHARE * long)
-                    m.geom_size[g][1] = (upper - lower) / 2
-                    d.geom_xpos[g] = e + (s - e) / long * (upper + lower) / 2
-                trunk = self.least(self.upper, self.body)
-            finally:
-                m.geom_size[self.upper] = usual
-            out.append((chair, trunk))
+            out.append(self._here()[:2])
         return tuple(float(x) for x in np.min(out, axis=0))
+
+    def now(self):
+        """The three distances of ``_here`` for the arm where it really is at this moment, not where it is held to be."""
+        self.d.qpos[:] = self.u.sim.data.qpos
+        return tuple(float(x) for x in self._here())
 
 
 def free(u, asked, row=None):
@@ -94,6 +109,118 @@ def free(u, asked, row=None):
     if row is not None:
         row.update(room_first='%.1f %.1f' % (1000 * first[0], 1000 * first[1]), room_now='%.1f %.1f' % (1000 * now[0], 1000 * now[1]), lifted='%.1f %.1f' % (asked.get('shoulder_x', 0.0) - way.get('shoulder_x', 0.0), -way.get('pecs_y', 0.0)))
     return way if way != asked else asked
+
+
+def held_apart(env, person, options=None):
+    """Sleeve on, usual body (card 531): the person holds the arm so that the sleeve has room, at the start and at the end of a movement of their own, as ``settled_arm(apart=True)`` does it for real sizes. Who has room already
+    keeps the start bit for bit. The robot is 5 m away meanwhile, so the change goes by the person alone."""
+    u = env.unwrapped
+    h = u.human
+    h.__dict__.pop('setup_joints', None)
+    u.__dict__.pop('moves_to', None)                                    # the usual body's scene is shared: this may be the last person's
+    u.init_robot_pose = lambda *a, **k: away(u)
+    try:
+        env.reset(seed=person, options=options)
+    finally:
+        u.__dict__.pop('init_robot_pose', None)
+    h, asked, row = u.human, getattr(u, 'asked_move', {}), {}
+    change = free(u, {}, row)
+    turn = np.radians([change.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints])
+    if change:
+        h.target_angles = np.array(h.target_angles, float) + turn       # what the movement starts from
+    moves = free(u, asked) if asked else asked
+    if moves != asked:
+        u.moves_to = moves
+    h.apart = dict(row, change=change, moves=moves)                     # for who watches
+    if change:
+        seat = h.setup_joints
+
+        def seated(*a, **kw):
+            seat(*a, **kw)
+            h.target_angles = np.array(h.target_angles, float) + turn
+            u.sim.data.qpos[h.qadr] = u.sim.data.ctrl[h.actuators] = h.target_angles
+        h.setup_joints = seated
+
+
+def away(u):
+    """In place of the robot's search for its start."""
+    u.sim.model.body_pos[u.robot.base_id] = u.sim.model.body_pos[u.robot.base_id] + [5.0, 0, 0]
+    u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached, u.init_human_clearance = True, 0, 1, None, 1.0
+    mujoco.mj_kinematics(u.sim.model, u.sim.data)
+
+
+class Dresser:
+    """Who puts the sleeve on before sleeve off, in the paper's setup (card 531): an ideal hand in the air (tools/thick_arms/hand.py) with the paper's own way for sleeve on ('way, by the elbow'), told the arm exactly. The person already wears the sleeve when the
+    task begins, and how it got there is not what is counted. The robot stands at its start meanwhile. When it did it itself, it pressed its own links on the person (up to 59 N of 30 used people of the usual body), could not
+    reach far enough up the arm, or the sleeve caught at the elbow. There is one try. The numbers of card 434, which the start had until then, press 2 N more on thick arms (60 used people of real sizes: 7 not on
+    within 10 N, with these 3). Nothing here goes by a method or by how one does afterwards."""
+    STEPS = 300                                                         # 0.1 s each, at most
+
+    def __init__(self, u, person):
+        from tools.compare.by_way import ByWay
+        from tools.thick_arms.hand import IdealHand
+        others = [x for x in u.sim.substep_hooks if x != u._follow_gripper]
+        self.u, self.hand, self.way = u, IdealHand(u), ByWay(u, person, wrong=0.0, by_elbow=True)
+        self.way._move = lambda err, d: self.hand.toward(self.hand.hand + err)
+        self.way.room = None
+        u.sim.substep_hooks[:] = [*others, self.feel, self.hand._move]
+
+    def feel(self):
+        """``DressingEnv._follow_gripper`` also reads the forces after every physics step; the ideal hand takes its place."""
+        u = self.u
+        if u.EVERY_PHYSICS_STEP and u._largest is not None:
+            cloth = float(sum(np.linalg.norm(f) for _, _, f, _ in u.sleeve.contacts(u.human_geoms)))
+            u._largest = np.maximum(u._largest, (cloth, cloth, 0.0))
+
+    def dress(self, watch=None):
+        """Until the sleeve is up or the time is over. Returns the hand's way as the robot has it to go back (none), the largest force at the ends of the control steps and the last step's number."""
+        from tools.dressing_path.ring import ring_up
+        u, peak = self.u, 0.0
+        here, stay = u.sim.data.site_xpos[u.ee_site].copy(), np.zeros(u.action_robot_len, np.float32)
+        try:
+            for k in range(self.STEPS):
+                self.way.action()                                       # tells the ideal hand where to go
+                _, _, _, _, info = u.step(stay)
+                peak = max(peak, info['total_force_on_human_newtons'])
+                if watch:
+                    watch(u)
+                if ring_up(u)[0] >= self.way.n['up']:
+                    break
+        finally:
+            self.hand.restore()
+            u.sim.forward()
+        return [here], peak, k
+
+
+class Press:
+    """The hardest press on the person (N, cloth and robot together, every physics step) from the first step of the preparation to the last, whoever moves the scene: every try of putting the sleeve on counts (card 531).
+    ``parts``: the same for 'on' (the sleeve goes on), 'back' (the robot goes back), 'arm' (the person moves the arm) and 'rest'."""
+
+    def __init__(self, u):
+        u.__dict__.pop('step', None)                                    # of a run that stopped halfway
+        self.u, self.phase, self.parts, step = u, 'on', {}, u.step
+
+        def seen(action):
+            out = step(action)
+            self.parts[self.phase] = max(self.parts.get(self.phase, 0.0), float(out[4]['largest_forces_newtons'][0]))
+            return out
+        u.step = seen
+
+    def done(self):
+        self.u.__dict__.pop('step', None)
+        return dict(prep_n=round(max(self.parts.values(), default=0.0), 4), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))
+
+
+PRESS, RINGS, UP, REST = 10.0, 9, 0.4, 2.0                               # N, rings, share of the upper arm, s
+
+
+def faults(row):
+    """Why this is not a dressed start (sleeve off), by the locked plan's row "Dressed start" and its row "Starts": empty if it is one. It goes by the preparation alone, before any method has moved."""
+    if row.get('start_mm') in (None, ''):
+        return ['stopped']
+    chair, trunk, fore = map(float, row['start_mm'].split())
+    return [why for why, bad in {'pressed over 10 N': float(row['prep_n']) > PRESS, 'a ring is not on': int(row['rings_on']) < RINGS, 'middle ring too low': float(row['up_moved']) < UP, 'no 2 s of rest': float(row['rest_s']) < REST,
+                                 'no room to the chair': chair < 1000 * CHAIR, 'no room to the trunk': min(trunk, fore) < 1000 * TRUNK}.items() if bad]
 
 
 def width(radius, narrow):

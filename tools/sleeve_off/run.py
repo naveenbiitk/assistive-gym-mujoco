@@ -21,7 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
-WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun', 'room_first', 'room_now', 'lifted', 'width')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun', 'room_first', 'room_now', 'lifted', 'width', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'start_why')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -457,10 +457,14 @@ def scene(robot, cond):
 def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
+    from tools.sleeve_off.room import Dresser, paper
     u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
+    if paper():
+        teacher.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
+        return teacher, *Dresser(u, person).dress(watch)
     for k in range(200):
         _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
         trail.append(u.sim.data.site_xpos[u.ee_site].copy())
@@ -477,10 +481,12 @@ def ready(u, arm, person, row, watch=None):
     from tools.dressing_path.ring import ring_up, up_the_arm
     from tools.dressing_path.teacher import bend, raised
     from tools.firm_contacts import crossing
+    from tools.sleeve_off.room import Gaps, Press, faults
     from tools.sleeve_off.stand import Clear
     if getattr(u, 'stand', None):                                       # where the last person's robot stood
         u.stand.back()
     u.stand = Clear(u, ARMS[arm], person, row)
+    press = Press(u)                                                    # card 531: every press of the whole preparation
     teacher, trail, peak, k = put_on(u, person, watch)
     row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
     u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
@@ -489,6 +495,7 @@ def ready(u, arm, person, row, watch=None):
         walked = home.done and k > 20
         if not walked:
             begin = k + 1
+        press.phase = 'back' if not walked else 'arm' if k - begin <= 30 else 'rest'
         move_arm(u, u.stand.delta, 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
         _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
         peak = max(peak, info['total_force_on_human_newtons'])
@@ -497,11 +504,14 @@ def ready(u, arm, person, row, watch=None):
             watch(u)
         if walked and k - begin >= 50:
             break
+    row.update(press.done(), rest_s=round((k - begin - 30) / 10, 1))
     s, e, w, _ = arm_line(u)
     row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(up_the_arm(u) if crossing.wanted() else ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
+    row.update(start_mm=' '.join('%.4f' % (1000 * x) for x in Gaps(u).now()))      # card 531: the room there really is, to the wheelchair and the trunk
     if u.sleeve.CUFF_RADIUS != 0.075:                                   # card 522
         row['width'] = round(u.sleeve.CUFF_RADIUS / 0.075, 2)
+    row['start_why'] = ', '.join(faults(row))                           # what the start lacks by the locked plan
     return teacher
 
 
@@ -560,8 +570,12 @@ def trembles(person):
 
 
 def was_on(r):
-    """The start counts: the sleeve's middle is at least 40 % up the upper arm after the arm has moved."""
-    return r['up_moved'] != '' and float(r['up_moved']) >= 0.4
+    """The start counts: the sleeve's middle is at least 40 % up the upper arm after the arm has moved. In the paper's setup (ASSISTIVE_CLOTH_SKIN='arm, shared') everything that the locked plan asks of a dressed start
+    (``room.faults``, card 531); it goes by the preparation alone, so a person is left out for every method alike."""
+    from tools.sleeve_off.room import paper
+    if r['up_moved'] == '' or float(r['up_moved']) < 0.4:
+        return False
+    return not paper() or not r.get('start_why')
 
 
 def good(r, force=10.0):
