@@ -273,6 +273,11 @@ The tests that compare with PyBullet need `pip install -e ".[pybullet]"` and are
 GitHub Actions runs `tests/mujoco` on Python 3.11 (with PyBullet, and `legacy/tests` too) and 3.12
 (without).
 
+## More processors: Google Colab
+
+[`tools/colab`](tools/colab/README.md) runs an experiment on Colab machines and brings the rows back. Two machines with 8 processors each
+run in parallel (checked on 28 December 2026); 98 % of 104 repeated sleeve runs gave the same answer as on the laptop.
+
 ## Layout
 
 | Path | What |

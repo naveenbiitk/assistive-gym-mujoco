@@ -1,0 +1,10 @@
+# the laptop's versions (envs/mj42, 28 December 2026): never compare numbers across versions
+mujoco==4.2.0
+numpy==2.2.6
+scipy==1.15.3
+gymnasium==1.4.0
+h5py==3.16.0
+matplotlib==3.10.9
+pandas==2.3.3
+pillow==12.3.0
+PyYAML==6.0.4
