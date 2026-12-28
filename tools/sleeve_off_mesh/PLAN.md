@@ -50,7 +50,7 @@ PPO's number is a person's mean over the three trainings. Good at 10 N decides, 
 
 ---
 
-## Changed on 28 December 2026, 14:50 UTC: another contact
+## Changed on 28 December 2026, 14:19 UTC: another contact
 
 **Seen until then:** `dry_today` whole, `dry_fine` for 28 of 31 people. None of the other parts had begun. With #513's contact, good at 10 N, the first 23 people, today's and the finer mesh: script 22 and 23, PPO 12 and 18, simple controller 8 and 15.
 
