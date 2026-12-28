@@ -8,6 +8,12 @@ from tools.firm_contacts import cloth, finer                               # noq
 from tools.firm_contacts.contact import firm                               # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def true_friction(monkeypatch):
+    """The setting of card #512, asked for here: it used to come from another test that left it set."""
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+
+
 @pytest.mark.parametrize('name', list(cloth.CLOTHS))
 def test_only_the_cloths_contacts_get_firm_and_it_sinks_by_the_hand_formula(name):
     a, b = cloth.flat(name, 1, None), cloth.flat(name, 1, 0.999)
