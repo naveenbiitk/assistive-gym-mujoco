@@ -7,7 +7,8 @@ and the posture of its arm belong to the scene and not to the method. What a met
 - the sleeve: its opening, its middle, how far up the arm it is, judged by the arm that is 2 cm wrong
 - the force of the cloth, not that of the robot's own arm on the person
 - the shape of the body, in the place where the robot is told the person is, to keep its links away
-Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person.
+Good: the whole middle ring at least 60 % up the upper arm at the end, never more than 10 N on the person. In the paper's setup (ASSISTIVE_CLOTH_SKIN='arm, shared') measured along the arm, and the
+sleeve never went through it (card 531: tools/dressing_path/ring.py, tools/firm_contacts/crossing.py).
 """
 import os
 
@@ -128,6 +129,7 @@ def start(robot, cond, person, name='script', body_of=None):
 
 def episode(job, watch=None):
     from tools.dressing_path import ring
+    from tools.firm_contacts import crossing
     from tools.tuned_script import run as script
     robot, cond, name, person = job
     most, peak, steps, at = np.zeros(2), 0.0, 0, 0
@@ -152,7 +154,10 @@ def episode(job, watch=None):
                 watch(u)
             if term or trunc:
                 break
-        row.update(up=round(ring.ring_up(u)[0], 3), peak_n=round(peak, 2), steps=steps, cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
+        up = ring.ring_up(u)[0]
+        if crossing.wanted():                                           # the paper's setup: along the arm, on the real one (card 531); ``up_line`` is what the rows had until then
+            row['up_line'], up = round(up, 3), ring.up_the_arm(u)
+        row.update(up=round(up, 3), peak_n=round(peak, 2), steps=steps, cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])
