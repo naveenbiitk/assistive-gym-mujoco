@@ -217,7 +217,7 @@ def read(part, place, sim, person, gender, wrong, eye, every_step):
         want = (c['size'][0], fits * c['size'][1], fits * c['size'][2])
         size = (float(np.ptp(X[:old, 1])), float(R[0]), float(R[1]))
     else:
-        want, size = c['size'], (float(np.ptp(X[:, 0])), float(np.ptp(X[:, 1])))
+        want, size = c['size'], (float(np.ptp(X[:, 0])), float(np.ptp(X[:, 1:], axis=0).max()))         # the bib is cut standing
     add('cloth: size, m', tuple(round(x, 4) for x in want), tuple(round(x, 4) for x in size), close(want, size, 0.005))
     skins = np.array([g for g in range(m.ngeom) if m.geom(g).name.startswith('human/') and (m.geom_contype[g] or m.geom_conaffinity[g])])
     add('cloth: friction on the person', c['friction'], round(float(m.flex_friction[0, 0]), 9))
