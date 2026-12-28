@@ -230,7 +230,7 @@ def inside(a):
         if not f.tell():
             w.writeheader()
         for r in fresh(work, a.workers):
-            stop = r.get('stop', '')                                        # also when a worker was killed
+            stop = r.get('stop', '')
             if stop:
                 break
             w.writerow(r['row'])
@@ -259,22 +259,38 @@ def inside(a):
     return 0
 
 
-def fresh(work, workers):
-    """The results of ``one``, every run in a new process. A worker that is killed ends the batch instead of waiting for ever."""
-    from concurrent.futures import ProcessPoolExecutor, as_completed
-    from concurrent.futures.process import BrokenProcessPool
-    with ProcessPoolExecutor(workers, mp_context=mp.get_context('spawn'), max_tasks_per_child=1) as pool:
-        futures = [pool.submit(one, w) for w in work]
-        try:
-            for f in as_completed(futures):
-                yield f.result()
-        except BrokenProcessPool:
-            yield dict(stop='a worker was killed from outside; nothing is lost, the same command goes on')
-        finally:
-            for f in futures:
-                f.cancel()
-            for p in list((pool._processes or {}).values()):                  # after a stop nobody needs the runs that are under way
-                p.terminate()
+def _send(pipe, w):
+    try:
+        pipe.send(one(w))
+    except BaseException as x:                                             # noqa: BLE001
+        pipe.send(dict(stop='%s: %s' % (type(x).__name__, x)))
+    pipe.close()
+
+
+def fresh(work, workers, call=_send):
+    """The results of ``one``, every run in a process of its own. A process that is killed from outside ends the batch instead of keeping it waiting.
+    (Not concurrent.futures: with one run a process its pool stood still for ever, seen on 28 December, a known fault of Python.)"""
+    from multiprocessing.connection import wait
+    ctx, left, busy = mp.get_context('spawn'), list(reversed(work)), {}
+    try:
+        while left or busy:
+            while left and len(busy) < workers:
+                mine, its = ctx.Pipe(False)
+                p = ctx.Process(target=call, args=(its, left.pop()), daemon=True)
+                p.start()
+                its.close()
+                busy[mine] = p
+            for pipe in wait(list(busy)):
+                p = busy.pop(pipe)
+                try:
+                    r = pipe.recv()
+                except EOFError:
+                    r = dict(stop='a run was killed from outside; nothing is lost, the same command goes on')
+                p.join()
+                yield r
+    finally:                                                                # after a stop nobody needs the runs that are under way
+        for p in busy.values():
+            p.terminate()
 
 
 def clean(part, environ=None):
