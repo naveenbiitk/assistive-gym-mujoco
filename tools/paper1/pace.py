@@ -76,7 +76,7 @@ def early(folder, log, needs, commit=None):
             if note['mujoco'] != '4.2.0':
                 wrong.append('%s: MuJoCo %s' % (part, note['mujoco']))
         errors = [r['error'] for r in rows if r['error']]
-        unread = [r['person'] for r in rows if not r['error'] and (not r['checked'] or not r['start_sum'])]
+        unread = [r['person'] for r in rows if not r['error'] and (not int(r['checked'] or 0) or not r['start_sum'])]
         if errors:
             wrong.append('%s: %d rows with an error, first: %s' % (part, len(errors), errors[0]))
         if unread:
