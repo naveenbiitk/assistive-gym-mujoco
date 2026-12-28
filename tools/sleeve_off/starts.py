@@ -1,6 +1,6 @@
 """Sleeve off: is the sleeve on, how much room has the arm, and what presses on the person before a robot takes it off? No method runs. (hub cards 522 and 531)
 
-    export ASSISTIVE_FRICTION=true ASSISTIVE_WRIST=measured ASSISTIVE_CLOTH_SKIN='arm, shared' ASSISTIVE_CLOTH_MESH=2 ASSISTIVE_ROOM=arm,sleeve,start
+    export ASSISTIVE_FRICTION=true ASSISTIVE_WRIST=measured ASSISTIVE_CLOTH_SKIN='arm, shared' ASSISTIVE_CLOTH_MESH=2 ASSISTIVE_GRAB=bar ASSISTIVE_ROOM=arm,sleeve
     python -m tools.sleeve_off.starts --sizes real --people 612000-612059 --step 0.00125 --workers 8 --out rows.csv
     python -m tools.sleeve_off.starts --summarize rows.csv
 
@@ -85,7 +85,7 @@ def main():
     with open(a.out, 'w', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=1) as pool:
         w = csv.DictWriter(f, FIELDS, restval='')
         w.writeheader()
-        for r in pool.imap(one, jobs('sleeve off', ['script'], people)):
+        for r in pool.imap_unordered(one, jobs('sleeve off', ['script'], people)):
             w.writerow(r)
             f.flush()
     summarize(a.out)
