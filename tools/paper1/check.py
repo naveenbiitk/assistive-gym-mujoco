@@ -120,14 +120,20 @@ def pull_at_1mm(solref, solimp, inverse_mass):
     return d * 0.001 / (d1 * T * damping) ** 2 / ((1 - d) / d * inverse_mass)
 
 
-def waist(m, d, side):
-    """How thick (m round) the arm is where forearm and hand meet: the circle in which the forearm's round end and the hand's ball cut each other; 0 if they don't."""
-    f, h = m.geom('human/%s_forearm' % side).id, m.geom('human/%s_hand' % side).id
+def shared_out(m):
+    """Every point's stiffness (N per m) as the runs use it: what tools/skin_contact/spots.py shares out between the contacts."""
+    from tools.skin_contact import skin, spots
+    kind = skin.BODIES.get(skin.chosen())
+    return np.asarray(spots.points(m, *kind[:2])[3]) if kind else np.zeros(m.flex_vertnum[0])
+
+
+def waist(m, side):
+    """How thick (m round) the arm is where forearm and hand meet, the hand held straight: the circle in which the forearm's round end and the hand's ball cut each other; 0 if they don't."""
+    f, h, body = m.geom('human/%s_forearm' % side).id, m.geom('human/%s_hand' % side).id, m.body('human/%s_hand' % side).id
     if m.geom_type[f] != mujoco.mjtGeom.mjGEOM_CAPSULE or m.geom_type[h] != mujoco.mjtGeom.mjGEOM_SPHERE:
         return None
-    axis, r, R = d.geom_xmat[f].reshape(3, 3)[:, 2], float(m.geom_size[f, 0]), float(m.geom_size[h, 0])
-    ends = [d.geom_xpos[f] + s * m.geom_size[f, 1] * axis for s in (-1, 1)]
-    far = min(float(np.linalg.norm(e - d.geom_xpos[h])) for e in ends)
+    r, R = float(m.geom_size[f, 0]), float(m.geom_size[h, 0])
+    far = float(np.linalg.norm(m.body_pos[body]) + np.linalg.norm(m.geom_pos[h]) - np.linalg.norm(m.geom_pos[f]) - m.geom_size[f, 1])      # from ball to round end; all of it lies on the forearm's line
     if far >= r + R:
         return 0.0
     a = (far ** 2 + r ** 2 - R ** 2) / (2 * far)
@@ -228,10 +234,12 @@ def read(part, place, sim, person, gender, wrong, eye, every_step):
     stiff = 1 / (m.body_invweight0[points, 0] * (1 - m.flex_solimp[0, 0]) * m.flex_solref[0, 0] ** 2)
     for name, at, per in (('inside', edge == 0, table.CONTACT['inside'] * area), ('edge', edge > 0, table.CONTACT['edge'] * edge)):
         k = stiff[at] / per[at]
-        if name == 'inside' and not sleeve:                                # one softness for all: the grid's points at one row of the bib have other shares; the middle one counts
+        if name == 'inside':                                               # MuJoCo has one softness for all inner points; the sharing out gives each its own (below)
             add('contact: stiffness inside, times the plan\'s, middle', '1 +- 0.01', round(float(np.median(k)), 4), abs(np.median(k) - 1) <= 0.01)
         else:
-            add('contact: stiffness %s, times the plan\'s, least and most' % name, '1 +- 0.01', (round(float(k.min()), 4), round(float(k.max()), 4)), abs(k.min() - 1) <= 0.01 and abs(k.max() - 1) <= 0.01)
+            add('contact: stiffness at the edge, times the plan\'s, least and most', '1 +- 0.01', (round(float(k.min()), 4), round(float(k.max()), 4)), abs(k.min() - 1) <= 0.01 and abs(k.max() - 1) <= 0.01)
+    k = shared_out(m) / np.where(edge > 0, table.CONTACT['edge'] * edge, table.CONTACT['inside'] * area)
+    add('contact: stiffness of every point as it is shared out, times the plan\'s, least and most', '1 +- 0.01', (round(float(k.min()), 4), round(float(k.max()), 4)), abs(k.min() - 1) <= 0.01 and abs(k.max() - 1) <= 0.01)
     from tools.skin_contact import skin
     add('contact: a point presses once', True, bool(getattr(type(sim), 'cloth_spots', None)) and 'shared' in skin.chosen())
     if task in ('blanket', 'towel'):
@@ -239,10 +247,9 @@ def read(part, place, sim, person, gender, wrong, eye, every_step):
         add('mattress: friction', table.MATTRESS, sorted({round(float(x), 9) for x in m.geom_friction[beds, 0]}), bool(beds) and all(m.geom_friction[g, 0] == table.MATTRESS for g in beds))
         add('mattress: its own number counts', True, bool(beds) and bool(m.geom_priority[beds].min() > m.flex_priority[0]))
     from assistive_mujoco.envs.human_params import _dims
-    mujoco.mj_kinematics(m, flat)
     for side in ('left', 'right'):
         want = table.WRIST[gender] * float(m.geom('human/%s_hand' % side).size[0]) / _dims(gender, 1.0, 1.0)['hand']
-        found = waist(m, flat, side)
+        found = waist(m, side)
         add('wrist: %s, m round' % side, round(want, 4), None if found is None else round(found, 4), close(want, found, 0.01))
     out += body_items(task, body, m, person, gender)
     out += grip_items(task, m, d) if task != 'sleeve off' else []           # sleeve off: when the hand takes the cloth
