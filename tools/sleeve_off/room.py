@@ -106,6 +106,44 @@ def free(u, asked, row=None):
     return way if way != asked else asked
 
 
+def held_apart(env, person, options=None):
+    """Sleeve on, usual body (card 531): the person holds the arm so that the sleeve has room, at the start and at the end of a movement of their own, as ``settled_arm(apart=True)`` does it for real sizes. Who has room already
+    keeps the start bit for bit. The robot is 5 m away meanwhile, so the change goes by the person alone."""
+    u = env.unwrapped
+    h = u.human
+    h.__dict__.pop('setup_joints', None)
+    u.__dict__.pop('moves_to', None)                                    # the usual body's scene is shared: this may be the last person's
+    u.init_robot_pose = lambda *a, **k: away(u)
+    try:
+        env.reset(seed=person, options=options)
+    finally:
+        u.__dict__.pop('init_robot_pose', None)
+    h, asked, row = u.human, getattr(u, 'asked_move', {}), {}
+    change = free(u, {}, row)
+    turn = np.radians([change.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints])
+    if change:
+        h.target_angles = np.array(h.target_angles, float) + turn       # what the movement starts from
+    moves = free(u, asked) if asked else asked
+    if moves != asked:
+        u.moves_to = moves
+    h.apart = dict(row, change=change, moves=moves)                     # for who watches
+    if change:
+        seat = h.setup_joints
+
+        def seated(*a, **kw):
+            seat(*a, **kw)
+            h.target_angles = np.array(h.target_angles, float) + turn
+            u.sim.data.qpos[h.qadr] = u.sim.data.ctrl[h.actuators] = h.target_angles
+        h.setup_joints = seated
+
+
+def away(u):
+    """In place of the robot's search for its start."""
+    u.sim.model.body_pos[u.robot.base_id] = u.sim.model.body_pos[u.robot.base_id] + [5.0, 0, 0]
+    u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached, u.init_human_clearance = True, 0, 1, None, 1.0
+    mujoco.mj_kinematics(u.sim.model, u.sim.data)
+
+
 class Press:
     """The hardest press on the person (N, cloth and robot together, every physics step) from the first step of the preparation to the last, whoever moves the scene: every try of putting the sleeve on counts (card 531).
     ``parts``: the same for 'on' (the sleeve goes on), 'back' (the robot goes back), 'arm' (the person moves the arm) and 'rest'."""
