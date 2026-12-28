@@ -23,7 +23,7 @@ import numpy as np
 
 SEEN = ('up_line', 'crossed', 'crossed_start', 'crossed_end', 'crossed_at', 'deep')     # what a row says more
 TIP = 0.015                                                                # m: the line ends so far below the skin of the hand's tip
-PARTS = ('hand', 'forearm', 'upper arm', 'shoulder', 'trunk')
+PARTS = ('hand', 'hand', 'forearm', 'upper arm', 'shoulder', 'trunk')
 ARM = ('human/left_hand', 'human/left_forearm', 'human/left_upperarm', 'human/left_pecs', 'human/chest')
 
 
@@ -46,10 +46,10 @@ class Arm:
         self.radius = np.array(r)
 
     def line(self, d, below=0.0):
-        """tip, wrist, elbow, shoulder, between the shoulders, chest. ``below``: the first point so far below the skin."""
-        x = d.xpos[self.b]
-        out = d.geom_xpos[self.ball] - x[0]
-        return np.vstack([d.geom_xpos[self.ball] + out / np.linalg.norm(out) * (self.radius[0] - below), x])
+        """tip, middle of the hand's ball, wrist, elbow, shoulder, between the shoulders, chest. ``below``: the first point so far below the skin."""
+        x, ball = d.xpos[self.b], d.geom_xpos[self.ball]
+        out = ball - x[0]
+        return np.vstack([ball + out / np.linalg.norm(out) * (self.radius[0] - below), ball, x])
 
 
 def to_segment(P, a, b):
@@ -110,11 +110,10 @@ class Watch:
         ab = b - a
         t = np.clip(((x[:, None] - a) * ab).sum(-1) / (ab * ab).sum(-1), 0, 1)
         far = np.linalg.norm(x[:, None] - a - t[..., None] * ab, axis=-1)      # points x pieces
-        for k, r in enumerate(self.radius):                                # hand, forearm, upper arm; at the line's end only what lies beside it
-            q = far[:, k][(t[:, k] > 0) | (k > 0)]
-            deep = 1 - float(q.min()) / r if len(q) else 0.0
+        for part, r, q in zip(PARTS[1:4], self.radius, (np.linalg.norm(x - line[1], axis=1), far[:, 2], far[:, 3])):      # the ball by its middle point, forearm and upper arm by their middle lines
+            deep = 1 - float(q.min()) / r
             if deep > self.deep:
-                self.deep, self.deep_at = deep, PARTS[k]
+                self.deep, self.deep_at = deep, part
         X = x[self.T]
         longest = np.sqrt(max(float(((X[:, i] - X[:, i - 1]) ** 2).sum(-1).max()) for i in range(3)))      # a triangle that touches the line has a corner nearer to it than its longest side
         hit = []

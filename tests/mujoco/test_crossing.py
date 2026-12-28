@@ -5,7 +5,7 @@ import pytest
 pytest.importorskip('mujoco')
 
 from assistive_mujoco.envs.agents.sleeve import Sleeve, tube_mesh          # noqa: E402
-from tools.dressing_path.ring import along_arm                             # noqa: E402
+from tools.dressing_path.ring import along_arm, through                    # noqa: E402
 from tools.firm_contacts.crossing import TIP, Watch, distance              # noqa: E402
 from tools.sleeve_mesh.mesh import cut_in, weights                         # noqa: E402
 
@@ -13,11 +13,11 @@ RADIUS = np.array([0.043, 0.033, 0.043])                                   # han
 
 
 def arm(bend=90.0, upper=0.279, fore=0.29, r=RADIUS):
-    """tip (15 mm below the skin), wrist, elbow, shoulder, middle of the trunk; the forearm along -y from the elbow at 0, the inner angle of the elbow ``bend``."""
+    """tip (15 mm below the skin), middle of the hand, wrist, elbow, shoulder, middle of the trunk; the forearm along -y from the elbow at 0, the inner angle of the elbow ``bend``."""
     a = np.radians(bend)
     up = np.array([0, -np.cos(a), np.sin(a)])
     S = upper * up
-    return np.array([[0, -fore - 2 * r[0] + TIP, 0], [0, -fore, 0], [0, 0, 0], S, S + [-0.19, 0, 0]])
+    return np.array([[0, -fore - 2 * r[0] + TIP, 0], [0, -fore - r[0], 0], [0, -fore, 0], [0, 0, 0], S, S + [-0.19, 0, 0]])
 
 
 def cloth(n=2, radius=0.06):
@@ -109,21 +109,36 @@ def test_the_arm_moves_and_the_sleeve_stands_still():
     assert w.events
 
 
-@pytest.mark.parametrize('bend', (180, 135, 110, 90))
+@pytest.mark.parametrize('bend', (180, 135, 110, 90, 70))
 @pytest.mark.parametrize('share', (0.1, 0.2, 0.3, 0.4, 0.5, 0.58, 0.6, 0.7, 0.8, 0.9))
 @pytest.mark.parametrize('beside', (0.0, 0.03, 0.05))
-def test_a_ring_scores_where_it_is_along_the_arm(bend, share, beside):
-    tip, wrist, elbow, shoulder, _ = arm(bend)
+@pytest.mark.parametrize('tilt', (0, 20, 40))
+def test_a_ring_scores_where_it_is_along_the_arm(bend, share, beside, tilt):
+    tip, _, wrist, elbow, shoulder, _ = arm(bend)
     along = (shoulder - elbow) / np.linalg.norm(shoulder - elbow)
     p, q = np.array([1.0, 0, 0]), np.cross(along, [1.0, 0, 0])
-    a = np.linspace(0, 2 * np.pi, 13)[:-1] + 0.1
-    for way in (p, q, -q):                                                 # it hangs, square to the arm
-        ring = elbow + share * (shoulder - elbow) + beside * way + 0.07 * (np.cos(a)[:, None] * p + np.sin(a)[:, None] * q)
-        assert abs(along_arm(ring, np.array([shoulder, elbow, wrist, tip])) - share) < 0.01
+    a, seen = np.linspace(0, 2 * np.pi, 13)[:-1] + 0.1, 0
+    for way in (p, -p, q, -q):                                             # it hangs beside the arm's middle and leans
+        for lean in (tilt, -tilt):
+            side = np.cos(np.radians(lean)) * q + np.sin(np.radians(lean)) * along
+            ring = elbow + share * (shoulder - elbow) + beside * way + 0.07 * (np.cos(a)[:, None] * p + np.sin(a)[:, None] * side)
+            line = np.array([shoulder + RADIUS[2] * along, shoulder, elbow, wrist, tip])
+            net, at = through(ring, line)
+            if not net or any(k > 1 for k, _ in at):                           # close to a bent elbow such a ring has the forearm in it as well, or its middle beyond the elbow: not a ring on the upper arm
+                assert share < 0.4 and (tilt or bend < 90)
+                continue
+            seen += 1
+            assert abs(along_arm(ring, line) - share) < 0.01, (way, lean)
+    assert seen or share < 0.3
+
+
+def test_the_measure_until_now_gives_61_for_58():
+    elbow, shoulder = arm(180)[3:5]
+    middle = elbow + 0.58 * (shoulder - elbow) + [0.053, 0, 0]
+    assert round(np.linalg.norm(middle - elbow) / np.linalg.norm(shoulder - elbow), 2) == 0.61
 
 
 def test_not_in_the_ring_or_below_the_elbow_is_nothing():
-    tip, wrist, elbow, shoulder, _ = arm(90)
-    a, line = np.linspace(0, 2 * np.pi, 13)[:-1], np.array([shoulder, elbow, wrist, tip])
+    a, line = np.linspace(0, 2 * np.pi, 13)[:-1], arm(90)[::-1]
     ring = 0.07 * np.stack([np.cos(a), 0 * a, np.sin(a)], axis=1)
     assert along_arm(ring + [0, -0.15, 0], line) == 0 == along_arm(ring + [0.2, -0.1, 0], line)

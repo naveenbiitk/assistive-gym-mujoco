@@ -58,10 +58,10 @@ def told_line(u):
 
 
 def rings(u):
-    """How many of the sleeve's rings still have the arm in them. This is what is counted; a method asks ``seems_on``. In the paper's setup to the tip of this person's own hand, which is up to 1.5 times
-    as large as the usual one and turns with the wrist (card 531)."""
+    """How many of the sleeve's rings still have the arm in them. This is what is counted; a method asks ``seems_on``. In the paper's setup to the tip of this person's own hand, which reaches up to 16 mm
+    further than the usual one's (604000-604059) and turns with the wrist (card 531)."""
     from tools.firm_contacts import crossing
-    return _on(u, crossing.Arm(u.sim.model).line(u.sim.data)[3::-1] if crossing.wanted() else arm_line(u))
+    return _on(u, crossing.Arm(u.sim.model).line(u.sim.data)[[4, 3, 2, 1, 0]] if crossing.wanted() else arm_line(u))
 
 
 def seems_on(u):
