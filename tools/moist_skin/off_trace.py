@@ -12,13 +12,14 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np                                                                                       # noqa: E402
 
 
-def trace(name, person, friction):
-    os.environ.update(ASSISTIVE_MORE='|friction=%s' % friction if friction else '', ASSISTIVE_STEP='', ASSISTIVE_START='')
+def trace(name, person, friction, step=''):
+    os.environ.update(ASSISTIVE_MORE='|friction=%s' % friction if friction else '', ASSISTIVE_STEP=step, ASSISTIVE_START='')
     from assistive_mujoco.envs.dressing import DressingEnv
-    from tools.compare import others, run
+    from tools.compare import others, run, sizes
     from tools.dressing_path.run import ROBOTS
     from tools.sleeve_off import run as off
     DressingEnv.EVERY_PHYSICS_STEP = True
+    sizes.finer(step or None)
     run.skin('sleeve off')
     log, inside, ready = [], [False], off.ready
 
@@ -57,7 +58,8 @@ if __name__ == '__main__':
     a.add_argument('ways')
     a.add_argument('people')
     a.add_argument('--friction', default='')
+    a.add_argument('--step', default='')
     a = a.parse_args()
     for q in map(int, a.people.split(',')):
         for w in a.ways.split(';'):
-            trace(w, q, a.friction)
+            trace(w, q, a.friction, a.step)
