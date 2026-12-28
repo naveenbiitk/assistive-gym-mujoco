@@ -7,7 +7,8 @@
 What follows -- is given to python on the machine, in a fresh checkout of the commit. {people}, {out} and {workers} are filled in;
 with --machines 2 the people are divided over two machines and the rows are put together again. The code comes from the public
 repository, so the commit has to be pushed; nothing else leaves the laptop. Only the --env values given here are set.
-Machines are always stopped at the end. A free account had one machine with 2 processors (28 December 2026).
+Machines are always stopped at the end. On 28 December 2026 a free account had one machine with 2 processors; with compute units
+--high-mem gives 8 processors for about 0.26 units an hour.
 Needs the colab command, signed in (Colab CLI 0.8.1).
 """
 import argparse
@@ -53,7 +54,7 @@ def one(a, session, people, out):
     """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
     t = time.time()
     try:
-        made = colab('new', '-s', session)
+        made = colab('new', '-s', session, *(['--high-mem'] if a.high_mem else []))
         if 'READY' not in made:
             raise RuntimeError('no machine: ' + made)
         job = dict(name=a.name, commit=a.commit, repo=REPO, people=people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
@@ -101,6 +102,7 @@ def main():
         a.add_argument('--' + x, required=True)
     a.add_argument('--env', action='append', default=[], metavar='KEY=VALUE')
     a.add_argument('--machines', type=int, default=1)
+    a.add_argument('--high-mem', action='store_true', help='8 processors instead of 2; needs compute units')
     a.add_argument('--hours', type=float, default=3, help='stop a machine that takes longer; its rows so far are kept')
     a = argparse.Namespace(**vars(a.parse_args(argv[:argv.index('--')])), command=argv[argv.index('--') + 1:])
     if os.path.exists(a.out):
