@@ -59,7 +59,7 @@ def like_skin(m, bed, line, T=None):
                 if m.geom_priority[g]:
                     m.geom_priority[g] += 1
         if T:
-            m.flex_solref[f] = (T, 1.0)
+            m.flex_solref[f] = (max(T, 2 * m.opt.timestep), 1.0)                    # MuJoCo takes at least two steps
         t = m.flex_solref[f, 0]
         A = m.body_invweight0[body, 0].copy()
         inside = edge == 0

@@ -2,7 +2,7 @@
 import numpy as np
 
 from assistive_mujoco.core.sim import Simulator
-from tools.skin_contact import skin
+from tools.skin_contact import skin, spots
 
 
 class Meter:
@@ -50,6 +50,7 @@ METER = Meter()
 
 def install():
     skin.install()
+    spots.install()
     if getattr(Simulator, 'skin_meter', None):
         return
     step = Simulator.physics_step
