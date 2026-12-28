@@ -58,6 +58,26 @@ def ring_up(u):
     return float(state['distance_along_upperarm'] / state['upperarm_length']), 1 - float(np.mean(upper))
 
 
+def along_arm(ring, line):
+    """How far up the upper arm the ring is, 0 at the elbow to 1 at the shoulder, measured along the arm: where the arm's middle line goes through it. ``line``: shoulder, elbow, wrist, finger tips.
+    0 when the arm isn't in it or it is below the elbow. Goes the line through a crumpled ring three times, the middle one counts (card 531)."""
+    net, at = through(ring, line)
+    if not net:
+        return 0.0
+    k, t = sorted(at)[len(at) // 2]
+    return 1 - t if k == 0 else 0.0
+
+
+def up_the_arm(u):
+    """What the paper scores (card 531): :func:`along_arm` of the sleeve's middle ring, on the real arm with this person's own hand. ``ring_up`` takes the straight distance from the elbow to the
+    ring's middle, which is up to 5 points more for a ring that hangs; it stays what the methods see, because they were made with it."""
+    from tools.firm_contacts.crossing import Arm
+    d, s = u.sim.data, u.sleeve
+    ring = s.positions().reshape(-1, 3)[s.RING * s.N_AROUND:(s.RING + 1) * s.N_AROUND]
+    tip, wrist, elbow, shoulder = Arm(u.sim.model).line(d)[:4]
+    return along_arm(ring, np.array([shoulder, elbow, wrist, tip]))
+
+
 if __name__ == '__main__':
     w = np.linspace(0, 2 * np.pi, 12, endpoint=False)
     ring = np.array([np.cos(w), 0 * w, np.sin(w)]).T
