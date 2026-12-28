@@ -27,8 +27,9 @@ BED_BATHING_IDS = tuple('assistive_mujoco/BedBathing%s-v0' % r for r in ROBOTS)
 ARM_MANIPULATION_ROBOTS = tuple(r for r in ROBOTS if r != 'Stretch')
 ARM_MANIPULATION_IDS = tuple('assistive_mujoco/ArmManipulation%s-v0' % r for r in ARM_MANIPULATION_ROBOTS)
 DRESSING_IDS = tuple('assistive_mujoco/Dressing%s-v0' % r for r in ROBOTS)
+BLANKET_UNCOVER_IDS = tuple('assistive_mujoco/BlanketUncover%s-v0' % r for r in ROBOTS)
 ENV_IDS = (SCRATCH_ITCH_IDS + FEEDING_IDS + DRINKING_IDS + FEEDING_HUMAN_IDS + DRINKING_HUMAN_IDS
-           + BED_BATHING_IDS + ARM_MANIPULATION_IDS + DRESSING_IDS + ('assistive_mujoco/HumanTesting-v0',))
+           + BED_BATHING_IDS + ARM_MANIPULATION_IDS + DRESSING_IDS + BLANKET_UNCOVER_IDS + ('assistive_mujoco/HumanTesting-v0',))
 
 for _robot, _env_id in zip(ROBOTS, SCRATCH_ITCH_IDS):
     if _env_id not in registry:
@@ -59,6 +60,11 @@ for _task, _module, _robots, _ids in (('BedBathing', 'bed_bathing', ROBOTS, BED_
                 entry_point='assistive_mujoco.envs.%s_envs:%s%sEnv' % (_module, _task, _robot),
                 max_episode_steps=200,
             )
+
+for _robot, _env_id in zip(ROBOTS, BLANKET_UNCOVER_IDS):
+    if _env_id not in registry:
+        register(id=_env_id, entry_point='assistive_mujoco.envs.blanket_uncover_envs:BlanketUncover%sEnv' % _robot,
+                 max_episode_steps=250)
 
 if 'assistive_mujoco/HumanTesting-v0' not in registry:
     # upstream HumanTesting-v1 (card #69): a controllable human alone, both arms
