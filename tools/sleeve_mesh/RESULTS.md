@@ -88,8 +88,8 @@ Of 30 used people. Bent: 446000 to 446009, whose elbow is bent to 75 to 83 degre
 | PPO 1 | 20 (24) | 18 (23) | **27 (29)** |
 | PPO 2 | 17 (22) | 20 (24) | **27 (28)** |
 | PPO 3 | 16 (18) | 16 (20) | **25 (27)** |
-| Copying, first training | 23 (24) | | still running |
-| Diffusion Policy, first training | 22 (25) | | still running |
+| Copying, first training | 23 (24) | | only 5 people run: 5 (5) of 5, on today's mesh 4 of the same 5 |
+| Diffusion Policy, first training | 22 (25) | | only 5 people run: 5 (5) of 5, on today's mesh 3 of the same 5 |
 | *our script* | *23 (25)* | *23 (25)* | *23 (23)* |
 
 - **PPO's gain comes from the mesh, not the step.** Hardest press, middle of its 90 runs: 6.6 and 3.2 N.
@@ -181,7 +181,8 @@ A run, middle, four at a time on a cloud computer. A run ends 2 s after the meth
 
 - **Sleeve off** on a finer mesh. #516 was still testing its scene while this ran.
 - **Used people, 30.** A change of 20 points would be seen, one of 5 not.
-- **Real sizes and moist skin.** The second and third trainings of copying and Diffusion Policy.
+- **Real sizes** (the laptop runs them, #522) **and moist skin.**
+- **Copying and Diffusion Policy on the finer mesh**, but for 5 people (446001, 446004 to 446007): stopped there, 10 runs took about 35 minutes and the question of this card was answered. Their second and third trainings.
 - **The simple controller three times as fine** beyond its first 6.6 s, and our script there on the bent elbows.
 - **An arm held higher.** The armrest was made passable for the sleeve, not moved; a person who lifts the arm changes the posture too.
 - **That the forces settle.** They fall by half and then by a third. Four times as fine would take about an hour a run.
