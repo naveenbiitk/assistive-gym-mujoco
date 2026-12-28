@@ -109,10 +109,12 @@ def test_every_run_has_its_own_process_and_a_killed_one_is_seen():
 
 
 def test_what_waits_for_a_repair_goes_through_a_check_only():
-    items = [('grip: mass of the held points, kg', 0.015, 0.025, False), ('grip: points', 5, 3, False), ('step, s', 1, 1, True)]
+    items = [('grip: force at 1 mm, N', 3.75, 2.76, False), ('grip: points', 5, 3, False), ('step, s', 1, 1, True)]
     assert check.judge(items, False) == ([items[0], items[1]], [])
     if table.WAITS:
         assert check.judge(items, True) == ([items[1]], [items[0]])
+    mass = ('grip: mass of the held points, kg', 0.015, 0.025, False)                       # repaired: a wrong mass stops a check too
+    assert check.judge([mass], True) == ([mass], [])
 
 
 def test_the_force_of_the_original_hold():
