@@ -33,7 +33,7 @@ def one(job):
     finally:
         off.ready = ready
     raw = json.loads(r['raw']) if r.get('raw') else {}
-    r['raw'] = json.dumps(dict(raw, skin=skin.chosen(), **METER.row()), default=float)
+    r['raw'] = json.dumps(dict(raw, skin=skin.chosen(), bed=os.environ.get('ASSISTIVE_BED', ''), **METER.row()), default=float)
     return r
 
 
