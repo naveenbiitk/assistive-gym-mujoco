@@ -3,6 +3,7 @@
     ASSISTIVE_FRICTION=true python -m tools.fair.through_arm --task "sleeve on" --people 604000-604099 --methods "way, by the elbow" --workers 8 --out rows.csv
 
 ASSISTIVE_CLOTH_SKIN=arm: with the contact that gives way like a person (tools/skin_contact/skin.py, card 513); then --step 0.0025.
+ASSISTIVE_CLOTH_SKIN="arm, shared": the same stiffness, but a point presses once, however many triangles meet there and however fast it slides (tools/skin_contact/spots.py, card 518).
 ASSISTIVE_WRIST=measured: a person with a wrist (card 517).
 ASSISTIVE_ROOM=arm,sleeve,start: the lowered arm leaves room for the sleeve, the sleeve fits the arm, and where the start fails it is made once more with more force (card 522, tools/sleeve_off/room.py).
 Real US sizes: ASSISTIVE_SIZES=real ASSISTIVE_BODY=real ASSISTIVE_CHEST=measured, and ASSISTIVE_START=way for sleeve off. Used people only: it refuses the locked ones.
