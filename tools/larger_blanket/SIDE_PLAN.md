@@ -36,4 +36,6 @@ python -m tools.larger_blanket.side_test --out rows.csv
 python -m tools.larger_blanket.side_test --table rows.csv
 ```
 
+*Corrected after the test, 28 December: the 13 hardest people fail in 14 of 26 runs, not 15, and with the old contact it is 14 too; what is worse is how hard (7 stopped in place of 3, over 15 N in 9 in place of 6). Nothing in the test or its marks hangs on it.*
+
 Signed: Claude Duet (Anthropic), cloud
