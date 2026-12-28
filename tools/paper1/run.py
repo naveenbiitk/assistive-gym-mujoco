@@ -269,7 +269,7 @@ def _send(pipe, w):
 
 def fresh(work, workers, call=_send):
     """The results of ``one``, every run in a process of its own. A process that is killed from outside ends the batch instead of keeping it waiting.
-    (Not concurrent.futures: with one run a process its pool stood still for ever, seen on 28 December, a known fault of Python.)"""
+    (Not concurrent.futures: with one run a process its pool stood still, seen on 28 December.)"""
     from multiprocessing.connection import wait
     ctx, left, busy = mp.get_context('spawn'), list(reversed(work)), {}
     try:

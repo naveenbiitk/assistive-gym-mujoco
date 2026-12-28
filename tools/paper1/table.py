@@ -41,12 +41,14 @@ SOLVER = dict(cone=1, impratio=100.0, solver=2, iterations=100, ls_iterations=50
 CONTACT = dict(inside=1000 / 0.3e-3, edge=100 / 6e-3)                     # Pa per m of depth, and N per m of edge and m of depth: 1 kPa at 0.3 mm, 100 N per m at 6 mm
 _SHEET = dict(attachments=2, hold=dict(solref=0.02, solimp=(0.9, 0.95), width=0.001))
 
-# points and triangles: of the compiled cloth. density: kg per m2 of its free part.
+# points and triangles: of the compiled cloth. density: kg per m2 of its free part. thick: half the thickness for contacts, m. stretch: how the threads give (time constant, damping, impedance; the sleeve's is that of the
+# original, 0.98 to 0.99, on a grid twice as fine). bending: springs, N per m, N s per m. The plan names the fabrics; these last four are what they were on 28 December.
+_WOVEN = dict(damping=0.02, stretch=(0.02, 1.0, 0.9, 0.95), bending=(0, 0.0, 0.0))
 CLOTH = {
-    'sleeve on': dict(name='cloth/sleeve', step=0.00125, friction=0.39, response=0.005, density=0.16 / 1.099, points=408, triangles=768, size=(0.22, 0.11, 0.075)),
-    'bib': dict(name='cloth/bib', step=0.0025, friction=0.45, response=0.025, density=0.42, points=178, triangles=296, size=(0.60, 0.65)),
-    'blanket': dict(name='blanket/sheet', step=0.005, friction=0.45, response=0.025, density=0.32, points=14 * 19, triangles=2 * 13 * 18, size=(1.3, 1.8)),
-    'towel': dict(name='blanket/sheet', step=0.005, friction=0.45, response=0.025, density=0.45, points={'chest': 13 * 8, 'middle': 13 * 10, 'lower legs': 13 * 8}, triangles={'chest': 2 * 12 * 7, 'middle': 2 * 12 * 9, 'lower legs': 2 * 12 * 7}, size={'chest': (1.2, 0.7), 'middle': (1.2, 0.9), 'lower legs': (1.2, 0.7)}),
+    'sleeve on': dict(name='cloth/sleeve', step=0.00125, friction=0.39, response=0.005, density=0.16 / 1.099, points=408, triangles=768, size=(0.22, 0.11, 0.075), thick=0.005, damping=0.0, stretch=(0.02, 1.0, 0.995, 0.9975), bending=(192, 0.5, 0.004)),
+    'bib': dict(name='cloth/bib', step=0.0025, friction=0.45, response=0.025, density=0.42, points=178, triangles=296, size=(0.60, 0.65), thick=0.004, **_WOVEN),
+    'blanket': dict(name='blanket/sheet', step=0.005, friction=0.45, response=0.025, density=0.32, points=14 * 19, triangles=2 * 13 * 18, size=(1.3, 1.8), thick=0.008, **_WOVEN),
+    'towel': dict(name='blanket/sheet', step=0.005, friction=0.45, response=0.025, density=0.45, points={'chest': 13 * 8, 'middle': 13 * 10, 'lower legs': 13 * 8}, triangles={'chest': 2 * 12 * 7, 'middle': 2 * 12 * 9, 'lower legs': 2 * 12 * 7}, size={'chest': (1.2, 0.7), 'middle': (1.2, 0.9), 'lower legs': (1.2, 0.7)}, thick=0.008, **_WOVEN),
 }
 CLOTH['sleeve off'] = CLOTH['sleeve on']
 MATTRESS = 1.0

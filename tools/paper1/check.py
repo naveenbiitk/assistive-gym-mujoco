@@ -166,7 +166,7 @@ def grip_items(task, m, d, hand=None):
     kg, f = sum(x[1] for x in held), [x[2] for x in held] or [0.0]
     want_kg, want_f = g['original'] * g['mass'], g['original'] * pull_at_1mm(T, imp, 1 / g['mass'])
     return [('grip: points', g['points'], len(held), len(held) == g['points']), ('grip: mass of the held points, kg', want_kg, round(kg, 6), abs(kg / want_kg - 1) <= 0.01),
-            ('grip: force at 1 mm, N', round(want_f, 3), round(sum(f), 3), abs(sum(f) / want_f - 1) <= 0.1), ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), min(f) >= 0.9 * max(f) > 0)]
+            ('grip: force at 1 mm, N', round(want_f, 3), round(sum(f), 3), bool(abs(sum(f) / want_f - 1) <= 0.1)), ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), bool(min(f) >= 0.9 * max(f) > 0))]
 
 
 def body_items(task, body, m, person, gender):
@@ -225,6 +225,11 @@ def read(part, place, sim, person, gender, wrong, eye, every_step):
     else:
         want, size = c['size'], (float(np.ptp(X[:, 0])), float(np.ptp(X[:, 1:], axis=0).max()))         # the bib is cut standing
     add('cloth: size, m', tuple(round(x, 4) for x in want), tuple(round(x, 4) for x in size), close(want, size, 0.005))
+    add('cloth: half its thickness, m', c['thick'], round(float(m.flex_radius[0]), 9))
+    threads = [e for e in range(m.neq) if m.eq_type[e] == mujoco.mjtEq.mjEQ_FLEX and d.eq_active[e]]
+    add('cloth: how its threads give', (c['damping'], *c['stretch']), tuple(round(float(x), 9) for e in threads for x in (m.flex_edgedamping[0], *m.eq_solref[e], *m.eq_solimp[e, :2])))
+    bend = m.tendon_stiffness, m.tendon_damping
+    add('cloth: bending', c['bending'], (int(m.ntendon), *(round(float(x.max(initial=0.0)), 9) if np.ptp(x) == 0 else None for x in bend)) if m.ntendon else (0, 0.0, 0.0))
     skins = np.array([g for g in range(m.ngeom) if m.geom(g).name.startswith('human/') and (m.geom_contype[g] or m.geom_conaffinity[g])])
     add('cloth: friction on the person', c['friction'], round(float(m.flex_friction[0, 0]), 9))
     add('contact: the cloth\'s own numbers count', True, bool(m.flex_priority[0] > m.geom_priority[skins].max()))
@@ -310,14 +315,14 @@ class Guard:
 
     def look(self, sim, gender, wrong, eye, every_step):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
-        again = lambda: read(self.part, self.place, sim, self.person, gender, wrong, eye, every_step)      # noqa: E731
+        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every)      # noqa: E731
         self.items = again()
         bad, later = judge(self.items, self.allow_waiting)
         self.later += later
         if bad:
             raise Mismatch(said(bad))
         if self.then:
-            self.then(self, sim, again)
+            self.then(self, sim, again, wrong, eye)
         if self.only_start and self.task != 'sleeve off':
             raise Enough()
 
@@ -326,7 +331,10 @@ class Guard:
         if not points:
             return
         self.grips += 1
-        items = grip_items(self.task, sleeve.sim.model, sleeve.sim.data, sleeve.sim.model.body(sleeve.n('hand2')).id)
+        again = lambda every=None: grip_items(self.task, sleeve.sim.model, sleeve.sim.data, sleeve.sim.model.body(sleeve.n('hand2')).id)      # noqa: E731
+        items = again()
+        if self.then:
+            self.then(self, sleeve.sim, again, None, None)
         self.items = [x for x in self.items if not x[0].startswith('grip')] + items
         bad, later = judge(items, self.allow_waiting)
         self.later += later
