@@ -1,5 +1,9 @@
 """tools/bent_elbows/bar.py for any finer mesh (hub card #528). ASSISTIVE_GRAB=bar: the hand holds the whole stretch of the edge between its three points, 11 cm, with 1 point of the cut on each side on a mesh twice as fine and 2 on one
-three times as fine. On the mesh twice as fine it gives card #524's runs to the digit."""
+three times as fine.
+
+**The rows of card #528 were made before a repair here** (commit f91600f). tools/skin_contact/skin.py keeps the hand's hold as hard as it was, but knows a point that the hand takes by '/grab' in the name of its tie. The ties between the points were
+called '/bar', here as in card #524's file, so they held with 5.5 instead of 325 N per m: next to nothing. Found by the review of 28 December 2026 (hub card #518). Now they are called '/grabfine', and all points of the stretch hold alike (tests/mujoco/test_sleeve_off_mesh.py).
+Only one person was run with it, to see that it works."""
 import os
 
 import mujoco
@@ -22,7 +26,7 @@ def install():
             v = ['cloth/v%d' % k for k in np.flatnonzero(w)]
             if all(x in ties for x in v):                                  # between two points of an edge
                 t, q = ties[v[0]], 'cloth/fine%d' % i
-                e = spec.add_equality(name='cloth/bar%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=q, name2=t.name2)
+                e = spec.add_equality(name='cloth/grabfine%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=q, name2=t.name2)
                 e.solref, e.solimp, e.active = list(t.solref), list(t.solimp), False
         return W
 
@@ -31,7 +35,7 @@ def install():
         m = sim.model
         self.bars = {}
         for i, w in enumerate(self.W):
-            e = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_EQUALITY, 'cloth/bar%d' % i)
+            e = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_EQUALITY, 'cloth/grabfine%d' % i)
             if e >= 0:
                 self.bars.setdefault(frozenset(np.flatnonzero(w).tolist()), []).append((e, int(self.new[i]), float(m.body_mass[self.new[i]])))
         assert len(self.bars) == 2 * self.N_AROUND and {len(v) for v in self.bars.values()} == {mesh.chosen() - 1}, len(self.bars)
