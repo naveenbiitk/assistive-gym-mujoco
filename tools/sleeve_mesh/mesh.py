@@ -4,12 +4,14 @@ Card #512's rule (tools/firm_contacts/finer.py, n = 2), for any n: the old point
 weighed, and the edges are n * n times as unyielding, because an edge's stiffness goes with its points' mass: so the cloth stretches as before. The weak bending springs stay between the old points.
 
 The hand holds three old points, 6 cm apart. On today's mesh the cloth between them is one straight side, so the hand carries a bar of 11 cm; on a finer mesh that stretch of the edge is slack cloth.
-ASSISTIVE_GRIP=bar: the new points between the held ones are held as well, which gives the bar back.
+ASSISTIVE_GRIP=bar: the new points between the held ones are held as well, which gives the bar back. All of them together weigh and hold what the old three did (card #531).
 """
 import os
 
 import mujoco
 import numpy as np
+
+from tools.skin_contact import skin
 
 NAME = 'ASSISTIVE_CLOTH_MESH'
 
@@ -50,11 +52,13 @@ def weights(places, old):
 def cut(spec, n):
     """The sleeve of this scene, before it is compiled. Returns the new points' shares of the old ones."""
     f, = spec.flexes
-    names, T = list(f.vertbody), np.array(f.elem).reshape(-1, 3)
-    T, places = cut_in(T, n)
+    names, uncut = list(f.vertbody), np.array(f.elem).reshape(-1, 3)
+    T, places = cut_in(uncut, n)
     W = weights(places, len(names))
     bodies = [spec.body(x) for x in names]
     P, kg = np.array([b.pos for b in bodies]), np.array([b.mass for b in bodies])
+    data = [len(kg), *kg, *np.concatenate(skin.shares(P, uncut)), *range(len(kg)), *(min(p) for p in places)]
+    spec.add_numeric(name=skin.CUT, size=len(data), data=data)            # skin.py holds the finer cloth as it held this one
     light = kg < 2 * np.median(kg)                                        # not the points in the hand, which weigh 5 g for themselves
     each = kg[light].sum() / (light.sum() + len(places))
     for b in np.flatnonzero(light):
@@ -68,12 +72,15 @@ def cut(spec, n):
     if os.environ.get('ASSISTIVE_GRIP') == 'bar':
         hold = [e for e in spec.equalities if e.type == mujoco.mjtEq.mjEQ_CONNECT and e.name1 in names]
         held = {names.index(e.name1) for e in hold}
-        for i, place in enumerate(places):
-            if set(place) <= held:
-                q = spec.body('cloth/fine%d' % i)
-                q.mass = kg[names.index(hold[0].name1)]
-                e = spec.add_equality(name='cloth/holdfine%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=q.name, name2=hold[0].name2)
-                e.solref, e.solimp = list(hold[0].solref), list(hold[0].solimp)
+        between = [i for i, place in enumerate(places) if set(place) <= held]
+        each = kg[list(held)].sum() / (len(held) + len(between))          # MuJoCo scales an attachment's stiffness with this too
+        for b in held:
+            bodies[b].mass = each
+        for i in between:
+            q = spec.body('cloth/fine%d' % i)
+            q.mass = each
+            e = spec.add_equality(name='cloth/holdfine%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=q.name, name2=hold[0].name2)
+            e.solref, e.solimp = list(hold[0].solref), list(hold[0].solimp)
     if len(f.vert):
         f.vert = [*f.vert, *[0.0] * (3 * len(places))]
     f.vertbody, f.elem = names, T.ravel().tolist()
