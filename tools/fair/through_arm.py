@@ -5,6 +5,7 @@
 ASSISTIVE_CLOTH_SKIN=arm: with the contact that gives way like a person (tools/skin_contact/skin.py, card 513); then --step 0.0025.
 ASSISTIVE_CLOTH_SKIN="arm, shared": the same stiffness, but a point presses once, however many triangles meet there and however fast it slides (tools/skin_contact/spots.py, card 518).
 ASSISTIVE_WRIST=measured: a person with a wrist (card 517).
+ASSISTIVE_GRAB=bar, with ASSISTIVE_CLOTH_MESH=2, sleeve off: the hand holds the edge between its three points as well (Duet, card 524).
 ASSISTIVE_ROOM=arm,sleeve,start: the lowered arm leaves room for the sleeve, the sleeve fits the arm, and where the start fails it is made once more with more force (card 522, tools/sleeve_off/room.py).
 Real US sizes: ASSISTIVE_SIZES=real ASSISTIVE_BODY=real ASSISTIVE_CHEST=measured, and ASSISTIVE_START=way for sleeve off. Used people only: it refuses the locked ones.
 """
@@ -41,13 +42,15 @@ inner = count.one
 
 def one(job):
     r = inner(job)
-    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else '') + (', mesh ' + os.environ['ASSISTIVE_CLOTH_MESH'] if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1') else '') + (', ' + os.environ['ASSISTIVE_GRIP'] if os.environ.get('ASSISTIVE_GRIP') else ''))
+    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else '') + (', mesh ' + os.environ['ASSISTIVE_CLOTH_MESH'] if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1') else '') + (', ' + os.environ['ASSISTIVE_GRIP'] if os.environ.get('ASSISTIVE_GRIP') else '') + (', held as a ' + os.environ['ASSISTIVE_GRAB'] if os.environ.get('ASSISTIVE_GRAB') else ''))
 
 
 count.through, count.one = through, one
 if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1'):                # the sleeve on a finer mesh (card #518); the count sees the old points only
     from tools.sleeve_mesh import mesh
     mesh.install()
+    from tools.bent_elbows import bar                                      # ASSISTIVE_GRAB=bar: in sleeve off the hand holds the edge between its points too, as on today's mesh (Duet, card 524)
+    bar.install()
 if os.environ.get('ASSISTIVE_STOP'):                                             # a run ends when the method has asked for no move for so many seconds (card #518)
     from tools.sleeve_mesh.run import stop_early
     stop_early()
