@@ -59,7 +59,7 @@ def like_skin(m, bed, line, T=None):
             for g in np.flatnonzero(m.geom_contype & m.flex_conaffinity[f]):
                 if m.geom_priority[g]:
                     m.geom_priority[g] += 1
-        if T:
+        if T and name not in TIMES:                                        # light bed cloths and the bib tremble twice as much with a shorter time (card 518)
             m.flex_solref[f] = (T, 1.0)
         t = m.flex_solref[f, 0]
         A = m.body_invweight0[body, 0].copy()
@@ -81,6 +81,9 @@ def like_skin(m, bed, line, T=None):
                     was[[i, j]] = np.where(np.isin([i, j], body), 1 / Sleeve.HOLD_MASS, was[[i, j]])
                 r = (1 - m.eq_solimp[q, :2]) / m.eq_solimp[q, :2] * (was[i] + was[j]) / (m.body_invweight0[i, 0] + m.body_invweight0[j, 0])
                 m.eq_solimp[q, :2] = np.clip(1 / (1 + r), 1e-4, 0.9999)
+        beds = [g for g in np.flatnonzero(m.geom_contype & m.flex_conaffinity[f]) if m.geom_priority[g] > m.flex_priority[f]]
+        if beds and os.environ.get('ASSISTIVE_BED') == 'firm' and not limit:   # the mattress keeps numbers of its own, but the cloth's edge has a larger inverse mass now and would sink in 20 times deeper (card 520)
+            m.geom_solimp[beds, :2] = 1 - (1 - m.geom_solimp[beds, :2]) / max(1.0, float(np.median(new[~inside] / A[~inside])))
         out[name] = dict(impedance=1 - soft, stiffness=1 / (new * soft * t ** 2), wanted=want, edge=edge, area=area)
     return out
 

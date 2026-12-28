@@ -377,7 +377,8 @@ class Cover:
             points = [(x, -w.length / 2 + (y + w.length / 2) * (1 - c / w.length), 0.0) for x, c in zip(across, self.short) for y in along]
             cells = [c for i in range(self.nx - 1) for j in range(self.ny - 1) for a in [i * self.ny + j] for c in ((a, a + self.ny, a + self.ny + 1), (a, a + self.ny + 1, a + 1))]
             kind = 'type="direct" point="%s" element="%s"' % (' '.join('%g' % v for q in points for v in q), ' '.join('%d' % v for c in cells for v in c))
-            mass *= 1 - float(np.trapezoid(self.short, across)) / (w.width * w.length)
+            area = getattr(np, 'trapezoid', None) or np.trapz        # numpy 1 has no trapezoid (the Nano)
+            mass *= 1 - float(area(self.short, across)) / (w.width * w.length)
         xml = ('<mujoco><worldbody><flexcomp name="sheet" %s pos="%g %g 0.755" radius="0.008" dim="2" mass="%g" rgba="0.36 0.56 0.86 1">'
                '<edge equality="true" damping="0.02"/><contact condim="3" solref="0.01 1" selfcollide="none" contype="0" conaffinity="%d" friction="%g"/></flexcomp></worldbody></mujoco>'
                % (kind, CENTRE, START_Y - w.length / 2, mass, CLOTH_BIT, w.friction))
