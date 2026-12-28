@@ -1,0 +1,32 @@
+what,mesh,step_ms,test,load,value,unit,trembles
+sleeve,1,2.5,open,2.0,113.535,mm,
+sleeve,2,2.5,open,2.0,113.619,mm,
+sleeve,3,2.5,open,2.0,113.75,mm,
+sleeve,1,2.5,open,6.0,132.848,mm,
+sleeve,2,2.5,open,6.0,132.04,mm,
+sleeve,3,2.5,open,6.0,165.0,mm,
+sleeve,1,2.5,drawn,5.0,330.458,mm,
+sleeve,2,2.5,drawn,5.0,329.395,mm,
+sleeve,3,2.5,drawn,5.0,384.06,mm,
+sleeve,1,2.5,drawn,15.0,496.047,mm,
+sleeve,2,2.5,drawn,15.0,563.145,mm,
+sleeve,3,2.5,drawn,15.0,791.776,mm,
+sleeve,1,2.5,fold,0.0,0.025,N,
+sleeve,2,2.5,fold,0.0,0.04,N,
+sleeve,3,2.5,fold,0.0,0.03,N,
+strap,1,5.0,strap,5.0,0.474,of a rope,0.212
+strap,1,2.5,strap,5.0,0.79,of a rope,0.068
+strap,1,1.25,strap,5.0,0.868,of a rope,0.046
+strap,2,2.5,strap,5.0,0.653,of a rope,0.1
+strap,2,1.25,strap,5.0,0.829,of a rope,0.031
+strap,2,0.625,strap,5.0,0.888,of a rope,0.019
+strap,3,2.5,strap,5.0,0.58,of a rope,0.072
+strap,3,1.25,strap,5.0,0.725,of a rope,0.026
+strap,1,5.0,strap,25.0,0.397,of a rope,0.756
+strap,1,2.5,strap,25.0,0.527,of a rope,0.092
+strap,1,1.25,strap,25.0,0.881,of a rope,0.032
+strap,2,2.5,strap,25.0,0.444,of a rope,0.082
+strap,2,1.25,strap,25.0,0.552,of a rope,0.023
+strap,2,0.625,strap,25.0,0.503,of a rope,0.021
+strap,3,2.5,strap,25.0,0.468,of a rope,0.079
+strap,3,1.25,strap,25.0,0.501,of a rope,0.02
