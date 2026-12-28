@@ -44,7 +44,11 @@ def skin(task):
 
 def one(job):
     from tools.compare import others, sizes, sleeve
-    t = time.time()
+    from tools.firm_contacts import crossing
+    t, watched = time.time(), job[0] not in ('bib', 'blanket', 'towel') and crossing.wanted()
+    if watched:                                                         # card 531: every triangle of the sleeve against the arm, the whole run
+        crossing.install()
+        crossing.clear()
     sizes.finer(os.environ.get('ASSISTIVE_STEP'))
     if job[0] not in ('bib', 'blanket', 'towel'):                       # those three read the largest force at every physics step by themselves; the sleeves read it every 0.1 s until card 389
         from assistive_mujoco.envs.dressing import DressingEnv
@@ -57,6 +61,9 @@ def one(job):
         r = dict(episode((*job[:2], 'camera', job[3])), method=job[2])
     else:
         r = sleeve.episode(job)
+    if watched:
+        r = crossing.judged(r)
+        r['raw'] = json.dumps(dict(json.loads(r.get('raw') or '{}'), **{k: r[k] for k in crossing.SEEN if k in r}), default=float)
     r = dict(r, **sizes.about(r['person'], r.get('gender')), seconds=round(time.time() - t))
     if not sizes.fits(r):
         raise RuntimeError('person %s: the arm is %s mm thick, the row would say %s cm round: not the body it is called' % (r['person'], r['arm_mm'], r['arm_cm']))
