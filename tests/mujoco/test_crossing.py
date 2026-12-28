@@ -142,3 +142,53 @@ def test_not_in_the_ring_or_below_the_elbow_is_nothing():
     a, line = np.linspace(0, 2 * np.pi, 13)[:-1], arm(90)[::-1]
     ring = 0.07 * np.stack([np.cos(a), 0 * a, np.sin(a)], axis=1)
     assert along_arm(ring + [0, -0.15, 0], line) == 0 == along_arm(ring + [0.2, -0.1, 0], line)
+
+
+def test_a_success_with_a_crossing_is_no_success_and_the_old_simulation_is_not_touched(monkeypatch):
+    from types import SimpleNamespace
+
+    from tools.firm_contacts import crossing
+    monkeypatch.setenv('ASSISTIVE_CLOTH_SKIN', 'arm, shared')
+    assert crossing.wanted()
+    model, row = SimpleNamespace(opt=SimpleNamespace(timestep=0.00125)), dict(good=1, good15=1, up=0.7, error='')
+    for way, good in (([ON, [0.3, -0.06, 0]], 0), ([ON, [0, -0.6, 0]], 1)):
+        monkeypatch.setattr(crossing, 'NOW', dict(watch=go(way), model=model))
+        r = crossing.judged(row)
+        assert (r['good'], r['good15'], bool(r['crossed'])) == (good, good, not good) and set(crossing.SEEN) <= {*r, 'up_line'}
+    monkeypatch.setattr(crossing, 'NOW', {})                               # nobody watched: not good either
+    assert crossing.judged(row)['good'] == 0
+    for other in ('', 'arm'):
+        monkeypatch.setenv('ASSISTIVE_CLOTH_SKIN', other)
+        assert not crossing.wanted()
+
+
+def test_the_line_lies_inside_the_real_arm_and_ends_below_this_persons_finger_tips(monkeypatch):
+    import mujoco
+
+    from tools.compare import sleeve
+    from tools.firm_contacts.crossing import Arm
+    from tools.tuned_script import run as script
+    monkeypatch.setenv('ASSISTIVE_WRIST', 'measured')                      # without it forearm and hand touch in one point
+    script._ENVS.clear()
+    env, _, _ = sleeve.start('Jaco', 'large', 611021)
+    m, d = env.unwrapped.sim.model, env.unwrapped.sim.data
+    script._ENVS.clear()
+    a = Arm(m)
+    L = a.line(d, TIP)
+    hand = m.geom('human/left_hand').id
+    assert abs(np.linalg.norm(L[0] - d.geom_xpos[hand]) - (m.geom_size[hand, 0] - TIP)) < 1e-9
+    solid = [g for g in range(m.ngeom) if m.geom_contype[g] & 4 and m.body(int(m.geom_bodyid[g])).name.startswith('human/')]
+    w = []
+    for p, q in zip(L[:-1], L[1:]):
+        for s in np.linspace(0, 1, 15):
+            x = p + s * (q - p)
+            depth = 0.0
+            for g in solid:
+                y = d.geom_xmat[g].reshape(3, 3).T @ (x - d.geom_xpos[g])
+                if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_CAPSULE:
+                    y[2] -= np.clip(y[2], -m.geom_size[g, 1], m.geom_size[g, 1])
+                elif m.geom_type[g] != mujoco.mjtGeom.mjGEOM_SPHERE:
+                    continue
+                depth = max(depth, m.geom_size[g, 0] - np.linalg.norm(y))
+            w.append(depth)
+    assert min(w) > 0.0149
