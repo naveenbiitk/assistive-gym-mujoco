@@ -119,3 +119,28 @@ def test_the_force_of_the_original_hold():
     """5 g, 0.98 to 0.99, 0.02 s: 1.25 N at 1 mm, three of them 3.75 N."""
     assert check.pull_at_1mm((0.02, 1.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)
     assert check.pull_at_1mm((-1 / 0.02 ** 2, -100.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)      # the same hold in MuJoCo's direct form
+
+
+def test_the_early_check_of_a_job(tmp_path):
+    """No rows, a run that stands still, and a row with an error are seen; a run that moves counts."""
+    import csv
+    import json
+
+    from tools.paper1 import pace
+    part, log, p = 'sleeve off, real', tmp_path / 'log', pace.Pace()
+    need = lambda n=1, commit=None: pace.early(str(tmp_path), str(log), [(part, n)], commit)               # noqa: E731
+    assert need()
+    p.of, p.steps = 0.00125, 100
+    log.write_text(p.line(part, 612001, '', 0.0, 0, 0.0, 60.0) + '\n')
+    assert not need() and need(2)
+    log.write_text(log.read_text() + p.line(part, 612001, '', 0.0, 100, 60.0, 120.0) + '\n')
+    assert need()
+    row = dict(part=part, person=612001, error='', checked=43, start_sum='a')
+    for more, fine in (({}, True), (dict(error='SimulationUnstable'), False), (dict(checked=0), False)):
+        with open(tmp_path / 'check_sleeve_off_real.csv', 'w', newline='') as f:
+            w = csv.DictWriter(f, row)
+            w.writeheader()
+            w.writerow({**row, **more})
+        (tmp_path / 'check_sleeve_off_real.csv.txt').write_text(json.dumps([dict(commit='abc', mujoco='4.2.0')]))
+        assert bool(need(commit='abc')) != fine
+    assert need(commit='abd')

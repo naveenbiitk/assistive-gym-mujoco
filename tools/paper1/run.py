@@ -19,11 +19,11 @@ import sys
 import time
 
 from tools.compare.plan import NotThePlan
-from tools.paper1 import check, table
+from tools.paper1 import check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
-KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH')      # of the shell; nothing in the simulation reads them
+KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
 
 
@@ -134,6 +134,7 @@ def one(work):
         if wrong:
             raise check.Mismatch(check.said(wrong))
         g = guard(part, allow_waiting, only_start)
+        pace.watch(part, job[-1], place)
         g.begin(job, place)
         extra = {}
         if task.startswith('sleeve'):
