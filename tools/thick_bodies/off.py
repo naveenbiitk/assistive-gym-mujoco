@@ -62,7 +62,7 @@ def put_on_new(robot, cond, told=False, by_way=False, hold=None):
         from tools.compare.by_way import ByWay
         from tools.dressing_path.ring import ring_up
         from tools.dressing_path.teacher import PATHS, PathTeacher
-        from tools.sleeve_off.room import wanted
+        from tools.sleeve_off.room import Dresser, paper, wanted
         from tools.sleeve_off.run import ON
         from tools.tuned_script import run as script
         begin = lambda: sizes.begin(robot, cond, sleeve.OURS + '|healthy=1', person, script.HAND)            # noqa: E731
@@ -74,6 +74,8 @@ def put_on_new(robot, cond, told=False, by_way=False, hold=None):
         later, m, trail, peak = PathTeacher(u, **PATHS[ON]), ByWay(u, person, 'wrong=0' + ('|hold=%g' % hold if hold else '')) if by_way else script.teacher_with(u, script.HAND, way, person), [], 0.0
         later.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
         later.thread, later.room = 0.08, 0.06
+        if paper():                                                     # card 531: an ideal hand puts it on, and there is no second try
+            return later, *Dresser(u, person).dress(watch)
         for k in range(u.EPISODE_STEPS):
             a = np.clip(m.action(), -1, 1)
             if not a.any() and k > 40:                                  # the script stands still: the sleeve is up

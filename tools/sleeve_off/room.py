@@ -29,6 +29,11 @@ def wanted(what):
     return what in asked
 
 
+def paper():
+    """The first paper's setup (card 531)."""
+    return os.environ.get('ASSISTIVE_CLOTH_SKIN') == 'arm, shared'
+
+
 class Gaps:
     """How much room (m, negative: inside) the arm has in a posture, by geometry alone. Nothing of the scene is touched: the places are worked out in a copy."""
 
@@ -142,6 +147,48 @@ def away(u):
     u.sim.model.body_pos[u.robot.base_id] = u.sim.model.body_pos[u.robot.base_id] + [5.0, 0, 0]
     u.ik_success, u.ik_restarts, u.init_pose_samples, u.toc_goals_reached, u.init_human_clearance = True, 0, 1, None, 1.0
     mujoco.mj_kinematics(u.sim.model, u.sim.data)
+
+
+class Dresser:
+    """Who puts the sleeve on before sleeve off, in the paper's setup (card 531): an ideal hand in the air (tools/thick_arms/hand.py) with the way of card 434, told the arm exactly. The person already wears the sleeve when the
+    task begins, and how it got there is not what is counted. The robot stands at its start meanwhile. When it did it itself, it pressed its own links on the person (up to 59 N of 30 used people of the usual body), could not
+    reach far enough up the arm, or the sleeve caught at the elbow. There is one try. Nothing here goes by a method or by how one does afterwards."""
+    STEPS = 300                                                         # 0.1 s each, at most
+
+    def __init__(self, u, person):
+        from tools.compare.by_way import ByWay
+        from tools.thick_arms.hand import IdealHand
+        others = [x for x in u.sim.substep_hooks if x != u._follow_gripper]
+        self.u, self.hand, self.way = u, IdealHand(u), ByWay(u, person, wrong=0.0)
+        self.way._move = lambda err, d: self.hand.toward(self.hand.hand + err)
+        self.way.room = None
+        u.sim.substep_hooks[:] = [*others, self.feel, self.hand._move]
+
+    def feel(self):
+        """``DressingEnv._follow_gripper`` also reads the forces after every physics step; the ideal hand takes its place."""
+        u = self.u
+        if u.EVERY_PHYSICS_STEP and u._largest is not None:
+            cloth = float(sum(np.linalg.norm(f) for _, _, f, _ in u.sleeve.contacts(u.human_geoms)))
+            u._largest = np.maximum(u._largest, (cloth, cloth, 0.0))
+
+    def dress(self, watch=None):
+        """Until the sleeve is up or the time is over. Returns the hand's way as the robot has it to go back (none), the largest force at the ends of the control steps and the last step's number."""
+        from tools.dressing_path.ring import ring_up
+        u, peak = self.u, 0.0
+        here, stay = u.sim.data.site_xpos[u.ee_site].copy(), np.zeros(u.action_robot_len, np.float32)
+        try:
+            for k in range(self.STEPS):
+                self.way.action()                                       # tells the ideal hand where to go
+                _, _, _, _, info = u.step(stay)
+                peak = max(peak, info['total_force_on_human_newtons'])
+                if watch:
+                    watch(u)
+                if ring_up(u)[0] >= self.way.n['up']:
+                    break
+        finally:
+            self.hand.restore()
+            u.sim.forward()
+        return [here], peak, k
 
 
 class Press:

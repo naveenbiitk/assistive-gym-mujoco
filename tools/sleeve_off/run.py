@@ -455,10 +455,14 @@ def scene(robot, cond):
 def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
+    from tools.sleeve_off.room import Dresser, paper
     u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
+    if paper():
+        teacher.offset = u.sim.data.site_xpos[u.ee_site].copy() - np.concatenate(u.sleeve.triangle_points()).mean(axis=0)
+        return teacher, *Dresser(u, person).dress(watch)
     for k in range(200):
         _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
         trail.append(u.sim.data.site_xpos[u.ee_site].copy())
@@ -565,9 +569,10 @@ def trembles(person):
 def was_on(r):
     """The start counts: the sleeve's middle is at least 40 % up the upper arm after the arm has moved. In the paper's setup (ASSISTIVE_CLOTH_SKIN='arm, shared') everything that the locked plan asks of a dressed start
     (``room.faults``, card 531); it goes by the preparation alone, so a person is left out for every method alike."""
+    from tools.sleeve_off.room import paper
     if r['up_moved'] == '' or float(r['up_moved']) < 0.4:
         return False
-    return os.environ.get('ASSISTIVE_CLOTH_SKIN') != 'arm, shared' or not r.get('start_why')
+    return not paper() or not r.get('start_why')
 
 
 def good(r, force=10.0):
