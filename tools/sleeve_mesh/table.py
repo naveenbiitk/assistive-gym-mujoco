@@ -5,8 +5,9 @@ import statistics as st
 
 HERE = os.path.join(os.path.dirname(__file__), 'results')
 BENT = range(446000, 446010)                                               # the people whose elbow is bent to 75 to 83 degrees
-ROWS = (('today\'s, 2.5 ms', '', 'm1_stop'), ('today\'s, 1.25 ms', 'today', 'm1q'), ('today\'s, robot begins 0.2 s later', '', 'later0.2'), ('0.4 s', '', 'later0.4'), ('0.6 s', '', 'later0.6'), ('0.8 s', '', 'later0.8'),
-        ('twice as fine, 1.25 ms', '', 'm2q m2qf'), ('today\'s, 2.5 ms', 'still', 'still1'), ('today\'s, 1.25 ms', 'still', 'still1q'), ('twice as fine, 1.25 ms', 'still', 'still2q still2qf'), ('three times as fine, 0.83 ms', 'still', 'still3'))
+ROWS = (('today\'s, 2.5 ms', '', 'm1_stop'), ('today\'s, 1.25 ms', '', 'm1q'), ('today\'s, robot begins 0.2 s later', '', 'later0.2'), ('0.4 s', '', 'later0.4'), ('0.6 s', '', 'later0.6'), ('0.8 s', '', 'later0.8'),
+        ('twice as fine, 1.25 ms', '', 'm2q m2qf'), ('today\'s, 2.5 ms', 'still', 'still1'), ('today\'s, 1.25 ms', 'still', 'still1q'), ('twice as fine, 1.25 ms', 'still', 'still2q still2qf'), ('three times as fine, 0.83 ms', 'still', 'still3'),
+        ('today\'s, 2.5 ms', 'no armrest', 'nochair0'), ('twice as fine, the ten bent', 'no armrest', 'nochair2q nochair2qf'), ('twice as fine, whole held edge gripped', '', 'way2bar'))
 
 
 def rows(names):
