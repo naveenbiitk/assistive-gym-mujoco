@@ -1,4 +1,4 @@
-"""Tables of card #528: python -m tools.sleeve_off_mesh.table [FOLDER]; ``--hardest FILE``: the ten people whom our script presses hardest there, for run.sh."""
+"""Tables of card #528: python -m tools.sleeve_off_mesh.table [FOLDER]; ``--hardest FILE``: the ten people whom our script presses hardest there, and ``--started FILE``: whose sleeve was on at the start, both for run.sh."""
 import csv
 import os
 import random
@@ -104,5 +104,7 @@ def hardest(file, n=10):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--hardest']:
         hardest(sys.argv[2])
+    elif sys.argv[1:2] == ['--started']:
+        print(','.join(map(str, sorted({p for _, p in rows(sys.argv[2])}))))
     else:
         main(*sys.argv[1:2])

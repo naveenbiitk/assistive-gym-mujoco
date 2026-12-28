@@ -15,7 +15,7 @@ Hub card #528. Written on 28 December 2026 (UTC) before any of these runs, but f
 - **A: 650000 to 650039** (#516's test), two of each posture for each robot. 31 had the sleeve on at the start there. No method was tuned on them; #524 practised a path that is dropped on the bent ones.
 - **B: 650090 to 650099, 650110 to 650119, 650130 to 650133** (#524's test), the elbow bent further, 24 people, 23 with the sleeve on. Our script's rows are #524's and are not run again; the other methods are.
 
-People whose sleeve is not on at the start on either mesh count for no method on either.
+People whose sleeve is not on at the start on either mesh count for no method on either. So the dear parts (`dry_fine`, `dry_half_step`, `moist_fine`, `dry_fine_hard`) run only the people whose sleeve is on in `dry_today`.
 
 ## Runs (`run.sh`)
 
