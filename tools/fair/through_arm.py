@@ -40,10 +40,13 @@ inner = count.one
 
 def one(job):
     r = inner(job)
-    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else ''))
+    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else '') + (', mesh ' + os.environ['ASSISTIVE_CLOTH_MESH'] if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1') else ''))
 
 
 count.through, count.one = through, one
+if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1'):                # the sleeve on a finer mesh (card #518); the count sees the old points only
+    from tools.sleeve_mesh import mesh
+    mesh.install()
 
 if __name__ == '__main__':
     count.main()
