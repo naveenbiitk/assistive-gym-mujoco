@@ -117,7 +117,8 @@ def pull_at_1mm(solref, solimp, inverse_mass):
     d0, d1 = np.clip((d0, d1), 1e-4, 0.9999)
     x = min(0.001 / width, 1.0)
     d = d0 + (2 * x * x if x < 0.5 else 1 - 2 * (1 - x) ** 2) * (d1 - d0)
-    return d * 0.001 / (d1 * T * damping) ** 2 / ((1 - d) / d * inverse_mass)
+    k = (-T if T < 0 else 1 / (T * damping) ** 2) / d1 ** 2                # a negative number is the stiffness itself, not a time
+    return d * 0.001 * k / ((1 - d) / d * inverse_mass)
 
 
 def shared_out(m):

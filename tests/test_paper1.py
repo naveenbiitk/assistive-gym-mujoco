@@ -118,3 +118,4 @@ def test_what_waits_for_a_repair_goes_through_a_check_only():
 def test_the_force_of_the_original_hold():
     """5 g, 0.98 to 0.99, 0.02 s: 1.25 N at 1 mm, three of them 3.75 N."""
     assert check.pull_at_1mm((0.02, 1.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)
+    assert check.pull_at_1mm((-1 / 0.02 ** 2, -100.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)      # the same hold in MuJoCo's direct form

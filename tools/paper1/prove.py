@@ -23,7 +23,7 @@ def put_right(g, sim):
     """The hold on the sleeve as the plan wants it, so that a change of it can be seen by itself."""
     m, d = sim.model, sim.data
     want = table.GRIP[g.task]
-    if 'original' not in want:
+    if 'original' not in want or all(x[3] for x in check.grip_items(g.task, m, d, *([m.body('cloth/hand2').id] if g.task == 'sleeve off' else []))):
         return
     cloth, only = set(m.flex_vertbodyid[:m.flex_vertnum[0]].tolist()), m.body('cloth/hand2').id if g.task == 'sleeve off' else None
     each = want['original'] * check.pull_at_1mm((want['hold']['solref'], 1.0), (*want['hold']['solimp'], want['hold']['width']), 1 / want['mass']) / want['points']
@@ -61,7 +61,7 @@ def changes(g, sim, wrong, eye, at_hold):
         if 'original' in table.GRIP[g.task]:
             p = [int(m.eq_obj1id[k]) for k in e]
             number('held points 2 % heavier', '', 'grip: mass', m.body_mass, p, m.body_mass[p] * 1.02)
-            number('every attachment 12 % weaker', '', 'grip: force', m.eq_solref, (e, 0), m.eq_solref[e, 0] * 1.07)
+            number('every attachment 12 % weaker', '', 'grip: force', m.eq_solref, (e, 0), m.eq_solref[e, 0] * np.where(m.eq_solref[e, 0] < 0, 0.88, 1.07))
         else:
             number('every attachment 14 % weaker', '', 'grip: force', m.eq_solref, (e, 0), m.eq_solref[e, 0] * 1.08)
     if at_hold:
