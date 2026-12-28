@@ -40,7 +40,7 @@ inner = count.one
 
 def one(job):
     r = inner(job)
-    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else '') + (', mesh ' + os.environ['ASSISTIVE_CLOTH_MESH'] if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1') else ''))
+    return dict(r, contact=('skin, ' + skin.chosen() if skin.chosen() else r['contact']) + (', wrist' if os.environ.get('ASSISTIVE_WRIST') else '') + (', room: ' + os.environ['ASSISTIVE_ROOM'] if os.environ.get('ASSISTIVE_ROOM') else '') + (', mesh ' + os.environ['ASSISTIVE_CLOTH_MESH'] if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1') else '') + (', ' + os.environ['ASSISTIVE_GRIP'] if os.environ.get('ASSISTIVE_GRIP') else ''))
 
 
 count.through, count.one = through, one
