@@ -150,16 +150,17 @@ def away(u):
 
 
 class Dresser:
-    """Who puts the sleeve on before sleeve off, in the paper's setup (card 531): an ideal hand in the air (tools/thick_arms/hand.py) with the way of card 434, told the arm exactly. The person already wears the sleeve when the
+    """Who puts the sleeve on before sleeve off, in the paper's setup (card 531): an ideal hand in the air (tools/thick_arms/hand.py) with the paper's own way for sleeve on ('way, by the elbow'), told the arm exactly. The person already wears the sleeve when the
     task begins, and how it got there is not what is counted. The robot stands at its start meanwhile. When it did it itself, it pressed its own links on the person (up to 59 N of 30 used people of the usual body), could not
-    reach far enough up the arm, or the sleeve caught at the elbow. There is one try. Nothing here goes by a method or by how one does afterwards."""
+    reach far enough up the arm, or the sleeve caught at the elbow. There is one try. The numbers of card 434, which the start had until then, press 2 N more on thick arms (60 used people of real sizes: 7 not on
+    within 10 N, with these 3). Nothing here goes by a method or by how one does afterwards."""
     STEPS = 300                                                         # 0.1 s each, at most
 
     def __init__(self, u, person):
         from tools.compare.by_way import ByWay
         from tools.thick_arms.hand import IdealHand
         others = [x for x in u.sim.substep_hooks if x != u._follow_gripper]
-        self.u, self.hand, self.way = u, IdealHand(u), ByWay(u, person, wrong=0.0)
+        self.u, self.hand, self.way = u, IdealHand(u), ByWay(u, person, wrong=0.0, by_elbow=True)
         self.way._move = lambda err, d: self.hand.toward(self.hand.hand + err)
         self.way.room = None
         u.sim.substep_hooks[:] = [*others, self.feel, self.hand._move]

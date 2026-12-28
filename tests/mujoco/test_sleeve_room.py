@@ -151,3 +151,28 @@ def test_every_press_of_the_preparation_counts():
     press.phase = 'arm'
     u.step(5.0)
     assert press.done() == dict(prep_n=80.0, prep_parts='on=80.00 arm=5.00') and 'step' not in u.__dict__
+
+
+def test_an_ideal_hand_puts_the_sleeve_on_and_the_robot_stays(real):
+    """Card 531, the paper's setup on the coarse sleeve. The robot's own shapes touch again afterwards, and the hand that took its place is gone."""
+    from tools.sleeve_off import run as off
+    from tools.thick_bodies.off import scene_new
+    from tools.compare import sizes
+    from tools.fair import through_arm                                  # noqa: F401
+    from assistive_mujoco.envs.dressing import DressingEnv
+    real.setenv('ASSISTIVE_CLOTH_SKIN', 'arm, shared')
+    real.setenv('ASSISTIVE_ROOM', 'arm,sleeve')
+    real.setattr(DressingEnv, 'EVERY_PHYSICS_STEP', True)
+    real.setattr(DressingEnv, 'TIME_STEP', 0.0025)
+    real.setattr(DressingEnv, 'N_SUBSTEPS', 40)
+    u = scene_new('PR2', sizes.scene('PR2', 'nominal', 612002))
+    u.reset(seed=612002)
+    hooks, touch, at = list(u.sim.substep_hooks), u.sim.model.geom_contype.copy(), u.sim.data.site_xpos[u.ee_site].copy()
+    press = room.Press(u)
+    trail, peak, k = room.Dresser(u, 612002).dress()
+    seen = press.done()
+    from tools.dressing_path.ring import ring_up
+    assert ring_up(u)[0] >= 0.65 and off.rings(u) == 9 and k < room.Dresser.STEPS - 1
+    assert peak <= seen['prep_n'] <= room.PRESS
+    assert list(u.sim.substep_hooks) == hooks and np.array_equal(u.sim.model.geom_contype, touch)
+    assert np.linalg.norm(u.sim.data.site_xpos[u.ee_site] - at) < 0.01
