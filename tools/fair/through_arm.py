@@ -52,4 +52,5 @@ if os.environ.get('ASSISTIVE_STOP'):                                            
     stop_early()
 
 if __name__ == '__main__':
+    assert 'arm=' not in os.environ.get('ASSISTIVE_MORE', ''), 'another kind of arm goes into ASSISTIVE_ARM here, e.g. limits=0.5; in ASSISTIVE_MORE it would be left out without a word (card 517)'
     count.main()
