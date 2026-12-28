@@ -4,16 +4,19 @@
 
 ``|later=0.4`` behind a method: the robot begins 0.4 s later, from the same start. The sleeve that hangs on the arm and an arm that trembles are then at another moment of their movement (card #518 found that this decides in sleeve on).
 ASSISTIVE_CLOTH_MESH=2 (with ``--step 0.00125``) and ASSISTIVE_HANG, ASSISTIVE_AIR: card #518's finer sleeve and its start.
+ASSISTIVE_GRAB=bar: on the finer mesh, the whole stretch of the edge between the held points is held (tools/bent_elbows/bar.py).
 """
 import os
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 from tools.over_hand import many, run                                      # noqa: E402
+from tools.bent_elbows import bar                                          # noqa: E402
 from tools.sleeve_mesh import air, mesh                                    # noqa: E402
 
 mesh.install()
 air.install()
+bar.install()
 inner = run.one
 
 

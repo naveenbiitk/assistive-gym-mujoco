@@ -68,3 +68,43 @@ def test_only_a_bent_elbow_gets_the_new_numbers():
                 with pytest.raises(Seen):
                     off.undress(SimpleNamespace(), SimpleNamespace(), None, **{k: v for k, v in way.items() if k not in ('wrong', 'slow')})
     assert seen == [('round the elbow', 0.03), ('shoulder end down', None), ('shoulder end down', None), ('shoulder end down', None)]
+
+
+THE_HAND = """
+import mujoco, numpy as np
+from types import SimpleNamespace
+from tools.sleeve_mesh import mesh
+from tools.bent_elbows import bar
+mesh.install(); bar.install()
+from assistive_mujoco.core import contact, scene
+from tools.sleeve_off.grip import TwoGripSleeve
+s, sleeve = scene.new_world(0.00125, (0, 0, -9.81), name='cloth'), TwoGripSleeve()
+sleeve.add_to_scene(s, [])
+m = s.compile(); contact.apply(m)
+d = mujoco.MjData(m); mujoco.mj_forward(m, d)
+sleeve.bind(SimpleNamespace(model=m, data=d))
+heavy = m.body_mass.copy()
+P = sleeve.points('cuff', [0, 0, 1])
+fine = [sleeve.bars[frozenset(x)] for x in zip(P, P[1:])]
+assert not d.eq_active[[e for e, _, _ in sleeve.bars.values()]].any()
+def shape():
+    x = np.array([d.xpos[b] for _, b, _ in fine]); return x - d.xpos[sleeve.body_of[P[1]]]
+then = shape()
+sleeve.hold(P, d.xpos[sleeve.body_of[P[1]]].copy())
+assert d.eq_active[[e for e, _, _ in sleeve.bars.values()]].sum() == 2
+d.mocap_pos[sleeve.hand2] += [0, 0, 0.03]
+for _ in range(400): mujoco.mj_step(m, d)
+assert np.abs(shape() - then).max() < 0.004 and sleeve.pull() > 0.1, (shape() - then, sleeve.pull())
+sleeve.let_go(); mujoco.mj_step(m, d)
+new = [b for _, b, _ in sleeve.bars.values()]
+assert np.allclose(m.body_mass[new], heavy[new]) and not d.eq_active[[e for e, _, _ in sleeve.bars.values()]].any() and sleeve.pull() == 0
+"""
+
+
+def test_the_hand_takes_and_lets_go_of_the_edge_between_its_points():
+    """In a process of its own, because the finer mesh changes the sleeve for every scene after it."""
+    import os
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, '-c', THE_HAND], env={**os.environ, 'ASSISTIVE_CLOTH_MESH': '2', 'ASSISTIVE_GRAB': 'bar'}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
