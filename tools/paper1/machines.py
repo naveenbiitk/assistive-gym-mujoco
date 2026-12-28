@@ -15,6 +15,7 @@ import numpy as np
 from tools.paper1 import check, run, table
 
 PERSON = {'sleeve on': 604001, 'sleeve off': 612001}                       # bed and bib: 446031
+NOT_PHYSICS = ('mesh_pathadr',)                                          # where a mesh's file name begins in the list of names: another home folder, another number (the Nano's user has one letter fewer)
 CLOSE = 1e-9                                                              # of an array's largest number: below this two machines only round differently
 
 
@@ -47,7 +48,7 @@ def compare(a, b):
         shape = [k for k in keys if k not in A.files or k not in B.files or A[k].shape != B[k].shape]
         far = {}
         for k in keys:
-            if k in shape or A[k].dtype.kind not in 'fiub' or not A[k].size:
+            if k.endswith(NOT_PHYSICS) or k in shape or A[k].dtype.kind not in 'fiub' or not A[k].size:
                 continue
             x, y = A[k].astype(float), B[k].astype(float)
             d = float(np.abs(x - y).max())
