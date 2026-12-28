@@ -35,7 +35,7 @@ Hub card #510. MuJoCo 4.2.0, simulation, true cloth friction, `ASSISTIVE_BODY=re
 ## Does card 493's result hold with the new contact?
 
 - **On the side it gets worse.** The 13 hardest people of card 493, moist and dry, fail by face or force in 14 of 26 runs with either contact, but harder: 7 stopped in place of 3, over 15 N in 9 in place of 6. Of 54 others drawn at random one fails (10.9 N), with the old contact none. And of the 400 new people here 4.8 % fail with the old path, against 2.3 % of 600 runs in card 493 (other people, so only roughly comparable).
-- @@BACK@@
+- **On the back the picture stays, but other people are hit.** Used people, new contact, one run each. Of 100 drawn at random the face counts as a miss for 6 with the old path and 1 with the new one (5 no longer, nobody newly, p = 0.06). Of the 47 runs that had it in card 493, 6 have it with the old path and 1 with the new. So the new path still helps, but how often either covers a face was not measured anew with enough people: "3 in place of 46 of 800" belongs to the old contact.
 
 ## The repair
 
@@ -44,7 +44,11 @@ Hub card #510. MuJoCo 4.2.0, simulation, true cloth friction, `ASSISTIVE_BODY=re
 1. **`bed_side=0.2`:** the bed goes down by up to 20 cm in place of 12 (mattress top at 0.56 m at the lowest). A hospital bed can: one maker's sheet gives 29 to 76 cm to the frame's top, without the mattress. A bed at home often can't.
 2. **`tug=(2.5,0.04,0.1)`:** the hands stop earlier, by 4 cm for every N that caught cloth pulls beyond 2.5 N, at most 10 cm from the chin.
 
-**The second change is what costs the cover.** After the test, without marks, the 18 people who lost cover and the 20 who failed ran again with the lower bed alone: of the 18, 16 are covered well enough again and none fails; of the 20, 18 no longer fail. Good at 10 N are 32 of the 38, against 19 with the old path and 17 with both changes. These people were picked by their results, so the numbers flatter the bed; they say where to look, not how good it is. The follow-up is card #@@NEXT@@.
+**The second change is what costs the cover.** After the test, without marks, the 18 people who lost cover and the 20 who failed ran again with the lower bed alone: of the 18, 16 are covered well enough again and none fails; of the 20, 18 no longer fail. Good at 10 N are 32 of the 38, against 19 with the old path and 17 with both changes. These people were picked by their results, so the numbers flatter the bed; they say where to look, not how good it is. The follow-up is card #530.
+
+## With the contact repaired today
+
+While this ran, the laptop's Claude found that card 513's contact is several times too hard where a single corner of the cloth presses, and that the cloth's edge sinks 8 to 13 mm into the mattress with it (hub cards #518 and #520). Its repair of the first, `'arm, shared'` (branch `card-520-three-tasks`, 5ee39ee, unchanged), gives the same picture on the 13 hardest people, moist and dry, 26 runs a way: **old path 13 fail by face or force (7 stopped), new way 1, lower bed alone 1** (10.3 and 10.4 N). At least 90 % covered are 12, 18 and 21. The test itself ran with the unrepaired contact, so its forces may be too high at single points. The mattress was not looked at here.
 
 ## Marks
 
@@ -60,7 +64,7 @@ Hub card #510. MuJoCo 4.2.0, simulation, true cloth friction, `ASSISTIVE_BODY=re
 
 - **May:** in simulation, over people lying on their side, a light 1.8 x 2.3 m blanket hooks on the raised arm when the bed is too high for the robot's hands, and then springs over the face or presses hard (19 of 400 new people). With the bed 20 cm down and an earlier stop this happened to 1 of 400, and the face was covered for none.
 - **Must:** say in the same sentence that fewer people were then covered well enough (92.0 in place of 95.3 %; at real US sizes 85 in place of 92 %), and give the blanket's size and weight, the contact and the net.
-- **May not:** say that the blanket is safe on the side, or that the new way is better all round. Not mix these rates with card 493's, which had another contact. The person does not move, nobody has tried it with real cloth, and the net is coarse. **Somebody has to be beside the bed.**
+- **May not:** say that the blanket is safe on the side, or that the new way is better all round. Not mix these rates with card 493's, which had another contact. Card 493's rates on the back need the new contact, too, before they stand beside other rates with it. The person does not move, nobody has tried it with real cloth, and the net is coarse. **Somebody has to be beside the bed.**
 
 ## How it ran
 
