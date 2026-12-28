@@ -106,12 +106,16 @@ class Firm:
         if self.TOL:
             sim.model.opt.tolerance = self.TOL
         if self.SKIN:
+            from tools.gown_final import shared
             from tools.skin_contact.skin import BODIES, like_skin
             m = sim.model
             now = m.flex_solref[self.flex_id].copy(), m.flex_solimp[self.flex_id].copy(), m.flex_friction[self.flex_id].copy()
-            like_skin(m, *BODIES[self.SKIN])
+            like_skin(m, *BODIES['arm, shared' if self.SKIN == 'shared' else self.SKIN])
             for g in (g for s in SIDES for g in self.geoms[s] if int(m.geom_bodyid[g]) in self.rods[s]):      # the person gives way like an arm; on the hoops' steel rods the cloth stays as it was: our cloth is 1 cm thick for contacts, and firm all round, the seam jams between the two rods
                 m.geom_priority[g], m.geom_solref[g], m.geom_solimp[g], m.geom_friction[g], m.geom_condim[g] = 2, *now, 3
+            if self.SKIN == 'shared':                        # card #518's repair of that contact, as the gown's integrator needs it (card #527); half the step or less
+                assert m.opt.timestep < 0.0026, 'its time constant of 0.005 s wants half the step: fine=4'
+                shared.start(sim)
             self.soft = sim.model.body_invweight0[self.vbody, 0].copy()
 
     def as_skin(self, points=None):
