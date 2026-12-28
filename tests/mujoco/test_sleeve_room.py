@@ -96,3 +96,58 @@ def test_sleeve_on_the_own_movement_stops_where_the_sleeve_has_room(real):
     h = u.human
     held = dict(zip((j.replace('j_left_', '') for j in h.live_joints), np.degrees(u.sim.data.ctrl[h.actuators] - h.target_angles)))
     assert held['shoulder_x'] == pytest.approx(u.moves_to['shoulder_x'], abs=0.01) and held['elbow'] == pytest.approx(-15, abs=0.01)
+
+
+def test_sleeve_on_the_usual_body_has_room_too_and_who_had_it_keeps_the_start(real):
+    """Card 531: the usual body's scene is shared, so nothing of one person may stay for the next."""
+    from tools.compare import sizes, sleeve
+    from tools.tuned_script import run as script
+    for k in ('ASSISTIVE_BODY', 'ASSISTIVE_CHEST'):
+        real.delenv(k, raising=False)
+    real.setenv('ASSISTIVE_SIZES', 'usual')
+    assert sizes.chosen() == 'usual'
+
+    def begins(cond, person):
+        u = sleeve.start('PR2', cond, person)[0].unwrapped
+        return u, u.sim.data.qpos.copy()
+    u, first = begins('posture-', 611002)                               # a woman whose arm lies 23.5 mm from the armrest
+    assert room.Gaps(u).now()[0] < room.CHAIR
+    _, other = begins('nominal', 611012)                                # and one with room
+    script._ENVS.clear()
+    real.setenv('ASSISTIVE_ROOM', 'arm')
+    u, now = begins('posture-', 611002)
+    chair, trunk, fore = room.Gaps(u).now()
+    assert chair >= room.CHAIR and min(trunk, fore) >= room.TRUNK and not np.array_equal(first, now)
+    np.testing.assert_array_equal(begins('nominal', 611012)[1], other)
+    u, _ = begins('elbow bends mid-pull', 611007)                       # room at the start, 5 mm once the arm has come down
+    assert u.moves_to['shoulder_x'] < 15 and min(np.subtract(room.Gaps(u).at(u.moves_to), (room.CHAIR, room.TRUNK))) >= 0
+    u, _ = begins('elbow bends mid-pull', 611017)
+    assert u.moves_to is None or u.human.apart['moves'] == u.moves_to   # not the last person's
+
+
+def test_a_dressed_start_is_what_the_locked_plan_asks_for(monkeypatch):
+    from tools.sleeve_off.run import was_on
+    fine = dict(prep_n=10.0, rings_on=9, up_moved=0.4, rest_s=2.0, start_mm='30 15 15')
+    assert room.faults(fine) == []
+    for change, why in ((dict(prep_n=10.01), 'pressed over 10 N'), (dict(rings_on=8), 'a ring is not on'), (dict(up_moved=0.39), 'middle ring too low'), (dict(rest_s=1.9), 'no 2 s of rest'),
+                        (dict(start_mm='29.9 15 15'), 'no room to the chair'), (dict(start_mm='30 14.9 15'), 'no room to the trunk'), (dict(start_mm='30 15 14.9'), 'no room to the trunk')):
+        assert room.faults(dict(fine, **change)) == [why]
+    assert room.faults({}) == ['stopped']
+    pressed = dict(up_moved=0.7, start_why='pressed over 10 N')
+    monkeypatch.setenv('ASSISTIVE_CLOTH_SKIN', 'arm, shared')
+    assert not was_on(pressed) and was_on(dict(up_moved=0.7, start_why='')) and was_on(dict(up_moved=0.4))
+    monkeypatch.delenv('ASSISTIVE_CLOTH_SKIN')
+    assert was_on(pressed)                                              # the old simulation as it was
+
+
+def test_every_press_of_the_preparation_counts():
+    class Scene:
+        def step(self, newtons):
+            return None, 0, False, False, dict(largest_forces_newtons=(newtons, 0, 0))
+    u = Scene()
+    press = room.Press(u)
+    u.step(80.0)                                                        # a first try that is given up counts too
+    u.step(3.0)
+    press.phase = 'arm'
+    u.step(5.0)
+    assert press.done() == dict(prep_n=80.0, prep_parts='on=80.00 arm=5.00') and 'step' not in u.__dict__
