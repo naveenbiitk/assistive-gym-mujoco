@@ -310,7 +310,7 @@ class Guard:
         self.clear()
 
     def clear(self):
-        self.start, self.model, self.place, self.times = '', '', '', 1.0
+        self.start, self.model, self.place, self.room, self.times = '', '', '', '', 1.0
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
 
     def begin(self, job, place):
@@ -320,6 +320,11 @@ class Guard:
         if self.task == 'sleeve on':
             from tools.dressing_path.run import CONDS
             self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0
+
+    def measure(self, u):
+        """How much room the arm has at the start (mm): to the wheelchair, and from the sleeve's part of the upper arm to the trunk."""
+        from tools.sleeve_off.room import Gaps
+        self.room = ' '.join('%.1f' % (1000 * x) for x in Gaps(u).at({}))
 
     def look(self, sim, gender, wrong, eye, every_step):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
@@ -364,6 +369,7 @@ class Guard:
             method = sleeve.method
 
             def begin(name, u, way, person, *a):
+                self.measure(u)
                 self.look(u.sim, u.gender, u.told_wrong, None, u.EVERY_PHYSICS_STEP)
                 return method(name, u, way, person, *a)
             sleeve.method = begin
@@ -379,6 +385,7 @@ class Guard:
             def look(s):
                 begins(s)
                 u = self.u
+                self.measure(u)
                 self.look(s.sim, u.gender, u.told_wrong, None, u.EVERY_PHYSICS_STEP)
                 if self.only_start:
                     raise Enough()

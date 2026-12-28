@@ -22,7 +22,7 @@ from tools.compare.plan import NotThePlan
 from tools.paper1 import check, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH')      # of the shell; nothing in the simulation reads them
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
 
@@ -166,7 +166,7 @@ def one(work):
         good = [int(r[k]) for k in ('good', 'good15')]
         if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:
             return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
-    r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, start_sum=g.start, model_sum=g.model, checked=len(g.items),
+    r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, room_mm=g.room, start_sum=g.start, model_sum=g.model, checked=len(g.items),
              waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, commit=made['commit'], machine=made['machine'])
     return dict(row={k: r.get(k, '') for k in fields()}, items=[list(x) for x in g.items])
 
@@ -249,6 +249,11 @@ def inside(a):
     late = sorted({x for r in rows for x in r['waiting'].split('; ') if x})
     if late:
         print('NOT THE PLAN\'S YET, waiting for a repair: ' + '; '.join(late))
+    tight = {r['person'] for r in rows if r['room_mm'] and any(float(x) < 1000 * k for x, k in zip(r['room_mm'].split(), (table.ROOM['chair'], table.ROOM['trunk'])))}
+    if part.startswith('sleeve'):
+        print('starts with less room than %.0f mm to the chair or %.0f mm to the trunk: %d of %d people %s' % (1000 * table.ROOM['chair'], 1000 * table.ROOM['trunk'], len(tight), len({r['person'] for r in rows if r['room_mm']}), ' '.join(sorted(tight)[:10])))
+        off = {r['person'] for r in rows if r['start']}
+        print('left out, the sleeve was not on at the start: %d people %s' % (len(off), ' '.join(sorted(off)[:10])))
     if stop:
         print('STOPPED: ' + stop)
         return 3

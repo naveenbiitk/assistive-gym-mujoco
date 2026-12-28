@@ -52,6 +52,7 @@ CLOTH = {
 }
 CLOTH['sleeve off'] = CLOTH['sleeve on']
 MATTRESS = 1.0
+ROOM = dict(chair=0.030, trunk=0.015)                                       # m, the dressed arm at the start; written into every sleeve's row and counted, it stops nothing
 WRIST = {'male': 0.1759, 'female': 0.1548}                                # m round, times the hand's scale
 # The hand's hold. A sleeve: as the original did it, three points of 5 g; however many points hold now, together the same weight (1 %) and the same force at 1 mm (10 %), and each as strong as the next (10 %).
 GRIP = {
@@ -62,7 +63,7 @@ GRIP = {
 SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_start=0.40), 'bib': dict(covered=0.90), 'blanket': dict(covered=0.90), 'towel': dict(covered=0.90)}
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
-WAITS = {'grip': 'card 531, grip on the finer grid'}
+WAITS = {k: 'card 531, grip on the finer grid' for k in ('grip: mass', 'grip: force', 'grip: weakest')}
 # Questions that the plan leaves open. A rehearsal and the final test do not start while one stands here.
 OPEN = (
     "C on real US sizes, sleeves: final_plan.json says 'follows, tuned for real sizes' with card 433's numbers in tools/real_sizes/numbers.py; the used-people rows that the plan quotes (0/57 and 52/57) used card 458's newer numbers, which are not in this branch.",
