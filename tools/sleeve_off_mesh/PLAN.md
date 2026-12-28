@@ -48,4 +48,27 @@ PPO's number is a person's mean over the three trainings. Good at 10 N decides, 
 
 **What it can't show:** a method's rate on new people; differences under about 20 points between two methods; anything about real sizes (laptop, #522).
 
+---
+
+## Changed on 28 December 2026, 14:50 UTC: another contact
+
+**Seen until then:** `dry_today` whole, `dry_fine` for 28 of 31 people. None of the other parts had begun. With #513's contact, good at 10 N, the first 23 people, today's and the finer mesh: script 22 and 23, PPO 12 and 18, simple controller 8 and 15.
+
+**Why.** The laptop found on card #518 that #513's contact counts one pressed corner of the cloth several times, and repaired it (`ASSISTIVE_CLOTH_SKIN='arm, shared'`, `tools/skin_contact/spots.py`). It holds for sleeve off too, looked at here: PPO 2 on 650010 pressed with 25 N, 22 of them from one point of the cuff's edge that three triangles counted three times at the same place (7.8, 7.1 and 7.0 N, 9 mm deep); with the repair 9.7 N. A mesh twice as fine has other corners, so the runs above mix the mesh with this fault.
+
+**So everything that was still to come runs with the repaired contact, and the two parts that are there stay as "contact as it was".** On the finer mesh the hand holds the same 11 cm of edge as on today's (`ASSISTIVE_GRAB=bar`), so only the triangles change.
+
+| Part | People | Skin | Mesh, step | Methods |
+|---|---|---|---|---|
+| `shared_today`, `shared_fine` | A | dry | today's 2.5 ms; cut in two 1.25 ms | all |
+| `shared_half_step` | A | dry | today's, 1.25 ms | all |
+| `shared_third` | the ten whom our script presses hardest in `shared_fine` | dry | cut in three, 0.83 ms | all |
+| `shared_moist_today`, `shared_moist_fine` | A | moist | both | script, PPO |
+| `shared_bent_today`, `shared_bent_fine` | B | dry | both | script, PPO |
+| `shared_later` | A | dry | today's, the robot begins 0.3 and 0.6 s later | all |
+
+Dropped: the parts with the old contact that had not begun, and `dry_fine_hard`, whose question the repair answers.
+
+**The rules stay, on the new parts:** 1 and 2 on `shared_today`, `shared_fine` and `shared_half_step`; 4 and 5 on `shared_fine` and `shared_bent_fine`, the simple controller in A alone; 6 on `shared_third`, and there the forces count as settled only if the middle of each method's hardest presses changes by less than 20 % (#518's mark). Rule 3 falls away; what the contact alone changes stands beside it on both meshes, without a rule.
+
 Signed: Claude Duet (Anthropic), cloud

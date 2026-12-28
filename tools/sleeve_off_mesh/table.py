@@ -6,7 +6,6 @@ import statistics as st
 import sys
 
 HERE = os.path.join(os.path.dirname(__file__), 'results')
-BENT = os.path.join(os.path.dirname(__file__), '..', 'bent_elbows', 'results', 'test')
 A = range(650000, 650040)
 B = [*range(650090, 650100), *range(650110, 650120), *range(650130, 650134)]
 POSTURES = ('same', 'low', 'bent', 'bent and low')
@@ -66,31 +65,28 @@ def scene(name, R, people):
             name, m, len(v), sum(value(R, m, p, 'good') for p in v), sum(value(R, m, p, 'good15') for p in v), by, st.median(f), f[int(0.9 * len(f))], f[-1], sum(x > 15 for x in f), len(f), st.median(float(R[k, p]['seconds'] or 0) for p in v for k in (('ppo0',) if m == 'PPO' else (m,)))))
 
 
-def only(R, people):
-    return {k: r for k, r in R.items() if k[1] in people}
+PARTS = ('dry_today', 'dry_fine', 'shared_today', 'shared_half_step', 'shared_fine', 'shared_third', 'shared_moist_today', 'shared_moist_fine', 'shared_bent_today', 'shared_bent_fine')
+PAIRS = (('shared_today', 'shared_fine'), ('shared_today', 'shared_half_step'), ('shared_half_step', 'shared_fine'), ('shared_fine', 'shared_third'), ('shared_today', 'later 0.3'), ('shared_today', 'later 0.6'), ('shared_bent_today', 'shared_bent_fine'),
+         ('shared_moist_today', 'shared_moist_fine'), ('dry_today', 'dry_fine'), ('dry_today', 'shared_today'), ('dry_fine', 'shared_fine'))
 
 
 def main(folder=HERE):
-    R = {n: rows('%s/%s.csv' % (folder, n)) for n in ('dry_today', 'moist_today', 'dry_fine', 'dry_half_step', 'bent_today', 'bent_fine', 'moist_fine', 'dry_fine_hard', 'dry_third')}
-    R['dry_later 0.3'], R['dry_later 0.6'] = (rows(folder + '/dry_later.csv', x) for x in ('0.3', '0.6'))
-    R['bent_today'].update(only(rows(BENT + '/dry_today.csv'), B))         # our script on B: card 524's rows
-    R['bent_fine'].update(only(rows(BENT + '/dry_fine.csv'), B))
-    on = lambda *names: [p for p in (*A, *B) if all(any(k[1] == p for k in R[n]) for n in names)]                    # noqa: E731
-    a = on('dry_today', 'dry_fine') if R['dry_fine'] else on('dry_today')
-    b = on('bent_today', 'bent_fine')
+    R = {n: rows('%s/%s.csv' % (folder, n)) for n in PARTS}
+    R['later 0.3'], R['later 0.6'] = (rows(folder + '/shared_later.csv', x) for x in ('0.3', '0.6'))
+    on = lambda P, *names: [p for p in P if all(any(k[1] == p for k in R[n]) for n in names)]                        # noqa: E731
+    a, b = on(A, 'shared_today', 'shared_fine') or on(A, 'dry_today', 'dry_fine'), on(B, 'shared_bent_today', 'shared_bent_fine')
     print('A: %d people with the sleeve on on both meshes, B: %d. Good by posture: %s' % (len(a), len(b), ', '.join(POSTURES)))
     for n in R:
-        scene(n, R[n], b if n.startswith('bent') else a)
+        scene(n, R[n], b if 'bent' in n else a)
     print('\nThe same people, first -> second')
     for m in METHODS:
         print(m)
         for g in ('good', 'good15'):
-            for x, y, q in (('dry_today', 'dry_fine', a), ('dry_today', 'dry_half_step', a), ('dry_half_step', 'dry_fine', a), ('dry_fine', 'dry_fine_hard', a), ('dry_today', 'dry_fine_hard', a), ('dry_today', 'dry_later 0.3', a), ('dry_today', 'dry_later 0.6', a),
-                            ('bent_today', 'bent_fine', b), ('moist_today', 'moist_fine', a), ('dry_fine', 'dry_third', a)):
-                compare('%s -> %s' % (x, y), R[x], R[y], m, m, q, g)
-    fine, today = {**R['dry_fine'], **R['bent_fine']}, {**R['dry_today'], **R['bent_today']}
+            for x, y in PAIRS:
+                compare('%s -> %s' % (x, y), R[x], R[y], m, m, b if 'bent' in x else a, g)
     print('\nMethods against each other')
-    for name, X, q in (('today, A', R['dry_today'], a), ('fine, A', R['dry_fine'], a), ('fine hard, A', R['dry_fine_hard'], a), ('today, A and B', today, a + b), ('fine, A and B', fine, a + b), ('third', R['dry_third'], a), ('moist today, A', R['moist_today'], a), ('moist fine, A', R['moist_fine'], a)):
+    fine, today = {**R['shared_fine'], **R['shared_bent_fine']}, {**R['shared_today'], **R['shared_bent_today']}
+    for name, X, q in (('fine, A and B', fine, a + b), ('fine, A', R['shared_fine'], a), ('today, A and B', today, a + b), ('today, A', R['shared_today'], a), ('third', R['shared_third'], a), ('moist today, A', R['shared_moist_today'], a), ('moist fine, A', R['shared_moist_fine'], a), ('old contact, today, A', R['dry_today'], a), ('old contact, fine, A', R['dry_fine'], a)):
         for m, n in (('script', 'PPO'), ('script', 'simple'), ('simple', 'PPO')):
             for g in ('good', 'good15'):
                 compare('%s: %s -> %s' % (name, m, n), X, X, m, n, q, g)
