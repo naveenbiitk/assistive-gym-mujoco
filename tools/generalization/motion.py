@@ -75,6 +75,8 @@ def motion_class(env_id: str, schedule: str) -> type:
             m = self.sim.model
             self._mo_model = m
             self._mo_delta = np.array([sign * POSTURE.get(j, 0.0) for j in h.live_joints])
+            if self.moves_to is not None:                               # card 522: only so far that the sleeve keeps its room; degrees, names without 'j_left_'
+                self._mo_delta = np.radians([self.moves_to.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints])
             rng = m.jnt_range[h.joint_ids]
             limited = m.jnt_limited[h.joint_ids].astype(bool)
             self._mo_lo = np.where(limited, rng[:, 0], -np.inf)
@@ -90,6 +92,7 @@ def motion_class(env_id: str, schedule: str) -> type:
         return base.reset(self, *a, **k)
 
     attrs = {'update_human_targets': update_human_targets, 'reset': reset, '_mo_delta': None, '_mo_model': None,
+             'moves_to': None, 'asked_move': {j[7:]: round(sign * v / DEG, 6) for j, v in POSTURE.items() if j.startswith('j_left_')},
              '__module__': __name__}
     if mouth:
         attrs['model_variant'] = model_variant

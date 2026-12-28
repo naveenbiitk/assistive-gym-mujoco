@@ -19,8 +19,9 @@ def two_grips(robot, cond, change=None):
         script._ENVS.clear()
         env = script.env_of(robot, cond)
     base = type(env.unwrapped)
+    wide = {k: getattr(base.sleeve_class, k) for k in ('BASE_RADIUS', 'CUFF_RADIUS') if getattr(base.sleeve_class, k) != getattr(TwoGripSleeve, k)}      # card 522: the sleeve that fits this person
     name = '%s_two_%s' % (base.__name__, tag)
-    cls = type(name, (base,), dict(sleeve_class=type(name + '_cloth', (TwoGripSleeve,), dict(change or {})), two=tag, __module__=__name__, __qualname__=name))
+    cls = type(name, (base,), dict(sleeve_class=type(name + '_cloth', (TwoGripSleeve,), {**wide, **(change or {})}), two=tag, __module__=__name__, __qualname__=name))
     script._ENVS.clear()
     script._ENVS[robot, cond] = gym.wrappers.TimeLimit(cls(), max_episode_steps=200)
     return script._ENVS[robot, cond]
