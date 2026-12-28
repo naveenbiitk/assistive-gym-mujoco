@@ -1,0 +1,509 @@
+t,phase,part,press_n,over,rim_share,over_rim,over_inside,single_share,contacts
+4.2,up the arms,left_hand,0.027,0.784,1.0,0.784,nan,1.0,1
+4.3,up the arms,left_hand,0.065,0.698,1.0,0.698,nan,1.0,1
+4.4,up the arms,left_hand,0.064,2.275,1.0,2.275,nan,1.0,1
+4.5,up the arms,left_hand,0.065,0.157,1.0,0.157,nan,1.0,1
+4.6,up the arms,left_hand,0.135,0.184,0.795,0.273,0.081,0.795,3
+4.7,up the arms,left_hand,0.042,0.208,0.0,nan,0.208,0.841,3
+4.8,up the arms,left_hand,0.351,0.564,0.433,0.318,1.384,0.433,4
+4.9,up the arms,left_hand,0.102,1.405,1.0,1.405,nan,1.0,1
+5.0,up the arms,left_hand,0.156,0.489,0.744,0.463,0.589,0.744,4
+5.1,up the arms,left_hand,0.189,1.295,0.664,1.683,0.89,0.664,2
+5.2,up the arms,left_hand,0.151,0.257,0.441,0.507,0.185,0.441,4
+5.3,up the arms,left_hand,0.178,0.278,0.501,0.321,0.245,0.501,5
+5.4,up the arms,left_hand,0.298,0.129,0.285,0.976,0.096,0.393,6
+5.5,up the arms,left_hand,0.29,0.423,0.0,nan,0.423,0.432,6
+5.6,up the arms,left_hand,0.338,0.421,0.0,nan,0.421,0.836,3
+5.7,up the arms,left_hand,0.439,0.289,0.0,nan,0.289,0.654,4
+5.8,up the arms,left_hand,0.493,4.04,0.0,nan,4.04,0.577,5
+5.9,up the arms,left_hand,0.671,0.93,0.0,nan,0.93,0.324,4
+6.0,up the arms,left_hand,0.439,1.385,0.0,nan,1.385,0.837,3
+6.1,up the arms,left_hand,0.238,3.173,0.0,nan,3.173,1.0,1
+6.2,up the arms,left_hand,0.329,0.46,0.0,nan,0.46,0.886,2
+6.3,up the arms,left_hand,0.385,0.314,0.0,nan,0.314,0.606,2
+6.4,up the arms,left_hand,0.32,1.913,0.0,nan,1.913,1.0,1
+6.6,up the arms,left_hand,0.112,28.475,0.0,nan,28.475,1.0,1
+7.2,up the arms,left_forearm,0.009,0.118,1.0,0.118,nan,1.0,1
+7.3,up the arms,left_hand,0.123,0.871,0.0,nan,0.871,1.0,1
+7.4,up the arms,left_hand,0.272,0.23,0.0,nan,0.23,0.486,3
+7.5,up the arms,left_hand,0.347,0.305,0.0,nan,0.305,1.0,1
+7.6,up the arms,left_hand,0.304,0.249,0.0,nan,0.249,1.0,1
+7.8,up the arms,left_forearm,0.14,0.294,0.0,nan,0.294,0.902,2
+7.9,up the arms,left_hand,0.456,1.415,0.0,nan,1.415,0.296,4
+8.0,up the arms,left_shin,0.104,1.258,1.0,1.258,nan,1.0,1
+8.1,up the arms,left_forearm,0.336,0.648,0.0,nan,0.648,0.442,4
+8.2,up the arms,left_forearm,0.531,0.389,0.0,nan,0.389,0.554,3
+8.3,up the arms,left_forearm,0.915,0.363,0.0,nan,0.363,0.45,4
+8.4,up the arms,left_forearm,1.171,0.451,0.0,nan,0.451,0.395,5
+8.5,up the arms,right_hand,0.316,0.14,0.0,nan,0.14,0.749,10
+8.6,up the arms,left_forearm,0.451,1.03,0.0,nan,1.03,0.512,4
+8.7,up the arms,right_hand,0.561,1.905,0.0,nan,1.905,0.375,5
+8.8,up the arms,right_hand,0.771,0.208,0.0,nan,0.208,0.391,4
+8.9,up the arms,right_hand,0.712,0.84,0.0,nan,0.84,0.595,3
+9.0,up the arms,right_hand,0.843,0.408,0.0,nan,0.408,0.345,5
+9.1,up the arms,right_hand,0.728,1.849,0.0,nan,1.849,0.333,5
+9.2,up the arms,right_hand,0.643,0.725,0.267,0.487,0.883,0.267,7
+9.3,up the arms,right_hand,0.827,0.651,0.213,2.533,0.542,0.376,4
+9.4,up the arms,right_hand,0.949,2.171,0.124,0.425,5.209,0.492,6
+9.5,up the arms,right_hand,0.877,0.566,0.0,nan,0.566,0.638,2
+9.6,up the arms,right_hand,0.581,2.345,0.132,0.317,97.658,0.868,2
+9.7,up the arms,right_hand,0.645,0.394,0.146,0.341,0.405,0.546,3
+9.8,up the arms,right_hand,0.5,0.209,0.0,nan,0.209,0.622,2
+9.9,up the arms,right_hand,0.359,0.244,0.0,nan,0.244,1.0,1
+10.0,up the arms,right_hand,0.238,0.248,0.0,nan,0.248,1.0,1
+10.1,up the arms,right_hand,0.127,0.389,0.0,nan,0.389,1.0,1
+10.2,up the arms,left_forearm,0.113,0.832,0.0,nan,0.832,0.732,2
+10.3,up the arms,left_shin,0.127,0.244,0.015,0.717,0.242,0.985,2
+10.4,up the arms,left_thigh,0.11,0.125,0.0,nan,0.125,0.592,2
+10.5,up the arms,left_thigh,0.124,0.315,0.0,nan,0.315,1.0,1
+10.6,up the arms,left_thigh,0.169,0.117,0.0,nan,0.117,0.459,4
+10.7,up the arms,left_forearm,0.178,0.425,0.0,nan,0.425,1.0,2
+10.8,up the arms,left_thigh,0.211,0.133,0.0,nan,0.133,0.521,3
+10.9,up the arms,left_forearm,0.217,0.745,0.0,nan,0.745,0.344,4
+11.0,up the arms,left_forearm,0.223,1.523,0.0,nan,1.523,0.54,4
+11.1,up the arms,left_thigh,0.172,0.034,0.0,nan,0.034,0.709,2
+11.2,up the arms,left_thigh,0.111,0.134,0.0,nan,0.134,0.562,3
+11.3,up the arms,left_shin,0.123,0.411,0.0,nan,0.411,1.0,1
+11.4,up the arms,left_forearm,0.162,0.449,0.0,nan,0.449,0.988,3
+11.5,up the arms,left_thigh,0.286,0.365,0.0,nan,0.365,0.318,6
+11.6,up the arms,left_thigh,0.342,0.187,0.0,nan,0.187,0.549,6
+11.7,up the arms,left_thigh,0.336,0.039,0.0,nan,0.039,0.541,9
+11.8,up the arms,right_forearm,0.285,0.143,0.239,0.672,0.115,0.761,6
+11.9,up the arms,right_forearm,0.544,0.277,0.0,nan,0.277,0.546,5
+12.0,up the arms,right_forearm,0.472,0.162,0.0,nan,0.162,0.383,4
+12.1,up the arms,right_thigh,0.53,0.036,0.0,nan,0.036,0.749,3
+12.2,up the arms,right_forearm,0.53,0.391,0.0,nan,0.391,0.375,5
+12.3,up the arms,right_forearm,0.53,0.159,0.0,nan,0.159,0.544,5
+12.4,up the arms,right_thigh,0.416,1.063,0.0,nan,1.063,0.743,2
+12.5,up the arms,right_forearm,0.541,0.841,0.0,nan,0.841,0.529,3
+12.6,up the arms,right_forearm,0.47,0.453,0.0,nan,0.453,0.961,2
+12.7,up the arms,right_thigh,0.565,1.085,0.0,nan,1.085,1.0,1
+12.8,up the arms,right_thigh,0.534,1.61,0.0,nan,1.61,1.0,1
+12.9,up the arms,right_thigh,0.605,1.027,0.0,nan,1.027,1.0,1
+13.0,up the arms,right_thigh,0.66,1.002,0.0,nan,1.002,1.0,1
+13.1,up the arms,right_thigh,0.665,1.144,0.0,nan,1.144,1.0,1
+13.2,up the arms,right_thigh,0.664,0.515,0.0,nan,0.515,1.0,1
+13.3,up the arms,right_thigh,0.629,0.715,0.0,nan,0.715,1.0,1
+13.4,up the arms,right_thigh,0.801,1.027,0.0,nan,1.027,1.0,1
+13.5,up the arms,right_thigh,0.903,1.006,0.0,nan,1.006,1.0,1
+13.6,up the arms,right_thigh,0.875,0.609,0.0,nan,0.609,1.0,1
+13.7,up the arms,right_thigh,0.958,0.635,0.0,nan,0.635,1.0,1
+13.8,up the arms,right_thigh,0.951,0.575,0.0,nan,0.575,1.0,1
+13.9,up the arms,right_upperarm,0.635,0.123,0.0,nan,0.123,0.668,8
+14.0,up the arms,right_upperarm,0.646,0.609,0.022,0.414,0.616,0.498,8
+14.1,up the arms,right_upperarm,0.899,0.441,0.0,nan,0.441,0.426,8
+14.2,up the arms,right_upperarm,0.871,1.988,0.0,nan,1.988,0.273,5
+14.3,up the arms,right_upperarm,0.581,0.706,0.0,nan,0.706,0.372,4
+14.4,up the arms,right_upperarm,0.569,1.479,0.0,nan,1.479,0.939,2
+14.5,up the arms,left_upperarm,0.606,0.554,0.0,nan,0.554,0.416,3
+14.6,up the arms,right_thigh,0.676,0.169,0.0,nan,0.169,0.542,4
+14.7,up the arms,left_upperarm,0.675,0.989,0.0,nan,0.989,0.754,4
+14.8,up the arms,left_upperarm,0.662,0.886,0.0,nan,0.886,0.415,6
+14.9,up the arms,right_thigh,0.557,0.289,0.0,nan,0.289,0.666,2
+15.0,up the arms,right_thigh,0.339,1.08,0.0,nan,1.08,1.0,1
+15.1,up the arms,right_thigh,0.415,1.057,0.0,nan,1.057,0.538,2
+15.2,up the arms,left_upperarm,0.899,0.52,0.0,nan,0.52,0.414,8
+15.3,up the arms,left_upperarm,1.391,0.58,0.0,nan,0.58,0.327,10
+15.4,up the arms,left_upperarm,0.912,1.626,0.0,nan,1.626,0.428,3
+15.5,up the arms,left_upperarm,1.029,0.586,0.0,nan,0.586,0.443,5
+15.6,up the arms,left_upperarm,0.909,0.785,0.0,nan,0.785,0.466,7
+15.7,up the arms,left_thigh,0.345,0.06,0.0,nan,0.06,0.816,3
+15.8,up the arms,left_upperarm,0.568,0.286,0.0,nan,0.286,0.525,14
+15.9,up the arms,left_upperarm,1.092,0.392,0.0,nan,0.392,0.384,12
+16.0,up the arms,left_upperarm,1.34,0.424,0.0,nan,0.424,0.363,25
+16.1,up the arms,left_upperarm,1.876,0.915,0.0,nan,0.915,0.24,23
+16.2,relax,left_upperarm,1.344,0.899,0.0,nan,0.899,0.267,28
+16.3,relax,left_upperarm,0.971,0.824,0.0,nan,0.824,0.284,16
+16.4,relax,chest,0.727,0.816,0.0,nan,0.816,0.694,5
+16.5,relax,right_thigh,0.504,0.991,0.0,nan,0.991,0.637,2
+16.6,relax,right_thigh,0.594,1.028,0.0,nan,1.028,0.681,2
+16.7,relax,right_thigh,0.635,0.989,0.0,nan,0.989,0.751,2
+16.8,relax,right_thigh,0.687,0.249,0.0,nan,0.249,0.773,2
+16.9,relax,right_thigh,0.363,0.391,0.0,nan,0.391,1.0,1
+17.0,relax,right_thigh,0.404,0.247,0.0,nan,0.247,0.545,2
+17.1,relax,right_thigh,0.347,0.226,0.0,nan,0.226,0.567,2
+17.2,relax,right_thigh,0.441,0.101,0.0,nan,0.101,0.671,4
+17.3,relax,right_thigh,0.386,0.45,0.0,nan,0.45,0.713,4
+17.4,relax,right_thigh,0.406,0.38,0.0,nan,0.38,0.693,5
+17.5,relax,right_thigh,0.369,1.107,0.0,nan,1.107,0.656,5
+17.6,relax,right_thigh,0.372,1.036,0.0,nan,1.036,0.599,5
+17.7,lock,right_thigh,0.338,0.961,0.0,nan,0.961,0.608,3
+17.8,lock,left_upperarm,1.802,0.563,0.0,nan,0.563,0.341,25
+17.9,lock,left_upperarm,3.01,0.677,0.0,nan,0.677,0.272,41
+18.0,lock,left_upperarm,3.548,0.867,0.0,nan,0.867,0.152,46
+18.1,lock,left_upperarm,3.206,0.974,0.0,0.218,0.974,0.113,52
+18.2,lock,left_upperarm,2.981,0.756,0.0,nan,0.756,0.132,45
+18.3,lock,left_upperarm,3.254,0.906,0.0,0.421,0.906,0.126,43
+18.4,lock,left_upperarm,3.529,0.872,0.001,0.25,0.873,0.161,45
+18.5,lock,left_upperarm,3.843,0.991,0.001,0.126,0.997,0.166,43
+18.6,lock,left_upperarm,3.49,0.9,0.001,0.426,0.901,0.164,38
+18.7,lock,left_upperarm,3.448,1.013,0.001,0.182,1.017,0.169,47
+18.8,lock,left_upperarm,3.014,0.844,0.001,0.098,0.85,0.19,40
+18.9,lock,left_upperarm,2.329,0.785,0.0,nan,0.785,0.188,29
+19.0,lock,left_upperarm,1.475,0.655,0.0,nan,0.655,0.171,24
+19.1,lock,left_upperarm,1.252,0.784,0.0,nan,0.784,0.158,32
+19.2,lock,left_upperarm,1.175,0.797,0.0,nan,0.797,0.236,22
+19.3,lock,left_upperarm,1.059,0.248,0.0,nan,0.248,0.245,16
+19.4,lock,left_upperarm,0.939,0.483,0.0,nan,0.483,0.252,12
+19.5,lock,left_upperarm,0.738,0.587,0.0,nan,0.587,0.137,14
+19.6,lock,left_upperarm,0.662,0.701,0.0,nan,0.701,0.213,14
+19.7,lock,left_upperarm,0.622,0.491,0.0,nan,0.491,0.276,9
+19.8,lock,left_upperarm,0.588,0.869,0.0,nan,0.869,0.34,9
+19.9,lock,left_upperarm,0.665,0.939,0.0,nan,0.939,0.32,10
+20.0,lock,left_upperarm,0.727,1.291,0.0,nan,1.291,0.331,12
+20.1,lock,left_upperarm,0.746,0.769,0.0,nan,0.769,0.344,10
+20.2,lock,left_upperarm,0.761,1.019,0.0,nan,1.019,0.342,11
+20.3,lock,left_upperarm,0.761,1.007,0.0,nan,1.007,0.342,13
+20.4,lock,left_upperarm,0.757,0.994,0.0,nan,0.994,0.346,13
+20.5,lock,left_upperarm,0.753,0.797,0.0,nan,0.797,0.35,12
+20.6,lock,left_upperarm,0.74,0.846,0.0,nan,0.846,0.359,11
+20.7,lock,left_upperarm,0.724,1.097,0.0,nan,1.097,0.353,11
+20.8,lock,left_upperarm,0.714,1.071,0.0,nan,1.071,0.349,11
+20.9,lock,left_upperarm,0.771,0.854,0.0,nan,0.854,0.335,11
+21.0,lock,left_upperarm,0.838,1.081,0.0,nan,1.081,0.316,13
+21.1,lock,left_upperarm,0.839,1.014,0.0,nan,1.014,0.316,13
+21.2,lock,left_upperarm,0.828,1.003,0.0,nan,1.003,0.316,14
+21.3,lock,left_upperarm,0.874,0.686,0.0,nan,0.686,0.304,11
+21.4,lock,left_upperarm,0.883,0.574,0.0,nan,0.574,0.301,12
+21.5,lock,left_upperarm,0.859,1.034,0.0,nan,1.034,0.311,15
+21.6,lock,left_upperarm,0.845,1.003,0.0,nan,1.003,0.313,14
+21.7,lock,left_upperarm,0.936,0.75,0.0,nan,0.75,0.287,13
+21.8,lock,left_upperarm,0.94,1.01,0.0,nan,1.01,0.286,15
+21.9,lock,left_upperarm,1.064,0.573,0.0,nan,0.573,0.261,22
+22.0,lock,left_upperarm,1.26,0.514,0.0,nan,0.514,0.223,19
+22.1,lock,left_upperarm,1.459,0.572,0.0,nan,0.572,0.191,27
+22.2,lock,left_upperarm,1.592,0.654,0.0,nan,0.654,0.167,33
+22.3,lock,left_upperarm,1.779,0.456,0.006,0.287,0.457,0.139,28
+22.4,lock,left_upperarm,1.957,0.826,0.003,0.183,0.834,0.178,41
+22.5,lock,left_upperarm,2.115,0.567,0.007,7.39,0.563,0.201,44
+22.6,lock,left_upperarm,2.418,0.595,0.006,10.414,0.592,0.197,50
+22.7,lock,left_upperarm,2.723,0.701,0.011,1.011,0.698,0.164,58
+22.8,lock,left_upperarm,3.034,1.018,0.011,0.563,1.028,0.183,56
+22.9,lock,left_upperarm,3.222,0.489,0.017,0.809,0.486,0.101,60
+23.0,lock,left_upperarm,3.451,0.537,0.017,0.309,0.544,0.154,71
+23.1,lock,left_upperarm,3.498,0.49,0.022,0.469,0.49,0.084,68
+23.2,lock,left_upperarm,3.639,0.553,0.019,2.333,0.545,0.1,71
+23.3,lock,left_upperarm,3.854,0.476,0.013,2.667,0.471,0.081,62
+23.4,lock,left_upperarm,4.048,1.243,0.016,2.441,1.233,0.093,63
+23.5,lock,left_upperarm,4.233,0.821,0.017,1.707,0.814,0.132,67
+23.6,lock,left_upperarm,4.191,1.012,0.02,0.594,1.027,0.137,73
+23.7,lock,left_upperarm,4.411,1.11,0.021,1.86,1.101,0.134,72
+23.8,lock,left_upperarm,4.427,1.191,0.024,1.235,1.19,0.121,75
+23.9,lock,left_upperarm,4.512,0.82,0.024,1.411,0.811,0.098,75
+24.0,lock,left_upperarm,4.806,0.763,0.029,1.643,0.751,0.061,77
+24.1,lock,left_upperarm,4.526,1.033,0.032,1.087,1.031,0.085,78
+24.2,lock,left_upperarm,4.447,0.934,0.034,1.167,0.928,0.078,78
+24.3,lock,left_upperarm,4.637,0.568,0.035,1.17,0.558,0.075,77
+24.4,lock,left_upperarm,4.713,1.078,0.028,1.379,1.071,0.074,78
+24.5,lock,left_upperarm,4.867,1.004,0.022,1.764,0.995,0.072,79
+24.6,lock,left_upperarm,4.893,1.107,0.026,1.593,1.098,0.072,88
+24.7,lock,left_upperarm,3.952,0.839,0.02,0.548,0.848,0.081,71
+24.8,lock,right_upperarm,3.833,1.075,0.055,1.696,1.052,0.138,64
+24.9,lock,right_upperarm,4.165,1.029,0.049,1.83,1.006,0.13,69
+25.0,lock,right_upperarm,4.408,1.089,0.047,1.805,1.068,0.129,74
+25.1,lock,right_upperarm,4.505,1.06,0.046,1.221,1.053,0.129,80
+25.2,lock,right_upperarm,4.637,1.057,0.045,1.212,1.051,0.139,81
+25.3,lock,right_upperarm,4.522,1.005,0.046,1.124,1.0,0.085,85
+25.4,lock,right_upperarm,4.524,1.03,0.047,1.131,1.026,0.085,82
+25.5,lock,right_upperarm,4.658,0.939,0.024,1.213,0.934,0.084,85
+25.6,lock,right_upperarm,4.67,1.016,0.023,1.002,1.016,0.086,87
+25.7,lock,right_upperarm,4.669,1.008,0.023,1.0,1.008,0.086,87
+25.8,lock,right_upperarm,4.69,1.003,0.023,1.001,1.003,0.097,86
+25.9,lock,right_upperarm,4.7,1.003,0.022,1.001,1.003,0.087,85
+26.0,lock,right_upperarm,4.526,1.109,0.02,1.048,1.11,0.087,84
+26.1,lock,right_upperarm,4.375,1.054,0.024,1.01,1.055,0.084,86
+26.2,lock,right_upperarm,4.444,0.991,0.027,1.416,0.982,0.087,88
+26.3,lock,right_upperarm,4.435,1.128,0.032,1.731,1.115,0.088,84
+26.4,lock,right_upperarm,4.437,1.063,0.039,1.747,1.046,0.087,90
+26.5,lock,right_upperarm,4.401,1.007,0.035,1.006,1.007,0.087,90
+26.6,let go,left_upperarm,0.927,0.459,0.041,0.469,0.458,0.21,44
+26.7,let go,left_upperarm,0.788,0.417,0.034,0.335,0.42,0.296,34
+26.8,let go,left_upperarm,0.814,0.288,0.037,0.283,0.288,0.174,31
+26.9,let go,left_upperarm,0.815,0.737,0.027,0.499,0.747,0.11,32
+27.0,let go,left_upperarm,0.743,0.956,0.02,0.302,0.999,0.108,25
+27.1,let go,left_pecs,0.75,1.07,0.007,0.808,1.072,0.908,4
+27.2,let go,right_thigh,0.721,1.05,0.039,0.517,1.096,0.5,5
+27.3,let go,right_thigh,0.729,1.062,0.036,0.768,1.077,0.506,4
+27.4,let go,right_thigh,0.746,1.441,0.035,0.971,1.467,0.514,4
+27.5,let go,left_upperarm,0.821,0.383,0.028,0.849,0.377,0.272,26
+27.6,let go,left_upperarm,0.762,0.49,0.032,1.004,0.482,0.273,24
+27.7,let go,left_upperarm,0.794,0.414,0.022,0.412,0.414,0.278,33
+27.8,let go,right_thigh,0.756,1.022,0.034,0.924,1.026,0.533,6
+27.9,let go,right_thigh,0.745,1.127,0.036,0.951,1.135,0.535,6
+28.0,let go,right_upperarm,0.764,1.033,0.0,nan,1.033,0.421,10
+28.1,let go,right_upperarm,0.767,1.013,0.0,nan,1.013,0.418,10
+28.2,let go,right_upperarm,0.767,1.008,0.0,nan,1.008,0.42,10
+28.3,let go,right_upperarm,0.767,1.004,0.0,nan,1.004,0.42,10
+28.4,let go,left_upperarm,0.778,0.966,0.011,0.261,0.996,0.39,22
+28.5,let go,left_upperarm,0.808,0.883,0.014,0.876,0.883,0.364,19
+28.6,let go,left_upperarm,0.818,1.007,0.01,1.135,1.006,0.362,21
+28.7,let go,left_upperarm,0.818,1.004,0.009,1.046,1.003,0.362,22
+28.8,let go,left_upperarm,0.816,0.98,0.009,0.463,0.991,0.364,22
+28.9,let go,left_upperarm,0.815,0.991,0.009,0.404,1.005,0.364,22
+29.0,let go,left_upperarm,0.814,1.003,0.01,1.001,1.003,0.365,22
+29.1,let go,left_upperarm,0.812,1.001,0.009,1.01,1.001,0.366,22
+29.2,let go,left_upperarm,0.81,1.007,0.009,1.014,1.007,0.367,22
+29.3,let go,left_upperarm,0.814,1.005,0.009,1.01,1.005,0.37,22
+29.4,let go,left_upperarm,0.811,1.001,0.009,1.007,1.001,0.371,22
+29.5,let go,left_upperarm,0.81,1.002,0.009,1.055,1.002,0.371,22
+29.6,let go,left_upperarm,0.809,1.002,0.009,1.031,1.002,0.372,22
+29.7,let go,left_upperarm,0.807,1.002,0.009,1.065,1.001,0.373,21
+29.8,let go,left_upperarm,0.806,1.004,0.009,0.914,1.005,0.373,21
+29.9,let go,left_upperarm,0.807,1.005,0.009,0.497,1.015,0.375,20
+30.0,let go,left_upperarm,0.807,1.001,0.01,0.808,1.003,0.375,21
+30.1,let go,left_upperarm,0.806,1.009,0.01,1.329,1.007,0.376,21
+30.2,let go,left_upperarm,0.805,0.984,0.009,0.503,0.993,0.378,22
+30.3,let go,left_upperarm,0.805,0.999,0.01,0.742,1.003,0.378,21
+30.4,let go,left_upperarm,0.804,0.991,0.01,0.449,1.003,0.379,22
+30.5,let go,left_upperarm,0.803,0.985,0.01,0.369,1.001,0.38,21
+30.6,let go,left_upperarm,0.803,1.004,0.01,0.829,1.006,0.38,21
+30.7,let go,left_upperarm,0.803,0.994,0.01,0.526,1.003,0.381,21
+30.8,let go,left_upperarm,0.802,1.003,0.01,1.016,1.003,0.381,21
+30.9,let go,left_upperarm,0.803,0.998,0.011,0.676,1.003,0.382,20
+31.0,let go,left_upperarm,0.802,1.008,0.01,0.815,1.01,0.383,21
+31.1,let go,left_upperarm,0.802,0.988,0.011,0.428,1.003,0.383,21
+31.2,let go,left_upperarm,0.801,0.998,0.011,0.424,1.014,0.384,22
+31.3,let go,left_upperarm,0.799,0.989,0.009,0.381,1.004,0.385,22
+31.4,let go,left_upperarm,0.8,0.998,0.011,0.623,1.005,0.385,22
+31.5,let go,left_upperarm,0.8,0.996,0.011,0.585,1.004,0.385,22
+31.6,let go,left_upperarm,0.799,0.974,0.01,0.5,0.983,0.386,23
+31.7,let go,left_upperarm,0.796,0.983,0.011,0.342,1.005,0.388,22
+31.8,let go,left_upperarm,0.798,1.001,0.009,0.805,1.004,0.387,21
+31.9,let go,left_upperarm,0.798,1.002,0.011,0.835,1.004,0.388,22
+32.0,let go,left_upperarm,0.798,1.001,0.01,0.541,1.01,0.389,23
+32.1,let go,left_upperarm,0.796,1.002,0.009,0.816,1.004,0.39,21
+32.2,let go,left_upperarm,0.797,0.997,0.011,0.536,1.007,0.39,23
+32.3,let go,left_upperarm,0.795,0.999,0.009,0.661,1.004,0.391,22
+32.4,let go,left_upperarm,0.796,1.001,0.011,0.851,1.003,0.391,23
+32.5,let go,left_upperarm,0.795,0.987,0.011,0.374,1.004,0.391,22
+32.6,let go,left_upperarm,0.794,0.994,0.011,0.601,1.001,0.392,23
+32.7,let go,left_upperarm,0.795,1.005,0.011,0.883,1.006,0.392,22
+32.8,let go,left_upperarm,0.794,0.994,0.011,0.547,1.003,0.392,23
+32.9,let go,left_upperarm,0.794,0.994,0.012,0.534,1.004,0.393,22
+33.0,let go,left_upperarm,0.795,1.0,0.012,0.877,1.002,0.393,22
+33.1,let go,left_upperarm,0.795,0.991,0.012,0.491,1.004,0.393,22
+33.2,let go,left_upperarm,0.795,0.977,0.011,0.66,0.983,0.394,23
+33.3,let go,left_upperarm,0.793,0.986,0.011,0.357,1.006,0.395,22
+33.4,let go,left_upperarm,0.792,0.996,0.01,0.588,1.003,0.396,22
+33.5,let go,left_upperarm,0.793,0.999,0.011,0.722,1.004,0.395,22
+33.6,let go,left_upperarm,0.792,1.004,0.01,0.627,1.011,0.396,21
+33.7,let go,left_upperarm,0.793,1.004,0.012,0.992,1.005,0.396,22
+33.8,let go,left_upperarm,0.792,0.996,0.011,0.661,1.002,0.397,22
+33.9,let go,left_upperarm,0.792,1.004,0.012,0.698,1.009,0.397,22
+34.0,let go,left_upperarm,0.791,0.993,0.012,0.552,1.002,0.398,22
+34.1,let go,left_upperarm,0.791,1.005,0.01,0.686,1.01,0.399,21
+34.2,let go,left_upperarm,0.792,0.996,0.011,0.544,1.005,0.399,22
+34.3,let go,left_upperarm,0.792,1.0,0.011,0.716,1.005,0.399,22
+34.4,let go,left_upperarm,0.791,0.988,0.011,0.429,1.004,0.4,22
+34.5,let go,left_upperarm,0.793,0.999,0.013,0.684,1.005,0.399,22
+34.6,let go,left_upperarm,0.792,0.998,0.012,0.611,1.006,0.4,22
+34.7,let go,left_upperarm,0.791,1.0,0.011,0.691,1.005,0.401,22
+34.8,let go,left_upperarm,0.791,0.993,0.012,0.5,1.005,0.401,23
+34.9,let go,left_upperarm,0.791,1.001,0.012,0.695,1.007,0.401,22
+35.0,let go,left_upperarm,0.791,0.996,0.013,0.61,1.004,0.402,22
+35.1,let go,left_upperarm,0.791,0.997,0.012,0.61,1.005,0.402,22
+35.2,let go,left_upperarm,0.789,1.002,0.01,0.642,1.008,0.403,22
+35.3,let go,left_upperarm,0.79,1.002,0.01,0.774,1.005,0.403,21
+35.4,let go,left_upperarm,0.791,1.0,0.013,0.882,1.002,0.403,22
+35.5,let go,left_upperarm,0.791,0.985,0.013,0.418,1.003,0.403,22
+35.6,let go,left_upperarm,0.789,0.996,0.011,0.694,1.001,0.405,23
+35.7,let go,left_upperarm,0.79,1.004,0.012,0.971,1.004,0.404,22
+35.8,let go,left_upperarm,0.79,0.998,0.012,0.709,1.003,0.404,22
+35.9,let go,left_upperarm,0.789,0.985,0.011,0.358,1.005,0.406,22
+36.0,let go,left_upperarm,0.79,0.995,0.012,0.507,1.007,0.405,22
+36.1,let go,left_upperarm,0.79,0.999,0.012,0.622,1.006,0.405,22
+36.2,let go,left_upperarm,0.791,0.999,0.012,0.546,1.009,0.405,23
+36.3,let go,left_upperarm,0.789,0.999,0.011,0.699,1.004,0.406,22
+36.4,let go,left_upperarm,0.789,0.992,0.011,0.451,1.006,0.407,22
+36.5,let go,left_upperarm,0.79,0.997,0.011,0.616,1.005,0.407,22
+36.6,let go,left_upperarm,0.79,1.002,0.012,0.484,1.015,0.407,22
+36.7,let go,left_upperarm,0.79,1.006,0.012,0.881,1.008,0.407,22
+36.8,let go,left_upperarm,0.79,1.004,0.012,1.075,1.003,0.407,22
+36.9,let go,left_upperarm,0.79,1.003,0.012,0.893,1.004,0.408,22
+37.0,let go,left_upperarm,0.79,0.987,0.013,0.396,1.007,0.408,23
+37.1,let go,left_upperarm,0.789,0.993,0.011,0.429,1.008,0.409,22
+37.2,let go,left_upperarm,0.789,0.988,0.011,0.368,1.007,0.409,22
+37.3,let go,left_upperarm,0.792,1.006,0.013,0.623,1.014,0.408,22
+37.4,let go,left_upperarm,0.792,0.997,0.013,0.715,1.002,0.408,22
+37.5,let go,left_upperarm,0.791,0.995,0.012,0.613,1.002,0.409,23
+37.6,let go,left_upperarm,0.791,0.993,0.013,0.448,1.009,0.409,23
+37.7,let go,left_upperarm,0.792,1.004,0.015,1.021,1.004,0.409,22
+37.8,let go,left_upperarm,0.792,1.0,0.014,0.815,1.004,0.409,22
+37.9,let go,left_upperarm,0.792,1.008,0.013,0.928,1.009,0.409,22
+38.0,let go,left_upperarm,0.791,1.001,0.013,0.933,1.002,0.41,21
+38.1,let go,left_upperarm,0.793,0.999,0.014,0.577,1.009,0.41,22
+38.2,let go,left_upperarm,0.793,0.997,0.014,0.742,1.002,0.41,22
+38.3,let go,left_upperarm,0.791,1.0,0.012,0.604,1.008,0.411,22
+38.4,let go,left_upperarm,0.792,1.001,0.013,0.826,1.004,0.411,23
+38.5,let go,left_upperarm,0.792,0.996,0.012,0.486,1.009,0.411,23
+38.6,let go,left_upperarm,0.793,1.0,0.014,0.777,1.004,0.411,22
+38.7,let go,left_upperarm,0.794,1.0,0.015,0.881,1.002,0.411,22
+38.8,let go,left_upperarm,0.794,1.005,0.014,1.039,1.005,0.411,23
+38.9,let go,left_upperarm,0.793,0.998,0.013,0.747,1.003,0.412,22
+39.0,let go,left_upperarm,0.793,0.996,0.013,0.601,1.005,0.411,23
+39.1,let go,left_upperarm,0.794,1.012,0.014,0.983,1.013,0.411,23
+39.2,let go,left_upperarm,0.793,1.009,0.013,1.084,1.008,0.412,24
+39.3,let go,left_upperarm,0.793,1.004,0.012,0.878,1.005,0.412,23
+39.4,let go,left_upperarm,0.794,1.0,0.013,0.797,1.003,0.412,23
+39.5,let go,left_upperarm,0.793,0.997,0.012,0.651,1.003,0.413,23
+39.6,let go,left_upperarm,0.794,0.995,0.013,0.461,1.01,0.413,23
+39.7,let go,left_upperarm,0.793,1.001,0.012,0.746,1.006,0.413,24
+39.8,let go,left_upperarm,0.794,0.974,0.012,0.671,0.979,0.413,23
+39.9,let go,left_upperarm,0.794,1.0,0.012,0.781,1.003,0.413,24
+40.0,let go,left_upperarm,0.792,1.002,0.012,0.548,1.012,0.414,24
+40.1,let go,left_upperarm,0.794,0.994,0.013,0.58,1.003,0.413,23
+40.2,let go,left_upperarm,0.795,0.986,0.014,0.43,1.003,0.413,23
+40.3,let go,left_upperarm,0.794,0.999,0.012,0.511,1.011,0.414,23
+40.4,let go,left_upperarm,0.795,1.0,0.013,0.627,1.008,0.414,24
+40.5,let go,left_upperarm,0.796,0.972,0.013,0.702,0.977,0.414,23
+40.6,let go,left_upperarm,0.795,0.997,0.013,0.66,1.004,0.414,24
+40.7,let go,left_upperarm,0.795,1.003,0.013,0.882,1.005,0.414,23
+40.8,let go,left_upperarm,0.795,1.001,0.013,0.775,1.005,0.414,24
+40.9,let go,left_upperarm,0.795,0.973,0.013,0.744,0.977,0.414,24
+41.0,let go,left_upperarm,0.795,1.0,0.013,0.643,1.007,0.415,24
+41.1,let go,left_upperarm,0.795,0.999,0.012,0.578,1.008,0.415,23
+41.2,let go,left_upperarm,0.796,1.0,0.013,0.873,1.002,0.415,24
+41.3,let go,left_upperarm,0.795,0.991,0.012,0.521,1.002,0.415,23
+41.4,let go,left_upperarm,0.795,0.995,0.013,0.576,1.005,0.415,23
+41.5,let go,left_upperarm,0.796,0.996,0.013,0.522,1.008,0.415,24
+41.6,let go,left_upperarm,0.795,0.999,0.012,0.714,1.004,0.416,23
+41.7,let go,left_upperarm,0.796,1.005,0.012,0.793,1.008,0.416,23
+41.8,let go,left_upperarm,0.796,1.0,0.013,0.658,1.007,0.416,23
+41.9,let go,left_upperarm,0.795,1.001,0.012,0.847,1.003,0.416,23
+42.0,let go,left_upperarm,0.797,0.999,0.014,0.797,1.002,0.415,23
+42.1,let go,left_upperarm,0.797,1.008,0.014,0.974,1.008,0.416,23
+42.2,let go,left_upperarm,0.798,1.003,0.014,0.938,1.004,0.416,23
+42.3,let go,left_upperarm,0.798,0.997,0.014,0.673,1.004,0.416,23
+42.4,let go,left_upperarm,0.798,1.007,0.014,0.87,1.01,0.416,23
+42.5,let go,left_upperarm,0.797,1.001,0.013,0.835,1.004,0.416,23
+42.6,let go,left_upperarm,0.797,0.996,0.013,0.572,1.006,0.417,24
+42.7,let go,left_upperarm,0.796,1.004,0.012,0.926,1.005,0.417,22
+42.8,let go,left_upperarm,0.798,0.996,0.014,0.655,1.004,0.417,23
+42.9,let go,left_upperarm,0.799,1.001,0.014,0.877,1.003,0.416,23
+43.0,let go,left_upperarm,0.796,0.999,0.011,0.728,1.003,0.418,22
+43.1,let go,left_upperarm,0.797,1.006,0.013,0.723,1.011,0.418,23
+43.2,let go,left_upperarm,0.797,1.0,0.012,0.635,1.007,0.418,23
+43.3,let go,left_upperarm,0.797,1.002,0.012,0.799,1.005,0.418,24
+43.4,let go,left_upperarm,0.798,1.003,0.013,0.845,1.005,0.418,23
+43.5,let go,left_upperarm,0.798,1.0,0.012,0.696,1.005,0.418,23
+43.6,let go,left_upperarm,0.798,1.008,0.012,0.752,1.012,0.419,23
+43.7,let go,left_upperarm,0.798,0.999,0.013,0.674,1.005,0.418,24
+43.8,let go,left_upperarm,0.8,0.996,0.014,0.595,1.006,0.418,23
+43.9,let go,left_upperarm,0.798,0.999,0.013,0.627,1.006,0.419,24
+44.0,let go,left_upperarm,0.799,1.002,0.014,0.759,1.007,0.419,23
+44.1,let go,left_upperarm,0.799,1.001,0.014,0.71,1.007,0.419,23
+44.2,let go,left_upperarm,0.799,1.008,0.013,0.902,1.009,0.419,23
+44.3,let go,left_upperarm,0.799,1.003,0.013,0.864,1.005,0.419,23
+44.4,let go,left_upperarm,0.8,0.999,0.014,0.747,1.004,0.419,23
+44.5,let go,left_upperarm,0.8,1.002,0.014,0.969,1.003,0.419,23
+44.6,let go,left_upperarm,0.798,1.002,0.012,0.87,1.004,0.42,23
+44.7,let go,left_upperarm,0.798,0.998,0.012,0.668,1.004,0.42,23
+44.8,let go,left_upperarm,0.799,1.003,0.012,0.746,1.007,0.42,23
+44.9,let go,left_upperarm,0.799,0.999,0.013,0.785,1.002,0.42,23
+45.0,let go,left_upperarm,0.801,1.008,0.014,1.034,1.008,0.419,23
+45.1,let go,left_upperarm,0.8,1.0,0.013,0.788,1.004,0.42,24
+45.2,let go,left_upperarm,0.8,0.998,0.013,0.769,1.002,0.42,24
+45.3,let go,left_upperarm,0.799,0.995,0.012,0.629,1.002,0.421,23
+45.4,let go,left_upperarm,0.8,0.99,0.013,0.487,1.003,0.421,24
+45.5,let go,left_upperarm,0.799,1.002,0.012,0.937,1.003,0.421,24
+45.6,let go,left_upperarm,0.8,1.004,0.013,0.816,1.007,0.421,23
+45.7,alone,left_upperarm,0.8,1.005,0.012,0.913,1.006,0.421,24
+45.8,alone,left_upperarm,0.801,1.004,0.013,0.914,1.005,0.421,23
+45.9,alone,left_upperarm,0.799,1.002,0.012,0.791,1.006,0.422,23
+46.0,alone,left_upperarm,0.8,1.005,0.011,0.844,1.007,0.422,22
+46.1,alone,left_upperarm,0.802,1.0,0.014,0.849,1.003,0.421,23
+46.2,alone,left_upperarm,0.802,0.997,0.014,0.661,1.005,0.421,23
+46.3,alone,left_upperarm,0.801,1.003,0.014,0.955,1.004,0.421,23
+46.4,alone,left_upperarm,0.803,1.0,0.014,0.686,1.006,0.421,23
+46.5,alone,left_upperarm,0.802,1.007,0.015,0.901,1.009,0.421,23
+46.6,alone,left_upperarm,0.803,1.004,0.014,0.905,1.006,0.421,23
+46.7,alone,left_upperarm,0.803,1.008,0.015,0.745,1.013,0.421,23
+46.8,alone,left_upperarm,0.802,0.995,0.013,0.657,1.002,0.422,23
+46.9,alone,left_upperarm,0.801,0.999,0.012,0.566,1.008,0.423,23
+47.0,alone,left_upperarm,0.802,1.004,0.014,0.888,1.005,0.422,23
+47.1,alone,left_upperarm,0.801,0.999,0.012,0.669,1.005,0.423,24
+47.2,alone,left_upperarm,0.803,0.974,0.013,0.709,0.979,0.422,24
+47.3,alone,left_upperarm,0.803,0.999,0.014,0.737,1.004,0.423,24
+47.4,alone,left_upperarm,0.802,1.001,0.013,0.803,1.005,0.423,24
+47.5,alone,left_upperarm,0.803,1.003,0.014,0.777,1.007,0.423,24
+47.6,alone,left_upperarm,0.802,0.997,0.013,0.718,1.002,0.423,24
+47.7,alone,left_upperarm,0.802,1.002,0.013,0.851,1.005,0.424,24
+47.8,alone,left_upperarm,0.803,1.0,0.014,0.692,1.006,0.423,23
+47.9,alone,left_upperarm,0.803,1.012,0.014,1.058,1.012,0.424,24
+48.0,alone,right_upperarm,0.829,1.01,0.0,nan,1.01,0.42,11
+48.1,alone,right_upperarm,0.829,1.0,0.0,nan,1.0,0.418,12
+48.2,alone,right_upperarm,0.834,1.004,0.0,nan,1.004,0.422,12
+48.3,alone,right_upperarm,0.834,1.003,0.0,nan,1.003,0.42,12
+48.4,alone,right_upperarm,0.835,1.0,0.0,nan,1.0,0.421,13
+48.5,alone,right_upperarm,0.837,1.003,0.0,nan,1.003,0.423,13
+48.6,alone,right_upperarm,0.838,1.001,0.0,nan,1.001,0.424,12
+48.7,alone,right_upperarm,0.838,1.002,0.0,nan,1.002,0.423,13
+48.8,alone,right_upperarm,0.837,1.002,0.0,nan,1.002,0.422,13
+48.9,alone,right_upperarm,0.837,1.004,0.0,nan,1.004,0.422,13
+49.0,alone,right_upperarm,0.836,1.002,0.0,nan,1.002,0.422,13
+49.1,alone,right_upperarm,0.837,1.0,0.0,nan,1.0,0.422,13
+49.2,alone,right_upperarm,0.838,1.001,0.0,nan,1.001,0.422,12
+49.3,alone,right_upperarm,0.839,1.002,0.0,nan,1.002,0.422,12
+49.4,alone,right_upperarm,0.838,1.002,0.0,nan,1.002,0.422,13
+49.5,alone,right_upperarm,0.837,1.002,0.0,nan,1.002,0.422,13
+49.6,alone,right_upperarm,0.838,1.002,0.0,nan,1.002,0.422,13
+49.7,alone,right_upperarm,0.837,0.997,0.0,nan,0.997,0.423,12
+49.8,alone,right_upperarm,0.839,1.001,0.0,nan,1.001,0.422,12
+49.9,alone,right_upperarm,0.839,1.002,0.0,nan,1.002,0.422,12
+50.0,alone,right_upperarm,0.839,1.002,0.0,nan,1.002,0.422,12
+50.1,alone,right_upperarm,0.839,1.002,0.0,nan,1.002,0.422,12
+50.2,alone,right_upperarm,0.839,1.001,0.0,nan,1.001,0.422,12
+50.3,alone,right_upperarm,0.839,1.0,0.0,nan,1.0,0.423,12
+50.4,alone,right_upperarm,0.84,1.001,0.0,nan,1.001,0.422,12
+50.5,alone,right_upperarm,0.841,1.001,0.0,nan,1.001,0.422,12
+50.6,alone,right_upperarm,0.841,1.001,0.0,nan,1.001,0.422,12
+50.7,alone,right_upperarm,0.842,1.002,0.0,nan,1.002,0.422,12
+50.8,alone,right_upperarm,0.842,1.002,0.0,nan,1.002,0.422,12
+50.9,alone,right_upperarm,0.842,1.002,0.0,nan,1.002,0.422,12
+51.0,alone,right_upperarm,0.842,1.001,0.0,nan,1.001,0.422,12
+51.1,alone,right_upperarm,0.842,1.0,0.0,nan,1.0,0.422,12
+51.2,alone,right_upperarm,0.843,1.001,0.0,nan,1.001,0.422,12
+51.3,alone,right_upperarm,0.843,1.001,0.0,nan,1.001,0.422,12
+51.4,alone,right_upperarm,0.844,1.001,0.0,nan,1.001,0.422,12
+51.5,alone,right_upperarm,0.843,1.001,0.0,nan,1.001,0.422,12
+51.6,alone,right_upperarm,0.844,1.002,0.0,nan,1.002,0.422,12
+51.7,alone,right_upperarm,0.844,1.001,0.0,nan,1.001,0.422,12
+51.8,alone,right_upperarm,0.844,1.001,0.0,nan,1.001,0.422,12
+51.9,alone,right_upperarm,0.845,1.002,0.0,nan,1.002,0.422,12
+52.0,alone,right_upperarm,0.845,1.001,0.0,nan,1.001,0.422,12
+52.1,alone,right_upperarm,0.845,1.001,0.0,nan,1.001,0.422,12
+52.2,alone,right_upperarm,0.846,1.002,0.0,nan,1.002,0.422,12
+52.3,alone,right_upperarm,0.846,1.002,0.0,nan,1.002,0.422,12
+52.4,alone,right_upperarm,0.846,1.001,0.0,nan,1.001,0.422,12
+52.5,alone,right_upperarm,0.847,1.002,0.0,nan,1.002,0.422,12
+52.6,alone,right_upperarm,0.848,1.002,0.0,nan,1.002,0.421,12
+52.7,alone,right_upperarm,0.847,1.002,0.0,nan,1.002,0.422,12
+52.8,alone,right_upperarm,0.847,1.001,0.0,nan,1.001,0.422,12
+52.9,alone,right_upperarm,0.847,1.001,0.0,nan,1.001,0.422,12
+53.0,alone,right_upperarm,0.848,1.001,0.0,nan,1.001,0.422,12
+53.1,alone,right_upperarm,0.848,1.001,0.0,nan,1.001,0.422,12
+53.2,alone,right_upperarm,0.849,0.999,0.0,nan,0.999,0.422,12
+53.3,alone,right_upperarm,0.849,1.002,0.0,nan,1.002,0.422,12
+53.4,alone,right_upperarm,0.848,1.001,0.0,nan,1.001,0.422,12
+53.5,alone,right_upperarm,0.849,1.001,0.0,nan,1.001,0.422,12
+53.6,alone,right_upperarm,0.849,1.001,0.0,nan,1.001,0.422,12
+53.7,alone,right_upperarm,0.849,1.001,0.0,nan,1.001,0.422,12
+53.8,alone,right_upperarm,0.849,1.0,0.0,nan,1.0,0.422,12
+53.9,alone,right_upperarm,0.85,1.001,0.0,nan,1.001,0.422,12
+54.0,alone,right_upperarm,0.85,1.002,0.0,nan,1.002,0.422,12
+54.1,alone,right_upperarm,0.851,1.001,0.0,nan,1.001,0.422,12
+54.2,alone,right_upperarm,0.851,1.001,0.0,nan,1.001,0.422,12
+54.3,alone,right_upperarm,0.851,1.002,0.0,nan,1.002,0.421,12
+54.4,alone,right_upperarm,0.851,1.001,0.0,nan,1.001,0.422,12
+54.5,alone,right_upperarm,0.852,1.003,0.0,nan,1.003,0.421,12
+54.6,alone,right_upperarm,0.852,1.001,0.0,nan,1.001,0.422,12
+54.7,alone,right_upperarm,0.852,1.002,0.0,nan,1.002,0.422,12
+54.8,alone,right_upperarm,0.852,1.0,0.0,nan,1.0,0.422,12
+54.9,alone,right_upperarm,0.852,1.001,0.0,nan,1.001,0.422,12
+55.0,alone,right_upperarm,0.853,1.001,0.0,nan,1.001,0.422,12
+55.1,alone,right_upperarm,0.852,1.001,0.0,nan,1.001,0.422,12
+55.2,alone,right_upperarm,0.853,1.001,0.0,nan,1.001,0.422,12
+55.3,alone,right_upperarm,0.853,1.003,0.0,nan,1.003,0.422,12
+55.4,alone,right_upperarm,0.852,1.003,0.0,nan,1.003,0.422,12
+55.5,alone,right_upperarm,0.853,1.002,0.0,nan,1.002,0.422,12
+55.6,alone,right_upperarm,0.853,1.001,0.0,nan,1.001,0.422,12

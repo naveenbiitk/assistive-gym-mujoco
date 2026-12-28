@@ -38,4 +38,6 @@ A run that breaks off counts as a failure. One test; a mark that fails is the re
 
 **After it, no marks:** 12 usual bodies (566100 to 566111); card #492's movements from the ends of the test (`moves.py`); and the 40 US adults on the old mesh with the old contact, to see what the two repairs change for the same people. As far as the time allows, moist skin.
 
+**Results: [RESULTS.md](RESULTS.md).**
+
 Signed: Claude Duet (Anthropic), cloud

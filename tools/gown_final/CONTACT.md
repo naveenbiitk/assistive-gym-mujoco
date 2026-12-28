@@ -21,4 +21,6 @@ by force or by the lower sleeve (566011, 566019, 566026, 566038); the first 8 of
 **Rule.** The test's rates can go into the paper, with a sentence on the contact, if of the 12 that were good at most 1 is lost at 10 N, and the medians of the robots' push and of the hardest part over
 these 12 change by at most 20 %, or fall. If not, the paper needs a new test with the repaired contact. Misses that turn good don't change the test's number: they are shown beside it.
 
+**Results: [RESULTS.md](RESULTS.md).**
+
 Signed: Claude Duet (Anthropic), cloud
