@@ -108,6 +108,8 @@ def install():
     from assistive_mujoco.envs.agents.sleeve import Sleeve
     n = chosen()
     if n == 1 or getattr(Sleeve, 'finer', None):
+        # tools/firm_contacts/finer.py may have been first (tools/skin_contact/run.py and tools/sleeve_mesh/run.py bring it): it knows no bar, and the runs would say they had one (card #531)
+        assert n == 1 or Sleeve.finer == 'mesh' or os.environ.get('ASSISTIVE_GRIP') != 'bar', 'ASSISTIVE_GRIP=bar has no effect here: start the run with tools.fair.through_arm'
         return
     compile_, bind, place, gravity = mujoco.MjSpec.compile, Sleeve.bind, Sleeve.place, Sleeve.set_gravity_scale
 
@@ -130,4 +132,4 @@ def install():
     def gravity_finer(self, scale):
         gravity(self, scale)
         self.sim.model.body_gravcomp[self.new] = 1.0 - scale
-    mujoco.MjSpec.compile, Sleeve.bind, Sleeve.place, Sleeve.set_gravity_scale, Sleeve.finer = compile_finer, bind_finer, place_finer, gravity_finer, True
+    mujoco.MjSpec.compile, Sleeve.bind, Sleeve.place, Sleeve.set_gravity_scale, Sleeve.finer = compile_finer, bind_finer, place_finer, gravity_finer, 'mesh'

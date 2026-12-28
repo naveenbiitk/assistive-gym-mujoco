@@ -18,3 +18,13 @@ def test_the_hold_is_the_same_on_the_finer_sleeve(kind, holds, contact):
         assert r['pulled_ratio'] == pytest.approx(1, abs=0.10), r
         assert r['spread'] <= 0.10, r
         assert r['after'] == ('free' if kind == 'off' else ''), r
+
+
+def test_a_run_that_could_not_have_the_bar_stops(monkeypatch):
+    from assistive_mujoco.envs.agents.sleeve import Sleeve
+    from tools.sleeve_mesh import mesh
+    monkeypatch.setenv('ASSISTIVE_CLOTH_MESH', '2')
+    monkeypatch.setenv('ASSISTIVE_GRIP', 'bar')
+    monkeypatch.setattr(Sleeve, 'finer', True, raising=False)              # as tools/firm_contacts/finer.py leaves it
+    with pytest.raises(AssertionError, match='no effect'):
+        mesh.install()
