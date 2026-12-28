@@ -2,6 +2,9 @@
 
 Card #512's rule (tools/firm_contacts/finer.py, n = 2), for any n: the old points keep their numbers and are the only ones that the methods and the counting see. The free points together weigh what they
 weighed, and the edges are n * n times as unyielding, because an edge's stiffness goes with its points' mass: so the cloth stretches as before. The weak bending springs stay between the old points.
+
+The hand holds three old points, 6 cm apart. On today's mesh the cloth between them is one straight side, so the hand carries a bar of 11 cm; on a finer mesh that stretch of the edge is slack cloth.
+ASSISTIVE_GRIP=bar: the new points between the held ones are held as well, which gives the bar back.
 """
 import os
 
@@ -62,6 +65,15 @@ def cut(spec, n):
         for axis, x in zip(np.eye(3), 'xyz'):
             q.add_joint(name='cloth/fine%d%s' % (i, x), type=mujoco.mjtJoint.mjJNT_SLIDE, axis=list(axis))
         names.append(q.name)
+    if os.environ.get('ASSISTIVE_GRIP') == 'bar':
+        hold = [e for e in spec.equalities if e.type == mujoco.mjtEq.mjEQ_CONNECT and e.name1 in names]
+        held = {names.index(e.name1) for e in hold}
+        for i, place in enumerate(places):
+            if set(place) <= held:
+                q = spec.body('cloth/fine%d' % i)
+                q.mass = kg[names.index(hold[0].name1)]
+                e = spec.add_equality(name='cloth/holdfine%d' % i, type=mujoco.mjtEq.mjEQ_CONNECT, objtype=mujoco.mjtObj.mjOBJ_BODY, name1=q.name, name2=hold[0].name2)
+                e.solref, e.solimp = list(hold[0].solref), list(hold[0].solimp)
     if len(f.vert):
         f.vert = [*f.vert, *[0.0] * (3 * len(places))]
     f.vertbody, f.elem = names, T.ravel().tolist()

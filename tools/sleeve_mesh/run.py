@@ -18,20 +18,23 @@ air.install()
 
 
 def stop_early():
-    """ASSISTIVE_STOP=2: a run ends when the method has asked for no move at all for so many seconds, not after 30 s. Saves more than half of the time; on today's mesh checked against the whole runs."""
+    """ASSISTIVE_STOP=2: a run ends when the method has asked for no move at all for so many seconds, not after 30 s. Saves more than half of the time; on today's mesh checked against the whole runs.
+    ASSISTIVE_UNTIL=70: every run ends after 70 control steps (7 s). For the hardest press alone, where a whole run says when it came; such a run's verdict means nothing."""
     from assistive_mujoco.envs.dressing import DressingEnv
     seconds = float(os.environ.get('ASSISTIVE_STOP') or 0)
-    if not seconds or getattr(DressingEnv, 'stops', None):
+    until = int(os.environ.get('ASSISTIVE_UNTIL') or 0)
+    if not (seconds or until) or getattr(DressingEnv, 'stops', None):
         return
     step, reset = DressingEnv.step, DressingEnv.reset
 
     def step_or_stop(self, action):
         obs, reward, term, trunc, info = step(self, action)
         self.idle = 0 if np.any(action) else getattr(self, 'idle', 0) + 1
-        return obs, reward, term, trunc or self.idle >= 10 * seconds, info
+        self.gone += 1
+        return obs, reward, term, trunc or bool(seconds and self.idle >= 10 * seconds) or self.gone == until, info
 
     def begin(self, **k):
-        self.idle = 0
+        self.idle = self.gone = 0
         return reset(self, **k)
     DressingEnv.step, DressingEnv.reset, DressingEnv.stops = step_or_stop, begin, True
 
