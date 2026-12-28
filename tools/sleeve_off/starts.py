@@ -4,6 +4,8 @@
     python -m tools.sleeve_off.starts --sizes real --people 612000-612059 --step 0.00125 --workers 8 --out rows.csv
     python -m tools.sleeve_off.starts --summarize rows.csv
 
+``rings_end``: the rings that have the arm in them when its round end over the shoulder joint counts as arm, as in the paper's progress along the arm; ``rings_on``, which the rule asks for, stops at the
+joint's centre, and a sleeve that has slid up over it loses its top ring there although the arm is still in it.
 ``why``: what the start lacks by the rule of the locked plan (``room.faults``); empty: a valid start.
 """
 import argparse
@@ -14,7 +16,9 @@ import time
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-FIELDS = ('person', 'robot', 'arm', 'gender', 'arm_mm', 'width', 'room_first', 'room_now', 'lifted', 'on_up', 'up_moved', 'rings_on', 'on_n', 'moved_n', 'before_n', 'on_arm_n', 'on_trunk_n', 'elsewhere_n', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'why', 'seconds', 'error')
+import numpy as np                                                          # noqa: E402
+
+FIELDS = ('person', 'robot', 'arm', 'gender', 'arm_mm', 'width', 'room_first', 'room_now', 'lifted', 'on_up', 'up_moved', 'rings_on', 'rings_end', 'on_n', 'moved_n', 'before_n', 'on_arm_n', 'on_trunk_n', 'elsewhere_n', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'why', 'seconds', 'error')
 
 
 class Looked(Exception):
@@ -41,6 +45,9 @@ def one(job):
                 part = m.body(int(m.geom_bodyid[max(c.geom)])).name
                 key = 'elsewhere_n' if not part.startswith('human/') else 'on_arm_n' if part.split('/')[-1] in ('left_upperarm', 'left_elbow', 'left_forearm', 'left_wrist', 'left_hand') else 'on_trunk_n'
                 on[key] += float(d.efc_force[c.efc_address])
+        s, e, w, tip = off.arm_line(u)
+        thick = next(float(m.geom_size[g][0]) for g in u.human_geoms if m.body(int(m.geom_bodyid[g])).name.endswith('left_upperarm') and (m.geom_contype[g] or m.geom_conaffinity[g]))
+        on['rings_end'] = off._on(u, (s + (s - e) / np.linalg.norm(s - e) * thick, s, e, w, tip))
         seen.update({k: v for k, v in row.items() if k in FIELDS}, gender=u.gender, arm_mm=round(1000 * arm_radius(u), 1), **{k: round(v, 1) for k, v in on.items()})
         raise Looked
     off.ready = looked
