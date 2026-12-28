@@ -1,0 +1,336 @@
+"""The first paper's experiments, and nothing else (hub card 531). Every setting comes from ``table.py``; what stands in the shell does not count.
+
+    python -m tools.paper1.run --stage check --part "bib, usual" --people 446030-446031 --methods S --workers 2 --out FOLDER
+    python -m tools.paper1.run --stage check --part "sleeve on, real" --people 604000-604000 --starts --out FOLDER      # only the start of every method: are they the same?
+    python -m tools.paper1.run --list                                                      # methods, networks, what is open
+
+``--stage check``: used people, at most two a part. ``rehearsal`` and ``final``: all planned people and all methods, and only with the go-ahead file (``allowed``). The same command goes on where it stopped.
+Before every run the compiled model is read back (``check.py``); a value that is not the plan's stops the batch (exit code 3). At the end: planned, finished, failed, missing.
+"""
+import argparse
+import csv
+import json
+import multiprocessing as mp
+import os
+import platform
+import re
+import subprocess
+import sys
+import time
+
+from tools.compare.plan import NotThePlan
+from tools.paper1 import check, table
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
+KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH')      # of the shell; nothing in the simulation reads them
+SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
+
+
+class Refused(Exception):
+    pass
+
+
+def need(ok, text):
+    if not ok:
+        raise Refused(text)
+
+
+# ---------------------------------------------------------------- who may run what
+def allowed(go, stage, commit, table_sum):
+    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file). It needs Codex's approval, Naveen's yes, and the commit and table that both were given for."""
+    need(go is not None, 'no go-ahead: %s is not there. It needs Codex\'s written approval and Naveen\'s start' % table.GO_AHEAD)
+    g = go.get(stage) if isinstance(go, dict) else None
+    need(isinstance(g, dict), 'the go-ahead file says nothing about: ' + stage)
+    codex, naveen = str(g.get('codex', '')), str(g.get('naveen', ''))
+    need('Signed: Codex (OpenAI)' in codex and (table.SENTENCE in codex if stage == 'final' else 'rehearsal' in codex.lower()), 'the go-ahead file has no signed approval by Codex for: ' + stage)
+    need(naveen.strip(), 'the go-ahead file has no start by Naveen for: ' + stage)
+    need(g.get('commit') == commit, 'the go-ahead is for commit %s, this is %s' % (g.get('commit'), commit))
+    need(g.get('table') == table_sum, 'the go-ahead is for another table.py')
+
+
+def go_ahead():
+    path = os.path.expanduser(table.GO_AHEAD)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+def people_for(stage, text):
+    """The people of a run, or a refusal. The locked ones are only ever the final test's."""
+    if stage != 'check':
+        need(text is None, 'the plan says who runs, not the command line')
+        lo, hi = table.BLOCKS[stage]
+        return range(lo, hi + 1)
+    need(bool(re.fullmatch(r'\d+(-\d+)?', text or '')), '--people like 446030-446031')
+    lo, hi = (int(x) for x in (text.split('-') * 2)[:2])
+    need(lo <= hi, 'nobody in ' + text)
+    need(not any(lo <= b and a <= hi for a, b in table.LOCKED), 'people %s are locked for the final test' % text)
+    a, b = table.BLOCKS['rehearsal']
+    need(not (lo <= b and a <= hi), 'people %s are kept for the rehearsal' % text)
+    need(any(a <= lo and hi <= b for a, b in table.USED), 'people %s are not in a block for checks: %s' % (text, table.USED))
+    need(hi - lo < table.CHECK_MOST, 'a check takes at most %d people a part' % table.CHECK_MOST)
+    return range(lo, hi + 1)
+
+
+def methods_for(part, letters=None):
+    """{method: letter} in the plan's order."""
+    all_ = table.METHODS[table.split(part)]
+    need(set(letters or all_) <= set(all_), '%s has only the methods %s' % (part, ' '.join(all_)))
+    return {m: k for k, some in all_.items() if not letters or k in letters for m in some}
+
+
+# ---------------------------------------------------------------- the runs
+def planned(part, methods, people):
+    """{(method, place, person): job for tools/compare}, a person's methods one after the other."""
+    task, _ = table.split(part)
+    from tools.compare.others import ARMS
+    from tools.dressing_path.run import ROBOTS, SIX
+    out = {}
+    for p in people:
+        for place in table.PLACES.get(task, ('',)):
+            for m in methods:
+                real = os.path.expanduser(m.replace('=~', '=' + os.path.expanduser('~')))
+                out[m, place, str(p)] = (ROBOTS[p % 5], SIX[p // 5 % 6], real, p) if task == 'sleeve on' else (task, ROBOTS[p % 5] if task == 'sleeve off' else '', ARMS[p // 5 % 4] if task == 'sleeve off' else place, real, p)
+    return out
+
+
+def key_of(r):
+    return r['method'], r['cond'] if r['part'].startswith('towel') else '', str(r['person'])
+
+
+def fields():
+    from tools.compare.run import FIELDS
+    return (*FIELDS, *OWN)
+
+
+_GUARD = None
+
+
+def guard(part, allow_waiting, only_start, then=None):
+    """The simulation with every repair, and the check in front of the methods. Once in a process; the order counts: tools/skin_contact/run.py brings another finer mesh along, which leaves the hand's bar out."""
+    global _GUARD
+    if _GUARD is None:
+        wrong = check.environment(part) + check.rules(table.split(part)[0])
+        if wrong:
+            raise check.Mismatch(check.said(wrong))
+        if part.startswith('sleeve'):
+            from tools.fair import through_arm                              # noqa: F401  (contact, mesh, bar, crossing count)
+        else:
+            from tools.skin_contact import run as skins                     # noqa: F401
+        from tools.sleeve_mesh import air
+        air.install()
+        _GUARD = check.Guard(part, allow_waiting, only_start, then).install()
+    return _GUARD
+
+
+def one(work):
+    """One run, in a process of its own: nothing is left over from the run before. {'row': ...} or {'stop': why}."""
+    part, letter, method, place, job, made, allow_waiting, only_start = work
+    task, body = table.split(part)
+    try:
+        wrong = check.program(made['commit']) + check.networks([method])
+        if wrong:
+            raise check.Mismatch(check.said(wrong))
+        g = guard(part, allow_waiting, only_start)
+        g.clear()
+        g.person, g.place = job[-1], place
+        extra = {}
+        if task.startswith('sleeve'):
+            from tools.compare import run as command
+            from tools.firm_contacts import through
+            inner, whole = command.one, {}
+
+            def keep(j):
+                whole.update(inner(j))
+                return dict(whole)
+            command.one, os.environ['TASK'] = keep, task                    # TASK: for the crossing count only
+            try:
+                seen = through.one(job)
+            finally:
+                command.one = inner
+                del os.environ['TASK']
+            r, extra = whole, dict(crossed=seen['through'], left_at_cm=seen['left_at_cm'])
+        else:
+            from tools.skin_contact import run as skins
+            r = skins.one(job)
+    except check.Enough:
+        r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else place, person=job[-1], good=0, good15=0, error='')
+    except check.Mismatch as x:
+        return dict(stop='%s, person %s, %s%s: %s' % (part, job[-1], method, ', ' + place if place else '', x))
+    if not g.start and not r.get('error'):
+        return dict(stop='%s, person %s, %s: the run went past the check without being read' % (part, job[-1], method))
+    if g.start and not only_start and not r.get('error') and float(r.get('cloth_n') or 0) > 0 and not g.shared:
+        return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
+    if not only_start:
+        good = [int(r[k]) for k in ('good', 'good15')]
+        if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:
+            return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
+    r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, start_sum=g.start, model_sum=g.model, checked=len(g.items),
+             waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, commit=made['commit'], machine=made['machine'])
+    return dict(row={k: r.get(k, '') for k in fields()}, items=[list(x) for x in g.items])
+
+
+def other_starts(rows):
+    """The people for whom two methods did not begin from the same state, or one began and another did not."""
+    starts = {}
+    for r in rows:
+        if r['start_sum'] or 'InitialPose' in r['error']:                    # a method that crashed before the start says nothing here; it is a failed row
+            starts.setdefault((str(r['person']), r['cond'] if r['part'].startswith('towel') else ''), {}).setdefault((r['start_sum'], r['model_sum']), []).append(r['method'])
+    return {k: v for k, v in starts.items() if len(v) > 1}
+
+
+def count(rows, jobs):
+    """(planned, finished, failed, missing) and the missing ones. Failed: a row with an error; it counts as a miss and is not run again."""
+    have = {key_of(r): r for r in rows}
+    missing = [k for k in jobs if k not in have]
+    failed = sum(bool(r['error']) for r in rows)
+    return (len(jobs), len(rows) - failed, failed, len(missing)), missing
+
+
+def inside(a):
+    """One part, in a process whose environment is the table's."""
+    import mujoco
+    import numpy
+
+    from tools.compare import plan
+    from tools.compare.sizes import body as body_name
+    part, stage = a.part, a.stage
+    wrong = check.environment(part) + check.program() + check.rules(table.split(part)[0])
+    methods = methods_for(part, a.methods.split(',') if a.methods else None)
+    wrong += check.networks(methods)
+    need(not wrong, 'nothing was run: ' + check.said(wrong))
+    commit, table_sum = check.git('rev-parse', 'HEAD'), check.sha(table.__file__)
+    people = people_for(stage, a.people)
+    if stage != 'check':
+        need(not a.methods and not a.starts, 'the plan says which methods run, not the command line')
+        need(not table.WAITS, 'repairs that are not merged yet: %s' % table.WAITS)
+        need(not table.OPEN, 'the plan leaves open: ' + ' | '.join(table.OPEN))
+        allowed(go_ahead(), stage, commit, table_sum)
+    jobs = planned(part, methods, people)
+    made = dict(part=part, stage=stage, commit=commit, machine='%s, %s' % (platform.node(), platform.machine()), mujoco=mujoco.__version__, numpy=numpy.__version__, table=table_sum, methods=list(methods), people='%d-%d' % (people[0], people[-1]),
+                files={f: table.FILES[f] for f in filter(None, map(check.network, methods))}, starts=a.starts, switches={k: v for k, v in table.switches(part).items() if v is not None}, body=body_name(), time=time.strftime('%Y-%m-%d %H:%M:%S %z'))
+    os.makedirs(a.out, exist_ok=True)
+    out = os.path.join(a.out, '%s_%s%s.csv' % (stage, part.replace(', ', '_').replace(' ', '_'), '_starts' if a.starts else ''))
+    lock, note, rows = plan.alone(out), out + '.txt', []                     # noqa: F841  (held until the end)
+    before = json.load(open(note)) if os.path.exists(note) else []
+    if os.path.exists(out):
+        other = [k for b in before for k in SAME if b.get(k) != made[k]]
+        need(before and not other, 'the rows in %s were made with another %s' % (out, ', '.join(sorted(set(other))) or 'program: they have no note'))
+        rows = plan.rows_of(out)
+        plan.check([key_of(r) for r in rows], jobs, False)
+        with open(out, 'rb+') as f:                                         # a line that was cut off is not a row
+            f.truncate(f.read().rfind(b'\n') + 1)
+    plan.write_note(note, [*before, dict(made, rows_before=len(rows))])
+    have, stop = {key_of(r) for r in rows}, ''
+    work = [(part, methods[k[0]], k[0], k[1], j, made, stage == 'check', a.starts) for k, j in jobs.items() if k not in have]
+    with open(out, 'a', newline='') as f, open(out[:-4] + '_read.jsonl', 'a') as g:
+        w = csv.DictWriter(f, fields())
+        if not f.tell():
+            w.writeheader()
+        for r in fresh(work, a.workers):
+            stop = r.get('stop', '')                                        # also when a worker was killed
+            if stop:
+                break
+            w.writerow(r['row'])
+            f.flush()
+            g.write(json.dumps(dict(method=r['row']['method'], person=r['row']['person'], cond=r['row']['cond'], items=r['items']), default=float) + '\n')
+            g.flush()
+            rows.append({k: str(v) for k, v in r['row'].items()})
+            print('%s  %d of %d  %s %s %s: %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), r['row']['person'], r['row']['cond'], r['row']['method'], r['row']['error'] or 'read, start %s' % r['row']['start_sum'] if a.starts else 'good at 10 N %s, 15 N %s, %s N %s' % (r['row']['good'], r['row']['good15'], r['row']['peak_n'], r['row']['error'])), flush=True)
+            odd = other_starts(rows)
+            if odd:
+                k, v = next(iter(odd.items()))
+                stop = 'person %s did not begin from the same state with every method: %s' % (' '.join(k), v)
+                break
+    (n, done, failed, gone), missing = count(rows, jobs)
+    print('%s: planned %d, finished %d, failed %d, missing %d' % (part, n, done, failed, gone))
+    print('starts: %d people or places, all the same for every method' % len({(r['person'], r['cond']) for r in rows if r['start_sum']}) if not other_starts(rows) else 'STARTS DIFFER')
+    late = sorted({x for r in rows for x in r['waiting'].split('; ') if x})
+    if late:
+        print('NOT THE PLAN\'S YET, waiting for a repair: ' + '; '.join(late))
+    if stop:
+        print('STOPPED: ' + stop)
+        return 3
+    if missing:
+        print('MISSING, first: %s. The same command goes on' % (missing[0],))
+        return 4
+    return 0
+
+
+def fresh(work, workers):
+    """The results of ``one``, every run in a new process. A worker that is killed ends the batch instead of waiting for ever."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures.process import BrokenProcessPool
+    with ProcessPoolExecutor(workers, mp_context=mp.get_context('spawn'), max_tasks_per_child=1) as pool:
+        futures = [pool.submit(one, w) for w in work]
+        try:
+            for f in as_completed(futures):
+                yield f.result()
+        except BrokenProcessPool:
+            yield dict(stop='a worker was killed from outside; nothing is lost, the same command goes on')
+        finally:
+            for f in futures:
+                f.cancel()
+            for p in list((pool._processes or {}).values()):                  # after a stop nobody needs the runs that are under way
+                p.terminate()
+
+
+def clean(part, environ=None):
+    """The environment of a part: the table's switches and nothing of the shell that a simulation could read."""
+    environ = os.environ if environ is None else environ
+    env = {k: environ[k] for k in KEEP if k in environ}
+    env.update({k: v for k, v in table.switches(part).items() if v is not None})
+    return dict(env, PYTHONPATH=ROOT, OMP_NUM_THREADS='1', PYTHONNOUSERSITE='1', PYTHONHASHSEED='0', PAPER1_INSIDE='1')
+
+
+def show():
+    print(table.PLAN)
+    for part in table.PARTS:
+        print('\n' + part)
+        for m, k in methods_for(part).items():
+            wrong = check.networks([m])
+            print('  %s  %s%s' % (k, m, '' if not wrong else '   <-- ' + check.said(wrong)))
+    print('\nwaiting for a repair: %s\nopen:' % (table.WAITS or 'nothing'))
+    for x in table.OPEN:
+        print('  - ' + x)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--stage', choices=('check', *table.BLOCKS), default='check')
+    a.add_argument('--part', action='append', help='one of: %s. More than once: one after the other. Left out: all ten' % '; '.join(table.PARTS))
+    a.add_argument('--people', help='only for a check')
+    a.add_argument('--methods', help='only for a check: letters, e.g. S,C')
+    a.add_argument('--starts', action='store_true', help='only for a check: every method up to its first order')
+    a.add_argument('--workers', type=int, default=1)
+    a.add_argument('--out', help='a folder')
+    a.add_argument('--list', action='store_true')
+    a = a.parse_args()
+    if a.list:
+        return show()
+    try:
+        need(a.out, '--out FOLDER')
+        parts = a.part or list(table.PARTS)
+        for p in parts:
+            table.split(p)
+        if os.environ.get('PAPER1_INSIDE') and len(parts) == 1:
+            a.part = parts[0]
+            return inside(a)
+        people_for(a.stage, a.people)                                       # before anything starts
+        for p in parts:
+            args = [sys.executable, '-W', 'ignore', '-m', 'tools.paper1.run', '--stage', a.stage, '--part', p, '--workers', str(a.workers), '--out', os.path.abspath(a.out)]
+            args += [x for k in ('people', 'methods') if getattr(a, k) for x in ('--' + k, getattr(a, k))] + ['--starts'] * a.starts
+            code = subprocess.run(args, env=clean(p), cwd=ROOT).returncode
+            if code:
+                return code                                                 # a value that is wrong stops everything after it too
+        return 0
+    except (Refused, NotThePlan) as x:
+        print('REFUSED: %s' % x)
+        return 2
+
+
+if __name__ == '__main__':
+    from tools.paper1 import run                                            # the workers find ``one`` by this module's name
+    sys.exit(run.main())
