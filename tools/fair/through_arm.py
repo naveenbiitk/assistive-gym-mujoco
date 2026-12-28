@@ -47,6 +47,9 @@ count.through, count.one = through, one
 if os.environ.get('ASSISTIVE_CLOTH_MESH', '1') not in ('', '1'):                # the sleeve on a finer mesh (card #518); the count sees the old points only
     from tools.sleeve_mesh import mesh
     mesh.install()
+if os.environ.get('ASSISTIVE_STOP'):                                             # a run ends when the method has asked for no move for so many seconds (card #518)
+    from tools.sleeve_mesh.run import stop_early
+    stop_early()
 
 if __name__ == '__main__':
     count.main()
