@@ -2,7 +2,7 @@
 
     python -m tools.finer_mesh.run --ways 'robot=1|rule=1|mesh=2' --kind real --people 557040-557079 --out rows.csv       # goes on where it stopped
 
-mesh: every triangle cut into so many times so many (1, the mesh of cards #425, #457, #492); firm: both ends of the cloth contacts' solimp (none: MuJoCo's usual 0.9 to 0.95); tol: the solver's tolerance (none: 1e-8); skin=arm: the contact of card #513, which gives way as measured arms do (draft PR 186; it wants half the step: fine=4); moist: the gown's friction on the person (none: 0.39; card #511).
+mesh: every triangle cut into so many times so many (1, the mesh of cards #425, #457, #492); firm: both ends of the cloth contacts' solimp (none: MuJoCo's usual 0.9 to 0.95); tol: the solver's tolerance (none: 1e-8); skin=arm: the contact of card #513, which gives way as measured arms do (draft PR 186; it wants half the step: fine=4); skin=shared: the same with card #518's repair (``tools/gown_final/shared.py``; its time constant is two physics steps, 0.005 s with fine=4, 0.01 s without); moist: the gown's friction on the person (none: 0.39; card #511).
 """
 import argparse
 import csv
