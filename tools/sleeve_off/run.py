@@ -58,8 +58,10 @@ def told_line(u):
 
 
 def rings(u):
-    """How many of the sleeve's rings still have the arm in them. This is what is counted; a method asks ``seems_on``."""
-    return _on(u, arm_line(u))
+    """How many of the sleeve's rings still have the arm in them. This is what is counted; a method asks ``seems_on``. In the paper's setup to the tip of this person's own hand, which reaches up to 16 mm
+    further than the usual one's (604000-604059) and turns with the wrist (card 531)."""
+    from tools.firm_contacts import crossing
+    return _on(u, crossing.Arm(u.sim.model).line(u.sim.data)[[4, 3, 2, 1, 0]] if crossing.wanted() else arm_line(u))
 
 
 def seems_on(u):
@@ -472,8 +474,9 @@ def put_on(u, person, watch=None):
 
 def ready(u, arm, person, row, watch=None):
     """From the scene's start to where the taking off begins: the sleeve goes on, the robot goes back, the person moves the arm. Returns the teacher; what happened stands in ``row``."""
-    from tools.dressing_path.ring import ring_up
+    from tools.dressing_path.ring import ring_up, up_the_arm
     from tools.dressing_path.teacher import bend, raised
+    from tools.firm_contacts import crossing
     from tools.sleeve_off.stand import Clear
     if getattr(u, 'stand', None):                                       # where the last person's robot stood
         u.stand.back()
@@ -495,7 +498,7 @@ def ready(u, arm, person, row, watch=None):
         if walked and k - begin >= 50:
             break
     s, e, w, _ = arm_line(u)
-    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(up_the_arm(u) if crossing.wanted() else ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
     if u.sleeve.CUFF_RADIUS != 0.075:                                   # card 522
         row['width'] = round(u.sleeve.CUFF_RADIUS / 0.075, 2)

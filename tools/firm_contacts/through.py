@@ -6,6 +6,9 @@ After every physics step: where on the line shoulder, elbow, wrist, finger tips 
 loses the arm at the finger tips. One that loses it further up for good has passed through the arm. ``left_at_cm``: the nine last places, cm from the finger tips, shoulder end first ('on': still on).
 ``through``: how many of the nine lost the arm more than 5 cm from the finger tips.
 
+These two look at the nine old rings only, and a ring that went off and on again keeps no trace. What counts in the paper's setup is ``crossed`` and its neighbours: every triangle, the whole run, this
+person's own hand (tools/firm_contacts/crossing.py, card 531); a success with a crossing is no success there. ``up_line``: ``up`` as it was measured before card 531.
+
 ``--task "sleeve on"``: the other way round. ``left_at_cm``: where a ring that has the arm in it at the end got it, at the first of the steps since when it has it; ``through``: more than 5 cm from the finger tips.
 """
 import argparse
@@ -22,10 +25,11 @@ from tools.compare import sleeve                                           # noq
 from tools.compare.others import jobs                                      # noqa: E402
 from tools.compare.run import LOCKED, jobs_of                                      # noqa: E402
 from tools.dressing_path.ring import through                               # noqa: E402
+from tools.firm_contacts import crossing                                   # noqa: E402
 from tools.firm_contacts.contact import METER, NAME, install               # noqa: E402
 
 install()
-FIELDS = ('contact', 'step', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'rings_left', 'peak_n', 'through', 'left_at_cm', 'sink_most_mm', 'start', 'error')
+FIELDS = ('contact', 'step', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'rings_left', 'peak_n', 'through', 'left_at_cm', 'sink_most_mm', 'start', 'error', *crossing.SEEN)
 FAR = 5.0
 
 
@@ -33,6 +37,8 @@ def one(job):
     from tools.compare import run as command
     from tools.sleeve_off import run as off
     task = os.environ['TASK']
+    if crossing.wanted():                                                  # before the places below are borrowed and given back
+        crossing.install()
     last, now, first, seen, ready, old, begin = {}, {}, {}, [], off.ready, METER.read, sleeve.start
 
     def read(sim):
