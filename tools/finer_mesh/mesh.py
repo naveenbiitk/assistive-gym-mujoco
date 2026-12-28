@@ -96,8 +96,9 @@ class FineGown(CottonGown):
 
 class Firm:
     """Goes before a gown: contacts of the cloth that give less, so that it doesn't sink into the arm. FIRM: both ends of solimp. SKIN: a kind of body of card #513 ('arm'), whose contact
-    (``tools/skin_contact/skin.py``) gives way as far as measured arms do, on every mesh; for the person only, not for the hoops' rods."""
-    FIRM, TOL, SKIN = 0.0, 0.0, ''
+    (``tools/skin_contact/skin.py``) gives way as far as measured arms do, on every mesh; for the person only, not for the hoops' rods. MOIST: the gown's friction in place of 0.39 (0.65: moist skin,
+    tools/moist_skin on card #415), not on the hoops' rods, which stay dry (card #511)."""
+    FIRM, TOL, SKIN, MOIST = 0.0, 0.0, '', 0.0
 
     def bind(self, sim):
         super().bind(sim)
@@ -110,6 +111,8 @@ class Firm:
             m = sim.model
             now = m.flex_solref[self.flex_id].copy(), m.flex_solimp[self.flex_id].copy(), m.flex_friction[self.flex_id].copy()
             like_skin(m, *BODIES[self.SKIN])
+            if self.MOIST:
+                m.flex_friction[self.flex_id, 0] = self.MOIST
             for g in (g for s in SIDES for g in self.geoms[s] if int(m.geom_bodyid[g]) in self.rods[s]):      # the person gives way like an arm; on the hoops' steel rods the cloth stays as it was: our cloth is 1 cm thick for contacts, and firm all round, the seam jams between the two rods
                 m.geom_priority[g], m.geom_solref[g], m.geom_solimp[g], m.geom_friction[g], m.geom_condim[g] = 2, *now, 3
             self.soft = sim.model.body_invweight0[self.vbody, 0].copy()
@@ -125,8 +128,9 @@ class Firm:
         self.as_skin(points)
 
 
-def gown_of(n, firm=0.0, tol=0.0, skin=''):
-    return type('Gown_%d_%g_%g_%s' % (n, firm, tol, skin), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm, TOL=tol, SKIN=skin))
+def gown_of(n, firm=0.0, tol=0.0, skin='', moist=0.0):
+    assert skin or not moist, 'moist skin only with the measured contact: that is where the rods are kept dry'
+    return type('Gown_%d_%g_%g_%s_%g' % (n, firm, tol, skin, moist), (Firm, CottonGown if n == 1 else FineGown), dict(MESH=n, FIRM=firm, TOL=tol, SKIN=skin, MOIST=moist))
 
 
 def opened(gown):
@@ -138,8 +142,8 @@ def opened(gown):
     return between(p, gown.of) if isinstance(gown, FineGown) else p
 
 
-def use(n, firm=0.0, tol=0.0, skin=''):
-    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) with contacts this firm (0: as they are), solved to this tolerance (0: MuJoCo's usual 1e-8), or with card #513's contact (skin)."""
+def use(n, firm=0.0, tol=0.0, skin='', moist=0.0):
+    """From here on ``tools.cotton_gown`` makes its gowns with every triangle cut into n * n (1: as it is) with contacts this firm (0: as they are), solved to this tolerance (0: MuJoCo's usual 1e-8), or with card #513's contact (skin), and this friction (moist, 0: 0.39)."""
     from tools.cotton_gown import dress, people
-    people.CottonGown = gown_of(n, firm, tol, skin)
+    people.CottonGown = gown_of(n, firm, tol, skin, moist)
     dress.opened = opened
