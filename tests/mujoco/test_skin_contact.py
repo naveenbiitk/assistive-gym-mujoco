@@ -34,3 +34,11 @@ def test_a_pressed_corner_has_its_stiffness_once():
     assert abs(stiffness(one, np.array([[0, 1, 2], [0, 2, 3], [0, 1, 2]]), k).sum() - 1000) < 1e-6          # a corner in three contacts
     line = np.array([[0.5, 0.5, 0.0]] * 3)
     np.testing.assert_allclose(stiffness(line, np.array([[0, 1, 9 % 4], [1, 2, 3], [2, 3, 0]]), k)[1], 1000)      # a side between two others: one contact for each point
+
+
+def test_a_straight_edge_across_an_arm_presses_as_by_hand_on_the_finer_mesh():
+    from tools.skin_contact import edge, spacing
+    by_hand = spacing.exact(10, 1000 * edge.ARM)
+    fine = [edge.edge('arm, shared', 2, 0.010, off) / by_hand for off in (-0.02, 0.0, 0.01)]
+    assert max(abs(x - 1) for x in fine) < 0.15, fine
+    assert edge.edge('arm', 1, 0.010, 0.0) / by_hand > 1.5                 # why card 518 changed both

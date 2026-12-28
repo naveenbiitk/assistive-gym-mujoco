@@ -1,7 +1,7 @@
 """How far apart may the points of a cloth's edge lie? A straight held edge pressed across a round arm, by hand, without MuJoCo (card 518).
 
 The arm gives way as measured, 100 N per metre of edge at 6 mm (skin.py). The edge touches the arm over a patch of 2 sqrt(2 R depth), 5 to 7 cm at 6 to 12 mm. Points further apart than that find the patch
-or miss it, by chance.
+or miss it, by chance. That is for points alone; MuJoCo also touches along the sides between them, see edge.py.
 
     python -m tools.skin_contact.spacing
 """
