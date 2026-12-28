@@ -123,7 +123,7 @@ def test_the_force_of_the_original_hold():
 
 def test_the_controllers_own_error_must_be_the_same_2_cm():
     from tools.classic.sleeves import error_of
-    from tools.thick_bodies.off import error_of as scripts
+    from tools.other_people.run import error_of as scripts
     e = error_of(612000)
     assert (e == scripts(612000)).all()
     check.Guard.same_error(e, e.copy())
