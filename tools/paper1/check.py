@@ -169,7 +169,7 @@ def grip_items(task, m, d, hand=None):
             ('grip: force at 1 mm, N', round(want_f, 3), round(sum(f), 3), bool(abs(sum(f) / want_f - 1) <= 0.1)), ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), bool(min(f) >= 0.9 * max(f) > 0))]
 
 
-def body_items(task, body, m, person, gender):
+def body_items(task, body, m, person, gender, times=1.0):
     from assistive_mujoco.envs import human_shape
     from assistive_mujoco.envs.human_params import _dims
     from tools.thick_bodies import sizes
@@ -185,13 +185,13 @@ def body_items(task, body, m, person, gender):
         out += [('body: arm as thick as the table says, m', round(want, 4), round(float(found), 4), close(want, found, 0.01)), ('body: chest as measured, m', round(chest, 4), round(float(m.geom('human/chest').size[0]), 4), close(chest, m.geom('human/chest').size[0], 0.01))]
     else:
         usual = _dims(gender, 1.0, 1.0)['upperarm'][0]
-        low, high = (1.0, 1.0) if task.startswith('sleeve') else (0.92, 1.12)
+        low, high = (times, times) if task.startswith('sleeve') else (0.92, 1.12)
         out.append(('body: usual arm, times the original', '%g to %g' % (low, high), round(float(found / usual), 4), low - 1e-3 <= found / usual <= high + 1e-3))
     return out
 
 
-def read(part, place, sim, person, gender, wrong, eye, every_step):
-    """[(item, wanted, found, good)] of a scene as it stands. ``wrong``, ``eye``: what the robot is told, minus what is, for the body and for the cloth's edge (None: this task has none)."""
+def read(part, place, sim, person, gender, wrong, eye, every_step, times=1.0):
+    """[(item, wanted, found, good)] of a scene as it stands. ``times``: the thickness of this kind of person in sleeve on (dressing_path/run.py: CONDS). ``wrong``, ``eye``: what the robot is told, minus what is, for the body and for the cloth's edge (None: this task has none)."""
     task, body = table.split(part)
     m, d, c = sim.model, sim.data, {k: table.of_place(v, place) for k, v in table.CLOTH[task].items()}
     out = []
@@ -256,7 +256,7 @@ def read(part, place, sim, person, gender, wrong, eye, every_step):
         want = table.WRIST[gender] * float(m.geom('human/%s_hand' % side).size[0]) / _dims(gender, 1.0, 1.0)['hand']
         found = waist(m, side)
         add('wrist: %s, m round' % side, round(want, 4), None if found is None else round(found, 4), close(want, found, 0.01))
-    out += body_items(task, body, m, person, gender)
+    out += body_items(task, body, m, person, gender, times)
     out += grip_items(task, m, d) if task != 'sleeve off' else []           # sleeve off: when the hand takes the cloth
     add('error of the body\'s place, m', table.WRONG, None if wrong is None else round(float(np.linalg.norm(wrong)), 9))
     if task in ('blanket', 'towel'):
@@ -310,12 +310,20 @@ class Guard:
         self.clear()
 
     def clear(self):
-        self.start = self.model = self.place = ''
+        self.start, self.model, self.place, self.times = '', '', '', 1.0
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
+
+    def begin(self, job, place):
+        """The next run."""
+        self.clear()
+        self.person, self.place = job[-1], place
+        if self.task == 'sleeve on':
+            from tools.dressing_path.run import CONDS
+            self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0
 
     def look(self, sim, gender, wrong, eye, every_step):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
-        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every)      # noqa: E731
+        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times)      # noqa: E731
         self.items = again()
         bad, later = judge(self.items, self.allow_waiting)
         self.later += later

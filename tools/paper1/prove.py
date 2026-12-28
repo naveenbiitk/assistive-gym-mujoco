@@ -159,9 +159,9 @@ def in_scene(part, person, place, rows):
         if at_hold or task != 'sleeve off':
             raise check.Enough()
     g = run.guard(part, True, False, then)
-    g.person, g.place = person, place
     m = table.METHODS[table.split(part)]['S'][0]
     job = run.planned(part, [m], [person])[m, place, str(person)]
+    g.begin(job, place)
     from tools.compare import run as command
     if task.startswith('sleeve'):
         os.environ['TASK'] = task

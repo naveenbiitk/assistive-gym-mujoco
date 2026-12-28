@@ -134,8 +134,7 @@ def one(work):
         if wrong:
             raise check.Mismatch(check.said(wrong))
         g = guard(part, allow_waiting, only_start)
-        g.clear()
-        g.person, g.place = job[-1], place
+        g.begin(job, place)
         extra = {}
         if task.startswith('sleeve'):
             from tools.compare import run as command
