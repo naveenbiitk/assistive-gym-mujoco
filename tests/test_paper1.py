@@ -171,6 +171,15 @@ def test_shares_are_whole_people_and_together_everybody(stage):
             run.share_of(people, wrong)
 
 
+def test_the_share_reaches_the_process_that_runs_the_part(monkeypatch):
+    from types import SimpleNamespace
+    seen = []
+    monkeypatch.delenv('PAPER1_INSIDE', raising=False)
+    monkeypatch.setattr(run.subprocess, 'run', lambda args, **k: seen.append(args) or SimpleNamespace(returncode=0))
+    monkeypatch.setattr(run.sys, 'argv', ['run', '--stage', 'final', '--part', 'bib, usual', '--share', '2/5', '--out', 'x'])
+    assert run.main() == 0 and seen[0][seen[0].index('--share') + 1] == '2/5'
+
+
 def test_shares_are_joined_or_refused():
     import copy
 

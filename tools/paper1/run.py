@@ -368,10 +368,10 @@ def main():
         if os.environ.get('PAPER1_INSIDE') and len(parts) == 1:
             a.part = parts[0]
             return inside(a)
-        people_for(a.stage, a.people)                                       # before anything starts
+        share_of(people_for(a.stage, a.people), a.share)                    # before anything starts
         for p in parts:
             args = [sys.executable, '-W', 'ignore', '-m', 'tools.paper1.run', '--stage', a.stage, '--part', p, '--workers', str(a.workers), '--out', os.path.abspath(a.out)]
-            args += [x for k in ('people', 'methods') if getattr(a, k) for x in ('--' + k, getattr(a, k))] + ['--starts'] * a.starts
+            args += [x for k in ('people', 'methods', 'share') if getattr(a, k) for x in ('--' + k, getattr(a, k))] + ['--starts'] * a.starts
             code = subprocess.run(args, env=clean(p), cwd=ROOT).returncode
             if code:
                 return code                                                 # a value that is wrong stops everything after it too
