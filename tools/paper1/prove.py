@@ -3,7 +3,7 @@
     python -m tools.paper1.prove --part "sleeve on, usual" --person 604000 --out FOLDER           # in a scene that is ready to run
     python -m tools.paper1.prove --switches --part "sleeve on, usual" --person 604000 --out FOLDER    # a switch of the table changed before the scene is compiled, one process each
 
-Exit code 1 if a change went unseen or if the unchanged scene is not the plan's (but for what waits for a repair: that is put right by hand first, then changed).
+Exit code 1 if a change went unseen or if the unchanged scene is not the plan's.
 """
 import argparse
 import csv
@@ -17,28 +17,6 @@ import numpy as np
 from tools.paper1 import check, run, table
 
 FIELDS = ('part', 'person', 'changed', 'to', 'must_be_seen_in', 'seen', 'seen_as')
-
-
-def put_right(g, sim):
-    """The hold on the sleeve as the plan wants it, so that a change of it can be seen by itself."""
-    m, d = sim.model, sim.data
-    want = table.GRIP[g.task]
-    if 'original' not in want or all(x[3] for x in check.grip_items(g.task, m, d, *([m.body('cloth/hand2').id] if g.task == 'sleeve off' else []))):
-        return
-    cloth, only = set(m.flex_vertbodyid[:m.flex_vertnum[0]].tolist()), m.body('cloth/hand2').id if g.task == 'sleeve off' else None
-    each = want['original'] * check.pull_at_1mm((want['hold']['solref'], 1.0), (*want['hold']['solimp'], want['hold']['width']), 1 / want['mass']) / want['points']
-    for e in held(m, d, only):
-        p = [int(x) for x in (m.eq_obj1id[e], m.eq_obj2id[e]) if x in cloth][0]
-        m.body_mass[p] = want['original'] * want['mass'] / want['points']
-        m.eq_solimp[e, :3] = 0.98, 0.98, 0.001
-        lo, hi = 1e-4, 1 - 1e-9
-        for _ in range(80):                                                # the impedance that gives this force
-            mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if check.pull_at_1mm(m.eq_solref[e], (mid, mid, 0.001), m.body_invweight0[p, 0]) < each else (lo, mid)
-        if lo > 0.9999:                                                    # MuJoCo goes no higher: then a shorter time
-            f = check.pull_at_1mm(m.eq_solref[e], (0.9999, 0.9999, 0.001), m.body_invweight0[p, 0])
-            m.eq_solref[e, 0] *= (f / each) ** 0.5
-        m.eq_solimp[e, :2] = min(lo, 0.9999)
 
 
 def held(m, d, only):
@@ -58,7 +36,7 @@ def changes(g, sim, wrong, eye, at_hold):
         e = held(m, d, only)
         number('one attachment let go', '', 'grip: ', d.eq_active, e[-1], False)
         number('one attachment ten times softer', '', 'grip: ', m.eq_solimp, (e[0], slice(0, 2)), 1 - 10 * (1 - m.eq_solimp[e[0], :2]))
-        if 'original' in table.GRIP[g.task]:
+        if 'attachments' not in table.GRIP[g.task]:
             p = [int(m.eq_obj1id[k]) for k in e]
             number('held points 2 % heavier', '', 'grip: mass', m.body_mass, p, m.body_mass[p] * 1.02)
             number('every attachment 12 % weaker', '', 'grip: force', m.eq_solref, (e, 0), m.eq_solref[e, 0] * np.where(m.eq_solref[e, 0] < 0, 0.88, 1.07))
@@ -91,6 +69,13 @@ def changes(g, sim, wrong, eye, at_hold):
     number('size of the cloth', '1 % larger', 'cloth: size', m.body_pos, cloth, m.body_pos[cloth] * 1.01)
     if m.ntendon:
         number('bending springs', '10 % stiffer', 'cloth: bending', m.tendon_stiffness, slice(None), m.tendon_stiffness * 1.1)
+    if g.u is not None:
+        h = g.u.human
+        if check.impairment(g.u)[0] == 'weakness':
+            j = h.joint_ids
+            number('the arm', 'half its range', 'person: impairment', m.jnt_range, j, m.jnt_range[j] * 0.5)
+        else:
+            number('the arm', 'half its strength', 'person: impairment', m.dof_frictionloss, h.dofadr, m.dof_frictionloss[h.dofadr] * 0.5)
     arm = m.geom('human/left_upperarm').id
     number('the upper arm lets cloth through', '', 'contact: every part', m.geom_contype, arm, m.geom_contype[arm] & ~check.BIT)
     low = m.geom_size[arm, 0]
@@ -138,9 +123,6 @@ def in_scene(part, person, place, rows):
 
     def then(g, sim, again, wrong, eye):
         at_hold = bool(g.grips)
-        first = keep(sim, wrong, eye)
-        if at_hold or task != 'sleeve off':
-            put_right(g, sim)
         base = [x for x in again() if not x[3]]
         rows.append(dict(part=part, person=person, changed='nothing' + (', the hand has the cloth' if at_hold else ''), to='', must_be_seen_in='nothing', seen=int(not base), seen_as=check.said(base)))
         back = keep(sim, wrong, eye)
@@ -155,13 +137,12 @@ def in_scene(part, person, place, rows):
                 back()
             hit = [x for x in bad if x[0].startswith(item)]
             rows.append(dict(part=part, person=person, changed=what, to=to, must_be_seen_in=item, seen=int(bool(hit)), seen_as=check.said(hit)))
-        first()
         if at_hold or task != 'sleeve off':
             raise check.Enough()
     g = run.guard(part, True, False, then)
     m = table.METHODS[table.split(part)]['S'][0]
     job = run.planned(part, [m], [person])[m, place, str(person)]
-    g.begin(job, place)
+    g.begin(job, place, 'S')
     from tools.compare import run as command
     if task.startswith('sleeve'):
         os.environ['TASK'] = task

@@ -81,8 +81,8 @@ def test_every_network_of_the_plan_has_a_checksum_and_a_changed_file_is_seen(tmp
     assert check.networks(['rl=%s|slow=0.03' % f], known)[0][2] == 'missing'
 
 
-def row(method, start='a', error='', person='1'):
-    return dict(method=method, cond='', person=person, part='bib, usual', start_sum=start, model_sum='m' if start else '', error=error)
+def row(method, start='a', error='', person='1', left_out=''):
+    return dict(method=method, cond='', person=person, part='bib, usual', start_sum=start, model_sum='m' if start else '', error=error, start=left_out, impairment='')
 
 
 def test_counting_and_starts():
@@ -92,6 +92,8 @@ def test_counting_and_starts():
     assert numbers == (6, 2, 1, 3) and missing == [('y', '', '2'), ('z', '', '1'), ('z', '', '2')]
     assert not run.other_starts(rows)
     assert run.other_starts([*rows, row('z', start='b')])
+    assert run.other_starts([row('x', left_out='no room to the chair'), row('y')])               # left out for one method and not for another
+    assert not run.other_starts([row('x', left_out='no room to the chair'), row('y', left_out='no room to the chair')])
     assert run.other_starts([row('x'), row('y', start='', error='InitialPoseError: none')])
     assert not run.other_starts([row('x', start='', error='InitialPoseError: none'), row('y', start='', error='InitialPoseError: none')])
 
@@ -108,19 +110,79 @@ def test_every_run_has_its_own_process_and_a_killed_one_is_seen():
     assert 'killed' in list(run.fresh(['killed'], 1, answer))[0]['stop']
 
 
-def test_what_waits_for_a_repair_goes_through_a_check_only():
+def test_what_waits_for_a_repair_goes_through_a_check_only(monkeypatch):
     items = [('grip: force at 1 mm, N', 3.75, 2.76, False), ('grip: points', 5, 3, False), ('step, s', 1, 1, True)]
     assert check.judge(items, False) == ([items[0], items[1]], [])
-    if table.WAITS:
-        assert check.judge(items, True) == ([items[1]], [items[0]])
-    mass = ('grip: mass of the held points, kg', 0.015, 0.025, False)                       # repaired: a wrong mass stops a check too
-    assert check.judge([mass], True) == ([mass], [])
+    assert table.WAITS == {} and check.judge(items, True) == ([items[0], items[1]], [])      # the grip is repaired and has its number: a wrong force stops a check too
+    monkeypatch.setattr(table, 'WAITS', {'grip: force': 'made up'})
+    assert check.judge(items, True) == ([items[1]], [items[0]])
 
 
-def test_the_force_of_the_original_hold():
-    """5 g, 0.98 to 0.99, 0.02 s: 1.25 N at 1 mm, three of them 3.75 N."""
-    assert check.pull_at_1mm((0.02, 1.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)
-    assert check.pull_at_1mm((-1 / 0.02 ** 2, -100.0), (0.98, 0.99, 0.001), 1 / 0.005) == pytest.approx(1.25, rel=0.01)      # the same hold in MuJoCo's direct form
+def test_the_methods_are_the_ones_of_the_plan():
+    """Section 4: the elbow-selected script on, the usual script off, the gentler one for US sizes, card 474's PPO and card 470's Diffusion Policy there. The strings of the reported rows (card 522)."""
+    S = {part: list(run.methods_for(part, 'S')) for part in table.PARTS}
+    assert S['sleeve on, usual'] == S['sleeve on, real'] == ['way, by the elbow'] and S['sleeve off, usual'] == ['script|slow=0.03']
+    assert S['sleeve off, real'] == ['script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10']
+    assert all(S['%s, %s' % (t, b)] == ['script, repaired'] for t in ('bib', 'blanket', 'towel') for b in ('usual', 'real'))
+    assert list(run.methods_for('sleeve off, real', 'P')) == ['rl=tools/compare/policies/sleeve_off_repaired_body_ppo%d.npz|slow=0.03' % k for k in range(3)]
+    assert all('card470/diffusion' in m for m in run.methods_for('sleeve off, real', 'D'))
+    assert table._C['card 458'] == {'sleeve on': '|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054', 'sleeve off': '|cuff=1|speed=0.02116|over=0.07058|high=0.2503'}
+    from tools.compare.others import split
+    from tools.sleeve_off.run import way_of
+    way = way_of(split('sleeve off', S['sleeve off, real'][0])[2])
+    assert way['ends'] == (4.0, 0.5, 1) and way['soft'] == 10 and way['slow'] == 0.03 and way['wrong'] == 0.02 and way['heel'] and way['grips'] == 0.05
+
+
+@pytest.mark.parametrize('name, value, on, off', [('HEALTHY', True, ('ASSISTIVE_ARM', 'healthy=1'), ('ASSISTIVE_ARM', '')), ('RING_OVER_THE_SHOULDER', True, ('ASSISTIVE_RINGS', 'end'), ('ASSISTIVE_RINGS', None))])
+def test_what_naveen_decides_is_one_line_and_off(monkeypatch, name, value, on, off):
+    assert getattr(table, name) is False and table.CONTROLLER == 'card 433' and len(table.OPEN) == 4
+    assert all(table.switches(p)[off[0]] == off[1] for p in table.PARTS)
+    monkeypatch.setattr(table, name, value)
+    assert {p for p in table.PARTS if table.switches(p)[on[0]] == on[1]} == {p for p in table.PARTS if p.startswith('sleeve' if name == 'HEALTHY' else 'sleeve off')}
+    assert table.healthy('sleeve off, real') and not table.healthy('bib, usual') and table.healthy('sleeve on, usual') == (name == 'HEALTHY')
+
+
+def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():
+    assert set(table.HOLD['top']) == set(table.HOLD['cuff']) == set(table.WIDTHS)
+    assert (table.HOLD['top'][1.0], table.HOLD['cuff'][1.0]) == (pytest.approx(2.763, abs=1e-3), pytest.approx(1.884, abs=1e-3))      # joined/hold.csv, the numbers that Codex decided on
+
+
+@pytest.mark.parametrize('letter, end, n, far, good', [
+    ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'cuff', 3, 0.14, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
+    ('P', 'top', 3, 0.085, True), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
+def test_what_each_method_can_take(letter, end, n, far, good):
+    assert all(x[3] for x in check.reach_items(letter, end, n, far)) == good
+
+
+@pytest.mark.parametrize('held, now, end, why', [((0.03, 0.015), (0.03, 0.015, 0.015), (0.03, 0.015), ''), ((0.0299, 0.2), (0.1, 0.1, 0.1), (0.1, 0.1), 'no room to the chair'), ((0.1, 0.1), (0.1, 0.1, 0.0149), (0.1, 0.1), 'no room to the trunk'),
+                                                 ((0.1, 0.1), (0.1, 0.1, 0.1), (0.02, 0.01), 'no room to the chair, no room to the trunk')])
+def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now, end, why):
+    from types import SimpleNamespace
+
+    from tools.sleeve_off import room
+    u = SimpleNamespace(asked_move=dict(elbow=-15))
+    monkeypatch.setattr(room, 'Gaps', lambda _: SimpleNamespace(at=lambda move: end if move else held, now=lambda: now))
+    monkeypatch.setattr(check, 'impairment', lambda _: ('limits', 0.5))
+    for m in run.methods_for('sleeve on, usual'):
+        g = check.Guard('sleeve on, usual')
+        g.start = 'a'
+        g.measure(u)
+        assert g.why == why and g.ill == 'limits 0.5'
+        if not why:
+            assert g.enough() is None
+            continue
+        with pytest.raises(check.LeftOut):
+            g.enough()
+
+        def one(job):
+            g.enough()
+        g.begin = lambda *a: None
+        monkeypatch.setattr(run, 'guard', lambda *a: g)
+        monkeypatch.setattr(check, 'program', lambda *a: [])
+        from tools.compare import run as command
+        monkeypatch.setattr(command, 'one', one)
+        r = run.one(('sleeve on, usual', 'S', m, '', ('Jaco', 'nominal', m, 611001), dict(commit='', machine='', body=''), True, False))['row']
+        assert (r['good'], r['good15'], r['start'], r['error']) == (0, 0, why, '')
 
 
 def test_the_early_check_of_a_job(tmp_path):

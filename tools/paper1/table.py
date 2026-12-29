@@ -15,12 +15,19 @@ LOCKED = ((500000, 500299), (620000, 620299))
 GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # made by hand after Codex's approval and Naveen's yes; nothing here writes it
 SENTENCE = 'All listed repairs passed. Approved for the final experiment.'
 
+# ---- Naveen decides these. Each is one line; a rehearsal and the final test do not start before its question is taken out of ``OPEN`` below.
+HEALTHY = False                                                           # True: only people without an impairment in sleeve on (both bodies) and in sleeve off on the usual body. Sleeve off on real sizes has always had only healthy people
+RING_OVER_THE_SHOULDER = False                                            # True: in the dressed start a ring on the upper arm's round end over the shoulder joint counts as on: eight more of the 60 used real-size people (612000-612059)
+CONTROLLER = 'card 433'                                                   # 'card 458': the simple controller on real sizes, both sleeves, with the numbers of the rows that the plan quotes
+# ----
+
 # Every switch that the code reads. None: not set at all. What stands in the shell never counts.
 COMMON = {
     'ASSISTIVE_FRICTION': 'true', 'ASSISTIVE_CLOTH_SKIN': 'arm, shared', 'ASSISTIVE_WRIST': 'measured',
     'ASSISTIVE_CLOTH_CONTACT': None, 'ASSISTIVE_BED': None, 'ASSISTIVE_AIR': None, 'ASSISTIVE_HANG': None, 'ASSISTIVE_CHAIR': None, 'ASSISTIVE_STAND': None, 'ASSISTIVE_ARMPIT': None, 'ASSISTIVE_PARTS': None,
     'ASSISTIVE_MORE': '', 'ASSISTIVE_WRONG': '', 'ASSISTIVE_ARM': '', 'ASSISTIVE_GIVES': '', 'ASSISTIVE_PLACE': None, 'ASSISTIVE_UNTIL': None,
-    'ASSISTIVE_STOP': None,                                               # whole runs; see OPEN
+    'ASSISTIVE_STOP': None,                                               # whole runs, decided on 28 December
+    'ASSISTIVE_RINGS': None,
     'ASSISTIVE_RL_SLOW': None, 'ASSISTIVE_RL_GENTLE': None, 'ASSISTIVE_RL_TASK': None, 'ASSISTIVE_RL_BEFORE': None,      # only read while a network is taught
     'FRICTION': None, 'STRETCH': None, 'STEP': None, 'TASK': None, 'WORKERS': None, 'WAIT': None, 'IN_BED': None, 'AS_IT_IS': None,
 }
@@ -52,25 +59,36 @@ CLOTH = {
 }
 CLOTH['sleeve off'] = CLOTH['sleeve on']
 MATTRESS = 1.0
-ROOM = dict(chair=0.030, trunk=0.015)                                       # m, the dressed arm at the start; written into every sleeve's row and counted, it stops nothing
+ROOM = dict(chair=0.030, trunk=0.015)                                       # m, at the start of both sleeves: who has less is left out for every method
+WIDTHS = (1.0, 1.15, 1.3, 1.45)                                             # of the sleeve, times the usual
 WRIST = {'male': 0.1759, 'female': 0.1548}                                # m round, times the hand's scale
-# The hand's hold. A sleeve: as the original did it, three points of 5 g; however many points hold now, together the same weight (1 %) and the same force at 1 mm (10 %), and each as strong as the next (10 %).
+# The hand's hold. The sleeve's was made on mesh 1: three points of 5 g side by side, or one point as between two finger tips. The finer mesh has the points between them too: five together, or one. However many there are,
+# together the same weight (1 %) and the same force with the hand 1 mm away (10 %), and each as strong as the next (10 %). The force is measured on mesh 1 with the same contact, width of the sleeve and place of the hold
+# (tools/skin_contact/hold.py; ~/research/data/card531/r2-start/grip/widths.csv): N of three points, one has a third of it.
+HOLD = {'top': {1.0: 2.76308, 1.15: 3.17747, 1.3: 3.59184, 1.45: 3.7129}, 'cuff': {1.0: 1.88392, 1.15: 2.16646, 1.3: 2.44898, 1.45: 2.73149}}
+POINTS = {3: 5, 1: 1}                                                     # of mesh 1: of the finer mesh
 GRIP = {
-    'sleeve on': dict(points=5, original=3, mass=0.005, hold=dict(solref=0.02, solimp=(0.98, 0.99), width=0.001)),
-    'sleeve off': dict(points=5, original=3, mass=0.005, hold=dict(solref=0.02, solimp=(0.98, 0.99), width=0.001)),      # each time the hand takes the sleeve
+    'sleeve on': dict(mass=0.005), 'sleeve off': dict(mass=0.005),        # each time the hand takes the sleeve
     'bib': dict(attachments=8, hold=dict(solref=0.015, solimp=(0.9, 0.95), width=0.001)), 'blanket': _SHEET, 'towel': _SHEET,
 }
+# What each method of sleeve off can take, as it is frozen: at which end how many points (of mesh 1), and how far the robot's hand may be from the middle one when it closes (m). The hand's own rules, read from the code:
+#   S  "ours|...|grips=0.05": first the shoulder end with 3 points, then the cuff with 3, or 1 when it has seen the wrist or the elbow tremble. Its fingers are 7 cm below and 4 cm beside the hand (at the shoulder end 7 cm
+#      below); they close on what is within 5 cm of that place. Real sizes: before the cuff also the cuff's side, 3 points, 7 cm beside the hand.
+#   C  the cuff, always 3 points, the same place between the fingers, within 5 cm. It never takes one point, also not of a trembling arm.
+#   P  either end, always 3 points, whatever is nearest to the hand itself, within 8.5 cm.
+#   B, D  either end, 3 points or 1 (the network says so), within 5 cm of a place that the network chooses anew every 0.1 s, up to 10 cm from the hand along each of the three axes.
+REACH = {'S': dict(top=(3,), cuff=(3, 1), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'C': dict(top=(), cuff=(3,), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
+         'B': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05), 'D': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05)}
 SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_start=0.40), 'bib': dict(covered=0.90), 'blanket': dict(covered=0.90), 'towel': dict(covered=0.90)}
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
-# The force: the original's three points hold with 3.75 N at 1 mm. With contact 'arm, shared' the hold is 2.76 N on both meshes, also after the repair (card-531-grip, 72a6f1d3), because MuJoCo's impedance stops at 0.9999.
-# Mass and equal forces are repaired and checked now; which force is the right one is a question for the check of the plan.
-WAITS = {'grip: force': 'card 531: the original\'s 3.75 N, or 2.76 N as today\'s mesh holds with this contact?'}
-# Questions that the plan leaves open. A rehearsal and the final test do not start while one stands here.
+WAITS = {}
+# Questions that only Naveen can answer. A rehearsal and the final test do not start while one stands here: set the line at the top of this file, then take the question out.
 OPEN = (
-    "C on real US sizes, sleeves: final_plan.json says 'follows, tuned for real sizes' with card 433's numbers in tools/real_sizes/numbers.py; the used-people rows that the plan quotes (0/57 and 52/57) used card 458's newer numbers, which are not in this branch.",
-    "PPO for sleeve off on real US sizes: the plan says 'repaired-body US PPO', read here as card 474's sleeve_off_repaired_body_ppo; final_plan.json still names card 446's sleeve_off_real_sizes_ppo.",
-    'Whole runs or the early stop after 2 s without a move (ASSISTIVE_STOP=2)? The plan does not say; its 34 hours for sleeve on were measured with the early stop.',
+    'Only healthy people in the sleeve tasks (HEALTHY)? Now: as they are drawn, a quarter each healthy, limits, weak, tremor; sleeve off on real sizes only healthy ones.',
+    'Is the ideal hand that puts the sleeve on before sleeve off accepted? It is in the program; the robot itself pressed up to 59 N.',
+    'The eight used real-size people with 8 of 9 rings by the strict count (RING_OVER_THE_SHOULDER)? Now: left out.',
+    "The simple controller's numbers for real sizes, sleeves (CONTROLLER)? Now card 433's (tools/real_sizes/numbers.py); the rows that the plan quotes (0/57 against our script's 52/57) used card 458's.",
 )
 
 _P = 'tools/compare/policies/'
@@ -80,12 +98,17 @@ def _three(kind, name, after='|slow=0.03'):
     return tuple('%s=%s%s%d.npz%s' % (kind, _P, name, k, after) for k in range(3))
 
 
+# The simple controller on real sizes. Card 458's numbers are written behind the name exactly as in the reported rows: ~/research/data/card522/off_shared.csv (0 of 57) and on_stop_shared_mesh2_bar.csv.
+_C = {'card 433': {'sleeve on': '', 'sleeve off': ''},
+      'card 458': {'sleeve on': '|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054', 'sleeve off': '|cuff=1|speed=0.02116|over=0.07058|high=0.2503'}}
+_REAL_C = {k: ('follows, tuned for real sizes%s|slow=0.03' % v,) for k, v in _C[CONTROLLER].items()}
+
 # S script, C tuned simple controller, P PPO, B plain copying, D Diffusion Policy
 METHODS = {
     ('sleeve on', 'usual'): dict(S=('way, by the elbow',), C=('follows|slow=0.03',), P=_three('rl', 'sleeve_on_ppo'), B=_three('copy', 'sleeve_on_copied'), D=_three('diffusion', 'sleeve_on_diffusion')),
-    ('sleeve on', 'real'): dict(S=('way, by the elbow',), C=('follows, tuned for real sizes|slow=0.03',), P=_three('rl', 'sleeve_on_repaired_body_ppo'), B=_three('copy', 'sleeve_on_real_sizes_copied'), D=_three('diffusion', 'sleeve_on_real_sizes_diffusion')),
+    ('sleeve on', 'real'): dict(S=('way, by the elbow',), C=_REAL_C['sleeve on'], P=_three('rl', 'sleeve_on_repaired_body_ppo'), B=_three('copy', 'sleeve_on_real_sizes_copied'), D=_three('diffusion', 'sleeve_on_real_sizes_diffusion')),
     ('sleeve off', 'usual'): dict(S=('script|slow=0.03',), C=('follows|slow=0.03',), P=_three('rl', 'sleeve_off_ppo'), B=_three('copy', 'sleeve_off_copied', '|slow=0.03|further=1'), D=_three('diffusion', 'sleeve_off_diffusion', '|slow=0.03|grips=1|further=1')),
-    ('sleeve off', 'real'): dict(S=('script, thick bodies|slow=0.03',), C=('follows, tuned for real sizes|slow=0.03',), P=_three('rl', 'sleeve_off_repaired_body_ppo'), B=_three('copy', 'sleeve_off_real_sizes_copied', '|slow=0.03|further=1'),
+    ('sleeve off', 'real'): dict(S=('script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10',), C=_REAL_C['sleeve off'], P=_three('rl', 'sleeve_off_repaired_body_ppo'), B=_three('copy', 'sleeve_off_real_sizes_copied', '|slow=0.03|further=1'),
                                  D=tuple('diffusion=~/research/data/card470/diffusion%d.npz|slow=0.03|grips=1|further=1' % k for k in range(3))),
     ('bib', 'usual'): dict(S=('script, repaired',), C=('follows',)), ('bib', 'real'): dict(S=('script, repaired',), C=('follows',)),
     ('blanket', 'usual'): dict(S=('script, repaired',), C=('follows, looks',)), ('blanket', 'real'): dict(S=('script, repaired',), C=('follows, looks, tuned for real sizes',)),
@@ -144,7 +167,17 @@ def split(part):
 def switches(part):
     """Every switch of this part; None is one that must not be set."""
     task, body = split(part)
-    return {**COMMON, **SWITCHES[task], **BODIES[body], **ONLY.get((task, body), {})}
+    out = {**COMMON, **SWITCHES[task], **BODIES[body], **ONLY.get((task, body), {})}
+    if HEALTHY and task.startswith('sleeve'):
+        out['ASSISTIVE_ARM'] = 'healthy=1'
+    if RING_OVER_THE_SHOULDER and task == 'sleeve off':
+        out['ASSISTIVE_RINGS'] = 'end'
+    return out
+
+
+def healthy(part):
+    """Must everybody in this part be without an impairment? Sleeve off on real sizes: tools/thick_bodies/off.py has 'healthy=1' since card 418."""
+    return part == 'sleeve off, real' or HEALTHY and part.startswith('sleeve')
 
 
 def of_place(v, place):

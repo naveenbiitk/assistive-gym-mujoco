@@ -22,7 +22,7 @@ from tools.compare.plan import NotThePlan
 from tools.paper1 import check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'impairment', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
 
@@ -135,7 +135,7 @@ def one(work):
             raise check.Mismatch(check.said(wrong))
         g = guard(part, allow_waiting, only_start)
         pace.watch(part, job[-1], place)
-        g.begin(job, place)
+        g.begin(job, place, letter)
         extra = {}
         if task.startswith('sleeve'):
             from tools.compare import run as command
@@ -155,12 +155,14 @@ def one(work):
         else:
             from tools.skin_contact import run as skins
             r = skins.one(job)
-    except check.Enough:
-        r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else place, person=job[-1], good=0, good15=0, error='')
+    except (check.Enough, check.LeftOut) as x:                               # LeftOut: the start is not the plan's; it goes by the start alone, so no method runs with this person
+        r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else job[2] if task == 'sleeve off' else place, person=job[-1], good=0, good15=0, error='', start=str(x) or g.why)
     except check.Mismatch as x:
         return dict(stop='%s, person %s, %s%s: %s' % (part, job[-1], method, ', ' + place if place else '', x))
     if not g.start and not r.get('error'):
         return dict(stop='%s, person %s, %s: the run went past the check without being read' % (part, job[-1], method))
+    if g.why and not r.get('start') and not r.get('error'):
+        return dict(stop='%s, person %s, %s: the method ran although the start has: %s' % (part, job[-1], method, g.why))
     if g.start and not only_start and not r.get('error') and float(r.get('cloth_n') or 0) > 0 and not g.shared:
         return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
     if task == 'sleeve off' and letter == 'C' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
@@ -170,7 +172,7 @@ def one(work):
         if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:
             return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
     r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, room_mm=g.room, start_sum=g.start, model_sum=g.model, checked=len(g.items),
-             waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, commit=made['commit'], machine=made['machine'])
+             waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, grips_how='; '.join(g.how), impairment=g.ill, commit=made['commit'], machine=made['machine'])
     return dict(row={k: r.get(k, '') for k in fields()}, items=[list(x) for x in g.items])
 
 
@@ -179,7 +181,7 @@ def other_starts(rows):
     starts = {}
     for r in rows:
         if r['start_sum'] or 'InitialPose' in r['error']:                    # a method that crashed before the start says nothing here; it is a failed row
-            starts.setdefault((str(r['person']), r['cond'] if r['part'].startswith('towel') else ''), {}).setdefault((r['start_sum'], r['model_sum']), []).append(r['method'])
+            starts.setdefault((str(r['person']), r['cond'] if r['part'].startswith('towel') else ''), {}).setdefault((r['start_sum'], r['model_sum'], r['start'], r['impairment']), []).append(r['method'])
     return {k: v for k, v in starts.items() if len(v) > 1}
 
 
@@ -252,11 +254,11 @@ def inside(a):
     late = sorted({x for r in rows for x in r['waiting'].split('; ') if x})
     if late:
         print('NOT THE PLAN\'S YET, waiting for a repair: ' + '; '.join(late))
-    tight = {r['person'] for r in rows if r['room_mm'] and any(float(x) < 1000 * k for x, k in zip(r['room_mm'].split(), (table.ROOM['chair'], table.ROOM['trunk'])))}
     if part.startswith('sleeve'):
-        print('starts with less room than %.0f mm to the chair or %.0f mm to the trunk: %d of %d people %s' % (1000 * table.ROOM['chair'], 1000 * table.ROOM['trunk'], len(tight), len({r['person'] for r in rows if r['room_mm']}), ' '.join(sorted(tight)[:10])))
-        off = {r['person'] for r in rows if r['start']}
-        print('left out, the sleeve was not on at the start: %d people %s' % (len(off), ' '.join(sorted(off)[:10])))
+        off, all_ = {r['person']: r['start'] for r in rows if r['start']}, {r['person'] for r in rows}
+        print('left out for every method, the start is not the plan\'s: %d of %d people%s' % (len(off), len(all_), ''.join('\n  %s: %s' % x for x in sorted(off.items()))))
+        kinds = {r['person']: r['impairment'].split(' ')[0] for r in rows if r['impairment']}
+        print('impairments: ' + ', '.join('%s %d' % (k, list(kinds.values()).count(k)) for k in sorted(set(kinds.values()))))
     if stop:
         print('STOPPED: ' + stop)
         return 3

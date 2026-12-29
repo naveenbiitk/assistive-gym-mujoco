@@ -24,6 +24,10 @@ class Enough(BaseException):
     """Only the start was asked for."""
 
 
+class LeftOut(BaseException):
+    """This person's start is not the plan's: no method runs, whichever it is."""
+
+
 # ---------------------------------------------------------------- before any scene
 def git(*x):
     return subprocess.run(('git', *x), capture_output=True, text=True, check=True).stdout.strip()
@@ -63,6 +67,7 @@ def rules(task):
     from tools.blanket_cover import run as blanket
     from tools.classic import beds, sleeves
     from tools.compare import sleeve
+    from tools.sleeve_off import room
     from tools.sleeve_off import run as off
     from tools.towel import run as towel
     from tools.tuned_script import run as script
@@ -75,9 +80,15 @@ def rules(task):
         r = dict(error='', rings_left=0, off_n=10.0)
         got['sleeve off: scored'] = [True, False, False], [off.good(r), off.good(dict(r, rings_left=1)), off.good(dict(r, off_n=10.01))]
         k = table.SCORE['sleeve off']['on_at_start']
+        from tools.classic import sleeves as simple
+        from tools.compare import copying_off, others, rl_off
+        got['sleeve off: how near an edge has to be, m (S, C, P, B and D, and how far those two put their fingers)'] = (0.05, 0.05, 0.085, 0.05, 0.1), (off.way_of(others.OFF)['grips'], simple.GRIPS, rl_off.REACH, copying_off.REACH, copying_off.FAR_AWAY)
         got['sleeve off: on at the start'] = [True, False], [off.was_on(dict(up_moved=k)), off.was_on(dict(up_moved=k - 0.001))]
     if task in ('bib', 'blanket', 'towel'):
         got[task + ': share covered'] = table.SCORE[task]['covered'], share(dict(bib=bib, blanket=blanket, towel=towel)[task].good)
+    if task.startswith('sleeve'):
+        got['sleeve: widths, times the usual'] = table.WIDTHS, script.SIZES
+        got['sleeve: room at the start, m'] = (table.ROOM['chair'], table.ROOM['trunk']), (room.CHAIR, room.TRUNK)
     got['error of the body\'s place, m'] = [table.WRONG] * 4, [sleeve.WRONG, script.WRONG, beds.WRONG, sleeves.WRONG]
     return [(k, want, found) for k, (want, found) in got.items() if want != found]
 
@@ -156,18 +167,61 @@ def ties(m, d, only=None):
     return out
 
 
-def grip_items(task, m, d, hand=None):
-    """The hold on the cloth: [(item, wanted, found, good)]."""
+def grip_items(task, m, d, hand=None, took=None, wide=1.0):
+    """The hold on the cloth: [(item, wanted, found, good)]. ``took``, sleeve off: (which end, how many points of mesh 1, the sleeve's width) of this grip; sleeve on: the shoulder end by three points, ``wide`` as the sleeve."""
     g = table.GRIP[task]
-    T, imp = (g['hold']['solref'], 1.0), (*g['hold']['solimp'], g['hold']['width'])
     held = ties(m, d, hand)
     if 'attachments' in g:
+        T, imp = (g['hold']['solref'], 1.0), (*g['hold']['solimp'], g['hold']['width'])
         worst = max((abs(f / pull_at_1mm(T, imp, plain) - 1) for _, _, f, plain in held), default=9.0)
         return [('grip: attachments', g['attachments'], len(held), len(held) == g['attachments']), ('grip: force at 1 mm against the original, largest difference', '0 +- 0.1', round(worst, 3), worst <= 0.1)]
-    kg, f = sum(x[1] for x in held), [x[2] for x in held] or [0.0]
-    want_kg, want_f = g['original'] * g['mass'], g['original'] * pull_at_1mm(T, imp, 1 / g['mass'])
-    return [('grip: points', g['points'], len(held), len(held) == g['points']), ('grip: mass of the held points, kg', want_kg, round(kg, 6), abs(kg / want_kg - 1) <= 0.01),
-            ('grip: force at 1 mm, N', round(want_f, 3), round(sum(f), 3), bool(abs(sum(f) / want_f - 1) <= 0.1)), ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), bool(min(f) >= 0.9 * max(f) > 0))]
+    end, n, wide = took or ('top', 3, wide)
+    kg, f, reference = sum(x[1] for x in held), [x[2] for x in held] or [0.0], table.HOLD[end].get(wide)
+    want_kg, want_f, points = n * g['mass'], n / 3 * reference if reference else None, table.POINTS.get(n)
+    return [('grip: points', points, len(held), len(held) == points), ('grip: mass of the held points, kg', want_kg, round(kg, 6), abs(kg / want_kg - 1) <= 0.01),
+            ('grip: force at 1 mm, N (%s, sleeve %s times the usual)' % (end, wide), want_f and round(want_f, 3), round(sum(f), 3), want_f is not None and bool(abs(sum(f) / want_f - 1) <= 0.1)),
+            ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), bool(min(f) >= 0.9 * max(f) > 0))]
+
+
+def reach_items(letter, end, n, far):
+    """Is this a grip that the method (its letter) can take as it is frozen? ``far``: from the robot's hand to the middle one of the ``n`` points, m."""
+    r = table.REACH[letter]
+    return [('grip: points that %s takes at the %s' % (letter, end), ' or '.join(map(str, r[end])) or 'none', n, n in r[end]), ('grip: how far from the hand, m', '<= %.3f' % r['far'], round(far, 4), far <= r['far'] + 1e-9)]
+
+
+def fits(m, body):
+    """How many times as wide as the usual one this person's sleeve has to be."""
+    if body != 'real':
+        return 1.0
+    arm = max(float(m.geom('human/left_' + x).size[0]) for x in ('upperarm', 'forearm', 'hand'))
+    return next((k for k in table.WIDTHS if k * table.CLOTH['sleeve on']['size'][2] - arm >= 0.02), table.WIDTHS[-1])
+
+
+def impairment(u):
+    """(kind, how much) of the person who sits there, from the compiled scene and what drives the arm, not from the name it goes by: how wide the joints' ranges are against the full ones, the force that holds
+    the arm against a healthy one's, the shaking (degrees)."""
+    from assistive_mujoco.envs.agents.human import HUMAN_REACTIVE_FORCE
+    h, m = u.human, u.sim.model
+    full, now = np.ptp(h.poser.live_range, axis=1), np.ptp(m.jnt_range[h.joint_ids], axis=1)
+    some = np.asarray(h.poser.live_scaled, bool) & (full > 0)
+    limits, strength = float((now[some] / full[some]).min()), float(m.dof_frictionloss[h.dofadr].min()) / (HUMAN_REACTIVE_FORCE * u.BULLET_SUBSTEPS)
+    shakes = float(np.degrees(np.abs(h.tremors).max())) if u.impairment == 'tremor' else 0.0
+    found = [x for x in (('tremor', shakes, shakes > 0), ('limits', limits, limits < 1 - 1e-9), ('weakness', strength, strength < 1 - 1e-9)) if x[2]]
+    return ('none', 1.0) if not found else found[0][:2] if len(found) == 1 else ('more than one', 0.0)
+
+
+def drawn(person):
+    """The impairment that this number is drawn with: the first three draws of ``env._sample_human``."""
+    from gymnasium.utils import seeding
+    r = seeding.np_random(person)[0]
+    r.uniform(0.025, 0.5), r.choice(['male', 'female'])
+    return str(r.choice(['none', 'limits', 'weakness', 'tremor']))
+
+
+def person_items(part, person, u):
+    kind = impairment(u)[0]
+    want = 'none' if table.healthy(part) else drawn(person)
+    return [('person: impairment', want, kind, kind == want), ('person: impairment, by its name', want, u.impairment, u.impairment == want)]
 
 
 def body_items(task, body, m, person, gender, times=1.0):
@@ -218,10 +272,8 @@ def read(part, place, sim, person, gender, wrong, eye, every_step, times=1.0):
     add('cloth: kg per m2', round(c['density'], 5), round(density, 5), close(c['density'], density, 0.01))
     if sleeve:
         R = [np.linalg.norm((X[k:k + 12] - X[k:k + 12].mean(axis=0)), axis=1).mean() for k in (0, 96)]
-        from tools.tuned_script.run import SIZES
-        arm = max(float(m.geom('human/left_' + x).size[0]) for x in ('upperarm', 'forearm', 'hand'))
-        fits = next((k for k in SIZES if k * c['size'][2] - arm >= 0.02), SIZES[-1]) if body == 'real' else 1.0
-        want = (c['size'][0], fits * c['size'][1], fits * c['size'][2])
+        wide = fits(m, body)
+        want = (c['size'][0], wide * c['size'][1], wide * c['size'][2])
         size = (float(np.ptp(X[:old, 1])), float(R[0]), float(R[1]))
     else:
         want, size = c['size'], (float(np.ptp(X[:, 0])), float(np.ptp(X[:, 1:], axis=0).max()))         # the bib is cut standing
@@ -258,7 +310,7 @@ def read(part, place, sim, person, gender, wrong, eye, every_step, times=1.0):
         found = waist(m, side)
         add('wrist: %s, m round' % side, round(want, 4), None if found is None else round(found, 4), close(want, found, 0.01))
     out += body_items(task, body, m, person, gender, times)
-    out += grip_items(task, m, d) if task != 'sleeve off' else []           # sleeve off: when the hand takes the cloth
+    out += grip_items(task, m, d, wide=wide if sleeve else 1.0) if task != 'sleeve off' else []           # sleeve off: when the hand takes the cloth
     add('error of the body\'s place, m', table.WRONG, None if wrong is None else round(float(np.linalg.norm(wrong)), 9))
     if task in ('blanket', 'towel'):
         add('error of the edge, m', table.SEES, None if eye is None else round(float(np.linalg.norm(eye)), 9))
@@ -312,12 +364,13 @@ class Guard:
 
     def clear(self):
         self.own_seen = False
-        self.start, self.model, self.place, self.room, self.times = '', '', '', '', 1.0
+        self.start, self.model, self.place, self.room, self.times, self.letter, self.why, self.lacks, self.ill, self.how = '', '', '', '', 1.0, '', '', '', '', []
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
 
-    def begin(self, job, place):
-        """The next run."""
+    def begin(self, job, place, letter):
+        """The next run, of the method with this letter."""
         self.clear()
+        self.letter = letter
         self.person, self.place, self.own = job[-1], place, None
         self.simple = job[-2].startswith('follows')
         if self.task == 'sleeve on':
@@ -325,13 +378,31 @@ class Guard:
             self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0
 
     def measure(self, u):
-        """How much room the arm has at the start (mm): to the wheelchair, and from the sleeve's part of the upper arm to the trunk."""
+        """How much room the arm has at the start (mm): to the wheelchair, and from the sleeve's part of the upper arm to the trunk, where it is held, a trembling arm at the worst end of its swing, and where it really is; and whether
+        that is enough by the plan. In sleeve on also at the end of the person's own movement."""
         from tools.sleeve_off.room import Gaps
-        self.room = ' '.join('%.1f' % (1000 * x) for x in Gaps(u).at({}))
+        gaps = Gaps(u)
+        held, now = gaps.at({}), gaps.now()
+        self.room = ' '.join('%.1f' % (1000 * x) for x in held)
+        chair, trunk = min(held[0], now[0]), min(held[1], *now[1:])
+        moves = (getattr(u, 'moves_to', None) or getattr(u, 'asked_move', None)) if self.task == 'sleeve on' else None
+        if moves:
+            end = gaps.at(moves)
+            chair, trunk = min(chair, end[0]), min(trunk, end[1])
+        self.why = ', '.join(w for w, bad in (('no room to the chair', not chair >= table.ROOM['chair']), ('no room to the trunk', not trunk >= table.ROOM['trunk'])) if bad)
+        kind, much = impairment(u)
+        self.ill = 'none' if kind == 'none' else '%s %.4g' % (kind, much)
 
-    def look(self, sim, gender, wrong, eye, every_step):
+    def enough(self):
+        """After the start has been read and summed up."""
+        if self.only_start:
+            raise Enough()
+        if self.why:
+            raise LeftOut(self.why)
+
+    def look(self, sim, gender, wrong, eye, every_step, u=None):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
-        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times)      # noqa: E731
+        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times) + (person_items(self.part, self.person, u) if u is not None else [])      # noqa: E731
         self.items = again()
         bad, later = judge(self.items, self.allow_waiting)
         self.later += later
@@ -339,16 +410,20 @@ class Guard:
             raise Mismatch(said(bad))
         if self.then:
             self.then(self, sim, again, wrong, eye)
-        if self.only_start and self.task != 'sleeve off':
-            raise Enough()
+        self.enough()
 
-    def hold(self, sleeve, points):
-        """Sleeve off: the hand has just taken the cloth."""
+    def hold(self, sleeve, points, gripper):
+        """Sleeve off: the hand has just taken the cloth. ``points``: those of mesh 1, side by side; ``gripper``: where the robot's hand is."""
         if not points:
             return
         self.grips += 1
-        again = lambda every=None: grip_items(self.task, sleeve.sim.model, sleeve.sim.data, sleeve.sim.model.body(sleeve.n('hand2')).id)      # noqa: E731
+        m, d = sleeve.sim.model, sleeve.sim.data
+        ends, middle = {'top' if k < sleeve.N_AROUND else 'cuff' for k in points}, points[len(points) // 2]
+        end = ends.pop() if len(ends) == 1 else 'top'
+        took, far = (end, len(points), fits(m, self.body)), float(np.linalg.norm(sleeve.positions()[middle] - gripper))
+        again = lambda every=None: grip_items(self.task, m, d, m.body(sleeve.n('hand2')).id, took) + reach_items(self.letter, end, len(points), far)      # noqa: E731
         items = again()
+        self.how.append('%s, %d of %d points, %s N, %.0f mm' % (end, len(points), items[0][2], items[2][2], 1000 * far))
         if self.then:
             self.then(self, sleeve.sim, again, None, None)
         self.items = [x for x in self.items if not x[0].startswith('grip')] + items
@@ -377,8 +452,9 @@ class Guard:
             method = sleeve.method
 
             def begin(name, u, way, person, *a):
+                self.u = u
                 self.measure(u)
-                self.look(u.sim, u.gender, u.told_wrong, None, u.EVERY_PHYSICS_STEP)
+                self.look(u.sim, u.gender, u.told_wrong, None, u.EVERY_PHYSICS_STEP, u)
                 return method(name, u, way, person, *a)
             sleeve.method = begin
         elif self.task == 'sleeve off':
@@ -395,9 +471,11 @@ class Guard:
             sleeves.Arm.__init__ = carries
             ready, begins, hold = off.ready, TwoGripSleeve.begins, TwoGripSleeve.hold
 
-            def then(u, *a, **k):
+            def then(u, arm, person, row, *a, **k):
                 self.u = u
-                return ready(u, *a, **k)
+                out = ready(u, arm, person, row, *a, **k)
+                self.lacks = row['start_why']                              # what the whole preparation lacks (tools/sleeve_off/room.py)
+                return out
 
             def look(s):
                 begins(s)
@@ -406,13 +484,12 @@ class Guard:
                 wrong = u.told_wrong
                 if wrong is None and self.simple:                          # real sizes: the scene tells nothing, the simple controller has the 2 cm by itself; ``carries`` holds it to this
                     wrong = self.own = sleeves.error_of(self.person)
-                self.look(s.sim, u.gender, wrong, None, u.EVERY_PHYSICS_STEP)
-                if self.only_start:
-                    raise Enough()
+                self.why = self.lacks or self.why
+                self.look(s.sim, u.gender, wrong, None, u.EVERY_PHYSICS_STEP, u)
 
             def held(s, points, gripper):
                 hold(s, points, gripper)
-                self.hold(s, points)
+                self.hold(s, points, gripper)
             off.ready, TwoGripSleeve.begins, TwoGripSleeve.hold = then, look, held
         else:
             from tools.bib_place.scene import Bib as Scene
