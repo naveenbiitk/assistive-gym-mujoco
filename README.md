@@ -138,8 +138,8 @@ Code and results so far: [PR 93](https://github.com/naveenbiitk/assistive-gym-mu
 Python 3.11 or newer, Linux. Everything runs on MuJoCo 4.2.0; results from before 22 December 2026 were made with 3.17.0.
 
 ```bash
-git clone https://github.com/naveenbiitk/assistive-gym.git
-cd assistive-gym
+git clone https://github.com/naveenbiitk/assistive-gym-mujoco.git
+cd assistive-gym-mujoco
 python3 -m venv .venv && source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[mujoco,train]"
@@ -272,6 +272,11 @@ python tools/env_sweep.py --out runs/sweep  # load, reset and step every env: AP
 The tests that compare with PyBullet need `pip install -e ".[pybullet]"` and are skipped without it.
 GitHub Actions runs `tests/mujoco` on Python 3.11 (with PyBullet, and `legacy/tests` too) and 3.12
 (without).
+
+## More processors: Google Colab
+
+[`tools/colab`](tools/colab/README.md) runs an experiment on Colab machines and brings the rows back. Two machines with 8 processors each
+run in parallel (checked on 28 December 2026); 98 % of 104 repeated sleeve runs gave the same answer as on the laptop.
 
 ## Layout
 
