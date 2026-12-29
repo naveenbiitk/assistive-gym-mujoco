@@ -13,13 +13,20 @@ ROWS = b'person,good\n1,1\n2,0\n'
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     """A made-up Colab. ``w.look``: what each look brings (an exception, or the machine's answer; the last one stays); ``w.files``: what each download brings."""
-    w = argparse.Namespace(did=[], look=[dict(rows=2, ended='0')], files=[ROWS], out=str(tmp_path / 'rows.part0'), clock=[0.0])
+    w = argparse.Namespace(did=[], look=[dict(rows=2, ended='0')], files=[ROWS], stops=[''], sessions='[n-0] x | Hardware: CPU', on=[], out=str(tmp_path / 'rows.part0'), clock=[0.0])
 
     def colab(*a, limit=0):
         w.did.append(a[0])
         if a[0] == 'download':
             with open(a[-1], 'wb') as f:
                 f.write(w.files.pop(0) if len(w.files) > 1 else w.files[0])
+        if a[0] == 'stop' and w.stops[0]:
+            raise RuntimeError(w.stops[0])
+        if a[0] == 'sessions':
+            w.did.pop()
+            if isinstance(w.sessions, Exception):
+                raise w.sessions
+            return w.sessions
         return 'READY'
 
     def vm(session, job, limit=0):
@@ -34,7 +41,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(run, 'vm', vm)
     monkeypatch.setattr(run.time, 'sleep', lambda s: w.clock.__setitem__(0, w.clock[0] + s))
     monkeypatch.setattr(run.time, 'time', lambda: w.clock[0])
-    w.go = lambda again=False: run.one(argparse.Namespace(name='n', commit='c', command=[], env=[], again=again, tries=1, high_mem=False, processor='AMD', hours=2, patience=30), 'n-0', '1-2', w.out)
+    w.go = lambda again=False: run.one(argparse.Namespace(name='n', commit='c', command=[], env=[], again=again, tries=1, high_mem=False, processor='AMD', hours=2, patience=30, on=w.on), 'n-0', '1-2', w.out)
     return w
 
 
@@ -79,3 +86,27 @@ def test_a_machine_that_never_began_is_stopped(world, monkeypatch):
 def test_a_command_that_had_not_begun_is_started_once(world):
     world.look = [dict(rows=0, ended='', none=True), dict(rows=2, ended='0')]
     assert world.go(again=True) == '' and world.did == ['look', 'start', 'look', 'download', 'stop']
+
+
+def test_rows_that_came_just_before_a_break_are_not_fetched_again(world):
+    with open(world.out, 'wb') as f:
+        f.write(ROWS)
+    assert world.go(again=True) == '' and world.did == ['stop'] and open(world.out, 'rb').read() == ROWS
+
+
+def test_a_machine_that_is_gone_is_said_at_once_and_nothing_is_started(world):
+    world.sessions = '[colab] No active sessions found on server.'
+    assert 'GONE' in world.go(again=True) and not world.did
+    world.sessions = RuntimeError('no list')                                # says nothing about the machine: go on looking for it
+    assert world.go(again=True) == '' and world.did[0] == 'look'
+
+
+def test_a_machine_that_cannot_be_stopped_is_reported(world, capsys):
+    world.stops = ['no']
+    assert world.go() == '' and world.on == ['n-0'] and world.did.count('stop') == 5 and 'STILL ON' in capsys.readouterr().out
+
+
+def test_the_rows_are_on_the_disk_before_the_machine_is_handed_back(world, monkeypatch):
+    monkeypatch.setattr(run.os, 'fsync', lambda f: world.did.append('fsync'))
+    world.go()
+    assert world.did[-4:] == ['download', 'fsync', 'fsync', 'stop']

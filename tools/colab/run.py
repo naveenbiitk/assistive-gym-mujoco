@@ -69,10 +69,49 @@ def machine(a, session, job):
         time.sleep(5)
 
 
+def saved(path, last):
+    """On the disk before anything else happens, and only then under its last name."""
+    with open(path, 'rb+') as f:
+        os.fsync(f.fileno())
+    os.replace(path, last)
+    folder = os.open(os.path.dirname(os.path.abspath(last)), os.O_RDONLY)
+    os.fsync(folder)
+    os.close(folder)
+
+
+def stop(session, times=5):
+    """Hands the machine back. '' or what is wrong: then it is still on."""
+    for i in range(times):
+        try:
+            say(session, colab('stop', '-s', session).strip().replace('\n', ' '))
+            return ''
+        except Exception as e:
+            why = str(e)[-300:]
+            if i < times - 1:
+                time.sleep(20)
+    return why
+
+
+def gone(session):
+    """Is there surely no machine of this name any more? A list that does not come says nothing."""
+    try:
+        there = colab('sessions')
+    except (RuntimeError, subprocess.TimeoutExpired):
+        return False
+    return '[%s]' % session not in there and ('No active sessions' in there or 'Hardware' in there)
+
+
 def one(a, session, people, out):
     """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
     t, begun, safe = time.time(), a.again, False                          # begun: there may be work on the machine; safe: all of it is here
     try:
+        if a.again and os.path.exists(out):                               # it gets this name only when all of it is on the disk
+            safe = True
+            say(session, 'the rows are here already')
+            return ''
+        if a.again and gone(session):
+            begun = False
+            raise RuntimeError('GONE: there is no machine of this name any more')
         job = dict(name=a.name, commit=a.commit, repo=REPO, people=people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
         if not a.again:
             machine(a, session, job)
@@ -115,7 +154,7 @@ def one(a, session, people, out):
                         raise
                     say(session, 'download, again: %s' % str(e)[:200])
                     time.sleep(30)
-            os.replace(out + '.new', out)
+            saved(out + '.new', out)
         safe = bool(seen['ended'])                                        # it has ended, and its rows, if there are any, are here
         if seen['ended'] != '0':
             raise RuntimeError('the command ended with %r: %s' % (seen['ended'] or 'the time limit', seen['log']))
@@ -127,11 +166,11 @@ def one(a, session, people, out):
     finally:
         if begun and not safe:
             say(session, 'KEPT: the machine stays on, its work is not here yet; the same command with --again fetches it')
-        else:
-            try:
-                say(session, colab('stop', '-s', session).strip().replace('\n', ' '))
-            except Exception as e:                                        # also after a refused machine, where there is nothing to stop
-                say(session, 'stop: %s; look with: colab sessions' % e)
+        elif not (a.again and gone(session)):
+            why = stop(session, 5 if begun else 2)
+            if why and not gone(session):                                 # after a refused machine there is nothing to stop
+                a.on.append(session)
+                say(session, 'STILL ON, look with: colab sessions: ' + why)
 
 
 def main():
@@ -154,20 +193,22 @@ def main():
         sys.exit(a.out + ' is there already')
     if len(a.commit) != 40 or not subprocess.run(['git', 'branch', '-r', '--contains', a.commit], capture_output=True, text=True, cwd=HERE).stdout.strip():
         sys.exit('the commit has to be a full sha that is on GitHub')
+    a.on = []
     parts = divide(a.people, a.machines)
     files = ['%s.part%d' % (a.out, i) for i in range(len(parts))]
     with ThreadPoolExecutor(len(parts)) as pool:
         bad = [e for e in pool.map(lambda i: one(a, '%s-%d' % (a.name, i), parts[i], files[i]), range(len(parts))) if e]
     rows = [r for f in files if os.path.exists(f) for r in csv.DictReader(open(f, newline=''))]
     if rows and not bad:
-        with open(a.out, 'w', newline='') as f:
+        with open(a.out + '.new', 'w', newline='') as f:
             w = csv.DictWriter(f, rows[0])
             w.writeheader()
             w.writerows(rows)
+        saved(a.out + '.new', a.out)
         for f in files:
             os.remove(f)
         print('%d rows in %s' % (len(rows), a.out))
-    return 1 if bad or not rows else 0
+    return 1 if bad or not rows else 5 if a.on else 0                         # 5: the rows are here, but a machine could not be stopped
 
 
 if __name__ == '__main__':
