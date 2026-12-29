@@ -42,9 +42,12 @@ elif job['do'] == 'start':
     # the shell writes the exit code when the command has ended
     subprocess.Popen(['bash', '-c', '"$@"; echo $? > %s/ended' % d, 'job'] + command, cwd=HOME, env=env, stdout=log, stderr=log, start_new_session=True)
     print('started', ' '.join(command))
+elif not os.path.isdir('/content/out/' + job['name']):                    # 'start' makes this folder first of all: without it the command has never begun
+    print('LOOK ' + json.dumps({'rows': 0, 'ended': '', 'none': True, 'log': ''}))
 else:
     d = '/content/out/' + job['name']
     rows = max(0, sum(1 for _ in open(d + '/rows.csv')) - 1) if os.path.exists(d + '/rows.csv') else 0
+    log = open(d + '/log.txt').read()[-1500:] if os.path.exists(d + '/log.txt') else ''
     ended = open(d + '/ended').read().strip() if os.path.exists(d + '/ended') else ''
     whole = hashlib.sha256(open(d + '/rows.csv', 'rb').read()).hexdigest() if ended and rows else ''
-    print('LOOK ' + json.dumps({'rows': rows, 'ended': ended, 'sha256': whole, 'log': open(d + '/log.txt').read()[-1500:]}))
+    print('LOOK ' + json.dumps({'rows': rows, 'ended': ended, 'sha256': whole, 'log': log}))

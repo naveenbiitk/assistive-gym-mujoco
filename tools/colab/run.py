@@ -91,6 +91,13 @@ def one(a, session, people, out):
                 if time.time() - heard > a.patience * 60:
                     raise RuntimeError('no answer from the machine for %.0f minutes: %s' % (a.patience, e))
                 continue
+            if seen.get('none'):                                          # the connection was lost just before the start: nothing has run, and 'start' refuses a second time
+                say(session, 'the command had not begun; it is started now')
+                try:
+                    vm(session, dict(job, do='start'))
+                except (RuntimeError, subprocess.TimeoutExpired) as e:
+                    say(session, 'start: %s' % str(e)[-200:])
+                continue
             if seen['rows'] != before:
                 before = seen['rows']
                 say(session, '%d rows after %.0f s' % (before, time.time() - t))
@@ -141,7 +148,7 @@ def main():
     a.add_argument('--tries', type=int, default=5, help='machines to look at before taking another kind of processor')
     a.add_argument('--hours', type=float, default=3, help='stop waiting for a machine that takes longer; it stays on')
     a.add_argument('--patience', type=float, default=30, help='minutes without an answer from a machine before it is given up')
-    a.add_argument('--again', action='store_true', help='make and start nothing: go on waiting for the machine of this --name and fetch its rows')
+    a.add_argument('--again', action='store_true', help='make nothing and start nothing twice: go on waiting for the machine of this --name and fetch its rows')
     a = argparse.Namespace(**vars(a.parse_args(argv[:argv.index('--')])), command=argv[argv.index('--') + 1:])
     if os.path.exists(a.out):
         sys.exit(a.out + ' is there already')

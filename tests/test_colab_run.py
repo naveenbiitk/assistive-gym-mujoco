@@ -74,3 +74,8 @@ def test_a_command_that_failed_leaves_no_machine_on(world):
 def test_a_machine_that_never_began_is_stopped(world, monkeypatch):
     monkeypatch.setattr(run, 'machine', lambda *a: (_ for _ in ()).throw(RuntimeError('no machine')))
     assert world.go() == 'no machine' and world.did == ['stop']
+
+
+def test_a_command_that_had_not_begun_is_started_once(world):
+    world.look = [dict(rows=0, ended='', none=True), dict(rows=2, ended='0')]
+    assert world.go(again=True) == '' and world.did == ['look', 'start', 'look', 'download', 'stop']
