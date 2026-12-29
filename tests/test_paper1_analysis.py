@@ -1,10 +1,12 @@
 """The paper's analysis on made-up rows: it finds what was put in, and refuses everything that is not the whole test."""
 import csv
 import json
+import math
 import os
 
 import pytest
 
+from tools.compare import sizes
 from tools.paper1 import analysis, check, run, table
 
 STAGE, COMMIT = 'rehearsal', 'a' * 40
@@ -13,7 +15,7 @@ STAGE, COMMIT = 'rehearsal', 'a' * 40
 def row(part, method, letter, place, person, good, peak, job):
     """One made-up run whose raw measurements say what its verdict says."""
     task = table.split(part)[0]
-    raw = dict(rings_end=9, up_moved=0.6, rest_s=2, start_mm='100 40 90', prep_n=3, off_cloth_n=peak, off_robot_n=0) if task == 'sleeve off' else dict(up_line=0.8) if task == 'sleeve on' else {}
+    raw = dict(rings_end=9, up_moved=0.6, rest_s=2, start_mm='100 40 90', prep_n=3, prep_last_n=2, off_cloth_n=peak, off_robot_n=0) if task == 'sleeve off' else dict(up_line=0.8) if task == 'sleeve on' else {}
     raw.update(crossed=0) if task.startswith('sleeve') else None
     raw.update(cover_min=0.95, target_min=0.95, face_max=0, neck_n=0, head_max=0, head_after=0, robot_person_n=0, robots_n=0, robot_chair_n=0, robot_bed_n=0, cloth_n=peak, rings_left=0, off_n=peak, magnet=2)
     if not good:
@@ -22,15 +24,19 @@ def row(part, method, letter, place, person, good, peak, job):
     robot, cond = job[:2] if task == 'sleeve on' else job[1:3] if task == 'sleeve off' else ('', place or 'as it comes')
     raw.update({'bib': dict(posture=cond), 'towel': dict(target=cond), 'sleeve off': dict(arm=cond, robot=robot, person=int(person))}.get(task, {}))
     r.update(body=analysis.body_of(part), sizes=table.split(part)[1], step=table.switches(part)['ASSISTIVE_STEP'], impairment='none' if task.startswith('sleeve') else '', cloth_n=peak, robot_n=0, checked=1, start_sum='s', room_mm='100 40' if task.startswith('sleeve') else '')
-    r.update(part=part, task=task, method=method, letter=letter, robot=robot, cond=cond, arm_mm=50 if task.startswith('sleeve') else '', prep_n=3 if task == 'sleeve off' else '', person=person, error='', start='', up=0.8 if good else 0.1, peak_n=peak, grips=1 if task == 'sleeve off' else '', crossed=0 if task.startswith('sleeve') else '',
+    r.update(part=part, task=task, method=method, letter=letter, robot=robot, cond=cond, arm_mm=50 if task.startswith('sleeve') else '', prep_n=3 if task == 'sleeve off' else '', prep_last_n=2 if task == 'sleeve off' else '', person=person, error='', start='', up=0.8 if good else 0.1, peak_n=peak, grips=1 if task == 'sleeve off' else '', crossed=0 if task.startswith('sleeve') else '',
              raw=json.dumps(raw), good=int(good and peak <= 10), good15=int(good and peak <= 15), commit=COMMIT, machine='one')
+    if part.endswith('real'):
+        r.update(gender='female', **sizes.about(int(person), 'female'))
+        r.update(arm_mm=round(10 * r['arm_cm'] / 2 / math.pi, 1) if task.startswith('sleeve') else '')
     return r
 
 
 def batch(folder, answer, change=lambda part, rows: rows, note=lambda part, n: n, read=lambda part, records: records):
     """All ten joined files. ``answer(part, letter, person)``: (finished, peak force)."""
     for part in table.PARTS:
-        rows = [row(part, m, run.methods_for(part)[m], place, p, *answer(part, run.methods_for(part)[m], int(p)), job) for (m, place, p), job in run.planned(part, run.methods_for(part), run.people_for(STAGE, None)).items()]
+        with analysis.switched(part):
+            rows = [row(part, m, run.methods_for(part)[m], place, p, *answer(part, run.methods_for(part)[m], int(p)), job) for (m, place, p), job in run.planned(part, run.methods_for(part), run.people_for(STAGE, None)).items()]
         path = os.path.join(folder, run.file_of(STAGE, part))
         with open(path, 'w', newline='') as f:
             w = csv.DictWriter(f, run.fields())
@@ -98,8 +104,9 @@ def test_who_was_left_out_counts_for_no_method(tmp_path):
             if part == 'sleeve off, real' and r['person'] in ('446003', '446004'):
                 left_out(r)
         return rows
-    text = analysis.report(STAGE, analysis.load(STAGE, batch(tmp_path, all_good, change), COMMIT), COMMIT)
-    assert '2 of 30: 446003, pressed over 10 N, arm 31.4 cm round, 12.0 N while dressing; 446004' in text
+    rows = analysis.load(STAGE, batch(tmp_path, all_good, change), COMMIT)
+    text, arm = analysis.report(STAGE, rows, COMMIT), float(next(r for r in rows['sleeve off, real'] if r['person'] == '446003')['arm_cm'])
+    assert '2 of 30: 446003, pressed over 10 N, arm %.1f cm round, 12.0 N while dressing; 446004' % arm in text
     assert '100 % (28 of 28' in next(x for x in text.splitlines() if x.startswith('| sleeve off, real | 100'))
 
 
@@ -155,8 +162,16 @@ def raw_of(part, **new):
 def out_of(part, *a, **k):
     def change(which, rows):
         for r in rows if which == part else ():
-            if r['person'] == '446003':
+            if r['person'] == '446000':
                 left_out(r, *a, **k)
+        return rows
+    return change
+
+
+def also(*changes):
+    def change(which, rows):
+        for c in changes:
+            rows = c(which, rows)
         return rows
     return change
 
@@ -167,11 +182,17 @@ def out_of(part, *a, **k):
     first_of('sleeve on, real', body='tubes'), first_of('bib, usual', sizes='real'), first_of('blanket, real', step='0.0025'), first_of('sleeve on, usual', impairment='tremor 0.01'), first_of('sleeve on, usual', more='thin cloth'),
     first_of('bib, usual', cond='upright'), first_of('sleeve on, usual', crossed=2), raw_of('sleeve off, usual', arm='low'), raw_of('sleeve off, usual', robot='another'), raw_of('sleeve off, usual', person=1), raw_of('towel, real', target='elsewhere'),
     out_of('bib, usual'), out_of('towel, real'), out_of('sleeve on, usual', why='pressed over 10 N'), out_of('sleeve off, usual', prep=3), out_of('sleeve off, usual', why='too difficult'),        # somebody left out without the plan's reason
+    first_of('sleeve off, real', prep_n=1), first_of('sleeve off, usual', prep_last_n=9), first_of('sleeve off, real', arm_cm=99), first_of('sleeve on, real', arm_mm=20), first_of('blanket, real', waist_cm=10), first_of('towel, real', arm_cm=''),
+    also(out_of('sleeve off, real'), first_of('sleeve off, real', prep_n=1)), also(out_of('sleeve off, real'), first_of('sleeve off, real', arm_cm=30)),      # found by Codex: the numbers of somebody who was left out
     raw_of('sleeve off, real', rings_end=8), raw_of('sleeve off, real', prep_n=11), first_of('sleeve on, usual', room_mm='100 10'),                      # not left out, although the plan says so
 ])
 def test_a_row_that_does_not_agree_with_itself_is_refused(tmp_path, change):
     with pytest.raises(run.Refused, match='does not agree with itself|same state'):
         analysis.load(STAGE, batch(tmp_path, all_good, change), COMMIT)
+
+
+def test_the_robot_may_press_more_than_the_cloth_of_a_bib(tmp_path):
+    analysis.load(STAGE, batch(tmp_path, lambda part, letter, person: (False, 0.5), also(first_of('bib, usual', robot_n=0.9), raw_of('bib, usual', robot_person_n=0.9))), COMMIT)
 
 
 def test_the_rule_about_the_rings_does_not_stay_in_the_environment(tmp_path, monkeypatch):

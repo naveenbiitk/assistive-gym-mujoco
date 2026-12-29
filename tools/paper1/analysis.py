@@ -10,6 +10,7 @@ It refuses (exit code 3): a part or a row missing or twice, a row that is not pl
 settings record, a force, a posture or a person that the row's raw measurements give otherwise, somebody left out without the reason that the plan has for it, and a verdict that does not come out again from the raw measurements.
 """
 import argparse
+import contextlib
 import csv
 import json
 import math
@@ -75,8 +76,24 @@ def body_of(part):
     return 'real' if body == 'usual' and not task.startswith('sleeve') else BODY[body]
 
 
+@contextlib.contextmanager
+def switched(part):
+    """The table's switches for a while: the plan's own rules for a start and a body ask for them."""
+    before = {k: v for k, v in os.environ.items() if k.startswith('ASSISTIVE_')}
+    for k in before:
+        del os.environ[k]
+    os.environ.update({k: v for k, v in table.switches(part).items() if v is not None})
+    try:
+        yield
+    finally:
+        for k in [k for k in os.environ if k.startswith('ASSISTIVE_')]:
+            del os.environ[k]
+        os.environ.update(before)
+
+
 def odd(part, r):
     """What in this row contradicts the plan or the row's own raw measurements; empty if nothing does."""
+    from tools.compare import sizes
     from tools.sleeve_off import room
     (task, body), sleeve = table.split(part), part.startswith('sleeve')
     x, num = json.loads(r['raw'] or '{}'), lambda v: None if v in ('', None) else float(v)
@@ -87,6 +104,13 @@ def odd(part, r):
     for k, raw in (('person', 'person'), ('gender', 'gender'), ('robot', 'robot'), ('cond', None if task == 'sleeve on' else place)):
         if raw in x and r[k] and str(x[raw]) != r[k]:
             out.append('%s is %s, measured with %s' % (k, r[k], x[raw]))
+    if r['gender'] or not r['error']:                                      # the measured body of this person, once more from the tables; the arm that was simulated against it
+        want = sizes.about(int(r['person']), r['gender']) if body == 'real' else {}
+        out += ['%s is %s, the tables say %s' % (k, r[k], want.get(k, '')) for k in ('percentile', 'arm_cm', 'waist_cm') if num(r[k]) != num(want.get(k, ''))]
+        if sleeve and (not r['arm_mm'] or body == 'real' and not sizes.fits(r)):
+            out.append('the arm is %s mm thick' % r['arm_mm'])
+    if task == 'sleeve off' and x and not r['error']:
+        out += ['%s is %s, measured %s' % (k, r[k], x.get(k)) for k in ('prep_n', 'prep_last_n') if num(r[k]) != num(x.get(k))]
     if r['start']:
         rules = room.faults(x) if task == 'sleeve off' and x else None
         if not sleeve or int(r['good']) or int(r['good15']) or r['error'] or not set(r['start'].split(', ')) <= {'no room to the chair', 'no room to the trunk', *(rules or ())} or rules is not None and ', '.join(rules) != r['start'] or task == 'sleeve off' and rules is None:
@@ -99,7 +123,7 @@ def odd(part, r):
     peak, cloth, robot = (num(r[k]) for k in ('peak_n', 'cloth_n', 'robot_n'))
     if None in (peak, cloth, robot):
         return out + ([] if r['error'] else ['no force'])
-    if not max(cloth, robot) - 1e-6 <= peak <= cloth + robot + 1e-6 or not sleeve and peak != cloth:
+    if (not max(cloth, robot) - 1e-6 <= peak <= cloth + robot + 1e-6) if sleeve else peak != cloth:      # in the sleeve tasks both together; in the others the cloth alone, the robot may press more
         out.append('forces %s N in all, cloth %s N, robot %s N' % (peak, cloth, robot))
     for k, raw in (('peak_n', 'off_n'), ('cloth_n', 'off_cloth_n'), ('robot_n', 'off_robot_n')) if task == 'sleeve off' else (('cloth_n', 'cloth_n'), ('robot_n', 'robot_person_n')) if not sleeve else ():
         if raw in x and num(r[k]) != float(x[raw]) or raw not in x and not r['error']:
@@ -112,15 +136,6 @@ def odd(part, r):
 def load(stage, folder, commit):
     """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved."""
     rows, sums = {}, check.sha(table.__file__)
-    before = os.environ.get('ASSISTIVE_RINGS')
-    os.environ['ASSISTIVE_RINGS'] = table.switches('sleeve off, real')['ASSISTIVE_RINGS']      # by this rule ``room.faults`` counts the rings
-    try:
-        return _load(stage, folder, commit, rows, sums)
-    finally:
-        os.environ.pop('ASSISTIVE_RINGS') if before is None else os.environ.update(ASSISTIVE_RINGS=before)
-
-
-def _load(stage, folder, commit, rows, sums):
     for part in table.PARTS:
         path = os.path.join(folder, run.file_of(stage, part))
         run.need(os.path.exists(path) and os.path.exists(path + '.txt'), 'no joined file of ' + part)
@@ -142,15 +157,16 @@ def _load(stage, folder, commit, rows, sums):
         run.need({r['commit'] for r in R} == {commit}, part + ': rows of another commit')
         run.records(path, R)
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
-        for r in R:
-            job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
-            asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
-            run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
-            wrong = odd(part, r)
-            run.need(not wrong, '%s: the row %s does not agree with itself: %s' % (part, run.key_of(r), '; '.join(wrong)))
-            done, peak = finished(r) if not r['start'] else (False, 0)
-            again = tuple(int(done and peak <= most) for most in table.LIMITS)
-            run.need(again == (int(r['good']), int(r['good15'])), '%s: the verdict of %s does not come out again: %s' % (part, run.key_of(r), again))
+        with switched(part):
+            for r in R:
+                job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
+                asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
+                run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
+                wrong = odd(part, r)
+                run.need(not wrong, '%s: the row %s does not agree with itself: %s' % (part, run.key_of(r), '; '.join(wrong)))
+                done, peak = finished(r) if not r['start'] else (False, 0)
+                again = tuple(int(done and peak <= most) for most in table.LIMITS)
+                run.need(again == (int(r['good']), int(r['good15'])), '%s: the verdict of %s does not come out again: %s' % (part, run.key_of(r), again))
         rows[part] = R
     return rows
 
