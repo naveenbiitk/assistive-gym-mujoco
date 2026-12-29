@@ -113,6 +113,8 @@ def missing(job):
         bad.append(words[0] if words else 'a command')
     files = re.findall(r'\b(?:tools|configs|assistive_mujoco|legacy)/[\w./-]+', ' '.join([*words, *job['env'].values()]))
     bad += [f for f in dict.fromkeys(files) if not there(f)]
+    if not re.fullmatch(r'\d+-\d+', job['people']):
+        bad.append('people as a range, first-last')
     text = ' '.join(words)
     return bad + ['{%s} in the command' % k for k in ('people', 'out') if '{%s}' % k not in text]
 
