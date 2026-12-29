@@ -1,0 +1,76 @@
+"""tools/colab/run.py without Colab: a machine is stopped only when its work is here or was never begun."""
+import argparse
+import hashlib
+import json
+
+import pytest
+
+from tools.colab import run
+
+ROWS = b'person,good\n1,1\n2,0\n'
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    """A made-up Colab. ``w.look``: what each look brings (an exception, or the machine's answer; the last one stays); ``w.files``: what each download brings."""
+    w = argparse.Namespace(did=[], look=[dict(rows=2, ended='0')], files=[ROWS], out=str(tmp_path / 'rows.part0'), clock=[0.0])
+
+    def colab(*a, limit=0):
+        w.did.append(a[0])
+        if a[0] == 'download':
+            with open(a[-1], 'wb') as f:
+                f.write(w.files.pop(0) if len(w.files) > 1 else w.files[0])
+        return 'READY'
+
+    def vm(session, job, limit=0):
+        w.did.append(job['do'])
+        if job['do'] != 'look':
+            return 'PROCESSOR AMD EPYC\n'
+        x = w.look.pop(0) if len(w.look) > 1 else w.look[0]
+        if isinstance(x, Exception):
+            raise x
+        return 'LOOK ' + json.dumps(dict(dict(log='its log', sha256=hashlib.sha256(ROWS).hexdigest()), **x)) + '\n'
+    monkeypatch.setattr(run, 'colab', colab)
+    monkeypatch.setattr(run, 'vm', vm)
+    monkeypatch.setattr(run.time, 'sleep', lambda s: w.clock.__setitem__(0, w.clock[0] + s))
+    monkeypatch.setattr(run.time, 'time', lambda: w.clock[0])
+    w.go = lambda again=False: run.one(argparse.Namespace(name='n', commit='c', command=[], env=[], again=again, tries=1, high_mem=False, processor='AMD', hours=2, patience=30), 'n-0', '1-2', w.out)
+    return w
+
+
+def test_rows_that_are_here_stop_the_machine(world):
+    assert world.go() == '' and world.did[-2:] == ['download', 'stop'] and open(world.out, 'rb').read() == ROWS
+
+
+def test_a_lost_connection_keeps_the_machine_and_the_same_command_fetches_the_rows(world, capsys):
+    world.look = [RuntimeError('no connection')]
+    assert 'no answer' in world.go() and 'stop' not in world.did and world.clock[0] > 1800 and 'KEPT' in capsys.readouterr().out
+    world.look, world.did[:] = [RuntimeError('still not'), dict(rows=2, ended='0')], []
+    assert world.go(again=True) == '' and world.did == ['look', 'look', 'download', 'stop']      # nothing is made or started a second time
+
+
+def test_a_short_silence_is_waited_for(world):
+    world.look = [RuntimeError('x')] * 40 + [dict(rows=2, ended='0')]
+    assert world.go() == '' and world.did.count('start') == 1
+
+
+def test_the_time_limit_keeps_the_machine(world):
+    world.look = [dict(rows=1, ended='')]
+    assert 'the time limit' in world.go() and 'stop' not in world.did and 'download' not in world.did
+
+
+def test_a_download_that_is_not_whole_is_fetched_again(world):
+    world.files = [ROWS[:9], ROWS]
+    assert world.go() == '' and world.did.count('download') == 2
+    world.files, world.did[:] = [ROWS[:9]], []
+    assert 'not those on the machine' in world.go() and 'stop' not in world.did
+
+
+def test_a_command_that_failed_leaves_no_machine_on(world):
+    world.look = [dict(rows=0, ended='3')]
+    assert "ended with '3'" in world.go() and world.did[-1] == 'stop'
+
+
+def test_a_machine_that_never_began_is_stopped(world, monkeypatch):
+    monkeypatch.setattr(run, 'machine', lambda *a: (_ for _ in ()).throw(RuntimeError('no machine')))
+    assert world.go() == 'no machine' and world.did == ['stop']

@@ -7,13 +7,16 @@
 What follows -- is given to python on the machine, in a fresh checkout of the commit. {people}, {out} and {workers} are filled in;
 with --machines 2 the people are divided over two machines and the rows are put together again. The code comes from the public
 repository, so the commit has to be pushed; nothing else leaves the laptop. Only the --env values given here are set.
-Machines are always stopped at the end. On 28 December 2026 a free account had one machine with 2 processors; with compute units
---high-mem gives 8 processors for about 0.26 units an hour.
+Machines are stopped at the end. One exception: when the command was started and its rows could not be fetched (no connection, the
+time limit), the machine stays on, KEPT is printed, and the same command with --again fetches them; look with: colab sessions.
+On 28 December 2026 a free account had one machine with 2 processors; with compute units --high-mem gives 8 processors for about
+0.26 units an hour.
 Needs the colab command, signed in (Colab CLI 0.8.1).
 """
 import argparse
 import base64
 import csv
+import hashlib
 import json
 import os
 import shutil
@@ -68,31 +71,45 @@ def machine(a, session, job):
 
 def one(a, session, people, out):
     """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
-    t = time.time()
+    t, begun, safe = time.time(), a.again, False                          # begun: there may be work on the machine; safe: all of it is here
     try:
         job = dict(name=a.name, commit=a.commit, repo=REPO, people=people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
-        machine(a, session, job)
-        say(session, vm(session, dict(job, do='setup', requirements=open(os.path.join(HERE, 'requirements.txt')).read()), 900).strip())
-        say(session, 'ready after %.0f s; people %s' % (time.time() - t, people))
-        vm(session, dict(job, do='start'))
-        t, missed, before = time.time(), 0, -1
+        if not a.again:
+            machine(a, session, job)
+            say(session, vm(session, dict(job, do='setup', requirements=open(os.path.join(HERE, 'requirements.txt')).read()), 900).strip())
+            say(session, 'ready after %.0f s; people %s' % (time.time() - t, people))
+            say(session, 'the command is started')
+            begun = True
+            vm(session, dict(job, do='start'))
+        t, heard, before = time.time(), time.time(), -1
         while True:
             time.sleep(20)                                                # looking also keeps the machine from being taken as idle
             try:
                 seen = json.loads(vm(session, dict(job, do='look')).split('LOOK ', 1)[1].splitlines()[0])
-                missed = 0
+                heard = time.time()
             except (RuntimeError, subprocess.TimeoutExpired, IndexError) as e:
-                missed += 1
-                if missed == 5:
-                    raise RuntimeError('lost the machine: %s' % e)
+                if time.time() - heard > a.patience * 60:
+                    raise RuntimeError('no answer from the machine for %.0f minutes: %s' % (a.patience, e))
                 continue
             if seen['rows'] != before:
                 before = seen['rows']
                 say(session, '%d rows after %.0f s' % (before, time.time() - t))
             if seen['ended'] or time.time() - t > a.hours * 3600:
                 break
-        if seen['rows']:
-            colab('download', '-s', session, '/content/out/%s/rows.csv' % a.name, out)
+        if seen['rows'] and seen['ended']:
+            for i in range(20):
+                try:
+                    colab('download', '-s', session, '/content/out/%s/rows.csv' % a.name, out + '.new', limit=600)
+                    if hashlib.sha256(open(out + '.new', 'rb').read()).hexdigest() == seen['sha256']:
+                        break
+                    raise RuntimeError('the rows that came are not those on the machine')
+                except (RuntimeError, subprocess.TimeoutExpired, OSError) as e:
+                    if i == 19:
+                        raise
+                    say(session, 'download, again: %s' % str(e)[:200])
+                    time.sleep(30)
+            os.replace(out + '.new', out)
+        safe = bool(seen['ended'])                                        # it has ended, and its rows, if there are any, are here
         if seen['ended'] != '0':
             raise RuntimeError('the command ended with %r: %s' % (seen['ended'] or 'the time limit', seen['log']))
         say(session, 'done: %d rows in %.0f s' % (seen['rows'], time.time() - t))
@@ -101,10 +118,13 @@ def one(a, session, people, out):
         say(session, 'FAILED: %s' % e)
         return str(e)
     finally:
-        try:
-            say(session, colab('stop', '-s', session).strip().replace('\n', ' '))
-        except Exception as e:                                            # also after a refused machine, where there is nothing to stop
-            say(session, 'stop: %s; look with: colab sessions' % e)
+        if begun and not safe:
+            say(session, 'KEPT: the machine stays on, its work is not here yet; the same command with --again fetches it')
+        else:
+            try:
+                say(session, colab('stop', '-s', session).strip().replace('\n', ' '))
+            except Exception as e:                                        # also after a refused machine, where there is nothing to stop
+                say(session, 'stop: %s; look with: colab sessions' % e)
 
 
 def main():
@@ -119,7 +139,9 @@ def main():
     a.add_argument('--high-mem', action='store_true', help='8 processors instead of 2; needs compute units')
     a.add_argument('--processor', default='AMD', help='the kind of processor to ask for; "" takes any')
     a.add_argument('--tries', type=int, default=5, help='machines to look at before taking another kind of processor')
-    a.add_argument('--hours', type=float, default=3, help='stop a machine that takes longer; its rows so far are kept')
+    a.add_argument('--hours', type=float, default=3, help='stop waiting for a machine that takes longer; it stays on')
+    a.add_argument('--patience', type=float, default=30, help='minutes without an answer from a machine before it is given up')
+    a.add_argument('--again', action='store_true', help='make and start nothing: go on waiting for the machine of this --name and fetch its rows')
     a = argparse.Namespace(**vars(a.parse_args(argv[:argv.index('--')])), command=argv[argv.index('--') + 1:])
     if os.path.exists(a.out):
         sys.exit(a.out + ' is there already')

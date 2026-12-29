@@ -1,6 +1,7 @@
 """What runs on the Colab machine. tools/colab/run.py sends this file; it is not started by hand. DO: processor, setup, start or look."""
 import base64
 import glob
+import hashlib
 import json
 import os
 import subprocess
@@ -45,4 +46,5 @@ else:
     d = '/content/out/' + job['name']
     rows = max(0, sum(1 for _ in open(d + '/rows.csv')) - 1) if os.path.exists(d + '/rows.csv') else 0
     ended = open(d + '/ended').read().strip() if os.path.exists(d + '/ended') else ''
-    print('LOOK ' + json.dumps({'rows': rows, 'ended': ended, 'log': open(d + '/log.txt').read()[-1500:]}))
+    whole = hashlib.sha256(open(d + '/rows.csv', 'rb').read()).hexdigest() if ended and rows else ''
+    print('LOOK ' + json.dumps({'rows': rows, 'ended': ended, 'sha256': whole, 'log': open(d + '/log.txt').read()[-1500:]}))
