@@ -1,0 +1,5 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+14:50:49  1 of 2  446030 leaning back follows: good at 10 N 1, 15 N 1, 2.9386474842459562 N 
+14:50:50  2 of 2  446030 leaning back script, repaired: good at 10 N 1, 15 N 1, 4.401735882183037 N 
+bib, usual: planned 2, finished 2, failed 0, missing 0
+starts: 1 people or places, all the same for every method
