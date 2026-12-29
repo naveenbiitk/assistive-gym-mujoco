@@ -22,7 +22,7 @@ from tools.compare.plan import NotThePlan
 from tools.paper1 import check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
 
@@ -151,7 +151,7 @@ def one(work):
             finally:
                 command.one = inner
                 del os.environ['TASK']
-            r, extra = whole, dict(crossed=seen['through'], left_at_cm=seen['left_at_cm'])
+            r, extra = whole, dict(crossed=whole.get('crossed', ''), crossed_old=seen['through'], left_at_cm=seen['left_at_cm'])
         else:
             from tools.skin_contact import run as skins
             r = skins.one(job)

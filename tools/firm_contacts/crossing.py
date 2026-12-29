@@ -104,6 +104,8 @@ class Watch:
 
     def look(self, x, line):
         x, line = np.array(x), np.array(line)
+        if self.x is not None and np.array_equal(x, self.x) and np.array_equal(line, self.line):
+            return                                                         # the same moment again: the end of a control step is looked at as well, see ``install``
         a, b = line[:-1], line[1:]
         moved = 0.0 if self.x is None else float(np.linalg.norm(x - self.x, axis=1).max() + np.linalg.norm(line - self.line, axis=1).max())
         self.x, self.line, near = x, line, moved + 1e-6
@@ -171,18 +173,26 @@ def install():
     from tools.sleeve_off import run as off
     if getattr(Simulator, 'crossings', None):
         return
-    step, put = Simulator.physics_step, Sleeve.place
+    step, whole, put = Simulator.physics_step, Simulator.step, Sleeve.place
 
-    def step_and_look(self):
-        step(self)
+    def look(self):
         if NOW.get('sim') is self:
             d = self.data
             NOW['watch'].look(d.flexvert_xpos[NOW['cloth']], NOW['arm'].line(d, TIP))
 
+    def step_and_look(self):
+        step(self)
+        look(self)
+
+    def whole_and_look(self, *a, **k):
+        """After a physics step the places are still those from before it moved; ``Simulator.step`` works out the new ones at its end. Without this look the state in which a run ends, the one that is judged, was never looked at."""
+        whole(self, *a, **k)
+        look(self)
+
     def put_and_watch(self, *a, **k):
         put(self, *a, **k)
         place(self)
-    Simulator.physics_step, Sleeve.place, Simulator.crossings = step_and_look, put_and_watch, True
+    Simulator.physics_step, Simulator.step, Sleeve.place, Simulator.crossings = step_and_look, whole_and_look, put_and_watch, True
 
     def then_begins(f):
         def g(*a, **k):
@@ -200,7 +210,9 @@ def clear():
 
 
 def judged(row):
-    """The row of a run with what was seen: a success with a crossing is no success."""
+    """The row of a run with what was seen: a success with a crossing is no success, nor one without a valid start."""
+    if row.get('start') or row.get('error'):
+        row = dict(row, good=0, good15=0)
     if 'watch' not in NOW:
         return dict(row, good=0, good15=0, crossed='not watched') if not row.get('error') and not row.get('start') else row
     seen = NOW['watch'].row(float(NOW['model'].opt.timestep))

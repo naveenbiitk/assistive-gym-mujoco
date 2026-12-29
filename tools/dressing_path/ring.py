@@ -11,20 +11,37 @@ import numpy as np
 from assistive_mujoco.envs.human_params import human_params
 
 
+NEAR, OUT = 1e-12, 1e-7                                                 # m: a line this near to an edge counts as on it (rounding is 1e-16); by this share the ring is taken larger, so that a line on the ring itself is in it
+ASIDE = 1e-10 * np.array([[0.6123, 0.3571, 0.7054], [-0.4217, 0.8093, 0.4089], [0.7391, -0.5432, 0.3987], [-0.2719, -0.6317, 0.7259]])      # m
+
+
 def through(loop, line):
-    """(net crossings, [(piece, place on it 0-1)]) of a line of points through the surface that spans the loop from its middle."""
-    centre, net, at = loop.mean(axis=0), 0, []
-    for k, (a, b) in enumerate(zip(line[:-1], line[1:])):
-        for p, q in zip(loop, np.roll(loop, -1, axis=0)):
-            M = np.array([a - b, p - centre, q - centre]).T
-            det = np.linalg.det(M)
-            if abs(det) < 1e-15:
-                continue
-            t, u, v = np.linalg.solve(M, a - centre)
-            if 0 <= t < 1 and u >= 0 and v > 0 and u + v <= 1:
-                net += int(np.sign(det))
-                at.append((k, float(t)))
-    return net, at
+    """(net crossings, [(piece, place on it 0-1)]) of a line of points through the surface that spans the loop from its middle: one flat triangle from the middle to every two neighbours on the ring.
+
+    A line that meets the surface exactly in its middle, on an edge between two triangles or with one of its own points belongs to no triangle or to several (card 531: a ring with the arm exactly in its middle counted as not on
+    the arm). Then the whole line is moved by a tenth of a nanometre, to where it goes through triangles only: every way through counts once, and a line that only touches the surface and goes back counts with net 0. A line
+    exactly on the ring itself is in it. Every other line is taken as it is."""
+    loop, line = np.asarray(loop, float), np.asarray(line, float)
+    c = loop.mean(axis=0)
+    P = (loop - c) * (1 + OUT)
+    Q = np.roll(P, -1, axis=0)
+    n, long = np.cross(P, Q), np.linalg.norm(P, axis=1)
+    flat = np.linalg.norm(n, axis=1)
+    whole = flat > 1e-15                                                # m2: two neighbours in one place, or in one line with the middle, are no triangle
+    for aside in (0.0, *ASIDE):
+        L = line - c + aside
+        high = L @ n.T                                                  # every point of the line over every triangle's plane, times |n|
+        tie, D = (np.abs(high) <= NEAR * flat)[:, whole].any(), L[1:] - L[:-1]
+        S = np.einsum('ki,kpi->kp', np.cross(D, -L[:-1]), P[None] - L[:-1, None])      # on which side of the edge from the middle to each point of the ring; both triangles there read the same number
+        off = np.linalg.norm(np.cross(D[:, None], P[None]), axis=-1)
+        seen = off > 1e-9 * np.linalg.norm(D, axis=1)[:, None] * long      # an edge along the line has no side
+        if not tie and not (seen & (np.abs(S) <= NEAR * off)).any():
+            break
+    rim = np.einsum('kpi,kpi->kp', np.cross(D[:, None], P[None] - L[:-1, None]), Q[None] - L[:-1, None])      # and of the ring's own edge
+    s, r, z = S > 0, rim > 0, -np.roll(S, -1, axis=1) > 0
+    K, I = np.nonzero(whole & ((high[:-1] > 0) != (high[1:] > 0)) & (s == r) & (r == z))
+    a, b = high[K, I], high[K + 1, I]
+    return int(np.sign(a - b).sum()), [(int(k), float(t)) for k, t in zip(K, a / (a - b))]
 
 
 @contextmanager
@@ -89,4 +106,6 @@ if __name__ == '__main__':
     assert abs(through(flat, line - [0, 0, 0.05])[0]) == 1     # a squashed ring still has the arm in it
     back = np.array([[0.1, 2.0, 0.1], [0.1, -2.0, 0.1], [0.3, 2.0, 0.1]])
     assert through(ring, back)[0] == 0                         # in and out again
+    middle = line * [0, 1, 0]
+    assert abs(through(ring, middle)[0]) == 1 == len(through(ring, middle)[1])      # exactly through the middle
     print('ok')

@@ -208,7 +208,7 @@ class Press:
 
     def done(self):
         self.u.__dict__.pop('step', None)
-        return dict(prep_n=round(max(self.parts.values(), default=0.0), 4), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))
+        return dict(prep_n=max(self.parts.values(), default=0.0), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))
 
 
 PRESS, RINGS, UP, REST = 10.0, 9, 0.4, 2.0                               # N, rings, share of the upper arm, s
