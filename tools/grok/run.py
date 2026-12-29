@@ -38,6 +38,7 @@ You may run ONLY these three commands, in the root of the repository, exactly as
 
 STRICT RULES. Every command you type is read afterwards, and one that is not on this list makes the whole result worthless.
 - No other command, no other tool, no reading or searching of files, no looking at the results.
+- Type each command by itself: no loops, no pipes, no scripts around them, nothing in the background.
 - Do not write, change, commit or delete anything, and do not open a pull request.
 - Do not install anything, and do not run or repair an experiment yourself.
 - If a command fails, do not try to fix it: run the push command, then stop.
