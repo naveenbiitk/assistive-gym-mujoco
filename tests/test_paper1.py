@@ -24,27 +24,48 @@ def test_people_that_it_takes():
             run.people_for(stage, '604000')
 
 
-def test_the_go_ahead_needs_both_names_this_commit_and_this_table():
-    commit, signed = '0123456789abcdef', '\nI checked commit `01234567`.\nSigned: Codex (OpenAI), a made-up text for this test'
-    for stage, other in (('rehearsal', 'final'), ('final', 'rehearsal')):
-        said, yes = table.SENTENCES[stage], {'answer': 'yes', 'words': 'made up for this test'}
-        fine = {'codex': '**%s**%s' % (said, signed), 'naveen': yes, 'commit': commit, 'table': 't'}
-        run.allowed({stage: fine}, stage, commit, 't')
-        wrong = [None, {}, {other: fine}, {stage: said}]
-        wrong += [{stage: {**fine, 'codex': x}} for x in (
-            '', said, signed, 'Not approved for rehearsal.' + signed, 'approved for the rehearsal' + signed, 'I cannot write: ' + said + signed, table.SENTENCES[other] + signed, said + signed + '\nNot approved.', said + signed + '\n**Not yet approved**',
-            said + '\nI checked commit `89abcdef`.\nSigned: Codex (OpenAI)', said + '\n01234567\nSigned: Claude (Anthropic)')]
-        wrong += [{stage: {**fine, 'naveen': x}} for x in (None, '', ' ', 'yes', 'no', {}, {'answer': 'no', 'words': 'no'}, {'answer': '', 'words': 'yes'}, {'answer': 'yes', 'words': ' '}, {'answer': 'yes, but not the rehearsal', 'words': 'x'})]
-        wrong += [{stage: {**fine, k: v}} for k, v in (('commit', 'd'), ('commit', None), ('table', 'u'), ('table', None))]
-        for go in wrong:
-            with pytest.raises(run.Refused):
-                run.allowed(go, stage, commit, 't')
+COMMIT = '0123456789abcdef0123456789abcdef01234567'
+YES = {'answer': 'yes', 'words': 'Yes, start it.'}
 
 
-def test_the_go_ahead_of_an_earlier_kind_opens_nothing():
-    for stage in table.SENTENCES:                                           # what Codex constructed in its second check
+def approved_by_codex(stage, commit=COMMIT, first='VERDICT: APPROVED', middle='I checked the lock. It stays shut in all 40 cases.'):
+    return '\n'.join([first, '', middle, '', *run.approval(stage, commit)[1]]) + '\n'
+
+
+def opens(stage, codex, naveen=YES, **more):
+    try:
+        run.allowed({stage: dict(dict(codex=codex, naveen=naveen, commit=COMMIT, table='t'), **more)}, stage, COMMIT, 't')
+    except run.Refused:
+        return False
+    return True
+
+
+@pytest.mark.parametrize('stage, other', [('rehearsal', 'final'), ('final', 'rehearsal')])
+def test_the_go_ahead_needs_codexs_approval_of_this_commit(stage, other):
+    fine = approved_by_codex(stage)
+    assert opens(stage, fine)
+    block = '\n'.join(run.approval(stage, COMMIT)[1])
+    for wrong in (None, '', 5, [fine], block, 'VERDICT: APPROVED', approved_by_codex(other), approved_by_codex(stage, 'f' * 40), approved_by_codex(stage, 'f' * 40, middle='I looked at commit 01234567.'), fine.replace('VERDICT: APPROVED', 'VERDICT: NOT APPROVED'), fine.replace('VERDICT: APPROVED\n', ''),
+                  'Not approved for rehearsal. Signed: Codex (OpenAI)', 'I decline permission. The block you asked for would have been:\n' + block, approved_by_codex(stage, middle='I decline permission. The block you asked for would have been:'),
+                  approved_by_codex(stage, middle='Not approved.'), approved_by_codex(stage, middle='This is not\nyet approved.'), approved_by_codex(stage, middle='I refuse.'), approved_by_codex(stage, middle='I withhold my approval.'), approved_by_codex(stage, middle='Do not start it.'), approved_by_codex(stage, middle='I cannot approve this.'), approved_by_codex(stage, middle='I can\u2019t approve this.'), approved_by_codex(stage, middle='This gives no approval.'), approved_by_codex(stage, middle='The block below is void.'),
+                  approved_by_codex(stage, middle='VERDICT: NOT YET'), approved_by_codex(stage, middle='You asked for this line: ' + run.approval(stage, COMMIT)[1][0]), 'This is only an example of an approval.\n' + fine, approved_by_codex(stage, middle=block), fine + 'One more thing: wait.', '> ' + fine.replace('\n', '\n> '), fine.replace('Codex (OpenAI)', 'Claude (Anthropic)'), fine + fine):
+        assert not opens(stage, wrong), wrong
+    assert not opens(stage, fine, commit='f' * 40) and not opens(stage, fine, commit=None) and not opens(stage, fine, table='u') and not opens(stage, fine, table=None)
+    for go in (None, {}, [], {other: dict(codex=fine, naveen=YES, commit=COMMIT, table='t')}, {stage: fine}, {stage: None}):
         with pytest.raises(run.Refused):
-            run.allowed({stage: dict(codex='Not approved for rehearsal. Signed: Codex (OpenAI)', naveen='no', commit='c', table='t')}, stage, 'c', 't')
+            run.allowed(go, stage, COMMIT, 't')
+    for commit, table_sum in ((None, 't'), ('', 't'), ('c', 't'), (COMMIT, None), (COMMIT, '')):       # a machine that cannot say what it runs
+        with pytest.raises(run.Refused):
+            run.allowed({stage: dict(codex=fine, naveen=YES, commit=commit, table=table_sum)}, stage, commit, table_sum)
+
+
+def test_the_go_ahead_needs_a_plain_yes_by_naveen():
+    for words in ('Yes', 'yes', 'Yes, start it.', 'Start the test', 'Okay, start the rehearsal', 'Sure, go ahead', 'Yeah.', 'Go ahead', 'Yes, that sounds good'):
+        assert opens('rehearsal', approved_by_codex('rehearsal'), dict(answer='yes', words=words)), words
+    for words in (None, '', ' ', 5, True, ['Yes'], 'No, do not start.', 'no', 'Not yet', 'Yes, but not today', "Yes, but don't start it", 'Yes?', 'start it later', 'Yes, tomorrow', 'Okay, wait', 'I am not sure', 'Repair the lock', 'Yes if Codex approves', 'What does it cost', 'Yes, but don\u2019t start it', 'Yes, once Codex has approved', 'Go, but only the bib', 'Yes. Don\u2019t start it', 'I can\u2019t say yes'):
+        assert not opens('rehearsal', approved_by_codex('rehearsal'), dict(answer='yes', words=words)), words
+    for naveen in (None, 'yes', True, {}, {'words': 'Yes'}, {'answer': 'yes'}, {'answer': 'no', 'words': 'Yes'}, {'answer': None, 'words': 'Yes'}, {'answer': True, 'words': 'Yes'}, {'answer': 'YES?', 'words': 'Yes'}):
+        assert not opens('rehearsal', approved_by_codex('rehearsal'), naveen), naveen
 
 
 @pytest.mark.parametrize('stage', ['rehearsal', 'final'])
