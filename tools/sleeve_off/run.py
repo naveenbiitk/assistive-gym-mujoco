@@ -21,7 +21,7 @@ import numpy as np                                                              
 from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
 
 FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
-WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun', 'room_first', 'room_now', 'lifted', 'width', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'start_why')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
+WATCHED = ('stand_n', 'lowered_n', 'stand_room', 'stand_moved', 'stand_way', 'stand_after', 'touch', 'near_cm', 'near_hand_cm', 'held', 'tight', 'gave_up', 'not_begun', 'room_first', 'room_now', 'lifted', 'width', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'start_why', 'rings_end')      # what the robot pressed before it moved and while the arm came down, its base's room and move (card 441); where it pressed most, and what the watcher did (card 426)
 ON = 'ML up fit'                                                        # the script that puts it on (card 317)
 WAYS = {
     'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
@@ -62,6 +62,15 @@ def rings(u):
     further than the usual one's (604000-604059) and turns with the wrist (card 531)."""
     from tools.firm_contacts import crossing
     return _on(u, crossing.Arm(u.sim.model).line(u.sim.data)[[4, 3, 2, 1, 0]] if crossing.wanted() else arm_line(u))
+
+
+def rings_end(u):
+    """The same with the upper arm's round end over the shoulder joint counted as arm, as in the paper's progress along the arm (``ring.up_the_arm``). ``rings`` stops at the joint's centre: a sleeve that has slid up over it loses
+    its top ring there although the arm is still in it (card 531). Only the start asks for it."""
+    from tools.firm_contacts import crossing
+    a = crossing.Arm(u.sim.model)
+    s, e, w, ball, tip = a.line(u.sim.data)[[4, 3, 2, 1, 0]]
+    return _on(u, (s + (s - e) / np.linalg.norm(s - e) * a.radius[2], s, e, w, ball, tip))
 
 
 def seems_on(u):
@@ -458,7 +467,9 @@ def put_on(u, person, watch=None):
     """The scene at its start and the sleeve on the arm. Returns the teacher whose path the hand uses later, where the hand went, the largest force and the last step's number."""
     from tools.dressing_path.teacher import PATHS, PathTeacher, up_the_arm
     from tools.sleeve_off.room import Dresser, paper
-    u.stand.start(lambda: u.reset(seed=person)) if getattr(u, 'stand', None) else u.reset(seed=person)
+    from tools.tuned_script.run import own_arm
+    begin = lambda: u.reset(seed=person, options=own_arm(u, person))                                     # noqa: E731
+    u.stand.start(begin) if getattr(u, 'stand', None) else begin()
     u.human.before = np.array(u.human.target_angles, float)
     teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
     teacher.thread, teacher.room = 0.08, 0.06                           # cards 343 and 342
@@ -506,12 +517,16 @@ def ready(u, arm, person, row, watch=None):
             break
     row.update(press.done(), rest_s=round((k - begin - 30) / 10, 1))
     s, e, w, _ = arm_line(u)
-    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(up_the_arm(u) if crossing.wanted() else ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
+    up = up_the_arm(u) if crossing.wanted() else ring_up(u)[0]
+    if crossing.wanted():
+        row['rings_end'] = rings_end(u)
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(up, 3), rings_on=rings(u), lowered_n=round(float(own), 2))
     row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
-    row.update(start_mm=' '.join('%.4f' % (1000 * x) for x in Gaps(u).now()))      # card 531: the room there really is, to the wheelchair and the trunk
+    now = [1000 * x for x in Gaps(u).now()]
+    row.update(start_mm=' '.join('%.4f' % x for x in now))                 # card 531: the room there really is, to the wheelchair and the trunk
     if u.sleeve.CUFF_RADIUS != 0.075:                                   # card 522
         row['width'] = round(u.sleeve.CUFF_RADIUS / 0.075, 2)
-    row['start_why'] = ', '.join(faults(row))                           # what the start lacks by the locked plan
+    row['start_why'] = ', '.join(faults(dict(row, up_moved=up, start_mm=' '.join(map(repr, map(float, now))))))      # what the start lacks by the locked plan
     return teacher
 
 
