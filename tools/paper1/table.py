@@ -13,7 +13,7 @@ USED = ((446030, 446129), (604000, 604059), (611000, 611059), (612000, 612059)) 
 CHECK_MOST = 2                                                            # people a part in a check
 LOCKED = ((500000, 500299), (620000, 620299))
 GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # made by hand after Codex's approval and Naveen's yes; nothing here writes it
-SENTENCE = 'All listed repairs passed. Approved for the final experiment.'
+SENTENCES = {'rehearsal': 'All listed repairs passed. Approved for the 30-person rehearsal.', 'final': 'All listed repairs passed. Approved for the final experiment.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.
 HEALTHY = True                                                            # 1. only people without an impairment in every sleeve task: sleeve on, both bodies, and sleeve off on the usual body (on real sizes it was so before)

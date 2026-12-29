@@ -24,7 +24,7 @@ from tools.compare.plan import NotThePlan
 from tools.paper1 import check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'impairment', 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches', 'share')
 
@@ -40,13 +40,17 @@ def need(ok, text):
 
 # ---------------------------------------------------------------- who may run what
 def allowed(go, stage, commit, table_sum):
-    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file). It needs Codex's approval, Naveen's yes, and the commit and table that both were given for."""
+    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file), as {stage: {'codex': the whole answer, 'naveen': {'answer': 'yes', 'words': what was written}, 'commit': ..., 'table': ...}}.
+    Codex's answer has the stage's sentence as a line of its own, names this commit, is signed, and says nowhere that something is not approved; Naveen's answer is yes. Anything else is no go-ahead (Codex's second check, 28 December:
+    a signed "Not approved for rehearsal" and a "no" opened it)."""
     need(go is not None, 'no go-ahead: %s is not there. It needs Codex\'s written approval and Naveen\'s start' % table.GO_AHEAD)
     g = go.get(stage) if isinstance(go, dict) else None
     need(isinstance(g, dict), 'the go-ahead file says nothing about: ' + stage)
-    codex, naveen = str(g.get('codex', '')), str(g.get('naveen', ''))
-    need('Signed: Codex (OpenAI)' in codex and (table.SENTENCE in codex if stage == 'final' else 'rehearsal' in codex.lower()), 'the go-ahead file has no signed approval by Codex for: ' + stage)
-    need(naveen.strip(), 'the go-ahead file has no start by Naveen for: ' + stage)
+    lines, naveen = [x.strip(' \t#>*_`') for x in str(g.get('codex', '')).splitlines()], g.get('naveen')
+    need(table.SENTENCES[stage] in lines and any(x.startswith('Signed: Codex (OpenAI)') for x in lines), 'the go-ahead file has no signed approval by Codex for: ' + stage)
+    need(not [x for x in lines if re.search(r'\bnot\W+(yet\W+)?approved', x, re.I)], 'Codex\'s answer in the go-ahead file says not approved: ' + stage)
+    need(commit and any(commit[:8] in x for x in lines), 'Codex\'s answer in the go-ahead file does not name this commit: %s' % commit)
+    need(isinstance(naveen, dict) and str(naveen.get('answer', '')).strip().lower() == 'yes' and str(naveen.get('words', '')).strip(), 'the go-ahead file has no yes by Naveen for: ' + stage)
     need(g.get('commit') == commit, 'the go-ahead is for commit %s, this is %s' % (g.get('commit'), commit))
     need(g.get('table') == table_sum, 'the go-ahead is for another table.py')
 
@@ -158,7 +162,7 @@ def one(work):
         if wrong:
             raise check.Mismatch(check.said(wrong))
         g = guard(part, allow_waiting, only_start)
-        pace.watch(part, job[-1], place)
+        pace.watch(part, job[-1], place, method)
         g.begin(job, place, letter)
         extra = {}
         if task.startswith('sleeve'):
@@ -180,7 +184,7 @@ def one(work):
             from tools.skin_contact import run as skins
             r = skins.one(job)
     except (check.Enough, check.LeftOut) as x:                               # LeftOut: the start is not the plan's; it goes by the start alone, so no method runs with this person
-        r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else job[2] if task == 'sleeve off' else place, person=job[-1], good=0, good15=0, error='', start=str(x) or g.why)
+        r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else job[2] if task == 'sleeve off' else place, person=job[-1], good=0, good15=0, error='', start=str(x) or g.why, **g.about())
     except check.Mismatch as x:
         return dict(stop='%s, person %s, %s%s: %s' % (part, job[-1], method, ', ' + place if place else '', x))
     if not g.start and not r.get('error'):
@@ -191,12 +195,16 @@ def one(work):
         return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
     if task == 'sleeve off' and letter == 'C' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
         return dict(stop='%s, person %s, %s: the controller\'s own 2 cm were never read' % (part, job[-1], method))
+    never = ''
+    if task == 'sleeve off' and not only_start and not r.get('error') and not r.get('start') and not g.grips:      # the garment lets go of the sleeve also when the fingers close on nothing: what the hand never held it did not take off
+        never = 'would have counted' if int(r['good15']) else 'yes'
+        r = dict(r, good=0, good15=0)
     if not only_start:
         good = [int(r[k]) for k in ('good', 'good15')]
         if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:
             return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
     r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, room_mm=g.room, start_sum=g.start, model_sum=g.model, checked=len(g.items),
-             waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, grips_how='; '.join(g.how), impairment=g.ill, commit=made['commit'], machine=made['machine'])
+             waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, grips_how='; '.join(g.how), never_held=never, **g.prepared(), impairment=g.ill, commit=made['commit'], machine=made['machine'])
     return dict(row={k: r.get(k, '') for k in fields()}, items=[list(x) for x in g.items])
 
 

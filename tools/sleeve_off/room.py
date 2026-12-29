@@ -196,13 +196,13 @@ class Press:
     """The hardest press on the person (N, cloth and robot together, every physics step) from the moment the sleeve is placed to the last step of the preparation, whoever moves the scene (card 531).
     ``parts``: the same for 'hang' (the sleeve is placed at the hand and settles, inside the scene's reset), 'on' (it goes on), 'back' (the robot goes back), 'arm' (the person moves the arm) and 'rest'.
 
-    The scene resets several times while the robot's place and posture are looked for. Such a reset ends all that was in the scene before, so 'hang' is of the last one, the one that the preparation goes on from;
-    but once the sleeve has begun to go on, every later placing counts beside what was before: a try that is given up is a try."""
+    The scene resets several times while the arm's posture and the robot's place are looked for, and the sleeve is placed anew each time. Every placing counts (the plan's limit is for the whole preparation; Codex's second check,
+    28 December). ``placed``: how many there were, ``prep_last_n``: the hardest press since the last one, the one that the preparation goes on from. That is for the reader; no rule goes by it."""
 
     def __init__(self, u):
         u.__dict__.pop('step', None)                                    # of a run that stopped halfway
         u.sleeve.__dict__.pop('place', None)
-        self.u, self.phase, self.parts, step, place = u, 'on', {}, u.step, u.sleeve.place
+        self.u, self.phase, self.parts, self.placed, self.last, step, place = u, 'on', {}, 0, 0.0, u.step, u.sleeve.place
 
         def seen(action):
             out = step(action)
@@ -210,14 +210,13 @@ class Press:
             return out
 
         def placed(gripper):
-            if not set(self.parts) - {'hang'}:
-                self.parts.pop('hang', None)
+            self.placed, self.last = self.placed + 1, 0.0
             place(gripper)
             u.sim.substep_hooks.append(self.between)                    # a reset takes it away again, and places the sleeve anew
         u.step, u.sleeve.place = seen, placed
 
     def most(self, part, newtons):
-        self.parts[part] = max(self.parts.get(part, 0.0), newtons)
+        self.parts[part], self.last = max(self.parts.get(part, 0.0), newtons), max(self.last, newtons)
 
     def between(self):
         """After every physics step that is not inside a step of the task; those are counted there."""
@@ -230,7 +229,7 @@ class Press:
         u.__dict__.pop('step', None)
         u.sleeve.__dict__.pop('place', None)
         u.sim.substep_hooks[:] = [x for x in u.sim.substep_hooks if x != self.between]
-        return dict(prep_n=max(self.parts.values(), default=0.0), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))      # prep_n as it is: 10.00004 N is over 10 N
+        return dict(prep_n=max(self.parts.values(), default=0.0), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()), prep_last_n=self.last, placed=self.placed)      # prep_n as it is: 10.00004 N is over 10 N
 
 
 PRESS, RINGS, UP, REST = 10.0, 9, 0.4, 2.0                               # N, rings, share of the upper arm, s

@@ -25,11 +25,26 @@ def test_people_that_it_takes():
 
 
 def test_the_go_ahead_needs_both_names_this_commit_and_this_table():
-    made_up = {'codex': table.SENTENCE + '\nSigned: Codex (OpenAI), a made-up text for this test', 'naveen': 'made up for this test', 'commit': 'c', 'table': 't'}
-    run.allowed({'final': made_up}, 'final', 'c', 't')
-    for go in (None, {}, {'rehearsal': made_up}, *({'final': {**made_up, k: v}} for k, v in (('codex', table.SENTENCE), ('codex', 'Signed: Codex (OpenAI)'), ('naveen', ' '), ('commit', 'd'), ('table', 'u')))):
+    commit, signed = '0123456789abcdef', '\nI checked commit `01234567`.\nSigned: Codex (OpenAI), a made-up text for this test'
+    for stage, other in (('rehearsal', 'final'), ('final', 'rehearsal')):
+        said, yes = table.SENTENCES[stage], {'answer': 'yes', 'words': 'made up for this test'}
+        fine = {'codex': '**%s**%s' % (said, signed), 'naveen': yes, 'commit': commit, 'table': 't'}
+        run.allowed({stage: fine}, stage, commit, 't')
+        wrong = [None, {}, {other: fine}, {stage: said}]
+        wrong += [{stage: {**fine, 'codex': x}} for x in (
+            '', said, signed, 'Not approved for rehearsal.' + signed, 'approved for the rehearsal' + signed, 'I cannot write: ' + said + signed, table.SENTENCES[other] + signed, said + signed + '\nNot approved.', said + signed + '\n**Not yet approved**',
+            said + '\nI checked commit `89abcdef`.\nSigned: Codex (OpenAI)', said + '\n01234567\nSigned: Claude (Anthropic)')]
+        wrong += [{stage: {**fine, 'naveen': x}} for x in (None, '', ' ', 'yes', 'no', {}, {'answer': 'no', 'words': 'no'}, {'answer': '', 'words': 'yes'}, {'answer': 'yes', 'words': ' '}, {'answer': 'yes, but not the rehearsal', 'words': 'x'})]
+        wrong += [{stage: {**fine, k: v}} for k, v in (('commit', 'd'), ('commit', None), ('table', 'u'), ('table', None))]
+        for go in wrong:
+            with pytest.raises(run.Refused):
+                run.allowed(go, stage, commit, 't')
+
+
+def test_the_go_ahead_of_an_earlier_kind_opens_nothing():
+    for stage in table.SENTENCES:                                           # what Codex constructed in its second check
         with pytest.raises(run.Refused):
-            run.allowed(go, 'final', 'c', 't')
+            run.allowed({stage: dict(codex='Not approved for rehearsal. Signed: Codex (OpenAI)', naveen='no', commit='c', table='t')}, stage, 'c', 't')
 
 
 @pytest.mark.parametrize('stage', ['rehearsal', 'final'])
@@ -149,7 +164,7 @@ def test_nobody_with_an_impairment_runs_in_a_sleeve_task(monkeypatch, kind):
     from types import SimpleNamespace
     monkeypatch.setattr(check, 'impairment', lambda _: (kind, 0.5))
     for part in (p for p in table.PARTS if p.startswith('sleeve')):
-        assert not check.judge(check.person_items(part, 611001, SimpleNamespace(impairment='none')), True)[0] == (kind == 'none')
+        assert (check.judge(check.person_items(part, 611001, SimpleNamespace(impairment='none')), True)[0] == []) == (kind == 'none')
         assert check.judge(check.person_items(part, 611001, SimpleNamespace(impairment='tremor')), True)[0]
 
 
@@ -224,7 +239,9 @@ def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now
     from types import SimpleNamespace
 
     from tools.sleeve_off import room
-    u = SimpleNamespace(asked_move=dict(elbow=-15))
+    from tools.tuned_script import run as script
+    monkeypatch.setattr(script, 'arm_radius', lambda _: 0.04321)
+    u = SimpleNamespace(asked_move=dict(elbow=-15), gender='female')
     monkeypatch.setattr(room, 'Gaps', lambda _: SimpleNamespace(at=lambda move: end if move else held, now=lambda: now))
     monkeypatch.setattr(check, 'impairment', lambda _: ('limits', 0.5))
     for m in run.methods_for('sleeve on, usual'):
@@ -246,31 +263,34 @@ def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now
         from tools.compare import run as command
         monkeypatch.setattr(command, 'one', one)
         r = run.one(('sleeve on, usual', 'S', m, '', ('Jaco', 'nominal', m, 611001), dict(commit='', machine='', body=''), True, False))['row']
-        assert (r['good'], r['good15'], r['start'], r['error']) == (0, 0, why, '')
+        assert (r['good'], r['good15'], r['start'], r['error'], r['arm_mm'], r['gender']) == (0, 0, why, '', 43.2, 'female')
 
 
 def test_the_early_check_of_a_job(tmp_path):
-    """No rows, a run that stands still, and a row with an error are seen; a run that moves counts."""
+    """No rows, a run that stands still, an old log, and a row with an error are seen; a run that moves counts, and a file of a share is read. Two methods of one person are two runs."""
     import csv
     import json
 
     from tools.paper1 import pace
     part, log, p = 'sleeve off, real', tmp_path / 'log', pace.Pace()
-    need = lambda n=1, commit=None: pace.early(str(tmp_path), str(log), [(part, n)], commit)               # noqa: E731
+    need = lambda n=1, commit=None, now=130.0: pace.early(str(tmp_path), str(log), [(part, n)], commit, now)               # noqa: E731
     assert need()
     p.of, p.steps = 0.00125, 100
-    log.write_text(p.line(part, 612001, '', 0.0, 0, 0.0, 60.0) + '\n')
+    more = lambda method, before, then, now: log.write_text((log.read_text() if log.exists() else '') + p.line(part, 612001, '', method, 0.0, before, then, now) + '\n')      # noqa: E731
+    more('S x', 0, 0.0, 60.0)
+    assert not need() and need(2) and need(now=60.0 + pace.FRESH + 1)
+    more('C|slow=0.03', 0, 0.0, 60.0)
+    assert not need(2)
+    more('S x', 100, 60.0, 120.0)                                       # it stands still; the other method of this person goes on
     assert not need() and need(2)
-    log.write_text(log.read_text() + p.line(part, 612001, '', 0.0, 100, 60.0, 120.0) + '\n')
-    assert need()
-    row = dict(part=part, person=612001, error='', checked=43, start_sum='a')
+    row = dict(part=part, method='C|slow=0.03', cond='bent', person=612001, error='', checked=43, start_sum='a')
     for more, fine in (({}, True), (dict(error='SimulationUnstable'), False), (dict(checked=0), False)):
-        with open(tmp_path / 'check_sleeve_off_real.csv', 'w', newline='') as f:
+        with open(tmp_path / 'check_sleeve_off_real_share1of2.csv', 'w', newline='') as f:
             w = csv.DictWriter(f, row)
             w.writeheader()
             w.writerow({**row, **more})
-        (tmp_path / 'check_sleeve_off_real.csv.txt').write_text(json.dumps([dict(commit='abc', mujoco='4.2.0')]))
-        assert bool(need(commit='abc')) != fine
+        (tmp_path / 'check_sleeve_off_real_share1of2.csv.txt').write_text(json.dumps([dict(commit='abc', mujoco='4.2.0')]))
+        assert bool(need(commit='abc')) != fine and need(2, commit='abc')      # its own old line does not count beside its row
     assert need(commit='abd')
 
 
@@ -283,3 +303,37 @@ def test_the_controllers_own_error_must_be_the_same_2_cm():
     for found in (None, 0 * e, 1.1 * e, -e, error_of(612001)):
         with pytest.raises(check.Mismatch):
             check.Guard.same_error(e, found)
+
+
+@pytest.mark.parametrize('grips, good, never', [(0, (0, 0), 'would have counted'), (1, (1, 1), ''), (2, (1, 1), '')])
+def test_a_sleeve_that_the_hand_never_held_is_not_taken_off(monkeypatch, grips, good, never):
+    """Codex's second check, 28 December: a valid start, no grip, no ring left and 4 N counted as a success. The same for every method."""
+    from tools.compare import run as command
+    from tools.firm_contacts import through
+    monkeypatch.setattr(check, 'program', lambda *a: [])
+    monkeypatch.setattr(through, 'one', lambda job: command.one(job) and dict(through='', left_at_cm=''))
+    for part in ('sleeve off, usual', 'sleeve off, real'):
+        for m, letter in run.methods_for(part).items():
+            g = check.Guard(part)
+            g.begin = lambda *a: None
+            g.start, g.own_seen, g.grips, g.shared, g.prep = 'a', True, grips, 1, dict(prep_n=9.5, prep_parts='hang=9.50 on=3.00', prep_last_n=3.0, placed=2)
+            monkeypatch.setattr(run, 'guard', lambda *a: g)
+            monkeypatch.setattr(command, 'one', lambda job: dict(good=1, good15=1, peak_n=4.0, cloth_n=4.0, error='', start='', person=job[-1], raw='{}'))
+            r = run.one((part, letter, m, '', ('sleeve off', 'Jaco', 'bent', m, 612001), dict(commit='', machine='', body=''), True, False))['row']
+            assert ((r['good'], r['good15']), r['never_held'], r['grips'], r['prep_n'], r['placed']) == (good, never, grips, 9.5, 2), m
+
+
+def test_who_is_left_out_keeps_what_was_measured(monkeypatch):
+    """The press of the preparation and the arm's size stand in the row of a person whom no method runs with."""
+    from tools.compare import run as command
+    monkeypatch.setattr(check, 'program', lambda *a: [])
+    g = check.Guard('sleeve off, usual')
+    g.begin = lambda *a: None
+    g.person, g.start, g.body_of, g.why = 446030, 'a', dict(gender='male', arm_mm=67.8), 'pressed over 10 N'
+    g.prep = dict(prep_n=13.06, prep_parts='hang=2.00 on=13.06', prep_last_n=13.06, placed=2, start_mm='40.0 20.0 20.0', rings_end=9)
+    monkeypatch.setattr(run, 'guard', lambda *a: g)
+    monkeypatch.setattr(command, 'one', lambda job: g.enough())
+    r = run.one(('sleeve off, usual', 'S', 'x', '', ('sleeve off', 'Jaco', 'bent', 'x', 446030), dict(commit='', machine='', body=''), True, False))['row']
+    assert (r['good'], r['good15'], r['start'], r['prep_n'], r['prep_parts'], r['arm_mm'], r['gender']) == (0, 0, 'pressed over 10 N', 13.06, 'hang=2.00 on=13.06', 67.8, 'male')
+    raw = check.json.loads(r['raw'])
+    assert raw['start_mm'] == '40.0 20.0 20.0' and raw['rings_end'] == 9 and not r['never_held']

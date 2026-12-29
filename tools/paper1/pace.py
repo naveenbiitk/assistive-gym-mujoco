@@ -6,7 +6,6 @@
 It only counts the calls of the simulation's physics step and reads the clock; nothing of the simulation is touched.
 """
 import argparse
-import glob
 import os
 import re
 import sys
@@ -14,7 +13,8 @@ import threading
 import time
 
 NAME = 'PAPER1_PACE'
-LINE = re.compile(r'^PACE (.+?) \| (\S+) \| (\S*) ?\| (\d+) physics steps, ([\d.]+) s simulated, (\d+) s passed, ([\d.]+) ms a step in the last (\d+) s$')
+FRESH = 300                                                               # s: a line that is older says nothing about now
+LINE = re.compile(r'^PACE (.+?) \| (\S+) \| (\S*) ?\| (\S+) \| at (\d+) \| (\d+) physics steps, ([\d.]+) s simulated, (\d+) s passed, ([\d.]+) ms a step in the last (\d+) s$')
 
 
 class Pace:
@@ -31,12 +31,12 @@ class Pace:
         Simulator.physics_step = counted
         return self
 
-    def line(self, part, person, place, began, before, then, now):
+    def line(self, part, person, place, method, began, before, then, now):
         new, took = self.steps - before, now - then
-        return 'PACE %s | %s | %s | %d physics steps, %.1f s simulated, %d s passed, %.2f ms a step in the last %d s' % (part, person, place.replace(' ', '_'), self.steps, self.steps * self.of, now - began, 1000 * took / new if new else 0.0, took)
+        return 'PACE %s | %s | %s | %s | at %d | %d physics steps, %.1f s simulated, %d s passed, %.2f ms a step in the last %d s' % (part, person, place.replace(' ', '_'), method.replace(' ', '_'), now, self.steps, self.steps * self.of, now - began, 1000 * took / new if new else 0.0, took)
 
 
-def watch(part, person, place=''):
+def watch(part, person, place='', method=''):
     """A line every so many seconds until this process ends. Does nothing without the switch."""
     every = float(os.environ.get(NAME) or 0)
     if not every:
@@ -48,27 +48,29 @@ def watch(part, person, place=''):
         while True:
             time.sleep(every)
             now = time.time()
-            print(pace.line(part, person, place, began, before, then, now), flush=True)
+            print(pace.line(part, person, place, method, began, before, then, now), flush=True)
             before, then = pace.steps, now
     threading.Thread(target=tell, daemon=True).start()
     return pace
 
 
-def early(folder, log, needs, commit=None):
-    """What is wrong at a job's early check: for every part so many rows without an error and with the machine's commit, or runs under way whose last two lines moved on."""
-    import csv
+def early(folder, log, needs, commit=None, now=None):
+    """What is wrong at a job's early check: for every part so many rows without an error and with the machine's commit, or runs under way: no row yet, a last line
+    of the last five minutes (``now``: s since 1970), and more physics steps in it than in the line before."""
     import json
-    wrong, seen = [], {}
+    from tools.compare.plan import rows_of
+    from tools.paper1.join import files
+    from tools.paper1.run import file_of, key_of
+    wrong, seen, now = [], {}, time.time() if now is None else now
     if log and os.path.exists(log):
         with open(log) as f:
             for m in filter(None, (LINE.match(x.strip()) for x in f)):
-                seen.setdefault((m[1], m[2], m[3]), []).append(int(m[4]))
+                seen.setdefault((m[1], m[2], m[3], m[4]), []).append((int(m[5]), int(m[6])))
     for part, n in needs:
-        paths = glob.glob(os.path.join(folder, '*_%s.csv' % part.replace(', ', '_').replace(' ', '_')))
+        paths = [p for stage in ('check', 'rehearsal', 'final') for p in files(folder, file_of(stage, part))]
         rows = []
         for p in paths:
-            with open(p) as f:
-                rows += [r for r in csv.DictReader(f) if r['part'] == part]
+            rows += [r for r in rows_of(p) if r['part'] == part]
             with open(p + '.txt') as f:
                 note = json.load(f)[-1]
             if commit and note['commit'] != commit:
@@ -81,8 +83,8 @@ def early(folder, log, needs, commit=None):
             wrong.append('%s: %d rows with an error, first: %s' % (part, len(errors), errors[0]))
         if unread:
             wrong.append('%s: rows whose setup was not read: %s' % (part, ' '.join(unread)))
-        done = {r['person'] for r in rows}
-        moving = [k for k, v in seen.items() if k[0] == part and k[1] not in done and v[-1] > (v[-2] if len(v) > 1 else 0)]
+        done = {tuple(x.replace(' ', '_') for x in (person, place, method)) for method, place, person in map(key_of, rows)}
+        moving = [k for k, v in seen.items() if k[0] == part and k[1:] not in done and now - v[-1][0] <= FRESH and v[-1][1] > (v[-2][1] if len(v) > 1 else 0)]
         print('%s: %d rows, %d runs under way and moving, %d needed' % (part, len(rows), len(moving), n))
         if len(rows) + len(moving) < n:
             wrong.append('%s: %d rows and %d moving runs, not %d' % (part, len(rows), len(moving), n))

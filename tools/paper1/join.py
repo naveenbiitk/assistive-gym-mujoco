@@ -46,17 +46,19 @@ def joined(parts, jobs):
     return rows
 
 
-def read(folder, name):
+def files(folder, name):
     """The files of this part in a folder, whole or a share."""
+    return [os.path.join(folder, f) for f in sorted(os.listdir(folder)) if f == name or f.startswith(name[:-4] + '_share') and f.endswith('.csv')]
+
+
+def read(folder, name):
     out = []
-    for f in sorted(os.listdir(folder)):
-        if f == name or f.startswith(name[:-4] + '_share') and f.endswith('.csv'):
-            path = os.path.join(folder, f)
-            with open(path) as g:
-                text = g.read()
-            run.need(text.endswith('\n'), path + ' has a line that was cut off')
-            notes = path + '.txt'
-            out.append((path, json.load(open(notes)) if os.path.exists(notes) else [], plan.rows_of(path)))
+    for path in files(folder, name):
+        with open(path) as g:
+            text = g.read()
+        run.need(text.endswith('\n'), path + ' has a line that was cut off')
+        notes = path + '.txt'
+        out.append((path, json.load(open(notes)) if os.path.exists(notes) else [], plan.rows_of(path)))
     return out
 
 

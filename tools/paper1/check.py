@@ -4,6 +4,7 @@
 raises ``Mismatch`` when a value is not the plan's, and takes a checksum of the start. ``Mismatch`` is no Exception on purpose: the tasks turn every Exception into a missed run.
 """
 import hashlib
+import json
 import math
 import os
 import subprocess
@@ -367,6 +368,7 @@ class Guard:
         self.own_seen = False
         self.start, self.model, self.place, self.room, self.times, self.letter, self.why, self.lacks, self.ill, self.how, self.dressed = '', '', '', '', 1.0, '', '', '', '', [], False
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
+        self.body_of, self.prep = {}, {}
 
     def begin(self, job, place, letter):
         """The next run, of the method with this letter."""
@@ -391,8 +393,19 @@ class Guard:
             end = gaps.at(moves)
             chair, trunk = min(chair, end[0]), min(trunk, end[1])
         self.why = ', '.join(w for w, bad in (('no room to the chair', not chair >= table.ROOM['chair']), ('no room to the trunk', not trunk >= table.ROOM['trunk'])) if bad)
+        from tools.tuned_script.run import arm_radius
+        self.body_of = dict(gender=u.gender, arm_mm=round(1000 * arm_radius(u), 1))
         kind, much = impairment(u)
         self.ill = 'none' if kind == 'none' else '%s %.4g' % (kind, much)
+
+    def prepared(self):
+        """What the preparation of sleeve off pressed, for the row, whether or not the person is left out."""
+        return {k: self.prep.get(k, '') for k in ('prep_n', 'prep_parts', 'prep_last_n', 'placed')}
+
+    def about(self):
+        """For the row of a person who is left out: the body, and all that was measured of the preparation, as the other rows have it."""
+        from tools.compare.sizes import about
+        return dict(self.body_of, **about(self.person, self.body_of.get('gender')), **(dict(raw=json.dumps({k: v for k, v in self.prep.items() if v not in ('', None)}, default=float)) if self.prep else {}))
 
     def dresser_items(self):
         return [('sleeve off: the ideal hand has put the sleeve on', table.IDEAL_HAND, self.dressed, self.dressed == table.IDEAL_HAND)] if self.task == 'sleeve off' else []
@@ -486,7 +499,7 @@ class Guard:
             def then(u, arm, person, row, *a, **k):
                 self.u = u
                 out = ready(u, arm, person, row, *a, **k)
-                self.lacks = row['start_why']                              # what the whole preparation lacks (tools/sleeve_off/room.py)
+                self.lacks, self.prep = row['start_why'], dict(row)        # what the whole preparation lacks (tools/sleeve_off/room.py), and all that was measured
                 return out
 
             def look(s):

@@ -16,7 +16,7 @@ import time
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-FIELDS = ('person', 'robot', 'arm', 'gender', 'arm_mm', 'width', 'room_first', 'room_now', 'lifted', 'on_up', 'up_moved', 'rings_on', 'rings_end', 'on_n', 'moved_n', 'before_n', 'on_arm_n', 'on_trunk_n', 'elsewhere_n', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'why', 'seconds', 'error')
+FIELDS = ('person', 'robot', 'arm', 'gender', 'arm_mm', 'width', 'room_first', 'room_now', 'lifted', 'on_up', 'up_moved', 'rings_on', 'rings_end', 'on_n', 'moved_n', 'before_n', 'on_arm_n', 'on_trunk_n', 'elsewhere_n', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'rest_s', 'start_mm', 'why', 'seconds', 'error')
 
 
 class Looked(Exception):

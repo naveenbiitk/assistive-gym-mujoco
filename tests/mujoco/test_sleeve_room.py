@@ -174,11 +174,22 @@ def test_every_press_of_the_preparation_counts():
     u.step(3.0)
     press.phase = 'arm'
     u.step(5.0)
-    assert press.done() == dict(prep_n=12.5, prep_parts='hang=12.50 on=3.00 arm=5.00')
+    assert press.done() == dict(prep_n=12.5, prep_parts='hang=12.50 on=3.00 arm=5.00', prep_last_n=12.5, placed=1)
     assert not {'step', 'place'} & set(u.__dict__) and u.substep_hooks == []
 
 
-def test_a_scene_that_is_begun_again_before_the_start_leaves_nothing_but_a_try_that_is_given_up_counts():
+def test_a_press_before_the_scene_is_begun_again_counts():
+    """Codex's second check, 28 December: 12.5 N while the sleeve settled, a reset, then 2 N and 3 N came out as 3 N."""
+    u = Cloth([12.5])
+    press = room.Press(u)
+    u.reset()
+    u.settles = [2.0]
+    u.reset()
+    u.step(3.0)
+    assert press.done() == dict(prep_n=12.5, prep_parts='hang=12.50 on=3.00', prep_last_n=3.0, placed=2)
+
+
+def test_a_try_that_is_given_up_counts_too():
     u = Cloth([30.0])
     press = room.Press(u)
     u.reset()                                                           # the search for the robot's place: the scene is made anew
@@ -188,7 +199,7 @@ def test_a_scene_that_is_begun_again_before_the_start_leaves_nothing_but_a_try_t
     u.settles = [1.0]
     u.reset()
     u.step(3.0)
-    assert press.done() == dict(prep_n=80.0, prep_parts='hang=2.00 on=80.00')
+    assert press.done() == dict(prep_n=80.0, prep_parts='hang=30.00 on=80.00', prep_last_n=3.0, placed=3)
 
 
 def test_the_ring_over_the_shoulder_is_a_switch(monkeypatch):
