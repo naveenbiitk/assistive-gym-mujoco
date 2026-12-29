@@ -33,8 +33,8 @@ def uv():
     found = shutil.which('uv') or os.path.expanduser('~/.local/bin/uv')
     if os.path.exists(found):
         return found
-    sh('python3', '-m', 'venv', WORK + '/uv')
-    sh(WORK + '/uv/bin/pip', 'install', '-q', 'uv')
+    if not os.path.exists(WORK + '/uv/bin/uv'):                             # Grok's Ubuntu has pip, but not python3-venv
+        sh('python3', '-m', 'pip', 'install', '-q', '--target', WORK + '/uv', 'uv')
     return WORK + '/uv/bin/uv'
 
 
@@ -83,7 +83,7 @@ def work(job, d):
     facts['versions'] = sh(PY, '-c', 'import sys,mujoco,numpy,scipy; print("python", sys.version.split()[0], "mujoco", mujoco.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__)')
     workers = job.get('workers') or max(1, min(facts['processors'], int(facts['memory_gb'] / 1.5)))
     command = [PY, '-W', 'ignore'] + [x.format(people=job['people'], out=d + '/rows.csv', workers=workers) for x in job['command']]
-    facts.update(name=job['name'], commit=job['commit'], people=job['people'], env=job['env'], command=command[3:], workers=workers, started=time.time())
+    facts.update(name=job['name'], commit=job['commit'], people=job['people'], env=job['env'], asked=job['command'], command=command[3:], workers=workers, started=time.time())
     json.dump(facts, open(d + '/about.json', 'w'), indent=1)
     env = {k: v for k, v in os.environ.items() if not k.startswith('ASSISTIVE_') and k != 'MPLBACKEND'}
     env.update(job['env'], PYTHONPATH='.', OMP_NUM_THREADS='1')

@@ -76,6 +76,8 @@ def wrong(job, files):
     for k in ('name', 'commit', 'people', 'env'):
         if facts.get(k) != job[k]:
             bad.append('%s is %r' % (k, facts.get(k)))
+    if facts.get('asked') != job['command']:
+        bad.append('the command is %r' % facts.get('asked'))
     said = facts.get('versions', '')
     if VERSIONS not in said or any('%s %s' % (p, wanted[p]) not in said for p in ('mujoco', 'numpy', 'scipy')):
         bad.append('versions: ' + said)
