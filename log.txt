@@ -1,0 +1,13 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+04:04:31  1 of 8  612001 same rl=tools/compare/policies/sleeve_off_repaired_body_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.6987057683124616 N 
+04:04:40  2 of 8  612001 same rl=tools/compare/policies/sleeve_off_repaired_body_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 5.841535131014777 N 
+04:07:31  3 of 8  612001 same rl=tools/compare/policies/sleeve_off_repaired_body_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.207463876793923 N 
+04:07:56  4 of 8  612001 same script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10: good at 10 N 1, 15 N 1, 5.279692848781036 N 
+04:09:45  5 of 8  612001 same follows, tuned for real sizes|cuff=1|speed=0.02116|over=0.07058|high=0.2503|slow=0.03: good at 10 N 0, 15 N 0, 18.834635466266388 N 
+04:11:21  6 of 8  612001 same copy=tools/compare/policies/sleeve_off_real_sizes_copied0.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 7.61651396401574 N 
+04:15:59  7 of 8  612001 same copy=tools/compare/policies/sleeve_off_real_sizes_copied1.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 4.8197060408775405 N 
+04:16:43  8 of 8  612001 same copy=tools/compare/policies/sleeve_off_real_sizes_copied2.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 6.083060777958375 N 
+sleeve off, real: planned 8, finished 8, failed 0, missing 0
+starts: 1 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 1 people
+impairments: none 1
