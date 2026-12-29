@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 REPO = 'https://github.com/naveenbiitk/assistive-gym-mujoco.git'
 GROK = shutil.which('grok') or os.path.expanduser('~/.local/bin/grok')
 VERSIONS = 'python 3.11.'                                                 # and the packages of tools/colab/requirements.txt
+FULL = 80         # percent of the weekly pool: beyond it nothing is sent, so that paid usage never starts
 TELL = """Run a prepared job. Everything it needs is already in this repository and in the scripts: there is nothing to look up, install, write or repair.
 
 You may run ONLY these three commands, in the root of the repository, exactly as they stand:
@@ -138,6 +139,23 @@ def strayed(agent, name):
     return ['its transcript does not show the push command'], len(typed)
 
 
+def costs(text):
+    """Why a job could cost money, from `grok usage --json`; empty when it is safe. Naveen, 2026-12-28: nothing from the credit card."""
+    try:
+        u = json.loads(text)
+        used, paid = float(u['usedPercent']), float(u['payAsYouGo']['usedCents'])
+        whole = u['status'] == 'ok' and not u.get('partialFailure')
+    except (ValueError, KeyError, TypeError):
+        whole = False
+    if not whole:
+        return 'the usage cannot be read'
+    if paid > 0:
+        return 'paid usage has begun: %.2f dollars' % (paid / 100)
+    if not used < FULL:
+        return '%.0f %% of the weekly pool is used and we stop at %d %%; it is new on %s' % (used, FULL, u.get('resetsAt'))
+    return ''
+
+
 def main():
     argv = sys.argv[1:]
     if '--' not in argv:
@@ -164,6 +182,9 @@ def main():
         sys.exit('nothing sent; missing at %s: %s' % (a.commit[:8], ', '.join(lack)))
     if fetched(job['branch']) is not None:
         sys.exit('the branch %s is there already: take another --name' % job['branch'])
+    risk = costs(grok('usage', '--json'))
+    if risk:
+        sys.exit('nothing sent, it could cost money: ' + risk)
     order(job)
     out = grok('cloud', 'send', '--model', a.model, '--format', 'json', '-m', TELL.format(name=a.name, hours=a.hours))
     agent = re.search(r'bc-[0-9A-Za-z-]+', out)
@@ -177,6 +198,8 @@ def main():
     if files is None:
         sys.exit('no rows after %.1f hours; look with: grok cloud transcript --stdout %s' % ((time.time() - t) / 3600, agent[0]))
     git('push', '-q', 'origin', '--delete', 'grok-job-' + a.name, check=False)      # done with; about.json has all of it
+    risk = costs(grok('usage', '--json'))
+    say('MONEY: ' + risk if risk else 'nothing paid')
     bad = wrong(job, files)
     other, n = strayed(agent[0], a.name)
     bad += ['the agent also did: ' + x for x in other]

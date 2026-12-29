@@ -55,7 +55,7 @@ Both pass. **Sleeve off differs more than on Colab:** five of its 54 runs change
 
 **Machines:** always an Intel Xeon with 4 processors and 15.6 GB. Four ran at the same time; more was not tried. Time with 4 workers: sleeve on about 7 s a run, sleeve off about 19 s. Starting the machine and setup add about half a minute.
 
-**Cost:** nothing extra was charged; the weekly pool of the subscription stood at 10 % after the whole test, other use included. Paid extra usage can be on without a limit: set one at grok.com/dashboard/billing.
+**Cost:** nothing extra was charged; the weekly pool of the subscription stood at 10 % after the whole test, other use included. **Nothing may be paid for:** the account has no spending limit, so `run.py` looks at `grok usage --json` before every job and sends nothing if anything was paid, if 80 % of the weekly pool is used, or if the usage cannot be read. It looks again after the job. There is no switch to skip this. It sees only the moment it looks: do not start a large batch at once when the pool is near 80 %.
 
 **The rules at work:** one agent of the first test, still with looser orders, put our `wait` command in a loop of its own. By today's rules that is refused, so its 27 runs were made again under the strict rules; the table has those rows, and they are equal to the first ones. A job that crashed because of a wrong range of people was sent back as a log, without a repair.
 
