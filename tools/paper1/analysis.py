@@ -6,8 +6,8 @@
 The seven questions, the interval of a difference, the exact test, Holm's rule and the words are those of ``tools/compare/analysis.py`` (cards 389, 414), unchanged. This file gives them the plan of ``table.py`` instead of the old
 draft, and puts beside them what the plan asks for: every training by itself, how often the task was finished whatever the force, how often the force was too high, who was left out with the size of the arm, and, where a part was
 shared between kinds of machines, the differences on each of them.
-It refuses (exit code 3): a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo or network, and a verdict that does not come out
-again from the raw measurements.
+It refuses (exit code 3): a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo, network, body, step or switch, a row without its own
+settings record, a force, a posture or a person that the row's raw measurements give otherwise, somebody left out without the reason that the plan has for it, and a verdict that does not come out again from the raw measurements.
 """
 import argparse
 import csv
@@ -67,9 +67,60 @@ def cell(rows, good):
     return '%.0f %% (%d of %d; %.0f to %.0f)' % (p, sum(int(good(r)) for r in rows), len(rows), lo, hi)
 
 
+BODY = {'usual': 'tubes', 'real': 'real, measured chest'}                   # as the runner writes it into every row; bib, blanket and towel have the body with real legs also in the usual size
+
+
+def body_of(part):
+    task, body = table.split(part)
+    return 'real' if body == 'usual' and not task.startswith('sleeve') else BODY[body]
+
+
+def odd(part, r):
+    """What in this row contradicts the plan or the row's own raw measurements; empty if nothing does."""
+    from tools.sleeve_off import room
+    (task, body), sleeve = table.split(part), part.startswith('sleeve')
+    x, num = json.loads(r['raw'] or '{}'), lambda v: None if v in ('', None) else float(v)
+    out = ['%s is %s' % (k, r[k]) for k, want in (('body', body_of(part)), ('sizes', body), ('step', table.switches(part)['ASSISTIVE_STEP']), ('more', '')) if r[k] != want]
+    if r['impairment'] not in (('none',) if sleeve and not r['error'] else ('none', '')):
+        out.append('impairment is ' + r['impairment'])
+    place = {'bib': 'posture', 'towel': 'target', 'sleeve off': 'arm'}.get(task) or ('pose' if 'pose' in x else 'posture')
+    for k, raw in (('person', 'person'), ('gender', 'gender'), ('robot', 'robot'), ('cond', None if task == 'sleeve on' else place)):
+        if raw in x and r[k] and str(x[raw]) != r[k]:
+            out.append('%s is %s, measured with %s' % (k, r[k], x[raw]))
+    if r['start']:
+        rules = room.faults(x) if task == 'sleeve off' and x else None
+        if not sleeve or int(r['good']) or int(r['good15']) or r['error'] or not set(r['start'].split(', ')) <= {'no room to the chair', 'no room to the trunk', *(rules or ())} or rules is not None and ', '.join(rules) != r['start'] or task == 'sleeve off' and rules is None:
+            out.append('left out for %r, by the plan %s' % (r['start'], rules))
+        return out
+    if task == 'sleeve off' and not r['error'] and room.faults(x):
+        out.append('not left out, but the start has: ' + ', '.join(room.faults(x)))
+    if sleeve and r['room_mm'] and any(float(v) < 1000 * table.ROOM[k] for k, v in zip(('chair', 'trunk'), r['room_mm'].split())):
+        out.append('not left out, with %s mm of room' % r['room_mm'])
+    peak, cloth, robot = (num(r[k]) for k in ('peak_n', 'cloth_n', 'robot_n'))
+    if None in (peak, cloth, robot):
+        return out + ([] if r['error'] else ['no force'])
+    if not max(cloth, robot) - 1e-6 <= peak <= cloth + robot + 1e-6 or not sleeve and peak != cloth:
+        out.append('forces %s N in all, cloth %s N, robot %s N' % (peak, cloth, robot))
+    for k, raw in (('peak_n', 'off_n'), ('cloth_n', 'off_cloth_n'), ('robot_n', 'off_robot_n')) if task == 'sleeve off' else (('cloth_n', 'cloth_n'), ('robot_n', 'robot_person_n')) if not sleeve else ():
+        if raw in x and num(r[k]) != float(x[raw]) or raw not in x and not r['error']:
+            out.append('%s is %s N, measured %s N' % (k, r[k], x.get(raw)))
+    if sleeve and str(x.get('crossed', r['crossed'])) != r['crossed']:
+        out.append('crossed is %s, measured %s' % (r['crossed'], x['crossed']))
+    return out
+
+
 def load(stage, folder, commit):
     """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved."""
     rows, sums = {}, check.sha(table.__file__)
+    before = os.environ.get('ASSISTIVE_RINGS')
+    os.environ['ASSISTIVE_RINGS'] = table.switches('sleeve off, real')['ASSISTIVE_RINGS']      # by this rule ``room.faults`` counts the rings
+    try:
+        return _load(stage, folder, commit, rows, sums)
+    finally:
+        os.environ.pop('ASSISTIVE_RINGS') if before is None else os.environ.update(ASSISTIVE_RINGS=before)
+
+
+def _load(stage, folder, commit, rows, sums):
     for part in table.PARTS:
         path = os.path.join(folder, run.file_of(stage, part))
         run.need(os.path.exists(path) and os.path.exists(path + '.txt'), 'no joined file of ' + part)
@@ -78,7 +129,9 @@ def load(stage, folder, commit):
         letters = run.methods_for(part)
         nets = {k: table.FILES.get(k) for k in filter(None, map(check.network, letters))}
         run.need(notes, 'an empty note: ' + part)
+        switches = {k: v for k, v in table.switches(part).items() if v is not None}
         for n in notes:
+            run.need(n['switches'] == switches and n['body'] == body_of(part), part + ' was made with other switches or bodies')
             run.need(n['stage'] == stage and n['part'] == part, '%s: made for %s, %s' % (path, n['stage'], n['part']))
             run.need(n['commit'] == commit and n['table'] == sums, part + ' was made with another commit or table.py')
             run.need(n['mujoco'] == table.MUJOCO and list(n['methods']) == list(letters) and n['files'] == nets, part + ' was made with another MuJoCo, other methods or other networks')
@@ -87,10 +140,14 @@ def load(stage, folder, commit):
         run.need(len(keys) == len(set(keys)), part + ': rows twice')
         run.need(set(keys) == set(jobs), '%s: %d rows missing, %d not planned' % (part, len(set(jobs) - set(keys)), len(set(keys) - set(jobs))))
         run.need({r['commit'] for r in R} == {commit}, part + ': rows of another commit')
+        run.records(path, R)
+        run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         for r in R:
             job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
             asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
             run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
+            wrong = odd(part, r)
+            run.need(not wrong, '%s: the row %s does not agree with itself: %s' % (part, run.key_of(r), '; '.join(wrong)))
             done, peak = finished(r) if not r['start'] else (False, 0)
             again = tuple(int(done and peak <= most) for most in table.LIMITS)
             run.need(again == (int(r['good']), int(r['good15'])), '%s: the verdict of %s does not come out again: %s' % (part, run.key_of(r), again))

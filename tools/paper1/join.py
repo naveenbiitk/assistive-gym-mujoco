@@ -3,7 +3,8 @@
     python -m tools.paper1.join --stage final --out JOINED FOLDER1 FOLDER2 ...
     python -m tools.paper1.join --stage check --part "bib, usual" --people 446030-446031 --out JOINED FOLDER1 FOLDER2
 
-It stops (exit code 3) and writes nothing for a part with a row missing or twice, a person on two machines, a start that is not the same for every method, or files of another commit, table, MuJoCo, numpy, methods, networks or switches.
+It stops (exit code 3) and writes nothing for a part with a row missing or twice, a row without its own settings record or with a setting that is not the plan's, a person on two machines, a start that is not the same for every method, or files of
+another commit, table, MuJoCo, numpy, methods, networks or switches.
 """
 import argparse
 import csv
@@ -81,12 +82,18 @@ def main():
             rows = joined(parts, run.planned(part, run.methods_for(part, a.methods.split(',') if a.methods else None), run.people_for(a.stage, a.people)))
             out = os.path.join(a.out, name)
             run.need(not os.path.exists(out), out + ' is there already')
+            read_back = {run.key_of(r): x for path, _, some in parts for r, x in zip(some, run.records(path, some, a.stage != 'check'))}
             os.makedirs(a.out, exist_ok=True)
-            with open(out, 'w', newline='') as f:
+            with open(out[:-4] + '_read.jsonl', 'w') as f:
+                f.writelines(read_back[run.key_of(r)] + '\n' for r in rows)
+                run.keep(f)
+            plan.write_note(out + '.txt', [n for _, notes, _ in parts for n in notes])
+            with open(out + '.new', 'w', newline='') as f:
                 w = csv.DictWriter(f, run.fields())
                 w.writeheader()
                 w.writerows(rows)
-            plan.write_note(out + '.txt', [n for _, notes, _ in parts for n in notes])
+                run.keep(f)
+            os.replace(out + '.new', out)                                   # the rows last: where they are, the rest is there too
             print('%s: %d rows of %d files, machines: %s' % (part, len(rows), len(parts), '; '.join(sorted({r['machine'] for r in rows}))))
         except (run.Refused, plan.NotThePlan) as x:
             print('%s: NOT JOINED, %s' % (part, x))

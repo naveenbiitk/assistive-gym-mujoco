@@ -390,16 +390,102 @@ def test_a_cloud_machine_brings_all_three_files_back(tmp_path):
         w = csv.DictWriter(f, run.fields())
         w.writeheader()
         for k in range(3):
-            w.writerow(dict({x: '' for x in run.fields()}, method='a|b=%d' % k, person=611002, raw=json.dumps({'a': 'x, "y"', 'b': k}), left_at_cm='0.0 -'))
+            w.writerow(dict({x: '' for x in run.fields()}, method='a|b=%d' % k, person=611002, raw=json.dumps({'a': 'x, "y"', 'b': k}), left_at_cm='0.0 -', checked=1))
     note = json.dumps([dict(stage='check', part='sleeve on, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
     (tmp_path / (path.name + '.txt')).write_text(note)
-    (tmp_path / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method='a|b=%d' % k, items=[['x, "y"', 1.5, 1.5, True]])) + '\n' for k in range(3)))
+    (tmp_path / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method='a|b=%d' % k, person=611002, cond='', items=[['x, "y"', 1.5, 1.5, True]])) + '\n' for k in range(3)))
     cloud.pack(str(path), str(tmp_path / 'one.csv'))
     out = cloud.unpack(str(tmp_path / 'one.csv'), str(tmp_path / 'back'))
     for end in ('.csv', '.csv.txt', '_read.jsonl'):
         assert open(out[:-4] + end, 'rb').read() == open(str(path)[:-4] + end, 'rb').read(), end
     with pytest.raises(run.Refused):
         cloud.unpack(str(tmp_path / 'one.csv'), str(tmp_path / 'back'))
+
+
+def begun(folder, n=4):
+    """A file of rows as the runner leaves it, with a settings record for every row."""
+    import csv
+    import json
+    out = str(folder / 'x.csv')
+    with open(out, 'w', newline='') as f:
+        w = csv.DictWriter(f, run.fields())
+        w.writeheader()
+        for k in range(n):
+            w.writerow(dict({x: '' for x in run.fields()}, method='m', person=k, checked=1, part='bib, usual', raw='{"a": "b, c"}'))
+    with open(out[:-4] + '_read.jsonl', 'w') as f:
+        f.writelines(json.dumps(dict(method='m', person=k, cond='', items=[['x', 1, 1, 1.0]])) + '\n' for k in range(n))
+    return out, out[:-4] + '_read.jsonl'
+
+
+def cut(path, n):
+    with open(path, 'rb+') as f:
+        f.truncate(max(0, len(f.read()) - n))
+
+
+def other(path):
+    with open(path) as f:
+        text = f.read()
+    with open(path, 'w') as f:
+        f.write(text.replace('"person": 2', '"person": 7'))
+
+
+def test_a_batch_that_was_cut_off_goes_on_without_losing_or_repeating_a_row(tmp_path):
+    out, read = begun(tmp_path)
+    assert len(run.recovered(out)) == 4
+    whole = open(out, 'rb').read(), open(read, 'rb').read()
+    cut(out, 5)                                                             # the power went while the last row was written: its record is there, the row is not
+    assert [r['person'] for r in run.recovered(out)] == ['0', '1', '2'] and len(run.records(out, run.recovered(out))) == 3
+    assert whole[0].startswith(open(out, 'rb').read()) and whole[1].startswith(open(read, 'rb').read())
+    with open(read, 'a') as f:
+        f.write('{"method": "m", "per')                                     # ... or while a record was written
+    assert len(run.recovered(out)) == 3 and open(read).read().endswith('\n')
+
+
+@pytest.mark.parametrize('spoil', [lambda out, read: cut(read, 5), lambda out, read: os.remove(read), lambda out, read: open(read, 'a').write('{}\n{}\n'), lambda out, read: open(out, 'a').write(open(out).read().splitlines()[-1] + '\n'),
+                                   lambda out, read: other(read)])
+def test_rows_and_records_that_do_not_fit_are_refused_and_left_as_they_are(tmp_path, spoil):
+    out, read = begun(tmp_path)
+    spoil(out, read)
+    before = [open(p, 'rb').read() if os.path.exists(p) else None for p in (out, read)]
+    with pytest.raises(run.Refused):
+        run.recovered(out)
+    assert before == [open(p, 'rb').read() if os.path.exists(p) else None for p in (out, read)]
+
+
+def test_a_share_counts_as_here_only_when_it_is_whole(tmp_path, monkeypatch):
+    import csv
+    import json
+
+    from tools.paper1 import cloud
+    part, share, folder = 'bib, usual', '2/2', tmp_path / 'share'
+    monkeypatch.setattr(run, 'records', lambda path, rows, strict: rows)    # looked at above
+    jobs = run.planned(part, run.methods_for(part), [446031])
+    name = run.file_of('check', part, share=share)
+
+    def write(rows=lambda x: x, **note):
+        folder.mkdir(exist_ok=True)
+        with open(folder / name, 'w', newline='') as f:
+            w = csv.DictWriter(f, run.fields())
+            w.writeheader()
+            w.writerows(rows([dict({x: '' for x in run.fields()}, part=part, method=m, person=p, commit='c', machine='one') for m, _, p in jobs]))
+        (folder / (name + '.txt')).write_text(json.dumps([dict(dict(stage='check', part=part, share=share, commit='c', table=check.sha(table.__file__), people='446031-446031', machine='one'), **note)]))
+        (folder / (name[:-4] + '_read.jsonl')).write_text('')
+    ask = lambda: cloud.whole(str(folder), 'check', part, share, 'c', '446030-446031')      # noqa: E731
+    with pytest.raises(run.Refused):
+        ask()                                                               # not there
+    folder.mkdir()
+    with pytest.raises(run.Refused):
+        ask()                                                               # empty: found by Codex, it counted as here
+    write()
+    assert ask() == len(jobs)
+    for spoilt in (dict(rows=lambda x: x[:-1]), dict(rows=lambda x: x + x[:1]), dict(rows=lambda x: [dict(x[0], commit='d'), *x[1:]]), dict(share='1/2'), dict(commit='d'), dict(table='t'), dict(people='446030-446030')):
+        write(**spoilt)
+        with pytest.raises(run.Refused):
+            ask()
+    write()
+    (folder / (name[:-4] + '_read.jsonl')).unlink()
+    with pytest.raises(run.Refused):
+        ask()
 
 
 def test_a_cloud_machine_runs_the_plans_people_and_needs_the_go_ahead(tmp_path, monkeypatch):

@@ -16,6 +16,7 @@ import multiprocessing as mp
 import os
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -26,6 +27,7 @@ from tools.paper1 import check, pace, table
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
+FREE = 2                                                                    # GB: with less on the disk the batch stops between two runs
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches', 'share')
 
 
@@ -133,6 +135,58 @@ def planned(part, methods, people):
 
 def key_of(r):
     return r['method'], r['cond'] if r['part'].startswith('towel') else '', str(r['person'])
+
+
+def match(rows, lines, name, strict=True):
+    """Is there one settings record a row, in the same order, of the same run and with as many looks as the row says? ``strict``: and every look has found the plan's value."""
+    need(len(lines) == len(rows), '%s: %d rows, %d settings records' % (name, len(rows), len(lines)))
+    for r, line in zip(rows, lines):
+        try:
+            x = json.loads(line)
+            same = (x['method'], str(x['person']), x['cond']) == (r['method'], str(r['person']), r['cond']) and len(x['items']) == int(r['checked'] or 0)
+            fine = not strict or all(i[3] == 1 for i in x['items'])                # a number where numpy said true
+        except (ValueError, KeyError, IndexError, TypeError):
+            same = fine = False
+        need(same, '%s: the settings record beside person %s, %s is not of this run' % (name, r['person'], r['method']))
+        need(fine, '%s: person %s, %s has a setting that is not the plan\'s' % (name, r['person'], r['method']))
+    return lines
+
+
+def records(path, rows, strict=True):
+    """The settings records of a file of rows, looked at."""
+    path = path[:-4] + '_read.jsonl'
+    need(os.path.exists(path), path + ' is not there')
+    with open(path) as f:
+        text = f.read()
+    need(not text or text.endswith('\n'), path + ' has a line that was cut off')
+    return match(rows, text.splitlines(), path, strict)
+
+
+def recovered(out, strict=True):
+    """The rows of a file that was begun before. A run's settings record is written first, then its row, both forced to the disk. So a power cut or a full disk can leave a last line that is cut off, or a last record without its row:
+    that rest is taken away, and that one run is made again. Anything else that does not fit together is refused, and the files stay as they are."""
+    from tools.compare import plan
+    files, whole = (out, out[:-4] + '_read.jsonl'), []
+    need(os.path.exists(files[1]), files[1] + ' is not there')
+    for path in files:
+        with open(path, 'rb') as f:
+            text = f.read()
+        whole.append(text[:text.rfind(b'\n') + 1])
+    rows, lines = plan.rows_of(out), whole[1].splitlines(keepends=True)
+    if len(lines) == len(rows) + 1:
+        lines = lines[:-1]
+    match(rows, [x.decode(errors='replace') for x in lines], out, strict)
+    for path, size in zip(files, (len(whole[0]), sum(map(len, lines)))):
+        with open(path, 'rb+') as f:
+            f.truncate(size)
+            os.fsync(f.fileno())
+    return rows
+
+
+def keep(f):
+    """On the disk, not only on its way there."""
+    f.flush()
+    os.fsync(f.fileno())
 
 
 def fields():
@@ -261,10 +315,8 @@ def inside(a):
     if os.path.exists(out):
         other = [k for b in before for k in SAME if b.get(k) != made[k]]
         need(before and not other, 'the rows in %s were made with another %s' % (out, ', '.join(sorted(set(other))) or 'program: they have no note'))
-        rows = plan.rows_of(out)
+        rows = recovered(out, stage != 'check')
         plan.check([key_of(r) for r in rows], jobs, False)
-        with open(out, 'rb+') as f:                                         # a line that was cut off is not a row
-            f.truncate(f.read().rfind(b'\n') + 1)
     plan.write_note(note, [*before, dict(made, rows_before=len(rows))])
     have, stop = {key_of(r) for r in rows}, ''
     work = [(part, methods[k[0]], k[0], k[1], j, made, stage == 'check', a.starts) for k, j in jobs.items() if k not in have]
@@ -272,14 +324,16 @@ def inside(a):
         w = csv.DictWriter(f, fields())
         if not f.tell():
             w.writeheader()
+            keep(f)
         for r in fresh(work, a.workers):
-            stop = r.get('stop', '')
+            stop = r.get('stop', '') or ('less than %.0f GB free on the disk' % FREE if shutil.disk_usage(a.out).free < FREE * 1e9 else '')
             if stop:
                 break
-            w.writerow(r['row'])
-            f.flush()
-            g.write(json.dumps(dict(method=r['row']['method'], person=r['row']['person'], cond=r['row']['cond'], items=r['items']), default=float) + '\n')
-            g.flush()
+            row = {k: ' '.join(v.splitlines()) if isinstance(v, str) else v for k, v in r['row'].items()}      # one run, one line
+            g.write(json.dumps(dict(method=row['method'], person=row['person'], cond=row['cond'], items=r['items']), default=float) + '\n')
+            keep(g)                                                         # the record first: see ``recovered``
+            w.writerow(row)
+            keep(f)
             rows.append({k: str(v) for k, v in r['row'].items()})
             print('%s  %d of %d  %s %s %s: %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), r['row']['person'], r['row']['cond'], r['row']['method'], r['row']['error'] or 'read, start %s' % r['row']['start_sum'] if a.starts else 'good at 10 N %s, 15 N %s, %s N %s' % (r['row']['good'], r['row']['good15'], r['row']['peak_n'], r['row']['error'])), flush=True)
             odd = other_starts(rows)
