@@ -1,12 +1,12 @@
 """What runs on a Grok cloud machine. The agent there only types the commands that tools/grok/run.py gives it:
 
-    python3 tools/grok/on_vm.py start <job>     # returns at once; behind it: fresh checkout of the job's commit, the laptop's package versions, the experiment
-    python3 tools/grok/on_vm.py wait <job>      # at most 4 minutes, then says how far it is; again until it prints ENDED
-    python3 tools/grok/on_vm.py push <job>      # rows, log and facts about the machine to the branch of the results
+    python3 tools/grok/on_vm.py start <name>    # returns at once; behind it: fresh checkout of the job's commit, the laptop's package versions, the experiment
+    python3 tools/grok/on_vm.py wait <name>     # at most 4 minutes, then says how far it is; again until it prints ENDED
+    python3 tools/grok/on_vm.py push <name>     # rows, log and facts about the machine to the branch of the results
 
-<job> is the job as base64, so that nothing in it can be retyped wrongly. Standard library only.
+The job itself waits as job.json on the branch grok-job-<name>. The agent types nothing but the short name: on 28 December 2026 it
+retyped a long job as base64 and got a setting and the task wrong. Standard library only.
 """
-import base64
 import hashlib
 import json
 import os
@@ -27,6 +27,11 @@ def sh(*command, **k):
     if r.returncode:
         sys.exit('FAILED: %s\n%s%s' % (' '.join(command), r.stdout[-2000:], r.stderr[-2000:]))
     return r.stdout.strip()
+
+
+def ordered(name):
+    sh('git', 'fetch', '-q', 'origin', 'refs/heads/grok-job-' + name, cwd=REPO)
+    return json.loads(sh('git', 'show', 'FETCH_HEAD:job.json', cwd=REPO))
 
 
 def uv():
@@ -124,5 +129,5 @@ def push(job, d):
 
 
 if __name__ == '__main__':
-    what, job = sys.argv[1], json.loads(base64.b64decode(sys.argv[2]))
+    what, job = sys.argv[1], ordered(sys.argv[2])
     {'start': start, 'work': work, 'wait': wait, 'push': push}[what](job, WORK + '/out/' + job['name'])

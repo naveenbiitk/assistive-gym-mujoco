@@ -5,12 +5,11 @@
         --methods "way, by the elbow" --workers {workers} --people {people} --out {out}
 
 As tools/colab/run.py, with one difference: an agent (an AI model) sits between us and the machine. It is told to type three
-commands of tools/grok/on_vm.py and nothing else. The rows come back on a branch grok-rows-<name> with the machine, the versions,
+commands of tools/grok/on_vm.py and nothing else; the job waits on a branch grok-job-<name>, so that nothing is retyped. The rows come back on a branch grok-rows-<name> with the machine, the versions,
 the commit and the checksum, and this script refuses them if any of these is wrong. Needs grok (2.0 or later), signed in, a plan
 with cloud agents and GitHub connected. Start it in a clean checkout whose branch is on GitHub: the agent gets that branch.
 """
 import argparse
-import base64
 import csv
 import hashlib
 import json
@@ -30,10 +29,10 @@ TELL = """Run a prepared job on this machine. You are only the operator: the scr
 
 Run these commands in the root of the repository, exactly as they stand:
 
-1. python3 tools/grok/on_vm.py start {job}
-2. python3 tools/grok/on_vm.py wait {job}
+1. python3 tools/grok/on_vm.py start {name}
+2. python3 tools/grok/on_vm.py wait {name}
    It returns after at most 4 minutes. Run it again and again until it prints ENDED. This can take up to {hours:g} hours.
-3. python3 tools/grok/on_vm.py push {job}
+3. python3 tools/grok/on_vm.py push {name}
 
 Rules:
 - Run the push command also when the job ended with an error code: its log comes back that way.
@@ -48,6 +47,15 @@ def git(*a, check=True):
     if check and r.returncode:
         sys.exit('git %s: %s' % (a[0], r.stderr.decode()[-1000:]))
     return r.stdout
+
+
+def order(job):
+    """job.json alone, on a branch of its own without history."""
+    def write(*a, text):
+        return subprocess.run(['git', *a], input=text, capture_output=True, text=True, check=True, cwd=ROOT).stdout.strip()
+    blob = write('hash-object', '-w', '--stdin', text=json.dumps(job, indent=1))
+    commit = write('commit-tree', write('mktree', text='100644 blob %s\tjob.json\n' % blob), text="Job %s for a Grok cloud machine\n\nSigned: Claude (Anthropic), on Naveen's laptop\n" % job['name'])
+    git('push', '-q', 'origin', commit + ':refs/heads/grok-job-' + job['name'])
 
 
 def grok(*a, limit=180):
@@ -113,8 +121,8 @@ def main():
     job = dict(name=a.name, branch='grok-rows-' + a.name, repo=REPO, commit=a.commit, people=a.people, command=a.command, env=dict(x.split('=', 1) for x in a.env))
     if fetched(job['branch']) is not None:
         sys.exit('the branch %s is there already: take another --name' % job['branch'])
-    told = TELL.format(job=base64.b64encode(json.dumps(job).encode()).decode(), hours=a.hours)
-    out = grok('cloud', 'send', '--model', a.model, '--format', 'json', '-m', told)
+    order(job)
+    out = grok('cloud', 'send', '--model', a.model, '--format', 'json', '-m', TELL.format(name=a.name, hours=a.hours))
     agent = re.search(r'bc-[0-9A-Za-z-]+', out)
     say('sent: ' + (agent[0] if agent else out.strip()))
     t, files = time.time(), None
@@ -123,6 +131,7 @@ def main():
         files = fetched(job['branch'])
     if files is None:
         sys.exit('no rows after %.1f hours; look with: grok cloud transcript --stdout %s' % ((time.time() - t) / 3600, agent and agent[0]))
+    git('push', '-q', 'origin', '--delete', 'grok-job-' + a.name, check=False)      # done with; about.json has all of it
     bad = wrong(job, files)
     keep = a.out if not bad else a.out + '.refused'
     for f, name in (('rows.csv', keep), ('about.json', keep + '.about.json'), ('log.txt', keep + '.log')):
