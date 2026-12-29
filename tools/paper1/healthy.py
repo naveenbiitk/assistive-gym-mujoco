@@ -51,7 +51,7 @@ def both(part, person, folder):
         env = dict(run.clean(part), PAPER1_HEALTHY=str(int(healthy)))
         table.HEALTHY = was
         subprocess.run([sys.executable, '-W', 'ignore', '-m', 'tools.paper1.healthy', '--one', '--part', part, '--people', str(person), '--out', out], env=env, cwd=run.ROOT, check=True)
-        got.append({k: v if v.shape else v.item() for k, v in np.load(out).items()})
+        got.append({k: v if v.shape or k.startswith('m.') else v.item() for k, v in np.load(out).items()})
     a, b = got
     if 'ill' not in a or 'ill' not in b:
         return dict(part=part, person=person, drawn=check.drawn(person), model='no start: %s | %s' % (a.get('error'), b.get('error')))
