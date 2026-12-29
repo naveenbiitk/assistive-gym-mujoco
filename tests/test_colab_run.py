@@ -1,7 +1,11 @@
 """tools/colab/run.py without Colab: a machine is stopped only when its work is here or was never begun."""
 import argparse
+import base64
 import hashlib
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
@@ -85,7 +89,18 @@ def test_a_machine_that_never_began_is_stopped(world, monkeypatch):
 
 def test_a_command_that_had_not_begun_is_started_once(world):
     world.look = [dict(rows=0, ended='', none=True), dict(rows=2, ended='0')]
-    assert world.go(again=True) == '' and world.did == ['look', 'start', 'look', 'download', 'stop']
+    assert world.go(again=True) == '' and world.did == ['look', 'setup', 'start', 'look', 'download', 'stop']      # the break may have come in the middle of the setup
+
+
+def test_a_command_that_can_never_be_started_is_given_up(world):
+    world.look = [dict(rows=0, ended='', none=True)]
+    assert 'nothing has run' in world.go(again=True) and world.clock[0] < 3600 and world.did[-1] == 'stop' and 'download' not in world.did
+
+
+def test_a_machine_that_is_not_ready_makes_no_folder():
+    job = base64.b64encode(json.dumps(dict(name='n', do='start', command=[], people='1-2', env={})).encode()).decode()
+    r = subprocess.run([sys.executable, 'tools/colab/on_vm.py'], env=dict(os.environ, JOB=job), capture_output=True, text=True)
+    assert r.returncode == 1 and 'not ready' in r.stderr and not os.path.exists('/content/out/n')
 
 
 def test_rows_that_came_just_before_a_break_are_not_fetched_again(world):

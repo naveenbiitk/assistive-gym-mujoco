@@ -22,8 +22,10 @@ if job['do'] == 'processor':
     print('PROCESSOR ' + next(l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')))
 elif job['do'] == 'setup':
     if not os.path.isdir(HOME):
-        sh('git', 'clone', '-q', '--filter=blob:none', '--no-checkout', job['repo'], HOME)
-        sh('git', 'sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', '!/legacy/images/', cwd=HOME)
+        new = '%s.%d' % (HOME, os.getpid())                               # it gets its name when it is whole: a setup that was cut off can be made again
+        sh('git', 'clone', '-q', '--filter=blob:none', '--no-checkout', job['repo'], new)
+        sh('git', 'sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', '!/legacy/images/', cwd=new)
+        os.rename(new, HOME)
     sh('git', 'checkout', '-q', '--detach', job['commit'], cwd=HOME)
     assert sh('git', 'rev-parse', 'HEAD', cwd=HOME) == job['commit'] and not sh('git', 'status', '--porcelain', cwd=HOME)
     with open('/content/requirements.txt', 'w') as f:
@@ -34,6 +36,8 @@ elif job['do'] == 'setup':
     print(sh(PY, '-c', 'import sys,os,mujoco,numpy,scipy; print("python", sys.version.split()[0], "mujoco", mujoco.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__, os.cpu_count(), "processors")'))
 elif job['do'] == 'start':
     d = '/content/out/' + job['name']
+    if not os.path.isdir(HOME) or not os.path.exists(PY):                 # before the folder: that one means the command has begun
+        sys.exit('the machine is not ready')
     os.makedirs(d)                                                        # fails if this name has run here before: nothing is overwritten
     command = [PY, '-W', 'ignore'] + [x.format(people=job['people'], out=d + '/rows.csv', workers=os.cpu_count()) for x in job['command']]
     env = {k: v for k, v in os.environ.items() if not k.startswith('ASSISTIVE_') and k not in ('JOB', 'MPLBACKEND')}

@@ -120,7 +120,7 @@ def one(a, session, people, out):
             say(session, 'the command is started')
             begun = True
             vm(session, dict(job, do='start'))
-        t, heard, before = time.time(), time.time(), -1
+        t, heard, before, idle = time.time(), time.time(), -1, None        # idle: since when the machine says that the command has never begun
         while True:
             time.sleep(20)                                                # looking also keeps the machine from being taken as idle
             try:
@@ -130,13 +130,20 @@ def one(a, session, people, out):
                 if time.time() - heard > a.patience * 60:
                     raise RuntimeError('no answer from the machine for %.0f minutes: %s' % (a.patience, e))
                 continue
-            if seen.get('none'):                                          # the connection was lost just before the start: nothing has run, and 'start' refuses a second time
-                say(session, 'the command had not begun; it is started now')
+            if seen.get('none'):                                          # the connection was lost before the start, perhaps in the middle of the setup: nothing has run, and 'start' refuses a second time
+                idle = idle or time.time()
+                if time.time() - idle > a.patience * 60:
+                    begun = False
+                    raise RuntimeError('the command could not be started for %.0f minutes; nothing has run' % a.patience)
+                say(session, 'the command had not begun; the machine is made ready and it is started now')
                 try:
+                    vm(session, dict(job, do='setup', requirements=open(os.path.join(HERE, 'requirements.txt')).read()), 900)
                     vm(session, dict(job, do='start'))
                 except (RuntimeError, subprocess.TimeoutExpired) as e:
                     say(session, 'start: %s' % str(e)[-200:])
+                heard = time.time()
                 continue
+            idle = None
             if seen['rows'] != before:
                 before = seen['rows']
                 say(session, '%d rows after %.0f s' % (before, time.time() - t))
