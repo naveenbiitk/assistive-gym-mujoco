@@ -1,0 +1,33 @@
+{
+  "first": 164100,
+  "n": 100,
+  "baseline": {
+    "success": 29,
+    "scratches": 16.43,
+    "mean_peak_n": 12.212401991888179,
+    "p95_peak_n": 23.935127272676777,
+    "max_peak_n": 50.09827623588577,
+    "contact_steps": 35.16,
+    "under_10n_contact_steps": 34.99,
+    "mean_tip_steps": 65.34,
+    "mean_shaft_steps": 35.15,
+    "elapsed_s": 96.94614993005234
+  },
+  "candidate": {
+    "success": 62,
+    "scratches": 27.34,
+    "mean_peak_n": 12.251484023240021,
+    "p95_peak_n": 23.972279988935636,
+    "max_peak_n": 49.962749372322484,
+    "contact_steps": 53.5,
+    "under_10n_contact_steps": 53.13,
+    "mean_tip_steps": 51.45,
+    "mean_shaft_steps": 30.66,
+    "elapsed_s": 96.33312700396345
+  },
+  "gains": 36,
+  "losses": 3,
+  "matched": 100,
+  "force_gate": true,
+  "pass_gate": true
+}

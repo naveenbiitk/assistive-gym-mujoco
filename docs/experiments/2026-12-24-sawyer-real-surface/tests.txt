@@ -1,0 +1,1 @@
+ASSISTIVE_BODY=real PYTHONPATH=/tmp/gym-real-check pytest tests/mujoco/envs/test_rewards.py: 4 passed in 2.51s
