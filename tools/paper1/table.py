@@ -12,7 +12,7 @@ BLOCKS = {'rehearsal': (446000, 446029), 'final': (620000, 620299)}       # the 
 USED = ((446030, 446129), (604000, 604059), (611000, 611059), (612000, 612059))      # for checks only
 CHECK_MOST = 2                                                            # people a part in a check
 LOCKED = ((500000, 500299), (620000, 620299))
-GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # made by hand after Codex's approval and Naveen's yes; nothing here writes it
+GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
 SENTENCES = {'rehearsal': 'All listed repairs passed. Approved for the 30-person rehearsal.', 'final': 'All listed repairs passed. Approved for the final experiment.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.

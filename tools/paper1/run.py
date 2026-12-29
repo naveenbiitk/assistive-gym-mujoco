@@ -39,38 +39,27 @@ def need(ok, text):
 
 
 # ---------------------------------------------------------------- who may run what
+# What Naveen writes for a stage, nothing before it and nothing after it; capitals, commas and a full stop do not matter.
+START = {'rehearsal': ('start the rehearsal', 'yes start the rehearsal'), 'final': ('start the final test', 'yes start the final test')}
+
+
 def approval(stage, commit):
-    """What an approval by Codex is, line by line: its first line and its last three."""
-    return 'VERDICT: APPROVED', (table.SENTENCES[stage], 'Commit ' + commit[:8], "Signed: Codex (OpenAI), on Naveen's laptop")
-
-
-# In doubt it stays shut: an answer with one of these words has to be written again, or Naveen asked again.
-A_NO = re.compile(r"\bnot\W+(yet\W+|be\W+)?approve|\bdisapprov|\bunapprov|\bdeclin|\brefus|\breject|\bwithh[eo]ld|\bden(y|ies|ied)\b|\b(no|not|cannot|can't|don't|never)\W+(give\W+|have\W+|a\W+|any\W+)?(permission|approv|start|valid|given)|\bvoid\b|\brevoke|\bwithdr[ae]w", re.I)
-OWNERS_NO = re.compile(r"\b(no|nope|not|don'?t|dont|never|stop|wait|later|hold|unless|but|if|cancel|tomorrow|when|once|after|until|before|only|can'?t|cannot)\b|\?", re.I)
-OWNERS_YES = re.compile(r"\W*(yes|yeah|yep|sure|ok|okay|go|start|run|begin|approved)\b", re.I)
+    """Codex's approval of a stage: these four lines are the whole answer."""
+    return ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + commit, "Signed: Codex (OpenAI), on Naveen's laptop"]
 
 
 def allowed(go, stage, commit, table_sum):
-    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file), as {stage: {'codex': the whole answer, 'naveen': {'answer': 'yes', 'words': what Naveen wrote}, 'commit': ..., 'table': ...}}.
-    Codex's whole answer begins with the verdict and ends with the approval of this stage and this commit (``approval``), each of these lines stands there once, and nowhere in it is a no. Naveen's answer is yes, and the words beside it
-    begin with a yes and take nothing back. Anything else is no go-ahead. (Codex's checks of rounds 2 and 3, 28 December: a refusal, a refusal that quoted the approval, the approval of another commit, and a yes with "No, do not start" opened it.)"""
+    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file), as {stage: {'codex': Codex's whole answer, 'naveen': what Naveen wrote, 'commit': ..., 'table': ...}}; ``go_ahead.py`` writes it.
+    Nothing is interpreted: the answer is exactly the four lines of ``approval``, Naveen's message is exactly one of the sentences of ``START`` for this stage. One word more or less is no go-ahead. (Codex's checks of 28 December: every
+    lock that looked for a yes or a no in free text was opened by some honest sentence, the last one by "Go back and fix the lock".)"""
     need(go is not None, 'no go-ahead: %s is not there. It needs Codex\'s written approval and Naveen\'s start' % table.GO_AHEAD)
     g = go.get(stage) if isinstance(go, dict) else None
     need(isinstance(g, dict), 'the go-ahead file says nothing about: ' + stage)
     need(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit) and g.get('commit') == commit, 'the go-ahead is for commit %s, this is %s' % (g.get('commit'), commit))
     need(table_sum and g.get('table') == table_sum, 'the go-ahead is for another table.py')
     codex, naveen = g.get('codex'), g.get('naveen')
-    need(isinstance(codex, str), 'the go-ahead file has no answer by Codex for: ' + stage)
-    first, last = approval(stage, commit)
-    lines = [x.strip().replace('\u2019', "'") for x in codex.splitlines() if x.strip()]
-    need(len(lines) >= 4 and lines[0] == first and tuple(lines[-3:]) == last, 'Codex\'s answer in the go-ahead file does not begin and end as an approval of this commit for: ' + stage)
-    need(sum('VERDICT' in x.upper() for x in lines) == 1 and sum('approved for the' in x.lower() for x in lines) == 1 and sum('signed:' in x.lower() for x in lines) == 1, 'Codex\'s answer in the go-ahead file has a second verdict, approval or signature')
-    no = A_NO.search(' '.join(lines))
-    need(not no, 'Codex\'s answer in the go-ahead file has a no in it: ' + (no[0] if no else ''))
-    need(isinstance(naveen, dict) and naveen.get('answer') == 'yes', 'the go-ahead file has no yes by Naveen for: ' + stage)
-    words = naveen.get('words')
-    plain = words.replace('\u2019', "'") if isinstance(words, str) else ''
-    need(OWNERS_YES.match(plain) and not OWNERS_NO.search(plain), 'Naveen\'s words in the go-ahead file are not a plain yes: %r' % (words,))
+    need(isinstance(codex, str) and codex.strip().splitlines() == approval(stage, commit), 'Codex\'s answer in the go-ahead file is not exactly the approval of this commit for: ' + stage)
+    need(isinstance(naveen, str) and ' '.join(re.sub(r'[.,!]', ' ', naveen.lower()).split()) in START[stage], 'Naveen\'s message in the go-ahead file is not exactly "%s": %r' % (START[stage][0], naveen))
 
 
 def go_ahead():
