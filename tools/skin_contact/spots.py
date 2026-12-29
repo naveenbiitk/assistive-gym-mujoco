@@ -14,6 +14,9 @@ changes: the stiffness of a point is skin.py's, measured on arms.
 3. Two shapes of the body that lie in each other (forearm and hand, upper arm and forearm at the elbow) each pressed the same point back, up to twice the force (card #531). They share it now as well: a point
    counts another shape's contacts as far as they press the same way (the cosine between the two directions) and by depth (``DEEPER``), so that the deeper shape, whose surface is the body's there, does the
    pressing. Shapes that press from different sides, as in a fold, keep their own.
+4. The triangles of bib, blanket and towel are 5 to 10 cm wide. Round an arm they dip far in between their corners (27 mm on a radius of 5 cm), and the contacts at the corners, 0.3 mm deep, took a third of the
+   stiffness away from those. A shape 0.5 mm smaller, which the corners no longer touch, so pressed 1.48 times as hard, and lying inside the first it added up to 38 % (card #531, round 2). For these three
+   cloths every contact counts by itself in the rule of 3, whether they are on one shape or on two. The sleeve's triangles are small; it keeps the rule by shape, and its results.
 
 The new numbers go in after MuJoCo has set up its constraints and before it solves them.
 """
@@ -28,7 +31,7 @@ skin.BODIES['arm, shared'] = (*skin.BODIES['arm'], QUICK)
 
 
 def points(m, bed, line):
-    """The person's geoms, the cloth's triangles and first point, and every point's stiffness (N per m)."""
+    """The person's geoms, the cloth's triangles and first point, every point's stiffness (N per m), and whether the cloth has wide triangles (bib, blanket, towel)."""
     import mujoco
     e0, a, n = m.flex_elemdataadr[0], m.flex_vertadr[0], m.flex_vertnum[0]
     T = m.flex_elem[e0:e0 + 3 * m.flex_elemnum[0]].reshape(-1, 3)
@@ -37,7 +40,7 @@ def points(m, bed, line):
     mujoco.mj_flex(m, d)
     area, edge = skin.shares(np.array(d.flexvert_xpos[a:a + n]), T)
     human = np.array([m.geom(g).name.startswith('human/') or m.body(int(b)).name.startswith('human/') for g, b in enumerate(m.geom_bodyid)])
-    return human, T, a, np.where(edge > 0, line * edge, bed * area)
+    return human, T, a, np.where(edge > 0, line * edge, bed * area), mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_FLEX, 0) in skin.TIMES
 
 
 def weights(X, T, pos):
@@ -52,7 +55,7 @@ def weights(X, T, pos):
 
 
 def across(keys, count, points, depth, way):
-    """How many contacts each point is in, for every key (shape x points + point), those of other shapes at the same point included: as far as they press the same way, and less the shallower they are."""
+    """How many contacts each point is in, for every key (shape x points + point, or the point of one contact), those of other shapes at the same point included: as far as they press the same way, and less the shallower they are."""
     v = keys % points
     order = np.argsort(v, kind='stable')
     v, n, z, u = v[order], count[order], depth[order], way[order]
@@ -71,9 +74,23 @@ def across(keys, count, points, depth, way):
     return back
 
 
-def share(m, d, known):
-    """Sets the softness of the cloth's contacts with the person. Returns the contacts and their stiffness."""
-    human, T, a, stiff = known
+def by_shape(c, k, g, V, part, points):
+    """How many contacts each corner of each contact is in, the contacts of one shape counted alike however deep they are."""
+    where = g[:, None] * points + V
+    names, at = np.unique(where, return_inverse=True)
+    at = at.reshape(where.shape)
+    n = np.bincount(at.ravel(), part.ravel(), len(names))                  # how many contacts each point is in: 1 for a contact right at it, on a side of its or in a triangle of its
+    if len(np.unique(names % points)) < len(names):                    # points that more than one shape presses
+        deep = np.maximum(c.includemargin[k] - c.dist[k], 1e-6)[:, None]
+        z = np.bincount(at.ravel(), (part * deep).ravel(), len(names)) / np.maximum(n, 1e-12)
+        way = np.stack([np.bincount(at.ravel(), (part * c.frame[k, j][:, None]).ravel(), len(names)) for j in range(3)], axis=1)
+        n = across(names, n, points, np.maximum(z, 1e-6), way / np.maximum(np.linalg.norm(way, axis=1), 1e-12)[:, None])
+    return n[at]
+
+
+def stiffness(d, known):
+    """The cloth's contacts with the person and the stiffness that each should have (N per m)."""
+    human, T, a, stiff, broad = known
     c = d.contact
     if not d.ncon:
         return np.zeros(0, int), np.zeros(0)
@@ -87,19 +104,24 @@ def share(m, d, known):
     W = weights(d.flexvert_xpos[a:a + len(stiff)], V, c.pos[k])
     lone = one >= 0                                                        # a contact of a single point
     V[lone], W[lone] = one[lone, None], (1.0, 0.0, 0.0)
-    where = g[:, None] * len(stiff) + V
-    names, at = np.unique(where, return_inverse=True)
-    at = at.reshape(where.shape)
-    two = (W ** 2).sum(axis=1, keepdims=True)
-    part = W / two
-    n = np.bincount(at.ravel(), part.ravel(), len(names))                  # how many contacts each point is in: 1 for a contact right at it, on a side of its or in a triangle of its
-    if len(np.unique(names % len(stiff))) < len(names):                    # points that more than one shape presses
-        deep = np.maximum(c.includemargin[k] - c.dist[k], 1e-6)[:, None]
-        z = np.bincount(at.ravel(), (part * deep).ravel(), len(names)) / np.maximum(n, 1e-12)
-        way = np.stack([np.bincount(at.ravel(), (part * c.frame[k, j][:, None]).ravel(), len(names)) for j in range(3)], axis=1)
-        n = across(names, n, len(stiff), np.maximum(z, 1e-6), way / np.maximum(np.linalg.norm(way, axis=1), 1e-12)[:, None])
-    want = 1 / (W ** 2 * n[at] / stiff[V]).sum(axis=1)                     # so an evenly pressed side, a pressed corner and flat cloth each get the stiffness of their points, once
-    row = first[k]
+    part = W / (W ** 2).sum(axis=1, keepdims=True)
+    if broad:
+        deep = np.maximum(c.includemargin[k] - c.dist[k], 1e-6)
+        i, j = np.nonzero(W > 0)
+        n = np.zeros(W.shape)
+        n[i, j] = across(V[i, j], part[i, j], len(stiff), deep[i], c.frame[k, :3][i])
+    else:
+        n = by_shape(c, k, g, V, part, len(stiff))
+    return k, 1 / (W ** 2 * n / stiff[V]).sum(axis=1)                         # so an evenly pressed side, a pressed corner and flat cloth each get the stiffness of their points, once
+
+
+def share(m, d, known):
+    """Sets the softness of the cloth's contacts with the person. Returns the contacts and their stiffness."""
+    k, want = stiffness(d, known)
+    if not len(k):
+        return k, want
+    c = d.contact
+    row = c.efc_address[k]
     law = np.asarray(d.efc_KBIP).reshape(-1, 4)[row]
     by = law[:, 0] * law[:, 2] / want / d.efc_R[row]
     for j in range(int(c.dim[k].max())):
