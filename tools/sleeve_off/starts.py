@@ -16,8 +16,6 @@ import time
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
-import numpy as np                                                          # noqa: E402
-
 FIELDS = ('person', 'robot', 'arm', 'gender', 'arm_mm', 'width', 'room_first', 'room_now', 'lifted', 'on_up', 'up_moved', 'rings_on', 'rings_end', 'on_n', 'moved_n', 'before_n', 'on_arm_n', 'on_trunk_n', 'elsewhere_n', 'prep_n', 'prep_parts', 'rest_s', 'start_mm', 'why', 'seconds', 'error')
 
 
@@ -45,18 +43,14 @@ def one(job):
                 part = m.body(int(m.geom_bodyid[max(c.geom)])).name
                 key = 'elsewhere_n' if not part.startswith('human/') else 'on_arm_n' if part.split('/')[-1] in ('left_upperarm', 'left_elbow', 'left_forearm', 'left_wrist', 'left_hand') else 'on_trunk_n'
                 on[key] += float(d.efc_force[c.efc_address])
-        s, e, w, tip = off.arm_line(u)
-        thick = next(float(m.geom_size[g][0]) for g in u.human_geoms if m.body(int(m.geom_bodyid[g])).name.endswith('left_upperarm') and (m.geom_contype[g] or m.geom_conaffinity[g]))
-        on['rings_end'] = off._on(u, (s + (s - e) / np.linalg.norm(s - e) * thick, s, e, w, tip))
-        seen.update({k: v for k, v in row.items() if k in FIELDS}, gender=u.gender, arm_mm=round(1000 * arm_radius(u), 1), **{k: round(v, 1) for k, v in on.items()})
+        seen.update({k: v for k, v in row.items() if k in FIELDS}, why=row['start_why'], gender=u.gender, arm_mm=round(1000 * arm_radius(u), 1), **{k: round(v, 1) for k, v in on.items()})
         raise Looked
     off.ready = looked
     try:
         r = command.one(job)
     finally:
         off.ready = ready
-    from tools.sleeve_off.room import faults
-    return dict(seen, why=', '.join(faults(seen)), person=job[4], robot=job[1], arm=job[2], seconds=round(time.time() - t0), error='' if seen else r['error'])
+    return dict(seen, why=seen.get('why', 'stopped'), person=job[4], robot=job[1], arm=job[2], seconds=round(time.time() - t0), error='' if seen else r['error'])
 
 
 def summarize(path):

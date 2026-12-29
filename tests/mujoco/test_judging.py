@@ -201,7 +201,8 @@ def test_the_start_is_judged_by_the_numbers_as_they_are(monkeypatch, prep_n, roo
     from tools.sleeve_off import run as off
     monkeypatch.setattr(crossing, 'wanted', lambda: True)
     u = Env(prep_n)
-    u.sleeve = SimpleNamespace(held_by_garment=lambda place: None, CUFF_RADIUS=0.075)
+    u.sleeve = type('Sleeve', (), dict(held_by_garment=lambda self, place: None, CUFF_RADIUS=0.075, place=lambda self, gripper: None))()      # methods of a class, as Press takes 'place' from there
+    u.sim = SimpleNamespace(substep_hooks=[])
     line = tuple(np.array(x, float) for x in ([0, 0, 0.3], [0, 0, 0], [0, -0.3, 0], [0, -0.4, 0]))
     monkeypatch.setattr(stand, 'Clear', lambda *a: SimpleNamespace(delta=0.0, back=lambda: None))
     monkeypatch.setattr(off, 'put_on', lambda u, person, watch: (None, [], prep_n, 3))
@@ -209,6 +210,7 @@ def test_the_start_is_judged_by_the_numbers_as_they_are(monkeypatch, prep_n, roo
     monkeypatch.setattr(off, 'move_arm', lambda *a: None)
     monkeypatch.setattr(off, 'arm_line', lambda u: line)
     monkeypatch.setattr(off, 'rings', lambda u: 9)
+    monkeypatch.setattr(off, 'rings_end', lambda u: 9)
     monkeypatch.setattr(rings, 'ring_up', lambda u: (up, 0))
     monkeypatch.setattr(rings, 'up_the_arm', lambda u: up)
     monkeypatch.setattr(room, 'Gaps', lambda u: SimpleNamespace(now=lambda: (room_mm / 1000, 0.02, 0.02)))

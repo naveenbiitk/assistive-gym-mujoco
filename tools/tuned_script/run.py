@@ -149,6 +149,12 @@ def other_arm(u, person, more):
                                  tremors=more.get('tremor', 0.0) * np.random.default_rng([347, person]).uniform(-wide, wide, size=n)))
 
 
+def own_arm(u, person):
+    """What ASSISTIVE_ARM asks of the person (``other_arm``), for the start of sleeve off on the usual body; None: as the person was drawn. Sleeve on has it in tools/compare/sleeve.py; sleeve off on real sizes always has 'healthy=1'."""
+    asked = os.environ.get('ASSISTIVE_ARM')
+    return other_arm(u, person, dict((k, float(v)) for k, v in [asked.split('=')])) if asked else None
+
+
 def other_mount(u, more):
     """The base of a robot on the wheelchair moved from its usual place: 'out' to the person's left, 'front' away from the person, 'down' towards the floor (m).
     'ahead': the place where the sleeve hangs before the start, this much further in front of the person's hand (m, card 358).

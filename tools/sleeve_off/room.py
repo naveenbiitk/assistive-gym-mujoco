@@ -193,25 +193,54 @@ class Dresser:
 
 
 class Press:
-    """The hardest press on the person (N, cloth and robot together, every physics step) from the first step of the preparation to the last, whoever moves the scene: every try of putting the sleeve on counts (card 531).
-    ``parts``: the same for 'on' (the sleeve goes on), 'back' (the robot goes back), 'arm' (the person moves the arm) and 'rest'."""
+    """The hardest press on the person (N, cloth and robot together, every physics step) from the moment the sleeve is placed to the last step of the preparation, whoever moves the scene (card 531).
+    ``parts``: the same for 'hang' (the sleeve is placed at the hand and settles, inside the scene's reset), 'on' (it goes on), 'back' (the robot goes back), 'arm' (the person moves the arm) and 'rest'.
+
+    The scene resets several times while the robot's place and posture are looked for. Such a reset ends all that was in the scene before, so 'hang' is of the last one, the one that the preparation goes on from;
+    but once the sleeve has begun to go on, every later placing counts beside what was before: a try that is given up is a try."""
 
     def __init__(self, u):
         u.__dict__.pop('step', None)                                    # of a run that stopped halfway
-        self.u, self.phase, self.parts, step = u, 'on', {}, u.step
+        u.sleeve.__dict__.pop('place', None)
+        self.u, self.phase, self.parts, step, place = u, 'on', {}, u.step, u.sleeve.place
 
         def seen(action):
             out = step(action)
-            self.parts[self.phase] = max(self.parts.get(self.phase, 0.0), float(out[4]['largest_forces_newtons'][0]))
+            self.most(self.phase, float(out[4]['largest_forces_newtons'][0]))
             return out
-        u.step = seen
+
+        def placed(gripper):
+            if not set(self.parts) - {'hang'}:
+                self.parts.pop('hang', None)
+            place(gripper)
+            u.sim.substep_hooks.append(self.between)                    # a reset takes it away again, and places the sleeve anew
+        u.step, u.sleeve.place = seen, placed
+
+    def most(self, part, newtons):
+        self.parts[part] = max(self.parts.get(part, 0.0), newtons)
+
+    def between(self):
+        """After every physics step that is not inside a step of the task; those are counted there."""
+        u = self.u
+        if u._largest is None:
+            self.most('hang', float(sum(np.linalg.norm(f) for _, _, f, _ in u.sleeve.contacts(u.human_geoms))) + float(sum(f for _, _, _, f in u.sim.contacts(u.robot_geoms, u.human_geoms))))
 
     def done(self):
-        self.u.__dict__.pop('step', None)
-        return dict(prep_n=max(self.parts.values(), default=0.0), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))
+        u = self.u
+        u.__dict__.pop('step', None)
+        u.sleeve.__dict__.pop('place', None)
+        u.sim.substep_hooks[:] = [x for x in u.sim.substep_hooks if x != self.between]
+        return dict(prep_n=max(self.parts.values(), default=0.0), prep_parts=' '.join('%s=%.2f' % x for x in self.parts.items()))      # prep_n as it is: 10.00004 N is over 10 N
 
 
 PRESS, RINGS, UP, REST = 10.0, 9, 0.4, 2.0                               # N, rings, share of the upper arm, s
+
+
+def ring_rule():
+    """Which count of the rings the start is judged by: 'rings_on', to the shoulder joint's centre (strict), or with ASSISTIVE_RINGS=end 'rings_end', over the upper arm's round end, as the paper's progress along the arm has it."""
+    asked = os.environ.get('ASSISTIVE_RINGS', '')
+    assert asked in ('', 'end'), 'ASSISTIVE_RINGS: end, not ' + asked
+    return 'rings_end' if asked else 'rings_on'
 
 
 def faults(row):
@@ -219,7 +248,7 @@ def faults(row):
     if row.get('start_mm') in (None, ''):
         return ['stopped']
     chair, trunk, fore = map(float, row['start_mm'].split())
-    return [why for why, bad in {'pressed over 10 N': float(row['prep_n']) > PRESS, 'a ring is not on': int(row['rings_on']) < RINGS, 'middle ring too low': float(row['up_moved']) < UP, 'no 2 s of rest': float(row['rest_s']) < REST,
+    return [why for why, bad in {'pressed over 10 N': float(row['prep_n']) > PRESS, 'a ring is not on': int(row[ring_rule()]) < RINGS, 'middle ring too low': float(row['up_moved']) < UP, 'no 2 s of rest': float(row['rest_s']) < REST,
                                  'no room to the chair': chair < 1000 * CHAIR, 'no room to the trunk': min(trunk, fore) < 1000 * TRUNK}.items() if bad]
 
 

@@ -140,17 +140,63 @@ def test_a_dressed_start_is_what_the_locked_plan_asks_for(monkeypatch):
     assert was_on(pressed)                                              # the old simulation as it was
 
 
+class Cloth:
+    """A sleeve and a scene whose presses are written down here: one number for every physics step."""
+    def __init__(self, settles):
+        self.settles, self.now, self._largest, self.sleeve, self.sim = settles, 0.0, None, self, self
+        self.substep_hooks, self.human_geoms, self.robot_geoms = [], [], []
+
+    def place(self, gripper):
+        pass
+
+    def contacts(self, geoms, others=None):
+        return [(0, 0, np.array([self.now, 0, 0]), 0)] if others is None else [(0, 0, 0, 0.0)]
+
+    def reset(self):
+        self.substep_hooks = []
+        self.sleeve.place(None)
+        for self.now in self.settles:
+            for hook in self.substep_hooks:
+                hook()
+
+    def step(self, newtons):
+        self._largest, self.now = 0, 99.0
+        for hook in self.substep_hooks:                                  # inside a step of the task: the task's own count, below, is what counts
+            hook()
+        self._largest = None
+        return None, 0, False, False, dict(largest_forces_newtons=(newtons, 0, 0))
+
+
 def test_every_press_of_the_preparation_counts():
-    class Scene:
-        def step(self, newtons):
-            return None, 0, False, False, dict(largest_forces_newtons=(newtons, 0, 0))
-    u = Scene()
+    u = Cloth([0.0, 12.5, 1.0])                                         # the sleeve jumps while it settles: until card 531's second round nobody saw that
     press = room.Press(u)
-    u.step(80.0)                                                        # a first try that is given up counts too
+    u.reset()
     u.step(3.0)
     press.phase = 'arm'
     u.step(5.0)
-    assert press.done() == dict(prep_n=80.0, prep_parts='on=80.00 arm=5.00') and 'step' not in u.__dict__
+    assert press.done() == dict(prep_n=12.5, prep_parts='hang=12.50 on=3.00 arm=5.00')
+    assert not {'step', 'place'} & set(u.__dict__) and u.substep_hooks == []
+
+
+def test_a_scene_that_is_begun_again_before_the_start_leaves_nothing_but_a_try_that_is_given_up_counts():
+    u = Cloth([30.0])
+    press = room.Press(u)
+    u.reset()                                                           # the search for the robot's place: the scene is made anew
+    u.settles = [2.0]
+    u.reset()
+    u.step(80.0)
+    u.settles = [1.0]
+    u.reset()
+    u.step(3.0)
+    assert press.done() == dict(prep_n=80.0, prep_parts='hang=2.00 on=80.00')
+
+
+def test_the_ring_over_the_shoulder_is_a_switch(monkeypatch):
+    row = dict(prep_n=9.0, rings_on=8, rings_end=9, up_moved=0.7, rest_s=2.0, start_mm='30 15 15')
+    monkeypatch.delenv('ASSISTIVE_RINGS', raising=False)
+    assert room.faults(row) == ['a ring is not on']
+    monkeypatch.setenv('ASSISTIVE_RINGS', 'end')
+    assert room.faults(row) == [] and room.faults(dict(row, rings_end=8)) == ['a ring is not on']
 
 
 def test_an_ideal_hand_puts_the_sleeve_on_and_the_robot_stays(real):
@@ -166,13 +212,14 @@ def test_an_ideal_hand_puts_the_sleeve_on_and_the_robot_stays(real):
     real.setattr(DressingEnv, 'TIME_STEP', 0.0025)
     real.setattr(DressingEnv, 'N_SUBSTEPS', 40)
     u = scene_new('PR2', sizes.scene('PR2', 'nominal', 612002))
-    u.reset(seed=612002)
-    hooks, touch, at = list(u.sim.substep_hooks), u.sim.model.geom_contype.copy(), u.sim.data.site_xpos[u.ee_site].copy()
     press = room.Press(u)
+    u.reset(seed=612002)
+    assert 0 <= press.parts['hang'] <= room.PRESS and press.between in u.sim.substep_hooks      # read while the sleeve settled in the reset
+    hooks, touch, at = list(u.sim.substep_hooks), u.sim.model.geom_contype.copy(), u.sim.data.site_xpos[u.ee_site].copy()
     trail, peak, k = room.Dresser(u, 612002).dress()
-    seen = press.done()
+    after, seen = list(u.sim.substep_hooks), press.done()
     from tools.dressing_path.ring import ring_up
     assert ring_up(u)[0] >= 0.65 and off.rings(u) == 9 and k < room.Dresser.STEPS - 1
     assert peak <= seen['prep_n'] <= room.PRESS
-    assert list(u.sim.substep_hooks) == hooks and np.array_equal(u.sim.model.geom_contype, touch)
+    assert after == hooks and press.between not in u.sim.substep_hooks and np.array_equal(u.sim.model.geom_contype, touch)
     assert np.linalg.norm(u.sim.data.site_xpos[u.ee_site] - at) < 0.01
