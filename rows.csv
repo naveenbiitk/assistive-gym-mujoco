@@ -1,0 +1,39 @@
+task,robot,cond,method,person,good,good15,up,peak_n,steps,error,cloth_n,robot_n,gender,arm_mm,at,start,body,sizes,more,step,percentile,arm_cm,waist_cm,seconds,raw,part,letter,crossed,crossed_old,left_at_cm,room_mm,start_sum,model_sum,checked,waiting,pressed_once,grips,grips_how,never_held,prep_n,prep_parts,prep_last_n,placed,impairment,commit,machine,_note,_read
+bib,,leaning left,follows,446031,1,1,1.0,3.314009606020252,,,3.314009606020252,0.0,female,,,,real,usual,,0.0025,,,,17,"{""target_min"": 1.0, ""cover_end"": 1.0, ""cover_min"": 1.0, ""face_max"": 0.0, ""cloth_n"": 3.314009606020252, ""cloth_rest_n"": 2.459222479969579, ""neck_n"": 0.26561542019380785, ""robot_person_n"": 0.0, ""robot_chair_n"": 0.0, ""robots_n"": 0.0, ""grip_n"": 3.126449236707707, ""collar_end"": -0.05257787636569933, ""magnet"": 2, ""magnet_n"": 1.5792576832982839, ""seconds_task"": 14.8, ""lean_left"": 1.1322995505074702e-15, ""gender"": ""female"", ""posture"": ""leaning left"", ""skin"": ""arm, shared"", ""bed"": """", ""mesh"": 1, ""sink_most_mm"": 13.45, ""sink_by_force_mm"": 0.24, ""hard_n"": 0.9, ""hard_mm"": 0.12, ""hard_edge"": 0}","bib, usual",C,,,,,1709fa6c035167ca,418284933f295265,40,,5508,0,,,,,,,,c6e5a36d424e41ab7b3c536475bd0cb7e3265160,"cursor, x86_64, Intel(R) Xeon(R) Processor","[
+ {
+  ""part"": ""bib, usual"",
+  ""stage"": ""check"",
+  ""commit"": ""c6e5a36d424e41ab7b3c536475bd0cb7e3265160"",
+  ""machine"": ""cursor, x86_64, Intel(R) Xeon(R) Processor"",
+  ""mujoco"": ""4.2.0"",
+  ""numpy"": ""2.2.6"",
+  ""table"": ""0e99bc28b4fccfa6356e7c7e3c21e5f281c0e38dcfa3984d1fff5d418cc244cd"",
+  ""methods"": [
+   ""script, repaired"",
+   ""follows""
+  ],
+  ""people"": ""446031-446031"",
+  ""share"": ""2/2"",
+  ""files"": {},
+  ""starts"": false,
+  ""switches"": {
+   ""ASSISTIVE_FRICTION"": ""true"",
+   ""ASSISTIVE_CLOTH_SKIN"": ""arm, shared"",
+   ""ASSISTIVE_WRIST"": ""measured"",
+   ""ASSISTIVE_MORE"": """",
+   ""ASSISTIVE_WRONG"": """",
+   ""ASSISTIVE_ARM"": """",
+   ""ASSISTIVE_GIVES"": """",
+   ""ASSISTIVE_BODY"": ""real"",
+   ""ASSISTIVE_SCENE"": ""final"",
+   ""ASSISTIVE_START"": """",
+   ""ASSISTIVE_STEP"": ""0.0025"",
+   ""ASSISTIVE_SIZES"": ""usual"",
+   ""ASSISTIVE_CHEST"": ""trunk""
+  },
+  ""body"": ""real"",
+  ""time"": ""2026-12-29 15:01:42 +0000"",
+  ""rows_before"": 0
+ }
+]","{""method"": ""follows"", ""person"": 446031, ""cond"": ""leaning left"", ""items"": [[""step, s"", 0.0025, 0.0025, true], [""time between two orders, s"", 0.1, 0.1, true], [""solver: cone"", 1, 1, true], [""solver: impratio"", 100.0, 100.0, true], [""solver: solver"", 2, 2, true], [""solver: iterations"", 100, 100, true], [""solver: ls_iterations"", 50, 50, true], [""solver: tolerance"", 1e-08, 1e-08, true], [""solver: ls_tolerance"", 0.01, 0.01, true], [""solver: integrator"", 3, 3, true], [""solver: noslip_iterations"", 0, 0, true], [""solver: jacobian"", 2, 2, true], [""solver: disableflags"", 0, 0, true], [""solver: enableflags"", 0, 0, true], [""cloths"", 1, 1, true], [""cloth"", ""cloth/bib"", ""cloth/bib"", true], [""cloth: points"", 178, 178, true], [""cloth: triangles"", 296, 296, true], [""cloth: kg per m2"", 0.42, 0.42, true], [""cloth: size, m"", [0.6, 0.65], [0.6, 0.65], true], [""cloth: half its thickness, m"", 0.004, 0.004, true], [""cloth: how its threads give"", [0.02, 0.02, 1.0, 0.9, 0.95], [0.02, 0.02, 1.0, 0.9, 0.95], true], [""cloth: bending"", [0, 0.0, 0.0], [0, 0.0, 0.0], true], [""cloth: friction on the person"", 0.45, 0.45, true], [""contact: the cloth's own numbers count"", true, true, true], [""contact: every part of the person meets the cloth"", 29, 29, true], [""contact: response time, s"", [0.025, 1.0], [0.025, 1.0], true], [""contact: constant impedance"", true, true, true], [""contact: stiffness inside, times the plan's, middle"", ""1 +- 0.01"", 1.0, true], [""contact: stiffness at the edge, times the plan's, least and most"", ""1 +- 0.01"", [1.0, 1.0], true], [""contact: stiffness of every point as it is shared out, times the plan's, least and most"", ""1 +- 0.01"", [1.0, 1.0], true], [""contact: a point presses once"", true, true, true], [""wrist: left, m round"", 0.1557, 0.1557, true], [""wrist: right, m round"", 0.1557, 0.1557, true], [""body: legs of real people"", true, true, true], [""body: usual arm, times the original"", ""0.92 to 1.12"", 1.0222, 1.0], [""grip: attachments"", 8, 8, true], [""grip: force at 1 mm against the original, largest difference"", ""0 +- 0.1"", 0.046, 1.0], [""error of the body's place, m"", 0.02, 0.02, true], [""force read at every physics step"", true, true, true]]}"
+bib,,leaning left,"script, repaired",446031,1,1,1.0,3.3530657804678223,,,3.3530657804678223,0.0,female,,,,real,usual,,0.0025,,,,19,"{""person"": 446031, ""way"": ""shut|straps=0.2|wrong=0.02|over=0.1"", ""gender"": ""female"", ""height"": 1.016, ""radius"": 1.022, ""posture"": ""leaning left"", ""cover_end"": 1.0, ""cover_min"": 1.0, ""face_max"": 0.0, ""cloth_n"": 3.3530657804678223, ""cloth_rest_n"": 2.5834609889358617, ""neck_n"": 0.0, ""robot_person_n"": 0.0, ""robot_chair_n"": 0.0, ""robots_n"": 0.0, ""grip_n"": 3.126449236707707, ""collar_end"": -0.06828348520109373, ""magnet"": 2.0, ""magnet_n"": 1.0464902656515198, ""seconds_task"": 16.0, ""lean_left"": 1.1322995505074702e-15, ""seconds"": 19, ""skin"": ""arm, shared"", ""bed"": """", ""mesh"": 1, ""sink_most_mm"": 13.45, ""sink_by_force_mm"": 0.14, ""hard_n"": 0.73, ""hard_mm"": 3.22, ""hard_edge"": 0}","bib, usual",S,,,,,1709fa6c035167ca,418284933f295265,40,,5959,0,,,,,,,,c6e5a36d424e41ab7b3c536475bd0cb7e3265160,"cursor, x86_64, Intel(R) Xeon(R) Processor",,"{""method"": ""script, repaired"", ""person"": 446031, ""cond"": ""leaning left"", ""items"": [[""step, s"", 0.0025, 0.0025, true], [""time between two orders, s"", 0.1, 0.1, true], [""solver: cone"", 1, 1, true], [""solver: impratio"", 100.0, 100.0, true], [""solver: solver"", 2, 2, true], [""solver: iterations"", 100, 100, true], [""solver: ls_iterations"", 50, 50, true], [""solver: tolerance"", 1e-08, 1e-08, true], [""solver: ls_tolerance"", 0.01, 0.01, true], [""solver: integrator"", 3, 3, true], [""solver: noslip_iterations"", 0, 0, true], [""solver: jacobian"", 2, 2, true], [""solver: disableflags"", 0, 0, true], [""solver: enableflags"", 0, 0, true], [""cloths"", 1, 1, true], [""cloth"", ""cloth/bib"", ""cloth/bib"", true], [""cloth: points"", 178, 178, true], [""cloth: triangles"", 296, 296, true], [""cloth: kg per m2"", 0.42, 0.42, true], [""cloth: size, m"", [0.6, 0.65], [0.6, 0.65], true], [""cloth: half its thickness, m"", 0.004, 0.004, true], [""cloth: how its threads give"", [0.02, 0.02, 1.0, 0.9, 0.95], [0.02, 0.02, 1.0, 0.9, 0.95], true], [""cloth: bending"", [0, 0.0, 0.0], [0, 0.0, 0.0], true], [""cloth: friction on the person"", 0.45, 0.45, true], [""contact: the cloth's own numbers count"", true, true, true], [""contact: every part of the person meets the cloth"", 29, 29, true], [""contact: response time, s"", [0.025, 1.0], [0.025, 1.0], true], [""contact: constant impedance"", true, true, true], [""contact: stiffness inside, times the plan's, middle"", ""1 +- 0.01"", 1.0, true], [""contact: stiffness at the edge, times the plan's, least and most"", ""1 +- 0.01"", [1.0, 1.0], true], [""contact: stiffness of every point as it is shared out, times the plan's, least and most"", ""1 +- 0.01"", [1.0, 1.0], true], [""contact: a point presses once"", true, true, true], [""wrist: left, m round"", 0.1557, 0.1557, true], [""wrist: right, m round"", 0.1557, 0.1557, true], [""body: legs of real people"", true, true, true], [""body: usual arm, times the original"", ""0.92 to 1.12"", 1.0222, 1.0], [""grip: attachments"", 8, 8, true], [""grip: force at 1 mm against the original, largest difference"", ""0 +- 0.1"", 0.046, 1.0], [""error of the body's place, m"", 0.02, 0.02, true], [""force read at every physics step"", true, true, true]]}"
