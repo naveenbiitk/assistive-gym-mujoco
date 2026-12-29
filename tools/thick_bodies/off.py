@@ -20,7 +20,8 @@ import numpy as np                                                              
 from tools.blanket_cover.run import people_of                                                            # noqa: E402
 from tools.thick_bodies.run import LOCKED, NEW                                                           # noqa: E402
 
-FIELDS = ('body', 'way', 'person', 'good', 'good15', 'start', 'why', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'down_n', 'reach_n', 'pull_n', 'on_up', 'up_moved', 'before_n', 'on_n', 'off_steps', 'miss', 'bend', 'raised', 'robot', 'arm', 'gender', 'size_mm', 'round_cm', 'seconds', 'error')
+FIELDS = ('body', 'way', 'person', 'good', 'good15', 'start', 'why', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'down_n', 'reach_n', 'pull_n', 'on_up', 'up_moved', 'before_n', 'on_n', 'off_steps', 'miss', 'bend', 'raised', 'robot', 'arm', 'gender', 'size_mm', 'round_cm', 'seconds', 'error',
+          'moved_n', 'rings_on', 'prep_n', 'start_mm', 'start_why')
 
 
 HEEL = "heel={'drop':0.18,'behind':1.0,'ahead':0.10}"                    # the repair; 'after' stands for it
@@ -133,7 +134,7 @@ def episode(job, watch=None, cond=None, text=None):
             return keep[2](u, t, go, **kw)
         off.undress = taking_off
         r = off.episode((robot, cond, arm, text or OFF + ('|' + extra if extra else ''), person), watch)
-        row.update({k: v for k, v in r.items() if k in (*FIELDS, *off.WATCHED) and k != 'way'}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
+        row.update({k: v for k, v in r.items() if k in (*FIELDS, *off.FIELDS, *off.WATCHED, 'took') and k not in ('way', 'cond')}, gender=u.gender, size_mm=round(1000 * script.arm_radius(u), 1), round_cm=round(200 * np.pi * script.arm_radius(u), 1))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:100])
     finally:
@@ -192,7 +193,9 @@ def main():
     done, new = set(), not os.path.exists(a.out)
     if not new:
         with open(a.out) as f:
-            done = {(r['body'], r['way'], int(r['person'])) for r in csv.DictReader(f)}
+            old = csv.DictReader(f)
+            assert tuple(old.fieldnames or ()) == FIELDS, '%s has other columns: another file, please' % a.out
+            done = {(r['body'], r['way'], int(r['person'])) for r in old}
     scenes = {}
     for p in people:
         for b in a.bodies.split(';'):

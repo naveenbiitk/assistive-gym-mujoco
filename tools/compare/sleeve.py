@@ -154,10 +154,12 @@ def episode(job, watch=None):
                 watch(u)
             if term or trunc:
                 break
+        u.sim.forward()                                                 # what is judged is the state in which the run ended, whatever was read last
         up = ring.ring_up(u)[0]
         if crossing.wanted():                                           # the paper's setup: along the arm, on the real one (card 531); ``up_line`` is what the rows had until then
-            row['up_line'], up = round(up, 3), ring.up_the_arm(u)
-        row.update(up=round(up, 3), peak_n=round(peak, 2), steps=steps, cloth_n=round(float(most[0]), 2), robot_n=round(float(most[1]), 2), gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
+            row['up_line'], up = up, ring.up_the_arm(u)
+        row.update(up=float(up), peak_n=float(peak), steps=steps, cloth_n=float(most[0]), robot_n=float(most[1]),      # nothing is rounded here: the verdict goes by these numbers and can be made again from the row (card 531)
+                   gender=u.gender, arm_mm=round(1000 * script.arm_radius(u), 1), at=at)
     except Exception as err:                                                                             # noqa: BLE001
         script._ENVS.clear()
         row['error'] = '%s: %s' % (type(err).__name__, str(err)[:90])

@@ -488,7 +488,7 @@ def ready(u, arm, person, row, watch=None):
     u.stand = Clear(u, ARMS[arm], person, row)
     press = Press(u)                                                    # card 531: every press of the whole preparation
     teacher, trail, peak, k = put_on(u, person, watch)
-    row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
+    row.update(on_up=ring_up(u)[0], on_n=float(peak), on_steps=k + 1)
     u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
     home, peak, own = Walk(u, teacher, trail[::-1]), 0.0, 0.0
     for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
@@ -504,11 +504,11 @@ def ready(u, arm, person, row, watch=None):
             watch(u)
         if walked and k - begin >= 50:
             break
-    row.update(press.done(), rest_s=round((k - begin - 30) / 10, 1))
+    row.update(press.done(), rest_s=(k - begin - 30) / 10)          # nothing that a rule asks is rounded, here and below (card 531)
     s, e, w, _ = arm_line(u)
-    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(up_the_arm(u) if crossing.wanted() else ring_up(u)[0], 3), rings_on=rings(u), lowered_n=round(float(own), 2))
-    row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
-    row.update(start_mm=' '.join('%.4f' % (1000 * x) for x in Gaps(u).now()))      # card 531: the room there really is, to the wheelchair and the trunk
+    row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=float(peak), up_moved=up_the_arm(u) if crossing.wanted() else ring_up(u)[0], rings_on=rings(u), lowered_n=float(own))
+    row.update(before_n=float(info['total_force_on_human_newtons']))      # what the garment presses before the robot comes
+    row.update(start_mm=' '.join('%r' % (1000 * x) for x in Gaps(u).now()))      # card 531: the room there really is, to the wheelchair and the trunk
     if u.sleeve.CUFF_RADIUS != 0.075:                                   # card 522
         row['width'] = round(u.sleeve.CUFF_RADIUS / 0.075, 2)
     row['start_why'] = ', '.join(faults(row))                           # what the start lacks by the locked plan
@@ -546,13 +546,14 @@ def episode(job, watch=None):
         u.sleeve.begins()
         u.took = []                                                     # why the hand took the sleeve again (cards 432, 454, 463)
         watched = taking.pop('watch', None)
-        row['stand_n'] = round(float(u.robot_force_newtons), 2)         # what the robot presses before it moves
+        row['stand_n'] = float(u.robot_force_newtons)         # what the robot presses before it moves
         if watched:                                                     # card 426
             from tools.dressing_path.watch import Watched
             miss = Watched(u, teacher, go, watched, row)(undress, **taking)
         else:
             miss = undress(u, teacher, go, **taking)
-        row.update(took=u.took, rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
+        u.sim.forward()                                                 # what is judged is the state in which the run ended
+        row.update(took=u.took, rings_left=rings(u), least_left=least, off_n=float(most[0]), off_cloth_n=float(most[1]), off_robot_n=float(most[2]), off_steps=steps, miss=round(miss, 3), **{k + '_n': float(v) for k, v in part.items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
     if getattr(u, 'stand', None):                                       # the next task finds the robot at its usual place (card 441)

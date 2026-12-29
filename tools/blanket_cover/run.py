@@ -40,11 +40,11 @@ def episode(job, watch=None, pilot=None):
     row = dict(person=seed, way=way, mattress=way_of(way).get('mattress', Way.mattress) or 2.5, gender=p.gender, height=round(p.height, 3), radius=round(p.radius, 3), pose=p.pose, error='')
     try:
         cover = Cover(seed, Way(**way_of(way)))
-        row.update({k: round(float(v), 4) for k, v in cover.run(watch, pilot).items()})
+        row.update({k: float(v) for k, v in cover.run(watch, pilot).items()})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
         if cover is not None:                                          # the largest forces until the stop
-            row.update({k + '_n': round(float(v), 4) for k, v in cover.peak.items()})
+            row.update({k + '_n': float(v) for k, v in cover.peak.items()})
     row['seconds'] = round(time.time() - t)
     return row
 

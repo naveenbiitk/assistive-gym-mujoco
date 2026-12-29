@@ -235,6 +235,8 @@ def episode(job):
         for k, most in (('good', 10.0), ('good15', 15.0)):
             row[k] = int(bool(run.good({**dict.fromkeys(run.FIELDS, ''), **r}, force=most)))
         row['start'] = '' if task != 'sleeve off' or run.was_on(r) else 'was not on'
+        if row['start']:                                                # no valid start, no success (card 531)
+            row.update(good=0, good15=0)
     except (ValueError, KeyError, TypeError) as x:                      # a stopped run without its numbers is not good
         row.update(good=0, good15=0, error=row['error'] or 'no numbers: %s' % x)
     return row

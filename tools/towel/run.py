@@ -40,11 +40,11 @@ def episode(job, watch=None, pilot=None):
         lay = Lay(seed, target, Way(**w))
         r = lay.run(watch, pilot)
         r = dict(r, target_end=r['cover_end'], target_min=r['cover_min'])
-        row.update({k: round(float(v), 4) for k, v in r.items() if k in FIELDS})
+        row.update({k: float(v) for k, v in r.items() if k in FIELDS})
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
         if lay is not None:
-            row.update({k + '_n': round(float(v), 4) for k, v in lay.peak.items()})
+            row.update({k + '_n': float(v) for k, v in lay.peak.items()})
     row['seconds'] = round(time.time() - t)
     return row
 

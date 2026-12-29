@@ -104,13 +104,13 @@ def episode(job, watch=None, more=''):
             y = min(real.head_y, 0.95)
             row.update(chin_first=round(1000 * (area.first - real.head_y), 1), high_mm=round(1000 * (area.highest(y) - real.highest(y)), 1), middle_mm=round(1000 * (area.middle - real.middle), 1))
         r = cover.run(watch)
-        row.update({k: round(float(v), 4) for k, v in r.items()}, up=round(float(r['cover_min']), 4), peak_n=round(float(r['cloth_n']), 2), steps=round(r['seconds_task'] * 10))
+        row.update({k: float(v) for k, v in r.items()}, up=float(r['cover_min']), peak_n=float(r['cloth_n']), steps=round(r['seconds_task'] * 10))
         full = {**dict.fromkeys(run.FIELDS, ''), **row}
-        row.update(good=int(run.good(full, force=10.0)), good20=int(run.good(full)), robot_n=round(float(r['robot_person_n']), 2))
+        row.update(good=int(run.good(full, force=10.0)), good20=int(run.good(full)), robot_n=float(r['robot_person_n']))
     except Exception as x:                                                                               # noqa: BLE001
         row['error'] = '%s: %s' % (type(x).__name__, str(x)[:110])
         if cover is not None:
-            row['peak_n'] = round(float(cover.peak['cloth']), 2)
+            row['peak_n'] = float(cover.peak['cloth'])
     if area is not None:
         area.eye.close()
         area.other.close()

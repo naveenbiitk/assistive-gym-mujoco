@@ -43,6 +43,9 @@ def one(job):
 
     def read(sim):
         old(sim)
+        look(sim)
+
+    def look(sim):
         if not seen or seen[0].sim is not sim:
             return
         s, line = seen[0].sleeve, np.array(off.arm_line(seen[0]))
@@ -76,6 +79,8 @@ def one(job):
     METER.clear()
     try:
         r = command.one(job)
+        if seen and not r.get('error'):
+            look(seen[0].sim)                                               # the state in which the run ended: after a physics step the places are still those from before it
     finally:
         off.ready, METER.read, sleeve.start = ready, old, begin
     if task == 'sleeve on':
