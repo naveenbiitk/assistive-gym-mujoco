@@ -1,0 +1,16 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+04:04:11  1 of 11  446032 bent rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 7.43047240305958 N 
+04:04:26  2 of 11  446032 bent rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: good at 10 N 0, 15 N 0, 17.035325277515238 N 
+04:06:30  3 of 11  446032 bent follows|slow=0.03: good at 10 N 0, 15 N 0, 23.285026336767814 N 
+04:09:40  4 of 11  446032 bent script|slow=0.03: good at 10 N 1, 15 N 1, 0.7875158014074602 N 
+04:10:56  5 of 11  446032 bent rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: good at 10 N 0, 15 N 1, 11.158664447452155 N 
+04:14:58  6 of 11  446032 bent copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 2.0761139727515676 N 
+04:17:48  7 of 11  446032 bent diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 1.4245450441037923 N 
+04:18:41  8 of 11  446032 bent copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1: good at 10 N 0, 15 N 0, 0.7875158014074602 N 
+04:18:52  9 of 11  446032 bent copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 2.1884904771479667 N 
+04:22:45  10 of 11  446032 bent diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 2.3661455911188036 N 
+04:26:01  11 of 11  446032 bent diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 1.2890897481896428 N 
+sleeve off, usual: planned 11, finished 11, failed 0, missing 0
+starts: 1 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 1 people
+impairments: none 1
