@@ -1,14 +1,17 @@
 """Row "Pressure" of the first paper's locked plan (hub card #531), with the paper's contact ``arm, shared``, each cloth on its own mesh, step and response time.
 
-    ASSISTIVE_FRICTION=true python -m tools.skin_contact.pressure OUT.jsonl [flat|slide|held|double|arm]
+    ASSISTIVE_FRICTION=true python -m tools.skin_contact.pressure OUT.jsonl [flat|slide|held|groove|double|arm]
 
 flat     the cloth lies on a level body under 1 kPa: depth 0.24 to 0.36 mm
-slide    the same, every point carried along at one speed: friction force over upright force, within 10 % of the cloth's friction
+slide    the same, every point carried along at one speed: friction force over upright force, within 10 % of the cloth's friction. The load is a bare force, or a ``weight`` lying on it. ``one_step_mm``: how
+         far a point without touch moves in one step. A bare force of 5 kPa throws a blanket's point 390 mm, further than any part of a person is thick; no cloth is loaded like that, its load has mass
 held     the same, but held at one edge alone and drawn: the cloth stretches and lets go as it likes. The load is a ``weight`` lying on it, or a bare ``force``. A force of 1 kPa on cloth of 3 Pa of weight
          throws every point that loses touch for a step hundreds of times harder than gravity, and the cloth hops; that is kept as a warning
 double   a body that is there twice, or a second time a little deeper inside: the force at a fixed depth over that of one body, within 10 % of 1
+groove   cloth lying in two slopes that meet, against the force worked out by hand
 arm      the person's own arm (envs/human_creation.py, measured wrist), cloth pressed on at the wrist and the elbow to a fixed depth. ``over_once``: the force over what it is when every point of the cloth
-         counts only the shape that presses it most (every shape is pressed alone for that). ``over_plain``: with every shape of the arm there twice, over the arm as it is
+         counts only the shape that presses it most (every shape is pressed alone for that); in the bend of an elbow, where two shapes press a point from two sides, that is not what one point on one spring
+         does by hand, so ``over_sides`` stands beside it (``two_sides``). ``through``: the part of the force from triangles deeper in a shape than its radius. ``over_plain``: with every shape of the arm there twice, over the arm as it is
 """
 import json
 import math
@@ -54,11 +57,17 @@ def loaded(p, load):
     return -1000 * load * p.a * p.b * np.outer(w(p.nx), w(p.ny)).ravel()
 
 
-def slide(name, load, speed):
+def slide(name, load, speed, how='force'):
     c, n = plain.CLOTHS[name], SETUP[name][0]
-    p = plain.Piece(name, 6, 6, n, KIND, lambda x, y: (x - 0.5, y, c['radius'] - 1e-4), plain.LEVEL, part(name))
+    own = c['rho']
+    if how == 'weight':
+        c['rho'] = own + 1000 * load / 9.81
+    try:
+        p = plain.Piece(name, 6, 6, n, KIND, lambda x, y: (x - 0.5, y, c['radius'] - 1e-4), plain.LEVEL, part(name))
+    finally:
+        c['rho'] = own
     m, d = p.m, p.d
-    x0, F, T, N = d.qpos.copy(), loaded(p, load), 0.6, []
+    x0, F, T, N, low = d.qpos.copy(), loaded(p, load) * (how == 'force'), 0.6, [], 0.0
     m.dof_armature[p.dof[:, :2]] = 1e4                                     # carried along whatever pulls; up and down it is free
     m.body_simple[:] = m.dof_simplenum[:] = 0                              # or MuJoCo takes the first point's inertia from before
     m.opt.tolerance = 0
@@ -68,11 +77,14 @@ def slide(name, load, speed):
         d.qpos[p.dof[:, 0]], d.qvel[p.dof[:, 0]] = x0[p.dof[:, 0]] + speed * t, speed
         d.qpos[p.dof[:, 1]], d.qvel[p.dof[:, 1]] = x0[p.dof[:, 1]], 0
         p.step()
+        low = max(low, c['radius'] - d.xpos[p.v][:, 2].min())
         if t > T - 0.2:
             N.append(forces(p))
     N = np.array(N)
     mu = -N[:, 0].mean() / N[:, 1].mean()
-    return dict(friction=mu, asked=c['mu'], carries=N[:, 1].mean() / -F.sum(), over=mu / c['mu'], ok=bool(abs(mu / c['mu'] - 1) <= 0.1))
+    full = -F.sum() if how == 'force' else m.body_mass[p.v].sum() * 9.81
+    falls = 1000 * m.opt.timestep ** 2 * (1000 * load / own if how == 'force' else 9.81)               # mm that a point without touch moves in one step, by hand
+    return dict(friction=mu, asked=c['mu'], carries=N[:, 1].mean() / full, over=mu / c['mu'], deepest_mm=1000 * low, one_step_mm=falls, ok=bool(abs(mu / c['mu'] - 1) <= 0.1))
 
 
 def held(name, load, speed, how):
@@ -112,17 +124,56 @@ def pressed(name, shapes, P, seconds=0.1):
     for i in range(round(max(seconds, 8 * m.flex_solref[0, 0]) / m.opt.timestep)):
         d.qpos[:], d.qvel[:] = q, 0
         p.step()
-    _, T, a, stiff = p.known
+    _, T, a, stiff = p.known[:4]
     c, each = d.contact, np.zeros((m.ngeom, len(stiff)))
     k = np.flatnonzero(c.efc_address[:d.ncon] >= 0)
     if not len(k):
-        return 0.0, each
+        return 0.0, each, np.zeros((m.ngeom, len(T) + len(stiff), 3)), 0.0
     f, one = d.efc_force[c.efc_address[k]], c.vert[k].max(axis=1)
     V = T[np.maximum(c.elem[k].max(axis=1), 0)].copy()
     W = spots.weights(d.flexvert_xpos[a:a + len(stiff)], V, c.pos[k])
     V[one >= 0], W[one >= 0] = one[one >= 0, None], (1.0, 0.0, 0.0)
-    np.add.at(each, (c.geom[k].max(axis=1)[:, None], V), W * f[:, None])
-    return float(f.sum()), each
+    g = c.geom[k].max(axis=1)
+    np.add.at(each, (g[:, None], V), W * f[:, None])
+    way = np.zeros((m.ngeom, len(T) + len(stiff), 3))                       # the push of every shape on every triangle, or on a point that is pressed by itself
+    np.add.at(way, (g, np.where(one >= 0, len(T) + one, c.elem[k].max(axis=1))), f[:, None] * np.where(c.geom[k, 0] >= 0, 1.0, -1.0)[:, None] * c.frame[k, :3])
+    deep = -c.dist[k] > m.geom_size[g, 0]                                  # past the middle of the arm, or through it
+    return float(f.sum()), each, way, float(f[deep].sum() / f.sum())
+
+
+def two_sides(z, U):
+    """By hand: a cloth point on one spring, pressed by shapes that alone push it with the forces z along U. The least push that satisfies all of them: G f = z, G the cosines between the ways, no f below 0.
+    One way: the largest of z. At right angles: their sum. Two equal ones at an angle: 2 z / (1 + cosine). Opposite sides count as at right angles."""
+    G, best = np.clip(U @ U.T, 0, 1), 0.0
+    for some in range(1, 2 ** len(z)):
+        i = [j for j in range(len(z)) if some >> j & 1]
+        f = np.linalg.lstsq(G[np.ix_(i, i)], z[i], rcond=None)[0]
+        if (f >= -1e-9).all() and (G[:, i] @ f >= z - 1e-6 * max(z.max(), 1e-9)).all():
+            best = max(best, f.sum())
+    return best or z.max()
+
+
+def by_hand(ways):
+    """The force of all shapes together from what each does alone to every triangle."""
+    out, z = 0.0, np.linalg.norm(ways, axis=2)
+    for t in np.flatnonzero(z.max(axis=0) > 0):
+        i = np.flatnonzero(z[:, t] > 0)
+        out += two_sides(z[i, t], ways[i, t] / z[i, t][:, None])
+    return out
+
+
+def groove(name, deep, angle):
+    """Two slopes that meet, their normals ``angle`` (degrees) apart, and a cloth in them, ``deep`` in both. By hand: every point its stiffness times the depth, once; the row in the fold 2 / (1 + cosine) of that.
+    ``over``: against this. ``fold_once``: what the row would do if only one slope counted there, the reference of ``over_once``, over what it does by hand."""
+    c, a = plain.CLOTHS[name], math.radians(angle / 2)
+    boxes = [(mujoco.mjtGeom.mjGEOM_BOX, [2, 1, 0.5], [-0.5 * s * math.sin(a), 0, -0.5 * math.cos(a)], [math.cos(a / 2), 0, s * math.sin(a / 2), 0]) for s in (1, -1)]
+    half, up = 2 * c['along'], (c['radius'] - deep) / math.cos(a)
+    both, _, _, _ = pressed(name, boxes, (4, 4, lambda x, y: ((x - half) * math.cos(a), y, abs(x - half) * math.sin(a) + up)))
+    p = plain.Piece(name, 4, 4, SETUP[name][0], KIND, lambda x, y: (x, y, 1.0), plain.LEVEL, part(name))
+    s = p.known[3][p.grid]
+    fold = s[len(s) // 2].sum()
+    hand = deep * (s.sum() + fold * (2 / (1 + math.cos(2 * a)) - 1))
+    return dict(force_n=both, by_hand_n=hand, over=both / hand, fold_once=(1 + math.cos(2 * a)) / 2, ok=bool(abs(both / hand - 1) <= 0.1))
 
 
 def double(name, body, deep, inside, turned=0.0):
@@ -220,12 +271,13 @@ def on_arm(name, what, joint, thick, bend, side, deep, off=0.0):
                 break
         return tuple(o + max(t, -0.15) * v)
     P = nx, ny, at
-    both, each = pressed(name, shapes, P)
-    alone = np.array([pressed(name, [s], P)[1].sum(axis=0) for s in shapes])
+    both, each, _, through = pressed(name, shapes, P)
+    ones = [pressed(name, [s], P) for s in shapes]
+    alone, hand = np.array([r[1].sum(axis=0) for r in ones]), by_hand(np.array([r[2].sum(axis=0) for r in ones]))
     twice = pressed(name, shapes + shapes, P)[0]
     once = alone.max(axis=0).sum()
     ok = both is not None and (not once or abs(both / once - 1) <= 0.1) and (not both or abs(twice / both - 1) <= 0.1)
-    return dict(ok=bool(ok), force_n=both, once_n=once, all_n=alone.sum(), twice_n=twice, over_once=both / once if once else None, over_plain=twice / both if both else None)
+    return dict(ok=bool(ok), sides_n=hand, over_sides=both / hand if hand else None, through=through, force_n=both, once_n=once, all_n=alone.sum(), twice_n=twice, over_once=both / once if once else None, over_plain=twice / both if both else None)
 
 
 def one(job):
@@ -240,7 +292,9 @@ def one(job):
 def jobs():
     J = [('flat', c, q) for c in SETUP for q in (1.0,)]
     J += [('slide', c, q, v) for c in SETUP for q in (0.2, 1.0, 5.0) for v in (0.05, 0.2)]
+    J += [('slide', c, q, v, 'weight') for c in SETUP for q in (0.2, 1.0, 5.0) for v in (0.05, 0.2)]
     J += [('held', c, q, v, how) for how in ('weight', 'force') for c in SETUP for q in (0.2, 1.0) for v in (0.05, 0.2)]
+    J += [('groove', c, deep, angle) for c in SETUP for deep in (0.0003, 0.003) for angle in (30, 55, 90)]
     J += [('double', c, b, deep, i) for c in SETUP for b in ('level', 'round') for deep in (0.0003, 0.003) for i in (0.0, 0.0001, 0.0005, 0.001, 0.002)]
     for c in SETUP:
         for thick in (1.0, 1.4):

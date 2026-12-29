@@ -55,6 +55,35 @@ def test_a_shape_that_is_there_twice_presses_once(monkeypatch, body, inside):
         assert r['over'] == pytest.approx(1, abs=0.1), (cloth, r)
 
 
+@pytest.mark.parametrize('inside', [0.0005, 0.001, 0.002])
+def test_a_smaller_shape_inside_adds_nothing_where_only_wide_triangles_reach_it(monkeypatch, inside):
+    """Card #531, round 2: the cloth's corners are 0.3 mm in the outer shape and do not touch the inner one, its triangles dip into both. 1.38, 1.35 and 1.29 times the force with the blanket, 1.22 with the bib."""
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    from tools.skin_contact import pressure
+    for cloth in pressure.SETUP:
+        r = pressure.double(cloth, 'round', 0.0003, inside)
+        assert r['over'] == pytest.approx(1, abs=0.1), (cloth, r)
+        assert r['second_alone_n'] <= 1.01 * r['one_n'], (cloth, r)        # further from the cloth, so never harder
+
+
+@pytest.mark.parametrize('angle', [30, 55, 90])
+def test_two_slopes_press_a_fold_as_by_hand(monkeypatch, angle):
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    from tools.skin_contact import pressure
+    assert pressure.two_sides(np.array([2.0, 1.0]), np.eye(3)[:2]) == pytest.approx(3) and pressure.two_sides(np.array([2.0, 1.0]), np.eye(3)[[0, 0]]) == pytest.approx(2)
+    for cloth in pressure.SETUP:
+        assert pressure.groove(cloth, 0.003, angle)['over'] == pytest.approx(1, abs=0.01), cloth
+
+
+@pytest.mark.parametrize('cloth', ['sleeve', 'bib', 'blanket', 'towel'])
+def test_a_heavy_load_that_slides_stays_on_the_body(monkeypatch, cloth):
+    """5 kPa at 0.2 m/s, the load lying on the cloth as mass. The same as a bare force moves a blanket's point 390 mm in one step, and that test falls through (card #531)."""
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')
+    from tools.skin_contact import pressure
+    r = pressure.slide(cloth, 5.0, 0.2, 'weight')
+    assert r['ok'] and r['deepest_mm'] < 30, r
+
+
 def test_shapes_that_press_from_different_sides_keep_their_own():
     from tools.skin_contact.spots import across
     up, side, down = np.eye(3)[2], np.eye(3)[0], -np.eye(3)[2]
