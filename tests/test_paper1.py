@@ -337,3 +337,43 @@ def test_who_is_left_out_keeps_what_was_measured(monkeypatch):
     assert (r['good'], r['good15'], r['start'], r['prep_n'], r['prep_parts'], r['arm_mm'], r['gender']) == (0, 0, 'pressed over 10 N', 13.06, 'hang=2.00 on=13.06', 67.8, 'male')
     raw = check.json.loads(r['raw'])
     assert raw['start_mm'] == '40.0 20.0 20.0' and raw['rings_end'] == 9 and not r['never_held']
+
+
+def test_a_cloud_machine_brings_all_three_files_back(tmp_path):
+    """What the runner wrote, packed into one file of rows and unpacked again, is the same byte for byte."""
+    import csv
+    import json
+
+    from tools.paper1 import cloud
+    path = tmp_path / run.file_of('check', 'sleeve on, usual')
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, run.fields())
+        w.writeheader()
+        for k in range(3):
+            w.writerow(dict({x: '' for x in run.fields()}, method='a|b=%d' % k, person=611002, raw=json.dumps({'a': 'x, "y"', 'b': k}), left_at_cm='0.0 -'))
+    note = json.dumps([dict(stage='check', part='sleeve on, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
+    (tmp_path / (path.name + '.txt')).write_text(note)
+    (tmp_path / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method='a|b=%d' % k, items=[['x, "y"', 1.5, 1.5, True]])) + '\n' for k in range(3)))
+    cloud.pack(str(path), str(tmp_path / 'one.csv'))
+    out = cloud.unpack(str(tmp_path / 'one.csv'), str(tmp_path / 'back'))
+    for end in ('.csv', '.csv.txt', '_read.jsonl'):
+        assert open(out[:-4] + end, 'rb').read() == open(str(path)[:-4] + end, 'rb').read(), end
+    with pytest.raises(run.Refused):
+        cloud.unpack(str(tmp_path / 'one.csv'), str(tmp_path / 'back'))
+
+
+def test_a_cloud_machine_runs_the_plans_people_and_needs_the_go_ahead(tmp_path, monkeypatch):
+    from tools.paper1 import cloud
+    order = cloud.command('rehearsal', 'bib, usual', '446000-446029', 4, 'x', '2/5')
+    assert '--people' not in order and order[order.index('--share') + 1] == '2/5' and '611002' in cloud.command('check', 'bib, usual', '611002', 4, 'x')
+    for people in ('446000-446009', '620000-620299', '611002-611002'):
+        with pytest.raises(run.Refused):
+            cloud.command('rehearsal', 'bib, usual', people, 4, 'x')
+    monkeypatch.setattr(table, 'GO_AHEAD', str(tmp_path / 'data' / 'go-ahead.json'))
+    cloud.put_go_ahead({})
+    assert run.go_ahead() is None
+    cloud.put_go_ahead({cloud.SENT: '{"rehearsal": {"naveen": "no"}}'})
+    with pytest.raises(run.Refused):
+        run.allowed(run.go_ahead(), 'rehearsal', 'c', 't')                 # it is only carried there; the runner decides
+    with pytest.raises(run.Refused):
+        cloud.put_go_ahead({cloud.SENT: '{}'})
