@@ -1,11 +1,13 @@
 """The first paper's analysis (hub card 531; section 4 of the wiki page Paper-1-Locked-Plan). Written on the rehearsal, before anybody has run the final test. Nothing is simulated.
 
     python -m tools.paper1.join --stage final --out JOINED FOLDER1 FOLDER2 ...
-    python -m tools.paper1.analysis --stage final --joined JOINED --out RESULT.md
+    python -m tools.paper1.analysis --stage final --commit <the approved commit> --joined JOINED --out RESULT.md
 
 The seven questions, the interval of a difference, the exact test, Holm's rule and the words are those of ``tools/compare/analysis.py`` (cards 389, 414), unchanged. This file gives them the plan of ``table.py`` instead of the old
-draft, and puts beside them what the plan asks for: every training by itself, how often the task was finished whatever the force, and how often the force was too high.
-It refuses (exit code 3): a part or a row missing or twice, a row that is not planned, another stage, people, commit or table, and a verdict that does not come out again from the raw measurements.
+draft, and puts beside them what the plan asks for: every training by itself, how often the task was finished whatever the force, how often the force was too high, who was left out with the size of the arm, and, where a part was
+shared between kinds of machines, the differences on each of them.
+It refuses (exit code 3): a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo or network, and a verdict that does not come out
+again from the raw measurements.
 """
 import argparse
 import csv
@@ -14,7 +16,7 @@ import math
 import os
 
 from tools.compare import analysis, plan as fixed
-from tools.paper1 import run, table
+from tools.paper1 import check, run, table
 
 NAMES = {'S': 'our script', 'C': 'simple controller', 'P': 'PPO', 'B': 'copying', 'D': 'Diffusion Policy'}
 TASK_ENDS = ('stopped: ', 'RuntimeError: stopped: ')                        # the scene ends a run in which a robot is stuck or presses on something: a miss of the method
@@ -65,24 +67,30 @@ def cell(rows, good):
     return '%.0f %% (%d of %d; %.0f to %.0f)' % (p, sum(int(good(r)) for r in rows), len(rows), lo, hi)
 
 
-def load(stage, folder):
-    """{part: its rows}, or a refusal."""
-    rows, first = {}, None
+def load(stage, folder, commit):
+    """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved."""
+    rows, sums = {}, check.sha(table.__file__)
     for part in table.PARTS:
         path = os.path.join(folder, run.file_of(stage, part))
         run.need(os.path.exists(path) and os.path.exists(path + '.txt'), 'no joined file of ' + part)
         with open(path + '.txt') as f:
             notes = json.load(f)
-        first = first or notes[0]
+        letters = run.methods_for(part)
+        nets = {k: table.FILES.get(k) for k in filter(None, map(check.network, letters))}
+        run.need(notes, 'an empty note: ' + part)
         for n in notes:
             run.need(n['stage'] == stage and n['part'] == part, '%s: made for %s, %s' % (path, n['stage'], n['part']))
-            run.need((n['commit'], n['table']) == (first['commit'], first['table']), part + ' was made with another commit or table')
-        R, jobs = fixed.rows_of(path), run.planned(part, run.methods_for(part), run.people_for(stage, None))
+            run.need(n['commit'] == commit and n['table'] == sums, part + ' was made with another commit or table.py')
+            run.need(n['mujoco'] == table.MUJOCO and list(n['methods']) == list(letters) and n['files'] == nets, part + ' was made with another MuJoCo, other methods or other networks')
+        R, jobs = fixed.rows_of(path), run.planned(part, letters, run.people_for(stage, None))
         keys = [run.key_of(r) for r in R]
         run.need(len(keys) == len(set(keys)), part + ': rows twice')
         run.need(set(keys) == set(jobs), '%s: %d rows missing, %d not planned' % (part, len(set(jobs) - set(keys)), len(set(keys) - set(jobs))))
-        run.need({r['commit'] for r in R} == {first['commit']}, part + ': rows of another commit')
+        run.need({r['commit'] for r in R} == {commit}, part + ': rows of another commit')
         for r in R:
+            job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
+            asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
+            run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
             done, peak = finished(r) if not r['start'] else (False, 0)
             again = tuple(int(done and peak <= most) for most in table.LIMITS)
             run.need(again == (int(r['good']), int(r['good15'])), '%s: the verdict of %s does not come out again: %s' % (part, run.key_of(r), again))
@@ -90,48 +98,82 @@ def load(stage, folder):
     return rows
 
 
+def around(r):
+    """The upper arm, cm round: measured where the body has a US size, else from the thickness of the simulated one."""
+    return float(r['arm_cm']) if r.get('arm_cm') else 0.2 * math.pi * float(r['arm_mm']) if r['arm_mm'] else None
+
+
+def counts(rows, sleeve):
+    """The cells of the second kind of table: finished, too much force, how runs ended early, grips and crossings."""
+    ends = sum(r['error'].startswith(TASK_ENDS) for r in rows)
+    more = ([sum(bool(r['never_held']) for r in rows)] if sleeve == 'off' else ['–']) + ([sum(int(r['crossed'] or 0) > 0 for r in rows)] if sleeve else ['–'])
+    return [cell(rows, lambda r: finished(r)[0]), *(sum(analysis.pressed(r, most) for r in rows) for most in table.LIMITS), ends, sum(bool(r['error']) for r in rows) - ends, *more]
+
+
 def report(stage, rows, commit):
-    P, out = plan_of(), []
-    n = sum(map(len, rows.values()))
+    P, kept, out = plan_of(), {}, []
+    for part, R in rows.items():
+        kept[part] = analysis.started(R)[0]
     out += ['# The first paper: %s' % ('the final test' if stage == 'final' else 'the rehearsal. It shows that the analysis works; it decides nothing'), '',
-            '%d runs, people %d to %d, commit `%s`. In brackets: runs, and the 95 %% interval over people.' % (n, *table.BLOCKS[stage], commit), '', '## Good runs, 10 N, then 15 N', '',
+            '%d runs, people %d to %d, commit `%s`. In brackets: runs, and the 95 %% interval over people.' % (sum(map(len, rows.values())), *table.BLOCKS[stage], commit), '', '## Good runs, 10 N, then 15 N', '',
             '| Task, body | %s |' % ' | '.join(NAMES.values()), '|---' * (1 + len(NAMES)) + '|']
-    kept = {part: analysis.started(R) for part, R in rows.items()}
-    for part, (R, left) in kept.items():
+    for part, R in kept.items():
         at = []
         for k in NAMES:
             S = [r for r in R if r['letter'] == k]
             at.append('–' if not S else '%s<br>%s' % (cell(S, lambda r: r['good']), cell(S, lambda r: r['good15'])))
         out.append('| %s | %s |' % (part, ' | '.join(at)))
-    out += ['', '## Finished, whatever the force, and why runs were missed', '', '| Task, body | Method | finished | cloth over 10 N | over 15 N | ended by the task | crashed | never held the sleeve | sleeve through the arm |', '|---' * 9 + '|']
-    for part, (R, _) in kept.items():
-        for k, name in NAMES.items():
-            S = [r for r in R if r['letter'] == k]
-            if S:
-                ends = sum(r['error'].startswith(TASK_ENDS) for r in S)
-                out.append('| %s | %s | %s | %d | %d | %d | %d | %s | %s |' % (part, name, cell(S, lambda r: finished(r)[0]), *(sum(analysis.pressed(r, most) for r in S) for most in table.LIMITS), ends, sum(bool(r['error']) for r in S) - ends,
-                                                                               sum(bool(r['never_held']) for r in S) if part.startswith('sleeve off') else '–', sum(int(r['crossed'] or 0) > 0 for r in S) if part.startswith('sleeve') else '–'))
-    out += ['', '## Left out for every method, and the machines', '']
+    out += ['', '## Every method and every training by itself', '',
+            'Force: in the two sleeve tasks what the sleeve and the robot press on the person together; for bib, blanket and towel what the cloth presses (the robot has its own limit there). "Finished": whatever that force was. '
+            '"Ended by the task": a robot was stuck or pressed on something, a miss. "Crashed": the program failed, a miss too.']
+    for part, R in kept.items():
+        S = P['parts'][part]
+        out += ['', '### ' + part, '', '| Method | good at 10 N | good at 15 N | finished | force over 10 N | over 15 N | ended by the task | crashed | never held the sleeve | sleeve through the arm |', '|---' * 10 + '|']
+        for m, members in [*((m, [m]) for m in S['methods']), *S['together'].items()]:
+            some = [r for r in R if r['method'] in members]
+            sleeve = part.split()[1].strip(',') if part.startswith('sleeve') else ''
+            out.append('| %s | %s |' % (m.replace('|', ', '), ' | '.join(map(str, [cell(some, lambda r: r['good']), cell(some, lambda r: r['good15']), *counts(some, sleeve)]))))
+        if S['task'] == 'bib':
+            out += ['', 'The magnet behind the neck:', *analysis.clasp(R, S['methods'])]
+        at = {c: analysis.join(analysis.persons(R, c), S['together']) for c, _ in analysis.LIMITS}
+        out += ['', 'Against our script, in points, with the 95 % interval; no verdict:']
+        out += ['- %s: 10 N %s, 15 N %s' % (m.replace('|', ', '), *(points(at[c], m, S['against']) for c, _ in analysis.LIMITS)) for m in [*S['methods'], *S['together']] if m != S['against']]
+    out += ['', '## Left out for every method', '']
     for part, R in rows.items():
-        why, on = {r['person']: r['start'] for r in R if r['start']}, {}
-        for r in R:
-            on.setdefault(r['machine'], set()).add(r['person'])
-        out.append('- %s: %s. %s' % (part, 'nobody left out' if not why else '%d left out: %s' % (len(why), '; '.join('%s %s' % x for x in sorted(why.items()))), '; '.join('%d people on %s' % (len(p), m) for m, p in sorted(on.items()))))
-    return '\n'.join(out) + '\n\n# Every method by itself, and the questions\n' + analysis.report(P, rows) + '\n'
+        why, arm = {r['person']: r for r in R if r['start']}, [x for x in map(around, R) if x]
+        out.append('- %s: %s%s' % (part, 'nobody' if not why else '%d of %d: ' % (len(why), len({r['person'] for r in R})) + '; '.join('%s, %s, arm %s cm round, %s N while dressing' % (p, r['start'], '%.1f' % around(r) if around(r) else '?', '%.1f' % float(r['prep_n']) if r['prep_n'] else '?')
+                   for p, r in sorted(why.items())), '. The arms of all people: %.1f to %.1f cm round' % (min(arm), max(arm)) if arm else ''))
+    out += ['', '## The machines', '']
+    for part, R in kept.items():
+        on, S = {}, P['parts'][part]
+        for r in rows[part]:
+            on.setdefault(r['machine'].split(', ', 1)[-1], set()).add(r['person'])
+        out.append('- %s: %s' % (part, '; '.join('%d people on %s' % (len(p), m) for m, p in sorted(on.items()))))
+        for m, people in sorted(on.items()) if len(on) > 1 else ():
+            G = analysis.join(analysis.persons([r for r in R if r['person'] in people], 'good'), S['together'])
+            out += ['  - only %s, 10 N, against our script: %s' % (m, '; '.join('%s %s' % (NAMES[k], points(G, next(x for x in (*S['together'], *S['methods']) if x.startswith(NAMES[k] + ', ') or x == table.METHODS[table.split(part)][k][0]), S['against'])) for k in table.METHODS[table.split(part)] if k != 'S'))]
+    asked = analysis.report(P, rows)
+    return '\n'.join(out) + '\n' + asked[asked.index('\n## The questions'):] + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
+
+
+def points(G, a, b):
+    x = analysis.pair(G, a, b)
+    return '%+.1f [%+.1f, %+.1f]' % (x['points'], x['low'], x['high'])
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--stage', choices=tuple(table.BLOCKS), required=True)
+    a.add_argument('--commit', required=True, help='the approved one, 40 letters')
     a.add_argument('--joined', required=True)
     a.add_argument('--out', required=True)
     a = a.parse_args()
     try:
-        rows = load(a.stage, a.joined)
+        rows = load(a.stage, a.joined, a.commit)
     except (run.Refused, fixed.NotThePlan, KeyError, ValueError) as x:
         print('REFUSED: %r' % x)
         return 3
-    text = report(a.stage, rows, next(iter(rows.values()))[0]['commit'])
+    text = report(a.stage, rows, a.commit)
     with open(a.out, 'w') as f:
         f.write(text)
     print('%d runs, written to %s' % (sum(map(len, rows.values())), a.out))
