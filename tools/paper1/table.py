@@ -15,10 +15,11 @@ LOCKED = ((500000, 500299), (620000, 620299))
 GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # made by hand after Codex's approval and Naveen's yes; nothing here writes it
 SENTENCE = 'All listed repairs passed. Approved for the final experiment.'
 
-# ---- Naveen decides these. Each is one line; a rehearsal and the final test do not start before its question is taken out of ``OPEN`` below.
-HEALTHY = False                                                           # True: only people without an impairment in sleeve on (both bodies) and in sleeve off on the usual body. Sleeve off on real sizes has always had only healthy people
-RING_OVER_THE_SHOULDER = False                                            # True: in the dressed start a ring on the upper arm's round end over the shoulder joint counts as on: eight more of the 60 used real-size people (612000-612059)
-CONTROLLER = 'card 433'                                                   # 'card 458': the simple controller on real sizes, both sleeves, with the numbers of the rows that the plan quotes
+# ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.
+HEALTHY = True                                                            # 1. only people without an impairment in every sleeve task: sleeve on, both bodies, and sleeve off on the usual body (on real sizes it was so before)
+IDEAL_HAND = True                                                         # 2. an ideal hand puts the sleeve on before sleeve off, for every method (tools/sleeve_off/room.py: Dresser); the robot itself pressed up to 59 N
+RING_OVER_THE_SHOULDER = True                                             # 3. in the dressed start a ring on the upper arm's round end over the shoulder joint counts as on. Only there: the rings left at the end of a run are counted as before
+CONTROLLER = 'card 458'                                                   # 4. the simple controller on real sizes, both sleeves, with the numbers of the rows that the plan quotes ('card 433': the numbers in tools/real_sizes/numbers.py)
 # ----
 
 # Every switch that the code reads. None: not set at all. What stands in the shell never counts.
@@ -83,13 +84,8 @@ SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_star
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
 WAITS = {}
-# Questions that only Naveen can answer. A rehearsal and the final test do not start while one stands here: set the line at the top of this file, then take the question out.
-OPEN = (
-    'Only healthy people in the sleeve tasks (HEALTHY)? Now: as they are drawn, a quarter each healthy, limits, weak, tremor; sleeve off on real sizes only healthy ones.',
-    'Is the ideal hand that puts the sleeve on before sleeve off accepted? It is in the program; the robot itself pressed up to 59 N.',
-    'The eight used real-size people with 8 of 9 rings by the strict count (RING_OVER_THE_SHOULDER)? Now: left out.',
-    "The simple controller's numbers for real sizes, sleeves (CONTROLLER)? Now card 433's (tools/real_sizes/numbers.py); the rows that the plan quotes (0/57 against our script's 52/57) used card 458's.",
-)
+# Questions that only Naveen can answer. A rehearsal and the final test do not start while one stands here. The four of 28 December are answered: see the top of this file.
+OPEN = ()
 
 _P = 'tools/compare/policies/'
 

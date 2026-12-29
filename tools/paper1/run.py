@@ -2,6 +2,8 @@
 
     python -m tools.paper1.run --stage check --part "bib, usual" --people 446030-446031 --methods S --workers 2 --out FOLDER
     python -m tools.paper1.run --stage check --part "sleeve on, real" --people 604000-604000 --starts --out FOLDER      # only the start of every method: are they the same?
+    python -m tools.paper1.run --stage final --share 2/5 --out FOLDER                       # the second fifth of every part's people, with all methods; the other machines take the other fifths
+    python -m tools.paper1.join --stage final --out JOINED FOLDER1 FOLDER2 ...              # afterwards
     python -m tools.paper1.run --list                                                      # methods, networks, what is open
 
 ``--stage check``: used people, at most two a part. ``rehearsal`` and ``final``: all planned people and all methods, and only with the go-ahead file (``allowed``). The same command goes on where it stopped.
@@ -24,7 +26,7 @@ from tools.paper1 import check, pace, table
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OWN = ('part', 'letter', 'crossed', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'impairment', 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
-SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches')
+SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches', 'share')
 
 
 class Refused(Exception):
@@ -72,6 +74,28 @@ def people_for(stage, text):
     need(any(a <= lo and hi <= b for a, b in table.USED), 'people %s are not in a block for checks: %s' % (text, table.USED))
     need(hi - lo < table.CHECK_MOST, 'a check takes at most %d people a part' % table.CHECK_MOST)
     return range(lo, hi + 1)
+
+
+def share_of(people, text):
+    """The people of a share, '2/5': the second of five runs of neighbours, as equal as they go. Whole people: all methods of a person, and all places of the towel, stay on one machine."""
+    if not text:
+        return people
+    need(bool(re.fullmatch(r'[1-9]\d*/[1-9]\d*', text)), '--share like 2/5')
+    k, n = map(int, text.split('/'))
+    need(k <= n <= len(people), 'no share %s of %d people' % (text, len(people)))
+    return people[len(people) * (k - 1) // n:len(people) * k // n]
+
+
+def processor():
+    try:
+        with open('/proc/cpuinfo') as f:
+            return next((x.split(':', 1)[1].strip() for x in f if x.startswith('model name')), platform.machine())
+    except OSError:
+        return platform.machine()
+
+
+def file_of(stage, part, starts=False, share=''):
+    return '%s_%s%s%s.csv' % (stage, part.replace(', ', '_').replace(' ', '_'), '_starts' if starts else '', '_share%s' % share.replace('/', 'of') if share else '')
 
 
 def methods_for(part, letters=None):
@@ -206,17 +230,17 @@ def inside(a):
     wrong += check.networks(methods)
     need(not wrong, 'nothing was run: ' + check.said(wrong))
     commit, table_sum = check.git('rev-parse', 'HEAD'), check.sha(table.__file__)
-    people = people_for(stage, a.people)
+    people = share_of(people_for(stage, a.people), a.share)
     if stage != 'check':
         need(not a.methods and not a.starts, 'the plan says which methods run, not the command line')
         need(not table.WAITS, 'repairs that are not merged yet: %s' % table.WAITS)
         need(not table.OPEN, 'the plan leaves open: ' + ' | '.join(table.OPEN))
         allowed(go_ahead(), stage, commit, table_sum)
     jobs = planned(part, methods, people)
-    made = dict(part=part, stage=stage, commit=commit, machine='%s, %s' % (platform.node(), platform.machine()), mujoco=mujoco.__version__, numpy=numpy.__version__, table=table_sum, methods=list(methods), people='%d-%d' % (people[0], people[-1]),
+    made = dict(part=part, stage=stage, commit=commit, machine='%s, %s, %s' % (platform.node(), platform.machine(), processor()), mujoco=mujoco.__version__, numpy=numpy.__version__, table=table_sum, methods=list(methods), people='%d-%d' % (people[0], people[-1]), share=a.share or '',
                 files={f: table.FILES[f] for f in filter(None, map(check.network, methods))}, starts=a.starts, switches={k: v for k, v in table.switches(part).items() if v is not None}, body=body_name(), time=time.strftime('%Y-%m-%d %H:%M:%S %z'))
     os.makedirs(a.out, exist_ok=True)
-    out = os.path.join(a.out, '%s_%s%s.csv' % (stage, part.replace(', ', '_').replace(' ', '_'), '_starts' if a.starts else ''))
+    out = os.path.join(a.out, file_of(stage, part, a.starts, a.share))
     lock, note, rows = plan.alone(out), out + '.txt', []                     # noqa: F841  (held until the end)
     before = json.load(open(note)) if os.path.exists(note) else []
     if os.path.exists(out):
@@ -331,6 +355,7 @@ def main():
     a.add_argument('--starts', action='store_true', help='only for a check: every method up to its first order')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out', help='a folder')
+    a.add_argument('--share', help='only this part of the people, with all methods: 2/5 is the second of five. Every share needs the go-ahead')
     a.add_argument('--list', action='store_true')
     a = a.parse_args()
     if a.list:

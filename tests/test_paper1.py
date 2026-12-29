@@ -133,13 +133,68 @@ def test_the_methods_are_the_ones_of_the_plan():
     assert way['ends'] == (4.0, 0.5, 1) and way['soft'] == 10 and way['slow'] == 0.03 and way['wrong'] == 0.02 and way['heel'] and way['grips'] == 0.05
 
 
-@pytest.mark.parametrize('name, value, on, off', [('HEALTHY', True, ('ASSISTIVE_ARM', 'healthy=1'), ('ASSISTIVE_ARM', '')), ('RING_OVER_THE_SHOULDER', True, ('ASSISTIVE_RINGS', 'end'), ('ASSISTIVE_RINGS', None))])
-def test_what_naveen_decides_is_one_line_and_off(monkeypatch, name, value, on, off):
-    assert getattr(table, name) is False and table.CONTROLLER == 'card 433' and len(table.OPEN) == 4
-    assert all(table.switches(p)[off[0]] == off[1] for p in table.PARTS)
-    monkeypatch.setattr(table, name, value)
-    assert {p for p in table.PARTS if table.switches(p)[on[0]] == on[1]} == {p for p in table.PARTS if p.startswith('sleeve' if name == 'HEALTHY' else 'sleeve off')}
-    assert table.healthy('sleeve off, real') and not table.healthy('bib, usual') and table.healthy('sleeve on, usual') == (name == 'HEALTHY')
+def test_what_naveen_decided_on_28_december_is_on():
+    assert table.HEALTHY is table.IDEAL_HAND is table.RING_OVER_THE_SHOULDER is True and table.CONTROLLER == 'card 458' and table.OPEN == ()
+    for p in table.PARTS:
+        assert (table.switches(p)['ASSISTIVE_ARM'], table.healthy(p)) == (('healthy=1', True) if p.startswith('sleeve') else ('', False))
+        assert table.switches(p)['ASSISTIVE_RINGS'] == ('end' if p.startswith('sleeve off') else None)
+    # the simple controller: the strings of the reported rows, and the numbers it then runs with
+    assert list(run.methods_for('sleeve on, real', 'C')) == ['follows, tuned for real sizes|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054|slow=0.03']
+    assert list(run.methods_for('sleeve off, real', 'C')) == ['follows, tuned for real sizes|cuff=1|speed=0.02116|over=0.07058|high=0.2503|slow=0.03']
+    assert [list(run.methods_for('%s, usual' % t, 'C')) for t in ('sleeve on', 'sleeve off')] == [['follows|slow=0.03']] * 2
+
+
+@pytest.mark.parametrize('kind', ['none', 'limits', 'weakness', 'tremor'])
+def test_nobody_with_an_impairment_runs_in_a_sleeve_task(monkeypatch, kind):
+    from types import SimpleNamespace
+    monkeypatch.setattr(check, 'impairment', lambda _: (kind, 0.5))
+    for part in (p for p in table.PARTS if p.startswith('sleeve')):
+        assert not check.judge(check.person_items(part, 611001, SimpleNamespace(impairment='none')), True)[0] == (kind == 'none')
+        assert check.judge(check.person_items(part, 611001, SimpleNamespace(impairment='tremor')), True)[0]
+
+
+def test_only_the_ideal_hand_dresses():
+    g = check.Guard('sleeve off, usual')
+    assert check.judge(g.dresser_items(), True)[0]
+    g.dressed = True
+    assert not check.judge(g.dresser_items(), True)[0] and not check.Guard('sleeve on, usual').dresser_items()
+
+
+@pytest.mark.parametrize('stage', ['rehearsal', 'final'])
+def test_shares_are_whole_people_and_together_everybody(stage):
+    people = run.people_for(stage, None)
+    for n in (1, 2, 3, 5, 7):
+        some = [run.share_of(people, '%d/%d' % (k, n)) for k in range(1, n + 1)]
+        assert [p for x in some for p in x] == list(people) and max(map(len, some)) - min(map(len, some)) <= 1
+    for wrong in ('0/5', '6/5', '2', '1/9999', '-1/5'):
+        with pytest.raises(run.Refused):
+            run.share_of(people, wrong)
+
+
+def test_shares_are_joined_or_refused():
+    import copy
+
+    from tools.paper1 import join
+    part, people = 'towel, usual', range(446030, 446036)
+    jobs = run.planned(part, run.methods_for(part), people)
+
+    def file(k, machine):
+        mine = run.share_of(people, '%d/2' % k)
+        note = dict({x: 'same' for x in run.SAME}, commit='c', machine=machine, people='%d-%d' % (mine[0], mine[-1]), share='%d/2' % k)
+        return 'file%d' % k, [note], [dict(method=m, cond=place, person=p, part=part, start_sum='a' + p + place, model_sum='m', start='', impairment='', error='', commit='c', machine=machine) for m, place, p in jobs if int(p) in mine]
+    good = [file(1, 'x'), file(2, 'y')]
+    assert [run.key_of(r) for r in join.joined(good, jobs)] == list(jobs) == [run.key_of(r) for r in join.joined(good[::-1], jobs)]
+
+    def spoilt(change):
+        some = copy.deepcopy(good)
+        change(some)
+        return some
+    other = [(lambda s: s[1][2].pop(), 'missing'), (lambda s: s.pop(), 'missing'), (lambda s: s.append(s[0]), 'twice'), (lambda s: s[1][2].append(s[1][2][0]), 'twice'), (lambda s: s[1][1].clear(), 'no note'),
+             (lambda s: s[1][2][0].update(commit='d'), 'another commit'), (lambda s: s[0][2].append(s[1][2].pop()), 'machine'), (lambda s: s[1][2][0].update(start_sum='b'), 'starts'),
+             *((lambda s, k=k: s[1][1][0].update({k: 'other'}), 'another ' + k) for k in ('commit', 'table', 'mujoco', 'numpy', 'methods', 'files', 'switches', 'stage', 'starts'))]
+    for change, said in other:
+        with pytest.raises(run.Refused, match=said):
+            join.joined(spoilt(change), jobs)
 
 
 def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():

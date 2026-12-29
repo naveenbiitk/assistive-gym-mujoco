@@ -83,6 +83,7 @@ def rules(task):
         from tools.classic import sleeves as simple
         from tools.compare import copying_off, others, rl_off
         got['sleeve off: how near an edge has to be, m (S, C, P, B and D, and how far those two put their fingers)'] = (0.05, 0.05, 0.085, 0.05, 0.1), (off.way_of(others.OFF)['grips'], simple.GRIPS, rl_off.REACH, copying_off.REACH, copying_off.FAR_AWAY)
+        got['sleeve off: the ideal hand dresses, and which count of the rings the start is judged by'] = (table.IDEAL_HAND, 'rings_end' if table.RING_OVER_THE_SHOULDER else 'rings_on'), (room.paper(), room.ring_rule())
         got['sleeve off: on at the start'] = [True, False], [off.was_on(dict(up_moved=k)), off.was_on(dict(up_moved=k - 0.001))]
     if task in ('bib', 'blanket', 'towel'):
         got[task + ': share covered'] = table.SCORE[task]['covered'], share(dict(bib=bib, blanket=blanket, towel=towel)[task].good)
@@ -364,7 +365,7 @@ class Guard:
 
     def clear(self):
         self.own_seen = False
-        self.start, self.model, self.place, self.room, self.times, self.letter, self.why, self.lacks, self.ill, self.how = '', '', '', '', 1.0, '', '', '', '', []
+        self.start, self.model, self.place, self.room, self.times, self.letter, self.why, self.lacks, self.ill, self.how, self.dressed = '', '', '', '', 1.0, '', '', '', '', [], False
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
 
     def begin(self, job, place, letter):
@@ -393,6 +394,9 @@ class Guard:
         kind, much = impairment(u)
         self.ill = 'none' if kind == 'none' else '%s %.4g' % (kind, much)
 
+    def dresser_items(self):
+        return [('sleeve off: the ideal hand has put the sleeve on', table.IDEAL_HAND, self.dressed, self.dressed == table.IDEAL_HAND)] if self.task == 'sleeve off' else []
+
     def enough(self):
         """After the start has been read and summed up."""
         if self.only_start:
@@ -402,7 +406,7 @@ class Guard:
 
     def look(self, sim, gender, wrong, eye, every_step, u=None):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
-        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times) + (person_items(self.part, self.person, u) if u is not None else [])      # noqa: E731
+        again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times) + (person_items(self.part, self.person, u) if u is not None else []) + self.dresser_items()      # noqa: E731
         self.items = again()
         bad, later = judge(self.items, self.allow_waiting)
         self.later += later
@@ -458,9 +462,17 @@ class Guard:
                 return method(name, u, way, person, *a)
             sleeve.method = begin
         elif self.task == 'sleeve off':
+            from tools.sleeve_off import room
             from tools.sleeve_off import run as off
             from tools.sleeve_off.grip import TwoGripSleeve
             from tools.classic import sleeves
+            dress = room.Dresser.dress
+
+            def dressed(s, *a, **k):
+                out = dress(s, *a, **k)
+                self.dressed = True
+                return out
+            room.Dresser.dress = dressed
             arm = sleeves.Arm.__init__
 
             def carries(s, u, person, *a, **k):
