@@ -1,0 +1,27 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+21:52:47  1 of 22  620010 nominal way, by the elbow: good at 10 N 1, 15 N 1, 1.0106224417520524 N 
+21:52:53  2 of 22  620010 nominal follows|slow=0.03: good at 10 N 1, 15 N 1, 2.0733171065170497 N 
+21:53:42  3 of 22  620010 nominal rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.6603871291267337 N 
+21:54:19  4 of 22  620010 nominal rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.1630169000684347 N 
+21:59:37  5 of 22  620010 nominal copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.1497269721999948 N 
+21:59:40  6 of 22  620010 nominal rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.825397613728156 N 
+22:00:28  7 of 22  620010 nominal copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.2601568649273405 N 
+22:00:50  8 of 22  620010 nominal copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.0657265989950144 N 
+22:05:58  9 of 22  620010 nominal diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9909334899955549 N 
+22:06:40  10 of 22  620010 nominal diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.4385848544796245 N 
+22:07:11  11 of 22  620011 nominal way, by the elbow: good at 10 N 1, 15 N 1, 1.2861864528751261 N 
+22:07:21  12 of 22  620010 nominal diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.8941619475670173 N 
+22:13:19  13 of 22  620011 nominal follows|slow=0.03: good at 10 N 1, 15 N 1, 2.8700192479432487 N 
+22:13:31  14 of 22  620011 nominal rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9693777155999432 N 
+22:13:46  15 of 22  620011 nominal rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.051001658044169 N 
+22:14:25  16 of 22  620011 nominal rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9045194724229261 N 
+22:20:31  17 of 22  620011 nominal copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.7142972394366465 N 
+22:20:45  18 of 22  620011 nominal copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.6574333403427428 N 
+22:20:50  19 of 22  620011 nominal copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.816365405558419 N 
+22:22:01  20 of 22  620011 nominal diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.354422353657868 N 
+22:26:56  21 of 22  620011 nominal diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.2065447834569498 N 
+22:28:03  22 of 22  620011 nominal diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.4110727779896268 N 
+sleeve on, usual: planned 22, finished 22, failed 0, missing 0
+starts: 2 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 2
