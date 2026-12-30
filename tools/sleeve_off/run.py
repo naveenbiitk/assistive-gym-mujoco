@@ -1,0 +1,408 @@
+"""A robot takes one sleeve off a sitting person (card 339).
+
+Before: our own script puts the sleeve on, the robot lets go and goes back to where it started, the person moves the arm. The shoulder end
+stays where it is on the upper arm, as if the rest of the garment held it; a loose sleeve would slide down to the elbow. Then the task
+begins: the robot takes an edge of the sleeve, pulls the sleeve off and is judged by whether the arm is out and by the force meanwhile.
+
+    python -m tools.sleeve_off.run --people 185100-185139 --arms same,low --ways 'top;cuff' --workers 4 --out rows.csv
+    python -m tools.sleeve_off.run --summarize rows.csv
+"""
+import argparse
+import csv
+import multiprocessing as mp
+import os
+import time
+
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import mujoco                                                                                            # noqa: E402
+import numpy as np                                                                                       # noqa: E402
+
+from tools.dressing_path.run import CONDS, ROBOTS                                                        # noqa: E402
+
+FIELDS = ('robot', 'cond', 'arm', 'way', 'person', 'on_up', 'on_n', 'on_steps', 'bend', 'raised', 'moved_n', 'before_n', 'up_moved', 'rings_on', 'rings_left', 'least_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'off_steps', 'miss', 'down_n', 'reach_n', 'pull_n', 'seconds', 'error')
+ON = 'ML up fit'                                                        # the script that puts it on (card 317)
+WAYS = {
+    'top': dict(edge='top'),                                            # take the shoulder end and pull it back the way the sleeve went on
+    'ours': dict(edge='cuff', speed=0.5, first_down=True, room=0.06, high=0.03, pinch='tremor'),      # shoulder end down to the elbow, then the cuff: with the whole hand, or as between two finger tips when the arm trembles; the arm's links keep away from the person
+    'cuff': dict(edge='cuff'),                                          # take the cuff's edge and pull it along the forearm and off the hand
+}
+ARMS = {                                                                # what the person does with the arm between putting on and taking off, degrees
+    'same': {},
+    'bent': dict(elbow=-30),
+    'low': dict(shoulder_x=25),
+    'bent and low': dict(elbow=-30, shoulder_x=25),
+}
+STEPS = 240                                                             # most steps for pulling, 0.1 s each
+TREMBLES = 0.01                                                         # m: an arm trembles when the wrist moves by more than this within 1.5 s; here 17 to 48 mm with tremor, 0 without
+
+
+def way_of(name):
+    """'cuff' or a change of it: 'cuff|speed=0.8'."""
+    import ast
+    base, *more = name.split('|')
+    return dict(WAYS[base], **{k: ast.literal_eval(v) for k, v in (m.split('=') for m in more)})
+
+
+def arm_line(u):
+    from assistive_mujoco.envs.human_params import human_params
+    s, e, w = (u.sim.data.xpos[i].copy() for i in (u.shoulder_id, u.elbow_id, u.wrist_id))
+    return s, e, w, w + (w - e) / np.linalg.norm(w - e) * 2 * human_params(u.gender).hand_radius
+
+
+def told_line(u):
+    """The arm's line as the robot is told it: every point wrong by the same way (way ``wrong=0.02``: 2 cm in a random direction, as in the other tasks of card 389)."""
+    wrong = u.__dict__.get('told_wrong')
+    return arm_line(u) if wrong is None else tuple(x + wrong for x in arm_line(u))
+
+
+def rings(u):
+    """How many of the sleeve's rings still have the arm in them."""
+    from tools.dressing_path.ring import through
+    s, line = u.sleeve, np.array(arm_line(u))
+    p = s.positions().reshape(-1, 3)
+    return sum(bool(through(p[k * s.N_AROUND:(k + 1) * s.N_AROUND], line)[1]) for k in range(s.N_ALONG))
+
+
+def line_of(t, arm, phase, past, lift, u):
+    """Where PathTeacher wants the middle of the sleeve: phase 0 at the hand, 1 at the elbow's corner, 2 at the shoulder."""
+    from assistive_mujoco.envs.human_params import human_params
+    from tools.dressing_path.teacher import PATHS, bend, raised
+    from tools.rl_teachers import _unit
+    b, r = bend(*arm), raised(*arm[:2])
+    away = 1.0 - (float(np.interp(b, t.ramp, (0, 1))) * float(np.interp(r, t.low, (0, 1))) if t.fit else 0.0)
+    shoulder, elbow, wrist = (x + away * t.margin for x in arm)
+    s, w = max(float(np.interp(b, t.ramp, (0, 1))), float(np.interp(r, t.low, (1, 0)))), PATHS['wide slow']
+    along, high = _unit(wrist - elbow), np.array([0, 0, s * w['lift'] + lift])
+    hand = wrist + (2.0 * human_params(u.gender).hand_radius + t.lead) * along
+    corner = elbow - (s * w['past'] + past) * along + high
+    return hand + (corner - hand) * phase if phase <= 1 else corner + (shoulder + high - corner) * (phase - 1) * t.pull
+
+
+def move_arm(u, delta, share):
+    """The person's arm joints go to ``share`` (0 to 1) of the change ``delta`` (degrees) from where the task holds them."""
+    h = u.human
+    h.target_angles = h.before + share * np.radians([delta.get(j.replace('j_left_', ''), 0.0) for j in h.live_joints])
+    m = u.sim.model
+    lo, hi = m.jnt_range[h.joint_ids].T
+    u.sim.data.ctrl[h.actuators] = np.where(m.jnt_limited[h.joint_ids], np.clip(h.target_angles, lo, hi), h.target_angles)
+
+
+def toward(u, t, goal):
+    """The action that takes the hand to ``goal``."""
+    if t.mobile:
+        return t.stretch.action_toward(goal)
+    from tools.rl_teachers import _damped_pos_ik
+    d = u.sim.data
+    mujoco.mj_jacSite(u.sim.model, d, t.jpos, t.jrot, u.ee_site)
+    J, scale = t.jpos[:, u.robot_dofadr], u.ACTION_REPEAT * u.ACTION_SCALE * u.action_scale()
+    act = _damped_pos_ik(J, 2.5 * (goal - d.site_xpos[u.ee_site]), scale)
+    if getattr(t, 'room', None):                                        # the links go aside with the movement that leaves the hand where it is
+        from tools.dressing_path.aside import aside
+        act = aside(u, act, J, scale, t.room, float(np.linalg.norm(goal - d.site_xpos[u.ee_site])), t.gain)
+    return act.astype(np.float32)
+
+
+class Walk:
+    """Moves the hand along a list of points, a given distance per step."""
+
+    def __init__(self, u, teacher, pts, speed=1.0, step=0.012, feel=None, back=0.0):
+        self.u, self.t, self.miss = u, teacher, 1.0
+        pts = np.array([u.sim.data.site_xpos[u.ee_site].copy(), *pts])
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+        keep = np.concatenate([[True], np.diff(far) > 1e-9])
+        self.pts, self.far, self.at, self.step, self.feel = pts[keep], far[keep], 0.0, step * speed, feel
+        self.back = back                                                # above ``feel`` N it goes back, at most this share of its speed
+
+    def action(self):
+        goal = np.array([np.interp(self.at, self.far, self.pts[:, k]) for k in range(3)])
+        self.miss = float(np.linalg.norm(goal - self.u.sim.data.site_xpos[self.u.ee_site]))
+        if self.miss < 0.06:                                            # it waits when the arm cannot follow
+            slower = 1.0 if self.feel is None else float(np.clip(2 - 2 * self.u.sleeve.pull() / self.feel, -self.back or 0.1, 1))      # from half of ``feel`` N on slower, at ``feel`` a tenth
+            self.at = float(np.clip(self.at + self.step * slower, 0, self.far[-1]))
+        return toward(self.u, self.t, goal)
+
+    @property
+    def done(self):
+        return self.at >= self.far[-1] and self.miss < 0.03
+
+
+def rest(walk, go, steps=8):
+    """The hand comes to rest before it closes, or it presses the fabric it takes onto the arm."""
+    before = None
+    for _ in range(steps):
+        go(walk.action())
+        now = walk.u.sim.data.site_xpos[walk.u.ee_site].copy()
+        if before is not None and np.linalg.norm(now - before) < 0.001:
+            break
+        before = now
+
+
+def wait_for_the_arm(u, go, walk, point, look=6, close=0.004):
+    """Watches the trembling arm and the edge it is about to take (number ``point``) for ``look`` steps. The best moment to close the hand is the one at which the
+    held edge stays clear of the arm in all the places the arm has been seen at (else the next swing drives the arm into the hand); it waits for the next such moment, the arm within ``close`` m of it."""
+    def far(p, arm):
+        s, e, w = arm
+        d = []
+        for a, b in ((e, w), (e, s)):
+            d.append(np.linalg.norm(p - a - np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1) * (b - a)))
+        return min(d)
+
+    seen = []
+    for _ in range(look):
+        go(walk.action())
+        seen.append((u.sleeve.positions()[point].copy(), told_line(u)[:3]))
+    best = seen[int(np.argmax([min(far(p, arm) for _, arm in seen) for p, _ in seen]))][1]
+    for _ in range(look):
+        if max(np.linalg.norm(a - b) for a, b in zip(told_line(u)[1:3], best[1:])) < close:
+            break
+        go(walk.action())
+
+
+def push_down(u, t, go, over, above, speed, out=1.0, until=0.15, pinch=False, moment=False):
+    """The hand takes the sleeve's shoulder end at its top and brings it down along the upper arm to just above the elbow."""
+    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
+    s, e, w, tip = told_line(u)
+    line = np.array([line_of(t, (s, e, w), g, 0, 0, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
+    base = u.robot_base_frame()[0] - s
+    points = u.sleeve.points('top', (*(out * base[:2] / np.linalg.norm(base[:2])), 1), pinch)      # the top, more on the robot's side than on the body's
+    goal = u.sleeve.positions()[points[len(points) // 2]] + [0, 0, above]
+    near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
+    walk, seen = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + [0, 0, over], goal]), []
+    for _ in range(150):
+        go(walk.action())
+        seen.append(np.concatenate(told_line(u)[1:3]))
+        if walk.done:
+            break
+    rest(walk, go)
+    if moment and np.ptp(np.array(seen[-15:]), axis=0).max() > TREMBLES:      # this grip too closes at the right moment of the swing (card 354)
+        wait_for_the_arm(u, go, walk, points[len(points) // 2])
+    u.sleeve.release()
+    u.sleeve.hold(points, ee())
+    top = u.sleeve.positions()[points[len(points) // 2]]
+    down = max(0.0, float((top - e) @ (s - e)) / float((s - e) @ (s - e)) - until) * (e - s)
+    walk = Walk(u, t, [ee() + down], speed)
+    for _ in range(80):
+        go(walk.action())
+        if walk.done:
+            break
+    u.sleeve.let_go()
+    walk = Walk(u, t, [ee() + [0, 0, over]])
+    for _ in range(15):
+        go(walk.action())
+
+
+def undress(u, t, go, edge='cuff', side=(0, 0, 1), ahead=0.04, above=0.07, over=0.06, speed=1.0, past=0.0, lift=0.0, up=0.0, turn=0.7, beyond=0.32, feel=None, wait=0, first_down=False, out=1.0, until=0.15, room=None, high=0.0, pinch=False, gain=4.0, gentle=None, moment=False, around=0.0):
+    """From the hand's start to the arm out of the sleeve. The hand comes along the arm from the front, ``over`` higher than the dressing
+    path, goes down to the edge, takes it, and pulls, the cuff ``high`` over the fingers so that it does not catch; past the finger tips it turns towards the robot (``turn``), where it can reach further.
+    Returns how far it was behind its goal at the end."""
+    ee = lambda: u.sim.data.site_xpos[u.ee_site].copy()                                                  # noqa: E731
+    t.room, t.gain = room, gain
+    s, e, w, tip = told_line(u)
+    along = (tip - e) / np.linalg.norm(tip - e)
+    if first_down:                                                      # take the shoulder end down to the elbow, let go, and only then go for the cuff
+        push_down(u, t, go, over, above, speed, out, until, pinch == 'both', moment == 'both')
+    outer = np.array([0, 0, 1.0])
+    ua = (s - e) / np.linalg.norm(s - e)
+    if side == 'outer':                                                 # the cuff's side away from the trunk, across the plane of the arm, if its underside is not past the elbow yet; else its top (card 354)
+        cuff = u.sleeve.positions()[-u.sleeve.N_AROUND:]
+        side = (0, 0, 1)
+        if along @ ua > 0.3 and ((cuff - e) @ ua).min() > -0.06:
+            outer = np.cross(ua, along)
+            outer *= np.sign(outer @ (s - u.sim.data.body('human/chest').xpos)) / np.linalg.norm(outer)
+            side = outer
+        else:
+            around = 0.0
+    points = u.sleeve.points(edge, side, pinch is True)
+    away = ahead * along + above * outer                                # the hand is over the fabric it holds and a little towards the person's hand
+    line = np.array([line_of(t, (s, e, w), g, past, lift, u) for g in np.linspace(0, 1.9, 77)]) + t.offset
+    goal = u.sleeve.positions()[points[len(points) // 2]] + away
+    near = int(np.argmin(np.linalg.norm(line - goal, axis=1)))
+    walk = Walk(u, t, [*(line[:near + 1:4] + [0, 0, over]), goal + over * outer, goal])
+    seen, back = [], 0.0
+    t.phase = 'reach'
+    for _ in range(150):
+        go(walk.action())
+        seen.append(np.concatenate(told_line(u)[1:3]))
+        if walk.done:
+            break
+    rest(walk, go)
+    swing = np.ptp(np.array(seen[-15:]), axis=0)                        # elbow and wrist
+    shakes = swing[3:].max() > TREMBLES or (moment and swing.max() > TREMBLES)      # with ``moment`` it also sees an elbow that swings while the wrist stays
+    if moment and shakes:                                               # it closes the hand at the right moment of the swing: else the next swing drives the arm into the held edge (card 348)
+        wait_for_the_arm(u, go, walk, points[len(points) // 2])
+    if pinch == 'tremor' and shakes:      # it sees the wrist move: only one point, as between two finger tips
+        points = points[1:2]
+        if gentle:                                                      # and then it pulls more gently (card 348)
+            speed, feel, back = gentle
+    u.sleeve.release()                                                  # the garment lets go of the shoulder end
+    u.sleeve.hold(points, ee())
+    held_at = ee()
+    for _ in range(wait):                                               # the loose shoulder end slides down by itself
+        go(toward(u, t, held_at))
+    base = u.robot_base_frame()[0] - tip
+    away = along + turn * np.array([base[0], base[1], 0]) / np.linalg.norm(base[:2])
+    away = away / np.linalg.norm(away) * beyond + [0, 0, up]
+    if edge == 'top':
+        pts = np.array([*line[near::-4], line[0]]) + ee() - line[near]      # the edge it holds goes back along the line
+    else:                                                               # the cuff's middle goes round the elbow if it is still above it, then along the forearm
+        c = u.sleeve.positions()[-u.sleeve.N_AROUND:].mean(axis=0)
+        above_elbow = np.linalg.norm(c - s) < np.linalg.norm(e - s) and (c - e) @ along < 0
+        pts = ([e - past * along + [0, 0, lift] + ee() - c] if above_elbow else []) + ([w - 0.05 * along + ee() - c] if high and (c - w) @ along < -0.05 else []) + [tip + [0, 0, high] + ee() - c]
+    if around:                                                          # first straight away from the upper arm, so that the cuff's underside comes round the elbow; along the forearm alone it slides up a strongly bent arm
+        off = along - (along @ ua) * ua
+        pts = [ee() + around * off / np.linalg.norm(off), *pts]
+    walk, clear = Walk(u, t, [*pts, pts[-1] + away], speed, feel=feel, back=back), 0
+    t.phase = 'pull'
+    for k in range(STEPS):
+        go(walk.action())
+        clear = clear + 1 if rings(u) == 0 else 0                       # it sees that the arm is out of the sleeve, and goes on for a second
+        if walk.done or clear > 10:
+            break
+    return walk.miss
+
+
+_SCENES = {}
+
+
+def scene(robot, cond):
+    from tools.generalization import variants
+    from tools.sleeve_off.grip import TwoGripSleeve
+    if (robot, cond) not in _SCENES:
+        base = variants.variant_class('assistive_mujoco/Dressing%s-v0' % robot, *CONDS[cond][1:])
+        _SCENES[robot, cond] = type(base.__name__ + '_two_grips', (base,), dict(sleeve_class=TwoGripSleeve, __module__=__name__))()
+    return _SCENES[robot, cond]
+
+
+def episode(job, watch=None):
+    from tools.dressing_path.ring import ring_up
+    from tools.dressing_path.teacher import PATHS, PathTeacher, bend, raised, up_the_arm
+    robot, cond, arm, way, person = job
+    t0, row = time.time(), dict(robot=robot, cond=cond, arm=arm, way=way, person=person, error='')
+    try:
+        u = scene(robot, cond)
+        u.told_wrong = None                                             # nothing is wrong while the sleeve is put on: that belongs to the scene
+        if getattr(u.sleeve, 'top_eq', None):                           # undo what the last person left behind
+            u.sleeve.hold_again()
+        u.reset(seed=person)
+        u.human.before = np.array(u.human.target_angles, float)
+        teacher, trail, peak = PathTeacher(u, **PATHS[ON]), [], 0.0
+        teacher.thread, teacher.room = 0.08, 0.06                       # cards 343 and 342
+        for k in range(200):
+            _, _, _, _, info = u.step(np.clip(teacher.action(), -1, 1))
+            trail.append(u.sim.data.site_xpos[u.ee_site].copy())
+            peak = max(peak, info['total_force_on_human_newtons'])
+            if watch:
+                watch(u)
+            if up_the_arm(u.sleeve_state) >= teacher.up:
+                break
+        row.update(on_up=round(ring_up(u)[0], 3), on_n=round(peak, 2), on_steps=k + 1)
+        u.sleeve.held_by_garment(lambda: (lambda s, e, *_: (e + 0.65 * (s - e), (s - e) / np.linalg.norm(s - e)))(*arm_line(u)))
+        home, peak = Walk(u, teacher, trail[::-1]), 0.0
+        for k in range(200):                                            # back to the start; then the arm moves: 3 s, and at least 2 s of rest
+            walked = home.done and k > 20
+            if not walked:
+                begin = k + 1
+            move_arm(u, ARMS[arm], 0.5 - 0.5 * np.cos(np.pi * np.clip((k - begin) / 30, 0, 1)))
+            _, _, _, _, info = u.step(np.clip(home.action(), -1, 1))
+            peak = max(peak, info['total_force_on_human_newtons'])
+            if watch:
+                watch(u)
+            if walked and k - begin >= 50:
+                break
+        s, e, w, _ = arm_line(u)
+        row.update(bend=round(bend(s, e, w)), raised=round(raised(s, e)), moved_n=round(peak, 2), up_moved=round(ring_up(u)[0], 3), rings_on=rings(u))
+        row.update(before_n=round(info['total_force_on_human_newtons'], 2))      # what the garment presses before the robot comes
+        most, least, steps, part = np.zeros(3), 9, 0, dict(down=0.0, reach=0.0, pull=0.0)
+        teacher.phase = 'down'
+
+        def go(action):
+            nonlocal most, least, steps
+            _, _, _, _, info = u.step(np.clip(action, -1, 1))
+            most, steps = np.maximum(most, (info['total_force_on_human_newtons'], info['cloth_force_on_human_newtons'], u.robot_force_newtons)), steps + 1
+            part[teacher.phase] = max(part[teacher.phase], info['total_force_on_human_newtons'])
+            if watch:
+                watch(u)
+            least = min(least, rings(u))
+
+        taking = way_of(way)
+        off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)
+        u.told_wrong = off * z / np.linalg.norm(z) if off else None
+        miss = undress(u, teacher, go, **taking)
+        row.update(rings_left=rings(u), least_left=least, off_n=round(float(most[0]), 2), off_cloth_n=round(float(most[1]), 2), off_robot_n=round(float(most[2]), 2), off_steps=steps, miss=round(miss, 3), **{k + '_n': round(v, 2) for k, v in part.items()})
+    except Exception as x:                                                                               # noqa: BLE001
+        row['error'] = '%s: %s' % (type(x).__name__, str(x)[:120])
+    row['seconds'] = round(time.time() - t0)
+    return row
+
+
+def trembles(person):
+    """Whether the scene draws this person with a tremor: its first three draws, as in ``env._sample_human`` (checked on 298 people)."""
+    from gymnasium.utils import seeding
+    r = seeding.np_random(person)[0]
+    r.uniform(0.025, 0.5), r.choice(['male', 'female'])
+    return str(r.choice(['none', 'limits', 'weakness', 'tremor'])) == 'tremor'
+
+
+def was_on(r):
+    """The start counts: the sleeve's middle is at least 40 % up the upper arm after the arm has moved."""
+    return r['up_moved'] != '' and float(r['up_moved']) >= 0.4
+
+
+def good(r, force=10.0):
+    return not r['error'] and int(r['rings_left']) == 0 and float(r['off_n']) <= force
+
+
+def summarize(path):
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    print('%d runs, %d errors, sleeve on at the start in %d' % (len(rows), sum(bool(r['error']) for r in rows), sum(map(was_on, rows))))
+    for way in dict.fromkeys(r['way'] for r in rows):
+        for cond in ('all', *dict.fromkeys(r['arm'] for r in rows)):
+            v = [r for r in rows if r['way'] == way and cond in ('all', r['arm']) and was_on(r)]
+            z = [r for r in v if not r['error']]
+            if not z:
+                continue
+            a = lambda k: np.array([float(r[k]) for r in z])                                             # noqa: E731
+            print('%-26s %-12s good %3.0f %% (%d of %d) | off %d | over 10 N %d | median %.1f, most %.0f N | rings left %.1f | steps %.0f | hand behind %d | %s' % (
+                way, cond, 100 * np.mean([good(r) for r in v]), sum(map(good, v)), len(v), (a('rings_left') == 0).sum(), (a('off_n') > 10).sum(), np.median(a('off_n')), a('off_n').max(), a('rings_left').mean(), a('off_steps').mean(),
+                (a('miss') > 0.05).sum(), ', '.join('%s %d of %d' % (b, sum(good(r) for r in v if r['robot'] == b), sum(r['robot'] == b for r in v)) for b in dict.fromkeys(r['robot'] for r in v))))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--people')
+    a.add_argument('--robots', default=','.join(ROBOTS))
+    a.add_argument('--conds', default='nominal')
+    a.add_argument('--arms', default=','.join(ARMS))
+    a.add_argument('--ways', default='top;cuff')
+    a.add_argument('--each', action='store_true', help='every person once, robots and arms in turn, instead of all of them per person')
+    a.add_argument('--tremor', action='store_true', help='only the people with a tremor')
+    a.add_argument('--steady', action='store_true', help='only the people without a tremor')
+    a.add_argument('--first', type=int, help='only the first so many of them')
+    a.add_argument('--workers', type=int, default=1)
+    a.add_argument('--out')
+    a.add_argument('--summarize')
+    a = a.parse_args()
+    if a.summarize:
+        return summarize(a.summarize)
+    low, high = map(int, a.people.split('-'))
+    robots, conds, arms, ways, people = a.robots.split(','), a.conds.split(','), a.arms.split(','), a.ways.split(';'), range(low, high + 1)
+    if a.tremor or a.steady:
+        people = [p for p in people if trembles(p) == a.tremor][:a.first]
+    if a.each:                                                          # with --tremor in turn along the list, or the robots and arms would not come equally often
+        turn = {p: i if a.tremor or a.steady else p for i, p in enumerate(people)}
+        jobs = [(robots[turn[p] % len(robots)], conds[0], arms[turn[p] % len(arms)], w, p) for p in people for w in ways]
+    else:
+        jobs = [(r, c, m, w, p) for p in people for r in robots for c in conds for m in arms for w in ways]
+    with open(a.out, 'x', newline='') as f, mp.get_context('spawn').Pool(a.workers, maxtasksperchild=20) as pool:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        for r in pool.imap_unordered(episode, jobs):
+            w.writerow(r)
+            f.flush()
+    summarize(a.out)
+
+
+if __name__ == '__main__':
+    main()

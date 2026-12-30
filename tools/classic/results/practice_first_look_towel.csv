@@ -1,0 +1,25 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+towel,nothing,4000,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,10
+towel,fixed,4000,,0,0,,,,,,KeyError: 'head_y',1,,,,,,,real,1
+towel,follows,4000,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,9
+towel,gives way,4000,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,script,4000,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,ideal,4000,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,8
+towel,nothing,4002,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,10
+towel,fixed,4002,,0,0,,,,,,KeyError: 'head_y',1,,,,,,,real,1
+towel,follows,4002,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,gives way,4002,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,script,4002,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,9
+towel,ideal,4002,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,9
+towel,nothing,4001,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,fixed,4001,,0,0,,,,,,KeyError: 'head_y',1,,,,,,,real,1
+towel,follows,4001,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,gives way,4001,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,12
+towel,script,4001,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,ideal,4001,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,9
+towel,nothing,4003,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,fixed,4003,,0,0,,,,,,KeyError: 'head_y',1,,,,,,,real,1
+towel,follows,4003,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,12
+towel,gives way,4003,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,12
+towel,script,4003,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,11
+towel,ideal,4003,,0,0,,,,,,KeyError: 'target_min',1,,,,,,,real,9

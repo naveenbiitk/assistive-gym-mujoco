@@ -1,0 +1,601 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+towel,nothing,510001,"knees bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510001,"knees bent, lower legs",1,1,4.0,4.0,0.0,1.0,127,,1,1,,0.0,,,female,real,6
+towel,follows,510001,"knees bent, lower legs",1,1,4.44,4.44,0.0,1.0,175,,1,1,,0.0,,,female,real,6
+towel,gives way,510001,"knees bent, lower legs",1,1,3.88,3.88,0.0,1.0,175,,1,1,,0.0,,,female,real,7
+towel,script,510001,"knees bent, lower legs",1,1,3.53,3.53,0.0,1.0,160,,1,1,,0.0,,,female,real,7
+towel,ideal,510001,"knees bent, lower legs",1,1,3.85,3.85,0.0,1.0,159,,1,1,,0.0,,,female,real,6
+towel,nothing,510000,"arms apart, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,7
+towel,fixed,510000,"arms apart, lower legs",1,1,5.34,5.34,0.0,1.0,127,,1,1,,0.0,,,female,real,5
+towel,follows,510000,"arms apart, lower legs",1,1,4.02,4.02,0.0,0.9937,182,,1,1,,0.0,,,female,real,7
+towel,gives way,510000,"arms apart, lower legs",1,1,4.26,4.26,0.0,1.0,182,,1,1,,0.0,,,female,real,8
+towel,script,510000,"arms apart, lower legs",1,1,3.55,3.55,0.0,1.0,163,,1,1,,0.0,,,female,real,7
+towel,ideal,510000,"arms apart, lower legs",1,1,3.77,3.77,0.0,1.0,161,,1,1,,0.0,,,female,real,6
+towel,nothing,510002,"left side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,7
+towel,fixed,510002,"left side, lower legs",1,1,4.83,4.83,0.0,1.0,126,,1,1,,0.0,,,female,real,6
+towel,follows,510002,"left side, lower legs",1,1,4.57,4.57,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,gives way,510002,"left side, lower legs",1,1,4.39,4.39,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,script,510002,"left side, lower legs",1,1,5.92,5.92,0.0,1.0,159,,1,1,,0.0,,,female,real,7
+towel,ideal,510002,"left side, lower legs",1,1,6.4,6.4,0.0,1.0,158,,1,1,,0.0,,,female,real,6
+towel,nothing,510003,"right side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510003,"right side, lower legs",0,0,6.51,6.51,0.0,0.8512,126,,1,0,,0.0,,,male,real,6
+towel,follows,510003,"right side, lower legs",1,1,5.47,5.47,0.0,0.9723,174,,1,1,,0.0,,,male,real,7
+towel,gives way,510003,"right side, lower legs",1,1,4.85,4.85,0.0,0.9801,174,,1,1,,0.0,,,male,real,7
+towel,script,510003,"right side, lower legs",1,1,6.05,6.05,0.0,0.9965,154,,1,1,,0.0,,,male,real,7
+towel,ideal,510003,"right side, lower legs",1,1,5.46,5.46,0.0,0.968,153,,1,1,,0.0,,,male,real,6
+towel,nothing,510004,"one knee bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510004,"one knee bent, lower legs",1,1,4.96,4.96,0.0,1.0,126,,1,1,,0.0,,,female,real,5
+towel,follows,510004,"one knee bent, lower legs",1,1,5.21,5.21,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,gives way,510004,"one knee bent, lower legs",1,1,5.32,5.32,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,script,510004,"one knee bent, lower legs",1,1,4.34,4.34,0.0,1.0,161,,1,1,,0.0,,,female,real,7
+towel,ideal,510004,"one knee bent, lower legs",1,1,4.47,4.47,0.0,1.0,160,,1,1,,0.0,,,female,real,4
+towel,nothing,510005,"curled up, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510005,"curled up, lower legs",1,1,6.1,6.1,0.0,1.0,126,,1,1,,0.0,,,male,real,6
+towel,follows,510005,"curled up, lower legs",1,1,5.19,5.19,0.0,0.9971,185,,1,1,,0.0,,,male,real,8
+towel,gives way,510005,"curled up, lower legs",1,1,5.3,5.3,0.0,0.9971,186,,1,1,,0.0,,,male,real,8
+towel,script,510005,"curled up, lower legs",1,1,4.18,4.18,0.0,0.9817,166,,1,1,,0.0,,,male,real,7
+towel,ideal,510005,"curled up, lower legs",1,1,4.2,4.2,0.0,0.9933,164,,1,1,,0.0,,,male,real,5
+towel,nothing,510007,"arms apart, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510007,"arms apart, chest",0,0,5.1,5.1,0.0,1.0,172,,1,0,,0.2477,,,female,real,7
+towel,follows,510007,"arms apart, chest",1,1,5.39,5.39,0.0,0.9465,261,,1,1,,0.0,,,female,real,9
+towel,gives way,510007,"arms apart, chest",1,1,5.1,5.1,0.0,0.9246,261,,1,1,,0.0,,,female,real,9
+towel,script,510007,"arms apart, chest",1,1,5.2,5.2,0.0,0.9659,232,,1,1,,0.0,,,female,real,8
+towel,ideal,510007,"arms apart, chest",1,1,5.32,5.32,0.0,0.9185,229,,1,1,,0.0,,,female,real,7
+towel,nothing,510006,"on the back, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510006,"on the back, chest",0,0,5.97,5.97,0.0,0.999,172,,1,0,,0.1224,,,male,real,8
+towel,follows,510006,"on the back, chest",1,1,4.79,4.79,0.0,0.9073,266,,1,1,,0.0,,,male,real,10
+towel,gives way,510006,"on the back, chest",1,1,4.96,4.96,0.0,0.9103,266,,1,1,,0.0,,,male,real,10
+towel,script,510006,"on the back, chest",1,1,3.96,3.96,0.0,0.998,235,,1,1,,0.0,,,male,real,9
+towel,ideal,510006,"on the back, chest",1,1,4.18,4.18,0.0,1.0,235,,1,1,,0.0,,,male,real,7
+towel,nothing,510008,"knees bent, chest",0,0,1.23,1.23,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510008,"knees bent, chest",0,0,5.71,5.71,0.0,1.0,172,,1,0,,0.1866,,,male,real,7
+towel,follows,510008,"knees bent, chest",1,1,7.65,7.65,0.0,0.9902,270,,1,1,,0.0,,,male,real,9
+towel,gives way,510008,"knees bent, chest",1,1,5.92,5.92,0.0,0.9877,270,,1,1,,0.0187,,,male,real,10
+towel,script,510008,"knees bent, chest",0,0,4.71,4.71,0.0,1.0,237,,1,0,,0.0373,,,male,real,9
+towel,ideal,510008,"knees bent, chest",1,1,5.3,5.3,0.0,0.9926,233,,1,1,,0.0,,,male,real,7
+towel,nothing,510009,"left side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510009,"left side, chest",1,1,6.21,6.21,0.0,0.9146,172,,1,1,,0.0,,,male,real,7
+towel,follows,510009,"left side, chest",1,1,9.38,9.38,0.0,0.9079,267,,1,1,,0.0,,,male,real,10
+towel,gives way,510009,"left side, chest",0,0,16.34,16.34,0.0,0.0,267,,1,0,,0.0,,,male,real,9
+towel,script,510009,"left side, chest",0,0,4.91,4.91,0.0,0.8961,238,,1,0,,0.0,,,male,real,9
+towel,ideal,510009,"left side, chest",1,1,5.01,5.01,0.0,0.9481,238,,1,1,,0.0,,,male,real,7
+towel,nothing,510010,"right side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510010,"right side, chest",0,0,5.56,5.56,0.0,1.0,172,,1,0,,0.1349,,,female,real,7
+towel,follows,510010,"right side, chest",0,0,6.13,6.13,0.0,0.8972,261,,1,0,,0.0,,,female,real,9
+towel,gives way,510010,"right side, chest",0,0,5.59,5.59,0.0,0.8894,261,,1,0,,0.0,,,female,real,9
+towel,script,510010,"right side, chest",1,1,5.58,5.58,0.0,0.9174,232,,1,1,,0.0,,,female,real,9
+towel,ideal,510010,"right side, chest",0,0,5.86,5.86,0.0,0.8645,229,,1,0,,0.0,,,female,real,6
+towel,nothing,510011,"one knee bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510011,"one knee bent, chest",0,0,7.68,7.68,0.0,1.0,172,,1,0,,0.2397,,,male,real,7
+towel,follows,510011,"one knee bent, chest",1,1,7.55,7.55,0.0,0.9413,265,,1,1,,0.0037,,,male,real,10
+towel,gives way,510011,"one knee bent, chest",1,1,7.84,7.84,0.0,0.9404,265,,1,1,,0.0,,,male,real,10
+towel,script,510011,"one knee bent, chest",1,1,5.72,5.72,0.0,0.9728,233,,1,1,,0.0,,,male,real,9
+towel,ideal,510011,"one knee bent, chest",1,1,5.93,5.93,0.0,0.9302,230,,1,1,,0.0,,,male,real,8
+towel,nothing,510012,"curled up, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510012,"curled up, chest",1,1,5.81,5.81,0.0,1.0,172,,1,1,,0.0,,,female,real,7
+towel,follows,510012,"curled up, chest",1,1,5.95,5.95,0.0,0.9136,268,,1,1,,0.0,,,female,real,9
+towel,gives way,510012,"curled up, chest",1,1,5.71,5.71,0.0,0.9025,268,,1,1,,0.0,,,female,real,9
+towel,script,510012,"curled up, chest",1,1,6.93,6.93,0.0,0.9276,235,,1,1,,0.0,,,female,real,7
+towel,ideal,510012,"curled up, chest",1,1,5.53,5.53,0.0,0.9735,236,,1,1,,0.0,,,female,real,6
+towel,nothing,510013,"on the back, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510013,"on the back, middle",1,1,7.48,7.48,0.0,1.0,164,,1,1,,0.0,,,female,real,9
+towel,follows,510013,"on the back, middle",1,1,6.36,6.36,0.0,1.0,249,,1,1,,0.0,,,female,real,12
+towel,gives way,510013,"on the back, middle",1,1,6.38,6.38,0.0,1.0,249,,1,1,,0.0,,,female,real,10
+towel,script,510013,"on the back, middle",1,1,6.36,6.36,0.0,1.0,220,,1,1,,0.0,,,female,real,10
+towel,ideal,510013,"on the back, middle",1,1,6.85,6.85,0.0,1.0,219,,1,1,,0.0,,,female,real,8
+towel,nothing,510014,"arms apart, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510014,"arms apart, middle",1,1,8.9,8.9,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,follows,510014,"arms apart, middle",1,1,6.69,6.69,0.0,1.0,246,,1,1,,0.0,,,male,real,11
+towel,gives way,510014,"arms apart, middle",1,1,7.56,7.56,0.0,1.0,245,,1,1,,0.0,,,male,real,10
+towel,script,510014,"arms apart, middle",1,1,8.18,8.18,0.0,1.0,220,,1,1,,0.0,,,male,real,9
+towel,ideal,510014,"arms apart, middle",1,1,7.13,7.13,0.0,1.0,218,,1,1,,0.0,,,male,real,7
+towel,nothing,510015,"knees bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510015,"knees bent, middle",1,1,6.74,6.74,0.0,1.0,164,,1,1,,0.0,,,female,real,7
+towel,follows,510015,"knees bent, middle",1,1,7.47,7.47,0.0,1.0,248,,1,1,,0.0,,,female,real,10
+towel,gives way,510015,"knees bent, middle",1,1,6.12,6.12,0.0,1.0,248,,1,1,,0.0,,,female,real,10
+towel,script,510015,"knees bent, middle",1,1,6.39,6.39,0.0,1.0,215,,1,1,,0.0,,,female,real,10
+towel,ideal,510015,"knees bent, middle",1,1,6.98,6.98,0.0,1.0,214,,1,1,,0.0,,,female,real,8
+towel,nothing,510016,"left side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,8
+towel,fixed,510016,"left side, middle",1,1,7.78,7.78,0.0,1.0,164,,1,1,,0.0,,,female,real,7
+towel,follows,510016,"left side, middle",1,1,6.16,6.16,0.0,1.0,251,,1,1,,0.0,,,female,real,11
+towel,gives way,510016,"left side, middle",1,1,6.29,6.29,0.0,1.0,250,,1,1,,0.0,,,female,real,12
+towel,script,510016,"left side, middle",1,1,6.92,6.92,0.0,1.0,223,,1,1,,0.0,,,female,real,11
+towel,ideal,510016,"left side, middle",1,1,7.68,7.68,0.0,1.0,221,,1,1,,0.0,,,female,real,8
+towel,nothing,510017,"right side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510017,"right side, middle",1,1,7.22,7.22,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510017,"right side, middle",1,1,6.71,6.71,0.0,1.0,251,,1,1,,0.0,,,male,real,12
+towel,gives way,510017,"right side, middle",1,1,6.73,6.73,0.0,1.0,251,,1,1,,0.0,,,male,real,12
+towel,script,510017,"right side, middle",1,1,6.47,6.47,0.0,1.0,222,,1,1,,0.0,,,male,real,9
+towel,ideal,510017,"right side, middle",1,1,6.67,6.67,0.0,1.0,220,,1,1,,0.0,,,male,real,6
+towel,nothing,510018,"one knee bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510018,"one knee bent, middle",1,1,7.16,7.16,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510018,"one knee bent, middle",1,1,6.45,6.45,0.0,1.0,246,,1,1,,0.0,,,male,real,12
+towel,gives way,510018,"one knee bent, middle",1,1,5.74,5.74,0.0,1.0,246,,1,1,,0.0,,,male,real,12
+towel,script,510018,"one knee bent, middle",1,1,5.89,5.89,0.0,1.0,218,,1,1,,0.0,,,male,real,9
+towel,ideal,510018,"one knee bent, middle",1,1,7.86,7.86,0.0,1.0,218,,1,1,,0.0,,,male,real,6
+towel,nothing,510019,"curled up, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510019,"curled up, middle",1,1,7.99,7.99,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,follows,510019,"curled up, middle",1,1,8.38,8.38,0.0,1.0,251,,1,1,,0.0,,,male,real,12
+towel,gives way,510019,"curled up, middle",1,1,8.01,8.01,0.0,1.0,252,,1,1,,0.0,,,male,real,12
+towel,script,510019,"curled up, middle",1,1,8.39,8.39,0.0,1.0,221,,1,1,,0.0,,,male,real,10
+towel,ideal,510019,"curled up, middle",1,1,7.87,7.87,0.0,1.0,220,,1,1,,0.0,,,male,real,9
+towel,nothing,510020,"on the back, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510020,"on the back, lower legs",0,0,5.28,5.28,0.0,0.8431,126,,1,0,,0.0,,,male,real,6
+towel,follows,510020,"on the back, lower legs",0,0,4.82,4.82,0.0,0.8971,171,,1,0,,0.0,,,male,real,7
+towel,gives way,510020,"on the back, lower legs",0,0,4.93,4.93,0.0,0.8727,171,,1,0,,0.0,,,male,real,7
+towel,script,510020,"on the back, lower legs",1,1,4.4,4.4,0.0,0.9067,153,,1,1,,0.0,,,male,real,6
+towel,ideal,510020,"on the back, lower legs",1,1,4.36,4.36,0.0,0.9459,151,,1,1,,0.0,,,male,real,5
+towel,nothing,510021,"arms apart, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510021,"arms apart, lower legs",0,0,4.47,4.47,0.0,0.8565,126,,1,0,,0.0,,,male,real,6
+towel,follows,510021,"arms apart, lower legs",0,0,4.31,4.31,0.0,0.8274,173,,1,0,,0.0,,,male,real,7
+towel,gives way,510021,"arms apart, lower legs",1,1,4.5,4.5,0.0,0.9204,174,,1,1,,0.0,,,male,real,7
+towel,script,510021,"arms apart, lower legs",1,1,3.81,3.81,0.0,1.0,154,,1,1,,0.0,,,male,real,5
+towel,ideal,510021,"arms apart, lower legs",1,1,3.81,3.81,0.0,1.0,152,,1,1,,0.0,,,male,real,5
+towel,nothing,510022,"knees bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510022,"knees bent, lower legs",0,0,6.06,6.06,0.0,0.7637,126,,1,0,,0.0,,,male,real,6
+towel,follows,510022,"knees bent, lower legs",1,1,4.65,4.65,0.0,0.9351,164,,1,1,,0.0,,,male,real,6
+towel,gives way,510022,"knees bent, lower legs",1,1,5.36,5.36,0.0,0.9432,164,,1,1,,0.0,,,male,real,7
+towel,script,510022,"knees bent, lower legs",1,1,4.37,4.37,0.0,0.9564,148,,1,1,,0.0,,,male,real,6
+towel,ideal,510022,"knees bent, lower legs",1,1,3.61,3.61,0.0,0.9057,146,,1,1,,0.0,,,male,real,4
+towel,nothing,510023,"left side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,5
+towel,fixed,510023,"left side, lower legs",1,1,4.92,4.92,0.0,1.0,126,,1,1,,0.0,,,female,real,6
+towel,follows,510023,"left side, lower legs",1,1,4.92,4.92,0.0,1.0,190,,1,1,,0.0,,,female,real,8
+towel,gives way,510023,"left side, lower legs",1,1,4.73,4.73,0.0,1.0,190,,1,1,,0.0,,,female,real,6
+towel,script,510023,"left side, lower legs",1,1,5.43,5.43,0.0,1.0,170,,1,1,,0.0,,,female,real,7
+towel,ideal,510023,"left side, lower legs",1,1,5.88,5.88,0.0,1.0,168,,1,1,,0.0,,,female,real,6
+towel,nothing,510024,"right side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510024,"right side, lower legs",1,1,5.16,5.16,0.0,1.0,126,,1,1,,0.0,,,female,real,6
+towel,follows,510024,"right side, lower legs",1,1,4.7,4.7,0.0,1.0,182,,1,1,,0.0,,,female,real,7
+towel,gives way,510024,"right side, lower legs",1,1,4.61,4.61,0.0,1.0,182,,1,1,,0.0,,,female,real,8
+towel,script,510024,"right side, lower legs",1,1,4.32,4.32,0.0,1.0,162,,1,1,,0.0,,,female,real,7
+towel,ideal,510024,"right side, lower legs",1,1,4.79,4.79,0.0,1.0,161,,1,1,,0.0,,,female,real,6
+towel,nothing,510025,"one knee bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510025,"one knee bent, lower legs",0,0,5.22,5.22,0.0,0.8375,126,,1,0,,0.0,,,male,real,6
+towel,follows,510025,"one knee bent, lower legs",1,1,5.06,5.06,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,gives way,510025,"one knee bent, lower legs",1,1,5.08,5.08,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,script,510025,"one knee bent, lower legs",1,1,5.17,5.17,0.0,1.0,149,,1,1,,0.0,,,male,real,6
+towel,ideal,510025,"one knee bent, lower legs",1,1,5.27,5.27,0.0,1.0,148,,1,1,,0.0,,,male,real,5
+towel,nothing,510026,"curled up, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510026,"curled up, lower legs",1,1,4.51,4.51,0.0,0.9919,127,,1,1,,0.0,,,male,real,6
+towel,follows,510026,"curled up, lower legs",1,1,4.51,4.51,0.0,0.9552,180,,1,1,,0.0,,,male,real,7
+towel,gives way,510026,"curled up, lower legs",1,1,4.95,4.95,0.0,0.9584,180,,1,1,,0.0,,,male,real,8
+towel,script,510026,"curled up, lower legs",1,1,4.67,4.67,0.0,0.9438,207,,1,1,,0.0,,,male,real,9
+towel,ideal,510026,"curled up, lower legs",1,1,4.09,4.09,0.0,0.9552,160,,1,1,,0.0,,,male,real,6
+towel,nothing,510027,"on the back, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510027,"on the back, chest",0,0,5.52,5.52,0.0,1.0,172,,1,0,,0.2667,,,male,real,7
+towel,follows,510027,"on the back, chest",0,0,7.54,7.54,0.0,0.8299,259,,1,0,,0.0,,,male,real,10
+towel,gives way,510027,"on the back, chest",0,0,9.02,9.02,0.0,0.8192,259,,1,0,,0.0,,,male,real,10
+towel,script,510027,"on the back, chest",0,0,11.03,11.03,0.0,0.8559,229,,1,0,,0.0,,,male,real,9
+towel,ideal,510027,"on the back, chest",1,1,4.67,4.67,0.0,0.9409,230,,1,1,,0.0,,,male,real,7
+towel,nothing,510028,"arms apart, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510028,"arms apart, chest",1,1,6.41,6.41,0.0,0.9701,172,,1,1,,0.0,,,male,real,7
+towel,follows,510028,"arms apart, chest",1,1,7.34,7.34,0.0,0.9317,272,,1,1,,0.0,,,male,real,9
+towel,gives way,510028,"arms apart, chest",1,1,7.04,7.04,0.0,0.9261,272,,1,1,,0.0,,,male,real,10
+towel,script,510028,"arms apart, chest",1,1,5.05,5.05,0.0,0.9944,239,,1,1,,0.0,,,male,real,8
+towel,ideal,510028,"arms apart, chest",1,1,4.67,4.67,0.0,0.9775,237,,1,1,,0.0,,,male,real,5
+towel,nothing,510029,"knees bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510029,"knees bent, chest",0,0,5.84,5.84,0.0,1.0,172,,1,0,,0.175,,,male,real,8
+towel,follows,510029,"knees bent, chest",1,1,4.73,4.73,0.0,0.9306,264,,1,1,,0.0,,,male,real,10
+towel,gives way,510029,"knees bent, chest",1,1,4.37,4.37,0.0,0.9297,264,,1,1,,0.0,,,male,real,9
+towel,script,510029,"knees bent, chest",1,1,4.53,4.53,0.0,0.9991,234,,1,1,,0.0,,,male,real,9
+towel,ideal,510029,"knees bent, chest",1,1,4.31,4.31,0.0,0.9898,232,,1,1,,0.0,,,male,real,7
+towel,nothing,510030,"left side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510030,"left side, chest",0,0,5.77,5.77,0.0,1.0,172,,1,0,,0.0223,,,female,real,7
+towel,follows,510030,"left side, chest",1,1,7.28,7.28,0.0,0.9845,265,,1,1,,0.0,,,female,real,9
+towel,gives way,510030,"left side, chest",1,1,6.6,6.6,0.0,0.978,265,,1,1,,0.0,,,female,real,10
+towel,script,510030,"left side, chest",1,1,6.15,6.15,0.0,0.9948,235,,1,1,,0.0,,,female,real,9
+towel,ideal,510030,"left side, chest",1,1,6.95,6.95,0.0,0.9871,233,,1,1,,0.0,,,female,real,7
+towel,nothing,510031,"right side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510031,"right side, chest",0,0,5.36,5.36,0.0,1.0,172,,1,0,,0.1947,,,male,real,7
+towel,follows,510031,"right side, chest",1,1,6.04,6.04,0.0,0.9713,261,,1,1,,0.0,,,male,real,8
+towel,gives way,510031,"right side, chest",1,1,6.04,6.04,0.0,0.9703,261,,1,1,,0.0,,,male,real,9
+towel,script,510031,"right side, chest",1,1,5.75,5.75,0.0,0.9703,231,,1,1,,0.0,,,male,real,9
+towel,ideal,510031,"right side, chest",1,1,6.47,6.47,0.0,0.9273,228,,1,1,,0.0,,,male,real,7
+towel,nothing,510032,"one knee bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510032,"one knee bent, chest",0,0,4.32,4.32,0.0,1.0,172,,1,0,,0.1857,,,male,real,7
+towel,follows,510032,"one knee bent, chest",1,1,5.4,5.4,0.0,0.9133,267,,1,1,,0.0,,,male,real,10
+towel,gives way,510032,"one knee bent, chest",1,1,5.24,5.24,0.0,0.9152,267,,1,1,,0.0,,,male,real,10
+towel,script,510032,"one knee bent, chest",1,1,4.7,4.7,0.0,1.0,234,,1,1,,0.0,,,male,real,9
+towel,ideal,510032,"one knee bent, chest",1,1,3.98,3.98,0.0,1.0,234,,1,1,,0.0107,,,male,real,6
+towel,nothing,510033,"curled up, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,7
+towel,fixed,510033,"curled up, chest",0,0,5.39,5.39,0.0,1.0,172,,1,0,,0.1911,,,female,real,7
+towel,follows,510033,"curled up, chest",0,0,5.03,5.03,0.0,0.8656,258,,1,0,,0.0,,,female,real,9
+towel,gives way,510033,"curled up, chest",0,0,5.01,5.01,0.0,0.8619,258,,1,0,,0.0,,,female,real,9
+towel,script,510033,"curled up, chest",0,0,7.87,7.87,0.0,0.8877,229,,1,0,,0.0,,,female,real,7
+towel,ideal,510033,"curled up, chest",1,1,5.07,5.07,0.0,0.9263,229,,1,1,,0.0,,,female,real,7
+towel,nothing,510034,"on the back, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,11
+towel,fixed,510034,"on the back, middle",1,1,7.11,7.11,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510034,"on the back, middle",1,1,6.18,6.18,0.0,1.0,244,,1,1,,0.0,,,male,real,11
+towel,gives way,510034,"on the back, middle",1,1,6.94,6.94,0.0,1.0,244,,1,1,,0.0,,,male,real,12
+towel,script,510034,"on the back, middle",1,1,9.68,9.68,0.0,1.0,217,,1,1,,0.0,,,male,real,10
+towel,ideal,510034,"on the back, middle",1,1,9.47,9.47,0.0,1.0,216,,1,1,,0.0,,,male,real,8
+towel,nothing,510035,"arms apart, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,11
+towel,fixed,510035,"arms apart, middle",0,1,10.43,10.43,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,follows,510035,"arms apart, middle",1,1,7.83,7.83,0.0,1.0,250,,1,1,,0.0,,,male,real,12
+towel,gives way,510035,"arms apart, middle",1,1,7.82,7.82,0.0,1.0,250,,1,1,,0.0,,,male,real,11
+towel,script,510035,"arms apart, middle",1,1,7.03,7.03,0.0,1.0,220,,1,1,,0.0,,,male,real,11
+towel,ideal,510035,"arms apart, middle",1,1,6.99,6.99,0.0,1.0,219,,1,1,,0.0,,,male,real,9
+towel,nothing,510036,"knees bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,10
+towel,fixed,510036,"knees bent, middle",1,1,6.31,6.31,0.0,1.0,164,,1,1,,0.0,,,female,real,9
+towel,follows,510036,"knees bent, middle",1,1,6.35,6.35,0.0,1.0,253,,1,1,,0.0,,,female,real,9
+towel,gives way,510036,"knees bent, middle",1,1,6.97,6.97,0.0,1.0,253,,1,1,,0.0,,,female,real,11
+towel,script,510036,"knees bent, middle",1,1,6.72,6.72,0.0,1.0,224,,1,1,,0.0,,,female,real,11
+towel,ideal,510036,"knees bent, middle",1,1,7.37,7.37,0.0,1.0,224,,1,1,,0.0,,,female,real,9
+towel,nothing,510037,"left side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510037,"left side, middle",1,1,7.52,7.52,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510037,"left side, middle",1,1,6.33,6.33,0.0,1.0,249,,1,1,,0.0,,,male,real,10
+towel,gives way,510037,"left side, middle",1,1,7.17,7.17,0.0,1.0,249,,1,1,,0.0,,,male,real,12
+towel,script,510037,"left side, middle",1,1,6.75,6.75,0.0,1.0,222,,1,1,,0.0,,,male,real,11
+towel,ideal,510037,"left side, middle",1,1,7.2,7.2,0.0,1.0,219,,1,1,,0.0,,,male,real,9
+towel,nothing,510038,"right side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510038,"right side, middle",1,1,8.54,8.54,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510038,"right side, middle",1,1,7.65,7.65,0.0,1.0,249,,1,1,,0.0,,,male,real,11
+towel,gives way,510038,"right side, middle",1,1,7.95,7.95,0.0,1.0,249,,1,1,,0.0,,,male,real,12
+towel,script,510038,"right side, middle",1,1,8.86,8.86,0.0,1.0,217,,1,1,,0.0,,,male,real,9
+towel,ideal,510038,"right side, middle",1,1,8.1,8.1,0.0,1.0,217,,1,1,,0.0,,,male,real,8
+towel,nothing,510041,"on the back, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,5
+towel,fixed,510041,"on the back, lower legs",1,1,5.44,5.44,0.0,1.0,126,,1,1,,0.0,,,female,real,5
+towel,follows,510041,"on the back, lower legs",1,1,4.15,4.15,0.0,1.0,182,,1,1,,0.0,,,female,real,7
+towel,gives way,510041,"on the back, lower legs",1,1,4.61,4.61,0.0,1.0,182,,1,1,,0.0,,,female,real,7
+towel,script,510041,"on the back, lower legs",1,1,3.22,3.22,0.0,1.0,164,,1,1,,0.0,,,female,real,7
+towel,ideal,510041,"on the back, lower legs",1,1,3.76,3.76,0.0,1.0,162,,1,1,,0.0,,,female,real,5
+towel,nothing,510039,"one knee bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510039,"one knee bent, middle",1,1,7.21,7.21,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510039,"one knee bent, middle",1,1,8.68,8.68,0.0,1.0,248,,1,1,,0.0,,,male,real,12
+towel,gives way,510039,"one knee bent, middle",1,1,7.85,7.85,0.0,1.0,248,,1,1,,0.0,,,male,real,12
+towel,script,510039,"one knee bent, middle",1,1,6.76,6.76,0.0,1.0,220,,1,1,,0.0,,,male,real,11
+towel,ideal,510039,"one knee bent, middle",1,1,7.32,7.32,0.0,1.0,219,,1,1,,0.0,,,male,real,9
+towel,nothing,510040,"curled up, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,10
+towel,fixed,510040,"curled up, middle",1,1,7.17,7.17,0.0,1.0,164,,1,1,,0.0,,,female,real,9
+towel,follows,510040,"curled up, middle",1,1,6.99,6.99,0.0,1.0,254,,1,1,,0.0,,,female,real,12
+towel,gives way,510040,"curled up, middle",1,1,6.95,6.95,0.0,1.0,254,,1,1,,0.0,,,female,real,12
+towel,script,510040,"curled up, middle",1,1,6.25,6.25,0.0,1.0,225,,1,1,,0.0,,,female,real,11
+towel,ideal,510040,"curled up, middle",1,1,6.4,6.4,0.0,1.0,224,,1,1,,0.0,,,female,real,9
+towel,nothing,510042,"arms apart, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510042,"arms apart, lower legs",0,0,4.66,4.66,0.0,0.8351,126,,1,0,,0.0,,,female,real,6
+towel,follows,510042,"arms apart, lower legs",1,1,5.09,5.09,0.0,1.0,166,,1,1,,0.0,,,female,real,7
+towel,gives way,510042,"arms apart, lower legs",1,1,5.28,5.28,0.0,1.0,166,,1,1,,0.0,,,female,real,7
+towel,script,510042,"arms apart, lower legs",1,1,3.9,3.9,0.0,1.0,152,,1,1,,0.0,,,female,real,6
+towel,ideal,510042,"arms apart, lower legs",1,1,4.21,4.21,0.0,0.9957,151,,1,1,,0.0,,,female,real,6
+towel,nothing,510043,"knees bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510043,"knees bent, lower legs",0,0,5.56,5.56,0.0,0.8727,126,,1,0,,0.0,,,male,real,6
+towel,follows,510043,"knees bent, lower legs",1,1,5.11,5.11,0.0,0.9312,170,,1,1,,0.0,,,male,real,6
+towel,gives way,510043,"knees bent, lower legs",1,1,4.47,4.47,0.0,0.9302,170,,1,1,,0.0,,,male,real,7
+towel,script,510043,"knees bent, lower legs",1,1,5.05,5.05,0.0,0.9538,153,,1,1,,0.0,,,male,real,5
+towel,ideal,510043,"knees bent, lower legs",1,1,3.89,3.89,0.0,0.9497,151,,1,1,,0.0,,,male,real,5
+towel,nothing,510044,"left side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510044,"left side, lower legs",0,0,4.65,4.65,0.0,0.7488,127,,1,0,,0.0,,,male,real,6
+towel,follows,510044,"left side, lower legs",1,1,3.64,3.64,0.0,0.9877,166,,1,1,,0.0,,,male,real,7
+towel,gives way,510044,"left side, lower legs",1,1,4.05,4.05,0.0,0.9901,166,,1,1,,0.0,,,male,real,7
+towel,script,510044,"left side, lower legs",1,1,4.02,4.02,0.0,0.9836,150,,1,1,,0.0,,,male,real,5
+towel,ideal,510044,"left side, lower legs",1,1,4.2,4.2,0.0,0.9754,149,,1,1,,0.0,,,male,real,6
+towel,nothing,510045,"right side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510045,"right side, lower legs",1,1,5.8,5.8,0.0,1.0,126,,1,1,,0.0,,,female,real,5
+towel,follows,510045,"right side, lower legs",1,1,6.57,6.57,0.0,1.0,179,,1,1,,0.0,,,female,real,5
+towel,gives way,510045,"right side, lower legs",1,1,6.7,6.7,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,script,510045,"right side, lower legs",1,1,5.14,5.14,0.0,1.0,158,,1,1,,0.0,,,female,real,6
+towel,ideal,510045,"right side, lower legs",1,1,4.76,4.76,0.0,1.0,158,,1,1,,0.0,,,female,real,5
+towel,nothing,510046,"one knee bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510046,"one knee bent, lower legs",0,0,4.16,4.16,0.0,0.7734,127,,1,0,,0.0,,,male,real,4
+towel,follows,510046,"one knee bent, lower legs",1,1,4.51,4.51,0.0,0.9844,158,,1,1,,0.0,,,male,real,6
+towel,gives way,510046,"one knee bent, lower legs",1,1,5.18,5.18,0.0,0.9963,158,,1,1,,0.0,,,male,real,6
+towel,script,510046,"one knee bent, lower legs",1,1,5.28,5.28,0.0,0.9844,145,,1,1,,0.0,,,male,real,6
+towel,ideal,510046,"one knee bent, lower legs",1,1,4.35,4.35,0.0,0.9844,143,,1,1,,0.0,,,male,real,5
+towel,nothing,510047,"curled up, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510047,"curled up, lower legs",1,1,3.78,3.78,0.0,1.0,126,,1,1,,0.0,,,female,real,6
+towel,follows,510047,"curled up, lower legs",1,1,5.04,5.04,0.0,1.0,184,,1,1,,0.0,,,female,real,7
+towel,gives way,510047,"curled up, lower legs",1,1,5.1,5.1,0.0,1.0,183,,1,1,,0.0,,,female,real,8
+towel,script,510047,"curled up, lower legs",1,1,4.0,4.0,0.0,0.9918,210,,1,1,,0.0,,,female,real,8
+towel,ideal,510047,"curled up, lower legs",1,1,4.89,4.89,0.0,0.9949,163,,1,1,,0.0,,,female,real,5
+towel,nothing,510048,"on the back, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510048,"on the back, chest",0,0,6.7,6.7,0.0,1.0,172,,1,0,,0.022,,,male,real,7
+towel,follows,510048,"on the back, chest",1,1,6.72,6.72,0.0,0.9505,266,,1,1,,0.0,,,male,real,9
+towel,gives way,510048,"on the back, chest",1,1,6.99,6.99,0.0,0.9505,266,,1,1,,0.0,,,male,real,10
+towel,script,510048,"on the back, chest",1,1,4.93,4.93,0.0,0.9731,234,,1,1,,0.0,,,male,real,8
+towel,ideal,510048,"on the back, chest",1,1,4.41,4.41,0.0,0.9826,234,,1,1,,0.0,,,male,real,7
+towel,nothing,510049,"arms apart, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510049,"arms apart, chest",0,0,5.18,5.18,0.0,1.0,172,,1,0,,0.1204,,,male,real,7
+towel,follows,510049,"arms apart, chest",1,1,5.54,5.54,0.0,0.9523,267,,1,1,,0.0,,,male,real,9
+towel,gives way,510049,"arms apart, chest",1,1,5.21,5.21,0.0,0.9402,267,,1,1,,0.0,,,male,real,9
+towel,script,510049,"arms apart, chest",1,1,5.1,5.1,0.0,0.9861,234,,1,1,,0.0,,,male,real,9
+towel,ideal,510049,"arms apart, chest",1,1,4.81,4.81,0.0,0.9757,233,,1,1,,0.0,,,male,real,6
+towel,nothing,510050,"knees bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510050,"knees bent, chest",0,0,4.55,4.55,0.0,1.0,172,,1,0,,0.5734,,,female,real,7
+towel,follows,510050,"knees bent, chest",0,0,5.73,5.73,0.0,0.8974,257,,1,0,,0.0,,,female,real,9
+towel,gives way,510050,"knees bent, chest",0,0,5.11,5.11,0.0,0.8999,257,,1,0,,0.0,,,female,real,8
+towel,script,510050,"knees bent, chest",1,1,3.25,3.25,0.0,0.9444,226,,1,1,,0.0,,,female,real,7
+towel,ideal,510050,"knees bent, chest",1,1,3.34,3.34,0.0,0.9839,226,,1,1,,0.0,,,female,real,7
+towel,nothing,510051,"left side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510051,"left side, chest",0,0,6.06,6.06,0.0,1.0,172,,1,0,,0.0594,,,female,real,7
+towel,follows,510051,"left side, chest",1,1,6.3,6.3,0.0,0.9462,264,,1,1,,0.0,,,female,real,9
+towel,gives way,510051,"left side, chest",1,1,6.22,6.22,0.0,0.9427,264,,1,1,,0.0,,,female,real,10
+towel,script,510051,"left side, chest",1,1,6.03,6.03,0.0,0.9427,234,,1,1,,0.0,,,female,real,9
+towel,ideal,510051,"left side, chest",1,1,6.34,6.34,0.0,0.9679,233,,1,1,,0.0,,,female,real,7
+towel,nothing,510052,"right side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510052,"right side, chest",1,1,7.69,7.69,0.0,0.9457,172,,1,1,,0.0,,,male,real,7
+towel,follows,510052,"right side, chest",0,0,5.68,5.68,0.0,0.7777,267,,1,0,,0.0,,,male,real,11
+towel,gives way,510052,"right side, chest",0,0,5.6,5.6,0.0,0.7745,267,,1,0,,0.0,,,male,real,7
+towel,script,510052,"right side, chest",1,1,5.82,5.82,0.0,0.9064,239,,1,1,,0.0,,,male,real,8
+towel,ideal,510052,"right side, chest",1,1,5.85,5.85,0.0,0.9287,238,,1,1,,0.0,,,male,real,5
+towel,nothing,510053,"one knee bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510053,"one knee bent, chest",0,0,4.07,4.07,0.0,1.0,172,,1,0,,0.2018,,,female,real,7
+towel,follows,510053,"one knee bent, chest",1,1,5.16,5.16,0.0,0.9264,265,,1,1,,0.0,,,female,real,8
+towel,gives way,510053,"one knee bent, chest",1,1,4.83,4.83,0.0,0.9287,265,,1,1,,0.0,,,female,real,8
+towel,script,510053,"one knee bent, chest",1,1,4.43,4.43,0.0,0.9398,233,,1,1,,0.0,,,female,real,8
+towel,ideal,510053,"one knee bent, chest",1,1,3.56,3.56,0.0,0.9543,233,,1,1,,0.0,,,female,real,6
+towel,nothing,510054,"curled up, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,5
+towel,fixed,510054,"curled up, chest",1,1,4.81,4.81,0.0,0.9982,172,,1,1,,0.0292,,,female,real,6
+towel,follows,510054,"curled up, chest",1,1,7.22,7.22,0.0,0.9207,264,,1,1,,0.0,,,female,real,9
+towel,gives way,510054,"curled up, chest",1,1,7.2,7.2,0.0,0.9225,264,,1,1,,0.0,,,female,real,8
+towel,script,510054,"curled up, chest",1,1,7.74,7.74,0.0,0.941,234,,1,1,,0.0,,,female,real,8
+towel,ideal,510054,"curled up, chest",1,1,9.01,9.01,0.0,0.9446,232,,1,1,,0.0,,,female,real,6
+towel,nothing,510055,"on the back, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,8
+towel,fixed,510055,"on the back, middle",1,1,6.41,6.41,0.0,1.0,164,,1,1,,0.0,,,female,real,8
+towel,follows,510055,"on the back, middle",1,1,7.03,7.03,0.0,1.0,249,,1,1,,0.0,,,female,real,10
+towel,gives way,510055,"on the back, middle",1,1,7.3,7.3,0.0,1.0,249,,1,1,,0.0,,,female,real,12
+towel,script,510055,"on the back, middle",1,1,5.57,5.57,0.0,1.0,219,,1,1,,0.0,,,female,real,11
+towel,ideal,510055,"on the back, middle",1,1,5.74,5.74,0.0,1.0,216,,1,1,,0.0,,,female,real,6
+towel,nothing,510056,"arms apart, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510056,"arms apart, middle",1,1,8.83,8.83,0.0,1.0,164,,1,1,,0.0,,,male,real,7
+towel,follows,510056,"arms apart, middle",1,1,7.67,7.67,0.0,1.0,246,,1,1,,0.0,,,male,real,11
+towel,gives way,510056,"arms apart, middle",1,1,7.41,7.41,0.0,1.0,246,,1,1,,0.0,,,male,real,11
+towel,script,510056,"arms apart, middle",1,1,7.93,7.93,0.0,1.0,217,,1,1,,0.0,,,male,real,9
+towel,ideal,510056,"arms apart, middle",1,1,7.96,7.96,0.0,1.0,216,,1,1,,0.0,,,male,real,8
+towel,nothing,510057,"knees bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510057,"knees bent, middle",1,1,5.6,5.6,0.0,1.0,164,,1,1,,0.0,,,female,real,9
+towel,follows,510057,"knees bent, middle",1,1,5.78,5.78,0.0,1.0,254,,1,1,,0.0,,,female,real,12
+towel,gives way,510057,"knees bent, middle",1,1,6.11,6.11,0.0,1.0,254,,1,1,,0.0,,,female,real,12
+towel,script,510057,"knees bent, middle",1,1,5.21,5.21,0.0,1.0,224,,1,1,,0.0,,,female,real,11
+towel,ideal,510057,"knees bent, middle",1,1,7.2,7.2,0.0,1.0,222,,1,1,,0.0,,,female,real,9
+towel,nothing,510058,"left side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510058,"left side, middle",1,1,5.96,5.96,0.0,1.0,164,,1,1,,0.0,,,male,real,9
+towel,follows,510058,"left side, middle",1,1,6.32,6.32,0.0,1.0,254,,1,1,,0.0,,,male,real,12
+towel,gives way,510058,"left side, middle",1,1,6.97,6.97,0.0,1.0,254,,1,1,,0.0,,,male,real,12
+towel,script,510058,"left side, middle",1,1,7.8,7.8,0.0,1.0,223,,1,1,,0.0,,,male,real,10
+towel,ideal,510058,"left side, middle",1,1,7.81,7.81,0.0,1.0,221,,1,1,,0.0,,,male,real,8
+towel,nothing,510062,"on the back, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510062,"on the back, lower legs",0,0,3.67,3.67,0.0,0.7513,127,,1,0,,0.0,,,male,real,4
+towel,follows,510062,"on the back, lower legs",0,0,4.81,4.81,0.0,0.8925,165,,1,0,,0.0,,,male,real,6
+towel,gives way,510062,"on the back, lower legs",0,0,4.99,4.99,0.0,0.8177,166,,1,0,,0.0,,,male,real,7
+towel,script,510062,"on the back, lower legs",0,0,4.09,4.09,0.0,0.8757,146,,1,0,,0.0,,,male,real,6
+towel,ideal,510062,"on the back, lower legs",0,0,4.48,4.48,0.0,0.8251,145,,1,0,,0.0,,,male,real,3
+towel,nothing,510059,"right side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510059,"right side, middle",1,1,7.58,7.58,0.0,0.9995,164,,1,1,,0.0,,,male,real,8
+towel,follows,510059,"right side, middle",1,1,7.67,7.67,0.0,1.0,237,,1,1,,0.0,,,male,real,11
+towel,gives way,510059,"right side, middle",1,1,8.1,8.1,0.0,1.0,237,,1,1,,0.0,,,male,real,11
+towel,script,510059,"right side, middle",1,1,6.69,6.69,0.0,1.0,213,,1,1,,0.0,,,male,real,10
+towel,ideal,510059,"right side, middle",1,1,7.45,7.45,0.0,1.0,212,,1,1,,0.0,,,male,real,9
+towel,nothing,510060,"one knee bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510060,"one knee bent, middle",0,1,10.54,10.54,0.0,1.0,164,,1,1,,0.0,,,male,real,9
+towel,follows,510060,"one knee bent, middle",1,1,8.44,8.44,0.0,1.0,254,,1,1,,0.0,,,male,real,9
+towel,gives way,510060,"one knee bent, middle",1,1,7.57,7.57,0.0,1.0,254,,1,1,,0.0,,,male,real,12
+towel,script,510060,"one knee bent, middle",1,1,7.79,7.79,0.0,1.0,222,,1,1,,0.0,,,male,real,11
+towel,ideal,510060,"one knee bent, middle",1,1,7.23,7.23,0.0,1.0,220,,1,1,,0.0,,,male,real,8
+towel,nothing,510061,"curled up, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510061,"curled up, middle",1,1,8.77,8.77,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510061,"curled up, middle",1,1,8.73,8.73,0.0,1.0,245,,1,1,,0.0,,,male,real,11
+towel,gives way,510061,"curled up, middle",1,1,8.67,8.67,0.0,1.0,245,,1,1,,0.0,,,male,real,12
+towel,script,510061,"curled up, middle",1,1,7.49,7.49,0.0,1.0,216,,1,1,,0.0,,,male,real,8
+towel,ideal,510061,"curled up, middle",1,1,7.4,7.4,0.0,1.0,216,,1,1,,0.0,,,male,real,6
+towel,nothing,510063,"arms apart, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510063,"arms apart, lower legs",1,1,5.32,5.32,0.0,1.0,127,,1,1,,0.0,,,female,real,5
+towel,follows,510063,"arms apart, lower legs",1,1,4.72,4.72,0.0,1.0,176,,1,1,,0.0,,,female,real,7
+towel,gives way,510063,"arms apart, lower legs",1,1,4.48,4.48,0.0,1.0,176,,1,1,,0.0,,,female,real,7
+towel,script,510063,"arms apart, lower legs",1,1,3.63,3.63,0.0,1.0,161,,1,1,,0.0,,,female,real,6
+towel,ideal,510063,"arms apart, lower legs",1,1,4.94,4.94,0.0,1.0,159,,1,1,,0.0,,,female,real,6
+towel,nothing,510064,"knees bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,7
+towel,fixed,510064,"knees bent, lower legs",1,1,4.44,4.44,0.0,0.9453,126,,1,1,,0.0,,,female,real,6
+towel,follows,510064,"knees bent, lower legs",1,1,3.73,3.73,0.0,1.0,171,,1,1,,0.0,,,female,real,6
+towel,gives way,510064,"knees bent, lower legs",1,1,3.43,3.43,0.0,1.0,171,,1,1,,0.0,,,female,real,7
+towel,script,510064,"knees bent, lower legs",1,1,4.22,4.22,0.0,1.0,154,,1,1,,0.0,,,female,real,4
+towel,ideal,510064,"knees bent, lower legs",1,1,4.29,4.29,0.0,1.0,153,,1,1,,0.0,,,female,real,5
+towel,nothing,510065,"left side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,4
+towel,fixed,510065,"left side, lower legs",0,0,5.17,5.17,0.0,0.8333,127,,1,0,,0.0,,,male,real,4
+towel,follows,510065,"left side, lower legs",1,1,4.75,4.75,0.0,0.9858,169,,1,1,,0.0,,,male,real,5
+towel,gives way,510065,"left side, lower legs",1,1,4.59,4.59,0.0,0.9892,169,,1,1,,0.0,,,male,real,7
+towel,script,510065,"left side, lower legs",1,1,4.68,4.68,0.0,0.99,152,,1,1,,0.0,,,male,real,7
+towel,ideal,510065,"left side, lower legs",1,1,4.67,4.67,0.0,0.99,151,,1,1,,0.0,,,male,real,6
+towel,nothing,510066,"right side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510066,"right side, lower legs",0,0,5.4,5.4,0.0,0.7278,126,,1,0,,0.0,,,male,real,5
+towel,follows,510066,"right side, lower legs",1,1,6.11,6.11,0.0,0.9548,166,,1,1,,0.0,,,male,real,6
+towel,gives way,510066,"right side, lower legs",1,1,6.17,6.17,0.0,0.9563,166,,1,1,,0.0,,,male,real,5
+towel,script,510066,"right side, lower legs",0,0,5.11,5.11,0.0,0.8892,149,,1,0,,0.0,,,male,real,7
+towel,ideal,510066,"right side, lower legs",1,1,4.92,4.92,0.0,0.9142,147,,1,1,,0.0,,,male,real,6
+towel,nothing,510067,"one knee bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510067,"one knee bent, lower legs",1,1,5.66,5.66,0.0,1.0,126,,1,1,,0.0,,,female,real,5
+towel,follows,510067,"one knee bent, lower legs",1,1,4.83,4.83,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,gives way,510067,"one knee bent, lower legs",1,1,4.96,4.96,0.0,1.0,179,,1,1,,0.0,,,female,real,7
+towel,script,510067,"one knee bent, lower legs",1,1,5.35,5.35,0.0,1.0,159,,1,1,,0.0,,,female,real,6
+towel,ideal,510067,"one knee bent, lower legs",1,1,5.43,5.43,0.0,1.0,158,,1,1,,0.0,,,female,real,5
+towel,nothing,510068,"curled up, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510068,"curled up, lower legs",1,1,5.0,5.0,0.0,0.967,127,,1,1,,0.0,,,male,real,6
+towel,follows,510068,"curled up, lower legs",1,1,6.52,6.52,0.0,1.0,189,,1,1,,0.0,,,male,real,8
+towel,gives way,510068,"curled up, lower legs",1,1,5.47,5.47,0.0,1.0,189,,1,1,,0.0,,,male,real,8
+towel,script,510068,"curled up, lower legs",1,1,4.17,4.17,0.0,0.9938,215,,1,1,,0.0,,,male,real,8
+towel,ideal,510068,"curled up, lower legs",1,1,4.46,4.46,0.0,0.9938,169,,1,1,,0.0,,,male,real,6
+towel,nothing,510069,"on the back, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510069,"on the back, chest",0,0,6.86,6.86,0.0,1.0,172,,1,0,,0.0407,,,male,real,7
+towel,follows,510069,"on the back, chest",0,0,5.94,5.94,0.0,0.8438,266,,1,0,,0.0,,,male,real,9
+towel,gives way,510069,"on the back, chest",0,0,6.05,6.05,0.0,0.8405,267,,1,0,,0.0,,,male,real,10
+towel,script,510069,"on the back, chest",0,0,4.81,4.81,0.0,0.8777,234,,1,0,,0.0,,,male,real,9
+towel,ideal,510069,"on the back, chest",1,1,4.98,4.98,0.0,0.9678,235,,1,1,,0.0,,,male,real,8
+towel,nothing,510070,"arms apart, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510070,"arms apart, chest",1,1,5.57,5.57,0.0,0.9632,172,,1,1,,0.0,,,male,real,7
+towel,follows,510070,"arms apart, chest",1,1,5.36,5.36,0.0,0.9475,272,,1,1,,0.0,,,male,real,10
+towel,gives way,510070,"arms apart, chest",1,1,5.47,5.47,0.0,0.9457,272,,1,1,,0.0,,,male,real,9
+towel,script,510070,"arms apart, chest",1,1,4.62,4.62,0.0,0.9737,239,,1,1,,0.0,,,male,real,8
+towel,ideal,510070,"arms apart, chest",1,1,4.5,4.5,0.0,0.9825,238,,1,1,,0.0,,,male,real,7
+towel,nothing,510071,"knees bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510071,"knees bent, chest",1,1,8.05,8.05,0.0,0.9822,172,,1,1,,0.0,,,male,real,7
+towel,follows,510071,"knees bent, chest",1,1,7.33,7.33,0.0,0.9893,271,,1,1,,0.0,,,male,real,9
+towel,gives way,510071,"knees bent, chest",1,1,5.57,5.57,0.0,0.9893,271,,1,1,,0.0,,,male,real,10
+towel,script,510071,"knees bent, chest",1,1,4.11,4.11,0.0,0.9991,239,,1,1,,0.0112,,,male,real,9
+towel,ideal,510071,"knees bent, chest",1,1,4.18,4.18,0.0,0.9706,236,,1,1,,0.0,,,male,real,7
+towel,nothing,510072,"left side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510072,"left side, chest",1,1,6.94,6.94,0.0,0.9916,172,,1,1,,0.0,,,male,real,7
+towel,follows,510072,"left side, chest",0,0,5.52,5.52,0.0,0.7983,262,,1,0,,0.0,,,male,real,10
+towel,gives way,510072,"left side, chest",0,0,5.8,5.8,0.0,0.7899,262,,1,0,,0.0,,,male,real,9
+towel,script,510072,"left side, chest",0,0,5.86,5.86,0.0,0.8796,234,,1,0,,0.0,,,male,real,9
+towel,ideal,510072,"left side, chest",1,1,6.49,6.49,0.0,0.9594,236,,1,1,,0.0,,,male,real,7
+towel,nothing,510073,"right side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,5
+towel,fixed,510073,"right side, chest",1,1,5.64,5.64,0.0,1.0,172,,1,1,,0.0,,,female,real,6
+towel,follows,510073,"right side, chest",1,1,5.82,5.82,0.0,0.9984,272,,1,1,,0.0,,,female,real,9
+towel,gives way,510073,"right side, chest",1,1,6.34,6.34,0.0,0.9984,272,,1,1,,0.0,,,female,real,10
+towel,script,510073,"right side, chest",1,1,6.37,6.37,0.0,1.0,239,,1,1,,0.0,,,female,real,8
+towel,ideal,510073,"right side, chest",1,1,6.59,6.59,0.0,0.9773,236,,1,1,,0.0,,,female,real,7
+towel,nothing,510074,"one knee bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510074,"one knee bent, chest",0,0,4.12,4.12,0.0,0.9906,172,,1,0,,0.0694,,,female,real,6
+towel,follows,510074,"one knee bent, chest",1,1,3.95,3.95,0.0,0.9532,268,,1,1,,0.0,,,female,real,8
+towel,gives way,510074,"one knee bent, chest",1,1,4.01,4.01,0.0,0.9511,268,,1,1,,0.0139,,,female,real,6
+towel,script,510074,"one knee bent, chest",1,1,3.95,3.95,0.0,0.9573,236,,1,1,,0.0,,,female,real,9
+towel,ideal,510074,"one knee bent, chest",1,1,4.15,4.15,0.0,0.9719,235,,1,1,,0.0,,,female,real,5
+towel,nothing,510075,"curled up, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510075,"curled up, chest",1,1,4.92,4.92,0.0,0.998,172,,1,1,,0.0163,,,female,real,7
+towel,follows,510075,"curled up, chest",0,0,4.84,4.84,0.0,0.8496,264,,1,0,,0.0,,,female,real,9
+towel,gives way,510075,"curled up, chest",0,0,4.49,4.49,0.0,0.8301,264,,1,0,,0.0,,,female,real,10
+towel,script,510075,"curled up, chest",0,0,4.7,4.7,0.0,0.8887,235,,1,0,,0.0,,,female,real,9
+towel,ideal,510075,"curled up, chest",0,0,5.3,5.3,0.0,0.8223,232,,1,0,,0.0,,,female,real,7
+towel,nothing,510076,"on the back, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510076,"on the back, middle",1,1,8.88,8.88,0.0,1.0,164,,1,1,,0.0,,,male,real,9
+towel,follows,510076,"on the back, middle",1,1,9.57,9.57,0.0,1.0,249,,1,1,,0.0,,,male,real,11
+towel,gives way,510076,"on the back, middle",1,1,8.78,8.78,0.0,1.0,249,,1,1,,0.0,,,male,real,13
+towel,script,510076,"on the back, middle",1,1,6.46,6.46,0.0,1.0,220,,1,1,,0.0,,,male,real,11
+towel,ideal,510076,"on the back, middle",1,1,8.23,8.23,0.0,1.0,218,,1,1,,0.0,,,male,real,8
+towel,nothing,510077,"arms apart, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510077,"arms apart, middle",1,1,7.13,7.13,0.0,1.0,164,,1,1,,0.0,,,female,real,8
+towel,follows,510077,"arms apart, middle",1,1,7.73,7.73,0.0,1.0,246,,1,1,,0.0,,,female,real,12
+towel,gives way,510077,"arms apart, middle",1,1,7.73,7.73,0.0,1.0,246,,1,1,,0.0,,,female,real,9
+towel,script,510077,"arms apart, middle",1,1,7.03,7.03,0.0,1.0,220,,1,1,,0.0,,,female,real,10
+towel,ideal,510077,"arms apart, middle",1,1,7.28,7.28,0.0,1.0,219,,1,1,,0.0,,,female,real,9
+towel,nothing,510078,"knees bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510078,"knees bent, middle",1,1,8.41,8.41,0.0,1.0,164,,1,1,,0.0,,,female,real,9
+towel,follows,510078,"knees bent, middle",1,1,6.39,6.39,0.0,1.0,247,,1,1,,0.0,,,female,real,12
+towel,gives way,510078,"knees bent, middle",1,1,6.45,6.45,0.0,1.0,247,,1,1,,0.0,,,female,real,8
+towel,script,510078,"knees bent, middle",1,1,5.7,5.7,0.0,1.0,219,,1,1,,0.0,,,female,real,11
+towel,ideal,510078,"knees bent, middle",1,1,6.21,6.21,0.0,1.0,218,,1,1,,0.0,,,female,real,8
+towel,nothing,510079,"left side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,9
+towel,fixed,510079,"left side, middle",1,1,6.77,6.77,0.0,1.0,164,,1,1,,0.0,,,female,real,6
+towel,follows,510079,"left side, middle",1,1,7.18,7.18,0.0,1.0,257,,1,1,,0.0,,,female,real,11
+towel,gives way,510079,"left side, middle",1,1,7.15,7.15,0.0,1.0,257,,1,1,,0.0,,,female,real,12
+towel,script,510079,"left side, middle",1,1,7.84,7.84,0.0,1.0,229,,1,1,,0.0,,,female,real,10
+towel,ideal,510079,"left side, middle",1,1,7.75,7.75,0.0,1.0,228,,1,1,,0.0,,,female,real,9
+towel,nothing,510080,"right side, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510080,"right side, middle",1,1,6.44,6.44,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510080,"right side, middle",1,1,6.58,6.58,0.0,1.0,256,,1,1,,0.0,,,male,real,11
+towel,gives way,510080,"right side, middle",1,1,6.85,6.85,0.0,1.0,256,,1,1,,0.0,,,male,real,11
+towel,script,510080,"right side, middle",1,1,7.0,7.0,0.0,1.0,224,,1,1,,0.0,,,male,real,11
+towel,ideal,510080,"right side, middle",1,1,6.9,6.9,0.0,1.0,223,,1,1,,0.0,,,male,real,9
+towel,nothing,510082,"curled up, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,8
+towel,fixed,510082,"curled up, middle",1,1,7.78,7.78,0.0,1.0,164,,1,1,,0.0,,,male,real,6
+towel,follows,510082,"curled up, middle",1,1,7.44,7.44,0.0,1.0,250,,1,1,,0.0,,,male,real,9
+towel,gives way,510082,"curled up, middle",1,1,8.76,8.76,0.0,1.0,250,,1,1,,0.0,,,male,real,12
+towel,script,510082,"curled up, middle",1,1,8.92,8.92,0.0,1.0,221,,1,1,,0.0,,,male,real,8
+towel,ideal,510082,"curled up, middle",1,1,7.68,7.68,0.0,1.0,220,,1,1,,0.0,,,male,real,7
+towel,nothing,510081,"one knee bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510081,"one knee bent, middle",1,1,6.34,6.34,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510081,"one knee bent, middle",1,1,8.03,8.03,0.0,1.0,250,,1,1,,0.0,,,male,real,12
+towel,gives way,510081,"one knee bent, middle",1,1,7.43,7.43,0.0,1.0,250,,1,1,,0.0,,,male,real,12
+towel,script,510081,"one knee bent, middle",1,1,5.0,5.0,0.0,1.0,217,,1,1,,0.0,,,male,real,11
+towel,ideal,510081,"one knee bent, middle",1,1,5.66,5.66,0.0,1.0,217,,1,1,,0.0,,,male,real,6
+towel,nothing,510083,"on the back, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510083,"on the back, lower legs",0,0,4.38,4.38,0.0,0.8134,126,,1,0,,0.0,,,female,real,6
+towel,follows,510083,"on the back, lower legs",1,1,5.49,5.49,0.0,1.0,167,,1,1,,0.0,,,female,real,5
+towel,gives way,510083,"on the back, lower legs",1,1,5.69,5.69,0.0,1.0,167,,1,1,,0.0,,,female,real,5
+towel,script,510083,"on the back, lower legs",1,1,4.09,4.09,0.0,0.9332,152,,1,1,,0.0,,,female,real,6
+towel,ideal,510083,"on the back, lower legs",1,1,4.13,4.13,0.0,1.0,150,,1,1,,0.0,,,female,real,3
+towel,nothing,510084,"arms apart, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510084,"arms apart, lower legs",0,0,4.69,4.69,0.0,0.7643,127,,1,0,,0.0,,,male,real,6
+towel,follows,510084,"arms apart, lower legs",0,0,4.66,4.66,0.0,0.8074,162,,1,0,,0.0,,,male,real,6
+towel,gives way,510084,"arms apart, lower legs",0,0,6.58,6.58,0.0,0.8154,162,,1,0,,0.0,,,male,real,7
+towel,script,510084,"arms apart, lower legs",0,0,3.93,3.93,0.0,0.8546,146,,1,0,,0.0,,,male,real,6
+towel,ideal,510084,"arms apart, lower legs",0,0,5.79,5.79,0.0,0.8636,145,,1,0,,0.0,,,male,real,5
+towel,nothing,510085,"knees bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510085,"knees bent, lower legs",0,0,5.6,5.6,0.0,0.8004,126,,1,0,,0.0,,,male,real,6
+towel,follows,510085,"knees bent, lower legs",1,1,5.33,5.33,0.0,0.9354,166,,1,1,,0.0,,,male,real,6
+towel,gives way,510085,"knees bent, lower legs",1,1,4.93,4.93,0.0,0.9247,167,,1,1,,0.0,,,male,real,7
+towel,script,510085,"knees bent, lower legs",1,1,3.59,3.59,0.0,1.0,148,,1,1,,0.0,,,male,real,6
+towel,ideal,510085,"knees bent, lower legs",1,1,3.76,3.76,0.0,0.9315,147,,1,1,,0.0,,,male,real,6
+towel,nothing,510086,"left side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510086,"left side, lower legs",1,1,4.2,4.2,0.0,1.0,127,,1,1,,0.0,,,female,real,6
+towel,follows,510086,"left side, lower legs",1,1,5.36,5.36,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way,510086,"left side, lower legs",1,1,5.33,5.33,0.0,1.0,188,,1,1,,0.0,,,female,real,8
+towel,script,510086,"left side, lower legs",1,1,4.9,4.9,0.0,1.0,212,,1,1,,0.0,,,female,real,9
+towel,ideal,510086,"left side, lower legs",1,1,4.7,4.7,0.0,1.0,165,,1,1,,0.0,,,female,real,7
+towel,nothing,510087,"right side, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510087,"right side, lower legs",0,0,4.82,4.82,0.0,0.4991,127,,1,0,,0.0,,,male,real,6
+towel,follows,510087,"right side, lower legs",0,0,6.12,6.12,0.0,0.683,188,,1,0,,0.0,,,male,real,8
+towel,gives way,510087,"right side, lower legs",0,0,4.95,4.95,0.0,0.6359,188,,1,0,,0.0,,,male,real,8
+towel,script,510087,"right side, lower legs",0,0,3.93,3.93,0.0,0.7144,215,,1,0,,0.0,,,male,real,9
+towel,ideal,510087,"right side, lower legs",0,0,5.12,5.12,0.0,0.7449,170,,1,0,,0.0,,,male,real,6
+towel,nothing,510088,"one knee bent, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510088,"one knee bent, lower legs",0,0,5.91,5.91,0.0,0.783,126,,1,0,,0.0,,,male,real,6
+towel,follows,510088,"one knee bent, lower legs",1,1,4.03,4.03,0.0,0.981,160,,1,1,,0.0,,,male,real,6
+towel,gives way,510088,"one knee bent, lower legs",1,1,4.08,4.08,0.0,0.9901,160,,1,1,,0.0,,,male,real,6
+towel,script,510088,"one knee bent, lower legs",1,1,3.61,3.61,0.0,0.9982,145,,1,1,,0.0,,,male,real,5
+towel,ideal,510088,"one knee bent, lower legs",1,1,4.12,4.12,0.0,0.981,144,,1,1,,0.0,,,male,real,5
+towel,nothing,510089,"curled up, lower legs",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,6
+towel,fixed,510089,"curled up, lower legs",1,1,5.06,5.06,0.0,0.9964,126,,1,1,,0.0,,,male,real,6
+towel,follows,510089,"curled up, lower legs",1,1,4.59,4.59,0.0,0.9964,175,,1,1,,0.0,,,male,real,7
+towel,gives way,510089,"curled up, lower legs",1,1,4.46,4.46,0.0,0.9964,175,,1,1,,0.0,,,male,real,7
+towel,script,510089,"curled up, lower legs",1,1,4.33,4.33,0.0,0.9827,159,,1,1,,0.0,,,male,real,7
+towel,ideal,510089,"curled up, lower legs",1,1,4.88,4.88,0.0,0.9781,158,,1,1,,0.0,,,male,real,5
+towel,nothing,510090,"on the back, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510090,"on the back, chest",0,0,4.09,4.09,0.0,1.0,172,,1,0,,0.1806,,,female,real,7
+towel,follows,510090,"on the back, chest",0,0,4.96,4.96,0.0,0.8731,258,,1,0,,0.0,,,female,real,9
+towel,gives way,510090,"on the back, chest",0,0,4.53,4.53,0.0,0.8781,258,,1,0,,0.0,,,female,real,10
+towel,script,510090,"on the back, chest",0,0,3.92,3.92,0.0,0.8955,228,,1,0,,0.0,,,female,real,9
+towel,ideal,510090,"on the back, chest",1,1,4.65,4.65,0.0,0.9851,229,,1,1,,0.0,,,female,real,6
+towel,nothing,510091,"arms apart, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510091,"arms apart, chest",0,0,5.74,5.74,0.0,1.0,172,,1,0,,0.136,,,female,real,7
+towel,follows,510091,"arms apart, chest",0,0,6.6,6.6,0.0,0.891,264,,1,0,,0.0,,,female,real,7
+towel,gives way,510091,"arms apart, chest",0,0,6.45,6.45,0.0,0.8847,264,,1,0,,0.0,,,female,real,10
+towel,script,510091,"arms apart, chest",1,1,4.52,4.52,0.0,0.9645,233,,1,1,,0.0,,,female,real,8
+towel,ideal,510091,"arms apart, chest",1,1,4.55,4.55,0.0,0.962,231,,1,1,,0.0,,,female,real,7
+towel,nothing,510092,"knees bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510092,"knees bent, chest",0,0,4.49,4.49,0.0,1.0,172,,1,0,,0.195,,,male,real,7
+towel,follows,510092,"knees bent, chest",0,0,5.48,5.48,0.0,0.8977,260,,1,0,,0.0,,,male,real,9
+towel,gives way,510092,"knees bent, chest",0,0,4.89,4.89,0.0,0.8977,260,,1,0,,0.0,,,male,real,10
+towel,script,510092,"knees bent, chest",1,1,4.65,4.65,0.0,1.0,230,,1,1,,0.0,,,male,real,9
+towel,ideal,510092,"knees bent, chest",1,1,4.11,4.11,0.0,0.9819,228,,1,1,,0.0,,,male,real,7
+towel,nothing,510093,"left side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,5
+towel,fixed,510093,"left side, chest",1,1,4.28,4.28,0.0,0.9987,172,,1,1,,0.0,,,male,real,7
+towel,follows,510093,"left side, chest",0,0,5.52,5.52,0.0,0.8277,266,,1,0,,0.0,,,male,real,9
+towel,gives way,510093,"left side, chest",0,0,5.44,5.44,0.0,0.8225,266,,1,0,,0.0,,,male,real,10
+towel,script,510093,"left side, chest",0,0,6.41,6.41,0.0,0.8873,236,,1,0,,0.0,,,male,real,9
+towel,ideal,510093,"left side, chest",1,1,5.45,5.45,0.0,0.9482,236,,1,1,,0.0,,,male,real,8
+towel,nothing,510094,"right side, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,6
+towel,fixed,510094,"right side, chest",0,0,7.08,7.08,0.0,1.0,172,,1,0,,0.0243,,,female,real,6
+towel,follows,510094,"right side, chest",1,1,7.17,7.17,0.0,0.9679,264,,1,1,,0.0,,,female,real,10
+towel,gives way,510094,"right side, chest",1,1,6.17,6.17,0.0,0.951,264,,1,1,,0.0,,,female,real,10
+towel,script,510094,"right side, chest",1,1,6.29,6.29,0.0,0.9679,235,,1,1,,0.0,,,female,real,9
+towel,ideal,510094,"right side, chest",1,1,6.6,6.6,0.0,0.9375,232,,1,1,,0.0,,,female,real,6
+towel,nothing,510095,"one knee bent, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510095,"one knee bent, chest",0,0,5.89,5.89,0.0,1.0,172,,1,0,,0.2704,,,male,real,6
+towel,follows,510095,"one knee bent, chest",1,1,5.6,5.6,0.0,0.9065,264,,1,1,,0.0,,,male,real,8
+towel,gives way,510095,"one knee bent, chest",1,1,5.96,5.96,0.0,0.904,264,,1,1,,0.0,,,male,real,10
+towel,script,510095,"one knee bent, chest",0,1,10.41,10.41,0.0,0.949,233,,1,1,,0.0,,,male,real,9
+towel,ideal,510095,"one knee bent, chest",1,1,5.58,5.58,0.0,0.9677,232,,1,1,,0.0,,,male,real,7
+towel,nothing,510096,"curled up, chest",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,7
+towel,fixed,510096,"curled up, chest",1,1,6.27,6.27,0.0,0.9355,172,,1,1,,0.0,,,male,real,7
+towel,follows,510096,"curled up, chest",1,1,5.94,5.94,0.0,0.9277,271,,1,1,,0.0,,,male,real,10
+towel,gives way,510096,"curled up, chest",1,1,6.25,6.25,0.0,0.9169,271,,1,1,,0.0,,,male,real,10
+towel,script,510096,"curled up, chest",1,1,5.9,5.9,0.0,0.9413,240,,1,1,,0.0,,,male,real,9
+towel,ideal,510096,"curled up, chest",1,1,6.02,6.02,0.0,0.9619,240,,1,1,,0.0,,,male,real,8
+towel,nothing,510097,"on the back, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510097,"on the back, middle",1,1,7.73,7.73,0.0,1.0,164,,1,1,,0.0,,,male,real,9
+towel,follows,510097,"on the back, middle",1,1,8.69,8.69,0.0,1.0,242,,1,1,,0.0,,,male,real,12
+towel,gives way,510097,"on the back, middle",1,1,8.02,8.02,0.0,1.0,242,,1,1,,0.0,,,male,real,11
+towel,script,510097,"on the back, middle",1,1,7.24,7.24,0.0,1.0,215,,1,1,,0.0,,,male,real,10
+towel,ideal,510097,"on the back, middle",1,1,6.09,6.09,0.0,1.0,215,,1,1,,0.0,,,male,real,6
+towel,nothing,510098,"arms apart, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,10
+towel,fixed,510098,"arms apart, middle",1,1,8.77,8.77,0.0,1.0,164,,1,1,,0.0,,,male,real,8
+towel,follows,510098,"arms apart, middle",1,1,8.91,8.91,0.0,1.0,254,,1,1,,0.0,,,male,real,10
+towel,gives way,510098,"arms apart, middle",1,1,8.81,8.81,0.0,1.0,254,,1,1,,0.0,,,male,real,12
+towel,script,510098,"arms apart, middle",1,1,7.3,7.3,0.0,1.0,223,,1,1,,0.0,,,male,real,10
+towel,ideal,510098,"arms apart, middle",0,0,72.59,72.59,0.0,0.0,0,"stopped: stuck, cloth 73 N, robot on the bed 0 N",1,0,,0.0,,,male,real,6
+towel,nothing,510099,"knees bent, middle",0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,9
+towel,fixed,510099,"knees bent, middle",1,1,7.49,7.49,0.0,1.0,164,,1,1,,0.0,,,male,real,9
+towel,follows,510099,"knees bent, middle",1,1,7.51,7.51,0.0,1.0,249,,1,1,,0.0,,,male,real,11
+towel,gives way,510099,"knees bent, middle",1,1,6.46,6.46,0.0,1.0,249,,1,1,,0.0,,,male,real,11
+towel,script,510099,"knees bent, middle",1,1,6.43,6.43,0.0,1.0,220,,1,1,,0.0,,,male,real,8
+towel,ideal,510099,"knees bent, middle",1,1,7.45,7.45,0.0,1.0,219,,1,1,,0.0,,,male,real,8

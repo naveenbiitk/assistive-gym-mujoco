@@ -1,0 +1,141 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4000,"left side, middle",1,1,7.95,7.95,0.0,0.9965,240,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4000,"left side, middle",1,1,7.37,7.37,0.0,1.0,242,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4000,"left side, middle",1,1,7.56,7.56,0.0,1.0,242,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4000,"left side, middle",1,1,8.17,8.17,0.0,0.9948,239,,1,1,,0.0,,,male,real,12
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4000,"left side, middle",1,1,9.18,9.18,0.0,0.9884,240,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4000,"left side, middle",1,1,7.04,7.04,0.0,1.0,242,,1,1,,0.0,,,male,real,11
+towel,gives way,4000,"left side, middle",1,1,9.1,9.1,0.0,0.9867,240,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4000,"left side, middle",1,1,7.24,7.24,0.0,1.0,242,,1,1,,0.0,,,male,real,12
+towel,gives way,4003,"curled up, middle",1,1,6.02,6.02,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4003,"curled up, middle",1,1,6.52,6.52,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4003,"curled up, middle",1,1,6.63,6.63,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4003,"curled up, middle",1,1,6.34,6.34,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4003,"curled up, middle",1,1,6.07,6.07,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4003,"curled up, middle",1,1,6.9,6.9,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4003,"curled up, middle",1,1,8.57,8.57,0.0,1.0,261,,1,1,,0.0,,,male,real,14
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4003,"curled up, middle",1,1,7.04,7.04,0.0,1.0,261,,1,1,,0.0,,,male,real,13
+towel,gives way,4006,"knees bent, lower legs",1,1,4.54,4.54,0.0,0.9189,155,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4006,"knees bent, lower legs",1,1,4.23,4.23,0.0,0.9236,155,,1,1,,0.0,,,male,real,5
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4006,"knees bent, lower legs",1,1,4.45,4.45,0.0,0.9105,155,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4006,"knees bent, lower legs",1,1,3.97,3.97,0.0,0.9571,155,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4006,"knees bent, lower legs",1,1,4.46,4.46,0.0,0.9133,155,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4006,"knees bent, lower legs",1,1,4.23,4.23,0.0,0.9068,155,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4006,"knees bent, lower legs",1,1,4.22,4.22,0.0,1.0,158,,1,1,,0.0,,,male,real,6
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4006,"knees bent, lower legs",1,1,4.58,4.58,0.0,0.9105,155,,1,1,,0.0,,,male,real,7
+towel,gives way,4008,"right side, lower legs",1,1,5.24,5.24,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4008,"right side, lower legs",1,1,5.14,5.14,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4008,"right side, lower legs",1,1,4.81,4.81,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4008,"right side, lower legs",1,1,4.97,4.97,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4008,"right side, lower legs",1,1,6.25,6.25,0.0,1.0,188,,1,1,,0.0,,,female,real,5
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4008,"right side, lower legs",1,1,5.15,5.15,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4008,"right side, lower legs",1,1,4.73,4.73,0.0,1.0,188,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4008,"right side, lower legs",1,1,5.6,5.6,0.0,1.0,188,,1,1,,0.0,,,female,real,5
+towel,gives way,4011,"on the back, chest",0,0,5.08,5.08,0.0,0.8796,265,,1,0,,0.0,,,female,real,10
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4011,"on the back, chest",1,1,8.31,8.31,0.0,0.9145,265,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4011,"on the back, chest",0,0,5.62,5.62,0.0,0.8986,265,,1,0,,0.0,,,female,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4011,"on the back, chest",1,1,6.2,6.2,0.0,0.9229,265,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4011,"on the back, chest",1,1,8.13,8.13,0.0,0.9208,265,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4011,"on the back, chest",0,0,5.38,5.38,0.0,0.8712,265,,1,0,,0.0,,,female,real,10
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4011,"on the back, chest",0,0,5.81,5.81,0.0,0.8089,266,,1,0,,0.0,,,female,real,10
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4011,"on the back, chest",1,1,6.18,6.18,0.0,0.9102,265,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4016,"one knee bent, chest",1,1,7.33,7.33,0.0,0.9405,264,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4016,"one knee bent, chest",1,1,7.0,7.0,0.0,0.936,264,,1,1,,0.0,,,male,real,6
+towel,gives way,4016,"one knee bent, chest",1,1,7.95,7.95,0.0,0.9405,264,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4016,"one knee bent, chest",1,1,7.2,7.2,0.0,0.9405,264,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4016,"one knee bent, chest",1,1,7.12,7.12,0.0,0.917,265,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4016,"one knee bent, chest",1,1,6.75,6.75,0.0,0.936,264,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4016,"one knee bent, chest",1,1,7.4,7.4,0.0,0.9369,264,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4016,"one knee bent, chest",1,1,7.99,7.99,0.0,0.9423,264,,1,1,,0.0,,,male,real,10
+towel,gives way,4019,"arms apart, middle",1,1,8.05,8.05,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4019,"arms apart, middle",1,1,9.02,9.02,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4019,"arms apart, middle",1,1,8.27,8.27,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=58.9|slow=0.426|dead=1.23,4019,"arms apart, middle",1,1,7.79,7.79,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=185|slow=0.332|dead=0.567,4019,"arms apart, middle",1,1,7.17,7.17,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4019,"arms apart, middle",1,1,8.45,8.45,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=56.9|slow=0.584|dead=0.204,4019,"arms apart, middle",1,1,7.85,7.85,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=300|slow=0.182|dead=2.08,4019,"arms apart, middle",1,1,7.15,7.15,0.0,1.0,258,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4004,"on the back, lower legs",1,1,4.11,4.11,0.0,1.0,171,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4004,"on the back, lower legs",1,1,4.13,4.13,0.0,1.0,171,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4001,"right side, middle",1,1,7.33,7.33,0.0,1.0,250,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4001,"right side, middle",1,1,7.39,7.39,0.0,1.0,250,,1,1,,0.0,,,female,real,9
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4002,"one knee bent, middle",1,1,6.32,6.32,0.0,1.0,252,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4002,"one knee bent, middle",1,1,6.88,6.88,0.0,1.0,252,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4001,"right side, middle",1,1,7.26,7.26,0.0,1.0,250,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4002,"one knee bent, middle",1,1,5.34,5.34,0.0,1.0,252,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4004,"on the back, lower legs",1,1,4.25,4.25,0.0,1.0,171,,1,1,,0.0,,,female,real,5
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4005,"arms apart, lower legs",1,1,5.43,5.43,0.0,1.0,170,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4005,"arms apart, lower legs",1,1,5.2,5.2,0.0,1.0,170,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4005,"arms apart, lower legs",1,1,5.19,5.19,0.0,1.0,170,,1,1,,0.0,,,male,real,6
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4007,"left side, lower legs",1,1,4.81,4.81,0.0,0.9929,173,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4007,"left side, lower legs",1,1,4.75,4.75,0.0,0.9867,173,,1,1,,0.0,,,male,real,5
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4009,"one knee bent, lower legs",1,1,4.7,4.7,0.0,1.0,168,,1,1,,0.0,,,male,real,5
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4009,"one knee bent, lower legs",1,1,4.92,4.92,0.0,1.0,168,,1,1,,0.0,,,male,real,6
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4007,"left side, lower legs",1,1,4.68,4.68,0.0,0.9903,173,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4009,"one knee bent, lower legs",1,1,4.73,4.73,0.0,1.0,168,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4010,"curled up, lower legs",1,1,5.37,5.37,0.0,1.0,176,,1,1,,0.0,,,male,real,6
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4010,"curled up, lower legs",1,1,5.03,5.03,0.0,1.0,176,,1,1,,0.0,,,male,real,5
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4010,"curled up, lower legs",1,1,5.66,5.66,0.0,1.0,176,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4012,"arms apart, chest",0,0,7.0,7.0,0.0,0.8859,263,,1,0,,0.0,,,male,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4012,"arms apart, chest",0,0,6.96,6.96,0.0,0.8867,263,,1,0,,0.0,,,male,real,7
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4012,"arms apart, chest",1,1,5.18,5.18,0.0,0.9175,263,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4013,"knees bent, chest",1,1,6.57,6.57,0.0,0.9293,267,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4013,"knees bent, chest",1,1,6.44,6.44,0.0,0.9321,267,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4013,"knees bent, chest",1,1,6.58,6.58,0.0,0.9312,267,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4014,"left side, chest",0,0,5.49,5.49,0.0,0.7993,261,,1,0,,0.0,,,female,real,9
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4014,"left side, chest",0,0,5.09,5.09,0.0,0.8159,261,,1,0,,0.0,,,female,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4014,"left side, chest",0,0,5.15,5.15,0.0,0.8126,261,,1,0,,0.0,,,female,real,10
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4015,"right side, chest",0,0,6.73,6.73,0.0,0.8609,273,,1,0,,0.0,,,male,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4015,"right side, chest",0,0,6.69,6.69,0.0,0.8912,271,,1,0,,0.0,,,male,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4015,"right side, chest",0,0,6.69,6.69,0.0,0.8972,271,,1,0,,0.0,,,male,real,10
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4017,"curled up, chest",1,1,5.65,5.65,0.0,0.9515,271,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4017,"curled up, chest",1,1,5.34,5.34,0.0,0.9751,271,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4017,"curled up, chest",1,1,5.32,5.32,0.0,0.9778,271,,1,1,,0.0,,,female,real,11
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4018,"on the back, middle",1,1,7.56,7.56,0.0,1.0,255,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4018,"on the back, middle",1,1,7.44,7.44,0.0,1.0,255,,1,1,,0.0,,,female,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4020,"knees bent, middle",1,1,7.75,7.75,0.0,1.0,243,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4020,"knees bent, middle",1,1,9.13,9.13,0.0,1.0,243,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4018,"on the back, middle",1,1,7.38,7.38,0.0,1.0,255,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=118|slow=0.127|dead=2.56,4020,"knees bent, middle",1,1,7.44,7.44,0.0,1.0,243,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4024,"curled up, middle",1,1,6.72,6.72,0.0,1.0,252,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4024,"curled up, middle",1,1,6.78,6.78,0.0,1.0,252,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4022,"right side, middle",1,1,7.58,7.58,0.0,1.0,250,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4022,"right side, middle",1,1,8.08,8.08,0.0,1.0,250,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4023,"one knee bent, middle",1,1,7.85,7.85,0.0,1.0,248,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4023,"one knee bent, middle",1,1,7.36,7.36,0.0,1.0,248,,1,1,,0.0,,,male,real,12
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4021,"left side, middle",1,1,7.97,7.97,0.0,1.0,252,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4021,"left side, middle",1,1,8.69,8.69,0.0,1.0,252,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4025,"on the back, lower legs",1,1,4.28,4.28,0.0,1.0,165,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4025,"on the back, lower legs",1,1,4.77,4.77,0.0,1.0,165,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4026,"arms apart, lower legs",1,1,4.44,4.44,0.0,1.0,175,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4026,"arms apart, lower legs",1,1,4.48,4.48,0.0,1.0,175,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4027,"knees bent, lower legs",1,1,3.99,3.99,0.0,1.0,167,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4027,"knees bent, lower legs",1,1,4.58,4.58,0.0,1.0,167,,1,1,,0.0,,,female,real,7
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4028,"left side, lower legs",1,1,5.35,5.35,0.0,1.0,172,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4028,"left side, lower legs",1,1,4.5,4.5,0.0,1.0,172,,1,1,,0.0,,,male,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4029,"right side, lower legs",1,1,6.74,6.74,0.0,1.0,188,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4029,"right side, lower legs",1,1,7.2,7.2,0.0,1.0,188,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4030,"one knee bent, lower legs",1,1,5.86,5.86,0.0,0.9011,159,,1,1,,0.0,,,male,real,7
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4030,"one knee bent, lower legs",1,1,5.18,5.18,0.0,0.9279,159,,1,1,,0.0,,,male,real,6
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4031,"curled up, lower legs",1,1,5.19,5.19,0.0,1.0,189,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4031,"curled up, lower legs",1,1,5.72,5.72,0.0,1.0,189,,1,1,,0.0,,,female,real,8
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4032,"on the back, chest",1,1,4.59,4.59,0.0,0.9828,267,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4032,"on the back, chest",1,1,4.52,4.52,0.0,0.9931,267,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4034,"knees bent, chest",1,1,5.1,5.1,0.0,0.9591,264,,1,1,,0.0,,,female,real,9
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4034,"knees bent, chest",1,1,5.86,5.86,0.0,0.958,264,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4033,"arms apart, chest",1,1,7.15,7.15,0.0,0.9341,264,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4033,"arms apart, chest",1,1,6.89,6.89,0.0,0.9332,264,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4035,"left side, chest",1,1,7.79,7.79,0.0,0.9274,261,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4035,"left side, chest",1,1,7.92,7.92,0.0,0.9219,260,,1,1,,0.0,,,male,real,9
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4036,"right side, chest",1,1,6.72,6.72,0.0,0.9029,265,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4036,"right side, chest",1,1,6.12,6.12,0.0,0.9029,265,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4037,"one knee bent, chest",1,1,4.04,4.04,0.0,0.9858,269,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4037,"one knee bent, chest",1,1,3.96,3.96,0.0,0.9858,269,,1,1,,0.0,,,female,real,10
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4038,"curled up, chest",1,1,6.65,6.65,0.0,0.9513,270,,1,1,,0.0,,,male,real,10
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4038,"curled up, chest",1,1,6.11,6.11,0.0,0.9466,270,,1,1,,0.0,,,male,real,11
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4039,"on the back, middle",1,1,5.88,5.88,0.0,1.0,243,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4039,"on the back, middle",1,1,6.12,6.12,0.0,1.0,243,,1,1,,0.0,,,male,real,13
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4040,"arms apart, middle",1,1,7.0,7.0,0.0,1.0,246,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4040,"arms apart, middle",1,1,7.19,7.19,0.0,1.0,246,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=517|slow=0.818|dead=1.66,4041,"knees bent, middle",1,1,5.6,5.6,0.0,1.0,249,,1,1,,0.0,,,female,real,12
+towel,gives way|stiff=261|slow=0.254|dead=2.74,4041,"knees bent, middle",1,1,5.64,5.64,0.0,1.0,249,,1,1,,0.0,,,female,real,13

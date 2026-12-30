@@ -1,0 +1,281 @@
+robot,cond,person,gender,kind,hand_up_mm,joint,joint_deg,target_minus_start_deg,overlap_mm,between,servo,gravity,constraint,spring,others_deg,cloth_n,robot_n,chest_arm_end_n
+Panda,nominal,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,nominal,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Panda,nominal,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Panda,nominal,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.02,0.0,0.0
+Panda,nominal,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,nominal,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,nominal,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Jaco,nominal,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,nominal,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,nominal,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Panda,small,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,small,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,small,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,small,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,small,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,small,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,small,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.03,0.0,0.0
+Panda,small,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,small,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,small,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.04,0.0,0.0
+Jaco,small,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Jaco,small,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Panda,large,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,large,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,large,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,large,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,large,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Panda,large,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,large,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.04,0.0,0.0
+Panda,large,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,large,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,large,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,large,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,large,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,large,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,large,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,large,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,large,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,large,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.03,0.0,0.0
+Jaco,large,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Jaco,large,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,large,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,posture+,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Panda,posture+,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,posture+,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,posture+,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture+,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Panda,posture-,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446012,female,limits,2.8,j_left_pecs_y,-0.46,0.0,-3.3,left_forearm+wheelchair,0.0,1.2,-3.7,0.0,0.03,0.0,0.0,0.0
+Panda,posture-,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Panda,posture-,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.1,0.1,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,posture-,446017,female,limits,0.2,j_left_shoulder_z,0.04,0.0,-0.3,left_forearm+wheelchair,0.0,-0.1,0.2,0.0,0.02,0.03,0.0,0.0
+Jaco,posture-,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,elbow bends mid-pull,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Panda,elbow bends mid-pull,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Panda,elbow bends mid-pull,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.02,0.0,0.0
+Panda,elbow bends mid-pull,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,elbow bends mid-pull,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,elbow bends mid-pull,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Jaco,elbow bends mid-pull,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,elbow bends mid-pull,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,elbow bends mid-pull,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Panda,1.1 times thicker,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.1 times thicker,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,1.1 times thicker,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,1.1 times thicker,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Panda,1.1 times thicker,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.1 times thicker,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Panda,1.1 times thicker,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.02,0.0,0.0
+Panda,1.1 times thicker,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.03,0.0,0.0
+Panda,1.1 times thicker,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.01,0.0,0.0
+Panda,1.1 times thicker,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,1.1 times thicker,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.02,0.0,0.0
+Jaco,1.1 times thicker,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,1.1 times thicker,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,1.1 times thicker,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.2,0.2,0.0,0.0,0.0,0.0,0.0
+Jaco,1.1 times thicker,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Panda,1.2 times thicker,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.06,0.0,0.0
+Panda,1.2 times thicker,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.2 times thicker,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Panda,1.2 times thicker,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,1.2 times thicker,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Jaco,1.2 times thicker,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Jaco,1.2 times thicker,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Jaco,1.2 times thicker,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.02,0.0,0.0
+Jaco,1.2 times thicker,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,1.2 times thicker,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,1.2 times thicker,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.2 times thicker,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.2 times thicker,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.05,0.0,0.0
+Jaco,1.2 times thicker,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,1.3 times thicker,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,1.3 times thicker,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.06,0.0,0.0
+Panda,1.3 times thicker,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446016,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.0,0.0,0.0
+Panda,1.3 times thicker,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Jaco,1.3 times thicker,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.3 times thicker,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,1.3 times thicker,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Jaco,1.3 times thicker,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.01,0.0,0.0
+Jaco,1.3 times thicker,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,1.3 times thicker,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.02,0.0,0.0
+Jaco,1.3 times thicker,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.05,0.0,0.0
+Jaco,1.3 times thicker,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.3 times thicker,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.3,0.3,0.0,0.0,0.07,0.0,0.0
+Jaco,1.3 times thicker,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.01,0.0,0.0
+Panda,1.4 times thicker,446000,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.01,0.0,0.0
+Panda,1.4 times thicker,446002,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.4 times thicker,446004,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.4 times thicker,446006,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Panda,1.4 times thicker,446008,male,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Panda,1.4 times thicker,446010,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Panda,1.4 times thicker,446012,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.12,0.0,0.0
+Panda,1.4 times thicker,446014,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.04,0.0,0.0
+Panda,1.4 times thicker,446016,female,weakness,-15.2,j_left_pecs_y,2.3,0.0,,,0.0,2.8,-2.5,0.0,0.01,0.0,0.0,1.9
+Panda,1.4 times thicker,446018,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.01,0.0,0.0
+Jaco,1.4 times thicker,446001,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446003,female,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446005,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446007,female,weakness,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446009,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446011,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.01,0.0,0.0
+Jaco,1.4 times thicker,446013,male,tremor,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446015,male,none,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Jaco,1.4 times thicker,446017,female,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.4,0.4,0.0,0.0,0.09,0.0,0.0
+Jaco,1.4 times thicker,446019,male,limits,-0.0,j_left_shoulder_z,-0.0,0.0,,,0.0,-0.5,0.5,0.0,0.0,0.0,0.0,0.0
+Panda,1.5 times thicker,446000,male,none,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.01,0.0,97.2
+Panda,1.5 times thicker,446002,female,limits,14.3,j_left_pecs_y,-2.08,0.0,-4.1,chest+left_upperarm,0.0,3.3,-34.6,0.0,0.0,0.0,0.0,102.2
+Panda,1.5 times thicker,446004,female,weakness,14.3,j_left_pecs_y,-2.09,0.0,-4.1,chest+left_upperarm,0.0,3.3,-25.3,0.0,0.01,0.0,0.0,61.7
+Panda,1.5 times thicker,446006,female,none,14.3,j_left_pecs_y,-2.08,0.0,-4.1,chest+left_upperarm,0.0,3.3,-34.6,0.0,0.0,0.0,0.0,102.2
+Panda,1.5 times thicker,446008,male,weakness,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.1,0.0,0.01,0.0,0.0,96.8
+Panda,1.5 times thicker,446010,male,tremor,22.2,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.0,0.1,0.0,97.5
+Panda,1.5 times thicker,446012,female,limits,17.1,j_left_pecs_y,-2.08,0.0,-4.1,chest+left_upperarm,0.0,3.5,-33.7,0.0,0.0,0.02,0.0,103.5
+Panda,1.5 times thicker,446014,male,limits,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.0,0.0,97.2
+Panda,1.5 times thicker,446016,female,weakness,14.3,j_left_pecs_y,-2.09,0.0,-4.1,chest+left_upperarm,0.0,3.3,-22.9,0.0,0.02,0.0,0.0,52.7
+Panda,1.5 times thicker,446018,male,none,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.01,0.0,97.1
+Jaco,1.5 times thicker,446001,male,limits,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.0,0.0,97.2
+Jaco,1.5 times thicker,446003,female,none,14.3,j_left_pecs_y,-2.08,0.0,-4.1,chest+left_upperarm,0.0,3.3,-34.6,0.0,0.0,0.0,0.0,102.2
+Jaco,1.5 times thicker,446005,male,limits,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.0,0.0,97.2
+Jaco,1.5 times thicker,446007,female,weakness,14.4,j_left_pecs_y,-2.09,0.0,-4.1,chest+left_upperarm,0.0,3.3,-26.9,0.0,0.01,0.0,0.0,68.4
+Jaco,1.5 times thicker,446009,male,tremor,22.2,j_left_pecs_y,-2.92,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.0,0.0,0.0,97.6
+Jaco,1.5 times thicker,446011,male,limits,22.2,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.03,0.0,97.2
+Jaco,1.5 times thicker,446013,male,tremor,22.2,j_left_pecs_y,-2.92,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.0,0.0,0.0,97.6
+Jaco,1.5 times thicker,446015,male,none,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.0,0.0,97.2
+Jaco,1.5 times thicker,446017,female,limits,16.3,j_left_pecs_y,-2.08,0.0,-4.1,chest+left_upperarm,0.0,3.4,-34.0,0.0,0.0,0.01,0.0,103.1
+Jaco,1.5 times thicker,446019,male,limits,22.1,j_left_pecs_y,-2.93,0.0,-6.7,chest+left_upperarm,0.0,4.6,-55.2,0.0,0.01,0.0,0.0,97.2
+Panda,1.6 times thicker,446000,male,none,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Panda,1.6 times thicker,446002,female,limits,46.1,j_left_pecs_y,-6.47,0.0,-12.6,chest+left_upperarm,0.0,3.9,-78.9,0.0,0.08,0.0,0.0,108.1
+Panda,1.6 times thicker,446004,female,weakness,45.8,j_left_pecs_y,-6.48,0.0,-12.6,chest+left_upperarm,0.0,3.9,-66.4,0.0,0.13,0.03,0.0,65.4
+Panda,1.6 times thicker,446006,female,none,46.1,j_left_pecs_y,-6.47,0.0,-12.6,chest+left_upperarm,0.0,3.9,-78.9,0.0,0.08,0.0,0.0,108.1
+Panda,1.6 times thicker,446008,male,weakness,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.5,0.0,0.1,0.0,0.0,100.8
+Panda,1.6 times thicker,446010,male,tremor,51.3,j_left_pecs_y,-6.52,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.0,0.0,0.0,105.4
+Panda,1.6 times thicker,446012,female,limits,55.2,j_left_pecs_y,-6.47,0.0,-12.6,chest+left_upperarm,0.0,4.0,-78.5,0.0,0.09,0.0,0.0,109.4
+Panda,1.6 times thicker,446014,male,limits,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Panda,1.6 times thicker,446016,female,weakness,45.7,j_left_pecs_y,-6.48,0.0,-12.6,chest+left_upperarm,0.0,3.9,-63.6,0.0,0.16,0.0,0.0,55.2
+Panda,1.6 times thicker,446018,male,none,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Jaco,1.6 times thicker,446001,male,limits,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Jaco,1.6 times thicker,446003,female,none,46.1,j_left_pecs_y,-6.47,0.0,-12.6,chest+left_upperarm,0.0,3.9,-78.9,0.0,0.08,0.0,0.0,108.1
+Jaco,1.6 times thicker,446005,male,limits,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Jaco,1.6 times thicker,446007,female,weakness,45.9,j_left_pecs_y,-6.48,0.0,-12.6,chest+left_upperarm,0.0,3.9,-68.5,0.0,0.12,0.0,0.0,72.4
+Jaco,1.6 times thicker,446009,male,tremor,51.3,j_left_pecs_y,-6.52,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.0,0.0,0.0,105.4
+Jaco,1.6 times thicker,446011,male,limits,51.0,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.3
+Jaco,1.6 times thicker,446013,male,tremor,51.3,j_left_pecs_y,-6.52,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.0,0.0,0.0,105.4
+Jaco,1.6 times thicker,446015,male,none,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Jaco,1.6 times thicker,446017,female,limits,52.5,j_left_pecs_y,-6.47,0.0,-12.6,chest+left_upperarm,0.0,4.0,-78.5,0.0,0.09,0.0,0.0,109.0
+Jaco,1.6 times thicker,446019,male,limits,50.8,j_left_pecs_y,-6.53,0.0,-14.9,chest+left_upperarm,0.0,5.4,-114.7,0.0,0.1,0.0,0.0,101.2
+Panda,1.8 times thicker,446000,male,none,99.8,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,1.29,0.0,18.34,188.9
+Panda,1.8 times thicker,446002,female,limits,114.4,j_left_pecs_y,-15.33,0.0,-29.4,chest+left_upperarm,0.0,5.1,-222.4,0.0,0.54,0.0,0.0,107.4
+Panda,1.8 times thicker,446004,female,weakness,90.8,j_left_pecs_y,-15.32,0.0,-29.4,chest+left_upperarm,0.0,5.1,-209.5,0.0,3.96,0.0,0.0,69.7
+Panda,1.8 times thicker,446006,female,none,114.3,j_left_pecs_y,-15.33,0.0,-29.4,chest+left_upperarm,0.0,5.1,-222.4,0.0,0.49,0.0,0.0,108.1
+Panda,1.8 times thicker,446008,male,weakness,61.5,j_left_pecs_y,-13.63,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.1,0.0,3.73,0.0,18.41,181.8
+Panda,1.8 times thicker,446010,male,tremor,114.1,j_left_pecs_y,-13.62,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,0.0,0.0,0.0,124.0
+Panda,1.8 times thicker,446012,female,limits,95.4,j_left_pecs_y,-15.31,0.0,-29.4,chest+left_upperarm,0.0,5.3,-223.8,0.0,8.37,0.01,19.71,186.0
+Panda,1.8 times thicker,446014,male,limits,106.9,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,0.79,0.0,18.25,188.0
+Panda,1.8 times thicker,446016,female,weakness,94.8,j_left_pecs_y,-15.33,0.0,-29.4,chest+left_upperarm,0.0,5.1,-206.7,0.0,4.04,0.01,0.0,53.7
+Panda,1.8 times thicker,446018,male,none,107.2,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,0.67,2.72,17.59,184.3
+Jaco,1.8 times thicker,446001,male,limits,83.6,j_left_pecs_y,-13.62,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,2.0,0.0,18.65,187.0
+Jaco,1.8 times thicker,446003,female,none,104.5,j_left_pecs_y,-15.3,0.0,-29.4,chest+left_upperarm,0.0,5.1,-222.4,0.0,2.4,0.0,22.22,204.2
+Jaco,1.8 times thicker,446005,male,limits,62.0,j_left_pecs_y,-13.63,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,3.84,0.0,19.36,178.5
+Jaco,1.8 times thicker,446007,female,weakness,106.6,j_left_pecs_y,-15.34,0.0,-29.4,chest+left_upperarm,0.0,5.1,-211.6,0.0,1.67,0.0,0.0,63.9
+Jaco,1.8 times thicker,446009,male,tremor,79.3,j_left_pecs_y,-13.62,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,2.96,0.0,19.83,195.9
+Jaco,1.8 times thicker,446011,male,limits,68.5,j_left_pecs_y,-13.63,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.2,0.0,3.23,0.0,18.28,184.3
+Jaco,1.8 times thicker,446013,male,tremor,112.9,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,0.09,0.0,22.21,194.5
+Jaco,1.8 times thicker,446015,male,none,90.4,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,2.03,0.0,20.17,184.3
+Jaco,1.8 times thicker,446017,female,limits,131.8,j_left_pecs_y,-15.33,0.0,-29.4,chest+left_upperarm,0.0,5.3,-222.9,0.0,0.46,0.0,0.0,110.1
+Jaco,1.8 times thicker,446019,male,limits,90.6,j_left_pecs_y,-13.61,0.0,-31.0,chest+left_upperarm,0.0,7.1,-320.3,0.0,2.0,7.85,15.86,185.4
+Panda,2 times thicker,446000,male,none,88.5,j_left_pecs_y,-20.98,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,10.02,0.0,22.86,266.8
+Panda,2 times thicker,446002,female,limits,133.8,j_left_pecs_y,-23.68,0.0,-45.8,chest+left_upperarm,0.0,6.6,-490.6,0.0,14.23,0.0,0.0,10595.8
+Panda,2 times thicker,446004,female,weakness,164.9,j_left_pecs_y,-24.45,0.0,-45.8,chest+left_upperarm,0.0,6.6,-477.6,0.0,3.94,0.0,10.08,167.5
+Panda,2 times thicker,446006,female,none,115.5,j_left_pecs_y,-24.47,0.0,-45.8,chest+left_upperarm,0.0,6.6,-490.6,0.0,8.07,0.0,20.76,245.1
+Panda,2 times thicker,446008,male,weakness,75.1,j_left_pecs_y,-21.08,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.0,0.0,10.02,0.0,23.8,270.7
+Panda,2 times thicker,446010,male,tremor,108.6,j_left_pecs_y,-20.79,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,6.82,0.0,17.25,215.9
+Panda,2 times thicker,446012,female,limits,89.2,j_left_pecs_y,-20.88,0.0,-45.8,chest+left_upperarm,0.0,6.8,-494.7,0.0,14.6,0.0,0.0,45932.3
+Panda,2 times thicker,446014,male,limits,97.6,j_left_pecs_y,-20.92,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,7.55,0.0,27.11,238.0
+Panda,2 times thicker,446016,female,weakness,123.3,j_left_pecs_y,-24.46,0.0,-45.8,chest+left_upperarm,0.0,6.6,-473.2,0.0,7.85,0.02,4.5,143.6
+Panda,2 times thicker,446018,male,none,96.4,j_left_pecs_y,-20.89,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,8.87,0.12,16.89,208.4
+Jaco,2 times thicker,446001,male,limits,92.6,j_left_pecs_y,-20.92,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,7.69,0.0,25.17,291.8
+Jaco,2 times thicker,446003,female,none,143.7,j_left_pecs_y,-24.45,0.0,-45.8,chest+left_upperarm,0.0,6.6,-490.6,0.0,10.23,0.0,20.38,207.7
+Jaco,2 times thicker,446005,male,limits,95.7,j_left_pecs_y,-20.91,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,7.59,0.0,24.1,275.6
+Jaco,2 times thicker,446007,female,weakness,111.9,j_left_pecs_y,-24.46,0.0,-45.8,chest+left_upperarm,0.0,6.6,-479.7,0.0,9.37,0.0,9.38,174.1
+Jaco,2 times thicker,446009,male,tremor,148.1,j_left_pecs_y,-20.72,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,4.32,0.0,19.94,220.7
+Jaco,2 times thicker,446011,male,limits,88.3,j_left_pecs_y,-20.99,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,8.11,0.17,20.58,310.1
+Jaco,2 times thicker,446013,male,tremor,132.7,j_left_pecs_y,-20.73,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,4.76,0.0,22.9,214.9
+Jaco,2 times thicker,446015,male,none,82.4,j_left_pecs_y,-20.92,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,9.52,0.0,19.23,223.6
+Jaco,2 times thicker,446017,female,limits,101.0,j_left_pecs_y,-21.48,0.0,-45.8,chest+left_upperarm,0.0,6.8,-521.8,0.0,17.13,0.0,0.0,37786.2
+Jaco,2 times thicker,446019,male,limits,89.2,j_left_pecs_y,-21.03,0.0,-46.6,chest+left_upperarm,0.0,9.2,-710.1,0.0,9.03,9.36,25.32,307.6

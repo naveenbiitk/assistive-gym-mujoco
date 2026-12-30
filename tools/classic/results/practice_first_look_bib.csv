@@ -1,0 +1,37 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+bib,nothing,2002,leaning right,0,0,8.71,8.71,0.0,0.0,0,,1,,0.0,0.1525,,,female,real,11
+bib,fixed,2002,leaning right,1,1,3.55,3.55,0.0,1.0,135,,1,,0.75,0.0,,,female,real,10
+bib,follows,2002,leaning right,1,1,4.14,4.14,0.0,1.0,140,,1,,0.44,0.0,,,female,real,15
+bib,gives way,2002,leaning right,1,1,4.32,4.32,0.0,1.0,138,,1,,0.43,0.0,,,female,real,14
+bib,script,2002,leaning right,1,1,3.48,3.48,0.0,1.0,138,,1,,0.42,0.0,,,female,real,13
+bib,ideal,2002,leaning right,1,1,4.37,4.37,0.0,1.0,130,,1,,0.49,0.0,,,female,real,10
+bib,nothing,2003,head down,0,0,6.04,6.04,0.0,0.0,0,,1,,0.0,0.0,,,male,real,14
+bib,fixed,2003,head down,0,0,15.14,15.14,0.0,0.0,193,,1,,0.22,0.0,,,male,real,17
+bib,follows,2003,head down,1,1,3.55,3.55,0.0,1.0,130,,1,,0.51,0.0,,,male,real,9
+bib,gives way,2003,head down,1,1,4.23,4.23,0.0,1.0,129,,1,,0.94,0.0,,,male,real,13
+bib,script,2003,head down,1,1,3.18,3.18,0.0,1.0,131,,1,,0.39,0.0,,,male,real,13
+bib,ideal,2003,head down,1,1,4.49,4.49,0.0,1.0,123,,1,,0.2,0.0,,,male,real,11
+bib,nothing,2000,leaning back,0,0,9.54,9.54,0.0,0.0,0,,1,,0.0,0.0,,,male,real,12
+bib,fixed,2000,leaning back,0,1,30.95,21.87,9.07,1.0,139,,1,,14.35,0.0,,,male,real,14
+bib,follows,2000,leaning back,1,1,4.5,4.5,0.0,1.0,139,,1,,1.16,0.0,,,male,real,13
+bib,gives way,2000,leaning back,1,1,4.66,4.66,0.0,1.0,139,,1,,1.28,0.0,,,male,real,15
+bib,script,2000,leaning back,1,1,4.22,4.22,0.0,1.0,137,,1,,1.02,0.0,,,male,real,12
+bib,ideal,2000,leaning back,1,1,4.12,4.12,0.0,1.0,131,,1,,0.59,0.0,,,male,real,12
+bib,nothing,2001,leaning left,0,0,7.13,7.13,0.0,0.0,0,,1,,0.0,0.1667,,,female,real,11
+bib,fixed,2001,leaning left,1,1,3.14,3.14,0.0,1.0,136,,1,,0.66,0.0,,,female,real,14
+bib,follows,2001,leaning left,0,0,5.89,5.89,0.0,0.0455,196,,1,,0.44,0.0,,,female,real,22
+bib,gives way,2001,leaning left,0,0,5.69,5.69,0.0,0.0,194,,1,,0.42,0.0,,,female,real,20
+bib,script,2001,leaning left,1,1,5.59,5.59,0.0,1.0,143,,1,,0.69,0.0,,,female,real,14
+bib,ideal,2001,leaning left,1,1,4.27,4.27,0.0,1.0,130,,1,,0.38,0.0,,,female,real,11
+bib,nothing,2004,upright,0,0,6.48,6.48,0.0,0.0,0,,1,,0.0,0.0,,,female,real,11
+bib,fixed,2004,upright,1,1,2.79,2.79,0.0,1.0,135,,1,,0.29,0.0,,,female,real,9
+bib,follows,2004,upright,1,1,6.33,6.33,0.0,1.0,137,,1,,0.44,0.0,,,female,real,13
+bib,gives way,2004,upright,1,1,6.13,6.13,0.0,1.0,136,,1,,0.5,0.0,,,female,real,11
+bib,script,2004,upright,1,1,7.12,7.12,0.0,1.0,138,,1,,0.45,0.0,,,female,real,9
+bib,ideal,2004,upright,1,1,4.53,4.53,0.0,1.0,128,,1,,0.5,0.0,,,female,real,10
+bib,nothing,2005,leaning forward,0,0,7.76,7.76,0.0,0.0,0,,1,,0.0,0.0,,,female,real,9
+bib,fixed,2005,leaning forward,1,1,3.88,3.88,0.0,1.0,136,,1,,0.65,0.0,,,female,real,14
+bib,follows,2005,leaning forward,1,1,5.78,5.78,0.0,1.0,130,,1,,0.18,0.0,,,female,real,12
+bib,gives way,2005,leaning forward,1,1,6.35,6.35,0.0,1.0,127,,1,,0.26,0.0,,,female,real,10
+bib,script,2005,leaning forward,1,1,7.34,7.34,0.0,1.0,130,,1,,0.0,0.0,,,female,real,12
+bib,ideal,2005,leaning forward,1,1,8.85,8.85,0.0,1.0,122,,1,,0.5,0.0,,,female,real,9

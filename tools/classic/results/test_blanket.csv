@@ -1,0 +1,601 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+blanket,nothing,510002,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,13
+blanket,fixed,510002,left side,1,1,8.8,8.8,0.0,0.9407,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510002,left side,1,1,9.85,9.85,0.0,0.954,175,,1,1,,0.0,,,female,real,22
+blanket,gives way,510002,left side,1,1,8.91,8.91,0.0,0.9441,175,,1,1,,0.0,,,female,real,21
+blanket,script,510002,left side,1,1,9.48,9.48,0.0,0.9734,265,,1,1,,0.0,,,female,real,31
+blanket,ideal,510002,left side,1,1,9.23,9.23,0.0,0.9728,248,,1,1,,0.0,,,female,real,13
+blanket,nothing,510000,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,20
+blanket,fixed,510000,arms apart,1,1,9.95,9.95,0.0,0.9619,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510000,arms apart,1,1,8.47,8.47,0.0,0.9982,177,,1,1,,0.0045,,,female,real,20
+blanket,gives way,510000,arms apart,1,1,8.66,8.66,0.0,0.9982,177,,1,1,,0.0045,,,female,real,21
+blanket,script,510000,arms apart,1,1,8.31,8.31,0.0,0.9707,242,,1,1,,0.0,,,female,real,27
+blanket,ideal,510000,arms apart,1,1,7.47,7.47,0.0,0.9756,239,,1,1,,0.0,,,female,real,17
+blanket,nothing,510001,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510001,knees bent,1,1,9.09,9.09,0.0,0.9862,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510001,knees bent,1,1,9.57,9.57,0.0,0.9871,177,,1,1,,0.0,,,female,real,20
+blanket,gives way,510001,knees bent,1,1,9.08,9.08,0.0,0.9857,177,,1,1,,0.0,,,female,real,21
+blanket,script,510001,knees bent,1,1,7.62,7.62,0.0,0.9938,256,,1,1,,0.0,,,female,real,28
+blanket,ideal,510001,knees bent,1,1,7.62,7.62,0.0,0.9928,244,,1,1,,0.0,,,female,real,19
+blanket,nothing,510003,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,13
+blanket,fixed,510003,right side,0,1,10.95,10.95,0.0,0.9472,171,,1,1,,0.0,,,male,real,22
+blanket,follows,510003,right side,0,1,10.04,10.04,0.0,0.9607,177,,1,1,,0.0,,,male,real,22
+blanket,gives way,510003,right side,1,1,9.86,9.86,0.0,0.9544,176,,1,1,,0.0,,,male,real,21
+blanket,script,510003,right side,1,1,8.93,8.93,0.0,0.9717,258,,1,1,,0.0,,,male,real,31
+blanket,ideal,510003,right side,1,1,9.0,9.0,0.0,0.9609,245,,1,1,,0.0,,,male,real,20
+blanket,nothing,510005,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510005,curled up,0,0,18.69,18.69,0.0,0.0,0,"stopped: stuck, cloth 19 N, robot on the bed 172 N",1,0,,0.0,,,male,real,15
+blanket,follows,510005,curled up,0,0,17.67,17.67,0.0,0.0,0,"stopped: stuck, cloth 18 N, robot on the bed 183 N",1,0,,0.0,,,male,real,13
+blanket,gives way,510005,curled up,0,0,17.36,17.36,0.0,0.0,0,"stopped: stuck, cloth 17 N, robot on the bed 172 N",1,0,,0.0,,,male,real,16
+blanket,script,510005,curled up,0,0,15.75,15.75,0.0,0.0,0,"stopped: stuck, cloth 16 N, robot on the bed 171 N",1,0,,0.0,,,male,real,23
+blanket,ideal,510005,curled up,0,0,61.25,61.25,0.0,0.0,0,"stopped: stuck, cloth 61 N, robot on the bed 0 N",1,0,,0.0,,,male,real,17
+blanket,nothing,510004,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510004,one knee bent,1,1,7.13,7.13,0.0,0.9982,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510004,one knee bent,1,1,8.36,8.36,0.0,0.979,177,,1,1,,0.0,,,female,real,22
+blanket,gives way,510004,one knee bent,1,1,9.23,9.23,0.0,0.9723,177,,1,1,,0.0,,,female,real,21
+blanket,script,510004,one knee bent,1,1,9.03,9.03,0.0,0.9721,259,,1,1,,0.0,,,female,real,30
+blanket,ideal,510004,one knee bent,1,1,7.73,7.73,0.0,0.9765,243,,1,1,,0.0,,,female,real,19
+blanket,nothing,510006,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510006,on the back,0,1,10.8,10.8,0.0,0.9972,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510006,on the back,0,1,10.84,10.84,0.0,0.9946,177,,1,1,,0.0,,,male,real,18
+blanket,gives way,510006,on the back,0,1,11.48,11.48,0.0,0.9929,177,,1,1,,0.0,,,male,real,23
+blanket,script,510006,on the back,1,1,8.37,8.37,0.0,0.9994,253,,1,1,,0.0,,,male,real,28
+blanket,ideal,510006,on the back,1,1,8.84,8.84,0.0,0.9929,240,,1,1,,0.0,,,male,real,20
+blanket,nothing,510007,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510007,arms apart,0,0,9.78,9.78,0.0,1.0,171,,1,0,,0.1577,,,female,real,20
+blanket,follows,510007,arms apart,1,1,9.45,9.45,0.0,0.9863,177,,1,1,,0.0,,,female,real,20
+blanket,gives way,510007,arms apart,1,1,9.39,9.39,0.0,0.9787,176,,1,1,,0.0,,,female,real,20
+blanket,script,510007,arms apart,1,1,8.05,8.05,0.0,0.9635,245,,1,1,,0.0,,,female,real,28
+blanket,ideal,510007,arms apart,1,1,7.72,7.72,0.0,0.9766,235,,1,1,,0.0,,,female,real,19
+blanket,nothing,510008,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510008,knees bent,1,1,9.45,9.45,0.0,0.9977,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510008,knees bent,0,1,11.82,11.82,0.0,0.9956,177,,1,1,,0.0,,,male,real,21
+blanket,gives way,510008,knees bent,0,1,11.7,11.7,0.0,0.9945,176,,1,1,,0.0,,,male,real,21
+blanket,script,510008,knees bent,1,1,9.25,9.25,0.0,0.9915,241,,1,1,,0.0,,,male,real,25
+blanket,ideal,510008,knees bent,1,1,9.04,9.04,0.0,0.9884,239,,1,1,,0.0,,,male,real,20
+blanket,nothing,510009,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510009,left side,0,1,17.87,17.87,0.0,0.9581,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510009,left side,0,0,17.05,17.05,0.0,0.7149,179,,1,0,,0.0,,,male,real,17
+blanket,gives way,510009,left side,0,0,15.35,15.35,0.0,0.711,175,,1,0,,0.0,,,male,real,20
+blanket,script,510009,left side,0,0,19.4,19.4,0.0,0.0,0,"stopped: stuck, cloth 19 N, robot on the bed 165 N",1,0,,0.0,,,male,real,17
+blanket,ideal,510009,left side,0,0,35.54,35.54,0.0,1.0,270,,1,0,,0.6712,,,male,real,19
+blanket,nothing,510011,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,17
+blanket,fixed,510011,one knee bent,1,1,9.62,9.62,0.0,0.9996,171,,1,1,,0.0674,,,male,real,20
+blanket,follows,510011,one knee bent,0,1,12.8,12.8,0.0,0.979,175,,1,1,,0.0,,,male,real,21
+blanket,gives way,510011,one knee bent,0,1,13.4,13.4,0.0,0.9813,174,,1,1,,0.0,,,male,real,19
+blanket,script,510011,one knee bent,1,1,8.82,8.82,0.0,0.9669,236,,1,1,,0.0,,,male,real,25
+blanket,ideal,510011,one knee bent,0,1,10.04,10.04,0.0,0.9711,239,,1,1,,0.0,,,male,real,17
+blanket,nothing,510010,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510010,right side,1,1,9.48,9.48,0.0,0.979,171,,1,1,,0.0047,,,female,real,21
+blanket,follows,510010,right side,1,1,9.65,9.65,0.0,0.9224,176,,1,1,,0.0,,,female,real,21
+blanket,gives way,510010,right side,1,1,9.86,9.86,0.0,0.9236,176,,1,1,,0.0,,,female,real,22
+blanket,script,510010,right side,1,1,9.13,9.13,0.0,0.9659,263,,1,1,,0.0,,,female,real,30
+blanket,ideal,510010,right side,1,1,9.03,9.03,0.0,0.9523,248,,1,1,,0.0,,,female,real,16
+blanket,nothing,510012,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510012,curled up,0,0,7.57,7.57,0.0,0.8982,171,,1,0,,0.0,,,female,real,18
+blanket,follows,510012,curled up,1,1,7.01,7.01,0.0,0.9289,178,,1,1,,0.0,,,female,real,21
+blanket,gives way,510012,curled up,1,1,7.38,7.38,0.0,0.9155,178,,1,1,,0.0,,,female,real,22
+blanket,script,510012,curled up,1,1,7.23,7.23,0.0,0.99,266,,1,1,,0.0,,,female,real,23
+blanket,ideal,510012,curled up,1,1,7.32,7.32,0.0,0.9856,251,,1,1,,0.0,,,female,real,12
+blanket,nothing,510013,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,14
+blanket,fixed,510013,on the back,1,1,9.91,9.91,0.0,0.9903,171,,1,1,,0.0047,,,female,real,12
+blanket,follows,510013,on the back,0,1,10.52,10.52,0.0,0.9781,174,,1,1,,0.0,,,female,real,14
+blanket,gives way,510013,on the back,0,1,11.0,11.0,0.0,0.9766,174,,1,1,,0.0,,,female,real,22
+blanket,script,510013,on the back,1,1,7.83,7.83,0.0,0.9845,243,,1,1,,0.0,,,female,real,24
+blanket,ideal,510013,on the back,1,1,8.05,8.05,0.0,0.9821,238,,1,1,,0.0,,,female,real,20
+blanket,nothing,510014,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510014,arms apart,0,0,8.92,8.92,0.0,1.0,171,,1,0,,0.081,,,male,real,12
+blanket,follows,510014,arms apart,1,1,9.35,9.35,0.0,0.9664,172,,1,1,,0.0,,,male,real,20
+blanket,gives way,510014,arms apart,1,1,9.15,9.15,0.0,0.9719,172,,1,1,,0.0,,,male,real,19
+blanket,script,510014,arms apart,1,1,8.17,8.17,0.0,0.9742,242,,1,1,,0.0,,,male,real,27
+blanket,ideal,510014,arms apart,1,1,8.76,8.76,0.0,0.9708,236,,1,1,,0.0,,,male,real,20
+blanket,nothing,510015,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,11
+blanket,fixed,510015,knees bent,0,0,8.71,8.71,0.0,1.0,171,,1,0,,0.1005,,,female,real,20
+blanket,follows,510015,knees bent,1,1,9.95,9.95,0.0,0.9982,177,,1,1,,0.0183,,,female,real,21
+blanket,gives way,510015,knees bent,1,1,9.48,9.48,0.0,0.9985,177,,1,1,,0.0183,,,female,real,22
+blanket,script,510015,knees bent,1,1,7.08,7.08,0.0,0.9901,235,,1,1,,0.0,,,female,real,23
+blanket,ideal,510015,knees bent,1,1,6.68,6.68,0.0,0.9901,234,,1,1,,0.0,,,female,real,20
+blanket,nothing,510016,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510016,left side,1,1,8.19,8.19,0.0,0.99,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510016,left side,1,1,8.27,8.27,0.0,0.9659,175,,1,1,,0.0,,,female,real,18
+blanket,gives way,510016,left side,1,1,7.95,7.95,0.0,0.9556,175,,1,1,,0.0,,,female,real,21
+blanket,script,510016,left side,1,1,8.05,8.05,0.0,0.9728,260,,1,1,,0.0,,,female,real,30
+blanket,ideal,510016,left side,1,1,8.23,8.23,0.0,0.9696,240,,1,1,,0.0,,,female,real,21
+blanket,nothing,510019,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510019,curled up,0,1,10.79,10.79,0.0,0.9884,171,,1,1,,0.004,,,male,real,20
+blanket,follows,510019,curled up,0,1,11.49,11.49,0.0,0.9507,172,,1,1,,0.0,,,male,real,13
+blanket,gives way,510019,curled up,0,1,11.56,11.56,0.0,0.9386,171,,1,1,,0.0,,,male,real,21
+blanket,script,510019,curled up,0,0,20.16,20.16,0.0,0.0,0,"stopped: stuck, cloth 20 N, robot on the bed 154 N",1,0,,0.0,,,male,real,23
+blanket,ideal,510019,curled up,0,1,23.09,23.09,0.0,0.9924,248,,1,0,,0.004,,,male,real,18
+blanket,nothing,510018,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510018,one knee bent,0,0,7.85,7.85,0.0,1.0,171,,1,0,,0.1439,,,male,real,21
+blanket,follows,510018,one knee bent,1,1,9.77,9.77,0.0,0.9745,175,,1,1,,0.0,,,male,real,21
+blanket,gives way,510018,one knee bent,1,1,9.54,9.54,0.0,0.9781,174,,1,1,,0.0,,,male,real,21
+blanket,script,510018,one knee bent,1,1,8.11,8.11,0.0,0.9928,254,,1,1,,0.0,,,male,real,26
+blanket,ideal,510018,one knee bent,1,1,7.86,7.86,0.0,0.9819,236,,1,1,,0.0,,,male,real,13
+blanket,nothing,510017,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510017,right side,0,0,10.17,10.17,0.0,0.849,171,,1,0,,0.0,,,male,real,23
+blanket,follows,510017,right side,0,1,10.25,10.25,0.0,0.9804,181,,1,1,,0.0,,,male,real,22
+blanket,gives way,510017,right side,0,1,10.1,10.1,0.0,0.9766,180,,1,1,,0.0,,,male,real,23
+blanket,script,510017,right side,1,1,9.28,9.28,0.0,0.9876,268,,1,1,,0.0,,,male,real,30
+blanket,ideal,510017,right side,1,1,8.7,8.7,0.0,0.9838,253,,1,1,,0.0,,,male,real,24
+blanket,nothing,510020,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510020,on the back,0,1,11.18,11.18,0.0,0.9984,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510020,on the back,0,1,10.48,10.48,0.0,0.9992,181,,1,1,,0.0144,,,male,real,20
+blanket,gives way,510020,on the back,0,1,10.44,10.44,0.0,0.9992,180,,1,1,,0.0144,,,male,real,22
+blanket,script,510020,on the back,0,1,11.33,11.33,0.0,0.9917,257,,1,1,,0.0,,,male,real,29
+blanket,ideal,510020,on the back,1,1,9.06,9.06,0.0,0.9929,244,,1,1,,0.0,,,male,real,15
+blanket,nothing,510022,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510022,knees bent,1,1,9.01,9.01,0.0,0.9988,171,,1,1,,0.0108,,,male,real,18
+blanket,follows,510022,knees bent,0,1,11.17,11.17,0.0,0.984,175,,1,1,,0.0,,,male,real,21
+blanket,gives way,510022,knees bent,1,1,9.52,9.52,0.0,0.9908,174,,1,1,,0.0,,,male,real,21
+blanket,script,510022,knees bent,1,1,7.76,7.76,0.0,0.9938,247,,1,1,,0.0,,,male,real,23
+blanket,ideal,510022,knees bent,1,1,9.42,9.42,0.0,0.9869,239,,1,1,,0.0,,,male,real,19
+blanket,nothing,510021,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510021,arms apart,0,1,11.11,11.11,0.0,0.9844,171,,1,1,,0.029,,,male,real,17
+blanket,follows,510021,arms apart,0,1,11.42,11.42,0.0,0.9699,175,,1,1,,0.0,,,male,real,20
+blanket,gives way,510021,arms apart,0,1,10.56,10.56,0.0,0.9693,175,,1,1,,0.0,,,male,real,19
+blanket,script,510021,arms apart,1,1,8.66,8.66,0.0,0.9636,237,,1,1,,0.0,,,male,real,29
+blanket,ideal,510021,arms apart,1,1,8.1,8.1,0.0,0.9669,236,,1,1,,0.0,,,male,real,20
+blanket,nothing,510023,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510023,left side,1,1,8.58,8.58,0.0,0.9234,171,,1,1,,0.0,,,female,real,19
+blanket,follows,510023,left side,1,1,8.32,8.32,0.0,0.9366,178,,1,1,,0.0,,,female,real,23
+blanket,gives way,510023,left side,1,1,7.89,7.89,0.0,0.9217,178,,1,1,,0.0,,,female,real,23
+blanket,script,510023,left side,1,1,7.26,7.26,0.0,0.9802,268,,1,1,,0.0,,,female,real,31
+blanket,ideal,510023,left side,1,1,7.13,7.13,0.0,0.9632,250,,1,1,,0.0,,,female,real,19
+blanket,nothing,510024,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,13
+blanket,fixed,510024,right side,1,1,8.74,8.74,0.0,0.9621,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510024,right side,1,1,9.15,9.15,0.0,0.9501,178,,1,1,,0.0,,,female,real,22
+blanket,gives way,510024,right side,1,1,8.14,8.14,0.0,0.9364,177,,1,1,,0.0,,,female,real,14
+blanket,script,510024,right side,1,1,7.69,7.69,0.0,0.9771,263,,1,1,,0.0,,,female,real,26
+blanket,ideal,510024,right side,1,1,7.55,7.55,0.0,0.9703,248,,1,1,,0.0,,,female,real,21
+blanket,nothing,510025,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510025,one knee bent,1,1,9.79,9.79,0.0,0.992,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510025,one knee bent,0,1,11.47,11.47,0.0,0.9912,177,,1,1,,0.0,,,male,real,16
+blanket,gives way,510025,one knee bent,1,1,9.45,9.45,0.0,0.9828,177,,1,1,,0.0,,,male,real,18
+blanket,script,510025,one knee bent,1,1,9.96,9.96,0.0,0.9857,249,,1,1,,0.0,,,male,real,23
+blanket,ideal,510025,one knee bent,1,1,9.57,9.57,0.0,0.9772,241,,1,1,,0.0,,,male,real,20
+blanket,nothing,510027,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510027,on the back,0,0,12.03,12.03,0.0,1.0,171,,1,0,,0.1259,,,male,real,17
+blanket,follows,510027,on the back,0,1,11.25,11.25,0.0,0.9797,174,,1,1,,0.0,,,male,real,18
+blanket,gives way,510027,on the back,0,1,11.11,11.11,0.0,0.9791,174,,1,1,,0.0,,,male,real,15
+blanket,script,510027,on the back,0,1,10.51,10.51,0.0,0.9867,248,,1,1,,0.0,,,male,real,29
+blanket,ideal,510027,on the back,1,1,9.49,9.49,0.0,0.9855,238,,1,1,,0.0,,,male,real,20
+blanket,nothing,510026,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510026,curled up,1,1,8.36,8.36,0.0,0.9203,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510026,curled up,1,1,9.46,9.46,0.0,0.965,181,,1,1,,0.0,,,male,real,22
+blanket,gives way,510026,curled up,1,1,9.83,9.83,0.0,0.9551,181,,1,1,,0.0,,,male,real,23
+blanket,script,510026,curled up,1,1,8.4,8.4,0.0,0.9812,266,,1,1,,0.0,,,male,real,31
+blanket,ideal,510026,curled up,1,1,8.42,8.42,0.0,0.9746,249,,1,1,,0.0,,,male,real,20
+blanket,nothing,510028,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510028,arms apart,0,1,10.43,10.43,0.0,0.9478,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510028,arms apart,1,1,9.9,9.9,0.0,0.9963,177,,1,1,,0.0,,,male,real,20
+blanket,gives way,510028,arms apart,1,1,9.81,9.81,0.0,0.9963,176,,1,1,,0.0,,,male,real,21
+blanket,script,510028,arms apart,1,1,9.24,9.24,0.0,0.9884,256,,1,1,,0.0,,,male,real,28
+blanket,ideal,510028,arms apart,0,1,10.58,10.58,0.0,0.9437,245,,1,1,,0.0,,,male,real,19
+blanket,nothing,510029,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510029,knees bent,1,1,8.8,8.8,0.0,1.0,171,,1,1,,0.0179,,,male,real,20
+blanket,follows,510029,knees bent,1,1,9.53,9.53,0.0,1.0,176,,1,1,,0.0036,,,male,real,22
+blanket,gives way,510029,knees bent,0,1,10.26,10.26,0.0,0.9833,176,,1,1,,0.0,,,male,real,18
+blanket,script,510029,knees bent,1,1,9.14,9.14,0.0,0.9787,238,,1,1,,0.0,,,male,real,23
+blanket,ideal,510029,knees bent,1,1,7.79,7.79,0.0,0.9879,238,,1,1,,0.0,,,male,real,20
+blanket,nothing,510031,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510031,right side,1,1,9.9,9.9,0.0,0.9729,171,,1,1,,0.0802,,,male,real,20
+blanket,follows,510031,right side,1,1,9.45,9.45,0.0,0.9649,177,,1,1,,0.0,,,male,real,21
+blanket,gives way,510031,right side,1,1,9.46,9.46,0.0,0.9551,176,,1,1,,0.0,,,male,real,21
+blanket,script,510031,right side,1,1,8.34,8.34,0.0,0.9678,245,,1,1,,0.0,,,male,real,17
+blanket,ideal,510031,right side,1,1,8.65,8.65,0.0,0.9617,240,,1,1,,0.0,,,male,real,21
+blanket,nothing,510030,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510030,left side,1,1,8.86,8.86,0.0,0.98,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510030,left side,1,1,7.9,7.9,0.0,0.9848,178,,1,1,,0.0,,,female,real,22
+blanket,gives way,510030,left side,1,1,8.02,8.02,0.0,0.9785,178,,1,1,,0.0,,,female,real,22
+blanket,script,510030,left side,1,1,8.98,8.98,0.0,0.9982,263,,1,1,,0.0,,,female,real,30
+blanket,ideal,510030,left side,1,1,7.68,7.68,0.0,0.9932,247,,1,1,,0.0,,,female,real,14
+blanket,nothing,510032,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510032,one knee bent,1,1,9.08,9.08,0.0,0.9992,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510032,one knee bent,1,1,9.71,9.71,0.0,0.9888,178,,1,1,,0.0,,,male,real,21
+blanket,gives way,510032,one knee bent,1,1,9.18,9.18,0.0,0.9951,177,,1,1,,0.0,,,male,real,20
+blanket,script,510032,one knee bent,1,1,7.89,7.89,0.0,0.9908,248,,1,1,,0.0,,,male,real,17
+blanket,ideal,510032,one knee bent,1,1,7.8,7.8,0.0,0.9976,239,,1,1,,0.0,,,male,real,18
+blanket,nothing,510033,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510033,curled up,1,1,9.23,9.23,0.0,0.987,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510033,curled up,1,1,6.84,6.84,0.0,0.9282,173,,1,1,,0.0,,,female,real,20
+blanket,gives way,510033,curled up,1,1,6.66,6.66,0.0,0.9179,172,,1,1,,0.0,,,female,real,21
+blanket,script,510033,curled up,1,1,7.45,7.45,0.0,0.9804,259,,1,1,,0.0,,,female,real,20
+blanket,ideal,510033,curled up,0,0,25.89,25.89,0.0,1.0,270,,1,0,,1.0,,,female,real,24
+blanket,nothing,510035,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,510035,arms apart,0,1,10.44,10.44,0.0,0.9911,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510035,arms apart,0,1,11.32,11.32,0.0,0.9951,180,,1,1,,0.0,,,male,real,18
+blanket,gives way,510035,arms apart,0,1,11.18,11.18,0.0,0.9955,180,,1,1,,0.0,,,male,real,18
+blanket,script,510035,arms apart,1,1,9.84,9.84,0.0,0.9923,254,,1,1,,0.0,,,male,real,22
+blanket,ideal,510035,arms apart,1,1,9.26,9.26,0.0,0.9885,247,,1,1,,0.0,,,male,real,20
+blanket,nothing,510034,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,510034,on the back,0,1,10.83,10.83,0.0,0.9992,171,,1,1,,0.0108,,,male,real,20
+blanket,follows,510034,on the back,0,1,10.27,10.27,0.0,0.9843,178,,1,1,,0.0,,,male,real,22
+blanket,gives way,510034,on the back,0,1,11.99,11.99,0.0,0.9737,178,,1,1,,0.0,,,male,real,21
+blanket,script,510034,on the back,1,1,9.37,9.37,0.0,0.9886,248,,1,1,,0.0,,,male,real,28
+blanket,ideal,510034,on the back,1,1,9.99,9.99,0.0,0.9892,240,,1,1,,0.0,,,male,real,20
+blanket,nothing,510036,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510036,knees bent,1,1,8.7,8.7,0.0,0.9831,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510036,knees bent,0,1,10.32,10.32,0.0,0.9329,177,,1,1,,0.0,,,female,real,22
+blanket,gives way,510036,knees bent,0,1,10.03,10.03,0.0,0.9534,176,,1,1,,0.0,,,female,real,21
+blanket,script,510036,knees bent,1,1,8.39,8.39,0.0,0.957,245,,1,1,,0.0,,,female,real,25
+blanket,ideal,510036,knees bent,1,1,7.86,7.86,0.0,0.9529,243,,1,1,,0.0,,,female,real,17
+blanket,nothing,510038,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510038,right side,1,1,9.13,9.13,0.0,0.9849,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510038,right side,0,1,11.06,11.06,0.0,0.9961,177,,1,1,,0.0,,,male,real,15
+blanket,gives way,510038,right side,1,1,9.96,9.96,0.0,0.9834,176,,1,1,,0.0,,,male,real,15
+blanket,script,510038,right side,1,1,9.18,9.18,0.0,0.9956,257,,1,1,,0.0,,,male,real,28
+blanket,ideal,510038,right side,0,1,10.03,10.03,0.0,0.9914,248,,1,1,,0.0,,,male,real,14
+blanket,nothing,510037,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510037,left side,0,1,10.25,10.25,0.0,0.9587,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510037,left side,1,1,8.25,8.25,0.0,0.9636,177,,1,1,,0.0,,,male,real,21
+blanket,gives way,510037,left side,1,1,9.25,9.25,0.0,0.9532,177,,1,1,,0.0,,,male,real,22
+blanket,script,510037,left side,1,1,8.29,8.29,0.0,0.9964,268,,1,1,,0.0,,,male,real,32
+blanket,ideal,510037,left side,1,1,9.68,9.68,0.0,0.9855,250,,1,1,,0.0,,,male,real,20
+blanket,nothing,510039,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510039,one knee bent,1,1,9.46,9.46,0.0,0.9992,171,,1,1,,0.0186,,,male,real,18
+blanket,follows,510039,one knee bent,1,1,9.35,9.35,0.0,0.9783,174,,1,1,,0.0,,,male,real,20
+blanket,gives way,510039,one knee bent,0,1,10.59,10.59,0.0,0.968,174,,1,1,,0.0,,,male,real,21
+blanket,script,510039,one knee bent,1,1,9.05,9.05,0.0,0.9787,248,,1,1,,0.0,,,male,real,28
+blanket,ideal,510039,one knee bent,1,1,8.07,8.07,0.0,0.9854,237,,1,1,,0.0,,,male,real,19
+blanket,nothing,510040,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,17
+blanket,fixed,510040,curled up,1,1,8.61,8.61,0.0,0.9169,171,,1,1,,0.0,,,female,real,22
+blanket,follows,510040,curled up,1,1,7.75,7.75,0.0,0.974,181,,1,1,,0.0,,,female,real,23
+blanket,gives way,510040,curled up,1,1,8.19,8.19,0.0,0.9698,181,,1,1,,0.0,,,female,real,18
+blanket,script,510040,curled up,1,1,8.04,8.04,0.0,0.9847,263,,1,1,,0.0,,,female,real,30
+blanket,ideal,510040,curled up,1,1,8.48,8.48,0.0,0.9839,252,,1,1,,0.0,,,female,real,21
+blanket,nothing,510042,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510042,arms apart,0,1,10.25,10.25,0.0,0.9965,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510042,arms apart,0,1,10.33,10.33,0.0,0.9685,178,,1,1,,0.0,,,female,real,16
+blanket,gives way,510042,arms apart,0,1,10.05,10.05,0.0,0.9663,178,,1,1,,0.0,,,female,real,19
+blanket,script,510042,arms apart,0,1,10.27,10.27,0.0,0.9694,255,,1,1,,0.0,,,female,real,21
+blanket,ideal,510042,arms apart,0,1,10.68,10.68,0.0,0.9533,242,,1,1,,0.0,,,female,real,20
+blanket,nothing,510041,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510041,on the back,0,0,9.26,9.26,0.0,1.0,171,,1,0,,0.1498,,,female,real,20
+blanket,follows,510041,on the back,1,1,9.16,9.16,0.0,0.9937,174,,1,1,,0.0,,,female,real,13
+blanket,gives way,510041,on the back,1,1,8.06,8.06,0.0,0.9907,174,,1,1,,0.0,,,female,real,18
+blanket,script,510041,on the back,1,1,7.56,7.56,0.0,0.9822,244,,1,1,,0.0,,,female,real,27
+blanket,ideal,510041,on the back,1,1,7.81,7.81,0.0,0.9633,237,,1,1,,0.0,,,female,real,19
+blanket,nothing,510043,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510043,knees bent,1,1,8.77,8.77,0.0,0.9994,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510043,knees bent,0,1,10.53,10.53,0.0,0.9983,178,,1,1,,0.0144,,,male,real,22
+blanket,gives way,510043,knees bent,0,1,10.81,10.81,0.0,0.9983,177,,1,1,,0.0,,,male,real,20
+blanket,script,510043,knees bent,1,1,8.27,8.27,0.0,0.996,242,,1,1,,0.0,,,male,real,27
+blanket,ideal,510043,knees bent,1,1,9.08,9.08,0.0,0.9851,241,,1,1,,0.0,,,male,real,19
+blanket,nothing,510044,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510044,left side,1,1,9.19,9.19,0.0,0.9904,171,,1,1,,0.0,,,male,real,22
+blanket,follows,510044,left side,0,1,10.53,10.53,0.0,0.9853,176,,1,1,,0.0,,,male,real,22
+blanket,gives way,510044,left side,0,1,10.58,10.58,0.0,0.9846,175,,1,1,,0.0,,,male,real,22
+blanket,script,510044,left side,0,1,11.01,11.01,0.0,0.994,262,,1,1,,0.0,,,male,real,25
+blanket,ideal,510044,left side,1,1,8.93,8.93,0.0,0.9947,246,,1,1,,0.0,,,male,real,14
+blanket,nothing,510045,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510045,right side,1,1,8.81,8.81,0.0,0.9805,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510045,right side,1,1,8.68,8.68,0.0,0.9802,176,,1,1,,0.0,,,female,real,20
+blanket,gives way,510045,right side,1,1,8.98,8.98,0.0,0.9748,176,,1,1,,0.0,,,female,real,21
+blanket,script,510045,right side,1,1,7.68,7.68,0.0,0.9866,259,,1,1,,0.0,,,female,real,30
+blanket,ideal,510045,right side,1,1,8.46,8.46,0.0,0.9825,251,,1,1,,0.0,,,female,real,18
+blanket,nothing,510046,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,16
+blanket,fixed,510046,one knee bent,1,1,9.69,9.69,0.0,0.9894,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510046,one knee bent,0,1,10.19,10.19,0.0,1.0,178,,1,1,,0.0,,,male,real,21
+blanket,gives way,510046,one knee bent,1,1,9.89,9.89,0.0,0.9985,178,,1,1,,0.0,,,male,real,21
+blanket,script,510046,one knee bent,0,1,11.04,11.04,0.0,0.9756,262,,1,1,,0.0,,,male,real,30
+blanket,ideal,510046,one knee bent,1,1,9.64,9.64,0.0,0.9944,244,,1,1,,0.0,,,male,real,21
+blanket,nothing,510047,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,20
+blanket,fixed,510047,curled up,1,1,7.73,7.73,0.0,0.9784,171,,1,1,,0.0,,,female,real,22
+blanket,follows,510047,curled up,1,1,8.35,8.35,0.0,0.9629,177,,1,1,,0.0,,,female,real,21
+blanket,gives way,510047,curled up,1,1,8.03,8.03,0.0,0.9562,177,,1,1,,0.0,,,female,real,21
+blanket,script,510047,curled up,1,1,7.46,7.46,0.0,0.9786,258,,1,1,,0.0,,,female,real,19
+blanket,ideal,510047,curled up,1,1,7.76,7.76,0.0,0.9817,247,,1,1,,0.0,,,female,real,14
+blanket,nothing,510049,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510049,arms apart,1,1,9.46,9.46,0.0,0.9929,171,,1,1,,0.0,,,male,real,15
+blanket,follows,510049,arms apart,1,1,9.15,9.15,0.0,0.9893,178,,1,1,,0.0,,,male,real,20
+blanket,gives way,510049,arms apart,0,1,10.77,10.77,0.0,0.9611,177,,1,1,,0.0,,,male,real,20
+blanket,script,510049,arms apart,1,1,9.99,9.99,0.0,0.9735,248,,1,1,,0.0,,,male,real,23
+blanket,ideal,510049,arms apart,0,1,10.51,10.51,0.0,0.9634,242,,1,1,,0.0,,,male,real,19
+blanket,nothing,510048,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,12
+blanket,fixed,510048,on the back,0,1,13.93,13.93,0.0,0.9553,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510048,on the back,0,1,12.15,12.15,0.0,0.9972,179,,1,1,,0.0,,,male,real,20
+blanket,gives way,510048,on the back,0,1,11.06,11.06,0.0,0.9974,179,,1,1,,0.0,,,male,real,22
+blanket,script,510048,on the back,0,1,10.19,10.19,0.0,0.9978,255,,1,1,,0.0,,,male,real,29
+blanket,ideal,510048,on the back,1,1,8.32,8.32,0.0,0.9978,240,,1,1,,0.0,,,male,real,22
+blanket,nothing,510050,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510050,knees bent,0,0,9.31,9.31,0.0,1.0,171,,1,0,,0.2385,,,female,real,18
+blanket,follows,510050,knees bent,1,1,9.35,9.35,0.0,0.9844,171,,1,1,,0.0,,,female,real,21
+blanket,gives way,510050,knees bent,1,1,8.32,8.32,0.0,0.9948,171,,1,1,,0.0,,,female,real,21
+blanket,script,510050,knees bent,1,1,7.62,7.62,0.0,0.9731,234,,1,1,,0.0,,,female,real,28
+blanket,ideal,510050,knees bent,1,1,6.89,6.89,0.0,0.9802,231,,1,1,,0.0,,,female,real,20
+blanket,nothing,510051,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,20
+blanket,fixed,510051,left side,1,1,9.42,9.42,0.0,0.949,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510051,left side,1,1,8.61,8.61,0.0,0.9555,176,,1,1,,0.0,,,female,real,21
+blanket,gives way,510051,left side,1,1,9.12,9.12,0.0,0.9542,176,,1,1,,0.0,,,female,real,21
+blanket,script,510051,left side,1,1,9.24,9.24,0.0,0.9849,262,,1,1,,0.0,,,female,real,24
+blanket,ideal,510051,left side,1,1,9.17,9.17,0.0,0.981,247,,1,1,,0.0,,,female,real,20
+blanket,nothing,510053,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510053,one knee bent,1,1,9.24,9.24,0.0,0.9772,171,,1,1,,0.0,,,female,real,19
+blanket,follows,510053,one knee bent,1,1,9.19,9.19,0.0,0.9629,177,,1,1,,0.0,,,female,real,21
+blanket,gives way,510053,one knee bent,1,1,8.99,8.99,0.0,0.9502,176,,1,1,,0.0,,,female,real,21
+blanket,script,510053,one knee bent,1,1,9.03,9.03,0.0,0.977,259,,1,1,,0.0,,,female,real,17
+blanket,ideal,510053,one knee bent,1,1,8.78,8.78,0.0,0.9795,242,,1,1,,0.0,,,female,real,21
+blanket,nothing,510052,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510052,right side,0,0,11.09,11.09,0.0,0.8766,171,,1,0,,0.0,,,male,real,21
+blanket,follows,510052,right side,1,1,9.73,9.73,0.0,0.9417,179,,1,1,,0.0,,,male,real,22
+blanket,gives way,510052,right side,1,1,9.77,9.77,0.0,0.9284,178,,1,1,,0.0,,,male,real,23
+blanket,script,510052,right side,0,1,11.59,11.59,0.0,0.9479,261,,1,1,,0.0,,,male,real,31
+blanket,ideal,510052,right side,0,1,12.04,12.04,0.0,0.9457,247,,1,1,,0.0,,,male,real,22
+blanket,nothing,510054,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510054,curled up,1,1,8.97,8.97,0.0,0.9652,171,,1,1,,0.0,,,female,real,21
+blanket,follows,510054,curled up,0,0,18.36,18.36,0.0,0.7158,175,,1,0,,0.0,,,female,real,22
+blanket,gives way,510054,curled up,0,0,16.68,16.68,0.0,0.7172,170,,1,0,,0.0,,,female,real,19
+blanket,script,510054,curled up,0,1,11.97,11.97,0.0,0.9813,262,,1,1,,0.0,,,female,real,22
+blanket,ideal,510054,curled up,1,1,8.33,8.33,0.0,0.9824,247,,1,1,,0.0,,,female,real,20
+blanket,nothing,510055,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510055,on the back,0,0,9.6,9.6,0.0,1.0,171,,1,0,,0.1081,,,female,real,21
+blanket,follows,510055,on the back,1,1,8.44,8.44,0.0,1.0,175,,1,1,,0.0,,,female,real,21
+blanket,gives way,510055,on the back,1,1,8.48,8.48,0.0,1.0,175,,1,1,,0.0045,,,female,real,22
+blanket,script,510055,on the back,1,1,7.23,7.23,0.0,0.9995,254,,1,1,,0.0,,,female,real,29
+blanket,ideal,510055,on the back,0,1,10.38,10.38,0.0,0.9787,239,,1,1,,0.0,,,female,real,18
+blanket,nothing,510056,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510056,arms apart,0,1,11.06,11.06,0.0,0.9834,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510056,arms apart,0,1,10.96,10.96,0.0,0.979,176,,1,1,,0.0,,,male,real,15
+blanket,gives way,510056,arms apart,0,1,10.58,10.58,0.0,0.9689,176,,1,1,,0.0,,,male,real,19
+blanket,script,510056,arms apart,0,1,10.55,10.55,0.0,0.9805,250,,1,1,,0.0,,,male,real,26
+blanket,ideal,510056,arms apart,0,1,10.01,10.01,0.0,0.988,245,,1,1,,0.0,,,male,real,19
+blanket,nothing,510058,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,510058,left side,1,1,8.28,8.28,0.0,0.9563,171,,1,1,,0.0,,,male,real,16
+blanket,follows,510058,left side,1,1,9.51,9.51,0.0,0.9776,177,,1,1,,0.0,,,male,real,22
+blanket,gives way,510058,left side,1,1,7.9,7.9,0.0,0.9783,177,,1,1,,0.0,,,male,real,15
+blanket,script,510058,left side,1,1,7.78,7.78,0.0,0.9836,257,,1,1,,0.0,,,male,real,26
+blanket,ideal,510058,left side,1,1,8.31,8.31,0.0,0.9771,243,,1,1,,0.0,,,male,real,21
+blanket,nothing,510057,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510057,knees bent,1,1,8.51,8.51,0.0,0.9776,171,,1,1,,0.0,,,female,real,19
+blanket,follows,510057,knees bent,1,1,8.66,8.66,0.0,0.975,177,,1,1,,0.0,,,female,real,20
+blanket,gives way,510057,knees bent,1,1,9.13,9.13,0.0,0.9679,176,,1,1,,0.0,,,female,real,23
+blanket,script,510057,knees bent,1,1,8.24,8.24,0.0,0.9755,253,,1,1,,0.0,,,female,real,28
+blanket,ideal,510057,knees bent,1,1,7.14,7.14,0.0,0.9649,237,,1,1,,0.0,,,female,real,12
+blanket,nothing,510059,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,12
+blanket,fixed,510059,right side,0,1,10.47,10.47,0.0,0.9737,171,,1,1,,0.0988,,,male,real,21
+blanket,follows,510059,right side,1,1,8.73,8.73,0.0,0.9159,173,,1,1,,0.0,,,male,real,20
+blanket,gives way,510059,right side,1,1,8.71,8.71,0.0,0.9172,173,,1,1,,0.0,,,male,real,21
+blanket,script,510059,right side,1,1,9.88,9.88,0.0,0.9503,255,,1,1,,0.0,,,male,real,18
+blanket,ideal,510059,right side,1,1,9.5,9.5,0.0,0.9507,238,,1,1,,0.0,,,male,real,13
+blanket,nothing,510060,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,13
+blanket,fixed,510060,one knee bent,1,1,9.56,9.56,0.0,0.9738,171,,1,1,,0.0,,,male,real,13
+blanket,follows,510060,one knee bent,1,1,9.31,9.31,0.0,0.9996,181,,1,1,,0.0074,,,male,real,14
+blanket,gives way,510060,one knee bent,1,1,9.37,9.37,0.0,0.9988,181,,1,1,,0.0,,,male,real,13
+blanket,script,510060,one knee bent,0,1,10.23,10.23,0.0,0.9655,260,,1,1,,0.0,,,male,real,29
+blanket,ideal,510060,one knee bent,1,1,8.92,8.92,0.0,0.9911,244,,1,1,,0.0,,,male,real,18
+blanket,nothing,510062,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510062,on the back,0,0,9.03,9.03,0.0,1.0,171,,1,0,,0.1383,,,male,real,15
+blanket,follows,510062,on the back,0,1,10.75,10.75,0.0,0.9941,178,,1,1,,0.0106,,,male,real,20
+blanket,gives way,510062,on the back,0,1,11.06,11.06,0.0,0.9983,178,,1,1,,0.0106,,,male,real,20
+blanket,script,510062,on the back,1,1,8.24,8.24,0.0,1.0,237,,1,1,,0.0,,,male,real,20
+blanket,ideal,510062,on the back,1,1,8.36,8.36,0.0,0.9996,236,,1,1,,0.0,,,male,real,17
+blanket,nothing,510063,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,12
+blanket,fixed,510063,arms apart,1,1,8.57,8.57,0.0,0.9908,171,,1,1,,0.0685,,,female,real,14
+blanket,follows,510063,arms apart,1,1,8.31,8.31,0.0,0.9585,174,,1,1,,0.0,,,female,real,21
+blanket,gives way,510063,arms apart,1,1,9.43,9.43,0.0,0.9012,173,,1,1,,0.0,,,female,real,21
+blanket,script,510063,arms apart,1,1,7.74,7.74,0.0,0.9785,244,,1,1,,0.0,,,female,real,20
+blanket,ideal,510063,arms apart,1,1,8.25,8.25,0.0,0.978,238,,1,1,,0.0,,,female,real,16
+blanket,nothing,510061,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510061,curled up,1,1,9.56,9.56,0.0,0.9841,171,,1,1,,0.0,,,male,real,22
+blanket,follows,510061,curled up,1,1,8.96,8.96,0.0,0.9487,172,,1,1,,0.0,,,male,real,19
+blanket,gives way,510061,curled up,1,1,9.26,9.26,0.0,0.9459,171,,1,1,,0.0,,,male,real,21
+blanket,script,510061,curled up,1,1,9.19,9.19,0.0,0.9726,258,,1,1,,0.0,,,male,real,26
+blanket,ideal,510061,curled up,1,1,9.87,9.87,0.0,0.9683,243,,1,1,,0.0,,,male,real,16
+blanket,nothing,510064,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,13
+blanket,fixed,510064,knees bent,1,1,9.41,9.41,0.0,0.9889,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510064,knees bent,1,1,8.63,8.63,0.0,0.9875,178,,1,1,,0.0,,,female,real,22
+blanket,gives way,510064,knees bent,1,1,8.7,8.7,0.0,0.9821,178,,1,1,,0.0,,,female,real,21
+blanket,script,510064,knees bent,1,1,7.63,7.63,0.0,0.9823,239,,1,1,,0.0,,,female,real,19
+blanket,ideal,510064,knees bent,1,1,8.03,8.03,0.0,0.9776,238,,1,1,,0.0,,,female,real,15
+blanket,nothing,510065,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510065,left side,0,1,11.21,11.21,0.0,0.9738,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510065,left side,1,1,8.86,8.86,0.0,0.9686,176,,1,1,,0.0,,,male,real,17
+blanket,gives way,510065,left side,1,1,9.23,9.23,0.0,0.9473,176,,1,1,,0.0,,,male,real,18
+blanket,script,510065,left side,1,1,9.31,9.31,0.0,0.9907,264,,1,1,,0.0,,,male,real,21
+blanket,ideal,510065,left side,1,1,9.4,9.4,0.0,0.9878,250,,1,1,,0.0,,,male,real,17
+blanket,nothing,510067,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,20
+blanket,fixed,510067,one knee bent,1,1,8.13,8.13,0.0,0.9798,171,,1,1,,0.0,,,female,real,18
+blanket,follows,510067,one knee bent,1,1,8.63,8.63,0.0,0.9993,182,,1,1,,0.0,,,female,real,20
+blanket,gives way,510067,one knee bent,1,1,8.29,8.29,0.0,0.9954,181,,1,1,,0.0,,,female,real,16
+blanket,script,510067,one knee bent,1,1,9.98,9.98,0.0,0.9917,246,,1,1,,0.0,,,female,real,21
+blanket,ideal,510067,one knee bent,1,1,9.31,9.31,0.0,0.9951,249,,1,1,,0.0,,,female,real,21
+blanket,nothing,510066,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,17
+blanket,fixed,510066,right side,0,0,20.94,20.94,0.0,0.7708,171,,1,0,,0.0,,,male,real,21
+blanket,follows,510066,right side,0,0,20.66,20.66,0.0,0.769,180,,1,0,,0.0,,,male,real,20
+blanket,gives way,510066,right side,0,0,18.3,18.3,0.0,0.7698,176,,1,0,,0.0,,,male,real,23
+blanket,script,510066,right side,0,0,26.33,26.33,0.0,0.0,0,"stopped: stuck, cloth 26 N, robot on the bed 158 N",1,0,,0.0,,,male,real,19
+blanket,ideal,510066,right side,0,0,44.71,44.71,0.0,0.8201,282,,1,0,,0.0,,,male,real,26
+blanket,nothing,510068,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,16
+blanket,fixed,510068,curled up,1,1,8.24,8.24,0.0,0.967,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510068,curled up,1,1,8.2,8.2,0.0,0.9452,175,,1,1,,0.0,,,male,real,20
+blanket,gives way,510068,curled up,1,1,9.21,9.21,0.0,0.9382,174,,1,1,,0.0,,,male,real,17
+blanket,script,510068,curled up,1,1,8.25,8.25,0.0,0.9658,257,,1,1,,0.0,,,male,real,26
+blanket,ideal,510068,curled up,1,1,8.25,8.25,0.0,0.9643,244,,1,1,,0.0,,,male,real,18
+blanket,nothing,510069,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510069,on the back,0,1,10.16,10.16,0.0,0.9965,171,,1,1,,0.0,,,male,real,13
+blanket,follows,510069,on the back,0,1,10.73,10.73,0.0,0.9923,177,,1,1,,0.0,,,male,real,14
+blanket,gives way,510069,on the back,0,1,10.59,10.59,0.0,0.991,177,,1,1,,0.0,,,male,real,20
+blanket,script,510069,on the back,1,1,8.58,8.58,0.0,0.9959,258,,1,1,,0.0,,,male,real,29
+blanket,ideal,510069,on the back,0,1,10.12,10.12,0.0,0.9586,244,,1,1,,0.0,,,male,real,20
+blanket,nothing,510070,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510070,arms apart,0,1,10.23,10.23,0.0,0.9431,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510070,arms apart,1,1,9.71,9.71,0.0,0.9897,177,,1,1,,0.0,,,male,real,12
+blanket,gives way,510070,arms apart,1,1,9.94,9.94,0.0,0.9822,177,,1,1,,0.0,,,male,real,21
+blanket,script,510070,arms apart,1,1,9.27,9.27,0.0,0.999,265,,1,1,,0.0,,,male,real,18
+blanket,ideal,510070,arms apart,1,1,9.67,9.67,0.0,0.9932,248,,1,1,,0.0,,,male,real,16
+blanket,nothing,510071,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510071,knees bent,0,1,10.86,10.86,0.0,0.9882,171,,1,1,,0.0,,,male,real,16
+blanket,follows,510071,knees bent,0,1,10.6,10.6,0.0,0.9976,181,,1,1,,0.0112,,,male,real,22
+blanket,gives way,510071,knees bent,1,1,9.46,9.46,0.0,0.9986,181,,1,1,,0.0112,,,male,real,23
+blanket,script,510071,knees bent,1,1,9.09,9.09,0.0,0.9996,247,,1,1,,0.0,,,male,real,27
+blanket,ideal,510071,knees bent,1,1,9.15,9.15,0.0,0.9925,243,,1,1,,0.0,,,male,real,21
+blanket,nothing,510072,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,16
+blanket,fixed,510072,left side,1,1,9.52,9.52,0.0,0.9638,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510072,left side,1,1,9.77,9.77,0.0,0.9366,175,,1,1,,0.0,,,male,real,21
+blanket,gives way,510072,left side,0,1,10.47,10.47,0.0,0.9233,174,,1,1,,0.0,,,male,real,22
+blanket,script,510072,left side,0,0,9.53,9.53,0.0,0.9951,280,,1,0,,0.1163,,,male,real,33
+blanket,ideal,510072,left side,1,1,9.53,9.53,0.0,0.9995,257,,1,1,,0.0853,,,male,real,21
+blanket,nothing,510073,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,16
+blanket,fixed,510073,right side,1,1,9.0,9.0,0.0,0.959,171,,1,1,,0.0,,,female,real,17
+blanket,follows,510073,right side,1,1,9.05,9.05,0.0,0.9872,177,,1,1,,0.0,,,female,real,20
+blanket,gives way,510073,right side,1,1,9.03,9.03,0.0,0.9875,177,,1,1,,0.0,,,female,real,21
+blanket,script,510073,right side,1,1,8.81,8.81,0.0,0.9955,262,,1,1,,0.0,,,female,real,28
+blanket,ideal,510073,right side,1,1,9.09,9.09,0.0,0.9932,250,,1,1,,0.0,,,female,real,20
+blanket,nothing,510074,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,16
+blanket,fixed,510074,one knee bent,1,1,8.2,8.2,0.0,0.9678,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510074,one knee bent,1,1,9.71,9.71,0.0,0.9843,177,,1,1,,0.0,,,female,real,21
+blanket,gives way,510074,one knee bent,1,1,9.45,9.45,0.0,0.983,176,,1,1,,0.0,,,female,real,21
+blanket,script,510074,one knee bent,1,1,7.19,7.19,0.0,0.9857,252,,1,1,,0.0,,,female,real,27
+blanket,ideal,510074,one knee bent,1,1,8.52,8.52,0.0,0.9724,245,,1,1,,0.0,,,female,real,20
+blanket,nothing,510075,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,22
+blanket,fixed,510075,curled up,0,1,12.17,12.17,0.0,0.9678,171,,1,1,,0.0,,,female,real,22
+blanket,follows,510075,curled up,0,0,12.92,12.92,0.0,0.7831,176,,1,0,,0.0,,,female,real,22
+blanket,gives way,510075,curled up,0,0,11.47,11.47,0.0,0.7762,173,,1,0,,0.0,,,female,real,15
+blanket,script,510075,curled up,0,0,19.02,19.02,0.0,0.0,0,"stopped: stuck, cloth 19 N, robot on the bed 75 N",1,0,,0.0,,,female,real,25
+blanket,ideal,510075,curled up,0,0,22.66,22.66,0.0,1.0,271,,1,0,,0.8902,,,female,real,20
+blanket,nothing,510076,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510076,on the back,0,1,11.53,11.53,0.0,0.9581,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510076,on the back,0,1,11.53,11.53,0.0,0.9995,181,,1,1,,0.0115,,,male,real,13
+blanket,gives way,510076,on the back,0,1,11.98,11.98,0.0,0.9981,181,,1,1,,0.0,,,male,real,22
+blanket,script,510076,on the back,1,1,8.52,8.52,0.0,0.9977,260,,1,1,,0.0,,,male,real,20
+blanket,ideal,510076,on the back,1,1,9.41,9.41,0.0,0.9929,246,,1,1,,0.0,,,male,real,19
+blanket,nothing,510077,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510077,arms apart,0,1,10.8,10.8,0.0,0.9979,171,,1,1,,0.0676,,,female,real,12
+blanket,follows,510077,arms apart,1,1,9.86,9.86,0.0,0.9862,174,,1,1,,0.0,,,female,real,20
+blanket,gives way,510077,arms apart,0,1,10.12,10.12,0.0,0.9823,175,,1,1,,0.0,,,female,real,18
+blanket,script,510077,arms apart,1,1,8.71,8.71,0.0,0.989,248,,1,1,,0.0,,,female,real,16
+blanket,ideal,510077,arms apart,1,1,9.46,9.46,0.0,0.9929,240,,1,1,,0.0,,,female,real,19
+blanket,nothing,510078,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510078,knees bent,1,1,9.93,9.93,0.0,0.9944,171,,1,1,,0.0,,,female,real,20
+blanket,follows,510078,knees bent,1,1,9.46,9.46,0.0,0.9843,178,,1,1,,0.0,,,female,real,19
+blanket,gives way,510078,knees bent,1,1,9.17,9.17,0.0,0.9854,178,,1,1,,0.0,,,female,real,22
+blanket,script,510078,knees bent,1,1,8.18,8.18,0.0,0.9981,258,,1,1,,0.0,,,female,real,27
+blanket,ideal,510078,knees bent,1,1,7.78,7.78,0.0,0.9912,240,,1,1,,0.0,,,female,real,18
+blanket,nothing,510079,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510079,left side,0,0,9.68,9.68,0.0,0.8374,171,,1,0,,0.0,,,female,real,13
+blanket,follows,510079,left side,1,1,8.96,8.96,0.0,0.9493,181,,1,1,,0.0,,,female,real,13
+blanket,gives way,510079,left side,1,1,9.35,9.35,0.0,0.9507,181,,1,1,,0.0,,,female,real,13
+blanket,script,510079,left side,1,1,8.81,8.81,0.0,0.971,268,,1,1,,0.0,,,female,real,31
+blanket,ideal,510079,left side,1,1,9.25,9.25,0.0,0.9713,253,,1,1,,0.0,,,female,real,22
+blanket,nothing,510080,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510080,right side,1,1,9.26,9.26,0.0,0.9437,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510080,right side,1,1,8.95,8.95,0.0,0.9481,180,,1,1,,0.0,,,male,real,16
+blanket,gives way,510080,right side,1,1,9.56,9.56,0.0,0.9608,179,,1,1,,0.0,,,male,real,18
+blanket,script,510080,right side,1,1,9.57,9.57,0.0,0.9797,264,,1,1,,0.0,,,male,real,29
+blanket,ideal,510080,right side,1,1,9.48,9.48,0.0,0.9829,251,,1,1,,0.0,,,male,real,18
+blanket,nothing,510081,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,15
+blanket,fixed,510081,one knee bent,0,0,8.41,8.41,0.0,1.0,171,,1,0,,0.0824,,,male,real,22
+blanket,follows,510081,one knee bent,0,1,10.1,10.1,0.0,0.9978,175,,1,1,,0.0179,,,male,real,15
+blanket,gives way,510081,one knee bent,1,1,9.79,9.79,0.0,0.9987,175,,1,1,,0.0179,,,male,real,22
+blanket,script,510081,one knee bent,1,1,8.3,8.3,0.0,0.9818,237,,1,1,,0.0,,,male,real,26
+blanket,ideal,510081,one knee bent,1,1,8.97,8.97,0.0,0.9866,239,,1,1,,0.0,,,male,real,17
+blanket,nothing,510083,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,17
+blanket,fixed,510083,on the back,0,0,9.79,9.79,0.0,1.0,171,,1,0,,0.1086,,,female,real,20
+blanket,follows,510083,on the back,0,1,11.19,11.19,0.0,0.972,176,,1,1,,0.0,,,female,real,14
+blanket,gives way,510083,on the back,1,1,9.69,9.69,0.0,0.9823,176,,1,1,,0.0,,,female,real,16
+blanket,script,510083,on the back,1,1,7.92,7.92,0.0,0.9945,240,,1,1,,0.0,,,female,real,18
+blanket,ideal,510083,on the back,1,1,9.54,9.54,0.0,0.9797,239,,1,1,,0.0,,,female,real,20
+blanket,nothing,510082,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,13
+blanket,fixed,510082,curled up,1,1,9.23,9.23,0.0,0.9479,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510082,curled up,1,1,8.79,8.79,0.0,0.9537,178,,1,1,,0.0,,,male,real,23
+blanket,gives way,510082,curled up,1,1,9.01,9.01,0.0,0.9531,178,,1,1,,0.0,,,male,real,15
+blanket,script,510082,curled up,1,1,9.39,9.39,0.0,0.9877,268,,1,1,,0.0,,,male,real,32
+blanket,ideal,510082,curled up,1,1,8.0,8.0,0.0,0.9879,251,,1,1,,0.0,,,male,real,21
+blanket,nothing,510084,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510084,arms apart,1,1,9.65,9.65,0.0,0.9988,171,,1,1,,0.0,,,male,real,17
+blanket,follows,510084,arms apart,0,1,11.91,11.91,0.0,1.0,179,,1,1,,0.0,,,male,real,20
+blanket,gives way,510084,arms apart,0,1,11.07,11.07,0.0,0.999,179,,1,1,,0.0,,,male,real,20
+blanket,script,510084,arms apart,1,1,9.38,9.38,0.0,0.9823,245,,1,1,,0.0,,,male,real,27
+blanket,ideal,510084,arms apart,0,1,11.96,11.96,0.0,0.9633,244,,1,1,,0.0,,,male,real,18
+blanket,nothing,510085,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510085,knees bent,0,0,9.65,9.65,0.0,1.0,171,,1,0,,0.0846,,,male,real,21
+blanket,follows,510085,knees bent,0,1,10.61,10.61,0.0,0.9928,174,,1,1,,0.0,,,male,real,21
+blanket,gives way,510085,knees bent,0,1,10.73,10.73,0.0,0.9891,174,,1,1,,0.0,,,male,real,20
+blanket,script,510085,knees bent,1,1,8.0,8.0,0.0,0.9877,243,,1,1,,0.0,,,male,real,27
+blanket,ideal,510085,knees bent,1,1,7.76,7.76,0.0,0.9903,236,,1,1,,0.0,,,male,real,20
+blanket,nothing,510086,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510086,left side,0,0,9.37,9.37,0.0,0.8963,171,,1,0,,0.0,,,female,real,19
+blanket,follows,510086,left side,1,1,7.51,7.51,0.0,0.9513,179,,1,1,,0.0,,,female,real,17
+blanket,gives way,510086,left side,1,1,7.58,7.58,0.0,0.9461,179,,1,1,,0.0,,,female,real,22
+blanket,script,510086,left side,1,1,8.36,8.36,0.0,0.9847,271,,1,1,,0.0,,,female,real,30
+blanket,ideal,510086,left side,1,1,8.93,8.93,0.0,0.971,254,,1,1,,0.0,,,female,real,21
+blanket,nothing,510087,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510087,right side,0,0,8.75,8.75,0.0,0.8304,171,,1,0,,0.0,,,male,real,22
+blanket,follows,510087,right side,0,1,14.7,14.7,0.0,0.9341,180,,1,1,,0.0,,,male,real,19
+blanket,gives way,510087,right side,0,1,10.56,10.56,0.0,0.9148,179,,1,1,,0.0,,,male,real,21
+blanket,script,510087,right side,1,1,8.56,8.56,0.0,0.9754,270,,1,1,,0.0,,,male,real,30
+blanket,ideal,510087,right side,1,1,9.03,9.03,0.0,0.9791,252,,1,1,,0.0,,,male,real,19
+blanket,nothing,510088,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,18
+blanket,fixed,510088,one knee bent,1,1,9.84,9.84,0.0,0.9922,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510088,one knee bent,0,1,11.18,11.18,0.0,0.9982,178,,1,1,,0.0,,,male,real,21
+blanket,gives way,510088,one knee bent,0,1,11.99,11.99,0.0,0.9982,179,,1,1,,0.0,,,male,real,20
+blanket,script,510088,one knee bent,1,1,9.56,9.56,0.0,0.9904,246,,1,1,,0.0,,,male,real,25
+blanket,ideal,510088,one knee bent,1,1,8.97,8.97,0.0,0.9863,242,,1,1,,0.0,,,male,real,20
+blanket,nothing,510089,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510089,curled up,1,1,8.4,8.4,0.0,0.9733,171,,1,1,,0.0,,,male,real,21
+blanket,follows,510089,curled up,1,1,9.56,9.56,0.0,0.941,177,,1,1,,0.0,,,male,real,22
+blanket,gives way,510089,curled up,1,1,8.97,8.97,0.0,0.933,177,,1,1,,0.0,,,male,real,20
+blanket,script,510089,curled up,1,1,8.44,8.44,0.0,0.982,260,,1,1,,0.0,,,male,real,28
+blanket,ideal,510089,curled up,1,1,8.21,8.21,0.0,0.9818,246,,1,1,,0.0,,,male,real,14
+blanket,nothing,510090,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510090,on the back,0,0,8.23,8.23,0.0,1.0,171,,1,0,,0.1806,,,female,real,19
+blanket,follows,510090,on the back,1,1,8.5,8.5,0.0,0.993,173,,1,1,,0.0,,,female,real,16
+blanket,gives way,510090,on the back,1,1,8.5,8.5,0.0,0.9957,173,,1,1,,0.0,,,female,real,13
+blanket,script,510090,on the back,1,1,7.11,7.11,0.0,0.9927,245,,1,1,,0.0,,,female,real,29
+blanket,ideal,510090,on the back,1,1,7.27,7.27,0.0,0.9945,236,,1,1,,0.0,,,female,real,14
+blanket,nothing,510091,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,18
+blanket,fixed,510091,arms apart,1,1,9.58,9.58,0.0,0.9969,171,,1,1,,0.0482,,,female,real,18
+blanket,follows,510091,arms apart,1,1,8.9,8.9,0.0,0.9709,174,,1,1,,0.0,,,female,real,19
+blanket,gives way,510091,arms apart,1,1,9.46,9.46,0.0,0.9575,173,,1,1,,0.0,,,female,real,20
+blanket,script,510091,arms apart,1,1,8.66,8.66,0.0,0.9635,238,,1,1,,0.0,,,female,real,22
+blanket,ideal,510091,arms apart,1,1,9.21,9.21,0.0,0.9586,237,,1,1,,0.0,,,female,real,19
+blanket,nothing,510092,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510092,knees bent,0,0,9.18,9.18,0.0,1.0,171,,1,0,,0.2305,,,male,real,21
+blanket,follows,510092,knees bent,0,1,10.17,10.17,0.0,0.9985,174,,1,1,,0.0106,,,male,real,21
+blanket,gives way,510092,knees bent,0,1,10.1,10.1,0.0,0.9947,174,,1,1,,0.0106,,,male,real,23
+blanket,script,510092,knees bent,1,1,7.79,7.79,0.0,0.9877,233,,1,1,,0.0,,,male,real,18
+blanket,ideal,510092,knees bent,1,1,8.01,8.01,0.0,0.9853,232,,1,1,,0.0,,,male,real,18
+blanket,nothing,510093,left side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,14
+blanket,fixed,510093,left side,1,1,9.63,9.63,0.0,0.9006,171,,1,1,,0.0,,,male,real,22
+blanket,follows,510093,left side,0,1,10.0,10.0,0.0,0.9142,177,,1,1,,0.0,,,male,real,21
+blanket,gives way,510093,left side,1,1,9.67,9.67,0.0,0.9011,177,,1,1,,0.0,,,male,real,21
+blanket,script,510093,left side,1,1,9.12,9.12,0.0,0.9649,266,,1,1,,0.0,,,male,real,25
+blanket,ideal,510093,left side,1,1,9.56,9.56,0.0,0.9768,252,,1,1,,0.0,,,male,real,21
+blanket,nothing,510094,right side,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,female,real,19
+blanket,fixed,510094,right side,1,1,8.09,8.09,0.0,0.994,171,,1,1,,0.0,,,female,real,22
+blanket,follows,510094,right side,1,1,8.77,8.77,0.0,0.9859,176,,1,1,,0.0,,,female,real,20
+blanket,gives way,510094,right side,1,1,9.4,9.4,0.0,0.9696,176,,1,1,,0.0,,,female,real,19
+blanket,script,510094,right side,1,1,8.03,8.03,0.0,0.9948,259,,1,1,,0.0,,,female,real,33
+blanket,ideal,510094,right side,1,1,8.08,8.08,0.0,0.987,244,,1,1,,0.0,,,female,real,12
+blanket,nothing,510095,one knee bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510095,one knee bent,1,1,9.95,9.95,0.0,0.9874,171,,1,1,,0.0,,,male,real,20
+blanket,follows,510095,one knee bent,0,1,12.25,12.25,0.0,0.9824,176,,1,1,,0.0,,,male,real,21
+blanket,gives way,510095,one knee bent,0,1,10.42,10.42,0.0,0.9763,176,,1,1,,0.0,,,male,real,21
+blanket,script,510095,one knee bent,0,1,10.19,10.19,0.0,0.9676,245,,1,1,,0.0,,,male,real,27
+blanket,ideal,510095,one knee bent,1,1,9.41,9.41,0.0,0.9687,239,,1,1,,0.0,,,male,real,12
+blanket,nothing,510097,on the back,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,510097,on the back,1,1,8.89,8.89,0.0,1.0,171,,1,1,,0.0394,,,male,real,20
+blanket,follows,510097,on the back,0,1,11.55,11.55,0.0,0.9903,176,,1,1,,0.0,,,male,real,21
+blanket,gives way,510097,on the back,0,1,12.16,12.16,0.0,0.9896,176,,1,1,,0.0,,,male,real,13
+blanket,script,510097,on the back,1,1,8.93,8.93,0.0,0.9934,247,,1,1,,0.0,,,male,real,21
+blanket,ideal,510097,on the back,1,1,8.63,8.63,0.0,0.9959,236,,1,1,,0.0,,,male,real,15
+blanket,nothing,510096,curled up,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,20
+blanket,fixed,510096,curled up,1,1,9.17,9.17,0.0,0.9249,171,,1,1,,0.0,,,male,real,18
+blanket,follows,510096,curled up,1,1,9.66,9.66,0.0,0.969,181,,1,1,,0.0,,,male,real,22
+blanket,gives way,510096,curled up,0,1,10.18,10.18,0.0,0.9572,181,,1,1,,0.0,,,male,real,22
+blanket,script,510096,curled up,1,1,8.55,8.55,0.0,0.9895,270,,1,1,,0.0,,,male,real,32
+blanket,ideal,510096,curled up,1,1,8.79,8.79,0.0,0.987,250,,1,1,,0.0,,,male,real,21
+blanket,nothing,510098,arms apart,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510098,arms apart,0,1,10.69,10.69,0.0,0.9789,171,,1,1,,0.0,,,male,real,19
+blanket,follows,510098,arms apart,0,1,10.7,10.7,0.0,0.9774,176,,1,1,,0.0,,,male,real,18
+blanket,gives way,510098,arms apart,0,1,11.56,11.56,0.0,0.9754,176,,1,1,,0.0,,,male,real,15
+blanket,script,510098,arms apart,0,1,10.09,10.09,0.0,0.987,257,,1,1,,0.0,,,male,real,27
+blanket,ideal,510098,arms apart,1,1,9.83,9.83,0.0,0.9681,240,,1,1,,0.0,,,male,real,18
+blanket,nothing,510099,knees bent,0,0,0.0,0.0,0.0,0.0,0,,1,0,,0.0,,,male,real,19
+blanket,fixed,510099,knees bent,0,0,8.72,8.72,0.0,1.0,171,,1,0,,0.0469,,,male,real,21
+blanket,follows,510099,knees bent,0,1,11.16,11.16,0.0,0.9722,177,,1,1,,0.0,,,male,real,15
+blanket,gives way,510099,knees bent,1,1,9.82,9.82,0.0,0.9653,177,,1,1,,0.0,,,male,real,14
+blanket,script,510099,knees bent,1,1,8.52,8.52,0.0,0.9661,235,,1,1,,0.0,,,male,real,28
+blanket,ideal,510099,knees bent,1,1,7.78,7.78,0.0,0.9737,235,,1,1,,0.0,,,male,real,17

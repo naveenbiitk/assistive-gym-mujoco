@@ -1,0 +1,25 @@
+task,method,person,scene,good,done,peak_n,cloth_n,robot_n,place,steps,error,counts,good20,neck_n,face,before_n,on_n,gender,body,seconds
+sleeve on,nothing,446000,"Baxter, posture-",0,0,0.0,0.0,0.0,0.0,300,,1,,,,,,male,tubes,6
+sleeve on,fixed,446000,"Baxter, posture-",0,0,0.09,0.09,0.0,0.0,300,,1,,,,,,male,tubes,8
+sleeve on,follows,446000,"Baxter, posture-",0,0,0.43,0.43,0.0,0.0,300,,1,,,,,,male,tubes,9
+sleeve on,gives way,446000,"Baxter, posture-",0,0,0.43,0.43,0.0,0.0,300,,1,,,,,,male,tubes,9
+sleeve on,script,446000,"Baxter, posture-",0,0,10.94,10.94,0.0,0.0,300,,1,,,,,,male,tubes,14
+sleeve on,ideal,446000,"Baxter, posture-",1,1,9.03,9.03,0.0,0.818,300,,1,,,,,,male,tubes,11
+sleeve on,nothing,446002,"PR2, posture-",0,0,0.0,0.0,0.0,0.0,300,,1,,,,,,female,tubes,6
+sleeve on,fixed,446002,"PR2, posture-",0,0,0.08,0.08,0.0,0.0,300,,1,,,,,,female,tubes,9
+sleeve on,follows,446002,"PR2, posture-",0,0,12.21,12.21,0.0,0.0,300,,1,,,,,,female,tubes,9
+sleeve on,gives way,446002,"PR2, posture-",0,0,5.85,5.85,0.0,0.0,300,,1,,,,,,female,tubes,9
+sleeve on,script,446002,"PR2, posture-",1,1,7.57,7.57,0.0,0.713,300,,1,,,,,,female,tubes,14
+sleeve on,ideal,446002,"PR2, posture-",1,1,7.72,7.72,0.0,0.712,300,,1,,,,,,female,tubes,14
+sleeve on,nothing,446003,"Panda, posture-",0,0,0.0,0.0,0.0,0.0,300,,1,,,,,,female,tubes,7
+sleeve on,fixed,446003,"Panda, posture-",0,0,0.08,0.08,0.0,0.0,300,,1,,,,,,female,tubes,10
+sleeve on,follows,446003,"Panda, posture-",0,0,9.91,9.91,0.0,0.0,300,,1,,,,,,female,tubes,9
+sleeve on,gives way,446003,"Panda, posture-",0,0,8.13,8.13,0.0,0.0,300,,1,,,,,,female,tubes,11
+sleeve on,script,446003,"Panda, posture-",1,1,7.3,7.3,0.0,0.71,300,,1,,,,,,female,tubes,17
+sleeve on,ideal,446003,"Panda, posture-",1,1,7.36,7.36,0.0,0.734,300,,1,,,,,,female,tubes,17
+sleeve on,nothing,446001,"Jaco, posture-",0,0,0.0,0.0,0.0,0.0,300,,1,,,,,,male,tubes,7
+sleeve on,fixed,446001,"Jaco, posture-",0,0,0.41,0.41,0.0,0.0,300,,1,,,,,,male,tubes,11
+sleeve on,follows,446001,"Jaco, posture-",0,0,12.3,12.3,0.0,0.0,300,,1,,,,,,male,tubes,13
+sleeve on,gives way,446001,"Jaco, posture-",0,0,8.41,8.41,0.0,0.0,300,,1,,,,,,male,tubes,12
+sleeve on,script,446001,"Jaco, posture-",1,1,8.87,8.87,0.0,0.752,300,,1,,,,,,male,tubes,18
+sleeve on,ideal,446001,"Jaco, posture-",1,1,9.42,9.42,0.0,0.672,300,,1,,,,,,male,tubes,14

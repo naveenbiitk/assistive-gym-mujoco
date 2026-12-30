@@ -1,0 +1,37 @@
+robot,cond,way,person,up,peak_n,steps,error,cloth_n,robot_n
+PR2,elbow bends mid-pull,hand|thread=0.08,425301,0.68,3.93,200,,3.93,0.0
+PR2,elbow bends mid-pull,hand|thread=0.08|look=12,425301,0.68,3.93,200,,3.93,0.0
+Sawyer,posture-,hand|thread=0.08,425300,0.684,5.83,200,,5.83,0.0
+Sawyer,posture-,hand|thread=0.08|look=12,425300,0.684,5.83,200,,5.83,0.0
+Baxter,elbow bends mid-pull,hand|thread=0.08,425302,0.677,3.23,200,,3.23,0.0
+Baxter,elbow bends mid-pull,hand|thread=0.08|look=12,425302,0.677,3.23,200,,3.23,0.0
+Sawyer,elbow bends mid-pull,hand|thread=0.08,425303,0.794,5.07,200,,5.07,0.0
+Sawyer,elbow bends mid-pull,hand|thread=0.08|look=12,425303,0.794,5.07,200,,5.07,0.0
+Baxter,nominal,hand|thread=0.08,425305,0.694,1.2,200,,1.2,0.0
+Baxter,nominal,hand|thread=0.08|look=12,425305,0.694,1.2,200,,1.2,0.0
+Sawyer,nominal,hand|thread=0.08,425306,0.68,0.6,200,,0.6,0.0
+Sawyer,nominal,hand|thread=0.08|look=12,425306,0.68,0.6,200,,0.6,0.0
+PR2,small,hand|thread=0.08,425307,0.684,0.64,200,,0.64,0.0
+PR2,small,hand|thread=0.08|look=12,425307,0.684,0.64,200,,0.64,0.0
+PR2,nominal,hand|thread=0.08,425304,0.685,0.88,200,,0.88,0.0
+PR2,nominal,hand|thread=0.08|look=12,425304,0.685,0.88,200,,0.88,0.0
+Sawyer,small,hand|thread=0.08,425309,0.687,0.65,200,,0.65,0.0
+Sawyer,small,hand|thread=0.08|look=12,425309,0.687,0.65,200,,0.65,0.0
+Baxter,small,hand|thread=0.08,425308,0.691,14.94,200,,14.94,0.0
+Baxter,small,hand|thread=0.08|look=12,425308,0.691,14.94,200,,14.94,0.0
+PR2,large,hand|thread=0.08,425310,0.683,2.36,200,,2.36,0.0
+PR2,large,hand|thread=0.08|look=12,425310,0.683,2.36,200,,2.36,0.0
+Baxter,large,hand|thread=0.08,425311,0.67,0.81,200,,0.81,0.0
+Baxter,large,hand|thread=0.08|look=12,425311,0.67,0.81,200,,0.81,0.0
+Sawyer,large,hand|thread=0.08,425312,0.683,0.79,200,,0.79,0.0
+Sawyer,large,hand|thread=0.08|look=12,425312,0.683,0.79,200,,0.79,0.0
+Sawyer,posture+,hand|thread=0.08,425315,0.675,0.69,200,,0.69,0.0
+Sawyer,posture+,hand|thread=0.08|look=12,425315,0.675,0.69,200,,0.69,0.0
+PR2,posture+,hand|thread=0.08,425313,0.67,0.69,200,,0.69,0.0
+PR2,posture+,hand|thread=0.08|look=12,425313,0.67,0.69,200,,0.69,0.0
+Baxter,posture+,hand|thread=0.08,425314,0.67,0.47,200,,0.47,0.0
+Baxter,posture+,hand|thread=0.08|look=12,425314,0.67,0.47,200,,0.47,0.0
+PR2,posture-,hand|thread=0.08,425316,0.932,5.18,200,,5.18,0.0
+PR2,posture-,hand|thread=0.08|look=12,425316,0.932,5.18,200,,5.18,0.0
+Baxter,posture-,hand|thread=0.08,425317,0.833,5.54,200,,5.54,0.0
+Baxter,posture-,hand|thread=0.08|look=12,425317,0.833,5.54,200,,5.54,0.0

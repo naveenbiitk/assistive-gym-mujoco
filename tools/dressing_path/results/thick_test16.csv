@@ -1,0 +1,401 @@
+robot,cond,way,person,up,peak_n,steps,error,cloth_n,robot_n,moved_mm,gender,arm_mm,size,at
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437042,0.0,50.92,200,,0.32,50.76,16.7,female,56.8,1.0,176
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437042,0.697,1.85,200,,1.85,0.0,0.6,female,56.8,1.0,159
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437044,0.704,165.05,200,,14.73,158.14,141.7,male,68.8,1.0,156
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437044,0.695,7.51,200,,7.51,0.0,0.8,male,68.8,1.0,139
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437046,0.477,344.16,200,,5.2,339.5,13.9,male,68.8,1.0,186
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437046,0.704,4.66,200,,4.66,0.0,0.7,male,68.8,1.0,126
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437048,0.419,1343.97,200,,29.72,1339.42,51.7,male,68.8,1.0,146
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437048,0.689,49.58,200,,5.21,44.85,1.5,male,68.8,1.0,158
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437050,0.648,404.28,200,,5.62,400.48,100.2,male,68.8,1.0,140
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437050,0.704,6.73,200,,6.73,0.0,57.3,male,68.8,1.0,134
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437052,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437052,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437054,0.749,3.22,200,,3.22,0.0,0.5,female,56.8,1.0,113
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437054,0.738,3.35,200,,3.35,0.0,0.5,female,56.8,1.0,113
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437014,0.735,6.35,200,,6.35,0.0,0.4,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437014,0.705,4.13,200,,4.13,0.0,0.4,female,56.8,1.0,132
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437016,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437016,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437018,0.0,56.7,200,,0.28,56.54,5.2,female,56.8,1.0,199
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437018,0.703,2.35,200,,2.35,0.0,0.5,female,56.8,1.0,163
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437020,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437020,0.764,68.66,200,,9.14,67.28,48.7,male,68.8,1.0,102
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437022,0.711,3.34,200,,3.34,0.0,0.6,female,56.8,1.0,139
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437022,0.697,2.07,200,,2.07,0.0,0.6,female,56.8,1.0,170
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437024,0.707,7.02,200,,7.02,0.0,0.5,female,56.8,1.0,148
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437024,0.716,8.62,200,,8.62,0.0,0.5,female,56.8,1.0,152
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437026,0.696,1.48,200,,1.48,0.0,0.4,female,56.8,1.0,157
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437026,0.718,2.05,200,,2.05,0.0,0.4,female,56.8,1.0,159
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437028,0.0,55.19,200,,0.26,54.98,0.6,female,56.8,1.0,181
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437028,0.68,1.94,200,,1.94,0.0,0.6,female,56.8,1.0,157
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437030,0.0,7717.26,200,,74.7,7642.55,215.2,male,68.8,1.0,170
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437030,0.699,6.91,200,,6.91,0.0,0.5,male,68.8,1.0,119
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437032,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437032,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437034,0.603,3.32,200,,3.32,0.0,0.5,female,56.8,1.0,182
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437034,0.692,2.09,200,,2.09,0.0,0.5,female,56.8,1.0,161
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437036,0.689,50.39,200,,25.79,47.65,31.1,male,68.8,1.0,151
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437036,0.698,7.65,200,,7.65,0.0,0.6,male,68.8,1.0,132
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437038,0.72,12.14,200,,12.14,0.0,0.4,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437038,0.686,2.52,200,,2.52,0.0,0.4,female,56.8,1.0,118
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437040,0.0,8328.69,200,,19.71,8324.92,938.1,male,68.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437040,0.721,28.39,200,,4.76,25.51,23.3,male,68.8,1.0,117
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437000,0.726,36.43,200,,7.56,31.92,78.0,male,68.8,1.0,160
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437000,0.699,6.75,200,,6.75,0.0,17.6,male,68.8,1.0,135
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437002,0.702,5.5,200,,5.5,0.0,0.9,female,56.8,1.0,124
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437002,0.73,4.44,200,,4.44,0.0,0.6,female,56.8,1.0,129
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437004,0.688,205.74,200,,2.96,204.05,18.1,female,56.8,1.0,164
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437004,0.678,1.66,200,,1.66,0.0,0.5,female,56.8,1.0,124
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437006,0.715,363.24,200,,3.37,363.22,5.3,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437006,0.687,2.94,200,,2.94,0.0,0.6,female,56.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437008,0.0,156.84,200,,38.55,152.1,423.9,male,68.8,1.0,167
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437008,0.709,12.71,200,,12.71,0.0,0.6,male,68.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437010,0.25,27015.01,200,,6.27,27010.05,135.3,male,68.8,1.0,143
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437010,0.686,29.55,200,,5.57,24.42,0.7,male,68.8,1.0,162
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437012,0.613,55.96,200,,34.97,52.59,7.0,male,68.8,1.0,158
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437012,0.715,5.36,200,,5.36,0.0,0.5,male,68.8,1.0,134
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437056,0.0,1438.6,200,,0.2,1438.6,44.7,female,56.8,1.0,154
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437056,0.705,3.67,200,,3.67,0.0,0.4,female,56.8,1.0,120
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437058,0.72,4.53,200,,4.53,0.0,21.2,female,56.8,1.0,140
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437058,0.694,7.21,200,,7.21,0.0,21.2,female,56.8,1.0,143
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437060,0.0,3004.31,200,,25.87,2978.44,358.1,male,68.8,1.0,158
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437060,0.707,6.38,200,,6.38,0.0,0.5,male,68.8,1.0,130
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437062,0.724,1.77,200,,1.77,0.0,0.4,female,56.8,1.0,128
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437062,0.728,2.03,200,,2.03,0.0,0.4,female,56.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437064,0.0,99.0,0,SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0600,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437064,0.694,71.54,200,,5.95,66.11,75.8,male,68.8,1.0,115
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437066,0.0,549.22,200,,0.0,549.22,108.2,male,68.8,1.0,184
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437066,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437068,0.718,2.87,200,,2.87,0.0,0.4,female,56.8,1.0,121
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437068,0.687,2.49,200,,2.49,0.0,0.4,female,56.8,1.0,112
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437084,0.0,99.0,0,SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0500,12.96,488.71,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437084,0.71,6.58,200,,6.58,0.0,0.6,male,68.8,1.0,121
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437086,0.671,326.73,200,,13.17,320.69,117.7,male,68.8,1.0,150
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437086,0.693,5.92,200,,5.92,0.0,1.0,male,68.8,1.0,109
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437088,0.733,4.37,200,,4.37,0.0,0.4,female,56.8,1.0,133
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437088,0.729,3.7,200,,3.7,0.0,0.4,female,56.8,1.0,125
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437090,0.738,36.94,200,,36.94,0.0,81.0,male,68.8,1.0,2
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437090,0.679,9.29,200,,9.29,0.0,64.4,male,68.8,1.0,151
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437092,0.735,3.66,200,,3.66,0.0,46.3,female,56.8,1.0,121
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437092,0.702,3.7,200,,3.7,0.0,46.2,female,56.8,1.0,119
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437094,0.71,10867.18,200,,33.69,10858.69,74.8,male,68.8,1.0,139
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437094,0.705,79.33,200,,5.65,77.03,68.5,male,68.8,1.0,159
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437096,0.0,99.0,0,SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0600,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437096,0.0,13.09,200,,13.09,0.0,0.6,male,68.8,1.0,170
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437070,0.0,99.0,0,SimulationUnstable: MuJoCo reported unstable accelerations at time 0.0600,36.72,17208.96,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437070,0.717,4.82,200,,4.82,0.0,0.8,male,68.8,1.0,127
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437072,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437072,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437074,0.639,1065.32,200,,16.71,1055.35,39.9,male,68.8,1.0,177
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437074,0.708,5.99,200,,5.99,0.0,0.5,male,68.8,1.0,113
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437076,0.73,2.94,200,,2.94,0.0,22.0,female,56.8,1.0,129
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437076,0.696,3.87,200,,3.87,0.0,22.7,female,56.8,1.0,129
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437078,0.674,5.47,200,,5.47,0.0,3.4,female,56.8,1.0,134
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437078,0.702,5.98,200,,5.98,0.0,0.4,female,56.8,1.0,143
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437080,0.695,19.92,200,,19.92,0.0,5.4,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437080,0.699,2.54,200,,2.54,0.0,0.5,female,56.8,1.0,126
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437082,0.0,1016.02,200,,94.79,996.87,133.5,male,68.8,1.0,5
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437082,0.706,6.49,200,,6.49,0.0,0.6,male,68.8,1.0,112
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437098,0.705,3.48,200,,3.48,0.0,0.4,female,56.8,1.0,122
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437098,0.704,3.6,200,,3.6,0.0,0.4,female,56.8,1.0,115
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437100,0.651,76.53,200,,7.43,72.01,72.6,male,68.8,1.0,142
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437100,0.696,97.95,200,,7.59,94.94,40.0,male,68.8,1.0,108
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437102,0.651,945.35,200,,10.69,940.44,42.6,male,68.8,1.0,169
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437102,0.701,6.13,200,,6.13,0.0,30.4,male,68.8,1.0,112
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437104,0.0,3099.43,200,,22.76,3076.67,390.1,male,68.8,1.0,158
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437104,0.703,38.69,200,,6.88,35.47,0.6,male,68.8,1.0,103
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437106,0.694,3.58,200,,3.58,0.0,0.4,female,56.8,1.0,133
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437106,0.709,4.38,200,,4.38,0.0,0.4,female,56.8,1.0,138
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437108,0.499,1377.09,200,,19.72,1371.83,73.2,male,68.8,1.0,156
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437108,0.71,5.59,200,,5.59,0.0,0.5,male,68.8,1.0,133
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437110,0.698,135.34,200,,3.74,135.33,0.5,female,56.8,1.0,3
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437110,0.689,4.17,200,,4.17,0.0,0.5,female,56.8,1.0,129
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437126,0.744,40.09,200,,9.45,36.73,19.7,male,68.8,1.0,153
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437126,0.703,7.04,200,,7.04,0.0,1.4,male,68.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437128,0.66,323.81,200,,8.44,323.81,3.4,male,68.8,1.0,5
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437128,0.0,57.28,200,,12.83,47.63,1.9,male,68.8,1.0,168
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437130,0.0,44.4,200,,0.41,44.14,0.6,female,56.8,1.0,177
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437130,0.684,31.27,200,,1.81,29.72,0.6,female,56.8,1.0,154
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437132,0.722,50.48,200,,27.79,46.82,115.3,male,68.8,1.0,155
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437132,0.715,6.71,200,,6.71,0.0,0.8,male,68.8,1.0,98
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437134,0.677,30.96,200,,30.96,0.0,10.7,male,68.8,1.0,104
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437134,0.706,5.6,200,,5.6,0.0,0.6,male,68.8,1.0,130
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437136,0.0,1662477.05,200,,552.01,1661925.04,254.6,male,68.8,1.0,144
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437136,0.73,7.11,200,,7.11,0.0,0.5,male,68.8,1.0,113
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437138,0.695,50.07,200,,11.03,44.62,122.8,male,68.8,1.0,165
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437138,0.709,6.21,200,,6.21,0.0,0.7,male,68.8,1.0,127
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437140,0.709,3.71,200,,3.71,0.0,0.4,female,56.8,1.0,135
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437140,0.673,4.1,200,,4.1,0.0,0.4,female,56.8,1.0,132
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437142,0.705,49.1,200,,6.53,45.48,17.0,male,68.8,1.0,153
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437142,0.7,6.71,200,,6.71,0.0,0.5,male,68.8,1.0,116
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437144,0.71,4.24,200,,4.24,0.0,5.7,female,56.8,1.0,126
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437144,0.725,3.08,200,,3.08,0.0,0.6,female,56.8,1.0,124
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437146,0.645,142.36,200,,24.16,122.01,49.9,male,68.8,1.0,2
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437146,0.711,6.24,200,,6.24,0.0,26.1,male,68.8,1.0,121
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437148,0.671,556.91,200,,21.83,550.11,139.9,male,68.8,1.0,152
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437148,0.699,7.82,200,,7.82,0.0,0.7,male,68.8,1.0,99
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437150,0.507,5436.11,200,,12.71,5429.03,86.4,male,68.8,1.0,155
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437150,0.72,18.83,200,,7.6,18.83,2.2,male,68.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437152,0.0,549.63,200,,37.46,546.98,230.8,male,68.8,1.0,169
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437152,0.711,5.65,200,,5.65,0.0,0.5,male,68.8,1.0,136
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437112,0.0,3066.26,200,,105.26,2961.0,156.6,male,68.8,1.0,125
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437112,0.716,88.64,200,,12.52,83.02,144.1,male,68.8,1.0,107
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437114,0.699,575.7,200,,2.2,575.67,2.0,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437114,0.685,4.13,200,,4.13,0.0,0.5,female,56.8,1.0,135
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437116,0.716,127.14,200,,2.29,127.11,0.4,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437116,0.717,2.82,200,,2.82,0.0,0.4,female,56.8,1.0,113
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437118,0.714,40.0,200,,4.1,37.98,36.1,female,56.8,1.0,154
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437118,0.71,4.75,200,,4.75,0.0,36.1,female,56.8,1.0,130
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437120,0.7,4.12,200,,4.12,0.0,0.4,female,56.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437120,0.683,6.06,200,,6.06,0.0,0.4,female,56.8,1.0,139
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437122,0.817,36.73,200,,7.46,31.17,173.1,male,68.8,1.0,156
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437122,0.717,9.16,200,,9.16,0.0,4.5,male,68.8,1.0,98
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437124,0.0,2681.95,200,,172.3,2509.65,278.6,male,68.8,1.0,190
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437124,0.697,9.0,200,,9.0,0.0,0.6,male,68.8,1.0,141
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437154,0.7,4.19,200,,4.19,0.0,0.6,female,56.8,1.0,128
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437154,0.694,3.64,200,,3.64,0.0,0.6,female,56.8,1.0,121
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437156,0.681,128.53,200,,8.24,122.79,97.5,male,68.8,1.0,169
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437156,0.711,7.98,200,,7.98,0.0,29.7,male,68.8,1.0,123
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437158,0.698,1.85,200,,1.85,0.0,0.4,female,56.8,1.0,122
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437158,0.679,3.19,200,,3.19,0.0,0.4,female,56.8,1.0,129
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437160,0.732,1768.38,200,,25.8,1755.47,110.1,male,68.8,1.0,172
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437160,0.721,9.85,200,,9.85,0.0,0.6,male,68.8,1.0,143
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437162,0.737,3.78,200,,3.78,0.0,0.7,female,56.8,1.0,119
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437162,0.0,10.67,200,,10.67,0.0,0.6,female,56.8,1.0,198
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437164,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437164,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437166,0.0,6.811264341118243e+16,200,,25.15,6.811264341118243e+16,822.0,male,68.8,1.0,153
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437166,0.702,5.29,200,,5.29,0.0,0.7,male,68.8,1.0,131
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437196,0.747,2.28,200,,2.28,0.0,0.4,female,56.8,1.0,131
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437196,0.703,3.04,200,,3.04,0.0,0.5,female,56.8,1.0,127
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437198,0.664,50.14,200,,8.19,47.02,4.6,male,68.8,1.0,151
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437198,0.674,8.44,200,,8.44,0.0,0.6,male,68.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437001,0.734,6.14,200,,6.14,0.0,1.6,male,68.8,1.0,116
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437001,0.707,6.99,200,,6.99,0.0,1.6,male,68.8,1.0,113
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437003,0.702,8.25,200,,8.25,0.0,40.9,male,68.8,1.0,14
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437003,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437005,0.691,5.47,200,,5.47,0.0,0.4,female,56.8,1.0,136
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437005,0.694,3.92,200,,3.92,0.0,0.4,female,56.8,1.0,119
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437007,0.676,3.65,200,,3.65,0.0,0.4,female,56.8,1.0,128
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437007,0.698,3.63,200,,3.63,0.0,0.4,female,56.8,1.0,120
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437009,0.682,4.33,200,,4.33,0.0,0.4,female,56.8,1.0,139
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437009,0.679,3.03,200,,3.03,0.0,0.4,female,56.8,1.0,125
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437011,0.73,1.61,200,,1.61,0.0,0.4,female,56.8,1.0,131
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437011,0.708,2.01,200,,2.01,0.0,0.4,female,56.8,1.0,137
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437013,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437013,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437015,0.707,6.39,200,,6.39,0.0,20.7,male,68.8,1.0,127
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437015,0.683,6.23,200,,6.23,0.0,20.7,male,68.8,1.0,119
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437017,0.712,5.54,200,,5.54,0.0,0.5,male,68.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437017,0.7,6.08,200,,6.08,0.0,0.5,male,68.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437019,0.7,6.26,200,,6.26,0.0,0.8,female,56.8,1.0,142
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437019,0.699,4.33,200,,4.33,0.0,0.8,female,56.8,1.0,133
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437021,0.702,2.11,200,,2.11,0.0,0.7,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437021,0.704,1.96,200,,1.96,0.0,0.7,female,56.8,1.0,159
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437023,0.758,9.15,200,,9.15,0.0,0.8,female,56.8,1.0,148
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437023,0.688,4.37,200,,4.37,0.0,0.8,female,56.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437025,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437025,0.711,5.76,200,,5.76,0.0,0.8,male,68.8,1.0,114
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437027,0.701,6.63,200,,6.63,0.0,0.7,male,68.8,1.0,123
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437027,0.712,6.14,200,,6.14,0.0,0.7,male,68.8,1.0,116
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437029,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437029,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437031,0.705,28.0,200,,28.0,0.0,22.1,male,68.8,1.0,101
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437031,0.701,20.74,200,,5.88,20.7,11.2,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437033,0.69,3.85,200,,3.85,0.0,0.4,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437033,0.71,2.49,200,,2.49,0.0,0.4,female,56.8,1.0,176
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437035,0.733,2.99,200,,2.99,0.0,0.8,female,56.8,1.0,134
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437035,0.696,3.39,200,,3.39,0.0,0.8,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437037,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437037,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437039,0.67,4.4,200,,4.4,0.0,0.4,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437039,0.675,3.7,200,,3.7,0.0,0.4,female,56.8,1.0,120
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437041,0.735,3.7,200,,3.7,0.0,0.4,female,56.8,1.0,134
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437041,0.684,5.5,200,,5.5,0.0,0.4,female,56.8,1.0,142
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437182,0.0,352.57,200,,34.81,345.45,534.5,male,68.8,1.0,166
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437182,0.732,4.02,200,,4.02,0.0,0.8,male,68.8,1.0,128
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437184,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437184,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437186,0.686,66.47,200,,30.14,62.03,77.6,male,68.8,1.0,167
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437186,0.708,18.42,200,,18.42,0.0,46.4,male,68.8,1.0,97
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437188,0.0,528.56,200,,37.02,528.56,102.7,male,68.8,1.0,199
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437188,0.0,23.45,200,,23.45,0.0,22.2,male,68.8,1.0,16
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437190,0.687,4.37,200,,4.37,0.0,0.7,female,56.8,1.0,137
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437190,0.701,2.4,200,,2.4,0.0,0.7,female,56.8,1.0,126
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437192,0.686,2.98,200,,2.98,0.0,48.6,female,56.8,1.0,114
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437192,0.698,3.35,200,,3.35,0.0,48.4,female,56.8,1.0,112
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437194,0.707,3.74,200,,3.74,0.0,0.7,female,56.8,1.0,130
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437194,0.686,2.16,200,,2.16,0.0,0.4,female,56.8,1.0,130
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437168,0.0,34978.0,200,,101.81,34969.71,686.2,male,68.8,1.0,162
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437168,0.693,13.66,200,,13.66,0.0,0.5,male,68.8,1.0,98
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437170,0.44,1386.96,200,,5.31,1382.29,46.9,male,68.8,1.0,192
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437170,0.7,4.44,200,,4.44,0.0,0.7,male,68.8,1.0,135
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437172,0.706,3.47,200,,3.47,0.0,0.4,female,56.8,1.0,131
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437172,0.708,6.12,200,,6.12,0.0,0.4,female,56.8,1.0,143
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437174,0.739,24.0,200,,24.0,0.0,55.5,female,56.8,1.0,1
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437174,0.0,0.38,200,,0.38,0.0,55.6,female,56.8,1.0,82
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437176,0.611,52.26,200,,31.64,48.97,39.7,male,68.8,1.0,154
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437176,0.687,6.52,200,,6.52,0.0,0.5,male,68.8,1.0,131
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437178,0.0,8.33,200,,8.33,0.0,0.4,female,56.8,1.0,194
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437178,0.69,1.71,200,,1.71,0.0,0.4,female,56.8,1.0,125
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437180,0.712,2.82,200,,2.82,0.0,12.8,female,56.8,1.0,188
+Panda,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437180,0.71,3.15,200,,3.15,0.0,12.8,female,56.8,1.0,128
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437043,0.704,2.98,200,,2.98,0.0,0.4,female,56.8,1.0,162
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437043,0.701,3.32,200,,3.32,0.0,0.4,female,56.8,1.0,137
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437045,0.704,5.52,200,,5.52,0.0,0.4,female,56.8,1.0,140
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437045,0.691,1.92,200,,1.92,0.0,0.4,female,56.8,1.0,119
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437047,0.687,2.03,200,,2.03,0.0,0.4,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437047,0.712,1.97,200,,1.97,0.0,0.4,female,56.8,1.0,125
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437049,0.699,22.91,200,,22.91,0.0,37.4,male,68.8,1.0,15
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437049,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437051,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437051,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437053,0.737,24.86,200,,13.54,24.86,48.7,male,68.8,1.0,4
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437053,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437055,0.707,1.75,200,,1.75,0.0,0.6,female,56.8,1.0,158
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437055,0.705,1.88,200,,1.88,0.0,0.6,female,56.8,1.0,118
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437057,0.678,3.55,200,,3.55,0.0,0.4,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437057,0.742,2.46,200,,2.46,0.0,0.4,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437059,0.679,24.49,200,,24.49,0.0,88.1,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437059,0.68,17.13,200,,17.13,0.0,89.1,male,68.8,1.0,99
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437061,0.719,12.99,200,,12.99,0.0,40.1,male,68.8,1.0,102
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437061,0.711,11.4,200,,11.4,0.0,40.1,male,68.8,1.0,100
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437063,0.703,10.63,200,,10.63,0.0,17.7,female,56.8,1.0,2
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437063,0.675,4.25,200,,4.25,0.0,17.2,female,56.8,1.0,125
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437065,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437065,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437067,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437067,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437069,0.688,2.59,200,,2.59,0.0,0.5,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437069,0.711,2.47,200,,2.47,0.0,0.5,female,56.8,1.0,119
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437071,0.701,3.59,200,,3.59,0.0,0.4,female,56.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437071,0.701,2.83,200,,2.83,0.0,0.4,female,56.8,1.0,114
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437073,0.711,2.2,200,,2.2,0.0,0.5,female,56.8,1.0,165
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437073,0.709,1.98,200,,1.98,0.0,0.5,female,56.8,1.0,173
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437075,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437075,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437077,0.738,18.99,200,,18.99,0.0,0.5,male,68.8,1.0,104
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437077,0.701,5.23,200,,5.23,0.0,0.5,male,68.8,1.0,127
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437079,0.713,13.9,200,,13.9,0.0,0.6,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437079,0.709,6.55,200,,6.55,0.0,0.5,male,68.8,1.0,122
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437081,0.702,22.41,200,,22.41,0.0,33.1,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437081,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437083,0.703,2.87,200,,2.87,0.0,0.4,female,56.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437083,0.738,2.2,200,,2.2,0.0,0.4,female,56.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437085,0.677,1.91,200,,1.91,0.0,0.5,female,56.8,1.0,162
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437085,0.69,1.42,200,,1.42,0.0,0.5,female,56.8,1.0,161
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437087,0.711,5.34,200,,5.34,0.0,0.7,male,68.8,1.0,133
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437087,0.722,5.44,200,,5.44,0.0,0.7,male,68.8,1.0,122
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437089,0.704,12.7,200,,12.7,0.0,22.1,male,68.8,1.0,2
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437089,0.697,7.2,200,,7.2,0.0,0.8,male,68.8,1.0,122
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437091,0.74,9.34,200,,9.34,0.0,3.5,female,56.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437091,0.678,4.56,200,,4.56,0.0,0.6,female,56.8,1.0,135
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437093,0.738,3.57,200,,3.57,0.0,0.4,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437093,0.696,3.7,200,,3.7,0.0,0.4,female,56.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437095,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437095,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437097,0.693,2.87,200,,2.87,0.0,0.4,female,56.8,1.0,121
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437097,0.713,3.16,200,,3.16,0.0,0.4,female,56.8,1.0,122
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437099,0.726,39.79,200,,11.79,33.67,19.6,male,68.8,1.0,2
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437099,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437101,0.0,14.27,200,,14.27,0.0,0.6,male,68.8,1.0,194
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437101,0.701,7.07,200,,7.07,0.0,0.5,male,68.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437103,0.695,93.43,200,,7.29,88.27,84.4,male,68.8,1.0,189
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437103,0.701,6.65,200,,6.65,0.0,84.8,male,68.8,1.0,120
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437105,0.705,30.23,200,,30.23,0.0,11.0,male,68.8,1.0,101
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437105,0.694,6.17,200,,6.17,0.0,0.6,male,68.8,1.0,109
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437107,0.715,2.12,200,,2.12,0.0,12.6,female,56.8,1.0,192
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437107,0.705,3.28,200,,3.28,0.0,12.6,female,56.8,1.0,116
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437109,0.702,19.56,200,,19.56,0.0,7.1,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437109,0.723,6.56,200,,6.56,0.0,0.5,male,68.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437111,0.716,5.14,200,,5.14,0.0,0.6,male,68.8,1.0,131
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437111,0.703,6.46,200,,6.46,0.0,0.5,male,68.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437113,0.743,5.04,200,,5.04,0.0,0.6,male,68.8,1.0,134
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437113,0.687,5.98,200,,5.98,0.0,0.6,male,68.8,1.0,114
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437115,0.706,4.56,200,,4.56,0.0,27.2,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437115,0.725,5.46,200,,5.46,0.0,27.2,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437117,0.744,2.74,200,,2.74,0.0,0.6,female,56.8,1.0,128
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437117,0.684,2.9,200,,2.9,0.0,0.6,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437119,0.706,6.39,200,,6.39,0.0,0.6,male,68.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437119,0.694,5.91,200,,5.91,0.0,0.6,male,68.8,1.0,111
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437121,0.731,23.86,200,,23.86,0.0,22.3,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437121,0.69,11.35,200,,11.35,0.0,0.6,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437123,0.709,15.28,200,,15.28,0.0,0.5,male,68.8,1.0,99
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437123,0.703,6.42,200,,6.42,0.0,0.5,male,68.8,1.0,118
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437125,0.733,3.02,200,,3.02,0.0,0.4,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437125,0.726,3.03,200,,3.03,0.0,0.4,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437127,0.0,16.25,200,,16.25,0.0,69.4,male,68.8,1.0,102
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437127,0.709,6.84,200,,6.84,0.0,66.7,male,68.8,1.0,115
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437129,0.688,2.09,200,,2.09,0.0,0.4,female,56.8,1.0,197
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437129,0.715,1.81,200,,1.81,0.0,0.4,female,56.8,1.0,159
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437131,0.745,35.17,200,,35.17,0.0,1.9,male,68.8,1.0,101
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437131,0.689,12.2,200,,12.2,0.0,0.7,male,68.8,1.0,99
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437133,0.725,2.39,200,,2.39,0.0,29.4,female,56.8,1.0,164
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437133,0.71,2.69,200,,2.69,0.0,29.4,female,56.8,1.0,200
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437135,0.706,4.66,200,,4.66,0.0,0.4,female,56.8,1.0,142
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437135,0.712,3.77,200,,3.77,0.0,0.4,female,56.8,1.0,137
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437137,0.705,3.47,200,,3.47,0.0,0.5,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437137,0.0,11.83,200,,11.83,0.0,0.5,female,56.8,1.0,192
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437139,0.701,2.22,200,,2.22,0.0,0.5,female,56.8,1.0,131
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437139,0.693,2.51,200,,2.51,0.0,0.5,female,56.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437141,0.695,2.75,200,,2.75,0.0,0.4,female,56.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437141,0.681,1.7,200,,1.7,0.0,0.4,female,56.8,1.0,159
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437143,0.721,18.2,200,,18.2,0.0,12.0,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437143,0.698,6.31,200,,6.31,0.0,0.5,male,68.8,1.0,125
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437145,0.697,6.82,200,,6.82,0.0,10.1,male,68.8,1.0,125
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437145,0.728,6.65,200,,6.65,0.0,7.2,male,68.8,1.0,114
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437147,0.706,3.67,200,,3.67,0.0,0.4,female,56.8,1.0,141
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437147,0.689,2.13,200,,2.13,0.0,0.4,female,56.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437149,0.722,2.37,200,,2.37,0.0,0.4,female,56.8,1.0,156
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437149,0.689,2.16,200,,2.16,0.0,0.4,female,56.8,1.0,110
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437151,0.709,6.43,200,,6.43,0.0,0.6,male,68.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437151,0.714,6.8,200,,6.8,0.0,0.6,male,68.8,1.0,127
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437153,0.687,2.06,200,,2.06,0.0,64.8,female,56.8,1.0,160
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437153,0.699,2.02,200,,2.02,0.0,64.8,female,56.8,1.0,112
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437155,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437155,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437157,0.735,37.71,200,,37.71,0.0,0.7,male,68.8,1.0,101
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437157,0.694,5.64,200,,5.64,0.0,0.5,male,68.8,1.0,116
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437159,0.746,7.71,200,,7.71,0.0,0.4,female,56.8,1.0,148
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437159,0.0,12.81,200,,12.81,0.0,0.4,female,56.8,1.0,181
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437161,0.714,13.13,200,,13.13,0.0,0.5,male,68.8,1.0,103
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437161,0.71,13.07,200,,13.07,0.0,0.5,male,68.8,1.0,100
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437163,0.753,19.68,200,,19.68,0.0,51.9,male,68.8,1.0,101
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437163,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437165,0.71,2.01,200,,2.01,0.0,0.4,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437165,0.734,1.99,200,,1.99,0.0,0.4,female,56.8,1.0,161
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437167,0.741,7.68,200,,7.68,0.0,0.4,female,56.8,1.0,151
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437167,0.7,5.26,200,,5.26,0.0,0.4,female,56.8,1.0,137
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437197,0.728,4.26,200,,4.26,0.0,0.4,female,56.8,1.0,130
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437197,0.702,5.49,200,,5.49,0.0,0.4,female,56.8,1.0,131
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437199,0.713,13.47,200,,13.47,0.0,36.9,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437199,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437169,0.691,3.73,200,,3.73,0.0,0.4,female,56.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437169,0.686,3.6,200,,3.6,0.0,0.4,female,56.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437171,0.727,5.87,200,,5.87,0.0,0.5,male,68.8,1.0,140
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437171,0.719,6.13,200,,6.13,0.0,0.5,male,68.8,1.0,135
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437173,0.699,8.5,200,,8.5,0.0,13.9,male,68.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437173,0.687,7.2,200,,7.2,0.0,0.8,male,68.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437175,0.712,21.39,200,,21.39,0.0,32.2,male,68.8,1.0,100
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437175,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437177,0.688,3.2,200,,3.2,0.0,0.4,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437177,0.757,2.71,200,,2.71,0.0,0.4,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437179,0.69,3.19,200,,3.19,0.0,60.2,female,56.8,1.0,132
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437179,0.689,2.6,200,,2.6,0.0,59.8,female,56.8,1.0,126
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437181,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437181,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437183,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437183,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437185,0.694,31.12,200,,31.12,0.0,40.9,male,68.8,1.0,12
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437185,0.0,99.0,0,InitialPoseError: reset: no initial arm pose out of 100 IK restarts keeps 0.05 m from the person and clear o,0.0,0.0,,,,,
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437187,0.682,8.87,200,,8.87,0.0,0.6,male,68.8,1.0,137
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437187,0.703,6.06,200,,6.06,0.0,0.6,male,68.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437189,0.726,7.82,200,,7.82,0.0,0.6,male,68.8,1.0,104
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437189,0.702,6.75,200,,6.75,0.0,0.5,male,68.8,1.0,135
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437191,0.707,2.11,200,,2.11,0.0,0.4,female,56.8,1.0,124
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437191,0.69,2.28,200,,2.28,0.0,0.4,female,56.8,1.0,121
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437193,0.676,8.83,200,,8.83,0.0,34.9,female,56.8,1.0,1
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437193,0.667,2.6,200,,2.6,0.0,35.0,female,56.8,1.0,129
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08,437195,0.69,2.18,200,,2.18,0.0,0.4,female,56.8,1.0,195
+Jaco,1.6 times thicker,hand|thread=0.08|by_length=1|look=12|fit=0.08|thick=1,437195,0.703,2.28,200,,2.28,0.0,0.4,female,56.8,1.0,163
