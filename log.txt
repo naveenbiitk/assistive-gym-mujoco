@@ -1,0 +1,27 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+22:37:35  1 of 22  620020 large way, by the elbow: good at 10 N 1, 15 N 1, 1.4428587060904767 N 
+22:37:54  2 of 22  620020 large follows|slow=0.03: good at 10 N 1, 15 N 1, 1.5553172467695893 N 
+22:38:23  3 of 22  620020 large rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.2847963264247868 N 
+22:38:33  4 of 22  620020 large rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9237941570139918 N 
+22:44:31  5 of 22  620020 large copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.0541082225301506 N 
+22:44:49  6 of 22  620020 large rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.805252320687642 N 
+22:44:53  7 of 22  620020 large copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.9636968376575372 N 
+22:45:05  8 of 22  620020 large copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.7699588175534984 N 
+22:51:04  9 of 22  620020 large diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.7010255003057801 N 
+22:51:21  10 of 22  620020 large diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.4811635876163334 N 
+22:51:42  11 of 22  620020 large diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.550135323228604 N 
+22:52:00  12 of 22  620021 large way, by the elbow: good at 10 N 1, 15 N 1, 1.1873595436990418 N 
+22:57:53  13 of 22  620021 large follows|slow=0.03: good at 10 N 1, 15 N 1, 1.210872501757621 N 
+22:58:27  14 of 22  620021 large rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.457839136428185 N 
+22:59:52  15 of 22  620021 large rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.8786312154654956 N 
+23:00:59  16 of 22  620021 large rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.8624620680247769 N 
+23:04:28  17 of 22  620021 large copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.3468671989242584 N 
+23:05:07  18 of 22  620021 large copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.2693958461446873 N 
+23:06:50  19 of 22  620021 large copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.3197508672481386 N 
+23:08:46  20 of 22  620021 large diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 4.780886423777111 N 
+23:11:58  21 of 22  620021 large diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 7.89459101781355 N 
+23:12:23  22 of 22  620021 large diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.713968790213556 N 
+sleeve on, usual: planned 22, finished 22, failed 0, missing 0
+starts: 2 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 2
