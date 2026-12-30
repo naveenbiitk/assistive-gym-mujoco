@@ -1,0 +1,42 @@
+{
+  "mode": "cpu_native_throughput",
+  "native_task": {
+    "neck_end": 0.0,
+    "cover_end": 0.9978991596638656,
+    "cover_min": 0.9978991596638656,
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 5.2117829984087,
+    "cloth_rest_n": 3.270908137393024,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 5.618518808850585,
+    "seconds_task": 19.6,
+    "rest_covered": 0.09541397353031703
+  },
+  "first_contact_step": 466,
+  "workers": 2,
+  "durations_s": [
+    0.11712268300470896,
+    0.10733547300333157
+  ],
+  "aggregate_steps_per_s": [
+    1092.8711391870497,
+    1192.5228111309207
+  ],
+  "task": "towel",
+  "seed": 441004,
+  "steps": 64,
+  "python": "3.12.16",
+  "mujoco": "4.2.0",
+  "capacities": {
+    "nconmax": 1024,
+    "njmax": 3000,
+    "njmax_nnz": 200000
+  },
+  "friction": "elliptic/impratio100",
+  "body": "real",
+  "scene_branch": "card-448-ppo-three-trainings",
+  "scene_commit": "1bdcd4410caabf19a4df23b07330a6bb7655b836"
+}

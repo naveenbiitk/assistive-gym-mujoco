@@ -1,0 +1,96 @@
+{
+  "rows": 40,
+  "people": [
+    441000,
+    441001,
+    441002,
+    441003,
+    441004,
+    441005,
+    441006,
+    441007,
+    441008,
+    441009
+  ],
+  "metrics": {
+    "native_script": {
+      "n": 10,
+      "valid": 10,
+      "errors": 0,
+      "good_10": 8,
+      "good_15": 8,
+      "over_10": 0,
+      "over_15": 0,
+      "force_samples": 10,
+      "median_cloth_n": 4.8314,
+      "max_cloth_n": 6.1978,
+      "mean_retained_coverage": 0.9679,
+      "forced_release": 0,
+      "median_seconds_wall": 5.342,
+      "total_decision_calls": 0
+    },
+    "teacher_bridge": {
+      "n": 10,
+      "valid": 10,
+      "errors": 0,
+      "good_10": 8,
+      "good_15": 8,
+      "over_10": 0,
+      "over_15": 0,
+      "force_samples": 10,
+      "median_cloth_n": 4.4781,
+      "max_cloth_n": 8.0363,
+      "mean_retained_coverage": 0.9657,
+      "forced_release": 0,
+      "median_seconds_wall": 5.526,
+      "total_decision_calls": 0
+    },
+    "no_motion": {
+      "n": 10,
+      "valid": 10,
+      "errors": 0,
+      "good_10": 0,
+      "good_15": 0,
+      "over_10": 0,
+      "over_15": 0,
+      "force_samples": 10,
+      "median_cloth_n": 0.0,
+      "max_cloth_n": 0.0,
+      "mean_retained_coverage": 0.0,
+      "forced_release": 0,
+      "median_seconds_wall": 3.592,
+      "total_decision_calls": 30
+    },
+    "fixed_sequence": {
+      "n": 10,
+      "valid": 10,
+      "errors": 0,
+      "good_10": 6,
+      "good_15": 7,
+      "over_10": 1,
+      "over_15": 0,
+      "force_samples": 10,
+      "median_cloth_n": 5.501,
+      "max_cloth_n": 11.2729,
+      "mean_retained_coverage": 0.9061,
+      "forced_release": 0,
+      "median_seconds_wall": 5.127,
+      "total_decision_calls": 0
+    }
+  },
+  "teacher_vs_native": {
+    "a_better": 0,
+    "b_better": 0,
+    "both": 8,
+    "neither": 2
+  },
+  "teacher_vs_fixed": {
+    "a_better": 4,
+    "b_better": 2,
+    "both": 4,
+    "neither": 0
+  },
+  "original_preflight_gate_pass": true,
+  "fixed_control_beat_or_tie_teacher_aggregate": false,
+  "independent_model_runs": 0
+}

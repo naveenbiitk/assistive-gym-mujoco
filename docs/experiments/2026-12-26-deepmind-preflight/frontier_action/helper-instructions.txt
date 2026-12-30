@@ -1,0 +1,23 @@
+Task: place the towel over the person's lower legs. Two
+native Stretch robots already hold the towel. Use only the two cameras (0:
+overhead, 1: oblique), the two current hand tip positions in metres, prior
+action, clock, and optional hand pull (N). Do not access the simulator, source,
+other files, hidden scores/teacher labels, or seed. No hardware calls or API.
+
+Output exactly one JSON object in the current request directory as action.json
+(write temporary file and rename atomically).
+{"hands":[{"forward_cm_s":0,"side_offset_cm":0,"up_offset_cm":0},
+          {"forward_cm_s":0,"side_offset_cm":0,"up_offset_cm":0}],
+ "release":false}
+
+Hand 0 and hand 1 match the two hand positions listed in observation.json.
+Forward +y (toward the person's head) or negative back, range +-30 cm/s.
+Side offset +x or -x, and up offset +z or -z, each +-10 cm. Offsets are
+relative motion targets recomputed at each native 0.1-second tick, not
+absolute positions or distances guaranteed to be reached. The same action is
+held for ten such ticks (1 simulated second) per decision. Zero means hold
+current hand tips. release=true opens both pre-attached grips immediately
+and ends the controller. Aim for coverage of the lower legs, avoid pulling
+the towel over the person's head and excessive pressure; native safety and
+coverage evaluation happens after release. There is no score feedback.
+Request folders are generated one at a time; READY marks a complete request.

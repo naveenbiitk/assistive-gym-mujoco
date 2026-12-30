@@ -1,0 +1,45 @@
+native_script 441000 True 4.2326
+teacher_bridge 441000 True 4.1835
+no_motion 441000 False 0.0
+fixed_sequence 441000 True 4.9002
+native_script 441001 True 3.5141
+teacher_bridge 441001 True 3.5352
+no_motion 441001 False 0.0
+fixed_sequence 441001 True 5.6018
+native_script 441002 True 4.6952
+teacher_bridge 441002 True 3.9901
+no_motion 441002 False 0.0
+fixed_sequence 441002 False 5.8999
+native_script 441003 True 6.1978
+no_motion 441003 False 0.0
+teacher_bridge 441003 True 6.129
+fixed_sequence 441003 False 6.7973
+native_script 441004 True 5.1176
+no_motion 441004 False 0.0
+teacher_bridge 441004 True 4.6366
+native_script 441005 True 5.5456
+fixed_sequence 441004 True 7.2306
+no_motion 441005 False 0.0
+teacher_bridge 441005 True 4.9042
+fixed_sequence 441005 False 11.2729
+native_script 441006 True 5.3625
+no_motion 441006 False 0.0
+teacher_bridge 441006 True 5.2956
+fixed_sequence 441006 False 4.381
+native_script 441007 False 3.9902
+no_motion 441007 False 0.0
+teacher_bridge 441007 False 4.2242
+fixed_sequence 441007 True 4.9398
+native_script 441008 False 4.9675
+teacher_bridge 441008 False 8.0363
+no_motion 441008 False 0.0
+fixed_sequence 441008 True 5.3794
+native_script 441009 True 4.6814
+no_motion 441009 False 0.0
+teacher_bridge 441009 True 4.3196
+fixed_sequence 441009 True 5.4002
+elapsed_wall_s 108.19105397300154
+native_script 10 8 8 peak > 10 N: 0 errors: 0
+teacher_bridge 10 8 8 peak > 10 N: 0 errors: 0
+no_motion 10 0 0 peak > 10 N: 0 errors: 0
+fixed_sequence 10 6 7 peak > 10 N: 1 errors: 0

@@ -1,0 +1,204 @@
+{
+  "row": {
+    "person": 441000,
+    "target": "lower legs",
+    "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+    "mattress": 1.0,
+    "gender": "female",
+    "height": 1.015,
+    "radius": 1.083,
+    "pose": "on the back",
+    "error": "",
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 5.1241,
+    "cloth_rest_n": 2.3806,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 4.79,
+    "seconds_task": 9.0,
+    "rest_covered": 0.0612,
+    "target_end": 1.0,
+    "target_min": 1.0,
+    "seconds": 52
+  },
+  "physics": {
+    "cone": 1,
+    "impratio": 100.0,
+    "body": "real",
+    "mattress": 1.0
+  },
+  "controller_invalid": null,
+  "forced_release": false,
+  "force_visible": false,
+  "decision_trace": [
+    {
+      "decision": 0,
+      "control_step": 0,
+      "wall_response_s": 11.732,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          },
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          }
+        ],
+        "release": false
+      }
+    },
+    {
+      "decision": 1,
+      "control_step": 10,
+      "wall_response_s": 6.318,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          },
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          }
+        ],
+        "release": false
+      }
+    },
+    {
+      "decision": 2,
+      "control_step": 20,
+      "wall_response_s": 8.431,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 20,
+            "side_offset_cm": 0,
+            "up_offset_cm": 3
+          },
+          {
+            "forward_cm_s": 20,
+            "side_offset_cm": 0,
+            "up_offset_cm": 3
+          }
+        ],
+        "release": false
+      }
+    },
+    {
+      "decision": 3,
+      "control_step": 30,
+      "wall_response_s": 5.11,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          },
+          {
+            "forward_cm_s": 30,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          }
+        ],
+        "release": false
+      }
+    },
+    {
+      "decision": 4,
+      "control_step": 40,
+      "wall_response_s": 8.287,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 7,
+            "side_offset_cm": 0,
+            "up_offset_cm": -5
+          },
+          {
+            "forward_cm_s": 7,
+            "side_offset_cm": 0,
+            "up_offset_cm": -5
+          }
+        ],
+        "release": false
+      }
+    },
+    {
+      "decision": 5,
+      "control_step": 50,
+      "wall_response_s": 6.334,
+      "observation_keys": [
+        "camera_files",
+        "control_step",
+        "hand_tip_xyz_m",
+        "last_action",
+        "task"
+      ],
+      "action": {
+        "hands": [
+          {
+            "forward_cm_s": 0,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          },
+          {
+            "forward_cm_s": 0,
+            "side_offset_cm": 0,
+            "up_offset_cm": 0
+          }
+        ],
+        "release": true
+      }
+    }
+  ],
+  "total_wall_s": 51.84,
+  "native_good_10": true,
+  "valid_controller_good_10": true,
+  "native_good_15": true,
+  "valid_controller_good_15": true
+}
