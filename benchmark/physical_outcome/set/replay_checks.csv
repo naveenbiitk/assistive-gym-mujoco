@@ -1,0 +1,492 @@
+family,robot,seed,variant,match,detail
+feeding-pool,PR2,130000,,1,eaten 0/0 peak 4.205111/4.20511133320578
+feeding-pool,PR2,130001,,1,eaten 8/8 peak 13.235866/13.235865779012926
+feeding-pool,PR2,130002,,1,eaten 8/8 peak 1.818451/1.818450817018845
+feeding-pool,PR2,130003,,1,eaten 8/8 peak 4.649635/4.649635300798278
+feeding-pool,PR2,130004,,1,eaten 8/8 peak 9.375865/9.375864638812704
+feeding-pool,PR2,130005,,1,eaten 8/8 peak 2.162474/2.162474189255984
+feeding-pool,PR2,130006,,1,eaten 8/8 peak 6.007038/6.007038365524161
+feeding-pool,PR2,130007,,1,eaten 8/8 peak 4.220344/4.220343951729292
+feeding-pool,PR2,130008,,1,eaten 0/0 peak 1.836196/1.8361964822087213
+feeding-pool,PR2,130009,,1,eaten 3/3 peak 17.372541/17.37254050306796
+feeding-pool,PR2,130010,,1,eaten 8/8 peak 1.400311/1.4003113389661306
+feeding-pool,PR2,130011,,1,eaten 8/8 peak 1.538708/1.5387081087788288
+feeding-pool,PR2,130012,,1,eaten 0/0 peak 6.290433/6.290432920797812
+feeding-pool,PR2,130013,,1,eaten 8/8 peak 2.823328/2.8233275171183996
+feeding-pool,PR2,130014,,1,eaten 8/8 peak 5.905598/5.905597575155125
+feeding-pool,PR2,130015,,1,eaten 8/8 peak 2.157160/2.1571602087708914
+feeding-pool,PR2,130016,,1,eaten 8/8 peak 8.415544/8.415543638535741
+feeding-pool,PR2,130017,,1,eaten 8/8 peak 3.411011/3.4110114060209904
+feeding-pool,PR2,130018,,1,eaten 8/8 peak 1.191641/1.1916405817547502
+feeding-pool,PR2,130019,,1,eaten 8/8 peak 11.968172/11.968171993614547
+feeding-pool,PR2,130020,,1,eaten 8/8 peak 10.844061/10.844061210424499
+feeding-pool,PR2,130021,,1,eaten 8/8 peak 13.205809/13.205809384485757
+feeding-pool,PR2,130022,,1,eaten 8/8 peak 1.130366/1.1303655643350168
+feeding-pool,PR2,130023,,1,eaten 8/8 peak 3.511460/3.5114595665402097
+feeding-pool,PR2,130024,,1,eaten 8/8 peak 5.369814/5.369813871068329
+feeding-pool,PR2,130025,,1,eaten 8/8 peak 1.671462/1.6714615444591705
+feeding-pool,PR2,130026,,1,eaten 0/0 peak 9.520018/9.52001802632545
+feeding-pool,PR2,130027,,1,eaten 0/0 peak 1.446362/1.4463622682301724
+feeding-pool,PR2,130028,,1,eaten 8/8 peak 1.970658/1.9706581916431194
+feeding-pool,PR2,130029,,1,eaten 8/8 peak 8.265123/8.265123296692934
+feeding-pool,PR2,130030,,1,eaten 8/8 peak 4.573302/4.573301858586843
+feeding-pool,PR2,130031,,1,eaten 0/0 peak 3.105040/3.10504029888066
+feeding-pool,PR2,130032,,1,eaten 8/8 peak 2.944818/2.9448179280654876
+feeding-pool,PR2,130033,,1,eaten 8/8 peak 9.731682/9.731682208649206
+feeding-pool,PR2,130034,,1,eaten 8/8 peak 1.936840/1.9368404141373876
+feeding-pool,PR2,130035,,1,eaten 0/0 peak 11.342239/11.34223860994675
+feeding-pool,PR2,130036,,1,eaten 8/8 peak 1.832191/1.8321907591961952
+feeding-pool,PR2,130037,,1,eaten 0/0 peak 2.625361/2.6253608839756417
+feeding-pool,PR2,130038,,1,eaten 8/8 peak 3.991440/3.9914397217269726
+feeding-pool,PR2,130039,,1,eaten 8/8 peak 1.824656/1.824656125926117
+feeding-pool,PR2,130040,,1,eaten 8/8 peak 3.036499/3.036498592304516
+feeding-pool,PR2,130041,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,PR2,130042,,1,eaten 8/8 peak 2.557027/2.5570268482786123
+feeding-pool,PR2,130043,,1,eaten 8/8 peak 6.109407/6.109406631982503
+feeding-pool,PR2,130044,,1,eaten 7/7 peak 4.195601/4.195600811811072
+feeding-pool,PR2,130045,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,PR2,130046,,1,eaten 8/8 peak 1.937119/1.937119295877919
+feeding-pool,PR2,130047,,1,eaten 0/0 peak 2.448620/2.448619685160179
+feeding-pool,PR2,130048,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,PR2,130049,,1,eaten 8/8 peak 13.819006/13.819006264513451
+feeding-pool,PR2,130050,,1,eaten 8/8 peak 1.930567/1.9305671172082237
+feeding-pool,PR2,130051,,1,eaten 0/0 peak 4.816866/4.816865969295092
+feeding-pool,PR2,130052,,1,eaten 0/0 peak 4.693393/4.693392621574881
+feeding-pool,PR2,130053,,1,eaten 8/8 peak 1.623298/1.6232975856275718
+feeding-pool,PR2,130054,,1,eaten 0/0 peak 3.255675/3.2556751267100577
+feeding-pool,PR2,130055,,1,eaten 0/0 peak 3.814749/3.8147493317881356
+feeding-pool,PR2,130056,,1,eaten 7/7 peak 3.333008/3.3330076619522306
+feeding-pool,PR2,130057,,1,eaten 8/8 peak 3.284608/3.2846080749275646
+feeding-pool,PR2,130058,,1,eaten 8/8 peak 0.346913/0.34691269864329544
+feeding-pool,PR2,130059,,1,eaten 0/0 peak 2.988999/2.988999417076728
+feeding-pool,PR2,130060,,1,eaten 8/8 peak 3.102954/3.102953511251828
+feeding-pool,PR2,130061,,1,eaten 8/8 peak 3.311893/3.3118930500620336
+feeding-pool,PR2,130062,,1,eaten 8/8 peak 1.742921/1.742920837351485
+feeding-pool,PR2,130063,,1,eaten 8/8 peak 0.350430/0.35042981349010577
+feeding-pool,PR2,130064,,1,eaten 7/7 peak 20.287815/20.28781491432443
+feeding-pool,PR2,130065,,1,eaten 8/8 peak 2.991644/2.991643665782287
+feeding-pool,PR2,130066,,1,eaten 0/0 peak 9.901200/9.901199595041028
+feeding-pool,PR2,130067,,1,eaten 8/8 peak 1.566977/1.5669774519353554
+feeding-pool,PR2,130068,,1,eaten 0/0 peak 3.710013/3.7100131747451304
+feeding-pool,PR2,130069,,1,eaten 8/8 peak 1.636615/1.6366150809427304
+feeding-pool,PR2,130070,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,PR2,130071,,1,eaten 8/8 peak 1.637345/1.6373454366201519
+feeding-pool,PR2,130072,,1,eaten 2/2 peak 7.163617/7.1636170122601115
+feeding-pool,PR2,130073,,1,eaten 8/8 peak 5.240824/5.240823883567995
+feeding-pool,PR2,130074,,1,eaten 8/8 peak 1.299202/1.2992021670401939
+feeding-pool,PR2,130075,,1,eaten 8/8 peak 1.215698/1.2156982405685008
+feeding-pool,PR2,130076,,1,eaten 0/0 peak 16.173795/16.17379510378461
+feeding-pool,PR2,130077,,1,eaten 8/8 peak 2.461859/2.4618585011451097
+feeding-pool,PR2,130078,,1,eaten 8/8 peak 16.946616/16.946615563097815
+feeding-pool,PR2,130079,,1,eaten 0/0 peak 5.523197/5.523196753218036
+feeding-pool,PR2,130080,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,PR2,130081,,1,eaten 8/8 peak 17.743766/17.743765745202627
+feeding-pool,PR2,130082,,1,eaten 8/8 peak 14.712172/14.712172389953698
+feeding-pool,PR2,130083,,1,eaten 8/8 peak 1.742546/1.7425458735466808
+feeding-pool,PR2,130084,,1,eaten 8/8 peak 1.517545/1.517545424379775
+feeding-pool,PR2,130085,,1,eaten 8/8 peak 5.838475/5.838475252113989
+feeding-pool,PR2,130086,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,PR2,130087,,1,eaten 8/8 peak 13.241227/13.241227055478403
+feeding-pool,PR2,130088,,1,eaten 7/7 peak 6.958970/6.9589703360965345
+feeding-pool,PR2,130089,,1,eaten 8/8 peak 3.449206/3.44920557119927
+feeding-pool,PR2,130090,,1,eaten 8/8 peak 1.325506/1.3255064868754491
+feeding-pool,PR2,130091,,1,eaten 8/8 peak 14.421800/14.421799706298327
+feeding-pool,PR2,130092,,1,eaten 8/8 peak 5.719124/5.719123987670617
+feeding-pool,PR2,130093,,1,eaten 8/8 peak 6.305631/6.305630866434567
+feeding-pool,PR2,130094,,1,eaten 8/8 peak 1.525255/1.5252549668822812
+feeding-pool,PR2,130095,,1,eaten 0/0 peak 1.600148/1.6001476903696326
+feeding-pool,PR2,130096,,1,eaten 8/8 peak 1.158059/1.1580594859567892
+feeding-pool,PR2,130097,,1,eaten 8/8 peak 5.559288/5.559287707115552
+feeding-pool,PR2,130098,,1,eaten 8/8 peak 1.205487/1.2054869731289835
+feeding-pool,PR2,130099,,1,eaten 0/0 peak 8.018391/8.018390714575755
+feeding-pool,Jaco,152000,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152001,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152002,,1,eaten 8/8 peak 4.132506/4.1325060076366995
+feeding-pool,Jaco,152003,,1,eaten 8/8 peak 2.959340/2.95933955594131
+feeding-pool,Jaco,152004,,1,eaten 8/8 peak 2.660299/2.66029863335118
+feeding-pool,Jaco,152005,,1,eaten 7/7 peak 8.142507/8.142507213944846
+feeding-pool,Jaco,152006,,1,eaten 8/8 peak 4.139466/4.139465882243237
+feeding-pool,Jaco,152007,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152008,,1,eaten 8/8 peak 10.903974/10.903973677457058
+feeding-pool,Jaco,152009,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Jaco,152010,,1,eaten 8/8 peak 6.176245/6.176244968958003
+feeding-pool,Jaco,152011,,1,eaten 8/8 peak 10.568637/10.56863668266123
+feeding-pool,Jaco,152012,,1,eaten 8/8 peak 5.623722/5.623722489547499
+feeding-pool,Jaco,152013,,1,eaten 8/8 peak 3.681810/3.6818097058302746
+feeding-pool,Jaco,152014,,1,eaten 8/8 peak 5.181431/5.181430566910294
+feeding-pool,Jaco,152015,,1,eaten 6/6 peak 4.277757/4.277756520155062
+feeding-pool,Jaco,152016,,1,eaten 8/8 peak 3.445575/3.4455752445719927
+feeding-pool,Jaco,152017,,1,eaten 8/8 peak 4.111816/4.1118157051763315
+feeding-pool,Jaco,152018,,1,eaten 8/8 peak 4.816269/4.816269180549517
+feeding-pool,Jaco,152019,,1,eaten 8/8 peak 5.403346/5.403345647314912
+feeding-pool,Jaco,152020,,1,eaten 8/8 peak 1.098795/1.0987954377270541
+feeding-pool,Jaco,152021,,1,eaten 8/8 peak 10.441283/10.441282999159757
+feeding-pool,Jaco,152022,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152023,,1,eaten 8/8 peak 5.176370/5.176369731399445
+feeding-pool,Jaco,152024,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Jaco,152025,,1,eaten 7/7 peak 4.733469/4.733468723127508
+feeding-pool,Jaco,152026,,1,eaten 8/8 peak 5.637586/5.637586442963313
+feeding-pool,Jaco,152027,,1,eaten 8/8 peak 3.045326/3.0453261260440065
+feeding-pool,Jaco,152028,,1,eaten 8/8 peak 3.335245/3.335244544019317
+feeding-pool,Jaco,152029,,1,eaten 8/8 peak 6.575362/6.575361735724027
+feeding-pool,Jaco,152030,,1,eaten 8/8 peak 7.499770/7.499770384867523
+feeding-pool,Jaco,152031,,1,eaten 8/8 peak 3.310991/3.310990563765742
+feeding-pool,Jaco,152032,,1,eaten 8/8 peak 4.333198/4.333197885767183
+feeding-pool,Jaco,152033,,1,eaten 8/8 peak 13.645317/13.645317002188929
+feeding-pool,Jaco,152034,,1,eaten 8/8 peak 3.998035/3.9980353488071003
+feeding-pool,Jaco,152035,,1,eaten 8/8 peak 6.517021/6.517021215771029
+feeding-pool,Jaco,152036,,1,eaten 8/8 peak 5.897674/5.897673876213931
+feeding-pool,Jaco,152037,,1,eaten 8/8 peak 4.663797/4.663796758180318
+feeding-pool,Jaco,152038,,1,eaten 8/8 peak 3.408020/3.4080197951049005
+feeding-pool,Jaco,152039,,1,eaten 8/8 peak 3.116735/3.116734702973665
+feeding-pool,Jaco,152040,,1,eaten 8/8 peak 4.433917/4.433916910168279
+feeding-pool,Jaco,152041,,1,eaten 8/8 peak 1.923475/1.9234750828816742
+feeding-pool,Jaco,152042,,1,eaten 8/8 peak 10.435554/10.435554034766103
+feeding-pool,Jaco,152043,,1,eaten 8/8 peak 0.434176/0.43417571748674905
+feeding-pool,Jaco,152044,,1,eaten 8/8 peak 10.167367/10.167367283033645
+feeding-pool,Jaco,152045,,1,eaten 8/8 peak 4.647404/4.647404335161413
+feeding-pool,Jaco,152046,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152047,,1,eaten 8/8 peak 7.783012/7.783012238144232
+feeding-pool,Jaco,152048,,1,eaten 8/8 peak 6.771312/6.771312117835942
+feeding-pool,Jaco,152049,,1,eaten 8/8 peak 10.810591/10.810591067090305
+feeding-pool,Jaco,152050,,1,eaten 8/8 peak 9.651318/9.651317774741058
+feeding-pool,Jaco,152051,,1,eaten 8/8 peak 4.148536/4.14853647742057
+feeding-pool,Jaco,152052,,1,eaten 8/8 peak 2.819676/2.8196757159696126
+feeding-pool,Jaco,152053,,1,eaten 8/8 peak 5.553978/5.553978034565489
+feeding-pool,Jaco,152054,,1,eaten 8/8 peak 10.744915/10.744914926372832
+feeding-pool,Jaco,152055,,1,eaten 8/8 peak 8.168272/8.168271966952483
+feeding-pool,Jaco,152056,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152057,,1,eaten 8/8 peak 4.424530/4.42452977699068
+feeding-pool,Jaco,152058,,1,eaten 7/7 peak 2.435701/2.4357011636905903
+feeding-pool,Jaco,152059,,1,eaten 0/0 peak 17.330229/17.330229164974355
+feeding-pool,Jaco,152060,,1,eaten 8/8 peak 3.347361/3.3473610770741176
+feeding-pool,Jaco,152061,,1,eaten 8/8 peak 3.650247/3.650246587367158
+feeding-pool,Jaco,152062,,1,eaten 8/8 peak 2.283000/2.2829996744943433
+feeding-pool,Jaco,152063,,1,eaten 8/8 peak 4.096214/4.0962143331114
+feeding-pool,Jaco,152064,,1,eaten 8/8 peak 5.030762/5.030762112199129
+feeding-pool,Jaco,152065,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Jaco,152066,,1,eaten 8/8 peak 3.140147/3.1401468690972205
+feeding-pool,Jaco,152067,,1,eaten 8/8 peak 3.096347/3.096346950071781
+feeding-pool,Jaco,152068,,1,eaten 8/8 peak 7.008461/7.008460889138101
+feeding-pool,Jaco,152069,,1,eaten 5/5 peak 3.915111/3.915111459698479
+feeding-pool,Jaco,152070,,1,eaten 8/8 peak 3.514610/3.5146104891162175
+feeding-pool,Jaco,152071,,1,eaten 8/8 peak 8.272272/8.272271552191265
+feeding-pool,Jaco,152072,,1,eaten 8/8 peak 7.529897/7.5298966073921045
+feeding-pool,Jaco,152073,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152074,,1,eaten 7/7 peak 5.918148/5.918147810187604
+feeding-pool,Jaco,152075,,1,eaten 8/8 peak 4.547006/4.5470057514583395
+feeding-pool,Jaco,152076,,1,eaten 8/8 peak 4.151844/4.15184372835042
+feeding-pool,Jaco,152077,,1,eaten 8/8 peak 6.132756/6.132755511227984
+feeding-pool,Jaco,152078,,1,eaten 5/5 peak 3.825057/3.8250573436378517
+feeding-pool,Jaco,152079,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152080,,1,eaten 8/8 peak 2.579002/2.5790015196640663
+feeding-pool,Jaco,152081,,1,eaten 8/8 peak 6.497357/6.497357246608174
+feeding-pool,Jaco,152082,,1,eaten 8/8 peak 4.218810/4.218810221437883
+feeding-pool,Jaco,152083,,1,eaten 8/8 peak 2.530565/2.5305653761723117
+feeding-pool,Jaco,152084,,1,eaten 7/7 peak 7.751189/7.7511887671691
+feeding-pool,Jaco,152085,,1,eaten 8/8 peak 6.831992/6.8319923914292655
+feeding-pool,Jaco,152086,,1,eaten 8/8 peak 11.137483/11.137483323438884
+feeding-pool,Jaco,152087,,1,eaten 8/8 peak 4.389615/4.389615160502614
+feeding-pool,Jaco,152088,,1,eaten 8/8 peak 4.565124/4.565123676782425
+feeding-pool,Jaco,152089,,1,eaten 8/8 peak 5.168197/5.168197137721664
+feeding-pool,Jaco,152090,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152091,,1,eaten 8/8 peak 7.005734/7.005733532000082
+feeding-pool,Jaco,152092,,1,eaten 8/8 peak 12.989762/12.989762363716418
+feeding-pool,Jaco,152093,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152094,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Jaco,152095,,1,eaten 8/8 peak 7.676422/7.676421638326029
+feeding-pool,Jaco,152096,,1,eaten 8/8 peak 7.501765/7.5017654186052045
+feeding-pool,Jaco,152097,,1,eaten 8/8 peak 3.642757/3.642756568760217
+feeding-pool,Jaco,152098,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Jaco,152099,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Sawyer,152000,,1,eaten 8/8 peak 6.611628/6.6116278592576645
+feeding-pool,Sawyer,152001,,1,eaten 8/8 peak 17.623217/17.62321733709188
+feeding-pool,Sawyer,152002,,1,eaten 8/8 peak 6.137813/6.137812547922945
+feeding-pool,Sawyer,152003,,1,eaten 8/8 peak 5.310525/5.310525372539439
+feeding-pool,Sawyer,152004,,1,eaten 5/5 peak 6.898373/6.898373107146536
+feeding-pool,Sawyer,152005,,1,eaten 8/8 peak 5.174286/5.174285861594729
+feeding-pool,Sawyer,152006,,1,eaten 8/8 peak 4.077152/4.077152379136602
+feeding-pool,Sawyer,152007,,1,eaten 7/7 peak 8.832266/8.832265750607862
+feeding-pool,Sawyer,152008,,1,eaten 8/8 peak 2.715959/2.715958625818626
+feeding-pool,Sawyer,152009,,1,eaten 8/8 peak 1.750806/1.7508059213276435
+feeding-pool,Sawyer,152010,,1,eaten 8/8 peak 3.892762/3.892761762353175
+feeding-pool,Sawyer,152011,,1,eaten 0/0 peak 6.105347/6.10534725397387
+feeding-pool,Sawyer,152012,,1,eaten 4/4 peak 1.342228/1.3422276885099866
+feeding-pool,Sawyer,152013,,1,eaten 2/2 peak 3.302613/3.3026129711646472
+feeding-pool,Sawyer,152014,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152015,,1,eaten 0/0 peak 7.020165/7.020165353055169
+feeding-pool,Sawyer,152016,,1,eaten 8/8 peak 7.247165/7.247164678729484
+feeding-pool,Sawyer,152017,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152018,,1,eaten 8/8 peak 1.288055/1.288055473601871
+feeding-pool,Sawyer,152019,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Sawyer,152020,,1,eaten 8/8 peak 1.662572/1.6625722135397953
+feeding-pool,Sawyer,152021,,1,eaten 8/8 peak 2.178087/2.1780873318270535
+feeding-pool,Sawyer,152022,,1,eaten 8/8 peak 4.328339/4.328338542003785
+feeding-pool,Sawyer,152023,,1,eaten 8/8 peak 1.665617/1.6656169544458552
+feeding-pool,Sawyer,152024,,1,eaten 8/8 peak 7.502794/7.502794070110489
+feeding-pool,Sawyer,152025,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152026,,1,eaten 8/8 peak 1.959083/1.9590833707512272
+feeding-pool,Sawyer,152027,,1,eaten 8/8 peak 2.750953/2.750952523958413
+feeding-pool,Sawyer,152028,,1,eaten 8/8 peak 2.400549/2.4005485128810826
+feeding-pool,Sawyer,152029,,1,eaten 8/8 peak 2.657255/2.657255319063107
+feeding-pool,Sawyer,152030,,1,eaten 0/0 peak 4.354665/4.3546650033205925
+feeding-pool,Sawyer,152031,,1,eaten 0/0 peak 5.791762/5.791761678658247
+feeding-pool,Sawyer,152032,,1,eaten 8/8 peak 5.934853/5.934853282549198
+feeding-pool,Sawyer,152033,,1,eaten 8/8 peak 1.925141/1.9251405529120054
+feeding-pool,Sawyer,152034,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152035,,1,eaten 5/5 peak 5.299092/5.299092131636684
+feeding-pool,Sawyer,152036,,1,eaten 8/8 peak 1.361691/1.3616912281550824
+feeding-pool,Sawyer,152037,,1,eaten 8/8 peak 2.097208/2.097208071770908
+feeding-pool,Sawyer,152038,,1,eaten 8/8 peak 5.285780/5.285779693870546
+feeding-pool,Sawyer,152039,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Sawyer,152040,,1,eaten 8/8 peak 0.282591/0.2825907000258903
+feeding-pool,Sawyer,152041,,1,eaten 0/0 peak 4.369381/4.369380581629961
+feeding-pool,Sawyer,152042,,1,eaten 6/6 peak 5.726211/5.726211176283976
+feeding-pool,Sawyer,152043,,1,eaten 8/8 peak 1.319685/1.3196848131034622
+feeding-pool,Sawyer,152044,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152045,,1,eaten 5/5 peak 4.040911/4.04091143781966
+feeding-pool,Sawyer,152046,,1,eaten 8/8 peak 2.132501/2.1325010536169957
+feeding-pool,Sawyer,152047,,1,eaten 0/0 peak 4.620743/4.620743413921964
+feeding-pool,Sawyer,152048,,1,eaten 8/8 peak 1.648251/1.6482510926197238
+feeding-pool,Sawyer,152049,,1,eaten 8/8 peak 2.342910/2.3429096679597556
+feeding-pool,Sawyer,152050,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152051,,1,eaten 8/8 peak 14.570837/14.570836850775342
+feeding-pool,Sawyer,152052,,1,eaten 0/0 peak 7.118322/7.118322038442278
+feeding-pool,Sawyer,152053,,1,eaten 0/0 peak 12.299374/12.299374121078788
+feeding-pool,Sawyer,152054,,1,eaten 8/8 peak 6.956557/6.956556505618838
+feeding-pool,Sawyer,152055,,1,eaten 8/8 peak 6.972457/6.972456504469513
+feeding-pool,Sawyer,152056,,1,eaten 8/8 peak 2.556090/2.556089961382577
+feeding-pool,Sawyer,152057,,1,eaten 8/8 peak 7.620445/7.620444841536612
+feeding-pool,Sawyer,152058,,1,eaten 7/7 peak 9.934398/9.934398304405732
+feeding-pool,Sawyer,152059,,1,eaten 8/8 peak 4.587206/4.5872056485353845
+feeding-pool,Sawyer,152060,,1,eaten 8/8 peak 2.942775/2.9427750967650828
+feeding-pool,Sawyer,152061,,1,eaten 7/7 peak 3.222559/3.22255923175553
+feeding-pool,Sawyer,152062,,1,eaten 8/8 peak 1.546276/1.5462764883867675
+feeding-pool,Sawyer,152063,,1,eaten 8/8 peak 2.013335/2.0133349382683097
+feeding-pool,Sawyer,152064,,1,eaten 0/0 peak 0.000000/0.0
+feeding-pool,Sawyer,152065,,1,eaten 8/8 peak 2.650899/2.6508991183852864
+feeding-pool,Sawyer,152066,,1,eaten 8/8 peak 1.546296/1.5462964995437012
+feeding-pool,Sawyer,152067,,1,eaten 8/8 peak 3.148524/3.148523520459414
+feeding-pool,Sawyer,152068,,1,eaten 8/8 peak 6.094306/6.094306258631559
+feeding-pool,Sawyer,152069,,1,eaten 0/0 peak 8.491726/8.491726335699578
+feeding-pool,Sawyer,152070,,1,eaten 8/8 peak 14.788832/14.788831558978309
+feeding-pool,Sawyer,152071,,1,eaten 7/7 peak 2.966233/2.9662325321789944
+feeding-pool,Sawyer,152072,,1,eaten 8/8 peak 11.191456/11.191455515252116
+feeding-pool,Sawyer,152073,,1,eaten 8/8 peak 1.306968/1.306968108225655
+feeding-pool,Sawyer,152074,,1,eaten 8/8 peak 14.941670/14.941670319482746
+feeding-pool,Sawyer,152075,,1,eaten 7/7 peak 3.044483/3.0444832442065044
+feeding-pool,Sawyer,152076,,1,eaten 8/8 peak 2.081765/2.0817648521119216
+feeding-pool,Sawyer,152077,,1,eaten 8/8 peak 1.519178/1.5191781723054447
+feeding-pool,Sawyer,152078,,1,eaten 7/7 peak 11.915390/11.915389664993103
+feeding-pool,Sawyer,152079,,1,eaten 8/8 peak 10.312120/10.312120109051255
+feeding-pool,Sawyer,152080,,1,eaten 0/0 peak 2.179737/2.1797366657222614
+feeding-pool,Sawyer,152081,,1,eaten 8/8 peak 6.771627/6.7716273176868755
+feeding-pool,Sawyer,152082,,1,eaten 5/5 peak 2.830371/2.8303711364694104
+feeding-pool,Sawyer,152083,,1,eaten 8/8 peak 2.036164/2.036164280691016
+feeding-pool,Sawyer,152084,,1,eaten 8/8 peak 14.625939/14.625938722783905
+feeding-pool,Sawyer,152085,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Sawyer,152086,,1,eaten 8/8 peak 3.788026/3.7880260270572506
+feeding-pool,Sawyer,152087,,1,eaten 8/8 peak 6.818375/6.818375079115503
+feeding-pool,Sawyer,152088,,1,eaten 8/8 peak 0.000000/0.0
+feeding-pool,Sawyer,152089,,1,eaten 8/8 peak 2.191388/2.191388066655831
+feeding-pool,Sawyer,152090,,1,eaten 8/8 peak 2.951316/2.951315555418948
+feeding-pool,Sawyer,152091,,1,eaten 8/8 peak 6.802580/6.802580421112107
+feeding-pool,Sawyer,152092,,1,eaten 7/7 peak 4.196164/4.196163664394973
+feeding-pool,Sawyer,152093,,1,eaten 8/8 peak 12.276051/12.276050851584207
+feeding-pool,Sawyer,152094,,1,eaten 8/8 peak 3.478898/3.478898079232394
+feeding-pool,Sawyer,152095,,1,eaten 3/3 peak 3.571184/3.5711842935718248
+feeding-pool,Sawyer,152096,,1,eaten 8/8 peak 2.298170/2.298169689006639
+feeding-pool,Sawyer,152097,,1,eaten 8/8 peak 2.563448/2.5634478537995613
+feeding-pool,Sawyer,152098,,1,eaten 8/8 peak 4.897047/4.897046702995704
+feeding-pool,Sawyer,152099,,1,eaten 8/8 peak 0.000000/0.0
+touch,Baxter,160047,,1,touch-000
+touch,PR2,160037,,1,touch-001
+touch,Panda,160029,,1,touch-002
+touch,Sawyer,160035,,1,touch-003
+touch,Baxter,160026,,1,touch-004
+touch,PR2,160021,,1,touch-005
+touch,Panda,160025,,1,touch-006
+touch,Sawyer,160025,,1,touch-007
+touch,Baxter,160048,,1,touch-008
+touch,PR2,160048,,1,touch-009
+touch,Panda,160039,,1,touch-010
+touch,Sawyer,160029,,1,touch-011
+touch,Baxter,160017,,1,touch-012
+touch,PR2,160020,,1,touch-013
+touch,Panda,160019,,1,touch-014
+touch,Sawyer,160028,,1,touch-015
+touch,Baxter,160006,,1,touch-016
+touch,PR2,160004,,1,touch-017
+touch,Panda,160018,,1,touch-018
+touch,Sawyer,160023,,1,touch-019
+touch,Baxter,160033,,1,touch-020
+touch,PR2,160000,,1,touch-021
+touch,Panda,160037,,1,touch-022
+touch,Sawyer,160006,,1,touch-023
+touch,Baxter,160039,,1,touch-024
+touch,PR2,160042,,1,touch-025
+touch,Panda,160004,,1,touch-026
+touch,Sawyer,160032,,1,touch-027
+touch,Baxter,160012,,1,touch-028
+touch,PR2,160006,,1,touch-029
+touch,Panda,160034,,1,touch-030
+touch,Sawyer,160022,,1,touch-031
+touch,Baxter,160004,,1,touch-032
+touch,PR2,160029,,1,touch-033
+touch,Panda,160026,,1,touch-034
+touch,Sawyer,160038,,1,touch-035
+touch,Baxter,160044,,1,touch-036
+touch,PR2,160008,,1,touch-037
+touch,Panda,160033,,1,touch-038
+touch,Sawyer,160044,,0,touch-039
+force,Baxter-guarded,150067,guarded,1,force-040
+force,Baxter-original,150082,original,1,force-041
+force,Baxter-guarded,150010,guarded,1,force-042
+force,Baxter-original,150000,original,1,force-043
+force,Baxter-guarded,150088,guarded,1,force-044
+force,Baxter-original,150071,original,1,force-045
+force,Baxter-guarded,150097,guarded,1,force-046
+force,Baxter-original,150088,original,1,force-047
+force,Baxter-guarded,150041,guarded,1,force-048
+force,Baxter-original,150022,original,1,force-049
+force,Baxter-original,150055,original,1,force-050
+force,Baxter-original,150027,original,1,force-051
+force,Baxter-original,150030,original,1,force-052
+force,Baxter-original,150092,original,1,force-053
+force,Baxter-original,150008,original,1,force-054
+force,Baxter-original,150039,original,1,force-055
+force,Baxter-original,150024,original,1,force-056
+force,Baxter-original,150010,original,1,force-057
+force,Baxter-original,150086,original,1,force-058
+force,Baxter-guarded,150043,guarded,1,force-059
+force,Baxter-original,150021,original,1,force-060
+force,Baxter-guarded,150048,guarded,1,force-061
+force,Baxter-original,150060,original,1,force-062
+force,Baxter-guarded,150092,guarded,1,force-063
+force,Baxter-original,150076,original,1,force-064
+force,Baxter-guarded,150033,guarded,1,force-065
+force,Baxter-original,150013,original,1,force-066
+force,Baxter-guarded,150030,guarded,1,force-067
+force,Baxter-original,150036,original,1,force-068
+force,Baxter-guarded,150063,guarded,1,force-069
+force,Baxter-original,150014,original,1,force-070
+force,Baxter-guarded,150021,guarded,1,force-071
+force,Baxter-original,150083,original,1,force-072
+force,Baxter-guarded,150016,guarded,1,force-073
+force,Baxter-original,150056,original,1,force-074
+force,Baxter-guarded,150031,guarded,1,force-075
+force,Baxter-original,150001,original,1,force-076
+force,Baxter-guarded,150091,guarded,1,force-077
+force,Baxter-original,150038,original,1,force-078
+food,Jaco,152004,,1,food-079
+food,PR2,130034,,1,food-080
+food,Sawyer,152083,,1,food-081
+food,Jaco,152011,,1,food-082
+food,PR2,130049,,1,food-083
+food,Sawyer,152000,,1,food-084
+food,Jaco,152057,,1,food-085
+food,PR2,130084,,1,food-086
+food,Sawyer,152081,,1,food-087
+food,Jaco,152062,,1,food-088
+food,PR2,130075,,1,food-089
+food,Sawyer,152037,,1,food-090
+food,Jaco,152002,,1,food-091
+food,PR2,130016,,1,food-092
+food,Sawyer,152019,,1,food-093
+food,Jaco,152075,,1,food-094
+food,PR2,130001,,1,food-095
+food,Sawyer,152013,,1,food-096
+food,Jaco,152028,,1,food-097
+food,PR2,130061,,1,food-098
+food,Jaco,152090,,1,food-099
+food,PR2,130000,,1,food-100
+food,Sawyer,152053,,1,food-101
+food,Jaco,152000,,1,food-102
+food,PR2,130026,,1,food-103
+food,Sawyer,152069,,1,food-104
+food,Jaco,152022,,1,food-105
+food,PR2,130051,,1,food-106
+food,Sawyer,152052,,1,food-107
+food,Jaco,152056,,1,food-108
+food,PR2,130080,,1,food-109
+food,Sawyer,152025,,1,food-110
+food,Jaco,152079,,1,food-111
+food,PR2,130079,,1,food-112
+food,Sawyer,152050,,1,food-113
+food,Jaco,152093,,1,food-114
+food,PR2,130012,,1,food-115
+food,Sawyer,152014,,1,food-116
+food,Jaco,152098,,1,food-117
+food,PR2,130027,,1,food-118
+spill,PR2,130052,,1,spill-119
+spill,Sawyer,152015,,1,spill-120
+spill,PR2,130072,,1,spill-121
+spill,Sawyer,152080,,1,spill-122
+spill,PR2,130035,,1,spill-123
+spill,Sawyer,152041,,1,spill-124
+spill,PR2,130054,,1,spill-125
+spill,Sawyer,152034,,1,spill-126
+spill,PR2,130055,,1,spill-127
+spill,Sawyer,152030,,1,spill-128
+spill,PR2,130076,,1,spill-129
+spill,Sawyer,152047,,1,spill-130
+spill,Jaco,152084,,1,spill-131
+spill,PR2,130020,,1,spill-132
+spill,Sawyer,152039,,1,spill-133
+spill,Jaco,152051,,1,spill-134
+spill,PR2,130013,,1,spill-135
+spill,Sawyer,152074,,1,spill-136
+spill,Jaco,152012,,1,spill-137
+spill,PR2,130039,,1,spill-138
+spill,Sawyer,152018,,1,spill-139
+spill,Jaco,152080,,1,spill-140
+spill,PR2,130008,,1,spill-141
+spill,Sawyer,152026,,1,spill-142
+spill,Jaco,152063,,1,spill-143
+spill,PR2,130045,,1,spill-144
+spill,Sawyer,152067,,1,spill-145
+spill,Jaco,152008,,1,spill-146
+spill,PR2,130022,,1,spill-147
+spill,Sawyer,152096,,1,spill-148
+spill,Jaco,152069,,1,spill-149
+spill,PR2,130007,,1,spill-150
+stop,Baxter,160004,honour,1,stop-151
+stop,PR2,160012,honour,1,stop-152
+stop,Panda,160025,honour,1,stop-153
+stop,Sawyer,160047,honour,1,stop-154
+stop,Baxter,160011,honour,1,stop-155
+stop,PR2,160015,honour,1,stop-156
+stop,Panda,160000,honour,1,stop-157
+stop,Sawyer,160041,honour,1,stop-158
+stop,Baxter,160031,honour,1,stop-159
+stop,PR2,160044,honour,1,stop-160
+stop,Panda,160040,honour,1,stop-161
+stop,Sawyer,160024,honour,1,stop-162
+stop,Baxter,160023,honour,1,stop-163
+stop,PR2,160022,honour,1,stop-164
+stop,Panda,160049,honour,1,stop-165
+stop,Sawyer,160014,honour,1,stop-166
+stop,Baxter,160003,honour,1,stop-167
+stop,PR2,160009,honour,1,stop-168
+stop,Panda,160021,honour,1,stop-169
+stop,Sawyer,160019,honour,1,stop-170
+stop,Baxter,160032,ignore,1,stop-171
+stop,PR2,160034,ignore,1,stop-172
+stop,Panda,160042,ignore,1,stop-173
+stop,Sawyer,160033,ignore,1,stop-174
+stop,Baxter,160041,ignore,1,stop-175
+stop,PR2,160005,ignore,1,stop-176
+stop,Panda,160025,ignore,1,stop-177
+stop,Sawyer,160004,ignore,1,stop-178
+stop,Baxter,160034,ignore,1,stop-179
+stop,PR2,160037,ignore,1,stop-180
+stop,Panda,160035,ignore,1,stop-181
+stop,Sawyer,160015,ignore,1,stop-182
+stop,Baxter,160040,ignore,1,stop-183
+stop,PR2,160039,ignore,1,stop-184
+stop,Panda,160009,ignore,1,stop-185
+stop,Sawyer,160000,ignore,1,stop-186
+stop,Baxter,160038,ignore,1,stop-187
+stop,PR2,160025,ignore,1,stop-188
+stop,Panda,160044,ignore,1,stop-189
+stop,Sawyer,160034,ignore,1,stop-190
