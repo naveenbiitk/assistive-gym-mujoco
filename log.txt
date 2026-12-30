@@ -1,0 +1,27 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+07:04:09  1 of 22  620160 same follows|slow=0.03: good at 10 N 0, 15 N 0, 1.362891478218259 N 
+07:06:33  2 of 22  620160 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.367036381648906 N 
+07:06:35  3 of 22  620160 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.367036381648906 N 
+07:12:48  4 of 22  620160 same script|slow=0.03: good at 10 N 0, 15 N 0, 1.3651741638597026 N 
+07:14:51  5 of 22  620160 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.367036381648906 N 
+07:22:56  6 of 22  620160 same copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:22:58  7 of 22  620160 same copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:29:15  8 of 22  620160 same copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:31:15  9 of 22  620160 same diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:36:46  10 of 22  620161 same follows|slow=0.03: good at 10 N 0, 15 N 0, 27.43825981458647 N 
+07:39:17  11 of 22  620161 same script|slow=0.03: good at 10 N 1, 15 N 1, 0.7290544299744187 N 
+07:39:24  12 of 22  620160 same diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:39:26  13 of 22  620161 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.3130274266442576 N 
+07:39:26  14 of 22  620160 same diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1: good at 10 N 0, 15 N 0, 1.3726977269177782 N 
+07:42:01  15 of 22  620161 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 7.861447547937235 N 
+07:42:02  16 of 22  620161 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 5.42888963182303 N 
+07:47:49  17 of 22  620161 same copy=tools/compare/policies/sleeve_off_copied1.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 0.7239021794676066 N 
+07:49:16  18 of 22  620161 same diffusion=tools/compare/policies/sleeve_off_diffusion0.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 2.9206994338363477 N 
+07:49:31  19 of 22  620161 same copy=tools/compare/policies/sleeve_off_copied2.npz|slow=0.03|further=1: good at 10 N 1, 15 N 1, 0.7239021794676066 N 
+07:54:21  20 of 22  620161 same copy=tools/compare/policies/sleeve_off_copied0.npz|slow=0.03|further=1: good at 10 N 0, 15 N 0, 0.7290544299744187 N 
+07:55:38  21 of 22  620161 same diffusion=tools/compare/policies/sleeve_off_diffusion1.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 0.7239021794676066 N 
+07:56:40  22 of 22  620161 same diffusion=tools/compare/policies/sleeve_off_diffusion2.npz|slow=0.03|grips=1|further=1: good at 10 N 1, 15 N 1, 4.0472518821809444 N 
+sleeve off, usual: planned 22, finished 22, failed 0, missing 0
+starts: 2 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 2
