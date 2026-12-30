@@ -1,0 +1,42 @@
+{
+  "signature": "subagent of Dot (OpenAI), cloud",
+  "old_manifest_sha256": "7818e76a30d10309b43b448383516e9fad14ae442ba49a3fb5edba1eaa65567c",
+  "corrected_manifest_sha256": "4f0981fb974a5aac7ddc5d7affcbf7743bbaaa989815f4d55bf01d516d647978",
+  "results": [
+    {
+      "seed": 441000,
+      "state_max_abs_error": 0.0,
+      "action_max_abs_error": 0.0,
+      "native_force_substep_max_abs_error_n": 0.0,
+      "pre_force_correction_max_abs_n": {
+        "hand0_grip_n": 0.19914947674323336,
+        "hand1_grip_n": 0.3687970581397635,
+        "cloth_person_n": 0.0,
+        "robot_person_n": 0.0,
+        "robot_bed_n": 0.0,
+        "inter_robot_n": 0.0
+      },
+      "frames_equal_encoded_png": 232,
+      "total_camera_frames": 232,
+      "native_outcome_exact_equal": true
+    },
+    {
+      "seed": 441003,
+      "state_max_abs_error": 0.0,
+      "action_max_abs_error": 0.0,
+      "native_force_substep_max_abs_error_n": 0.0,
+      "pre_force_correction_max_abs_n": {
+        "hand0_grip_n": 0.17309339641468502,
+        "hand1_grip_n": 0.42374512069792836,
+        "cloth_person_n": 0.0,
+        "robot_person_n": 0.0,
+        "robot_bed_n": 0.0,
+        "inter_robot_n": 0.0
+      },
+      "frames_equal_encoded_png": 258,
+      "total_camera_frames": 258,
+      "native_outcome_exact_equal": true
+    }
+  ],
+  "pass": true
+}

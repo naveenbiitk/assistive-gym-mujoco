@@ -1,0 +1,486 @@
+{
+  "rows": 40,
+  "people": [
+    421004,
+    421006,
+    421007,
+    421008,
+    421009,
+    421010,
+    421011,
+    421012,
+    421013,
+    421014
+  ],
+  "matched_start_fingerprints": true,
+  "metrics": {
+    "native_script": {
+      "n": 10,
+      "valid": 10,
+      "starts": 10,
+      "good_native10": 8,
+      "good_native15": 9,
+      "good_retained10": 8,
+      "good_retained15": 9,
+      "endpoint_off": 10,
+      "retained_off": 10,
+      "over10_endpoint": 2,
+      "over10_full": 2,
+      "over15_full": 1,
+      "median_full_force_n": 3.5696711074283813,
+      "max_full_force_n": 76.1463444964596,
+      "max_cloth_force_n": 10.130965134979263,
+      "max_robot_force_n": 68.81749900783345,
+      "mean_final_rings": 0,
+      "median_native_steps": 295.5,
+      "max_commanded_delta_cm": null,
+      "max_actual_travel_m": null,
+      "acquired_runs": 0,
+      "budget_hits": 0,
+      "failed": [
+        {
+          "person": 421008,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "native_script_return",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421010,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "native_script_return",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        }
+      ],
+      "errors": 0
+    },
+    "bounded_teacher": {
+      "n": 10,
+      "valid": 10,
+      "starts": 10,
+      "good_native10": 0,
+      "good_native15": 0,
+      "good_retained10": 0,
+      "good_retained15": 0,
+      "endpoint_off": 0,
+      "retained_off": 0,
+      "over10_endpoint": 1,
+      "over10_full": 1,
+      "over15_full": 1,
+      "median_full_force_n": 0.9282935967049893,
+      "max_full_force_n": 39.720607873284955,
+      "max_cloth_force_n": 7.849850664947012,
+      "max_robot_force_n": 32.66295241214391,
+      "mean_final_rings": 9,
+      "median_native_steps": 590.0,
+      "max_commanded_delta_cm": 6.000000000000001,
+      "max_actual_travel_m": 0.06751526695977453,
+      "acquired_runs": 10,
+      "budget_hits": 10,
+      "failed": [
+        {
+          "person": 421004,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.06999393813207272
+        },
+        {
+          "person": 421006,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.0708284296273038
+        },
+        {
+          "person": 421007,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 2,
+          "close_attempts": 2,
+          "min_close_distance_m": 0.055242278548983545
+        },
+        {
+          "person": 421008,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold",
+            "over 10N"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.06936944288386526
+        },
+        {
+          "person": 421009,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.05490599877476274
+        },
+        {
+          "person": 421010,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.0700033472051964
+        },
+        {
+          "person": 421011,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.06999545513354113
+        },
+        {
+          "person": 421012,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07000460212936775
+        },
+        {
+          "person": 421013,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07000138040351493
+        },
+        {
+          "person": 421014,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "budget",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07000424185519594
+        }
+      ],
+      "errors": 0
+    },
+    "fixed_path": {
+      "n": 10,
+      "valid": 10,
+      "starts": 10,
+      "good_native10": 0,
+      "good_native15": 4,
+      "good_retained10": 0,
+      "good_retained15": 4,
+      "endpoint_off": 5,
+      "retained_off": 5,
+      "over10_endpoint": 5,
+      "over10_full": 5,
+      "over15_full": 1,
+      "median_full_force_n": 9.036759898306025,
+      "max_full_force_n": 44.678289610918185,
+      "max_cloth_force_n": 22.058709013533576,
+      "max_robot_force_n": 37.08028592569963,
+      "mean_final_rings": 4.5,
+      "median_native_steps": 225.0,
+      "max_commanded_delta_cm": 6.000000000000002,
+      "max_actual_travel_m": 0.06754646371951216,
+      "acquired_runs": 5,
+      "budget_hits": 0,
+      "failed": [
+        {
+          "person": 421004,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.05200025739270852
+        },
+        {
+          "person": 421006,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 0,
+          "close_attempts": 12,
+          "min_close_distance_m": 0.08814288889426188
+        },
+        {
+          "person": 421007,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 0,
+          "close_attempts": 12,
+          "min_close_distance_m": 0.1294835225927429
+        },
+        {
+          "person": 421008,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 0,
+          "close_attempts": 12,
+          "min_close_distance_m": 0.09935124495059022
+        },
+        {
+          "person": 421009,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 0,
+          "close_attempts": 12,
+          "min_close_distance_m": 0.10706410377326236
+        },
+        {
+          "person": 421010,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07026203686205293
+        },
+        {
+          "person": 421011,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07319931444868867
+        },
+        {
+          "person": 421012,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 0,
+          "close_attempts": 12,
+          "min_close_distance_m": 0.10852872830525727
+        },
+        {
+          "person": 421013,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.07330788235991548
+        },
+        {
+          "person": 421014,
+          "reasons": [
+            "over 10N"
+          ],
+          "stop_reason": "path_complete",
+          "acquired": 1,
+          "close_attempts": 1,
+          "min_close_distance_m": 0.0655943294808443
+        }
+      ],
+      "errors": 0
+    },
+    "no_motion": {
+      "n": 10,
+      "valid": 10,
+      "starts": 10,
+      "good_native10": 0,
+      "good_native15": 0,
+      "good_retained10": 0,
+      "good_retained15": 0,
+      "endpoint_off": 0,
+      "retained_off": 0,
+      "over10_endpoint": 0,
+      "over10_full": 0,
+      "over15_full": 0,
+      "median_full_force_n": 0.8146439530274387,
+      "max_full_force_n": 7.849850664947012,
+      "max_cloth_force_n": 7.849850664947012,
+      "max_robot_force_n": 0.0,
+      "mean_final_rings": 9,
+      "median_native_steps": 590.0,
+      "max_commanded_delta_cm": 0.0,
+      "max_actual_travel_m": 1.73784914865243e-09,
+      "acquired_runs": 0,
+      "budget_hits": 0,
+      "failed": [
+        {
+          "person": 421004,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421006,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421007,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421008,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421009,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421010,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421011,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421012,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421013,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        },
+        {
+          "person": 421014,
+          "reasons": [
+            "rings left at endpoint",
+            "rings remained/reentered during hold"
+          ],
+          "stop_reason": "planned_idle_horizon",
+          "acquired": 0,
+          "close_attempts": 0,
+          "min_close_distance_m": null
+        }
+      ],
+      "errors": 0
+    }
+  },
+  "bridge_vs_native": {
+    "a_only": 0,
+    "b_only": 8,
+    "both": 0,
+    "neither": 2
+  },
+  "bridge_vs_fixed": {
+    "a_only": 0,
+    "b_only": 0,
+    "both": 0,
+    "neither": 10
+  },
+  "gate_pass": false,
+  "independent_models": 0
+}

@@ -1,0 +1,214 @@
+{
+  "seed": 441000,
+  "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+  "source_sha": "bf9833666927a14460e495183449c11000d7a835",
+  "monitor_sha": "3a26f0938181642ff71316c2fa35b751925186eab7c2c2d0576bde0a6f27ab3e",
+  "geometry": [
+    {
+      "i": 0,
+      "body": "robot/link_grasp_center",
+      "vertex": 23,
+      "center": [
+        0.00010154671705722315,
+        -0.014053730399620221,
+        -0.0065029526999439615
+      ],
+      "normal": [
+        -1.2420916539630602e-06,
+        -0.43353033067133856,
+        0.901138975067919
+      ],
+      "quat": [
+        0.9749715316213055,
+        0.2223297381371333,
+        -2.4320533223369106e-06,
+        7.871807614879145e-06
+      ],
+      "target_world_m": [
+        -0.5502025851898827,
+        -1.2999999999999998,
+        1.048472905323376
+      ],
+      "extension_m": 0.015485672206871198,
+      "pad_half_m": [
+        0.035,
+        0.045,
+        0.006
+      ]
+    },
+    {
+      "i": 1,
+      "body": "robot2/link_grasp_center",
+      "vertex": 87,
+      "center": [
+        0.00010116099079972577,
+        0.012980404337619253,
+        -0.00650302443832967
+      ],
+      "normal": [
+        -1.3613484781451845e-05,
+        0.433535113018425,
+        0.9011366742036282
+      ],
+      "quat": [
+        -6.039208893565561e-06,
+        -5.60430142182358e-06,
+        0.22233232528532168,
+        0.9749709416517716
+      ],
+      "target_world_m": [
+        0.2502025851898828,
+        -1.2999999999999998,
+        1.048472905323376
+      ],
+      "extension_m": 0.014518624492687218,
+      "pad_half_m": [
+        0.035,
+        0.045,
+        0.006
+      ]
+    }
+  ],
+  "stage_match": {
+    "initial_cloth_max_m": 0.0,
+    "initial_tip_max_m": 0.0,
+    "initial_human_geom_max_m": 0.0,
+    "actual_jaw_and_strut_mass_kg": [
+      0.045000000000000005,
+      0.045000000000000005,
+      0.045000000000000005,
+      0.045000000000000005
+    ],
+    "body": "real",
+    "cone": 1,
+    "impratio": 100.0,
+    "physics_step": 0.01,
+    "control_dt": 0.1,
+    "wrist_equalities_initial": [
+      false,
+      false
+    ],
+    "edge_equalities": 1,
+    "cloth_vertices": 104
+  },
+  "gates": {
+    "pen_m": 0.003,
+    "pad_n": 15.0,
+    "slip_m": 0.025,
+    "tool_person_n": 1.0,
+    "tool_bed_n": 0.5,
+    "robot_bed_n": 5.0,
+    "inter_robot_n": 1.0,
+    "nonpad_cloth_n": 15.0,
+    "combined_n": 15.0
+  },
+  "baseline": {
+    "neck_end": 0.0,
+    "cover_end": 1.0,
+    "cover_min": 1.0,
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 4.232571465252287,
+    "cloth_rest_n": 2.8257088228506295,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 5.941038654619184,
+    "seconds_task": 15.5,
+    "rest_covered": 0.1271304833752445,
+    "target_min": 1.0,
+    "target_end": 1.0,
+    "error": "",
+    "combined_n": 4.232571465252287,
+    "native_good_10": true,
+    "combined_good_10": true,
+    "native_good_15": true,
+    "combined_good_15": true
+  },
+  "physical": {
+    "cover_end": 0.0,
+    "cover_min": 0.0,
+    "target_min": 0.0,
+    "target_end": 0.0,
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 0.0,
+    "combined_n": 0.0,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "error": "",
+    "transfer_complete": false,
+    "abort": {
+      "stage": "initial",
+      "t": 0.0,
+      "reason": "pad_stock_overlap_m=0.0089999"
+    },
+    "confirmed": false,
+    "release_retention_steps": 0,
+    "grip_released": false,
+    "monitor_max_bilateral_steps": [
+      0,
+      0
+    ],
+    "max_slip_m": [
+      0.0,
+      0.0
+    ],
+    "max_pad_pen_m_by_grip": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "peak": {
+      "pad_n": 0.0,
+      "pad_pen_m": 0.0,
+      "pad_person_n": 0.0,
+      "pad_bed_n": 0.0,
+      "nonpad_cloth_n": 0.0,
+      "nonpad_cloth_pen_m": 0.0,
+      "combined_n": 0.0,
+      "cloth_n": 0.0,
+      "robot_person_n": 0.0,
+      "robot_bed_n": 0.0,
+      "inter_robot_n": 0.0,
+      "slip_m": 0.0,
+      "actuator_n": 0.0
+    },
+    "phase_peak": {},
+    "own_stock_min_distance_m": -0.00899986589114166,
+    "own_stock_pair": [
+      "care_brace0",
+      "robot/link_wrist_yaw_collision0"
+    ],
+    "first_breach": {
+      "stage": "initial",
+      "step": 0,
+      "t": 0.0,
+      "reasons": [
+        "pad_stock_overlap_m=0.0089999"
+      ],
+      "pair": [
+        "care_brace0",
+        "robot/link_wrist_yaw_collision0"
+      ]
+    },
+    "hidden_eq_active_max": 0,
+    "steps": 0,
+    "actual_sim_seconds": 0.0,
+    "release_ran": false,
+    "settle_error": null,
+    "accepted_samples": 0,
+    "native_good_10": false,
+    "strict_physical_good_10": false,
+    "native_good_15": false,
+    "strict_physical_good_15": false
+  },
+  "coverage_history": [],
+  "wall_seconds": 7.113
+}

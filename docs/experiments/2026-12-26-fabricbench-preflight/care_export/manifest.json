@@ -1,0 +1,443 @@
+{
+  "schema_version": "care-demo-arrow-v1",
+  "source_sha": "bf9833666927a14460e495183449c11000d7a835",
+  "experiment": "card485-care-export",
+  "signature": "subagent of Dot (OpenAI), cloud",
+  "engine": "4.2.0",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pyarrow": "25.0.1",
+    "Pillow": "13.0.0"
+  },
+  "teacher": "privileged native script orders -> float32 -> native follow; no learned policy",
+  "task": "Lay the towel over the person's lower legs.",
+  "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+  "embodiment": "two native mobile Stretch robots; ideal pregrasp corner equality; no cloth-robot collision or physical grip-slip",
+  "fps": 10,
+  "physics_dt_s": 0.01,
+  "substeps_per_control": 10,
+  "image_encoding": "PNG RGB HWC 8bit",
+  "image_shape_hwc": [
+    256,
+    256,
+    3
+  ],
+  "camera_parameters": {
+    "observation.images.overhead": {
+      "lookat_m": [
+        -0.15,
+        -0.2,
+        0.8
+      ],
+      "distance_m": 2.5,
+      "azimuth_deg": 90,
+      "elevation_deg": -89
+    },
+    "observation.images.oblique": {
+      "lookat_m": [
+        -0.15,
+        -0.1,
+        0.85
+      ],
+      "distance_m": 2.2,
+      "azimuth_deg": 35,
+      "elevation_deg": -28
+    }
+  },
+  "state_fields": [
+    [
+      "robot/joint_right_wheel",
+      "rad"
+    ],
+    [
+      "robot/joint_left_wheel",
+      "rad"
+    ],
+    [
+      "robot/joint_lift",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l3",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l2",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l1",
+      "m"
+    ],
+    [
+      "robot/joint_arm_l0",
+      "m"
+    ],
+    [
+      "robot/joint_wrist_yaw",
+      "rad"
+    ],
+    [
+      "robot/base_com_x",
+      "m"
+    ],
+    [
+      "robot/base_com_y",
+      "m"
+    ],
+    [
+      "robot/base_com_z",
+      "m"
+    ],
+    [
+      "robot/base_com_quat_w",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_x",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_y",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/base_com_quat_z",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot/grasp_center_world_x",
+      "m"
+    ],
+    [
+      "robot/grasp_center_world_y",
+      "m"
+    ],
+    [
+      "robot/grasp_center_world_z",
+      "m"
+    ],
+    [
+      "robot/equality_grip_active",
+      "boolean_0_1"
+    ],
+    [
+      "robot2/joint_right_wheel",
+      "rad"
+    ],
+    [
+      "robot2/joint_left_wheel",
+      "rad"
+    ],
+    [
+      "robot2/joint_lift",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l3",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l2",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l1",
+      "m"
+    ],
+    [
+      "robot2/joint_arm_l0",
+      "m"
+    ],
+    [
+      "robot2/joint_wrist_yaw",
+      "rad"
+    ],
+    [
+      "robot2/base_com_x",
+      "m"
+    ],
+    [
+      "robot2/base_com_y",
+      "m"
+    ],
+    [
+      "robot2/base_com_z",
+      "m"
+    ],
+    [
+      "robot2/base_com_quat_w",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_x",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_y",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/base_com_quat_z",
+      "unit_quaternion_wxyz"
+    ],
+    [
+      "robot2/grasp_center_world_x",
+      "m"
+    ],
+    [
+      "robot2/grasp_center_world_y",
+      "m"
+    ],
+    [
+      "robot2/grasp_center_world_z",
+      "m"
+    ],
+    [
+      "robot2/equality_grip_active",
+      "boolean_0_1"
+    ]
+  ],
+  "action_fields": [
+    [
+      "robot/bed_forward",
+      "normalized_-1_1",
+      0.3,
+      "m/s (+y world)"
+    ],
+    [
+      "robot/side_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+x world)"
+    ],
+    [
+      "robot/up_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+z world)"
+    ],
+    [
+      "robot2/bed_forward",
+      "normalized_-1_1",
+      0.3,
+      "m/s (+y world)"
+    ],
+    [
+      "robot2/side_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+x world)"
+    ],
+    [
+      "robot2/up_offset",
+      "normalized_-1_1",
+      0.1,
+      "m (+z world)"
+    ],
+    [
+      "release_both",
+      "-1=hold,+1=release",
+      1,
+      "boolean_signed"
+    ]
+  ],
+  "force_pre_keys": [
+    "hand0_grip_n",
+    "hand1_grip_n",
+    "cloth_person_n",
+    "robot_person_n",
+    "robot_bed_n",
+    "inter_robot_n"
+  ],
+  "force_observation_optional": [
+    [
+      "robot/grip_pull_n",
+      "N"
+    ],
+    [
+      "robot2/grip_pull_n",
+      "N"
+    ],
+    [
+      "grip_force_valid",
+      "boolean_0_1"
+    ]
+  ],
+  "force_semantics": "grip equality reaction magnitudes; cloth-person sum of vector magnitudes; robot contact sums of normals; native post-substep readings, not measured clinical forces",
+  "force_initial_valid": false,
+  "force_pre_semantics": "last physically applied native substep at preceding control interval (not new forward() equality prediction); t=0 invalid/zero masked",
+  "terminal_semantics": "last controller tick release, no native motion step on release invocation; then 40 native auto-retreat/retention control ticks, logged forces but no invented policy labels",
+  "split": "already-used development only; never held-out or train/test evidence",
+  "episodes": [
+    {
+      "episode_index": 0,
+      "seed": 441000,
+      "folder": "episode-000",
+      "native_physics": {
+        "cone": 1,
+        "impratio": 100.0,
+        "body": "real",
+        "mattress": 1.0,
+        "dt": 0.01,
+        "substeps": 10,
+        "robot_prefixes": [
+          "robot/",
+          "robot2/"
+        ],
+        "servo_joint_names": [
+          [
+            "joint_right_wheel",
+            "joint_left_wheel",
+            "joint_lift",
+            "joint_arm_l3",
+            "joint_arm_l2",
+            "joint_arm_l1",
+            "joint_arm_l0",
+            "joint_wrist_yaw"
+          ],
+          [
+            "joint_right_wheel",
+            "joint_left_wheel",
+            "joint_lift",
+            "joint_arm_l3",
+            "joint_arm_l2",
+            "joint_arm_l1",
+            "joint_arm_l0",
+            "joint_wrist_yaw"
+          ]
+        ]
+      },
+      "native_outcome": {
+        "person": 441000,
+        "target": "lower legs",
+        "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+        "mattress": 1.0,
+        "gender": "female",
+        "height": 1.015,
+        "radius": 1.083,
+        "pose": "on the back",
+        "error": "",
+        "head_max": 0.0,
+        "head_after": 0.0,
+        "cloth_n": 4.4068,
+        "cloth_rest_n": 3.0074,
+        "robot_person_n": 0.0,
+        "robot_bed_n": 0.0,
+        "robots_n": 0.0,
+        "grip_n": 5.9782,
+        "seconds_task": 15.5,
+        "rest_covered": 0.1366,
+        "target_end": 1.0,
+        "target_min": 1.0,
+        "success_10n": true,
+        "success_15n": true
+      },
+      "capture_wall_s": 46.06463539200195,
+      "auto_retreat_ticks": 40,
+      "frames": {
+        "file": "frames.parquet",
+        "sha256": "0868c4d757454ff0ba17f1446791417821a2d085bd7f541581a65f724946a6dd",
+        "bytes": 9338822,
+        "rows": 116
+      },
+      "force_pre": {
+        "file": "force_pre.parquet",
+        "sha256": "03f0bf4dc4743e2087ef338845397a94afec88bacae0d4c6293e98ccf725180e",
+        "bytes": 6772,
+        "rows": 116
+      },
+      "force_substep": {
+        "file": "force_substep.parquet",
+        "sha256": "e867670645dc4748772c4adbb8ff15f557b4163c95d1562facee5f5c571f1686",
+        "bytes": 43877,
+        "rows": 1550
+      }
+    },
+    {
+      "episode_index": 1,
+      "seed": 441003,
+      "folder": "episode-001",
+      "native_physics": {
+        "cone": 1,
+        "impratio": 100.0,
+        "body": "real",
+        "mattress": 1.0,
+        "dt": 0.01,
+        "substeps": 10,
+        "robot_prefixes": [
+          "robot/",
+          "robot2/"
+        ],
+        "servo_joint_names": [
+          [
+            "joint_right_wheel",
+            "joint_left_wheel",
+            "joint_lift",
+            "joint_arm_l3",
+            "joint_arm_l2",
+            "joint_arm_l1",
+            "joint_arm_l0",
+            "joint_wrist_yaw"
+          ],
+          [
+            "joint_right_wheel",
+            "joint_left_wheel",
+            "joint_lift",
+            "joint_arm_l3",
+            "joint_arm_l2",
+            "joint_arm_l1",
+            "joint_arm_l0",
+            "joint_wrist_yaw"
+          ]
+        ]
+      },
+      "native_outcome": {
+        "person": 441003,
+        "target": "lower legs",
+        "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+        "mattress": 1.0,
+        "gender": "female",
+        "height": 0.95,
+        "radius": 1.072,
+        "pose": "left side",
+        "error": "",
+        "head_max": 0.0,
+        "head_after": 0.0,
+        "cloth_n": 6.3502,
+        "cloth_rest_n": 2.8827,
+        "robot_person_n": 0.0,
+        "robot_bed_n": 0.0,
+        "robots_n": 0.0,
+        "grip_n": 6.6899,
+        "seconds_task": 16.8,
+        "rest_covered": 0.1077,
+        "target_end": 1.0,
+        "target_min": 1.0,
+        "success_10n": true,
+        "success_15n": true
+      },
+      "capture_wall_s": 47.64909525300027,
+      "auto_retreat_ticks": 40,
+      "frames": {
+        "file": "frames.parquet",
+        "sha256": "ba87c964dcec306fdcb63dbbebdaec97a738d813f5019cf6591fada402e52e8b",
+        "bytes": 10186312,
+        "rows": 129
+      },
+      "force_pre": {
+        "file": "force_pre.parquet",
+        "sha256": "d907371b9b125905691b3aa13b5cd90ceb2f7aa7be74d76d3bd36d0fbb5326ad",
+        "bytes": 7055,
+        "rows": 129
+      },
+      "force_substep": {
+        "file": "force_substep.parquet",
+        "sha256": "ab5cf3ccca517a9d98ae9c5d14c81dcbd009d3eb5d9bc29d6d33bdfe9d8f5e95",
+        "bytes": 46569,
+        "rows": 1680
+      }
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "observations": [
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 0,
+        "hand_tip_xyz_m": [
+          0.4735878912849364,
+          -0.30800211787856147,
+          1.049106360201767
+        ],
+        "last_action": {
+          "delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-00-view0.jpg",
+          "decision-00-view1.jpg"
+        ],
+        "camera_sha256": [
+          "b26f6b9a6554f7da706739e2d12aa4b9190b9d54ff89b6c251f7a50702f95083",
+          "26d279b88e1b23133f63485b9d6dd6ca59744319332bd130fd8314b2fee034ae"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 0,
+        "hand_tip_xyz_m": [
+          0.4735878912849364,
+          -0.30800211787856147,
+          1.049106360201767
+        ],
+        "last_action": {
+          "delta_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-00-view0.jpg",
+          "decision-00-view1.jpg"
+        ],
+        "camera_sha256": [
+          "b26f6b9a6554f7da706739e2d12aa4b9190b9d54ff89b6c251f7a50702f95083",
+          "26d279b88e1b23133f63485b9d6dd6ca59744319332bd130fd8314b2fee034ae"
+        ]
+      }
+    },
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 10,
+        "hand_tip_xyz_m": [
+          0.3811567209633959,
+          -0.060597544672576865,
+          1.1468857272637798
+        ],
+        "last_action": {
+          "delta_cm": [
+            1.5578963119544653e-07,
+            7.027886606003619e-09,
+            -2.7241986444437316e-09
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-10-view0.jpg",
+          "decision-10-view1.jpg"
+        ],
+        "camera_sha256": [
+          "f74507554b187aa0568e1b378d4c8f0177d4b834b3e0a8111d4410cf82275ca7",
+          "2c536aa801e26f14141f55682940f3f2025ece41e14fab697f28972a2b33ecd4"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 10,
+        "hand_tip_xyz_m": [
+          0.3811567209633959,
+          -0.060597544672576865,
+          1.1468857272637798
+        ],
+        "last_action": {
+          "delta_cm": [
+            1.5578963119544653e-07,
+            7.027886606003619e-09,
+            -2.7241986444437316e-09
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-10-view0.jpg",
+          "decision-10-view1.jpg"
+        ],
+        "camera_sha256": [
+          "f74507554b187aa0568e1b378d4c8f0177d4b834b3e0a8111d4410cf82275ca7",
+          "2c536aa801e26f14141f55682940f3f2025ece41e14fab697f28972a2b33ecd4"
+        ]
+      }
+    },
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 20,
+        "hand_tip_xyz_m": [
+          0.2843751091286577,
+          0.044144915082838784,
+          1.2043037452341159
+        ],
+        "last_action": {
+          "delta_cm": [
+            -9.403822165410247e-09,
+            -1.181239134284695e-09,
+            -3.575191254157062e-08
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-20-view0.jpg",
+          "decision-20-view1.jpg"
+        ],
+        "camera_sha256": [
+          "cca44c24bdaea6ee274bb2d0a25fd9e55f54778ff7442ca33346c193b222b5cb",
+          "21dca89bf7cd2ca24155038d90791e86a3e924573281d0d24dafc4254fd82f9a"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 20,
+        "hand_tip_xyz_m": [
+          0.2843751091286577,
+          0.044144915082838784,
+          1.2043037452341159
+        ],
+        "last_action": {
+          "delta_cm": [
+            -9.403822165410247e-09,
+            -1.181239134284695e-09,
+            -3.575191254157062e-08
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-20-view0.jpg",
+          "decision-20-view1.jpg"
+        ],
+        "camera_sha256": [
+          "cca44c24bdaea6ee274bb2d0a25fd9e55f54778ff7442ca33346c193b222b5cb",
+          "21dca89bf7cd2ca24155038d90791e86a3e924573281d0d24dafc4254fd82f9a"
+        ]
+      }
+    },
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 30,
+        "hand_tip_xyz_m": [
+          0.41165393902361536,
+          0.044146017377490104,
+          1.1370241339090015
+        ],
+        "last_action": {
+          "delta_cm": [
+            -2.9516578070598598e-08,
+            -9.317088073279578e-09,
+            1.2914371794181534e-07
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-30-view0.jpg",
+          "decision-30-view1.jpg"
+        ],
+        "camera_sha256": [
+          "a625bab2c0c6ad7b9574f4e36e6a652e12a2173c6d473f613a71ca80ebf185ea",
+          "83f986d6ad20fe44e18566c9ebb3e16d3824f8502484e65af496d8fb5e1b01c9"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 30,
+        "hand_tip_xyz_m": [
+          0.41165393902361536,
+          0.044146017377490104,
+          1.1370241339090015
+        ],
+        "last_action": {
+          "delta_cm": [
+            -2.9516578070598598e-08,
+            -9.317088073279578e-09,
+            1.2914371794181534e-07
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-30-view0.jpg",
+          "decision-30-view1.jpg"
+        ],
+        "camera_sha256": [
+          "a625bab2c0c6ad7b9574f4e36e6a652e12a2173c6d473f613a71ca80ebf185ea",
+          "83f986d6ad20fe44e18566c9ebb3e16d3824f8502484e65af496d8fb5e1b01c9"
+        ]
+      }
+    },
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 40,
+        "hand_tip_xyz_m": [
+          0.41165393902489844,
+          0.04414601737929176,
+          1.1370241339093567
+        ],
+        "last_action": {
+          "delta_cm": [
+            -7.388534228880417e-11,
+            1.033895191682177e-13,
+            -3.9901415505028126e-11
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-40-view0.jpg",
+          "decision-40-view1.jpg"
+        ],
+        "camera_sha256": [
+          "425f72856f8e2836052712fe9daad7f5a74eeff6d159a1b96a9ad480028617de",
+          "0e895c0a5eaff0c51e466053706117e35865e3d15ca71af6d722a5a6ba16c676"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 40,
+        "hand_tip_xyz_m": [
+          0.41165393902489844,
+          0.04414601737929176,
+          1.1370241339093567
+        ],
+        "last_action": {
+          "delta_cm": [
+            -7.388534228880417e-11,
+            1.033895191682177e-13,
+            -3.9901415505028126e-11
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-40-view0.jpg",
+          "decision-40-view1.jpg"
+        ],
+        "camera_sha256": [
+          "425f72856f8e2836052712fe9daad7f5a74eeff6d159a1b96a9ad480028617de",
+          "0e895c0a5eaff0c51e466053706117e35865e3d15ca71af6d722a5a6ba16c676"
+        ]
+      }
+    },
+    {
+      "force_visible": false,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 50,
+        "hand_tip_xyz_m": [
+          0.38389388529883733,
+          -0.2544321562653819,
+          1.1459936425882105
+        ],
+        "last_action": {
+          "delta_cm": [
+            -0.5552011262680775,
+            -5.971563520422052,
+            0.17939016404263697
+          ],
+          "fingers": "open"
+        },
+        "camera_files": [
+          "decision-50-view0.jpg",
+          "decision-50-view1.jpg"
+        ],
+        "camera_sha256": [
+          "ca1aa77e34e9bbc6d90aec1075f3ac0bbee09e8ca3d4d9aaa3b630b4d519f521",
+          "c24d11514fe239cedd02f9aa276f486d014f6f400a277fb2a4a7f6f929bd817f"
+        ]
+      }
+    },
+    {
+      "force_visible": true,
+      "observation": {
+        "task": "Take the sleeve off the person's left arm, then open the fingers.",
+        "decision_step": 50,
+        "hand_tip_xyz_m": [
+          0.38389388529883733,
+          -0.2544321562653819,
+          1.1459936425882105
+        ],
+        "last_action": {
+          "delta_cm": [
+            -0.5552011262680775,
+            -5.971563520422052,
+            0.17939016404263697
+          ],
+          "fingers": "open"
+        },
+        "gripper_reaction_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "camera_files": [
+          "decision-50-view0.jpg",
+          "decision-50-view1.jpg"
+        ],
+        "camera_sha256": [
+          "ca1aa77e34e9bbc6d90aec1075f3ac0bbee09e8ca3d4d9aaa3b630b4d519f521",
+          "c24d11514fe239cedd02f9aa276f486d014f6f400a277fb2a4a7f6f929bd817f"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

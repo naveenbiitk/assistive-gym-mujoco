@@ -1,0 +1,6 @@
+LeRobot unavailable; use validated local intermediate/reader or separate LeRobot dataset environment
+exit_code=1
+No output directory created.
+
+Historical initial minimal simulation venv check above. Follow-up: official LeRobot 0.4.4 in the separate already-existing ACT lane venv loaded and both local-only conversions/reopens passed; see lerobot-validation.json. No installation or modification of that venv was performed by this lane.
+Revised converter enforces HF_HUB_OFFLINE=1 and HF_DATASETS_OFFLINE=1 before imports or output creation; deliberate guard test with these vars unset failed closed with no output.

@@ -1,0 +1,12 @@
+[
+  {
+    "t": 0.0,
+    "phase": "initial",
+    "label": "Since staging: zero grip equality; open finite pads"
+  },
+  {
+    "t": 0.01,
+    "phase": "FAILED: initial",
+    "label": "retained 0% | combined peak 0.00N | max pad penetration 0.00mm"
+  }
+]

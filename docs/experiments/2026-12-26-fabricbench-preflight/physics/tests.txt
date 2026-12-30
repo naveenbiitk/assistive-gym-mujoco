@@ -1,0 +1,13 @@
+test_both_modes_have_finite_actuator_limits (test_fixture.FixtureTests.test_both_modes_have_finite_actuator_limits) ... ok
+test_freeze_and_pair_design (test_fixture.FixtureTests.test_freeze_and_pair_design) ... ok
+test_models_share_material_and_initial_geometry (test_fixture.FixtureTests.test_models_share_material_and_initial_geometry) ... ok
+test_native_mj_step_finite (test_fixture.FixtureTests.test_native_mj_step_finite) ... ok
+test_bad_csv_rejected (test_tools.ToolTests.test_bad_csv_rejected) ... ok
+test_invalid_flex_or_identical_pad_rejected (test_tools.ToolTests.test_invalid_flex_or_identical_pad_rejected) ... ok
+test_synthetic_csv_reproduces_coupon_estimates (test_tools.ToolTests.test_synthetic_csv_reproduces_coupon_estimates) ... ok
+test_unconfirmed_grasp_reference_rejected (test_tools.ToolTests.test_unconfirmed_grasp_reference_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.167s
+
+OK

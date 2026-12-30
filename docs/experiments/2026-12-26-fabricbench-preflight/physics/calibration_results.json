@@ -1,0 +1,286 @@
+{
+  "source_kind": "synthetic_native_mujoco_known_weights",
+  "expected_trials": 6,
+  "mujoco": "4.2.0",
+  "dt_s": 0.002,
+  "code_sha256": "cb1053c2a0f65f6546164e238d21d5afa4e617844ef289d02f134cf72aa11c61",
+  "plan_sha256": "f1821bc1a0dca41dca309f705f47e808932b7a821dd4a8288e1d80f9c1a0cef8",
+  "rows": [
+    {
+      "trial": "C00",
+      "mu_set": 0.2,
+      "top_mass_kg": 0.05,
+      "known_upper_n": 0.49050000000000005,
+      "known_lower_n": 0.6867000000000001,
+      "known_total_n": 1.1772000000000002,
+      "measured_upper_n": 0.49050899832166994,
+      "measured_lower_n": 0.6867000351816199,
+      "measured_gap_m": 0.0055927601044440944,
+      "measured_thickness_proxy_m": 0.0055927601044440944,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C00",
+        "time_s": 2.1779999999999817,
+        "phase": "ramp",
+        "pull_N": 0.2521562400000001,
+        "normal_upper_N": 0.4940934229606425,
+        "normal_lower_N": 0.6870378020312948,
+        "tangent_upper_N": 0.09881868459212852,
+        "tangent_lower_N": 0.137407560406259,
+        "slip_m": 0.002072205004018456,
+        "gap_m": 0.005792103502853634
+      },
+      "estimated_mu": 0.21348706618243996,
+      "peak_reacted_tangent_over_normal": 0.20000000000000015,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1098,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "trial": "C01",
+      "mu_set": 0.2,
+      "top_mass_kg": 0.1,
+      "known_upper_n": 0.9810000000000001,
+      "known_lower_n": 1.1772000000000002,
+      "known_total_n": 2.1582000000000003,
+      "measured_upper_n": 0.9810411908828178,
+      "measured_lower_n": 1.1771997544985624,
+      "measured_gap_m": 0.005339124285230354,
+      "measured_thickness_proxy_m": 0.005339124285230354,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C01",
+        "time_s": 2.147999999999985,
+        "phase": "ramp",
+        "pull_N": 0.45257454000000014,
+        "normal_upper_N": 0.9880755929750683,
+        "normal_lower_N": 1.1881555355139308,
+        "tangent_upper_N": 0.1976151185950136,
+        "tangent_lower_N": 0.2376311071027862,
+        "slip_m": 0.002038602131748524,
+        "gap_m": 0.005506167823907962
+      },
+      "estimated_mu": 0.20796253397690884,
+      "peak_reacted_tangent_over_normal": 0.2000000000000001,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1083,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "trial": "C02",
+      "mu_set": 0.5,
+      "top_mass_kg": 0.05,
+      "known_upper_n": 0.49050000000000005,
+      "known_lower_n": 0.6867000000000001,
+      "known_total_n": 1.1772000000000002,
+      "measured_upper_n": 0.4905098418233639,
+      "measured_lower_n": 0.6866999194942096,
+      "measured_gap_m": 0.005592751266401342,
+      "measured_thickness_proxy_m": 0.005592751266401342,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C02",
+        "time_s": 2.1539999999999844,
+        "phase": "ramp",
+        "pull_N": 0.6197958000000002,
+        "normal_upper_N": 0.5359565073601474,
+        "normal_lower_N": 0.7209873632372101,
+        "tangent_upper_N": 0.2679782536800738,
+        "tangent_lower_N": 0.36049368161860507,
+        "slip_m": 0.0020759190353469405,
+        "gap_m": 0.005966069892578751
+      },
+      "estimated_mu": 0.4930974361690827,
+      "peak_reacted_tangent_over_normal": 0.5000000000000001,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1086,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "trial": "C03",
+      "mu_set": 0.5,
+      "top_mass_kg": 0.1,
+      "known_upper_n": 0.9810000000000001,
+      "known_lower_n": 1.1772000000000002,
+      "known_total_n": 2.1582000000000003,
+      "measured_upper_n": 0.98104037676603,
+      "measured_lower_n": 1.1771998703807305,
+      "measured_gap_m": 0.005339128121627509,
+      "measured_thickness_proxy_m": 0.005339128121627509,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C03",
+        "time_s": 2.1339999999999866,
+        "phase": "ramp",
+        "pull_N": 1.1201058000000002,
+        "normal_upper_N": 0.9988785092054441,
+        "normal_lower_N": 1.2092842660090444,
+        "tangent_upper_N": 0.49943925460272204,
+        "tangent_lower_N": 0.6046421330045222,
+        "slip_m": 0.0020483231042133635,
+        "gap_m": 0.0056766177256874495
+      },
+      "estimated_mu": 0.50725689816558,
+      "peak_reacted_tangent_over_normal": 0.5000000000000001,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1076,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "trial": "C04",
+      "mu_set": 0.8,
+      "top_mass_kg": 0.05,
+      "known_upper_n": 0.49050000000000005,
+      "known_lower_n": 0.6867000000000001,
+      "known_total_n": 1.1772000000000002,
+      "measured_upper_n": 0.4905107630703621,
+      "measured_lower_n": 0.6867000587116617,
+      "measured_gap_m": 0.005592743834851942,
+      "measured_thickness_proxy_m": 0.005592743834851942,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C04",
+        "time_s": 2.1439999999999855,
+        "phase": "ramp",
+        "pull_N": 0.9846100800000004,
+        "normal_upper_N": 0.6726867168230926,
+        "normal_lower_N": 0.762569848590475,
+        "tangent_upper_N": 0.5381493734584741,
+        "tangent_lower_N": 0.6100558788723802,
+        "slip_m": 0.002274628839017384,
+        "gap_m": 0.005968062019112964
+      },
+      "estimated_mu": 0.6860167747891723,
+      "peak_reacted_tangent_over_normal": 0.8000000000000004,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1081,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "trial": "C05",
+      "mu_set": 0.8,
+      "top_mass_kg": 0.1,
+      "known_upper_n": 0.9810000000000001,
+      "known_lower_n": 1.1772000000000002,
+      "known_total_n": 2.1582000000000003,
+      "measured_upper_n": 0.981042351738086,
+      "measured_lower_n": 1.1771998805168369,
+      "measured_gap_m": 0.005339112640205784,
+      "measured_thickness_proxy_m": 0.005339112640205784,
+      "nominal_diameter_m": 0.006,
+      "onset": {
+        "trial": "C05",
+        "time_s": 2.1279999999999872,
+        "phase": "ramp",
+        "pull_N": 1.7843997600000006,
+        "normal_upper_N": 1.0113504027694025,
+        "normal_lower_N": 1.1934492897464941,
+        "tangent_upper_N": 0.809080322215522,
+        "tangent_lower_N": 0.9547594317971951,
+        "slip_m": 0.002046927574105094,
+        "gap_m": 0.005726050233220696
+      },
+      "estimated_mu": 0.80932511286947,
+      "peak_reacted_tangent_over_normal": 0.8000000000000005,
+      "active_contact_dimensions": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "n_steps": 1073,
+      "checks": {
+        "normal_known_weight": true,
+        "onset_observed": true,
+        "coefficient_recovery": true,
+        "contact_dimensions": true,
+        "gap_positive": true,
+        "numerical_valid": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    }
+  ]
+}

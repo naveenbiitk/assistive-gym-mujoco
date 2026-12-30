@@ -1,0 +1,38 @@
+{
+  "seed": 441003,
+  "frame_count": 169,
+  "gif_duration_ms": 16900,
+  "native_seconds_task": 16.8,
+  "dimensions": [
+    532,
+    326
+  ],
+  "sha256": "c1e03b6e779dfe1a82edababd9cb8450b22afe406ae82b0f79c3a475c01ef065",
+  "bytes": 11122334,
+  "native_outcome": {
+    "person": 441003,
+    "target": "lower legs",
+    "way": "ours|chin=0.06|wrong=0.02|sees=0.01",
+    "mattress": 1.0,
+    "gender": "female",
+    "height": 0.95,
+    "radius": 1.072,
+    "pose": "left side",
+    "error": "",
+    "head_max": 0.0,
+    "head_after": 0.0,
+    "cloth_n": 6.3502,
+    "cloth_rest_n": 2.8827,
+    "robot_person_n": 0.0,
+    "robot_bed_n": 0.0,
+    "robots_n": 0.0,
+    "grip_n": 6.6899,
+    "seconds_task": 16.8,
+    "rest_covered": 0.1077,
+    "target_end": 1.0,
+    "target_min": 1.0,
+    "success_10n": true,
+    "success_15n": true
+  },
+  "source": "actual synchronized pre-action images + verified actual native replay post-release frames"
+}

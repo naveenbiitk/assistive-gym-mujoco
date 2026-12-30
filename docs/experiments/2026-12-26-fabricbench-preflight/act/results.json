@@ -1,0 +1,218 @@
+{
+  "status": "actual pinned checkpoint open-loop CPU inference executed",
+  "model_id": "deformable-bench/act-flatten-tshirt",
+  "model_revision": "e7312e4f67f3ccfa3fda0c40e47967eed3daf19d",
+  "dataset_id": "deformable-bench/flatten-tshirt",
+  "dataset_revision": "12bbfd8131a3a76efa991fc6080a91073db99a67",
+  "checkpoint_sha256": "4640b3d8c3fc3b1899da444ed29dcc7b34d3dc5710d099470d760634f5a5f839",
+  "normalizer_sha256": "7ba3acc3f5c05bcc4b137e6cd973775f8c66cb8b8c6d735ada078df38b756d11",
+  "episode": 0,
+  "frame": 0,
+  "timestamp_s": 0,
+  "frames": [
+    {
+      "camera": "left_hand_cam",
+      "source_path": "videos/observation.images.left_hand_cam/chunk-000/file-000.mp4",
+      "source_url": "https://huggingface.co/datasets/deformable-bench/flatten-tshirt/resolve/12bbfd8131a3a76efa991fc6080a91073db99a67/videos/observation.images.left_hand_cam/chunk-000/file-000.mp4",
+      "source_lfs_sha256": "fef7d91d24df0b05e9a3af8a494d5aa56230095215fbd943dd32e14c596613b8",
+      "source_size": 208741028,
+      "ranges": [
+        {
+          "start": 0,
+          "end": 4194303,
+          "sha256": "f041dfc539dd28d920d5d6656f6410f08a9954b1ba28022d7ea60b1c28fe580f"
+        },
+        {
+          "start": 206643876,
+          "end": 208741027,
+          "sha256": "38c90e3f489484b328672d2266685f84497f0bca2ffa6928a128f61d480208e0"
+        }
+      ],
+      "decoded_frame_bytes": 2764800,
+      "decoded_rgb_sha256": "c16f5058f574fceae792400016efa86368664c1dfa818615b8c786c11f01e240",
+      "frame_index": 0,
+      "episode_index": 0,
+      "timestamp_s": 0.0
+    },
+    {
+      "camera": "right_hand_cam",
+      "source_path": "videos/observation.images.right_hand_cam/chunk-000/file-000.mp4",
+      "source_url": "https://huggingface.co/datasets/deformable-bench/flatten-tshirt/resolve/12bbfd8131a3a76efa991fc6080a91073db99a67/videos/observation.images.right_hand_cam/chunk-000/file-000.mp4",
+      "source_lfs_sha256": "1935841c95f0dca0f462243d13a7d88822d189a737b13c24c789435177eeda8a",
+      "source_size": 209242454,
+      "ranges": [
+        {
+          "start": 0,
+          "end": 4194303,
+          "sha256": "5d6b021177fdfbcca9f06f1fa56d65f1ead24446670fff3c328f25a7845a40e0"
+        },
+        {
+          "start": 207145302,
+          "end": 209242453,
+          "sha256": "047eaf2b1603e34379431721806d5a22d18985b66a23713a91bafe3e582856e6"
+        }
+      ],
+      "decoded_frame_bytes": 2764800,
+      "decoded_rgb_sha256": "08472447119750ffa1a0090baff49f1ddc3b34aefbc077e9da32da0ad8d72297",
+      "frame_index": 0,
+      "episode_index": 0,
+      "timestamp_s": 0.0
+    },
+    {
+      "camera": "static_cam",
+      "source_path": "videos/observation.images.static_cam/chunk-000/file-000.mp4",
+      "source_url": "https://huggingface.co/datasets/deformable-bench/flatten-tshirt/resolve/12bbfd8131a3a76efa991fc6080a91073db99a67/videos/observation.images.static_cam/chunk-000/file-000.mp4",
+      "source_lfs_sha256": "6419b8691ae7de2aafc2d95be9456a368c2dc0657558b50d1fa8d26172a857d7",
+      "source_size": 209187177,
+      "ranges": [
+        {
+          "start": 0,
+          "end": 4194303,
+          "sha256": "615ad1d76adecec7b731bffd049e6589337c1d14aa626be1fc0c7e355f2cb2ba"
+        },
+        {
+          "start": 207090025,
+          "end": 209187176,
+          "sha256": "99b0ee8d29c6a51bd1e0436d55d6213ac44eb8591cba743a32928794ade5eeb4"
+        }
+      ],
+      "decoded_frame_bytes": 2764800,
+      "decoded_rgb_sha256": "e74e00939234448fcd832e519c463168d9a9e05424d4388858d6e71b78ee495c",
+      "frame_index": 0,
+      "episode_index": 0,
+      "timestamp_s": 0.0
+    }
+  ],
+  "source_metadata_hashes": {
+    "model/config.json": "b136d7f9c0a07a99b452676bf5d8d94acd9501e0525dd4c19ded0dd9da038011",
+    "model/train_config.json": "fd7737f8e7eeb07abc63aaada19f602b69f12cf0df3b512f87476d87829c5ada",
+    "model/policy_preprocessor.json": "362930cd348c84668371acb83e65aafcd8969292f43122529437dbbe03123799",
+    "model/policy_postprocessor.json": "ee37b39ca2c4815e8645730c5668052409f3eaf0a04c110de7fd2a0d34220ae3",
+    "dataset/meta/info.json": "3c579c8cf1aae14d15ba4d3a63bcfaf93f616fafc39c8df86b7c45e9a089028e",
+    "dataset/meta/stats.json": "e977923b58e76653a889b02dd596a552e8d7260ae6f9812c26cde268c4c1a555",
+    "dataset/meta/episodes/chunk-000/file-000.parquet": "604eabe6a527340faee8b11032f3198f3713da4f191c7bf7bab54fb2b48f9e4e",
+    "dataset/data/chunk-000/file-000.parquet": "71df4db13f540ebc704fe913fbf2147bc035bda229a2411da8b0ee25b4f4a66f",
+    "dataset/experiment_config.yaml": "c2afefa109426fc7c4122ccaec402f7ccb481bebfa0f6146ca2f24b059eb4eb1"
+  },
+  "camera_order": [
+    "observation.images.static_cam",
+    "observation.images.right_hand_cam",
+    "observation.images.left_hand_cam"
+  ],
+  "state_action_order": [
+    "left_joint_1.pos",
+    "left_joint_2.pos",
+    "left_joint_3.pos",
+    "left_joint_4.pos",
+    "left_joint_5.pos",
+    "left_joint_6.pos",
+    "left_gripper.pos",
+    "right_joint_1.pos",
+    "right_joint_2.pos",
+    "right_joint_3.pos",
+    "right_joint_4.pos",
+    "right_joint_5.pos",
+    "right_joint_6.pos",
+    "right_gripper.pos"
+  ],
+  "input_shapes": {
+    "observation.state": [
+      1,
+      14
+    ],
+    "observation.images.static_cam": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "observation.images.right_hand_cam": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "observation.images.left_hand_cam": [
+      1,
+      3,
+      720,
+      1280
+    ]
+  },
+  "dataset_vs_saved_stats_max_abs_diff": {
+    "observation.state": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "action": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "observation.images.static_cam": {
+      "mean": 0.3954332172870636,
+      "std": 0.22610774636268616
+    },
+    "observation.images.right_hand_cam": {
+      "mean": 0.3788203299045563,
+      "std": 0.22393324971199036
+    },
+    "observation.images.left_hand_cam": {
+      "mean": 0.3717898428440094,
+      "std": 0.21908658742904663
+    }
+  },
+  "official_preprocessor_max_abs_diff": {
+    "observation.state": 0.0,
+    "observation.images.static_cam": 0.0,
+    "observation.images.right_hand_cam": 0.0,
+    "observation.images.left_hand_cam": 0.0
+  },
+  "official_postprocessor_max_abs_diff": 0.0,
+  "normalized_output_shape": [
+    1,
+    100,
+    14
+  ],
+  "normalized_output_sha256": "81e8a8cc29a3b2b5e61d9f7f6e63b84e7c2f80e2cef4f531b9cb2c074674f147",
+  "decoded_output_sha256": "f0a85dd007efafb644575bfeedc27eb87a8f0c564a3576cf42608ee83aabfa1d",
+  "same_input_repeat_max_abs_diff": 0.0,
+  "training_demo_open_loop_mae_joint_native_units": 0.00818547047674656,
+  "training_demo_open_loop_mae_gripper_unitless": 0.022717559710144997,
+  "training_demo_first_action_abs_mae_joint_native_units": 0.015969112515449524,
+  "training_demo_first_action_abs_mae_gripper_unitless": 0.013415098190307617,
+  "audit": {
+    "decoded_shape": [
+      100,
+      14
+    ],
+    "gripper_min": 0.008508026599884033,
+    "gripper_max": 1.0072216987609863,
+    "gripper_samples_outside_0_1": 4,
+    "coordinates_outside_training_minmax": 58,
+    "execution_authorized": false,
+    "reason": "offline audit; source-native commands are not mapped or certified for any robot"
+  },
+  "fps": 25,
+  "chunk_steps": 100,
+  "nominal_chunk_s": 4.0,
+  "model_load_s": 0.7937017859949265,
+  "predict_s": 6.361716728002648,
+  "repeat_predict_s": 6.083574229996884,
+  "wall_s": 21.550898097004392,
+  "rss_peak_kib": 1447300,
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "lerobot": "0.4.4",
+    "numpy": "2.2.6",
+    "pyarrow": "25.0.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "0.35.3"
+  },
+  "limitations": [
+    "training-set frame only; no simulator rollout, task success, generalization, contact-force or hardware evidence",
+    "joint values source-native, metadata lacks explicit angle units; grippers 0 closed/1 open as paper; no robot execution",
+    "source experiment_config.yaml enable_collision_trick true; no verified equivalence to published contact-only benchmark",
+    "ACT card says not formally evaluated; do not attribute leaderboard result to checkpoint"
+  ]
+}

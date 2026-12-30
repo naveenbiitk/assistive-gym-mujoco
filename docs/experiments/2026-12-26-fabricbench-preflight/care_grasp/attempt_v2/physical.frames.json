@@ -1,0 +1,12 @@
+[
+  {
+    "t": 0.0,
+    "phase": "initial",
+    "label": "Since staging: zero grip equality; open finite pads"
+  },
+  {
+    "t": 0.0,
+    "phase": "FAILED: initial",
+    "label": "no measured force samples | geometric overlap 9.00mm"
+  }
+]
