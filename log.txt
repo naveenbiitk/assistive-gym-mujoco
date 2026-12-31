@@ -1,0 +1,27 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+15:28:46  1 of 22  620218 elbow bends mid-pull follows|slow=0.03: good at 10 N 1, 15 N 1, 4.464509707439441 N 
+15:29:48  2 of 22  620218 elbow bends mid-pull way, by the elbow: good at 10 N 1, 15 N 1, 1.72790733100544 N 
+15:29:51  3 of 22  620218 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.1307859223828791 N 
+15:30:17  4 of 22  620218 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.0896176339659724 N 
+15:36:06  5 of 22  620218 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9170524017461504 N 
+15:36:20  6 of 22  620218 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.9902976631690255 N 
+15:36:22  7 of 22  620218 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.718737548224313 N 
+15:36:53  8 of 22  620218 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.028133822150144 N 
+15:42:52  9 of 22  620218 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.9468688290748106 N 
+15:42:57  10 of 22  620219 elbow bends mid-pull way, by the elbow: good at 10 N 1, 15 N 1, 2.793573173068726 N 
+15:43:19  11 of 22  620218 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.825512625810849 N 
+15:43:28  12 of 22  620218 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.321137762790525 N 
+15:49:32  13 of 22  620219 elbow bends mid-pull follows|slow=0.03: good at 10 N 1, 15 N 1, 5.799261159378573 N 
+15:50:17  14 of 22  620219 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 5.147930195654162 N 
+15:50:24  15 of 22  620219 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.7872745905517662 N 
+15:50:31  16 of 22  620219 elbow bends mid-pull rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 1.8935865786473056 N 
+15:55:31  17 of 22  620219 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.335623282447496 N 
+15:56:11  18 of 22  620219 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.4897542727671658 N 
+15:56:22  19 of 22  620219 elbow bends mid-pull copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.162748348161513 N 
+15:56:49  20 of 22  620219 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.8631595634918066 N 
+16:01:30  21 of 22  620219 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.851474954121101 N 
+16:02:13  22 of 22  620219 elbow bends mid-pull diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.5914300887957875 N 
+sleeve on, usual: planned 22, finished 22, failed 0, missing 0
+starts: 2 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 2
