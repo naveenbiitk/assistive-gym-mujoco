@@ -1,0 +1,27 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+01:38:39  1 of 22  620054 large follows|slow=0.03: good at 10 N 1, 15 N 1, 2.3560221845304374 N 
+01:38:59  2 of 22  620054 large way, by the elbow: good at 10 N 1, 15 N 1, 1.78074170752974 N 
+01:40:04  3 of 22  620054 large rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.8641752635060344 N 
+01:40:20  4 of 22  620054 large rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 0.9421290417288427 N 
+01:46:53  5 of 22  620054 large copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.2197726772880335 N 
+01:47:54  6 of 22  620054 large copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.233492304277029 N 
+01:48:01  7 of 22  620054 large rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 3.974720678219814 N 
+01:48:23  8 of 22  620054 large copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.097580730875021 N 
+01:48:42  9 of 22  620055 posture+ way, by the elbow: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:49:00  10 of 22  620055 posture+ follows|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:49:19  11 of 22  620055 posture+ rl=tools/compare/policies/sleeve_on_ppo0.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:49:36  12 of 22  620055 posture+ rl=tools/compare/policies/sleeve_on_ppo1.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:49:54  13 of 22  620055 posture+ rl=tools/compare/policies/sleeve_on_ppo2.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:50:12  14 of 22  620055 posture+ copy=tools/compare/policies/sleeve_on_copied0.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:50:30  15 of 22  620055 posture+ copy=tools/compare/policies/sleeve_on_copied1.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:50:48  16 of 22  620055 posture+ copy=tools/compare/policies/sleeve_on_copied2.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:51:06  17 of 22  620055 posture+ diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:51:24  18 of 22  620055 posture+ diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:51:43  19 of 22  620055 posture+ diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 0, 15 N 0, 99.0 N InitialPoseError: reset: none of 20 TOC base searches gives a pose that keeps 0.05 m from the person and cle
+01:53:29  20 of 22  620054 large diffusion=tools/compare/policies/sleeve_on_diffusion0.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.180027204978145 N 
+01:54:45  21 of 22  620054 large diffusion=tools/compare/policies/sleeve_on_diffusion1.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.2825732725626584 N 
+01:55:10  22 of 22  620054 large diffusion=tools/compare/policies/sleeve_on_diffusion2.npz|slow=0.03: good at 10 N 1, 15 N 1, 2.093165524811523 N 
+sleeve on, usual: planned 22, finished 11, failed 11, missing 0
+starts: 1 people or places, all the same for every method
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 1
