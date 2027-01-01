@@ -1,0 +1,4 @@
+FAILED: git checkout -q --detach f3530c6cac32733ef5e7892bf0416b38045d31f1
+fatal: unable to access 'https://github.com/naveenbiitk/assistive-gym-mujoco.git/': gnutls_handshake() failed: The TLS connection was non-properly terminated.
+fatal: could not fetch 1009657402231845d1cb7551c0e4bec6198de3e1 from promisor remote
+
