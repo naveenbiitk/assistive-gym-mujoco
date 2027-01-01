@@ -85,6 +85,11 @@ def rules(task):
         from tools.compare import copying_off, others, rl_off
         got['sleeve off: how near an edge has to be, m (S, C, P, B and D, and how far those two put their fingers)'] = (0.05, 0.05, 0.085, 0.05, 0.1), (off.way_of(others.OFF)['grips'], simple.GRIPS, rl_off.REACH, copying_off.REACH, copying_off.FAR_AWAY)
         got['sleeve off: the ideal hand dresses, and which count of the rings the start is judged by'] = (table.IDEAL_HAND, 'rings_end' if table.RING_OVER_THE_SHOULDER else 'rings_on'), (room.paper(), room.ring_rule())
+        from tools.classic.numbers import numbers
+        simple_path, change, _ = others.split(task, table.YIELDS)
+        have = numbers(task, simple_path, change)
+        got['sleeve off: the controller that gives way, its numbers'] = ('gives way', table.YIELDING), (simple_path, {k: have.get(k) for k in table.YIELDING})
+        got['sleeve off: steps of a policy, and the place of the force in what it reads'] = (table.DEADLINE, 71), (rl_off.STEPS, rl_off.SEES)
         got['sleeve off: on at the start'] = [True, False], [off.was_on(dict(up_moved=k)), off.was_on(dict(up_moved=k - 0.001))]
     if task in ('bib', 'blanket', 'towel'):
         got[task + ': share covered'] = table.SCORE[task]['covered'], share(dict(bib=bib, blanket=blanket, towel=towel)[task].good)
@@ -375,7 +380,7 @@ class Guard:
         self.clear()
         self.letter = letter
         self.person, self.place, self.own = job[-1], place, None
-        self.simple = job[-2].startswith('follows')
+        self.simple = job[-2].startswith(('follows', 'gives way'))
         if self.task == 'sleeve on':
             from tools.dressing_path.run import CONDS
             self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0

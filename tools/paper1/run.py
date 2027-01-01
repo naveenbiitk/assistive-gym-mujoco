@@ -22,10 +22,10 @@ import sys
 import time
 
 from tools.compare.plan import NotThePlan
-from tools.paper1 import check, pace, table
+from tools.paper1 import beside, check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', *beside.COLUMNS, 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 FREE = 2                                                                    # GB: with less on the disk the batch stops between two runs
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches', 'share')
@@ -42,7 +42,7 @@ def need(ok, text):
 
 # ---------------------------------------------------------------- who may run what
 # What Naveen writes for a stage, nothing before it and nothing after it; capitals, commas and a full stop do not matter.
-START = {'rehearsal': ('start the rehearsal', 'yes start the rehearsal'), 'final': ('start the final test', 'yes start the final test')}
+START = {'rehearsal': ('start the rehearsal', 'yes start the rehearsal'), 'final': ('start the final runs', 'yes start the final runs')}
 
 
 def approval(stage, commit):
@@ -128,7 +128,7 @@ def planned(part, methods, people):
     for p in people:
         for place in table.PLACES.get(task, ('',)):
             for m in methods:
-                real = os.path.expanduser(m.replace('=~', '=' + os.path.expanduser('~')))
+                real = os.path.expanduser(m.removesuffix(table.MASK).replace('=~', '=' + os.path.expanduser('~')))
                 out[m, place, str(p)] = (ROBOTS[p % 5], SIX[p // 5 % 6], real, p) if task == 'sleeve on' else (task, ROBOTS[p % 5] if task == 'sleeve off' else '', ARMS[p // 5 % 4] if task == 'sleeve off' else place, real, p)
     return out
 
@@ -225,7 +225,9 @@ def one(work):
         g = guard(part, allow_waiting, only_start)
         pace.watch(part, job[-1], place, method)
         g.begin(job, place, letter)
-        extra = {}
+        extra, masked, notes = {}, method.endswith(table.MASK), None
+        if task == 'sleeve off':
+            notes = beside.Beside(lambda: g.grips).install(masked)
         if task.startswith('sleeve'):
             from tools.compare import run as command
             from tools.firm_contacts import through
@@ -236,7 +238,9 @@ def one(work):
                 return dict(whole)
             command.one, os.environ['TASK'] = keep, task                    # TASK: for the crossing count only
             try:
-                seen = through.one(job)
+                from tools.fair.changes import changed
+                with changed(task, ['no force'] * masked):
+                    seen = through.one(job)
             finally:
                 command.one = inner
                 del os.environ['TASK']
@@ -254,7 +258,7 @@ def one(work):
         return dict(stop='%s, person %s, %s: the method ran although the start has: %s' % (part, job[-1], method, g.why))
     if g.start and not only_start and not r.get('error') and float(r.get('cloth_n') or 0) > 0 and not g.shared:
         return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
-    if task == 'sleeve off' and letter == 'C' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
+    if task == 'sleeve off' and letter in 'CY' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
         return dict(stop='%s, person %s, %s: the controller\'s own 2 cm were never read' % (part, job[-1], method))
     never = ''
     if task == 'sleeve off' and not only_start and not r.get('error') and not r.get('start') and not g.grips:      # the garment lets go of the sleeve also when the fingers close on nothing: what the hand never held it did not take off
@@ -264,6 +268,13 @@ def one(work):
         good = [int(r[k]) for k in ('good', 'good15')]
         if any(ok and float(r['peak_n']) > most + 0.005 for ok, most in zip(good, table.LIMITS)) or good[0] > good[1]:
             return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
+    if notes and not only_start:
+        more, odd = notes.row(dict(r, **extra))
+        if letter in 'PM' and not r.get('error') and not r.get('start') and (not notes.looks or notes.other):
+            odd = 'the network looked %d times, %d times it did not read %s' % (notes.looks, notes.other, '0' if masked else 'the force there was')
+        if odd:
+            return dict(stop='%s, person %s, %s: %s' % (part, job[-1], method, odd))
+        r = dict(r, **more)
     r = dict(r, **extra, task=task, method=method, sizes=body, body=made['body'], step=table.switches(part)['ASSISTIVE_STEP'], more='', part=part, letter=letter, room_mm=g.room, start_sum=g.start, model_sum=g.model, checked=len(g.items),
              waiting='; '.join(sorted({x[0] for x in g.later})), pressed_once=g.shared, grips=g.grips, grips_how='; '.join(g.how), never_held=never, **g.prepared(), impairment=g.ill, commit=made['commit'], machine=made['machine'])
     return dict(row={k: r.get(k, '') for k in fields()}, items=[list(x) for x in g.items])
@@ -335,7 +346,7 @@ def inside(a):
             w.writerow(row)
             keep(f)
             rows.append({k: str(v) for k, v in r['row'].items()})
-            print('%s  %d of %d  %s %s %s: %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), r['row']['person'], r['row']['cond'], r['row']['method'], r['row']['error'] or 'read, start %s' % r['row']['start_sum'] if a.starts else 'good at 10 N %s, 15 N %s, %s N %s' % (r['row']['good'], r['row']['good15'], r['row']['peak_n'], r['row']['error'])), flush=True)
+            print('%s  %d of %d  %s %s %s: %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), r['row']['person'], r['row']['cond'], r['row']['method'], 'done' if stage != 'check' else r['row']['error'] or 'read, start %s' % r['row']['start_sum'] if a.starts else 'good at 10 N %s, 15 N %s, %s N %s' % (r['row']['good'], r['row']['good15'], r['row']['peak_n'], r['row']['error'])), flush=True)
             odd = other_starts(rows)
             if odd:
                 k, v = next(iter(odd.items()))

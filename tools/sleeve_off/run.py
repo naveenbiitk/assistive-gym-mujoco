@@ -38,6 +38,9 @@ STEPS = 240                                                             # most s
 TREMBLES = 0.01                                                         # m: an arm trembles when the wrist moves by more than this within 1.5 s; here 17 to 48 mm with tremor, 0 without
 
 
+EACH = None                                                             # called after every step of the removal with (scene, steps so far, hardest presses so far). It may only look (tools/paper1/beside.py)
+
+
 def way_of(name):
     """'cuff' or a change of it: 'cuff|speed=0.8'."""
     import ast
@@ -551,6 +554,8 @@ def episode(job, watch=None):
             if watch:
                 watch(u)
             least = min(least, rings(u))
+            if EACH:
+                EACH(u, steps, most)
 
         taking = way_of(way)
         off, z = taking.pop('wrong', 0.0), np.random.default_rng([341, person]).normal(size=3)

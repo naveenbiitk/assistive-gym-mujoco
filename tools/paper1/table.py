@@ -1,19 +1,22 @@
-"""The first paper's one setup, as numbers (hub card 531; section 2 and 4 of the wiki page Paper-1-Locked-Plan, 28 December 2026).
+"""The first paper's one setup, as numbers, with the four experiments of the wiki page Paper-1-Next-Experiments (locked 31 December 2026). The setup is that of Paper-1-Locked-Plan, sections 2 and 4, unchanged; the final test's own
+table stands in commit c6e5a36d.
 
 This is the only place where a value of the paper stands. ``run.py`` builds the whole environment from it, ``check.py`` reads the compiled model back against it.
 When a repair of card 531 is merged: change its value here and take its name out of ``WAITS``.
 """
-PLAN = 'Paper-1-Locked-Plan, 28 December 2026'
+PLAN = 'Paper-1-Next-Experiments, 31 December 2026'
 MUJOCO = '4.2.0'
 LIMITS = (10.0, 15.0)                                                     # N, every run is scored at both
 CONTROL = 0.1                                                             # s, between two orders of a controller
 WRONG, SEES = 0.02, 0.01                                                  # m: the body's place, the edge of a bed cloth
-BLOCKS = {'rehearsal': (446000, 446029), 'final': (620000, 620299)}       # the planned people
+BLOCKS = {'rehearsal': (446000, 446029), 'final': (876000, 876299)}       # the planned people
 USED = ((446030, 446129), (604000, 604059), (611000, 611059), (612000, 612059))      # for checks only
-CHECK_MOST = 2                                                            # people a part in a check
-LOCKED = ((500000, 500299), (620000, 620299))
-GO_AHEAD = '~/research/data/paper1/go-ahead.json'                         # written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
-SENTENCES = {'rehearsal': 'All listed repairs passed. Approved for the 30-person rehearsal.', 'final': 'All listed repairs passed. Approved for the final experiment.'}      # what Codex has to write, as a line of its own
+CHECK_MOST = 40                                                           # people a part in a check: the plan's section 6 asks for 40
+LOCKED = ((500000, 500299), (620000, 620299), (876000, 876299))
+DEADLINE = 300                                                            # steps of the removal (0.1 s each), N2: what a run had reached by then is written down, and it goes on (beside.py)
+MASK, FORCE_AT = '@no force', 62                                          # N3: behind a policy's name, and where in what it reads the cloth's force on the person stands
+GO_AHEAD = '~/research/data/paper1-next/go-ahead.json'                         # written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
+SENTENCES = {'rehearsal': 'All checks of the next experiments passed. Approved for the 30-person rehearsal.', 'final': 'All checks of the next experiments passed. Approved for the final runs.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.
 HEALTHY = True                                                            # 1. only people without an impairment in every sleeve task: sleeve on, both bodies, and sleeve off on the usual body (on real sizes it was so before)
@@ -80,6 +83,7 @@ GRIP = {
 #   B, D  either end, 3 points or 1 (the network says so), within 5 cm of a place that the network chooses anew every 0.1 s, up to 10 cm from the hand along each of the three axes.
 REACH = {'S': dict(top=(3,), cuff=(3, 1), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'C': dict(top=(), cuff=(3,), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
          'B': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05), 'D': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05)}
+REACH.update(M=REACH['P'], Y=REACH['C'])                                  # the same networks without the force; the yielding controller goes to the edge and closes its hand with the simple controller's own code
 SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_start=0.40), 'bib': dict(covered=0.90), 'blanket': dict(covered=0.90), 'towel': dict(covered=0.90)}
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
@@ -94,60 +98,33 @@ def _three(kind, name, after='|slow=0.03'):
     return tuple('%s=%s%s%d.npz%s' % (kind, _P, name, k, after) for k in range(3))
 
 
-# The simple controller on real sizes. Card 458's numbers are written behind the name exactly as in the reported rows: ~/research/data/card522/off_shared.csv (0 of 57) and on_stop_shared_mesh2_bar.csv.
-_C = {'card 433': {'sleeve on': '', 'sleeve off': ''},
-      'card 458': {'sleeve on': '|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054', 'sleeve off': '|cuff=1|speed=0.02116|over=0.07058|high=0.2503'}}
-_REAL_C = {k: ('follows, tuned for real sizes%s|slow=0.03' % v,) for k, v in _C[CONTROLLER].items()}
+# The controller that gives way, as card 463 left it (searched on the usual body, moist and dry skin; no numbers of its own for US sizes). check.py reads its numbers back from the code: speed m/s, heights m, N per m, s, N, slow-down rule m, steps.
+YIELDS = 'gives way, both skins|slow=0.03'
+YIELDING = dict(cuff=1.0, speed=0.018, over=0.138, high=0.56, stiff=60.0, slow=0.104, dead=1.04, damper=0.03, steps=700.0)
 
-# S script, C tuned simple controller, P PPO, B plain copying, D Diffusion Policy
+# S script, C simple controller (bib), P PPO, M the same PPO networks with 0 where they read the cloth's force, Y the controller that gives way
+_OFF = {'usual': _three('rl', 'sleeve_off_ppo'), 'real': _three('rl', 'sleeve_off_repaired_body_ppo')}
 METHODS = {
-    ('sleeve on', 'usual'): dict(S=('way, by the elbow',), C=('follows|slow=0.03',), P=_three('rl', 'sleeve_on_ppo'), B=_three('copy', 'sleeve_on_copied'), D=_three('diffusion', 'sleeve_on_diffusion')),
-    ('sleeve on', 'real'): dict(S=('way, by the elbow',), C=_REAL_C['sleeve on'], P=_three('rl', 'sleeve_on_repaired_body_ppo'), B=_three('copy', 'sleeve_on_real_sizes_copied'), D=_three('diffusion', 'sleeve_on_real_sizes_diffusion')),
-    ('sleeve off', 'usual'): dict(S=('script|slow=0.03',), C=('follows|slow=0.03',), P=_three('rl', 'sleeve_off_ppo'), B=_three('copy', 'sleeve_off_copied', '|slow=0.03|further=1'), D=_three('diffusion', 'sleeve_off_diffusion', '|slow=0.03|grips=1|further=1')),
-    ('sleeve off', 'real'): dict(S=('script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10',), C=_REAL_C['sleeve off'], P=_three('rl', 'sleeve_off_repaired_body_ppo'), B=_three('copy', 'sleeve_off_real_sizes_copied', '|slow=0.03|further=1'),
-                                 D=tuple('diffusion=~/research/data/card470/diffusion%d.npz|slow=0.03|grips=1|further=1' % k for k in range(3))),
     ('bib', 'usual'): dict(S=('script, repaired',), C=('follows',)), ('bib', 'real'): dict(S=('script, repaired',), C=('follows',)),
-    ('blanket', 'usual'): dict(S=('script, repaired',), C=('follows, looks',)), ('blanket', 'real'): dict(S=('script, repaired',), C=('follows, looks, tuned for real sizes',)),
-    ('towel', 'usual'): dict(S=('script, repaired',), C=('follows, looks',)), ('towel', 'real'): dict(S=('script, repaired',), C=('follows, looks, tuned for real sizes',)),
+    ('sleeve off', 'usual'): dict(S=('script|slow=0.03',), P=_OFF['usual'], M=tuple(m + MASK for m in _OFF['usual']), Y=(YIELDS,)),
+    ('sleeve off', 'real'): dict(S=('script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10',), P=_OFF['real'], M=tuple(m + MASK for m in _OFF['real']), Y=(YIELDS,)),
 }
-# SHA-256 of every network. From final_plan.json where it names the file; the six others (US sleeve off: PPO of card 474, Diffusion Policy of card 470) from the files as they were on 28 December.
+# The four questions, fixed on 31 December: (name, part, this, against this, scored at). 'good_30': after 300 steps; 'good': at each method's own end. All four are judged together, at 10 N.
+QUESTIONS = (
+    ('N1', 'bib, real', 'C', 'S', 'good'),
+    ('N2', 'sleeve off, usual', 'P', 'S', 'good_30'),
+    ('N3', 'sleeve off, usual', 'P', 'M', 'good'),
+    ('N4', 'sleeve off, usual', 'S', 'Y', 'good'),
+)
+CREDIBLE = 20                                                             # %, N4: below this at 10 N the controller that gives way is called a weak comparison, whatever comes out
+# SHA-256 of every network, as in the final test.
 FILES = {
-    'tools/compare/policies/sleeve_off_copied0.npz': '6ba30443b360990d45b56238656411ac49009cacffe12e44ae86c7f59cda303b',
-    'tools/compare/policies/sleeve_off_copied1.npz': '725a495924ae3064fb9b454dd31c9f158fea2ca147f9197a70338a7c5d227f23',
-    'tools/compare/policies/sleeve_off_copied2.npz': '8ef88934e33cd1f7a3107aa03ad6f35427daf24791724b3846642cc752b2596d',
-    'tools/compare/policies/sleeve_off_diffusion0.npz': '431b350ba7bb1764d157b42755cf1a613e90ded98c8ee68311d5c022b7fcd4ec',
-    'tools/compare/policies/sleeve_off_diffusion1.npz': '2d10fbeed8a055cdc33841cda662fda8d1cc09da10251041a6f6e39a0de6dd38',
-    'tools/compare/policies/sleeve_off_diffusion2.npz': '5ddb5187599e8983900f1970a3c1c96a4d10da0e18fd04089898cfacbe49c5af',
     'tools/compare/policies/sleeve_off_ppo0.npz': 'cc728756a3ea516dd273ee2685188ba7aee504c10a392289d09f92d1664fed02',
     'tools/compare/policies/sleeve_off_ppo1.npz': '70dc28ff8fda666c25013dfb2753d8f748ab31323fd6f2e63842a505f4239d1f',
     'tools/compare/policies/sleeve_off_ppo2.npz': 'f68a03472184389d045b24113d5645ee886897947790386e5a8f5a99e9f003e9',
-    'tools/compare/policies/sleeve_off_real_sizes_copied0.npz': '88ca4be901eb1846ce50904f1d316e4610ea790e46e81be07edf897e1a92c92c',
-    'tools/compare/policies/sleeve_off_real_sizes_copied1.npz': 'b24e8a6dff7c4f9e697e60e9af3334aab6ed12fe548c2582002129cea96ef551',
-    'tools/compare/policies/sleeve_off_real_sizes_copied2.npz': '56e3738b75fb3c21857349e91a9f3c862175e6fe3ae12a9d5a0afe1d61066563',
     'tools/compare/policies/sleeve_off_repaired_body_ppo0.npz': 'f5f7efcf4f16bba32d9b55d301ef7600927f96733a41e64d7190a2265cd41afc',
     'tools/compare/policies/sleeve_off_repaired_body_ppo1.npz': '6d0f2724b25cd1ad6cf44b5bb63811d3592ccab7baa878451c7829479e31262a',
     'tools/compare/policies/sleeve_off_repaired_body_ppo2.npz': '4f3b2ce2be00f88e6d284b9f5353421a631a9eb3f567f89c987a9834c4662dde',
-    'tools/compare/policies/sleeve_on_copied0.npz': 'bc18c3d1d098265837809235b238405a0afc37dcbb1927b9d5b31c5eb08f82ac',
-    'tools/compare/policies/sleeve_on_copied1.npz': '7205461dfbb4505f5a9384bdeee5812f37bf88cac3c1f89e41a4273463f2d394',
-    'tools/compare/policies/sleeve_on_copied2.npz': '0bcd337c40fd401e510422caeab6fba74009767e57725cfd98e4d54df35f0263',
-    'tools/compare/policies/sleeve_on_diffusion0.npz': 'afbfe7a513582ddbab63ef6e878bba5560884c3c5fd32e5f4fa30d01fdd8852c',
-    'tools/compare/policies/sleeve_on_diffusion1.npz': 'fe22c29f7d658ef2772bcf392af72a7da88681e8d5658db42ae818081fa7d4f6',
-    'tools/compare/policies/sleeve_on_diffusion2.npz': 'edf33be95027db6fa6b362c11d87a34499d85f89d33f308a7519b661ee6ffe66',
-    'tools/compare/policies/sleeve_on_ppo0.npz': 'b6dad713a247f49d69b04de130d87bc59dcc844f50181f58560ad7fb479d710a',
-    'tools/compare/policies/sleeve_on_ppo1.npz': 'f23917a76c12200b7050d341a662a827d802874443cd51d96b15e76514b79aa1',
-    'tools/compare/policies/sleeve_on_ppo2.npz': '2a74760cfe696542959d9fffc6af4d43c9f5434585a1e0cdb172e9b75623429c',
-    'tools/compare/policies/sleeve_on_real_sizes_copied0.npz': '7385e9c5f86e24e5f56bf1f3c22e72a09c8e80882bf4b5a505e38577b26e108d',
-    'tools/compare/policies/sleeve_on_real_sizes_copied1.npz': '1c1997779669cf976fbc3317c170a7309fef6611444ccd5028f7820b950babb6',
-    'tools/compare/policies/sleeve_on_real_sizes_copied2.npz': '636151e6abf7798dd94d438cbb6ff41e054b971653740a12f8306e6146865660',
-    'tools/compare/policies/sleeve_on_real_sizes_diffusion0.npz': 'a96e7ca90843a13c4839ceb827606c609b00a7a8eb323467d46d19c04894ead8',
-    'tools/compare/policies/sleeve_on_real_sizes_diffusion1.npz': '06f25f6120947043e431c4037f0b283421ad9be9f93e09fe98b5b11a2419ab70',
-    'tools/compare/policies/sleeve_on_real_sizes_diffusion2.npz': 'd2bec67c0d33ce8a14fa8c37b8316e87862f91abd4199e5e158ecb8138c7318f',
-    'tools/compare/policies/sleeve_on_repaired_body_ppo0.npz': 'f17a8a8e153c5d7ce1cb9636c109ed01e0a6ed141f4496752faa1ef9c5a9d515',
-    'tools/compare/policies/sleeve_on_repaired_body_ppo1.npz': '0b04f214a6dde505a74b6177eacfe80c224ee0a80606572068d07154df00e832',
-    'tools/compare/policies/sleeve_on_repaired_body_ppo2.npz': 'a005ae00665a37a5b8acd206179522081610718fdf3893a18f0c28c1a9111367',
-    '~/research/data/card470/diffusion0.npz': 'dda822553c24f3652656dce590723bfd287df58705144afaa7bd6820be06ebf3',
-    '~/research/data/card470/diffusion1.npz': '28ae78152e836da41edbbe74ff20af5636f2ad0a0f33bbe4a3e8d199f98fdbb2',
-    '~/research/data/card470/diffusion2.npz': '9118d6e5bdd534143a689bc2efeb52b8837a098e8c3a5e01eeb3bdaf5ad6a044',
 }
 PLACES = {'towel': ('chest', 'middle', 'lower legs')}
 PARTS = tuple('%s, %s' % k for k in METHODS)
