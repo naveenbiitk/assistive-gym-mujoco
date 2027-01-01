@@ -247,13 +247,13 @@ def compared():
             end, full = (2, 7.5) if kind == 'stops' and letter in 'SY' else (0, 12.5 if letter in 'SY' else 7.5), steps != 200
             r = dict.fromkeys(('part', 'method', 'person', 'start', 'error', *beside.COLUMNS, 'crossed_start'), '')
             r.update(part=part, method=m, person=str(p), machine='one', commit=second.FROZEN + 'd' * 32 if kind == 'old' else NEW, seconds=str(len(kind)), checked='41', room_mm='100.0 40.0' if kind == 'old' else '100.04 39.96', good='0', good15=str(int(end[0] == 0)), grips='1', crossed='0', start_sum='s%d' % p, model_sum='m%d' % p)
-            raw = dict(neck_n=1.5, cloth_n=4.0, robot_person_n=0.5, magnet=2, seconds=3) if bib else dict(off_steps=steps, rings_left=end[0], off_n=end[1], off_cloth_n=end[1], off_robot_n=0.0, miss=0.01, seconds=len(kind))
+            raw = dict(neck_n=1.5, cloth_n=4.0, robot_person_n=0.5, robot_chair_n=0.25, robots_n=0.125, magnet=2, seconds=3) if bib else dict(off_steps=steps, rings_left=end[0], off_n=end[1], off_cloth_n=end[1], off_robot_n=0.0, miss=0.01, seconds=len(kind))
             if not bib:
                 r['good'] = str(int(end == (0, 7.5)))
                 r.update(steps_done=steps, steps_30=min(steps, 300), rings_30=2 if full else 0, peak_30=7.5, grips_30=1, crossed_30=0, good_30=int(not full), good15_30=int(not full), crossed_before=0) if kind in ('new', 'eyes') else None
                 r.update(force_looks=190, force_read=0.0 if letter == 'M' else 0.7, force_there=7.1, force_other=0) if letter in 'PM' and kind in ('new', 'eyes') else None
             if kind == 'eyes':
-                r.update(dict(neck_again=1.5, cloth_again=4.0, robot_again=0.5, magnet_again=2) if bib else dict(looks=190, sees=201, orders=200, due=190, other_places=0, masked_wrong=0, force_wrong_n=1e-6, pull_wrong_n=0.0, force_most=7.1, pull_most=3.0, peak_again=7.5))
+                r.update(dict(neck_again=1.5, cloth_again=4.0, robot_again=0.5, chair_again=0.25, apart_again=0.125, magnet_again=2) if bib else dict(looks=190, sees=201, orders=200, due=190, other_places=0, masked_wrong=0, force_wrong_n=1e-6, pull_wrong_n=0.0, force_most=7.1, pull_most=3.0, peak_again=7.5))
             rows[kind][part, m, p] = dict({k: str(v) for k, v in r.items()}, raw=json.dumps(raw))
     return rows
 
@@ -285,7 +285,7 @@ def test_the_comparison_sees_every_difference():
     for new in (dict(other_places=1), dict(masked_wrong=1), dict(force_wrong_n=0.1), dict(pull_wrong_n=0.1), dict(force_wrong_n='nan'), dict(peak_again=7.4), dict(looks=189), dict(looks=0, due=0, force_looks=0), dict(due=191), dict(orders=199), dict(sees=203), dict(force_most=0.0), dict(pull_most=''), dict(good_30=1, good15_30=0), dict(peak_30=7.4)):
         assert spoilt('eyes', net, **new), new
     assert spoilt('eyes', mask, force_read=0.1)
-    for new in (dict(neck_again=1.4), dict(cloth_again=4.1), dict(robot_again=0.0), dict(magnet_again=0), dict(magnet_again=1), dict(magnet_again=3), dict(magnet_again=''), dict(magnet_again=-1), dict(neck_again=''), dict(neck_again='nan'), dict(raw=dict(neck_n=1.4)), dict(raw=dict(neck_n=math.nan)), dict(raw=dict(magnet=3), magnet_again=3)):
+    for new in (dict(neck_again=1.4), dict(cloth_again=4.1), dict(robot_again=0.0), dict(chair_again=0.0), dict(apart_again=0.0), dict(chair_again='nan'), dict(apart_again=''), dict(raw=dict(robots_n=math.nan)), dict(magnet_again=0), dict(magnet_again=1), dict(magnet_again=3), dict(magnet_again=''), dict(magnet_again=-1), dict(neck_again=''), dict(neck_again='nan'), dict(raw=dict(neck_n=1.4)), dict(raw=dict(neck_n=math.nan)), dict(raw=dict(magnet=3), magnet_again=3)):
         assert spoilt('eyes', bib, **new), new
 
 
@@ -329,6 +329,105 @@ def test_a_batch_that_was_cut_off_must_have_the_same_rows():
     r = rows()
     r['resumed'].pop(k)
     assert second.same(r, NEW, ONE)[1] and second.same(dict(compared(), resumed={}), NEW, ONE)[1]
+
+
+def left_out(**stops):
+    """The comparison when one person was left out for every method; ``stops``: what the program that stops says otherwise."""
+    rows = compared()
+    for kind in second.WANT:
+        for k, r in rows[kind].items():
+            if k[2] == 612007:                                              # has only our script
+                notes = dict(good_30='0', good15_30='0', crossed_before='0') if kind in ('new', 'eyes') else {}
+                r.update(dict.fromkeys(beside.COLUMNS, ''), start='pressed over 10 N', good='0', good15='0', grips='0', crossed='', raw=json.dumps(dict(prep_n=12)), **notes)
+                r.update(stops if kind == 'stops' else {})
+    return second.same(rows, NEW, ONE)
+
+
+def test_somebody_who_was_left_out_is_compared_too():
+    """Found by Codex: the checksums of the model and of the start were not looked at, because no method had run."""
+    said, wrong = left_out()
+    assert wrong == [] and 'left out 1' in said[2], wrong
+    for new in (dict(model_sum='other'), dict(start_sum='other'), dict(model_sum=''), dict(start_sum=''), dict(room_mm='90.0 40.0'), dict(start='no room to the chair'), dict(good='1'), dict(good15='1'), dict(raw='{}'), dict(start='')):
+        assert left_out(**new)[1], new
+    for verdict in ('good_30', 'good15_30'):
+        rows = compared()
+        for kind in second.WANT:
+            for k, r in rows[kind].items():
+                if k[2] == 612007:
+                    r.update(dict.fromkeys(beside.COLUMNS, ''), start='pressed over 10 N', good='0', good15='0', **(dict(dict(good_30='0', good15_30='0'), **{verdict: '1'}) if kind in ('new', 'eyes') else {}))
+        assert any(verdict in w for w in second.same(rows, NEW, ONE)[1]), verdict
+
+
+def test_the_runners_own_rows_are_no_program_without_a_note():
+    """Found by Codex: the ordinary new rows in the place of those without a note were called the same."""
+    for kind in ('plain', 'stops'):
+        rows = compared()
+        rows[kind] = {k: dict(r) for k, r in rows['new'].items() if k in rows[kind]}
+        wrong = second.same(rows, NEW, ONE)[1]
+        assert any(kind in w and 'of a note' in w for w in wrong), wrong
+        for c in beside.COLUMNS:
+            assert any('of a note' in w for w in spoilt(kind, **{c: 0})), c
+
+
+def folders(tmp_path):
+    """The folders as ``checks.sh`` leaves them, one for each kind. Returns {kind: [the file with the rows]}."""
+    files = {}
+    for kind in (*second.WANT, 'resumed'):
+        d = tmp_path / (kind + '_446030-446035')
+        d.mkdir()
+        p = d / (('%s_bib_real_446030-446035.csv' % kind) if kind in ('plain', 'stops', 'eyes') else 'check_bib_real.csv')
+        p.write_text('part,method,person,seconds\n' + ''.join('"bib, real",follows,%d,%s\n' % (x, kind) for x in range(446030, 446036)))
+        files[kind] = [str(p)]
+        if kind != 'old':
+            (d / 'fine').write_text(NEW + '\n')
+    (d / 'cut').write_text('exit 124, 4 here, 2 missing, 0 too many, 0 of another commit\n')
+    (d / 'check_bib_real.csv.txt').write_text(json.dumps([dict(rows_before=0), dict(rows_before=4)]))
+    return files
+
+
+def test_every_file_stands_for_its_own_comparison_only(tmp_path):
+    """Found by Codex: nothing said whether the rows of the interrupted batch came from one. The files come together from three machines."""
+    import os
+    import shutil
+    files = folders(tmp_path)
+    assert second.papers(files, NEW) == [] and second.papers({'old': files['old'], 'plain': None}, NEW) == []
+    assert second.papers(files, 'f' * 40)
+    for kind in ('old', 'plain', 'stops', 'eyes', 'resumed'):
+        assert any('once more' in w for w in second.papers(dict(files, **{kind: files['new']}), NEW)), kind
+        os.makedirs(tmp_path / 'copies' / (kind + '_446030-446035'))        # a copy in a folder that is called right is the same file too
+        copy = tmp_path / 'copies' / (kind + '_446030-446035') / os.path.basename(files[kind][0])
+        shutil.copy(files['new'][0], copy)
+        assert any('once more' in w for w in second.papers(dict(files, **{kind: [str(copy)]}), NEW)), kind
+    assert any('once more' in w for w in second.papers(dict(files, new=2 * files['new']), NEW))
+    assert any('not of this kind' in w for w in second.papers({'plain': files['new']}, NEW)) and any('not of this kind' in w for w in second.papers({'resumed': files['new']}, NEW))
+
+
+@pytest.mark.parametrize('spoil', [
+    lambda d: (d / 'fine').unlink(), lambda d: (d / 'fine').write_text('f' * 40), lambda d: (d / 'cut').unlink(), lambda d: (d / 'check_bib_real.csv.txt').unlink(),
+    *(lambda d, x=x: (d / 'cut').write_text('exit %s too many, 0 of another commit\n' % x) for x in ('0, 6 here, 0 missing, 0', '124, 6 here, 0 missing, 0', '124, 0 here, 6 missing, 0', '1, 4 here, 2 missing, 0', '124, 4 here, 2 missing, 1', '124, 3 here, 2 missing, 0', '124, 3 here, 3 missing, 0')),
+    *(lambda d, x=x: (d / 'check_bib_real.csv.txt').write_text(json.dumps([dict(rows_before=n) for n in x])) for x in ((), (0,), (0, 0), (0, 6), (4, 4), (0, 3, 4)))])
+def test_a_batch_that_was_cut_off_needs_its_records(tmp_path, spoil):
+    files = folders(tmp_path)
+    spoil(tmp_path / 'resumed_446030-446035')
+    assert second.papers(files, NEW)
+
+
+def test_a_batch_may_be_gone_on_with_more_than_once(tmp_path):
+    files = folders(tmp_path)
+    (tmp_path / 'resumed_446030-446035' / 'check_bib_real.csv.txt').write_text(json.dumps([dict(rows_before=n) for n in (0, 4, 5)]))
+    assert second.papers(files, NEW) == []
+
+
+def test_the_command_looks_at_the_files_too(tmp_path, capsys, monkeypatch):
+    files = folders(tmp_path)
+    monkeypatch.setattr(second, 'same', lambda rows, commit: (['compared'], []))
+
+    def says(files):
+        monkeypatch.setattr(run.sys, 'argv', ['second', 'same', '--commit', NEW, *(x for k, v in files.items() for x in ('--' + k, *v))])
+        return second.main(), capsys.readouterr().out
+    assert says(files) == (0, 'compared\nALL THE SAME\n')
+    code, text = says(dict(files, resumed=files['new']))
+    assert code == 1 and 'WRONG' in text and 'ALL THE SAME' not in text
 
 
 def test_the_comparison_needs_every_run_of_this_version_from_one_machine():
@@ -483,7 +582,7 @@ def test_a_robot_without_a_first_posture_is_the_same_in_the_program_that_stops()
         for kind in second.WANT:
             for k in rows[kind]:
                 if k[2] == 612007:                                          # has only our script
-                    rows[kind][k].update(dict(empty, **(stops if kind == 'stops' else {})))
+                    rows[kind][k].update(dict(empty, **(stops if kind == 'stops' else dict(good_30='0', good15_30='0', crossed_before='0') if kind in ('new', 'eyes') else {})))
         return second.same(rows, NEW, ONE)
     said, wrong = rows_with()
     assert wrong == [] and 'without a first posture 1' in said[2], wrong

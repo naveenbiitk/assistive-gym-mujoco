@@ -42,6 +42,17 @@ POSTURES = {
 }
 
 
+class NoForce(ArithmeticError):
+    """A force was read that is no number, or below 0 N. No RuntimeError: tools/classic/beds.py takes those for a robot that is stuck, a miss."""
+
+
+def a_force(name, newtons):
+    """This reading, N. max() would pass over one that is no number and keep the largest before it, and the magnet would hold."""
+    if not (np.isfinite(newtons) and newtons >= 0):
+        raise NoForce('%s: %s N' % (name, newtons))
+    return float(newtons)
+
+
 @dataclass(frozen=True)
 class Way:
     """The bib and how it is brought. The default is Dot's V4; ``None`` means: the same place for everybody, as there."""
@@ -318,7 +329,7 @@ class Bib:
                 self.fasten(self.magnet, self.sim.model.body('tab0').id, self.sim.model.body('tab1').id, tips.mean(axis=0))
                 self.caught = True
         elif d.eq_active[self.magnet]:
-            n = self.forces.grip([self.magnet])
+            n = a_force('magnet', self.forces.grip([self.magnet]))
             self.magnet_n = max(self.magnet_n, n)
             if n > self.way.hold:
                 d.eq_active[self.magnet] = False
@@ -336,7 +347,7 @@ class Bib:
             self._magnet()
         for k, v in dict(cloth=self.now, neck=neck, robot_person=f.between('both', 'person'), robot_chair=f.between('both', 'chair'), robots=f.between('one', 'two'),
                          grip=f.grip(self.grips)).items():
-            self.peak[k] = max(self.peak[k], float(v))
+            self.peak[k] = max(self.peak[k], a_force(k, v))
 
     def collar(self):
         """How far (m) the lowest point of the opening hangs below the base of the neck."""

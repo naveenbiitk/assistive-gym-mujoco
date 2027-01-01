@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from tools.bib_place.run import good
-from tools.bib_place.scene import CATCH, HOLD, TAB, Bib
+from tools.bib_place.scene import CATCH, HOLD, TAB, Bib, NoForce
 from tools.blanket_cover.scene import Forces
 
 G = 9.81
@@ -55,6 +55,30 @@ def test_the_most_of_a_whole_run_counts():
     mujoco.mj_step(s.sim.model, s.sim.data, 200)
     Bib._feel(s)
     assert s.now == 0 and s.peak == pytest.approx(first, abs=0.01) and first['neck'] > 1
+
+
+@pytest.mark.parametrize('broken', [np.nan, np.inf, -0.1])
+@pytest.mark.parametrize('what, a, b', [('robots', 'one', 'two'), ('robot_chair', 'both', 'chair'), ('robot_person', 'both', 'person'), ('cloth', 'tabs', 'person'), ('neck', 'tabs', 'neck')])
+def test_a_reading_that_is_no_force_ends_the_run(monkeypatch, what, a, b, broken):
+    """Found by Codex: max() kept the 0.3 N from before when the next reading was no number."""
+    s = felt()
+    before, between = dict(s.peak), Forces.between
+    monkeypatch.setattr(Forces, 'between', lambda f, x, y: broken * 100 if (x, y) == (a, b) else between(f, x, y))
+    with pytest.raises(NoForce, match=what):
+        Bib._feel(s)
+    monkeypatch.setattr(Forces, 'between', between)
+    Bib._feel(s)
+    assert s.peak == pytest.approx(before, abs=1e-6)
+
+
+def test_a_grip_or_a_magnet_that_is_no_number_ends_the_run(monkeypatch):
+    s, t = felt(), tabs(0.002)
+    Bib._magnet(t)
+    monkeypatch.setattr(Forces, 'grip', lambda *a: np.nan)
+    with pytest.raises(NoForce, match='grip'):
+        Bib._feel(s)
+    with pytest.raises(NoForce, match='magnet'):                            # it would have held, whatever pulled at it
+        Bib._magnet(t)
 
 
 def test_a_bib_without_tabs_counts_its_cloth_only():
@@ -159,3 +183,61 @@ def test_the_row_says_what_the_magnet_did_and_it_changes_no_verdict(real_scene, 
     import json
     r, _ = real_scene('bib, usual', 'script, repaired', dict(neck=1.0, cloth=5.0), caught, holds)
     assert json.loads(r['raw'])['magnet'] == number and (r['good'], r['good15']) == (1, 1)
+
+
+@pytest.mark.parametrize('method', ['script, repaired', 'follows'])
+def test_a_force_that_is_no_number_stops_the_batch_and_is_no_miss(monkeypatch, method):
+    """In the paper's own scene, through the runner's task: the error says what it was, and the runner stops at it."""
+    from tools.compare import others
+    from tools.paper1 import analysis, check, run
+    from tools.skin_contact import run as skins
+
+    def breaks(s, watch=None, pilot=None):
+        s._feel()
+        monkeypatch.setattr(Forces, 'between', lambda *a: np.nan)
+        s._feel()
+    monkeypatch.setattr(Bib, 'run', breaks)
+    with analysis.switched('bib, usual'):
+        r = others.episode(('bib', '', '', method, 446030))
+    assert r['error'].startswith('NoForce') and not r['good'] and not r['good15']
+    g = check.Guard('bib, usual')
+    g.begin = lambda *a: None
+    for place, name, new in ((check, 'program', lambda c: []), (run, 'opened', lambda *a: None), (run, 'guard', lambda *a: g), (skins, 'one', lambda job: r)):
+        monkeypatch.setattr(place, name, new)
+    assert 'NoForce' in run.one(('bib, usual', 'S', method, '', ('bib', '', '', method, 446030), dict(commit='', machine='', body=''), True, False))['stop']
+
+
+@pytest.mark.parametrize('one_at, two_at, chair, person', [(3, 3, 0.5, 0), (3, 2, 0.2, 0.3), (1, 3, 0.3, 0.2)])
+def test_the_second_reading_finds_the_robots_on_the_chair(one_at, two_at, chair, person):
+    """second.py goes by the bodies' names, contact by contact."""
+    it = read_again(one_at, two_at)
+    assert it['chair_again'] == pytest.approx(G * chair, abs=0.02) and it['robot_again'] == pytest.approx(G * person, abs=0.02) and it['apart_again'] == 0
+
+
+def test_the_second_reading_finds_one_robot_on_the_other():
+    it = read_again(3, 3, stacked=True)
+    assert it['apart_again'] == pytest.approx(G * 0.3, abs=0.02) and it['chair_again'] == pytest.approx(G * 0.5, abs=0.02) and it['robot_again'] == 0
+
+
+def read_again(one_at, two_at, stacked=False):
+    """What ``second.eyes_of_the_bib`` sees of a small scene whose bodies are called as in the real one: two robots come to rest on a person's head (0), neck (1), chest (2) or the chair (3), or the second on the first. Both readings must agree."""
+    from tools.paper1 import second
+    box = '<body name="%s" pos="0 %d 0"><geom name="%s" type="box" size="0.3 0.3 0.05"/></body>'
+    bodies = ''.join(box % x for x in (('human/head', 0, 'head'), ('human/neck', 1, 'neck'), ('human/chest', 2, 'chest'), ('furniture/wheelchair', 3, 'chair')))
+    at = (0.0, 0.0) if stacked else (-0.15, 0.15)
+    bodies += ''.join('<body name="%s/hand" pos="%g %d %g"><freejoint/><geom name="%s" type="box" size="0.05 0.05 0.03" mass="%g"/></body>' % (n, at[i], y, 0.082 + 0.061 * (stacked and i), n, kg) for i, (n, y, kg) in enumerate((('robot', one_at, 0.2), ('robot2', two_at, 0.3))))
+    m = mujoco.MjModel.from_xml_string('<mujoco><option timestep="0.0025" cone="elliptic" gravity="0 0 -9.81"/><worldbody>%s<body name="held" pos="0 5 1"><freejoint/><geom type="sphere" size="0.01" mass="0.05" contype="0" conaffinity="0"/></body></worldbody><equality><connect name="grip" body1="held" anchor="0 0 0"/></equality></mujoco>' % bodies)
+    d = mujoco.MjData(m)
+    ids = lambda *names: [m.geom(k).id for k in names]                      # noqa: E731
+    s = SimpleNamespace(sim=SimpleNamespace(model=m, data=d), forces=None, human=SimpleNamespace(geoms=ids('head', 'neck', 'chest')), neck_geoms=ids('head', 'neck'), chair_geoms=ids('chair'), tab_geoms=[], robot_geoms=(ids('robot'), ids('robot2')),
+                        grips=[m.equality('grip').id], peak=dict.fromkeys(('cloth', 'neck', 'robot_person', 'robot_chair', 'robots', 'grip'), 0.0), _magnet=lambda: None)
+    mujoco.mj_step(m, d, 1600)
+    feel, whole = Bib._feel, Bib.run
+    try:
+        said = second.eyes_of_the_bib()
+        Bib._feel(s)
+    finally:
+        Bib._feel, Bib.run = feel, whole
+    it = said()
+    assert [it[k] for k in ('neck_again', 'cloth_again', 'robot_again', 'chair_again', 'apart_again')] == pytest.approx([s.peak[k] for k in ('neck', 'cloth', 'robot_person', 'robot_chair', 'robots')], abs=second.TINY)
+    return it

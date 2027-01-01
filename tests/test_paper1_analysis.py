@@ -33,7 +33,7 @@ def row(part, method, letter, place, person, good, peak, job):
     task = table.split(part)[0]
     raw = dict(rings_end=9, up_moved=0.6, rest_s=2, start_mm='100 40 90', prep_n=3, prep_last_n=2, off_cloth_n=peak, off_robot_n=0) if task == 'sleeve off' else dict(up_line=0.8) if task == 'sleeve on' else {}
     raw.update(crossed=0, crossed_start=0, off_steps=120) if task.startswith('sleeve') else None
-    raw.update(cover_min=0.95, target_min=0.95, face_max=0, neck_n=0, head_max=0, head_after=0, robot_person_n=0, robots_n=0, robot_chair_n=0, robot_bed_n=0, cloth_n=peak, rings_left=0, off_n=peak, magnet=2)
+    raw.update(cover_min=0.95, cover_end=0.95, grip_n=3.5, cloth_rest_n=2, magnet_n=1, target_min=0.95, face_max=0, neck_n=0, head_max=0, head_after=0, robot_person_n=0, robots_n=0, robot_chair_n=0, robot_bed_n=0, cloth_n=peak, rings_left=0, off_n=peak, magnet=2)
     if not good:
         raw.update(cover_min=0.5, target_min=0.5, rings_left=4)
     r = dict.fromkeys(run.fields(), '')
@@ -278,6 +278,23 @@ def raw_of(part, **new):
     return change
 
 
+def raw_without(part, *names):
+    def change(which, rows):
+        if which == part:
+            rows[0]['raw'] = json.dumps({k: v for k, v in json.loads(rows[0]['raw']).items() if k not in names})
+        return rows
+    return change
+
+
+def stopped_bib(**new):
+    """A run of the bib that stopped with an error, with what had been measured until then."""
+    def change(which, rows):
+        if which == 'bib, real':
+            rows[0].update(error='RuntimeError: x', good=0, good15=0, peak_n=5.0, raw=json.dumps(dict(dict(posture=rows[0]['cond'], neck_n=1.0, cloth_n=5.0, robot_person_n=0, robot_chair_n=61, robots_n=0), **new)))
+        return rows
+    return change
+
+
 def out_of(part, *a, **k):
     def change(which, rows):
         for r in rows if which == part else ():
@@ -332,7 +349,7 @@ def no_posture(**new):
 
 def test_the_made_up_crashes_are_fine_as_they_are(tmp_path):
     """So that what the next test changes is what is refused."""
-    for k, change in enumerate((after_a_crash(), no_posture(), out_of('sleeve off, usual'))):
+    for k, change in enumerate((after_a_crash(), no_posture(), out_of('sleeve off, usual'), stopped_bib())):
         (tmp_path / str(k)).mkdir()
         analysis.load(STAGE, batch(tmp_path / str(k), all_good, change), COMMIT)
 
@@ -364,6 +381,11 @@ def test_the_made_up_crashes_are_fine_as_they_are(tmp_path):
     *(no_posture(**new) for new in (dict(steps_done=300, steps_30=300, rings_30=0, peak_30=1, grips_30=1, crossed_30=0, good_30=1, good15_30=1), dict(steps_30=12), dict(force_read=0.0), dict(grips=1), dict(grips_how='a'))),
     *(also(out_of('sleeve off, usual'), first_of('sleeve off, usual', **{k: v})) for k, v in (('force_read', '0.0'), ('force_read', 2.0), ('force_there', 2.0), ('force_other', 1), ('peak_30', 0.0), ('grips', 2), ('crossed', 0), ('crossed_start', 1), ('crossed_before', -1), ('crossed_before', ''))),
     *(first_of('sleeve off, usual', **{k: v}) for k, v in (('crossed_before', -1), ('crossed_before', 0.5), ('crossed_before', ''), ('crossed_start', -1), ('crossed_start', ''), ('crossed', ''), ('room_mm', '100'), ('room_mm', '100 nan'), ('room_mm', '100 40 30'), ('room_mm', 'inf 40'))),
+    # found by Codex on 1 January: a force between the robots that is no number, and a magnet in a state that there is not, in a good run
+    *(raw_of('bib, usual', **{k: v}) for k in ('robots_n', 'robot_chair_n', 'neck_n', 'grip_n', 'cloth_rest_n', 'magnet_n') for v in (math.nan, math.inf, -0.1, '0')),
+    *(raw_of('bib, real', **{k: v}) for k, v in (('magnet', 3), ('magnet', 1.5), ('magnet', -1), ('magnet', math.nan), ('cover_min', 1.01), ('cover_min', math.nan), ('cover_end', -0.1), ('face_max', -0.1), ('face_max', math.nan))),
+    *(raw_without('bib, usual', k) for k in ('robots_n', 'robot_chair_n', 'neck_n', 'magnet', 'magnet_n', 'cover_min', 'cover_end')),
+    *(stopped_bib(**{k: v}) for k, v in (('robots_n', math.nan), ('robot_chair_n', -1), ('neck_n', math.inf), ('magnet', 3))),
     raw_of('sleeve off, usual', crossed_start=1), raw_of('sleeve off, usual', start_mm='100 40'), raw_of('sleeve off, usual', start_mm='100 nan 90'), raw_of('sleeve off, usual', start_mm=''),
 ])
 def test_a_row_that_does_not_agree_with_itself_is_refused(tmp_path, change):

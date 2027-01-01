@@ -286,7 +286,7 @@ def one(work):
         r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else job[2] if task == 'sleeve off' else place, person=job[-1], good=0, good15=0, error='', start=str(x) or g.why, **g.about())
     except check.Mismatch as x:
         return dict(stop='%s, person %s, %s%s: %s' % (part, job[-1], method, ', ' + place if place else '', x))
-    if str(r.get('error')).startswith('Closed'):                              # the scene was asked for somebody else than this run's person: a fault of the program, no miss
+    if str(r.get('error')).startswith(('Closed', 'NoForce')):                  # the scene was asked for somebody else than this run's person, or read a force that is no number: a fault of the program, no miss
         return dict(stop='%s, person %s, %s: %s' % (part, job[-1], method, r['error']))
     if r.get('error') and r.get('start'):                                     # a robot without a starting posture, or a crash while the sleeve goes on: a miss of this method, never somebody who was left out. Only ``LeftOut`` leaves out
         r = dict(r, start='', good=0, good15=0)

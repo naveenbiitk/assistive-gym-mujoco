@@ -211,6 +211,22 @@ def rooms(r, x):
     return ['the room is %r mm where the arm is held, %r where it is' % (r['room_mm'], x.get('start_mm'))] if r['start_sum'] and not (numbers(r['room_mm'], 2) and (not x or numbers(x.get('start_mm'), 3))) else []
 
 
+BIB = ('cloth_n', 'neck_n', 'robot_person_n', 'robot_chair_n', 'robots_n', 'grip_n', 'cloth_rest_n', 'magnet_n')      # the forces that a run of the bib measures, N
+
+
+def of_the_bib(r, x):
+    """What no run of the bib can have measured: a force that is no number or below 0, a part of the chest or the face that is none, a magnet that neither never caught (0) nor gave way (1) nor holds (2). A run that reached its end has all of them,
+    one that stopped with an error those until then."""
+    have = [k for k in BIB if k in x or not r['error']]
+    out = ['%s is %s N' % (k, x.get(k)) for k in have if not (a_number(x.get(k)) and x[k] >= 0)]
+    out += ['%s is %s' % (k, x.get(k)) for k in ('cover_min', 'cover_end', 'face_max') if (k in x or not r['error']) and not (a_number(x.get(k)) and 0 <= x[k] <= 1)]
+    return out + (['the magnet is %s' % x.get('magnet')] if ('magnet' in x or not r['error']) and x.get('magnet') not in (0, 1, 2) else [])
+
+
+def a_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
 def reasons(r, x):
     """Why this start is not the plan's (sleeve off), from the raw measurements: by where the arm is, then by where it is held. As the runner has it (check.py, Guard)."""
     from tools.sleeve_off import room
@@ -237,7 +253,7 @@ def odd(part, r):
             out.append('the arm is %s mm thick' % r['arm_mm'])
     if task == 'sleeve off' and x and not r['error']:
         out += ['%s is %s, measured %s' % (k, r[k], x.get(k)) for k in ('prep_n', 'prep_last_n') if num(r[k]) != num(x.get(k))]
-    out += begun(r)
+    out += begun(r) + (of_the_bib(r, x) if task == 'bib' else [])
     if task == 'sleeve off':
         out += passages(r, x) + rooms(r, x)
         if out:
@@ -267,9 +283,12 @@ def odd(part, r):
 
 def against_itself(part, r):
     """``odd``, and a verdict that does not come out again from the raw measurements. For one row as it stands in the file; under the part's switches."""
+    wrong = odd(part, r)
+    if wrong:
+        return wrong                                                       # a measurement can be missing, and the verdict needs them all
     done, peak = finished(r) if not r['start'] else (False, 0)
     again = tuple(int(done and peak <= most) for most in table.LIMITS)
-    return odd(part, r) or (['the verdict does not come out again: %s' % (again,)] if again != (int(r['good']), int(r['good15'])) else [])
+    return ['the verdict does not come out again: %s' % (again,)] if again != (int(r['good']), int(r['good15'])) else []
 
 
 def load(stage, folder, commit):
