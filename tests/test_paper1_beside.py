@@ -332,3 +332,6 @@ sys.exit(does == 'fails')
     assert (r.returncode == 0) == fine and ('CHECKS FINE' in r.stdout) == fine and ('FAILED' in r.stdout) != fine, (r.stdout, r.stderr)
     if fine:                                                                # complete: nothing is run a second time
         assert subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT), capture_output=True, text=True).stdout.count('there already') == 2
+        for only, n, ok in (('612036-612039', 2, True), ('612040-612055', 0, False), ('612037-612039', 0, False)):      # two machines share a part; a block is never cut
+            r = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT, ONLY=only), capture_output=True, text=True)
+            assert r.stdout.count('there already') == n and (r.returncode == 0) == ok, (only, r.stdout)
