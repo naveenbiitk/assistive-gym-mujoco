@@ -682,8 +682,9 @@ def test_who_is_left_out_keeps_what_was_measured(monkeypatch):
     assert raw['start_mm'] == '40.0 20.0 20.0' and raw['rings_end'] == 9 and not r['never_held']
 
 
-def test_a_cloud_machine_brings_all_three_files_back(tmp_path):
-    """What the runner wrote, packed into one file of rows and unpacked again, is the same byte for byte."""
+@pytest.mark.parametrize('stage', ['check', 'rehearsal', 'final'])
+def test_a_cloud_machine_brings_all_three_files_back(tmp_path, stage):
+    """What the runner wrote, packed into one file of rows and unpacked again, is the same byte for byte. On the way the rows of a rehearsal and of the final runs cannot be read by looking: Grok puts them on a public branch."""
     import csv
     import json
 
@@ -696,10 +697,12 @@ def test_a_cloud_machine_brings_all_three_files_back(tmp_path):
         items = [recorded(r).pop('_items') for r in rows]
         items[0][0][1] = 'é, "y"'
         w.writerows(rows)
-    note = json.dumps([dict(stage='check', part='sleeve off, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
+    note = json.dumps([dict(stage=stage, part='sleeve off, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
     (tmp_path / (path.name + '.txt')).write_text(note)
     (tmp_path / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method='a|b=%d' % k, person=611002, cond='', items=items[k])) + '\n' for k in range(3)))
     cloud.pack(str(path), str(tmp_path / 'one.csv'))
+    sent = (tmp_path / 'one.csv').read_text()
+    assert len(sent.splitlines()) >= 4 and ('a|b=1' in sent and 'peak_n' in sent) == (stage == 'check') and (stage == 'check' or sent.splitlines()[0] == cloud.COVERED and len(sent.splitlines()) == 4)
     out = cloud.unpack(str(tmp_path / 'one.csv'), str(tmp_path / 'back'))
     for end in ('.csv', '.csv.txt', '_read.jsonl'):
         assert open(out[:-4] + end, 'rb').read() == open(str(path)[:-4] + end, 'rb').read(), end

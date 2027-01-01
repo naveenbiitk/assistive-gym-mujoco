@@ -5,21 +5,24 @@
     python -m tools.paper1.cloud whole FOLDER --stage final --part "sleeve off, usual" --share 3/150      # is this folder the whole share, and nothing else? Says nothing about the results
 
 ``run`` starts tools.paper1.run as it is and adds two columns to its rows: ``_note`` (in the first row) and ``_read``. So all of it is under the checksum of the rows.
+In a rehearsal and in the final runs each row is covered (packed, one column): the Grok tool puts the rows on a public branch as soon as a share has ended, and nobody is to see an outcome there by looking before all runs are in.
 The rehearsal and the final test need the go-ahead there as well: --env "PAPER1_GO_AHEAD=$(cat ~/research/data/paper1-next/go-ahead.json)". It is put where the runner looks for it, and the runner decides as here, by its commit and its table.
 Nobody chooses people there: the plan's block is given as --people, and --share says which of them. The file of a job is public, so no private word belongs into the go-ahead.
 """
 import argparse
+import base64
 import csv
 import io
 import json
 import os
 import subprocess
 import sys
+import zlib
 
 from tools.compare.plan import rows_of
 from tools.paper1 import check, run, table
 
-SENT, NOTE, READ = 'PAPER1_GO_AHEAD', '_note', '_read'
+SENT, NOTE, READ, COVERED = 'PAPER1_GO_AHEAD', '_note', '_read', 'covered'
 
 
 def command(stage, part, people, workers, folder, share='', methods=''):
@@ -49,11 +52,13 @@ def pack(path, out):
         read = f.read().splitlines()
     rows = rows_of(path)
     run.match(rows, read, path, strict=False)
+    whole_rows = [{**r, NOTE: '' if k else note, READ: x} for k, (r, x) in enumerate(zip(rows, read))]
+    if json.loads(note)[-1]['stage'] != 'check':
+        whole_rows = [{COVERED: base64.b64encode(zlib.compress(json.dumps(r).encode())).decode()} for r in whole_rows]
     with open(out, 'w', newline='') as f:
-        w = csv.DictWriter(f, (*run.fields(), NOTE, READ))
+        w = csv.DictWriter(f, whole_rows[0])
         w.writeheader()
-        for k, (r, x) in enumerate(zip(rows, read)):
-            w.writerow({**r, NOTE: '' if k else note, READ: x})
+        w.writerows(whole_rows)
 
 
 def unpack(path, folder):
@@ -62,6 +67,8 @@ def unpack(path, folder):
     with open(path, newline='') as f:
         rows = list(csv.DictReader(io.StringIO(f.read(), newline='')))
     run.need(rows, path + ' has no row')
+    if COVERED in rows[0]:
+        rows = [json.loads(zlib.decompress(base64.b64decode(r[COVERED]))) for r in rows]
     note = rows[0][NOTE]
     last = json.loads(note)[-1]
     name = run.file_of(last['stage'], last['part'], last['starts'], last['share'] or '')
