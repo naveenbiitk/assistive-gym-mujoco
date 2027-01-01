@@ -102,8 +102,9 @@ def test_it_finds_what_was_put_in(tmp_path):
     assert p == pytest.approx(dict(N1=2 / 2 ** 20, N2=2 / 2 ** 20, N3=2 / 2 ** 15, N4=2 / 2 ** 30)) and Q['N4'][2] == pytest.approx(4 * p['N4']) and Q['N3'][2] == p['N3'] and Q['N1'][2] == pytest.approx(3 * p['N1'])
     L = lines_of(text)
     assert set(L) == {'N1', 'N2', 'N3', 'N4'} and '20 / 0' in L['N2'] and 'at step 300' in L['N2'] and 'minus PPO without the force number' in L['N3'] and '**better**' in L['N1']
-    assert 'at each method\'s own end +0.0 [+0.0, +0.0] at 10 N' in text and '"The ranking depends on the time allowed" may not be said' in text      # level at the end is no reversal
-    assert 'has 0 % at 10 N, less than 20 %: it is still a weak comparison' in text
+    assert 'At each method\'s own end: +0.0 [+0.0, +0.0] at 10 N' in text and 'the sentence about the time allowed may not be used' in text      # level at the end: the script is not ahead again
+    assert '- N1, **better**: For the bib on US sizes the simpler path is better.' in text and '- N3, **gentler, not better**: We give the interval.' in text
+    assert '- N4, **better**: The baseline is still weak' in text and 'is good in 0 % at 10 N' in text
     assert '| sleeve off, usual, after 30 s, our script | 10 | 0 | 0 | 0 | 0 | 0 | 20 |' in text and '| sleeve off, usual, our script | 30 | 0 |' in text
     assert '| sleeve off, usual, PPO without the force number | 45 | 0 | 0 | 0 | 45 | 0 | 0 |' in text
     assert 'bib, real, our script: 20 failed of 30; head and neck over 2 N 0, cloth over 10 N 0, chest covered less than 90 % 20' in text
@@ -119,7 +120,7 @@ def test_the_ranking_depends_on_the_time_only_if_it_turns_round(tmp_path):
                 later(r, rings_30=3)
         return rows
     text = analysis.report(STAGE, analysis.load(STAGE, batch(tmp_path, answer, change), COMMIT), COMMIT)
-    assert '**better**' in lines_of(text)['N2'] and '"The ranking depends on the time allowed" may be said' in text
+    assert '**better**' in lines_of(text)['N2'] and '- N2, **better**: The ranking depends on the time allowed.' in text
 
 
 def test_a_crash_after_the_300th_step_does_not_change_what_was_noted(tmp_path):
@@ -303,3 +304,14 @@ def test_the_interval_counts_people_not_runs():
     assert analysis.share(many, good) == pytest.approx(analysis.share(once, good), abs=0.5)
     p, lo, hi = analysis.share([dict(person=p, good=1) for p in range(30)], good)
     assert p == 100 and hi == 100 and 85 < lo < 90                         # 30 of 30 is no proof of 100 %
+
+
+def test_the_sentences_of_the_plan():
+    s = analysis.sentence
+    assert set(analysis.SAYS) == {q[0] for q in table.QUESTIONS}
+    assert s('N2', 'worse', full=-20).startswith('The script\'s lead holds') and s('N2', 'better', full=-20).startswith('The ranking depends') and 'may not' in s('N2', 'better', full=3) and 'may not' in s('N2', 'better', full=0.0)
+    assert s('N4', 'better', has=20) != s('N4', 'better', has=19.9) and s('N4', 'worse', has=50) == 'A simple controller that gives way is better.'
+    assert s('N1', 'worse').startswith('The script is better') and s('N3', 'worse').startswith('These frozen networks scored higher')
+    for name, other in (('N1', 'We say it is open.'), ('N2', 'The first test\'s verdict holds for unequal times only.'), ('N3', 'We give the interval.')):
+        for word in ('not shown', 'as good as', 'under 5 points, not claimed', 'gentler, not better', 'less gentle, not worse'):
+            assert s(name, word, full=-20) == other

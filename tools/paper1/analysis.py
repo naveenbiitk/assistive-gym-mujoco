@@ -302,6 +302,25 @@ def report(stage, rows, commit):
     return '\n'.join(out + asked(kept)) + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
 
 
+# Section 5 of the plan: which word is the expected one, and what the paper then says, what it says the other way round, and what it says otherwise.
+SAYS = {
+    'N1': ('better', 'For the bib on US sizes the simpler path is better.', 'The script is better. The original ordering reversed.', 'We say it is open.'),
+    'N2': ('worse', 'The script\'s lead holds at equal time.', 'The ranking depends on the time allowed.', 'The first test\'s verdict holds for unequal times only.'),
+    'N3': ('better', 'These frozen networks scored lower when this reading was zeroed.', 'These frozen networks scored higher without it.', 'We give the interval.'),
+    'N4': ('better', 'The script beats a simple controller that can do the task.', 'A simple controller that gives way is better.', 'We say so and drop the claim that our script wins.'),
+}
+
+
+def sentence(name, word, full=None, has=None):
+    """What the plan lets the paper say. ``full``: N2, PPO minus script at each method's own end, points; ``has``: N4, how often the controller that gives way is good, %."""
+    want, yes, other_way, else_ = SAYS[name]
+    if word == want:
+        return yes if has is None or has >= table.CREDIBLE else 'The baseline is still weak: no claim that the script beats a controller that can do the task.'
+    if word == dict(better='worse', worse='better')[want]:
+        return other_way if full is None or full < 0 else 'PPO is ahead at step 300 and the script is not ahead at the end: the sentence about the time allowed may not be used.'
+    return else_
+
+
 def line(x):
     return '%+.1f [%+.1f, %+.1f]' % (x['points'], x['low'], x['high'])
 
@@ -314,16 +333,16 @@ def asked(kept):
     for name, part, a, b, at in table.QUESTIONS:
         x, y, p, word = Q[name]
         out.append('| %s | %s | %s minus %s | %s | %s | %d / %d | %.2g | %.2g | %s | **%s** |' % (name, part, NAMES[a], NAMES[b], 'at step 300' if at == 'good_30' else 'at its own end', line(x), x['better'], x['worse'], x['p'], p, line(y), word))
-    out += ['', '### What the plan adds to the words', '']
+    out += ['', '### What the paper then says (section 5 of the plan)', '']
     for name, part, a, b, at in table.QUESTIONS:
-        x, y, p, word = Q[name]
+        word, full, has = Q[name][3], None, None
         if at == 'good_30':
             full = differences(kept[part], part, a, b, 'good')
-            turned = word == 'better' and full[0]['points'] < 0 or word == 'worse' and full[0]['points'] > 0
-            out.append('- %s: at each method\'s own end %s at 10 N, %s at 15 N. "The ranking depends on the time allowed" may%s be said.' % (name, line(full[0]), line(full[1]), '' if turned else ' not'))
         if b == 'Y':
             has = rate(part, 'Y', 'good')
-            out.append('- %s: the controller that gives way has %.0f %% at 10 N, %s %d %%: it is %s.' % (name, has, 'at least' if has >= table.CREDIBLE else 'less than', table.CREDIBLE, 'a comparison that can do the task' if has >= table.CREDIBLE else 'still a weak comparison, whatever the word says'))
+        out.append('- %s, **%s**: %s%s%s' % (name, word, sentence(name, word, full and full[0]['points'], has),
+                                            ' At each method\'s own end: %s at 10 N, %s at 15 N.' % (line(full[0]), line(full[1])) if full else '',
+                                            '' if has is None else ' The controller that gives way is good in %.0f %% at 10 N (the plan asks for at least %d %%).' % (has, table.CREDIBLE)))
     out += ['', '### The same on the other body, no verdict', '']
     for name, part, a, b, at in table.QUESTIONS:
         task, body = table.split(part)
