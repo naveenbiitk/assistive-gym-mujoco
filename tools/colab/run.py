@@ -79,6 +79,25 @@ def saved(path, last):
     os.close(folder)
 
 
+def digest(path):
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def ending(out, seen=None):
+    """How the command ended and which rows belong to it, as the machine said it: on the disk beside the rows, before they are fetched. Rows without it, or with another checksum, are not known to be whole."""
+    if seen is None:
+        try:
+            with open(out + '.end') as f:
+                end = json.load(f)
+            return end if {'ended', 'rows', 'sha256', 'log'} <= set(end) else None
+        except (OSError, ValueError):
+            return None
+    with open(out + '.end.new', 'w') as f:
+        json.dump({k: seen.get(k) for k in ('ended', 'rows', 'sha256', 'log')}, f)
+    saved(out + '.end.new', out + '.end')
+
+
 def stop(session, times=5):
     """Hands the machine back. '' or what is wrong: then it is still on."""
     for i in range(times):
@@ -105,10 +124,16 @@ def one(a, session, people, out):
     """One machine: make it, prepare it, start the command, look until it has ended, fetch the rows, stop it."""
     t, begun, safe = time.time(), a.again, False                          # begun: there may be work on the machine; safe: all of it is here
     try:
-        if a.again and os.path.exists(out):                               # it gets this name only when all of it is on the disk
-            safe = True
+        end = ending(out) if a.again else None
+        if a.again and os.path.exists(out) and end and digest(out) == end['sha256']:
+            safe = True                                                   # as the first time: also a command that failed has brought its rows
+            if end['ended'] != '0':
+                raise RuntimeError('the command ended with %r: %s' % (end['ended'], end['log']))
             say(session, 'the rows are here already')
             return ''
+        if os.path.exists(out):                                           # nobody knows any more how its command ended, or it is another file: kept, and fetched again
+            os.replace(out, out + time.strftime('.unknown%d%H%M%S'))
+            say(session, 'the rows here are not known to be whole: put aside, fetched again')
         if a.again and gone(session):
             begun = False
             raise RuntimeError('GONE: there is no machine of this name any more')
@@ -149,11 +174,13 @@ def one(a, session, people, out):
                 say(session, '%d rows after %.0f s' % (before, time.time() - t))
             if seen['ended'] or time.time() - t > a.hours * 3600:
                 break
+        if seen['ended']:
+            ending(out, seen)
         if seen['rows'] and seen['ended']:
             for i in range(20):
                 try:
                     colab('download', '-s', session, '/content/out/%s/rows.csv' % a.name, out + '.new', limit=600)
-                    if hashlib.sha256(open(out + '.new', 'rb').read()).hexdigest() == seen['sha256']:
+                    if digest(out + '.new') == seen['sha256']:
                         break
                     raise RuntimeError('the rows that came are not those on the machine')
                 except (RuntimeError, subprocess.TimeoutExpired, OSError) as e:
@@ -214,6 +241,7 @@ def main():
         saved(a.out + '.new', a.out)
         for f in files:
             os.remove(f)
+            os.remove(f + '.end')
         print('%d rows in %s' % (len(rows), a.out))
     return 1 if bad or not rows else 5 if a.on else 0                         # 5: the rows are here, but a machine could not be stopped
 

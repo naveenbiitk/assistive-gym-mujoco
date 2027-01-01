@@ -104,9 +104,38 @@ def test_a_machine_that_is_not_ready_makes_no_folder():
 
 
 def test_rows_that_came_just_before_a_break_are_not_fetched_again(world):
-    with open(world.out, 'wb') as f:
-        f.write(ROWS)
+    assert world.go() == ''
+    world.did[:] = []
     assert world.go(again=True) == '' and world.did == ['stop'] and open(world.out, 'rb').read() == ROWS
+
+
+def test_rows_of_a_command_that_failed_are_no_success_after_a_break(world):
+    """Found by Codex: the break came after the rows were saved and before the command's own end was looked at, and then the file alone counted as success."""
+    world.look = [dict(rows=2, ended='3')]
+    first = world.go()
+    world.did[:] = []
+    assert "ended with '3'" in first and world.go(again=True) == first and world.did == ['stop'] and open(world.out, 'rb').read() == ROWS
+
+
+@pytest.mark.parametrize('spoil', [lambda out: os.remove(out + '.end'), lambda out: open(out + '.end', 'w').close(), lambda out: open(out, 'ab').write(b'3,1\n')])
+def test_rows_that_nobody_can_vouch_for_are_put_aside_and_fetched_again(world, spoil):
+    world.go()
+    spoil(world.out)
+    world.did[:] = []
+    assert world.go(again=True) == '' and world.did == ['look', 'download', 'stop'] and open(world.out, 'rb').read() == ROWS
+    spoil(world.out)
+    world.did[:], world.sessions = [], '[colab] No active sessions found on server.'
+    assert 'GONE' in world.go(again=True) and not world.did and not os.path.exists(world.out)
+    folder = os.path.dirname(world.out)
+    assert sum('.unknown' in f for f in os.listdir(folder)) >= 1            # nothing is deleted
+
+
+def test_how_the_command_ended_is_on_the_disk_before_its_rows(world, monkeypatch):
+    real = run.colab
+    monkeypatch.setattr(run, 'colab', lambda *a, **k: (world.did.append(run.ending(world.out)['ended']) if a[0] == 'download' else None, real(*a, **k))[1])
+    world.look = [dict(rows=2, ended='7')]
+    world.go()
+    assert world.did[-3:] == ['7', 'download', 'stop']
 
 
 def test_a_machine_that_is_gone_is_said_at_once_and_nothing_is_started(world):
@@ -124,4 +153,4 @@ def test_a_machine_that_cannot_be_stopped_is_reported(world, capsys):
 def test_the_rows_are_on_the_disk_before_the_machine_is_handed_back(world, monkeypatch):
     monkeypatch.setattr(run.os, 'fsync', lambda f: world.did.append('fsync'))
     world.go()
-    assert world.did[-4:] == ['download', 'fsync', 'fsync', 'stop']
+    assert world.did[-6:] == ['fsync', 'fsync', 'download', 'fsync', 'fsync', 'stop']
