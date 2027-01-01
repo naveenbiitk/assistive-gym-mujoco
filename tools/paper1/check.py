@@ -3,6 +3,7 @@
 ``Guard(part).install()`` puts itself between the start of a run and the method's first order, for all five tasks. There it reads the MuJoCo model and data themselves, not the settings that made them,
 raises ``Mismatch`` when a value is not the plan's, and takes a checksum of the start. ``Mismatch`` is no Exception on purpose: the tasks turn every Exception into a missed run.
 """
+import functools
 import hashlib
 import json
 import math
@@ -27,6 +28,21 @@ class Enough(BaseException):
 
 class LeftOut(BaseException):
     """This person's start is not the plan's: no method runs, whichever it is."""
+
+
+class Cut(BaseException):
+    """A check ends the removal here on purpose (second.py, stops)."""
+
+
+def sure(f):
+    """For what only measures: if it breaks, the batch stops. The tasks would take its exception for a failed run of the method."""
+    @functools.wraps(f)
+    def g(*a, **k):
+        try:
+            return f(*a, **k)
+        except Exception as x:                                             # noqa: BLE001  (Mismatch, Enough, LeftOut and Cut are no Exceptions and pass)
+            raise Mismatch('the measuring itself broke, in %s: %s: %s' % (f.__name__, type(x).__name__, x)) from x
+    return g
 
 
 # ---------------------------------------------------------------- before any scene
@@ -325,6 +341,40 @@ def read(part, place, sim, person, gender, wrong, eye, every_step, times=1.0):
     return out
 
 
+ITEMS = ('step, s', 'time between two orders, s', *('solver: ' + k for k in table.SOLVER), 'cloths', 'cloth', 'cloth: points', 'cloth: triangles', 'cloth: kg per m2', 'cloth: size, m', 'cloth: half its thickness, m', 'cloth: how its threads give', 'cloth: bending',
+         'cloth: friction on the person', 'contact: the cloth\'s own numbers count', 'contact: every part of the person meets the cloth', 'contact: response time, s', 'contact: constant impedance', 'contact: stiffness inside, times the plan\'s, middle',
+         'contact: stiffness at the edge, times the plan\'s, least and most', 'contact: stiffness of every point as it is shared out, times the plan\'s, least and most', 'contact: a point presses once', 'wrist: left, m round', 'wrist: right, m round', 'body: legs of real people')
+ITEMS_OF_BODY = {'usual': ('body: usual arm, times the original',), 'real': ('body: arm as thick as the table says, m', 'body: chest as measured, m')}
+ITEMS_OF_TASK = {'bib': ('grip: attachments', 'grip: force at 1 mm against the original, largest difference', 'error of the body\'s place, m', 'force read at every physics step'),
+                 'sleeve off': ('error of the body\'s place, m', 'force read at every physics step', 'person: impairment', 'person: impairment, by its name', 'sleeve off: the ideal hand has put the sleeve on')}
+OF_A_GRIP = ('grip: points', 'grip: mass of the held points, kg', 'grip: force at 1 mm, N (', 'grip: weakest against strongest point', 'grip: points that %s takes at the ', 'grip: how far from the hand, m')
+OF_ITS_FINGERS = ('gives way: takes the nearest point of the cuff and its two neighbours', 'gives way: from between its fingers to the cuff, m')
+OF_ITS_WAYS = ('gives way: speed of the %s, m/s', 'gives way: how soft the hand is in the %s', 'gives way: slow-down rule in the %s, m', 'gives way: steps of the %s, at most, and fewer only at the end of the way', 'gives way: orders of the %s that went through the slow-down rule')
+GAVE = ('gives way: the numbers it was called with', 'gives way: closes its fingers only on what is within 5 cm', 'gives way: ways it went', *(k % w for w in ('reach', 'pull') for k in OF_ITS_WAYS))
+
+
+def listed(r, items):
+    """Is this the whole list of what has to be read for this run, name by name? '' or what is not. ``r``: its row; ``items``: its settings record. The lists are written out above, so that a check that is left out everywhere is missed too."""
+    task, body = table.split(r['part'])
+    names, n = [str(i[0]) for i in items], int(r['checked'] or 0)
+    if len(names) != n:
+        return '%d settings, the row says %d' % (len(names), n)
+    if not r['start_sum']:
+        return '' if not names and r['error'] else 'the start was never summed up, %d settings read' % len(names)
+    want = [*ITEMS, *ITEMS_OF_BODY[body], *ITEMS_OF_TASK[task]]
+    if names[:len(want)] != want:
+        return 'not read: %s; not known: %s' % ([x for x in want if x not in names][:3], [x for x in names[:len(want)] if x not in want][:3])
+    rest, grips, gives = names[len(want):], int(r['grips'] or 0), r['letter'] == 'Y'
+    if task == 'sleeve off' and grips:
+        hold = [x % r['letter'] if '%s' in x else x for x in OF_A_GRIP]
+        if len(rest) < 6 or not all(a == b or b.endswith(('(', ' ')) and a.startswith(b) for a, b in zip(rest, hold)) or gives and tuple(rest[6:8]) != OF_ITS_FINGERS:
+            return 'the hand took the sleeve, and not all of its hold was read: %s' % rest[:8]
+        rest = rest[8 if gives else 6:]
+    if gives and tuple(rest) == GAVE or not rest and not (gives and r.get('steps_done') and not r['error']):
+        return ''
+    return 'what the controller that gives way did was not all read' if gives else 'read and not known: %s' % rest[:3]
+
+
 def waits(item):
     return next((w for w in table.WAITS if item.startswith(w)), None)
 
@@ -385,6 +435,7 @@ class Guard:
             from tools.dressing_path.run import CONDS
             self.times = CONDS[job[1]][2] if CONDS[job[1]] else 1.0
 
+    @sure
     def measure(self, u):
         """How much room the arm has at the start (mm): to the wheelchair, and from the sleeve's part of the upper arm to the trunk, where it is held, a trembling arm at the worst end of its swing, and where it really is; and whether
         that is enough by the plan. In sleeve on also at the end of the person's own movement."""
@@ -422,6 +473,7 @@ class Guard:
         if self.why:
             raise LeftOut(self.why)
 
+    @sure
     def look(self, sim, gender, wrong, eye, every_step, u=None):
         self.start, self.model = checksums(sim.model, sim.data, wrong, eye)
         again = lambda every=every_step: read(self.part, self.place, sim, self.person, gender, wrong, eye, every, self.times) + (person_items(self.part, self.person, u) if u is not None else []) + self.dresser_items()      # noqa: E731
@@ -434,6 +486,7 @@ class Guard:
             self.then(self, sim, again, wrong, eye)
         self.enough()
 
+    @sure
     def hold(self, sleeve, points, gripper):
         """Sleeve off: the hand has just taken the cloth. ``points``: those of mesh 1, side by side; ``gripper``: where the robot's hand is."""
         if not points:
@@ -455,35 +508,45 @@ class Guard:
         if bad:
             raise Mismatch(said(bad))
 
-    def fingers(self, sleeve, points, gripper):
-        """The controller that gives way: its fingers are 7 cm below and 4 cm beside the hand, along the forearm as it is told. Is the point it takes the nearest one of the cuff, and within 5 cm of there? Worked out here once more."""
+    def forearm(self):
+        """The direction from elbow to wrist as the controllers are told it, now."""
         from tools.classic.sleeves import error_of
-        u = self.u
-        elbow, wrist = (u.sim.data.xpos[i] + error_of(self.person) for i in (u.elbow_id, u.wrist_id))
-        at = gripper - [0, 0, 0.07] - 0.04 * (wrist - elbow) / np.linalg.norm(wrist - elbow)
-        P, n = sleeve.positions(), sleeve.N_AROUND
-        ring = np.linalg.norm(P[-n:] - at, axis=1)
-        middle = points[len(points) // 2] - (len(P) - n)
-        near = float(np.linalg.norm(P[points[len(points) // 2]] - at))
-        return [('gives way: takes the nearest point of the cuff', int(ring.argmin()), middle, middle == int(ring.argmin())), ('gives way: from between its fingers to the cuff, m', '<= 0.05', round(near, 4), near <= 0.05)]
+        elbow, wrist = (self.u.sim.data.xpos[i] + error_of(self.person) for i in (self.u.elbow_id, self.u.wrist_id))
+        return (wrist - elbow) / np.linalg.norm(wrist - elbow)
 
-    def gave_way(self):
-        """After a run of the controller that gives way: what it really did, against the plan's numbers. ``self.gives``: seen in its own calls (install)."""
+    def to_the_cuff(self, sleeve, gripper):
+        """The controller that gives way: its fingers are 7 cm below and 4 cm beside the hand, along the forearm as it was told at the beginning (it looks once). (Nearest point of the cuff, how far it is from there, m), worked out here once more."""
+        ring = np.linalg.norm(sleeve.positions()[-sleeve.N_AROUND:] - (gripper - [0, 0, 0.07] - 0.04 * self.gives['along']), axis=1)
+        return int(ring.argmin()), float(ring.min())
+
+    def fingers(self, sleeve, points, gripper):
+        """Does it take the nearest point of the cuff with its two neighbours, and is that within 5 cm?"""
+        (j, near), n = self.to_the_cuff(sleeve, gripper), sleeve.N_AROUND
+        first = len(sleeve.positions()) - n
+        want, found = [first + (j + i) % n for i in (-1, 0, 1)], [int(k) for k in points]
+        return [(OF_ITS_FINGERS[0], want, found, want == found), (OF_ITS_FINGERS[1], '<= 0.05', round(near, 4), near <= 0.05)]
+
+    def gave_way(self, cut=False):
+        """After a run of the controller that gives way: what it really did, against the plan's numbers. ``self.gives``: seen in its own calls (install). ``cut``: a check has ended the removal at ``table.DEADLINE``; then the pull has gone on up to there."""
         s, want = self.gives, table.YIELDING
         add, out = lambda item, w, f, ok=None: out.append((item, w, f, bool(w == f if ok is None else ok))), []                                      # noqa: E731
-        add('gives way: the numbers it was called with', ('gives way', want), (s['method'], {k: s['numbers'].get(k) for k in want}))
-        add('gives way: ways it went', 2, len(s['ways']))
+        add(GAVE[0], ('gives way', want), (s['method'], {k: s['numbers'].get(k) for k in want}))
+        near, took = s.get('near', (None, None))
+        add(GAVE[1], None if near is None else bool(near <= 0.05), took, near is not None and took == (near <= 0.05))
+        add(GAVE[2], 2, len(s['ways']))
         for (name, speed, soft, most), w in zip((('reach', 0.12, None, 150), ('pull', want['speed'], tuple(want[k] for k in ('stiff', 'slow', 'dead')), int(want['steps']))), s['ways']):
-            add('gives way: speed of the %s, m/s' % name, speed, w['speed'])
-            add('gives way: how soft the hand is in the %s' % name, soft, w['soft'])
-            add('gives way: slow-down rule in the %s, m' % name, want['damper'], w['damper'])
-            add('gives way: steps of the %s, at most, and fewer only at the end of the way' % name, most, w['steps'], w['steps'] == most or w['steps'] < most and w['done'])
-            add('gives way: orders of the %s that went through the slow-down rule' % name, w['steps'], w['slowed'])
+            if cut and name == 'pull':                                     # it was not over: it has to have gone on to the very step of the cut
+                most, full = table.DEADLINE - s['ways'][0]['steps'], False
+            else:
+                full = w['steps'] < most and w['done']
+            for k, a, b, *ok in zip(OF_ITS_WAYS, (speed, soft, want['damper'], most, w['steps']), (w['speed'], w['soft'], w['damper'], w['steps'], w['slowed'])):
+                add(k % name, a, b, *([a == b or full] if k == OF_ITS_WAYS[3] else []))
         return out
 
-    def gave(self):
+    @sure
+    def gave(self, cut=False):
         """Adds that to the settings record."""
-        more = self.gave_way()
+        more = self.gave_way(cut)
         self.items = self.items + more
         bad, later = judge(more, self.allow_waiting)
         self.later += later
@@ -497,21 +560,34 @@ class Guard:
         def pulls(u, t, go, person, v, method):
             if self.letter != 'Y':
                 return pull(u, t, go, person, v, method)
-            self.gives = dict(numbers=dict(v), method=method, ways=[], at={})
+            self.gives = dict(numbers=dict(v), method=method, ways=[], at={}, along=sure(self.forearm)())
 
             def steps(action):
                 self.gives['ways'][-1]['steps'] += 1
                 go(action)
-            out = pull(u, t, steps, person, v, method)
+            try:
+                out = pull(u, t, steps, person, v, method)
+            except Cut:
+                self.gave(cut=True)
+                raise
             self.gave()
             return out
 
-        def action(s, points, force):
+        @sure
+        def begins(s):
+            """A new way: its speed and softness. At the beginning of the second, before anything has moved, whether there was anything to take, and whether it took it."""
             g = self.gives
-            if g is not None and id(s) not in g['at']:
+            if id(s) not in g['at']:
                 g['at'][id(s)] = s
                 soft = None if isinstance(s.soft, hands.Stiff) else tuple(float(getattr(s.soft, k)) for k in ('stiff', 'slow', 'dead'))
                 g['ways'].append(dict(speed=round(s.step / table.CONTROL, 9), soft=soft, damper=s.hand.slow, steps=0, slowed=0, done=False))
+                if len(g['ways']) == 2:
+                    g['near'] = self.to_the_cuff(self.u.sleeve, s.hand.at())[1], self.grips > 0
+
+        def action(s, points, force):
+            g = self.gives
+            if g is not None:
+                begins(s)
             out = order(s, points, force)
             if g is not None:
                 g['ways'][-1]['done'] = s.done

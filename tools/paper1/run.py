@@ -152,16 +152,18 @@ def key_of(r):
 
 
 def match(rows, lines, name, strict=True):
-    """Is there one settings record a row, in the same order, of the same run and with as many looks as the row says? ``strict``: and every look has found the plan's value."""
+    """Is there one settings record a row, in the same order, of the same run, and is it the whole list of what has to be read (check.listed)? ``strict``: and every look has found the plan's value."""
     need(len(lines) == len(rows), '%s: %d rows, %d settings records' % (name, len(rows), len(lines)))
     for r, line in zip(rows, lines):
         try:
             x = json.loads(line)
-            same = (x['method'], str(x['person']), x['cond']) == (r['method'], str(r['person']), r['cond']) and len(x['items']) == int(r['checked'] or 0)
+            same = (x['method'], str(x['person']), x['cond']) == (r['method'], str(r['person']), r['cond'])
+            lacks = check.listed(r, x['items'])
             fine = not strict or all(i[3] == 1 for i in x['items'])                # a number where numpy said true
         except (ValueError, KeyError, IndexError, TypeError):
-            same = fine = False
+            same, fine, lacks = False, False, ''
         need(same, '%s: the settings record beside person %s, %s is not of this run' % (name, r['person'], r['method']))
+        need(not lacks, '%s: the settings record of person %s, %s is not the whole list: %s' % (name, r['person'], r['method'], lacks))
         need(fine, '%s: person %s, %s has a setting that is not the plan\'s' % (name, r['person'], r['method']))
     return lines
 
@@ -195,6 +197,23 @@ def recovered(out, strict=True):
             f.truncate(size)
             os.fsync(f.fileno())
     return rows
+
+
+def text_of(row):
+    """A row as it is read back from the file."""
+    return {k: '' if v is None else ' '.join(v.splitlines()) if isinstance(v, str) else str(v) for k, v in row.items()}      # one run, one line
+
+
+def doubtful(row, items, made):
+    """Why this row cannot stay, or '': it is of another commit or machine, its list of settings is not whole, or it contradicts itself or the plan (analysis.py). Asked of every run when it is written and again when a batch goes on, so that a
+    fault stops the batch and is not found after the last run. ``row``: as ``text_of``."""
+    from tools.paper1 import analysis
+    if (row['commit'], row['machine']) != (made['commit'], made['machine']):
+        return 'made with %s on %s' % (row['commit'], row['machine'])
+    try:
+        return check.listed(row, items) or '; '.join(analysis.against_itself(row['part'], row))
+    except (KeyError, ValueError, TypeError, IndexError) as x:
+        return 'a number that is needed is missing or is none: %r' % x
 
 
 def keep(f):
@@ -360,6 +379,9 @@ def inside(a):
         need(before and not other, 'the rows in %s were made with another %s' % (out, ', '.join(sorted(set(other))) or 'program: they have no note'))
         rows = recovered(out, stage != 'check')
         plan.check([key_of(r) for r in rows], jobs, False)
+        for r, line in zip(rows, records(out, rows, stage != 'check')):
+            wrong = '' if a.starts else doubtful(r, json.loads(line)['items'], made)
+            need(not wrong, 'the row of person %s, %s in %s cannot stay: %s' % (r['person'], r['method'], out, wrong if stage == 'check' else covered(wrong)))
         need(not other_starts(rows), 'the rows in %s are of people whose methods did not begin from the same state; nothing goes on from there: %s' % (out, ' '.join(' '.join(k) for k in other_starts(rows))))
     plan.write_note(note, [*before, dict(made, rows_before=len(rows))])
     have, stop = {key_of(r) for r in rows}, ''
@@ -373,12 +395,16 @@ def inside(a):
             stop = r.get('stop', '') or ('less than %.0f GB free on the disk' % FREE if shutil.disk_usage(a.out).free < FREE * 1e9 else '')
             if stop:
                 break
-            row = {k: ' '.join(v.splitlines()) if isinstance(v, str) else v for k, v in r['row'].items()}      # one run, one line
-            g.write(json.dumps(dict(method=row['method'], person=row['person'], cond=row['cond'], items=r['items']), default=float) + '\n')
+            row = text_of(r['row'])
+            wrong = '' if a.starts else doubtful(row, r['items'], made)
+            if wrong:
+                stop = 'the row of person %s, %s contradicts itself or the plan: %s' % (row['person'], row['method'], wrong)
+                break
+            g.write(json.dumps(dict(method=row['method'], person=r['row']['person'], cond=row['cond'], items=r['items']), default=float) + '\n')
             keep(g)                                                         # the record first: see ``recovered``
             w.writerow(row)
             keep(f)
-            rows.append({k: str(v) for k, v in r['row'].items()})
+            rows.append(row)
             print('%s  %d of %d  %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), said_of(r['row'], stage, a.starts)), flush=True)
             odd = other_starts(rows)
             if odd:
@@ -387,11 +413,11 @@ def inside(a):
                 break
     (n, done, failed, gone), missing = count(rows, jobs)
     print('%s: planned %d, finished %d, failed %d, missing %d' % (part, n, done, failed, gone) if stage == 'check' else '%s: planned %d, done %d, missing %d' % (part, n, done + failed, gone))
-    print('starts: %d people or places, all the same for every method' % len({(r['person'], r['cond']) for r in rows if r['start_sum']}) if not other_starts(rows) else 'STARTS DIFFER')
+    print('STARTS DIFFER' if other_starts(rows) else 'starts: all the same for every method' + (', %d people or places' % len({(r['person'], r['cond']) for r in rows if r['start_sum']}) if stage == 'check' else ''))
     late = sorted({x for r in rows for x in r['waiting'].split('; ') if x})
     if late:
         print('NOT THE PLAN\'S YET, waiting for a repair: ' + '; '.join(late))
-    if part.startswith('sleeve'):
+    if part.startswith('sleeve') and stage == 'check':                       # a robot without a starting posture is a miss: in a rehearsal and in the final runs nothing is said of single people
         off, all_ = {r['person']: r['start'] for r in rows if r['start']}, {r['person'] for r in rows}
         print('left out for every method, the start is not the plan\'s: %d of %d people%s' % (len(off), len(all_), ''.join('\n  %s: %s' % x for x in sorted(off.items()))))
         kinds = {r['person']: r['impairment'].split(' ')[0] for r in rows if r['impairment']}

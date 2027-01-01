@@ -109,7 +109,9 @@ def method(name, u, way, person, robot=''):
 def start(robot, cond, person, name='script', body_of=None):
     """The scene at its start and the way's text. A change of the script changes what the script does, not how the scene starts.
     ``body_of``: with real sizes, the person whose thickness this one has (training: many runs with one body, because every body is a scene of its own)."""
+    from assistive_mujoco.closed import nobody
     from tools.compare import gives_way, sizes
+    nobody((person, body_of))                                           # before anything is built
     gives_way.restore()
     arm = os.environ.get('ASSISTIVE_ARM')                               # the same person with another kind of arm, the same for every method, e.g. 'tremor=2' (tuned_script/run.py: other_arm)
     from tools.sleeve_off.room import wanted

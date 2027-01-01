@@ -9,7 +9,8 @@ from tools.firm_contacts.contact import firm                               # noq
 
 
 @pytest.mark.parametrize('name', list(cloth.CLOTHS))
-def test_only_the_cloths_contacts_get_firm_and_it_sinks_by_the_hand_formula(name):
+def test_only_the_cloths_contacts_get_firm_and_it_sinks_by_the_hand_formula(name, monkeypatch):
+    monkeypatch.setenv('ASSISTIVE_FRICTION', 'true')                        # as in the paper's runs: an elliptic cone, whose first row is the whole normal force. ``depth`` reads that row; of a pyramidal cone it is a quarter
     a, b = cloth.flat(name, 1, None), cloth.flat(name, 1, 0.999)
     assert abs(a['value'] - a['by_hand']) < 1e-3 * a['by_hand'] and abs(b['value'] - b['by_hand']) < 1e-3 * b['by_hand']      # it carries the cloth's weight
     assert abs(b['sinks_mean_mm'] / b['sinks_by_hand_mm'] - 1) < 0.02 and a['sinks_mean_mm'] > 40 * b['sinks_mean_mm']

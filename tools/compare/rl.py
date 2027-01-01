@@ -24,6 +24,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 import gymnasium as gym                                                                                  # noqa: E402
 import numpy as np                                                                                       # noqa: E402
 
+from assistive_mujoco.closed import Closed                                                                # noqa: E402
 from tools.compare.sizes import once_more                                                                # noqa: E402
 from tools.compare.sleeve import start                                                                   # noqa: E402
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
@@ -122,6 +123,8 @@ class SleeveOn(gym.Env):
             try:
                 self.env, self.way, _ = start(self.robot, cond, person, body_of=person - (self.n - 1) % 12)
                 break
+            except Closed:
+                raise                                                   # a person who is kept for a final test: the training stops, it does not take the next one
             except Exception as x:                                                                       # noqa: BLE001  no starting posture for this person
                 print('no start', self.robot, cond, person, str(x)[:80], flush=True)
         self.u = self.env.unwrapped

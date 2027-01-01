@@ -96,6 +96,52 @@ def test_a_passage_before_the_removal_counts_in_the_note_and_one_of_an_earlier_p
     assert not wrong and (out['crossed_30'], out['crossed_before'], out['good_30'], out['good15_30']) == (1, 2, 0, 0)
 
 
+def test_a_passage_of_the_first_placing_alone_is_written_down_and_changes_no_verdict(scene, monkeypatch):
+    """The rule, as in the final test: the placing that is used counts, its preparation included; the sleeve of an earlier one is gone. That one's passages stand in ``crossed_before``."""
+    from tools.firm_contacts import crossing
+    monkeypatch.setattr(crossing, 'place', lambda sleeve: crossing.NOW.update(watch=SimpleNamespace(events=[])))
+    monkeypatch.delitem(crossing.NOW, 'watch')
+    notes = beside.Beside(lambda: scene['grips']).install(False)
+    for passages in (['a', 'b', 'c'], []):
+        crossing.place(None)
+        crossing.NOW['watch'].events.extend(passages)
+    walk(notes, scene, 200, off_at=150)
+    out, wrong = notes.row(row(200, 0, 4.0, crossed=0))
+    assert not wrong and (out['crossed_30'], out['crossed_before'], out['good_30'], out['good15_30']) == (0, 3, 1, 1)
+
+
+def test_a_fault_of_the_measuring_stops_the_batch_and_is_no_miss(scene, monkeypatch):
+    """Found by Codex: the tasks take every ordinary exception for a run that failed."""
+    from tools.compare import rl_off
+    from tools.firm_contacts import crossing
+    from tools.sleeve_off import run as off
+    notes = beside.Beside(lambda: 1 / 0).install(False)
+    with pytest.raises(check.Mismatch, match='ZeroDivisionError'):
+        walk(notes, scene, 300)
+    for broken in (math.nan, math.inf):                                     # one reading that is no number would be lost in the largest so far
+        notes = beside.Beside(lambda: 1).install(False)
+        with pytest.raises(check.Mismatch):
+            walk(notes, scene, 300, press=lambda k: broken if k == 7 else 4.0)
+    for name, call in (('NOW', lambda: crossing.place(None)), ('EACH', lambda: off.EACH(None, 1, np.zeros(3))), ('look', lambda: rl_off.layers(None, None))):
+        beside.Beside(lambda: 1).install(False)
+        monkeypatch.setitem(crossing.NOW, 'watch', None)
+        with pytest.raises(check.Mismatch, match='the measuring itself broke'):
+            call()
+    for passes in (check.Mismatch, check.LeftOut, check.Enough, check.Cut):
+        with pytest.raises(passes):
+            check.sure(lambda: (_ for _ in ()).throw(passes('x')))()
+
+
+def test_the_second_reading_hides_nothing_that_is_no_number():
+    it = dict(a=1.0)
+    second.most(it, 'a', 0.5)
+    second.most(it, 'a', 3)
+    assert it == dict(a=3.0)
+    for v in (math.nan, math.inf):
+        with pytest.raises(check.Mismatch):
+            second.most(it, 'a', v)
+
+
 @pytest.mark.parametrize('steps, note', [(299, False), (300, True), (301, True)])
 def test_a_crash_just_before_and_just_after_the_300th_step(scene, steps, note):
     """With an error there is no end. What was noted at step 300 stands, and before it there is no success and no note, also if the sleeve was off already. How far it came is written down."""
@@ -200,14 +246,14 @@ def compared():
             steps = (300 if kind == 'stops' else 420) if letter in 'SY' else 200
             end, full = (2, 7.5) if kind == 'stops' and letter in 'SY' else (0, 12.5 if letter in 'SY' else 7.5), steps != 200
             r = dict.fromkeys(('part', 'method', 'person', 'start', 'error', *beside.COLUMNS, 'crossed_start'), '')
-            r.update(part=part, method=m, person=str(p), machine='one', commit=second.FROZEN + 'd' * 32 if kind == 'old' else NEW, seconds=str(len(kind)), checked='41', room_mm='100.0 40.0' if kind == 'old' else '100.04 39.96', good='0', good15=str(int(end[0] == 0)), grips='1', crossed='0')
-            raw = dict(neck_n=1.5, cloth_n=4.0, robot_person_n=0.5, magnet=2, seconds=3) if bib else dict(off_steps=steps, rings_left=end[0], off_n=end[1], miss=0.01, seconds=len(kind))
+            r.update(part=part, method=m, person=str(p), machine='one', commit=second.FROZEN + 'd' * 32 if kind == 'old' else NEW, seconds=str(len(kind)), checked='41', room_mm='100.0 40.0' if kind == 'old' else '100.04 39.96', good='0', good15=str(int(end[0] == 0)), grips='1', crossed='0', start_sum='s%d' % p, model_sum='m%d' % p)
+            raw = dict(neck_n=1.5, cloth_n=4.0, robot_person_n=0.5, magnet=2, seconds=3) if bib else dict(off_steps=steps, rings_left=end[0], off_n=end[1], off_cloth_n=end[1], off_robot_n=0.0, miss=0.01, seconds=len(kind))
             if not bib:
                 r['good'] = str(int(end == (0, 7.5)))
                 r.update(steps_done=steps, steps_30=min(steps, 300), rings_30=2 if full else 0, peak_30=7.5, grips_30=1, crossed_30=0, good_30=int(not full), good15_30=int(not full), crossed_before=0) if kind in ('new', 'eyes') else None
                 r.update(force_looks=190, force_read=0.0 if letter == 'M' else 0.7, force_there=7.1, force_other=0) if letter in 'PM' and kind in ('new', 'eyes') else None
             if kind == 'eyes':
-                r.update(dict(neck_again=1.5, cloth_again=4.0, robot_again=0.5, magnet_again=1) if bib else dict(looks=190, sees=201, orders=200, due=190, other_places=0, masked_wrong=0, force_wrong_n=1e-6, pull_wrong_n=0.0, force_most=7.1, pull_most=3.0, peak_again=7.5))
+                r.update(dict(neck_again=1.5, cloth_again=4.0, robot_again=0.5, magnet_again=2) if bib else dict(looks=190, sees=201, orders=200, due=190, other_places=0, masked_wrong=0, force_wrong_n=1e-6, pull_wrong_n=0.0, force_most=7.1, pull_most=3.0, peak_again=7.5))
             rows[kind][part, m, p] = dict({k: str(v) for k, v in r.items()}, raw=json.dumps(raw))
     return rows
 
@@ -232,15 +278,39 @@ def test_the_comparison_sees_every_difference():
     for kind in ('old', 'plain'):
         sleeve = lambda k: k[0].startswith('sleeve')                         # noqa: E731
         assert spoilt(kind, sleeve, grips=2) and spoilt(kind, sleeve, raw=dict(off_n=12.500001)) and spoilt(kind, sleeve, room_mm='100.2 40.0') and spoilt(kind, sleeve, start='no room to the chair') and spoilt(kind, sleeve, error='RuntimeError: x')
-    for new in (dict(good=1), dict(grips=2), dict(crossed=1), dict(raw=dict(rings_left=3)), dict(raw=dict(off_n=7.4)), dict(raw=dict(off_steps=299)), dict(error='SimulationUnstable: x')):
+    for new in (dict(good=1), dict(grips=2), dict(crossed=1), dict(raw=dict(rings_left=3)), dict(raw=dict(off_n=7.4)), dict(raw=dict(off_steps=299)), dict(error='SimulationUnstable: x'), dict(start_sum='other'), dict(model_sum='other'), dict(start_sum='')):
         assert spoilt('stops', script, **new), new
     for new in (dict(steps_30=''), dict(peak_30='nan'), dict(rings_30=3)):
         assert spoilt('new', script, **new), new
     for new in (dict(other_places=1), dict(masked_wrong=1), dict(force_wrong_n=0.1), dict(pull_wrong_n=0.1), dict(force_wrong_n='nan'), dict(peak_again=7.4), dict(looks=189), dict(looks=0, due=0, force_looks=0), dict(due=191), dict(orders=199), dict(sees=203), dict(force_most=0.0), dict(pull_most=''), dict(good_30=1, good15_30=0), dict(peak_30=7.4)):
         assert spoilt('eyes', net, **new), new
     assert spoilt('eyes', mask, force_read=0.1)
-    for new in (dict(neck_again=1.4), dict(cloth_again=4.1), dict(robot_again=0.0), dict(magnet_again=0), dict(neck_again=''), dict(neck_again='nan'), dict(raw=dict(neck_n=1.4))):
+    for new in (dict(neck_again=1.4), dict(cloth_again=4.1), dict(robot_again=0.0), dict(magnet_again=0), dict(magnet_again=1), dict(magnet_again=3), dict(magnet_again=''), dict(magnet_again=-1), dict(neck_again=''), dict(neck_again='nan'), dict(raw=dict(neck_n=1.4)), dict(raw=dict(neck_n=math.nan)), dict(raw=dict(magnet=3), magnet_again=3)):
         assert spoilt('eyes', bib, **new), new
+
+
+def test_readings_that_are_no_numbers_are_no_agreement():
+    """Found by Codex: a difference with NaN in it is never larger than the tolerance. Here both readings say the same."""
+    bib, sleeve = lambda k: k[0].startswith('bib'), lambda k: k[0].startswith('sleeve')      # noqa: E731
+    rows = compared()
+    for kind in ('new', 'old', 'eyes'):
+        for k in filter(bib, rows[kind]):
+            rows[kind][k]['raw'] = json.dumps(dict(json.loads(rows[kind][k]['raw']), neck_n=math.nan))
+            rows[kind][k].update(neck_again='nan') if kind == 'eyes' else None
+    assert second.same(rows, NEW, ONE)[1]
+    assert spoilt('old', sleeve, raw=dict(off_n=math.nan))
+
+
+def test_an_agreed_failure_is_no_comparison():
+    """Found by Codex: a run that failed in both versions was passed over, and the rest was called the same. Of every part and method at least one run has to be compared to its end."""
+    for kind in ('old', 'plain', 'stops', 'eyes'):
+        for group in sorted({k[:2] for k in compared()[kind]}):
+            rows = compared()
+            for k in rows[kind]:
+                if k[:2] == group:
+                    for other in (kind, 'new'):
+                        rows[other][k].update(error='SimulationUnstable: x', good='0', good15='0')
+            assert any('could be compared' in w and group[1] in w for w in second.same(rows, NEW, ONE)[1]), (kind, group)
 
 
 def test_a_batch_that_was_cut_off_must_have_the_same_rows():
@@ -289,7 +359,7 @@ def test_a_run_that_ends_at_the_300th_step_may_differ_in_the_miss_only():
     def at_300(**raw):
         rows = compared()
         k = min(k for k in rows['stops'] if k[1].startswith('script'))
-        state = dict(rings_left=2, off_n=7.5, off_steps=300)
+        state = dict(rings_left=2, off_n=7.5, off_cloth_n=7.5, off_robot_n=0.0, off_steps=300)
         for kind in ('new', 'stops', 'old'):
             rows[kind][k].update(good='0', good15='0', raw=json.dumps(dict(state, **dict(raw, miss=0.02) if kind == 'stops' else dict(miss=0.01))))
         rows['new'][k].update(steps_done='300')
@@ -303,7 +373,7 @@ def test_the_commands_of_the_checks_make_exactly_the_runs_that_the_comparison_ne
         assert len(made) == len(set(made)) and set(made) == second.expected(kind), kind
 
 
-@pytest.mark.parametrize('does, fine', [('nothing', False), ('fails', False), ('all', True), ('one short', False)])
+@pytest.mark.parametrize('does, fine', [('nothing', False), ('fails', False), ('all', True), ('one short', False), ('another commit', False)])
 def test_the_check_script_passes_only_if_every_run_is_there(tmp_path, does, fine):
     """A stand-in for the simulation that says it is fine: the script counts for itself."""
     import os
@@ -323,15 +393,50 @@ does = %r
 with open(get('out') + '/x.csv', 'w', newline='') as f:
     w = csv.writer(f)
     w.writerow(('part', 'method', 'person', 'commit'))
-    w.writerows((get('part'), m, p, 'c') for m, p in {'nothing': [], 'one short': rows[1:]}.get(does, rows))
+    w.writerows((get('part'), m, p, %r if does != 'another commit' else 'c') for m, p in {'nothing': [], 'one short': rows[1:]}.get(does, rows))
 sys.exit(does == 'fails')
-""" % (run.sys.executable, does))
+""" % (run.sys.executable, does, check.git('rev-parse', 'HEAD')))
     stub.chmod(0o755)
     order = ['bash', os.path.join(run.ROOT, 'tools/paper1/checks.sh'), str(stub), '2', str(tmp_path / 'out'), 'sleeve off, real', 'plain', 'eyes']
-    r = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT), capture_output=True, text=True)
+    env = dict(os.environ, PYTHONPATH=run.ROOT, FROZEN=run.ROOT)            # a path of the same length
+    r = subprocess.run(order, env=env, capture_output=True, text=True)
     assert (r.returncode == 0) == fine and ('CHECKS FINE' in r.stdout) == fine and ('FAILED' in r.stdout) != fine, (r.stdout, r.stderr)
     if fine:                                                                # complete: nothing is run a second time
-        assert subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT), capture_output=True, text=True).stdout.count('there already') == 2
+        assert subprocess.run(order, env=env, capture_output=True, text=True).stdout.count('there already') == 2
         for only, n, ok in (('612036-612039', 2, True), ('612040-612055', 0, False), ('612037-612039', 0, False)):      # two machines share a part; a block is never cut
-            r = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT, ONLY=only), capture_output=True, text=True)
+            r = subprocess.run(order, env=dict(env, ONLY=only), capture_output=True, text=True)
             assert r.stdout.count('there already') == n and (r.returncode == 0) == ok, (only, r.stdout)
+    else:                                                                   # also when the folder looks complete by now: the command that made it had failed, so it is run again and refuses what is there
+        assert not list((tmp_path / 'out').glob('*/fine')) and 'there already' not in subprocess.run(order, env=env, capture_output=True, text=True).stdout
+    r = subprocess.run(order, env=dict(env, FROZEN=run.ROOT + '-longer'), capture_output=True, text=True)
+    assert r.returncode == 1 and 'not equally long' in r.stdout
+
+
+@pytest.mark.parametrize('first, fine', [('some, then time is up', True), ('all, and it ends', False), ('none, then time is up', False), ('some, and it fails', False), ('all, then time is up', False)])
+def test_a_batch_counts_as_cut_off_only_if_the_time_was_up_in_the_middle(tmp_path, first, fine):
+    """Found by Codex: a first try that had ended by itself, or had failed before a row, passed as an interruption."""
+    import os
+    import subprocess
+    stub = tmp_path / 'python'
+    stub.write_text("""#!%s
+import csv, os, subprocess, sys, time
+a = sys.argv[1:]
+if 'orders' in a or 'count' in a:
+    sys.exit(subprocess.run([sys.executable, *a]).returncode)
+get, first = lambda k: a[a.index('--' + k) + 1], %r
+path, rows = get('out') + '/x.csv', [(m, p) for m in ('script, repaired', 'follows') for p in range(446030, 446036)]
+begun = os.path.exists(path)
+with open(path, 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(('part', 'method', 'person', 'commit'))
+    w.writerows((get('part'), m, p, %r) for m, p in (rows if begun or first.startswith('all') else rows[:5] if first.startswith('some') else []))
+if not begun:
+    time.sleep(60 * first.endswith('time is up'))
+    sys.exit(first.endswith('fails'))
+""" % (run.sys.executable, first, check.git('rev-parse', 'HEAD')))
+    stub.chmod(0o755)
+    order = ['bash', os.path.join(run.ROOT, 'tools/paper1/checks.sh'), str(stub), '2', str(tmp_path / 'out'), 'bib, usual', 'resumed']
+    r = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT, FROZEN=run.ROOT, CUT='2'), capture_output=True, text=True)
+    assert (r.returncode == 0) == fine and ('CHECKS FINE' in r.stdout) == fine and ('not up in the middle' in r.stdout) != fine, (r.stdout, r.stderr)
+    if fine:
+        assert (tmp_path / 'out' / 'resumed_446030-446035' / 'cut').read_text() == 'exit 124, 5 here, 7 missing, 0 too many, 0 of another commit\n'

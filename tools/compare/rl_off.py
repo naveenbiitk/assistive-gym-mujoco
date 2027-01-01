@@ -19,6 +19,7 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
+from assistive_mujoco.closed import Closed
 from tools.compare.rl import FAR, SleeveOn, layers, real, strain
 from tools.dressing_path.run import ROBOTS
 
@@ -193,6 +194,8 @@ class SleeveOff(gym.Env):
             self.teacher = off.ready(u, ARMS[person // 5 % 4], person, row)
             if off.was_on(row) and row['before_n'] <= 5:
                 self.u, self.kept = u, Kept(u, self.teacher)
+        except Closed:
+            raise                                                       # a person who is kept for a final test: the training stops, it does not take the next one
         except Exception as x:                                                                           # noqa: BLE001  no starting posture for this person
             off._SCENES.clear()
             print('no start', self.robot, person, str(x)[:80], flush=True)

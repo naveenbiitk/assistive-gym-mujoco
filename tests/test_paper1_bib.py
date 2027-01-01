@@ -108,3 +108,54 @@ def test_the_limits_of_a_good_bib():
     """2 N on head and neck together still counts, a little more does not; the magnet is reported and does not count, as in the final test."""
     fine = dict(error='', cover_min=0.9, face_max=0.02, neck_n=2.0, cloth_n=10.0, robot_person_n=1, robots_n=1, robot_chair_n=5, magnet=2)
     assert good(fine, force=10.0) and good(dict(fine, magnet=0), force=10.0) and not good(dict(fine, neck_n=2.01), force=10.0) and not good(dict(fine, cloth_n=10.01), force=10.0)
+
+
+@pytest.fixture
+def real_scene(monkeypatch):
+    """The paper's own bib scene of a used person, for both bodies, whose run is only its end: nothing moves, and the numbers until then are given. ``Bib._let_go`` and everything behind it are the real ones."""
+    from tools.compare import others
+    from tools.paper1 import analysis
+
+    def made(part, method, peak, caught, holds):
+        seen = {}
+
+        def end(s, watch=None, pilot=None):
+            seen['bib'] = s
+            s._feel()
+            s.peak.update(peak)
+            s.caught = caught
+            s.sim.data.eq_active[s.magnet] = holds
+            looks = []
+            return s._let_go(lambda phase, *a, **k: looks.append((phase, 0.95, 0.0)), s.clips(), looks, 2.0)
+        monkeypatch.setattr(Bib, 'run', end)
+        with analysis.switched(part):
+            return others.episode(('bib', '', '', method, 446030)), seen['bib']
+    return made
+
+
+@pytest.mark.parametrize('part', ['bib, usual', 'bib, real'])
+def test_the_real_scene_counts_head_and_neck_and_both_tabs(real_scene, part):
+    """Which shapes the scene itself calls head and neck: all of the head's and the neck's, no other, and they can touch the cloth and the tabs."""
+    _, s = real_scene(part, 'script, repaired', {}, False, False)
+    m = s.sim.model
+    of = lambda g: m.body(int(m.geom_bodyid[g])).name                        # noqa: E731
+    wanted = [g for g in range(m.ngeom) if of(g) in ('human/head', 'human/neck') and (m.geom_contype[g] or m.geom_conaffinity[g])]
+    assert sorted(s.neck_geoms) == wanted and {of(g) for g in wanted} == {'human/head', 'human/neck'} and set(wanted) < set(s.human.geoms)
+    assert len(s.tab_geoms) == 2 and all(m.geom_contype[g] & m.geom_conaffinity[t] or m.geom_contype[t] & m.geom_conaffinity[g] for g in wanted for t in s.tab_geoms)
+    assert s.sim.on_substep == s._feel
+
+
+@pytest.mark.parametrize('method', ['script, repaired', 'follows'])
+@pytest.mark.parametrize('neck, cloth, good10, good15', [(2.0, 10.0, 1, 1), (2.01, 9.0, 0, 0), (1.9, 12.0, 0, 1), (1.9, 15.1, 0, 0)])
+def test_the_largest_force_on_head_and_neck_is_what_stands_in_the_row_and_decides(real_scene, method, neck, cloth, good10, good15):
+    import json
+    r, _ = real_scene('bib, usual', method, dict(neck=neck, cloth=cloth), True, True)
+    x = json.loads(r['raw'])
+    assert not r['error'] and (x['neck_n'], x['cloth_n'], r['peak_n']) == (neck, cloth, cloth) and (r['good'], r['good15']) == (good10, good15)
+
+
+@pytest.mark.parametrize('caught, holds, number', [(False, False, 0), (True, False, 1), (True, True, 2)])
+def test_the_row_says_what_the_magnet_did_and_it_changes_no_verdict(real_scene, caught, holds, number):
+    import json
+    r, _ = real_scene('bib, usual', 'script, repaired', dict(neck=1.0, cloth=5.0), caught, holds)
+    assert json.loads(r['raw'])['magnet'] == number and (r['good'], r['good15']) == (1, 1)

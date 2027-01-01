@@ -53,6 +53,8 @@ def scene(robot, cond, person):
     """The name under which the dressing scene of this person can be asked for: the posture ``cond`` as before, the body from the tables."""
     if chosen() != REAL:
         return cond
+    from assistive_mujoco.closed import ask
+    ask(person)                                                         # also when only the body is this person's (training: many runs with one body)
     from tools.dressing_path.run import CONDS
     from tools.tuned_script import run as script
     name = '%s, real size %d' % (cond, person)

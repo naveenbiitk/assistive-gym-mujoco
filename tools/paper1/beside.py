@@ -4,9 +4,10 @@
    ``steps_done``: how many steps the removal made in all, also if the run then stopped with an error.
 2. What a policy reads at the place of the cloth's force, straight before its network, at every step: for PPO as it is the force there is, for PPO without it exactly 0.
 3. ``crossed_before``: passages of the sleeve through the arm in earlier placings of the sleeve. While the scene looks for a start it places the sleeve several times, and the count that the rule goes by (``crossed``) begins anew
-   with each, as in the final test: the sleeve of an earlier placing is gone. For the reader only, no rule goes by it (Codex, 31 December).
+   with each, as in the final test: the sleeve of an earlier placing is gone. For the reader only, no rule goes by it (Codex, 31 December). The placing that is used counts from its beginning, its preparation included.
 
-Nothing here takes a physics step or writes into the simulation. ``tools/sleeve_off/run.py`` calls ``EACH`` after every step of the removal. What does not fit raises ``Mismatch``, which no task turns into a missed run.
+Nothing here takes a physics step or writes into the simulation. ``tools/sleeve_off/run.py`` calls ``EACH`` after every step of the removal. What does not fit raises ``Mismatch``, which no task turns into a missed run;
+so does an error in the measuring itself (``check.sure``).
 """
 import json
 import math
@@ -14,7 +15,7 @@ import math
 import numpy as np
 
 from tools.paper1 import table
-from tools.paper1.check import Mismatch
+from tools.paper1.check import Mismatch, sure
 
 COLUMNS = ('steps_done', 'steps_30', 'rings_30', 'peak_30', 'grips_30', 'crossed_30', 'good_30', 'good15_30', 'force_looks', 'force_read', 'force_there', 'force_other', 'crossed_before')
 NOTE = ('steps_30', 'rings_30', 'peak_30', 'grips_30', 'crossed_30')
@@ -50,20 +51,28 @@ class Beside:
             self.look(x, masked)
             return layers(w, x)
 
-        def placed(sleeve):
+        @sure
+        def earlier():
             self.before += len(crossing.NOW['watch'].events) if 'watch' in crossing.NOW else 0
+
+        def placed(sleeve):
+            earlier()
             place(sleeve)
         rl_off.layers, crossing.place = looked, placed
         return self
 
+    @sure
     def each(self, u, steps, most):
         from tools.firm_contacts import crossing
         from tools.sleeve_off import run as off
         self.cloth, self.steps = float(u.cloth_force_newtons), steps
+        if not math.isfinite(self.cloth) or not np.isfinite(most).all():
+            raise Mismatch('step %d: the cloth presses %s N, the most so far %s' % (steps, self.cloth, most))      # max() would hide it
         self.there = max(self.there, self.cloth)
         if steps == table.DEADLINE:
             self.note = dict(steps_30=steps, rings_30=off.rings(u), peak_30=float(most[0]), grips_30=self.grips(), crossed_30=len(crossing.NOW['watch'].events))
 
+    @sure
     def look(self, x, masked):
         """``x``: what the network gets, before it is made even. The force is the one after the last step; before the first there was none."""
         if len(x) != 71 or not np.isfinite(x).all():
@@ -71,6 +80,7 @@ class Beside:
         got, want = np.float32(x[table.FORCE_AT]), np.float32(0.0 if masked else min(self.cloth, 30.0) / 10)
         self.looks, self.read, self.other = self.looks + 1, max(self.read, 10 * abs(float(got))), self.other + int(got != want)
 
+    @sure
     def row(self, r):
         """The columns for a finished row ``r``, and what is wrong with them ('' if nothing is)."""
         seen = dict(force_looks=self.looks, force_read=self.read, force_there=self.there, force_other=self.other) if self.looks else dict.fromkeys(('force_looks', 'force_read', 'force_there', 'force_other'), '')

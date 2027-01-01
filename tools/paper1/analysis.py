@@ -5,7 +5,7 @@
 
 The four questions stand in ``table.QUESTIONS``. The interval of a difference, the exact test, Holm's rule (over the four) and the words are those of ``tools/compare/analysis.py``, unchanged, as in the final test. Beside them, without a verdict:
 the same differences on the other body, every training, every robot, sleeve off at each method's own end, why runs were no success, and what the bib pressed on head and neck.
-It refuses (exit code 3): a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo, network, body, step or switch, a row without its own
+It refuses (exit code 3): a part that nobody could take part in, a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo, network, body, step or switch, a row without its own
 settings record, a force, a posture or a person that the row's raw measurements give otherwise, somebody left out without the reason that the plan has for it, a verdict that does not come out again from the raw measurements, and a note of
 the 30th second that cannot belong to the run's end.
 """
@@ -109,8 +109,8 @@ def second_30(r):
     out += ['%s is %s, by the note %d' % (k, r[k], v) for k, v in ((k, beside.good(num['rings_30'], num['peak_30'], num['grips_30'], num['crossed_30'], most)) for k, most in zip(both('good_30'), table.LIMITS)) if r[k] != str(v)]
     if num['steps_30'] > table.DEADLINE or r['error'] and num['steps_30'] != table.DEADLINE:
         out.append('a note of step %d' % num['steps_30'])
-    if r['error']:
-        return out
+    if r['error']:                                                          # what the run had counted when it crashed holds what the note has counted
+        return out + ['the note has %s %s, the run %r' % (r[k + '_30'], k, r[k]) for k in ('grips', 'crossed') if not float(r[k] or -1) >= num[k + '_30']]
     x = json.loads(r['raw'])
     end = dict(steps_30=float(x['off_steps']), rings_30=float(x['rings_left']), peak_30=float(x['off_n']), grips_30=float(r['grips'] or 0), crossed_30=float(r['crossed']))
     if end['steps_30'] != went or end['steps_30'] <= table.DEADLINE and num != end or end['steps_30'] > table.DEADLINE and num['steps_30'] != table.DEADLINE or any(num[k] > end[k] for k in ('steps_30', 'peak_30', 'grips_30', 'crossed_30')):
@@ -171,7 +171,8 @@ def switched(part):
         os.environ.update(before)
 
 
-EMPTY = ('steps', 'peak_n', 'cloth_n', 'robot_n', 'up', 'crossed_30', 'rings_30', 'peak_30', 'grips_30', 'steps_30', 'steps_done', 'force_looks', 'grips_how', 'never_held')      # of somebody who was left out: no method has run
+OF_A_RUN = (*beside.NOTE, 'steps_done', 'force_looks', 'force_read', 'force_there', 'force_other', 'grips_how', 'never_held')      # only a method that has begun can have these
+EMPTY = (*OF_A_RUN, 'steps', 'peak_n', 'cloth_n', 'robot_n', 'up', 'crossed', 'crossed_start')      # of somebody who was left out: no method has run
 
 
 def hold(r):
@@ -184,7 +185,30 @@ def hold(r):
 def begun(r):
     """Every run that reached its start has the checksums of it and its settings; only an error may come before."""
     have = [bool(r['start_sum']), bool(r['model_sum']), int(r['checked'] or 0) > 0]
-    return [] if all(have) or not any(have) and r['error'] and not r['steps_done'] else ['start checksum, model checksum, settings read: %s' % have]
+    early = [k for k in OF_A_RUN if r[k]] + ['grips'] * bool(int(r['grips'] or 0))
+    return [] if all(have) or not any(have) and r['error'] and not early else ['start checksum, model checksum, settings read: %s, and of the run itself: %s' % (have, early)]
+
+
+def whole_number(v):
+    return str(v).isdecimal()
+
+
+def passages(r, x):
+    """What is wrong with the counts of the sleeve's passages through the arm (sleeve off): before the last placing, until the method began, and in all."""
+    out = [] if whole_number(r['crossed_before']) else ['%r passages in earlier placings' % r['crossed_before']]
+    if r['start'] or not r['start_sum']:
+        return out                                                         # nobody has begun; ``EMPTY`` asks for the rest
+    if not (whole_number(r['crossed']) and whole_number(r['crossed_start']) and int(r['crossed_start']) <= int(r['crossed'])):
+        out.append('%r passages, %r of them before the method began' % (r['crossed'], r['crossed_start']))
+    return out + ['%s is %s, measured %s' % (k, r[k], x.get(k)) for k in ('crossed', 'crossed_start') if (k in x or not r['error']) and str(x.get(k)) != r[k]]
+
+
+def rooms(r, x):
+    """Were both postures measured: two distances where the arm is held, three where it is?"""
+    def numbers(text, n):
+        v = [float(z) for z in str(text or '').split()]
+        return len(v) == n and all(map(math.isfinite, v))
+    return ['the room is %r mm where the arm is held, %r where it is' % (r['room_mm'], x.get('start_mm'))] if r['start_sum'] and not (numbers(r['room_mm'], 2) and (not x or numbers(x.get('start_mm'), 3))) else []
 
 
 def reasons(r, x):
@@ -213,12 +237,17 @@ def odd(part, r):
             out.append('the arm is %s mm thick' % r['arm_mm'])
     if task == 'sleeve off' and x and not r['error']:
         out += ['%s is %s, measured %s' % (k, r[k], x.get(k)) for k in ('prep_n', 'prep_last_n') if num(r[k]) != num(x.get(k))]
-    out += begun(r) + (second_30(r) + force_read(r) + hold(r) if task == 'sleeve off' else [])
+    out += begun(r)
+    if task == 'sleeve off':
+        out += passages(r, x) + rooms(r, x)
+        if out:
+            return out                                                     # the rest reckons with these numbers
+        out += second_30(r) + force_read(r) + hold(r)
     if r['start']:
         rules = reasons(r, x) if task == 'sleeve off' and x and r['room_mm'] else None
         if not rules or int(r['good']) or int(r['good15']) or r['error'] or ', '.join(rules) != r['start']:
             out.append('left out for %r, by the plan %s' % (r['start'], rules))
-        return out + ['left out, but %s is %s' % (k, r[k]) for k in EMPTY if r[k] not in ('', '0')]
+        return out + ['left out, but %s is %s' % (k, r[k]) for k in EMPTY if r[k]] + ['left out, and the hand took the sleeve %s times' % r['grips']] * bool(int(r['grips'] or 0))
     if task == 'sleeve off' and r['start_sum'] and x and not r['error'] and reasons(r, x):
         out.append('not left out, but the start has: ' + ', '.join(reasons(r, x)))
     if sleeve and not r['error'] and not r['room_mm']:
@@ -233,23 +262,14 @@ def odd(part, r):
     for k, raw in (('peak_n', 'off_n'), ('cloth_n', 'off_cloth_n'), ('robot_n', 'off_robot_n')) if task == 'sleeve off' else (('cloth_n', 'cloth_n'), ('robot_n', 'robot_person_n')) if not sleeve else ():
         if raw in x and num(r[k]) != float(x[raw]) or raw not in x and not r['error']:
             out.append('%s is %s N, measured %s N' % (k, r[k], x.get(raw)))
-    if sleeve and str(x.get('crossed', r['crossed'])) != r['crossed']:
-        out.append('crossed is %s, measured %s' % (r['crossed'], x['crossed']))
     return out
 
 
-READ = ('step, s', 'cloth', 'cloth: points', 'cloth: kg per m2', 'cloth: friction on the person', 'contact: stiffness inside, times the plan\'s, middle', 'contact: a point presses once', 'wrist: left, m round', 'error of the body\'s place, m', 'force read at every physics step')
-
-
-def settings(part, rows, records):
-    """Was everything read before every run? All runs of a part that reached their start have the same list of settings, and it has at least those of ``READ``; the hand's grips and what the controller that gives way did come on top."""
-    lists = {}
-    for r, x in zip(rows, records):
-        if r['start_sum']:
-            lists.setdefault(tuple(i[0] for i in x['items'] if not i[0].startswith(('grip', 'gives way'))), []).append(run.key_of(r))
-        if r['letter'] == 'Y' and not r['error'] and not r['start']:
-            run.need(any(i[0].startswith('gives way: orders of the pull') for i in x['items']), '%s: nobody saw what the controller that gives way did: %s' % (part, run.key_of(r)))
-    run.need(len(lists) == 1 and set(READ) <= set(next(iter(lists))), '%s: not the same settings were read before every run, or some are missing: %s' % (part, sorted((len(k), len(v), v[0]) for k, v in lists.items())))
+def against_itself(part, r):
+    """``odd``, and a verdict that does not come out again from the raw measurements. For one row as it stands in the file; under the part's switches."""
+    done, peak = finished(r) if not r['start'] else (False, 0)
+    again = tuple(int(done and peak <= most) for most in table.LIMITS)
+    return odd(part, r) or (['the verdict does not come out again: %s' % (again,)] if again != (int(r['good']), int(r['good15'])) else [])
 
 
 def load(stage, folder, commit):
@@ -268,6 +288,8 @@ def load(stage, folder, commit):
             run.need(n['switches'] == switches and n['body'] == body_of(part), part + ' was made with other switches or bodies')
             run.need(n['stage'] == stage and n['part'] == part, '%s: made for %s, %s' % (path, n['stage'], n['part']))
             run.need(n['commit'] == commit and n['table'] == sums, part + ' was made with another commit or table.py')
+            theirs = run.share_of(run.people_for(stage, None), n.get('share'))
+            run.need(n['people'] == '%d-%d' % (theirs[0], theirs[-1]), '%s: share %s is not %s' % (path, n.get('share'), n['people']))
             run.need(n['mujoco'] == table.MUJOCO and list(n['methods']) == list(letters) and n['files'] == nets, part + ' was made with another MuJoCo, other methods or other networks')
         R, jobs = fixed.rows_of(path), run.planned(part, letters, run.people_for(stage, None))
         keys = [run.key_of(r) for r in R]
@@ -280,18 +302,15 @@ def load(stage, folder, commit):
             for p in range(lo, hi + 1):
                 of.setdefault(str(p), set()).add(n['machine'])
         run.need(all(of.get(r['person']) == {r['machine']} for r in R), part + ': a row of another machine than its note says, or a person on two')
-        settings(part, R, [json.loads(x) for x in run.records(path, R)])
+        run.records(path, R)                                                # every run has read the whole list of settings (check.listed), and every value was the plan's
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         with switched(part):
             for r in R:
                 job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
                 asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
                 run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
-                wrong = odd(part, r)
+                wrong = against_itself(part, r)
                 run.need(not wrong, '%s: the row %s does not agree with itself: %s' % (part, run.key_of(r), '; '.join(wrong)))
-                done, peak = finished(r) if not r['start'] else (False, 0)
-                again = tuple(int(done and peak <= most) for most in table.LIMITS)
-                run.need(again == (int(r['good']), int(r['good15'])), '%s: the verdict of %s does not come out again: %s' % (part, run.key_of(r), again))
         rows[part] = R
     return rows
 
@@ -312,6 +331,7 @@ def report(stage, rows, commit):
     P, kept, out = plan_of(), {}, []
     for part, R in rows.items():
         kept[part] = analysis.started(R)[0]
+        run.need(kept[part], part + ': nobody could take part, so nothing can be said')
     out += ['# The first paper: %s' % ('the final test' if stage == 'final' else 'the rehearsal. It shows that the analysis works; it decides nothing'), '',
             '%d runs, people %d to %d, commit `%s`. In brackets: runs, and the 95 %% interval over people.' % (sum(map(len, rows.values())), *table.BLOCKS[stage], commit), '', '## Good runs, 10 N, then 15 N', '',
             '| Task, body | %s |' % ' | '.join(NAMES.values()), '|---' * (1 + len(NAMES)) + '|']
@@ -348,6 +368,9 @@ def report(stage, rows, commit):
             on.setdefault(r['machine'].split(', ', 1)[-1], set()).add(r['person'])
         out.append('- %s: %s' % (part, '; '.join('%d people on %s' % (len(p), m) for m, p in sorted(on.items()))))
         for m, people in sorted(on.items()) if len(on) > 1 else ():
+            if not any(r['person'] in people for r in R):
+                out.append('  - only %s: all of these people were left out' % m)
+                continue
             G = analysis.join(analysis.persons([r for r in R if r['person'] in people], 'good'), S['together'])
             out += ['  - only %s, 10 N, against our script: %s' % (m, '; '.join('%s %s' % (NAMES[k], points(G, next(x for x in (*S['together'], *S['methods']) if x.startswith(NAMES[k] + ', ') or x == table.METHODS[table.split(part)][k][0]), S['against'])) for k in table.METHODS[table.split(part)] if k != 'S'))]
     return '\n'.join(out + asked(kept, stage == 'final')) + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
@@ -449,7 +472,10 @@ def asked(kept, tells=True):
                 bad = [json.loads(r['raw']) for r in R if not r['error'] and not int(r[at])]
                 out.append('- %s, %s, %.0f N: %d failed of %d; %s; ended with an error %d' % (part, NAMES[k], most, len(R) - sum(int(r[at]) for r in R), len(R), ', '.join('%s %d' % (w, sum(map(f, bad))) for w, f in broke), sum(bool(r['error']) for r in R)))
             neck = [v(x, 'neck_n') for x in X]
-            out.append('- %s, %s, head and neck: median %s N, most %s N, measured in %d runs. Magnet shut at the end: %d of %d (it does not count for "good")' % (part, NAMES[k], middle(neck), '%.2f' % max(neck) if neck else 'not measured', len(neck), sum(v(x, 'magnet') == 2 for x in X), len(X)))
+            part_of = [float(json.loads(r['raw']).get('neck_n', 'nan')) for r in R if r['error']]      # the largest until the error
+            part_of = [n for n in part_of if math.isfinite(n)]
+            out.append('- %s, %s, head and neck: median %s N, most %s N, of the %d runs that reached their end. %sMagnet shut at the end: %d of %d (it does not count for "good")' % (part, NAMES[k], middle(neck), '%.2f' % max(neck) if neck else 'not measured', len(neck),
+                       'Measured until an error, not in the median: %d runs, most %.2f N. ' % (len(part_of), max(part_of)) if part_of else '', sum(v(x, 'magnet') == 2 for x in X), len(X)))
     return out
 
 
@@ -467,10 +493,10 @@ def main():
     a = a.parse_args()
     try:
         rows = load(a.stage, a.joined, a.commit)
+        text = report(a.stage, rows, a.commit)
     except (run.Refused, fixed.NotThePlan, KeyError, ValueError) as x:
         print('REFUSED: %r' % x)
         return 3
-    text = report(a.stage, rows, a.commit)
     with open(a.out, 'w') as f:
         f.write(text)
     print('%d runs, written to %s' % (sum(map(len, rows.values())), a.out))
