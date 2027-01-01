@@ -7,7 +7,7 @@ import os
 import pytest
 
 from tools.compare import sizes
-from tools.paper1 import analysis, check, run, table
+from tools.paper1 import analysis, beside, check, run, table
 
 STAGE, COMMIT = 'rehearsal', 'a' * 40
 
@@ -16,7 +16,7 @@ def row(part, method, letter, place, person, good, peak, job):
     """One made-up run whose raw measurements say what its verdict says."""
     task = table.split(part)[0]
     raw = dict(rings_end=9, up_moved=0.6, rest_s=2, start_mm='100 40 90', prep_n=3, prep_last_n=2, off_cloth_n=peak, off_robot_n=0) if task == 'sleeve off' else dict(up_line=0.8) if task == 'sleeve on' else {}
-    raw.update(crossed=0) if task.startswith('sleeve') else None
+    raw.update(crossed=0, off_steps=120) if task.startswith('sleeve') else None
     raw.update(cover_min=0.95, target_min=0.95, face_max=0, neck_n=0, head_max=0, head_after=0, robot_person_n=0, robots_n=0, robot_chair_n=0, robot_bed_n=0, cloth_n=peak, rings_left=0, off_n=peak, magnet=2)
     if not good:
         raw.update(cover_min=0.5, target_min=0.5, rings_left=4)
@@ -26,6 +26,9 @@ def row(part, method, letter, place, person, good, peak, job):
     r.update(body=analysis.body_of(part), sizes=table.split(part)[1], step=table.switches(part)['ASSISTIVE_STEP'], impairment='none' if task.startswith('sleeve') else '', cloth_n=peak, robot_n=0, checked=1, start_sum='s', room_mm='100 40' if task.startswith('sleeve') else '')
     r.update(part=part, task=task, method=method, letter=letter, robot=robot, cond=cond, arm_mm=50 if task.startswith('sleeve') else '', prep_n=3 if task == 'sleeve off' else '', prep_last_n=2 if task == 'sleeve off' else '', person=person, error='', start='', up=0.8 if good else 0.1, peak_n=peak, grips=1 if task == 'sleeve off' else '', crossed=0 if task.startswith('sleeve') else '',
              raw=json.dumps(raw), good=int(good and peak <= 10), good15=int(good and peak <= 15), commit=COMMIT, machine='one')
+    if task == 'sleeve off':
+        r.update(steps_30=120, rings_30=raw['rings_left'], peak_30=peak, grips_30=1, crossed_30=0, good_30=r['good'], good15_30=r['good15'])
+        r.update(force_looks=120, force_read=0.0 if letter == 'M' else 2.0, force_there=2.0, force_other=0) if letter in 'PM' else None
     if part.endswith('real'):
         r.update(gender='female', **sizes.about(int(person), 'female'))
         r.update(arm_mm=round(10 * r['arm_cm'] / 2 / math.pi, 1) if task.startswith('sleeve') else '')
@@ -33,7 +36,7 @@ def row(part, method, letter, place, person, good, peak, job):
 
 
 def batch(folder, answer, change=lambda part, rows: rows, note=lambda part, n: n, read=lambda part, records: records):
-    """All ten joined files. ``answer(part, letter, person)``: (finished, peak force)."""
+    """All four joined files. ``answer(part, letter, person)``: (finished, peak force)."""
     for part in table.PARTS:
         with analysis.switched(part):
             rows = [row(part, m, run.methods_for(part)[m], place, p, *answer(part, run.methods_for(part)[m], int(p)), job) for (m, place, p), job in run.planned(part, run.methods_for(part), run.people_for(STAGE, None)).items()]
@@ -52,40 +55,93 @@ def batch(folder, answer, change=lambda part, rows: rows, note=lambda part, n: n
 
 
 def left_out(r, prep=12, why='pressed over 10 N'):
-    r.update(start=why, good=0, good15=0, peak_n='', cloth_n='', robot_n='', up='', grips='', prep_n=prep, raw=json.dumps(dict(json.loads(r['raw']), prep_n=prep)))
+    r.update(start=why, good=0, good15=0, good_30='0', good15_30='0', steps_30='', rings_30='', peak_30='', grips_30='', crossed_30='', peak_n='', cloth_n='', robot_n='', up='', grips='', prep_n=prep, raw=json.dumps(dict(json.loads(r['raw']), prep_n=prep)))
 
 
 def all_good(part, letter, person):
     return True, 5.0
 
 
+def lines_of(text):
+    return {x.split(' | ')[0][2:]: x for x in text.splitlines() if x.startswith('| N')}
+
+
+def note(r, **new):
+    """Another state after 300 steps than at the end, with its own verdicts."""
+    r.update(new)
+    r.update({k: beside.good(r['rings_30'], r['peak_30'], r['grips_30'], r['crossed_30'], most) for k, most in zip(('good_30', 'good15_30'), table.LIMITS)})
+
+
+def later(r, steps=450, **new):
+    """This run went on for so many steps; after 300 it was as ``new`` says."""
+    r['raw'] = json.dumps(dict(json.loads(r['raw']), off_steps=steps))
+    note(r, steps_30=300, **new)
+
+
 def test_it_finds_what_was_put_in(tmp_path):
-    """The simple controller fails for 20 of 30 people in sleeve on, usual; PPO presses 12 N in sleeve off, usual; everything else is good."""
+    """N1: our script fails for 20 of 30 people. N2: our script is good for everybody at its end, but for 20 people only after the 300th step; PPO presses 12 N at 10 N for nobody. N3: PPO without the force presses 12 N for 15 people.
+    N4: the controller that gives way never gets the sleeve off."""
     def answer(part, letter, person):
-        if part == 'sleeve on, usual' and letter == 'C':
+        if part == 'bib, real' and letter == 'S':
             return person >= 446020, 5.0
-        return True, 12.0 if part == 'sleeve off, usual' and letter == 'P' else 5.0
-    rows = analysis.load(STAGE, batch(tmp_path, answer), COMMIT)
+        if part == 'sleeve off, usual' and letter == 'M':
+            return True, 12.0 if person < 446015 else 5.0
+        return not (part == 'sleeve off, usual' and letter == 'Y'), 5.0
+
+    def change(part, rows):
+        for r in rows:
+            if part == 'sleeve off, usual' and r['letter'] == 'S' and int(r['person']) < 446020:
+                later(r, rings_30=3)
+        return rows
+    rows = analysis.load(STAGE, batch(tmp_path, answer, change), COMMIT)
     text = analysis.report(STAGE, rows, COMMIT)
-    assert '1920 runs' in text and 'the rehearsal' in text
-    asked = [x for x in text.splitlines() if x.endswith('** |')]
-    assert len(asked) == 7 and '(7 p values together, Holm)' in text
-    on, off = (next(x for x in asked if x.startswith('| ' + part) and who in x) for part, who in (('sleeve on, usual', 'follows'), ('sleeve off, usual', 'PPO')))
-    assert '+66.7' in on and '20 / 0' in on and '**better**' in on
-    assert '-100.0' in off and '0 / 30' in off and '**less gentle, not worse**' in off       # as good as the script at 15 N
-    assert sum('**as good as**' in x for x in asked) == 5
-    line = next(x for x in text[text.index('### sleeve off, usual'):].splitlines() if x.startswith('| PPO')).split(' | ')
-    assert line[1].startswith('0 %') and line[2].startswith('100 % (90 of 90') and line[3].startswith('100 % (90 of 90') and line[4:6] == ['90', '0']      # finished whatever the force, always over 10 N, never over 15 N
+    assert '600 runs' in text and 'the rehearsal' in text
+    Q = analysis.questions(rows)
+    assert [(round(x['points'], 1), round(y['points'], 1), word) for x, y, _, word in Q.values()] == [(66.7, 66.7, 'better'), (66.7, 66.7, 'better'), (50.0, 0.0, 'gentler, not better'), (100.0, 100.0, 'better')]
+    p = {k: x['p'] for k, (x, *_) in Q.items()}
+    assert p == pytest.approx(dict(N1=2 / 2 ** 20, N2=2 / 2 ** 20, N3=2 / 2 ** 15, N4=2 / 2 ** 30)) and Q['N4'][2] == pytest.approx(4 * p['N4']) and Q['N3'][2] == p['N3'] and Q['N1'][2] == pytest.approx(3 * p['N1'])
+    L = lines_of(text)
+    assert set(L) == {'N1', 'N2', 'N3', 'N4'} and '20 / 0' in L['N2'] and 'at step 300' in L['N2'] and 'minus PPO without the force number' in L['N3'] and '**better**' in L['N1']
+    assert 'at each method\'s own end +0.0 [+0.0, +0.0] at 10 N' in text and '"The ranking depends on the time allowed" may not be said' in text      # level at the end is no reversal
+    assert 'has 0 % at 10 N, less than 20 %: it is still a weak comparison' in text
+    assert '| sleeve off, usual, after 30 s, our script | 10 | 0 | 0 | 0 | 0 | 0 | 20 |' in text and '| sleeve off, usual, our script | 30 | 0 |' in text
+    assert '| sleeve off, usual, PPO without the force number | 45 | 0 | 0 | 0 | 45 | 0 | 0 |' in text
+    assert 'bib, real, our script: 20 failed of 30; head and neck over 2 N 0, cloth over 10 N 0, chest covered less than 90 % 20' in text
+
+
+def test_the_ranking_depends_on_the_time_only_if_it_turns_round(tmp_path):
+    def answer(part, letter, person):
+        return not (part == 'sleeve off, usual' and letter == 'P' and person >= 446015), 5.0
+
+    def change(part, rows):
+        for r in rows:
+            if part == 'sleeve off, usual' and r['letter'] == 'S':
+                later(r, rings_30=3)
+        return rows
+    text = analysis.report(STAGE, analysis.load(STAGE, batch(tmp_path, answer, change), COMMIT), COMMIT)
+    assert '**better**' in lines_of(text)['N2'] and '"The ranking depends on the time allowed" may be said' in text
+
+
+def test_a_crash_after_the_300th_step_does_not_change_what_was_noted(tmp_path):
+    def change(part, rows):
+        if part == 'sleeve off, usual':
+            r = next(r for r in rows if r['letter'] == 'S')
+            later(r)
+            r.update(error='RuntimeError: unstable', good=0, good15=0, raw='{}')
+        return rows
+    rows = analysis.load(STAGE, batch(tmp_path, all_good, change), COMMIT)
+    r = next(r for r in rows['sleeve off, usual'] if r['error'])
+    assert (r['good_30'], analysis.why(r, 'good_30'), analysis.why(r)) == ('1', 'good', 'error')
 
 
 def test_a_run_that_the_task_ended_is_no_crash(tmp_path):
     def change(part, rows):
-        if part == 'towel, usual':
+        if part == 'bib, usual':
             rows[0].update(error='RuntimeError: stopped: stuck, cloth 8 N', good=0, good15=0)
             rows[1].update(error='ValueError: something', good=0, good15=0)
         return rows
     text = analysis.report(STAGE, analysis.load(STAGE, batch(tmp_path, all_good, change), COMMIT), COMMIT)
-    rows = [x.split(' | ') for x in text[text.index('### towel, usual'):].splitlines() if x.startswith('| ')][1:3]
+    rows = [x.split(' | ') for x in text[text.index('### bib, usual'):].splitlines() if x.startswith('| ')][1:3]
     assert sum(int(x[6]) for x in rows) == 1 and sum(int(x[7]) for x in rows) == 1
 
 
@@ -120,16 +176,16 @@ def test_a_start_left_out_for_one_method_only_is_refused(tmp_path):
 
 
 @pytest.mark.parametrize('change, said', [
-    (lambda part, rows: rows[1:] if part == 'towel, real' else rows, '1 rows missing'),
+    (lambda part, rows: rows[1:] if part == 'bib, real' else rows, '1 rows missing'),
     (lambda part, rows: rows + rows[:1] if part == 'bib, usual' else rows, 'twice'),
     (lambda part, rows: [dict(r, person='620000') if i == 0 else r for i, r in enumerate(rows)], 'not planned'),
     (lambda part, rows: [dict(r, good=0) if i == 0 else r for i, r in enumerate(rows)], 'does not come out again'),
-    (lambda part, rows: [dict(r, crossed=1) if i == 0 and part == 'sleeve on, real' else r for i, r in enumerate(rows)], 'does not agree with itself'),
-    (lambda part, rows: [dict(r, grips=0) if i == 0 and part == 'sleeve off, real' else r for i, r in enumerate(rows)], 'does not come out again'),
+    (lambda part, rows: [dict(r, crossed=1) if i == 0 and part == 'sleeve off, real' else r for i, r in enumerate(rows)], 'does not agree with itself'),
+    (lambda part, rows: [dict(r, grips=0) if i == 0 and part == 'sleeve off, real' else r for i, r in enumerate(rows)], 'does not agree with itself'),
     (lambda part, rows: [dict(r, error='stopped: stuck') if i == 0 else r for i, r in enumerate(rows)], 'does not come out again'),
     (lambda part, rows: [dict(r, commit='b' * 40) if i == 0 else r for i, r in enumerate(rows)], 'another commit'),
     (lambda part, rows: [dict(r, letter='C') if i == 0 and r['letter'] == 'S' else r for i, r in enumerate(rows)], 'says it is'),       # found by Codex: one row of our script under the controller's letter was taken
-    (lambda part, rows: [dict(r, robot='PR2 of another') if i == 0 and part == 'sleeve on, real' else r for i, r in enumerate(rows)], 'says it is'),
+    (lambda part, rows: [dict(r, robot='PR2 of another') if i == 0 and part == 'sleeve off, real' else r for i, r in enumerate(rows)], 'says it is'),
     (lambda part, rows: [dict(r, part='bib, real') if i == 0 and part == 'bib, usual' else r for i, r in enumerate(rows)], 'says it is|not planned'),
 ])
 def test_rows_that_are_not_the_whole_test_are_refused(tmp_path, change, said):
@@ -140,7 +196,7 @@ def test_rows_that_are_not_the_whole_test_are_refused(tmp_path, change, said):
 @pytest.mark.parametrize('key, value', [('body', 'tubes, thin'), ('switches', {}), ('stage', 'final'), ('commit', 'b' * 40), ('table', 'other'), ('part', 'bib, usual'), ('mujoco', '4.1.0'), ('methods', ['follows']), ('files', {'x': 'y'})])
 def test_a_note_of_something_else_is_refused(tmp_path, key, value):
     with pytest.raises(run.Refused):
-        analysis.load(STAGE, batch(tmp_path, all_good, note=lambda part, n: dict(n, **{key: value}) if part == 'towel, real' else n), COMMIT)
+        analysis.load(STAGE, batch(tmp_path, all_good, note=lambda part, n: dict(n, **{key: value}) if part == ('sleeve off, real' if key == 'body' else 'bib, real') else n), COMMIT)
 
 
 def first_of(part, **new):
@@ -168,6 +224,14 @@ def out_of(part, *a, **k):
     return change
 
 
+def of_letter(letter, **new):
+    def change(which, rows):
+        if which == 'sleeve off, usual':
+            next(r for r in rows if r['letter'] == letter).update(new)
+        return rows
+    return change
+
+
 def also(*changes):
     def change(which, rows):
         for c in changes:
@@ -178,13 +242,18 @@ def also(*changes):
 
 @pytest.mark.parametrize('change', [
     first_of('sleeve off, usual', peak_n=55),                               # found by Codex: a good run whose reported force was changed from 1.29 to 55 N stayed good and stood under the excessive forces as well
-    first_of('bib, real', peak_n=55, cloth_n=55), first_of('sleeve on, usual', peak_n=9), first_of('towel, usual', robot_n=3), first_of('sleeve off, real', cloth_n=1), first_of('blanket, usual', peak_n=''),
-    first_of('sleeve on, real', body='tubes'), first_of('bib, usual', sizes='real'), first_of('blanket, real', step='0.0025'), first_of('sleeve on, usual', impairment='tremor 0.01'), first_of('sleeve on, usual', more='thin cloth'),
-    first_of('bib, usual', cond='upright'), first_of('sleeve on, usual', crossed=2), raw_of('sleeve off, usual', arm='low'), raw_of('sleeve off, usual', robot='another'), raw_of('sleeve off, usual', person=1), raw_of('towel, real', target='elsewhere'),
-    out_of('bib, usual'), out_of('towel, real'), out_of('sleeve on, usual', why='pressed over 10 N'), out_of('sleeve off, usual', prep=3), out_of('sleeve off, usual', why='too difficult'),        # somebody left out without the plan's reason
-    first_of('sleeve off, real', prep_n=1), first_of('sleeve off, usual', prep_last_n=9), first_of('sleeve off, real', arm_cm=99), first_of('sleeve on, real', arm_mm=20), first_of('blanket, real', waist_cm=10), first_of('towel, real', arm_cm=''),
+    first_of('bib, real', peak_n=55, cloth_n=55), first_of('bib, usual', robot_n=3), first_of('sleeve off, real', cloth_n=1), first_of('bib, usual', peak_n=''),
+    first_of('sleeve off, real', body='tubes'), first_of('bib, usual', sizes='real'), first_of('bib, real', step='0.005'), first_of('sleeve off, usual', impairment='tremor 0.01'), first_of('sleeve off, usual', more='thin cloth'),
+    first_of('bib, usual', cond='upright'), first_of('sleeve off, usual', crossed=2), raw_of('sleeve off, usual', arm='low'), raw_of('sleeve off, usual', robot='another'), raw_of('sleeve off, usual', person=1),
+    out_of('bib, usual'), out_of('sleeve off, usual', prep=3), out_of('sleeve off, usual', why='too difficult'),        # somebody left out without the plan's reason
+    first_of('sleeve off, real', prep_n=1), first_of('sleeve off, usual', prep_last_n=9), first_of('sleeve off, real', arm_cm=99), first_of('bib, real', waist_cm=10), first_of('bib, real', arm_cm=''),
     also(out_of('sleeve off, real'), first_of('sleeve off, real', prep_n=1)), also(out_of('sleeve off, real'), first_of('sleeve off, real', arm_cm=30)),      # found by Codex: the numbers of somebody who was left out
-    raw_of('sleeve off, real', rings_end=8), raw_of('sleeve off, real', prep_n=11), first_of('sleeve on, usual', room_mm='100 10'),                      # not left out, although the plan says so
+    raw_of('sleeve off, real', rings_end=8), raw_of('sleeve off, real', prep_n=11), first_of('sleeve off, usual', room_mm='100 10'),                      # not left out, although the plan says so
+    # the note of the 300th step: another verdict than its own numbers, another state than that of a run that ended before, none at all, one for somebody who was left out
+    first_of('sleeve off, usual', good_30=0), first_of('sleeve off, usual', good15_30=0), first_of('sleeve off, real', rings_30=2, good_30=0, good15_30=0), first_of('sleeve off, usual', peak_30=1.0), first_of('sleeve off, usual', steps_30=''),
+    first_of('sleeve off, usual', steps_30=300), raw_of('sleeve off, usual', off_steps=400), also(out_of('sleeve off, usual'), first_of('sleeve off, usual', good_30='1')),
+    # what a policy read: nobody looked, a force where there should be none, another one than there was
+    of_letter('M', force_read=2.0), of_letter('M', force_looks=''), of_letter('P', force_other=3), of_letter('P', force_read=9.0), of_letter('S', force_looks=5),
 ])
 def test_a_row_that_does_not_agree_with_itself_is_refused(tmp_path, change):
     with pytest.raises(run.Refused, match='does not agree with itself|same state'):
@@ -204,7 +273,7 @@ def test_the_rule_about_the_rings_does_not_stay_in_the_environment(tmp_path, mon
 @pytest.mark.parametrize('read', [lambda records: records[:-1], lambda records: records[1:] + records[:1], lambda records: [dict(records[0], items=[]), *records[1:]], lambda records: [dict(records[0], items=[['step, s', 1, 2, False]]), *records[1:]]])
 def test_every_row_needs_its_own_settings_record(tmp_path, read):
     with pytest.raises(run.Refused, match='settings record|not the plan'):
-        analysis.load(STAGE, batch(tmp_path, all_good, read=lambda part, records: read(records) if part == 'blanket, real' else records), COMMIT)
+        analysis.load(STAGE, batch(tmp_path, all_good, read=lambda part, records: read(records) if part == 'bib, real' else records), COMMIT)
 
 
 def test_the_same_wrong_table_or_commit_everywhere_is_refused(tmp_path):
@@ -234,11 +303,3 @@ def test_the_interval_counts_people_not_runs():
     assert analysis.share(many, good) == pytest.approx(analysis.share(once, good), abs=0.5)
     p, lo, hi = analysis.share([dict(person=p, good=1) for p in range(30)], good)
     assert p == 100 and hi == 100 and 85 < lo < 90                         # 30 of 30 is no proof of 100 %
-
-
-def test_the_questions_are_the_plan_s_seven():
-    parts = analysis.plan_of()['parts']
-    asked = [(k, a, b) for k, v in parts.items() for a, b in v['questions']]
-    assert len(asked) == 7 and all(k.endswith('usual') for k, _, _ in asked)
-    assert [a for _, a, _ in asked].count('PPO, 3 trainings') == 2
-    assert sum(len(v['methods']) * 30 * (3 if v['task'] == 'towel' else 1) for v in parts.values()) == 1920

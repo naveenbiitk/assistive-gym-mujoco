@@ -90,7 +90,8 @@ def main():
         return summarize(sys.argv[2])
     lo, hi = map(int, sys.argv[1].split('-'))
     end = time.time() + 60 * float(sys.argv[3] if len(sys.argv) > 3 else 1e6)
-    assert not (lo <= 500299 and hi >= 500000), 'locked for the final test'
+    from tools.compare.run import LOCKED
+    assert not {*range(lo, hi + 1)} & LOCKED, 'these people are locked for the final test'
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY') == 'tubes'
     path, done = sys.argv[2], set()
     new = not os.path.exists(path)

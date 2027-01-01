@@ -1,4 +1,4 @@
-"""The first paper's runner: what it refuses, what it counts, and that no switch escapes the table (card 531). Nothing long is simulated."""
+"""The runner of the first paper's next experiments: what it refuses, what it counts, and that no switch escapes the table (card 531). Nothing long is simulated."""
 import json
 import os
 import re
@@ -6,12 +6,12 @@ import subprocess
 
 import pytest
 
-from tools.paper1 import check, run, table
+from tools.paper1 import beside, check, run, table
 
 ROOT = run.ROOT
 
 
-@pytest.mark.parametrize('people', ['500000', '500299-500300', '620000-620001', '619999-620000', '446000-446001', '446029-446030', '700000', '604059-604060', '604000-604002', 'abc', None, '5-3'])
+@pytest.mark.parametrize('people', ['500000', '500299-500300', '620000-620001', '619999-620000', '446000-446001', '446029-446030', '700000', '604059-604060', '604000-604040', '876000', '875999-876000', '876299-876300', '876100-876101', 'abc', None, '5-3'])
 def test_people_that_a_check_refuses(people):
     with pytest.raises(run.Refused):
         run.people_for('check', people)
@@ -19,14 +19,14 @@ def test_people_that_a_check_refuses(people):
 
 def test_people_that_it_takes():
     assert list(run.people_for('check', '604000-604001')) == [604000, 604001]
-    assert (run.people_for('rehearsal', None)[0], len(run.people_for('rehearsal', None)), run.people_for('final', None)[0], len(run.people_for('final', None))) == (446000, 30, 620000, 300)
+    assert (run.people_for('rehearsal', None)[0], len(run.people_for('rehearsal', None)), run.people_for('final', None)[0], len(run.people_for('final', None))) == (446000, 30, 876000, 300)
     for stage in table.BLOCKS:
         with pytest.raises(run.Refused):
             run.people_for(stage, '604000')
 
 
 COMMIT = '0123456789abcdef0123456789abcdef01234567'
-SAYS = {'rehearsal': 'Start the rehearsal', 'final': 'Start the final test'}
+SAYS = {'rehearsal': 'Start the rehearsal', 'final': 'Start the final runs'}
 
 
 def opens(stage, codex=None, naveen=None, **more):
@@ -98,7 +98,7 @@ def test_the_runs_of_the_plan():
     for part in table.PARTS:
         task = table.split(part)[0]
         n[task] = n.get(task, 0) + len(run.planned(part, run.methods_for(part), range(300)))
-    assert n == {'sleeve on': 6600, 'sleeve off': 6600, 'bib': 1200, 'blanket': 1200, 'towel': 3600}
+    assert n == {'sleeve off': 4800, 'bib': 1200}
 
 
 def test_every_switch_that_the_code_reads_is_in_the_table():
@@ -107,7 +107,7 @@ def test_every_switch_that_the_code_reads_is_in_the_table():
     for top in ('assistive_mujoco', 'tools'):
         for folder, _, names in os.walk(os.path.join(ROOT, top)):
             for name in names:
-                if name.endswith('.py') and 'paper1' not in folder:
+                if name.endswith('.py') and 'paper1' not in os.path.relpath(folder, ROOT):
                     with open(os.path.join(folder, name), encoding='utf-8') as f:
                         seen.update(re.findall(r"['\"](ASSISTIVE_[A-Z_]+)['\"]", f.read()))
     seen -= {k for k in seen if k.startswith('ASSISTIVE_UPSTREAM')}         # where the old program lies, for comparisons with it
@@ -117,15 +117,15 @@ def test_every_switch_that_the_code_reads_is_in_the_table():
 
 
 def test_the_shell_does_not_count():
-    env = run.clean('sleeve on, usual', {'ASSISTIVE_FRICTION': 'old', 'ASSISTIVE_NEW': '1', 'FRICTION': 'cone=0', 'HOME': '/h'})
+    env = run.clean('sleeve off, usual', {'ASSISTIVE_FRICTION': 'old', 'ASSISTIVE_NEW': '1', 'FRICTION': 'cone=0', 'HOME': '/h'})
     assert env['ASSISTIVE_FRICTION'] == 'true' and env['HOME'] == '/h' and not {'ASSISTIVE_NEW', 'FRICTION'} & set(env)
-    assert not check.environment('sleeve on, usual', env)
-    assert [x[0] for x in check.environment('sleeve on, usual', dict(env, ASSISTIVE_NEW='1'))] == ['switch ASSISTIVE_NEW']
+    assert not check.environment('sleeve off, usual', env)
+    assert [x[0] for x in check.environment('sleeve off, usual', dict(env, ASSISTIVE_NEW='1'))] == ['switch ASSISTIVE_NEW']
 
 
 def test_every_network_of_the_plan_has_a_checksum_and_a_changed_file_is_seen(tmp_path):
     names = {check.network(m) for part in table.PARTS for m in run.methods_for(part)} - {''}
-    assert names == set(table.FILES) and len(names) == 36
+    assert names == set(table.FILES) and len(names) == 6
     f = tmp_path / 'net.npz'
     f.write_bytes(b'one')
     known = {str(f): check.sha(str(f))}
@@ -174,29 +174,34 @@ def test_what_waits_for_a_repair_goes_through_a_check_only(monkeypatch):
 
 
 def test_the_methods_are_the_ones_of_the_plan():
-    """Section 4: the elbow-selected script on, the usual script off, the gentler one for US sizes, card 474's PPO and card 470's Diffusion Policy there. The strings of the reported rows (card 522)."""
-    S = {part: list(run.methods_for(part, 'S')) for part in table.PARTS}
-    assert S['sleeve on, usual'] == S['sleeve on, real'] == ['way, by the elbow'] and S['sleeve off, usual'] == ['script|slow=0.03']
-    assert S['sleeve off, real'] == ['script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10']
-    assert all(S['%s, %s' % (t, b)] == ['script, repaired'] for t in ('bib', 'blanket', 'towel') for b in ('usual', 'real'))
-    assert list(run.methods_for('sleeve off, real', 'P')) == ['rl=tools/compare/policies/sleeve_off_repaired_body_ppo%d.npz|slow=0.03' % k for k in range(3)]
-    assert all('card470/diffusion' in m for m in run.methods_for('sleeve off, real', 'D'))
-    assert table._C['card 458'] == {'sleeve on': '|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054', 'sleeve off': '|cuff=1|speed=0.02116|over=0.07058|high=0.2503'}
+    """The same strings as in the final test (commit c6e5a36d); the policies without the force are the same networks, and the controller that gives way has card 463's numbers."""
+    of = {part: {k: list(run.methods_for(part, k)) for k in table.METHODS[table.split(part)]} for part in table.PARTS}
+    assert of['bib, usual'] == of['bib, real'] == dict(S=['script, repaired'], C=['follows'])
+    for body, script, name in (('usual', 'script|slow=0.03', 'sleeve_off_ppo'), ('real', 'script, thick bodies|slow=0.03|ends=(4.0,0.5,1)|soft=10', 'sleeve_off_repaired_body_ppo')):
+        P = ['rl=tools/compare/policies/%s%d.npz|slow=0.03' % (name, k) for k in range(3)]
+        assert of['sleeve off, ' + body] == dict(S=[script], P=P, M=[m + '@no force' for m in P], Y=['gives way, both skins|slow=0.03'])
+        jobs = run.planned('sleeve off, ' + body, run.methods_for('sleeve off, ' + body), [612000])
+        assert len(jobs) == 8 and [jobs[m + '@no force', '', '612000'] == jobs[m, '', '612000'] for m in P] == [True] * 3      # the simulation is asked for the same run; the runner masks
+        assert [check.network(m) for m in of['sleeve off, ' + body]['M']] == [check.network(m) for m in P]
+    from tools.classic.numbers import numbers
     from tools.compare.others import split
     from tools.sleeve_off.run import way_of
-    way = way_of(split('sleeve off', S['sleeve off, real'][0])[2])
+    way = way_of(split('sleeve off', of['sleeve off, real']['S'][0])[2])
     assert way['ends'] == (4.0, 0.5, 1) and way['soft'] == 10 and way['slow'] == 0.03 and way['wrong'] == 0.02 and way['heel'] and way['grips'] == 0.05
+    simple, change, text = split('sleeve off', table.YIELDS)
+    assert (simple, text) == ('gives way', '') and {k: numbers('sleeve off', simple, change)[k] for k in table.YIELDING} == table.YIELDING
+
+
+def test_the_four_questions_are_the_plan_s():
+    assert [q[1:] for q in table.QUESTIONS] == [('bib, real', 'C', 'S', 'good'), ('sleeve off, usual', 'P', 'S', 'good_30'), ('sleeve off, usual', 'P', 'M', 'good'), ('sleeve off, usual', 'S', 'Y', 'good')]
+    assert table.DEADLINE == 300 and table.CREDIBLE == 20 and table.LIMITS == (10.0, 15.0) and (876000, 876299) in table.LOCKED
 
 
 def test_what_naveen_decided_on_28_december_is_on():
-    assert table.HEALTHY is table.IDEAL_HAND is table.RING_OVER_THE_SHOULDER is True and table.CONTROLLER == 'card 458' and table.OPEN == ()
+    assert table.HEALTHY is table.IDEAL_HAND is table.RING_OVER_THE_SHOULDER is True and table.OPEN == ()
     for p in table.PARTS:
         assert (table.switches(p)['ASSISTIVE_ARM'], table.healthy(p)) == (('healthy=1', True) if p.startswith('sleeve') else ('', False))
         assert table.switches(p)['ASSISTIVE_RINGS'] == ('end' if p.startswith('sleeve off') else None)
-    # the simple controller: the strings of the reported rows, and the numbers it then runs with
-    assert list(run.methods_for('sleeve on, real', 'C')) == ['follows, tuned for real sizes|speed=0.2137|front=0.05867|past=0.2058|higher=-0.02608|end=1.054|slow=0.03']
-    assert list(run.methods_for('sleeve off, real', 'C')) == ['follows, tuned for real sizes|cuff=1|speed=0.02116|over=0.07058|high=0.2503|slow=0.03']
-    assert [list(run.methods_for('%s, usual' % t, 'C')) for t in ('sleeve on', 'sleeve off')] == [['follows|slow=0.03']] * 2
 
 
 @pytest.mark.parametrize('kind', ['none', 'limits', 'weakness', 'tremor'])
@@ -212,7 +217,7 @@ def test_only_the_ideal_hand_dresses():
     g = check.Guard('sleeve off, usual')
     assert check.judge(g.dresser_items(), True)[0]
     g.dressed = True
-    assert not check.judge(g.dresser_items(), True)[0] and not check.Guard('sleeve on, usual').dresser_items()
+    assert not check.judge(g.dresser_items(), True)[0] and not check.Guard('bib, usual').dresser_items()
 
 
 @pytest.mark.parametrize('stage', ['rehearsal', 'final'])
@@ -239,7 +244,7 @@ def test_shares_are_joined_or_refused():
     import copy
 
     from tools.paper1 import join
-    part, people = 'towel, usual', range(446030, 446036)
+    part, people = 'sleeve off, usual', range(446030, 446036)
     jobs = run.planned(part, run.methods_for(part), people)
 
     def file(k, machine):
@@ -268,24 +273,24 @@ def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():
 
 @pytest.mark.parametrize('letter, end, n, far, good', [
     ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'cuff', 3, 0.14, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
-    ('P', 'top', 3, 0.085, True), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
+    ('P', 'top', 3, 0.085, True), ('M', 'top', 3, 0.085, True), ('M', 'cuff', 3, 0.09, False), ('Y', 'cuff', 3, 0.08, True), ('Y', 'top', 3, 0.08, False), ('Y', 'cuff', 1, 0.08, False), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
 def test_what_each_method_can_take(letter, end, n, far, good):
     assert all(x[3] for x in check.reach_items(letter, end, n, far)) == good
 
 
 @pytest.mark.parametrize('held, now, end, why', [((0.03, 0.015), (0.03, 0.015, 0.015), (0.03, 0.015), ''), ((0.0299, 0.2), (0.1, 0.1, 0.1), (0.1, 0.1), 'no room to the chair'), ((0.1, 0.1), (0.1, 0.1, 0.0149), (0.1, 0.1), 'no room to the trunk'),
-                                                 ((0.1, 0.1), (0.1, 0.1, 0.1), (0.02, 0.01), 'no room to the chair, no room to the trunk')])
+                                                 ((0.1, 0.1), (0.02, 0.01, 0.1), (0.1, 0.1), 'no room to the chair, no room to the trunk')])
 def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now, end, why):
     from types import SimpleNamespace
 
     from tools.sleeve_off import room
     from tools.tuned_script import run as script
     monkeypatch.setattr(script, 'arm_radius', lambda _: 0.04321)
-    u = SimpleNamespace(asked_move=dict(elbow=-15), gender='female')
+    u = SimpleNamespace(asked_move=None, gender='female')
     monkeypatch.setattr(room, 'Gaps', lambda _: SimpleNamespace(at=lambda move: end if move else held, now=lambda: now))
     monkeypatch.setattr(check, 'impairment', lambda _: ('limits', 0.5))
-    for m in run.methods_for('sleeve on, usual'):
-        g = check.Guard('sleeve on, usual')
+    for m, letter in run.methods_for('sleeve off, usual').items():
+        g = check.Guard('sleeve off, usual')
         g.start = 'a'
         g.measure(u)
         assert g.why == why and g.ill == 'limits 0.5'
@@ -302,7 +307,8 @@ def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now
         monkeypatch.setattr(check, 'program', lambda *a: [])
         from tools.compare import run as command
         monkeypatch.setattr(command, 'one', one)
-        r = run.one(('sleeve on, usual', 'S', m, '', ('Jaco', 'nominal', m, 611001), dict(commit='', machine='', body=''), True, False))['row']
+        r = run.one(('sleeve off, usual', letter, m, '', ('sleeve off', 'Jaco', 'bent', m, 611001), dict(commit='', machine='', body=''), True, False))['row']
+        assert (r['good_30'], r['good15_30'], r['steps_30']) == (0, 0, '')
         assert (r['good'], r['good15'], r['start'], r['error'], r['arm_mm'], r['gender']) == (0, 0, why, '', 43.2, 'female')
 
 
@@ -356,10 +362,12 @@ def test_a_sleeve_that_the_hand_never_held_is_not_taken_off(monkeypatch, grips, 
         for m, letter in run.methods_for(part).items():
             g = check.Guard(part)
             g.begin = lambda *a: None
+            monkeypatch.setattr(beside.Beside, 'install', lambda s, masked: s.__dict__.update(looks=5) or s)
             g.start, g.own_seen, g.grips, g.shared, g.prep = 'a', True, grips, 1, dict(prep_n=9.5, prep_parts='hang=9.50 on=3.00', prep_last_n=3.0, placed=2)
             monkeypatch.setattr(run, 'guard', lambda *a: g)
-            monkeypatch.setattr(command, 'one', lambda job: dict(good=1, good15=1, peak_n=4.0, cloth_n=4.0, error='', start='', person=job[-1], raw='{}'))
+            monkeypatch.setattr(command, 'one', lambda job: dict(good=1, good15=1, peak_n=4.0, cloth_n=4.0, error='', start='', person=job[-1], crossed=0, raw=json.dumps(dict(off_steps=200, rings_left=0, off_n=4.0))))
             r = run.one((part, letter, m, '', ('sleeve off', 'Jaco', 'bent', m, 612001), dict(commit='', machine='', body=''), True, False))['row']
+            assert (r['good_30'], r['good15_30'], r['grips_30'], r['steps_30']) == (*good, grips, 200)
             assert ((r['good'], r['good15']), r['never_held'], r['grips'], r['prep_n'], r['placed']) == (good, never, grips, 9.5, 2), m
 
 
@@ -385,13 +393,13 @@ def test_a_cloud_machine_brings_all_three_files_back(tmp_path):
     import json
 
     from tools.paper1 import cloud
-    path = tmp_path / run.file_of('check', 'sleeve on, usual')
+    path = tmp_path / run.file_of('check', 'sleeve off, usual')
     with open(path, 'w', newline='') as f:
         w = csv.DictWriter(f, run.fields())
         w.writeheader()
         for k in range(3):
             w.writerow(dict({x: '' for x in run.fields()}, method='a|b=%d' % k, person=611002, raw=json.dumps({'a': 'x, "y"', 'b': k}), left_at_cm='0.0 -', checked=1))
-    note = json.dumps([dict(stage='check', part='sleeve on, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
+    note = json.dumps([dict(stage='check', part='sleeve off, usual', starts=False, share=None, people='611002-611002', table='é')], indent=1)
     (tmp_path / (path.name + '.txt')).write_text(note)
     (tmp_path / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method='a|b=%d' % k, person=611002, cond='', items=[['x, "y"', 1.5, 1.5, True]])) + '\n' for k in range(3)))
     cloud.pack(str(path), str(tmp_path / 'one.csv'))

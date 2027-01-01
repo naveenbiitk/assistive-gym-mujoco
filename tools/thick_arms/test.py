@@ -49,7 +49,8 @@ def main():
     task, people, path = sys.argv[1:4]
     end = time.time() + 60 * float(sys.argv[4] if len(sys.argv) > 4 else 1e6)
     lo, hi = map(int, people.split('-'))
-    assert not (lo <= 500299 and hi >= 500000), 'locked for the final test'
+    from tools.compare.run import LOCKED
+    assert not {*range(lo, hi + 1)} & LOCKED, 'these people are locked for the final test'
     assert os.environ.get('ASSISTIVE_FRICTION') == 'true' and os.environ.get('ASSISTIVE_BODY') == dict(sleeve='tubes', blanket='real')[task]
     new, done = not os.path.exists(path), set()
     if not new:

@@ -310,7 +310,8 @@ def main():
     if a.what in ('train', 'serve'):
         return globals()[a.what](a)
     lo, hi = map(int, a.people.split('-'))
-    assert hi < 500000 or lo > 500299, 'these people are locked for the final test'
+    from tools.compare.run import LOCKED
+    assert not {*range(lo, hi + 1)} & LOCKED, 'these people are locked for the final test'
     tasks, Path_ = a.tasks.split(';'), Path(a.out, 'runs')
     Path_.mkdir(parents=True, exist_ok=True)
     with mp.get_context('spawn').Pool(a.workers, maxtasksperchild=10) as pool:

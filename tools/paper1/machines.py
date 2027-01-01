@@ -1,6 +1,6 @@
 """Do all machines compile the same scenes? (hub card 531)
 
-    python -m tools.paper1.machines --out here.npz            # every number of the ten parts' compiled models, one used person each, as the first physics step would find them
+    python -m tools.paper1.machines --out here.npz            # every number of the parts' compiled models, one used person each, as the first physics step would find them
     python -m tools.paper1.machines --compare a.npz b.npz     # the largest difference of every array that differs
 """
 import argparse

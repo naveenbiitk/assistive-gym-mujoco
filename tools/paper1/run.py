@@ -429,7 +429,7 @@ def show():
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--stage', choices=('check', *table.BLOCKS), default='check')
-    a.add_argument('--part', action='append', help='one of: %s. More than once: one after the other. Left out: all ten' % '; '.join(table.PARTS))
+    a.add_argument('--part', action='append', help='one of: %s. More than once: one after the other. Left out: all four' % '; '.join(table.PARTS))
     a.add_argument('--people', help='only for a check')
     a.add_argument('--methods', help='only for a check: letters, e.g. S,C')
     a.add_argument('--starts', action='store_true', help='only for a check: every method up to its first order')

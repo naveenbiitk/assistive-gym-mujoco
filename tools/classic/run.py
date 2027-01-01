@@ -19,7 +19,7 @@ METHODS = ('nothing', 'fixed', 'follows', 'gives way', 'script', 'ideal')
 TASKS = ('sleeve on', 'sleeve off', 'bib', 'blanket', 'towel')
 FIELDS = ('task', 'method', 'person', 'scene', 'good', 'done', 'peak_n', 'cloth_n', 'robot_n', 'place', 'steps', 'error', 'counts', 'good20', 'neck_n', 'face', 'before_n', 'on_n', 'gender', 'body', 'seconds')
 BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'bib': 'real', 'blanket': 'real', 'towel': 'real'}      # real: legs, feet and seat of a real shape, where the task touches them
-LOCKED, TEST = frozenset({*range(500000, 500300), *range(620000, 620300)}), range(510000, 510100)
+LOCKED, TEST = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)}), range(510000, 510100)
 
 
 def one(job):

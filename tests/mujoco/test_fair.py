@@ -51,8 +51,8 @@ def test_the_locked_people_stay_locked(monkeypatch):
     from tools.compare.plan import NotThePlan
     from tools.fair import search_on
     assert not set(range(446000, 446300)) & set(command.LOCKED)
-    assert set(command.LOCKED) == {*range(500000, 500300), *range(620000, 620300)}      # numbers, not ranges: many tools ask 'set(people) & set(LOCKED)'
-    for people in ('499990-500000', '620299-620310'):
+    assert set(command.LOCKED) == {*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)}      # numbers, not ranges: many tools ask 'set(people) & set(LOCKED)'
+    for people in ('499990-500000', '620299-620310', '875999-876000'):
         for module, more in ((command, ['--out', 'no.csv']), (measure, ['--out', 'no.csv']), (check, [])):
             with pytest.MonkeyPatch.context() as p, pytest.raises((AssertionError, NotThePlan), match='locked'):
                 p.setattr(sys, 'argv', ['x', '--task', 'towel', '--methods', 'script', '--people', people, *more])

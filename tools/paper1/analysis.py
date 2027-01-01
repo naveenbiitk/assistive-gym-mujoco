@@ -1,13 +1,13 @@
-"""The first paper's analysis (hub card 531; section 4 of the wiki page Paper-1-Locked-Plan). Written on the rehearsal, before anybody has run the final test. Nothing is simulated.
+"""The analysis of the next experiments of the first paper (wiki page Paper-1-Next-Experiments, section 5). Written before anybody has run them. Nothing is simulated.
 
     python -m tools.paper1.join --stage final --out JOINED FOLDER1 FOLDER2 ...
     python -m tools.paper1.analysis --stage final --commit <the approved commit> --joined JOINED --out RESULT.md
 
-The seven questions, the interval of a difference, the exact test, Holm's rule and the words are those of ``tools/compare/analysis.py`` (cards 389, 414), unchanged. This file gives them the plan of ``table.py`` instead of the old
-draft, and puts beside them what the plan asks for: every training by itself, how often the task was finished whatever the force, how often the force was too high, who was left out with the size of the arm, and, where a part was
-shared between kinds of machines, the differences on each of them.
+The four questions stand in ``table.QUESTIONS``. The interval of a difference, the exact test, Holm's rule (over the four) and the words are those of ``tools/compare/analysis.py``, unchanged, as in the final test. Beside them, without a verdict:
+the same differences on the other body, every training, every robot, sleeve off at each method's own end, why runs were no success, and what the bib pressed on head and neck.
 It refuses (exit code 3): a part or a row missing or twice, a row that is not planned or carries another method's letter, robot or place, another stage, people, commit, table, MuJoCo, network, body, step or switch, a row without its own
-settings record, a force, a posture or a person that the row's raw measurements give otherwise, somebody left out without the reason that the plan has for it, and a verdict that does not come out again from the raw measurements.
+settings record, a force, a posture or a person that the row's raw measurements give otherwise, somebody left out without the reason that the plan has for it, a verdict that does not come out again from the raw measurements, and a note of
+the 30th second that cannot belong to the run's end.
 """
 import argparse
 import contextlib
@@ -17,20 +17,19 @@ import math
 import os
 
 from tools.compare import analysis, plan as fixed
-from tools.paper1 import check, run, table
+from tools.paper1 import beside, check, run, table
 
-NAMES = {'S': 'our script', 'C': 'simple controller', 'P': 'PPO', 'B': 'copying', 'D': 'Diffusion Policy'}
+NAMES = {'S': 'our script', 'C': 'simple controller', 'P': 'PPO', 'M': 'PPO without the force number', 'Y': 'controller that gives way'}
 TASK_ENDS = ('stopped: ', 'RuntimeError: stopped: ')                        # the scene ends a run in which a robot is stuck or presses on something: a miss of the method
 
 
 def plan_of():
-    """The plan in the form that ``tools/compare/analysis.py`` reads. The questions: S against C in every task, P against S in both sleeves, on the usual body."""
+    """The plan in the form that ``tools/compare/analysis.py`` reads. Its questions are asked by ``questions`` below."""
     parts = {}
     for part in table.PARTS:
         (task, body), all_ = table.split(part), table.METHODS[table.split(part)]
         s, groups = all_['S'][0], {'%s, %d trainings' % (NAMES[k], len(m)): list(m) for k, m in all_.items() if len(m) > 1}
-        ask = [] if body != 'usual' else [(s, all_['C'][0])] + [(g, s) for g in groups if g.startswith(NAMES['P'])]
-        parts[part] = dict(task=task, sizes=body, methods=[m for some in all_.values() for m in some], together=groups, against=s, questions=ask)
+        parts[part] = dict(task=task, sizes=body, methods=[m for some in all_.values() for m in some], together=groups, against=s, questions=[])
     return dict(parts=parts)
 
 
@@ -48,6 +47,79 @@ def finished(r):
     if task == 'bib':
         return v('cover_min') >= 0.9 and v('face_max') <= 0.02 and v('neck_n') <= 2 and v('robot_chair_n') <= 5 and away, v('cloth_n')
     return v('cover_min' if task == 'blanket' else 'target_min') >= 0.9 and v('head_max') <= 0.1 and v('head_after') <= 0.02 and v('robot_bed_n') <= 5 and away, v('cloth_n')
+
+
+def name_of(part, letter):
+    """What a letter is called in the joined counts: the method, or all its trainings together."""
+    some = table.METHODS[table.split(part)][letter]
+    return some[0] if len(some) == 1 else '%s, %d trainings' % (NAMES[letter], len(some))
+
+
+def both(at):
+    """The columns for 10 and for 15 N: 'good' or 'good_30'."""
+    return at, at.replace('good', 'good15')
+
+
+def differences(rows, part, a, b, at, pick=lambda r: True):
+    """a minus b at 10 and at 15 N, on the same people. ``rows``: of this part, without who was left out."""
+    groups = plan_of()['parts'][part]['together']
+    return [analysis.pair(analysis.join(analysis.persons([r for r in rows if pick(r)], c), groups), name_of(part, a), name_of(part, b)) for c in both(at)]
+
+
+def questions(kept):
+    """{name: (at 10 N, at 15 N, p after Holm, the word)} of the plan's four."""
+    at = {name: differences(kept[part], part, a, b, c) for name, part, a, b, c in table.QUESTIONS}
+    p = analysis.holm({k: x['p'] for k, (x, _) in at.items()})
+    return {k: (x, y, p[k], analysis.word(p[k], x, y)) for k, (x, y) in at.items()}
+
+
+WHY = ('good', 'error', 'through the arm', 'never held', 'done, but over 10 N', 'not done, over 10 N', 'not done, within 10 N')
+
+
+def why(r, at='good'):
+    """The one reason why a run is no success at 10 N; at its end, or (``at='good_30'``) after 300 steps."""
+    if int(r[at]):
+        return WHY[0]
+    sleeve = r['part'].startswith('sleeve')
+    if at == 'good_30' and r['steps_30']:                                  # what came later does not count, a crash neither
+        done, peak, crossed, grips = int(r['rings_30']) == 0, float(r['peak_30']), int(r['crossed_30']), int(r['grips_30'])
+    elif r['error']:
+        return WHY[1]
+    else:
+        peak, crossed, grips = finished(r)[1], int(r['crossed'] or 0), int(r['grips'] or 0)
+        done = json.loads(r['raw'])['rings_left'] == 0 if sleeve else finished(r)[0]
+    if sleeve and crossed:
+        return WHY[2]
+    if sleeve and not grips:
+        return WHY[3]
+    return WHY[4] if done else WHY[5] if peak > 10 else WHY[6]
+
+
+def second_30(r):
+    """What is wrong with a row's note of the 300th step, from the row itself."""
+    if r['start'] or not r['steps_30']:
+        return [] if (r['start'] or r['error']) and r['good_30'] == r['good15_30'] == '0' and not r['steps_30'] else ['no note of step %d' % table.DEADLINE]
+    num = {k: float(r[k]) for k in ('steps_30', 'rings_30', 'peak_30', 'grips_30', 'crossed_30')}
+    out = ['%s is %s, by the note %d' % (k, r[k], v) for k, v in ((k, beside.good(num['rings_30'], num['peak_30'], num['grips_30'], num['crossed_30'], most)) for k, most in zip(both('good_30'), table.LIMITS)) if r[k] != str(v)]
+    if num['steps_30'] > table.DEADLINE or r['error'] and num['steps_30'] != table.DEADLINE:
+        out.append('a note of step %d' % num['steps_30'])
+    if r['error']:
+        return out
+    x = json.loads(r['raw'])
+    end = dict(steps_30=float(x['off_steps']), rings_30=float(x['rings_left']), peak_30=float(x['off_n']), grips_30=float(r['grips'] or 0), crossed_30=float(r['crossed']))
+    if end['steps_30'] <= table.DEADLINE and num != end or end['steps_30'] > table.DEADLINE and num['steps_30'] != table.DEADLINE or any(num[k] > end[k] for k in ('steps_30', 'peak_30', 'grips_30', 'crossed_30')):
+        out.append('the note %s does not belong to the end %s' % (num, end))
+    return out
+
+
+def force_read(r):
+    """What is wrong with what a policy read at the place of the cloth's force."""
+    if r['letter'] not in 'PM':
+        return ['a method that is no network has looked'] if r['force_looks'] else []
+    if r['start'] or r['error']:
+        return []
+    bad = not r['force_looks'] or int(r['force_other']) or r['letter'] == 'M' and float(r['force_read']) or r['letter'] == 'P' and float(r['force_read']) > float(r['force_there']) + 1e-5
+    return ['it read %s N at most, there were %s N, %s looks, %s of them wrong' % (r['force_read'], r['force_there'], r['force_looks'], r['force_other'])] if bad else []
 
 
 def share(rows, good):
@@ -107,6 +179,8 @@ def odd(part, r):
     if r['gender'] or not r['error']:                                      # the measured body of this person, once more from the tables; the arm that was simulated against it
         want = sizes.about(int(r['person']), r['gender']) if body == 'real' else {}
         out += ['%s is %s, the tables say %s' % (k, r[k], want.get(k, '')) for k in ('percentile', 'arm_cm', 'waist_cm') if num(r[k]) != num(want.get(k, ''))]
+        if task == 'sleeve off':
+            out += second_30(r) + force_read(r)
         if sleeve and (not r['arm_mm'] or body == 'real' and not sizes.fits(r)):
             out.append('the arm is %s mm thick' % r['arm_mm'])
     if task == 'sleeve off' and x and not r['error']:
@@ -225,8 +299,73 @@ def report(stage, rows, commit):
         for m, people in sorted(on.items()) if len(on) > 1 else ():
             G = analysis.join(analysis.persons([r for r in R if r['person'] in people], 'good'), S['together'])
             out += ['  - only %s, 10 N, against our script: %s' % (m, '; '.join('%s %s' % (NAMES[k], points(G, next(x for x in (*S['together'], *S['methods']) if x.startswith(NAMES[k] + ', ') or x == table.METHODS[table.split(part)][k][0]), S['against'])) for k in table.METHODS[table.split(part)] if k != 'S'))]
-    asked = analysis.report(P, rows)
-    return '\n'.join(out) + '\n' + asked[asked.index('\n## The questions'):] + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
+    return '\n'.join(out + asked(kept)) + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
+
+
+def line(x):
+    return '%+.1f [%+.1f, %+.1f]' % (x['points'], x['low'], x['high'])
+
+
+def asked(kept):
+    """The four questions with their words, and what the plan puts beside them."""
+    Q, rate = questions(kept), lambda part, k, at: 100 * sum(int(r[at]) for r in kept[part] if r['letter'] == k) / max(1, sum(r['letter'] == k for r in kept[part]))      # noqa: E731
+    other = {'usual': 'real', 'real': 'usual'}
+    out = ['', '## The four questions', '', 'Points at 10 N decide; p by Holm for four. "At step 300": after the first 30 s of the removal.', '', '| | Part | Difference | scored | points at 10 N | people better / worse | p | p after Holm | points at 15 N | |', '|---' * 10 + '|']
+    for name, part, a, b, at in table.QUESTIONS:
+        x, y, p, word = Q[name]
+        out.append('| %s | %s | %s minus %s | %s | %s | %d / %d | %.2g | %.2g | %s | **%s** |' % (name, part, NAMES[a], NAMES[b], 'at step 300' if at == 'good_30' else 'at its own end', line(x), x['better'], x['worse'], x['p'], p, line(y), word))
+    out += ['', '### What the plan adds to the words', '']
+    for name, part, a, b, at in table.QUESTIONS:
+        x, y, p, word = Q[name]
+        if at == 'good_30':
+            full = differences(kept[part], part, a, b, 'good')
+            turned = word == 'better' and full[0]['points'] < 0 or word == 'worse' and full[0]['points'] > 0
+            out.append('- %s: at each method\'s own end %s at 10 N, %s at 15 N. "The ranking depends on the time allowed" may%s be said.' % (name, line(full[0]), line(full[1]), '' if turned else ' not'))
+        if b == 'Y':
+            has = rate(part, 'Y', 'good')
+            out.append('- %s: the controller that gives way has %.0f %% at 10 N, %s %d %%: it is %s.' % (name, has, 'at least' if has >= table.CREDIBLE else 'less than', table.CREDIBLE, 'a comparison that can do the task' if has >= table.CREDIBLE else 'still a weak comparison, whatever the word says'))
+    out += ['', '### The same on the other body, no verdict', '']
+    for name, part, a, b, at in table.QUESTIONS:
+        task, body = table.split(part)
+        there = '%s, %s' % (task, other[body])
+        x, y = differences(kept[there], there, a, b, at)
+        out.append('- %s, %s, %s minus %s: 10 N %s, 15 N %s' % (name, there, NAMES[a], NAMES[b], line(x), line(y)))
+    off = [p for p in table.PARTS if p.startswith('sleeve off')]
+    out += ['', '### Sleeve off after 30 s and at the end, no verdict', '', '| Body, method | after 30 s: 10 N | 15 N | at its own end: 10 N | 15 N |', '|---' * 5 + '|']
+    for part in off:
+        for k, some in table.METHODS[table.split(part)].items():
+            for m in (*some, None) if len(some) > 1 else some:
+                R = [r for r in kept[part] if r['letter'] == k and m in (None, r['method'])]
+                out.append('| %s, %s | %s |' % (part, name_of(part, k) if m is None else m.replace('|', ', '), ' | '.join(cell(R, lambda r, c=c: r[c]) for c in (*both('good_30'), *both('good')))))
+    out += ['', '### Every training by itself, 10 N, no verdict', '']
+    for part in off:
+        T = table.METHODS[table.split(part)]
+        at = {c: analysis.persons(kept[part], c) for c in ('good_30', 'good')}
+        for p, m in zip(T['P'], T['M']):
+            out.append('- %s, %s: minus our script after 30 s %s; minus itself without the force %s' % (part, p.replace('|', ', '), line(analysis.pair(at['good_30'], p, T['S'][0])), line(analysis.pair(at['good'], p, m))))
+    out += ['', '### Every robot by itself, 10 N, no verdict', '']
+    for name, part, a, b, at in table.QUESTIONS:
+        for there in off if part.startswith('sleeve off') else ():
+            robots = sorted({r['robot'] for r in kept[there]})
+            out.append('- %s, %s, %s minus %s: %s' % (name, there, NAMES[a], NAMES[b], '; '.join('%s (%d people) %s' % (o, len({r['person'] for r in kept[there] if r['robot'] == o}), line(differences(kept[there], there, a, b, at, lambda r, o=o: r['robot'] == o)[0])) for o in robots)))
+    out += ['', '### Why runs were no success at 10 N', '', '| Part, method | %s |' % ' | '.join(WHY), '|---' * (1 + len(WHY)) + '|']
+    for part, at in [(p, c) for p in table.PARTS for c in (('good_30', 'good') if p in off else ('good',))]:
+        for k in table.METHODS[table.split(part)]:
+            found = [why(r, at) for r in kept[part] if r['letter'] == k]
+            out.append('| %s%s, %s | %s |' % (part, ', after 30 s' if at == 'good_30' else '', NAMES[k], ' | '.join(str(found.count(w)) for w in WHY)))
+    out += ['', '### The bib: which limit a failed run broke, and the force on head and neck together (with the tabs)', '']
+    for part in (p for p in table.PARTS if p.startswith('bib')):
+        for k in table.METHODS[table.split(part)]:
+            R = [r for r in kept[part] if r['letter'] == k]
+            X = [json.loads(r['raw']) for r in R if not r['error']]
+            bad = [json.loads(r['raw']) for r in R if not r['error'] and not int(r['good'])]
+            v = lambda x, c: float(x[c])                                    # noqa: E731
+            broke = (('head and neck over 2 N', lambda x: v(x, 'neck_n') > 2), ('cloth over 10 N', lambda x: v(x, 'cloth_n') > 10), ('chest covered less than 90 %', lambda x: v(x, 'cover_min') < 0.9), ('face', lambda x: v(x, 'face_max') > 0.02),
+                     ('a robot on the person, the chair or the other robot', lambda x: max(v(x, 'robot_person_n'), v(x, 'robots_n')) > 1 or v(x, 'robot_chair_n') > 5))
+            neck = sorted(v(x, 'neck_n') for x in X) or [0.0]
+            out.append('- %s, %s: %d failed of %d; %s; ended with an error %d. Head and neck: middle %.2f N, most %.2f N. Magnet shut at the end: %d of %d (it does not count for "good")' % (
+                part, NAMES[k], len(R) - sum(int(r['good']) for r in R), len(R), ', '.join('%s %d' % (w, sum(map(f, bad))) for w, f in broke), sum(bool(r['error']) for r in R), neck[len(neck) // 2], neck[-1], sum(v(x, 'magnet') == 2 for x in X), len(X)))
+    return out
 
 
 def points(G, a, b):

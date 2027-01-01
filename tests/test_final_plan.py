@@ -169,7 +169,7 @@ def test_the_plan_in_the_repository():
         assert all(m.split('|')[0].split('=')[1] == 'joints' or '.npz' in m for m in p['methods'] if m.startswith('foresee=')), name
 
 
-@pytest.mark.parametrize('people', ['500299-500299', '619990-620000', '620299-620310'])
+@pytest.mark.parametrize('people', ['500299-500299', '619990-620000', '620299-620310', '876299-876310'])
 def test_nobody_runs_the_locked_people(monkeypatch, people):
     monkeypatch.setattr(sys, 'argv', ['run', '--task', 'towel', '--methods', 'script', '--people', people, '--out', 'never.csv'])
     with pytest.raises(plan.NotThePlan, match='locked'):

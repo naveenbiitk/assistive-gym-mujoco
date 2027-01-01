@@ -23,7 +23,7 @@ SIZE = {'1.3 times thicker': dict(thick=1.3), '1.6 times thicker': dict(thick=1.
 GROUPS = {'sleeve on': tuple(ARM), 'sleeve off': tuple(ARM), 'blanket': ('usual', 'on the front', *SIZE), 'towel': ('usual', 'on the front', *SIZE), 'bib': ('usual', '1.3 times thicker', '1.6 times thicker', 'head not still')}
 BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'blanket': 'real', 'towel': 'real', 'bib': 'real'}
 FIELDS = ('task', 'group', 'person', 'robot', 'scene', 'good', 'share', 'peak_n', 'cloth_n', 'robot_n', 'steps', 'at', 'good_own_limit', 'why', 'start', 'moved_mm', 'gender', 'size_mm', 'seconds', 'error')
-LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)})
 WRONG = 0.02
 _BUSY = {}
 

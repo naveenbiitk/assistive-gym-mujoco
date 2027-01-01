@@ -28,7 +28,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
 FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds', 'raw')
-LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
+LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
 
 DRY = 0.39                             # the sleeve's friction as it always was: dry skin
 
