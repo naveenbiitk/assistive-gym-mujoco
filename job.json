@@ -1,0 +1,27 @@
+{
+ "name": "tst-f4-grok-2a",
+ "branch": "grok-rows-tst-f4-grok-2a",
+ "repo": "https://github.com/naveenbiitk/assistive-gym-mujoco.git",
+ "commit": "f3530c6cac32733ef5e7892bf0416b38045d31f1",
+ "people": "612002-612005",
+ "command": [
+  "-m",
+  "tools.paper1.cloud",
+  "run",
+  "--stage",
+  "check",
+  "--part",
+  "sleeve off, usual",
+  "--share",
+  "2/2",
+  "--people",
+  "{people}",
+  "--workers",
+  "{workers}",
+  "--out",
+  "{out}"
+ ],
+ "env": {
+  "PAPER1_GO_AHEAD": ""
+ }
+}
