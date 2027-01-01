@@ -4,7 +4,7 @@
     python -m tools.paper1.second run --how plain --part "sleeve off, usual" --methods M,Y --people 612002-612006 --workers 8 --out FOLDER
     python -m tools.paper1.second run --how eyes  --part "sleeve off, usual" --methods P,M --people 612002-612006 --workers 8 --out FOLDER
     python -m tools.paper1.second run --how eyes  --part "bib, real" --people 446030-446035 --workers 5 --out FOLDER
-    python -m tools.paper1.second same --commit THIS --old FROZEN1.csv ... --new NEW.csv ... --plain PLAIN.csv ... --stops STOPS.csv ... --eyes EYES.csv ...
+    python -m tools.paper1.second same --commit THIS --old FROZEN1.csv ... --new NEW.csv ... --plain PLAIN.csv ... --stops STOPS.csv ... --eyes EYES.csv ... --resumed RESUMED.csv ...
 
 stops   takes no note of the 300th step. The removal really ends there, and the task's ordinary end judges what it has. Its result must be what the runner noted of a run that went on.
 plain   a whole run, as the runner makes it but without any note: for the two methods that the frozen version of the final test does not have.
@@ -332,8 +332,19 @@ def finite(r, names):
     return ['%s is %r' % (c, r.get(c)) for c in names if not (r.get(c) not in ('', None) and math.isfinite(float(r[c])))]
 
 
+def gone_on(rows, new, check=None):
+    """(what was compared, what is wrong): the bib's batches that were cut off in the middle and gone on with, against those that never were. All of a row but the computing time."""
+    want = {k for k in expected('new', check) if k[0].startswith('bib')}
+    wrong = ['cut off and gone on with: %d runs are missing or too many' % len(want ^ set(rows))] if want != set(rows) else []
+    for k in sorted(want & set(rows) & set(new)):
+        a, b = ({x: v for x, v in dict(inner(r), **{c: r[c] for c in ABOUT if c != 'seconds'}).items()} for r in (rows[k], new[k]))
+        wrong += differ(k, a, b, 'after a stop', 'without')
+    return ['cut off in the middle and gone on with, against a batch that never was: %d runs' % len(want & set(rows) & set(new))], wrong
+
+
 def same(rows, commit, check=None):
-    """(what was compared, what is wrong). ``rows``: {'old', 'plain', 'new', 'stops', 'eyes': {key: row}}."""
+    """(what was compared, what is wrong). ``rows``: {'old', 'plain', 'new', 'stops', 'eyes', and maybe 'resumed': {key: row}}."""
+    resumed, rows = rows.get('resumed'), {k: v for k, v in rows.items() if k != 'resumed'}
     said, wrong, new = [], whole(rows, commit, check), rows['new']
     steps = lambda r: json.loads(r['raw'])['off_steps']                     # noqa: E731
     for kind, one in (('old', 'in the frozen version'), ('plain', 'without a note')):
@@ -408,6 +419,9 @@ def same(rows, commit, check=None):
         wrong += ['%s: %s %s' % (k, c, r.get(c)) for c in bad]
     said.append('read a second time: %s; %d looks of a network' % (', '.join('%s %d' % x for x in n.items()), looks))
     wrong += ['the second reading: no run of ' + w for w in ('not masked', 'masked', 'bib') if not n[w] and any(k[0].startswith('bib') == (w == 'bib') for k in expected('eyes', check))]
+    if resumed is not None:
+        more, bad = gone_on(resumed, new, check)
+        said, wrong = said + more, wrong + bad
     return said, wrong
 
 
@@ -422,13 +436,13 @@ def main():
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
     a.add_argument('--commit', help='same: that of the version that is checked, 40 letters')
-    for k in WANT:
+    for k in (*WANT, 'resumed'):
         a.add_argument('--' + k, nargs='*')
     a = a.parse_args()
     try:
         if a.do == 'same':
             run.need(a.commit and len(a.commit) == 40, '--commit, 40 letters')
-            said, wrong = same({k: rows_of(getattr(a, k)) for k in WANT}, a.commit)
+            said, wrong = same({k: rows_of(getattr(a, k)) for k in (*WANT, 'resumed')}, a.commit)
             print('\n'.join([*said, *wrong[:60], 'WRONG: %d' % len(wrong) if wrong else 'ALL THE SAME']))
             return int(bool(wrong))
         if a.do == 'orders':

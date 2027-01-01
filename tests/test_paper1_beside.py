@@ -243,6 +243,24 @@ def test_the_comparison_sees_every_difference():
         assert spoilt('eyes', bib, **new), new
 
 
+def test_a_batch_that_was_cut_off_must_have_the_same_rows():
+    def rows():
+        r = compared()
+        r['resumed'] = {k: dict(x, seconds='77') for k, x in r['new'].items() if k[0].startswith('bib')}
+        return r
+    r = rows()
+    said, wrong = second.same(r, NEW, ONE)
+    assert not wrong and said[-1].endswith('2 runs')
+    k = min(r['resumed'])
+    for new in (dict(good='1'), dict(checked='40'), dict(raw=json.dumps(dict(json.loads(r['resumed'][k]['raw']), neck_n=1.4)))):
+        r = rows()
+        r['resumed'][k].update(new)
+        assert second.same(r, NEW, ONE)[1]
+    r = rows()
+    r['resumed'].pop(k)
+    assert second.same(r, NEW, ONE)[1] and second.same(dict(compared(), resumed={}), NEW, ONE)[1]
+
+
 def test_the_comparison_needs_every_run_of_this_version_from_one_machine():
     for kind in second.WANT:
         rows = compared()
