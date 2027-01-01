@@ -406,8 +406,12 @@ sys.exit(does == 'fails')
         for only, n, ok in (('612036-612039', 2, True), ('612040-612055', 0, False), ('612037-612039', 0, False)):      # two machines share a part; a block is never cut
             r = subprocess.run(order, env=dict(env, ONLY=only), capture_output=True, text=True)
             assert r.stdout.count('there already') == n and (r.returncode == 0) == ok, (only, r.stdout)
-    else:                                                                   # also when the folder looks complete by now: the command that made it had failed, so it is run again and refuses what is there
-        assert not list((tmp_path / 'out').glob('*/fine')) and 'there already' not in subprocess.run(order, env=env, capture_output=True, text=True).stdout
+    else:                                                                   # also when the folder looks complete by now: the command that made it had failed, so it begins anew, and what was there is kept aside
+        again = subprocess.run(order, env=env, capture_output=True, text=True)
+        assert not list((tmp_path / 'out').glob('*/fine')) and 'there already' not in again.stdout and again.stdout.count('an unfinished try is now in') == len(list((tmp_path / 'out' / 'aside').glob('*/*/x.csv'))) > 0
+        stub.write_text(stub.read_text().replace('does = %r' % does, "does = ''"))
+        last = subprocess.run(order, env=env, capture_output=True, text=True)
+        assert last.returncode == 0 and 'CHECKS FINE' in last.stdout and len(list((tmp_path / 'out').glob('*/fine'))) == 2, last.stdout      # one interrupted batch does not stand in the way for ever
     r = subprocess.run(order, env=dict(env, FROZEN=run.ROOT + '-longer'), capture_output=True, text=True)
     assert r.returncode == 1 and 'not equally long' in r.stdout
 
@@ -440,3 +444,47 @@ if not begun:
     assert (r.returncode == 0) == fine and ('CHECKS FINE' in r.stdout) == fine and ('not up in the middle' in r.stdout) != fine, (r.stdout, r.stderr)
     if fine:
         assert (tmp_path / 'out' / 'resumed_446030-446035' / 'cut').read_text() == 'exit 124, 5 here, 7 missing, 0 too many, 0 of another commit\n'
+    else:                                                                   # the next try begins anew and can be right
+        stub.write_text(stub.read_text().replace('first = lambda k: a[a.index(\'--\' + k) + 1], %r' % first, "first = lambda k: a[a.index('--' + k) + 1], 'some, then time is up'"))
+        again = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT, FROZEN=run.ROOT, CUT='2'), capture_output=True, text=True)
+        assert again.returncode == 0 and 'an unfinished try is now in' in again.stdout and len(list((tmp_path / 'out' / 'aside').glob('*/resumed_*/cut'))) == 1, again.stdout
+
+
+def without_a_grip(rows, k, pull='0.0'):
+    """This run as one whose hand never took the sleeve, in every kind."""
+    for kind in second.WANT:
+        r = rows[kind].get(k)
+        if r:
+            r.update(grips='0', good='0', good15='0', **(dict(grips_30='0', good_30='0', good15_30='0') if kind in ('new', 'eyes') else {}), **(dict(pull_most=pull) if kind == 'eyes' else {}))
+
+
+def test_a_network_that_never_takes_the_sleeve_feels_no_pull_and_that_is_right():
+    """Found by a second reader: person 612005 has such a run in the frozen version, and the comparison called it wrong."""
+    networks = [k for k in compared()['eyes'] if k[0].startswith('sleeve')]
+    rows = compared()
+    without_a_grip(rows, networks[0])
+    said, wrong = second.same(rows, NEW, ONE)
+    assert wrong == [] and 'never took the sleeve 1' in said[3]
+    rows = compared()
+    without_a_grip(rows, networks[0], pull='3.0')
+    assert any('0 grips and a pull of 3.0 N' in w for w in second.same(rows, NEW, ONE)[1])
+    assert any('1 grips and a pull of 0.0 N' in w for w in spoilt('eyes', lambda k: k[0].startswith('sleeve'), pull_most='0.0'))
+    assert any('never pressed' in w for w in spoilt('eyes', lambda k: k[0].startswith('sleeve'), force_most='0.0'))
+    rows = compared()                                                       # a check that never saw a pull has not checked the pull
+    for k in networks:
+        without_a_grip(rows, k)
+    assert [w for w in second.same(rows, NEW, ONE)[1]] == ['%s: no network ever pulled, so the pull was not read a second time' % part for part in sorted({k[0] for k in networks})]
+
+
+def test_a_robot_without_a_first_posture_is_the_same_in_the_program_that_stops():
+    def rows_with(**stops):
+        rows = compared()
+        empty = dict(dict.fromkeys(('start_sum', 'model_sum', 'grips', 'crossed', 'good', 'good15', 'room_mm', *beside.COLUMNS), ''), error='InitialPoseError: no posture', raw='{}')
+        for kind in second.WANT:
+            for k in rows[kind]:
+                if k[2] == 612007:                                          # has only our script
+                    rows[kind][k].update(dict(empty, **(stops if kind == 'stops' else {})))
+        return second.same(rows, NEW, ONE)
+    said, wrong = rows_with()
+    assert wrong == [] and 'without a first posture 1' in said[2], wrong
+    assert any('error' in w for w in rows_with(error='')[1]) and rows_with(error='SimulationError: fell apart', start_sum='s')[1]

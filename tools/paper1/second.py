@@ -396,7 +396,7 @@ def same(rows, commit, check=None):
         said.append('%s against this one, every field: %s' % (one, ', '.join('%s %d' % x for x in n.items())))
         wrong += usable(kind, full, check)
     full = {}
-    n = {'went on': 0, 'had ended': 0, 'ended at that very step': 0, 'left out': 0, 'another verdict than at the end': 0}
+    n = {'went on': 0, 'had ended': 0, 'ended at that very step': 0, 'left out': 0, 'without a first posture': 0, 'another verdict than at the end': 0}
     for k, r in sorted(rows['stops'].items()):
         b = new.get(k)
         if b is None:
@@ -404,6 +404,10 @@ def same(rows, commit, check=None):
         if r['start'] or b['start']:
             n['left out'] += 1
             wrong += ['%s: %s against %s' % (k, r['start'], b['start'])] if r['start'] != b['start'] or b['good_30'] != '0' else []
+            continue
+        if 'InitialPose' in r['error'] and not r['start_sum']:             # the robot found no posture to begin with: nothing ran in either program
+            n['without a first posture'] += 1
+            wrong += differ(k, inner(r), inner(b), 'in the one that stops', 'in this one')
             continue
         if r['error'] or b['error']:
             wrong.append('%s: an error, look at it: %s | %s' % (k, r['error'], b['error']))
@@ -426,7 +430,7 @@ def same(rows, commit, check=None):
             wrong += differ(k, p, q, 'in the one that stops', 'although it ended in time')
     said.append('against a program that stops at step %d: %s' % (table.DEADLINE, ', '.join('%s %d' % x for x in n.items())))
     wrong += usable('stops', full, check) + (['the program that stops: no run that went on, or none that had ended'] if not n['went on'] or not n['had ended'] else [])
-    full, looks, n = {}, 0, dict.fromkeys(('not masked', 'masked', 'bib', 'left out', 'ended with an error'), 0)
+    full, looks, pulled, n = {}, 0, set(), dict.fromkeys(('not masked', 'masked', 'bib', 'left out', 'ended with an error', 'never took the sleeve'), 0)
     for k, r in sorted(rows['eyes'].items()):
         b, mask, bib = new.get(k), k[1].endswith(table.MASK), k[0].startswith('bib')
         if b is not None:
@@ -454,10 +458,14 @@ def same(rows, commit, check=None):
         bad += ['looks'] if not int(r['looks']) == int(r['due']) == int(r['force_looks']) or not int(r['looks']) else []
         bad += ['orders'] if int(r['orders']) != x['off_steps'] or int(r['sees']) - int(r['orders']) not in (0, 1) else []      # one more look of the senses when it ends because the arm is out
         bad += ['force_read'] if mask and float(r['force_read']) else []
-        bad += ['nothing to see: the cloth never pressed or the hand never pulled'] if not float(r['force_most']) or not float(r['pull_most']) else []
+        bad += ['nothing to see: the cloth never pressed'] if not float(r['force_most']) else []
+        took, felt = int(r['grips']) > 0, float(r['pull_most']) > 0
+        bad += ['%s grips and a pull of %s N in the hand' % (r['grips'], r['pull_most'])] if took != felt else []      # a hand that never took the sleeve feels nothing
+        n['never took the sleeve'] += not took
+        pulled |= {k[0]} if felt else set()
         wrong += ['%s: %s %s' % (k, c, r.get(c)) for c in bad]
     said.append('read a second time: %s; %d looks of a network' % (', '.join('%s %d' % x for x in n.items()), looks))
-    wrong += usable('eyes', full, check)
+    wrong += usable('eyes', full, check) + ['%s: no network ever pulled, so the pull was not read a second time' % part for part in sorted({part for part, _, _ in expected('eyes', check)}) if part.startswith('sleeve') and part not in pulled]
     if resumed is not None:
         more, bad = gone_on(resumed, new, check)
         said, wrong = said + more, wrong + bad
