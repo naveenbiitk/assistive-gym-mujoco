@@ -12,6 +12,7 @@ eyes    a network: before every look it builds what the network would have read 
         After every physics step it measures the whole force on the person anew. Only place 62 may differ, there must be 0 (masked) or the force (not masked), and the hardest press must be the row's. How often the network has to be asked is
         counted from the orders: once for each, but for those while the arm is out and the hand stands still.
         The bib: after every physics step the forces on head and neck, on the whole person and of the robots on the person, contact by contact and by the bodies' names; and whether the magnet holds.
+orders, count   for checks.sh: which runs a comparison needs, and whether a folder has all of its runs and no other.
 same    compares, for the people and methods of ``CHECK`` and ``WANT``, and refuses to say anything good if one of these runs is missing, twice, of another commit, or ended so that nothing could be compared.
 """
 import argparse
@@ -277,6 +278,24 @@ def expected(kind, check=None):
     return {k for k in out if not k[0].startswith('bib')} if kind in ('plain', 'stops') else out
 
 
+def orders(kind, part):
+    """[(letters, people)] for the runs of ``expected``. The frozen version takes two people a command."""
+    out, want = [], {k for k in expected(kind) if k[0] == part}
+    for block in CHECK[part]:
+        letters = ','.join(dict.fromkeys(run.methods_for(part)[m] for m in run.methods_for(part) if block and (part, m, block[0]) in want))
+        size = 2 if kind == 'old' else len(block)
+        out += [(letters, '%d-%d' % (block[k], min(block[k] + size, block[-1] + 1) - 1)) for k in range(0, len(block), size or 1)] if letters else []
+    return out
+
+
+def count(folder, part, letters, people):
+    """What is missing in this folder of rows, or too much."""
+    lo, hi = map(int, people.split('-'))
+    want = {(part, m, p) for m in run.methods_for(part, letters.split(',')) for p in range(lo, hi + 1)}
+    have = rows_of(sorted(os.path.join(folder, x) for x in os.listdir(folder) if x.endswith('.csv')) if os.path.isdir(folder) else [])
+    return len(want - set(have)), len(set(have) - want), len({r['commit'] for r in have.values()})
+
+
 def inner(r, *without):
     """All of a row but the computing time and what is named, ``raw`` opened."""
     raw = {'raw ' + k: v for k, v in json.loads(r['raw'] or '{}').items() if k != 'seconds'}
@@ -394,7 +413,8 @@ def same(rows, commit, check=None):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('do', choices=('run', 'same'))
+    a.add_argument('do', choices=('run', 'same', 'orders', 'count'))
+    a.add_argument('--kind', choices=tuple(WANT))
     a.add_argument('--how', choices=('stops', 'plain', 'eyes'))
     a.add_argument('--part', choices=table.PARTS)
     a.add_argument('--methods')
@@ -411,6 +431,14 @@ def main():
             said, wrong = same({k: rows_of(getattr(a, k)) for k in WANT}, a.commit)
             print('\n'.join([*said, *wrong[:60], 'WRONG: %d' % len(wrong) if wrong else 'ALL THE SAME']))
             return int(bool(wrong))
+        if a.do == 'orders':
+            run.need(a.kind and a.part, '--kind and --part')
+            print('\n'.join('%s %s' % x for x in orders(a.kind, a.part)))
+            return 0
+        if a.do == 'count':
+            missing, more, commits = count(a.out, a.part, a.methods, a.people)
+            print('%s: %d runs are missing, %d too many, %d commits' % (a.out, missing, more, commits))
+            return int((missing, more, commits) != (0, 0, 1))
         run.need(a.how and a.part and a.out, '--how, --part and --out')
         run.people_for('check', a.people)
         if os.environ.get('PAPER1_INSIDE'):

@@ -277,3 +277,40 @@ def test_a_run_that_ends_at_the_300th_step_may_differ_in_the_miss_only():
         rows['new'][k].update(steps_done='300')
         return second.same(rows, NEW, ONE)[1]
     assert at_300() == [] and at_300(rest_s=3)
+
+
+def test_the_commands_of_the_checks_make_exactly_the_runs_that_the_comparison_needs():
+    for kind in second.WANT:
+        made = [(part, m, p) for part in second.CHECK for letters, people in second.orders(kind, part) for m in run.methods_for(part, letters.split(',')) for p in range(int(people.split('-')[0]), int(people.split('-')[1]) + 1)]
+        assert len(made) == len(set(made)) and set(made) == second.expected(kind), kind
+
+
+@pytest.mark.parametrize('does, fine', [('nothing', False), ('fails', False), ('all', True), ('one short', False)])
+def test_the_check_script_passes_only_if_every_run_is_there(tmp_path, does, fine):
+    """A stand-in for the simulation that says it is fine: the script counts for itself."""
+    import os
+    import subprocess
+    stub = tmp_path / 'python'
+    stub.write_text("""#!%s
+import csv, os, subprocess, sys
+a = sys.argv[1:]
+if 'orders' in a or 'count' in a:
+    sys.exit(subprocess.run([sys.executable, *a]).returncode)
+get = lambda k: a[a.index('--' + k) + 1]
+from tools.paper1 import run
+lo, hi = map(int, get('people').split('-'))
+rows = [(m, p) for m in run.methods_for(get('part'), get('methods').split(',')) for p in range(lo, hi + 1)]
+os.makedirs(get('out'))
+does = %r
+with open(get('out') + '/x.csv', 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(('part', 'method', 'person', 'commit'))
+    w.writerows((get('part'), m, p, 'c') for m, p in {'nothing': [], 'one short': rows[1:]}.get(does, rows))
+sys.exit(does == 'fails')
+""" % (run.sys.executable, does))
+    stub.chmod(0o755)
+    order = ['bash', os.path.join(run.ROOT, 'tools/paper1/checks.sh'), str(stub), '2', str(tmp_path / 'out'), 'sleeve off, real', 'plain', 'eyes']
+    r = subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT), capture_output=True, text=True)
+    assert (r.returncode == 0) == fine and ('CHECKS FINE' in r.stdout) == fine and ('FAILED' in r.stdout) != fine, (r.stdout, r.stderr)
+    if fine:                                                                # complete: nothing is run a second time
+        assert subprocess.run(order, env=dict(os.environ, PYTHONPATH=run.ROOT), capture_output=True, text=True).stdout.count('there already') == 2
