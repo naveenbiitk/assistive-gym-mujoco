@@ -1,0 +1,21 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+12:21:08  1 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: good at 10 N 1, 15 N 1, 4.780534654453805 N 
+12:21:15  2 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: good at 10 N 1, 15 N 1, 6.471483741636422 N 
+12:21:25  3 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: good at 10 N 0, 15 N 1, 14.15896736363533 N 
+12:23:51  4 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: good at 10 N 1, 15 N 1, 4.612161181873048 N 
+12:24:02  5 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: good at 10 N 1, 15 N 1, 4.359068135955561 N 
+12:25:08  6 of 16  612004 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: good at 10 N 0, 15 N 0, 28.25065181271129 N 
+12:26:18  7 of 16  612004 same script|slow=0.03: good at 10 N 1, 15 N 1, 1.485940369102257 N 
+12:30:07  8 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: good at 10 N 0, 15 N 0, 103.43567693578669 N 
+12:33:06  9 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: good at 10 N 0, 15 N 0, 16.05868937320117 N 
+12:34:15  10 of 16  612005 low script|slow=0.03: good at 10 N 1, 15 N 1, 1.4579082183289314 N 
+12:36:53  11 of 16  612004 same gives way, both skins|slow=0.03: good at 10 N 0, 15 N 0, 29.810306592529543 N 
+12:37:31  12 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: good at 10 N 0, 15 N 0, 1.4579082183289314 N 
+12:39:52  13 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: good at 10 N 1, 15 N 1, 5.898110089839672 N 
+12:44:49  14 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: good at 10 N 0, 15 N 0, 58.52688030995299 N 
+12:45:32  15 of 16  612005 low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: good at 10 N 0, 15 N 0, 1.4579082183289314 N 
+12:56:57  16 of 16  612005 low gives way, both skins|slow=0.03: good at 10 N 0, 15 N 0, 1.4579082183289314 N 
+sleeve off, usual: planned 16, finished 16, failed 0, missing 0
+starts: all the same for every method, 2 people or places
+left out for every method, the start is not the plan's: 0 of 2 people
+impairments: none 2
