@@ -29,8 +29,24 @@ def sh(*command, **k):
     return r.stdout.strip()
 
 
-def ordered(name):
-    sh('git', 'fetch', '-q', 'origin', 'refs/heads/grok-job-' + name, cwd=REPO)
+def net(*command, tries=8, pause=15, **k):
+    """A command that needs the network: the same again when it fails. 1 January 2027: GitHub dropped the connection in the middle of a checkout, and the whole share was lost. Git itself gives up a connection that says nothing for two minutes."""
+    for i in range(tries):
+        r = subprocess.run(command, capture_output=True, text=True, env=dict(os.environ, GIT_HTTP_LOW_SPEED_LIMIT='1', GIT_HTTP_LOW_SPEED_TIME='120'), **k)
+        if not r.returncode:
+            return r.stdout.strip()
+        print('no success, time %d of %d: %s\n%s' % (i + 1, tries, ' '.join(command), r.stderr[-500:]), flush=True)
+        if i + 1 < tries:
+            time.sleep(pause)
+    sys.exit('FAILED: %s\n%s%s' % (' '.join(command), r.stdout[-2000:], r.stderr[-2000:]))
+
+
+def ordered(name, d):
+    """The job: from GitHub for 'start', which keeps it on the disk for the other commands."""
+    if os.path.exists(d + '/job.json'):
+        with open(d + '/job.json') as f:
+            return json.load(f)
+    net('git', 'fetch', '-q', 'origin', 'refs/heads/grok-job-' + name, cwd=REPO)
     return json.loads(sh('git', 'show', 'FETCH_HEAD:job.json', cwd=REPO))
 
 
@@ -39,7 +55,7 @@ def uv():
     if os.path.exists(found):
         return found
     if not os.path.exists(WORK + '/uv/bin/uv'):                             # Grok's Ubuntu has pip, but not python3-venv
-        sh('python3', '-m', 'pip', 'install', '-q', '--target', WORK + '/uv', 'uv')
+        net('python3', '-m', 'pip', 'install', '-q', '--target', WORK + '/uv', 'uv')
     return WORK + '/uv/bin/uv'
 
 
@@ -68,6 +84,8 @@ def start(job, d):
     if os.path.exists(d):
         sys.exit('this job has been started here already; use wait')
     os.makedirs(d)
+    with open(d + '/job.json', 'w') as f:
+        json.dump(job, f)
     log = open(d + '/log.txt', 'w')
     # the shell writes the exit code and the time when everything has ended
     subprocess.Popen(['bash', '-c', '"$@"; echo $? $(date +%%s) > %s/ended' % d, 'job', sys.executable, '-u', os.path.abspath(__file__), 'work', sys.argv[2]], stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
@@ -76,14 +94,14 @@ def start(job, d):
 
 def work(job, d):
     if not os.path.isdir(GYM):
-        sh('git', 'clone', '-q', '--filter=blob:none', '--no-checkout', job['repo'], GYM)
+        net('git', 'clone', '-q', '--filter=blob:none', '--no-checkout', job['repo'], GYM)
         sh('git', 'sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', '!/legacy/images/', cwd=GYM)
-    sh('git', 'checkout', '-q', '--detach', job['commit'], cwd=GYM)
+    net('git', 'checkout', '-q', '--detach', job['commit'], cwd=GYM)
     if sh('git', 'rev-parse', 'HEAD', cwd=GYM) != job['commit'] or sh('git', 'status', '--porcelain', cwd=GYM):
         sys.exit('FAILED: not a clean checkout of ' + job['commit'])
     if not os.path.exists(PY):
-        sh(uv(), 'venv', '-q', '--python', '3.11', WORK + '/env')
-    sh(uv(), 'pip', 'install', '-q', '--python', PY, '-r', os.path.join(REPO, 'tools', 'colab', 'requirements.txt'))
+        net(uv(), 'venv', '-q', '--python', '3.11', WORK + '/env')
+    net(uv(), 'pip', 'install', '-q', '--python', PY, '-r', os.path.join(REPO, 'tools', 'colab', 'requirements.txt'))
     facts = about()
     facts['versions'] = sh(PY, '-c', 'import sys,mujoco,numpy,scipy; print("python", sys.version.split()[0], "mujoco", mujoco.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__)')
     workers = job.get('workers') or max(1, min(facts['processors'], int(facts['memory_gb'] / 1.5)))
@@ -124,10 +142,10 @@ def push(job, d):
     sh('git', 'add', '-A', cwd=tree)
     sh('git', '-c', 'user.name=Grok cloud', '-c', 'user.email=grok-cloud@localhost', 'commit', '-q', '-m', 'Rows of %s, commit %s\n\nSigned: Grok (xAI), cloud, started by Claude (Anthropic), on Naveen\'s laptop' % (job['name'], job['commit'][:8]), cwd=tree)
     sh('git', 'fetch', '-q', tree, 'HEAD', cwd=REPO)
-    sh('git', 'push', '-q', 'origin', 'FETCH_HEAD:refs/heads/' + job['branch'], cwd=REPO)     # never forced: a name that exists is refused
+    net('git', 'push', '-q', 'origin', 'FETCH_HEAD:refs/heads/' + job['branch'], cwd=REPO)     # never forced: a name that exists is refused
     print('PUSHED %s, sha256 of the rows %s' % (job['branch'], facts['rows_sha256']))
 
 
 if __name__ == '__main__':
-    what, job = sys.argv[1], ordered(sys.argv[2])
-    {'start': start, 'work': work, 'wait': wait, 'push': push}[what](job, WORK + '/out/' + job['name'])
+    what, folder = sys.argv[1], WORK + '/out/' + sys.argv[2]
+    {'start': start, 'work': work, 'wait': wait, 'push': push}[what](ordered(sys.argv[2], folder), folder)

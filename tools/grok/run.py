@@ -97,7 +97,7 @@ def wrong(job, files):
     if facts.get('code') != 0:
         bad.append('the command ended with %s: %s' % (facts.get('code'), files.get('log.txt', b'').decode()[-1500:]))
     if facts.get('dirty'):
-        bad.append('files were changed on the machine: ' + facts['dirty'])
+        bad.append('files were changed on the machine: ' + facts['dirty'][:300])
     if hashlib.sha256(files.get('rows.csv', b'')).hexdigest() != facts.get('rows_sha256'):
         bad.append('the rows are not those the script wrote')
     return bad

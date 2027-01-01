@@ -22,6 +22,7 @@ python -m tools.colab.same laptop.csv rows.csv      # are they the same runs?
 On Colab our script holds the machine itself. Here an AI model types the commands, so it is only an operator:
 
 - **It may run three commands and nothing else:** `on_vm.py start`, `wait` and `push` with the name of the job. No other command or tool, no reading of files, no writing, no installing, no repairs, no experiments of its own, no pull request, and no statement about results. The full text is `TELL` in `run.py`.
+- **A dropped connection is tried again by `on_vm.py`, not by the agent.** Every step that needs the network (the job, the program, the packages, the push of the rows) is repeated up to eight times with 15 seconds between. Before 1 January 2027 one dropped connection to GitHub ended the whole job. Tested without Grok by `tests/test_grok_on_vm.py`.
 - **Everything is there before it starts.** `run.py` sends nothing if the module, a policy file or another repository file named in the command or the settings is not in the commit, if `{people}` or `{out}` is missing, or if the people are not a range.
 - **If the job fails, it sends the log and stops.** We repair it here.
 - **What it typed is read afterwards.** One command or tool outside the three, and the result is refused.
