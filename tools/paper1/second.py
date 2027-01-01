@@ -58,7 +58,7 @@ def stops():
         finally:
             off.undress = inner
     off.episode = short
-    beside.Beside.install = lambda s, masked: s
+    beside.Beside.install = lambda s, masked: s.__dict__.update(looks=1) or s      # the runner stops a batch whose network nobody saw look; here nobody is to look
     beside.Beside.row = lambda s, r: ({}, '')
     return lambda: {}
 
@@ -216,7 +216,7 @@ def same(old, new, stop, eye):
     for k in both:
         a, b = inner(old[k]), inner(new[k])
         wrong += ['%s: %s was %s, is %s' % (k, x, a.get(x), b.get(x)) for x in sorted(set(a) | set(b)) if a.get(x) != b.get(x)]
-    late = [k for k in both if not new[k]['start'] and not new[k]['error'] and json.loads(new[k]['raw'])['off_steps'] > table.DEADLINE]
+    late = [k for k in both if not new[k]['start'] and not new[k]['error'] and json.loads(new[k]['raw']).get('off_steps', 0) > table.DEADLINE]
     said.append('without and with the note: %d runs of %d people, %d fields each; %d of them went on after step %d, %d were left out' % (len(both), len({(k[0], k[2]) for k in both}), len(inner(new[both[0]])) if both else 0, len(late), table.DEADLINE, sum(bool(new[k]['start']) for k in both)))
     wrong += ['%s: only the frozen version has it' % (k,) for k in set(old) - set(new)]
     n = {'went on': 0, 'had ended': 0, 'left out': 0, 'another verdict than at the end': 0}

@@ -297,6 +297,12 @@ def count(rows, jobs):
     return (len(jobs), len(rows) - failed, failed, len(missing)), missing
 
 
+def said_of(row, stage, starts=False):
+    """A finished run's line in the log. In a rehearsal and in the final runs it says that the run is done and nothing of what came out: nobody is to see a result before all are there."""
+    said = 'done' if stage != 'check' else (row['error'] or 'read, start %s' % row['start_sum']) if starts else 'good at 10 N %s, 15 N %s, %s N %s' % (row['good'], row['good15'], row['peak_n'], row['error'])
+    return '%s %s %s: %s' % (row['person'], row['cond'], row['method'], said)
+
+
 def inside(a):
     """One part, in a process whose environment is the table's."""
     import mujoco
@@ -346,7 +352,7 @@ def inside(a):
             w.writerow(row)
             keep(f)
             rows.append({k: str(v) for k, v in r['row'].items()})
-            print('%s  %d of %d  %s %s %s: %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), r['row']['person'], r['row']['cond'], r['row']['method'], 'done' if stage != 'check' else r['row']['error'] or 'read, start %s' % r['row']['start_sum'] if a.starts else 'good at 10 N %s, 15 N %s, %s N %s' % (r['row']['good'], r['row']['good15'], r['row']['peak_n'], r['row']['error'])), flush=True)
+            print('%s  %d of %d  %s' % (time.strftime('%H:%M:%S'), len(rows), len(jobs), said_of(r['row'], stage, a.starts)), flush=True)
             odd = other_starts(rows)
             if odd:
                 k, v = next(iter(odd.items()))

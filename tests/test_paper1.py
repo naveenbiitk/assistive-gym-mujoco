@@ -511,3 +511,10 @@ def test_a_cloud_machine_runs_the_plans_people_and_needs_the_go_ahead(tmp_path, 
         run.allowed(run.go_ahead(), 'rehearsal', 'c', 't')                 # it is only carried there; the runner decides
     with pytest.raises(run.Refused):
         cloud.put_go_ahead({cloud.SENT: '{}'})
+
+
+@pytest.mark.parametrize('stage', ['rehearsal', 'final'])
+def test_a_log_of_planned_runs_says_nothing_of_what_came_out(stage):
+    of = lambda stage, **k: run.said_of(dict(dict(person=1, cond='bent', method='m', error='', good=1, good15=1, peak_n=4.2, start_sum='a'), **k), stage)      # noqa: E731
+    assert of(stage) == of(stage, good=0, good15=0, peak_n=33.0, error='RuntimeError: unstable') == '1 bent m: done'
+    assert of('check') != of('check', good=0)
