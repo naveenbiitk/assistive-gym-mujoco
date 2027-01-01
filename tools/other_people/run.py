@@ -17,13 +17,15 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 
 import numpy as np                                                                                       # noqa: E402
 
+from assistive_mujoco import closed                                                                     # noqa: E402
+
 ARM = {'usual': 'healthy=1', 'weak arm': 'weak=0.25', 'limited movement': 'limits=0.5', 'tremor': 'tremor=1', 'strong tremor': 'tremor=2', 'sudden movement': 'healthy=1',
        '1.3 times thicker': 'healthy=1', '1.6 times thicker': 'healthy=1'}
 SIZE = {'1.3 times thicker': dict(thick=1.3), '1.6 times thicker': dict(thick=1.6), 'tall': dict(tall=1.11), 'short': dict(tall=0.89)}      # as in cards 329 and 358
 GROUPS = {'sleeve on': tuple(ARM), 'sleeve off': tuple(ARM), 'blanket': ('usual', 'on the front', *SIZE), 'towel': ('usual', 'on the front', *SIZE), 'bib': ('usual', '1.3 times thicker', '1.6 times thicker', 'head not still')}
 BODY = {'sleeve on': 'tubes', 'sleeve off': 'tubes', 'blanket': 'real', 'towel': 'real', 'bib': 'real'}
 FIELDS = ('task', 'group', 'person', 'robot', 'scene', 'good', 'share', 'peak_n', 'cloth_n', 'robot_n', 'steps', 'at', 'good_own_limit', 'why', 'start', 'moved_mm', 'gender', 'size_mm', 'seconds', 'error')
-LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)})
+LOCKED = frozenset(p for lo, hi in closed.PEOPLE for p in range(lo, hi + 1))
 WRONG = 0.02
 _BUSY = {}
 

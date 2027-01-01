@@ -60,7 +60,7 @@ def early(folder, log, needs, commit=None, now=None):
     import json
     from tools.compare.plan import rows_of
     from tools.paper1.join import files
-    from tools.paper1.run import file_of, key_of
+    from tools.paper1.run import covered, file_of, key_of
     wrong, seen, now = [], {}, time.time() if now is None else now
     if log and os.path.exists(log):
         with open(log) as f:
@@ -68,11 +68,12 @@ def early(folder, log, needs, commit=None, now=None):
                 seen.setdefault((m[1], m[2], m[3], m[4]), []).append((int(m[5]), int(m[6])))
     for part, n in needs:
         paths = [p for stage in ('check', 'rehearsal', 'final') for p in files(folder, file_of(stage, part))]
-        rows = []
+        rows, planned = [], False
         for p in paths:
             rows += [r for r in rows_of(p) if r['part'] == part]
             with open(p + '.txt') as f:
                 note = json.load(f)[-1]
+            planned |= note.get('stage', 'check') != 'check'
             if commit and note['commit'] != commit:
                 wrong.append('%s: made with commit %s, not %s' % (part, note['commit'][:8], commit[:8]))
             if note['mujoco'] != '4.2.0':
@@ -80,7 +81,7 @@ def early(folder, log, needs, commit=None, now=None):
         errors = [r['error'] for r in rows if r['error']]
         unread = [r['person'] for r in rows if not r['error'] and (not int(r['checked'] or 0) or not r['start_sum'])]
         if errors:
-            wrong.append('%s: %d rows with an error, first: %s' % (part, len(errors), errors[0]))
+            wrong.append('%s: %s' % (part, 'rows with an error; ' + covered('%d, first: %s' % (len(errors), errors[0])) if planned else '%d rows with an error, first: %s' % (len(errors), errors[0])))
         if unread:
             wrong.append('%s: rows whose setup was not read: %s' % (part, ' '.join(unread)))
         done = {tuple(x.replace(' ', '_') for x in (person, place, method)) for method, place, person in map(key_of, rows)}

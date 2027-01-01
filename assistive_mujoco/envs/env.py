@@ -22,6 +22,7 @@ import gymnasium as gym
 from gymnasium import spaces
 import mujoco
 
+from ..closed import ask
 from ..core import contact, scene
 from ..core.ik import SiteIK
 from ..core.render import DEFAULT_HEIGHT, DEFAULT_WIDTH, RENDER_MODES, FrameRenderer, InteractiveViewer
@@ -211,6 +212,7 @@ class AssistiveMujocoEnv(gym.Env):
 
     # ------------------------------------------------------------------ gymnasium API
     def reset(self, *, seed=None, options=None):
+        ask(seed)                                                       # people kept for a final test are refused here (closed.py)
         super().reset(seed=seed)
         if self._closed:
             raise RuntimeError('environment is closed')

@@ -11,29 +11,54 @@ from tools.blanket_cover.scene import Forces
 
 G = 9.81
 LYING = '''<mujoco><option timestep="0.0025" cone="elliptic" gravity="0 0 -9.81"/><worldbody>
-  <geom name="head" type="box" size="0.2 0.2 0.05" pos="0 0 0"/><geom name="neck" type="box" size="0.2 0.2 0.05" pos="0 1 0"/><geom name="chest" type="box" size="0.2 0.2 0.05" pos="0 2 0"/>
+  <geom name="head" type="box" size="0.2 0.2 0.05" pos="0 0 0"/><geom name="neck" type="box" size="0.2 0.2 0.05" pos="0 1 0"/><geom name="chest" type="box" size="0.2 0.2 0.05" pos="0 2 0"/><geom name="chair" type="box" size="0.2 0.2 0.05" pos="0 3 0"/>
   <flexcomp name="c0" type="grid" dim="2" count="5 5 1" spacing="0.05 0.05 0.05" pos="0 %g 0.06" radius="0.004" mass="%g"><edge equality="true"/><contact selfcollide="none"/></flexcomp>
   <body name="tab" pos="0 %g 0.06"><freejoint/><geom name="tab" type="capsule" fromto="-0.05 0 0 0.05 0 0" size="0.006" mass="%g"/></body>
-</worldbody></mujoco>'''
+  <body name="one" pos="0.16 %g 0.081"><freejoint/><geom name="one" type="box" size="0.03 0.03 0.03" mass="0.2"/></body>
+  <body name="two" pos="0.16 %g 0.081"><freejoint/><geom name="two" type="box" size="0.03 0.03 0.03" mass="0.3"/></body>
+  <body name="held" pos="0 5 1"><freejoint/><geom type="sphere" size="0.01" mass="0.05" contype="0" conaffinity="0"/></body>
+</worldbody><equality><connect name="grip" body1="held" anchor="0 0 0"/></equality></mujoco>'''
 
 
-def pressed(cloth_at, cloth_kg, tab_at, tab_kg):
-    """(what is counted for head and neck, for the whole person), after the cloth and the tab have come to rest: the same sums as in ``Bib._feel``."""
-    m = mujoco.MjModel.from_xml_string(LYING % (cloth_at, cloth_kg, tab_at, tab_kg))
+def felt(cloth_at=0, cloth_kg=0.1, tab_at=0, tab_kg=0.05, one_at=3, two_at=3, tabs=True):
+    """The bib's own count (``Bib._feel``, with its own groups) after cloth, tab and two robots have come to rest on head (0), neck (1), chest (2) or chair (3)."""
+    m = mujoco.MjModel.from_xml_string(LYING % (cloth_at, cloth_kg, tab_at, tab_kg, one_at, two_at + (0.1 if one_at == two_at else 0)))
     d = mujoco.MjData(m)
-    ids = {k: m.geom(k).id for k in ('head', 'neck', 'chest', 'tab')}
-    f = Forces(SimpleNamespace(model=m, data=d), person=[ids[k] for k in ('head', 'neck', 'chest')], neck=[ids['head'], ids['neck']], tabs=[ids['tab']])
+    ids = lambda *names: [m.geom(k).id for k in names]                      # noqa: E731
+    s = SimpleNamespace(sim=SimpleNamespace(model=m, data=d), forces=None, human=SimpleNamespace(geoms=ids('head', 'neck', 'chest')), neck_geoms=ids('head', 'neck'), chair_geoms=ids('chair'), tab_geoms=ids('tab') if tabs else [], robot_geoms=(ids('one'), ids('two')),
+                        grips=[m.equality('grip').id], peak=dict.fromkeys(('cloth', 'neck', 'robot_person', 'robot_chair', 'robots', 'grip'), 0.0), _magnet=lambda: None)
     mujoco.mj_step(m, d, 1600)
-    f.read()
-    return f.cloth('neck') + f.between('tabs', 'neck'), f.cloth('person') + f.between('tabs', 'person')
+    Bib._feel(s)
+    return s
 
 
-@pytest.mark.parametrize('cloth_at, tab_at, counts', [(0, 1, (1, 1)), (1, 0, (1, 1)), (0, 2, (1, 0)), (2, 1, (0, 1)), (2, 2, (0, 0))])
+@pytest.mark.parametrize('cloth_at, tab_at, counts', [(0, 1, (1, 1)), (1, 0, (1, 1)), (0, 2, (1, 0)), (2, 1, (0, 1)), (2, 2, (0, 0)), (3, 3, (0, 0))])
 def test_what_lies_on_head_and_neck_is_counted_together_and_nothing_else(cloth_at, tab_at, counts):
-    """A cloth of 100 g (0.98 N) and a tab of 50 g (0.49 N), on the head (0), the neck (1) or the chest (2)."""
-    neck, person = pressed(cloth_at, 0.1, tab_at, 0.05)
-    assert neck == pytest.approx(G * (0.1 * counts[0] + 0.05 * counts[1]), abs=0.02)
-    assert person == pytest.approx(G * 0.15, abs=0.02)
+    """A cloth of 100 g (0.98 N) and a tab of 50 g (0.49 N), on the head (0), the neck (1), the chest (2) or the chair (3)."""
+    p = felt(cloth_at, 0.1, tab_at, 0.05).peak
+    assert p['neck'] == pytest.approx(G * (0.1 * counts[0] + 0.05 * counts[1]), abs=0.02)
+    assert p['cloth'] == pytest.approx(G * (0.1 * (cloth_at < 3) + 0.05 * (tab_at < 3)), abs=0.02)
+    assert p['robot_person'] == p['robots'] == 0 and p['robot_chair'] == pytest.approx(G * 0.5, abs=0.02) and p['grip'] == pytest.approx(G * 0.05, abs=0.001)
+
+
+@pytest.mark.parametrize('one_at, two_at, person', [(0, 3, 0.2), (1, 2, 0.5), (3, 2, 0.3)])
+def test_a_robot_on_head_or_neck_is_the_robots_force_and_not_the_cloths(one_at, two_at, person):
+    """The rule has a limit for each: 2 N of cloth and tabs on head and neck, 1 N of a robot on the person. One does not hide in the other."""
+    p = felt(2, 0.1, 2, 0.05, one_at, two_at).peak
+    assert p['robot_person'] == pytest.approx(G * person, abs=0.02) and p['neck'] == 0 and p['cloth'] == pytest.approx(G * 0.15, abs=0.02) and p['robot_chair'] == pytest.approx(G * (0.5 - person), abs=0.02)
+
+
+def test_the_most_of_a_whole_run_counts():
+    s = felt()
+    first = dict(s.peak)
+    s.sim.model.opt.gravity[2] = 9.81                                       # everything flies off: nothing presses any more, and the peaks stay
+    mujoco.mj_step(s.sim.model, s.sim.data, 200)
+    Bib._feel(s)
+    assert s.now == 0 and s.peak == pytest.approx(first, abs=0.01) and first['neck'] > 1
+
+
+def test_a_bib_without_tabs_counts_its_cloth_only():
+    assert felt(0, 0.1, 1, 0.05, tabs=False).peak['neck'] == pytest.approx(G * 0.1, abs=0.02)
 
 
 TABS = '''<mujoco><option timestep="0.0025" gravity="0 0 0"/><worldbody>

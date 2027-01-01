@@ -14,6 +14,7 @@ from typing import Optional
 import mujoco
 import numpy as np
 
+from assistive_mujoco.closed import ask
 from assistive_mujoco.core import contact, scene
 from assistive_mujoco.core.sim import Simulator
 from assistive_mujoco.core.transforms import quat_from_euler
@@ -90,6 +91,7 @@ class Person:
 
 def person(seed: int) -> Person:
     """The person of this seed: the postures take turns, everything else is drawn."""
+    ask(seed)
     rng = np.random.default_rng([323, seed])
     name = list(POSTURES)[seed % len(POSTURES)]
     return Person(seed, ('female', 'male')[int(rng.integers(2))], float(rng.uniform(0.92, 1.08)), float(rng.uniform(0.92, 1.12)), name,

@@ -25,10 +25,11 @@ from collections import Counter
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
+from assistive_mujoco import closed                                                                     # noqa: E402
 from tools.dressing_path.run import ROBOTS, SIX                                                          # noqa: E402
 
 FIELDS = ('task', 'robot', 'cond', 'method', 'person', 'good', 'good15', 'up', 'peak_n', 'steps', 'error', 'cloth_n', 'robot_n', 'gender', 'arm_mm', 'at', 'start', 'body', 'sizes', 'more', 'step', 'percentile', 'arm_cm', 'waist_cm', 'seconds', 'raw')
-LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)})                  # nobody runs these: the second block is for the one final test of all methods; 133 of the first met a gown once (card 359)
+LOCKED = frozenset(p for lo, hi in closed.PEOPLE for p in range(lo, hi + 1))                  # nobody runs these, and every scene refuses them by itself (assistive_mujoco/closed.py); 133 of the first block met a gown once (card 359)
 
 DRY = 0.39                             # the sleeve's friction as it always was: dry skin
 
@@ -159,7 +160,7 @@ def main():
     a.add_argument('--task', default='sleeve on')
     a.add_argument('--methods', default='nothing;straight;script')
     a.add_argument('--people')
-    a.add_argument('--final', action='store_true', help='the one final test: only this may run people 620000 to 620299')
+    a.add_argument('--final', action='store_true', help='as the plan says it, with committed code; its people are closed since the final test of December 2026')
     a.add_argument('--workers', type=int, default=8)
     a.add_argument('--sizes', default='usual', choices=('usual', 'real'), help='real: every part of the body as thick as US adults have it')
     a.add_argument('--start', default='', choices=('', 'today', 'way'), help='sleeve off: who puts the sleeve on')
@@ -186,7 +187,7 @@ def main():
         os.environ['ASSISTIVE_BODY'] = sizes.BODY[a.task]
     lo, hi = map(int, a.people.split('-'))
     people = range(lo, hi + 1)
-    plan.need(a.final or not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test')
+    plan.need(not any(lo <= x <= hi for x in LOCKED), 'these people are locked for the final test')      # with --final too: that test has run (31 December 2026), and the next one belongs to tools/paper1/run.py
     sizes.choose(a.task, a.sizes)
     plan.need(a.task != 'sleeve off' or a.sizes == 'usual' or a.start, 'sleeve off on real sizes needs --start today or way: the other start only has the usual body')
     os.environ['ASSISTIVE_SCENE'] = a.scene

@@ -1,11 +1,11 @@
 """A part of the paper's runner on a cloud machine (hub card 531). tools/colab and tools/grok bring back one file of rows; the runner writes a folder: the rows, a note, and what was read back from every scene.
 
-    python -m tools.grok.run --name g1 --commit <sha> --people 611002-611002 --out g1.csv -- -m tools.paper1.cloud run --part "sleeve on, usual" --people {people} --workers {workers} --out {out}
+    python -m tools.grok.run --name g1 --commit <sha> --people 611002-611002 --out g1.csv -- -m tools.paper1.cloud run --part "sleeve off, usual" --people {people} --workers {workers} --out {out}
     python -m tools.paper1.cloud unpack g1.csv FOLDER          # here: the runner's own three files, byte for byte, for join.py
-    python -m tools.paper1.cloud whole FOLDER --stage final --part "sleeve on, usual" --share 3/150      # is this folder the whole share, and nothing else? Says nothing about the results
+    python -m tools.paper1.cloud whole FOLDER --stage final --part "sleeve off, usual" --share 3/150      # is this folder the whole share, and nothing else? Says nothing about the results
 
 ``run`` starts tools.paper1.run as it is and adds two columns to its rows: ``_note`` (in the first row) and ``_read``. So all of it is under the checksum of the rows.
-The rehearsal and the final test need the go-ahead there as well: --env "PAPER1_GO_AHEAD=$(cat ~/research/data/paper1/go-ahead.json)". It is put where the runner looks for it, and the runner decides as here, by its commit and its table.
+The rehearsal and the final test need the go-ahead there as well: --env "PAPER1_GO_AHEAD=$(cat ~/research/data/paper1-next/go-ahead.json)". It is put where the runner looks for it, and the runner decides as here, by its commit and its table.
 Nobody chooses people there: the plan's block is given as --people, and --share says which of them. The file of a job is public, so no private word belongs into the go-ahead.
 """
 import argparse

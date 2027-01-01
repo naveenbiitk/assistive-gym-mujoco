@@ -1,33 +1,50 @@
-"""Two other programs beside the runner, to check what it writes down in sleeve off (wiki page Paper-1-Next-Experiments, section 6, numbers 1 and 2). Only for people who were used before.
+"""Other programs beside the runner, to check what it writes down (wiki page Paper-1-Next-Experiments, section 6). Only for people who were used before.
 
-    python -m tools.paper1.second run --how stops --part "sleeve off, usual" --methods S,P --people 612000-612009 --workers 8 --out FOLDER
-    python -m tools.paper1.second run --how eyes  --part "sleeve off, usual" --methods P,M --people 612000-612009 --workers 8 --out FOLDER
-    python -m tools.paper1.second same --old FROZEN1.csv FROZEN2.csv ... --new NEW.csv ... --stops STOPS.csv ... --eyes EYES.csv ...
+    python -m tools.paper1.second run --how stops --part "sleeve off, usual" --methods S,P --people 612002-612006 --workers 8 --out FOLDER
+    python -m tools.paper1.second run --how plain --part "sleeve off, usual" --methods M,Y --people 612002-612006 --workers 8 --out FOLDER
+    python -m tools.paper1.second run --how eyes  --part "sleeve off, usual" --methods P,M --people 612002-612006 --workers 8 --out FOLDER
+    python -m tools.paper1.second run --how eyes  --part "bib, real" --people 446030-446035 --workers 5 --out FOLDER
+    python -m tools.paper1.second same --commit THIS --old FROZEN1.csv ... --new NEW.csv ... --plain PLAIN.csv ... --stops STOPS.csv ... --eyes EYES.csv ...
 
 stops   takes no note of the 300th step. The removal really ends there, and the task's ordinary end judges what it has. Its result must be what the runner noted of a run that went on.
-eyes    before every look of the network it builds what the network would have read WITHOUT the masking, and measures the cloth's force on the person anew from MuJoCo's contacts, one by one, and the pull on the hand from the
-        ties' own rows. After every physics step it measures the whole force on the person anew. Only place 62 may differ, there must be 0 (masked) or the force (not masked), and the hardest press must be the row's.
-same    compares: the frozen version's rows (commit c6e5a36d, no note) with the runner's, every field but the computing time, the commit and the new columns; then both programs above with the runner's rows.
+plain   a whole run, as the runner makes it but without any note: for the two methods that the frozen version of the final test does not have.
+eyes    a network: before every look it builds what the network would have read WITHOUT the masking, and measures the cloth's force on the person anew from MuJoCo's contacts, one by one, and the pull on the hand from the ties' own rows.
+        After every physics step it measures the whole force on the person anew. Only place 62 may differ, there must be 0 (masked) or the force (not masked), and the hardest press must be the row's. How often the network has to be asked is
+        counted from the orders: once for each, but for those while the arm is out and the hand stands still.
+        The bib: after every physics step the forces on head and neck, on the whole person and of the robots on the person, contact by contact and by the bodies' names; and whether the magnet holds.
+same    compares, for the people and methods of ``CHECK`` and ``WANT``, and refuses to say anything good if one of these runs is missing, twice, of another commit, or ended so that nothing could be compared.
 """
 import argparse
 import csv
 import json
+import math
 import os
 import subprocess
 import sys
 
 from tools.paper1 import beside, run, table
 
-SAID = ('looks', 'other_places', 'masked_wrong', 'force_wrong_n', 'pull_wrong_n', 'force_most', 'pull_most', 'peak_again')
-ABOUT = ('commit', 'seconds', *beside.COLUMNS)                              # what may differ between the frozen version's row and the runner's
+SAID = ('looks', 'sees', 'orders', 'due', 'other_places', 'masked_wrong', 'force_wrong_n', 'pull_wrong_n', 'force_most', 'pull_most', 'peak_again', 'neck_again', 'cloth_again', 'robot_again', 'magnet_again')
+ABOUT = ('commit', 'seconds', 'checked', 'room_mm', 'start', 'crossed_start', *beside.COLUMNS)      # what may differ between the frozen version's row and this one's; the room and the reasons are compared by themselves (``alike``)
 TINY = 1e-6                                                                 # N; the network reads 32-bit numbers, where it is 1e-5
+FROZEN = 'c6e5a36d'                                                         # the version of the final test
+# Who is compared: (all methods, only our script), people who were used before. 40 of sleeve off, as the plan asks.
+CHECK = {'sleeve off, usual': (range(612002, 612007), range(612007, 612022)), 'sleeve off, real': (range(612036, 612040), range(612040, 612056)), 'bib, usual': (range(446030, 446036), ()), 'bib, real': (range(446030, 446036), ())}
+WANT = {'old': 'SPC', 'plain': 'MY', 'new': 'SPMYC', 'stops': 'SPMY', 'eyes': 'PMC'}      # which methods; the bib's script has a second reading too
 
 
 class Stop(BaseException):
     """The 300 steps are over. Not an Exception: the task must not take it for a crash."""
 
 
-def stops():
+def no_note(letter):
+    """The runner takes no note and hangs nothing into the removal. It stops a batch whose network nobody saw look: here nobody is to look."""
+    beside.Beside.install = lambda s, masked: s.__dict__.update(looks=int(letter in 'PM')) or s
+    beside.Beside.row = lambda s, r: ({}, '')
+    return lambda: {}
+
+
+def stops(letter):
     """The removal ends after ``table.DEADLINE`` steps, and the runner takes no note."""
     from tools.sleeve_off import run as off
     episode = off.episode
@@ -58,9 +75,7 @@ def stops():
         finally:
             off.undress = inner
     off.episode = short
-    beside.Beside.install = lambda s, masked: s.__dict__.update(looks=1) or s      # the runner stops a batch whose network nobody saw look; here nobody is to look
-    beside.Beside.row = lambda s, r: ({}, '')
-    return lambda: {}
+    return no_note(letter)
 
 
 def eyes():
@@ -70,8 +85,9 @@ def eyes():
 
     from assistive_mujoco.core.sim import Simulator
     from tools.compare import rl_off
+    from tools.paper1.check import Mismatch
     from tools.sleeve_off import run as off
-    it = dict(looks=0, other_places=0, masked_wrong=0, force_wrong_n=0.0, pull_wrong_n=0.0, force_most=0.0, pull_most=0.0, peak_again=0.0)
+    it = dict(looks=0, sees=0, orders=0, due=0, other_places=0, masked_wrong=0, force_wrong_n=0.0, pull_wrong_n=0.0, force_most=0.0, pull_most=0.0, peak_again=0.0)
     now, see, layers, physics, episode = dict(u=None, on=False, masked=False), rl_off.Senses.see, rl_off.layers, Simulator.physics_step, off.episode
 
     class Plain(rl_off.Senses):
@@ -116,11 +132,13 @@ def eyes():
         it['force_wrong_n'] = max(it['force_wrong_n'], 10 * abs(float(x[table.FORCE_AT]) - want))
         it['pull_wrong_n'] = max(it['pull_wrong_n'], float(np.abs(10 * x[55:58] - np.clip(hand, -30, 30)).max()))
         it['force_most'], it['pull_most'] = max(it['force_most'], cloth), max(it['pull_most'], float(np.linalg.norm(hand)))
+        it['sees'] += 1
         now['x'] = x.copy()
         return x
 
     def network(w, x):
-        assert (np.asarray(x) == now['x']).all(), 'the network got something else than the senses gave'
+        if not np.array_equal(np.asarray(x), now['x']) or not np.isfinite(x).all():
+            raise Mismatch('the network got something else than the senses gave')
         it['looks'] += 1
         return layers(w, x)
 
@@ -138,6 +156,7 @@ def eyes():
             now.update(u=u, on=True)
 
             def then(action):
+                it['orders'], it['due'] = it['orders'] + 1, it['due'] + int(off.seems_on(u) != 0)      # while the arm is out the hand stands still and nobody asks the network
                 go(action)
                 it['peak_again'] = max(it['peak_again'], sum(forces(u)))      # the step ends with one more reading of the state it has reached
             try:
@@ -153,11 +172,52 @@ def eyes():
     return lambda: dict(it), now
 
 
+def eyes_of_the_bib():
+    """The bib's forces a second time, contact by contact; what touches what goes by the names of the bodies, not by the scene's own groups."""
+    import mujoco
+    import numpy as np
+
+    from tools.bib_place.scene import Bib
+    it, feel, run_ = dict(neck_again=0.0, cloth_again=0.0, robot_again=0.0, magnet_again=-1), Bib._feel, Bib.run
+
+    def felt(s):
+        feel(s)
+        m, d, f, neck, cloth, robot = s.sim.model, s.sim.data, np.zeros(6), 0.0, 0.0, 0.0
+        for i in range(d.ncon):
+            c = d.contact[i]
+            on = [m.body(int(m.geom_bodyid[g])).name for g in c.geom if g >= 0]
+            person = [x for x in on if x.startswith('human/')]
+            if c.efc_address < 0 or len(person) != 1:
+                continue
+            mujoco.mj_contactForce(m, d, i, f)
+            other = [x for x in on if not x.startswith('human/')]
+            if max(c.flex) >= 0:
+                n = math.sqrt(f[0] ** 2 + f[1] ** 2 + f[2] ** 2)
+            elif other[0] in ('tab0', 'tab1'):
+                n = float(f[0])
+            else:
+                robot += 0.0 if other[0].startswith(('furniture', 'world')) else float(f[0])
+                continue
+            cloth, neck = cloth + n, neck + n * (person[0] in ('human/head', 'human/neck'))
+        for k, v in (('neck_again', neck), ('cloth_again', cloth), ('robot_again', robot)):
+            it[k] = max(it[k], float(v))
+
+    def whole(s, *a, **k):
+        out = run_(s, *a, **k)
+        e = mujoco.mj_name2id(s.sim.model, mujoco.mjtObj.mjOBJ_EQUALITY, 'magnet')
+        it['magnet_again'] = int(s.sim.data.eq_active[e]) if e >= 0 else -1
+        return out
+    Bib._feel, Bib.run = felt, whole
+    return lambda: dict(it)
+
+
 def one(pipe, job):
     how, work = job
     try:
-        if how == 'stops':
-            said = stops()
+        if how in ('stops', 'plain'):
+            said = dict(stops=stops, plain=no_note)[how](work[1])
+        elif work[0].startswith('bib'):
+            said = eyes_of_the_bib()
         else:
             said, now = eyes()
             now['masked'] = work[2].endswith(table.MASK)
@@ -176,6 +236,7 @@ def inside(a):
     run.need(not wrong, 'nothing was run: ' + check.said(wrong))
     made = dict(commit=check.git('rev-parse', 'HEAD'), machine='%s, %s, %s' % (run.platform.node(), run.platform.machine(), run.processor()), body=body_name())
     jobs = run.planned(a.part, methods, people)
+    run.need(a.how == 'eyes' or a.part.startswith('sleeve off'), 'the bib has no 300th step')
     os.makedirs(a.out, exist_ok=True)
     path = os.path.join(a.out, '%s_%s_%s.csv' % (a.how, a.part.replace(', ', '_').replace(' ', '_'), a.people))
     run.need(not os.path.exists(path), path + ' is there already')
@@ -203,27 +264,76 @@ def rows_of(paths):
     return out
 
 
+def expected(kind, check=None):
+    """The runs that this comparison needs."""
+    out = set()
+    for part in check or CHECK:
+        everything, script = (check or CHECK)[part]
+        for m, letter in run.methods_for(part).items():
+            if letter in WANT[kind] or kind == 'eyes' and part.startswith('bib'):
+                out |= {(part, m, p) for p in everything}
+            if letter == 'S' and letter in WANT[kind] and kind != 'eyes':
+                out |= {(part, m, p) for p in script}
+    return {k for k in out if not k[0].startswith('bib')} if kind in ('plain', 'stops') else out
+
+
 def inner(r, *without):
     """All of a row but the computing time and what is named, ``raw`` opened."""
     raw = {'raw ' + k: v for k, v in json.loads(r['raw'] or '{}').items() if k != 'seconds'}
     return dict({k: v for k, v in r.items() if k not in (*ABOUT, *without, 'raw')}, **raw)
 
 
-def same(old, new, stop, eye):
-    """(what was compared, what is wrong)."""
-    said, wrong = [], []
-    both = sorted(set(old) & set(new))
-    for k in both:
-        a, b = inner(old[k]), inner(new[k])
-        wrong += ['%s: %s was %s, is %s' % (k, x, a.get(x), b.get(x)) for x in sorted(set(a) | set(b)) if a.get(x) != b.get(x)]
-    late = [k for k in both if not new[k]['start'] and not new[k]['error'] and json.loads(new[k]['raw']).get('off_steps', 0) > table.DEADLINE]
-    said.append('without and with the note: %d runs of %d people, %d fields each; %d of them went on after step %d, %d were left out' % (len(both), len({(k[0], k[2]) for k in both}), len(inner(new[both[0]])) if both else 0, len(late), table.DEADLINE, sum(bool(new[k]['start']) for k in both)))
-    wrong += ['%s: only the frozen version has it' % (k,) for k in set(old) - set(new)]
-    n = {'went on': 0, 'had ended': 0, 'left out': 0, 'another verdict than at the end': 0}
-    for k, r in sorted(stop.items()):
+def alike(r, b):
+    """What ``inner`` leaves out: the room, which was written with one decimal in the frozen version, and who was left out; the reasons can be more now, by where the arm is held too."""
+    a, c = ([round(float(x), 1) for x in z['room_mm'].split()] for z in (r, b))
+    return ([] if a == c else ['room %s, %s' % (r['room_mm'], b['room_mm'])]) + ([] if bool(r['start']) == bool(b['start']) and set(filter(None, r['start'].split(', '))) <= set(filter(None, b['start'].split(', '))) else ['start %r, %r' % (r['start'], b['start'])])
+
+
+def differ(k, a, b, one, other):
+    return ['%s: %s is %s %s, %s %s' % (k, x, a.get(x), one, b.get(x), other) for x in sorted(set(a) | set(b)) if a.get(x) != b.get(x)]
+
+
+def whole(rows, commit, check=None):
+    """What is missing, too much, of another commit or not one machine's. ``rows``: {kind: {key: row}}."""
+    wrong = []
+    for kind, R in rows.items():
+        want = expected(kind, check)
+        for said, some in (('are missing', want - set(R)), ('too many', set(R) - want)):
+            wrong += ['%s: %d runs %s, first %s' % (kind, len(some), said, min(some))] if some else []
+        made = {r['commit'] for r in R.values()}
+        wrong += ['%s was made with %s' % (kind, sorted(made))] if R and not (len(made) == 1 and next(iter(made)).startswith(FROZEN if kind == 'old' else commit)) else []
+    on = {}
+    for R in rows.values():
+        for (part, _, p), r in R.items():
+            on.setdefault((part, p), set()).add(r['machine'])
+    return wrong + ['%s: on %s' % (k, sorted(v)) for k, v in on.items() if len(v) > 1]
+
+
+def finite(r, names):
+    return ['%s is %r' % (c, r.get(c)) for c in names if not (r.get(c) not in ('', None) and math.isfinite(float(r[c])))]
+
+
+def same(rows, commit, check=None):
+    """(what was compared, what is wrong). ``rows``: {'old', 'plain', 'new', 'stops', 'eyes': {key: row}}."""
+    said, wrong, new = [], whole(rows, commit, check), rows['new']
+    steps = lambda r: json.loads(r['raw'])['off_steps']                     # noqa: E731
+    for kind, one in (('old', 'in the frozen version'), ('plain', 'without a note')):
+        n = dict.fromkeys(('compared', 'went on after step %d' % table.DEADLINE, 'left out', 'ended with an error'), 0)
+        for k, r in sorted(rows[kind].items()):
+            b = new.get(k)
+            if b is None:
+                continue                                                    # ``whole`` has said so
+            wrong += differ(k, inner(r), inner(b), one, 'in this one') + ['%s: %s' % (k, x) for x in alike(r, b)]
+            n['compared'] += not r['start'] and not r['error']
+            n['left out'] += bool(r['start'])
+            n['ended with an error'] += bool(r['error'])
+            n['went on after step %d' % table.DEADLINE] += k[0].startswith('sleeve') and not r['start'] and not r['error'] and steps(r) > table.DEADLINE
+        said.append('%s against this one, every field: %s' % (one, ', '.join('%s %d' % x for x in n.items())))
+        wrong += ['nothing was compared ' + one] if not n['compared'] else []
+    n = {'went on': 0, 'had ended': 0, 'ended at that very step': 0, 'left out': 0, 'another verdict than at the end': 0}
+    for k, r in sorted(rows['stops'].items()):
         b = new.get(k)
         if b is None:
-            wrong.append('%s: only the program that stops has it' % (k,))
             continue
         if r['start'] or b['start']:
             n['left out'] += 1
@@ -234,49 +344,71 @@ def same(old, new, stop, eye):
             continue
         x, y = json.loads(r['raw']), json.loads(b['raw'])
         got = dict(steps_30=float(x['off_steps']), rings_30=float(x['rings_left']), peak_30=float(x['off_n']), grips_30=float(r['grips']), crossed_30=float(r['crossed']), good_30=float(r['good']), good15_30=float(r['good15']))
-        wrong += ['%s: %s noted %s, the run that stops there has %s' % (k, c, b[c], v) for c, v in got.items() if float(b[c]) != v]
+        wrong += ['%s: %s' % (k, w) for w in finite(b, got)] or ['%s: %s noted %s, the run that stops there has %s' % (k, c, b[c], v) for c, v in got.items() if float(b[c]) != v]
         if y['off_steps'] > table.DEADLINE:
             n['went on'] += 1
             n['another verdict than at the end'] += (b['good_30'], b['good15_30']) != (b['good'], b['good15'])
         else:
             n['had ended'] += 1
+            at = y['off_steps'] == table.DEADLINE
+            n['ended at that very step'] += at
             p, q = inner(r), inner(b)
-            wrong += ['%s: %s is %s, not %s, although it ended in time' % (k, c, p.get(c), q.get(c)) for c in sorted(set(p) | set(q)) if p.get(c) != q.get(c)]
-    said.append('against a program that stops at step %d: %d runs: %s' % (table.DEADLINE, len(stop), ', '.join('%s %d' % x for x in n.items())))
-    looks = 0
-    for k, r in sorted(eye.items()):
-        b, mask = new.get(k), k[1].endswith(table.MASK)
+            if at:                                                          # there the program that stops cuts the script off before it can say how far its hand was from the goal
+                p.pop('raw miss', None), q.pop('raw miss', None)
+            wrong += differ(k, p, q, 'in the one that stops', 'although it ended in time')
+    said.append('against a program that stops at step %d: %s' % (table.DEADLINE, ', '.join('%s %d' % x for x in n.items())))
+    wrong += ['the program that stops: no run that went on, or none that had ended'] if not n['went on'] or not n['had ended'] else []
+    looks, n = 0, dict.fromkeys(('not masked', 'masked', 'bib', 'left out', 'ended with an error'), 0)
+    for k, r in sorted(rows['eyes'].items()):
+        b, mask, bib = new.get(k), k[1].endswith(table.MASK), k[0].startswith('bib')
         if b is not None:
-            p, q = inner(r, *SAID), inner(b)
-            wrong += ['%s: %s is %s with the second reading, %s without' % (k, c, p.get(c), q.get(c)) for c in sorted(set(p) | set(q)) if p.get(c) != q.get(c)]
+            wrong += differ(k, inner(r, *SAID), inner(b), 'with the second reading', 'without') + ['%s: %s is %s with the second reading, %s without' % (k, c, r[c], b[c]) for c in (*beside.COLUMNS, 'checked', 'room_mm', 'start', 'crossed_start') if r[c] != b[c]]
         if r['start'] or r['error']:
+            n['left out' if r['start'] else 'ended with an error'] += 1
+            continue
+        x = json.loads(r['raw'])
+        if bib:
+            n['bib'] += 1
+            pairs = [('neck_again', 'neck_n'), ('cloth_again', 'cloth_n'), ('robot_again', 'robot_person_n')]
+            bad = finite(r, [c for c, _ in pairs]) or ['%s is %s, the row has %s' % (c, r[c], x[raw]) for c, raw in pairs if abs(float(r[c]) - float(x[raw])) > TINY]
+            bad += ['the magnet holds: %s, the row has %s' % (r['magnet_again'], x['magnet'])] if int(r['magnet_again']) != int(x['magnet'] == 2) else []
+            wrong += ['%s: %s' % (k, w) for w in bad] + ['%s: the cloth never pressed' % (k,)] * (not float(r['cloth_again']))
+            continue
+        n['masked' if mask else 'not masked'] += 1
+        bad = finite(r, ('looks', 'sees', 'orders', 'due', 'other_places', 'masked_wrong', 'force_wrong_n', 'pull_wrong_n', 'force_most', 'pull_most', 'peak_again'))
+        wrong += ['%s: %s' % (k, w) for w in bad]
+        if bad:
             continue
         looks += int(r['looks'])
-        bad = [c for c in ('other_places', 'masked_wrong') if int(r[c])] + [c for c, most in (('force_wrong_n', 2e-5), ('pull_wrong_n', 2e-5)) if float(r[c]) > most]
-        bad += ['peak_again'] if abs(float(r['peak_again']) - float(json.loads(r['raw'])['off_n'])) > TINY else []
-        bad += ['looks'] if r['looks'] != r['force_looks'] or not int(r['looks']) else []
+        bad = [c for c in ('other_places', 'masked_wrong') if int(r[c])] + [c for c in ('force_wrong_n', 'pull_wrong_n') if float(r[c]) > 2e-5]
+        bad += ['peak_again'] if abs(float(r['peak_again']) - float(x['off_n'])) > TINY else []
+        bad += ['looks'] if not int(r['looks']) == int(r['due']) == int(r['force_looks']) or not int(r['looks']) else []
+        bad += ['orders'] if int(r['orders']) != x['off_steps'] or int(r['sees']) - int(r['orders']) not in (0, 1) else []      # one more look of the senses when it ends because the arm is out
         bad += ['force_read'] if mask and float(r['force_read']) else []
         bad += ['nothing to see: the cloth never pressed or the hand never pulled'] if not float(r['force_most']) or not float(r['pull_most']) else []
         wrong += ['%s: %s %s' % (k, c, r.get(c)) for c in bad]
-    said.append('read a second time: %d runs (%d masked), %d looks of a network' % (len(eye), sum(k[1].endswith(table.MASK) for k in eye), looks))
+    said.append('read a second time: %s; %d looks of a network' % (', '.join('%s %d' % x for x in n.items()), looks))
+    wrong += ['the second reading: no run of ' + w for w in ('not masked', 'masked', 'bib') if not n[w] and any(k[0].startswith('bib') == (w == 'bib') for k in expected('eyes', check))]
     return said, wrong
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('do', choices=('run', 'same'))
-    a.add_argument('--how', choices=('stops', 'eyes'))
-    a.add_argument('--part', choices=[p for p in table.PARTS if p.startswith('sleeve off')])
+    a.add_argument('--how', choices=('stops', 'plain', 'eyes'))
+    a.add_argument('--part', choices=table.PARTS)
     a.add_argument('--methods')
     a.add_argument('--people')
     a.add_argument('--workers', type=int, default=1)
     a.add_argument('--out')
-    for k in ('old', 'new', 'stops', 'eyes'):
+    a.add_argument('--commit', help='same: that of the version that is checked, 40 letters')
+    for k in WANT:
         a.add_argument('--' + k, nargs='*')
     a = a.parse_args()
     try:
         if a.do == 'same':
-            said, wrong = same(*(rows_of(x) for x in (a.old, a.new, a.stops, a.eyes)))
+            run.need(a.commit and len(a.commit) == 40, '--commit, 40 letters')
+            said, wrong = same({k: rows_of(getattr(a, k)) for k in WANT}, a.commit)
             print('\n'.join([*said, *wrong[:60], 'WRONG: %d' % len(wrong) if wrong else 'ALL THE SAME']))
             return int(bool(wrong))
         run.need(a.how and a.part and a.out, '--how, --part and --out')

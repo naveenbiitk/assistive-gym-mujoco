@@ -15,6 +15,7 @@ from typing import Optional
 import mujoco
 import numpy as np
 
+from assistive_mujoco.closed import ask
 from assistive_mujoco.core import contact, scene
 from assistive_mujoco.core.sim import SimulationUnstable, Simulator
 from assistive_mujoco.core.transforms import quat_from_euler
@@ -100,6 +101,7 @@ class Person:
 
 def person(seed: int) -> Person:
     """The person of this seed: the poses take turns, everything else is drawn."""
+    ask(seed)
     rng = np.random.default_rng([321, seed])
     name = list(POSES)[seed % len(POSES)]
     roll, angles = POSES[name]

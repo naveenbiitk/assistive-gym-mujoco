@@ -373,7 +373,7 @@ class Guard:
         self.own_seen = False
         self.start, self.model, self.place, self.room, self.times, self.letter, self.why, self.lacks, self.ill, self.how, self.dressed = '', '', '', '', 1.0, '', '', '', '', [], False
         self.items, self.later, self.shared, self.person, self.u, self.grips = [], [], 0, None, None, 0
-        self.body_of, self.prep = {}, {}
+        self.body_of, self.prep, self.gives = {}, {}, None
 
     def begin(self, job, place, letter):
         """The next run, of the method with this letter."""
@@ -391,7 +391,7 @@ class Guard:
         from tools.sleeve_off.room import Gaps
         gaps = Gaps(u)
         held, now = gaps.at({}), gaps.now()
-        self.room = ' '.join('%.1f' % (1000 * x) for x in held)
+        self.room = ' '.join('%r' % (1000 * float(x)) for x in held)           # where the arm is held; where it is stands in the raw measurements (start_mm). Nothing that a rule asks is rounded
         chair, trunk = min(held[0], now[0]), min(held[1], *now[1:])
         moves = (getattr(u, 'moves_to', None) or getattr(u, 'asked_move', None)) if self.task == 'sleeve on' else None
         if moves:
@@ -443,7 +443,8 @@ class Guard:
         ends, middle = {'top' if k < sleeve.N_AROUND else 'cuff' for k in points}, points[len(points) // 2]
         end = ends.pop() if len(ends) == 1 else 'top'
         took, far = (end, len(points), fits(m, self.body)), float(np.linalg.norm(sleeve.positions()[middle] - gripper))
-        again = lambda every=None: grip_items(self.task, m, d, m.body(sleeve.n('hand2')).id, took) + reach_items(self.letter, end, len(points), far)      # noqa: E731
+        fingers = self.fingers(sleeve, points, gripper) if self.gives is not None else []
+        again = lambda every=None: grip_items(self.task, m, d, m.body(sleeve.n('hand2')).id, took) + reach_items(self.letter, end, len(points), far) + fingers      # noqa: E731
         items = again()
         self.how.append('%s, %d of %d points, %s N, %.0f mm' % (end, len(points), items[0][2], items[2][2], 1000 * far))
         if self.then:
@@ -453,6 +454,74 @@ class Guard:
         self.later += later
         if bad:
             raise Mismatch(said(bad))
+
+    def fingers(self, sleeve, points, gripper):
+        """The controller that gives way: its fingers are 7 cm below and 4 cm beside the hand, along the forearm as it is told. Is the point it takes the nearest one of the cuff, and within 5 cm of there? Worked out here once more."""
+        from tools.classic.sleeves import error_of
+        u = self.u
+        elbow, wrist = (u.sim.data.xpos[i] + error_of(self.person) for i in (u.elbow_id, u.wrist_id))
+        at = gripper - [0, 0, 0.07] - 0.04 * (wrist - elbow) / np.linalg.norm(wrist - elbow)
+        P, n = sleeve.positions(), sleeve.N_AROUND
+        ring = np.linalg.norm(P[-n:] - at, axis=1)
+        middle = points[len(points) // 2] - (len(P) - n)
+        near = float(np.linalg.norm(P[points[len(points) // 2]] - at))
+        return [('gives way: takes the nearest point of the cuff', int(ring.argmin()), middle, middle == int(ring.argmin())), ('gives way: from between its fingers to the cuff, m', '<= 0.05', round(near, 4), near <= 0.05)]
+
+    def gave_way(self):
+        """After a run of the controller that gives way: what it really did, against the plan's numbers. ``self.gives``: seen in its own calls (install)."""
+        s, want = self.gives, table.YIELDING
+        add, out = lambda item, w, f, ok=None: out.append((item, w, f, bool(w == f if ok is None else ok))), []                                      # noqa: E731
+        add('gives way: the numbers it was called with', ('gives way', want), (s['method'], {k: s['numbers'].get(k) for k in want}))
+        add('gives way: ways it went', 2, len(s['ways']))
+        for (name, speed, soft, most), w in zip((('reach', 0.12, None, 150), ('pull', want['speed'], tuple(want[k] for k in ('stiff', 'slow', 'dead')), int(want['steps']))), s['ways']):
+            add('gives way: speed of the %s, m/s' % name, speed, w['speed'])
+            add('gives way: how soft the hand is in the %s' % name, soft, w['soft'])
+            add('gives way: slow-down rule in the %s, m' % name, want['damper'], w['damper'])
+            add('gives way: steps of the %s, at most, and fewer only at the end of the way' % name, most, w['steps'], w['steps'] == most or w['steps'] < most and w['done'])
+            add('gives way: orders of the %s that went through the slow-down rule' % name, w['steps'], w['slowed'])
+        return out
+
+    def gave(self):
+        """Adds that to the settings record."""
+        more = self.gave_way()
+        self.items = self.items + more
+        bad, later = judge(more, self.allow_waiting)
+        self.later += later
+        if bad:
+            raise Mismatch(said(bad))
+
+    def watch_the_one_that_gives_way(self):
+        from tools.classic import hands, sleeves
+        pull, damped, order = sleeves.pull_off, hands.damped, sleeves.Lines.action
+
+        def pulls(u, t, go, person, v, method):
+            if self.letter != 'Y':
+                return pull(u, t, go, person, v, method)
+            self.gives = dict(numbers=dict(v), method=method, ways=[], at={})
+
+            def steps(action):
+                self.gives['ways'][-1]['steps'] += 1
+                go(action)
+            out = pull(u, t, steps, person, v, method)
+            self.gave()
+            return out
+
+        def action(s, points, force):
+            g = self.gives
+            if g is not None and id(s) not in g['at']:
+                g['at'][id(s)] = s
+                soft = None if isinstance(s.soft, hands.Stiff) else tuple(float(getattr(s.soft, k)) for k in ('stiff', 'slow', 'dead'))
+                g['ways'].append(dict(speed=round(s.step / table.CONTROL, 9), soft=soft, damper=s.hand.slow, steps=0, slowed=0, done=False))
+            out = order(s, points, force)
+            if g is not None:
+                g['ways'][-1]['done'] = s.done
+            return out
+
+        def slowed(u, act, J, slow):
+            if self.gives is not None and self.gives['ways'] and slow == table.YIELDING['damper']:
+                self.gives['ways'][-1]['slowed'] += 1
+            return damped(u, act, J, slow)
+        sleeves.pull_off, hands.damped, sleeves.Lines.action = pulls, slowed, action
 
     @staticmethod
     def same_error(want, found):
@@ -499,6 +568,7 @@ class Guard:
                 self.same_error(want, s.wrong)
                 self.own_seen = True
             sleeves.Arm.__init__ = carries
+            self.watch_the_one_that_gives_way()
             ready, begins, hold = off.ready, TwoGripSleeve.begins, TwoGripSleeve.hold
 
             def then(u, arm, person, row, *a, **k):
@@ -514,7 +584,7 @@ class Guard:
                 wrong = u.told_wrong
                 if wrong is None and self.simple:                          # real sizes: the scene tells nothing, the simple controller has the 2 cm by itself; ``carries`` holds it to this
                     wrong = self.own = sleeves.error_of(self.person)
-                self.why = self.lacks or self.why
+                self.why = ', '.join(dict.fromkeys(x for w in (self.lacks, self.why) for x in w.split(', ') if x))      # by where the arm is and by where it is held, every reason once
                 self.look(s.sim, u.gender, wrong, None, u.EVERY_PHYSICS_STEP, u)
 
             def held(s, points, gripper):

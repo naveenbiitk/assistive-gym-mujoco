@@ -12,10 +12,12 @@ WRONG, SEES = 0.02, 0.01                                                  # m: t
 BLOCKS = {'rehearsal': (446000, 446029), 'final': (876000, 876299)}       # the planned people
 USED = ((446030, 446129), (604000, 604059), (611000, 611059), (612000, 612059))      # for checks only
 CHECK_MOST = 40                                                           # people a part in a check: the plan's section 6 asks for 40
-LOCKED = ((500000, 500299), (620000, 620299), (876000, 876299))
+LOCKED = ((500000, 500299), (620000, 620299), (876000, 876299))            # every scene refuses them too: assistive_mujoco/closed.py
+RINGS = 9                                                                 # of the sleeve, as they are counted
 DEADLINE = 300                                                            # steps of the removal (0.1 s each), N2: what a run had reached by then is written down, and it goes on (beside.py)
 MASK, FORCE_AT = '@no force', 62                                          # N3: behind a policy's name, and where in what it reads the cloth's force on the person stands
 GO_AHEAD = '~/research/data/paper1-next/go-ahead.json'                         # written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
+EVIDENCE = {'rehearsal': ('Clearance',), 'final': ('Clearance', 'Rehearsal')}      # what Codex has read for each stage; its approval names the SHA-256 of each file (go_ahead.py)
 SENTENCES = {'rehearsal': 'All checks of the next experiments passed. Approved for the 30-person rehearsal.', 'final': 'All checks of the next experiments passed. Approved for the final runs.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.

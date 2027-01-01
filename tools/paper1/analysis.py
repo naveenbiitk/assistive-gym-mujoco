@@ -15,6 +15,7 @@ import csv
 import json
 import math
 import os
+import statistics
 
 from tools.compare import analysis, plan as fixed
 from tools.paper1 import beside, check, run, table
@@ -73,12 +74,12 @@ def questions(kept):
     return {k: (x, y, p[k], analysis.word(p[k], x, y)) for k, (x, y) in at.items()}
 
 
-WHY = ('good', 'error', 'through the arm', 'never held', 'done, but over 10 N', 'not done, over 10 N', 'not done, within 10 N')
+WHY = ('good', 'error', 'through the arm', 'never held', 'done, but over the limit', 'not done, over the limit', 'not done, within the limit')
 
 
-def why(r, at='good'):
-    """The one reason why a run is no success at 10 N; at its end, or (``at='good_30'``) after 300 steps."""
-    if int(r[at]):
+def why(r, at='good', most=10.0):
+    """The one reason why a run is no success at this limit (N); at its end, or (``at='good_30'``) after 300 steps."""
+    if int(r[dict(zip(table.LIMITS, both(at)))[most]]):
         return WHY[0]
     sleeve = r['part'].startswith('sleeve')
     if at == 'good_30' and r['steps_30']:                                  # what came later does not count, a crash neither
@@ -92,22 +93,27 @@ def why(r, at='good'):
         return WHY[2]
     if sleeve and not grips:
         return WHY[3]
-    return WHY[4] if done else WHY[5] if peak > 10 else WHY[6]
+    return WHY[4] if done else WHY[5] if peak > most else WHY[6]
 
 
 def second_30(r):
     """What is wrong with a row's note of the 300th step, from the row itself."""
+    went = int(r['steps_done'] or 0)
     if r['start'] or not r['steps_30']:
-        return [] if (r['start'] or r['error']) and r['good_30'] == r['good15_30'] == '0' and not r['steps_30'] else ['no note of step %d' % table.DEADLINE]
-    num = {k: float(r[k]) for k in ('steps_30', 'rings_30', 'peak_30', 'grips_30', 'crossed_30')}
-    out = ['%s is %s, by the note %d' % (k, r[k], v) for k, v in ((k, beside.good(num['rings_30'], num['peak_30'], num['grips_30'], num['crossed_30'], most)) for k, most in zip(both('good_30'), table.LIMITS)) if r[k] != str(v)]
+        out = [] if (r['start'] or r['error']) and r['good_30'] == r['good15_30'] == '0' and not any(r[k] for k in beside.NOTE) else ['no note of step %d' % table.DEADLINE]
+        return out + (['the removal made %d steps' % went] if went and (r['start'] or went >= table.DEADLINE) else [])      # an error before step 300 has no note and is no success; nobody who was left out has made a step
+    num = {k: float(r[k]) for k in beside.NOTE}
+    out = ['%s is %s, which cannot be' % (k, r[k]) for k in beside.impossible(num)]
+    out += ['after %d steps there is a note of step %d' % (went, num['steps_30'])] if num['steps_30'] != min(went, table.DEADLINE) else []
+    out += ['%s passages in the note, %s before the removal began' % (r['crossed_30'], r['crossed_start'])] if num['crossed_30'] < float(r['crossed_start'] or 0) else []
+    out += ['%s is %s, by the note %d' % (k, r[k], v) for k, v in ((k, beside.good(num['rings_30'], num['peak_30'], num['grips_30'], num['crossed_30'], most)) for k, most in zip(both('good_30'), table.LIMITS)) if r[k] != str(v)]
     if num['steps_30'] > table.DEADLINE or r['error'] and num['steps_30'] != table.DEADLINE:
         out.append('a note of step %d' % num['steps_30'])
     if r['error']:
         return out
     x = json.loads(r['raw'])
     end = dict(steps_30=float(x['off_steps']), rings_30=float(x['rings_left']), peak_30=float(x['off_n']), grips_30=float(r['grips'] or 0), crossed_30=float(r['crossed']))
-    if end['steps_30'] <= table.DEADLINE and num != end or end['steps_30'] > table.DEADLINE and num['steps_30'] != table.DEADLINE or any(num[k] > end[k] for k in ('steps_30', 'peak_30', 'grips_30', 'crossed_30')):
+    if end['steps_30'] != went or end['steps_30'] <= table.DEADLINE and num != end or end['steps_30'] > table.DEADLINE and num['steps_30'] != table.DEADLINE or any(num[k] > end[k] for k in ('steps_30', 'peak_30', 'grips_30', 'crossed_30')):
         out.append('the note %s does not belong to the end %s' % (num, end))
     return out
 
@@ -115,10 +121,12 @@ def second_30(r):
 def force_read(r):
     """What is wrong with what a policy read at the place of the cloth's force."""
     if r['letter'] not in 'PM':
-        return ['a method that is no network has looked'] if r['force_looks'] else []
-    if r['start'] or r['error']:
-        return []
-    bad = not r['force_looks'] or int(r['force_other']) or r['letter'] == 'M' and float(r['force_read']) or r['letter'] == 'P' and float(r['force_read']) > float(r['force_there']) + 1e-5
+        return ['a method that is no network has looked'] if any(r[k] for k in ('force_looks', 'force_read', 'force_there', 'force_other')) else []
+    if r['start'] or r['error'] and not r['force_looks']:
+        return ['a network has looked for somebody who was left out'] if r['force_looks'] else []
+    looks, went = int(r['force_looks'] or 0), int(r['steps_done'] or 0)
+    read, there = float(r['force_read'] or 'nan'), float(r['force_there'] or 'nan')
+    bad = not 1 <= looks <= went + bool(r['error']) or int(r['force_other']) or not (math.isfinite(read) and math.isfinite(there)) or there < 0 or read < 0 or r['letter'] == 'M' and read or r['letter'] == 'P' and read > there + 1e-5
     return ['it read %s N at most, there were %s N, %s looks, %s of them wrong' % (r['force_read'], r['force_there'], r['force_looks'], r['force_other'])] if bad else []
 
 
@@ -163,10 +171,32 @@ def switched(part):
         os.environ.update(before)
 
 
+EMPTY = ('steps', 'peak_n', 'cloth_n', 'robot_n', 'up', 'crossed_30', 'rings_30', 'peak_30', 'grips_30', 'steps_30', 'steps_done', 'force_looks', 'grips_how', 'never_held')      # of somebody who was left out: no method has run
+
+
+def hold(r):
+    """What the columns about the hand's grips say against each other (sleeve off)."""
+    n, how = int(r['grips'] or 0), [x for x in r['grips_how'].split('; ') if x]
+    out = ['%d grips, %d records of a grip' % (n, len(how))] if len(how) != n else []
+    return out + (['the hand %s, but never_held is %r' % ('never held the sleeve' if not n else 'held the sleeve', r['never_held'])] if not r['error'] and not r['start'] and bool(r['never_held']) != (n == 0) else [])
+
+
+def begun(r):
+    """Every run that reached its start has the checksums of it and its settings; only an error may come before."""
+    have = [bool(r['start_sum']), bool(r['model_sum']), int(r['checked'] or 0) > 0]
+    return [] if all(have) or not any(have) and r['error'] and not r['steps_done'] else ['start checksum, model checksum, settings read: %s' % have]
+
+
+def reasons(r, x):
+    """Why this start is not the plan's (sleeve off), from the raw measurements: by where the arm is, then by where it is held. As the runner has it (check.py, Guard)."""
+    from tools.sleeve_off import room
+    held = ['no room to the ' + k for k, v in zip(('chair', 'trunk'), r['room_mm'].split()) if not float(v) >= 1000 * table.ROOM[k]]
+    return list(dict.fromkeys([*room.faults(x), *held]))
+
+
 def odd(part, r):
     """What in this row contradicts the plan or the row's own raw measurements; empty if nothing does."""
     from tools.compare import sizes
-    from tools.sleeve_off import room
     (task, body), sleeve = table.split(part), part.startswith('sleeve')
     x, num = json.loads(r['raw'] or '{}'), lambda v: None if v in ('', None) else float(v)
     out = ['%s is %s' % (k, r[k]) for k, want in (('body', body_of(part)), ('sizes', body), ('step', table.switches(part)['ASSISTIVE_STEP']), ('more', '')) if r[k] != want]
@@ -179,22 +209,23 @@ def odd(part, r):
     if r['gender'] or not r['error']:                                      # the measured body of this person, once more from the tables; the arm that was simulated against it
         want = sizes.about(int(r['person']), r['gender']) if body == 'real' else {}
         out += ['%s is %s, the tables say %s' % (k, r[k], want.get(k, '')) for k in ('percentile', 'arm_cm', 'waist_cm') if num(r[k]) != num(want.get(k, ''))]
-        if task == 'sleeve off':
-            out += second_30(r) + force_read(r)
         if sleeve and (not r['arm_mm'] or body == 'real' and not sizes.fits(r)):
             out.append('the arm is %s mm thick' % r['arm_mm'])
     if task == 'sleeve off' and x and not r['error']:
         out += ['%s is %s, measured %s' % (k, r[k], x.get(k)) for k in ('prep_n', 'prep_last_n') if num(r[k]) != num(x.get(k))]
+    out += begun(r) + (second_30(r) + force_read(r) + hold(r) if task == 'sleeve off' else [])
     if r['start']:
-        rules = room.faults(x) if task == 'sleeve off' and x else None
-        if not sleeve or int(r['good']) or int(r['good15']) or r['error'] or not set(r['start'].split(', ')) <= {'no room to the chair', 'no room to the trunk', *(rules or ())} or rules is not None and ', '.join(rules) != r['start'] or task == 'sleeve off' and rules is None:
+        rules = reasons(r, x) if task == 'sleeve off' and x and r['room_mm'] else None
+        if not rules or int(r['good']) or int(r['good15']) or r['error'] or ', '.join(rules) != r['start']:
             out.append('left out for %r, by the plan %s' % (r['start'], rules))
-        return out
-    if task == 'sleeve off' and not r['error'] and room.faults(x):
-        out.append('not left out, but the start has: ' + ', '.join(room.faults(x)))
-    if sleeve and r['room_mm'] and any(float(v) < 1000 * table.ROOM[k] for k, v in zip(('chair', 'trunk'), r['room_mm'].split())):
-        out.append('not left out, with %s mm of room' % r['room_mm'])
+        return out + ['left out, but %s is %s' % (k, r[k]) for k in EMPTY if r[k] not in ('', '0')]
+    if task == 'sleeve off' and r['start_sum'] and x and not r['error'] and reasons(r, x):
+        out.append('not left out, but the start has: ' + ', '.join(reasons(r, x)))
+    if sleeve and not r['error'] and not r['room_mm']:
+        out.append('nobody has measured the room')
     peak, cloth, robot = (num(r[k]) for k in ('peak_n', 'cloth_n', 'robot_n'))
+    if any(v is not None and not (math.isfinite(v) and v >= 0) for v in (peak, cloth, robot)):
+        return [*out, 'forces %s, %s, %s N' % (peak, cloth, robot)]
     if None in (peak, cloth, robot):
         return out + ([] if r['error'] else ['no force'])
     if (not max(cloth, robot) - 1e-6 <= peak <= cloth + robot + 1e-6) if sleeve else peak != cloth:      # in the sleeve tasks both together; in the others the cloth alone, the robot may press more
@@ -205,6 +236,20 @@ def odd(part, r):
     if sleeve and str(x.get('crossed', r['crossed'])) != r['crossed']:
         out.append('crossed is %s, measured %s' % (r['crossed'], x['crossed']))
     return out
+
+
+READ = ('step, s', 'cloth', 'cloth: points', 'cloth: kg per m2', 'cloth: friction on the person', 'contact: stiffness inside, times the plan\'s, middle', 'contact: a point presses once', 'wrist: left, m round', 'error of the body\'s place, m', 'force read at every physics step')
+
+
+def settings(part, rows, records):
+    """Was everything read before every run? All runs of a part that reached their start have the same list of settings, and it has at least those of ``READ``; the hand's grips and what the controller that gives way did come on top."""
+    lists = {}
+    for r, x in zip(rows, records):
+        if r['start_sum']:
+            lists.setdefault(tuple(i[0] for i in x['items'] if not i[0].startswith(('grip', 'gives way'))), []).append(run.key_of(r))
+        if r['letter'] == 'Y' and not r['error'] and not r['start']:
+            run.need(any(i[0].startswith('gives way: orders of the pull') for i in x['items']), '%s: nobody saw what the controller that gives way did: %s' % (part, run.key_of(r)))
+    run.need(len(lists) == 1 and set(READ) <= set(next(iter(lists))), '%s: not the same settings were read before every run, or some are missing: %s' % (part, sorted((len(k), len(v), v[0]) for k, v in lists.items())))
 
 
 def load(stage, folder, commit):
@@ -229,7 +274,13 @@ def load(stage, folder, commit):
         run.need(len(keys) == len(set(keys)), part + ': rows twice')
         run.need(set(keys) == set(jobs), '%s: %d rows missing, %d not planned' % (part, len(set(jobs) - set(keys)), len(set(keys) - set(jobs))))
         run.need({r['commit'] for r in R} == {commit}, part + ': rows of another commit')
-        run.records(path, R)
+        of = {}
+        for n in notes:
+            lo, hi = map(int, n['people'].split('-'))
+            for p in range(lo, hi + 1):
+                of.setdefault(str(p), set()).add(n['machine'])
+        run.need(all(of.get(r['person']) == {r['machine']} for r in R), part + ': a row of another machine than its note says, or a person on two')
+        settings(part, R, [json.loads(x) for x in run.records(path, R)])
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         with switched(part):
             for r in R:
@@ -299,7 +350,7 @@ def report(stage, rows, commit):
         for m, people in sorted(on.items()) if len(on) > 1 else ():
             G = analysis.join(analysis.persons([r for r in R if r['person'] in people], 'good'), S['together'])
             out += ['  - only %s, 10 N, against our script: %s' % (m, '; '.join('%s %s' % (NAMES[k], points(G, next(x for x in (*S['together'], *S['methods']) if x.startswith(NAMES[k] + ', ') or x == table.METHODS[table.split(part)][k][0]), S['against'])) for k in table.METHODS[table.split(part)] if k != 'S'))]
-    return '\n'.join(out + asked(kept)) + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
+    return '\n'.join(out + asked(kept, stage == 'final')) + '\n\nThe intervals of the differences are those of the plan (normal, over people); near 100 points they can reach beyond 100.\n'
 
 
 # Section 5 of the plan: which word is the expected one, and what the paper then says, what it says the other way round, and what it says otherwise.
@@ -312,12 +363,14 @@ SAYS = {
 
 
 def sentence(name, word, full=None, has=None):
-    """What the plan lets the paper say. ``full``: N2, PPO minus script at each method's own end, points; ``has``: N4, how often the controller that gives way is good, %."""
+    """What the plan lets the paper say. ``full``: N2, PPO minus script at each method's own end, points; ``has``: N4, how often the controller that gives way is good, %. Without that number their sentences cannot be said."""
     want, yes, other_way, else_ = SAYS[name]
+    if name == 'N2' and full is None or name == 'N4' and has is None:
+        raise ValueError('%s needs the number that its sentence depends on' % name)
     if word == want:
-        return yes if has is None or has >= table.CREDIBLE else 'The baseline is still weak: no claim that the script beats a controller that can do the task.'
+        return yes if name != 'N4' or has >= table.CREDIBLE else 'The baseline is still weak: no claim that the script beats a controller that can do the task.'
     if word == dict(better='worse', worse='better')[want]:
-        return other_way if full is None or full < 0 else 'PPO is ahead at step 300 and the script is not ahead at the end: the sentence about the time allowed may not be used.'
+        return other_way if name != 'N2' or full < 0 else 'PPO is ahead at step 300 and the script is not ahead at the end: the sentence about the time allowed may not be used.'
     return else_
 
 
@@ -325,24 +378,34 @@ def line(x):
     return '%+.1f [%+.1f, %+.1f]' % (x['points'], x['low'], x['high'])
 
 
-def asked(kept):
-    """The four questions with their words, and what the plan puts beside them."""
-    Q, rate = questions(kept), lambda part, k, at: 100 * sum(int(r[at]) for r in kept[part] if r['letter'] == k) / max(1, sum(r['letter'] == k for r in kept[part]))      # noqa: E731
+def middle(values):
+    """The median, or a word if nothing was measured."""
+    return '%.2f' % statistics.median(values) if values else 'not measured'
+
+
+def asked(kept, tells=True):
+    """The four questions with their words, and what the plan puts beside them. ``tells``: with the words and sentences; a rehearsal works them out and keeps them to itself."""
+    Q = questions(kept)
     other = {'usual': 'real', 'real': 'usual'}
     out = ['', '## The four questions', '', 'Points at 10 N decide; p by Holm for four. "At step 300": after the first 30 s of the removal.', '', '| | Part | Difference | scored | points at 10 N | people better / worse | p | p after Holm | points at 15 N | |', '|---' * 10 + '|']
     for name, part, a, b, at in table.QUESTIONS:
         x, y, p, word = Q[name]
-        out.append('| %s | %s | %s minus %s | %s | %s | %d / %d | %.2g | %.2g | %s | **%s** |' % (name, part, NAMES[a], NAMES[b], 'at step 300' if at == 'good_30' else 'at its own end', line(x), x['better'], x['worse'], x['p'], p, line(y), word))
-    out += ['', '### What the paper then says (section 5 of the plan)', '']
+        out.append('| %s | %s | %s minus %s | %s | %s | %d / %d | %.2g | %.2g | %s | **%s** |' % (name, part, NAMES[a], NAMES[b], 'at step 300' if at == 'good_30' else 'at its own end', line(x), x['better'], x['worse'], x['p'], p, line(y), word if tells else 'not shown'))
+    out += ['', '### What the paper then says (section 5 of the plan)', ''] + ([] if tells else ['The words and the sentences were worked out and are not shown: a rehearsal decides nothing.'])
     for name, part, a, b, at in table.QUESTIONS:
         word, full, has = Q[name][3], None, None
         if at == 'good_30':
             full = differences(kept[part], part, a, b, 'good')
         if b == 'Y':
-            has = rate(part, 'Y', 'good')
-        out.append('- %s, **%s**: %s%s%s' % (name, word, sentence(name, word, full and full[0]['points'], has),
+            some = [int(r['good']) for r in kept[part] if r['letter'] == 'Y']
+            has = 100 * sum(some) / len(some)
+        said = sentence(name, word, full and full[0]['points'], has)
+        if not tells:
+            continue
+        out.append('- %s, **%s**, %s at 10 N, %s at 15 N: %s%s%s%s' % (name, word, line(Q[name][0]), line(Q[name][1]), said,
                                             ' At each method\'s own end: %s at 10 N, %s at 15 N.' % (line(full[0]), line(full[1])) if full else '',
-                                            '' if has is None else ' The controller that gives way is good in %.0f %% at 10 N (the plan asks for at least %d %%).' % (has, table.CREDIBLE)))
+                                            '' if has is None else ' The controller that gives way is good in %.2f %% at 10 N, %d of %d (the plan asks for at least %d %%).' % (has, sum(some), len(some), table.CREDIBLE),
+                                            ' Which limit the failed runs broke, head and neck among them, stands under "The bib" below.' if name == 'N1' else ''))
     out += ['', '### The same on the other body, no verdict', '']
     for name, part, a, b, at in table.QUESTIONS:
         task, body = table.split(part)
@@ -356,34 +419,37 @@ def asked(kept):
             for m in (*some, None) if len(some) > 1 else some:
                 R = [r for r in kept[part] if r['letter'] == k and m in (None, r['method'])]
                 out.append('| %s, %s | %s |' % (part, name_of(part, k) if m is None else m.replace('|', ', '), ' | '.join(cell(R, lambda r, c=c: r[c]) for c in (*both('good_30'), *both('good')))))
-    out += ['', '### Every training by itself, 10 N, no verdict', '']
+    out += ['', '### Every training by itself, 10 N and 15 N, no verdict', '']
     for part in off:
         T = table.METHODS[table.split(part)]
-        at = {c: analysis.persons(kept[part], c) for c in ('good_30', 'good')}
+        at = {c: analysis.persons(kept[part], c) for c in (*both('good_30'), *both('good'))}
+        two = lambda c, p, m: '%s, %s' % tuple(line(analysis.pair(at[x], p, m)) for x in both(c))      # noqa: E731
         for p, m in zip(T['P'], T['M']):
-            out.append('- %s, %s: minus our script after 30 s %s; minus itself without the force %s' % (part, p.replace('|', ', '), line(analysis.pair(at['good_30'], p, T['S'][0])), line(analysis.pair(at['good'], p, m))))
-    out += ['', '### Every robot by itself, 10 N, no verdict', '']
+            out.append('- %s, %s: minus our script after 30 s %s; minus itself without the force %s' % (part, p.replace('|', ', '), two('good_30', p, T['S'][0]), two('good', p, m)))
+    out += ['', '### Every robot by itself, 10 N and 15 N, no verdict', '']
     for name, part, a, b, at in table.QUESTIONS:
         for there in off if part.startswith('sleeve off') else ():
             robots = sorted({r['robot'] for r in kept[there]})
-            out.append('- %s, %s, %s minus %s: %s' % (name, there, NAMES[a], NAMES[b], '; '.join('%s (%d people) %s' % (o, len({r['person'] for r in kept[there] if r['robot'] == o}), line(differences(kept[there], there, a, b, at, lambda r, o=o: r['robot'] == o)[0])) for o in robots)))
-    out += ['', '### Why runs were no success at 10 N', '', '| Part, method | %s |' % ' | '.join(WHY), '|---' * (1 + len(WHY)) + '|']
-    for part, at in [(p, c) for p in table.PARTS for c in (('good_30', 'good') if p in off else ('good',))]:
-        for k in table.METHODS[table.split(part)]:
-            found = [why(r, at) for r in kept[part] if r['letter'] == k]
-            out.append('| %s%s, %s | %s |' % (part, ', after 30 s' if at == 'good_30' else '', NAMES[k], ' | '.join(str(found.count(w)) for w in WHY)))
+            out.append('- %s, %s, %s minus %s: %s' % (name, there, NAMES[a], NAMES[b], '; '.join('%s (%d people) %s' % (o, len({r['person'] for r in kept[there] if r['robot'] == o}), '%s, %s' % tuple(map(line, differences(kept[there], there, a, b, at, lambda r, o=o: r['robot'] == o)))) for o in robots)))
+    for most in table.LIMITS:
+        out += ['', '### Why runs were no success at %.0f N' % most, '', '| Part, method | %s |' % ' | '.join(WHY), '|---' * (1 + len(WHY)) + '|']
+        for part, at in [(p, c) for p in table.PARTS for c in (('good_30', 'good') if p in off else ('good',))]:
+            for k in table.METHODS[table.split(part)]:
+                found = [why(r, at, most) for r in kept[part] if r['letter'] == k]
+                out.append('| %s%s, %s | %s |' % (part, ', after 30 s' if at == 'good_30' else '', NAMES[k], ' | '.join(str(found.count(w)) for w in WHY)))
     out += ['', '### The bib: which limit a failed run broke, and the force on head and neck together (with the tabs)', '']
     for part in (p for p in table.PARTS if p.startswith('bib')):
         for k in table.METHODS[table.split(part)]:
             R = [r for r in kept[part] if r['letter'] == k]
             X = [json.loads(r['raw']) for r in R if not r['error']]
-            bad = [json.loads(r['raw']) for r in R if not r['error'] and not int(r['good'])]
             v = lambda x, c: float(x[c])                                    # noqa: E731
-            broke = (('head and neck over 2 N', lambda x: v(x, 'neck_n') > 2), ('cloth over 10 N', lambda x: v(x, 'cloth_n') > 10), ('chest covered less than 90 %', lambda x: v(x, 'cover_min') < 0.9), ('face', lambda x: v(x, 'face_max') > 0.02),
+            broke = (('head and neck over 2 N', lambda x: v(x, 'neck_n') > 2), ('cloth over the limit', lambda x: v(x, 'cloth_n') > most), ('chest covered less than 90 %', lambda x: v(x, 'cover_min') < 0.9), ('face', lambda x: v(x, 'face_max') > 0.02),
                      ('a robot on the person, the chair or the other robot', lambda x: max(v(x, 'robot_person_n'), v(x, 'robots_n')) > 1 or v(x, 'robot_chair_n') > 5))
-            neck = sorted(v(x, 'neck_n') for x in X) or [0.0]
-            out.append('- %s, %s: %d failed of %d; %s; ended with an error %d. Head and neck: middle %.2f N, most %.2f N. Magnet shut at the end: %d of %d (it does not count for "good")' % (
-                part, NAMES[k], len(R) - sum(int(r['good']) for r in R), len(R), ', '.join('%s %d' % (w, sum(map(f, bad))) for w, f in broke), sum(bool(r['error']) for r in R), neck[len(neck) // 2], neck[-1], sum(v(x, 'magnet') == 2 for x in X), len(X)))
+            for most, at in zip(table.LIMITS, both('good')):
+                bad = [json.loads(r['raw']) for r in R if not r['error'] and not int(r[at])]
+                out.append('- %s, %s, %.0f N: %d failed of %d; %s; ended with an error %d' % (part, NAMES[k], most, len(R) - sum(int(r[at]) for r in R), len(R), ', '.join('%s %d' % (w, sum(map(f, bad))) for w, f in broke), sum(bool(r['error']) for r in R)))
+            neck = [v(x, 'neck_n') for x in X]
+            out.append('- %s, %s, head and neck: median %s N, most %s N, measured in %d runs. Magnet shut at the end: %d of %d (it does not count for "good")' % (part, NAMES[k], middle(neck), '%.2f' % max(neck) if neck else 'not measured', len(neck), sum(v(x, 'magnet') == 2 for x in X), len(X)))
     return out
 
 

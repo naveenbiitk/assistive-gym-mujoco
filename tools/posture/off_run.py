@@ -12,11 +12,12 @@ import os
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 
+from assistive_mujoco import closed                                                                     # noqa: E402
 from tools.dressing_path.run import ROBOTS                                                               # noqa: E402
 
 FIELDS = ('person', 'robot', 'arm', 'way', 'good', 'good15', 'start', 'rings_left', 'off_n', 'off_cloth_n', 'off_robot_n', 'grip_n', 'link_n', 'touch', 'down_n', 'reach_n', 'pull_n', 'before_n', 'off_steps', 'miss',
           'asked', 'asked_grip', 'found', 'room', 'room_grip', 'looked', 'plan_s', 'asked2', 'asked_grip2', 'found2', 'room2', 'room_grip2', 'looked2', 'plan_s2', 'air', 'stays', 'bend', 'raised', 'up_moved', 'gender', 'seconds', 'error')
-LOCKED = frozenset({*range(500000, 500300), *range(620000, 620300), *range(876000, 876300)})
+LOCKED = frozenset(p for lo, hi in closed.PEOPLE for p in range(lo, hi + 1))
 NEW = [*range(549000, 549300), *range(550000, 550600)]                                             # for the two tests
 
 

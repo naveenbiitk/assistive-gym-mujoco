@@ -6,6 +6,7 @@ import subprocess
 
 import pytest
 
+from assistive_mujoco import closed
 from tools.paper1 import beside, check, run, table
 
 ROOT = run.ROOT
@@ -27,10 +28,15 @@ def test_people_that_it_takes():
 
 COMMIT = '0123456789abcdef0123456789abcdef01234567'
 SAYS = {'rehearsal': 'Start the rehearsal', 'final': 'Start the final runs'}
+READ = {'rehearsal': {'Clearance': '1' * 64}, 'final': {'Clearance': '1' * 64, 'Rehearsal': '2' * 64}}      # what Codex has read, by its checksum
+
+
+def approval(stage, commit=COMMIT):
+    return run.approval(stage, commit, READ[stage])
 
 
 def opens(stage, codex=None, naveen=None, **more):
-    go = dict(dict(codex='\n'.join(run.approval(stage, COMMIT)) + '\n' if codex is None else codex, naveen=naveen or SAYS[stage], commit=COMMIT, table='t'), **more)
+    go = dict(dict(codex='\n'.join(approval(stage)) + '\n' if codex is None else codex, naveen=naveen or SAYS[stage], commit=COMMIT, table='t', evidence=READ[stage]), **more)
     try:
         run.allowed({stage: go}, stage, COMMIT, 't')
     except run.Refused:
@@ -40,23 +46,25 @@ def opens(stage, codex=None, naveen=None, **more):
 
 @pytest.mark.parametrize('stage, other', [('rehearsal', 'final'), ('final', 'rehearsal')])
 def test_only_codexs_exact_approval_of_this_commit_is_a_go_ahead(stage, other):
-    lines = run.approval(stage, COMMIT)
+    lines = approval(stage)
     fine = '\n'.join(lines)
     assert opens(stage) and opens(stage, fine)
-    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, "Signed: Codex (OpenAI), on Naveen's laptop"]
-    for k in range(4):                                                     # a line less, a line twice, another line, a word more
+    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, 'Clearance ' + '1' * 64, *['Rehearsal ' + '2' * 64] * (stage == 'final'), "Signed: Codex (OpenAI), on Naveen's laptop"]
+    for k in range(len(lines)):                                                     # a line less, a line twice, another line, a word more
         for wrong in (lines[:k] + lines[k + 1:], lines[:k + 1] + lines[k:], lines[:k] + ['Not this.'] + lines[k + 1:], lines[:k] + [lines[k] + ' Or not.'] + lines[k + 1:], lines[:k] + ['> ' + lines[k]] + lines[k + 1:], lines[:k] + ['The lock failed. Do not proceed.'] + lines[k:]):
             assert not opens(stage, '\n'.join(wrong)), wrong
-    for wrong in ('', ' ', 5, lines, 'Not approved. The block would have been:\n' + fine, fine + '\nBut wait with it.', fine + '\n' + fine, '\n'.join(lines[::-1]), fine.upper(), '\n'.join(run.approval(other, COMMIT)), '\n'.join(run.approval(stage, 'f' * 40)),
+    for wrong in ('', ' ', 5, lines, 'Not approved. The block would have been:\n' + fine, fine + '\nBut wait with it.', fine + '\n' + fine, '\n'.join(lines[::-1]), fine.upper(), '\n'.join(approval(other)), '\n'.join(approval(stage, 'f' * 40)), fine.replace('1' * 64, '3' * 64),
                   fine.replace(COMMIT, COMMIT[:8]), fine.replace('APPROVED', 'NOT APPROVED', 1), fine.replace('Codex (OpenAI)', 'Claude (Anthropic)')):
         assert not opens(stage, wrong), wrong
+    for evidence in (None, {}, 'x', {'Clearance': '1' * 64, 'Rehearsal': '2' * 64} if stage == 'rehearsal' else {'Clearance': '1' * 64}, dict(READ[stage], Clearance='3' * 64), dict(READ[stage], Clearance=None), dict(READ[stage], Clearance='1' * 63)):
+        assert not opens(stage, evidence=evidence), evidence
     assert not opens(stage, commit='f' * 40) and not opens(stage, commit=None) and not opens(stage, table='u') and not opens(stage, table=None)
-    for go in (None, {}, [], {stage: fine}, {stage: None}, {other: dict(codex=fine, naveen=SAYS[stage], commit=COMMIT, table='t')}):
+    for go in (None, {}, [], {stage: fine}, {stage: None}, {other: dict(codex=fine, naveen=SAYS[stage], commit=COMMIT, table='t', evidence=READ[stage])}):
         with pytest.raises(run.Refused):
             run.allowed(go, stage, COMMIT, 't')
     for commit, table_sum in ((None, 't'), ('', 't'), ('c', 't'), (COMMIT, None), (COMMIT, '')):       # a machine that cannot say what it runs
         with pytest.raises(run.Refused):
-            run.allowed({stage: dict(codex='\n'.join(run.approval(stage, commit or '')), naveen=SAYS[stage], commit=commit, table=table_sum)}, stage, commit, table_sum)
+            run.allowed({stage: dict(codex='\n'.join(approval(stage, commit or '')), naveen=SAYS[stage], commit=commit, table=table_sum, evidence=READ[stage])}, stage, commit, table_sum)
 
 
 @pytest.mark.parametrize('stage, other', [('rehearsal', 'final'), ('final', 'rehearsal')])
@@ -71,26 +79,134 @@ def test_only_naveens_exact_words_for_this_stage_are_a_go_ahead(stage, other):
 
 def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_path):
     from tools.paper1 import go_ahead
-    path, answer = str(tmp_path / 'paper1' / 'go-ahead.json'), tmp_path / 'answer.md'
-    for text, words in (('Not approved.\n' + '\n'.join(run.approval('rehearsal', COMMIT)), SAYS['rehearsal']), ('\n'.join(run.approval('final', COMMIT)), SAYS['rehearsal']), ('\n'.join(run.approval('rehearsal', COMMIT)), 'Repair the lock')):
+    path, answer, clear, result = str(tmp_path / 'paper1' / 'go-ahead.json'), tmp_path / 'answer.md', tmp_path / 'clearance.md', tmp_path / 'result.md'
+    clear.write_text('Nobody has used the people 876000-876299.')
+    result.write_text('# The first paper: the rehearsal. 600 runs of commit `%s`' % COMMIT)
+    files, read = dict(Clearance=str(clear), Rehearsal=str(result)), dict(Clearance=check.sha(str(clear)), Rehearsal=check.sha(str(result)))
+    lines = lambda stage, **other: '\n'.join(run.approval(stage, COMMIT, dict(read, **other)))      # noqa: E731
+    for text, words in (('Not approved.\n' + lines('rehearsal'), SAYS['rehearsal']), (lines('final'), SAYS['rehearsal']), (lines('rehearsal'), 'Repair the lock'), (lines('rehearsal', Clearance='3' * 64), SAYS['rehearsal'])):
         answer.write_text(text)
         with pytest.raises(run.Refused):
-            go_ahead.write('rehearsal', str(answer), words, COMMIT, 't', path)
+            go_ahead.write('rehearsal', str(answer), words, COMMIT, 't', path, files)
         assert not os.path.exists(path)
     for stage in ('rehearsal', 'final'):
-        answer.write_text('\n'.join(run.approval(stage, COMMIT)) + '\n')
-        go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path)
+        answer.write_text(lines(stage) + '\n')
+        for some in ({}, dict(files, Clearance=str(result)), dict(files, Clearance=None)) + ((dict(files, Rehearsal=str(clear)), dict(files, Rehearsal=None)) if stage == 'final' else ()):
+            with pytest.raises(run.Refused):
+                go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, some)
+        go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, files)
         go = json.load(open(path))
         run.allowed(go, stage, COMMIT, 't')
         assert ('final' in go) == (stage == 'final') and 'rehearsal' in go
     with pytest.raises(run.Refused):
         run.allowed(json.load(open(path)), 'final', 'f' * 40, 't')
+    clear.write_text('Nobody has used the people 876000-876299, or so I think.')      # another document than the one that Codex has read
+    with pytest.raises(run.Refused):
+        go_ahead.write('final', str(answer), SAYS['final'], COMMIT, 't', str(tmp_path / 'other.json'), files)
+
+
+@pytest.fixture
+def nobody_simulates(monkeypatch):
+    """Whoever gets as far as a simulation or its guard fails the test."""
+    def reached(*a, **k):
+        raise AssertionError('it came as far as the simulation')
+    monkeypatch.setattr(run, 'guard', reached)
+    monkeypatch.setattr(run, 'fresh', reached)
+    monkeypatch.setattr(check, 'program', lambda *a: [])
+    monkeypatch.setattr(closed, 'OPEN', set())
 
 
 @pytest.mark.parametrize('stage', ['rehearsal', 'final'])
-def test_nothing_long_starts_today(stage, tmp_path):
-    r = subprocess.run([run.sys.executable, '-m', 'tools.paper1.run', '--stage', stage, '--part', 'bib, usual', '--out', str(tmp_path)], cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True)
-    assert r.returncode == 2 and 'REFUSED' in r.stdout and not list(tmp_path.iterdir())
+def test_nothing_long_starts_without_a_go_ahead(stage, tmp_path):
+    """The command itself, in a home without a go-ahead file: what may stand on this computer does not count."""
+    home = tmp_path / 'home'
+    home.mkdir()
+    stop = "import sys; from tools.paper1 import run; run.fresh = lambda *a: sys.exit('it came as far as the simulation'); run.guard = run.fresh; sys.argv[0] = 'run'; sys.exit(run.main())"
+    env = {k: v for k, v in os.environ.items() if k != 'PAPER1_INSIDE'}
+    for inside in ({}, {'PAPER1_INSIDE': '1'}):
+        r = subprocess.run([run.sys.executable, '-c', stop, '--stage', stage, '--part', 'bib, usual', '--out', str(tmp_path / 'out')], cwd=ROOT, env=dict(env, PYTHONPATH=ROOT, HOME=str(home), **inside), capture_output=True, text=True)
+        assert r.returncode == 2 and 'REFUSED' in r.stdout and not (tmp_path / 'out').exists(), (r.stdout, r.stderr)
+
+
+def made(stage):
+    return dict(commit=COMMIT, machine='', body='', stage=stage)
+
+
+def test_a_worker_asks_for_itself(nobody_simulates, monkeypatch, tmp_path):
+    """Whoever starts it: a worker simulates a planned person only with the approval of that stage, and opens nobody else."""
+    monkeypatch.setattr(table, 'GO_AHEAD', str(tmp_path / 'go.json'))
+    job = lambda p: ('bib, usual', 'S', 'script, repaired', '', ('bib', p), made, True, False)      # noqa: E731
+    with_stage = lambda p, stage: run.one((*job(p)[:5], made(stage), True, False))      # noqa: E731
+    for p, stage in ((876000, 'final'), (446000, 'rehearsal'), (876000, 'rehearsal'), (612000, 'final')):
+        with pytest.raises(run.Refused):
+            with_stage(p, stage)
+    for p in (876000, 620000, 500000, 446000):
+        with pytest.raises(run.Refused):
+            with_stage(p, 'check')
+    assert not closed.OPEN
+    go = {s: dict(codex='\n'.join(approval(s)), naveen=SAYS[s], commit=COMMIT, table=check.sha(table.__file__), evidence=READ[s]) for s in SAYS}
+    (tmp_path / 'go.json').write_text(json.dumps({'rehearsal': go['rehearsal']}))
+    with pytest.raises(run.Refused):
+        with_stage(876000, 'final')
+    for p, stage in ((446000, 'rehearsal'), (876007, 'final')):
+        (tmp_path / 'go.json').write_text(json.dumps(go))
+        with pytest.raises(AssertionError, match='as far as the simulation'):
+            with_stage(p, stage)
+        assert p in closed.OPEN and not closed.OPEN & set(range(876000, 876007))
+
+
+def test_a_scene_that_asks_for_a_closed_person_stops_the_batch(monkeypatch):
+    """The tasks write an error into the row. This one is no miss of a method."""
+    from tools.skin_contact import run as skins
+    monkeypatch.setattr(check, 'program', lambda *a: [])
+    g = check.Guard('bib, usual')
+    g.begin = lambda *a: None
+    monkeypatch.setattr(run, 'guard', lambda *a: g)
+    monkeypatch.setattr(skins, 'one', lambda job: dict(error='Closed: person 876000 is kept for a final test and closed', person=job[-1], good=0, good15=0, peak_n='', raw='{}'))
+    assert 'closed' in run.one(('bib, usual', 'S', 'script, repaired', '', ('bib', '', '', 'script, repaired', 612001), dict(commit='', machine='', body=''), True, False))['stop']
+
+
+def test_every_scene_refuses_the_closed_people(monkeypatch):
+    """The three places where a person is drawn from a number. The refusal comes before anything is built."""
+    from assistive_mujoco.envs.env import AssistiveMujocoEnv
+    from tools.bib_place import scene as bib
+    from tools.blanket_cover import scene as bed
+    monkeypatch.setattr(closed, 'OPEN', set())
+    for p in (500000, 500299, 620000, 620299, 876000, 876123, 876299):
+        for draw in (lambda: AssistiveMujocoEnv.reset(object.__new__(AssistiveMujocoEnv), seed=p), lambda: bib.person(p), lambda: bed.person(p)):
+            with pytest.raises(closed.Closed):
+                draw()
+    closed.OPEN.add(876123)
+    assert bib.person(876123).seed == bed.person(876123).seed == 876123
+    with pytest.raises(closed.Closed):
+        bib.person(876124)
+    for p in (499999, 500300, 619999, 620300, 875999, 876300, 612000):
+        assert bib.person(p).seed == p
+    closed.nobody(range(612000, 612010))
+    with pytest.raises(closed.Closed):
+        closed.nobody(range(875990, 876001))
+
+
+def test_every_drawing_of_a_person_passes_the_lock():
+    """A new place that draws a person from a number must ask as well. ``upstream_gym_env.py`` runs the old program in PyBullet, which draws other people from the same numbers."""
+    found = {}
+    for top in ('assistive_mujoco', 'tools'):
+        for folder, _, names in os.walk(os.path.join(ROOT, top)):
+            for name in names:
+                if name.endswith('.py') and name != 'upstream_gym_env.py':
+                    with open(os.path.join(folder, name), encoding='utf-8') as f:
+                        text = f.read()
+                    for k in re.findall(r'default_rng\(\[32[0-9], seed\]\)|super\(\).reset\(seed=seed\)', text):
+                        found[os.path.relpath(os.path.join(folder, name), ROOT), k] = re.search(r'ask\(seed\)[^\n]*\n\s+(rng = np.random.)?' + re.escape(k), text) is not None
+    assert found == {('assistive_mujoco/envs/env.py', 'super().reset(seed=seed)'): True, ('tools/bib_place/scene.py', 'default_rng([323, seed])'): True, ('tools/blanket_cover/scene.py', 'default_rng([321, seed])'): True}
+
+
+@pytest.mark.parametrize('command', [['tools.compare.run', '--final'], ['tools.compare.run'], ['tools.paper1.run', '--stage', 'check', '--part', 'bib, usual', '--out', 'x']])
+@pytest.mark.parametrize('people', ['876000-876001', '620000-620001', '500299-500300'])
+def test_no_command_runs_a_closed_person(command, people, tmp_path):
+    more = ['--part', 'bib, usual', '--plan', 'tools/compare/final_plan.json', '--out', str(tmp_path / 'x.csv')] if 'compare' in command[0] else []
+    r = subprocess.run([run.sys.executable, '-m', *command, *more, '--people', people], cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT, HOME=str(tmp_path)), capture_output=True, text=True)
+    assert r.returncode and not list(tmp_path.glob('*.csv')), (r.stdout, r.stderr)
 
 
 def test_the_runs_of_the_plan():
@@ -218,6 +334,83 @@ def test_only_the_ideal_hand_dresses():
     assert check.judge(g.dresser_items(), True)[0]
     g.dressed = True
     assert not check.judge(g.dresser_items(), True)[0] and not check.Guard('bib, usual').dresser_items()
+
+
+def gives_way(monkeypatch, v=None, method='gives way', slow=None, reach=None, arrives=2, skips=False):
+    """What the guard says to a run of the controller that gives way: the real ``pull_off`` on a made-up arm and a hand that is where it should be."""
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from tools.classic import hands, sleeves
+    g = check.Guard('sleeve off, usual')
+    g.letter, g.items, g.later = 'Y', [], []
+    points = np.zeros((24, 3))
+    for name in ('pull_off', 'Arm', 'ArmHand', 'pull_on_hand', 'Lines'):
+        monkeypatch.setattr(sleeves, name, getattr(sleeves, name))           # put back after the test, whatever the guard hangs in
+    monkeypatch.setattr(sleeves.Lines, 'action', sleeves.Lines.action)
+    monkeypatch.setattr(hands, 'damped', lambda u, act, J, slow: act)
+    monkeypatch.setattr(sleeves, 'Arm', lambda u, person, fixed: SimpleNamespace(now=lambda: (np.array([0, 0, 1.0]), np.array([0, 0.3, 1.0]), np.array([0, 0.6, 1.0]), np.array([0, 0.7, 1.0])), wrong=None))
+    monkeypatch.setattr(sleeves, 'pull_on_hand', lambda *a: np.zeros(3))
+
+    class Hand:
+        def __init__(self, u, room=None, wrong=None, slow_=None):
+            self.slow, self.x = slow_ if slow is None else slow, np.zeros(3)
+
+        def at(self):
+            return self.x.copy()
+
+        def toward(self, goal):
+            self.x = np.array(goal, float)
+            return hands.damped(None, np.zeros(7), None, self.slow) if not skips else np.zeros(7)
+    monkeypatch.setattr(sleeves, 'ArmHand', Hand)
+    if reach:
+        Lines = sleeves.Lines
+        monkeypatch.setattr(sleeves, 'Lines', lambda hand, speed, soft: Lines(hand, reach if speed == 0.12 else speed, soft))
+        sleeves.Lines.action = Lines.action
+    sleeve = SimpleNamespace(points=lambda edge, up: (0, 20), positions=lambda: points, N_AROUND=8, grab_eq=list(range(24)), release=lambda: None, hold=lambda *a: None)
+    u = SimpleNamespace(sleeve=sleeve, sim=None, robot_base_frame=lambda: (np.array([1.0, 0, 0]),))
+    if not reach:
+        g.watch_the_one_that_gives_way()
+    else:                                                                   # the guard looks into the class itself, whatever stands in its place
+        real = sleeves.Lines
+        sleeves.Lines = Lines
+        g.watch_the_one_that_gives_way()
+        sleeves.Lines = real
+    sleeves.pull_off(u, SimpleNamespace(), lambda action: None, 612000, dict(table.YIELDING, **(v or {})), method)
+    return g
+
+
+def test_the_controller_that_gives_way_is_watched_in_what_it_does(monkeypatch):
+    with monkeypatch.context() as m:
+        g = gives_way(m)
+        names = [x[0] for x in g.items]
+        assert all(x[3] for x in g.items) and len([n for n in names if n.startswith('gives way')]) == 12 and names[-1].startswith('gives way: orders of the pull')
+        assert len(g.gives['ways']) == 2 and [w['steps'] == w['slowed'] > 10 for w in g.gives['ways']] == [True, True]
+
+
+@pytest.mark.parametrize('new', [dict(v=dict(speed=0.02)), dict(v=dict(stiff=61.0)), dict(v=dict(slow=0.1)), dict(v=dict(dead=0.0)), dict(v=dict(damper=0.02)), dict(v=dict(steps=300.0)), dict(v=dict(high=0.5)), dict(v=dict(over=0.1)), dict(method='follows'), dict(slow=0.05), dict(slow=0.0),
+                                 dict(reach=0.25), dict(skips=True)])
+def test_another_controller_than_the_plans_stops_the_batch(monkeypatch, new):
+    """Its numbers, the reach's speed, and a slow-down rule with another number or one that no order goes through."""
+    with monkeypatch.context() as m, pytest.raises(check.Mismatch, match='gives way'):
+        gives_way(m, **new)
+
+
+@pytest.mark.parametrize('points, lift, good', [((7, 0, 1), 0.0, (True, True)), ((0, 1, 2), 0.0, (False, True)), ((7, 0, 1), 0.049, (True, True)), ((7, 0, 1), 0.051, (True, False))])
+def test_its_fingers_take_the_nearest_point_of_the_cuff_and_only_within_5_cm(monkeypatch, points, lift, good):
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from tools.classic import sleeves
+    monkeypatch.setattr(sleeves, 'error_of', lambda person: np.zeros(3))
+    n, angle = 8, 2 * np.pi * np.arange(8) / 8
+    P = np.concatenate([np.stack([0.05 * np.cos(angle), np.full(n, 0.1 * k), 0.05 * np.sin(angle)], axis=1) for k in range(3)])
+    g = check.Guard('sleeve off, usual')
+    g.person, g.u = 612000, SimpleNamespace(elbow_id=0, wrist_id=1, sim=SimpleNamespace(data=SimpleNamespace(xpos=np.array([[0, 0, 0.0], [0, 0.3, 0]]))))
+    hand = P[16] + [lift, 0, 0] + [0, 0, 0.07] + np.array([0, 0.04, 0])      # 7 cm above and 4 cm further along than the first point of the cuff
+    assert tuple(x[3] for x in g.fingers(SimpleNamespace(positions=lambda: P, N_AROUND=n), [16 + k for k in points], hand)) == good
 
 
 @pytest.mark.parametrize('stage', ['rehearsal', 'final'])
@@ -362,7 +555,8 @@ def test_a_sleeve_that_the_hand_never_held_is_not_taken_off(monkeypatch, grips, 
         for m, letter in run.methods_for(part).items():
             g = check.Guard(part)
             g.begin = lambda *a: None
-            monkeypatch.setattr(beside.Beside, 'install', lambda s, masked: s.__dict__.update(looks=5) or s)
+            monkeypatch.setattr(beside.Beside, 'install', lambda s, masked, n=5 * (letter in 'PM'): s.__dict__.update(looks=n, steps=200) or s)
+            g.items = [('gives way: orders of the pull that went through the slow-down rule', 1, 1, True)] * (letter == 'Y')
             g.start, g.own_seen, g.grips, g.shared, g.prep = 'a', True, grips, 1, dict(prep_n=9.5, prep_parts='hang=9.50 on=3.00', prep_last_n=3.0, placed=2)
             monkeypatch.setattr(run, 'guard', lambda *a: g)
             monkeypatch.setattr(command, 'one', lambda job: dict(good=1, good15=1, peak_n=4.0, cloth_n=4.0, error='', start='', person=job[-1], crossed=0, raw=json.dumps(dict(off_steps=200, rings_left=0, off_n=4.0))))
@@ -518,3 +712,65 @@ def test_a_log_of_planned_runs_says_nothing_of_what_came_out(stage):
     of = lambda stage, **k: run.said_of(dict(dict(person=1, cond='bent', method='m', error='', good=1, good15=1, peak_n=4.2, start_sum='a'), **k), stage)      # noqa: E731
     assert of(stage) == of(stage, good=0, good15=0, peak_n=33.0, error='RuntimeError: unstable') == '1 bent m: done'
     assert of('check') != of('check', good=0)
+
+
+def whole_log(monkeypatch, capsys, folder, stage, answer):
+    """Everything that the runner prints for a planned share, with made-up runs in place of the simulation. ``answer(row)``: what came out of this run, or why it stopped."""
+    from types import SimpleNamespace
+
+    from tools.compare.sizes import BODY
+    monkeypatch.setattr(run, 'allowed', lambda *a: None)
+    for name in ('environment', 'program', 'rules', 'networks'):
+        monkeypatch.setattr(check, name, lambda *a: [])
+    monkeypatch.setenv('ASSISTIVE_BODY', BODY['sleeve off'])
+
+    def made_up(work, workers):
+        for part, letter, method, place, job, note, *_ in work:
+            r = dict(dict.fromkeys(run.fields(), ''), part=part, letter=letter, method=method, cond=place, person=job[-1], start_sum='a', model_sum='m', impairment='none', commit=note['commit'], machine=note['machine'])
+            out = answer(r)
+            yield dict(stop=out) if isinstance(out, str) else dict(row=dict(r, **out), items=[])
+    monkeypatch.setattr(run, 'fresh', made_up)
+    monkeypatch.setattr(run.time, 'strftime', lambda *a: 'now')
+    code = run.inside(SimpleNamespace(part='sleeve off, usual', stage=stage, methods=None, people=None, share='1/10', starts=False, out=str(folder), workers=1))
+    return code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize('stage', ['rehearsal', 'final'])
+def test_the_whole_log_of_planned_runs_says_nothing_of_what_came_out(tmp_path, monkeypatch, capsys, stage):
+    """Every line from the first to the last, whether all runs are good, all miss or crash, or the batch stops for a reason that names an outcome."""
+    good = lambda r: dict(good=1, good15=1, peak_n=3.0)                      # noqa: E731
+    bad = lambda r: dict(good=0, good15=0, peak_n=77.7, error='' if r['letter'] == 'S' else 'SimulationUnstable: 77.7 N', never_held='yes', crossed=3)      # noqa: E731
+    first, second_ = whole_log(monkeypatch, capsys, tmp_path / 'a', stage, good), whole_log(monkeypatch, capsys, tmp_path / 'b', stage, bad)
+    assert first == second_ and first[0] == 0 and first[1].count(': done') == 8 * (3 if stage == 'rehearsal' else 30)
+    told = 'sleeve off, usual, person 7, script: scored good with 77.7 N'
+    code, log = whole_log(monkeypatch, capsys, tmp_path / 'c', stage, lambda r: told if r['letter'] == 'Y' else good(r))
+    assert code == 3 and 'STOPPED: the reason may name an outcome' in log and '77.7' not in log and 'scored' not in log
+    import base64
+    assert base64.b64decode(log.split('covered: ')[1].split()[0]).decode() == told      # who repairs it can read it
+
+
+def test_a_batch_whose_starts_differed_does_not_go_on(tmp_path, monkeypatch, capsys):
+    """Found by Codex: it stopped, and the same command then went on behind the rows that did not fit."""
+    differ = lambda r: dict(good=1, good15=1, peak_n=3.0, start_sum='b' if r['letter'] == 'P' else 'a')      # noqa: E731
+    code, log = whole_log(monkeypatch, capsys, tmp_path / 'a', 'rehearsal', differ)
+    assert code == 3 and 'STARTS DIFFER' in log
+    with pytest.raises(run.Refused, match='did not begin from the same state'):
+        whole_log(monkeypatch, capsys, tmp_path / 'a', 'rehearsal', lambda r: dict(good=1, good15=1, peak_n=3.0))
+
+
+@pytest.mark.parametrize('error, steps', [('InitialPoseError: no posture', 0), ('SimulationUnstable: x', 40)])
+@pytest.mark.parametrize('said', ['was not on', ''])
+def test_a_run_that_ended_with_an_error_leaves_nobody_out(monkeypatch, error, steps, said):
+    """Found by Codex: on US sizes a robot without a starting posture was written down twice, as an error and as a start that is not the plan's. It is a miss; only ``LeftOut`` leaves out."""
+    from tools.compare import run as command
+    from tools.firm_contacts import through
+    monkeypatch.setattr(check, 'program', lambda *a: [])
+    monkeypatch.setattr(through, 'one', lambda job: command.one(job) and dict(through='', left_at_cm=''))
+    for m, letter in run.methods_for('sleeve off, real').items():
+        g = check.Guard('sleeve off, real')
+        g.begin = lambda *a: None
+        monkeypatch.setattr(beside.Beside, 'install', lambda s, masked, n=steps * (letter in 'PM'): s.__dict__.update(looks=n, steps=steps) or s)
+        monkeypatch.setattr(run, 'guard', lambda *a: g)
+        monkeypatch.setattr(command, 'one', lambda job: dict(good=0, good15=0, peak_n='', error=error, start=said, person=job[-1], raw='{}'))
+        r = run.one(('sleeve off, real', letter, m, '', ('sleeve off', 'Jaco', 'bent', m, 612001), dict(commit='', machine='', body=''), True, False))['row']
+        assert (r['start'], r['error'], r['good'], r['good15'], r['good_30'], r['good15_30'], r['steps_done'] or 0) == ('', error, 0, 0, 0, 0, steps)

@@ -1,15 +1,16 @@
 """The first paper's experiments, and nothing else (hub card 531). Every setting comes from ``table.py``; what stands in the shell does not count.
 
     python -m tools.paper1.run --stage check --part "bib, usual" --people 446030-446031 --methods S --workers 2 --out FOLDER
-    python -m tools.paper1.run --stage check --part "sleeve on, real" --people 604000-604000 --starts --out FOLDER      # only the start of every method: are they the same?
+    python -m tools.paper1.run --stage check --part "sleeve off, real" --people 604000-604000 --starts --out FOLDER     # only the start of every method: are they the same?
     python -m tools.paper1.run --stage final --share 2/5 --out FOLDER                       # the second fifth of every part's people, with all methods; the other machines take the other fifths
     python -m tools.paper1.join --stage final --out JOINED FOLDER1 FOLDER2 ...              # afterwards
     python -m tools.paper1.run --list                                                      # methods, networks, what is open
 
-``--stage check``: used people, at most two a part. ``rehearsal`` and ``final``: all planned people and all methods, and only with the go-ahead file (``allowed``). The same command goes on where it stopped.
+``--stage check``: used people, at most ``table.CHECK_MOST`` a part. ``rehearsal`` and ``final``: all planned people and all methods, and only with the go-ahead file (``allowed``); their log says nothing of what came out. The same command goes on where it stopped.
 Before every run the compiled model is read back (``check.py``); a value that is not the plan's stops the batch (exit code 3). At the end: planned, finished, failed, missing.
 """
 import argparse
+import base64
 import csv
 import json
 import multiprocessing as mp
@@ -25,7 +26,7 @@ from tools.compare.plan import NotThePlan
 from tools.paper1 import beside, check, pace, table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OWN = ('part', 'letter', 'crossed', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', *beside.COLUMNS, 'commit', 'machine')
+OWN = ('part', 'letter', 'crossed', 'crossed_start', 'crossed_old', 'left_at_cm', 'room_mm', 'start_sum', 'model_sum', 'checked', 'waiting', 'pressed_once', 'grips', 'grips_how', 'never_held', 'prep_n', 'prep_parts', 'prep_last_n', 'placed', 'impairment', *beside.COLUMNS, 'commit', 'machine')
 KEEP = ('HOME', 'PATH', 'USER', 'LANG', 'LC_ALL', 'TMPDIR', 'LD_LIBRARY_PATH', 'PAPER1_PACE')      # of the shell; nothing in the simulation reads them
 FREE = 2                                                                    # GB: with less on the disk the batch stops between two runs
 SAME = ('part', 'stage', 'commit', 'machine', 'mujoco', 'numpy', 'table', 'methods', 'people', 'files', 'starts', 'switches', 'share')
@@ -45,22 +46,23 @@ def need(ok, text):
 START = {'rehearsal': ('start the rehearsal', 'yes start the rehearsal'), 'final': ('start the final runs', 'yes start the final runs')}
 
 
-def approval(stage, commit):
-    """Codex's approval of a stage: these four lines are the whole answer."""
-    return ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + commit, "Signed: Codex (OpenAI), on Naveen's laptop"]
+def approval(stage, commit, evidence):
+    """Codex's approval of a stage: these lines are the whole answer. ``evidence``: {'Clearance': the SHA-256 of the document that says nobody has used the people, 'Rehearsal': that of the rehearsal's result; only for the final runs}."""
+    return ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + commit, *('%s %s' % (k, evidence[k]) for k in table.EVIDENCE[stage]), "Signed: Codex (OpenAI), on Naveen's laptop"]
 
 
 def allowed(go, stage, commit, table_sum):
-    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file), as {stage: {'codex': Codex's whole answer, 'naveen': what Naveen wrote, 'commit': ..., 'table': ...}}; ``go_ahead.py`` writes it.
-    Nothing is interpreted: the answer is exactly the four lines of ``approval``, Naveen's message is exactly one of the sentences of ``START`` for this stage. One word more or less is no go-ahead. (Codex's checks of 28 December: every
-    lock that looked for a yes or a no in free text was opened by some honest sentence, the last one by "Go back and fix the lock".)"""
+    """Is this the go-ahead for this stage? ``go``: what stands in the file (None: no file), as {stage: {'codex': Codex's whole answer, 'naveen': what Naveen wrote, 'commit': ..., 'table': ..., 'evidence': ...}}; ``go_ahead.py`` writes it.
+    Nothing is interpreted: the answer is exactly the lines of ``approval``, Naveen's message is exactly one of the sentences of ``START`` for this stage. One word more or less is no go-ahead. (Codex's checks of 28 December: every
+    lock that looked for a yes or a no in free text was opened by some honest sentence, the last one by "Go back and fix the lock".) It is there against mistakes. Who writes a false approval on purpose is not stopped by a program."""
     need(go is not None, 'no go-ahead: %s is not there. It needs Codex\'s written approval and Naveen\'s start' % table.GO_AHEAD)
     g = go.get(stage) if isinstance(go, dict) else None
     need(isinstance(g, dict), 'the go-ahead file says nothing about: ' + stage)
     need(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit) and g.get('commit') == commit, 'the go-ahead is for commit %s, this is %s' % (g.get('commit'), commit))
     need(table_sum and g.get('table') == table_sum, 'the go-ahead is for another table.py')
-    codex, naveen = g.get('codex'), g.get('naveen')
-    need(isinstance(codex, str) and codex.strip().splitlines() == approval(stage, commit), 'Codex\'s answer in the go-ahead file is not exactly the approval of this commit for: ' + stage)
+    codex, naveen, evidence = g.get('codex'), g.get('naveen'), g.get('evidence')
+    need(isinstance(evidence, dict) and set(evidence) == set(table.EVIDENCE[stage]) and all(isinstance(x, str) and re.fullmatch(r'[0-9a-f]{64}', x) for x in evidence.values()), 'the go-ahead file does not name what was read for it: ' + ', '.join(table.EVIDENCE[stage]))
+    need(isinstance(codex, str) and codex.strip().splitlines() == approval(stage, commit, evidence), 'Codex\'s answer in the go-ahead file is not exactly the approval of this commit for: ' + stage)
     need(isinstance(naveen, str) and ' '.join(re.sub(r'[.,!]', ' ', naveen.lower()).split()) in START[stage], 'Naveen\'s message in the go-ahead file is not exactly "%s": %r' % (START[stage][0], naveen))
 
 
@@ -87,6 +89,18 @@ def people_for(stage, text):
     need(any(a <= lo and hi <= b for a, b in table.USED), 'people %s are not in a block for checks: %s' % (text, table.USED))
     need(hi - lo < table.CHECK_MOST, 'a check takes at most %d people a part' % table.CHECK_MOST)
     return range(lo, hi + 1)
+
+
+def opened(made, person):
+    """May this process simulate this person? The worker asks for itself, whoever has started it: a closed or a rehearsal person only with the approval of the stage, and then only this one is opened (assistive_mujoco/closed.py)."""
+    from assistive_mujoco import closed
+    stage = made.get('stage', 'check')
+    if stage == 'check':
+        people_for(stage, str(person))
+        return
+    need(person in people_for(stage, None), 'person %d is not one of the %s' % (person, stage))
+    allowed(go_ahead(), stage, made['commit'], check.sha(table.__file__))
+    closed.OPEN.add(person)
 
 
 def share_of(people, text):
@@ -222,6 +236,7 @@ def one(work):
         wrong = check.program(made['commit']) + check.networks([method])
         if wrong:
             raise check.Mismatch(check.said(wrong))
+        opened(made, job[-1])
         g = guard(part, allow_waiting, only_start)
         pace.watch(part, job[-1], place, method)
         g.begin(job, place, letter)
@@ -244,7 +259,7 @@ def one(work):
             finally:
                 command.one = inner
                 del os.environ['TASK']
-            r, extra = whole, dict(crossed=whole.get('crossed', ''), crossed_old=seen['through'], left_at_cm=seen['left_at_cm'])
+            r, extra = whole, dict(crossed=whole.get('crossed', ''), crossed_start=whole.get('crossed_start', ''), crossed_old=seen['through'], left_at_cm=seen['left_at_cm'])
         else:
             from tools.skin_contact import run as skins
             r = skins.one(job)
@@ -252,6 +267,10 @@ def one(work):
         r = dict(robot=job[0] if task == 'sleeve on' else job[1], cond=job[1] if task == 'sleeve on' else job[2] if task == 'sleeve off' else place, person=job[-1], good=0, good15=0, error='', start=str(x) or g.why, **g.about())
     except check.Mismatch as x:
         return dict(stop='%s, person %s, %s%s: %s' % (part, job[-1], method, ', ' + place if place else '', x))
+    if str(r.get('error')).startswith('Closed'):                              # the scene was asked for somebody else than this run's person: a fault of the program, no miss
+        return dict(stop='%s, person %s, %s: %s' % (part, job[-1], method, r['error']))
+    if r.get('error') and r.get('start'):                                     # a robot without a starting posture, or a crash while the sleeve goes on: a miss of this method, never somebody who was left out. Only ``LeftOut`` leaves out
+        r = dict(r, start='', good=0, good15=0)
     if not g.start and not r.get('error'):
         return dict(stop='%s, person %s, %s: the run went past the check without being read' % (part, job[-1], method))
     if g.why and not r.get('start') and not r.get('error'):
@@ -260,6 +279,8 @@ def one(work):
         return dict(stop='%s, person %s, %s: the cloth pressed, but its points\' stiffness was never shared out' % (part, job[-1], method))
     if task == 'sleeve off' and letter in 'CY' and not only_start and not r.get('error') and not r.get('start') and not g.own_seen:
         return dict(stop='%s, person %s, %s: the controller\'s own 2 cm were never read' % (part, job[-1], method))
+    if letter == 'Y' and not only_start and not r.get('error') and not r.get('start') and not any(x[0].startswith('gives way: orders of the pull') for x in g.items):
+        return dict(stop='%s, person %s, %s: nobody saw what the controller that gives way did' % (part, job[-1], method))
     never = ''
     if task == 'sleeve off' and not only_start and not r.get('error') and not r.get('start') and not g.grips:      # the garment lets go of the sleeve also when the fingers close on nothing: what the hand never held it did not take off
         never = 'would have counted' if int(r['good15']) else 'yes'
@@ -270,7 +291,7 @@ def one(work):
             return dict(stop='%s, person %s, %s: scored good with %s N' % (part, job[-1], method, r['peak_n']))
     if notes and not only_start:
         more, odd = notes.row(dict(r, **extra))
-        if letter in 'PM' and not r.get('error') and not r.get('start') and (not notes.looks or notes.other):
+        if letter in 'PM' and not r.get('start') and (not notes.looks and not r.get('error') or notes.other) or letter not in 'PM' and notes.looks:      # what it read before a crash counts too
             odd = 'the network looked %d times, %d times it did not read %s' % (notes.looks, notes.other, '0' if masked else 'the force there was')
         if odd:
             return dict(stop='%s, person %s, %s: %s' % (part, job[-1], method, odd))
@@ -295,6 +316,11 @@ def count(rows, jobs):
     missing = [k for k in jobs if k not in have]
     failed = sum(bool(r['error']) for r in rows)
     return (len(jobs), len(rows) - failed, failed, len(missing)), missing
+
+
+def covered(text):
+    """A text that may name an outcome, for the log of a rehearsal or of the final runs: nobody reads it by looking, and who has to repair something can (base64 -d)."""
+    return 'the reason may name an outcome, so it is covered: ' + base64.b64encode(text.encode()).decode()
 
 
 def said_of(row, stage, starts=False):
@@ -334,6 +360,7 @@ def inside(a):
         need(before and not other, 'the rows in %s were made with another %s' % (out, ', '.join(sorted(set(other))) or 'program: they have no note'))
         rows = recovered(out, stage != 'check')
         plan.check([key_of(r) for r in rows], jobs, False)
+        need(not other_starts(rows), 'the rows in %s are of people whose methods did not begin from the same state; nothing goes on from there: %s' % (out, ' '.join(' '.join(k) for k in other_starts(rows))))
     plan.write_note(note, [*before, dict(made, rows_before=len(rows))])
     have, stop = {key_of(r) for r in rows}, ''
     work = [(part, methods[k[0]], k[0], k[1], j, made, stage == 'check', a.starts) for k, j in jobs.items() if k not in have]
@@ -359,7 +386,7 @@ def inside(a):
                 stop = 'person %s did not begin from the same state with every method: %s' % (' '.join(k), v)
                 break
     (n, done, failed, gone), missing = count(rows, jobs)
-    print('%s: planned %d, finished %d, failed %d, missing %d' % (part, n, done, failed, gone))
+    print('%s: planned %d, finished %d, failed %d, missing %d' % (part, n, done, failed, gone) if stage == 'check' else '%s: planned %d, done %d, missing %d' % (part, n, done + failed, gone))
     print('starts: %d people or places, all the same for every method' % len({(r['person'], r['cond']) for r in rows if r['start_sum']}) if not other_starts(rows) else 'STARTS DIFFER')
     late = sorted({x for r in rows for x in r['waiting'].split('; ') if x})
     if late:
@@ -370,7 +397,7 @@ def inside(a):
         kinds = {r['person']: r['impairment'].split(' ')[0] for r in rows if r['impairment']}
         print('impairments: ' + ', '.join('%s %d' % (k, list(kinds.values()).count(k)) for k in sorted(set(kinds.values()))))
     if stop:
-        print('STOPPED: ' + stop)
+        print('STOPPED: ' + (stop if stage == 'check' or stop.startswith(('less than', 'a run was killed')) else covered(stop)))
         return 3
     if missing:
         print('MISSING, first: %s. The same command goes on' % (missing[0],))

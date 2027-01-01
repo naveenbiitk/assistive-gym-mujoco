@@ -1,11 +1,12 @@
 """What the runner writes down beside a run of sleeve off: the state after 300 steps, and what a network read at the place of the force. Nothing long is simulated."""
 import json
+import math
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from tools.paper1 import beside, second, table
+from tools.paper1 import beside, check, run, second, table
 
 
 class Cloth:
@@ -61,13 +62,59 @@ def test_the_note_is_the_state_after_300_steps(scene, steps, off_at, press, good
     assert not wrong and (out['good_30'], out['good15_30']) == good and out['steps_30'] == at and (out['rings_30'], out['peak_30']) == state and set(out) <= set(beside.COLUMNS)
 
 
+def goes_on(now, first, last, press=4.0, rings=0, **new):
+    """The same run from one step to another, with another state."""
+    from tools.sleeve_off import run as off
+    u = Cloth()
+    u.cloth_force_newtons = press
+    now.update(rings=rings, **new)
+    for k in range(first, last + 1):
+        off.EACH(u, k, np.full(3, press))
+
+
 def test_a_grip_and_a_passage_after_the_note_do_not_count_in_it(scene):
+    """A new grip, two passages, 30 N and a sleeve that comes off, all at step 301: in time the run is judged as it was at 300."""
     notes = beside.Beside(lambda: scene['grips']).install(False)
     walk(notes, scene, 300, grips=(5, 200))
     scene['crossed'] += [1, 2]
-    scene['grips'] = 7
-    out, wrong = notes.row(row(500, 0, 4.0, crossed=2))
-    assert not wrong and (out['grips_30'], out['crossed_30']) == (2, 0)
+    goes_on(scene, 301, 500, press=30.0, grips=7)
+    out, wrong = notes.row(row(500, 0, 30.0, crossed=2))
+    assert not wrong and [out[k] for k in beside.NOTE] == [300, 9, 4.0, 2, 0] and out['steps_done'] == 500
+
+
+def test_a_passage_before_the_removal_counts_in_the_note_and_one_of_an_earlier_placing_stands_beside_it(scene, monkeypatch):
+    """The sleeve went through the arm twice at the first placing and once at the second. The rule's count knows the second only, in the note as at the end; the first is written down by itself."""
+    from tools.firm_contacts import crossing
+    monkeypatch.setattr(crossing, 'place', lambda sleeve: crossing.NOW.update(watch=SimpleNamespace(events=[])))
+    monkeypatch.delitem(crossing.NOW, 'watch')
+    notes = beside.Beside(lambda: scene['grips']).install(False)
+    for passages in (['a', 'b'], ['c']):
+        crossing.place(None)
+        crossing.NOW['watch'].events.extend(passages)
+    walk(notes, scene, 200, off_at=150)
+    out, wrong = notes.row(row(200, 0, 4.0, crossed=1))
+    assert not wrong and (out['crossed_30'], out['crossed_before'], out['good_30'], out['good15_30']) == (1, 2, 0, 0)
+
+
+@pytest.mark.parametrize('steps, note', [(299, False), (300, True), (301, True)])
+def test_a_crash_just_before_and_just_after_the_300th_step(scene, steps, note):
+    """With an error there is no end. What was noted at step 300 stands, and before it there is no success and no note, also if the sleeve was off already. How far it came is written down."""
+    notes = beside.Beside(lambda: scene['grips']).install(False)
+    walk(notes, scene, steps, off_at=100)
+    out, wrong = notes.row(row(0, 9, 0, error='SimulationUnstable: x'))
+    assert not wrong and out['steps_done'] == steps and (out['good_30'], out['good15_30']) == (note, note) and [k in out for k in beside.NOTE] == [note] * 5
+
+
+def test_a_note_that_cannot_be_stops_the_batch(scene):
+    fine = dict(steps_30=300, rings_30=9, peak_30=4.0, grips_30=1, crossed_30=0)
+    assert not beside.impossible(fine) and not beside.impossible({k: str(v) for k, v in fine.items()})
+    for k, values in dict(steps_30=(0, 301, 12.5, math.nan), rings_30=(-1, 10, 2.5, math.nan), peak_30=(-0.1, math.inf, math.nan), grips_30=(-1, 0.5, math.inf), crossed_30=(-1, 0.5, math.nan)).items():
+        for v in values:
+            assert beside.impossible(dict(fine, **{k: v})) == [k], (k, v)
+    notes = beside.Beside(lambda: scene['grips']).install(False)
+    walk(notes, scene, 200)
+    scene['grips'] = 0.5
+    assert notes.row(row(200, 9, 4.0))[1]
 
 
 def test_a_passage_through_the_arm_or_a_hand_that_never_held_is_no_success():
@@ -92,6 +139,9 @@ def test_a_note_that_does_not_fit_its_end_stops_the_batch(scene):
 def test_what_a_network_reads_at_the_place_of_the_force(scene, masked):
     from tools.compare import rl_off
     notes, x = beside.Beside(lambda: 1).install(masked), np.ones(71, np.float32)
+    for broken in (np.ones(70, np.float32), np.full(71, np.nan, np.float32)):
+        with pytest.raises(check.Mismatch):
+            rl_off.layers(None, broken)                                    # no failed run, a batch that stops
     for force, read, wrong in ((0.0, 0.0, 0), (12.5, 0.0 if masked else 1.25, 0), (80.0, 0.0 if masked else 3.0, 0), (12.5, 0.7, 1)):
         notes.cloth = force
         x[table.FORCE_AT] = read
@@ -137,15 +187,93 @@ def test_the_masking_leaves_what_is_scored_alone():
     assert 'Senses' in inspect.getsource(changes.no_force) and 'cloth_force' not in inspect.getsource(changes.no_force) and 'Senses' not in inspect.getsource(dressing)
 
 
-def test_the_comparison_sees_a_difference():
-    r = {k: '' for k in ('part', 'method', 'person', *beside.COLUMNS)}
-    r.update(part='sleeve off, usual', method='m', person='612000', start='', error='', good='0', good15='0', grips='1', crossed='0', commit='new', seconds='5', raw=json.dumps(dict(off_steps=420, rings_left=0, off_n=12.5, seconds=5)))
-    r.update(steps_30='300', rings_30='2', peak_30='7.5', grips_30='1', crossed_30='0', good_30='0', good15_30='0')
-    key = ('sleeve off, usual', 'm', 612000)
-    old = {k: v for k, v in dict(r, commit='old', seconds='9', raw=json.dumps(dict(off_steps=420, rings_left=0, off_n=12.5, seconds=9))).items() if k not in beside.COLUMNS}
-    stop = dict(old, raw=json.dumps(dict(off_steps=300, rings_left=2, off_n=7.5)))
-    assert second.same({key: old}, {key: r}, {key: stop}, {})[1] == []
-    for spoilt in (dict(old, grips='2'), dict(old, raw=json.dumps(dict(off_steps=420, rings_left=0, off_n=12.500001)))):
-        assert second.same({key: spoilt}, {key: r}, {}, {})[1]
-    for spoilt in (dict(stop, good='1'), dict(stop, grips='2'), dict(stop, raw=json.dumps(dict(off_steps=300, rings_left=3, off_n=7.5)))):
-        assert second.same({}, {key: r}, {key: spoilt}, {})[1]
+NEW, ONE = 'e' * 40, {'sleeve off, usual': (range(612002, 612003), range(612007, 612008)), 'bib, usual': (range(446030, 446031), ())}
+
+
+def compared():
+    """All the runs that a comparison of these three people needs, made up so that they agree: our script and the controller go on after step 300, the networks end at 200."""
+    rows = {}
+    for kind in second.WANT:
+        rows[kind] = {}
+        for part, m, p in second.expected(kind, ONE):
+            letter, bib = run.methods_for(part)[m], part.startswith('bib')
+            steps = (300 if kind == 'stops' else 420) if letter in 'SY' else 200
+            end, full = (2, 7.5) if kind == 'stops' and letter in 'SY' else (0, 12.5 if letter in 'SY' else 7.5), steps != 200
+            r = dict.fromkeys(('part', 'method', 'person', 'start', 'error', *beside.COLUMNS, 'crossed_start'), '')
+            r.update(part=part, method=m, person=str(p), machine='one', commit=second.FROZEN + 'd' * 32 if kind == 'old' else NEW, seconds=str(len(kind)), checked='41', room_mm='100.0 40.0' if kind == 'old' else '100.04 39.96', good='0', good15=str(int(end[0] == 0)), grips='1', crossed='0')
+            raw = dict(neck_n=1.5, cloth_n=4.0, robot_person_n=0.5, magnet=2, seconds=3) if bib else dict(off_steps=steps, rings_left=end[0], off_n=end[1], miss=0.01, seconds=len(kind))
+            if not bib:
+                r['good'] = str(int(end == (0, 7.5)))
+                r.update(steps_done=steps, steps_30=min(steps, 300), rings_30=2 if full else 0, peak_30=7.5, grips_30=1, crossed_30=0, good_30=int(not full), good15_30=int(not full), crossed_before=0) if kind in ('new', 'eyes') else None
+                r.update(force_looks=190, force_read=0.0 if letter == 'M' else 0.7, force_there=7.1, force_other=0) if letter in 'PM' and kind in ('new', 'eyes') else None
+            if kind == 'eyes':
+                r.update(dict(neck_again=1.5, cloth_again=4.0, robot_again=0.5, magnet_again=1) if bib else dict(looks=190, sees=201, orders=200, due=190, other_places=0, masked_wrong=0, force_wrong_n=1e-6, pull_wrong_n=0.0, force_most=7.1, pull_most=3.0, peak_again=7.5))
+            rows[kind][part, m, p] = dict({k: str(v) for k, v in r.items()}, raw=json.dumps(raw))
+    return rows
+
+
+def spoilt(kind, which=lambda k: True, raw=None, **new):
+    """The comparison after one row of this kind was changed."""
+    rows = compared()
+    k = min(k for k in rows[kind] if which(k))
+    r = rows[kind][k]
+    r.update({x: str(v) for x, v in new.items()}, raw=json.dumps(dict(json.loads(r['raw']), **(raw or {}))))
+    return second.same(rows, NEW, ONE)[1]
+
+
+def test_the_comparison_takes_what_agrees_and_says_how_much_it_was():
+    said, wrong = second.same(compared(), NEW, ONE)
+    assert wrong == [] and len(said) == 4
+    assert 'compared 7, went on after step 300 2,' in said[0] and 'compared 4, went on after step 300 1,' in said[1] and 'went on 3, had ended 6' in said[2] and 'not masked 3, masked 3, bib 2' in said[3] and '1140 looks' in said[3]
+
+
+def test_the_comparison_sees_every_difference():
+    net, mask, bib, script = lambda k: k[1].startswith('rl=') and not k[1].endswith(table.MASK), lambda k: k[1].endswith(table.MASK), lambda k: k[0].startswith('bib'), lambda k: k[1].startswith('script') and k[0].startswith('sleeve')
+    for kind in ('old', 'plain'):
+        sleeve = lambda k: k[0].startswith('sleeve')                         # noqa: E731
+        assert spoilt(kind, sleeve, grips=2) and spoilt(kind, sleeve, raw=dict(off_n=12.500001)) and spoilt(kind, sleeve, room_mm='100.2 40.0') and spoilt(kind, sleeve, start='no room to the chair') and spoilt(kind, sleeve, error='RuntimeError: x')
+    for new in (dict(good=1), dict(grips=2), dict(crossed=1), dict(raw=dict(rings_left=3)), dict(raw=dict(off_n=7.4)), dict(raw=dict(off_steps=299)), dict(error='SimulationUnstable: x')):
+        assert spoilt('stops', script, **new), new
+    for new in (dict(steps_30=''), dict(peak_30='nan'), dict(rings_30=3)):
+        assert spoilt('new', script, **new), new
+    for new in (dict(other_places=1), dict(masked_wrong=1), dict(force_wrong_n=0.1), dict(pull_wrong_n=0.1), dict(force_wrong_n='nan'), dict(peak_again=7.4), dict(looks=189), dict(looks=0, due=0, force_looks=0), dict(due=191), dict(orders=199), dict(sees=203), dict(force_most=0.0), dict(pull_most=''), dict(good_30=1, good15_30=0), dict(peak_30=7.4)):
+        assert spoilt('eyes', net, **new), new
+    assert spoilt('eyes', mask, force_read=0.1)
+    for new in (dict(neck_again=1.4), dict(cloth_again=4.1), dict(robot_again=0.0), dict(magnet_again=0), dict(neck_again=''), dict(neck_again='nan'), dict(raw=dict(neck_n=1.4))):
+        assert spoilt('eyes', bib, **new), new
+
+
+def test_the_comparison_needs_every_run_of_this_version_from_one_machine():
+    for kind in second.WANT:
+        rows = compared()
+        k = min(rows[kind])
+        gone = rows[kind].pop(k)
+        assert second.same(rows, NEW, ONE)[1], kind
+        rows[kind][k] = gone
+        assert not second.same(rows, NEW, ONE)[1]
+        rows[kind][k[0], 'another', k[2]] = gone
+        assert second.same(rows, NEW, ONE)[1]
+        assert spoilt(kind, commit='f' * 40) and spoilt(kind, machine='two') and second.same(dict(compared(), **{kind: {}}), NEW, ONE)[1]
+    assert second.same(compared(), 'f' * 40, ONE)[1] and len(second.same({k: {} for k in second.WANT}, NEW)[1]) >= 5
+
+
+def test_the_people_that_are_compared_are_the_forty_of_the_plan_and_free():
+    n = [len(x) + len(y) for part, (x, y) in second.CHECK.items() if part.startswith('sleeve')]
+    assert n == [20, 20] and [len(second.expected(k)) for k in ('old', 'plain', 'new', 'stops', 'eyes')] == [91, 36, 127, 103, 78]
+    for part, some in second.CHECK.items():
+        for block in some:
+            for p in block:
+                assert list(run.people_for('check', str(p))) == [p]
+
+
+def test_a_run_that_ends_at_the_300th_step_may_differ_in_the_miss_only():
+    """There the program that stops cuts the script off before it can say how far its hand was from the goal."""
+    def at_300(**raw):
+        rows = compared()
+        k = min(k for k in rows['stops'] if k[1].startswith('script'))
+        state = dict(rings_left=2, off_n=7.5, off_steps=300)
+        for kind in ('new', 'stops', 'old'):
+            rows[kind][k].update(good='0', good15='0', raw=json.dumps(dict(state, **dict(raw, miss=0.02) if kind == 'stops' else dict(miss=0.01))))
+        rows['new'][k].update(steps_done='300')
+        return second.same(rows, NEW, ONE)[1]
+    assert at_300() == [] and at_300(rest_s=3)
