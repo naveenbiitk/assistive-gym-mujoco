@@ -1,0 +1,9 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+00:17:38  1 of 16  876038 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: done
+00:17:44  2 of 16  876038 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: done
+00:18:56  3 of 16  876038 bent and low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: done
+00:21:01  4 of 16  876038 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: done
+00:21:06  5 of 16  876038 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: done
+sleeve off, usual: planned 16, done 5, missing 11
+starts: all the same for every method
+STOPPED: the reason may name an outcome, so it is covered: c2xlZXZlIG9mZiwgdXN1YWwsIHBlcnNvbiA4NzYwMzgsIHNjcmlwdHxzbG93PTAuMDM6IGdyaXA6IGhvdyBmYXIgZnJvbSB0aGUgaGFuZCwgbSBpcyAwLjEzNzcsIHRoZSBwbGFuIHNheXMgPD0gMC4xMzE=
