@@ -43,7 +43,7 @@ def row(part, method, letter, place, person, good, peak, job):
     r.update(part=part, task=task, method=method, letter=letter, robot=robot, cond=cond, arm_mm=50 if task.startswith('sleeve') else '', prep_n=3 if task == 'sleeve off' else '', prep_last_n=2 if task == 'sleeve off' else '', person=person, error='', start='', up=0.8 if good else 0.1, peak_n=peak, grips=1 if task == 'sleeve off' else '', crossed=0 if task.startswith('sleeve') else '',
              raw=json.dumps(raw), good=int(good and peak <= 10), good15=int(good and peak <= 15), commit=COMMIT, machine='one')
     if task == 'sleeve off':
-        r.update(steps_done=120, crossed_start=0, crossed_before=0, grips_how='3 points at the cuff', steps_30=120, rings_30=raw['rings_left'], peak_30=peak, grips_30=1, crossed_30=0, good_30=r['good'], good15_30=r['good15'])
+        r.update(steps_done=120, crossed_start=0, crossed_before=0, grips_how='cuff, 3 of 9 points, 1.884 N, 110 mm', steps_30=120, rings_30=raw['rings_left'], peak_30=peak, grips_30=1, crossed_30=0, good_30=r['good'], good15_30=r['good15'])
         r.update(force_looks=120, force_read=0.0 if letter == 'M' else 2.0, force_there=2.0, force_other=0) if letter in 'PM' else None
     if part.endswith('real'):
         r.update(gender='female', **sizes.about(int(person), 'female'))
@@ -492,10 +492,10 @@ def version(part, person):
 
 def by_two(row=version, note=version):
     """How a batch comes to two versions, by its rows and by its notes."""
-    return dict(change=lambda part, rows: [dict(r, commit=row(part, r['person'])[0]) for r in rows], note=lambda part, n: dict(n, **dict(zip(('commit', 'table'), note(part, n['people'].split('-')[0])))))
+    return dict(change=lambda part, rows: [dict(r, commit=row(part, r['person'])[0]) for r in rows], note=lambda part, n: dict(n, counts=[int(n['people'].split('-')[0])], **dict(zip(('commit', 'table'), note(part, n['people'].split('-')[0])))))
 
 
-def test_the_final_runs_can_hold_whole_shares_of_two_versions(tmp_path, final):
+def test_the_final_runs_can_hold_people_of_two_versions(tmp_path, final):
     rows = analysis.load(STAGE, batch(tmp_path, all_good, **by_two()), COMMIT)
     text = analysis.report(STAGE, rows, COMMIT)
     assert '600 runs, people 446000 to 446029, commits `%s` (568 runs) and `%s` (32 runs). In brackets' % (table.BEGUN[0], COMMIT) in text and '**better**' not in text
@@ -522,6 +522,42 @@ def test_a_share_of_both_versions_is_refused(tmp_path, final):
         json.dump([*notes, dict(notes[3], commit=table.BEGUN[0], table=table.BEGUN[1])], f)
     with pytest.raises(run.Refused, match='another machine or commit than its note'):
         analysis.load(STAGE, folder, COMMIT)
+
+
+@pytest.mark.parametrize('of_the_old, good', [([], True), ([446003], False)])
+def test_a_stopped_share_counts_for_those_people_alone_that_join_has_written_down(tmp_path, final, of_the_old, good):
+    """The note of the stopped share is there too, and it names somebody who was made again."""
+    folder = batch(tmp_path, all_good, **by_two())
+    path = os.path.join(folder, run.file_of(STAGE, 'sleeve off, usual') + '.txt')
+    with open(path) as f:
+        notes = json.load(f)
+    notes.append(dict(notes[3], commit=table.BEGUN[0], table=table.BEGUN[1], share='2/10', people='446003-446005', counts=of_the_old))
+    with open(path, 'w') as f:
+        json.dump(notes, f)
+    if good:
+        analysis.load(STAGE, folder, COMMIT)
+    else:
+        with pytest.raises(run.Refused, match='or a person on two'):
+            analysis.load(STAGE, folder, COMMIT)
+
+
+@pytest.mark.parametrize('person, letter, grips, said', [
+    ('446005', 'S', ('top, 3 of 9 points, 2.763 N, 120 mm', 'cuff, 1 of 3 points, 0.6 N, 131 mm'), ''), ('446005', 'S', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 110 mm'), 'from too far away'),
+    ('446005', 'S', ('top, 3 of 9 points, 2.763 N, far', 'cuff, 3 of 9 points, 1.9 N, 110 mm'), 'cannot be read'), ('446005', 'P', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 80 mm'), ''), ('446003', 'S', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 80 mm'), '')])
+def test_the_first_versions_grips_at_the_shoulder_end_are_looked_at_once_more(tmp_path, final, person, letter, grips, said):
+    """Its limit there was too large. 446003 is of this program, whose own check stands in the run itself."""
+    two = by_two()
+
+    def change(part, rows):
+        for r in two['change'](part, rows):
+            r.update(dict(grips=2, grips_30=2, grips_how='; '.join(grips)) if part == 'sleeve off, usual' and (r['person'], r['letter']) == (person, letter) else {})
+            yield r
+    folder = batch(tmp_path, all_good, lambda part, rows: list(change(part, rows)), note=two['note'])
+    if said:
+        with pytest.raises(run.Refused, match=said):
+            analysis.load(STAGE, folder, COMMIT)
+    else:
+        assert analysis.shoulder(analysis.load(STAGE, folder, COMMIT)['sleeve off, usual']) == ((1, 120) if (person, letter) == ('446005', 'S') else (0, 0))
 
 
 def test_two_versions_are_refused_in_a_rehearsal(tmp_path):

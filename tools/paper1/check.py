@@ -209,7 +209,8 @@ def grip_items(task, m, d, hand=None, took=None, wide=1.0):
 def reach_items(letter, end, n, far):
     """Is this a grip that the method (its letter) can take as it is frozen? ``far``: from the robot's hand to the middle one of the ``n`` points, m."""
     r = table.REACH[letter]
-    return [('grip: points that %s takes at the %s' % (letter, end), ' or '.join(map(str, r[end])) or 'none', n, n in r[end]), ('grip: how far from the hand, m', '<= %.3f' % r['far'], round(far, 4), far <= r['far'] + 1e-9)]
+    most = r.get('far_' + end, r['far'])
+    return [('grip: points that %s takes at the %s' % (letter, end), ' or '.join(map(str, r[end])) or 'none', n, n in r[end]), ('grip: how far from the hand, m', '<= %.3f' % most, round(far, 4), far <= most + 1e-9)]
 
 
 def fits(m, body):

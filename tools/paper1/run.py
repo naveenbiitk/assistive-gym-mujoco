@@ -133,8 +133,8 @@ def methods_for(part, letters=None):
 
 
 def versions(stage, part, commit):
-    """The pairs (commit, SHA-256 of table.py) whose rows count for this part: this program's own. In the final runs also ``table.BEGUN``, with which they began: a share of sleeve off that stopped at its wrong limit is made again,
-    whole, with this program. Nothing of that limit is in the bib, it is never made again: there the rows of ``table.BEGUN`` alone count."""
+    """The pairs (commit, SHA-256 of table.py) whose rows count for this part: this program's own. In the final runs also ``table.BEGUN``, with which they began: whole people of sleeve off who were not finished when
+    a share stopped at its wrong limit are made again with this program. Nothing of that limit is in the bib, it is never made again: there the rows of ``table.BEGUN`` alone count."""
     own = commit, check.sha(table.__file__)
     return [own] if stage != 'final' else [table.BEGUN, own] if part.startswith('sleeve off') else [table.BEGUN]
 

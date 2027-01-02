@@ -16,6 +16,7 @@ import csv
 import json
 import math
 import os
+import re
 import statistics
 
 from tools.compare import analysis, plan as fixed
@@ -292,8 +293,18 @@ def against_itself(part, r):
     return ['the verdict does not come out again: %s' % (again,)] if again != (int(r['good']), int(r['good15'])) else []
 
 
+def shoulder(rows):
+    """(how many, the largest distance from the hand, mm) of the grips of S at the shoulder end that the final runs' first commit has made: it let 131 mm pass there, the hand's own geometry gives 120 (table.REACH). Refused if one is beyond that."""
+    some = [x for r in rows if r['commit'] == table.BEGUN[0] and r['letter'] == 'S' for x in r['grips_how'].split('; ') if x]
+    read = [re.fullmatch(r'(top|cuff), .*, (\d+) mm', x) for x in some]
+    run.need(all(read), 'a grip of S whose record cannot be read')
+    far = [int(x[2]) for x in read if x[1] == 'top']
+    run.need(max(far, default=0) <= 1000 * table.REACH['S']['far_top'] + 1e-6, 'S has taken the shoulder end from too far away')
+    return len(far), max(far, default=0)
+
+
 def load(stage, folder, commit):
-    """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved; in the final runs also whole shares of the one that they began with (run.versions)."""
+    """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved; in the final runs also people of the one that they began with (run.versions, join.allotted)."""
     rows = {}
     for part in table.PARTS:
         made = run.versions(stage, part, commit)
@@ -319,10 +330,10 @@ def load(stage, folder, commit):
         run.need({r['commit'] for r in R} <= {c for c, _ in made}, part + ': rows of another commit')
         of = {}
         for n in notes:
-            lo, hi = map(int, n['people'].split('-'))
-            for p in range(lo, hi + 1):
-                of.setdefault(str(p), set()).add((n['machine'], n['commit']))
-        run.need(all(of.get(r['person']) == {(r['machine'], r['commit'])} for r in R), part + ': a row of another machine or commit than its note says, or a person on two')
+            for p in n['counts'] if stage == 'final' else run.share_of(run.people_for(stage, None), n.get('share')):      # join.py has written down who counts from there
+                of.setdefault(str(p), set()).add((n['machine'], n['commit'], n.get('share')))
+        run.need(all(len(of.get(r['person'], ())) == 1 and next(iter(of[r['person']]))[:2] == (r['machine'], r['commit']) for r in R), part + ': a row of another machine or commit than its note says, or a person on two')
+        shoulder(R)
         run.records(path, R)                                                # every run has read the whole list of settings (check.listed), and every value was the plan's
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         with switched(part):

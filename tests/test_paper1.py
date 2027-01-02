@@ -5,7 +5,7 @@ import re
 import subprocess
 
 import pytest
-from test_paper1_analysis import CRASH, NO_POSTURE, items_of, left_out, recorded
+from test_paper1_analysis import CRASH, NO_POSTURE, left_out, recorded
 from test_paper1_analysis import row as made_up_row
 
 from assistive_mujoco import closed
@@ -30,7 +30,7 @@ def test_people_that_it_takes():
 
 COMMIT = '0123456789abcdef0123456789abcdef01234567'
 SAYS = {'rehearsal': 'Start the rehearsal', 'final': 'Start the final runs'}
-READ = {'rehearsal': {'Clearance': '1' * 64}, 'final': {'Clearance': '1' * 64, 'Rehearsal': '2' * 64}}      # what Codex has read, by its checksum
+READ = {'rehearsal': {'Clearance': '1' * 64}, 'final': {'Clearance': '1' * 64, 'Rehearsal': '2' * 64, 'Checks': '4' * 64}}      # what Codex has read, by its checksum
 
 
 def approval(stage, commit=COMMIT):
@@ -51,14 +51,14 @@ def test_only_codexs_exact_approval_of_this_commit_is_a_go_ahead(stage, other):
     lines = approval(stage)
     fine = '\n'.join(lines)
     assert opens(stage) and opens(stage, fine)
-    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, 'Clearance ' + '1' * 64, *['Rehearsal ' + '2' * 64] * (stage == 'final'), "Signed: Codex (OpenAI), on Naveen's laptop"]
+    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, 'Clearance ' + '1' * 64, *['Rehearsal ' + '2' * 64, 'Checks ' + '4' * 64] * (stage == 'final'), "Signed: Codex (OpenAI), on Naveen's laptop"]
     for k in range(len(lines)):                                                     # a line less, a line twice, another line, a word more
         for wrong in (lines[:k] + lines[k + 1:], lines[:k + 1] + lines[k:], lines[:k] + ['Not this.'] + lines[k + 1:], lines[:k] + [lines[k] + ' Or not.'] + lines[k + 1:], lines[:k] + ['> ' + lines[k]] + lines[k + 1:], lines[:k] + ['The lock failed. Do not proceed.'] + lines[k:]):
             assert not opens(stage, '\n'.join(wrong)), wrong
     for wrong in ('', ' ', 5, lines, 'Not approved. The block would have been:\n' + fine, fine + '\nBut wait with it.', fine + '\n' + fine, '\n'.join(lines[::-1]), fine.upper(), '\n'.join(approval(other)), '\n'.join(approval(stage, 'f' * 40)), fine.replace('1' * 64, '3' * 64),
                   fine.replace(COMMIT, COMMIT[:8]), fine.replace('APPROVED', 'NOT APPROVED', 1), fine.replace('Codex (OpenAI)', 'Claude (Anthropic)')):
         assert not opens(stage, wrong), wrong
-    for evidence in (None, {}, 'x', {'Clearance': '1' * 64, 'Rehearsal': '2' * 64} if stage == 'rehearsal' else {'Clearance': '1' * 64}, dict(READ[stage], Clearance='3' * 64), dict(READ[stage], Clearance=None), dict(READ[stage], Clearance='1' * 63)):
+    for evidence in (None, {}, 'x', {'Clearance': '1' * 64, 'Rehearsal': '2' * 64} if stage == 'rehearsal' else {'Clearance': '1' * 64, 'Rehearsal': '2' * 64}, {'Clearance': '1' * 64, 'Checks': '4' * 64}, dict(READ[stage], Clearance='3' * 64), dict(READ[stage], Clearance=None), dict(READ[stage], Clearance='1' * 63)):
         assert not opens(stage, evidence=evidence), evidence
     assert not opens(stage, commit='f' * 40) and not opens(stage, commit=None) and not opens(stage, table='u') and not opens(stage, table=None)
     for go in (None, {}, [], {stage: fine}, {stage: None}, {other: dict(codex=fine, naveen=SAYS[stage], commit=COMMIT, table='t', evidence=READ[stage])}):
@@ -81,10 +81,12 @@ def test_only_naveens_exact_words_for_this_stage_are_a_go_ahead(stage, other):
 
 def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_path):
     from tools.paper1 import go_ahead
-    path, answer, clear, result = str(tmp_path / 'paper1' / 'go-ahead.json'), tmp_path / 'answer.md', tmp_path / 'clearance.md', tmp_path / 'result.md'
+    path, answer, clear, result, checks = str(tmp_path / 'paper1' / 'go-ahead.json'), *(tmp_path / (x + '.md') for x in ('answer', 'clearance', 'result', 'checks'))
     clear.write_text('Nobody has used the people 876000-876299.')
-    result.write_text('# The first paper: the rehearsal. 600 runs of commit `%s`' % COMMIT)
-    files, read = dict(Clearance=str(clear), Rehearsal=str(result)), dict(Clearance=check.sha(str(clear)), Rehearsal=check.sha(str(result)))
+    result.write_text('# The first paper: the rehearsal. 600 runs of commit `%s`' % table.BEGUN[0])
+    checks.write_text('. '.join(go_ahead.checked(COMMIT)))
+    files = dict(Clearance=str(clear), Rehearsal=str(result), Checks=str(checks))
+    read = {k: check.sha(x) for k, x in files.items()}
     lines = lambda stage, **other: '\n'.join(run.approval(stage, COMMIT, dict(read, **other)))      # noqa: E731
     for text, words in (('Not approved.\n' + lines('rehearsal'), SAYS['rehearsal']), (lines('final'), SAYS['rehearsal']), (lines('rehearsal'), 'Repair the lock'), (lines('rehearsal', Clearance='3' * 64), SAYS['rehearsal'])):
         answer.write_text(text)
@@ -93,7 +95,7 @@ def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_p
         assert not os.path.exists(path)
     for stage in ('rehearsal', 'final'):
         answer.write_text(lines(stage) + '\n')
-        for some in ({}, dict(files, Clearance=str(result)), dict(files, Clearance=None)) + ((dict(files, Rehearsal=str(clear)), dict(files, Rehearsal=None)) if stage == 'final' else ()):
+        for some in ({}, dict(files, Clearance=str(result)), dict(files, Clearance=None)) + ((dict(files, Rehearsal=str(clear)), dict(files, Rehearsal=None), dict(files, Checks=str(result)), dict(files, Checks=None)) if stage == 'final' else ()):
             with pytest.raises(run.Refused):
                 go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, some)
         go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, files)
@@ -105,6 +107,34 @@ def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_p
     clear.write_text('Nobody has used the people 876000-876299, or so I think.')      # another document than the one that Codex has read
     with pytest.raises(run.Refused):
         go_ahead.write('final', str(answer), SAYS['final'], COMMIT, 't', str(tmp_path / 'other.json'), files)
+
+
+@pytest.mark.parametrize('wrong', [lambda text: text.replace(COMMIT, 'f' * 40), lambda text: text.replace(table.BEGUN[0], 'f' * 40), lambda text: text.replace('80 runs', '79 runs', 1), lambda text: text.replace('the same in every field', 'the same but for one field'), lambda text: ''])
+def test_checks_of_another_commit_or_with_a_difference_are_no_evidence(tmp_path, wrong):
+    from tools.paper1 import go_ahead
+    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)))
+    files = {k: str(tmp_path / k) for k in texts}
+    for k, x in texts.items():
+        (tmp_path / k).write_text(x)
+    assert go_ahead.evidence('final', files, COMMIT) == {k: check.sha(x) for k, x in files.items()}
+    (tmp_path / 'Checks').write_text(wrong(texts['Checks']))
+    with pytest.raises(run.Refused, match='is not the Checks'):
+        go_ahead.evidence('final', files, COMMIT)
+
+
+def test_checks_that_changed_after_codex_has_read_them_open_nothing(tmp_path):
+    from tools.paper1 import go_ahead
+    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)))
+    files, answer, path = {k: str(tmp_path / k) for k in texts}, tmp_path / 'answer', str(tmp_path / 'go.json')
+    for k, x in texts.items():
+        (tmp_path / k).write_text(x)
+    answer.write_text('\n'.join(run.approval('final', COMMIT, {k: check.sha(x) for k, x in files.items()})))
+    (tmp_path / 'Checks').write_text(texts['Checks'] + ' Made once more.')
+    with pytest.raises(run.Refused, match='not exactly the approval'):
+        go_ahead.write('final', str(answer), SAYS['final'], COMMIT, 't', path, files)
+    assert not os.path.exists(path)
+    (tmp_path / 'Checks').write_text(texts['Checks'])
+    go_ahead.write('final', str(answer), SAYS['final'], COMMIT, 't', path, files)
 
 
 @pytest.fixture
@@ -563,15 +593,63 @@ def test_shares_are_joined_or_refused():
 OWN, THIRD = ('b' * 40, check.sha(table.__file__)), ('c' * 40, check.sha(table.__file__))
 
 
-def shares_of_two_versions(part='sleeve off, usual', stage='final', versions=(table.BEGUN, OWN)):
-    """Three made-up shares on one machine, two people each: the first was made again with this program, the others are as the final runs began."""
-    people = range(446030, 446036)
-    jobs, out = run.planned(part, run.methods_for(part), people), []
-    for k, (commit, table_sum) in enumerate((versions[-1], versions[0], versions[0]), 1):
-        mine = run.share_of(people, '%d/3' % k)
-        note = dict({x: 'same' for x in run.SAME}, part=part, stage=stage, commit=commit, table=table_sum, machine='x', people='%d-%d' % (mine[0], mine[-1]), share='%d/3' % k)
-        out.append(('file%d' % k, [note], [dict(method=m, cond=place, person=p, part=part, start_sum='a' + p + place, model_sum='m', start='', impairment='', error='', commit=commit, machine='x') for m, place, p in jobs if int(p) in mine]))
-    return out, jobs
+PEOPLE = range(446030, 446042)
+
+
+def final_runs(folder, part='sleeve off, usual', stage='final'):
+    """Made-up final runs of 12 people in three shares, in their folders, and their allocation. Share 2/3 had stopped: 446034 and 446036 were finished, 446035 was under way and 446037 had not begun; both are made again, as shares of their own."""
+    shares = [('1/3', table.BEGUN, PEOPLE[:4], PEOPLE[:4]), ('2/3', table.BEGUN, PEOPLE[4:8], (446034, 446036)), ('3/3', table.BEGUN, PEOPLE[8:], PEOPLE[8:]), ('6/12', OWN, [446035], [446035]), ('8/12', OWN, [446037], [446037])]
+    if part.startswith('bib'):
+        shares = [(s, v, x, x) for s, v, x, _ in shares[:3]]
+    out = {}
+    for share, (commit, table_sum), theirs, counted in shares:
+        note = dict({x: 'same' for x in run.SAME}, part=part, stage=stage, commit=commit, table=table_sum, machine='m' + share[0] * (share[0] in '13'), people='%d-%d' % (theirs[0], theirs[-1]), share=share)
+        rows = [dict(method=m, cond=place, person=p, part=part, letter=run.methods_for(part)[m], start_sum='a' + p + place, model_sum='m', start='', impairment='', error='', commit=commit, machine=note['machine']) for m, place, p in run.planned(part, run.methods_for(part), theirs)]
+        if share == '2/3' and not part.startswith('bib'):
+            rows = [r for r in rows if r['person'] in ('446034', '446036')] + [r for r in rows if r['person'] == '446035'][:3]
+        out[share] = dict(folder=str(folder / share.replace('/', 'of')), part=part, share=share, commit=commit, table=table_sum, people=list(counted), notes=[note], rows=rows)
+    return out
+
+
+def lay_down(folder, shares, stage='final'):
+    """The runner's files, and the allocation."""
+    import csv
+    for x in shares.values():
+        os.makedirs(x['folder'])
+        path = os.path.join(x['folder'], run.file_of(stage, x['part'], share=x.get('file_share', x['share'])))
+        items = [recorded(dict({k: '' for k in run.fields()}, **r)) for r in x['rows']]
+        with open(path, 'w', newline='') as f:
+            w = csv.DictWriter(f, run.fields(), extrasaction='ignore')
+            w.writeheader()
+            w.writerows(items)
+        with open(path + '.txt', 'w') as f:
+            json.dump(x['notes'], f)
+        with open(path[:-4] + '_read.jsonl', 'w') as f:
+            f.writelines(json.dumps(dict(method=r['method'], person=int(r['person']), cond=r['cond'], items=[[i[0], 1, x['share'], 1.0] for i in r['_items']])) + '\n' for r in items)
+    (folder / 'allocation.json').write_text(json.dumps(dict(folders=[{k: v for k, v in x.items() if k not in ('notes', 'rows', 'file_share')} for x in shares.values() if not x.get('unknown')])))
+
+
+@pytest.fixture
+def join_it(tmp_path, monkeypatch, capsys):
+    """Joins what a change has left of the made-up runs: (exit code, what it said, where)."""
+    from tools.paper1 import join
+    monkeypatch.setattr(run, 'people_for', lambda *a: PEOPLE)
+    monkeypatch.setattr(check, 'git', lambda *a: OWN[0])
+
+    def ask(change=lambda shares: None, part='sleeve off, usual', stage='final', by_folders=False):
+        shares = final_runs(tmp_path, part, stage)
+        change(shares)
+        lay_down(tmp_path, shares, stage)
+        where = [x['folder'] for x in shares.values()] if by_folders else ['--allocation', str(tmp_path / 'allocation.json')]
+        monkeypatch.setattr('sys.argv', ['join', '--stage', stage, '--part', part, '--out', str(tmp_path / 'all'), *where])
+        code = join.main()
+        assert (tmp_path / 'all').exists() == (code == 0)
+        return code, capsys.readouterr().out, tmp_path / 'all' / run.file_of(stage, part)
+    return ask
+
+
+def test_this_program_has_a_go_ahead_of_its_own():
+    assert table.GO_AHEAD.endswith('/go-ahead-limit.json')                  # the programs of table.BEGUN read go-ahead.json again for every run
 
 
 def test_which_versions_count():
@@ -581,72 +659,103 @@ def test_which_versions_count():
         assert run.versions('rehearsal', part, OWN[0]) == run.versions('check', part, OWN[0]) == [OWN]
 
 
-def test_whole_shares_of_the_two_versions_are_joined():
-    from tools.paper1 import join
-    some, jobs = shares_of_two_versions()
-    rows = join.joined(some, jobs, run.versions('final', 'sleeve off, usual', OWN[0]))
-    assert [run.key_of(r) for r in rows] == list(jobs) and [r['commit'] for r in rows].count(OWN[0]) == len(jobs) // 3 and {r['commit'] for r in rows} == {OWN[0], table.BEGUN[0]}
-    with pytest.raises(run.Refused, match='another commit, table'):
-        join.joined(some, jobs)                                             # as in a check and in the rehearsal
+@pytest.mark.parametrize('new_first', [False, True])
+def test_the_final_runs_are_joined_person_by_person_as_the_allocation_says(join_it, new_first):
+    from tools.compare import plan
+
+    def order(shares):
+        for k in reversed(list(shares)) if new_first else ():
+            shares[k] = shares.pop(k)
+    code, said, path = join_it(order)
+    assert code == 0, said
+    rows, notes = plan.rows_of(path), json.load(open(str(path) + '.txt'))
+    assert [run.key_of(r) for r in rows] == list(run.planned('sleeve off, usual', run.methods_for('sleeve off, usual'), PEOPLE))
+    assert {r['person']: r['commit'] for r in rows} == {str(p): (OWN if p in (446035, 446037) else table.BEGUN)[0] for p in PEOPLE}
+    assert sorted(p for n in notes for p in n['counts']) == list(PEOPLE)
+    records = [json.loads(x) for x in open(str(path)[:-4] + '_read.jsonl')]
+    assert [(x['method'], str(x['person'])) for x in records] == [(r['method'], r['person']) for r in rows]
+    assert {(x['person'], x['items'][0][2]) for x in records} == {*((p, '1/3') for p in PEOPLE[:4]), (446034, '2/3'), (446035, '6/12'), (446036, '2/3'), (446037, '8/12'), *((p, '3/3') for p in PEOPLE[8:])}      # of a run that lies there twice the record of the copy that counts
 
 
-def half_and_half(some):
-    """One share in two files, by both versions; no row is missing or twice."""
-    name, (note,), rows = some[1]
-    some.append(('file4', [dict(note, commit=OWN[0], table=OWN[1])], [dict(r, commit=OWN[0]) for r in rows[1:]]))
-    del rows[1:]
+def fragments(s):
+    """One share in two folders, each with its own version; no row is missing or twice, and the allocation names both."""
+    s['more'] = dict(s['3/3'], folder=s['3/3']['folder'] + '_b', commit=OWN[0], table=OWN[1], people=[], notes=[dict(s['3/3']['notes'][0], commit=OWN[0], table=OWN[1])], rows=[dict(r, commit=OWN[0]) for r in s['3/3']['rows'][5:]])
+    del s['3/3']['rows'][5:]
 
 
-def one_person_each(some):
-    """The same, each person by one version."""
-    name, (note,), rows = some[1]
-    some.append(('file4', [dict(note, commit=OWN[0], table=OWN[1])], [dict(r, commit=OWN[0]) for r in rows if r['person'] != rows[0]['person']]))
-    rows[:] = [r for r in rows if r['person'] == rows[0]['person']]
+def two_files(s):
+    """The two halves of a share, by the same version and machine, in one folder."""
+    half = s['1/3']['rows'][20:]
+    del s['1/3']['rows'][20:]
+    s['more'] = dict(s['1/3'], folder=s['1/3']['folder'] + '/x', rows=half)
+
+
+def smaller_shares(s):
+    """Two smaller shares of two versions lie where the planned one should be."""
+    whole = s['1/3']
+    for k, version in ((1, table.BEGUN), (2, OWN)):
+        mine = [str(p) for p in run.share_of(PEOPLE, '%d/6' % k)]
+        note = dict(whole['notes'][0], commit=version[0], table=version[1], share='%d/6' % k, people=mine[0] + '-' + mine[-1])
+        s['small%d' % k] = dict(whole, folder=whole['folder'] + ('_b' if k > 1 else ''), file_share='%d/6' % k, unknown=True, notes=[note], rows=[dict(r, commit=version[0]) for r in whole['rows'] if r['person'] in mine])
+    del s['1/3']
+
+
+def one_row(s, share='1/3', **new):
+    s[share]['rows'][0].update(new)
 
 
 @pytest.mark.parametrize('change, said', [
-    (lambda s: s[1][2][0].update(commit=OWN[0]), 'another commit or machine than its note'), (lambda s: s[1][1].append(dict(s[1][1][0], commit=OWN[0], table=OWN[1])), 'more than one machine or commit'),
-    (half_and_half, 'two commits'), (one_person_each, 'two commits'),
-    (lambda s: (s[1][1][0].update(commit=THIRD[0], table=THIRD[1]), [r.update(commit=THIRD[0]) for r in s[1][2]]), 'another commit or table'),
-    (lambda s: s[1][1][0].update(table=OWN[1]), 'another commit or table'), (lambda s: s[0][1][0].update(table=table.BEGUN[1]), 'another commit or table'), (lambda s: s[1][1][0].update(numpy='other'), 'another numpy')])
-def test_a_mixed_share_or_a_third_version_is_refused(change, said):
+    (fragments, 'rows missing'), (lambda s: s['2/3'].update(people=[446034, 446035, 446036]), 'for everybody, once'), (lambda s: s['8/12'].update(people=[]), 'for everybody, once'), (lambda s: s.pop('8/12'), 'for everybody, once'),
+    (lambda s: (s['6/12'].update(people=[]), s['2/3'].update(people=[446034, 446035, 446036])), 'rows missing'),
+    (lambda s: (s['6/12'].update(people=[446037]), s['8/12'].update(people=[446035])), 'other people than can count'), (lambda s: s['1/3'].update(commit=THIRD[0], table=THIRD[1]), 'another version'), (lambda s: s['1/3'].update(table=OWN[1]), 'another version'),
+    (lambda s: s['1/3'].update(commit=OWN[0], table=OWN[1]), 'made with another commit, table'), (lambda s: s['6/12'].update(commit=table.BEGUN[0], table=table.BEGUN[1]), 'made with another commit, table'),
+    (lambda s: s['6/12']['notes'][0].update(commit=THIRD[0]), 'made with another commit'), (lambda s: s['6/12']['notes'][0].update(numpy='other'), 'another numpy'), (lambda s: s['6/12']['notes'].append(dict(s['6/12']['notes'][0], commit=table.BEGUN[0], table=table.BEGUN[1])), 'made with another commit, table'),
+    (lambda s: s['1/3']['notes'].append(dict(s['1/3']['notes'][0], machine='other')), 'more than one machine'), (lambda s: s['1/3']['notes'][0].update(share='1/4'), 'another share'),
+    (lambda s: one_row(s, commit=OWN[0]), 'another commit or machine than its note'), (lambda s: one_row(s, machine='other'), 'another commit or machine than its note'), (lambda s: one_row(s, '2/3', commit=OWN[0]), 'another commit or machine than its note'), (lambda s: one_row(s, person='446039'), 'not planned there'),
+    (lambda s: s['2/3']['rows'].pop(0), '1 rows missing'), (lambda s: s['6/12']['rows'].pop(0), '1 rows missing'), (lambda s: s['1/3'].update(file_share='1/4'), 'its own share alone'), (lambda s: one_row(s, '6/12', start_sum='other'), 'starts that differ')])
+def test_anything_else_than_the_allocation_is_refused(join_it, change, said):
+    code, text, _ = join_it(change)
+    assert code == 3 and said in text, text
+
+
+def test_two_parts_of_a_share_or_smaller_ones_do_not_pass_for_it(join_it, tmp_path):
+    """Found by Codex: no row is missing or twice, and nothing but the folder shows it."""
+    shares = final_runs(tmp_path)
+    smaller_shares(shares)
+    allocation = [{k: v for k, v in x.items() if k not in ('notes', 'rows')} for x in final_runs(tmp_path).values()]
+    lay_down(tmp_path, shares)
+    (tmp_path / 'allocation.json').write_text(json.dumps(dict(folders=allocation)))
     from tools.paper1 import join
-    some, jobs = shares_of_two_versions()
-    change(some)
-    with pytest.raises(run.Refused, match=said):
-        join.joined(some, jobs, run.versions('final', 'sleeve off, usual', OWN[0]))
+    with pytest.raises(run.Refused, match='its own share alone'):
+        join.allotted(str(tmp_path / 'allocation.json'), 'sleeve off, usual', OWN[0])
+    import shutil
+    shutil.move(shares['small2']['folder'], tmp_path / 'aside')
+    os.rename(os.path.join(shares['small1']['folder'], run.file_of('final', 'sleeve off, usual', share='1/6')), os.path.join(shares['small1']['folder'], run.file_of('final', 'sleeve off, usual', share='1/3')))
+    assert join.allotted(str(tmp_path / 'allocation.json'), 'sleeve off, usual', OWN[0])      # alone it is taken; its rows are then missing
+    shutil.copy(tmp_path / 'aside' / run.file_of('final', 'sleeve off, usual', share='2/6'), shares['small1']['folder'])
+    with pytest.raises(run.Refused, match='its own share alone'):
+        join.allotted(str(tmp_path / 'allocation.json'), 'sleeve off, usual', OWN[0])
 
 
-def test_no_bib_of_two_versions_is_joined():
-    from tools.paper1 import join
-    some, jobs = shares_of_two_versions('bib, real')
-    with pytest.raises(run.Refused, match='another commit or table'):
-        join.joined(some, jobs, run.versions('final', 'bib, real', OWN[0]))
-    some, jobs = shares_of_two_versions('bib, real', versions=(table.BEGUN,))
-    assert len(join.joined(some, jobs, run.versions('final', 'bib, real', OWN[0]))) == len(jobs)
+def test_no_bib_of_two_versions_is_joined(join_it):
+    code, text, _ = join_it(part='bib, real')
+    assert code == 0, text
 
 
-@pytest.mark.parametrize('stage, part, fine', [('final', 'sleeve off, usual', True), ('final', 'bib, real', False), ('rehearsal', 'sleeve off, usual', False)])
-def test_the_command_joins_two_versions_only_in_the_final_runs_of_sleeve_off(tmp_path, monkeypatch, capsys, stage, part, fine):
-    import csv
+def test_a_bib_of_the_repaired_program_is_refused(join_it):
+    code, text, _ = join_it(lambda s: (s['1/3'].update(commit=OWN[0], table=OWN[1]), s['1/3']['notes'][0].update(commit=OWN[0], table=OWN[1]), [r.update(commit=OWN[0]) for r in s['1/3']['rows']]), part='bib, real')
+    assert code == 3 and 'another version' in text
 
-    from tools.paper1 import join
-    monkeypatch.setattr(run, 'people_for', lambda *a: range(446030, 446036))
-    monkeypatch.setattr(check, 'git', lambda *a: OWN[0])
-    for k, (_, notes, rows) in enumerate(shares_of_two_versions(part, stage)[0], 1):
-        (tmp_path / str(k)).mkdir()
-        path = tmp_path / str(k) / run.file_of(stage, part, share='%d/3' % k)
-        for r in rows:
-            r.update(letter=run.methods_for(part)[r['method']])
-        items = [recorded(dict({x: '' for x in run.fields()}, **r)) for r in rows]
-        with open(path, 'w', newline='') as f:
-            w = csv.DictWriter(f, run.fields(), extrasaction='ignore')
-            w.writeheader()
-            w.writerows(items)
-        (tmp_path / str(k) / (path.name + '.txt')).write_text(json.dumps(notes))
-        (tmp_path / str(k) / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method=r['method'], person=int(r['person']), cond=r['cond'], items=r['_items'])) + '\n' for r in items))
-    monkeypatch.setattr('sys.argv', ['join', '--stage', stage, '--part', part, '--out', str(tmp_path / 'all'), *(str(tmp_path / str(k)) for k in (1, 2, 3))])
-    assert join.main() == (0 if fine else 3) and (tmp_path / 'all').exists() == fine and ('made with another commit' in capsys.readouterr().out) != fine
+
+@pytest.mark.parametrize('stage, by_folders', [('final', True), ('rehearsal', False)])
+def test_only_the_final_runs_go_by_an_allocation(join_it, stage, by_folders):
+    code, text, _ = join_it(stage=stage, by_folders=by_folders)
+    assert code == 3 and 'by their allocation' in text
+
+
+def test_the_rehearsal_has_one_version(join_it):
+    code, text, _ = join_it(stage='rehearsal', by_folders=True)
+    assert code == 3 and 'made with another commit, table' in text
 
 
 def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():
@@ -655,7 +764,7 @@ def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():
 
 
 @pytest.mark.parametrize('letter, end, n, far, good', [
-    ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'cuff', 3, 0.14, True), ('S', 'cuff', 3, 0.1377, True), ('S', 'cuff', 3, 0.16, True), ('S', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.16, True), ('C', 'cuff', 3, 0.1601, False), ('Y', 'cuff', 3, 0.16, True), ('Y', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
+    ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'top', 3, 0.12, True), ('S', 'top', 3, 0.1201, False), ('S', 'cuff', 3, 0.14, True), ('S', 'cuff', 1, 0.16, True), ('S', 'cuff', 1, 0.1601, False), ('S', 'cuff', 3, 0.1377, True), ('S', 'cuff', 3, 0.16, True), ('S', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.16, True), ('C', 'cuff', 3, 0.1601, False), ('Y', 'cuff', 3, 0.16, True), ('Y', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
     ('P', 'top', 3, 0.085, True), ('P', 'top', 3, 0.0851, False), ('M', 'top', 3, 0.085, True), ('M', 'top', 3, 0.0851, False), ('M', 'cuff', 3, 0.09, False), ('Y', 'cuff', 3, 0.08, True), ('Y', 'top', 3, 0.08, False), ('Y', 'cuff', 1, 0.08, False), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
 def test_what_each_method_can_take(letter, end, n, far, good):
     assert all(x[3] for x in check.reach_items(letter, end, n, far)) == good
@@ -668,6 +777,32 @@ def test_the_fingers_reach_as_far_as_the_forearm_lets_them(letter):
     far = [np.linalg.norm([0.04 * np.cos(a), 0.07 + 0.04 * np.sin(a)]) + 0.05 for a in np.radians(range(-90, 91))]
     assert all(check.reach_items(letter, 'cuff', 3, x)[1][3] for x in far) and table.REACH[letter]['far'] == pytest.approx(max(far))
     assert far[90] == pytest.approx(0.1306, abs=1e-4)                       # a level forearm: what f3530c6c allowed for all of them
+
+
+@pytest.mark.parametrize('end, slope, more, good', [('cuff', 0, 0.05, True), ('cuff', 75, 0.0286, True), ('cuff', 75, 0.05, True), ('cuff', 90, 0.05, True), ('cuff', 90, 0.0505, False), ('top', 0, 0.05, True), ('top', 0, 0.0505, False)])
+def test_the_guard_itself_lets_the_script_take_what_it_can_reach(monkeypatch, end, slope, more, good):
+    """The real ``Guard.hold``, asked about a made-up sleeve on a forearm that rises by ``slope`` degrees: the hand is where the script puts it, and the middle point lies ``more`` below the place between its fingers. 131 mm, where the first
+    commit of the final runs stopped, lies between: nobody who was used before is known to come there, so this is where that distance is tried."""
+    from types import SimpleNamespace
+
+    import numpy as np
+    n, up = 12, np.radians(slope)
+    points, hand = np.zeros((3 * n, 3)), np.array([0, 0.04 * np.cos(up) * (end == 'cuff'), 0.07 + 0.04 * np.sin(up) * (end == 'cuff')])
+    held = [1, 0, n - 1] if end == 'top' else [2 * n + 1, 2 * n, 3 * n - 1]
+    points[held[1]] = -more * hand / np.linalg.norm(hand)
+    monkeypatch.setattr(check, 'grip_items', lambda *a: [('grip: points', 9, 9, True), ('grip: mass', 1, 1, True), ('grip: force', 1, 1, True), ('grip: weakest', 1, 1, True)])
+    monkeypatch.setattr(check, 'fits', lambda *a: 1.0)
+    body = SimpleNamespace(body=lambda name: SimpleNamespace(id=0))
+    sleeve = SimpleNamespace(N_AROUND=n, positions=lambda: points, n=lambda x: x, sim=SimpleNamespace(model=body, data=None))
+    g = check.Guard('sleeve off, usual')
+    g.letter, far = 'S', np.linalg.norm(points[held[1]] - hand)
+    if good:
+        g.hold(sleeve, held, hand)
+        assert g.how == ['%s, 3 of 9 points, 1 N, %.0f mm' % (end, 1000 * far)] and [x[3] for x in g.items if 'how far' in x[0]] == [True]
+        assert slope < 75 or far > 0.137                                    # it was refused before; 0.1377 m is what stopped the share
+    else:
+        with pytest.raises(check.Mismatch, match='how far from the hand'):
+            g.hold(sleeve, held, hand)
 
 
 @pytest.mark.parametrize('held, now, end, why', [((0.03, 0.015), (0.03, 0.015, 0.015), (0.03, 0.015), ''), ((0.0299, 0.2), (0.1, 0.1, 0.1), (0.1, 0.1), 'no room to the chair'), ((0.1, 0.1), (0.1, 0.1, 0.0149), (0.1, 0.1), 'no room to the trunk'),
@@ -904,27 +1039,29 @@ def test_a_share_counts_as_here_only_when_it_is_whole(tmp_path, monkeypatch):
         ask()
 
 
-def test_a_share_of_the_final_runs_is_whole_by_one_of_the_two_versions(tmp_path, monkeypatch):
+@pytest.mark.parametrize('stage', ['final', 'rehearsal', 'check'])
+def test_a_share_is_whole_by_this_program_on_one_machine(tmp_path, monkeypatch, stage):
+    """Also in the final runs, where the rows of two versions count: what a cloud machine makes now is this program's (found by Codex)."""
     import csv
 
     from tools.paper1 import cloud
     monkeypatch.setattr(run, 'records', lambda path, rows, strict: rows)
     monkeypatch.setattr(run, 'people_for', lambda *a: range(446030, 446032))
+    part = 'sleeve off, usual'
 
-    def ask(notes, of_row=None, stage='final', part='sleeve off, usual'):
+    def ask(notes, row=None, machines='one', here='one'):
         folder = tmp_path / str(len(os.listdir(tmp_path)))
         folder.mkdir()
         name, jobs = run.file_of(stage, part, share='2/2'), run.planned(part, run.methods_for(part), [446031])
         with open(folder / name, 'w', newline='') as f:
             w = csv.DictWriter(f, run.fields())
             w.writeheader()
-            w.writerows(dict({x: '' for x in run.fields()}, part=part, method=m, person=p, commit=(of_row or (lambda k: notes[0][0]))(k), machine='one') for k, (m, _, p) in enumerate(jobs))
-        (folder / (name + '.txt')).write_text(json.dumps([dict(stage=stage, part=part, share='2/2', commit=c, table=t, people='446031-446031', machine='one') for c, t in notes]))
+            w.writerows(dict({x: '' for x in run.fields()}, part=part, method=m, person=p, commit=row or notes[0][0], machine=here) for m, _, p in jobs)
+        (folder / (name + '.txt')).write_text(json.dumps([dict(stage=stage, part=part, share='2/2', commit=c, table=t, people='446031-446031', machine=x) for (c, t), x in zip(notes, [machines] * len(notes) if isinstance(machines, str) else machines)]))
         (folder / (name[:-4] + '_read.jsonl')).write_text('')
         return cloud.whole(str(folder), stage, part, '2/2', OWN[0]) == len(jobs)
-    assert ask([OWN]) and ask([table.BEGUN]) and ask([table.BEGUN] * 2) and ask([table.BEGUN], part='bib, usual') and ask([OWN], stage='rehearsal') and ask([OWN], stage='check')
-    for wrong in (dict(notes=[THIRD]), dict(notes=[OWN, table.BEGUN]), dict(notes=[table.BEGUN, OWN]), dict(notes=[(table.BEGUN[0], OWN[1])]), dict(notes=[(OWN[0], table.BEGUN[1])]), dict(notes=[OWN], of_row=lambda k: table.BEGUN[0]), dict(notes=[table.BEGUN], of_row=lambda k: OWN[0] if k else table.BEGUN[0]),
-                  dict(notes=[OWN], part='bib, usual'), dict(notes=[table.BEGUN], stage='rehearsal'), dict(notes=[table.BEGUN], stage='check')):
+    assert ask([OWN]) and ask([OWN] * 2)
+    for wrong in (dict(notes=[table.BEGUN]), dict(notes=[THIRD]), dict(notes=[OWN, table.BEGUN]), dict(notes=[table.BEGUN, OWN]), dict(notes=[(OWN[0], table.BEGUN[1])]), dict(notes=[OWN], row=table.BEGUN[0]), dict(notes=[OWN] * 2, machines=('one', 'other')), dict(notes=[OWN] * 2, machines=('other', 'one')), dict(notes=[OWN], here='other')):
         with pytest.raises(run.Refused):
             ask(**wrong)
 

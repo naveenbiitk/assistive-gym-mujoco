@@ -16,8 +16,8 @@ LOCKED = ((500000, 500299), (620000, 620299), (876000, 876299))            # eve
 RINGS = 9                                                                 # of the sleeve, as they are counted
 DEADLINE = 300                                                            # steps of the removal (0.1 s each), N2: what a run had reached by then is written down, and it goes on (beside.py)
 MASK, FORCE_AT = '@no force', 62                                          # N3: behind a policy's name, and where in what it reads the cloth's force on the person stands
-GO_AHEAD = '~/research/data/paper1-next/go-ahead.json'                         # written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
-EVIDENCE = {'rehearsal': ('Clearance',), 'final': ('Clearance', 'Rehearsal')}      # what Codex has read for each stage; its approval names the SHA-256 of each file (go_ahead.py)
+GO_AHEAD = '~/research/data/paper1-next/go-ahead-limit.json'                   # not the file of commit f3530c6c (go-ahead.json): its programs read theirs again for every run. Written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
+EVIDENCE = {'rehearsal': ('Clearance',), 'final': ('Clearance', 'Rehearsal', 'Checks')}      # what Codex has read for each stage; its approval names the SHA-256 of each file (go_ahead.py)
 SENTENCES = {'rehearsal': 'All checks of the next experiments passed. Approved for the 30-person rehearsal.', 'final': 'All checks of the next experiments passed. Approved for the final runs.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.
@@ -84,11 +84,12 @@ GRIP = {
 #   P  either end, always 3 points, whatever is nearest to the hand itself, within 8.5 cm.
 #   B, D  either end, 3 points or 1 (the network says so), within 5 cm of a place that the network chooses anew every 0.1 s, up to 10 cm from the hand along each of the three axes.
 # S and C at the cuff: the 4 cm lie along the forearm, the 7 cm straight down (S: or square to the forearm). Straight down is square to a level forearm only; the more it rises, the more the two add up, and with the 5 cm of the fingers
-# that is 0.16 m at most. Commit f3530c6c had the right angle here for every grip (0.131 m): on 1 January 2027 a share of its final runs stopped at a grip of S that was right, 0.1377 m from the hand.
-REACH = {'S': dict(top=(3,), cuff=(3, 1), far=0.07 + 0.04 + 0.05), 'C': dict(top=(), cuff=(3,), far=0.07 + 0.04 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
+# that is 0.16 m at most. S at the shoulder end (``far_top``) takes it from straight above: 0.07 + 0.05. Commit f3530c6c had the right angle here for every grip (0.131 m): on 1 January 2027 a share of its final runs stopped at a grip of S that was right, 0.1377 m from the hand.
+REACH = {'S': dict(top=(3,), cuff=(3, 1), far=0.07 + 0.04 + 0.05, far_top=0.07 + 0.05), 'C': dict(top=(), cuff=(3,), far=0.07 + 0.04 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
          'B': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05), 'D': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05)}
 REACH.update(M=REACH['P'], Y=REACH['C'])                                  # the same networks without the force; the yielding controller goes to the edge and closes its hand with the simple controller's own code
-# The commit that the final runs began with, and the SHA-256 of its table.py. Of all values only ``far`` of S, C and Y was another one there, a smaller one: a row that passed there passes here. Which of its rows count: run.versions.
+# The commit that the final runs began with, and the SHA-256 of its table.py. Of all values only how far S, C and Y may be was another one there: 0.131 m for every grip. At the cuff a row that passed there
+# passes here; for S at the shoulder end that was too much, so analysis.shoulder looks at those grips once more. Which of its rows count: run.versions, and person by person join.allotted.
 BEGUN = ('f3530c6cac32733ef5e7892bf0416b38045d31f1', '593f9d17c93684e88cf05db9a80e0ba3da76c6389ccd9e643f9762c3c7fc643f')
 SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_start=0.40), 'bib': dict(covered=0.90), 'blanket': dict(covered=0.90), 'towel': dict(covered=0.90)}
 
