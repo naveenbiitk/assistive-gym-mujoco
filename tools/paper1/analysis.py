@@ -294,19 +294,23 @@ def against_itself(part, r):
 
 
 def reach(r, items):
-    """What is wrong with how far the hand was from the cloth that it took (sleeve off). The settings record is of the last grip: it has to name the limit of the run's own version at that end. The first commit of the final runs let S take
-    the shoulder end from 131 mm, the hand's own geometry gives 120 (table.REACH), so all its grips there are looked at once more: the last one by its record (0.1 mm), the others by the row's whole mm, where 120 can hide a little more."""
+    """What is wrong with how far the hand was from the cloth that it took (sleeve off). The settings record is of the last grip: it has to name the limit of the run's own version at that end. No grip may be farther away than that version could
+    have let pass: the last one by its record (0.1 mm), the others by the row's whole mm. The first commit of the final runs let S take the shoulder end from 131 mm, the hand's own geometry gives 120 (table.REACH): those grips are looked at once more,
+    and one that is 120 as it is written down can be a little more: somebody has to look at it."""
     said = [i for i in items if i[0].startswith(('grip: points that', 'grip: how far'))]
     if not said:
         return []                                                          # no grip: check.listed sees whether one is missing
     end, (_, limit, far, _), grips = said[0][0].split()[-1], said[1], [re.fullmatch(r'(top|cuff), .*, (\d+) mm', x) for x in r['grips_how'].split('; ')]
-    if limit != check.reach_said(r, end) or not far <= float(limit[3:]):
+    most = {e: 1000 * check.reach_most(r['letter'], e, r['commit']) for e in ('top', 'cuff')}
+    if limit != check.reach_said(r, end) or not 1000 * far <= round(most[end], 1) + 1e-6:
         return ['its record allows the hand %r at the %s, or the hand was beyond it' % (limit, end)]
     if not all(grips) or grips[-1][1] != end or abs(int(grips[-1][2]) - 1000 * far) > 0.56:
         return ['a grip that cannot be read, or the settings record is not of the last one']
-    old = r['commit'] == table.BEGUN[0] and r['letter'] == 'S'
-    whole, last, most = [int(x[2]) for x in grips[:-1] if x[1] == 'top'] * old, [1000 * far] * (old and end == 'top'), 1000 * table.REACH['S']['far_top']
-    return ['the shoulder end was taken from too far away'] * (max(whole + last, default=0) > most + 1e-6) + ['a grip at the shoulder end from 120 mm, rounded: somebody has to look at it'] * (120 in whole)
+    if any(int(x[2]) > round(most[x[1]]) for x in grips):
+        return ['a grip from farther away than its version lets pass']
+    whole, top = [int(x[2]) for x in grips[:-1] if x[1] == 'top'] + [1000 * far] * (end == 'top'), 1000 * check.reach_most(r['letter'], 'top')
+    again = [round(x - top, 1) for x in whole] if most['top'] > top + 1e-6 else []
+    return ['the shoulder end was taken from too far away'] * (max(again, default=-1) > 0) + ['a grip at the shoulder end from 120 mm, rounded: somebody has to look at it'] * (0 in again)
 
 
 def load(stage, folder, commit):

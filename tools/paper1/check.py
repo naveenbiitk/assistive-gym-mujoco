@@ -206,16 +206,21 @@ def grip_items(task, m, d, hand=None, took=None, wide=1.0):
             ('grip: weakest against strongest point', '>= 0.9', round(min(f) / max(max(f), 1e-9), 3), bool(min(f) >= 0.9 * max(f) > 0))]
 
 
+def reach_most(letter, end, commit=None):
+    """How far from the hand this method can take the sleeve at this end, m; for a run of the commit that the final runs began with what that one allowed: a right angle between the 7 and the 4 cm, for every grip of S and Y."""
+    r = table.REACH[letter]
+    return (0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05 if commit == table.BEGUN[0] and letter in 'SY' else r.get('far_' + end, r['far'])
+
+
 def reach_items(letter, end, n, far):
     """Is this a grip that the method (its letter) can take as it is frozen? ``far``: from the robot's hand to the middle one of the ``n`` points, m."""
-    r = table.REACH[letter]
-    most = r.get('far_' + end, r['far'])
+    r, most = table.REACH[letter], reach_most(letter, end)
     return [('grip: points that %s takes at the %s' % (letter, end), ' or '.join(map(str, r[end])) or 'none', n, n in r[end]), ('grip: how far from the hand, m', '<= %.3f' % most, round(far, 4), far <= most + 1e-9)]
 
 
 def reach_said(r, end):
     """The limit that the settings record of this run of "sleeve off" has to name: that of its own version, at the end where the hand took the sleeve."""
-    return '<= 0.131' if r['commit'] == table.BEGUN[0] and r['letter'] in 'SY' else reach_items(r['letter'], end, 3, 0)[1][1]
+    return '<= %.3f' % reach_most(r['letter'], end, r['commit'])
 
 
 def fits(m, body):

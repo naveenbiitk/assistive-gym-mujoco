@@ -30,7 +30,10 @@ def test_people_that_it_takes():
 
 COMMIT = '0123456789abcdef0123456789abcdef01234567'
 SAYS = {'rehearsal': 'Start the rehearsal', 'final': 'Start the final runs'}
-READ = {'rehearsal': {'Clearance': '1' * 64}, 'final': {'Clearance': '1' * 64, 'Rehearsal': '2' * 64, 'Checks': '4' * 64}}      # what Codex has read, by its checksum
+READ = {'rehearsal': {'Clearance': '1' * 64}, 'final': {'Clearance': '1' * 64, 'Rehearsal': '2' * 64, 'Checks': '4' * 64, 'Frozen': '5' * 64}}      # what Codex has read, by its checksum
+
+
+FROZEN = ''.join('%s  %s\n' % ('6' * 64, x) for x in ('allocation.json', 'plan_final.json', 'plan_repeats.json', 'repeats.txt', '/made/up/share_20of150.csv.refused'))
 
 
 def approval(stage, commit=COMMIT):
@@ -51,14 +54,14 @@ def test_only_codexs_exact_approval_of_this_commit_is_a_go_ahead(stage, other):
     lines = approval(stage)
     fine = '\n'.join(lines)
     assert opens(stage) and opens(stage, fine)
-    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, 'Clearance ' + '1' * 64, *['Rehearsal ' + '2' * 64, 'Checks ' + '4' * 64] * (stage == 'final'), "Signed: Codex (OpenAI), on Naveen's laptop"]
+    assert lines == ['VERDICT: APPROVED', table.SENTENCES[stage], 'Commit ' + COMMIT, 'Clearance ' + '1' * 64, *['Rehearsal ' + '2' * 64, 'Checks ' + '4' * 64, 'Frozen ' + '5' * 64] * (stage == 'final'), "Signed: Codex (OpenAI), on Naveen's laptop"]
     for k in range(len(lines)):                                                     # a line less, a line twice, another line, a word more
         for wrong in (lines[:k] + lines[k + 1:], lines[:k + 1] + lines[k:], lines[:k] + ['Not this.'] + lines[k + 1:], lines[:k] + [lines[k] + ' Or not.'] + lines[k + 1:], lines[:k] + ['> ' + lines[k]] + lines[k + 1:], lines[:k] + ['The lock failed. Do not proceed.'] + lines[k:]):
             assert not opens(stage, '\n'.join(wrong)), wrong
     for wrong in ('', ' ', 5, lines, 'Not approved. The block would have been:\n' + fine, fine + '\nBut wait with it.', fine + '\n' + fine, '\n'.join(lines[::-1]), fine.upper(), '\n'.join(approval(other)), '\n'.join(approval(stage, 'f' * 40)), fine.replace('1' * 64, '3' * 64),
                   fine.replace(COMMIT, COMMIT[:8]), fine.replace('APPROVED', 'NOT APPROVED', 1), fine.replace('Codex (OpenAI)', 'Claude (Anthropic)')):
         assert not opens(stage, wrong), wrong
-    for evidence in (None, {}, 'x', {'Clearance': '1' * 64, 'Rehearsal': '2' * 64} if stage == 'rehearsal' else {'Clearance': '1' * 64, 'Rehearsal': '2' * 64}, {'Clearance': '1' * 64, 'Checks': '4' * 64}, dict(READ[stage], Clearance='3' * 64), dict(READ[stage], Clearance=None), dict(READ[stage], Clearance='1' * 63)):
+    for evidence in (None, {}, 'x', {'Clearance': '1' * 64, 'Rehearsal': '2' * 64} if stage == 'rehearsal' else {'Clearance': '1' * 64, 'Rehearsal': '2' * 64}, {k: x for k, x in READ['final'].items() if k != 'Frozen'}, dict(READ[stage], Clearance='3' * 64), dict(READ[stage], Clearance=None), dict(READ[stage], Clearance='1' * 63)):
         assert not opens(stage, evidence=evidence), evidence
     assert not opens(stage, commit='f' * 40) and not opens(stage, commit=None) and not opens(stage, table='u') and not opens(stage, table=None)
     for go in (None, {}, [], {stage: fine}, {stage: None}, {other: dict(codex=fine, naveen=SAYS[stage], commit=COMMIT, table='t', evidence=READ[stage])}):
@@ -81,11 +84,12 @@ def test_only_naveens_exact_words_for_this_stage_are_a_go_ahead(stage, other):
 
 def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_path):
     from tools.paper1 import go_ahead
-    path, answer, clear, result, checks = str(tmp_path / 'paper1' / 'go-ahead.json'), *(tmp_path / (x + '.md') for x in ('answer', 'clearance', 'result', 'checks'))
+    path, answer, clear, result, checks, frozen = str(tmp_path / 'paper1' / 'go-ahead.json'), *(tmp_path / (x + '.md') for x in ('answer', 'clearance', 'result', 'checks', 'frozen'))
     clear.write_text('Nobody has used the people 876000-876299.')
     result.write_text('# The first paper: the rehearsal. 600 runs of commit `%s`' % table.BEGUN[0])
     checks.write_text('. '.join(go_ahead.checked(COMMIT)))
-    files = dict(Clearance=str(clear), Rehearsal=str(result), Checks=str(checks))
+    frozen.write_text(FROZEN)
+    files = dict(Clearance=str(clear), Rehearsal=str(result), Checks=str(checks), Frozen=str(frozen))
     read = {k: check.sha(x) for k, x in files.items()}
     lines = lambda stage, **other: '\n'.join(run.approval(stage, COMMIT, dict(read, **other)))      # noqa: E731
     for text, words in (('Not approved.\n' + lines('rehearsal'), SAYS['rehearsal']), (lines('final'), SAYS['rehearsal']), (lines('rehearsal'), 'Repair the lock'), (lines('rehearsal', Clearance='3' * 64), SAYS['rehearsal'])):
@@ -95,7 +99,7 @@ def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_p
         assert not os.path.exists(path)
     for stage in ('rehearsal', 'final'):
         answer.write_text(lines(stage) + '\n')
-        for some in ({}, dict(files, Clearance=str(result)), dict(files, Clearance=None)) + ((dict(files, Rehearsal=str(clear)), dict(files, Rehearsal=None), dict(files, Checks=str(result)), dict(files, Checks=None)) if stage == 'final' else ()):
+        for some in ({}, dict(files, Clearance=str(result)), dict(files, Clearance=None)) + ((dict(files, Rehearsal=str(clear)), dict(files, Rehearsal=None), dict(files, Checks=str(result)), dict(files, Checks=None), dict(files, Frozen=str(checks)), dict(files, Frozen=None)) if stage == 'final' else ()):
             with pytest.raises(run.Refused):
                 go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, some)
         go_ahead.write(stage, str(answer), SAYS[stage], COMMIT, 't', path, files)
@@ -112,7 +116,7 @@ def test_the_go_ahead_is_written_from_codexs_own_file_and_only_if_it_opens(tmp_p
 @pytest.mark.parametrize('wrong', [lambda text: text.replace(COMMIT, 'f' * 40), lambda text: text.replace(table.BEGUN[0], 'f' * 40), lambda text: text.replace('80 runs', '79 runs', 1), lambda text: text.replace('the same in every field', 'the same but for one field'), lambda text: ''])
 def test_checks_of_another_commit_or_with_a_difference_are_no_evidence(tmp_path, wrong):
     from tools.paper1 import go_ahead
-    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)))
+    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)), Frozen=FROZEN)
     files = {k: str(tmp_path / k) for k in texts}
     for k, x in texts.items():
         (tmp_path / k).write_text(x)
@@ -122,9 +126,19 @@ def test_checks_of_another_commit_or_with_a_difference_are_no_evidence(tmp_path,
         go_ahead.evidence('final', files, COMMIT)
 
 
+@pytest.mark.parametrize('line', ['allocation.json', 'repeats.txt', '.csv.refused'])
+def test_a_list_of_what_was_frozen_that_lacks_something_is_no_evidence(tmp_path, line):
+    from tools.paper1 import go_ahead
+    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)), Frozen=''.join(x for x in FROZEN.splitlines(True) if line not in x))
+    for k, x in texts.items():
+        (tmp_path / k).write_text(x)
+    with pytest.raises(run.Refused, match='is not the Frozen'):
+        go_ahead.evidence('final', {k: str(tmp_path / k) for k in texts}, COMMIT)
+
+
 def test_checks_that_changed_after_codex_has_read_them_open_nothing(tmp_path):
     from tools.paper1 import go_ahead
-    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)))
+    texts = dict(Clearance='876000-876299', Rehearsal='the rehearsal: 600 runs, commit `%s`' % table.BEGUN[0], Checks='. '.join(go_ahead.checked(COMMIT)), Frozen=FROZEN)
     files, answer, path = {k: str(tmp_path / k) for k in texts}, tmp_path / 'answer', str(tmp_path / 'go.json')
     for k, x in texts.items():
         (tmp_path / k).write_text(x)

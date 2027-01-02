@@ -17,7 +17,7 @@ RINGS = 9                                                                 # of t
 DEADLINE = 300                                                            # steps of the removal (0.1 s each), N2: what a run had reached by then is written down, and it goes on (beside.py)
 MASK, FORCE_AT = '@no force', 62                                          # N3: behind a policy's name, and where in what it reads the cloth's force on the person stands
 GO_AHEAD = '~/research/data/paper1-next/go-ahead-limit.json'                   # not the file of commit f3530c6c (go-ahead.json): its programs read theirs again for every run. Written by go_ahead.py from Codex's own answer and Naveen's own words; run.allowed() reads it
-EVIDENCE = {'rehearsal': ('Clearance',), 'final': ('Clearance', 'Rehearsal', 'Checks')}      # what Codex has read for each stage; its approval names the SHA-256 of each file (go_ahead.py)
+EVIDENCE = {'rehearsal': ('Clearance',), 'final': ('Clearance', 'Rehearsal', 'Checks', 'Frozen')}      # what Codex has read for each stage; its approval names the SHA-256 of each file (go_ahead.py)
 SENTENCES = {'rehearsal': 'All checks of the next experiments passed. Approved for the 30-person rehearsal.', 'final': 'All checks of the next experiments passed. Approved for the final runs.'}      # what Codex has to write, as a line of its own
 
 # ---- Decided by Naveen, 28 December 2026: yes to all four. The runner's check demands each of them.
