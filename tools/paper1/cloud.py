@@ -91,7 +91,7 @@ def unpack(path, folder):
     return os.path.join(folder, name)
 
 
-def whole(folder, stage, part, share, commit, people=None):
+def whole(folder, stage, part, share, commit, people=None, table_sum=''):
     """The number of rows of a share that is here completely, or a refusal: the three files and no other, made with this commit and table for this share on one machine, every planned run once, every run with its own settings record."""
     name = run.file_of(stage, part, share=share)
     want, found = sorted([name, name + '.txt', name[:-4] + '_read.jsonl']), sorted(os.listdir(folder)) if os.path.isdir(folder) else []
@@ -105,7 +105,7 @@ def whole(folder, stage, part, share, commit, people=None):
     block = '%d-%d' % (theirs[0], theirs[-1])
     for n in notes or [{}]:
         said = tuple(n.get(k) for k in ('stage', 'part', 'share', 'commit', 'table', 'people', 'machine'))
-        run.need(said == (stage, part, share, commit, check.sha(table.__file__), block, notes and notes[0].get('machine')), '%s was made for %s' % (path, said))
+        run.need(said == (stage, part, share, commit, table_sum or check.sha(table.__file__), block, notes and notes[0].get('machine')), '%s was made for %s' % (path, said))
     rows = rows_of(path)
     jobs = run.planned(part, run.methods_for(part), theirs)
     have = [run.key_of(r) for r in rows]

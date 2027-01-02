@@ -293,14 +293,20 @@ def against_itself(part, r):
     return ['the verdict does not come out again: %s' % (again,)] if again != (int(r['good']), int(r['good15'])) else []
 
 
-def shoulder(rows):
-    """(how many, the largest distance from the hand, mm) of the grips of S at the shoulder end that the final runs' first commit has made: it let 131 mm pass there, the hand's own geometry gives 120 (table.REACH). Refused if one is beyond that."""
-    some = [x for r in rows if r['commit'] == table.BEGUN[0] and r['letter'] == 'S' for x in r['grips_how'].split('; ') if x]
-    read = [re.fullmatch(r'(top|cuff), .*, (\d+) mm', x) for x in some]
-    run.need(all(read), 'a grip of S whose record cannot be read')
-    far = [int(x[2]) for x in read if x[1] == 'top']
-    run.need(max(far, default=0) <= 1000 * table.REACH['S']['far_top'] + 1e-6, 'S has taken the shoulder end from too far away')
-    return len(far), max(far, default=0)
+def reach(r, items):
+    """What is wrong with how far the hand was from the cloth that it took (sleeve off). The settings record is of the last grip: it has to name the limit of the run's own version at that end. The first commit of the final runs let S take
+    the shoulder end from 131 mm, the hand's own geometry gives 120 (table.REACH), so all its grips there are looked at once more: the last one by its record (0.1 mm), the others by the row's whole mm, where 120 can hide a little more."""
+    said = [i for i in items if i[0].startswith(('grip: points that', 'grip: how far'))]
+    if not said:
+        return []                                                          # no grip: check.listed sees whether one is missing
+    end, (_, limit, far, _), grips = said[0][0].split()[-1], said[1], [re.fullmatch(r'(top|cuff), .*, (\d+) mm', x) for x in r['grips_how'].split('; ')]
+    if limit != check.reach_said(r, end) or not far <= float(limit[3:]):
+        return ['its record allows the hand %r at the %s, or the hand was beyond it' % (limit, end)]
+    if not all(grips) or grips[-1][1] != end or abs(int(grips[-1][2]) - 1000 * far) > 0.56:
+        return ['a grip that cannot be read, or the settings record is not of the last one']
+    old = r['commit'] == table.BEGUN[0] and r['letter'] == 'S'
+    whole, last, most = [int(x[2]) for x in grips[:-1] if x[1] == 'top'] * old, [1000 * far] * (old and end == 'top'), 1000 * table.REACH['S']['far_top']
+    return ['the shoulder end was taken from too far away'] * (max(whole + last, default=0) > most + 1e-6) + ['a grip at the shoulder end from 120 mm, rounded: somebody has to look at it'] * (120 in whole)
 
 
 def load(stage, folder, commit):
@@ -333,15 +339,14 @@ def load(stage, folder, commit):
             for p in n['counts'] if stage == 'final' else run.share_of(run.people_for(stage, None), n.get('share')):      # join.py has written down who counts from there
                 of.setdefault(str(p), set()).add((n['machine'], n['commit'], n.get('share')))
         run.need(all(len(of.get(r['person'], ())) == 1 and next(iter(of[r['person']]))[:2] == (r['machine'], r['commit']) for r in R), part + ': a row of another machine or commit than its note says, or a person on two')
-        shoulder(R)
-        run.records(path, R)                                                # every run has read the whole list of settings (check.listed), and every value was the plan's
+        records = run.records(path, R)                                      # every run has read the whole list of settings (check.listed), and every value was the plan's
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         with switched(part):
-            for r in R:
+            for r, record in zip(R, records):
                 job, on = jobs[run.key_of(r)], part.startswith('sleeve on')
                 asked = (table.split(part)[0], letters[r['method']], *(job[:2] if on else job[1:3] if part.startswith('sleeve') else ('', job[2] or r['cond'])))
                 run.need(r['part'] == part and (r['task'], r['letter'], r['robot'], r['cond']) == asked, '%s: the row %s says it is %s' % (part, run.key_of(r), (r['task'], r['letter'], r['robot'], r['cond'])))
-                wrong = against_itself(part, r)
+                wrong = against_itself(part, r) + (reach(r, json.loads(record)['items']) if part.startswith('sleeve off') else [])
                 run.need(not wrong, '%s: the row %s does not agree with itself: %s' % (part, run.key_of(r), '; '.join(wrong)))
         rows[part] = R
     return rows

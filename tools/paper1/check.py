@@ -213,6 +213,11 @@ def reach_items(letter, end, n, far):
     return [('grip: points that %s takes at the %s' % (letter, end), ' or '.join(map(str, r[end])) or 'none', n, n in r[end]), ('grip: how far from the hand, m', '<= %.3f' % most, round(far, 4), far <= most + 1e-9)]
 
 
+def reach_said(r, end):
+    """The limit that the settings record of this run of "sleeve off" has to name: that of its own version, at the end where the hand took the sleeve."""
+    return '<= 0.131' if r['commit'] == table.BEGUN[0] and r['letter'] in 'SY' else reach_items(r['letter'], end, 3, 0)[1][1]
+
+
 def fits(m, body):
     """How many times as wide as the usual one this person's sleeve has to be."""
     if body != 'real':

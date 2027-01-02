@@ -805,6 +805,32 @@ def test_the_guard_itself_lets_the_script_take_what_it_can_reach(monkeypatch, en
             g.hold(sleeve, held, hand)
 
 
+@pytest.mark.parametrize('apart, held', [(0.0, True), (0.03, True), (0.04999, True), (0.0501, False)])
+@pytest.mark.parametrize('side', [(0, 0, 1), (1, 0, 0), (0.6, -0.48, 0.64)])
+def test_the_script_takes_the_cuff_from_the_side_from_12_cm_at_most(side, apart, held):
+    """The guard allows 16 cm at the cuff and cannot tell a grip from the side from the other one. The sleeve's own ``within`` and ``hold`` do it, as ``round_the_elbow`` calls them: 7 cm beside the hand, fingers of 5 cm. (``push_down`` is the
+    same from above.)"""
+    import inspect
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from tools.compare import others
+    from tools.sleeve_off import grip, run as off
+    above, reach = inspect.signature(off.undress).parameters['above'].default, off.way_of(others.OFF)['grips']
+    assert (above, reach) == (0.07, 0.05) and inspect.getsource(off.round_the_elbow).count('u.sleeve.within(points, ee() - above * side, grips)') == 1
+    n, side, hand = 12, np.array(side, float), np.array([0.3, -0.2, 0.9])
+    P = np.full((3 * n, 3), 5.0)
+    P[2 * n + 4] = hand - (above + apart) * side                            # straight beyond the place between the fingers: the farthest it can take
+    sleeve = grip.TwoGripSleeve.__new__(grip.TwoGripSleeve)
+    sleeve.N_AROUND, sleeve.vertices, sleeve.held, sleeve.hand2, sleeve.grab_eq, sleeve.from_hand = n, P, [0], 0, {k: k for k in range(3 * n)}, None
+    sleeve.positions, sleeve._weigh = lambda: P, lambda *a: None
+    sleeve.sim = SimpleNamespace(data=SimpleNamespace(mocap_pos=np.zeros((1, 3)), eq_active=np.zeros(3 * n, bool)), model=SimpleNamespace(eq_data=np.ones((3 * n, 11))))
+    sleeve.hold(sleeve.within([2 * n + 3, 2 * n + 4, 2 * n + 5], hand - above * side, reach), hand)
+    assert sleeve.sim.data.eq_active.sum() == 3 * held and (sleeve.from_hand is not None) == held
+    assert not held or np.linalg.norm(sleeve.from_hand) == pytest.approx(above + apart) and np.linalg.norm(sleeve.from_hand) <= 0.12 + 1e-9
+
+
 @pytest.mark.parametrize('held, now, end, why', [((0.03, 0.015), (0.03, 0.015, 0.015), (0.03, 0.015), ''), ((0.0299, 0.2), (0.1, 0.1, 0.1), (0.1, 0.1), 'no room to the chair'), ((0.1, 0.1), (0.1, 0.1, 0.0149), (0.1, 0.1), 'no room to the trunk'),
                                                  ((0.1, 0.1), (0.02, 0.01, 0.1), (0.1, 0.1), 'no room to the chair, no room to the trunk')])
 def test_a_start_with_too_little_room_runs_with_no_method(monkeypatch, held, now, end, why):

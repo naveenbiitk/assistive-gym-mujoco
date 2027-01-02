@@ -19,7 +19,7 @@ def items_of(r):
     if task == 'sleeve off' and int(r['grips'] or 0):
         names += [x % r['letter'] + 'cuff' if '%s' in x else x + 'cuff, sleeve 1.0 times the usual)' if x.endswith('(') else x for x in check.OF_A_GRIP] + [*check.OF_ITS_FINGERS] * y
     names += [*check.GAVE] * (y and not r['error'] and not r['start'])
-    return [[x, 1, 1, 1.0] for x in names] if r['start_sum'] else []
+    return [[x, check.reach_said(r, 'cuff'), 0.08, 1.0] if x.startswith('grip: how far') else [x, 1, 1, 1.0] for x in names] if r['start_sum'] else []
 
 
 def recorded(r):
@@ -43,7 +43,7 @@ def row(part, method, letter, place, person, good, peak, job):
     r.update(part=part, task=task, method=method, letter=letter, robot=robot, cond=cond, arm_mm=50 if task.startswith('sleeve') else '', prep_n=3 if task == 'sleeve off' else '', prep_last_n=2 if task == 'sleeve off' else '', person=person, error='', start='', up=0.8 if good else 0.1, peak_n=peak, grips=1 if task == 'sleeve off' else '', crossed=0 if task.startswith('sleeve') else '',
              raw=json.dumps(raw), good=int(good and peak <= 10), good15=int(good and peak <= 15), commit=COMMIT, machine='one')
     if task == 'sleeve off':
-        r.update(steps_done=120, crossed_start=0, crossed_before=0, grips_how='cuff, 3 of 9 points, 1.884 N, 110 mm', steps_30=120, rings_30=raw['rings_left'], peak_30=peak, grips_30=1, crossed_30=0, good_30=r['good'], good15_30=r['good15'])
+        r.update(steps_done=120, crossed_start=0, crossed_before=0, grips_how='cuff, 3 of 9 points, 1.884 N, 80 mm', steps_30=120, rings_30=raw['rings_left'], peak_30=peak, grips_30=1, crossed_30=0, good_30=r['good'], good15_30=r['good15'])
         r.update(force_looks=120, force_read=0.0 if letter == 'M' else 2.0, force_there=2.0, force_other=0) if letter in 'PM' else None
     if part.endswith('real'):
         r.update(gender='female', **sizes.about(int(person), 'female'))
@@ -492,7 +492,7 @@ def version(part, person):
 
 def by_two(row=version, note=version):
     """How a batch comes to two versions, by its rows and by its notes."""
-    return dict(change=lambda part, rows: [dict(r, commit=row(part, r['person'])[0]) for r in rows], note=lambda part, n: dict(n, counts=[int(n['people'].split('-')[0])], **dict(zip(('commit', 'table'), note(part, n['people'].split('-')[0])))))
+    return dict(change=lambda part, rows: [recorded(dict(r, commit=row(part, r['person'])[0])) for r in rows], note=lambda part, n: dict(n, counts=[int(n['people'].split('-')[0])], **dict(zip(('commit', 'table'), note(part, n['people'].split('-')[0])))))
 
 
 def test_the_final_runs_can_hold_people_of_two_versions(tmp_path, final):
@@ -541,23 +541,40 @@ def test_a_stopped_share_counts_for_those_people_alone_that_join_has_written_dow
             analysis.load(STAGE, folder, COMMIT)
 
 
-@pytest.mark.parametrize('person, letter, grips, said', [
-    ('446005', 'S', ('top, 3 of 9 points, 2.763 N, 120 mm', 'cuff, 1 of 3 points, 0.6 N, 131 mm'), ''), ('446005', 'S', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 110 mm'), 'from too far away'),
-    ('446005', 'S', ('top, 3 of 9 points, 2.763 N, far', 'cuff, 3 of 9 points, 1.9 N, 110 mm'), 'cannot be read'), ('446005', 'P', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 80 mm'), ''), ('446003', 'S', ('top, 3 of 9 points, 2.763 N, 121 mm', 'cuff, 3 of 9 points, 1.9 N, 80 mm'), '')])
-def test_the_first_versions_grips_at_the_shoulder_end_are_looked_at_once_more(tmp_path, final, person, letter, grips, said):
-    """Its limit there was too large. 446003 is of this program, whose own check stands in the run itself."""
+def gripped(end, mm, limit, far):
+    """Changes a run to one whose grips were at these ends and distances (whole mm), and whose record is of a grip at ``end[-1]``, with this limit and distance (m)."""
+    def change(r):
+        r.update(grips=len(mm), grips_30=len(mm), grips_how='; '.join('%s, 3 of 9 points, 2 N, %s mm' % x for x in zip(end, mm)))
+        r['_items'] = [[i[0][:-4] + end[-1], *i[1:]] if 'points that' in i[0] else [i[0], limit, far, 1.0] if 'how far' in i[0] else [i[0].replace('(cuff,', '(%s,' % end[-1]), *i[1:]] for i in r['_items']]
+    return change
+
+
+OLD_ONE, NEW_ONE, FAR = '446005', '446003', 'from too far away'
+
+
+@pytest.mark.parametrize('person, letter, how, said', [
+    (OLD_ONE, 'S', (('top', 'cuff'), (119, 131), '<= 0.131', 0.1306), ''), (OLD_ONE, 'S', (('top', 'cuff'), (121, 110), '<= 0.131', 0.11), FAR), (OLD_ONE, 'S', (('top', 'cuff'), (120, 110), '<= 0.131', 0.11), 'somebody has to look'),
+    (OLD_ONE, 'S', (('top',), (120,), '<= 0.131', 0.12), ''), (OLD_ONE, 'S', (('top',), (120,), '<= 0.131', 0.1201), FAR), (OLD_ONE, 'S', (('cuff', 'top'), (110, 120), '<= 0.131', 0.1199), ''), (OLD_ONE, 'S', (('top', 'cuff'), ('far', 110), '<= 0.131', 0.11), 'cannot be read'),
+    (OLD_ONE, 'S', (('top',), (119,), '<= 0.131', 0.11), 'not of the last one'), (OLD_ONE, 'P', (('top', 'cuff'), (121, 80), '<= 0.085', 0.08), ''),
+    (OLD_ONE, 'S', (('cuff',), (110,), '<= 0.160', 0.11), 'its record allows'), (OLD_ONE, 'Y', (('cuff',), (110,), '<= 0.160', 0.11), 'its record allows'), (OLD_ONE, 'P', (('cuff',), (80,), '<= 0.131', 0.08), 'its record allows'),
+    (NEW_ONE, 'S', (('top', 'cuff'), (110, 160), '<= 0.160', 0.16), ''), (NEW_ONE, 'S', (('top',), (120,), '<= 0.120', 0.12), ''), (NEW_ONE, 'S', (('cuff',), (110,), '<= 0.131', 0.11), 'its record allows'), (NEW_ONE, 'S', (('cuff',), (110,), '<= 0.120', 0.11), 'its record allows'),
+    (NEW_ONE, 'S', (('top',), (110,), '<= 0.160', 0.11), 'its record allows'), (NEW_ONE, 'S', (('cuff',), (161,), '<= 0.160', 0.161), 'the hand was beyond it'), (NEW_ONE, 'Y', (('cuff',), (110,), '<= 0.131', 0.11), 'its record allows'), (NEW_ONE, 'M', (('cuff',), (80,), '<= 0.160', 0.08), 'its record allows')])
+def test_every_run_names_the_limit_of_its_own_version_and_keeps_it(tmp_path, final, person, letter, how, said):
+    """Whether or not the run exists twice, and although its record says that the check was passed. The first version's grips at the shoulder end, where its limit was too large, are looked at once more."""
     two = by_two()
 
     def change(part, rows):
-        for r in two['change'](part, rows):
-            r.update(dict(grips=2, grips_30=2, grips_how='; '.join(grips)) if part == 'sleeve off, usual' and (r['person'], r['letter']) == (person, letter) else {})
-            yield r
-    folder = batch(tmp_path, all_good, lambda part, rows: list(change(part, rows)), note=two['note'])
+        rows = two['change'](part, rows)
+        for r in rows if part == 'sleeve off, usual' else ():
+            if (r['person'], r['letter']) == (person, letter):
+                gripped(*how)(r)
+        return rows
+    folder = batch(tmp_path, all_good, change, note=two['note'])
     if said:
         with pytest.raises(run.Refused, match=said):
             analysis.load(STAGE, folder, COMMIT)
     else:
-        assert analysis.shoulder(analysis.load(STAGE, folder, COMMIT)['sleeve off, usual']) == ((1, 120) if (person, letter) == ('446005', 'S') else (0, 0))
+        analysis.load(STAGE, folder, COMMIT)
 
 
 def test_two_versions_are_refused_in_a_rehearsal(tmp_path):
