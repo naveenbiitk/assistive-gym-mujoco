@@ -560,16 +560,114 @@ def test_shares_are_joined_or_refused():
             join.joined(spoilt(change), jobs)
 
 
+OWN, THIRD = ('b' * 40, check.sha(table.__file__)), ('c' * 40, check.sha(table.__file__))
+
+
+def shares_of_two_versions(part='sleeve off, usual', stage='final', versions=(table.BEGUN, OWN)):
+    """Three made-up shares on one machine, two people each: the first was made again with this program, the others are as the final runs began."""
+    people = range(446030, 446036)
+    jobs, out = run.planned(part, run.methods_for(part), people), []
+    for k, (commit, table_sum) in enumerate((versions[-1], versions[0], versions[0]), 1):
+        mine = run.share_of(people, '%d/3' % k)
+        note = dict({x: 'same' for x in run.SAME}, part=part, stage=stage, commit=commit, table=table_sum, machine='x', people='%d-%d' % (mine[0], mine[-1]), share='%d/3' % k)
+        out.append(('file%d' % k, [note], [dict(method=m, cond=place, person=p, part=part, start_sum='a' + p + place, model_sum='m', start='', impairment='', error='', commit=commit, machine='x') for m, place, p in jobs if int(p) in mine]))
+    return out, jobs
+
+
+def test_which_versions_count():
+    assert OWN[1] != table.BEGUN[1] and len(table.BEGUN[0]) == 40
+    for part in table.PARTS:
+        assert run.versions('final', part, OWN[0]) == ([table.BEGUN, OWN] if part.startswith('sleeve off') else [table.BEGUN])
+        assert run.versions('rehearsal', part, OWN[0]) == run.versions('check', part, OWN[0]) == [OWN]
+
+
+def test_whole_shares_of_the_two_versions_are_joined():
+    from tools.paper1 import join
+    some, jobs = shares_of_two_versions()
+    rows = join.joined(some, jobs, run.versions('final', 'sleeve off, usual', OWN[0]))
+    assert [run.key_of(r) for r in rows] == list(jobs) and [r['commit'] for r in rows].count(OWN[0]) == len(jobs) // 3 and {r['commit'] for r in rows} == {OWN[0], table.BEGUN[0]}
+    with pytest.raises(run.Refused, match='another commit, table'):
+        join.joined(some, jobs)                                             # as in a check and in the rehearsal
+
+
+def half_and_half(some):
+    """One share in two files, by both versions; no row is missing or twice."""
+    name, (note,), rows = some[1]
+    some.append(('file4', [dict(note, commit=OWN[0], table=OWN[1])], [dict(r, commit=OWN[0]) for r in rows[1:]]))
+    del rows[1:]
+
+
+def one_person_each(some):
+    """The same, each person by one version."""
+    name, (note,), rows = some[1]
+    some.append(('file4', [dict(note, commit=OWN[0], table=OWN[1])], [dict(r, commit=OWN[0]) for r in rows if r['person'] != rows[0]['person']]))
+    rows[:] = [r for r in rows if r['person'] == rows[0]['person']]
+
+
+@pytest.mark.parametrize('change, said', [
+    (lambda s: s[1][2][0].update(commit=OWN[0]), 'another commit or machine than its note'), (lambda s: s[1][1].append(dict(s[1][1][0], commit=OWN[0], table=OWN[1])), 'more than one machine or commit'),
+    (half_and_half, 'two commits'), (one_person_each, 'two commits'),
+    (lambda s: (s[1][1][0].update(commit=THIRD[0], table=THIRD[1]), [r.update(commit=THIRD[0]) for r in s[1][2]]), 'another commit or table'),
+    (lambda s: s[1][1][0].update(table=OWN[1]), 'another commit or table'), (lambda s: s[0][1][0].update(table=table.BEGUN[1]), 'another commit or table'), (lambda s: s[1][1][0].update(numpy='other'), 'another numpy')])
+def test_a_mixed_share_or_a_third_version_is_refused(change, said):
+    from tools.paper1 import join
+    some, jobs = shares_of_two_versions()
+    change(some)
+    with pytest.raises(run.Refused, match=said):
+        join.joined(some, jobs, run.versions('final', 'sleeve off, usual', OWN[0]))
+
+
+def test_no_bib_of_two_versions_is_joined():
+    from tools.paper1 import join
+    some, jobs = shares_of_two_versions('bib, real')
+    with pytest.raises(run.Refused, match='another commit or table'):
+        join.joined(some, jobs, run.versions('final', 'bib, real', OWN[0]))
+    some, jobs = shares_of_two_versions('bib, real', versions=(table.BEGUN,))
+    assert len(join.joined(some, jobs, run.versions('final', 'bib, real', OWN[0]))) == len(jobs)
+
+
+@pytest.mark.parametrize('stage, part, fine', [('final', 'sleeve off, usual', True), ('final', 'bib, real', False), ('rehearsal', 'sleeve off, usual', False)])
+def test_the_command_joins_two_versions_only_in_the_final_runs_of_sleeve_off(tmp_path, monkeypatch, capsys, stage, part, fine):
+    import csv
+
+    from tools.paper1 import join
+    monkeypatch.setattr(run, 'people_for', lambda *a: range(446030, 446036))
+    monkeypatch.setattr(check, 'git', lambda *a: OWN[0])
+    for k, (_, notes, rows) in enumerate(shares_of_two_versions(part, stage)[0], 1):
+        (tmp_path / str(k)).mkdir()
+        path = tmp_path / str(k) / run.file_of(stage, part, share='%d/3' % k)
+        for r in rows:
+            r.update(letter=run.methods_for(part)[r['method']])
+        items = [recorded(dict({x: '' for x in run.fields()}, **r)) for r in rows]
+        with open(path, 'w', newline='') as f:
+            w = csv.DictWriter(f, run.fields(), extrasaction='ignore')
+            w.writeheader()
+            w.writerows(items)
+        (tmp_path / str(k) / (path.name + '.txt')).write_text(json.dumps(notes))
+        (tmp_path / str(k) / (path.name[:-4] + '_read.jsonl')).write_text(''.join(json.dumps(dict(method=r['method'], person=int(r['person']), cond=r['cond'], items=r['_items'])) + '\n' for r in items))
+    monkeypatch.setattr('sys.argv', ['join', '--stage', stage, '--part', part, '--out', str(tmp_path / 'all'), *(str(tmp_path / str(k)) for k in (1, 2, 3))])
+    assert join.main() == (0 if fine else 3) and (tmp_path / 'all').exists() == fine and ('made with another commit' in capsys.readouterr().out) != fine
+
+
 def test_the_hold_has_the_force_of_mesh_1_for_its_width_and_place():
     assert set(table.HOLD['top']) == set(table.HOLD['cuff']) == set(table.WIDTHS)
     assert (table.HOLD['top'][1.0], table.HOLD['cuff'][1.0]) == (pytest.approx(2.763, abs=1e-3), pytest.approx(1.884, abs=1e-3))      # joined/hold.csv, the numbers that Codex decided on
 
 
 @pytest.mark.parametrize('letter, end, n, far, good', [
-    ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'cuff', 3, 0.14, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
-    ('P', 'top', 3, 0.085, True), ('M', 'top', 3, 0.085, True), ('M', 'cuff', 3, 0.09, False), ('Y', 'cuff', 3, 0.08, True), ('Y', 'top', 3, 0.08, False), ('Y', 'cuff', 1, 0.08, False), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
+    ('S', 'cuff', 1, 0.08, True), ('S', 'top', 1, 0.08, False), ('S', 'cuff', 3, 0.14, True), ('S', 'cuff', 3, 0.1377, True), ('S', 'cuff', 3, 0.16, True), ('S', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.16, True), ('C', 'cuff', 3, 0.1601, False), ('Y', 'cuff', 3, 0.16, True), ('Y', 'cuff', 3, 0.1601, False), ('C', 'cuff', 3, 0.08, True), ('C', 'cuff', 1, 0.08, False), ('C', 'top', 3, 0.08, False),
+    ('P', 'top', 3, 0.085, True), ('P', 'top', 3, 0.0851, False), ('M', 'top', 3, 0.085, True), ('M', 'top', 3, 0.0851, False), ('M', 'cuff', 3, 0.09, False), ('Y', 'cuff', 3, 0.08, True), ('Y', 'top', 3, 0.08, False), ('Y', 'cuff', 1, 0.08, False), ('P', 'cuff', 3, 0.09, False), ('P', 'cuff', 1, 0.05, False), ('B', 'cuff', 1, 0.2, True), ('D', 'top', 3, 0.1, True), ('D', 'cuff', 3, 0.23, False), ('B', 'cuff', 2, 0.1, False)])
 def test_what_each_method_can_take(letter, end, n, far, good):
     assert all(x[3] for x in check.reach_items(letter, end, n, far)) == good
+
+
+@pytest.mark.parametrize('letter', 'SCY')
+def test_the_fingers_reach_as_far_as_the_forearm_lets_them(letter):
+    """The hand is 7 cm above and 4 cm along the forearm from the place between its fingers, and these close on what is within 5 cm of it. Every slope of the forearm is allowed, and nothing that no slope gives."""
+    import numpy as np
+    far = [np.linalg.norm([0.04 * np.cos(a), 0.07 + 0.04 * np.sin(a)]) + 0.05 for a in np.radians(range(-90, 91))]
+    assert all(check.reach_items(letter, 'cuff', 3, x)[1][3] for x in far) and table.REACH[letter]['far'] == pytest.approx(max(far))
+    assert far[90] == pytest.approx(0.1306, abs=1e-4)                       # a level forearm: what f3530c6c allowed for all of them
 
 
 @pytest.mark.parametrize('held, now, end, why', [((0.03, 0.015), (0.03, 0.015, 0.015), (0.03, 0.015), ''), ((0.0299, 0.2), (0.1, 0.1, 0.1), (0.1, 0.1), 'no room to the chair'), ((0.1, 0.1), (0.1, 0.1, 0.0149), (0.1, 0.1), 'no room to the trunk'),
@@ -804,6 +902,31 @@ def test_a_share_counts_as_here_only_when_it_is_whole(tmp_path, monkeypatch):
     (folder / (name[:-4] + '_read.jsonl')).unlink()
     with pytest.raises(run.Refused):
         ask()
+
+
+def test_a_share_of_the_final_runs_is_whole_by_one_of_the_two_versions(tmp_path, monkeypatch):
+    import csv
+
+    from tools.paper1 import cloud
+    monkeypatch.setattr(run, 'records', lambda path, rows, strict: rows)
+    monkeypatch.setattr(run, 'people_for', lambda *a: range(446030, 446032))
+
+    def ask(notes, of_row=None, stage='final', part='sleeve off, usual'):
+        folder = tmp_path / str(len(os.listdir(tmp_path)))
+        folder.mkdir()
+        name, jobs = run.file_of(stage, part, share='2/2'), run.planned(part, run.methods_for(part), [446031])
+        with open(folder / name, 'w', newline='') as f:
+            w = csv.DictWriter(f, run.fields())
+            w.writeheader()
+            w.writerows(dict({x: '' for x in run.fields()}, part=part, method=m, person=p, commit=(of_row or (lambda k: notes[0][0]))(k), machine='one') for k, (m, _, p) in enumerate(jobs))
+        (folder / (name + '.txt')).write_text(json.dumps([dict(stage=stage, part=part, share='2/2', commit=c, table=t, people='446031-446031', machine='one') for c, t in notes]))
+        (folder / (name[:-4] + '_read.jsonl')).write_text('')
+        return cloud.whole(str(folder), stage, part, '2/2', OWN[0]) == len(jobs)
+    assert ask([OWN]) and ask([table.BEGUN]) and ask([table.BEGUN] * 2) and ask([table.BEGUN], part='bib, usual') and ask([OWN], stage='rehearsal') and ask([OWN], stage='check')
+    for wrong in (dict(notes=[THIRD]), dict(notes=[OWN, table.BEGUN]), dict(notes=[table.BEGUN, OWN]), dict(notes=[(table.BEGUN[0], OWN[1])]), dict(notes=[(OWN[0], table.BEGUN[1])]), dict(notes=[OWN], of_row=lambda k: table.BEGUN[0]), dict(notes=[table.BEGUN], of_row=lambda k: OWN[0] if k else table.BEGUN[0]),
+                  dict(notes=[OWN], part='bib, usual'), dict(notes=[table.BEGUN], stage='rehearsal'), dict(notes=[table.BEGUN], stage='check')):
+        with pytest.raises(run.Refused):
+            ask(**wrong)
 
 
 def test_a_cloud_machine_runs_the_plans_people_and_needs_the_go_ahead(tmp_path, monkeypatch):

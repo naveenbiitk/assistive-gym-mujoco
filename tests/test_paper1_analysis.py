@@ -476,6 +476,59 @@ def test_the_same_wrong_table_or_commit_everywhere_is_refused(tmp_path):
         analysis.load(STAGE, batch(tmp_path, all_good), 'b' * 40)
 
 
+@pytest.fixture
+def final(monkeypatch):
+    """Made-up final runs, by the people of the rehearsal."""
+    monkeypatch.setitem(globals(), 'STAGE', 'final')
+    monkeypatch.setitem(table.BLOCKS, 'final', table.BLOCKS['rehearsal'])
+
+
+AGAIN = {'446003', '446017'}                                               # a share is one person here: these two were made again with this program
+
+
+def version(part, person):
+    return (COMMIT, check.sha(table.__file__)) if part.startswith('sleeve off') and person in AGAIN else table.BEGUN
+
+
+def by_two(row=version, note=version):
+    """How a batch comes to two versions, by its rows and by its notes."""
+    return dict(change=lambda part, rows: [dict(r, commit=row(part, r['person'])[0]) for r in rows], note=lambda part, n: dict(n, **dict(zip(('commit', 'table'), note(part, n['people'].split('-')[0])))))
+
+
+def test_the_final_runs_can_hold_whole_shares_of_two_versions(tmp_path, final):
+    rows = analysis.load(STAGE, batch(tmp_path, all_good, **by_two()), COMMIT)
+    text = analysis.report(STAGE, rows, COMMIT)
+    assert '600 runs, people 446000 to 446029, commits `%s` (568 runs) and `%s` (32 runs). In brackets' % (table.BEGUN[0], COMMIT) in text and '**better**' not in text
+    assert {r['person'] for p in rows for r in rows[p] if r['commit'] == COMMIT} == AGAIN and {r['commit'] for p in rows if p.startswith('bib') for r in rows[p]} == {table.BEGUN[0]}
+
+
+@pytest.mark.parametrize('how, said', [
+    (by_two(row=lambda part, p: table.BEGUN), 'another machine or commit than its note'), (by_two(note=lambda part, p: table.BEGUN), 'another machine or commit than its note'),
+    (by_two(*[lambda part, p: ('b' * 40, check.sha(table.__file__)) if p in AGAIN and part[0] == 's' else table.BEGUN] * 2), 'another commit or table'),
+    (by_two(note=lambda part, p: (version(part, p)[0], check.sha(table.__file__))), 'another commit or table'), (by_two(note=lambda part, p: (version(part, p)[0], table.BEGUN[1])), 'another commit or table'),
+    (by_two(*[lambda part, p: (COMMIT, check.sha(table.__file__)) if p in AGAIN else table.BEGUN] * 2), 'bib, usual was made with another commit or table'), (dict(), 'bib, usual was made with another commit or table')])
+def test_other_mixtures_of_versions_are_refused(tmp_path, final, how, said):
+    with pytest.raises(run.Refused, match=said):
+        analysis.load(STAGE, batch(tmp_path, all_good, **how), COMMIT)
+
+
+def test_a_share_of_both_versions_is_refused(tmp_path, final):
+    """Begun with one and gone on with the other: the share has a note of each."""
+    folder = batch(tmp_path, all_good, **by_two())
+    path = os.path.join(folder, run.file_of(STAGE, 'sleeve off, usual') + '.txt')
+    with open(path) as f:
+        notes = json.load(f)
+    with open(path, 'w') as f:
+        json.dump([*notes, dict(notes[3], commit=table.BEGUN[0], table=table.BEGUN[1])], f)
+    with pytest.raises(run.Refused, match='another machine or commit than its note'):
+        analysis.load(STAGE, folder, COMMIT)
+
+
+def test_two_versions_are_refused_in_a_rehearsal(tmp_path):
+    with pytest.raises(run.Refused, match='another commit or table'):
+        analysis.load(STAGE, batch(tmp_path, all_good, **by_two(*[lambda part, p: table.BEGUN if p in AGAIN and part[0] == 's' else (COMMIT, check.sha(table.__file__))] * 2)), COMMIT)
+
+
 def test_a_part_that_is_not_there_is_refused(tmp_path):
     batch(tmp_path, all_good)
     os.rename(tmp_path / 'rehearsal_bib_real.csv', tmp_path / 'x.csv')

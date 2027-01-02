@@ -10,6 +10,7 @@ settings record, a force, a posture or a person that the row's raw measurements 
 the 30th second that cannot belong to the run's end.
 """
 import argparse
+import collections
 import contextlib
 import csv
 import json
@@ -292,9 +293,10 @@ def against_itself(part, r):
 
 
 def load(stage, folder, commit):
-    """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved."""
-    rows, sums = {}, check.sha(table.__file__)
+    """{part: its rows}, or a refusal. ``commit``: the one that Codex and Naveen have approved; in the final runs also whole shares of the one that they began with (run.versions)."""
+    rows = {}
     for part in table.PARTS:
+        made = run.versions(stage, part, commit)
         path = os.path.join(folder, run.file_of(stage, part))
         run.need(os.path.exists(path) and os.path.exists(path + '.txt'), 'no joined file of ' + part)
         with open(path + '.txt') as f:
@@ -306,7 +308,7 @@ def load(stage, folder, commit):
         for n in notes:
             run.need(n['switches'] == switches and n['body'] == body_of(part), part + ' was made with other switches or bodies')
             run.need(n['stage'] == stage and n['part'] == part, '%s: made for %s, %s' % (path, n['stage'], n['part']))
-            run.need(n['commit'] == commit and n['table'] == sums, part + ' was made with another commit or table.py')
+            run.need((n['commit'], n['table']) in made, part + ' was made with another commit or table.py')
             theirs = run.share_of(run.people_for(stage, None), n.get('share'))
             run.need(n['people'] == '%d-%d' % (theirs[0], theirs[-1]), '%s: share %s is not %s' % (path, n.get('share'), n['people']))
             run.need(n['mujoco'] == table.MUJOCO and list(n['methods']) == list(letters) and n['files'] == nets, part + ' was made with another MuJoCo, other methods or other networks')
@@ -314,13 +316,13 @@ def load(stage, folder, commit):
         keys = [run.key_of(r) for r in R]
         run.need(len(keys) == len(set(keys)), part + ': rows twice')
         run.need(set(keys) == set(jobs), '%s: %d rows missing, %d not planned' % (part, len(set(jobs) - set(keys)), len(set(keys) - set(jobs))))
-        run.need({r['commit'] for r in R} == {commit}, part + ': rows of another commit')
+        run.need({r['commit'] for r in R} <= {c for c, _ in made}, part + ': rows of another commit')
         of = {}
         for n in notes:
             lo, hi = map(int, n['people'].split('-'))
             for p in range(lo, hi + 1):
-                of.setdefault(str(p), set()).add(n['machine'])
-        run.need(all(of.get(r['person']) == {r['machine']} for r in R), part + ': a row of another machine than its note says, or a person on two')
+                of.setdefault(str(p), set()).add((n['machine'], n['commit']))
+        run.need(all(of.get(r['person']) == {(r['machine'], r['commit'])} for r in R), part + ': a row of another machine or commit than its note says, or a person on two')
         run.records(path, R)                                                # every run has read the whole list of settings (check.listed), and every value was the plan's
         run.need(not run.other_starts(R), part + ': methods that did not begin from the same state, or were not all left out')
         with switched(part):
@@ -347,12 +349,12 @@ def counts(rows, sleeve):
 
 
 def report(stage, rows, commit):
-    P, kept, out = plan_of(), {}, []
+    P, kept, out, made = plan_of(), {}, [], collections.Counter(r['commit'] for R in rows.values() for r in R)
     for part, R in rows.items():
         kept[part] = analysis.started(R)[0]
         run.need(kept[part], part + ': nobody could take part, so nothing can be said')
     out += ['# The first paper: %s' % ('the final test' if stage == 'final' else 'the rehearsal. It shows that the analysis works; it decides nothing'), '',
-            '%d runs, people %d to %d, commit `%s`. In brackets: runs, and the 95 %% interval over people.' % (sum(map(len, rows.values())), *table.BLOCKS[stage], commit), '', '## Good runs, 10 N, then 15 N', '',
+            '%d runs, people %d to %d, %s. In brackets: runs, and the 95 %% interval over people.' % (sum(map(len, rows.values())), *table.BLOCKS[stage], 'commit `%s`' % commit if set(made) == {commit} else 'commits ' + ' and '.join('`%s` (%d runs)' % x for x in made.items())), '', '## Good runs, 10 N, then 15 N', '',
             '| Task, body | %s |' % ' | '.join(NAMES.values()), '|---' * (1 + len(NAMES)) + '|']
     for part, R in kept.items():
         at = []

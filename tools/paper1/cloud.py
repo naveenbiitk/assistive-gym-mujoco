@@ -92,7 +92,7 @@ def unpack(path, folder):
 
 
 def whole(folder, stage, part, share, commit, people=None):
-    """The number of rows of a share that is here completely, or a refusal: the three files and no other, made with this commit and table for this share, every planned run once, every run with its own settings record."""
+    """The number of rows of a share that is here completely, or a refusal: the three files and no other, made for this share by one version that counts (run.versions), every planned run once, every run with its own settings record."""
     name = run.file_of(stage, part, share=share)
     want, found = sorted([name, name + '.txt', name[:-4] + '_read.jsonl']), sorted(os.listdir(folder)) if os.path.isdir(folder) else []
     run.need(found == want, '%s holds %s' % (folder, found or 'nothing'))
@@ -103,13 +103,14 @@ def whole(folder, stage, part, share, commit, people=None):
         notes = json.load(f)
     theirs = run.share_of(run.people_for(stage, people), share)
     block = '%d-%d' % (theirs[0], theirs[-1])
+    made = next((x for x in run.versions(stage, part, commit) if notes and x[0] == notes[0].get('commit')), (None, None))
     for n in notes or [{}]:
         said = tuple(n.get(k) for k in ('stage', 'part', 'share', 'commit', 'table', 'people'))
-        run.need(said == (stage, part, share, commit, check.sha(table.__file__), block), '%s was made for %s' % (path, said))
+        run.need(said == (stage, part, share, *made, block), '%s was made for %s' % (path, said))
     rows = rows_of(path)
     jobs = run.planned(part, run.methods_for(part), theirs)
     have = [run.key_of(r) for r in rows]
-    run.need(sorted(have) == sorted(jobs) and {(r['commit'], r['machine']) for r in rows} == {(commit, notes[0]['machine'])}, '%s: %d runs, %d planned, or some of another commit or machine' % (path, len(have), len(jobs)))
+    run.need(sorted(have) == sorted(jobs) and {(r['commit'], r['machine']) for r in rows} == {(made[0], notes[0]['machine'])}, '%s: %d runs, %d planned, or some of another commit or machine' % (path, len(have), len(jobs)))
     run.records(path, rows, stage != 'check')
     return len(rows)
 

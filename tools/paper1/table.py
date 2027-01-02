@@ -83,9 +83,13 @@ GRIP = {
 #   C  the cuff, always 3 points, the same place between the fingers, within 5 cm. It never takes one point, also not of a trembling arm.
 #   P  either end, always 3 points, whatever is nearest to the hand itself, within 8.5 cm.
 #   B, D  either end, 3 points or 1 (the network says so), within 5 cm of a place that the network chooses anew every 0.1 s, up to 10 cm from the hand along each of the three axes.
-REACH = {'S': dict(top=(3,), cuff=(3, 1), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'C': dict(top=(), cuff=(3,), far=(0.07 ** 2 + 0.04 ** 2) ** 0.5 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
+# S and C at the cuff: the 4 cm lie along the forearm, the 7 cm straight down (S: or square to the forearm). Straight down is square to a level forearm only; the more it rises, the more the two add up, and with the 5 cm of the fingers
+# that is 0.16 m at most. Commit f3530c6c had the right angle here for every grip (0.131 m): on 1 January 2027 a share of its final runs stopped at a grip of S that was right, 0.1377 m from the hand.
+REACH = {'S': dict(top=(3,), cuff=(3, 1), far=0.07 + 0.04 + 0.05), 'C': dict(top=(), cuff=(3,), far=0.07 + 0.04 + 0.05), 'P': dict(top=(3,), cuff=(3,), far=0.085),
          'B': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05), 'D': dict(top=(3, 1), cuff=(3, 1), far=0.1 * 3 ** 0.5 + 0.05)}
 REACH.update(M=REACH['P'], Y=REACH['C'])                                  # the same networks without the force; the yielding controller goes to the edge and closes its hand with the simple controller's own code
+# The commit that the final runs began with, and the SHA-256 of its table.py. Of all values only ``far`` of S, C and Y was another one there, a smaller one: a row that passed there passes here. Which of its rows count: run.versions.
+BEGUN = ('f3530c6cac32733ef5e7892bf0416b38045d31f1', '593f9d17c93684e88cf05db9a80e0ba3da76c6389ccd9e643f9762c3c7fc643f')
 SCORE = {'sleeve on': dict(up=0.60), 'sleeve off': dict(rings_left=0, on_at_start=0.40), 'bib': dict(covered=0.90), 'blanket': dict(covered=0.90), 'towel': dict(covered=0.90)}
 
 # Values whose repair is not merged yet: a check run reports them and goes on, a rehearsal and the final test do not start.
