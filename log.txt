@@ -1,0 +1,19 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+00:04:52  1 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: done
+00:04:53  2 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: done
+00:07:42  3 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: done
+00:09:37  4 of 16  876036 bent and low script|slow=0.03: done
+00:10:28  5 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: done
+00:11:08  6 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: done
+00:14:14  7 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: done
+00:14:55  8 of 16  876036 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: done
+00:17:29  9 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: done
+00:20:07  10 of 16  876037 bent and low script|slow=0.03: done
+00:20:38  11 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: done
+00:22:49  12 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: done
+00:23:21  13 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: done
+00:23:58  14 of 16  876036 bent and low gives way, both skins|slow=0.03: done
+00:27:47  15 of 16  876037 bent and low rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: done
+00:39:27  16 of 16  876037 bent and low gives way, both skins|slow=0.03: done
+sleeve off, usual: planned 16, done 16, missing 0
+starts: all the same for every method
