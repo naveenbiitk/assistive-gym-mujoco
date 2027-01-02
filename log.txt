@@ -1,0 +1,19 @@
+READY: Intel(R) Xeon(R) Processor, 4 processors, 16 GB, 4 workers
+02:02:16  1 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: done
+02:02:16  2 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: done
+02:02:40  3 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: done
+02:05:09  4 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: done
+02:05:30  5 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: done
+02:05:51  6 of 16  876040 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: done
+02:07:07  7 of 16  876040 same script|slow=0.03: done
+02:08:47  8 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03: done
+02:10:01  9 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03: done
+02:11:40  10 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03: done
+02:12:58  11 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo0.npz|slow=0.03@no force: done
+02:13:04  12 of 16  876041 same script|slow=0.03: done
+02:14:36  13 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo1.npz|slow=0.03@no force: done
+02:15:53  14 of 16  876041 same rl=tools/compare/policies/sleeve_off_ppo2.npz|slow=0.03@no force: done
+02:18:34  15 of 16  876040 same gives way, both skins|slow=0.03: done
+02:26:29  16 of 16  876041 same gives way, both skins|slow=0.03: done
+sleeve off, usual: planned 16, done 16, missing 0
+starts: all the same for every method
